@@ -1,0 +1,153 @@
+========================================================================================================
+K26 v1.12 (22/11/2026 10h00): AUDITORIA FINAL (somente leitura) | 2026-11-29 20:30 (BRT)
+   rodada 3 | anos 2026-2026 | partes ('V', 'Z') | leitura entregue | alfa = 0.05
+========================================================================================================
+🔒 Trava de somente leitura ativa.
+
+
+[V] vento: média x variância, componentes diárias x velocidade horária, treino (2016, 2020), teste (2021, 2025), 150 pontos de classe A
+   meses a ler: 120 de 120
+   V: 2016-01 lido (4650 ponto-dias)
+   V: 2016-02 lido (4350 ponto-dias)
+   V: 2016-03 lido (4650 ponto-dias)
+   V: 2016-04 lido (4500 ponto-dias)
+   V: 2016-05 lido (4650 ponto-dias)
+   V: 2016-06 lido (4500 ponto-dias)
+   V: 2016-07 lido (4650 ponto-dias)
+   V: 2016-08 lido (4650 ponto-dias)
+   V: 2016-09 lido (4500 ponto-dias)
+   V: 2016-10 lido (4650 ponto-dias)
+   V: 2016-11 lido (4500 ponto-dias)
+   V: 2016-12 lido (4650 ponto-dias)
+   V: 2017-01 lido (4650 ponto-dias)
+   V: 2017-02 lido (4200 ponto-dias)
+   V: 2017-03 lido (4650 ponto-dias)
+   V: 2017-04 lido (4500 ponto-dias)
+   V: 2017-05 lido (4650 ponto-dias)
+   V: 2017-06 lido (4500 ponto-dias)
+   V: 2017-07 lido (4650 ponto-dias)
+   V: 2017-08 lido (4650 ponto-dias)
+   V: 2017-09 lido (4500 ponto-dias)
+   V: 2017-10 lido (4650 ponto-dias)
+   V: 2017-11 lido (4500 ponto-dias)
+   V: 2017-12 lido (4650 ponto-dias)
+   V: 2018-01 lido (4650 ponto-dias)
+   V: 2018-02 lido (4200 ponto-dias)
+   V: 2018-03 lido (4650 ponto-dias)
+   V: 2018-04 lido (4500 ponto-dias)
+   V: 2018-05 lido (4650 ponto-dias)
+   V: 2018-06 lido (4500 ponto-dias)
+   V: 2018-07 lido (4650 ponto-dias)
+   V: 2018-08 lido (4650 ponto-dias)
+   V: 2018-09 lido (4500 ponto-dias)
+   V: 2018-10 lido (4650 ponto-dias)
+   V: 2018-11 lido (4500 ponto-dias)
+   V: 2018-12 lido (4650 ponto-dias)
+   V: 2019-01 lido (4650 ponto-dias)
+   V: 2019-02 lido (4200 ponto-dias)
+   V: 2019-03 lido (4650 ponto-dias)
+   V: 2019-04 lido (4500 ponto-dias)
+   V: 2019-05 lido (4650 ponto-dias)
+   V: 2019-06 lido (4500 ponto-dias)
+   V: 2019-07 lido (4650 ponto-dias)
+   V: 2019-08 lido (4650 ponto-dias)
+   V: 2019-09 lido (4500 ponto-dias)
+   V: 2019-10 lido (4650 ponto-dias)
+   V: 2019-11 lido (4500 ponto-dias)
+   V: 2019-12 lido (4650 ponto-dias)
+   V: 2020-01 lido (4650 ponto-dias)
+   V: 2020-02 lido (4350 ponto-dias)
+   V: 2020-03 lido (4650 ponto-dias)
+   V: 2020-04 lido (4500 ponto-dias)
+   V: 2020-05 lido (4650 ponto-dias)
+   V: 2020-06 lido (4500 ponto-dias)
+   V: 2020-07 lido (4650 ponto-dias)
+   V: 2020-08 lido (4650 ponto-dias)
+   V: 2020-09 lido (4500 ponto-dias)
+   V: 2020-10 lido (4650 ponto-dias)
+   V: 2020-11 lido (4500 ponto-dias)
+   V: 2020-12 lido (4650 ponto-dias)
+   V: 2021-01 lido (4650 ponto-dias)
+   V: 2021-02 lido (4200 ponto-dias)
+   V: 2021-03 lido (4650 ponto-dias)
+   V: 2021-04 lido (4500 ponto-dias)
+   V: 2021-05 lido (4650 ponto-dias)
+   V: 2021-06 lido (4500 ponto-dias)
+   V: 2021-07 lido (4650 ponto-dias)
+   V: 2021-08 lido (4650 ponto-dias)
+   V: 2021-09 lido (4500 ponto-dias)
+   V: 2021-10 lido (4650 ponto-dias)
+   V: 2021-11 lido (4500 ponto-dias)
+   V: 2021-12 lido (4650 ponto-dias)
+   V: 2022-01 lido (4650 ponto-dias)
+   V: 2022-02 lido (4200 ponto-dias)
+   V: 2022-03 lido (4650 ponto-dias)
+   V: 2022-04 lido (4500 ponto-dias)
+   V: 2022-05 lido (4650 ponto-dias)
+   V: 2022-06 lido (4500 ponto-dias)
+   V: 2022-07 lido (4650 ponto-dias)
+   V: 2022-08 lido (4650 ponto-dias)
+   V: 2022-09 lido (4500 ponto-dias)
+   V: 2022-10 lido (4650 ponto-dias)
+   V: 2022-11 lido (4500 ponto-dias)
+   V: 2022-12 lido (4650 ponto-dias)
+   V: 2023-01 lido (4650 ponto-dias)
+   V: 2023-02 lido (4200 ponto-dias)
+   V: 2023-03 lido (4650 ponto-dias)
+   V: 2023-04 lido (4500 ponto-dias)
+   V: 2023-05 lido (4650 ponto-dias)
+   V: 2023-06 lido (4500 ponto-dias)
+   V: 2023-07 lido (4650 ponto-dias)
+   V: 2023-08 lido (4650 ponto-dias)
+   V: 2023-09 lido (4500 ponto-dias)
+   V: 2023-10 lido (4650 ponto-dias)
+   V: 2023-11 lido (4500 ponto-dias)
+   V: 2023-12 lido (4650 ponto-dias)
+   V: 2024-01 lido (4650 ponto-dias)
+   V: 2024-02 lido (4350 ponto-dias)
+   V: 2024-03 lido (4650 ponto-dias)
+   V: 2024-04 lido (4500 ponto-dias)
+   V: 2024-05 lido (4650 ponto-dias)
+   V: 2024-06 lido (4500 ponto-dias)
+   V: 2024-07 lido (4650 ponto-dias)
+   V: 2024-08 lido (4650 ponto-dias)
+   V: 2024-09 lido (4500 ponto-dias)
+   V: 2024-10 lido (4650 ponto-dias)
+   V: 2024-11 lido (4500 ponto-dias)
+   V: 2024-12 lido (4650 ponto-dias)
+   V: 2025-01 lido (4650 ponto-dias)
+   V: 2025-02 lido (4200 ponto-dias)
+   V: 2025-03 lido (4650 ponto-dias)
+   V: 2025-04 lido (4500 ponto-dias)
+   V: 2025-05 lido (4650 ponto-dias)
+   V: 2025-06 lido (4500 ponto-dias)
+   V: 2025-07 lido (4650 ponto-dias)
+   V: 2025-08 lido (4650 ponto-dias)
+   V: 2025-09 lido (4500 ponto-dias)
+   V: 2025-10 lido (4650 ponto-dias)
+   V: 2025-11 lido (4500 ponto-dias)
+   V: 2025-12 lido (4650 ponto-dias)
+
+   fonte    metodo  n_ponto_dias  vies_m_s  mae_m_s  erro_rel_pct  razao_desvio  corr_diaria  aprovado
+ era_dia       cru        273900   -0.0151   0.3732       33.3941        1.4124       0.7567     False
+ era_dia     media        273900    0.0497   0.3208       28.7049        1.5688       0.7812     False
+ era_dia variancia        273900    0.0398   0.2464       22.0472        1.1074       0.8372      True
+era_hora       cru        273900    0.1562   0.3467       31.0221        1.1825       0.7863     False
+era_hora     media        273900    0.0441   0.2378       21.2740        1.0862       0.8506      True
+era_hora variancia        273900    0.0429   0.2342       20.9559        1.1002       0.8524      True
+⚠️ V ATENCAO: vento: correção dos dias ERA5 fora da amostra
+   hoje (componentes diárias, média): viés +0.050 m/s, erro 28.7%, razão dos desvios 1.57 | melhor aprovado: era_hora/variancia (viés +0.043, erro 21.0%, razão 1.10)
+
+[Z] estatística: descritivo, outliers, bootstrap de blocos e teste de permutação
+   nível de significância declarado: alfa = 0.05; 1000 réplicas de bootstrap, 10000 permutações; unidade de reamostragem: bloco de 5 dias consecutivos
+
+========================================================================================================
+RESULTADO K26
+========================================================================================================
+   V    ATENCAO  vento: correção dos dias ERA5 fora da amostra
+
+   ⚠️ Nenhuma falha, 1 ponto(s) de atenção. Me envie o zip.
+
+Tempo: 5 min. Nada foi gravado no Earth Engine (trava de somente leitura).
+📦 /tmp/k26_vgbb1q58/K26_rodada3_20261129_203037.zip  <- me envie este zip
+   Para continuar esta rodada: suba os CSV deste zip para /tmp/k26_vgbb1q58/K26_acumulado_rodada3/ antes de rodar de novo.
