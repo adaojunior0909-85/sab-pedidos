@@ -348,6 +348,12 @@ def analise():
            ('gravar a V1.8 com fator 1 em ' + ', '.join(piora) if br.loc['Brasil', 'decisao'] == 'V1.8 aprovada'
             else 'não gravar a V1.8 como está'))
     L += ['', f'**Recomendação da regra (vai ao responsável; nada é gravado):** {rec}.', '']
+    # relato: a V1.8 revista (29/11) = razão de 25/11 com fator 1 nas regiões em "piora"
+    if piora:
+        tr = deltas(p, razao=lambda m, r: 1.0 if r in piora else RAZAO[m][r])
+        ar = avaliar(tr, reg_de).set_index('regiao')
+        L += [f'Relato: **V1.8 revista** (fator 1 em {", ".join(piora)}): ' + '; '.join(
+            f'{reg} {fmt(ar.loc[reg, "d_v18"], ar.loc[reg].get("ic_v18"))}' for reg in REGIOES + ['Brasil']) + ' p.p.', '']
 
     # relatos
     L += ['## Mês a mês (relato): razão das somas de todos os postos, 2026 (produto) menos 2025 (BR-DWGD), p.p.', '',
@@ -389,7 +395,7 @@ def analise():
     for nome, sel in (('só postos com ≥ 6 meses', t.meses >= 6),
                       ('sem os postos fora de mediana ± 5 desvios', (t.d_v17 - t.d_v17.median()).abs()
                        <= 5 * (t.d_v17 - t.d_v17.median()).abs().median()),
-                      ('só operados pela ANA/SGB', t.index.isin(inv[inv.operadora.isin(['ANA', 'CPRM', 'SGB'])].codigo))):
+                      ('só da rede da ANA (operada pelo SGB-CPRM)', t.index.isin(inv[inv.operadora.isin(['ANA', 'CPRM', 'SGB', 'SGB-CPRM']) | (inv.responsavel == 'ANA')].codigo))):
         tt = avaliar(t[sel], reg_de)
         L.append(f'- {nome}: ' + '; '.join(f'{r.regiao} {r.decisao} (V1.7 {fmt(r.d_v17)}, V1.8 {fmt(r.d_v18)}; '
                                             f'{r.postos} postos)' for r in tt.itertuples()))

@@ -79,3 +79,14 @@ amanhecer e no anoitecer): na estação A001, a hora 09 UTC tem valor em 25% dos
 em ~100%. A regra "todas as horas de 09 a 22 UTC" jogaria fora ~3/4 dos dias por falta que não é falta. Fica: **dia
 válido na radiação = todas as horas de 10 a 21 UTC com valor; as horas em branco fora disso contam como 0**. O resto do
 protocolo não muda.
+
+## Emenda 2 (29/11/2026, ~18h30, ANTES de qualquer comparação do D6-H com a grade; só a disponibilidade das estações foi contada)
+Com a regra "≥ 11 meses válidos em cada ano de 2010 a 2024", só 2 a 11 estações automáticas do INMET ficam estáveis por
+variável (as automáticas têm falhas frequentes): o D6-H sairia inconclusivo por falta de estação, não pelos dados.
+Fica: **ano válido = ≥ 9 meses válidos; estação estável = ≥ 6 anos válidos em 2010–2019 e ≥ 3 em 2020–2024** (Tmax 267
+estações, UR 219, vento 246, radiação 136, ETo 104). O salto usa só os anos válidos. A regra antiga mais estrita (≥ 11
+meses; ≥ 7 e ≥ 4 anos) é relatada como sensibilidade. Detalhes de implementação, escritos antes de rodar: mínimo de 15
+estações por região e 30 no Brasil (como no D6); NASA POWER mensal no ponto (T2M_MAX_AVG, T2M_MIN_AVG, RH2M, WS2M,
+ALLSKY_SFC_SW_DWN; VPD e ETo FAO-56 feitos com elas); ERA5-Land pelo DAILY_AGGR (média do mês dos valores diários; UR do
+ponto de orvalho; vento das componentes × 0,748, como o motor; ETo FAO-56 com as médias mensais); TerraClimate (tmmx,
+tmmn, vpd, vs × 0,748, srad, pet; UR = vap ÷ e_s). A chuva não entra (decidida no D1).
