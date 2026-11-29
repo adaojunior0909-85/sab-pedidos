@@ -40,6 +40,14 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
   nova começa.
 
 ## Decisões (o que já foi decidido e o que espera o responsável)
+- 📏 **29/11, ~18h: D5 pronto** (`pesquisa/resultados_decisiva/RESULTADOS_D5.md`; 1.964 pluviômetros da ANA, jan–ago/2026,
+  todos brutos; Paraná sem posto usável). Δ (2026 contra o padrão do BR-DWGD de 2025, p.p.): **V1.7** Brasil −5,1;
+  Nordeste −15,8; Centro-Oeste −11,6; Sul −4,2; Norte −1,0; Sudeste +2,4. **V1.8** Brasil +3,1 (aprovada); Nordeste
+  −4,0, Centro-Oeste −1,9, Sul +3,0 (aprovadas); **Norte +5,3 e Sudeste +9,1 (piora)**. Regra: gravar a V1.8 com
+  **fator 1 no Norte e no Sudeste** (vai ao responsável; nada gravado). Relatos: o erro mês a mês é grande (ex.: maio
+  CO +36, SE +37 com a V1.8; NE jul −21): as 60 razões fixas não são estáveis de um mês para o outro; o pixel tem 1,54×
+  os dias de chuva do posto em 2025 e 1,68× em 2026 (garoa da ERA5 → C3G). Sensibilidade "só ANA/SGB" saiu vazia (a
+  sigla da operadora não é essa no inventário; acertar). D6 (INMET) disparado.
 - 🧭 **29/11, ~17h: verdade de chão para 2026 e para as outras variáveis (pedidos do responsável).**
   (a) **INMET:** recusa acesso de servidores fora do Brasil ("Empty reply from server" nos 3 endereços, 29/11); não se
   contorna (nem VPN nem proxy). O responsável baixou do portal os ZIPs das automáticas **2025** (595 estações) e

@@ -113,16 +113,16 @@ todas as mudanças do repositório) é refeito sozinho pela fila da conferência
 
 ---
 
-# Apêndice automático (refeito em 29/11/2026 16:38, Brasília)
+# Apêndice automático (refeito em 29/11/2026 16:53, Brasília)
 
 ## A. Situação das rotinas automáticas (de `rotinas/PAINEL.md`)
 
 | Rotina | Quando roda | Última execução | Situação | Resumo |
 |---|---|---|---|---|
-| Saúde do banco (motor gravou?) | toda segunda-feira, 14h29 | 24/11/2026 20:27 | ✅ | 343 dias de 2026 (319 ERA5 até 2026-11-15, 24 GFS até 2026-12-09); dia 2026-11-24 gravado há 11 h; versões {'V1.6': 343}; histórico intocado |
+| Conferência da gravação (o motor gravou?) | toda segunda-feira, 14h29 | 24/11/2026 20:27 | ✅ | 343 dias de 2026 (319 ERA5 até 2026-11-15, 24 GFS até 2026-12-09); dia 2026-11-24 gravado há 11 h; versões {'V1.6': 343}; histórico intocado |
 | RONI do mês (02_auditoria_roni_cpc.py) | todo dia 11, 10h23 | 24/11/2026 21:14 | ✅ | asset RONI_CPC_v6 regravado e conferido (921 estações) |
-| K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 24/11/2026 20:56 | 👀 | 343 dias de 2026 (até 2026-12-09); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK |
-| Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 24/11/2026 22:16 | ✅ | fotografia de 2026-11-24: 24 dias GFS (2026-11-16 a 2026-12-09) e a persistência (2026-11-15) |
+| K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 26/11/2026 20:02 | 👀 | 345 dias de 2026 (até 2026-12-11); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK |
+| Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 28/11/2026 21:34 | ✅ | fotografia de 2026-11-28: 23 dias GFS (2026-11-21 a 2026-12-13) e a persistência (2026-11-20) |
 | Conferência final (validações, escoamento e K26 de 1961 até a previsão) | de 2 em 2 horas, 10h17 a 20h17, até a fila acabar (depois desliga sozinha) | 25/11/2026 04:02 | ⏳ | 0 de 1 tarefas prontas |
 | Piloto da previsão estendida (Tmin e Tmax) | dias 3 e 17, 08h17 | 24/11/2026 20:19 | ✅ | 1 emissão(ões); a última em 2026-11-16 |
 
@@ -134,7 +134,95 @@ Cada bloco é a cópia do arquivo de resultado no momento em que este registro f
 
 Arquivo: `pesquisa/resultados_decisiva/RESULTADOS_D5.md`
 
-(ainda não rodou)
+#### D5. Pluviômetros da ANA de 2026 × V1.7 (gravada) e V1.8 (proposta)
+
+Protocolo `pesquisa/PROTOCOLO_D5_PLUVIOMETROS_2026.md`. Para cada posto: δ = (produto ÷ posto − 1) em 2026 menos (BR-DWGD ÷ posto − 1) em 2025, nos mesmos meses (tira o erro ponto × pixel, que é o mesmo nos dois anos). Δ = mediana dos postos, em pontos percentuais; IC 95% por reamostragem. **Aprovada** = |Δ_V1.8| ≤ 5 e menor que |Δ_V1.7|; **piora** = |Δ_V1.8| > |Δ_V1.7| + 2; **ajuste indicado** = |Δ_V1.8| > 5 com IC de um lado só.
+
+Teste sintético (antes dos dados reais): fator 1,10 → V1.8 aprovada; fator 1,40 → V1.8 piora (fator 1 nesta região). **PASSOU**
+
+Conta em dobro: 1964 postos refeitos por outra implementação; maior diferença 1.1e-13 p.p. **OK**
+
+##### Resultado
+
+| Região | Postos | BR-DWGD 2025 ÷ posto (mediana; desvio típico) | Δ V1.7 | Δ V1.8 | Δ CHIRPS (relato) | Decisão |
+|---|---|---|---|---|---|---|
+| Norte | 338 | -2.7% (±12.9) | -1.0 [-4.3; +1.7] | +5.3 [+0.8; +8.2] | +6.6 [+3.9; +11.0] | **V1.8 piora (fator 1 nesta região)** |
+| Nordeste | 465 | +0.0% (±13.7) | -15.8 [-18.5; -11.1] | -4.0 [-7.1; +0.2] | +5.8 [+2.8; +7.9] | **V1.8 aprovada** |
+| Centro-Oeste | 284 | -5.1% (±12.1) | -11.6 [-16.4; -8.5] | -1.9 [-7.0; +0.9] | +5.3 [+2.5; +10.6] | **V1.8 aprovada** |
+| Sudeste | 567 | -4.3% (±12.2) | +2.4 [-0.2; +5.7] | +9.1 [+5.4; +11.9] | +1.9 [-0.5; +4.3] | **V1.8 piora (fator 1 nesta região)** |
+| Sul | 310 | -4.1% (±9.0) | -4.2 [-7.9; -1.8] | +3.0 [-0.5; +5.4] | -8.6 [-11.0; -4.2] | **V1.8 aprovada** |
+| Brasil | 1964 | -3.1% (±11.9) | -5.1 [-6.6; -3.5] | +3.1 [+1.1; +4.8] | +2.6 [+1.1; +4.0] | **V1.8 aprovada** |
+
+**Recomendação da regra (vai ao responsável; nada é gravado):** gravar a V1.8 com fator 1 em Norte, Sudeste.
+
+##### Mês a mês (relato): razão das somas de todos os postos, 2026 (produto) menos 2025 (BR-DWGD), p.p.
+
+| Região | Mês | Postos | V1.7 | V1.8 | Fator V1.8 |
+|---|---|---|---|---|---|
+| Norte | 1 | 283 | -4.5 | +3.2 | 1.083 |
+| Norte | 2 | 297 | +8.5 | +12.5 | 1.038 |
+| Norte | 3 | 292 | -0.3 | +2.3 | 1.027 |
+| Norte | 4 | 276 | -0.8 | +4.1 | 1.052 |
+| Norte | 5 | 234 | -2.1 | +6.7 | 1.089 |
+| Norte | 6 | 252 | +0.6 | +13.9 | 1.149 |
+| Norte | 7 | 124 | -14.5 | -0.7 | 1.185 |
+| Norte | 8 | 89 | -20.6 | +1.2 | 1.286 |
+| Nordeste | 1 | 426 | -26.3 | -16.1 | 1.141 |
+| Nordeste | 2 | 419 | -14.0 | -0.6 | 1.154 |
+| Nordeste | 3 | 412 | -13.6 | -3.6 | 1.116 |
+| Nordeste | 4 | 413 | -12.5 | +1.7 | 1.164 |
+| Nordeste | 5 | 316 | -19.9 | -3.0 | 1.216 |
+| Nordeste | 6 | 438 | -2.4 | +7.4 | 1.101 |
+| Nordeste | 7 | 429 | -23.4 | -21.1 | 1.029 |
+| Nordeste | 8 | 248 | +3.1 | +9.0 | 1.055 |
+| Nordeste | 9 | 54 | -47.0 | -41.4 | 1.071 |
+| Centro-Oeste | 1 | 234 | -14.6 | -6.9 | 1.096 |
+| Centro-Oeste | 2 | 236 | -13.3 | -5.4 | 1.097 |
+| Centro-Oeste | 3 | 238 | -9.7 | -1.5 | 1.094 |
+| Centro-Oeste | 4 | 233 | -16.7 | -3.7 | 1.167 |
+| Centro-Oeste | 5 | 251 | -2.4 | +36.0 | 1.437 |
+| Centro-Oeste | 6 | 238 | -9.1 | +4.2 | 1.154 |
+| Sudeste | 1 | 503 | +6.8 | +5.9 | 0.992 |
+| Sudeste | 2 | 512 | +1.2 | +6.7 | 1.055 |
+| Sudeste | 3 | 496 | -4.3 | +9.5 | 1.146 |
+| Sudeste | 4 | 487 | -0.9 | +7.0 | 1.087 |
+| Sudeste | 5 | 516 | +19.9 | +36.8 | 1.150 |
+| Sudeste | 6 | 498 | -15.5 | -1.4 | 1.174 |
+| Sudeste | 7 | 474 | -7.2 | +11.0 | 1.219 |
+| Sudeste | 8 | 275 | -13.0 | -7.0 | 1.080 |
+| Sul | 1 | 282 | -3.8 | +1.0 | 1.053 |
+| Sul | 2 | 290 | -6.7 | -3.0 | 1.043 |
+| Sul | 3 | 297 | +8.9 | +15.4 | 1.062 |
+| Sul | 4 | 272 | +0.6 | +1.9 | 1.013 |
+| Sul | 5 | 242 | -25.7 | -15.7 | 1.145 |
+| Sul | 6 | 228 | -5.4 | +10.5 | 1.179 |
+
+##### Dias de chuva (relato; meses com todos os dias status 1)
+
+- Norte: pixel ÷ posto (dias ≥ 1 mm) 2025 = 1.63, 2026 = 1.73
+- Nordeste: pixel ÷ posto (dias ≥ 1 mm) 2025 = 1.59, 2026 = 1.73
+- Centro-Oeste: pixel ÷ posto (dias ≥ 1 mm) 2025 = 1.75, 2026 = 1.76
+- Sudeste: pixel ÷ posto (dias ≥ 1 mm) 2025 = 1.38, 2026 = 1.57
+- Sul: pixel ÷ posto (dias ≥ 1 mm) 2025 = 1.42, 2026 = 1.71
+- Brasil: pixel ÷ posto (dias ≥ 1 mm) 2025 = 1.54, 2026 = 1.68
+
+##### Escala ponto × pixel (relato)
+
+- Desvio típico do BR-DWGD 2025 ÷ posto (mediana do |desvio|): 11.9% (é o erro de representação; o δ tira a parte fixa dele).
+- Pixels com ≥ 2 postos: 25 (60 postos); |δ_V1.7| mediano nesses postos 19.8 p.p. × 18.7 p.p. em todos.
+
+##### Sensibilidade (relatada)
+
+- só postos com ≥ 6 meses: Norte V1.8 piora (fator 1 nesta região) (V1.7 -0.8, V1.8 +5.8; 181 postos); Nordeste V1.8 aprovada (V1.7 -16.1, V1.8 -4.9; 399 postos); Centro-Oeste V1.8 aprovada (V1.7 -8.8, V1.8 +0.9; 118 postos); Sudeste V1.8 piora (fator 1 nesta região) (V1.7 +2.1, V1.8 +8.7; 457 postos); Sul V1.8 aprovada (V1.7 -4.6, V1.8 +3.2; 167 postos); Brasil V1.8 aprovada (V1.7 -4.5, V1.8 +3.6; 1322 postos)
+- sem os postos fora de mediana ± 5 desvios: Norte V1.8 piora (fator 1 nesta região) (V1.7 -1.7, V1.8 +4.7; 324 postos); Nordeste V1.8 aprovada (V1.7 -15.7, V1.8 -3.7; 448 postos); Centro-Oeste V1.8 aprovada (V1.7 -11.3, V1.8 -1.5; 279 postos); Sudeste V1.8 piora (fator 1 nesta região) (V1.7 +2.3, V1.8 +9.0; 558 postos); Sul V1.8 aprovada (V1.7 -4.5, V1.8 +2.4; 306 postos); Brasil V1.8 aprovada (V1.7 -5.3, V1.8 +2.9; 1915 postos)
+- só operados pela ANA/SGB: Norte inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Nordeste inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Centro-Oeste inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Sudeste inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Sul inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Brasil inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos)
+
+##### Cobertura
+
+Postos usados por estado: ACRE 11; ALAGOAS 19; AMAPÁ 13; AMAZONAS 91; BAHIA 197; CEARÁ 52; DISTRITO FEDERAL 5; ESPÍRITO SANTO 74; GOIÁS 82; MARANHÃO 93; MATO GROSSO 116; MATO GROSSO DO SUL 81; MINAS GERAIS 348; PARAÍBA 9; PARÁ 109; PERNAMBUCO 39; PIAUÍ 29; RIO DE JANEIRO 80; RIO GRANDE DO NORTE 20; RIO GRANDE DO SUL 212; RONDÔNIA 31; RORAIMA 27; SANTA CATARINA 98; SERGIPE 7; SÃO PAULO 65; TOCANTINS 56
+Estados sem posto usável: PARANÁ.
+Postos com mês completo em 2026, por mês: 1: 1837; 2: 1823; 3: 1832; 4: 1781; 5: 1612; 6: 1703; 7: 1051; 8: 630; 9: 54
+Nível dos meses de 2026: {1: 13161} (1 = bruto, 2 = consistido).
 
 ### D6: estações do INMET 2025–2026 × todas as variáveis
 
@@ -3358,6 +3446,11 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 
 | Quando | Mudança |
 |---|---|
+| 29/11/2026 19:53 | D6: emenda 1 (radiação em branco no amanhecer/anoitecer = 0), script e valores mensais de 651 estações do INMET (2025–2026; ZIPs do responsável, SHA-256 em d6/INMET_ZIPS.txt); tarefa decisiva_d6 na fila |
+| 29/11/2026 19:51 | Conferência: decisiva_d5 (ok)  |
+| 29/11/2026 19:51 | Conferência: começou decisiva_d5  |
+| 29/11/2026 19:50 | D5, etapas 1 e 2: inventário (13.437 pluviômetros da ANA em operação) e séries diárias 2025–2026 (2.262 postos com 2026; 1.983 com ≥ 3 meses pareados), baixados fora da fila |
+| 29/11/2026 19:38 | Registro de 29/11: INMET (bloqueio e ZIPs do responsável), D5 e D6 congelados, CEMADEN, pacotes conferidos; seção nova no LEIA_PRIMEIRO da entrega |
 | 29/11/2026 19:38 | Junta a main no validacoes-2 (resultados da fila e da previsão até 29/11); painéis gerados ficam com a versão deste branch (são refeitos na próxima rodada) |
 | 29/11/2026 19:37 | D6 congelado: protocolo das estações do INMET (2025–2026, todas as variáveis medidas), antes de qualquer comparação; D5 com número de conexões ajustável |
 | 29/11/2026 19:00 | D5 congelado: protocolo e script (pluviômetros da ANA de 2026 x V1.7 e V1.8), antes de qualquer comparação |
