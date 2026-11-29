@@ -140,7 +140,11 @@ def main():
                         print(f'   ⚠️ {nome} {ano}-{mes:02d}: {str(e)[:150]}', flush=True)
                         time.sleep(20 * (tentativa + 1))
                 else:
-                    raise RuntimeError(f'{nome} {ano}-{mes:02d}: não deu depois de 4 tentativas')
+                    # o Earth Engine não fecha a conta desse mês (ex.: MODIS Terra 09/2003, 1 km): pula e registra
+                    print(f'   ⚠️ {nome} {ano}-{mes:02d}: sem resultado depois de 4 tentativas; mês pulado', flush=True)
+                    with open(os.path.join(SAIDA, 'MESES_PULADOS.txt'), 'a', encoding='utf-8') as fp:
+                        fp.write(f'{nome} {ano}-{mes:02d}: tempo esgotado no Earth Engine (4 tentativas)\n')
+                    continue
                 for reg in g:
                     for var, val in g[reg].items():
                         if var in ('regiao', 'system:index'):
