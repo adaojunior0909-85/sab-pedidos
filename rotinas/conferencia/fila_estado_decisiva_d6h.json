@@ -157,11 +157,8 @@
   "codigo": 0
  },
  "decisiva_d6h": {
-  "tentativas": 0,
-  "situacao": "pendente",
-  "inicio": "29/11 17:51",
-  "fim": "29/11 18:05",
-  "minutos": 14,
-  "codigo": 3
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "29/11 18:05"
  }
 }
