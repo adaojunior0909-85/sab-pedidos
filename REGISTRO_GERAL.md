@@ -47,6 +47,7 @@ todas as mudanças do repositório) é refeito sozinho pela fila da conferência
 | 25/11, tarde | **Protocolo da correção aprovado**, com a **emenda 1** (extremos em todos os pixels entregues e p99 em 1.500 pixels), congelado antes de rodar; **teste da correção disparado** (fila do branch de trabalho; a receita confere com o `SICSB_1986_2025` a 1,55%). **Motor V1.7** na 1ª rodada da noite (regravando 2026; histórico travado). "Saúde do banco" renomeada para **"Conferência da gravação"** (PR #11). Achado: os agendamentos do `sab-pedidos` não dispararam (o do motor dispara com 7–10 h de atraso) | `registro/CONTINUAR_AQUI.md` |
 | 25/11, noite | **Fase 1 pronta**: chuva dos dias ERA5 → C3 (passa nas 4 condições); radiação/ETo ficam. **V1.8** (C3 na gravação) montada no `sab-motor` (PR #4) e aprovada pelo responsável ("Junte e aprove o V1.8"), com merge combinado para depois da prévia de 26/11. **Protocolo da fase 2** (correção de todas as variáveis; analisar antes, gravar só com autorização) congelado (9a12309) e **emenda 1** (várias referências: TerraClimate, CHIRPS, PERSIANN-CDR, IMERG, GLDAS-2.0/2.1, ERA5-Land, MOD16; confirmação em ≥ 2 independentes). M1-C3R e leva 2 (R2, T1) **não passaram**. `sab-pedidos` tornado público (minutos do GitHub) | `pesquisa/PROTOCOLO_CORRECAO_FASE2.md`, `pesquisa/resultados_fase2/` |
 | 26/11 | **Merge da V1.8 suspenso** (07h15): a chuva do banco sobe de repente em **2020** contra GLDAS-2.1, IMERG, PERSIANN-CDR, TerraClimate e (no Norte/Nordeste) CHIRPS, e fica +10 a +18% até 2024; as razões da V1.8 saem justamente de 2021–2025. **Investigação do BR-DWGD**: leitura dos artigos (Xavier 2016 e 2022), do site oficial e do relatório da **v_3.2.4** (1961–2025; 15.116 pluviômetros; rede de ~5.700 em 2020–2024, densa; **fim de 2025 ralo**); IMERG, PERSIANN e GLDAS-2.1 dependem do GPCC (contam como uma família). Suspeito principal: composição da rede do BR-DWGD (não provado). `investigar_brdwgd.py` na fila (BR bruto × CHIRPS × ERA5-Land, ano a ano) | `pesquisa/resultados_brdwgd/ANALISE_DOS_ARTIGOS.md` |
+| 29/11 | **Análise decisiva fechada para a chuva 2020–2025** (D1 = CLIMA: os pluviômetros estáveis da ANA confirmam o BR-DWGD; D3: a rede não explica). **Verdade de chão para 2026:** D5 (todos os pluviômetros da ANA em operação × V1.7 e V1.8) e D6 (estações automáticas do INMET 2025–2026 × todas as variáveis medidas) congelados antes dos dados. INMET recusa acesso de fora do Brasil (não se contorna): o responsável baixou os ZIPs de 2025 e 2026 e pôs no Drive. CEMADEN: CAPTCHA no download público; API pede cadastro. Pacote de entrega novo (29/11). | `registro/CONTINUAR_AQUI.md`; `pesquisa/PROTOCOLO_D5_PLUVIOMETROS_2026.md`; `pesquisa/PROTOCOLO_D6_ESTACOES_INMET.md` |
 
 ## 3. Regras que valem sempre
 
@@ -112,22 +113,216 @@ todas as mudanças do repositório) é refeito sozinho pela fila da conferência
 
 ---
 
-# Apêndice automático (refeito em 29/11/2026 15:19, Brasília)
+# Apêndice automático (refeito em 29/11/2026 17:41, Brasília)
 
 ## A. Situação das rotinas automáticas (de `rotinas/PAINEL.md`)
 
 | Rotina | Quando roda | Última execução | Situação | Resumo |
 |---|---|---|---|---|
-| Saúde do banco (motor gravou?) | toda segunda-feira, 14h29 | 24/11/2026 20:27 | ✅ | 343 dias de 2026 (319 ERA5 até 2026-11-15, 24 GFS até 2026-12-09); dia 2026-11-24 gravado há 11 h; versões {'V1.6': 343}; histórico intocado |
+| Conferência da gravação (o motor gravou?) | toda segunda-feira, 14h29 | 24/11/2026 20:27 | ✅ | 343 dias de 2026 (319 ERA5 até 2026-11-15, 24 GFS até 2026-12-09); dia 2026-11-24 gravado há 11 h; versões {'V1.6': 343}; histórico intocado |
 | RONI do mês (02_auditoria_roni_cpc.py) | todo dia 11, 10h23 | 24/11/2026 21:14 | ✅ | asset RONI_CPC_v6 regravado e conferido (921 estações) |
-| K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 24/11/2026 20:56 | 👀 | 343 dias de 2026 (até 2026-12-09); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK |
-| Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 24/11/2026 22:16 | ✅ | fotografia de 2026-11-24: 24 dias GFS (2026-11-16 a 2026-12-09) e a persistência (2026-11-15) |
+| K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 26/11/2026 20:02 | 👀 | 345 dias de 2026 (até 2026-12-11); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK |
+| Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 28/11/2026 21:34 | ✅ | fotografia de 2026-11-28: 23 dias GFS (2026-11-21 a 2026-12-13) e a persistência (2026-11-20) |
 | Conferência final (validações, escoamento e K26 de 1961 até a previsão) | de 2 em 2 horas, 10h17 a 20h17, até a fila acabar (depois desliga sozinha) | 25/11/2026 04:02 | ⏳ | 0 de 1 tarefas prontas |
 | Piloto da previsão estendida (Tmin e Tmax) | dias 3 e 17, 08h17 | 24/11/2026 20:19 | ✅ | 1 emissão(ões); a última em 2026-11-16 |
 
 ## B. Resultado de cada validação
 
 Cada bloco é a cópia do arquivo de resultado no momento em que este registro foi refeito.
+
+### D5: pluviômetros da ANA 2026 × V1.7 e V1.8
+
+Arquivo: `pesquisa/resultados_decisiva/RESULTADOS_D5.md`
+
+#### D5. Pluviômetros da ANA de 2026 × V1.7 (gravada) e V1.8 (proposta)
+
+Protocolo `pesquisa/PROTOCOLO_D5_PLUVIOMETROS_2026.md`. Para cada posto: δ = (produto ÷ posto − 1) em 2026 menos (BR-DWGD ÷ posto − 1) em 2025, nos mesmos meses (tira o erro ponto × pixel, que é o mesmo nos dois anos). Δ = mediana dos postos, em pontos percentuais; IC 95% por reamostragem. **Aprovada** = |Δ_V1.8| ≤ 5 e menor que |Δ_V1.7|; **piora** = |Δ_V1.8| > |Δ_V1.7| + 2; **ajuste indicado** = |Δ_V1.8| > 5 com IC de um lado só.
+
+Teste sintético (antes dos dados reais): fator 1,10 → V1.8 aprovada; fator 1,40 → V1.8 piora (fator 1 nesta região). **PASSOU**
+
+Conta em dobro: 1964 postos refeitos por outra implementação; maior diferença 1.1e-13 p.p. **OK**
+
+##### Resultado
+
+| Região | Postos | BR-DWGD 2025 ÷ posto (mediana; desvio típico) | Δ V1.7 | Δ V1.8 | Δ CHIRPS (relato) | Decisão |
+|---|---|---|---|---|---|---|
+| Norte | 338 | -2.7% (±12.9) | -1.0 [-4.3; +1.7] | +5.3 [+0.8; +8.2] | +6.6 [+3.9; +11.0] | **V1.8 piora (fator 1 nesta região)** |
+| Nordeste | 465 | +0.0% (±13.7) | -15.8 [-18.5; -11.1] | -4.0 [-7.1; +0.2] | +5.8 [+2.8; +7.9] | **V1.8 aprovada** |
+| Centro-Oeste | 284 | -5.1% (±12.1) | -11.6 [-16.4; -8.5] | -1.9 [-7.0; +0.9] | +5.3 [+2.5; +10.6] | **V1.8 aprovada** |
+| Sudeste | 567 | -4.3% (±12.2) | +2.4 [-0.2; +5.7] | +9.1 [+5.4; +11.9] | +1.9 [-0.5; +4.3] | **V1.8 piora (fator 1 nesta região)** |
+| Sul | 310 | -4.1% (±9.0) | -4.2 [-7.9; -1.8] | +3.0 [-0.5; +5.4] | -8.6 [-11.0; -4.2] | **V1.8 aprovada** |
+| Brasil | 1964 | -3.1% (±11.9) | -5.1 [-6.6; -3.5] | +3.1 [+1.1; +4.8] | +2.6 [+1.1; +4.0] | **V1.8 aprovada** |
+
+**Recomendação da regra (vai ao responsável; nada é gravado):** gravar a V1.8 com fator 1 em Norte, Sudeste.
+
+##### Mês a mês (relato): razão das somas de todos os postos, 2026 (produto) menos 2025 (BR-DWGD), p.p.
+
+| Região | Mês | Postos | V1.7 | V1.8 | Fator V1.8 |
+|---|---|---|---|---|---|
+| Norte | 1 | 283 | -4.5 | +3.2 | 1.083 |
+| Norte | 2 | 297 | +8.5 | +12.5 | 1.038 |
+| Norte | 3 | 292 | -0.3 | +2.3 | 1.027 |
+| Norte | 4 | 276 | -0.8 | +4.1 | 1.052 |
+| Norte | 5 | 234 | -2.1 | +6.7 | 1.089 |
+| Norte | 6 | 252 | +0.6 | +13.9 | 1.149 |
+| Norte | 7 | 124 | -14.5 | -0.7 | 1.185 |
+| Norte | 8 | 89 | -20.6 | +1.2 | 1.286 |
+| Nordeste | 1 | 426 | -26.3 | -16.1 | 1.141 |
+| Nordeste | 2 | 419 | -14.0 | -0.6 | 1.154 |
+| Nordeste | 3 | 412 | -13.6 | -3.6 | 1.116 |
+| Nordeste | 4 | 413 | -12.5 | +1.7 | 1.164 |
+| Nordeste | 5 | 316 | -19.9 | -3.0 | 1.216 |
+| Nordeste | 6 | 438 | -2.4 | +7.4 | 1.101 |
+| Nordeste | 7 | 429 | -23.4 | -21.1 | 1.029 |
+| Nordeste | 8 | 248 | +3.1 | +9.0 | 1.055 |
+| Nordeste | 9 | 54 | -47.0 | -41.4 | 1.071 |
+| Centro-Oeste | 1 | 234 | -14.6 | -6.9 | 1.096 |
+| Centro-Oeste | 2 | 236 | -13.3 | -5.4 | 1.097 |
+| Centro-Oeste | 3 | 238 | -9.7 | -1.5 | 1.094 |
+| Centro-Oeste | 4 | 233 | -16.7 | -3.7 | 1.167 |
+| Centro-Oeste | 5 | 251 | -2.4 | +36.0 | 1.437 |
+| Centro-Oeste | 6 | 238 | -9.1 | +4.2 | 1.154 |
+| Sudeste | 1 | 503 | +6.8 | +5.9 | 0.992 |
+| Sudeste | 2 | 512 | +1.2 | +6.7 | 1.055 |
+| Sudeste | 3 | 496 | -4.3 | +9.5 | 1.146 |
+| Sudeste | 4 | 487 | -0.9 | +7.0 | 1.087 |
+| Sudeste | 5 | 516 | +19.9 | +36.8 | 1.150 |
+| Sudeste | 6 | 498 | -15.5 | -1.4 | 1.174 |
+| Sudeste | 7 | 474 | -7.2 | +11.0 | 1.219 |
+| Sudeste | 8 | 275 | -13.0 | -7.0 | 1.080 |
+| Sul | 1 | 282 | -3.8 | +1.0 | 1.053 |
+| Sul | 2 | 290 | -6.7 | -3.0 | 1.043 |
+| Sul | 3 | 297 | +8.9 | +15.4 | 1.062 |
+| Sul | 4 | 272 | +0.6 | +1.9 | 1.013 |
+| Sul | 5 | 242 | -25.7 | -15.7 | 1.145 |
+| Sul | 6 | 228 | -5.4 | +10.5 | 1.179 |
+
+##### Dias de chuva (relato; meses com todos os dias status 1)
+
+- Norte: pixel ÷ posto (dias ≥ 1 mm) 2025 = 1.63, 2026 = 1.73
+- Nordeste: pixel ÷ posto (dias ≥ 1 mm) 2025 = 1.59, 2026 = 1.73
+- Centro-Oeste: pixel ÷ posto (dias ≥ 1 mm) 2025 = 1.75, 2026 = 1.76
+- Sudeste: pixel ÷ posto (dias ≥ 1 mm) 2025 = 1.38, 2026 = 1.57
+- Sul: pixel ÷ posto (dias ≥ 1 mm) 2025 = 1.42, 2026 = 1.71
+- Brasil: pixel ÷ posto (dias ≥ 1 mm) 2025 = 1.54, 2026 = 1.68
+
+##### Escala ponto × pixel (relato)
+
+- Desvio típico do BR-DWGD 2025 ÷ posto (mediana do |desvio|): 11.9% (é o erro de representação; o δ tira a parte fixa dele).
+- Pixels com ≥ 2 postos: 25 (60 postos); |δ_V1.7| mediano nesses postos 19.8 p.p. × 18.7 p.p. em todos.
+
+##### Sensibilidade (relatada)
+
+- só postos com ≥ 6 meses: Norte V1.8 piora (fator 1 nesta região) (V1.7 -0.8, V1.8 +5.8; 181 postos); Nordeste V1.8 aprovada (V1.7 -16.1, V1.8 -4.9; 399 postos); Centro-Oeste V1.8 aprovada (V1.7 -8.8, V1.8 +0.9; 118 postos); Sudeste V1.8 piora (fator 1 nesta região) (V1.7 +2.1, V1.8 +8.7; 457 postos); Sul V1.8 aprovada (V1.7 -4.6, V1.8 +3.2; 167 postos); Brasil V1.8 aprovada (V1.7 -4.5, V1.8 +3.6; 1322 postos)
+- sem os postos fora de mediana ± 5 desvios: Norte V1.8 piora (fator 1 nesta região) (V1.7 -1.7, V1.8 +4.7; 324 postos); Nordeste V1.8 aprovada (V1.7 -15.7, V1.8 -3.7; 448 postos); Centro-Oeste V1.8 aprovada (V1.7 -11.3, V1.8 -1.5; 279 postos); Sudeste V1.8 piora (fator 1 nesta região) (V1.7 +2.3, V1.8 +9.0; 558 postos); Sul V1.8 aprovada (V1.7 -4.5, V1.8 +2.4; 306 postos); Brasil V1.8 aprovada (V1.7 -5.3, V1.8 +2.9; 1915 postos)
+- só operados pela ANA/SGB: Norte inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Nordeste inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Centro-Oeste inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Sudeste inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Sul inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Brasil inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos)
+
+##### Cobertura
+
+Postos usados por estado: ACRE 11; ALAGOAS 19; AMAPÁ 13; AMAZONAS 91; BAHIA 197; CEARÁ 52; DISTRITO FEDERAL 5; ESPÍRITO SANTO 74; GOIÁS 82; MARANHÃO 93; MATO GROSSO 116; MATO GROSSO DO SUL 81; MINAS GERAIS 348; PARAÍBA 9; PARÁ 109; PERNAMBUCO 39; PIAUÍ 29; RIO DE JANEIRO 80; RIO GRANDE DO NORTE 20; RIO GRANDE DO SUL 212; RONDÔNIA 31; RORAIMA 27; SANTA CATARINA 98; SERGIPE 7; SÃO PAULO 65; TOCANTINS 56
+Estados sem posto usável: PARANÁ.
+Postos com mês completo em 2026, por mês: 1: 1837; 2: 1823; 3: 1832; 4: 1781; 5: 1612; 6: 1703; 7: 1051; 8: 630; 9: 54
+Nível dos meses de 2026: {1: 13161} (1 = bruto, 2 = consistido).
+
+### D6: estações do INMET 2025–2026 × todas as variáveis
+
+Arquivo: `pesquisa/resultados_decisiva/RESULTADOS_D6.md`
+
+#### D6. Estações automáticas do INMET (2025–2026) × o banco, em todas as variáveis medidas
+
+Protocolo `pesquisa/PROTOCOLO_D6_ESTACOES_INMET.md`. Por estação: δ = (grade − estação) em 2026 menos a mesma diferença em 2025, nos mesmos meses (temperaturas, UR, VPD); nas demais, (grade ÷ estação − 1) em 2026 menos em 2025, em pontos percentuais. Δ = mediana das estações; IC 95% por reamostragem. **OK** = |Δ| ≤ tolerância; **viés** = |Δ| > tolerância com IC de um lado só. 2025 = BR-DWGD (régua); 2026 = V1.7 gravada.
+
+Teste sintético (antes dos dados reais): +1 °C → viés em 2026 (ajuste indicado); sem viés → OK. **PASSOU**
+
+Conta em dobro: 2185 pares estação × variável refeitos; maior diferença 5.7e-14. **OK**
+
+##### Resultado (Δ de 2026; mediana [IC 95%])
+
+| Variável | Tolerância | Norte | Nordeste | Centro-Oeste | Sudeste | Sul | Brasil |
+|---|---|---|---|---|---|---|---|
+| Tmax (°C) | 0.5 | +0.3 [+0.1; +0.5] (42) **OK** | -0.2 [-0.4; +0.1] (50) **OK** | +0.0 [-0.2; +0.1] (63) **OK** | +0.2 [+0.2; +0.3] (126) **OK** | -0.0 [-0.1; +0.1] (55) **OK** | +0.1 [+0.0; +0.2] (336) **OK** |
+| Tmin (°C) | 0.5 | +0.1 [-0.2; +0.3] (42) **OK** | -0.1 [-0.2; +0.0] (50) **OK** | -0.3 [-0.5; -0.1] (63) **OK** | -0.1 [-0.2; +0.0] (126) **OK** | -0.0 [-0.2; +0.1] (56) **OK** | -0.1 [-0.2; -0.0] (337) **OK** |
+| Umidade relativa (p.p.) | 3.0 | -1.2 [-1.8; -0.4] (35) **OK** | -2.5 [-3.5; -1.5] (38) **OK** | -0.4 [-1.4; +0.1] (61) **OK** | -1.1 [-1.9; -0.7] (113) **OK** | -2.2 [-2.7; -1.8] (46) **OK** | -1.5 [-1.7; -1.1] (293) **OK** |
+| VPD (kPa) | 0.1 | +0.05 [+0.02; +0.08] (35) **OK** | +0.09 [+0.03; +0.13] (36) **OK** | +0.01 [-0.02; +0.03] (60) **OK** | +0.04 [+0.02; +0.06] (112) **OK** | +0.05 [+0.03; +0.06] (46) **OK** | +0.04 [+0.03; +0.05] (289) **OK** |
+| Radiação (%) | 5.0 | +6.4 [+4.4; +11.0] (36) **viés em 2026 (ajuste indicado)** | +4.8 [+3.8; +6.1] (44) **OK** | +0.4 [-0.7; +1.9] (54) **OK** | -0.1 [-0.6; +1.1] (117) **OK** | -0.1 [-1.7; +1.4] (39) **OK** | +1.4 [+0.7; +2.3] (290) **OK** |
+| Vento a 2 m (%) | 10.0 | +3.2 [-2.2; +16.2] (38) **OK** | +23.2 [+14.7; +31.2] (43) **viés em 2026 (ajuste indicado)** | +1.8 [-2.9; +8.4] (59) **OK** | -0.9 [-3.1; +2.1] (111) **OK** | -2.2 [-10.2; +6.0] (49) **OK** | +3.2 [+0.4; +6.1] (300) **OK** |
+| ETo (%) | 5.0 | +5.5 [+2.1; +9.7] (24) **viés em 2026 (ajuste indicado)** | +8.7 [+3.6; +10.4] (27) **viés em 2026 (ajuste indicado)** | -1.3 [-2.9; +0.4] (40) **OK** | -1.9 [-2.4; +0.3] (86) **OK** | -1.5 [-3.7; +0.7] (24) **OK** | +0.4 [-0.8; +1.0] (201) **OK** |
+| Chuva (%) | 5.0 | -1.5 [-16.0; +3.6] (16) **OK** | -23.4 [-31.6; +4.3] (18) **inconclusivo** | -20.9 [-41.8; -10.7] (25) **viés em 2026 (ajuste indicado)** | -6.8 [-13.9; +0.4] (65) **inconclusivo** | +6.8 [+1.5; +38.9] (15) **viés em 2026 (ajuste indicado)** | -6.0 [-13.2; -0.8] (139) **viés em 2026 (ajuste indicado)** |
+
+##### Chuva: V1.8 pela regra do D5 (rede do INMET, independente da ANA)
+
+| Região | Estações | Δ V1.7 | Δ V1.8 | Decisão (regra do D5) |
+|---|---|---|---|---|
+| Norte | 16 | -1.5 | +8.1 [-10.2; +12.3] | V1.8 piora (fator 1 nesta região) |
+| Nordeste | 18 | -23.4 | -9.6 [-21.0; +16.2] | sem ganho (manter V1.7) |
+| Centro-Oeste | 25 | -20.9 | -6.1 [-15.4; +13.2] | sem ganho (manter V1.7) |
+| Sudeste | 65 | -6.8 | +3.2 [-3.8; +12.6] | V1.8 aprovada |
+| Sul | 15 | +6.8 | +13.4 [+7.9; +45.2] | V1.8 piora (fator 1 nesta região) |
+| Brasil | 139 | -6.0 | +3.8 [-1.0; +9.8] | V1.8 aprovada |
+
+##### Erro de representação do próprio banco em 2025 (BR-DWGD − estação; relato)
+
+- Tmax (°C): mediana +0.01
+- Tmin (°C): mediana +0.02
+- Umidade relativa (p.p.): mediana +0.20
+- VPD (kPa): mediana -0.01
+- Radiação (%): mediana -1.62
+- Vento a 2 m (%): mediana -2.70
+- ETo (%): mediana -0.61
+- Chuva (%): mediana -4.11
+
+##### Mês a mês (relato): mediana de (grade − estação) 2026 menos 2025, Brasil
+
+| Variável | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Tmax (°C) | -0.02 | -0.09 | -0.09 | +0.02 | +0.37 | +0.21 | +0.07 | +0.21 | -0.04 | +0.42 | - | - |
+| Tmin (°C) | +0.08 | -0.13 | -0.24 | -0.09 | -0.09 | -0.11 | -0.16 | -0.04 | -0.22 | +0.02 | - | - |
+| Umidade relativa (p.p.) | -1.55 | -0.86 | -1.63 | -1.37 | -1.63 | -0.81 | -0.91 | -1.54 | -1.20 | -1.97 | - | - |
+| VPD (kPa) | +0.05 | +0.02 | +0.05 | +0.04 | +0.05 | +0.02 | +0.02 | +0.04 | +0.03 | +0.06 | - | - |
+| Radiação (%) | +0.98 | -1.04 | +1.23 | +2.76 | +2.16 | +3.40 | +2.50 | +1.74 | -0.12 | +3.47 | - | - |
+| Vento a 2 m (%) | +4.38 | +0.70 | +3.02 | +3.67 | +8.63 | +1.94 | +3.51 | +3.32 | +0.75 | +0.74 | - | - |
+| ETo (%) | +0.47 | -1.79 | +0.47 | +1.90 | +2.96 | +1.75 | +2.03 | +0.12 | -1.09 | +2.94 | - | - |
+| Chuva (%) | -17.91 | -11.02 | -2.67 | -0.61 | +5.33 | -1.51 | -11.45 | -33.78 | -7.88 | +1.86 | - | - |
+
+##### Sensibilidade (relatada)
+
+- Tmax (°C), ≥ 6 meses: Brasil OK (Δ +0.10; 277 estações)
+- Tmax (°C), sem fora de ± 5 desvios: Brasil OK (Δ +0.07; 330 estações)
+- Tmin (°C), ≥ 6 meses: Brasil OK (Δ -0.13; 277 estações)
+- Tmin (°C), sem fora de ± 5 desvios: Brasil OK (Δ -0.10; 332 estações)
+- Umidade relativa (p.p.), ≥ 6 meses: Brasil OK (Δ -1.26; 225 estações)
+- Umidade relativa (p.p.), sem fora de ± 5 desvios: Brasil OK (Δ -1.40; 291 estações)
+- VPD (kPa), ≥ 6 meses: Brasil OK (Δ +0.03; 222 estações)
+- VPD (kPa), sem fora de ± 5 desvios: Brasil OK (Δ +0.04; 284 estações)
+- Radiação (%), ≥ 6 meses: Brasil OK (Δ +1.28; 195 estações)
+- Radiação (%), sem fora de ± 5 desvios: Brasil OK (Δ +1.27; 273 estações)
+- Vento a 2 m (%), ≥ 6 meses: Brasil OK (Δ +3.13; 228 estações)
+- Vento a 2 m (%), sem fora de ± 5 desvios: Brasil OK (Δ +2.73; 281 estações)
+- ETo (%), ≥ 6 meses: Brasil OK (Δ +0.67; 133 estações)
+- ETo (%), sem fora de ± 5 desvios: Brasil OK (Δ +0.30; 194 estações)
+- Chuva (%), ≥ 6 meses: Brasil OK (Δ -2.14; 49 estações)
+- Chuva (%), sem fora de ± 5 desvios: Brasil viés em 2026 (ajuste indicado) (Δ -6.00; 131 estações)
+
+##### Cobertura
+
+Estações com algum mês de 2026 por estado: AC 6; AL 7; AM 19; AP 4; BA 43; CE 14; DF 5; ES 11; GO 26; MA 14; MG 68; MS 27; MT 60; PA 32; PB 9; PE 16; PI 21; PR 26; RJ 26; RN 7; RO 3; RR 1; RS 98; SC 23; SE 6; SP 41; TO 20
+
+### D6: validação cruzada dos ajustes de 2026
+
+Arquivo: `pesquisa/resultados_decisiva/RESULTADOS_D6_VC.md`
+
+#### D6, validação cruzada dos ajustes indicados (2026; só leitura)
+
+Protocolo `pesquisa/PROTOCOLO_D6_ESTACOES_INMET.md`. Metade das estações (sorteio fixo) calibra; a outra metade confere. **Aprovado** se o |Δ| na metade que confere cair para ≤ tolerância. A chuva segue a regra do D5.
+
+| Variável | Região | Estações (calibra / confere) | Ajuste | Δ antes (confere) | Δ depois (confere) | Tolerância | Resultado |
+|---|---|---|---|---|---|---|---|
+| Radiação (%) | Norte | 18 / 18 | × 0.941 | +8.12 | +1.71 [-2.02; +5.27] | 5.0 | **aprovado** |
+| Vento a 2 m (%) | Nordeste | 21 / 22 | × 0.825 | +23.54 | +4.00 [-8.91; +10.58] | 10.0 | **aprovado** |
+| ETo (%) | Norte | 12 / 12 | × 0.928 | +3.38 | -3.84 [-7.74; +1.00] | 5.0 | **aprovado** |
+| ETo (%) | Nordeste | 13 / 14 | × 0.923 | +9.07 | -0.74 [-5.70; +3.79] | 5.0 | **aprovado** |
+
+O ajuste aprovado vai ao responsável como proposta (correção de 2026 na gravação, nova versão do motor, com prévia de simulação); nada é gravado sem autorização.
 
 ### Conferência final (fila)
 
@@ -274,13 +469,57 @@ Nenhum candidato passou nas quatro condições: **o M0 fica**. O dicionário gan
 
 Arquivo: `pesquisa/resultados_metodo_2026/RESULTADOS_A.md`
 
-(ainda não rodou)
+#### Parte A: o método de 2026 aplicado a 2021–2025 (anos com BR-DWGD)
+
+Erro do método = rota ERA5 do motor V1.7 menos o que o banco entrega no mesmo mês (somas: % do total; médias: diferença na unidade). Em cada célula: o erro dos 5 anos juntos e, entre colchetes, o menor e o maior erro de um ano só. **Nas 8 primeiras linhas a referência é a observação (BR-DWGD)**; nas outras, o próprio ERA5 do histórico (mede só a emenda).
+
+| Variável | Unid. | Norte | Nordeste | Centro-Oeste | Sudeste | Sul | Brasil |
+|---|---|---|---|---|---|---|---|
+| Chuva | % | -9.18 [-15.2 a -5.6] | -12.40 [-16.9 a -9.2] | -11.90 [-16.1 a -7.8] | -6.75 [-12.8 a -3.0] | -7.53 [-12.1 a +0.2] | -9.64 [-13.3 a -7.2] |
+| Tmax | °C | +0.41 [+0.2 a +0.7] | -0.10 [-0.2 a +0.0] | +0.24 [+0.1 a +0.3] | +0.17 [+0.1 a +0.2] | +0.13 [-0.1 a +0.3] | +0.24 [+0.1 a +0.4] |
+| Tmin | °C | -0.05 [-0.3 a +0.2] | -0.08 [-0.1 a -0.0] | -0.13 [-0.2 a -0.1] | -0.05 [-0.1 a -0.0] | -0.02 [-0.1 a +0.0] | -0.07 [-0.2 a +0.1] |
+| Umidade relativa | p.p. | -0.32 [-0.9 a +0.6] | -2.13 [-2.9 a -1.6] | -0.41 [-0.9 a -0.0] | -1.28 [-1.4 a -1.1] | -1.80 [-2.0 a -1.5] | -0.88 [-1.2 a -0.5] |
+| Déficit de pressão de vapor | kPa | +0.03 [-0.0 a +0.1] | +0.08 [+0.1 a +0.1] | +0.02 [+0.0 a +0.0] | +0.05 [+0.0 a +0.1] | +0.04 [+0.0 a +0.0] | +0.04 [+0.0 a +0.1] |
+| ETo | % | +5.34 [+3.3 a +7.9] | +3.93 [+3.2 a +5.0] | +2.04 [+0.7 a +3.1] | +0.53 [+0.1 a +1.5] | +0.13 [-1.0 a +1.1] | +3.53 [+2.3 a +4.7] |
+| Radiação solar | MJ/m²/dia | +0.80 [+0.6 a +1.2] | +0.64 [+0.4 a +0.9] | +0.44 [+0.2 a +0.6] | +0.19 [+0.0 a +0.5] | +0.35 [+0.2 a +0.6] | +0.60 [+0.5 a +0.8] |
+| Vento | m/s | +0.12 [+0.0 a +0.2] | +0.23 [+0.2 a +0.2] | +0.01 [-0.0 a +0.0] | +0.01 [-0.0 a +0.0] | -0.07 [-0.2 a +0.0] | +0.09 [+0.0 a +0.1] |
+| ET real | % | +4.82 [+4.0 a +5.2] | +1.71 [+1.3 a +2.0] | +2.08 [+1.9 a +2.3] | +1.09 [+0.9 a +1.3] | +2.01 [+1.2 a +2.9] | +3.31 [+2.7 a +3.5] |
+| Transpiração | % | +2.03 [+1.7 a +2.4] | +0.04 [+0.0 a +0.1] | +0.33 [+0.2 a +0.5] | +0.09 [+0.1 a +0.1] | +0.59 [+0.4 a +0.8] | +1.17 [+1.0 a +1.4] |
+| Escoamento superficial | % | -0.08 [-0.1 a -0.1] | -0.09 [-0.1 a -0.0] | -0.00 [-0.0 a +0.0] | -0.00 [-0.0 a +0.0] | -0.05 [-0.1 a -0.0] | -0.06 [-0.1 a -0.0] |
+| Escoamento subsuperficial | % | -0.01 [-0.0 a -0.0] | -0.02 [-0.1 a +0.1] | -0.01 [-0.0 a +0.0] | -0.00 [-0.0 a +0.0] | +0.00 [-0.0 a +0.0] | -0.01 [-0.0 a -0.0] |
+| Temperatura do solo | °C | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] |
+| Temperatura da folha | °C | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] |
+| Umidade do solo 0-5 cm | m³/m³ | +0.00 [-0.0 a +0.0] | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] | -0.00 [-0.0 a +0.0] | +0.00 [+0.0 a +0.0] |
+| Umidade do solo 0-100 cm | m³/m³ | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] | +0.00 [+0.0 a +0.0] | +0.00 [-0.0 a +0.0] | +0.00 [+0.0 a +0.0] |
 
 ### 2026 × GLDAS-2.1
 
 Arquivo: `pesquisa/resultados_metodo_2026/RESULTADOS_B.md`
 
-(ainda não rodou)
+#### Parte B: 2026 contra o GLDAS-2.1 (NASA), com 2022–2024 como régua
+
+Meses 1 a 10 de cada ano (GLDAS até 2026-11-16; SAB ERA5 até 2026-11-15). Em cada célula: a diferença SAB − GLDAS em 2026 e, entre colchetes, a faixa da mesma diferença em 2022–2024 (quando o SAB é o BR-DWGD). ⚠️ = 2026 fora da faixa por mais que a tolerância (regra fixada antes de rodar).
+
+| Variável | Unid. | Tol. | Norte | Nordeste | Centro-Oeste | Sudeste | Sul | Brasil |
+|---|---|---|---|---|---|---|---|---|
+| Chuva | % | 5.0 | +11.90 [+9.7 a +15.9] | ⚠️ -10.83 [+11.6 a +18.6] | ⚠️ -7.31 [+3.9 a +14.2] | +0.35 [-7.4 a +5.2] | +4.62 [+0.8 a +4.0] | +4.62 [+8.0 a +12.4] |
+| Tmax | °C | 0.5 | +0.66 [+0.1 a +1.0] | +0.30 [+0.2 a +0.5] | +0.56 [+0.4 a +0.8] | +1.38 [+1.1 a +1.3] | +0.88 [+0.7 a +0.9] | +0.67 [+0.4 a +0.9] |
+| Tmin | °C | 0.5 | +0.71 [+0.6 a +0.8] | +0.52 [+0.3 a +0.5] | -0.47 [-0.2 a -0.1] | -0.18 [+0.0 a +0.1] | +0.51 [+0.4 a +0.5] | +0.34 [+0.3 a +0.4] |
+| Umidade relativa | p.p. | 3.0 | +5.74 [+2.8 a +6.3] | +2.55 [+4.5 a +5.2] | +8.01 [+5.3 a +7.2] | +1.50 [+0.9 a +2.6] | +0.24 [-0.6 a +1.4] | +4.72 [+3.2 a +5.4] |
+| Déficit de pressão de vapor | kPa | 0.1 | -0.30 [-0.3 a -0.2] | -0.13 [-0.2 a -0.2] | -0.36 [-0.3 a -0.2] | -0.05 [-0.1 a -0.0] | -0.05 [-0.1 a -0.0] | -0.24 [-0.3 a -0.2] |
+| ETo | % | 5.0 | -47.52 [-51.6 a -45.0] | -50.71 [-54.6 a -53.4] | -51.21 [-53.9 a -49.8] | -49.40 [-51.8 a -47.8] | -49.65 [-48.5 a -45.2] | -49.27 [-52.6 a -48.6] |
+| Radiação solar | MJ/m²/dia | 0.5 | -1.08 [-3.3 a -0.6] | ⚠️ +0.19 [-2.4 a -1.2] | -0.67 [-2.7 a -0.7] | -1.12 [-2.0 a -0.4] | -0.96 [-1.9 a -0.2] | -0.77 [-2.8 a -0.7] |
+| Vento | m/s | 0.2 | +0.01 [-0.2 a -0.1] | ⚠️ -0.33 [-0.6 a -0.6] | -0.27 [-0.3 a -0.2] | -0.40 [-0.4 a -0.4] | -0.26 [-0.2 a -0.1] | -0.17 [-0.3 a -0.3] |
+| ET real | % | 5.0 | -19.28 [-24.3 a -20.3] | -13.01 [-9.9 a -6.3] | -16.98 [-16.4 a -12.0] | -7.52 [-9.1 a -5.8] | -8.07 [-14.6 a -5.8] | -16.27 [-18.1 a -15.6] |
+| Transpiração | % | 5.0 | -12.00 [-11.9 a -2.3] | ⚠️ -22.03 [-15.1 a -12.8] | -8.48 [-6.2 a -1.5] | +1.77 [-3.2 a +3.1] | +7.23 [+4.2 a +14.6] | -10.01 [-8.3 a -3.4] |
+| Escoamento superficial | % | 5.0 | ⚠️ +351.70 [+223.6 a +322.6] | +407.25 [+330.8 a +402.3] | +86.32 [+49.0 a +231.7] | ⚠️ +194.20 [+73.2 a +131.5] | ⚠️ +146.37 [+39.2 a +65.4] | ⚠️ +271.38 [+176.3 a +235.3] |
+| Escoamento subsuperficial | % | 5.0 | ⚠️ -75.69 [-82.8 a -81.0] | -92.89 [-91.6 a -89.9] | -90.30 [-89.0 a -81.6] | -82.19 [-86.1 a -70.5] | ⚠️ -60.41 [-79.4 a -77.3] | -77.45 [-83.1 a -82.2] |
+| Temperatura do solo | °C | 0.5 | ⚠️ +0.60 [+1.5 a +1.7] | +1.59 [+1.6 a +1.8] | ⚠️ +1.24 [+1.9 a +2.2] | +1.21 [+1.6 a +1.9] | +1.14 [+1.5 a +1.6] | ⚠️ +1.01 [+1.7 a +1.8] |
+| Temperatura da folha | °C | 0.5 | ⚠️ +0.03 [+1.0 a +1.1] | +1.05 [+1.1 a +1.3] | ⚠️ +0.73 [+1.4 a +1.6] | +0.75 [+1.2 a +1.4] | +0.62 [+1.0 a +1.1] | ⚠️ +0.47 [+1.2 a +1.2] |
+| Umidade do solo 0-5 cm | m³/m³ | 0.02 | +0.02 [-0.0 a +0.0] | -0.05 [-0.1 a -0.0] | -0.05 [-0.0 a -0.0] | -0.05 [-0.1 a -0.0] | +0.00 [-0.0 a -0.0] | -0.02 [-0.0 a -0.0] |
+| Umidade do solo 0-100 cm | m³/m³ | 0.02 | +0.03 [+0.0 a +0.0] | -0.01 [-0.0 a -0.0] | -0.02 [-0.0 a +0.0] | -0.02 [-0.0 a -0.0] | +0.03 [+0.0 a +0.0] | +0.01 [-0.0 a +0.0] |
+
+**Suspeitas em 2026:** Chuva no Nordeste; Chuva no Centro-Oeste; Radiação solar no Nordeste; Vento no Nordeste; Transpiração no Nordeste; Escoamento superficial no Norte; Escoamento superficial no Sudeste; Escoamento superficial no Sul; Escoamento superficial no Brasil; Escoamento subsuperficial no Norte; Escoamento subsuperficial no Sul; Temperatura do solo no Norte; Temperatura do solo no Centro-Oeste; Temperatura do solo no Brasil; Temperatura da folha no Norte; Temperatura da folha no Centro-Oeste; Temperatura da folha no Brasil
 
 ### Histórico por década × TerraClimate e CHIRPS
 
@@ -3260,7 +3499,40 @@ Protocolo: `pesquisa/PROTOCOLO.md`. 989 pontos classe A. Treino 1982-2010; teste
 
 Arquivo: `rotinas/resultados/previsao/ACERTO.md`
 
-(ainda não rodou)
+#### Acerto da previsão GFS do SAB
+
+Erro médio absoluto (MAE) da previsão gravada pelo motor contra o ERA5 calibrado que depois substitui o dia, nos 706 pontos da grade de 1 grau, por prazo (dias entre a fotografia da previsão e o dia previsto). "Ganho" = quanto a previsão erra menos que a persistência (repetir o último dia ERA5): +30% = erra 30% menos; negativo = pior que repetir o último dia. Viés = previsão − ERA5.
+
+Dias previstos conferidos: 0 (de 0 fotografia(s), nan a nan).
+
+##### Brasil: MAE (ganho sobre a persistência)
+
+| Variável |  |
+|---|
+| Chuva (mm) |  |
+| Tmax (°C) |  |
+| Tmin (°C) |  |
+| UR (%) |  |
+| Vento (m/s) |  |
+| Radiação (MJ/m²) |  |
+| ETo (mm) |  |
+
+##### Brasil: viés (previsão − ERA5)
+
+| Variável |  |
+|---|
+| Chuva (mm) |  |
+| Tmax (°C) |  |
+| Tmin (°C) |  |
+| UR (%) |  |
+| Vento (m/s) |  |
+| Radiação (MJ/m²) |  |
+| ETo (mm) |  |
+
+##### Por região, prazos de 1 a 5 dias: MAE (ganho sobre a persistência)
+
+| Região | Chuva (mm) | Tmax (°C) | Tmin (°C) | UR (%) | Vento (m/s) | Radiação (MJ/m²) | ETo (mm) |
+|---|---|---|---|---|---|---|---|
 
 ## C. Todas as mudanças do repositório `sab-pedidos` (da mais nova para a mais antiga)
 
@@ -3268,11 +3540,33 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 
 | Quando | Mudança |
 |---|---|
+| 29/11/2026 20:14 | D6-H, etapa 1: valores mensais das estações automáticas do INMET 2010–2024 (ZIPs do responsável; SHA-256 em d6h/INMET_ZIPS.txt), com as regras do D6 |
+| 29/11/2026 20:05 | Registro: pastas do Google Drive do responsável (entregas: atualizar só quando ele pedir; SAB_INMET 2010–2026); script do D6-H (dados do INMET 2010–2024) |
+| 29/11/2026 19:55 | D6 pronto e validação cruzada (radiação N, vento NE, ETo N e NE aprovados); registro atualizado |
+| 29/11/2026 19:54 | Conferência: decisiva_d6 (ok)  |
+| 29/11/2026 19:53 | Conferência: começou decisiva_d6  |
+| 29/11/2026 19:53 | Registro: D5 pronto (V1.8 aprovada no Brasil; piora no Norte e no Sudeste → fator 1 lá) |
+| 29/11/2026 19:53 | D6: emenda 1 (radiação em branco no amanhecer/anoitecer = 0), script e valores mensais de 651 estações do INMET (2025–2026; ZIPs do responsável, SHA-256 em d6/INMET_ZIPS.txt); tarefa decisiva_d6 na fila |
+| 29/11/2026 19:51 | Conferência: decisiva_d5 (ok)  |
+| 29/11/2026 19:51 | Conferência: começou decisiva_d5  |
+| 29/11/2026 19:50 | D5, etapas 1 e 2: inventário (13.437 pluviômetros da ANA em operação) e séries diárias 2025–2026 (2.262 postos com 2026; 1.983 com ≥ 3 meses pareados), baixados fora da fila |
+| 29/11/2026 19:38 | Registro de 29/11: INMET (bloqueio e ZIPs do responsável), D5 e D6 congelados, CEMADEN, pacotes conferidos; seção nova no LEIA_PRIMEIRO da entrega |
+| 29/11/2026 19:38 | Junta a main no validacoes-2 (resultados da fila e da previsão até 29/11); painéis gerados ficam com a versão deste branch (são refeitos na próxima rodada) |
+| 29/11/2026 19:37 | D6 congelado: protocolo das estações do INMET (2025–2026, todas as variáveis medidas), antes de qualquer comparação; D5 com número de conexões ajustável |
+| 29/11/2026 19:00 | D5 congelado: protocolo e script (pluviômetros da ANA de 2026 x V1.7 e V1.8), antes de qualquer comparação |
+| 29/11/2026 18:19 | D3 registrado (a rede não explica o salto) e plano reorganizado de 26–29/11 no registro |
+| 29/11/2026 18:18 | Conferência: começou k26_rodada2  |
 | 29/11/2026 18:16 | Conferência: decisiva_d3 (ok)  |
 | 29/11/2026 18:15 | Conferência: começou decisiva_d3  |
 | 29/11/2026 18:15 | Conferência: começou resolucao  |
 | 29/11/2026 18:14 | Registro: vigia de 29/11 (motor OK; resolucao corrigida e disparada; D3 de novo) |
 | 29/11/2026 18:14 | resolucao: mês que o Earth Engine não fecha (MODIS Terra 09/2003) é pulado e registrado em vez de parar a tarefa; resolucao e decisiva_d3 zeradas para rodar de novo |
+| 29/11/2026 02:06 | Conferência: situação da fila  |
+| 29/11/2026 00:34 | Rotina: acerto da previsão (2026-11-29) |
+| 28/11/2026 20:56 | Conferência: começou k26_rodada2  |
+| 28/11/2026 04:44 | Conferência: situação da fila  |
+| 28/11/2026 01:57 | Rotina: acerto da previsão (2026-11-28) |
+| 27/11/2026 21:58 | Conferência: começou k26_rodada2  |
 | 27/11/2026 10:11 | Conferência: resolucao (falhou)  |
 | 27/11/2026 09:47 | Conferência: começou resolucao  |
 | 27/11/2026 09:47 | Conferência: resolucao (pendente)  |
@@ -3280,12 +3574,17 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 | 27/11/2026 09:23 | Conferência: resolucao (pendente)  |
 | 27/11/2026 06:27 | Conferência: começou resolucao  |
 | 27/11/2026 06:26 | Conferência: resolucao (pendente)  |
+| 27/11/2026 05:04 | Conferência: situação da fila  |
+| 27/11/2026 02:09 | Rotina: acerto da previsão (2026-11-27) |
 | 27/11/2026 01:11 | Conferência: começou resolucao  |
 | 27/11/2026 01:10 | Conferência: resolucao (pendente)  |
+| 26/11/2026 23:02 | Conferência: começou k26_rodada2  |
+| 26/11/2026 23:02 | Conferência: k26_rodada1 (ok)  |
 | 26/11/2026 23:01 | Análise decisiva: D1 = CLIMA (1.279 pluviômetros estáveis: o BR-DWGD acompanha os postos; todas as referências 7–11% abaixo desde 2020); decisão final: manter a chuva do BR-DWGD, V1.8 na direção certa |
 | 26/11/2026 22:59 | Conferência: decisiva_d1 (ok)  |
 | 26/11/2026 22:45 | Conferência: começou decisiva_d1  |
 | 26/11/2026 22:45 | Conferência: decisiva_d1 (pendente)  |
+| 26/11/2026 22:23 | Conferência: começou k26_rodada1  |
 | 26/11/2026 22:02 | Conferência: começou decisiva_d1  |
 | 26/11/2026 22:02 | Conferência: decisiva_d1 (pendente)  |
 | 26/11/2026 21:37 | Análise decisiva: emenda 1 (antes de qualquer resultado do D1): com a ANA fora do ar, o D1 segue com os 1.248 postos estáveis já coletados e lista os estados que faltam |
@@ -3293,6 +3592,7 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 | 26/11/2026 21:03 | Conferência: decisiva_d1 (pendente)  |
 | 26/11/2026 20:40 | Conferência: começou decisiva_d1  |
 | 26/11/2026 20:40 | Conferência: decisiva_d1 (pendente)  |
+| 26/11/2026 20:15 | Rotina: acerto da previsão (2026-11-26) |
 | 26/11/2026 20:03 | Conferência: começou resolucao  |
 | 26/11/2026 20:03 | Conferência: resolucao (pendente)  |
 | 26/11/2026 18:43 | D1: posto sem resposta da ANA é pulado; 3 seguidos = serviço fora → guarda o andamento e retoma; andamento salvo a cada 20 postos |
@@ -3366,6 +3666,7 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 | 26/11/2026 05:59 | Várias referências: resumo refeito com todas as fontes prontas (MOD16 entrou) |
 | 26/11/2026 05:50 | Conferência: multifonte_gldas21 (ok)  |
 | 26/11/2026 05:14 | Conferência: multifonte_mod16 (ok)  |
+| 26/11/2026 05:06 | Conferência: situação da fila  |
 | 26/11/2026 04:55 | Conferência: começou multifonte_mod16  |
 | 26/11/2026 04:55 | Conferência: multifonte_mod16 (pendente)  |
 | 26/11/2026 04:37 | Conferência: começou multifonte_gldas20  |
@@ -3379,6 +3680,7 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 | 26/11/2026 04:16 | Conferência: começou resolucao  |
 | 26/11/2026 04:16 | Registro: leva 2 disparada; parcial da leva 1 |
 | 26/11/2026 04:16 | Conferência: resolucao (pendente)  |
+| 26/11/2026 02:10 | Rotina: acerto da previsão (2026-11-26) |
 | 25/11/2026 23:40 | Registro: o que será corrigido e a etapa final automática (recomendações, PR, pacote) |
 | 25/11/2026 23:40 | Conferência: começou multifonte_mod16  |
 | 25/11/2026 23:39 | Várias referências: MOD16A2GF (2001-; o MOD16A2 061 só começa em 2021) e mês vazio sem erro; mod16 volta à fila |
@@ -3401,13 +3703,17 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 | 25/11/2026 22:52 | Conferência: começou historico  |
 | 25/11/2026 22:52 | Conferência: historico (pendente)  |
 | 25/11/2026 22:48 | Fase 2: protocolo, M1-C3R (não passou), leva 1 rodando; registro |
+| 25/11/2026 22:34 | Conferência: situação da fila  |
 | 25/11/2026 22:20 | Registro: V1.8 aprovada; PR sab-motor#4 junta depois da prévia com 2026 inteiro |
+| 25/11/2026 22:18 | Rotina: acerto da previsão (2026-11-25) |
 | 25/11/2026 22:17 | Registro: a vigia dispara as rotinas por relógio do sab-pedidos (o agendamento do GitHub não dispara) |
 | 25/11/2026 22:14 | Registro: K26 rodada 7 pronta |
+| 25/11/2026 21:25 | Conferência: k26_rodada7 (ok)  |
 | 25/11/2026 21:03 | Correção ERA5: relato 2026 x CHIRPS (o C3 aproxima NE e CO; passa do ponto no Sul); teste completo |
 | 25/11/2026 20:35 | Registro: prévia da V1.8 passou (1 dia); refazer depois do motor da noite |
 | 25/11/2026 20:16 | Registro: vigia automática e mapa do que é verificado (variável x referência x período) |
 | 25/11/2026 20:08 | Registro: motor V1.8 etapa A (simulação disparada) e fila da main disparada |
+| 25/11/2026 20:06 | Conferência: começou k26_rodada7  |
 | 25/11/2026 20:01 | Registro: sab-pedidos público (minutos do Actions deixam de faltar) |
 | 25/11/2026 18:29 | Correção ERA5: resultado (chuva → C3; radiação/ETo → C0 fica), dados e registro; minutos do Actions esgotados |
 | 25/11/2026 17:53 | Conferência: começou resolucao  |
@@ -3416,7 +3722,9 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 | 25/11/2026 17:38 | Conferência: historico (pendente)  |
 | 25/11/2026 16:30 | Fila: repete a chamada da próxima execução se o GitHub responder erro (500 em 25/11 parou uma cadeia) |
 | 25/11/2026 15:55 | Registro em dia (25/11, ~13h): o que roda, decisões, lista do que falta auditar e corrigir; script e teste da correção também no validacoes-2 |
+| 25/11/2026 12:45 | Merge pull request #11 from adaojunior0909-85/renomear-conferencia-gravacao |
 | 25/11/2026 15:43 | Registro: rotina de saúde renomeada para conferência da gravação (PR #11); agendamentos atrasados |
+| 25/11/2026 15:42 | Rotinas: "saúde do banco" passa a se chamar "conferência da gravação" |
 | 25/11/2026 15:34 | Registro: resolucao roda completa (decisão do responsável); ritmo das cadeias |
 | 25/11/2026 12:38 | Conferência: começou resolucao  |
 | 25/11/2026 12:37 | Conferência: resolucao (pendente)  |
@@ -3428,8 +3736,11 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 | 25/11/2026 09:56 | Protocolo da correção dos dias ERA5: APROVADO e congelado antes de rodar (2026 x CHIRPS só como relato) |
 | 25/11/2026 09:50 | Registro: linha de 25/11 dentro da tabela da linha do tempo |
 | 25/11/2026 09:50 | Registro: branches das conversas (claude/*), decisões esperando o responsável, protocolo da correção em rascunho e comando de retomada que busca todos os branches |
+| 25/11/2026 09:47 | Conferência: metodo_2026_B (ok)  |
 | 25/11/2026 09:33 | Entrega: a base de montagem (pasta 07), os extras e um script que remonta o zip só com o repositório |
 | 25/11/2026 08:33 | Registro: resultado da Parte A (o método de 2026 subestima a chuva ~10% em 2021-2025) e o próximo trabalho |
+| 25/11/2026 07:43 | Conferência: começou metodo_2026_B  |
+| 25/11/2026 07:43 | Conferência: metodo_2026_A (ok)  |
 | 25/11/2026 07:33 | Conferência: começou resolucao  |
 | 25/11/2026 07:32 | Resolução: as duas médias voltam numa coleção só (o dicionário não trazia as features); fila limpa os campos da tentativa anterior; ponto de continuação revisto depois do teste de retomada |
 | 25/11/2026 07:32 | Conferência: resolucao (falhou)  |
@@ -3457,6 +3768,7 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 | 25/11/2026 06:48 | Registro geral do SAB: do início do código às últimas atualizações (refeito sozinho pela fila) |
 | 25/11/2026 06:46 | Conferência: começou historico  |
 | 25/11/2026 06:46 | Validação do histórico 1961-2025 por década (TerraClimate e CHIRPS) e resumo por mês do ano |
+| 25/11/2026 06:41 | Conferência: começou metodo_2026_A  |
 | 25/11/2026 03:39 | Merge pull request #10 from adaojunior0909-85/teste-metodo-2026 |
 | 25/11/2026 06:39 | Teste das 16 variáveis de 2026: o método do motor em 2021-2025 e 2026 contra o GLDAS-2.1 (na fila) |
 | 25/11/2026 06:36 | Conferência: escoamento_metricas (ok)  |

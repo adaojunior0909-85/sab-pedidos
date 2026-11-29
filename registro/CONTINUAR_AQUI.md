@@ -1,4 +1,4 @@
-# Para continuar numa conversa nova (estado em 26/11/2026, ~11h30 de Brasília)
+# Para continuar numa conversa nova (estado em 29/11/2026, ~17h de Brasília)
 
 ## Cole isto na conversa nova
 > Continue o trabalho do SAB a partir do ponto salvo. Primeiro, só leia (não mude nem dispare nada): no repositório
@@ -19,6 +19,11 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
 - Tudo no Earth Engine é SÓ LEITURA nas validações; o histórico 1961–2025 nunca é regravado.
 - Toda regra de decisão é fixada ANTES de rodar (está no cabeçalho de cada script).
 - Não tentar contornar sites que bloqueiam acesso (INMET).
+- **Google Drive do responsável:** entregas (pacotes `SAB_entrega_final_<data>.zip`, um arquivo só, mesma organização
+  de pastas 01–09 + arquivos da raiz) na pasta https://drive.google.com/drive/folders/1ajIRNe_F91vm0Ax8a90K29c7XkEVuYCl
+  — **atualizar o Drive SÓ quando o responsável pedir**; o GitHub segue atualizado como sempre. Dados do INMET
+  (ZIPs anuais das automáticas, 2010–2026) na pasta SAB_INMET:
+  https://drive.google.com/drive/folders/1P65n8WJ1bsIc0G8wOxnGUbZM0mAXXB4q (só leitura por aqui).
 
 ## Onde fica cada trabalho (branches)
 - **`main`:** o que está no ar (rotinas, fila da conferência, resultados que a fila sobe).
@@ -40,6 +45,53 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
   nova começa.
 
 ## Decisões (o que já foi decidido e o que espera o responsável)
+- 📨 **PEDIDOS DE DADOS EM ANDAMENTO (29/11/2026; acompanhar):**
+  - **CEMADEN (pluviômetros e demais estações):** pedido de acesso à informação no **Informa.BR** (antigo Fala.BR,
+    informabr.cgu.gov.br → Ver meus pedidos), protocolo **01217.009278/2026-17**, aberto em 29/11/2026, **prazo até
+    21/12/2026** (pode ser prorrogado). Órgão: MCTI, com encaminhamento ao Cemaden. Pedido: (1) cadastro na PED
+    (https://sws.cemaden.gov.br/PED/api/; login = e-mail + senha → token JWT em
+    sgaa.cemaden.gov.br/SGAA/rest/controle-token/tokens; dados por estação em pcds/dados_pcd, até 30 dias por pedido, ou
+    histórico agendado em controle-agendamento/pcds-dados-historicos) ou (2) os CSV de todas as estações desde o início
+    da operação, com o cadastro. **Quando chegar:** login → segredos `CEMADEN_EMAIL` e `CEMADEN_SENHA` no GitHub
+    (sab-pedidos → Settings → Secrets and variables → Actions) e rotina na fila; CSV → Drive SAB_INMET/cemaden.
+    Uso: entrar no D5 (chuva 2026) junto com a ANA e o INMET.
+  - **INMET convencionais (BDMEP):** pedido feito pelo responsável em 29/11 (diários, 1961 até hoje, todas as
+    variáveis), em processamento no INMET; o link chega por e-mail → Drive SAB_INMET/convencionais. Uso: D6-H para
+    1961–2009 e segunda rede independente.
+- 🌡️ **29/11, ~19h: D6 pronto** (`RESULTADOS_D6.md` e `RESULTADOS_D6_VC.md`; 651 estações do INMET, ~200–340 por
+  variável, jan–out/2026). **OK no Brasil e em todas as regiões:** Tmax (+0,1 °C), Tmin (−0,1), UR (−1,5 p.p.; todas as
+  regiões entre −0,4 e −2,5), VPD (+0,04 kPa). **Viés em 2026:** radiação no Norte (+6,4%), vento no Nordeste (+23%),
+  ETo no Norte (+5,5%) e no Nordeste (+8,7%); a validação cruzada aprovou os 4 ajustes (radiação N × 0,941; vento NE
+  × 0,825; ETo N × 0,928 e NE × 0,923), com poucas estações (12 a 22 por metade). Chuva pelo INMET (139 estações, poucas
+  por região): V1.7 −6% no Brasil (CO −21, NE −23); V1.8 aprovada no Brasil; **Norte piora nas duas redes**; Sudeste e Sul
+  discordam da ANA (amostras de 65 e 15 estações contra 567 e 310 postos). Recomendação: fator 1 no Norte e no Sudeste
+  na V1.8 (ANA pesa mais); corrigir radiação N e vento NE na mesma versão e reconferir a ETo (que depende dos dois) antes
+  de ajustar a ETo à parte. Tudo vai ao responsável; nada gravado.
+- 📏 **29/11, ~18h: D5 pronto** (`pesquisa/resultados_decisiva/RESULTADOS_D5.md`; 1.964 pluviômetros da ANA, jan–ago/2026,
+  todos brutos; Paraná sem posto usável). Δ (2026 contra o padrão do BR-DWGD de 2025, p.p.): **V1.7** Brasil −5,1;
+  Nordeste −15,8; Centro-Oeste −11,6; Sul −4,2; Norte −1,0; Sudeste +2,4. **V1.8** Brasil +3,1 (aprovada); Nordeste
+  −4,0, Centro-Oeste −1,9, Sul +3,0 (aprovadas); **Norte +5,3 e Sudeste +9,1 (piora)**. Regra: gravar a V1.8 com
+  **fator 1 no Norte e no Sudeste** (vai ao responsável; nada gravado). Relatos: o erro mês a mês é grande (ex.: maio
+  CO +36, SE +37 com a V1.8; NE jul −21): as 60 razões fixas não são estáveis de um mês para o outro; o pixel tem 1,54×
+  os dias de chuva do posto em 2025 e 1,68× em 2026 (garoa da ERA5 → C3G). Sensibilidade "só ANA/SGB" saiu vazia (a
+  sigla da operadora não é essa no inventário; acertar). D6 (INMET) disparado.
+- 🧭 **29/11, ~17h: verdade de chão para 2026 e para as outras variáveis (pedidos do responsável).**
+  (a) **INMET:** recusa acesso de servidores fora do Brasil ("Empty reply from server" nos 3 endereços, 29/11); não se
+  contorna (nem VPN nem proxy). O responsável baixou do portal os ZIPs das automáticas **2025** (595 estações) e
+  **2026 até 31/10** (634) e pôs no Drive dele (pasta SAB_INMET, link compartilhado); falta pedir **2010–2024** para o
+  D6-H (degrau de 2020 nas outras variáveis). NOAA: GSOD parou em ago/2025; GHCN-D só 7 estações BR com Tmax em 2026.
+  (b) **D5 congelado** (`pesquisa/PROTOCOLO_D5_PLUVIOMETROS_2026.md`, 05396a0): todos os pluviômetros da ANA em operação
+  (13.437 no inventário, sem limite por estado, valores diários 2025–2026); δ por posto = (2026 ÷ posto) − (BR-DWGD 2025
+  ÷ posto), tira o erro ponto × pixel; regra da V1.8 (aprovada / piora / ajuste V1.9 / sem ganho). Séries baixadas
+  DAQUI (a ANA responde fora da fila); a grade e a análise vão pela fila (`decisiva_d5`).
+  (c) **D6 congelado** (`pesquisa/PROTOCOLO_D6_ESTACOES_INMET.md`, 36639a2): Tmax, Tmin, UR, VPD, radiação, vento, ETo e
+  chuva de 2026 contra as estações do INMET, com 2025 como régua; tolerâncias e validação cruzada fixadas.
+  (d) **CEMADEN:** o download público pede CAPTCHA por município e mês (não se automatiza); a API (sws.cemaden.gov.br)
+  pede cadastro e token do responsável → pedido ao responsável.
+  (e) Os pacotes `SAB_entrega_final_2026-11-24` e `2026-11-25` enviados pelo responsável foram conferidos arquivo por
+  arquivo: todos os 860 arquivos de projeto já estão no histórico do GitHub (só diferem os gerados: 00_LEIA_PRIMEIRO e
+  SHA256SUMS). A `main` foi juntada no `validacoes-2` (e26f2aa) e um pacote novo foi montado em 29/11.
+  **Antes de qualquer correção:** esperar D5 e D6; nada é gravado sem autorização.
 - 🗂️ **PLANO REORGANIZADO (29/11, 15h20, pedido do responsável depois de ficar sem limite de quinta a domingo).**
   Feito/OK de 26 a 29/11: motor da noite 27, 28, 29 ✅ (26 refeito à mão); acerto da previsão todo dia ✅ (agendamento
   do GitHub voltou); prévia da V1.8 ✅ (passou, chuva +12%); análise decisiva D1 ✅ (CLIMA), D2 ✅, D3 ✅ (29/11: a
