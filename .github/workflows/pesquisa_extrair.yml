@@ -9,6 +9,11 @@ on:
     branches: [pesquisa-previsao-estendida]
     paths: [pesquisa/extrair_dados.py, .github/workflows/pesquisa_extrair.yml]
   workflow_dispatch:
+    inputs:
+      etapa:
+        description: 'vazio = BR-DWGD/OISST/RONI (rodadas 1 e 2); rodada3 = as outras 16 variáveis do SAB'
+        required: false
+        default: ''
 
 permissions:
   contents: write     # só para subir pesquisa/dados/ para a branch da pesquisa
@@ -39,10 +44,11 @@ jobs:
           mkdir -p ~/.config/earthengine
           printf '%s' "$EE_CREDENCIAL" > ~/.config/earthengine/credentials
 
-      - name: Extrair (BR-DWGD por quinzena, OISST mensal, RONI)
+      - name: Extrair (BR-DWGD por quinzena, OISST mensal, RONI; ou a rodada 3)
         env:
           PYTHONUNBUFFERED: '1'
-        run: python pesquisa/extrair_dados.py
+          ETAPA: ${{ inputs.etapa }}
+        run: python pesquisa/extrair_dados.py $ETAPA
 
       - name: Apagar a credencial da máquina
         if: always()
@@ -56,5 +62,8 @@ jobs:
           git add pesquisa/dados
           if git diff --cached --quiet; then echo "Nada novo para subir."; exit 0; fi
           git commit -m "Pesquisa: dados extraídos do Earth Engine"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((15 * i))
+          done
+          exit 1

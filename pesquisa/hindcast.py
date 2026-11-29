@@ -21,6 +21,17 @@ VALID_FIM_AJUSTE = 1999      # escolha do método: ajuste 1982-1999, validação
 ALVOS = {'Q1': (1,), 'M2': (2, 3), 'M3': (4, 5)}     # quinzenas depois da emissão (a quinzena 0 é do GFS)
 VARIAVEIS = ('pr', 'tx', 'tn')
 NOME_VAR = {'pr': 'Chuva (mm)', 'tx': 'Tmax (°C)', 'tn': 'Tmin (°C)'}
+# [Rodada 3, 30/11/2026] as outras 16 variáveis (PROTOCOLO.md, "Rodada 3"); dados em pesquisa/dados/sab/
+VARIAVEIS_R3 = ('ur', 'vpd', 'rs', 'u2', 'eto', 'etr', 'tr', 'rsup', 'rsub', 'sm5', 'sm100', 'tsolo', 'tfolha',
+                'amp', 'def', 'ce')
+NOME_VAR.update({'ur': 'Umidade relativa (%)', 'vpd': 'VPD (kPa)', 'rs': 'Radiação (MJ/m²/dia)',
+                 'u2': 'Vento (m/s)', 'eto': 'ETo (mm)', 'etr': 'ET real (mm)', 'tr': 'Transpiração (mm)',
+                 'rsup': 'Escoamento superficial (mm)', 'rsub': 'Escoamento subsuperficial (mm)',
+                 'sm5': 'Umidade do solo 0-5 cm (m³/m³)', 'sm100': 'Umidade do solo 0-100 cm (m³/m³)',
+                 'tsolo': 'Temperatura do solo (°C)', 'tfolha': 'Temperatura da folha (°C)',
+                 'amp': 'Amplitude térmica (°C)', 'def': 'Déficit hídrico (mm)', 'ce': 'Chuva efetiva (mm)'})
+SOMA = {'pr', 'eto', 'etr', 'tr', 'rsup', 'rsub', 'def', 'ce'}     # alvo = total do período; o resto, média
+RAIZ = {'pr', 'rsup', 'rsub', 'ce'}                                # testadas também na raiz (assimétricas)
 NOME_ALVO = {'Q1': 'Q1 (dias ~16-31)', 'M2': 'M2 (dias ~31-60)', 'M3': 'M3 (dias ~61-90)'}
 ESTACOES = {'DJF': (12, 1, 2), 'MAM': (3, 4, 5), 'JJA': (6, 7, 8), 'SON': (9, 10, 11)}
 SST_PRED = ('nino34_rel', 'nino12', 'tna', 'tsa', 'atsw', 'iod')
@@ -61,16 +72,25 @@ def carregar(dados):
     br = br[br['id'].isin(pts['id'])]
     anos = np.arange(ANO_BASE, int(br['ano'].max()) + 1)
     idx = {i: k for k, i in enumerate(pts['id'])}
-    p = br['id'].map(idx).to_numpy()
-    a = (br['ano'] - ANO_BASE).to_numpy()
-    serie = {v: np.full((len(pts), len(anos) * 24), np.nan, dtype=np.float64) for v in VARIAVEIS}
-    for q in range(24):
-        if f'n_{q:02d}' not in br:
-            continue
-        esperado = br['ano'].map(lambda y, q=q: dias_quinzena(y, q)).to_numpy()
-        ok = br[f'n_{q:02d}'].to_numpy() == esperado          # quinzena incompleta fica de fora
-        for v in VARIAVEIS:
-            serie[v][p[ok], a[ok] * 24 + q] = br[f'{v}_{q:02d}'].to_numpy()[ok]
+    serie = {}
+    fontes = [(br, VARIAVEIS)]
+    arqs_r3 = sorted(glob.glob(os.path.join(dados, 'sab', '*.csv.gz')))          # [Rodada 3] se já extraídos
+    if arqs_r3:
+        sab = pd.concat([pd.read_csv(x, dtype={'id': str}) for x in arqs_r3])
+        fontes.append((sab[sab['id'].isin(pts['id']) & (sab['ano'] <= anos[-1])], VARIAVEIS_R3))
+    for tab, vs in fontes:
+        p = tab['id'].map(idx).to_numpy()
+        a = (tab['ano'] - ANO_BASE).to_numpy()
+        for v in vs:
+            serie[v] = np.full((len(pts), len(anos) * 24), np.nan, dtype=np.float64)
+        for q in range(24):
+            if f'n_{q:02d}' not in tab:
+                continue
+            esperado = tab['ano'].map(lambda y, q=q: dias_quinzena(y, q)).to_numpy()
+            ok = tab[f'n_{q:02d}'].to_numpy() == esperado      # quinzena incompleta fica de fora
+            for v in vs:
+                if f'{v}_{q:02d}' in tab:
+                    serie[v][p[ok], a[ok] * 24 + q] = pd.to_numeric(tab[f'{v}_{q:02d}'], errors='coerce').to_numpy()[ok]
     sst = pd.read_csv(os.path.join(dados, 'sst_mensal.csv'))
     dias_mes = sst.apply(lambda l: (pd.Timestamp(int(l['ano']), int(l['mes']), 1) + pd.offsets.MonthEnd(0)).day, axis=1)
     sst = sst[sst['n_dias'] >= dias_mes]                       # só meses completos
@@ -107,7 +127,7 @@ def montar(serie, anos, sst, v, alvo):
     """Arrays de uma variável e alvo para as 24 quinzenas de emissão: Y [Q,P,NY] (alvo), S [Q,NY,6] (preditores do
     mar, padronizados no treino), PERS [Q,P,NY,2] (persistência), ENSO [Q,NY] (Niño 3.4 relativo bruto)."""
     S_ = serie[v]
-    Sz = np.sqrt(np.clip(S_, 0, None)) if v == 'pr' else S_     # [Rodada 2] persistência da chuva na raiz
+    Sz = np.sqrt(np.clip(S_, 0, None)) if v in RAIZ else S_     # [Rodada 2] persistência da chuva na raiz [R3: e das outras na raiz]
     P, T = S_.shape
     iy = np.arange(ANO_INI, anos[-1] + 1)
     NY = len(iy)
@@ -128,7 +148,7 @@ def montar(serie, anos, sst, v, alvo):
             ok = t + off < T
             col[:, ok] = S_[:, t[ok] + off]
             partes.append(col)
-        Y[q] = np.sum(partes, axis=0) if v == 'pr' else np.mean(partes, axis=0)
+        Y[q] = np.sum(partes, axis=0) if v in SOMA else np.mean(partes, axis=0)
         z1 = np.clip((Sz[:, t - 1] - clima_q[:, (t - 1) % 24]) / dp_q[:, (t - 1) % 24], -LIMITE_Z_PERS, LIMITE_Z_PERS)
         z2 = np.clip((Sz[:, t - 2] - clima_q[:, (t - 2) % 24]) / dp_q[:, (t - 2) % 24], -LIMITE_Z_PERS, LIMITE_Z_PERS)
         PERS[q, :, :, 0] = z1
@@ -441,7 +461,7 @@ def main():
         for alvo in a.alvos.split(','):
             iy, Y, SS, PERS, EN = montar(serie, anos, sst, v, alvo)
             prev = {}
-            for transf in (('mm', 'raiz') if v == 'pr' else ('mm',)):
+            for transf in (('mm', 'raiz') if v in RAIZ else ('mm',)):
                 prev.update(rodar_config(Y, SS, PERS, EN, iy, reg_id, transf, log))
             tr = iy <= TREINO_FIM
             terc = (np.nanpercentile(Y[..., tr], 100 / 3, axis=-1)[..., None] + 0 * Y,
