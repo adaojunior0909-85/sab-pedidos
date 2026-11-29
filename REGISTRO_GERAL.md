@@ -112,7 +112,7 @@ todas as mudanças do repositório) é refeito sozinho pela fila da conferência
 
 ---
 
-# Apêndice automático (refeito em 29/11/2026 15:14, Brasília)
+# Apêndice automático (refeito em 29/11/2026 15:19, Brasília)
 
 ## A. Situação das rotinas automáticas (de `rotinas/PAINEL.md`)
 
@@ -2068,8 +2068,9 @@ Protocolo `pesquisa/PROTOCOLO_ANALISE_DECISIVA.md` (congelado em d2d7dc1; emenda
   inconclusivo (sem SP). Sensibilidade com base 2015–2019: o mesmo (Sul passa a inconclusivo, Sudeste a CLIMA).
 - **D2:** as referências F1, F2 e F5 são coerentes entre si; o CHIRPS subiu ~6% contra elas desde 2020 (Brasil,
   Norte) — mesmo assim fica 9% abaixo dos pluviômetros.
-- **D3** (rede do BR-DWGD): não feito (Google Drive bloqueou o download por cota); nova tentativa em 27/11. Não entra
-  na decisão.
+- **D3** (rede do BR-DWGD, feito em 29/11 com os controles da v_3.2.4): 298 células de 1° com rede estável × 503 com rede
+  mudada (+16% de pluviômetros); o salto da chuva é o MESMO nos dois grupos (× CHIRPS +5,9% × +5,1%; × ERA5-Land
+  +11,1% × +12,0%) → **a mudança da rede não explica o salto**, coerente com o D1 (a chuva subiu nos próprios postos).
 
 ##### Decisão (tabela do protocolo, saída "Manter o BR-DWGD")
 | O quê | Decisão |
@@ -3267,6 +3268,10 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 
 | Quando | Mudança |
 |---|---|
+| 29/11/2026 18:16 | Conferência: decisiva_d3 (ok)  |
+| 29/11/2026 18:15 | Conferência: começou decisiva_d3  |
+| 29/11/2026 18:15 | Conferência: começou resolucao  |
+| 29/11/2026 18:14 | Registro: vigia de 29/11 (motor OK; resolucao corrigida e disparada; D3 de novo) |
 | 29/11/2026 18:14 | resolucao: mês que o Earth Engine não fecha (MODIS Terra 09/2003) é pulado e registrado em vez de parar a tarefa; resolucao e decisiva_d3 zeradas para rodar de novo |
 | 27/11/2026 10:11 | Conferência: resolucao (falhou)  |
 | 27/11/2026 09:47 | Conferência: começou resolucao  |
