@@ -113,7 +113,7 @@ todas as mudanças do repositório) é refeito sozinho pela fila da conferência
 
 ---
 
-# Apêndice automático (refeito em 29/11/2026 17:41, Brasília)
+# Apêndice automático (refeito em 29/11/2026 17:52, Brasília)
 
 ## A. Situação das rotinas automáticas (de `rotinas/PAINEL.md`)
 
@@ -154,6 +154,8 @@ Conta em dobro: 1964 postos refeitos por outra implementação; maior diferença
 | Brasil | 1964 | -3.1% (±11.9) | -5.1 [-6.6; -3.5] | +3.1 [+1.1; +4.8] | +2.6 [+1.1; +4.0] | **V1.8 aprovada** |
 
 **Recomendação da regra (vai ao responsável; nada é gravado):** gravar a V1.8 com fator 1 em Norte, Sudeste.
+
+Relato: **V1.8 revista** (fator 1 em Norte, Sudeste): Norte -1.0 [-4.3; +1.7]; Nordeste -4.0 [-7.1; +0.2]; Centro-Oeste -1.9 [-7.0; +0.9]; Sudeste +2.4 [-0.2; +5.7]; Sul +3.0 [-0.5; +5.4]; Brasil -0.1 [-1.5; +1.5] p.p.
 
 ##### Mês a mês (relato): razão das somas de todos os postos, 2026 (produto) menos 2025 (BR-DWGD), p.p.
 
@@ -215,7 +217,7 @@ Conta em dobro: 1964 postos refeitos por outra implementação; maior diferença
 
 - só postos com ≥ 6 meses: Norte V1.8 piora (fator 1 nesta região) (V1.7 -0.8, V1.8 +5.8; 181 postos); Nordeste V1.8 aprovada (V1.7 -16.1, V1.8 -4.9; 399 postos); Centro-Oeste V1.8 aprovada (V1.7 -8.8, V1.8 +0.9; 118 postos); Sudeste V1.8 piora (fator 1 nesta região) (V1.7 +2.1, V1.8 +8.7; 457 postos); Sul V1.8 aprovada (V1.7 -4.6, V1.8 +3.2; 167 postos); Brasil V1.8 aprovada (V1.7 -4.5, V1.8 +3.6; 1322 postos)
 - sem os postos fora de mediana ± 5 desvios: Norte V1.8 piora (fator 1 nesta região) (V1.7 -1.7, V1.8 +4.7; 324 postos); Nordeste V1.8 aprovada (V1.7 -15.7, V1.8 -3.7; 448 postos); Centro-Oeste V1.8 aprovada (V1.7 -11.3, V1.8 -1.5; 279 postos); Sudeste V1.8 piora (fator 1 nesta região) (V1.7 +2.3, V1.8 +9.0; 558 postos); Sul V1.8 aprovada (V1.7 -4.5, V1.8 +2.4; 306 postos); Brasil V1.8 aprovada (V1.7 -5.3, V1.8 +2.9; 1915 postos)
-- só operados pela ANA/SGB: Norte inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Nordeste inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Centro-Oeste inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Sudeste inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Sul inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos); Brasil inconclusivo (< 30 postos) (V1.7 -, V1.8 -; 0 postos)
+- só da rede da ANA (operada pelo SGB-CPRM): Norte V1.8 piora (fator 1 nesta região) (V1.7 -1.0, V1.8 +5.3; 338 postos); Nordeste V1.8 aprovada (V1.7 -15.8, V1.8 -4.0; 465 postos); Centro-Oeste V1.8 aprovada (V1.7 -11.6, V1.8 -1.9; 284 postos); Sudeste V1.8 piora (fator 1 nesta região) (V1.7 +2.3, V1.8 +9.0; 566 postos); Sul V1.8 aprovada (V1.7 -4.2, V1.8 +3.0; 310 postos); Brasil V1.8 aprovada (V1.7 -5.1, V1.8 +3.1; 1963 postos)
 
 ##### Cobertura
 
@@ -3540,6 +3542,9 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 
 | Quando | Mudança |
 |---|---|
+| 29/11/2026 20:51 | D6-H: a análise espera a POWER completa (baixada fora da fila); a grade pode começar antes |
+| 29/11/2026 20:51 | D6-H: emenda 2 (estação estável = ≥ 6 anos válidos em 2010–19 e ≥ 3 em 2020–24, antes de comparar), script e tarefa na fila; D5: sensibilidade da rede da ANA corrigida (sigla SGB-CPRM) e relato da V1.8 revista (Brasil −0,1 p.p.) |
+| 29/11/2026 20:41 | Registro: pedidos de dados em andamento (CEMADEN, Informa.BR protocolo 01217.009278/2026-17, prazo 21/12/2026; INMET convencionais pelo BDMEP) |
 | 29/11/2026 20:14 | D6-H, etapa 1: valores mensais das estações automáticas do INMET 2010–2024 (ZIPs do responsável; SHA-256 em d6h/INMET_ZIPS.txt), com as regras do D6 |
 | 29/11/2026 20:05 | Registro: pastas do Google Drive do responsável (entregas: atualizar só quando ele pedir; SAB_INMET 2010–2026); script do D6-H (dados do INMET 2010–2024) |
 | 29/11/2026 19:55 | D6 pronto e validação cruzada (radiação N, vento NE, ETo N e NE aprovados); registro atualizado |

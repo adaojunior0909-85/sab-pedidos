@@ -45,6 +45,15 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
   nova começa.
 
 ## Decisões (o que já foi decidido e o que espera o responsável)
+- 🧪 **29/11, ~18h: V1.8 REVISTA, SIMULAÇÃO (sab-motor, branch claude/tender-maxwell-6ka6dt, commit 1d1e675; PR #4;
+  Actions run 46308553997, modo simular; nada gravado).** Mudanças: chuva com fator 1 no Norte e no Sudeste (D5);
+  radiação do Norte × 0,941 e vento do Nordeste × 0,825 (D6, validação cruzada); ETo refeita; ET real/transpiração só
+  pelo limite ≤ ETo. Prévia (11 dias de 2026): radiação N −5,9%, vento NE −17,5%, ETo N −4,5% e NE −3,0%, chuva NE
+  +13,5%, CO +21,4%, Sul +8,2%, N e SE 0; Tmax, Tmin, UR, VPD, solo idênticos; coerência física 0%; Brasil: ETo −2,6%,
+  Rs −2,5%. D5 com a V1.8 revista: Brasil −0,1 p.p. (todas as regiões dentro de ±4). **Único ponto fora:** rota GFS,
+  salto da Tmax máxima nacional na emenda ERA5→GFS de 21→22/11 = +2,3 °C (limite ±2), IGUAL ao que a V1.7 já gravou
+  (a rota GFS não mudou): não vem da revisão. 325 dias ERA5 de 2026 seriam refeitos. **Espera o responsável**
+  (gravar só com "pode gravar"; antes: repetir a prévia num dia sem o salto da emenda, ou ele aceitar o aviso da GFS).
 - 📨 **PEDIDOS DE DADOS EM ANDAMENTO (29/11/2026; acompanhar):**
   - **CEMADEN (pluviômetros e demais estações):** pedido de acesso à informação no **Informa.BR** (antigo Fala.BR,
     informabr.cgu.gov.br → Ver meus pedidos), protocolo **01217.009278/2026-17**, aberto em 29/11/2026, **prazo até
