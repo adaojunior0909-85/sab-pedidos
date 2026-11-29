@@ -142,7 +142,10 @@
  },
  "decisiva_d5": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "29/11 16:51"
+  "situacao": "ok",
+  "inicio": "29/11 16:51",
+  "fim": "29/11 16:51",
+  "minutos": 1,
+  "codigo": 0
  }
 }
