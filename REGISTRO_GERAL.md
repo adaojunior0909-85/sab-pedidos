@@ -113,7 +113,7 @@ todas as mudanças do repositório) é refeito sozinho pela fila da conferência
 
 ---
 
-# Apêndice automático (refeito em 29/11/2026 18:10, Brasília)
+# Apêndice automático (refeito em 29/11/2026 19:46, Brasília)
 
 ## A. Situação das rotinas automáticas (de `rotinas/PAINEL.md`)
 
@@ -129,6 +129,263 @@ todas as mudanças do repositório) é refeito sozinho pela fila da conferência
 ## B. Resultado de cada validação
 
 Cada bloco é a cópia do arquivo de resultado no momento em que este registro foi refeito.
+
+### D6C: estações convencionais do INMET 2025–2026
+
+Arquivo: `pesquisa/resultados_decisiva/RESULTADOS_D6C.md`
+
+#### D6C. Estações convencionais do INMET (2025–2026) × o banco, em todas as variáveis medidas
+
+Protocolo `pesquisa/PROTOCOLO_D6_ESTACOES_INMET.md`. Por estação: δ = (grade − estação) em 2026 menos a mesma diferença em 2025, nos mesmos meses (temperaturas, UR, VPD); nas demais, (grade ÷ estação − 1) em 2026 menos em 2025, em pontos percentuais. Δ = mediana das estações; IC 95% por reamostragem. **OK** = |Δ| ≤ tolerância; **viés** = |Δ| > tolerância com IC de um lado só. 2025 = BR-DWGD (régua); 2026 = V1.7 gravada.
+
+Teste sintético (antes dos dados reais): +1 °C → viés em 2026 (ajuste indicado); sem viés → OK. **PASSOU**
+
+Conta em dobro: 276 pares estação × variável refeitos; maior diferença 5.7e-14. **OK**
+
+##### Resultado (Δ de 2026; mediana [IC 95%])
+
+| Variável | Tolerância | Norte | Nordeste | Centro-Oeste | Sudeste | Sul | Brasil |
+|---|---|---|---|---|---|---|---|
+| Tmax (°C) | 0.5 | -0.3 [-0.5; +0.4] (8) **inconclusivo (< 15 estações)** | +0.1 [-0.1; +0.5] (12) **inconclusivo (< 15 estações)** | -0.4 [-0.6; -0.1] (7) **inconclusivo (< 15 estações)** | -0.3 [-0.7; +0.2] (9) **inconclusivo (< 15 estações)** | +0.2 (1) **inconclusivo (< 15 estações)** | -0.1 [-0.3; +0.1] (37) **OK** |
+| Tmin (°C) | 0.5 | -0.1 [-0.4; +0.2] (9) **inconclusivo (< 15 estações)** | -0.2 [-0.3; +0.1] (19) **OK** | -0.7 [-1.0; -0.0] (7) **inconclusivo (< 15 estações)** | -0.4 [-0.6; -0.3] (14) **inconclusivo (< 15 estações)** | +0.2 (2) **inconclusivo (< 15 estações)** | -0.3 [-0.4; -0.1] (51) **OK** |
+| Umidade relativa (p.p.) | 3.0 | -0.5 [-1.6; +1.0] (8) **inconclusivo (< 15 estações)** | -1.5 [-6.4; +0.8] (11) **inconclusivo (< 15 estações)** | -0.6 [-1.7; +0.3] (6) **inconclusivo (< 15 estações)** | -0.4 [-2.7; +0.5] (8) **inconclusivo (< 15 estações)** | -3.5 (1) **inconclusivo (< 15 estações)** | -0.7 [-1.5; -0.2] (34) **OK** |
+| VPD (kPa) | 0.1 | +0.02 [-0.02; +0.04] (5) **inconclusivo (< 15 estações)** | +0.10 [-0.00; +0.27] (8) **inconclusivo (< 15 estações)** | -0.00 [-0.06; +0.01] (6) **inconclusivo (< 15 estações)** | -0.01 [-0.06; +0.10] (6) **inconclusivo (< 15 estações)** | +0.08 (1) **inconclusivo (< 15 estações)** | +0.01 [-0.01; +0.05] (26) **inconclusivo (< 30 estações)** |
+| Radiação (%) | 5.0 | +5.1 [+2.7; +6.3] (7) **inconclusivo (< 15 estações)** | +1.8 [-0.2; +3.5] (12) **inconclusivo (< 15 estações)** | -1.5 (4) **inconclusivo (< 15 estações)** | -1.2 [-4.4; +4.9] (9) **inconclusivo (< 15 estações)** | +2.2 (2) **inconclusivo (< 15 estações)** | +1.3 [-0.5; +2.9] (34) **OK** |
+| Vento a 2 m (%) | 10.0 | +11.7 [+0.5; +68.6] (13) **inconclusivo (< 15 estações)** | +17.0 [+7.1; +29.1] (17) **viés em 2026 (ajuste indicado)** | +19.9 [-4.8; +99.8] (6) **inconclusivo (< 15 estações)** | +8.3 [-3.6; +60.7] (10) **inconclusivo (< 15 estações)** | -2.4 (1) **inconclusivo (< 15 estações)** | +13.0 [+7.1; +22.7] (47) **viés em 2026 (ajuste indicado)** |
+| ETo (%) | 5.0 | +1.0 [-0.6; +8.5] (5) **inconclusivo (< 15 estações)** | +6.7 (4) **inconclusivo (< 15 estações)** | -3.2 (3) **inconclusivo (< 15 estações)** | -4.4 (4) **inconclusivo (< 15 estações)** | - (0) **inconclusivo (< 15 estações)** | +1.0 [-3.2; +5.7] (16) **inconclusivo (< 30 estações)** |
+| Chuva (%) | 5.0 | -6.8 [-10.4; +0.2] (5) **inconclusivo (< 15 estações)** | +3.9 [-13.4; +39.7] (7) **inconclusivo (< 15 estações)** | -11.3 [-20.2; +18.5] (7) **inconclusivo (< 15 estações)** | -11.7 [-19.1; -1.5] (11) **inconclusivo (< 15 estações)** | -9.2 (1) **inconclusivo (< 15 estações)** | -9.2 [-11.7; -1.5] (31) **viés em 2026 (ajuste indicado)** |
+
+##### Chuva: V1.8 pela regra do D5 (rede do INMET, independente da ANA)
+
+| Região | Estações | Δ V1.7 | Δ V1.8 | Decisão (regra do D5) |
+|---|---|---|---|---|
+| Norte | 5 | - | - | inconclusivo (< 15 estações) |
+| Nordeste | 7 | - | - | inconclusivo (< 15 estações) |
+| Centro-Oeste | 7 | - | - | inconclusivo (< 15 estações) |
+| Sudeste | 11 | - | - | inconclusivo (< 15 estações) |
+| Sul | 1 | - | - | inconclusivo (< 15 estações) |
+| Brasil | 31 | -9.2 | -0.8 [-3.2; +5.6] | V1.8 aprovada |
+
+##### Erro de representação do próprio banco em 2025 (BR-DWGD − estação; relato)
+
+- Tmax (°C): mediana -0.08
+- Tmin (°C): mediana -0.08
+- Umidade relativa (p.p.): mediana -0.25
+- VPD (kPa): mediana -0.03
+- Radiação (%): mediana +0.19
+- Vento a 2 m (%): mediana +10.40
+- ETo (%): mediana +1.98
+- Chuva (%): mediana -7.50
+
+##### Mês a mês (relato): mediana de (grade − estação) 2026 menos 2025, Brasil
+
+| Variável | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Tmax (°C) | -0.22 | -0.41 | -0.19 | -0.14 | +0.08 | -0.25 | -0.32 | -0.55 | -0.45 | -0.16 | - | - |
+| Tmin (°C) | -0.10 | -0.15 | -0.32 | -0.44 | -0.31 | -0.33 | -0.34 | -0.25 | -0.21 | -0.25 | - | - |
+| Umidade relativa (p.p.) | -1.33 | -0.13 | -0.90 | -0.94 | -1.94 | -0.91 | -1.34 | -0.59 | -1.10 | -2.12 | - | - |
+| VPD (kPa) | +0.04 | +0.02 | +0.02 | +0.04 | +0.07 | +0.02 | -0.01 | -0.02 | -0.02 | +0.07 | - | - |
+| Radiação (%) | +3.28 | -1.06 | +1.68 | +2.21 | +1.16 | +1.46 | +0.89 | -1.45 | -4.60 | +2.28 | - | - |
+| Vento a 2 m (%) | +14.53 | +24.55 | +11.10 | +8.54 | +21.07 | +5.46 | +10.76 | +22.46 | +4.06 | +11.16 | - | - |
+| ETo (%) | +4.48 | -1.88 | -0.27 | +1.12 | +4.85 | -0.66 | -1.88 | -0.18 | -7.67 | +3.18 | - | - |
+| Chuva (%) | -9.94 | +2.85 | -13.07 | -17.38 | -1.20 | -11.02 | +19.43 | -2.70 | -16.03 | -6.25 | - | - |
+
+##### Sensibilidade (relatada)
+
+- Tmax (°C), ≥ 6 meses: Brasil OK (Δ -0.18; 30 estações)
+- Tmax (°C), sem fora de ± 5 desvios: Brasil OK (Δ -0.14; 36 estações)
+- Tmin (°C), ≥ 6 meses: Brasil OK (Δ -0.31; 37 estações)
+- Tmin (°C), sem fora de ± 5 desvios: Brasil OK (Δ -0.29; 49 estações)
+- Umidade relativa (p.p.), ≥ 6 meses: Brasil inconclusivo (< 30 estações) (Δ -0.78; 27 estações)
+- Umidade relativa (p.p.), sem fora de ± 5 desvios: Brasil OK (Δ -0.58; 32 estações)
+- VPD (kPa), ≥ 6 meses: Brasil inconclusivo (< 30 estações) (Δ +0.02; 21 estações)
+- VPD (kPa), sem fora de ± 5 desvios: Brasil inconclusivo (< 30 estações) (Δ +0.01; 23 estações)
+- Radiação (%), ≥ 6 meses: Brasil inconclusivo (< 30 estações) (Δ +1.06; 24 estações)
+- Radiação (%), sem fora de ± 5 desvios: Brasil OK (Δ +1.43; 33 estações)
+- Vento a 2 m (%), ≥ 6 meses: Brasil viés em 2026 (ajuste indicado) (Δ +12.38; 37 estações)
+- Vento a 2 m (%), sem fora de ± 5 desvios: Brasil viés em 2026 (ajuste indicado) (Δ +11.71; 41 estações)
+- ETo (%), ≥ 6 meses: Brasil inconclusivo (< 30 estações) (Δ +1.19; 12 estações)
+- ETo (%), sem fora de ± 5 desvios: Brasil inconclusivo (< 30 estações) (Δ +0.98; 16 estações)
+- Chuva (%), ≥ 6 meses: Brasil inconclusivo (< 30 estações) (Δ -9.53; 19 estações)
+- Chuva (%), sem fora de ± 5 desvios: Brasil inconclusivo (< 30 estações) (Δ -9.53; 27 estações)
+
+##### Cobertura
+
+Estações com algum mês de 2026 por estado: AC 1; AL 6; AM 7; AP 2; BA 11; CE 5; DF 2; GO 8; MA 5; MG 22; MS 1; MT 6; PA 10; PB 8; PE 7; PI 4; PR 6; RJ 8; RN 5; RR 2; RS 11; SC 1; SE 1; SP 5; TO 6
+
+### D6-H: estações estáveis do INMET 2010–2024
+
+Arquivo: `pesquisa/resultados_decisiva/RESULTADOS_D6H.md`
+
+#### D6-H. Estações automáticas estáveis do INMET (2010–2024): o degrau de 2020 nas variáveis que não são chuva
+
+Protocolo `pesquisa/PROTOCOLO_D6_ESTACOES_INMET.md` (seção D6-H). Salto S por estação estável: (grade − estação) em 2020–24 menos 2010–19 (Tmax, Tmin, UR, VPD) ou (grade ÷ estação) 2020–24 ÷ 2010–19 − 1 em % (radiação, vento, ETo); mediana das estações e IC 95%. **DADOS** = |S_BR| ≥ T (IC de um lado) e ≥ 2 famílias com |S| ≤ T/2; **CLIMA** = |S_BR| ≤ T/2 e ≥ 2 famílias com |S| ≥ T (IC de um lado). Famílias: F5 ERA5-Land, F2 TerraClimate, F4 NASA POWER.
+
+Teste sintético (antes dos dados reais): grade com degrau inventado → DADOS (a grade erra); degrau real inventado → CLIMA (as referências erram). **PASSOU**
+
+Conta em dobro (BR-DWGD): 1456 saltos refeitos; maior diferença 1.1e-13. **OK**
+
+##### Resultado
+
+| Variável (T) | Região | Estações | BR-DWGD | ERA5-Land (F5) | TerraClimate (F2) | NASA POWER (F4) | Decisão |
+|---|---|---|---|---|---|---|---|
+| Tmax (°C) (0.5) | Norte | 18 | -0.0 [-0.0; +0.0] | +0.2 [-0.1; +0.3] | -0.5 [-0.8; -0.3] | +0.5 [-0.2; +0.9] | **inconclusivo** |
+| Tmax (°C) (0.5) | Nordeste | 53 | +0.0 [+0.0; +0.0] | +0.1 [-0.1; +0.2] | -0.1 [-0.2; +0.0] | +0.1 [+0.1; +0.4] | **inconclusivo** |
+| Tmax (°C) (0.5) | Centro-Oeste | 40 | +0.0 [-0.0; +0.0] | -0.0 [-0.1; +0.2] | -0.7 [-0.8; -0.6] | +0.7 [+0.6; +0.9] | **CLIMA (as referências erram)** |
+| Tmax (°C) (0.5) | Sudeste | 93 | -0.0 [-0.0; -0.0] | -0.1 [-0.1; -0.1] | -0.5 [-0.6; -0.4] | +0.3 [+0.2; +0.5] | **inconclusivo** |
+| Tmax (°C) (0.5) | Sul | 63 | +0.0 [-0.0; +0.0] | +0.1 [+0.0; +0.1] | -0.4 [-0.5; -0.3] | +0.5 [+0.4; +0.5] | **inconclusivo** |
+| Tmax (°C) (0.5) | Brasil | 267 | +0.0 [-0.0; +0.0] | +0.0 [-0.1; +0.1] | -0.4 [-0.5; -0.4] | +0.4 [+0.4; +0.5] | **inconclusivo** |
+| Tmin (°C) (0.5) | Norte | 18 | +0.0 [-0.0; +0.0] | -0.1 [-0.4; +0.1] | -0.4 [-0.6; -0.1] | +0.1 [-0.0; +0.3] | **inconclusivo** |
+| Tmin (°C) (0.5) | Nordeste | 53 | +0.0 [-0.0; +0.0] | -0.0 [-0.1; +0.1] | -0.2 [-0.3; -0.0] | +0.2 [+0.0; +0.3] | **inconclusivo** |
+| Tmin (°C) (0.5) | Centro-Oeste | 40 | +0.0 [-0.0; +0.0] | -0.2 [-0.3; -0.1] | -0.2 [-0.4; +0.0] | +0.2 [+0.1; +0.3] | **inconclusivo** |
+| Tmin (°C) (0.5) | Sudeste | 93 | -0.0 [-0.0; +0.0] | -0.1 [-0.2; -0.1] | -0.1 [-0.2; -0.1] | +0.2 [+0.1; +0.2] | **inconclusivo** |
+| Tmin (°C) (0.5) | Sul | 63 | +0.0 [-0.0; +0.0] | -0.0 [-0.1; +0.0] | -0.1 [-0.2; -0.1] | +0.2 [+0.1; +0.3] | **inconclusivo** |
+| Tmin (°C) (0.5) | Brasil | 267 | +0.0 [-0.0; +0.0] | -0.1 [-0.1; -0.1] | -0.1 [-0.2; -0.1] | +0.2 [+0.1; +0.2] | **inconclusivo** |
+| Umidade relativa (p.p.) (3.0) | Norte | 18 | +0.4 [-0.6; +1.4] | -2.3 [-3.0; -0.7] | -2.2 [-3.8; -1.0] | -1.6 [-3.8; -0.5] | **inconclusivo** |
+| Umidade relativa (p.p.) (3.0) | Nordeste | 33 | +1.1 [-0.6; +2.1] | -1.1 [-2.1; -0.3] | -1.7 [-3.3; -1.2] | -1.3 [-2.2; +0.5] | **inconclusivo** |
+| Umidade relativa (p.p.) (3.0) | Centro-Oeste | 34 | -0.1 [-0.8; +0.6] | -1.5 [-2.2; -0.9] | -1.8 [-2.1; -1.0] | -3.8 [-4.5; -2.7] | **inconclusivo** |
+| Umidade relativa (p.p.) (3.0) | Sudeste | 81 | +0.6 [+0.3; +0.9] | -1.0 [-1.4; -0.4] | -2.5 [-3.1; -2.0] | -1.7 [-2.3; -1.3] | **inconclusivo** |
+| Umidade relativa (p.p.) (3.0) | Sul | 53 | +0.0 [-0.4; +0.7] | -1.2 [-1.9; -0.8] | -0.5 [-0.8; -0.2] | -2.1 [-2.9; -1.4] | **inconclusivo** |
+| Umidade relativa (p.p.) (3.0) | Brasil | 219 | +0.4 [+0.1; +0.6] | -1.2 [-1.4; -0.9] | -1.8 [-2.0; -1.4] | -2.1 [-2.5; -1.5] | **inconclusivo** |
+| VPD (kPa) (0.1) | Norte | 17 | -0.03 [-0.07; +0.02] | +0.08 [+0.01; +0.10] | -0.02 [-0.12; +0.09] | +0.11 [+0.02; +0.19] | **inconclusivo** |
+| VPD (kPa) (0.1) | Nordeste | 33 | -0.04 [-0.08; +0.02] | +0.04 [+0.02; +0.08] | +0.01 [-0.02; +0.06] | +0.06 [+0.01; +0.09] | **inconclusivo** |
+| VPD (kPa) (0.1) | Centro-Oeste | 34 | +0.00 [-0.02; +0.03] | +0.03 [+0.01; +0.07] | -0.02 [-0.05; +0.02] | +0.16 [+0.11; +0.21] | **inconclusivo** |
+| VPD (kPa) (0.1) | Sudeste | 81 | -0.02 [-0.03; -0.01] | +0.02 [-0.00; +0.04] | +0.04 [+0.03; +0.06] | +0.08 [+0.05; +0.10] | **inconclusivo** |
+| VPD (kPa) (0.1) | Sul | 52 | -0.00 [-0.02; +0.01] | +0.03 [+0.01; +0.05] | -0.00 [-0.02; +0.01] | +0.07 [+0.06; +0.09] | **inconclusivo** |
+| VPD (kPa) (0.1) | Brasil | 217 | -0.01 [-0.02; -0.01] | +0.03 [+0.02; +0.04] | +0.01 [-0.00; +0.03] | +0.09 [+0.07; +0.10] | **inconclusivo** |
+| Radiação (%) (5.0) | Norte | 11 | -2.4 [-3.7; +0.4] | +2.9 [+0.1; +3.8] | +2.8 [+0.4; +3.9] | -0.1 [-1.5; +1.8] | **inconclusivo (< 15 estações)** |
+| Radiação (%) (5.0) | Nordeste | 37 | -1.1 [-1.8; -0.3] | +1.1 [-0.3; +3.5] | +1.8 [+0.1; +4.8] | +0.8 [-0.2; +2.0] | **inconclusivo** |
+| Radiação (%) (5.0) | Centro-Oeste | 17 | -0.3 [-1.1; +1.1] | +1.1 [+0.7; +2.3] | +0.6 [-0.0; +1.7] | +0.0 [-0.4; +1.0] | **inconclusivo** |
+| Radiação (%) (5.0) | Sudeste | 69 | +0.1 [-0.4; +1.0] | +1.4 [+0.8; +2.7] | +0.8 [+0.3; +2.3] | +0.4 [+0.1; +0.9] | **inconclusivo** |
+| Radiação (%) (5.0) | Sul | 2 | - | - | - | - | **inconclusivo (< 15 estações)** |
+| Radiação (%) (5.0) | Brasil | 136 | -0.3 [-1.0; +0.1] | +1.2 [+0.9; +2.2] | +1.1 [+0.5; +1.9] | +0.4 [+0.1; +0.8] | **inconclusivo** |
+| Vento a 2 m (%) (10.0) | Norte | 15 | +8.5 [-3.9; +60.7] | +13.6 [-0.5; +90.3] | +12.9 [+1.1; +95.4] | +7.9 [-1.2; +88.8] | **inconclusivo** |
+| Vento a 2 m (%) (10.0) | Nordeste | 50 | -2.1 [-4.9; +8.8] | +7.1 [+3.3; +15.3] | +4.1 [-3.6; +7.8] | +6.1 [-0.4; +14.4] | **inconclusivo** |
+| Vento a 2 m (%) (10.0) | Centro-Oeste | 38 | +2.2 [-1.1; +8.4] | +8.2 [+1.9; +12.5] | +5.7 [-1.0; +9.7] | +6.2 [-0.0; +13.2] | **inconclusivo** |
+| Vento a 2 m (%) (10.0) | Sudeste | 89 | +2.5 [-0.3; +5.8] | +3.6 [+0.6; +7.5] | +4.0 [+2.6; +7.5] | +4.7 [+1.4; +7.6] | **inconclusivo** |
+| Vento a 2 m (%) (10.0) | Sul | 54 | -6.3 [-10.4; -0.7] | -0.5 [-7.9; +3.4] | +1.1 [-6.2; +3.8] | +0.5 [-5.0; +4.1] | **inconclusivo** |
+| Vento a 2 m (%) (10.0) | Brasil | 246 | +1.1 [-1.6; +3.0] | +4.5 [+1.8; +6.9] | +3.8 [+2.7; +5.4] | +4.1 [+2.1; +6.6] | **inconclusivo** |
+| ETo (%) (5.0) | Norte | 10 | +0.7 [-2.8; +3.5] | +3.4 [+2.0; +8.2] | +2.7 [-0.4; +6.7] | +6.3 [+2.7; +10.1] | **inconclusivo (< 15 estações)** |
+| ETo (%) (5.0) | Nordeste | 20 | +0.1 [-2.8; +2.9] | +1.5 [-0.7; +6.8] | +2.2 [-1.9; +6.8] | +1.1 [-1.8; +5.5] | **inconclusivo** |
+| ETo (%) (5.0) | Centro-Oeste | 15 | +1.0 [-0.8; +2.3] | +2.5 [+0.7; +3.9] | +1.9 [-0.5; +3.7] | +4.9 [+2.2; +8.2] | **inconclusivo** |
+| ETo (%) (5.0) | Sudeste | 58 | +0.4 [-0.3; +1.4] | +1.5 [+0.2; +2.4] | +1.7 [+0.9; +2.3] | +2.1 [+1.1; +3.4] | **inconclusivo** |
+| ETo (%) (5.0) | Sul | 1 | - | - | - | - | **inconclusivo (< 15 estações)** |
+| ETo (%) (5.0) | Brasil | 104 | +0.5 [-0.3; +1.3] | +2.0 [+1.1; +2.6] | +1.7 [+0.9; +2.3] | +2.7 [+1.8; +4.2] | **inconclusivo** |
+
+##### Ano a ano (relato): mediana das estações estáveis de (grade − estação) ou (grade ÷ estação − 1, %), Brasil
+
+**Tmax (°C)**
+
+| Base | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| br | +0.03 | +0.04 | +0.02 | +0.01 | +0.02 | +0.02 | +0.02 | +0.02 | +0.02 | +0.02 | +0.02 | +0.03 | +0.00 | +0.02 | +0.02 |
+| era5 | -1.47 | -1.53 | -1.45 | -1.58 | -1.54 | -1.61 | -1.57 | -1.45 | -1.49 | -1.45 | -1.48 | -1.49 | -1.47 | -1.45 | -1.49 |
+| terraclimate | -0.88 | -0.72 | -0.90 | -0.69 | -0.94 | -1.02 | -0.62 | -0.62 | -0.72 | -0.88 | -1.26 | -1.22 | -1.16 | -1.21 | -1.21 |
+| power | -0.49 | -0.68 | -0.11 | -0.14 | -0.13 | -0.07 | -0.47 | -0.26 | -0.28 | -0.05 | +0.18 | +0.56 | -0.26 | +0.14 | +0.62 |
+
+**Tmin (°C)**
+
+| Base | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| br | +0.04 | +0.02 | +0.01 | +0.01 | +0.01 | +0.02 | +0.01 | -0.01 | +0.00 | +0.01 | +0.00 | +0.01 | +0.01 | +0.01 | +0.02 |
+| era5 | +0.84 | +0.77 | +0.82 | +0.69 | +0.80 | +0.80 | +0.81 | +0.87 | +0.81 | +0.87 | +0.70 | +0.60 | +0.73 | +0.71 | +0.71 |
+| terraclimate | -0.88 | -0.94 | -0.82 | -1.00 | -0.82 | -0.92 | -0.74 | -0.85 | -0.96 | -0.76 | -1.06 | -1.07 | -1.11 | -1.12 | -1.07 |
+| power | +0.24 | +0.18 | +0.31 | +0.30 | +0.37 | +0.45 | +0.32 | +0.32 | +0.34 | +0.41 | +0.59 | +0.53 | +0.22 | +0.56 | +0.61 |
+
+**Umidade relativa (p.p.)**
+
+| Base | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| br | -0.46 | -0.44 | -0.17 | -0.25 | -0.21 | +0.22 | +0.26 | +0.33 | +0.36 | +0.35 | +0.29 | +0.37 | +0.62 | +0.50 | +0.34 |
+| era5 | -1.20 | -1.13 | -1.19 | -0.65 | -0.76 | -0.34 | +0.14 | -0.68 | -0.38 | -0.55 | -1.41 | -1.32 | -2.11 | -1.94 | -2.16 |
+| terraclimate | +0.73 | +0.01 | +1.23 | -0.59 | +2.16 | +0.95 | -0.47 | +1.13 | -0.21 | -2.10 | -0.37 | -2.73 | -0.98 | -1.83 | -1.85 |
+| power | +2.32 | +3.24 | +0.95 | +1.37 | +0.69 | +0.19 | +1.45 | +1.63 | +1.64 | +1.07 | +0.32 | -0.64 | +1.92 | -1.00 | -2.87 |
+
+**VPD (kPa)**
+
+| Base | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| br | +0.02 | +0.01 | +0.01 | +0.01 | +0.01 | -0.00 | -0.00 | -0.01 | -0.01 | -0.01 | -0.01 | -0.01 | -0.02 | -0.02 | -0.01 |
+| era5 | +0.00 | -0.01 | -0.00 | -0.02 | -0.02 | -0.03 | -0.04 | -0.01 | -0.03 | -0.02 | +0.01 | -0.01 | +0.03 | +0.02 | +0.03 |
+| terraclimate | -0.07 | -0.05 | -0.11 | -0.04 | -0.10 | -0.12 | +0.00 | -0.01 | -0.03 | -0.00 | -0.08 | -0.01 | -0.04 | -0.03 | -0.02 |
+| power | -0.09 | -0.12 | -0.04 | -0.06 | -0.03 | -0.02 | -0.07 | -0.06 | -0.06 | -0.05 | -0.01 | +0.04 | -0.06 | +0.06 | +0.12 |
+
+**Radiação (%)**
+
+| Base | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| br | -1.63 | -0.93 | -0.47 | -0.75 | -0.81 | -0.90 | -0.77 | -1.54 | -1.04 | -0.78 | -1.12 | -1.68 | -0.96 | -0.69 | -0.99 |
+| era5 | +1.03 | +0.65 | +1.00 | -0.23 | +0.43 | +2.26 | +0.79 | +0.99 | +0.43 | +1.51 | +2.22 | +3.18 | +1.89 | +3.75 | +3.83 |
+| terraclimate | -10.30 | -10.76 | -10.23 | -12.90 | -12.13 | -9.58 | -10.64 | -11.21 | -12.00 | -12.37 | -10.21 | -11.37 | -10.77 | -8.08 | -8.49 |
+| power | +2.36 | +3.29 | +2.48 | +2.20 | +2.35 | +2.38 | +3.02 | +2.46 | +2.92 | +3.56 | +4.06 | +4.05 | +3.11 | +3.24 | +3.54 |
+
+**Vento a 2 m (%)**
+
+| Base | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| br | -4.88 | -5.19 | -2.99 | -2.41 | -2.24 | +0.49 | +2.88 | +0.22 | -0.02 | -1.30 | +2.37 | +1.45 | +1.87 | +0.80 | +1.10 |
+| era5 | -6.07 | -4.57 | -5.17 | -1.72 | -0.17 | +2.85 | +1.67 | +1.73 | -0.56 | -3.32 | +3.67 | +9.58 | +3.88 | -0.24 | +4.98 |
+| terraclimate | -5.34 | -4.11 | -1.89 | +3.13 | +0.17 | +2.31 | +5.12 | +7.41 | +5.81 | -3.79 | +6.67 | +6.79 | +12.01 | +8.84 | +13.09 |
+| power | +39.75 | +39.02 | +37.47 | +38.11 | +39.91 | +42.94 | +46.13 | +48.11 | +51.23 | +44.15 | +55.47 | +46.26 | +56.85 | +49.36 | +53.74 |
+
+**ETo (%)**
+
+| Base | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| br | +0.07 | -0.21 | -0.05 | -0.38 | -0.24 | -0.28 | -0.32 | +0.73 | +0.15 | -0.04 | +0.74 | -0.58 | +0.29 | +1.10 | +1.24 |
+| era5 | +0.32 | +0.30 | +1.36 | -0.88 | +0.76 | +1.34 | +0.63 | +1.86 | +2.01 | +1.39 | +1.78 | +1.29 | +1.62 | +2.61 | +3.68 |
+| terraclimate | -10.96 | -10.43 | -11.27 | -12.33 | -12.65 | -10.64 | -9.79 | -9.02 | -9.23 | -11.27 | -9.91 | -10.67 | -9.96 | -9.34 | -8.82 |
+| power | +8.14 | +6.54 | +8.62 | +8.06 | +11.46 | +11.29 | +12.09 | +12.78 | +10.21 | +13.29 | +13.34 | +13.50 | +8.60 | +13.33 | +18.34 |
+
+##### Sensibilidade (relatada): regra estrita (≥ 11 meses; ≥ 7 anos em 2010–19 e ≥ 4 em 2020–24)
+
+- Tmax (°C): Brasil inconclusivo (BR -0.00; 92 estações)
+- Tmin (°C): Brasil inconclusivo (BR +0.00; 91 estações)
+- Umidade relativa (p.p.): Brasil inconclusivo (BR +0.57; 61 estações)
+- VPD (kPa): Brasil inconclusivo (BR -0.02; 61 estações)
+- Radiação (%): Brasil inconclusivo (< 30 estações) (BR +0.23; 27 estações)
+- Vento a 2 m (%): Brasil inconclusivo (BR +4.83; 76 estações)
+- ETo (%): Brasil inconclusivo (< 30 estações) (BR +1.72; 20 estações)
+
+### D7: V1.9 (fatores mensais)
+
+Arquivo: `pesquisa/resultados_decisiva/RESULTADOS_D7.md`
+
+#### D7. V1.9: chuva de 2026 corrigida mês a mês pelos pluviômetros (validação cruzada, 2 dobras)
+
+Protocolo `pesquisa/PROTOCOLO_D7_V19_FATORES_MENSAIS.md`. Δ = mediana de δ dos postos (como o D5, p.p.); erro mensal = média do |razão das somas 2026 − 2025| nos meses × regiões com ≥ 10 postos. **Aprovada** se, nas duas dobras, |Δ_V1.9| Brasil ≤ |Δ_V1.8rev| + 1 e ≤ 5; ≥ 4 regiões com |Δ| ≤ 5; erro mensal ≥ 25% menor que o da V1.8 revista.
+
+##### Dobra: calibra em A, confere em B (982 postos)
+
+| Produto | Norte | Nordeste | Centro-Oeste | Sudeste | Sul | Brasil | Erro mensal (p.p.) |
+|---|---|---|---|---|---|---|---|
+| V1.7 | -4.2 | -15.0 | -11.1 | +2.7 | -4.2 | -5.7 | inf |
+| V1.8 revista | -4.2 | -2.3 | -0.6 | +2.7 | +3.4 | -0.2 | inf |
+| V1.9 | +3.6 | +52.8 | +16.4 | +23.5 | +8.4 | +19.6 | inf |
+
+Condições: Brasil ❌; regiões ❌; erro mensal ✅ (inf → inf).
+
+##### Dobra: calibra em B, confere em A (982 postos)
+
+| Produto | Norte | Nordeste | Centro-Oeste | Sudeste | Sul | Brasil | Erro mensal (p.p.) |
+|---|---|---|---|---|---|---|---|
+| V1.7 | +1.6 | -17.3 | -12.4 | +2.4 | -4.2 | -4.2 | 11.5 |
+| V1.8 revista | +1.6 | -6.2 | -3.3 | +2.4 | +2.6 | -0.1 | 9.6 |
+| V1.9 | +17.3 | +22.5 | +7.7 | +35.5 | +20.1 | +23.4 | 22.2 |
+
+Condições: Brasil ❌; regiões ❌; erro mensal ❌ (9.6 → 22.2).
+
+**Resultado: V1.9 REPROVADA** (vai ao responsável; nada é gravado).
+
+##### Fatores com todos os postos (relato)
+
+| Região | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Norte | 1.15 | 0.96 | 1.09 | 1.17 | 1.13 | 1.23 | 1.50 | 1.33 | - | - | - | - |
+| Nordeste | 1.47 | 1.89 | 1.62 | 1.35 | 1.50 | 2.00 | 1.82 | 1.37 | - | - | - | - |
+| Centro-Oeste | 1.28 | 1.32 | 1.26 | 1.34 | 1.40 | 1.33 | - | - | - | - | - | - |
+| Sudeste | 0.99 | 1.56 | 1.26 | 1.13 | 1.23 | 1.37 | 1.93 | 1.67 | - | - | - | - |
+| Sul | 1.22 | 1.65 | 1.01 | 1.10 | 1.40 | 1.09 | - | - | - | - | - | - |
 
 ### D5: pluviômetros da ANA 2026 × V1.7 e V1.8
 
@@ -3542,6 +3799,11 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 
 | Quando | Mudança |
 |---|---|
+| 29/11/2026 22:15 | Registro: D6C (estações convencionais) confirma as automáticas e a V1.8 revista |
+| 29/11/2026 22:15 | Conferência: decisiva_d6c (ok)  |
+| 29/11/2026 22:14 | Conferência: começou decisiva_d6c  |
+| 29/11/2026 22:13 | D6, emenda 3: estações convencionais do INMET (BDMEP, 626 estações, 1961–2026) como segunda rede; valores mensais e tarefa decisiva_d6c na fila |
+| 29/11/2026 21:10 | D7: V1.9 (fatores mensais pelos pluviômetros) reprovada na validação cruzada; fica a V1.8 revista |
 | 29/11/2026 21:09 | D7 congelado: protocolo da V1.9 (chuva de 2026 corrigida mês a mês pelos pluviômetros), antes de rodar |
 | 29/11/2026 21:08 | Dicionário: avisos da verdade de chão (chuva do histórico confirmada pelos pluviômetros; referências 7–11% abaixo desde 2020; desvios de 2026 da V1.7); registro do D6-H (histórico sem degrau em nenhuma variável) |
 | 29/11/2026 21:06 | Conferência: decisiva_d6h (ok)  |

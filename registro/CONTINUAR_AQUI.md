@@ -1,4 +1,24 @@
-# Para continuar numa conversa nova (estado em 29/11/2026, ~17h de Brasília)
+# Para continuar numa conversa nova (estado em 29/11/2026, ~20h de Brasília)
+
+## RESUMO DE 29/11/2026, ~20h (leia primeiro)
+- **Nada gravado no banco.** Histórico 1961–2025 travado; 2026 gravado pela **V1.7** (motor da `main` do sab-motor).
+- **Verdade de chão concluída:** D1 (chuva do histórico confirmada pelos pluviômetros da ANA); D5 (1.964 pluviômetros
+  de 2026); D6 (651 automáticas do INMET 2025–26); D6C (convencionais do BDMEP, confirma); D6-H (histórico 2010–24 sem
+  degrau em nenhuma variável → não corrigir o histórico); D7 (V1.9 mensal REPROVADA).
+- **V1.8 revista** (sab-motor PR #4, branch claude/tender-maxwell-6ka6dt, commit 1d1e675): chuva com fator 1 no N e SE,
+  radiação N × 0,941, vento NE × 0,825, ETo refeita. Simulação de 29/11 limpa nos dias ERA5; único aviso = salto da
+  Tmax na emenda GFS (+2,3 °C, igual à V1.7). **Próximo:** simulação de novo em 30/11 10h07 (agendada) → pedir ao
+  responsável o "pode gravar" → ele junta o PR #4 (juntar = gravar).
+- **Dicionário:** avisos redigidos em `sab_pedido.py` (validacoes-2), entram com o PR validacoes-2 → main.
+- **PR validacoes-2 → main:** ainda não aberto; abrir quando a cadeia `resolucao` terminar (senão a fila da main roda
+  tarefas inacabadas). A vigia faz isso (etapa final do roteiro dela).
+- **Vigia** (trig_01F3KBgVSewNAju9TxZg6zab): **1 vez por dia, 19h43** (pedido do responsável para economizar). Lembretes:
+  30/11 10h07 (simulação V1.8 revista), 21/12 09h37 (CEMADEN, protocolo 01217.009278/2026-17).
+- **Dados no Drive do responsável** (só leitura): pasta SAB_INMET (ZIPs anuais 2010–2026, BDMEP.zip automáticas,
+  "BDMEP conv.zip" convencionais). Entregas: pasta 1ajIRNe… (atualizar SÓ quando ele pedir).
+- **Pendências do responsável:** "pode gravar" da V1.8 revista; juntar os PRs quando avisado; CEMADEN (aguardar).
+- **Próximas ideias (sem pressa):** C3G (garoa de 2026: o pixel tem 1,7× os dias de chuva do posto); M6 da previsão
+  (~24/12); estimador robusto da V1.9 só como teste novo (D7b) com protocolo congelado antes.
 
 ## Cole isto na conversa nova
 > Continue o trabalho do SAB a partir do ponto salvo. Primeiro, só leia (não mude nem dispare nada): no repositório
@@ -45,6 +65,12 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
   nova começa.
 
 ## Decisões (o que já foi decidido e o que espera o responsável)
+- 🔁 **29/11, ~19h30: D6C pronto** (`RESULTADOS_D6C.md`; segunda rede, 626 estações CONVENCIONAIS do INMET pelo
+  BDMEP, emenda 3; poucas com 2026 completo: 16 a 51 por variável). **Confirma as automáticas:** Tmax −0,1 °C, Tmin
+  −0,3, UR −0,7 p.p., radiação +1,3% (Norte +5,1%, 7 estações) no Brasil dentro da tolerância; **vento do Nordeste
+  +17% (viés, 17 estações)** e Brasil +13%, na mesma direção do D6 (+23% no NE); chuva V1.7 −9,2% no Brasil e **V1.8
+  −0,8% (aprovada)**. As duas redes do INMET e a ANA concordam: a V1.8 revista (fator 1 N/SE, radiação N × 0,941,
+  vento NE × 0,825) segue recomendada.
 - ❌ **29/11, ~20h: D7 (V1.9, fatores mensais pelos pluviômetros de 2026) REPROVADA** (`RESULTADOS_D7.md`, protocolo
   congelado 8a72c26). Na metade que confere, a V1.9 passa do ponto (Brasil +19,6 e +23,4 p.p.; NE até +53) contra
   −0,2 e −0,1 da V1.8 revista. Causa provável: o estimador fixado (Σ alvo ÷ Σ V1.7, alvo = posto₂₀₂₆ × BR₂₀₂₅/posto₂₀₂₅

@@ -10,6 +10,9 @@ from datetime import datetime, timedelta, timezone
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRT = timezone(timedelta(hours=-3))
 RESULTADOS = [
+    ('D6C: estações convencionais do INMET 2025–2026', 'pesquisa/resultados_decisiva/RESULTADOS_D6C.md'),
+    ('D6-H: estações estáveis do INMET 2010–2024', 'pesquisa/resultados_decisiva/RESULTADOS_D6H.md'),
+    ('D7: V1.9 (fatores mensais)', 'pesquisa/resultados_decisiva/RESULTADOS_D7.md'),
     ('D5: pluviômetros da ANA 2026 × V1.7 e V1.8', 'pesquisa/resultados_decisiva/RESULTADOS_D5.md'),
     ('D6: estações do INMET 2025–2026 × todas as variáveis', 'pesquisa/resultados_decisiva/RESULTADOS_D6.md'),
     ('D6: validação cruzada dos ajustes de 2026', 'pesquisa/resultados_decisiva/RESULTADOS_D6_VC.md'),
