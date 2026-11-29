@@ -45,6 +45,13 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
   nova começa.
 
 ## Decisões (o que já foi decidido e o que espera o responsável)
+- ❌ **29/11, ~20h: D7 (V1.9, fatores mensais pelos pluviômetros de 2026) REPROVADA** (`RESULTADOS_D7.md`, protocolo
+  congelado 8a72c26). Na metade que confere, a V1.9 passa do ponto (Brasil +19,6 e +23,4 p.p.; NE até +53) contra
+  −0,2 e −0,1 da V1.8 revista. Causa provável: o estimador fixado (Σ alvo ÷ Σ V1.7, alvo = posto₂₀₂₆ × BR₂₀₂₅/posto₂₀₂₅
+  por mês) explode em meses secos de 2025 (denominador pequeno); o erro mensal saiu "inf" numa dobra pelo mesmo motivo.
+  Pela regra, fica a **V1.8 revista**. Um estimador robusto (ex.: mediana por posto, ou razão das somas no ano) só
+  pode entrar como **teste novo, com protocolo próprio congelado antes** (D7b), e declarando que foi pensado depois
+  de ver o D7 falhar.
 - 📐 **29/11, ~19h30: D6-H pronto** (`RESULTADOS_D6H.md`; estações automáticas estáveis do INMET 2010–2024, emenda 2:
   Tmax/Tmin 267, UR 219, vento 246, radiação 136, ETo 104). **O BR-DWGD acompanha as estações sem degrau em 2020 em
   todas as variáveis** (S_BR no Brasil: Tmax 0,0 °C; Tmin 0,0; UR +0,4 p.p.; VPD −0,01 kPa; radiação −0,3%; vento +1,1%;

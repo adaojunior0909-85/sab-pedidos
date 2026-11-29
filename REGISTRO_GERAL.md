@@ -113,7 +113,7 @@ todas as mudanças do repositório) é refeito sozinho pela fila da conferência
 
 ---
 
-# Apêndice automático (refeito em 29/11/2026 18:08, Brasília)
+# Apêndice automático (refeito em 29/11/2026 18:10, Brasília)
 
 ## A. Situação das rotinas automáticas (de `rotinas/PAINEL.md`)
 
@@ -3542,6 +3542,8 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 
 | Quando | Mudança |
 |---|---|
+| 29/11/2026 21:09 | D7 congelado: protocolo da V1.9 (chuva de 2026 corrigida mês a mês pelos pluviômetros), antes de rodar |
+| 29/11/2026 21:08 | Dicionário: avisos da verdade de chão (chuva do histórico confirmada pelos pluviômetros; referências 7–11% abaixo desde 2020; desvios de 2026 da V1.7); registro do D6-H (histórico sem degrau em nenhuma variável) |
 | 29/11/2026 21:06 | Conferência: decisiva_d6h (ok)  |
 | 29/11/2026 21:05 | Conferência: começou decisiva_d6h  |
 | 29/11/2026 21:05 | Conferência: decisiva_d6h (pendente)  |
