@@ -113,7 +113,7 @@ todas as mudanças do repositório) é refeito sozinho pela fila da conferência
 
 ---
 
-# Apêndice automático (refeito em 29/11/2026 16:55, Brasília)
+# Apêndice automático (refeito em 29/11/2026 17:05, Brasília)
 
 ## A. Situação das rotinas automáticas (de `rotinas/PAINEL.md`)
 
@@ -3540,6 +3540,7 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 
 | Quando | Mudança |
 |---|---|
+| 29/11/2026 19:55 | D6 pronto e validação cruzada (radiação N, vento NE, ETo N e NE aprovados); registro atualizado |
 | 29/11/2026 19:54 | Conferência: decisiva_d6 (ok)  |
 | 29/11/2026 19:53 | Conferência: começou decisiva_d6  |
 | 29/11/2026 19:53 | Registro: D5 pronto (V1.8 aprovada no Brasil; piora no Norte e no Sudeste → fator 1 lá) |

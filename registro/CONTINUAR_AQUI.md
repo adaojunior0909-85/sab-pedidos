@@ -19,6 +19,11 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
 - Tudo no Earth Engine é SÓ LEITURA nas validações; o histórico 1961–2025 nunca é regravado.
 - Toda regra de decisão é fixada ANTES de rodar (está no cabeçalho de cada script).
 - Não tentar contornar sites que bloqueiam acesso (INMET).
+- **Google Drive do responsável:** entregas (pacotes `SAB_entrega_final_<data>.zip`, um arquivo só, mesma organização
+  de pastas 01–09 + arquivos da raiz) na pasta https://drive.google.com/drive/folders/1ajIRNe_F91vm0Ax8a90K29c7XkEVuYCl
+  — **atualizar o Drive SÓ quando o responsável pedir**; o GitHub segue atualizado como sempre. Dados do INMET
+  (ZIPs anuais das automáticas, 2010–2026) na pasta SAB_INMET:
+  https://drive.google.com/drive/folders/1P65n8WJ1bsIc0G8wOxnGUbZM0mAXXB4q (só leitura por aqui).
 
 ## Onde fica cada trabalho (branches)
 - **`main`:** o que está no ar (rotinas, fila da conferência, resultados que a fila sobe).
