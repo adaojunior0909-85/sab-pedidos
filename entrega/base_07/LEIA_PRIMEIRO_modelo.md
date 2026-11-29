@@ -3,6 +3,18 @@
 **SAB: Banco de Dados Agrometeorológicos Diários do Brasil (1961–2026)**
 Projeto Earth Engine `clima-492922` · Responsável: RODRIGUES JUNIOR, Adão Alves (UTFPR, Pato Branco)
 
+## ▶ 29/11/2026: A CHUVA DE 2020–2025 CONFIRMADA PELOS PLUVIÔMETROS E A VERDADE DE CHÃO DE 2026
+
+- **A chuva do BR-DWGD desde 2020 está certa** (análise decisiva, `03_GitHub_sab-pedidos/pesquisa/resultados_decisiva/`):
+  1.279 pluviômetros estáveis da ANA (2010–2024) acompanham o BR-DWGD (Brasil −0,6%); as referências de satélite e
+  reanálise ficaram 7 a 11% abaixo dos pluviômetros desde 2020 (D1 = CLIMA); a rede do BR-DWGD não explica o salto (D3).
+  Decisão: manter a chuva do histórico; não aplicar o ajuste M5 na chuva (`DECISAO_FINAL.md`).
+- **V1.8 (sab-motor#4) ainda não juntada:** antes, o **D5** compara 2026 com **todos os pluviômetros da ANA em operação**
+  e o **D6** compara todas as variáveis medidas de 2026 com as **estações automáticas do INMET** (2025 como régua).
+  Protocolos `pesquisa/PROTOCOLO_D5_PLUVIOMETROS_2026.md` e `PROTOCOLO_D6_ESTACOES_INMET.md`, congelados antes dos dados.
+- **Nada foi regravado no banco.** O histórico 1961–2025 continua travado; 2026 continua com a V1.7.
+- Situação do dia a dia e o que espera o responsável: `03_GitHub_sab-pedidos/registro/CONTINUAR_AQUI.md` e `REGISTRO_GERAL.md`.
+
 ## ▶ 25/11/2026: VALIDAÇÕES CONTRA REFERÊNCIAS DE FORA E CONFERÊNCIA FINAL AUTOMÁTICA
 
 **O registro completo do projeto, do início do código até hoje, está em `REGISTRO_GERAL.md`** (na raiz desta pasta e

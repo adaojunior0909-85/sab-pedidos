@@ -1,4 +1,4 @@
-# Para continuar numa conversa nova (estado em 26/11/2026, ~11h30 de Brasília)
+# Para continuar numa conversa nova (estado em 29/11/2026, ~17h de Brasília)
 
 ## Cole isto na conversa nova
 > Continue o trabalho do SAB a partir do ponto salvo. Primeiro, só leia (não mude nem dispare nada): no repositório
@@ -40,6 +40,23 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
   nova começa.
 
 ## Decisões (o que já foi decidido e o que espera o responsável)
+- 🧭 **29/11, ~17h: verdade de chão para 2026 e para as outras variáveis (pedidos do responsável).**
+  (a) **INMET:** recusa acesso de servidores fora do Brasil ("Empty reply from server" nos 3 endereços, 29/11); não se
+  contorna (nem VPN nem proxy). O responsável baixou do portal os ZIPs das automáticas **2025** (595 estações) e
+  **2026 até 31/10** (634) e pôs no Drive dele (pasta SAB_INMET, link compartilhado); falta pedir **2010–2024** para o
+  D6-H (degrau de 2020 nas outras variáveis). NOAA: GSOD parou em ago/2025; GHCN-D só 7 estações BR com Tmax em 2026.
+  (b) **D5 congelado** (`pesquisa/PROTOCOLO_D5_PLUVIOMETROS_2026.md`, 05396a0): todos os pluviômetros da ANA em operação
+  (13.437 no inventário, sem limite por estado, valores diários 2025–2026); δ por posto = (2026 ÷ posto) − (BR-DWGD 2025
+  ÷ posto), tira o erro ponto × pixel; regra da V1.8 (aprovada / piora / ajuste V1.9 / sem ganho). Séries baixadas
+  DAQUI (a ANA responde fora da fila); a grade e a análise vão pela fila (`decisiva_d5`).
+  (c) **D6 congelado** (`pesquisa/PROTOCOLO_D6_ESTACOES_INMET.md`, 36639a2): Tmax, Tmin, UR, VPD, radiação, vento, ETo e
+  chuva de 2026 contra as estações do INMET, com 2025 como régua; tolerâncias e validação cruzada fixadas.
+  (d) **CEMADEN:** o download público pede CAPTCHA por município e mês (não se automatiza); a API (sws.cemaden.gov.br)
+  pede cadastro e token do responsável → pedido ao responsável.
+  (e) Os pacotes `SAB_entrega_final_2026-11-24` e `2026-11-25` enviados pelo responsável foram conferidos arquivo por
+  arquivo: todos os 860 arquivos de projeto já estão no histórico do GitHub (só diferem os gerados: 00_LEIA_PRIMEIRO e
+  SHA256SUMS). A `main` foi juntada no `validacoes-2` (e26f2aa) e um pacote novo foi montado em 29/11.
+  **Antes de qualquer correção:** esperar D5 e D6; nada é gravado sem autorização.
 - 🗂️ **PLANO REORGANIZADO (29/11, 15h20, pedido do responsável depois de ficar sem limite de quinta a domingo).**
   Feito/OK de 26 a 29/11: motor da noite 27, 28, 29 ✅ (26 refeito à mão); acerto da previsão todo dia ✅ (agendamento
   do GitHub voltou); prévia da V1.8 ✅ (passou, chuva +12%); análise decisiva D1 ✅ (CLIMA), D2 ✅, D3 ✅ (29/11: a
