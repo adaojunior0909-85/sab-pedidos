@@ -1,4 +1,24 @@
-# Para continuar numa conversa nova (estado em 29/11/2026, ~17h de Brasília)
+# Para continuar numa conversa nova (estado em 29/11/2026, ~20h de Brasília)
+
+## RESUMO DE 29/11/2026, ~20h (leia primeiro)
+- **Nada gravado no banco.** Histórico 1961–2025 travado; 2026 gravado pela **V1.7** (motor da `main` do sab-motor).
+- **Verdade de chão concluída:** D1 (chuva do histórico confirmada pelos pluviômetros da ANA); D5 (1.964 pluviômetros
+  de 2026); D6 (651 automáticas do INMET 2025–26); D6C (convencionais do BDMEP, confirma); D6-H (histórico 2010–24 sem
+  degrau em nenhuma variável → não corrigir o histórico); D7 (V1.9 mensal REPROVADA).
+- **V1.8 revista** (sab-motor PR #4, branch claude/tender-maxwell-6ka6dt, commit 1d1e675): chuva com fator 1 no N e SE,
+  radiação N × 0,941, vento NE × 0,825, ETo refeita. Simulação de 29/11 limpa nos dias ERA5; único aviso = salto da
+  Tmax na emenda GFS (+2,3 °C, igual à V1.7). **Próximo:** simulação de novo em 30/11 10h07 (agendada) → pedir ao
+  responsável o "pode gravar" → ele junta o PR #4 (juntar = gravar).
+- **Dicionário:** avisos redigidos em `sab_pedido.py` (validacoes-2), entram com o PR validacoes-2 → main.
+- **PR validacoes-2 → main:** ainda não aberto; abrir quando a cadeia `resolucao` terminar (senão a fila da main roda
+  tarefas inacabadas). A vigia faz isso (etapa final do roteiro dela).
+- **Vigia** (trig_01F3KBgVSewNAju9TxZg6zab): **1 vez por dia, 19h43** (pedido do responsável para economizar). Lembretes:
+  30/11 10h07 (simulação V1.8 revista), 21/12 09h37 (CEMADEN, protocolo 01217.009278/2026-17).
+- **Dados no Drive do responsável** (só leitura): pasta SAB_INMET (ZIPs anuais 2010–2026, BDMEP.zip automáticas,
+  "BDMEP conv.zip" convencionais). Entregas: pasta 1ajIRNe… (atualizar SÓ quando ele pedir).
+- **Pendências do responsável:** "pode gravar" da V1.8 revista; juntar os PRs quando avisado; CEMADEN (aguardar).
+- **Próximas ideias (sem pressa):** C3G (garoa de 2026: o pixel tem 1,7× os dias de chuva do posto); M6 da previsão
+  (~24/12); estimador robusto da V1.9 só como teste novo (D7b) com protocolo congelado antes.
 
 ## Cole isto na conversa nova
 > Continue o trabalho do SAB a partir do ponto salvo. Primeiro, só leia (não mude nem dispare nada): no repositório

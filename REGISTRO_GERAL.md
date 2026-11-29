@@ -113,7 +113,7 @@ todas as mudanças do repositório) é refeito sozinho pela fila da conferência
 
 ---
 
-# Apêndice automático (refeito em 29/11/2026 19:15, Brasília)
+# Apêndice automático (refeito em 29/11/2026 19:46, Brasília)
 
 ## A. Situação das rotinas automáticas (de `rotinas/PAINEL.md`)
 
@@ -3799,6 +3799,7 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 
 | Quando | Mudança |
 |---|---|
+| 29/11/2026 22:15 | Registro: D6C (estações convencionais) confirma as automáticas e a V1.8 revista |
 | 29/11/2026 22:15 | Conferência: decisiva_d6c (ok)  |
 | 29/11/2026 22:14 | Conferência: começou decisiva_d6c  |
 | 29/11/2026 22:13 | D6, emenda 3: estações convencionais do INMET (BDMEP, 626 estações, 1961–2026) como segunda rede; valores mensais e tarefa decisiva_d6c na fila |

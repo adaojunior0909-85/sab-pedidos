@@ -13,6 +13,12 @@ Projeto Earth Engine `clima-492922` · Responsável: RODRIGUES JUNIOR, Adão Alv
   e o **D6** compara todas as variáveis medidas de 2026 com as **estações automáticas do INMET** (2025 como régua).
   Protocolos `pesquisa/PROTOCOLO_D5_PLUVIOMETROS_2026.md` e `PROTOCOLO_D6_ESTACOES_INMET.md`, congelados antes dos dados.
 - **Nada foi regravado no banco.** O histórico 1961–2025 continua travado; 2026 continua com a V1.7.
+- **Atualização das 20h (29/11):** D5 (1.964 pluviômetros da ANA de 2026), D6 (651 estações automáticas do INMET),
+  D6C (estações convencionais do BDMEP) e D6-H (INMET 2010–2024) prontos: **o histórico não precisa de correção em
+  nenhuma variável**; em 2026, a **V1.8 revista** (chuva com fator 1 no Norte e no Sudeste, radiação do Norte × 0,941,
+  vento do Nordeste × 0,825) leva a chuva a −0,1 ponto dos pluviômetros e passou na simulação; **espera o "pode
+  gravar"** (PR #4 do sab-motor; a pasta 04 desta entrega traz o motor em uso, a V1.7). A V1.9 (fatores mensais)
+  foi reprovada. Avisos novos no dicionário dos pedidos. Resultados: `03_GitHub_sab-pedidos/pesquisa/resultados_decisiva/`.
 - Situação do dia a dia e o que espera o responsável: `03_GitHub_sab-pedidos/registro/CONTINUAR_AQUI.md` e `REGISTRO_GERAL.md`.
 
 ## ▶ 25/11/2026: VALIDAÇÕES CONTRA REFERÊNCIAS DE FORA E CONFERÊNCIA FINAL AUTOMÁTICA
