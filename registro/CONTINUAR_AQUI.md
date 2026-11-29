@@ -45,6 +45,12 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
   nova começa.
 
 ## Decisões (o que já foi decidido e o que espera o responsável)
+- 🔁 **29/11, ~19h30: D6C pronto** (`RESULTADOS_D6C.md`; segunda rede, 626 estações CONVENCIONAIS do INMET pelo
+  BDMEP, emenda 3; poucas com 2026 completo: 16 a 51 por variável). **Confirma as automáticas:** Tmax −0,1 °C, Tmin
+  −0,3, UR −0,7 p.p., radiação +1,3% (Norte +5,1%, 7 estações) no Brasil dentro da tolerância; **vento do Nordeste
+  +17% (viés, 17 estações)** e Brasil +13%, na mesma direção do D6 (+23% no NE); chuva V1.7 −9,2% no Brasil e **V1.8
+  −0,8% (aprovada)**. As duas redes do INMET e a ANA concordam: a V1.8 revista (fator 1 N/SE, radiação N × 0,941,
+  vento NE × 0,825) segue recomendada.
 - ❌ **29/11, ~20h: D7 (V1.9, fatores mensais pelos pluviômetros de 2026) REPROVADA** (`RESULTADOS_D7.md`, protocolo
   congelado 8a72c26). Na metade que confere, a V1.9 passa do ponto (Brasil +19,6 e +23,4 p.p.; NE até +53) contra
   −0,2 e −0,1 da V1.8 revista. Causa provável: o estimador fixado (Σ alvo ÷ Σ V1.7, alvo = posto₂₀₂₆ × BR₂₀₂₅/posto₂₀₂₅
