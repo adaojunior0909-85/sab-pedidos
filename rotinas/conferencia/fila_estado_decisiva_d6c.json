@@ -166,7 +166,10 @@
  },
  "decisiva_d6c": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "29/11 19:14"
+  "situacao": "ok",
+  "inicio": "29/11 19:14",
+  "fim": "29/11 19:15",
+  "minutos": 1,
+  "codigo": 0
  }
 }
