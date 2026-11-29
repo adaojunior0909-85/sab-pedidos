@@ -70,5 +70,10 @@
   "fim": "29/11 20:30",
   "minutos": 17,
   "codigo": 0
+ },
+ "k26_rodada3": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "29/11 20:30"
  }
 }
