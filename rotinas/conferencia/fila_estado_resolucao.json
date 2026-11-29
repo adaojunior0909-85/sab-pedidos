@@ -37,11 +37,9 @@
   "inicio": "25/11 04:15"
  },
  "resolucao": {
-  "situacao": "pendente",
-  "tentativas": 0,
-  "inicio": "29/11 15:15",
-  "fim": "29/11 20:30",
-  "codigo": "tempo"
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "29/11 20:30"
  },
  "multifonte_gldas21": {
   "tentativas": 1,
@@ -101,5 +99,74 @@
   "fim": "26/11 14:41",
   "minutos": 0,
   "codigo": 1
+ },
+ "metodo_2026_A": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "25/11 03:41",
+  "fim": "25/11 04:43",
+  "minutos": 62,
+  "codigo": 0
+ },
+ "metodo_2026_B": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "25/11 04:43",
+  "fim": "25/11 06:47",
+  "minutos": 123,
+  "codigo": 0
+ },
+ "k26_rodada7": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "25/11 17:06",
+  "fim": "25/11 18:25",
+  "minutos": 79,
+  "codigo": 0
+ },
+ "k26_rodada1": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "26/11 19:23",
+  "fim": "26/11 20:02",
+  "minutos": 39,
+  "codigo": 0
+ },
+ "k26_rodada2": {
+  "tentativas": 5,
+  "situacao": "rodando",
+  "inicio": "29/11 18:18"
+ },
+ "decisiva_d5": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "29/11 16:51",
+  "fim": "29/11 16:51",
+  "minutos": 1,
+  "codigo": 0
+ },
+ "decisiva_d6": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "29/11 16:53",
+  "fim": "29/11 16:54",
+  "minutos": 1,
+  "codigo": 0
+ },
+ "decisiva_d6h": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "29/11 18:05",
+  "fim": "29/11 18:06",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "decisiva_d6c": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "29/11 19:14",
+  "fim": "29/11 19:15",
+  "minutos": 1,
+  "codigo": 0
  }
 }
