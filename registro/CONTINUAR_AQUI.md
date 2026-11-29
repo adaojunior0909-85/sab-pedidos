@@ -64,6 +64,10 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
     da operação, com o cadastro. **Quando chegar:** login → segredos `CEMADEN_EMAIL` e `CEMADEN_SENHA` no GitHub
     (sab-pedidos → Settings → Secrets and variables → Actions) e rotina na fila; CSV → Drive SAB_INMET/cemaden.
     Uso: entrar no D5 (chuva 2026) junto com a ANA e o INMET.
+  - **BDMEP, 1ª entrega (29/11, Drive SAB_INMET/BDMEP.zip, 690 arquivos):** veio só de estações AUTOMÁTICAS (códigos
+    A/B/F; diários 2000 → 29/11/2026, sem radiação; A501 e A720 sem dado). Serve para estender 2026 até novembro e
+    conferir a nossa conta horária → diária; NÃO traz as convencionais (códigos numéricos, ex. 83377). Pedido novo
+    ao responsável: refazer no BDMEP marcando "Estações Convencionais".
   - **INMET convencionais (BDMEP):** pedido feito pelo responsável em 29/11 (diários, 1961 até hoje, todas as
     variáveis), em processamento no INMET; o link chega por e-mail → Drive SAB_INMET/convencionais. Uso: D6-H para
     1961–2009 e segunda rede independente.

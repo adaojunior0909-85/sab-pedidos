@@ -3542,6 +3542,8 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 
 | Quando | Mudança |
 |---|---|
+| 29/11/2026 20:52 | Registro: simulação da V1.8 revista (prévia passou nos dias ERA5; único aviso é o salto da Tmax na emenda GFS, já presente na V1.7) |
+| 29/11/2026 20:52 | Conferência: começou decisiva_d6h  |
 | 29/11/2026 20:51 | D6-H: a análise espera a POWER completa (baixada fora da fila); a grade pode começar antes |
 | 29/11/2026 20:51 | D6-H: emenda 2 (estação estável = ≥ 6 anos válidos em 2010–19 e ≥ 3 em 2020–24, antes de comparar), script e tarefa na fila; D5: sensibilidade da rede da ANA corrigida (sigla SGB-CPRM) e relato da V1.8 revista (Brasil −0,1 p.p.) |
 | 29/11/2026 20:41 | Registro: pedidos de dados em andamento (CEMADEN, Informa.BR protocolo 01217.009278/2026-17, prazo 21/12/2026; INMET convencionais pelo BDMEP) |
