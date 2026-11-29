@@ -1,0 +1,3 @@
+Arquivos do portal do INMET (Dados Históricos, automáticas) baixados pelo responsável em 29/11/2026
+14988d0b736ba969b48881589f602f3a6d7e97b95bd1de934456851fdac2cb89  2025.zip
+e50640dee9556273fcdf02874fc88518c5a82a377e3780eb0fcdf202cb9006fd  2026.zip

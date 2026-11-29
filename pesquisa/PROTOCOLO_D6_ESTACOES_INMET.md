@@ -72,3 +72,10 @@ O mesmo teste do D1 com estações estáveis do INMET (≥ 11 meses válidos em 
 ## Ordem e saída
 1. Estações (local, dos ZIPs) → 2. grade pela fila → 3. análise. `pesquisa/resultados_decisiva/RESULTADOS_D6.md` e
 `pesquisa/resultados_decisiva/d6/`.
+
+## Emenda 1 (29/11/2026, ~17h30, ANTES de qualquer comparação com a grade; só o formato dos arquivos foi lido)
+O INMET deixa a radiação horária **em branco** quando não há sol (de noite e, em parte dos dias, às 09 e às 22 UTC, no
+amanhecer e no anoitecer): na estação A001, a hora 09 UTC tem valor em 25% dos dias e a 22 UTC em 54%, as de 10 a 21 UTC
+em ~100%. A regra "todas as horas de 09 a 22 UTC" jogaria fora ~3/4 dos dias por falta que não é falta. Fica: **dia
+válido na radiação = todas as horas de 10 a 21 UTC com valor; as horas em branco fora disso contam como 0**. O resto do
+protocolo não muda.
