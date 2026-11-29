@@ -45,6 +45,17 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
   nova começa.
 
 ## Decisões (o que já foi decidido e o que espera o responsável)
+- 📐 **29/11, ~19h30: D6-H pronto** (`RESULTADOS_D6H.md`; estações automáticas estáveis do INMET 2010–2024, emenda 2:
+  Tmax/Tmin 267, UR 219, vento 246, radiação 136, ETo 104). **O BR-DWGD acompanha as estações sem degrau em 2020 em
+  todas as variáveis** (S_BR no Brasil: Tmax 0,0 °C; Tmin 0,0; UR +0,4 p.p.; VPD −0,01 kPa; radiação −0,3%; vento +1,1%;
+  ETo +0,5%). As referências derivam pouco (UR −1,2 a −2,1 p.p.; vento +4%; ETo +2 a +3%; Tmax TerraClimate −0,4 e
+  POWER +0,4), quase sempre abaixo da tolerância → regra "inconclusivo" (CLIMA só na Tmax do Centro-Oeste). Ressalva:
+  as estações do INMET entram no BR-DWGD (no ponto da estação a grade tende a ela). **Decisão recomendada: não corrigir
+  o histórico 1961–2025 em nenhuma variável; só os avisos.** A estação C891 (CRIOSFERA, Antártica, cadastrada como SP)
+  ficou fora por não ser estável; tirar das próximas.
+- 📝 **29/11: avisos do dicionário redigidos** em `sab_pedido.py` (Precipitacao_mm, Umidade_Relativa_Porc, Vento_ms,
+  Radiacao_Solar_MJ_m2, Evapotranspiracao_Potencial_mm; só texto; testes OK); entram na `main` pelo PR do validacoes-2
+  (o responsável junta). O painel do Earth Engine (06_painel) tem o próprio dicionário: atualizar junto na próxima versão.
 - 🧪 **29/11, ~18h: V1.8 REVISTA, SIMULAÇÃO (sab-motor, branch claude/tender-maxwell-6ka6dt, commit 1d1e675; PR #4;
   Actions run 46308553997, modo simular; nada gravado).** Mudanças: chuva com fator 1 no Norte e no Sudeste (D5);
   radiação do Norte × 0,941 e vento do Nordeste × 0,825 (D6, validação cruzada); ETo refeita; ET real/transpiração só

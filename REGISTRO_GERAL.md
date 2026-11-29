@@ -113,7 +113,7 @@ todas as mudanças do repositório) é refeito sozinho pela fila da conferência
 
 ---
 
-# Apêndice automático (refeito em 29/11/2026 17:52, Brasília)
+# Apêndice automático (refeito em 29/11/2026 18:08, Brasília)
 
 ## A. Situação das rotinas automáticas (de `rotinas/PAINEL.md`)
 
@@ -3542,6 +3542,11 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 
 | Quando | Mudança |
 |---|---|
+| 29/11/2026 21:06 | Conferência: decisiva_d6h (ok)  |
+| 29/11/2026 21:05 | Conferência: começou decisiva_d6h  |
+| 29/11/2026 21:05 | Conferência: decisiva_d6h (pendente)  |
+| 29/11/2026 20:56 | D6-H, etapa 2: NASA POWER mensal no ponto das 599 estações (2010–2024, completo) |
+| 29/11/2026 20:52 | Registro: 1ª entrega do BDMEP (só automáticas); falta pedir as convencionais |
 | 29/11/2026 20:52 | Registro: simulação da V1.8 revista (prévia passou nos dias ERA5; único aviso é o salto da Tmax na emenda GFS, já presente na V1.7) |
 | 29/11/2026 20:52 | Conferência: começou decisiva_d6h  |
 | 29/11/2026 20:51 | D6-H: a análise espera a POWER completa (baixada fora da fila); a grade pode começar antes |
