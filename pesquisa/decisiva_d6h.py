@@ -69,6 +69,10 @@ def power():
             pd.DataFrame(linhas).to_csv(arq, index=False)
             print(f'   POWER: {k + 1} de {len(est)}', flush=True)
     pd.DataFrame(linhas).to_csv(arq, index=False)
+    feitos = pd.DataFrame(linhas).codigo.nunique()
+    print(f'   POWER: {feitos} de {len(est)} estações', flush=True)
+    if feitos == len(est):
+        open(os.path.join(DH, 'POWER_PRONTO'), 'w').write(time.strftime('%d/%m/%Y %H:%M UTC\n'))
 
 
 # ------------------------------------------------------------------ 3. grade (Earth Engine)
@@ -345,6 +349,9 @@ def main():
         return analise()
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
     grade(limite)
+    if not os.path.exists(os.path.join(DH, 'POWER_PRONTO')):      # a POWER é baixada fora da fila (etapa 2)
+        print('   POWER ainda não está completa: análise na próxima rodada.', flush=True)
+        raise SystemExit(3)
     analise()
 
 
