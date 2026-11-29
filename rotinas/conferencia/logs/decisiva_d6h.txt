@@ -1,0 +1,19 @@
+
+===== 29/11/2026 17:52 (Brasília), tentativa 1 =====
+código: commit 4099d2834a842a63960d8a7214271cb1c66f093f | earthengine-api 1.7.51 | Python 3.12.16
+   grade 2010: 599 estações
+   grade 2011: 599 estações
+   grade 2012: 599 estações
+   grade 2013: 599 estações
+   grade 2014: 599 estações
+   grade 2015: 599 estações
+   grade 2016: 599 estações
+   grade 2017: 599 estações
+   grade 2018: 599 estações
+   grade 2019: 599 estações
+   grade 2020: 599 estações
+   grade 2021: 599 estações
+   grade 2022: 599 estações
+   grade 2023: 599 estações
+   grade 2024: 599 estações
+   POWER ainda não está completa: análise na próxima rodada.
