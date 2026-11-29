@@ -40,6 +40,15 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
   nova começa.
 
 ## Decisões (o que já foi decidido e o que espera o responsável)
+- 🌡️ **29/11, ~19h: D6 pronto** (`RESULTADOS_D6.md` e `RESULTADOS_D6_VC.md`; 651 estações do INMET, ~200–340 por
+  variável, jan–out/2026). **OK no Brasil e em todas as regiões:** Tmax (+0,1 °C), Tmin (−0,1), UR (−1,5 p.p.; todas as
+  regiões entre −0,4 e −2,5), VPD (+0,04 kPa). **Viés em 2026:** radiação no Norte (+6,4%), vento no Nordeste (+23%),
+  ETo no Norte (+5,5%) e no Nordeste (+8,7%); a validação cruzada aprovou os 4 ajustes (radiação N × 0,941; vento NE
+  × 0,825; ETo N × 0,928 e NE × 0,923), com poucas estações (12 a 22 por metade). Chuva pelo INMET (139 estações, poucas
+  por região): V1.7 −6% no Brasil (CO −21, NE −23); V1.8 aprovada no Brasil; **Norte piora nas duas redes**; Sudeste e Sul
+  discordam da ANA (amostras de 65 e 15 estações contra 567 e 310 postos). Recomendação: fator 1 no Norte e no Sudeste
+  na V1.8 (ANA pesa mais); corrigir radiação N e vento NE na mesma versão e reconferir a ETo (que depende dos dois) antes
+  de ajustar a ETo à parte. Tudo vai ao responsável; nada gravado.
 - 📏 **29/11, ~18h: D5 pronto** (`pesquisa/resultados_decisiva/RESULTADOS_D5.md`; 1.964 pluviômetros da ANA, jan–ago/2026,
   todos brutos; Paraná sem posto usável). Δ (2026 contra o padrão do BR-DWGD de 2025, p.p.): **V1.7** Brasil −5,1;
   Nordeste −15,8; Centro-Oeste −11,6; Sul −4,2; Norte −1,0; Sudeste +2,4. **V1.8** Brasil +3,1 (aprovada); Nordeste
