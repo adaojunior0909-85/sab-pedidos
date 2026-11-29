@@ -112,7 +112,7 @@ todas as mudanças do repositório) é refeito sozinho pela fila da conferência
 
 ---
 
-# Apêndice automático (refeito em 26/11/2026 20:01, Brasília)
+# Apêndice automático (refeito em 29/11/2026 15:14, Brasília)
 
 ## A. Situação das rotinas automáticas (de `rotinas/PAINEL.md`)
 
@@ -3267,6 +3267,17 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 
 | Quando | Mudança |
 |---|---|
+| 29/11/2026 18:14 | resolucao: mês que o Earth Engine não fecha (MODIS Terra 09/2003) é pulado e registrado em vez de parar a tarefa; resolucao e decisiva_d3 zeradas para rodar de novo |
+| 27/11/2026 10:11 | Conferência: resolucao (falhou)  |
+| 27/11/2026 09:47 | Conferência: começou resolucao  |
+| 27/11/2026 09:47 | Conferência: resolucao (pendente)  |
+| 27/11/2026 09:23 | Conferência: começou resolucao  |
+| 27/11/2026 09:23 | Conferência: resolucao (pendente)  |
+| 27/11/2026 06:27 | Conferência: começou resolucao  |
+| 27/11/2026 06:26 | Conferência: resolucao (pendente)  |
+| 27/11/2026 01:11 | Conferência: começou resolucao  |
+| 27/11/2026 01:10 | Conferência: resolucao (pendente)  |
+| 26/11/2026 23:01 | Análise decisiva: D1 = CLIMA (1.279 pluviômetros estáveis: o BR-DWGD acompanha os postos; todas as referências 7–11% abaixo desde 2020); decisão final: manter a chuva do BR-DWGD, V1.8 na direção certa |
 | 26/11/2026 22:59 | Conferência: decisiva_d1 (ok)  |
 | 26/11/2026 22:45 | Conferência: começou decisiva_d1  |
 | 26/11/2026 22:45 | Conferência: decisiva_d1 (pendente)  |

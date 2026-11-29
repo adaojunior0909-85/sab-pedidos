@@ -40,6 +40,11 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
   nova começa.
 
 ## Decisões (o que já foi decidido e o que espera o responsável)
+- 🔧 **29/11, 15h15 (vigia):** motor da noite OK em 27, 28 e 29/11; acerto da previsão rodando todo dia (agendamento
+  do GitHub voltou); `resolucao` tinha parado em 27/11 (MODIS Terra 09/2003 estoura o tempo do Earth Engine): o mês é
+  pulado e registrado em `pesquisa/resultados_resolucao/MESES_PULADOS.txt`; `resolucao` e `decisiva_d3` (nova
+  tentativa do download do Drive) disparadas de novo. Continua esperando o responsável: V1.8 / C3G (a análise
+  decisiva recomenda juntar a V1.8; o M5 da chuva NÃO deve ser aplicado).
 - ✅⚖️ **26/11, ~20h: ANÁLISE DECISIVA — D1 PRONTO: veredito CLIMA.** 1.279 pluviômetros estáveis da ANA (2010–2024):
   o BR-DWGD acompanha os postos (Brasil −0,6%), e TODAS as referências ficam 7–11% abaixo deles desde 2020 (CHIRPS
   −9,2, ERA5 −7,1, IMERG −10,4, PERSIANN −8,0, TerraClimate −10,6; IC inteiro < 0). Regra: CLIMA em Brasil, N, NE, CO,
