@@ -18,7 +18,7 @@ Projeto Earth Engine `clima-492922` · Responsável: RODRIGUES JUNIOR, Adão Alv
   nenhuma variável**; em 2026, a **V1.8 revista** (chuva com fator 1 no Norte e no Sudeste, radiação do Norte × 0,941,
   vento do Nordeste × 0,825) leva a chuva a −0,1 ponto dos pluviômetros e passou na simulação; **espera o "pode
   gravar"** (PR #4 do sab-motor; a pasta 04 desta entrega traz o motor em uso, a V1.7). A V1.9 (fatores mensais)
-  foi reprovada. Avisos novos no dicionário dos pedidos. Resultados: `03_GitHub_sab-pedidos/pesquisa/resultados_decisiva/`.
+  foi reprovada. Avisos novos do dicionário redigidos (rascunho em `registro/RASCUNHO_AVISOS_DICIONARIO.md`). Resultados: `03_GitHub_sab-pedidos/pesquisa/resultados_decisiva/`.
 - Situação do dia a dia e o que espera o responsável: `03_GitHub_sab-pedidos/registro/CONTINUAR_AQUI.md` e `REGISTRO_GERAL.md`.
 
 ## ▶ 25/11/2026: VALIDAÇÕES CONTRA REFERÊNCIAS DE FORA E CONFERÊNCIA FINAL AUTOMÁTICA
