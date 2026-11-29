@@ -1,0 +1,17 @@
+codigo,ano,mes,nivel,completo,status1,chuva,dias_chuva
+1757003,2026,4,1,True,True,193.39999999999998,7.0
+1757003,2026,3,1,True,True,293.59999999999997,11.0
+1757003,2026,2,1,True,True,167.6,9.0
+1757003,2026,1,1,True,True,119.4,6.0
+1757003,2025,12,1,False,False,,
+1757003,2025,11,1,False,False,,
+1757003,2025,10,1,True,True,11.0,2.0
+1757003,2025,9,1,False,False,,
+1757003,2025,8,1,False,False,,
+1757003,2025,7,1,True,True,0.0,0.0
+1757003,2025,6,1,False,False,,
+1757003,2025,5,1,False,False,,
+1757003,2025,4,1,False,False,,
+1757003,2025,3,1,False,False,,
+1757003,2025,2,1,False,False,,
+1757003,2025,1,1,False,False,,

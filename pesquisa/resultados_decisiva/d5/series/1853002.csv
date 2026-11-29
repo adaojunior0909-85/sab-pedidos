@@ -1,0 +1,16 @@
+codigo,ano,mes,nivel,completo,status1,chuva,dias_chuva
+1853002,2026,6,1,True,True,14.1,5.0
+1853002,2026,5,1,False,False,,
+1853002,2026,1,1,False,False,,
+1853002,2025,12,1,True,True,0.5,0.0
+1853002,2025,11,1,True,True,20.8,9.0
+1853002,2025,10,1,True,True,28.999999999999996,7.0
+1853002,2025,9,1,True,True,8.4,4.0
+1853002,2025,8,1,True,True,1.1,1.0
+1853002,2025,7,1,True,True,0.0,0.0
+1853002,2025,6,1,True,True,8.0,4.0
+1853002,2025,5,1,False,False,,
+1853002,2025,4,1,False,False,,
+1853002,2025,3,1,False,False,,
+1853002,2025,2,1,False,False,,
+1853002,2025,1,1,False,False,,

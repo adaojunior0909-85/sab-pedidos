@@ -1,0 +1,17 @@
+codigo,ano,mes,nivel,completo,status1,chuva,dias_chuva
+169000,2026,6,1,False,False,,
+169000,2026,5,1,False,False,,
+169000,2026,4,1,True,True,380.4,13.0
+169000,2026,3,1,True,True,275.2,8.0
+169000,2026,2,1,True,True,76.1,5.0
+169000,2026,1,1,False,False,,
+169000,2025,12,1,False,False,,
+169000,2025,11,1,False,False,,
+169000,2025,8,1,False,False,,
+169000,2025,7,1,False,False,,
+169000,2025,6,1,False,False,,
+169000,2025,5,1,False,False,,
+169000,2025,4,1,False,False,,
+169000,2025,3,1,False,False,,
+169000,2025,2,1,True,True,717.0000000000001,21.0
+169000,2025,1,1,False,False,,
