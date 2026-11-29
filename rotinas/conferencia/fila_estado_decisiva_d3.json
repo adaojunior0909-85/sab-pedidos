@@ -96,8 +96,11 @@
   "inicio": "26/11 14:40"
  },
  "decisiva_d3": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "29/11 15:15"
+  "inicio": "29/11 15:15",
+  "fim": "29/11 15:16",
+  "minutos": 1,
+  "codigo": 0
  }
 }
