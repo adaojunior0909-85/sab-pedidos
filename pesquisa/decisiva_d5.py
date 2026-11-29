@@ -104,7 +104,7 @@ def serie(cod):
     return pd.DataFrame(list(m.values()))
 
 
-def series(inv, limite, workers=4):
+def series(inv, limite, workers=int(os.environ.get('D5_WORKERS') or 4)):
     os.makedirs(os.path.join(D5, 'series'), exist_ok=True)
     feito = os.path.join(D5, 'consultados.csv')
     cons = pd.read_csv(feito) if os.path.exists(feito) else pd.DataFrame(columns=['codigo', 'meses_2026', 'pareados'])
