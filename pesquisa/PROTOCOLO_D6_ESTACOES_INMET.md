@@ -90,3 +90,13 @@ estações por região e 30 no Brasil (como no D6); NASA POWER mensal no ponto (
 ALLSKY_SFC_SW_DWN; VPD e ETo FAO-56 feitos com elas); ERA5-Land pelo DAILY_AGGR (média do mês dos valores diários; UR do
 ponto de orvalho; vento das componentes × 0,748, como o motor; ETo FAO-56 com as médias mensais); TerraClimate (tmmx,
 tmmn, vpd, vs × 0,748, srad, pet; UR = vap ÷ e_s). A chuva não entra (decidida no D1).
+
+## Emenda 3 (29/11/2026, ~19h20, ANTES de qualquer comparação das convencionais com a grade): a rede CONVENCIONAL
+O responsável obteve no BDMEP os diários das **estações convencionais** do INMET (626 estações, 1961 → 29/11/2026;
+Drive SAB_INMET/"BDMEP conv.zip"). Entram no D6 como **segunda rede, independente das automáticas** (sensibilidade
+relatada; a decisão continua a das automáticas, salvo se as duas redes discordarem, o que vai ao responsável).
+Mesmas regras do D6 (mês válido com ≥ 25 dias; chuva com todos os dias; δ de 2026 contra 2025; tolerâncias), com:
+Tmax, Tmin, UR média e chuva do próprio diário; vento médio a 10 m × 0,748; **radiação pela insolação (Angström,
+FAO-56: Rs = (0,25 + 0,50 n/N) Ra)**; VPD e ETo FAO-56 como no D6. O histórico 1961–2025 das convencionais fica
+guardado (valores mensais) para um teste futuro, com a ressalva de que essas estações são a base do BR-DWGD (dentro da
+amostra).

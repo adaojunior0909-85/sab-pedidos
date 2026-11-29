@@ -23,7 +23,10 @@ import decisiva_d1 as D  # noqa: E402  (bootstrap)
 import decisiva_d5 as D5m  # noqa: E402  (RAZAO da V1.8 e a regra do D5)
 
 SAIDA = os.path.join(AQUI, 'resultados_decisiva')
-D6 = os.path.join(SAIDA, 'd6')
+REDE = os.environ.get('D6_REDE', 'automaticas')     # emenda 3: 'convencionais' = rede convencional (d6c)
+CONV = REDE == 'convencionais'
+D6 = os.path.join(SAIDA, 'd6c' if CONV else 'd6')
+SUF = 'C' if CONV else ''
 ANOS = (2025, 2026)
 REGIOES = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul']
 REG_UF = {**{u: 'Norte' for u in ('AC', 'AP', 'AM', 'PA', 'RO', 'RR', 'TO')},
@@ -294,7 +297,7 @@ def fmt(v, ic=None, nd=1):
 def analise():
     p, est = montar()
     ok, res = sintetico(p, est)
-    L = ['# D6. Estações automáticas do INMET (2025–2026) × o banco, em todas as variáveis medidas', '',
+    L = [f'# D6{SUF}. Estações {"convencionais" if CONV else "automáticas"} do INMET (2025–2026) × o banco, em todas as variáveis medidas', '',
          'Protocolo `pesquisa/PROTOCOLO_D6_ESTACOES_INMET.md`. Por estação: δ = (grade − estação) em 2026 menos a mesma '
          'diferença em 2025, nos mesmos meses (temperaturas, UR, VPD); nas demais, (grade ÷ estação − 1) em 2026 menos '
          'em 2025, em pontos percentuais. Δ = mediana das estações; IC 95% por reamostragem. **OK** = |Δ| ≤ tolerância; '
@@ -302,7 +305,7 @@ def analise():
          f'Teste sintético (antes dos dados reais): +1 °C → {res["vies"]}; sem viés → {res["ok"]}. '
          f'**{"PASSOU" if ok else "FALHOU: resultados reais não olhados"}**', '']
     if not ok:
-        open(os.path.join(SAIDA, 'RESULTADOS_D6.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+        open(os.path.join(SAIDA, f'RESULTADOS_D6{SUF}.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
         raise SystemExit('sintético falhou')
     todos, dif, nd = [], 0.0, 0
     for var in VARS:
@@ -317,7 +320,7 @@ def analise():
           f'**{"OK" if dif < 1e-6 else "DIFERENÇA"}**', '', '## Resultado (Δ de 2026; mediana [IC 95%])', '',
           '| Variável | Tolerância | ' + ' | '.join(REGIOES + ['Brasil']) + ' |', '|---|---|' + '---|' * 6]
     tab = pd.concat(todos)
-    tab.to_csv(os.path.join(SAIDA, 'D6_decisao.csv'), index=False)
+    tab.to_csv(os.path.join(SAIDA, f'D6{SUF}_decisao.csv'), index=False)
     for var in VARS:
         x = tab[tab.variavel == var].set_index('regiao')
         nd_ = 2 if var == 'vpd' else 1
@@ -366,7 +369,7 @@ def analise():
             L.append(f'- {NOME[var]}, {nome}: Brasil {a.decisao} (Δ {fmt(a.delta, nd=2)}; {a.estacoes} estações)')
     c = p[p.ano == 2026].groupby('uf').codigo.nunique()
     L += ['', '## Cobertura', '', 'Estações com algum mês de 2026 por estado: ' + '; '.join(f'{u} {n}' for u, n in c.items())]
-    with open(os.path.join(SAIDA, 'RESULTADOS_D6.md'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(SAIDA, f'RESULTADOS_D6{SUF}.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(L) + '\n')
     print('\n'.join(L))
 
