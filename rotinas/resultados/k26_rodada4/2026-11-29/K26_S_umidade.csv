@@ -1,0 +1,11 @@
+variavel;candidato;n_ponto_dias;vies;mae_diario;ubrmse;corr_diaria;razao_desvio;aprovado
+soil_moisture_0_5cm_m3_m3;atual;547800;-0,00544;0,02844;0,03891;0,95682;0,98322;True
+soil_moisture_0_5cm_m3_m3;cru;547800;0,07686;0,10899;0,10861;0,61485;1,37726;False
+soil_moisture_0_5cm_m3_m3;aditivo;547800;-0,00747;0,03181;0,04239;0,95102;1,36635;False
+soil_moisture_0_5cm_m3_m3;variancia;547800;-0,00672;0,02848;0,03992;0,95558;1,25623;False
+soil_moisture_0_5cm_m3_m3;eqm;547800;-0,00673;0,02816;0,03894;0,95781;1,32215;False
+soil_moisture_0_100cm_m3_m3;atual;547800;-0,0051;0,02129;0,02992;0,97557;1,05904;True
+soil_moisture_0_100cm_m3_m3;cru;547800;0,06826;0,10822;0,12063;0,49873;1,33293;False
+soil_moisture_0_100cm_m3_m3;aditivo;547800;-0,00702;0,02478;0,03278;0,97166;1,32928;False
+soil_moisture_0_100cm_m3_m3;variancia;547800;-0,0058;0,02157;0,0305;0,97486;1,33344;False
+soil_moisture_0_100cm_m3_m3;eqm;547800;-0,00502;0,02137;0,03013;0,97542;1,46424;False

@@ -81,7 +81,10 @@
  },
  "k26_rodada4": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "29/11 20:35"
+  "situacao": "ok",
+  "inicio": "29/11 20:35",
+  "fim": "29/11 20:48",
+  "minutos": 13,
+  "codigo": 0
  }
 }

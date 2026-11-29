@@ -1,6 +1,6 @@
 # Conferência final do SAB (1961 até a previsão)
 
-Atualizado em 29/11/2026 20:35 (Brasília) pela fila automática (`rotinas/conferencia/fila.py`). Ainda há tarefas na fila.
+Atualizado em 29/11/2026 20:48 (Brasília) pela fila automática (`rotinas/conferencia/fila.py`). Ainda há tarefas na fila.
 
 | Tarefa | Situação | Tentativas | Quando | Resultado |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ Atualizado em 29/11/2026 20:35 (Brasília) pela fila automática (`rotinas/confe
 | K26 rodada 1 (2026 inteiro (inclui os dias de previsão GFS)) | ✅ pronta | 1 | 26/11 20:02 | pasta rotinas/resultados/k26_rodada1/2026-11-26/; itens: P INFO, A1 OK, A2 INFO, A3 ATENCAO, B ATENCAO, B_borda INFO, C FALHA, C_borda INFO, G FALHA, H OK |
 | K26 rodada 2 (2026: Rs = 0 cru do ERA5 e escoamento) | ✅ pronta | 6 | 29/11 20:30 | pasta rotinas/resultados/k26_rodada2/2026-11-29/; itens: R ATENCAO, Q INFO |
 | K26 rodada 3 (2026: vento) | ✅ pronta | 1 | 29/11 20:35 | pasta rotinas/resultados/k26_rodada3/2026-11-29/; itens: V ATENCAO |
-| K26 rodada 4 (2026: umidade do solo) | ⏳ na fila | 0 |  | rotinas/resultados/k26_rodada4/ |
+| K26 rodada 4 (2026: umidade do solo) | ✅ pronta | 1 | 29/11 20:48 | pasta rotinas/resultados/k26_rodada4/2026-11-29/; itens: S OK |
 | K26 rodada 5 (1961-1970) | ⏳ na fila | 0 |  | rotinas/resultados/k26_rodada5/ |
 | K26 rodada 6 (1971-1980) | ⏳ na fila | 0 |  | rotinas/resultados/k26_rodada6/ |
 | K26 rodada 8 (1991-2000) | ⏳ na fila | 0 |  | rotinas/resultados/k26_rodada8/ |
