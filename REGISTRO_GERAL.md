@@ -113,7 +113,7 @@ todas as mudanças do repositório) é refeito sozinho pela fila da conferência
 
 ---
 
-# Apêndice automático (refeito em 29/11/2026 17:05, Brasília)
+# Apêndice automático (refeito em 29/11/2026 17:41, Brasília)
 
 ## A. Situação das rotinas automáticas (de `rotinas/PAINEL.md`)
 
@@ -3540,6 +3540,8 @@ As do `sab-motor` ficam no GitHub dele (Commits); as anteriores ao GitHub, nos c
 
 | Quando | Mudança |
 |---|---|
+| 29/11/2026 20:14 | D6-H, etapa 1: valores mensais das estações automáticas do INMET 2010–2024 (ZIPs do responsável; SHA-256 em d6h/INMET_ZIPS.txt), com as regras do D6 |
+| 29/11/2026 20:05 | Registro: pastas do Google Drive do responsável (entregas: atualizar só quando ele pedir; SAB_INMET 2010–2026); script do D6-H (dados do INMET 2010–2024) |
 | 29/11/2026 19:55 | D6 pronto e validação cruzada (radiação N, vento NE, ETo N e NE aprovados); registro atualizado |
 | 29/11/2026 19:54 | Conferência: decisiva_d6 (ok)  |
 | 29/11/2026 19:53 | Conferência: começou decisiva_d6  |

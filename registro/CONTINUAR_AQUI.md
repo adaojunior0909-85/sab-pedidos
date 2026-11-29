@@ -45,6 +45,19 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
   nova começa.
 
 ## Decisões (o que já foi decidido e o que espera o responsável)
+- 📨 **PEDIDOS DE DADOS EM ANDAMENTO (29/11/2026; acompanhar):**
+  - **CEMADEN (pluviômetros e demais estações):** pedido de acesso à informação no **Informa.BR** (antigo Fala.BR,
+    informabr.cgu.gov.br → Ver meus pedidos), protocolo **01217.009278/2026-17**, aberto em 29/11/2026, **prazo até
+    21/12/2026** (pode ser prorrogado). Órgão: MCTI, com encaminhamento ao Cemaden. Pedido: (1) cadastro na PED
+    (https://sws.cemaden.gov.br/PED/api/; login = e-mail + senha → token JWT em
+    sgaa.cemaden.gov.br/SGAA/rest/controle-token/tokens; dados por estação em pcds/dados_pcd, até 30 dias por pedido, ou
+    histórico agendado em controle-agendamento/pcds-dados-historicos) ou (2) os CSV de todas as estações desde o início
+    da operação, com o cadastro. **Quando chegar:** login → segredos `CEMADEN_EMAIL` e `CEMADEN_SENHA` no GitHub
+    (sab-pedidos → Settings → Secrets and variables → Actions) e rotina na fila; CSV → Drive SAB_INMET/cemaden.
+    Uso: entrar no D5 (chuva 2026) junto com a ANA e o INMET.
+  - **INMET convencionais (BDMEP):** pedido feito pelo responsável em 29/11 (diários, 1961 até hoje, todas as
+    variáveis), em processamento no INMET; o link chega por e-mail → Drive SAB_INMET/convencionais. Uso: D6-H para
+    1961–2009 e segunda rede independente.
 - 🌡️ **29/11, ~19h: D6 pronto** (`RESULTADOS_D6.md` e `RESULTADOS_D6_VC.md`; 651 estações do INMET, ~200–340 por
   variável, jan–out/2026). **OK no Brasil e em todas as regiões:** Tmax (+0,1 °C), Tmin (−0,1), UR (−1,5 p.p.; todas as
   regiões entre −0,4 e −2,5), VPD (+0,04 kPa). **Viés em 2026:** radiação no Norte (+6,4%), vento no Nordeste (+23%),
