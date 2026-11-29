@@ -20,9 +20,6 @@
 #   com radiação 0 em vez de vazios, só nessas duas janelas; o motor toma o 0 por valor e não completa pela vizinhança.
 #   A regra entra depois do grampo ET real <= ETo (a ET real fica como está). Na média e na soma mensais, esses dias ficam
 #   de fora da radiação, da ETo e do déficit. O banco não muda.
-# [2026.11.29] Dicionário: avisos da verdade de chão (sab-pedidos, análise decisiva D1, D5, D6 e D6-H): a chuva do
-#   histórico confirmada pelos pluviômetros da ANA e as bases de satélite/reanálise 7–11% abaixo deles desde 2020; os
-#   desvios de 2026 gravados pela V1.7 (chuva, vento NE, radiação N, ETo N/NE). Só o texto do dicionário muda.
 # [2026.11.19] Dicionário: aviso de que escoamento superficial e chuva efetiva dos dias de 1961-2025 não batem dia a dia
 #   com a chuva (auditoria K26 e pesquisa/ESCOAMENTO.md). Só o texto do dicionário muda; nenhum valor muda.
 # [2026.11.18] PEDIDO DE UMA VARIÁVEL SÓ SAÍA COM A COLUNA VAZIA. Com uma banda só, o reduceRegions do Earth Engine
@@ -236,7 +233,7 @@ DICIONARIO = [
      'CSV diario. Classe do pixel na mascara de qualidade: A = SAB igual ao BR-DWGD; B = lagoas e estuarios onde o motor V1.0 descartou o BR-DWGD (desde o painel 2026.11.1 os dias de 1961 a 2025 saem com o BR-DWGD em chuva, temperaturas, UR, VPD, ETo, radiacao e vento, corrigidos na leitura); C = sem BR-DWGD, preenchido com ERA5, centro do pixel no Brasil (desde 2026.11.1 a radiacao dos dias de 1961 a 2025 e limitada a de ceu claro, FAO-56). Com a mascara, os pixels sem BR-DWGD com centro fora do Brasil (borda) ficam fora do CSV. Vazia se o pixel nao tem classe ou se a mascara ainda nao existe.',
      '-'),
     ('Precipitacao_mm',
-     'Volume total de chuva no periodo. A janela de acumulo de cada dia esta na coluna Janela_Chuva_UTC. VALIDACAO COM PLUVIOMETROS (29/11/2026): de 1961 a 2025 a chuva e a do BR-DWGD, interpolada de pluviometros; 1.279 pluviometros da ANA com serie estavel confirmam o BR-DWGD tambem em 2020-2024 (diferenca de -0,6%). Desde 2020, produtos de satelite e reanalise (CHIRPS, IMERG, PERSIANN, ERA5-Land, TerraClimate) ficam de 7% a 11% abaixo desses pluviometros: em comparacoes com essas bases a partir de 2020 o SAB sai mais chuvoso por esse motivo, nao por erro do SAB. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: chuva abaixo dos pluviometros da ANA (cerca de -5% no Brasil, -16% no Nordeste e -12% no Centro-Oeste; 1.964 pluviometros, jan-ago/2026); a correcao esta em teste e, quando gravada, aparece em Versao_Algoritmo.',
+     'Volume total de chuva no periodo. A janela de acumulo de cada dia esta na coluna Janela_Chuva_UTC.',
      'mm'),
     ('(formato dos numeros)',
      'CSV em UTF-8, separado por virgula, com PONTO decimal (ex.: 18.40); celula vazia = sem dado. No Excel em portugues, NAO abra com duplo clique: Dados > Obter Dados > De Texto/CSV; Origem do arquivo 65001: Unicode (UTF-8); Delimitador Virgula; Deteccao de tipo de dados: Nao detectar tipos de dados; Transformar Dados; selecione as colunas numericas > botao direito > Alterar Tipo > Usando a Localidade > Numero Decimal, Ingles (Estados Unidos); Fechar e Carregar. Ou peca o formato Excel (.xlsx), que ja vem com os numeros prontos.',
@@ -266,16 +263,16 @@ DICIONARIO = [
      'Temperatura de superficie (skin temperature do ERA5-Land): temperatura teorica que fecha o balanco de energia da superficie. Nao e medida direta da folha. Vazia nos dias de previsao GFS.',
      'Celsius (C)'),
     ('Umidade_Relativa_Porc',
-     'Umidade relativa do ar. Nos dias provisorios, calculada das medias diarias de temperatura e ponto de orvalho do ERA5-Land e calibrada pelo BR-DWGD. VALIDACAO COM ESTACOES DO INMET (29/11/2026): o historico acompanha as estacoes automaticas tambem desde 2020 (sem degrau); bases de satelite e reanalise ficam 1 a 2 pontos mais secas desde 2020. Em 2026 (V1.7), cerca de 1,5 ponto abaixo das estacoes, dentro da tolerancia.',
+     'Umidade relativa do ar. Nos dias provisorios, calculada das medias diarias de temperatura e ponto de orvalho do ERA5-Land e calibrada pelo BR-DWGD.',
      '%'),
     ('Vento_ms',
-     'Velocidade media do vento a 2 metros de altura (convertida de 10 m pelo fator FAO-56). Dias Provisorio_ERA5 de 2026 gravados pela V1.7: no Nordeste, cerca de 23% acima das estacoes do INMET (correcao em teste).',
+     'Velocidade media do vento a 2 metros de altura (convertida de 10 m pelo fator FAO-56).',
      'm/s'),
     ('Radiacao_Solar_MJ_m2',
-     'Radiacao solar global incidente na superficie. Vazia nos dias em que o valor gravado fica abaixo de 3% da radiacao no topo da atmosfera, o que nao acontece de dia (ex.: 0); nesses dias a Evapotranspiracao_Potencial_mm e o Deficit_Hidrico_mm, calculados com essa radiacao, tambem saem vazios. Auditoria K26: cerca de 0,0001% dos pixel-dias de 1961 a 2025; em 2026, pixels do litoral em 04-20/03 e 23/09-08/10 (o ERA5-Land traz radiacao 0 nesses pontos) e alguns dias da previsao. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: no Norte, cerca de 6% acima das estacoes do INMET (correcao em teste).',
+     'Radiacao solar global incidente na superficie. Vazia nos dias em que o valor gravado fica abaixo de 3% da radiacao no topo da atmosfera, o que nao acontece de dia (ex.: 0); nesses dias a Evapotranspiracao_Potencial_mm e o Deficit_Hidrico_mm, calculados com essa radiacao, tambem saem vazios. Auditoria K26: cerca de 0,0001% dos pixel-dias de 1961 a 2025; em 2026, pixels do litoral em 04-20/03 e 23/09-08/10 (o ERA5-Land traz radiacao 0 nesses pontos) e alguns dias da previsao.',
      'MJ/m2'),
     ('Evapotranspiracao_Potencial_mm',
-     'Evapotranspiracao de Referencia FAO-56 Penman-Monteith (demanda da atmosfera). No historico vem do BR-DWGD; nos dias provisorios e na previsao e calculada com a meteorologia calibrada. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: cerca de 5% a 9% acima da calculada com as estacoes do INMET no Norte e no Nordeste, por causa da radiacao e do vento (correcao em teste).',
+     'Evapotranspiracao de Referencia FAO-56 Penman-Monteith (demanda da atmosfera). No historico vem do BR-DWGD; nos dias provisorios e na previsao e calculada com a meteorologia calibrada.',
      'mm'),
     ('Evapotranspiracao_Real_mm',
      'Evapotranspiracao Real (ERA5-Land no historico e nos dias provisorios; balanco de agua no solo na previsao), nunca maior que a potencial.',

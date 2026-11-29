@@ -9,7 +9,8 @@
   radiação N × 0,941, vento NE × 0,825, ETo refeita. Simulação de 29/11 limpa nos dias ERA5; único aviso = salto da
   Tmax na emenda GFS (+2,3 °C, igual à V1.7). **Próximo:** simulação de novo em 30/11 10h07 (agendada) → pedir ao
   responsável o "pode gravar" → ele junta o PR #4 (juntar = gravar).
-- **Dicionário:** avisos redigidos em `sab_pedido.py` (validacoes-2), entram com o PR validacoes-2 → main.
+- **Dicionário:** avisos redigidos e guardados em `registro/RASCUNHO_AVISOS_DICIONARIO.md` (NÃO aplicados: o
+  `sab_pedido.py` está embutido na K16, no guia e no painel; aplicar numa versão coordenada dos quatro, com os testes).
 - **PR validacoes-2 → main:** ainda não aberto; abrir quando a cadeia `resolucao` terminar (senão a fila da main roda
   tarefas inacabadas). A vigia faz isso (etapa final do roteiro dela).
 - **Vigia** (trig_01F3KBgVSewNAju9TxZg6zab): **1 vez por dia, 19h43** (pedido do responsável para economizar). Lembretes:
