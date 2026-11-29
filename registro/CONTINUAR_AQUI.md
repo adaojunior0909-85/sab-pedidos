@@ -45,6 +45,33 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
   nova começa.
 
 ## Decisões (o que já foi decidido e o que espera o responsável)
+- ❌ **29/11, ~20h: D7 (V1.9, fatores mensais pelos pluviômetros de 2026) REPROVADA** (`RESULTADOS_D7.md`, protocolo
+  congelado 8a72c26). Na metade que confere, a V1.9 passa do ponto (Brasil +19,6 e +23,4 p.p.; NE até +53) contra
+  −0,2 e −0,1 da V1.8 revista. Causa provável: o estimador fixado (Σ alvo ÷ Σ V1.7, alvo = posto₂₀₂₆ × BR₂₀₂₅/posto₂₀₂₅
+  por mês) explode em meses secos de 2025 (denominador pequeno); o erro mensal saiu "inf" numa dobra pelo mesmo motivo.
+  Pela regra, fica a **V1.8 revista**. Um estimador robusto (ex.: mediana por posto, ou razão das somas no ano) só
+  pode entrar como **teste novo, com protocolo próprio congelado antes** (D7b), e declarando que foi pensado depois
+  de ver o D7 falhar.
+- 📐 **29/11, ~19h30: D6-H pronto** (`RESULTADOS_D6H.md`; estações automáticas estáveis do INMET 2010–2024, emenda 2:
+  Tmax/Tmin 267, UR 219, vento 246, radiação 136, ETo 104). **O BR-DWGD acompanha as estações sem degrau em 2020 em
+  todas as variáveis** (S_BR no Brasil: Tmax 0,0 °C; Tmin 0,0; UR +0,4 p.p.; VPD −0,01 kPa; radiação −0,3%; vento +1,1%;
+  ETo +0,5%). As referências derivam pouco (UR −1,2 a −2,1 p.p.; vento +4%; ETo +2 a +3%; Tmax TerraClimate −0,4 e
+  POWER +0,4), quase sempre abaixo da tolerância → regra "inconclusivo" (CLIMA só na Tmax do Centro-Oeste). Ressalva:
+  as estações do INMET entram no BR-DWGD (no ponto da estação a grade tende a ela). **Decisão recomendada: não corrigir
+  o histórico 1961–2025 em nenhuma variável; só os avisos.** A estação C891 (CRIOSFERA, Antártica, cadastrada como SP)
+  ficou fora por não ser estável; tirar das próximas.
+- 📝 **29/11: avisos do dicionário redigidos** em `sab_pedido.py` (Precipitacao_mm, Umidade_Relativa_Porc, Vento_ms,
+  Radiacao_Solar_MJ_m2, Evapotranspiracao_Potencial_mm; só texto; testes OK); entram na `main` pelo PR do validacoes-2
+  (o responsável junta). O painel do Earth Engine (06_painel) tem o próprio dicionário: atualizar junto na próxima versão.
+- 🧪 **29/11, ~18h: V1.8 REVISTA, SIMULAÇÃO (sab-motor, branch claude/tender-maxwell-6ka6dt, commit 1d1e675; PR #4;
+  Actions run 46308553997, modo simular; nada gravado).** Mudanças: chuva com fator 1 no Norte e no Sudeste (D5);
+  radiação do Norte × 0,941 e vento do Nordeste × 0,825 (D6, validação cruzada); ETo refeita; ET real/transpiração só
+  pelo limite ≤ ETo. Prévia (11 dias de 2026): radiação N −5,9%, vento NE −17,5%, ETo N −4,5% e NE −3,0%, chuva NE
+  +13,5%, CO +21,4%, Sul +8,2%, N e SE 0; Tmax, Tmin, UR, VPD, solo idênticos; coerência física 0%; Brasil: ETo −2,6%,
+  Rs −2,5%. D5 com a V1.8 revista: Brasil −0,1 p.p. (todas as regiões dentro de ±4). **Único ponto fora:** rota GFS,
+  salto da Tmax máxima nacional na emenda ERA5→GFS de 21→22/11 = +2,3 °C (limite ±2), IGUAL ao que a V1.7 já gravou
+  (a rota GFS não mudou): não vem da revisão. 325 dias ERA5 de 2026 seriam refeitos. **Espera o responsável**
+  (gravar só com "pode gravar"; antes: repetir a prévia num dia sem o salto da emenda, ou ele aceitar o aviso da GFS).
 - 📨 **PEDIDOS DE DADOS EM ANDAMENTO (29/11/2026; acompanhar):**
   - **CEMADEN (pluviômetros e demais estações):** pedido de acesso à informação no **Informa.BR** (antigo Fala.BR,
     informabr.cgu.gov.br → Ver meus pedidos), protocolo **01217.009278/2026-17**, aberto em 29/11/2026, **prazo até
@@ -55,6 +82,10 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
     da operação, com o cadastro. **Quando chegar:** login → segredos `CEMADEN_EMAIL` e `CEMADEN_SENHA` no GitHub
     (sab-pedidos → Settings → Secrets and variables → Actions) e rotina na fila; CSV → Drive SAB_INMET/cemaden.
     Uso: entrar no D5 (chuva 2026) junto com a ANA e o INMET.
+  - **BDMEP, 1ª entrega (29/11, Drive SAB_INMET/BDMEP.zip, 690 arquivos):** veio só de estações AUTOMÁTICAS (códigos
+    A/B/F; diários 2000 → 29/11/2026, sem radiação; A501 e A720 sem dado). Serve para estender 2026 até novembro e
+    conferir a nossa conta horária → diária; NÃO traz as convencionais (códigos numéricos, ex. 83377). Pedido novo
+    ao responsável: refazer no BDMEP marcando "Estações Convencionais".
   - **INMET convencionais (BDMEP):** pedido feito pelo responsável em 29/11 (diários, 1961 até hoje, todas as
     variáveis), em processamento no INMET; o link chega por e-mail → Drive SAB_INMET/convencionais. Uso: D6-H para
     1961–2009 e segunda rede independente.
