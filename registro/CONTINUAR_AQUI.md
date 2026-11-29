@@ -40,6 +40,17 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
   nova começa.
 
 ## Decisões (o que já foi decidido e o que espera o responsável)
+- 🗂️ **PLANO REORGANIZADO (29/11, 15h20, pedido do responsável depois de ficar sem limite de quinta a domingo).**
+  Feito/OK de 26 a 29/11: motor da noite 27, 28, 29 ✅ (26 refeito à mão); acerto da previsão todo dia ✅ (agendamento
+  do GitHub voltou); prévia da V1.8 ✅ (passou, chuva +12%); análise decisiva D1 ✅ (CLIMA), D2 ✅, D3 ✅ (29/11: a
+  rede não explica). Atrasado e retomado hoje: `resolucao` (parada desde 27/11; corrigida e rodando); fila da main
+  (K26 rodada 2, 3ª tentativa; disparada). Próximos por relógio: 30/11 (seg) conferência da gravação 14h29; 01/12
+  K26 do histórico liberada; 03/12 piloto 08h17; 11/12 RONI; 15/12 K26 mensal; ~24/12 M6 da previsão.
+  **Esperando o responsável (em ordem):** (1) juntar a V1.8 (sab-motor#4) — recomendado; (2) aviso no dicionário
+  sobre as referências ~9% abaixo dos pluviômetros desde 2020; (3) C3G como V1.9 (simulação + K16); (4) M5: não
+  aplicar na chuva; os demais ajustes do M5 (Tmin 1961–70, VPD etc.) e UR/VPD/Tmax desde 2020 → só aviso.
+  Etapa final (PR validacoes-2→main + RECOMENDACOES_FINAIS + pacote) automática quando `resolucao` terminar.
+  Vigia (trig_01F3KBgVSewNAju9TxZg6zab) com roteiro novo; se acumular, faz uma conferência só.
 - 🔧 **29/11, 15h15 (vigia):** motor da noite OK em 27, 28 e 29/11; acerto da previsão rodando todo dia (agendamento
   do GitHub voltou); `resolucao` tinha parado em 27/11 (MODIS Terra 09/2003 estoura o tempo do Earth Engine): o mês é
   pulado e registrado em `pesquisa/resultados_resolucao/MESES_PULADOS.txt`; `resolucao` e `decisiva_d3` (nova
