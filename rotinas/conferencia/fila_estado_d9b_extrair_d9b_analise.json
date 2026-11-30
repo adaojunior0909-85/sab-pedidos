@@ -224,5 +224,10 @@
   "fim": "30/11 07:02",
   "minutos": 7,
   "codigo": 0
+ },
+ "d9b_analise": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 07:02"
  }
 }
