@@ -30,6 +30,17 @@
   painel https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab ; Forms (reserva)
   https://docs.google.com/forms/d/e/1FAIpQLSc8hJszkC52uXCeDFZMgnkS90eJziTWbFfFlu54Mlhg3USuzQ/viewform
 
+## 30/11, 16h (Brasília): PASSAGEM PARA OUTRA CONVERSA (leia primeiro)
+O responsável vai ficar sem limite em ~2 dias. **`CLAUDE.md` na raiz** (validacoes-2 e, depois do PR, main) tem tudo
+para outra conversa continuar: regras, fila, dados do Drive, protocolos, próximos passos, agendamentos a recriar.
+Para começar numa conversa nova, colar: "Continue o trabalho do SAB. Leia o CLAUDE.md e o registro/CONTINUAR_AQUI.md
+do branch validacoes-2 do sab-pedidos e siga os próximos passos. Responda em português."
+- Feito hoje à tarde: painel 2026.12.3 (gráficos) colado; página com logos e as duas portas no ar; contador de
+  acessos funcionando (aba Acessos); ESTATISTICAS sem barras, com as 19 variáveis e os nomes do dicionário; mapa da
+  capa extraído (`pesquisa/dados/capa_mapa.csv`); prévia do visual em `Formulario_modelo_previa.html` (falta gerar e
+  mostrar).
+- Retomada agendada para 16h41 (trig_01HqBHo2YA37LkkfKWjwPSnf): prévia da página, D23 com outras bases, conferência.
+
 ## 30/11, 15h–16h (Brasília): diário × mensal
 - **`registro/ESTATISTICAS.md`**: todos os números separados em diário e mensal (histórico, 2026, previsão); ⏳ =
   em análise, com o protocolo que preenche. As conferências trocam os ⏳ pelos números.

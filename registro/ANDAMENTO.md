@@ -1,6 +1,6 @@
 # Andamento das auditorias e correções do SAB
 
-Atualizado em **30/11/2026, 15h (Brasília)**. Atualizado a cada conferência automática (a próxima é às 17h41).
+Atualizado em **30/11/2026, 16h (Brasília)**. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
 ## ✅ Concluídos
@@ -15,6 +15,7 @@ Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actio
 | D16 | Vento "previsível demais" na previsão estendida | Fica no piloto, **com aviso** (PR #17 juntado) |
 | D19 | RONI estimado nos meses sem número do NOAA | **Fica o atual** |
 | D20 | O mesmo "dia" (12h–12h UTC) para todas as variáveis | **Fica como hoje** (a mudança não melhora o bastante) |
+| Página e painel | Logos, duas portas, contador de acessos, gráficos no painel 2026.12.3 | **No ar** (implantado pelo responsável) |
 
 ## ⏳ Rodando no GitHub
 
@@ -22,7 +23,8 @@ Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actio
 |---|---|---|
 | D12 | Extraindo as variáveis por bacia, 1961–2025 (897 bacias) | Treino do escoamento com a vazão dos rios; D14 (ET real) e D22 (balanço) |
 | D13 | Umidade do solo de todos os dias de 2015–2023 (2.000 pixels) | Etapa B: escolhe o método de correção da umidade |
-| D17 | Baixando as séries diárias de 16.652 pluviômetros da ANA (1961–2026) | Extremos de chuva (D17) e chuva juntada aos pluviômetros (D21) |
+| D17 | Baixando as séries diárias de 16.652 pluviômetros da ANA (1961–2026) | Extremos de precipitação (D17) e precipitação juntada aos pluviômetros (D21), diário e mensal |
+| D23 | SAB × 626 estações convencionais do INMET (1961–2026), diário e mensal | Quadro de estatísticas; depois, com ERA5-Land, GLDAS, CHIRPS etc. |
 
 ## ⌛ Esperando
 
@@ -36,6 +38,4 @@ Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actio
 
 | O quê | Como |
 |---|---|
-| Painel 2026.12.3 (gráficos) | Copiar de [este link](https://raw.githubusercontent.com/adaojunior0909-85/sab-pedidos/validacoes-2/entrega/base_07/06_painel_sab_2026_12_3_PRONTO.js) (Ctrl+A, Ctrl+C), colar no Code Editor, Save, Apps → lápis → Update |
-| Página de pedido (logos) | Colar o Formulario.html no Apps Script, Nova versão |
-| Contador de acessos | Colar o Codigo.gs 2026.12.02 no Apps Script, Nova versão |
+| Visual novo da página | Aprovar a prévia (sai na retomada das 16h41) |
