@@ -30,6 +30,17 @@
   painel https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab ; Forms (reserva)
   https://docs.google.com/forms/d/e/1FAIpQLSc8hJszkC52uXCeDFZMgnkS90eJziTWbFfFlu54Mlhg3USuzQ/viewform
 
+## 30/11, 12h–12h40 (Brasília): adiantado o que dava
+- **D13 Etapa A pronta** (`pesquisa/resultados_d13/ETAPA_A.md`): o U0 falha nas condições físicas nas 3 rotas; a
+  previsão GFS fica no teto em ~50% dos dias (0–5 cm), parada em 67% dos dias de chuva, 53% acima da porosidade.
+  Contra o SMAP L3: Norte −0,08 e r anomalias 0,21. Emenda 4: todos os dias de 2015–2023 (tarefa `d13_diario`,
+  disparada) e a Etapa B (`d13_etapaB.py`, sintético ok) roda depois dela (so=d13_etapaB).
+- **D12:** `d12_tabela.py` e `d12_treino.py` (M0, M1, M2, M4, M2r; V1, V2, V3, V5; ablação; regra da seção 7);
+  emenda 6; sintético ok (KGE 0,75 → 0,99 com fator conhecido; não piora sem fator). Tarefa `d12_treino` (disparar
+  quando a extração tiver os 65 anos).
+- **D15:** extração pronta; `d15_analise.py` (sintético ok) disparada (so=d15_analise).
+- Conferência marcada para 14h31 (trig_01E3RfsqavnDNbiFwLj1UMpz) com a lista do que redisparar.
+
 ## 30/11, 11h41–12h (Brasília): retomada
 - **D17 pixels:** extração pronta (2.240 lotes, 30 min; artefato grandes-46414619043, 328 MB).
 - **O artefato não desce para o contêiner da conversa** (servidor do GitHub fora da rede liberada). Por isso o D17 e o
