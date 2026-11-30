@@ -362,5 +362,10 @@
   "fim": "30/11 15:48",
   "minutos": 12,
   "codigo": 0
+ },
+ "d23_analise": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 15:48"
  }
 }
