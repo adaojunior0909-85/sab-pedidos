@@ -51,10 +51,10 @@ select, input, textarea { max-width: 100%; }
 @media (min-width: 900px) { .hero-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
 .hero-texto { display: grid; gap: 16px; justify-items: start; text-align: left; }
 .hero-mapa { margin: 0; display: grid; gap: 8px; }
-.hero-mapa svg { display: block; width: 100%; aspect-ratio: 40 / 39; max-height: 470px; }
+.hero-mapa img { display: block; width: 100%; height: auto; max-height: 480px; object-fit: contain; }
 .hero-mapa figcaption { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; font-size: 0.82rem; line-height: 1.4; color: #c9dbe8; }
 .legenda-mapa { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; color: #ffffff; font-weight: 600; }
-.legenda-mapa i { display: block; width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #e8d9a8, #9fd0c9, #3f93c6, #0b4f8a, #062d57); }
+.legenda-mapa i { display: block; width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #e8d9a8, #c9dcae, #9fd0c9, #6db3d1, #3f93c6, #1b6fac, #0b4f8a, #062d57); }
 .marca { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase; color: #cfe7dd; }
 .marca .selo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgb(255 255 255 / 0.14);
   border: 1px solid rgb(255 255 255 / 0.25); font-family: var(--f-titulo); font-size: 0.95rem; letter-spacing: 0; color: #ffffff; text-transform: none; }
@@ -309,10 +309,10 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
       </div>
     </div>
     <figure class="hero-mapa">
-      <svg id="mapa-capa" role="img" aria-label="Mapa do Brasil com a precipitação média anual do SAB, 1991 a 2020"></svg>
+      <img id="mapa-capa" src="__MAPA_IMG__" alt="Mapa do Brasil com a precipitação média anual do SAB, 1991 a 2020, na resolução de 0,1 grau">
       <figcaption>
-        <span>Precipitação média anual, 1991–2020 (SAB, células de 0,5°)</span>
-        <span class="legenda-mapa"><span id="esc-min"></span><i aria-hidden="true"></i><span id="esc-max"></span></span>
+        <span>Precipitação média anual, 1991–2020 (SAB, resolução de 0,1°)</span>
+        <span class="legenda-mapa"><span>400 mm</span><i aria-hidden="true"></i><span>3.800 mm</span></span>
       </figcaption>
     </figure>
   </div>
@@ -474,29 +474,6 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
 <script>
 var CONFIG = <?!= config ?>;
 var MUNICIPIOS = __MUNICIPIOS__;
-var MAPA = __MAPA__;   // [capa] [lon, lat, precipitação mm/ano] de cada célula de 0,5° (SAB, média 1991–2020)
-(function () {
-  var svg = document.getElementById('mapa-capa');
-  if (!svg || !MAPA || !MAPA.length) return;
-  var cores = ['#e8d9a8', '#c9dcae', '#9fd0c9', '#6db3d1', '#3f93c6', '#1b6fac', '#0b4f8a', '#062d57'];
-  var v = MAPA.map(function (c) { return c[2]; }).sort(function (a, b) { return a - b; });
-  var q = function (p) { return v[Math.min(v.length - 1, Math.floor(p * v.length))]; };
-  var cortes = [0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875].map(q);
-  var cor = function (x) { var k = 0; while (k < cortes.length && x > cortes[k]) k++; return cores[k]; };
-  var x0 = -74.5, y0 = 5.5, ns = 'http://www.w3.org/2000/svg', g = document.createElementNS(ns, 'g');
-  svg.setAttribute('viewBox', '0 0 40 39');
-  MAPA.forEach(function (c) {
-    var r = document.createElementNS(ns, 'rect');
-    r.setAttribute('x', (c[0] - 0.25 - x0).toFixed(2)); r.setAttribute('y', (y0 - c[1] - 0.25).toFixed(2));
-    r.setAttribute('width', '0.46'); r.setAttribute('height', '0.46'); r.setAttribute('rx', '0.06');
-    r.setAttribute('fill', cor(c[2]));
-    g.appendChild(r);
-  });
-  svg.appendChild(g);
-  var fmt = function (n) { return Math.round(n / 100) * 100; };
-  document.getElementById('esc-min').textContent = fmt(v[0]).toLocaleString('pt-BR') + ' mm';
-  document.getElementById('esc-max').textContent = fmt(v[v.length - 1]).toLocaleString('pt-BR') + ' mm';
-})();
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); };
