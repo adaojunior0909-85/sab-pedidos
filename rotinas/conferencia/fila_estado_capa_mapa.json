@@ -373,8 +373,11 @@
  },
  "capa_mapa": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 17:04"
+  "situacao": "ok",
+  "inicio": "30/11 17:04",
+  "fim": "30/11 17:11",
+  "minutos": 7,
+  "codigo": 0
  },
  "d17_analise": {
   "tentativas": 1,
