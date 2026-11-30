@@ -258,7 +258,10 @@
  },
  "hist_escoamento": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 07:54"
+  "situacao": "ok",
+  "inicio": "30/11 07:54",
+  "fim": "30/11 07:54",
+  "minutos": 0,
+  "codigo": 0
  }
 }
