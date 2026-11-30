@@ -365,7 +365,10 @@
  },
  "d23_analise": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 15:48"
+  "situacao": "ok",
+  "inicio": "30/11 15:48",
+  "fim": "30/11 15:49",
+  "minutos": 1,
+  "codigo": 0
  }
 }
