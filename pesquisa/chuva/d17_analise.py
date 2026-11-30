@@ -145,7 +145,8 @@ def processar(inv, sab, era, est, pid_idx, mapa, status_validos=(1,), com_arf=Fa
               'h': h_ok[sel], 'm': m_ok[sel], 'a26': a26[sel]}
         for f in FONTES:
             for k, nome in enumerate(['tot', 'rx1', 'rx3', 'n30', 'n50']):
-                df[f'{f}_{nome}'] = med[f][k + 1][sel].astype(np.float32)
+                # mês sem todos os dias daquela fonte fica vazio (antes virava 0, ex.: o histórico em 2026)
+                df[f'{f}_{nome}'] = np.where(med[f][0][sel], med[f][k + 1][sel], np.nan).astype(np.float32)
         linhas.append(pd.DataFrame(df))
         # histogramas dos dias com chuva (décimos de mm), por tipo de pareamento × estação × período
         for tipo, mk in (('h', h_ok), ('m', m_ok), ('a26', a26)):
@@ -162,7 +163,73 @@ def processar(inv, sab, era, est, pid_idx, mapa, status_validos=(1,), com_arf=Fa
                 H[k] = H.get(k, 0) + h
         if com_arf and r.pid in MULTI:
             arf_series.setdefault(r.pid, []).append((r.regiao, np.where(okp[MI], posto, np.nan).astype(np.float32)))
+        # [pedido do responsável, 30/11] medidas DIÁRIAS (todos os dias válidos do posto, não só meses completos)
+        if com_arf:
+            for f in ('br', 'x0', 'x1', 'x2'):
+                v = ser[f]
+                ok = ~np.isnan(posto) & ~np.isnan(v)
+                for p_ in np.unique(PER_D[ok]):
+                    k = ok & (PER_D == p_)
+                    o, x = posto[k], v[k]
+                    acc = DIARIO.setdefault((f, r.regiao, int(p_)), np.zeros(14))
+                    acc += [len(o), (x - o).sum(), np.abs(x - o).sum(), ((x - o) ** 2).sum(), o.sum(), x.sum(),
+                            (o * o).sum(), (x * x).sum(), (o * x).sum(),
+                            ((o >= 1) & (x >= 1)).sum(), (o >= 1).sum(), (x >= 1).sum(),
+                            ((o >= 10) & (x >= 10)).sum(), (o >= 10).sum() + 1e-12 * (x >= 10).sum()]
+                    acc2 = DIARIO.setdefault((f, r.regiao, int(p_), 'x10'), np.zeros(1))
+                    acc2 += [(x >= 10).sum()]
     return pd.concat(linhas, ignore_index=True), H, erro26, arf_series
+
+
+DIARIO = {}
+
+
+def tabela_diaria():
+    """Viés (mm/dia e %), EMA, RMSE, r, detecção e alarme falso (≥ 1 e ≥ 10 mm), por fonte × região × período."""
+    L = []
+    chaves = [k for k in DIARIO if len(k) == 3]
+    for f in ('br', 'x0', 'x1', 'x2'):
+        for reg in REGIOES + ['Brasil']:
+            for p_ in list(range(8)) + ['todos']:
+                ks = [k for k in chaves if k[0] == f and (reg == 'Brasil' or k[1] == reg) and (p_ == 'todos' or k[2] == p_)]
+                if not ks:
+                    continue
+                a = sum(DIARIO[k] for k in ks)
+                x10 = sum(DIARIO[k + ('x10',)][0] for k in ks)
+                n = a[0]
+                if n < 100:
+                    continue
+                mo, mx = a[4] / n, a[5] / n
+                vo, vx = a[6] / n - mo ** 2, a[7] / n - mx ** 2
+                cov = a[8] / n - mo * mx
+                L.append({'fonte': f, 'regiao': reg, 'periodo': PERIODOS[p_] if p_ != 'todos' else '1961-2026',
+                          'pares_dia': int(n), 'vies_mm': a[1] / n, 'vies_pct': 100 * (a[5] / max(a[4], 1e-9) - 1),
+                          'ema_mm': a[2] / n, 'rmse_mm': np.sqrt(a[3] / n), 'r': cov / np.sqrt(max(vo * vx, 1e-12)),
+                          'pod1': a[9] / max(a[10], 1), 'far1': (a[11] - a[9]) / max(a[11], 1),
+                          'pod10': a[12] / max(np.floor(a[13]), 1), 'far10': (x10 - a[12]) / max(x10, 1)})
+    return pd.DataFrame(L)
+
+
+def tabela_mensal(t):
+    """Total do mês (meses completos do posto): viés %, EMA (mm/mês), r, por fonte × região × período."""
+    L = []
+    mi = (t.ano.to_numpy(int) - 1961) * 12 + t.mes.to_numpy(int) - 1
+    per = PER_M[mi]
+    for f in ('br', 'x0', 'x1', 'x2'):
+        for reg in REGIOES + ['Brasil']:
+            for p_ in list(range(8)) + ['todos']:
+                k = t[f'{f}_tot'].notna().to_numpy() & (t.h | t.a26).to_numpy()
+                if reg != 'Brasil':
+                    k &= (t.regiao == reg).to_numpy()
+                if p_ != 'todos':
+                    k &= per == p_
+                if k.sum() < 30:
+                    continue
+                o, x = t.posto_tot.to_numpy(float)[k], t[f'{f}_tot'].to_numpy(float)[k]
+                L.append({'fonte': f, 'regiao': reg, 'periodo': PERIODOS[p_] if p_ != 'todos' else '1961-2026',
+                          'pares_mes': int(k.sum()), 'vies_pct': 100 * (x.sum() / max(o.sum(), 1e-9) - 1),
+                          'ema_mm': float(np.abs(x - o).mean()), 'r': float(np.corrcoef(o, x)[0, 1])})
+    return pd.DataFrame(L)
 
 
 def hist(H, tipo, f, regs, ests, pers):
@@ -268,6 +335,9 @@ def main():
             H_rel.append({'regiao': reg, 'periodo': nome, **razoes(t, H, 'h', 'br', regs, range(4), pers)})
     H_rel = pd.DataFrame(H_rel)
     H_rel.round(3).to_csv(os.path.join(SAIDA, 'h_br_sobre_posto.csv'), index=False)
+    TD, TM = tabela_diaria(), tabela_mensal(t)
+    TD.round(4).to_csv(os.path.join(SAIDA, 'estatisticas_diarias.csv'), index=False)
+    TM.round(4).to_csv(os.path.join(SAIDA, 'estatisticas_mensais.csv'), index=False)
     A = arf(arfs)
     A.round(4).to_csv(os.path.join(SAIDA, 'fator_area_pixels.csv'), index=False)
     # ---------------- parte M: células região × estação × período
@@ -325,6 +395,20 @@ def main():
             if len(a):
                 L.append(f'- {reg}: {a.fator_area.median():.2f} (mediana de {len(a)} pixels com ≥ 2 postos)')
         L.append(f'- Brasil: {A.fator_area.median():.2f} ({len(A)} pixels)')
+    L += ['', '## Diário × mensal (todos os postos; SAB = BR-DWGD até 2025, X1 = V1.8 revista)', '',
+          '| Fonte | Escala | Pares | Viés | EMA | r | Detecção ≥ 1 mm / alarme falso | Detecção ≥ 10 mm / alarme falso |',
+          '|---|---|---|---|---|---|---|---|']
+    for f, nome in (('br', 'SAB histórico (BR-DWGD)'), ('x1', 'V1.8 revista (ERA5 calibrado)')):
+        d_ = TD[(TD.fonte == f) & (TD.regiao == 'Brasil') & (TD.periodo == '1961-2026')]
+        m_ = TM[(TM.fonte == f) & (TM.regiao == 'Brasil') & (TM.periodo == '1961-2026')]
+        if len(d_):
+            d_ = d_.iloc[0]
+            L.append(f'| {nome} | diário | {d_.pares_dia:,} | {d_.vies_pct:+.1f}% | {d_.ema_mm:.1f} mm | {d_.r:.2f} | '
+                     f'{100 * d_.pod1:.0f}% / {100 * d_.far1:.0f}% | {100 * d_.pod10:.0f}% / {100 * d_.far10:.0f}% |')
+        if len(m_):
+            m_ = m_.iloc[0]
+            L.append(f'| {nome} | mensal | {m_.pares_mes:,} | {m_.vies_pct:+.1f}% | {m_.ema_mm:.0f} mm | {m_.r:.2f} | — | — |')
+    L += ['', 'Por região e década: `estatisticas_diarias.csv` e `estatisticas_mensais.csv`.']
     L += ['', '## Parte M: o método de 2026 refeito de 1981 a 2025 (e 2026), contra a régua do BR-DWGD', '',
           'Diferença relativa (X ÷ posto) ÷ (BR ÷ posto) − 1; passa se Rx1day e p99 ficarem a ±10%. Células com ≥ 15 postos.', '',
           '| Método | Células que contam | Passam | Pior Rx1day | Pior p99 |', '|---|---|---|---|---|']

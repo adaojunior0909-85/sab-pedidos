@@ -22,7 +22,7 @@ for i,p in enumerate(pids):
     wet=rng.random(N)<0.3; base[p]=np.where(wet,rng.gamma(0.8,15,N),0)
 sab=np.zeros((len(pids),N)); era=np.zeros((len(pids),N))
 for k in range(100):
-    p=pids[k//2]; v=base[p]*(1+0.1*rng.standard_normal(N)).clip(0.5)
+    p=f'{k//2}_{k//2}'; v=base[p]*(1+0.1*rng.standard_normal(N)).clip(0.5)
     st=np.ones(N,np.int8); st[rng.random(N)<0.001]=2
     np.savez_compressed(f'{T}/postos/{k}.npz',val=np.round(v*10).astype(np.int16),st=st,meses=np.zeros((1,3),np.int16))
 for i,p in enumerate(pids):
@@ -47,4 +47,10 @@ assert (w[w.metodo == 'x0'].rx1_rel - 0.05).abs().max() < 0.03, w
 assert (w[(w.metodo == 'x1') & w.regiao.isin(['Norte', 'Sudeste'])].rx1_rel - 0.05).abs().max() < 0.03
 assert w[(w.metodo == 'x1') & (w.regiao == 'Centro-Oeste')].rx1_rel.mean() > 0.2
 assert 'mediana do |erro| = 0.0' in open(f'{T}/saida/RESULTADOS.md').read()
+dia = pd.read_csv(f'{T}/saida/estatisticas_diarias.csv')
+bd = dia[(dia.fonte == 'br') & (dia.regiao == 'Brasil') & (dia.periodo == '1961-2026')].iloc[0]
+assert bd.r > 0.95 and abs(bd.vies_pct + 20) < 1, bd     # diário: posto e pixel alinhados dia a dia
+men = pd.read_csv(f'{T}/saida/estatisticas_mensais.csv')
+bm = men[(men.fonte == 'br') & (men.regiao == 'Brasil') & (men.periodo == '1961-2026')].iloc[0]
+assert bm.r > 0.95 and abs(bm.vies_pct + 20) < 1, bm
 print('✅ teste sintético do D17 ok')
