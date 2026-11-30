@@ -69,6 +69,10 @@ select, input, textarea { max-width: 100%; }
 .mapa-periodos { display: inline-flex; flex-wrap: wrap; gap: 0; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 999px; padding: 2px; width: fit-content; }
 .mapa-periodo { font: inherit; font-size: 0.8rem; font-weight: 600; color: #dbe8f1; background: transparent; border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
 .mapa-periodo[aria-pressed="true"] { background: #7fc8a0; color: #08263b; }
+.mapa-modo { display: inline-flex; gap: 0; border: 1px solid rgb(255 255 255 / 0.22); border-radius: 999px; padding: 2px; width: fit-content; }
+.mapa-modo button { font: inherit; font-size: 0.76rem; font-weight: 600; color: #c9dbe8; background: transparent; border: 0; border-radius: 999px; padding: 4px 11px; cursor: pointer; }
+.mapa-modo button[aria-pressed="true"] { background: rgb(255 255 255 / 0.18); color: #ffffff; }
+.mapa-modo button:focus-visible { outline: 2px solid #ffffff; outline-offset: 1px; }
 .mapa-periodo:focus-visible { outline: 2px solid #ffffff; outline-offset: 1px; }
 .mapa-agora { display: grid; gap: 4px; margin: 0; width: 100%; padding: 10px 12px; border-radius: 10px; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.16); font-size: 0.84rem; line-height: 1.4; color: #e6f0f7; }
 .mapa-agora b { color: #ffffff; }
@@ -339,6 +343,10 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
         <button type="button" class="mapa-periodo" data-p="ultimos30" aria-pressed="false">Últimos 30 dias</button>
         <button type="button" class="mapa-periodo" data-p="proximos" aria-pressed="false">Próximos dias</button>
       </div>
+      <div class="mapa-modo" id="mapa-modo" hidden>
+        <button type="button" data-modo="valor" aria-pressed="true">Valor (mm, °C)</button>
+        <button type="button" data-modo="dif" aria-pressed="false">Diferença do normal</button>
+      </div>
       <div class="mapa-abas" role="tablist" aria-label="Variável do mapa">
         <button type="button" role="tab" class="mapa-aba" data-m="0" aria-selected="true">Precipitação</button>
         <button type="button" role="tab" class="mapa-aba" data-m="1" aria-selected="false">Temperatura máxima do ar</button>
@@ -518,6 +526,7 @@ var MUNICIPIOS = __MUNICIPIOS__;
   var CPR = 'linear-gradient(90deg,#8c510a,#bf812d,#dfc27d,#f6e8c3,#f5f5f5,#c7eae5,#80cdc1,#35978f,#01665e)';
   var CT = 'linear-gradient(90deg,#2166ac,#4393c3,#92c5de,#d1e5f0,#f7f7f7,#fddbc7,#f4a582,#d6604d,#b2182b)';
   var CTN = 'linear-gradient(90deg,#313695,#4575b4,#74add1,#abd9e9,#fee090,#fdae61,#f46d43,#d73027,#a50026)';
+  var CPRV = 'linear-gradient(90deg,#e8d9a8,#c9dcae,#9fd0c9,#6db3d1,#3f93c6,#1b6fac,#0b4f8a,#062d57)';
   var V = ['precipitacao', 'tmax', 'tmin'];
   var NOME = {precipitacao: 'Precipitação', tmax: 'Temperatura máxima do ar', tmin: 'Temperatura mínima do ar'};
   var M = [
@@ -529,12 +538,20 @@ var MUNICIPIOS = __MUNICIPIOS__;
      c: CTN, alt: 'temperatura mínima do ar média'}];
   var img = document.getElementById('mapa-capa'), abas = document.querySelectorAll('.mapa-aba');
   if (!img || !abas.length) return;
-  var atual = 0, periodo = 'normal', R = null, timer = null;
+  var atual = 0, periodo = 'normal', modo = 'valor', R = null, timer = null;
   function dm(d) { var p = d.split('-'); return p[2] + '/' + p[1]; }
   function item(k) {
     if (periodo === 'normal' || !R || !R.janelas[periodo]) return M[k];
     var J = R.janelas[periodo], v = V[k], pr = v === 'precipitacao';
     var quando = periodo === 'ultimos30' ? 'de ' + dm(J.inicio) + ' a ' + dm(J.fim) : 'previsão de ' + dm(J.inicio) + ' a ' + dm(J.fim);
+    if (modo === 'valor') {
+      var t = pr ? 'Precipitação total, ' + quando : NOME[v] + ' média, ' + quando;
+      return {src: ANOM + periodo + '_valor_' + v + '.png?v=' + encodeURIComponent(R.gerado_em),
+              t: t + ' (SAB, resolução de 0,1°)', c: pr ? CPRV : CTN,
+              a: pr ? '0 mm' : (v === 'tmax' ? '18 °C' : '6 °C'),
+              b: pr ? (J.escala_mm || 500).toLocaleString('pt-BR') + ' mm' : (v === 'tmax' ? '38 °C' : '26 °C'),
+              alt: t.toLowerCase()};
+    }
     return {src: ANOM + periodo + '_' + v + '.png?v=' + encodeURIComponent(R.gerado_em),
             t: NOME[v] + ': diferença para o normal 1961–2025, ' + quando + (pr ? ' (cinza: época seca)' : ''),
             a: pr ? '−100%' : '−4 °C', b: pr ? '+100%' : '+4 °C', c: pr ? CPR : CT,
@@ -589,7 +606,16 @@ var MUNICIPIOS = __MUNICIPIOS__;
       bot[i].addEventListener('click', function () {
         periodo = this.dataset.p;
         for (var k = 0; k < bot.length; k++) bot[k].setAttribute('aria-pressed', String(bot[k] === this));
+        document.getElementById('mapa-modo').hidden = periodo === 'normal';
         agora();
+        mostrar(atual);
+      });
+    }
+    var mb = document.querySelectorAll('#mapa-modo button');
+    for (var m = 0; m < mb.length; m++) {
+      mb[m].addEventListener('click', function () {
+        modo = this.dataset.modo;
+        for (var k = 0; k < mb.length; k++) mb[k].setAttribute('aria-pressed', String(mb[k] === this));
         mostrar(atual);
       });
     }
