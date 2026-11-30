@@ -206,3 +206,17 @@ código: commit 388be52ef57b79d0788e7096ea2d0c6cbe240a91 | earthengine-api 1.7.5
 ✅ capa_mapa_tmax.png: 156 KB (20–34)
 ✅ capa_mapa_tmin.png: 149 KB (8–24)
 ✅ 2968 células de 0,5°; precipitação 396–3833 mm/ano; Tmax 17.4–34.2 °C; Tmin 6.7–24.6 °C
+
+===== 30/11/2026 18:22 (Brasília), tentativa 1 =====
+código: commit 76db57a110872b25c66f48ded7b560aa29b9fc11 | earthengine-api 1.7.51 | Python 3.12.16
+   1961–1970: ok
+   1971–1980: ok
+   1981–1990: ok
+   1991–2000: ok
+   2001–2010: ok
+   2011–2020: ok
+   2021–2025: ok
+✅ capa_mapa_precipitacao.png: 15 KB
+✅ capa_mapa_tmax.png: 26 KB
+✅ capa_mapa_tmin.png: 24 KB
+✅ 2968 células de 0,5°; precipitação 396–3833 mm/ano; Tmax 17.4–34.2 °C; Tmin 6.7–24.6 °C
