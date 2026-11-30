@@ -227,7 +227,10 @@
  },
  "d9b_analise": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 07:02"
+  "situacao": "ok",
+  "inicio": "30/11 07:02",
+  "fim": "30/11 07:02",
+  "minutos": 0,
+  "codigo": 0
  }
 }
