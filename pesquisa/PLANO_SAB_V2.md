@@ -74,3 +74,16 @@ não só onde há satélite ou rio recente:
   teste histórico contra o GLDAS-2.0 (1961–2014) e o 2.1 (2000–2025), por década e região, e sem degrau em 2015 (D10).
 - **Emendas e degraus (D10):** é o próprio teste do histórico (estações BDMEP 1961–2026, automáticas 2000–2026).
 - **Auditoria do V2:** a auditoria geral, a K26 e a comparação V1 × V2 cobrem 1961 até hoje, década por década.
+
+## Confirmação no censo (30/11/2026, pedido do responsável)
+"Se os dados melhorarem, aumentar esse valor de pixels para outras regiões e verificar se realmente melhora ou não."
+**Toda decisão tomada com amostra** (300 pontos da auditoria geral, 2.000 pixels do D9-B e do D13, 512 bacias) **é
+confirmada num censo de TODOS os pixels entregues** (~70 mil), resumido por estado (27), região e grade de 0,5°, antes
+de entrar no SAB_V2. O censo confere, em cada estado com ≥ 30 pixels:
+1. as condições físicas obrigatórias (escoamento ≤ chuva; umidade sem travar, reagindo à chuva, abaixo da porosidade);
+2. o tamanho da mudança que a correção faz (quanto ela tira ou põe de água, por mês e estado): mudança fora da faixa
+   vista na amostra (p5–p95 dos estados da amostra) em algum estado → a decisão volta para análise daquele estado;
+3. onde houver verdade de chão no estado (rios, SMAP, estações), que a melhora vista na amostra se repete.
+Se o censo discordar da amostra em algum estado, o caso vai ao responsável antes do SAB_V2. O censo é refeito com o
+SAB_V2 pronto (auditoria final, 1961 até hoje).
+
