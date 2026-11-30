@@ -31,3 +31,30 @@ séries diárias (o mesmo serviço do D5; postos com ≥ 10 anos completos), em 
 - **M, o método de 2026 de trás para frente (1981–2025):** a chuva do ERA5-Land calibrada como na V1.8 revista,
   calculada para 1981–2025, × pluviômetros; mais 2026. O ajuste da cauda (X2) é calibrado em 1981–2010 e testado em
   2011–2026. A regra da seção "Regra de decisão" vale em 2011–2026 (fora da amostra) e em cada década.
+
+## Emenda 2 (30/11/2026, antes de olhar qualquer dado): definições da conta
+Fixadas antes de abrir as séries (só o inventário foi visto: 20.847 postos de chuva no Brasil, 16.652 candidatos em
+9.661 pixels).
+- **Dia válido do posto:** valor presente e status 1 (real). Os status 2 (estimado), 3 (duvidoso) e 4 (acumulado de
+  vários dias) ficam de fora, porque achatam ou inflam os extremos. Relato de sensibilidade: com status 1 e 2.
+- **Mês completo:** todos os dias válidos. **Posto entra** se tiver ≥ 120 meses completos (10 anos) em 1961–2026.
+- **Pareamento:** só meses completos do posto; no pixel, os mesmos dias (mês sem algum dia no pixel sai).
+- **Medidas por mês (posto e pixel, cada um nos próprios valores):** total, Rx1day, Rx3day (maior soma de 3 dias
+  seguidos dentro do mês), nº de dias ≥ 30 e ≥ 50 mm. **p95 e p99:** dos dias com chuva (≥ 1 mm), juntando todos os
+  pares do grupo (região × estação × período).
+- **Grupos:** região (pela UF do posto), estação (DJF, MAM, JJA, SON), décadas 1961–70 … 2011–20, 2021–25 e 2026.
+- **Régua:** a razão pixel ÷ posto do SAB histórico (BR-DWGD) nos mesmos meses; para 2026, a de 2021–2025 (como no D5).
+  Um método X passa numa célula se |(X ÷ posto) ÷ (BR ÷ posto) − 1| ≤ 10% no Rx1day médio e no p99.
+- **X0 e X1 de 1981–2025 (parte M):** X0 = mín(ERA5 × fator da média; máx(ERA5; 1,5 × maior dia do BR-DWGD no pixel e
+  mês)), como a V1.7; X1 = X0 × razão da V1.8 revista (região e mês; 1 no Norte e no Sudeste). Conferência: em 2026,
+  o X0 calculado tem de reproduzir a chuva gravada pela V1.7 (mediana do |erro| ≤ 0,1 mm/dia); se não, o relato diz.
+- **X2:** mapeamento de quantis dos dias com chuva acima do p90 do X1, por região × estação, levando os quantis do X1 aos
+  do BR-DWGD nos mesmos pixels e dias (níveis 90, 91, …, 99, 99,5, 99,9; linear entre eles; acima do 99,9 mantém a
+  razão do 99,9), calibrado em 1981–2010. Só é elegível se mudar o total médio mensal em no máximo ±2% em cada região
+  em 2011–2025.
+- **Decisão (seção "Regra de decisão"):** em 2011–2025 (fora da amostra do X2), em todas as regiões com ≥ 15 postos e em
+  cada estação, e em cada década de 1981–2025; e em 2026 pela régua 2021–2025. Passando os dois, fica o X1 (mais
+  simples) se ele passar; senão o X2; senão o X1 com aviso.
+- **Parte H (só relato, vai ao D10 e ao SAB_V2):** BR ÷ posto do Rx1day, Rx3day, p95, p99 e dias ≥ 50 mm por década e
+  região; **fator de redução por área:** nos pixels com ≥ 2 postos válidos nos mesmos meses, Rx1day da média dos postos ÷
+  média dos Rx1day de cada posto (por região) — o quanto um pixel de ~11 km "deveria" ficar abaixo do posto isolado.
