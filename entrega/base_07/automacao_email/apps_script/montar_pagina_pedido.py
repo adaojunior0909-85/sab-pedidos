@@ -52,6 +52,10 @@ def com_mapa(html):
     for nome in re.findall(r'__MAPA_(precipitacao|tmax|tmin)__', html):
         png = os.path.join(AQUI, '..', '..', '..', '..', 'pesquisa', 'dados', f'capa_mapa_{nome}.png')
         html = html.replace(f'__MAPA_{nome}__', 'data:image/png;base64,' + base64.b64encode(open(png, 'rb').read()).decode())
+    if '__FAIXAS_NORMAL__' in html:               # faixas de cor dos mapas do normal (pesquisa/capa_faixas.py)
+        fx = os.path.join(AQUI, '..', '..', '..', '..', 'pesquisa', 'dados', 'capa_mapa_faixas.json')
+        html = html.replace('__FAIXAS_NORMAL__', json.dumps(json.load(open(fx, encoding='utf-8')), ensure_ascii=False,
+                                                             separators=(',', ':')))
     if '__MAPA__' not in html:
         return html
     arq = next(c for c in [os.path.join(AQUI, '..', '..', '..', '..', 'pesquisa', 'dados', 'capa_mapa.csv'),
