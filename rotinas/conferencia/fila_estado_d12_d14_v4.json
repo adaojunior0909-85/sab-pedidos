@@ -448,7 +448,10 @@
  },
  "d12_d14_v4": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 20:33"
+  "situacao": "ok",
+  "inicio": "30/11 20:33",
+  "fim": "30/11 20:42",
+  "minutos": 9,
+  "codigo": 0
  }
 }
