@@ -1,5 +1,8 @@
 /**
- * SAB: ENVIO DOS DADOS POR E-MAIL (Apps Script da planilha de respostas do formulário). Versão 2026.12.01
+ * SAB: ENVIO DOS DADOS POR E-MAIL (Apps Script da planilha de respostas do formulário). Versão 2026.12.02
+ * [2026.12.02] CONTADOR DE ACESSOS DA PÁGINA: cada abertura da página de pedido soma 1 na linha do dia da aba "Acessos"
+ *   da planilha (só a data e o número; nenhum dado da pessoa, nem e-mail, nem IP: dentro da LGPD). Se a planilha estiver
+ *   ocupada (trava por 2 s) ou der erro, aquela abertura não é contada e a página abre do mesmo jeito.
  * [2026.12.01] PÁGINA DE PEDIDO COM BUSCA DE MUNICÍPIO E AVISO DE ERRO. (1) O endereço do App da Web, aberto sem código,
  *   mostra a página de pedido (arquivo Formulario.html deste projeto): o mesmo formulário do Google Forms, com a busca
  *   de município enquanto se digita (sem acento, maiúscula ou hífen; lista do GAUL 2025, a do painel 2026.12.1). A página
@@ -184,6 +187,7 @@ const CONFIG = {
   // [2026.11.04] Registro: uma linha por pedido, em ordem de chegada, numa aba só do script
   ABA_PEDIDOS: 'Pedidos',
   ABA_TESTE: 'Pedidos_Teste',
+  ABA_ACESSOS: 'Acessos',                        // [2026.12.02] aberturas da página de pedido por dia (sem dado pessoal)
   PREFIXO_ID: 'SAB-',
   PREFIXO_TESTE: 'TESTE-',
   CABECALHO: ['ID_Pedido', 'Recebido_em', 'Status', 'Detalhe', 'Origem', 'Nome completo', 'E-mail', 'Instituição',
@@ -451,9 +455,37 @@ function avisarErroRegistro_(origem, email, codigo, erro) {
 
 // [2026.12.01] Página de pedido (Formulario.html), com as listas do CONFIG
 function paginaPedido_() {
+  contarAcesso_();                                       // [2026.12.02]
   const t = HtmlService.createTemplateFromFile('Formulario');
   t.config = JSON.stringify(configPagina_());
   return t.evaluate().setTitle('Pedido de dados SAB').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+// [2026.12.02] Soma 1 na linha de hoje da aba "Acessos" (Data, Aberturas da página). Nada de dado pessoal. Nunca impede
+// a página de abrir: com a planilha ocupada ou qualquer erro, a abertura só deixa de ser contada.
+function contarAcesso_() {
+  try {
+    const trava = LockService.getScriptLock();
+    if (!trava.tryLock(2000)) return;
+    try {
+      const planilha = SpreadsheetApp.getActive();
+      let aba = planilha.getSheetByName(CONFIG.ABA_ACESSOS);
+      if (!aba) {
+        aba = planilha.insertSheet(CONFIG.ABA_ACESSOS);
+        aba.getRange(1, 1, 1, 2).setValues([['Data', 'Aberturas da página']]).setFontWeight('bold');
+        aba.setFrozenRows(1);
+      }
+      const hoje = Utilities.formatDate(new Date(), FUSO, 'yyyy-MM-dd');
+      const n = aba.getLastRow();
+      const ult = n > 1 ? aba.getRange(n, 1, 1, 2).getDisplayValues()[0] : null;
+      if (ult && ult[0] === hoje) aba.getRange(n, 2).setValue((Number(ult[1]) || 0) + 1);
+      else aba.appendRow(["'" + hoje, 1]);                // apóstrofo: a data fica como texto (AAAA-MM-DD)
+    } finally {
+      trava.releaseLock();
+    }
+  } catch (e) {
+    console.log('contador de acessos: ' + e);
+  }
 }
 
 function configPagina_() {

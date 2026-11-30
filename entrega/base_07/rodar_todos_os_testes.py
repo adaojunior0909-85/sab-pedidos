@@ -76,6 +76,7 @@ TESTES = [
     ('Apps Script', ['node', 'apps_script/teste_codigo_gs.js'], 'automacao_email'),
     ('Apps Script', ['node', 'apps_script/teste_formulario_gs.js'], 'automacao_email'),
     ('Apps Script', ['node', 'apps_script/teste_pagina_gs.js'], 'automacao_email'),
+    ('Apps Script', ['node', 'apps_script/teste_acessos_gs.js'], 'automacao_email'),
     ('Apps Script', ['node', 'testes/teste_limite.js'], 'automacao_email/apps_script'),
     ('Scripts originais (registro)', [sys.executable, 'montar_originais.py'], 'originais_somente_registro'),
 ]
