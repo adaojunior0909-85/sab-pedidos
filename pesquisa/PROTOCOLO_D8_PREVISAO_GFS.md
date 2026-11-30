@@ -1,6 +1,6 @@
 # D8. Correção da previsão GFS (1 a 15 dias) em todas as variáveis que a previsão grava
 
-**Situação: RASCUNHO para aprovação do responsável (30/11/2026). Nada roda e nada é gravado antes do "aprovado".**
+**Situação: APROVADO pelo responsável em 30/11/2026 ("aprove o D8 conforme recomendou") e CONGELADO neste commit, antes de qualquer resultado.** Na hora do congelamento, `rotinas/resultados/previsao/erros.csv` (main, 29/11) só tinha linhas de prazo negativo (dias já passados na fotografia, de -8 a -5), nenhum dia PREVISTO conferido (`ACERTO.md`: 0 dias). Nada desta regra muda depois de ver erros; emenda só antes de rodar a etapa afetada, datada. Falta escrever o script da análise (`rotinas/previsao/d8_analise.py`), antes dos primeiros dias conferidos (~03/12).
 Escrito sem olhar nenhum erro da previsão: em 29/11 o `rotinas/resultados/previsao/erros.csv` tinha 0 dias conferidos
 (o ERA5 só chegou até 21/11 e as fotografias começaram em 24/11). Quando aprovado, o commit que congela este arquivo
 vem antes de qualquer resultado, como nos protocolos D1–D7.
