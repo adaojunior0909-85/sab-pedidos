@@ -69,3 +69,14 @@ O método escolhido vale de 1961 em diante (calibrado em 2015–2020, aplicado a
 mais para trocar o U0: contra o GLDAS-2.0 (1961–2014) e o GLDAS-2.1 (2000–2025), a correlação das anomalias mensais
 da 0–5 e da 0–100 cm não pode cair mais de 0,02 em nenhuma combinação de década e região; e o D10 não pode achar degrau
 em 2015 (o início do SMAP).
+
+## Emenda 2 (30/11/2026, antes de rodar as Etapas B e C): os defeitos são corrigidos obrigatoriamente
+Pedido do responsável ("você me dá certeza que a umidade do solo irá ser corrigida?"). Como no D9 (escoamento ≤ chuva),
+passam a ser **condições físicas obrigatórias** para a umidade entregue, em todas as rotas e de 1961 em diante:
+1. **não travar:** no máximo 1% dos pixel-dias no limite superior e no máximo 5% "parados" (mudança < 0,001) em dia com
+   chuva ≥ 10 mm;
+2. **reagir à chuva:** a mudança média da 0–5 cm em dia com chuva ≥ 30 mm tem de ser positiva em todas as regiões;
+3. **limite físico = a porosidade** do solo (pedotransferência pela textura), não o teto estatístico.
+A Etapa C passa a escolher, entre o balde novo e variantes dele, o que cumpre 1–3 com o menor erro contra o dia ERA5 que
+substitui a previsão (a exigência de melhorar 10% sai; o erro não pode piorar mais de 5%). Na Etapa B, se nenhum método
+de calibração passar na seção 4, fica o fator atual **sem o teto**, com o limite da porosidade, desde que cumpra 1–3.
