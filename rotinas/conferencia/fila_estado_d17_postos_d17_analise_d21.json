@@ -326,7 +326,10 @@
  },
  "d17_postos": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 11:44"
+  "situacao": "ok",
+  "inicio": "30/11 11:44",
+  "fim": "30/11 16:30",
+  "minutos": 286,
+  "codigo": 0
  }
 }
