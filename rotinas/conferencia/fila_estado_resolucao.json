@@ -37,11 +37,9 @@
   "inicio": "25/11 04:15"
  },
  "resolucao": {
-  "situacao": "pendente",
-  "tentativas": 0,
-  "inicio": "30/11 01:46",
-  "fim": "30/11 07:01",
-  "codigo": "tempo"
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "30/11 07:02"
  },
  "multifonte_gldas21": {
   "tentativas": 1,
@@ -170,5 +168,55 @@
   "fim": "29/11 19:15",
   "minutos": 1,
   "codigo": 0
+ },
+ "d9_auditoria": {
+  "tentativas": 2,
+  "situacao": "ok",
+  "inicio": "30/11 03:43",
+  "fim": "30/11 03:49",
+  "minutos": 6,
+  "codigo": 0
+ },
+ "auditoria_geral": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 04:08"
+ },
+ "d9_extrair": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 04:23",
+  "fim": "30/11 04:28",
+  "minutos": 5,
+  "codigo": 0
+ },
+ "d9_metricas": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 04:28",
+  "fim": "30/11 04:28",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "d11_extrair": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 06:44",
+  "fim": "30/11 06:49",
+  "minutos": 4,
+  "codigo": 0
+ },
+ "d11_metricas": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 06:49",
+  "fim": "30/11 06:49",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "d9b_extrair": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 06:55"
  }
 }
