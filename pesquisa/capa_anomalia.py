@@ -24,6 +24,9 @@
 #            precipitação passa a ser em faixas fixas, cada uma com sua cor: 0–10, 10–25, 25–50, 50–75, 75–100,
 #            100–150, 150–200, 200–300 e > 300 mm, em três famílias de cor (marrom→amarelo: pouca; verde: média;
 #            azul: muita; pedido do responsável). Só a apresentação; os números não mudam.
+#   Emenda 4 (30/11/2026, 22h30, pedido do responsável): TODOS os mapas (valor e diferença, as três variáveis) em
+#            faixas fixas de capa_faixas.py, em três famílias de cor; a legenda da página lê as mesmas faixas do
+#            resumo.json. Só a apresentação; os números não mudam.
 #   Aviso fixo: 2026 ainda sem a correção V1.8 da precipitação por região (D5/D6); previsão GFS tem erro maior.
 #
 # Saídas: pesquisa/dados/capa_anomalia/<ultimos30|proximos>_<precipitacao|tmax|tmin>.png e resumo.json
@@ -39,15 +42,11 @@ import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(AQUI))
 SAIDA = os.path.join(AQUI, 'dados', 'capa_anomalia')
+sys.path.insert(0, AQUI)
+import capa_faixas as CF  # noqa: E402
 REGIOES = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul']
 SECO = 0.5            # mm/dia
 LIM_PR, LIM_T = 20.0, 0.5
-PAL_PR = ['8c510a', 'bf812d', 'dfc27d', 'f6e8c3', 'f5f5f5', 'c7eae5', '80cdc1', '35978f', '01665e']
-PAL_T = ['2166ac', '4393c3', '92c5de', 'd1e5f0', 'f7f7f7', 'fddbc7', 'f4a582', 'd6604d', 'b2182b']
-CHUVA = ['e8d9a8', 'c9dcae', '9fd0c9', '6db3d1', '3f93c6', '1b6fac', '0b4f8a', '062d57']   # as do capa_mapa.py
-TEMP = ['313695', '4575b4', '74add1', 'abd9e9', 'fee090', 'fdae61', 'f46d43', 'd73027', 'a50026']
-FAIXAS_MM = [0, 10, 25, 50, 75, 100, 150, 200, 300]
-CORES_FAIXAS = ['8c510a', 'd8a35d', 'f6e08b', 'c7e9a0', '7fc97f', '2e9e5b', '6baed6', '2171b5', '08306b']   # marrom→amarelo, verde, azul
 NOMES = {'precipitacao': 'precipitação', 'tmax': 'temperatura máxima do ar', 'tmin': 'temperatura mínima do ar'}
 
 
@@ -111,28 +110,6 @@ def frases(regs):
     return linhas, dest
 
 
-def png_faixas(v, arq, escala=2):
-    from PIL import Image
-    cores = np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in CORES_FAIXAS], float)
-    k = np.clip(np.searchsorted(FAIXAS_MM, np.nan_to_num(v), side='right') - 1, 0, len(cores) - 1)
-    alfa = np.where(np.isfinite(v), 255, 0)
-    img = Image.fromarray(np.dstack([cores[k], alfa]).astype(np.uint8), 'RGBA')
-    img.resize((img.width * escala, img.height * escala), Image.NEAREST).save(arq, optimize=True)
-
-
-def png(v, seco, vmin, vmax, paleta, arq, escala=2):
-    from PIL import Image
-    cores = np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in paleta], float)
-    x = np.clip((v - vmin) / (vmax - vmin), 0, 1) * (len(cores) - 1)
-    k = np.clip(np.floor(np.nan_to_num(x)).astype(int), 0, len(cores) - 2)
-    f = (np.nan_to_num(x) - k)[..., None]
-    rgb = cores[k] * (1 - f) + cores[k + 1] * f
-    rgb[seco] = [176, 176, 176]
-    alfa = np.where(np.isfinite(v) | seco, 255, 0)
-    img = Image.fromarray(np.dstack([rgb, alfa]).astype(np.uint8), 'RGBA')
-    img.resize((img.width * escala, img.height * escala), Image.NEAREST).save(arq, optimize=True)
-
-
 # ---------------------------------------------------------------- teste sintético (regras conferidas antes do real)
 def teste():
     n = 40
@@ -161,9 +138,7 @@ def teste():
     assert dest[0]['texto'] == 'Sul: precipitação de 180 mm (normal 120 mm, +50%)', dest[0]['texto']
     assert any('Sul' == l['regiao'] and '50% acima' in l['texto'] for l in linhas)
     assert any('Sudeste' == l['regiao'] and 'precipitação perto do normal' in l['texto'] for l in linhas)
-    v = np.array([[0, 9.9, 10, 30], [47, 299, 300, np.nan]])
-    k = np.clip(np.searchsorted(FAIXAS_MM, np.nan_to_num(v), side='right') - 1, 0, 8)
-    assert k.tolist() == [[0, 0, 1, 2], [2, 7, 8, 0]], k
+    CF.teste()
     print('✅ teste sintético da anomalia: ok (Sul +50 %, Norte +1,2 °C, Nordeste +19 % fica "perto do normal")')
 
 
@@ -238,7 +213,7 @@ def main():
 
     os.makedirs(SAIDA, exist_ok=True)
     resumo = {'gerado_em': datetime.now(sp.BRT).strftime('%Y-%m-%d %H:%M'), 'normal': '1961–2025',
-              'faixas_mm': FAIXAS_MM, 'cores_faixas': ['#' + c for c in CORES_FAIXAS],
+              'faixas': CF.para_json([f'{m}_{v}' for m in ('valor', 'dif') for v in ('precipitacao', 'tmax', 'tmin')]),
               'aviso': 'Os dias de 2026 vêm do ERA5-Land calibrado e ainda não têm as correções V1.8; a previsão '
                        '(GFS) erra mais que o histórico.', 'janelas': {}}
     janelas = [('ultimos30', ini_obs, fim_obs, col26.filter(ee.Filter.neq('fonte', FONTE_GFS)))]
@@ -250,22 +225,14 @@ def main():
         obs = media(soma(col.filterDate(str(d0), str(d1 + timedelta(days=1)))))
         nor = normal(d0, d1)
         a = anomalias(obs, nor)
-        for var, vmin, vmax, pal in (('precipitacao', -100, 100, PAL_PR), ('tmax', -4, 4, PAL_T),
-                                     ('tmin', -4, 4, PAL_T)):
-            png(a[var], np.zeros_like(a['seco']), vmin, vmax, pal,
-                os.path.join(SAIDA, f'{nome}_{var}.png'))
         dias = (d1 - d0).days + 1
-        teto = int(round(500 * dias / 30 / 10.0)) * 10
-        nada = np.zeros_like(a['seco'])
-        for var, v, vmin, vmax, pal in (('precipitacao', obs['pr'] * dias, 0, teto, CHUVA), ('tmax', obs['tmax'], 18, 38, TEMP),
-                                        ('tmin', obs['tmin'], 6, 26, TEMP)):
-            if var == 'precipitacao':                        # emenda 3: faixas fixas
-                png_faixas(v, os.path.join(SAIDA, f'{nome}_valor_{var}.png'))
-            else:
-                png(v, nada, vmin, vmax, pal, os.path.join(SAIDA, f'{nome}_valor_{var}.png'))
+        for var, dif, val in (('precipitacao', a['precipitacao'], obs['pr'] * dias), ('tmax', a['tmax'], obs['tmax']),
+                              ('tmin', a['tmin'], obs['tmin'])):      # emenda 4: tudo em faixas (capa_faixas.py)
+            CF.png(dif, f'dif_{var}', os.path.join(SAIDA, f'{nome}_{var}.png'))
+            CF.png(val, f'valor_{var}', os.path.join(SAIDA, f'{nome}_valor_{var}.png'))
         regs = por_regiao(obs, nor, reg, dias)
         linhas, dest = frases(regs)
-        resumo['janelas'][nome] = {'inicio': str(d0), 'fim': str(d1), 'dias': dias, 'escala_mm': teto,
+        resumo['janelas'][nome] = {'inicio': str(d0), 'fim': str(d1), 'dias': dias,
                                    'regioes': regs, 'frases': linhas, 'destaques': dest}
         print(f'✅ {nome} ({d0} a {d1}): ' + ' | '.join(x['texto'] for x in dest), flush=True)
         for l in linhas:

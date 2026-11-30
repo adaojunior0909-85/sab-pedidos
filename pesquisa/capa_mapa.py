@@ -3,25 +3,25 @@
 # Só leitura. A soma de 65 anos numa chamada passa do tempo do Earth Engine: soma-se por década (computePixels, grade
 # do SAB) e junta-se aqui. Saídas: pesquisa/dados/capa_mapa_<precipitacao|tmax|tmin>.png e capa_mapa.csv (0,5°).
 #     python pesquisa/capa_mapa.py
+import json
 import os
 import sys
 
 import numpy as np
 import pandas as pd
-from PIL import Image
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(AQUI))
 sys.path.insert(0, os.path.join(AQUI, 'escoamento'))
-import ee  # noqa: E402
+sys.path.insert(0, AQUI)
+if os.environ.get('CAPA_SO_DESENHAR') != '1':
+    import ee  # noqa: E402
+    import escoamento_camels as ec  # noqa: E402  (inicializa o Earth Engine; padronizar)
 import sab_pedido as sp  # noqa: E402
-import escoamento_camels as ec  # noqa: E402  (inicializa o Earth Engine; padronizar)
 
 DX = sp.TRANSFORM[0]
 X0, Y0 = sp.TRANSFORM[2], sp.TRANSFORM[5]
 W, H = 394, 394                                   # de −73,9 a ~−34,5 e de 5,4 a ~−34,0
-CHUVA = ['e8d9a8', 'c9dcae', '9fd0c9', '6db3d1', '3f93c6', '1b6fac', '0b4f8a', '062d57']
-TEMP = ['313695', '4575b4', '74add1', 'abd9e9', 'fee090', 'fdae61', 'f46d43', 'd73027', 'a50026']
 DECADAS = [(1961, 1970), (1971, 1980), (1981, 1990), (1991, 2000), (2001, 2010), (2011, 2020), (2021, 2025)]
 
 
@@ -40,18 +40,22 @@ def somas(a0, a1):
     raise RuntimeError(f'{a0}–{a1}: não deu')
 
 
-def png(v, vmin, vmax, paleta, arq):
-    cores = np.array([[int(c[i:i + 2], 16) for i in (0, 2, 4)] for c in paleta], float)
-    x = np.clip((v - vmin) / (vmax - vmin), 0, 1) * (len(cores) - 1)
-    k = np.clip(np.floor(np.nan_to_num(x)).astype(int), 0, len(cores) - 2)
-    f = (np.nan_to_num(x) - k)[..., None]
-    rgb = cores[k] * (1 - f) + cores[k + 1] * f
-    rgba = np.dstack([rgb, np.where(np.isfinite(v), 255, 0)]).astype(np.uint8)
-    Image.fromarray(rgba, 'RGBA').resize((W * 2, H * 2), Image.NEAREST).save(arq, optimize=True)
-    print(f'✅ {os.path.basename(arq)}: {os.path.getsize(arq) // 1024} KB ({vmin}–{vmax})', flush=True)
+def desenhar(pr, tmax, tmin):
+    # [30/11, 22h30] faixas fixas de capa_faixas.py (as mesmas da legenda da página, via capa_mapa_faixas.json)
+    import capa_faixas as CF
+    for nome, v in (('precipitacao', pr), ('tmax', tmax), ('tmin', tmin)):
+        arq = os.path.join(AQUI, 'dados', f'capa_mapa_{nome}.png')
+        CF.png(np.where(np.isfinite(pr), v, np.nan), f'normal_{nome}', arq)
+        print(f'✅ {os.path.basename(arq)}: {os.path.getsize(arq) // 1024} KB', flush=True)
+    json.dump(CF.para_json([f'normal_{n}' for n in ('precipitacao', 'tmax', 'tmin')]),
+              open(os.path.join(AQUI, 'dados', 'capa_mapa_faixas.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 
 
 def main():
+    medias = os.path.join(AQUI, 'dados', 'capa_mapa_medias.npz')
+    if os.environ.get('CAPA_SO_DESENHAR') == '1' and os.path.exists(medias):   # só redesenha, sem o Earth Engine
+        m = np.load(medias)
+        return desenhar(m['pr'].astype(float), m['tmax'].astype(float), m['tmin'].astype(float))
     tot = None
     for a0, a1 in DECADAS:
         s = somas(a0, a1)
@@ -63,9 +67,9 @@ def main():
     tmax, tmin = tot['tmax_C'] / n, tot['tmin_C'] / n
     pr[n < 365 * 50] = np.nan                     # pixel sem a série quase toda fica de fora
     os.makedirs(os.path.join(AQUI, 'dados'), exist_ok=True)
-    for nome, v, vmin, vmax, pal in (('precipitacao', pr, 400, 3800, CHUVA), ('tmax', tmax, 20, 34, TEMP),
-                                     ('tmin', tmin, 8, 24, TEMP)):
-        png(np.where(np.isfinite(pr), v, np.nan), vmin, vmax, pal, os.path.join(AQUI, 'dados', f'capa_mapa_{nome}.png'))
+    np.savez_compressed(os.path.join(AQUI, 'dados', 'capa_mapa_medias.npz'), pr=pr.astype(np.float32),
+                        tmax=tmax.astype(np.float32), tmin=tmin.astype(np.float32))
+    desenhar(pr, tmax, tmin)
     # tabela de 0,5° (blocos de 5 × 5 pixels)
     L = []
     for i in range(0, H - 4, 5):
