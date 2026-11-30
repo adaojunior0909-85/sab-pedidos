@@ -45,6 +45,22 @@
 - Pendente (PR para a `main`): o `sab_pedido.py` ainda usa "chuva" nas descrições do dicionário dos arquivos
   entregues e na coluna `Chuva_Efetiva_mm`. Trocar o nome de coluna afeta quem já usa os arquivos; decidir com o
   responsável.
+- Checagem da grade (`pesquisa/capa_checar_grade.py`, `resultados_capa/CHECAGEM_GRADE.md`), 25/10–23/11, cada base
+  contra o próprio histórico. A anomalia do SAB é real e a troca de fonte não distorce (ERA5 ÷ BR-DWGD no normal: 0,94
+  a 1,11).
+  | Área | SAB | ERA5-Land | IMERG | Veredito |
+  |---|---|---|---|---|
+  | Pará e Amapá | −78% | −78% | −70% | confirmada |
+  | Amazonas central | −45% | −42% | −40% | confirmada |
+  | Campanha do RS | −80% | −79% | −50% | parcial |
+  | Sul do RS | −57% | −56% | −77% | parcial |
+  | Oeste de SC e PR | +51% | +57% | +4% | parcial |
+
+  Nos El Niño fortes do passado (1982, 1997, 2015, 2023), a Campanha teve +44% a +84% e o sul do RS +13% a +97%.
+  2026 é atípico ali (confirmado também pelas estações da ANA). O Norte segue o padrão de El Niño, mais seco que antes.
+- Emenda 5 da capa: tabela por região na caixa "Agora" (2026 × El Niño fortes pelo RONI ≥ 1,5 no mês central: 1982,
+  1991, 1997, 2015 em novembro), linha "como ler" e o contexto do ENSO. Valor e diferença lado a lado; todos os mapas
+  em faixas (`pesquisa/capa_faixas.py`); auditoria automática `apps_script/teste_capa.py`.
 - PR #19 (`rotina_capa.yml`, diária às 17h37, faz checkout do validacoes-2 e sobe os arquivos): JUNTADO em 30/11.
 - Prévia copiada para `Formulario_modelo.html` e `Formulario.html` gerado (728 KB; 4 testes ok). Falta o responsável colar e implantar.
 - Depois da aprovação: copiar a prévia para `Formulario_modelo.html`, gerar o `Formulario.html`, rodar os testes e dar
