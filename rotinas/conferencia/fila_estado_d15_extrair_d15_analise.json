@@ -338,12 +338,9 @@
   "inicio": "30/11 12:14"
  },
  "d15_analise": {
-  "tentativas": 3,
-  "situacao": "falhou",
-  "inicio": "30/11 12:24",
-  "fim": "30/11 12:24",
-  "minutos": 1,
-  "codigo": 1
+  "tentativas": 0,
+  "situacao": "pendente",
+  "obs": "liberada em 30/11 14h35 (o arquivo da própria cadeia tem prioridade na leitura)"
  },
  "d20_extrair": {
   "tentativas": 1,

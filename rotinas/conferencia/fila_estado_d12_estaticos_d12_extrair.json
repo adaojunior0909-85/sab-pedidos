@@ -237,5 +237,10 @@
   "fim": "30/11 09:05",
   "minutos": 96,
   "codigo": 0
+ },
+ "d12_extrair": {
+  "tentativas": 0,
+  "situacao": "pendente",
+  "obs": "liberada em 30/11 14h35 (o arquivo da própria cadeia tem prioridade na leitura)"
  }
 }

@@ -208,6 +208,8 @@ SO = [x.strip() for x in (os.environ.get('FILA_SO') or '').split(',') if x.strip
 if SO:
     TAREFAS = [t for t in TAREFAS if t['id'] in SO]
 # cada cadeia FILA_SO tem o seu arquivo de estado (duas cadeias rodam juntas sem se atropelar); a leitura junta todos
+# (o arquivo da própria cadeia por último, com prioridade). PARA RODAR DE NOVO uma tarefa 'falhou': gravar
+# {'situacao': 'pendente', 'tentativas': 0} no arquivo DA CADEIA que vai rodá-la; apagar a entrada não basta.
 ARQ_ESTADO = os.path.join(AQUI, 'fila_estado' + ('_' + '_'.join(SO) if SO else '') + '.json')
 
 
