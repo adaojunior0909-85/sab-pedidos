@@ -407,7 +407,8 @@
   "codigo": 0
  },
  "capa_checar_sul": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "30/11 18:02"
  }
 }
