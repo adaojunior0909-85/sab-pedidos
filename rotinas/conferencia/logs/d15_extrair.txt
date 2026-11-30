@@ -260,3 +260,13 @@ código: commit 6d674d10e55292efc07e03d7c4cd6d2a8f015c0e | earthengine-api 1.7.5
    lotes: 768 de 769 (29 min)
    lotes: 769 de 769 (29 min)
 ✅ D15: extração pronta
+
+===== 30/11/2026 12:46 (Brasília), tentativa 2 =====
+código: commit 7f981edd47dec6854a40f2209f0ed1f3324e5ab6 | earthengine-api 1.7.51 | Python 3.12.16
+   artefato grandes-46449342743: 824 arquivos novos de d15
+   artefato grandes-46441911468: 0 arquivos novos de d15
+   artefato grandes-46416456893: 0 arquivos novos de d15
+   artefato grandes-46414619043: 0 arquivos novos de d15
+   824 de 832 lotes prontos
+   lotes: 8 de 8 (0 min)
+✅ D15: extração pronta

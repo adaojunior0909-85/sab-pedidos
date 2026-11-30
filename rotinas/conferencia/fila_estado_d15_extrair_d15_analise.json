@@ -321,8 +321,11 @@
  },
  "d15_extrair": {
   "tentativas": 2,
-  "situacao": "rodando",
-  "inicio": "30/11 12:46"
+  "situacao": "ok",
+  "inicio": "30/11 12:46",
+  "fim": "30/11 12:47",
+  "minutos": 1,
+  "codigo": 0
  },
  "d17_postos": {
   "tentativas": 1,
