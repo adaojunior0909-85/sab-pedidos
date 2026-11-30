@@ -373,7 +373,10 @@
  },
  "capa_mapa": {
   "tentativas": 3,
-  "situacao": "rodando",
-  "inicio": "30/11 15:52"
+  "situacao": "falhou",
+  "inicio": "30/11 15:52",
+  "fim": "30/11 15:52",
+  "minutos": 0,
+  "codigo": 1
  }
 }
