@@ -408,7 +408,10 @@
  },
  "capa_checar_sul": {
   "tentativas": 3,
-  "situacao": "rodando",
-  "inicio": "30/11 17:52"
+  "situacao": "falhou",
+  "inicio": "30/11 17:52",
+  "fim": "30/11 17:52",
+  "minutos": 0,
+  "codigo": 1
  }
 }
