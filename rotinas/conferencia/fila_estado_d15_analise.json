@@ -336,7 +336,10 @@
  },
  "d15_analise": {
   "tentativas": 3,
-  "situacao": "rodando",
-  "inicio": "30/11 12:24"
+  "situacao": "falhou",
+  "inicio": "30/11 12:24",
+  "fim": "30/11 12:24",
+  "minutos": 1,
+  "codigo": 1
  }
 }
