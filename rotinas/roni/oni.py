@@ -3,8 +3,12 @@
 # índice oficial do CPC desde 01/02/2026. O ONI continua publicado pelo CPC e é o que a literatura anterior a 2026 usa.
 #
 # O que faz (chamado por rodar_roni.py depois do 02_auditoria_roni_cpc.py, na mesma pasta de resultado):
-#   1. ONI OFICIAL: baixa https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt (desde 1950; colunas SEAS YR
-#      TOTAL ANOM). É o valor de referência, como a tabela oficial é para o RONI.
+#   1. ONI OFICIAL (ERSSTv6): a tabela de 1 casa decimal da página do CPC
+#      https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/ é a referência das fases (como a
+#      tabela oficial é para o RONI). O arquivo https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt (2 casas;
+#      SEAS YR TOTAL ANOM) serve de conferência: com 2 casas, um valor terminado em 5 (ex.: 0,95) é empate e não diz a
+#      1 casa do site (que vem da precisão completa: 0,95 -> 0,9 em AMJ/2026). Sem a página, a 1 casa sai do arquivo e
+#      os empates ficam marcados. Os 2 últimos trimestres são estimativa: o CPC avisa que podem mudar até 2 meses.
 #   2. RÉPLICA SAB: a média móvel centrada de 3 meses da anomalia do Niño 3.4 do OISST (a mesma série mensal que o
 #      02_auditoria extrai para a réplica do RONI, ponderada pela área). Anomalia pelo método do CPC: base de 30 anos
 #      centrada, trocada a cada 5 anos (1950-1955 -> 1936-1965; bloco que começa no ano Y, de 1956 em diante -> Y-15 a
@@ -16,12 +20,14 @@
 #      RONI oficial e as três fases) e ONI_RONI.md (réplica x oficial, ONI x RONI, episódios em que as fases diferem).
 import io
 import os
+import re
 import urllib.request
 
 import numpy as np
 import pandas as pd
 
 URL_ONI = 'https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt'
+URL_ONI_V6 = 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/'
 ORDEM = ['DJF', 'JFM', 'FMA', 'MAM', 'AMJ', 'MJJ', 'JJA', 'JAS', 'ASO', 'SON', 'OND', 'NDJ']
 BASE_RECENTE = (1991, 2020)      # a base mais recente que o CPC declara em uso; trocar quando ele adotar 1996-2025
 INICIO_OISST = 1982              # primeiro ano completo do OISST v2.1
@@ -94,10 +100,39 @@ def ler_oni_cpc(texto):
     return t[['ano', 'mes', 'Trimestre', 'Nino34_total_CPC', 'ONI_CPC']]
 
 
-def baixar_oni():
-    req = urllib.request.Request(URL_ONI, headers={'User-Agent': 'Mozilla/5.0 (rotina RONI/ONI do SAB)'})
+def baixar(url=URL_ONI):
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (rotina RONI/ONI do SAB)'})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read().decode('utf-8', 'replace')
+
+
+def baixar_oni():
+    return baixar(URL_ONI)
+
+
+def ler_tabela_site(html):
+    """A tabela de 1 casa da página v6: cada ano seguido de até 12 números (DJF ... NDJ). Lê por fichas, sem depender
+    do HTML: tira as marcas, troca vírgula decimal por ponto e pega 'ano' + os números que vêm logo depois."""
+    t = re.sub(r'<[^>]+>', ' ', html)
+    t = t.replace('&nbsp;', ' ').replace('&minus;', '-').replace('\u2212', '-')
+    fichas = t.split()
+    num = re.compile(r'^-?\d+[.,]\d$')
+    linhas = []
+    i = 0
+    while i < len(fichas):
+        f = fichas[i]
+        if re.fullmatch(r'(19[5-9]\d|20\d\d)', f):
+            vals, j = [], i + 1
+            while j < len(fichas) and len(vals) < 12 and num.match(fichas[j]):
+                vals.append(float(fichas[j].replace(',', '.')))
+                j += 1
+            if vals:
+                linhas += [{'ano': int(f), 'mes': k + 1, 'ONI_site': v} for k, v in enumerate(vals)]
+                i = j
+                continue
+        i += 1
+    d = pd.DataFrame(linhas, columns=['ano', 'mes', 'ONI_site'])
+    return d.drop_duplicates(['ano', 'mes'], keep='last')
 
 
 def episodios(df, col_a, col_b):
@@ -129,7 +164,7 @@ def estatisticas(d, a, b):
             'fase': (fa == fb).mean(), 'r': x[a].corr(x[b])}
 
 
-def rodar(mensal, pasta, texto_oni=None):
+def rodar(mensal, pasta, texto_oni=None, html_site=None):
     """Devolve linhas de resumo para o painel. mensal = a série mensal do OISST do 02_auditoria (df)."""
     resumo = []
     if texto_oni is None:
@@ -137,8 +172,29 @@ def rodar(mensal, pasta, texto_oni=None):
             texto_oni = baixar_oni()
         except Exception as e:  # noqa: BLE001
             texto_oni = None
-            resumo.append(f'ONI oficial: não baixou ({str(e)[:80]}); só a réplica')
-    cpc = ler_oni_cpc(texto_oni) if texto_oni else pd.DataFrame(columns=['ano', 'mes', 'Trimestre', 'ONI_CPC'])
+            resumo.append(f'ONI (arquivo de 2 casas): não baixou ({str(e)[:80]})')
+    if html_site is None:
+        try:
+            html_site = baixar(URL_ONI_V6)
+        except Exception as e:  # noqa: BLE001
+            html_site = None
+            resumo.append(f'ONI (página v6, 1 casa): não baixou ({str(e)[:80]}); a 1 casa sai do arquivo, empates marcados')
+    cpc = ler_oni_cpc(texto_oni) if texto_oni else pd.DataFrame(columns=['ano', 'mes', 'Trimestre', 'Nino34_total_CPC', 'ONI_CPC'])
+    site = ler_tabela_site(html_site) if html_site else pd.DataFrame(columns=['ano', 'mes', 'ONI_site'])
+    cpc = cpc.merge(site, on=['ano', 'mes'], how='outer')
+    # 1 casa oficial: a do site; sem ela, a do arquivo (empate = 2ª casa 5, marcado)
+    empate = (np.abs(np.round(cpc['ONI_CPC'] * 100)) % 10 == 5) & cpc['ONI_site'].isna()
+    cpc['ONI_CPC_1c'] = cpc['ONI_site'].where(cpc['ONI_site'].notna(), arredondar(cpc['ONI_CPC'].values, 1))
+    cpc['fonte_1c'] = np.where(cpc['ONI_site'].notna(), 'pagina_v6', np.where(empate, 'arquivo_EMPATE', 'arquivo'))
+    cpc = cpc.sort_values(['ano', 'mes']).reset_index(drop=True)
+    cpc['estimativa'] = False
+    if len(cpc):
+        cpc.loc[cpc.index[-2:], 'estimativa'] = True            # o CPC avisa: podem mudar até 2 meses
+    if len(site) and cpc['ONI_CPC'].notna().any():
+        dif = (cpc['ONI_site'] - cpc['ONI_CPC']).abs()
+        fora = int((dif > 0.05 + 1e-9).sum())
+        resumo.append(f'ONI: página v6 ({len(site)} trimestres) × arquivo de 2 casas: '
+                      + ('iguais dentro do arredondamento' if fora == 0 else f'⚠️ {fora} trimestre(s) diferem mais que 0,05 °C'))
     if len(cpc):
         cpc.to_csv(os.path.join(pasta, 'ONI_CPC.csv'), index=False)
     rep = oni_replica(mensal)
@@ -154,7 +210,7 @@ def rodar(mensal, pasta, texto_oni=None):
          .merge(rep.reset_index(drop=True), on=chave, how='outer')
          .merge(roni, on=chave, how='outer').sort_values(chave).reset_index(drop=True))
     d['Trimestre'] = [ORDEM[int(m) - 1] for m in d['mes']]
-    for col, fase in (('ONI_CPC', 'fase_ONI_CPC'), ('RONI_CPC', 'fase_RONI_CPC'), ('ONI_SAB', 'fase_ONI_SAB')):
+    for col, fase in (('ONI_CPC_1c', 'fase_ONI_CPC'), ('RONI_CPC', 'fase_RONI_CPC'), ('ONI_SAB', 'fase_ONI_SAB')):
         d[fase] = ''
         ok = d[col].notna()
         if ok.any():
@@ -162,7 +218,7 @@ def rodar(mensal, pasta, texto_oni=None):
             grupos = (ok != ok.shift()).cumsum()
             for _, g in d[ok].groupby(grupos[ok]):
                 d.loc[g.index, fase] = fases(g[col].values)
-    cols = ['ano', 'mes', 'Trimestre', 'ONI_CPC', 'ONI_SAB', 'ONI_SAB_base_ate_2025', 'base_SAB', 'RONI_CPC',
+    cols = ['ano', 'mes', 'Trimestre', 'ONI_CPC_1c', 'fonte_1c', 'estimativa', 'ONI_CPC', 'ONI_SAB', 'ONI_SAB_base_ate_2025', 'base_SAB', 'RONI_CPC',
             'RONI_2c', 'fase_ONI_CPC', 'fase_RONI_CPC', 'fase_ONI_SAB']
     d[[c for c in cols if c in d]].to_csv(os.path.join(pasta, 'ONI_RONI.csv'), index=False)
 
@@ -190,10 +246,15 @@ def rodar(mensal, pasta, texto_oni=None):
               'que o CPC está usando (só relato).']
     if not len(cpc):
         L += ['', '⚠️ O ONI oficial não foi baixado nesta execução: a tabela acima fica vazia.']
+    n_emp = int((cpc['fonte_1c'] == 'arquivo_EMPATE').sum()) if len(cpc) else 0
+    L += ['', 'ONI oficial de 1 casa (o das fases): ' + (
+        'da página v6 do CPC em todos os trimestres.' if len(cpc) and (cpc['fonte_1c'] == 'pagina_v6').all() else
+        f'do arquivo de 2 casas onde a página não veio; {n_emp} empate(s) (2ª casa 5) marcados em ONI_CPC.csv.')
+        + ' Os 2 últimos trimestres são estimativa (o CPC avisa que podem mudar até 2 meses).']
     L += ['', '## 2. ONI × RONI (os dois oficiais do CPC)', '']
-    so = d.dropna(subset=['ONI_CPC', 'RONI_CPC'])
+    so = d.dropna(subset=['ONI_CPC_1c', 'RONI_CPC'])
     if len(so):
-        s = estatisticas(so, 'ONI_CPC', 'RONI_CPC')
+        s = estatisticas(so, 'ONI_CPC_1c', 'RONI_CPC')
         L += [f"{s['n']} trimestres em comum ({so['ano'].min()}-{so['ano'].max()}): ONI − RONI médio "
               f"{s['vies']:+.2f} °C; maior diferença {s['max']:.2f} °C; mesma fase em {100 * s['fase']:.0f}%.", '',
               '| Ano | ONI − RONI médio (°C) | Trimestres em El Niño (ONI / RONI) | Em La Niña (ONI / RONI) |',
@@ -201,7 +262,7 @@ def rodar(mensal, pasta, texto_oni=None):
         for ano, g in so.groupby('ano'):
             if ano < 1990:
                 continue
-            L.append(f"| {ano} | {(g['ONI_CPC'] - g['RONI_CPC']).mean():+.2f} | "
+            L.append(f"| {ano} | {(g['ONI_CPC_1c'] - g['RONI_CPC']).mean():+.2f} | "
                      f"{(g['fase_ONI_CPC'] == 'El Niño').sum()} / {(g['fase_RONI_CPC'] == 'El Niño').sum()} | "
                      f"{(g['fase_ONI_CPC'] == 'La Niña').sum()} / {(g['fase_RONI_CPC'] == 'La Niña').sum()} |")
         eps = episodios(so.reset_index(drop=True), 'fase_ONI_CPC', 'fase_RONI_CPC')
@@ -213,11 +274,13 @@ def rodar(mensal, pasta, texto_oni=None):
     else:
         L.append('Sem trimestres em comum nesta execução (falta o ONI oficial ou o RONI).')
     ultimos = d.dropna(subset=['ONI_SAB']).tail(6)
-    L += ['', '## 3. Últimos trimestres', '', '| Trimestre | ONI oficial | ONI réplica | RONI oficial | Fase ONI | Fase RONI |',
-          '|---|---|---|---|---|---|']
+    L += ['', '## 3. Últimos trimestres (os 2 últimos: estimativa)', '',
+          '| Trimestre | ONI oficial (1 casa) | ONI arquivo (2 casas) | ONI réplica | RONI oficial | Fase ONI | Fase RONI |',
+          '|---|---|---|---|---|---|---|']
     for _, r in ultimos.iterrows():
         f = (lambda v: '' if pd.isna(v) else f'{v:+.2f}')
-        L.append(f"| {r['Trimestre']} {r['ano']} | {f(r['ONI_CPC'])} | {f(r['ONI_SAB'])} | {f(r['RONI_CPC'])} | "
+        L.append(f"| {r['Trimestre']} {r['ano']}{' *' if r.get('estimativa') == True else ''} | {f(r['ONI_CPC_1c'])} | "
+                 f"{f(r['ONI_CPC'])} | {f(r['ONI_SAB'])} | {f(r['RONI_CPC'])} | "
                  f"{r['fase_ONI_CPC']} | {r['fase_RONI_CPC']} |")
     with open(os.path.join(pasta, 'ONI_RONI.md'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(L) + '\n')
