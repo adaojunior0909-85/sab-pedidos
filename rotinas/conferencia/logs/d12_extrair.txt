@@ -1,0 +1,17 @@
+
+===== 30/11/2026 09:05 (Brasília), tentativa 1 =====
+código: commit 8e91bfe1e52b1222394a74f5a5cc3aa8d686dc5a | earthengine-api 1.7.51 | Python 3.12.16
+   ⚠️ 1960-01 em 4 partes: Image.select: Band pattern 'esc_sup' was applied to an Image with no bands. See https://developers.google.com/earth-engi
+   ⚠️ 1960-01 em 16 partes: Image.select: Band pattern 'chuva' was applied to an Image with no bands. See https://developers.google.com/earth-engine
+   ⚠️ 1960-01 em 64 partes: Image.select: Band pattern 'chuva' was applied to an Image with no bands. See https://developers.google.com/earth-engine
+   ⚠️ 1960-01 em 256 partes: Image.select: Band pattern 'esc_sup' was applied to an Image with no bands. See https://developers.google.com/earth-engi
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/escoamento/d12_extrair.py", line 142, in <module>
+    main(*map(int, sys.argv[1:3])) if len(sys.argv) >= 3 else main()
+                                                              ^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/escoamento/d12_extrair.py", line 135, in main
+    partes.append(extrair(ano, m, feats))
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/escoamento/d12_extrair.py", line 119, in extrair
+    raise RuntimeError(f'{ano}-{m:02d}: não deu')
+RuntimeError: 1960-01: não deu
