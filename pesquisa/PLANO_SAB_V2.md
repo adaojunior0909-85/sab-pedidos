@@ -109,3 +109,11 @@ auditorias do pacote inteiro. A simulação de 30/11 08h (sab-motor run 46405222
 | **D18** | UR e VPD da previsão × estações (veto do D8) | protocolo fixado; espera dados de dezembro do INMET |
 | **D19** | RONI estimado nos meses sem CPC | protocolo fixado |
 
+## Regra: só limites físicos (30/11/2026, decisão do responsável)
+"Como limitar algo climático e físico?" No SAB_V2 **nenhuma variável física tem limite estatístico arbitrário**; só
+limites físicos: escoamento superficial ≤ chuva do dia; umidade do solo ≤ porosidade (textura do solo); ET real ≤ ETo;
+transpiração ≤ ET real; radiação ≤ céu claro (e ≥ 3% do topo da atmosfera); UR entre 0 e 100; Tmin ≤ Tmax. Fatores de
+calibração (razões entre modelos) só podem ter limite se o limite for justificado por uma régua independente (rios,
+satélite, estações) e testado em sensibilidade; o preferido é aprender a correção da verdade de chão (D12, D14).
+Consequência imediata: o fator limitado do D11 (R2, [0,5; 2]) fica como passo intermediário até o D12, com o teste de
+sensibilidade abaixo; o teto estatístico da umidade sai (D13, emenda 2).

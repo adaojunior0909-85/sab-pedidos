@@ -38,3 +38,10 @@ responsável. A chuva efetiva não muda (depende só do superficial).
 ## Emenda 1 (30/11/2026, antes do teste histórico): 1961–1979
 O R2 vale de 1961 em diante. Teste histórico contra a vazão de 1961–1979 (CAMELS-BR m³/s → mm) em
 `pesquisa/escoamento/hist_escoamento.py`; a regra está no `pesquisa/PLANO_SAB_V2.md` ("Toda a parte histórica").
+
+## Emenda 2 (30/11/2026, antes de rodar): sensibilidade do limite (só relato)
+Pela regra "só limites físicos", o limite [0,5; 2] do R2 é testado com outros limites, na mesma régua (512 bacias,
+1981–2018, superficial E3): **R2a [0,25; 4]**, **R2b [0,33; 3]**, **R2c [0,5; sem teto]**, **R2d [sem piso; 2]**.
+Relato: se o KGE mediano no Brasil de todos ficar a ±0,03 do R2 e o |viés| a ±5 pontos, o limite não distorce o
+resultado (fica registrado). Se algum ficar mais de 0,05 acima do R2 no KGE, o caso vai ao responsável. O D12 continua
+sendo o substituto preferido (correção aprendida dos rios, sem limite fixo).

@@ -19,9 +19,11 @@ import ee  # noqa: E402
 import sab_pedido as sp  # noqa: E402
 import escoamento_camels as ec  # noqa: E402  (inicializa o Earth Engine; padronizar, bacias, ERA5M)
 
-SAIDA = os.path.join(RAIZ, 'pesquisa', 'resultados_d11')
+SENS = os.environ.get('D11_SENSIBILIDADE') == '1'      # emenda 2: variantes do limite do fator
+SAIDA = os.path.join(RAIZ, 'pesquisa', 'resultados_d11s' if SENS else 'resultados_d11')
 ANOS = os.path.join(SAIDA, 'anos')
-CAMPOS = ('SUP', 'R0', 'R1', 'R2', 'R3', 'P')
+CAMPOS = ('SUP', 'R0', 'R2', 'R2a', 'R2b', 'R2c', 'R2d', 'P') if SENS else ('SUP', 'R0', 'R1', 'R2', 'R3', 'P')
+LIMITES = {'R2a': (0.25, 4), 'R2b': (0.33, 3), 'R2c': (0.5, None), 'R2d': (None, 2)}
 
 
 def fator_rsub(m):
@@ -55,6 +57,11 @@ def pilha_do_ano(ano):
         bandas += [sup.rename(f'SUP_{m:02d}'), dia.select('sub').rename(f'R0_{m:02d}'), ssro.rename(f'R1_{m:02d}'),
                    ssro.multiply(fator_rsub(m).clamp(0.5, 2)).rename(f'R2_{m:02d}'),
                    ssro.divide(tp).clamp(0, 1).multiply(p).rename(f'R3_{m:02d}'), p.rename(f'P_{m:02d}')]
+        f = fator_rsub(m)
+        for nome, (lo, hi) in LIMITES.items():
+            g = f if lo is None else f.max(lo)
+            g = g if hi is None else g.min(hi)
+            bandas.append(ssro.multiply(g).rename(f'{nome}_{m:02d}'))
     return ee.Image.cat(bandas).toFloat()
 
 
