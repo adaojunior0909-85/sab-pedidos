@@ -52,31 +52,41 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
   baixa com `curl -L "https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t"`.
 - ZIPs anuais das automáticas (2000–2026) e "BDMEP.zip" na mesma pasta (ids pelo conector do Drive).
 
-## Protocolos (pesquisa/PROTOCOLO_D*.md) e situação em 30/11/2026, 20h (Brasília)
+## Protocolos (pesquisa/PROTOCOLO_D*.md) e situação em 30/11/2026, 20h40 (Brasília)
 - **Decididos:**
   - D5/D6 (V1.8 revista: precipitação por região, radiação N × 0,941, vento NE × 0,825, ETo refeita).
   - D9/D9-B (escoamento superficial E3: nunca acima da precipitação).
   - D11 (subsuperficial R2 + escada contínua no semiárido).
+  - D12 (escoamento treinado com a vazão de 897 bacias: **fica o M0**). O M2 sobe o KGE mediano de 0,44 para 0,74 no
+    Brasil, mas piora a Amazônia e o Nordeste atlântico; a regra não aceita piorar uma região. As tabelas viram aviso
+    por região e período (`pesquisa/resultados_d12/`).
   - D13 etapa A (umidade do solo: correção obrigatória).
+  - D14 (evapotranspiração real × balanço das bacias: **fica o T0**). O T2 baixa o |viés| anual de 8,4% para 4,4%
+    (V1), mas não cai os 5 pontos em V1, V2, V3 e V5 (`pesquisa/resultados_d14/`).
   - D15 (nível 2026 fica; previsão das temperaturas do solo e de superfície segue para a fase 2).
   - D16 (vento fica no piloto com aviso; PR #17 juntado).
   - D17 (extremos: fica o X1 com aviso).
   - D19 (RONI fica).
   - D20 (janela do dia fica como hoje).
   - D21 (fusão com pluviômetros: fica o F0, sem fusão).
+  - D22 etapa A (balanço hídrico das bacias): o resíduo mediano no Brasil é de 40 mm/ano (+3% da precipitação). O
+    Norte fica com 212 mm (+11%) e o Sul com 12 mm (+1%) (`pesquisa/resultados_d22/ETAPA_A.md`). B1 e B2 vêm depois.
   - D23 (SAB × 626 estações do INMET, diário e mensal: tabelas prontas em `pesquisa/resultados_d23/`). Ressalva:
     1961–2025 não é independente (o BR-DWGD usa essas estações); separar 2026.
-- **Rodando na fila:**
-  - `d12_treino,d14_d22`, disparada em 30/11 às 19h50; a extração do D12 tem 65 anos prontos.
-  - `d13_diario`: os dias de 2015–2023 baixaram. Quando ficar "ok", a etapa B (`so=d13_etapaB`) espera a autorização
-    do responsável.
+- **D13 etapa B (concluída):** nenhum método cumpriu tudo; o caso foi ao responsável, que autorizou a segunda chance.
+- **Segunda chance em dados nunca vistos (D24, `pesquisa/PROTOCOLO_D24_SEGUNDA_CHANCE.md`, autorizada em 30/11):**
+  - rodando: `d12_d14_v4` (M2 e T2 contra a vazão da ANA 2019–2025) e `d13_v4` (U0T, UF e U1 contra o SMAP L3 2026);
+  - a escrever, nesta ordem, com o teste sintético antes: D17 X2c e D21 F1/F2 (estações automáticas do INMET
+    2000–2026, ZIPs no Drive) e D23 emenda 1 (outras bases). O disparo de cada um já está autorizado.
+  - Os resultados saem sozinhos em `pesquisa/resultados_*/V4.md` e no `registro/RESUMO_RESULTADOS.md`.
 - **Pendentes (próximos passos, nesta ordem):**
-  1. Ler D12, D14 e D22 quando terminarem e decidir pela regra de cada protocolo; disparar `so=d13_etapaB` e decidir.
-  2. Levar D17, D21 e D23 (com 2026 à parte) ao `registro/ESTATISTICAS.md`, trocando os ⏳, diário e mensal.
+  1. Ler os V4 (D12, D14, D13) quando saírem e relatar ao responsável; escrever os scripts do D24 que faltam (D17 X2c,
+     D21 F1/F2, D23 emenda 1). Depois, D22 B1/B2 (com as decisões finais do D12 e do D14).
+  2. Levar D12, D14, D17, D21, D22 e D23 (com 2026 à parte) ao `registro/ESTATISTICAS.md`, trocando os ⏳, diário e mensal.
   3. D23 emenda 1 (antes de rodar): ERA5-Land, GLDAS 2.0/2.1, NASA POWER (se acessível), CHIRPS, IMERG e PERSIANN
      contra as mesmas estações, diário e mensal; seção "SAB × outras bases" no ESTATISTICAS.
   4. D15: tabela diária contra o MODIS; fase 2 com as fotografias da previsão (≥ 30 dias).
-  5. D10 (degraus no histórico), D18 (UR/DPV da previsão × INMET, dados de janeiro), D22 B1/B2.
+  5. D10 (degraus no histórico), D18 (UR/DPV da previsão × INMET, dados de janeiro).
   6. Pacote V1.8 (todas as correções de 2026 numa gravação, com o "pode gravar") e SAB_V2 (histórico corrigido,
      auditado, montado à parte). A correção V1.8 da precipitação deve olhar a Campanha do RS: em 25/10–23/11/2026 o
      SAB deu 27 mm e as estações da ANA, 38 mm (`pesquisa/resultados_capa/`).
@@ -112,6 +122,8 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
 - Página de pedido: `Codigo.gs` 2026.12.03 (nomes das variáveis pelo dicionário do SAB; os antigos continuam aceitos)
   já colado. O `Formulario.html` da capa nova está pronto no link (`registro/LINKS.md`); confirmar com o responsável
   se ele já colou e implantou a versão nova.
+- Tarefas agendadas da conversa antiga (conta anterior), já só de leitura: vigia diária às 19h43, D8 em 01/12 e
+  CEMADEN em 21/12. Antes de criar as da conversa nova, perguntar ao responsável se apaga as antigas (regra 8).
 - Painel 2026.12.3 (gráficos) no Code Editor do Earth Engine.
 - Como o responsável implanta: abrir o link raw → Ctrl+F5 → Ctrl+A, Ctrl+C → Apps Script → arquivo → Ctrl+A,
   Ctrl+V → Salvar → Implantar → Gerenciar implantações → lápis → Nova versão → Implantar.
