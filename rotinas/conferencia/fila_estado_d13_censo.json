@@ -253,12 +253,98 @@
   "situacao": "rodando",
   "inicio": "30/11 07:51"
  },
- "d13_censo": {
-  "tentativas": 0,
-  "situacao": "pendente",
+ "hist_escoamento": {
+  "tentativas": 1,
+  "situacao": "ok",
   "inicio": "30/11 07:54",
-  "fim": "30/11 13:02",
-  "minutos": 307,
-  "codigo": 3
+  "fim": "30/11 07:54",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "d13_censo": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 13:03"
+ },
+ "censo_escoamento": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 07:57"
+ },
+ "d11s_extrair": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 08:11",
+  "fim": "30/11 08:17",
+  "minutos": 5,
+  "codigo": 0
+ },
+ "d11s_metricas": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 08:17",
+  "fim": "30/11 08:17",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "d19_dados": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 08:37",
+  "fim": "30/11 08:37",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "d19": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 08:37",
+  "fim": "30/11 08:37",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "d17_pixels": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 09:02",
+  "fim": "30/11 09:32",
+  "minutos": 31,
+  "codigo": 0
+ },
+ "d12_extrair": {
+  "tentativas": 3,
+  "situacao": "falhou",
+  "inicio": "30/11 09:08",
+  "fim": "30/11 09:10",
+  "minutos": 2,
+  "codigo": 1
+ },
+ "d15_extrair": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 11:43"
+ },
+ "d17_postos": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 11:44"
+ },
+ "d13_diario": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 12:14"
+ },
+ "d15_analise": {
+  "tentativas": 3,
+  "situacao": "falhou",
+  "inicio": "30/11 12:24",
+  "fim": "30/11 12:24",
+  "minutos": 1,
+  "codigo": 1
+ },
+ "d20_extrair": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 12:43"
  }
 }
