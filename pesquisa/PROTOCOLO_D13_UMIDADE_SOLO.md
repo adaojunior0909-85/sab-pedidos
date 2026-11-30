@@ -95,3 +95,13 @@ calculado no próprio Earth Engine (só leitura; nada é gravado nem exportado),
 As decisões das seções 4 e das emendas 1 e 2 passam a ser conferidas também no censo: uma condição só é cumprida se
 valer no censo em todos os estados (com no mínimo 30 pixels) e regiões. O mesmo censo é refeito com o método escolhido
 antes de entrar na V1.8 e no SAB_V2.
+
+## Emenda 4 (30/11/2026, depois da Etapa A e antes da Etapa B): todos os dias de 2015–2023
+A Etapa A saiu (`pesquisa/resultados_d13/ETAPA_A.md`): o U0 falha nas condições físicas da emenda 2 nas três rotas
+(a previsão GFS fica no teto em ~50% dos dias). Para a Etapa B, a extração dos 2.000 pixels passa a ter **todos os
+dias de 2015 a 2023** (antes só o dia 15 de cada mês), pela regra do período mais longo: o ajuste por pixel e mês do
+calendário (U1 e U2) precisa de dias suficientes. Calibração em 2015–2020 e teste em 2021–2025, como na seção 3; os
+dados diários ficam no artefato do GitHub (grandes/d13) e a Etapa B roda na fila.
+**Ressalva da Etapa A:** a porosidade de Saxton e Rawls (2006) é conhecida por subestimar a de solos tropicais muito
+argilosos (Latossolos); por isso a fração "acima da porosidade" é relatada com essa ressalva, e a condição 3 da
+emenda 2 também é conferida com a porosidade + 0,05 m³/m³ (relato, não muda a regra).

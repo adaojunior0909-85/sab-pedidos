@@ -23,7 +23,7 @@ import sab_pedido as sp  # noqa: E402
 import escoamento_camels as ec  # noqa: E402  (inicializa o Earth Engine; padronizar)
 
 SAIDA = os.path.join(RAIZ, 'pesquisa', 'resultados_d13')
-DIAS = os.path.join(SAIDA, 'dias')
+DIAS = os.path.join(RAIZ, 'grandes', 'd13', 'dias') if os.environ.get('D13_DIARIO_2015') else os.path.join(SAIDA, 'dias')
 PONTOS = os.path.join(RAIZ, 'pesquisa', 'resultados_d9b', 'pontos.json')
 ERA5D = ee.ImageCollection('ECMWF/ERA5_LAND/DAILY_AGGR')
 SMAP3 = ee.ImageCollection('NASA/SMAP/SPL3SMP_E/006')
@@ -38,6 +38,12 @@ def pontos():
 def datas():
     ultimo = ee.Date(ee.ImageCollection(sp.SAB).sort('system:time_start', False).first().get('system:time_start'))
     ultimo = dt.date.fromisoformat(ultimo.format('YYYY-MM-dd').getInfo())
+    if os.environ.get('D13_DIARIO_2015'):     # [emenda 4] todos os dias de 2015–2023 (etapa B), no artefato
+        d, x = [], dt.date(2015, 1, 1)
+        while x <= dt.date(2023, 12, 31):
+            d.append(x)
+            x += dt.timedelta(days=1)
+        return d
     d = [dt.date(a, m, 15) for a in range(1961, 2024) for m in range(1, 13)]
     x = dt.date(2024, 1, 1)
     while x <= ultimo:
@@ -92,6 +98,11 @@ def solo_pontos(pts):
 
 
 def main():
+    if os.environ.get('D13_DIARIO_2015'):     # junta o que rodadas anteriores guardaram no artefato
+        sys.path.insert(0, os.path.join(RAIZ, 'pesquisa', 'chuva'))
+        import d17_pixels
+        d17_pixels.GRANDES = os.path.dirname(DIAS)
+        d17_pixels.restaurar()
     os.makedirs(DIAS, exist_ok=True)
     pts = pontos()
     solo_pontos(pts)

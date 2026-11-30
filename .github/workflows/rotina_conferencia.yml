@@ -57,7 +57,7 @@ jobs:
           python -W ignore rotinas/conferencia/fila.py
 
       - name: Guardar os dados grandes (artefato; a rodada seguinte baixa o último)
-        if: always() && hashFiles('grandes/**/*.npz') != ''
+        if: always() && hashFiles('grandes/**') != ''
         uses: actions/upload-artifact@v4
         with:
           name: grandes-${{ github.run_id }}
