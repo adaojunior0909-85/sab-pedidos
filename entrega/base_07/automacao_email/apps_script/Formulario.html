@@ -60,6 +60,10 @@ select, input, textarea { max-width: 100%; }
 .hero-mapa img { display: block; width: 100%; height: auto; max-height: 470px; aspect-ratio: 1 / 1; object-fit: contain; }
 #mapa-titulo { display: block; min-height: 2.8em; flex: 1 1 100%; }
 .mapa-modo.oculto { visibility: hidden; }
+.mapa-legendas { min-height: 34px; display: flex; align-items: center; width: 100%; }
+.leg-faixas { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; width: 100%; max-width: 440px; font-size: 0.7rem; font-weight: 600; color: #ffffff; font-variant-numeric: tabular-nums; }
+.leg-faixas span { display: grid; gap: 3px; text-align: center; }
+.leg-faixas i { display: block; height: 10px; border-radius: 2px; }
 .mapa-controles { display: grid; gap: 6px; }
 .mapa-abas { display: flex; flex-wrap: wrap; gap: 6px; }
 .mapa-aba { font: inherit; font-size: 0.82rem; font-weight: 600; color: #dbe8f1; background: rgb(255 255 255 / 0.08);
@@ -358,7 +362,8 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
       <img id="mapa-capa" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Mapa do Brasil com a precipitação média anual do SAB, 1961 a 2025, resolução de 0,1 grau">
       <figcaption>
         <span id="mapa-titulo">Precipitação média anual, 1961–2025 (SAB, resolução de 0,1°)</span>
-        <span class="legenda-mapa"><span id="leg-min">400 mm</span><i id="leg-cor" aria-hidden="true"></i><span id="leg-max">3.800 mm</span></span>
+        <span class="mapa-legendas"><span class="legenda-mapa" id="leg-continua"><span id="leg-min">400 mm</span><i id="leg-cor" aria-hidden="true"></i><span id="leg-max">3.800 mm</span></span>
+        <span class="leg-faixas" id="leg-faixas" hidden></span></span>
       </figcaption>
     </figure>
       <div class="mapa-agora" id="mapa-agora" hidden aria-live="polite"></div>
@@ -549,7 +554,8 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
     if (modo === 'valor') {
       var t = pr ? 'Precipitação total, ' + quando : NOME[v] + ' média, ' + quando;
       return {src: ANOM + periodo + '_valor_' + v + '.png?v=' + encodeURIComponent(R.gerado_em),
-              t: t + ' (SAB, resolução de 0,1°)', c: pr ? CPRV : CTN,
+              t: t + (pr ? ', em mm' : '') + ' (SAB, resolução de 0,1°)', c: pr ? CPRV : CTN,
+              faixas: pr && R.faixas_mm ? {lim: R.faixas_mm, cor: R.cores_faixas} : null,
               a: pr ? '0 mm' : (v === 'tmax' ? '18 °C' : '6 °C'),
               b: pr ? (J.escala_mm || 500).toLocaleString('pt-BR') + ' mm' : (v === 'tmax' ? '38 °C' : '26 °C'),
               alt: t.toLowerCase()};
@@ -568,6 +574,13 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
     document.getElementById('leg-min').textContent = x.a;
     document.getElementById('leg-max').textContent = x.b;
     document.getElementById('leg-cor').style.background = x.c;
+    var lf = document.getElementById('leg-faixas'), lc = document.getElementById('leg-continua');
+    if (x.faixas) {
+      lf.innerHTML = x.faixas.lim.map(function (l, i) {
+        return '<span><i style="background:' + x.faixas.cor[i] + '"></i>' + (i === x.faixas.lim.length - 1 ? l + '+' : l) + '</span>';
+      }).join('');
+      lf.hidden = false; lc.hidden = true;
+    } else { lf.hidden = true; lc.hidden = false; }
     for (var i = 0; i < abas.length; i++) abas[i].setAttribute('aria-selected', String(i === k));
   }
   function parar() { if (timer) clearInterval(timer); timer = null; }
