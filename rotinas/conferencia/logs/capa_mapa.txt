@@ -101,3 +101,8 @@ ee.ee_exception.EEException: Image.reduceResolution: The input to reduceResoluti
 ===== 30/11/2026 15:54 (Brasília), tentativa 1 =====
 código: commit edd54b625ccf3857e8b0054e7b318f3559f9de5d | earthengine-api 1.7.51 | Python 3.12.16
 ✅ 3081 células; precipitação 385–3756 mm/ano
+
+===== 30/11/2026 16:45 (Brasília), tentativa 1 =====
+código: commit 395e53bf6d1b40b0dbbc1dccc5f4404751cf1aa9 | earthengine-api 1.7.51 | Python 3.12.16
+✅ mapa 0,1° em PNG: 123 KB
+✅ 3081 células; precipitação 385–3756 mm/ano
