@@ -33,7 +33,9 @@ def com_logos(html):
     from PIL import Image
     for nome in re.findall(r'__LOGO_(\w+?)__', html):
         i = Image.open(os.path.join(AQUI, 'logos', f'{nome}.png')).convert('RGBA')
-        h = min(ALTURA_MAX, round((AREA_LOGO / (i.width / i.height)) ** 0.5))
+        prop = i.width / i.height
+        # as quase quadradas (PPGAG, LabSpec, NUBRAVA) ficam todas com a mesma altura (pedido do responsável, 30/11)
+        h = ALTURA_MAX if prop < 1.5 else min(ALTURA_MAX, round((AREA_LOGO / prop) ** 0.5))
         i = i.resize((round(i.width * 2 * h / i.height), 2 * h), Image.LANCZOS)
         b = io.BytesIO()
         i.quantize(colors=128, method=Image.FASTOCTREE, dither=Image.Dither.NONE).save(b, 'PNG', optimize=True)
