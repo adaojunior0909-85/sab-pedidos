@@ -316,9 +316,12 @@
  },
  "d12_extrair": {
   "tentativas": 1,
-  "situacao": "rodando",
+  "situacao": "ok",
   "obs": "liberada em 30/11 14h35 (o arquivo da própria cadeia tem prioridade na leitura)",
-  "inicio": "30/11 14:33"
+  "inicio": "30/11 14:33",
+  "fim": "30/11 18:50",
+  "minutos": 257,
+  "codigo": 0
  },
  "d15_extrair": {
   "tentativas": 1,

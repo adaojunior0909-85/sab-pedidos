@@ -49,3 +49,72 @@ Traceback (most recent call last):
   File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/escoamento/d12_extrair.py", line 119, in extrair
     raise RuntimeError(f'{ano}-{m:02d}: não deu')
 RuntimeError: 1960-01: não deu
+
+===== 30/11/2026 14:33 (Brasília), tentativa 1 =====
+código: commit 9d02f493b0fd291941750e9bb12ee3a3658300d4 | earthengine-api 1.7.51 | Python 3.12.16
+   1961: 897 bacias em 207 s
+   1962: 897 bacias em 198 s
+   1963: 897 bacias em 235 s
+   1964: 897 bacias em 250 s
+   1965: 897 bacias em 200 s
+   1966: 897 bacias em 230 s
+   1967: 897 bacias em 211 s
+   1968: 897 bacias em 249 s
+   1969: 897 bacias em 312 s
+   1970: 897 bacias em 255 s
+   1971: 897 bacias em 304 s
+   1972: 897 bacias em 270 s
+   1973: 897 bacias em 269 s
+   1974: 897 bacias em 281 s
+   1975: 897 bacias em 243 s
+   1976: 897 bacias em 286 s
+   1977: 897 bacias em 226 s
+   1978: 897 bacias em 246 s
+   1979: 897 bacias em 247 s
+   1980: 897 bacias em 259 s
+   1981: 897 bacias em 273 s
+   1982: 897 bacias em 233 s
+   1983: 897 bacias em 251 s
+   1984: 897 bacias em 236 s
+   1985: 897 bacias em 264 s
+   1986: 897 bacias em 235 s
+   1987: 897 bacias em 223 s
+   1988: 897 bacias em 187 s
+   1989: 897 bacias em 192 s
+   1990: 897 bacias em 202 s
+   1991: 897 bacias em 181 s
+   1992: 897 bacias em 205 s
+   1993: 897 bacias em 231 s
+   1994: 897 bacias em 286 s
+   1995: 897 bacias em 238 s
+   1996: 897 bacias em 215 s
+   1997: 897 bacias em 181 s
+   1998: 897 bacias em 221 s
+   1999: 897 bacias em 244 s
+   2000: 897 bacias em 211 s
+   2001: 897 bacias em 319 s
+   2002: 897 bacias em 304 s
+   2003: 897 bacias em 240 s
+   2004: 897 bacias em 194 s
+   2005: 897 bacias em 212 s
+   2006: 897 bacias em 189 s
+   2007: 897 bacias em 198 s
+   2008: 897 bacias em 202 s
+   2009: 897 bacias em 221 s
+   2010: 897 bacias em 214 s
+   2011: 897 bacias em 203 s
+   2012: 897 bacias em 238 s
+   2013: 897 bacias em 254 s
+   2014: 897 bacias em 226 s
+   2015: 897 bacias em 216 s
+   2016: 897 bacias em 245 s
+   2017: 897 bacias em 254 s
+   2018: 897 bacias em 259 s
+   2019: 897 bacias em 252 s
+   2020: 897 bacias em 251 s
+   2021: 897 bacias em 267 s
+   2022: 897 bacias em 266 s
+   2023: 897 bacias em 245 s
+   2024: 897 bacias em 244 s
+   2025: 897 bacias em 213 s
+Anos prontos: 65
