@@ -58,7 +58,7 @@ select, input, textarea { max-width: 100%; }
 .hero-mapa { margin: 0; display: grid; gap: 8px; justify-items: center; align-content: start; }
 .hero-mapa > * { width: 100%; max-width: 600px; }
 .mapa-titulo { display: grid; gap: 2px; font-size: 0.9rem; font-weight: 600; line-height: 1.35; color: #e6f0f7; }
-.mapa-ajuda { display: block; min-height: 2.7em; font-size: 0.76rem; font-weight: 400; line-height: 1.35; color: #b9cfdf; }
+.mapa-ajuda { display: block; min-height: 1.35em; font-size: 0.76rem; font-weight: 400; line-height: 1.35; color: #b9cfdf; }
 .mapas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 14px; align-content: center; }
 .mapas.duplo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 @media (max-width: 560px) { .mapas.duplo { grid-template-columns: minmax(0, 1fr); } }
@@ -90,7 +90,15 @@ select, input, textarea { max-width: 100%; }
 .mapa-agora th, .mapa-agora td { padding: 3px 6px; text-align: right; border-bottom: 1px solid rgb(255 255 255 / 0.1); }
 .mapa-agora th:first-child, .mapa-agora td:first-child { text-align: left; }
 .mapa-agora th { font-size: 0.7rem; font-weight: 600; color: #b9cfdf; }
-.mapa-agora .enso { color: #ffe08a; font-weight: 600; }
+.mapa-agora .cab-agora { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px; }
+.mapa-agora .enso { font-size: 0.72rem; font-weight: 700; color: #08263b; background: #ffe08a; border-radius: 999px; padding: 2px 9px; }
+.mapa-agora td b { display: block; font-weight: 700; color: #ffffff; }
+.mapa-agora td span { display: block; font-size: 0.72rem; font-weight: 700; color: #c9dbe8; }
+.mapa-agora td span.seco { color: #f0b96b; } .mapa-agora td span.umido { color: #7fd6b8; }
+.mapa-agora td span.frio { color: #9cc8ef; } .mapa-agora td span.quente { color: #ff9d7a; }
+.mapa-agora td.normal { color: #c9dbe8; vertical-align: top; }
+.mapa-agora td:first-child { vertical-align: top; }
+.mapa-agora td .fora { display: table; margin-top: 2px; font-size: 0.64rem; font-weight: 700; color: #08263b; background: #f6c86b; border-radius: 4px; padding: 0 5px; white-space: nowrap; }
 .marca { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase; color: #cfe7dd; }
 .marca .selo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgb(255 255 255 / 0.14);
   border: 1px solid rgb(255 255 255 / 0.25); font-family: var(--f-titulo); font-size: 0.95rem; letter-spacing: 0; color: #ffffff; text-transform: none; }
@@ -360,7 +368,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
       </div>
       </div>
       <figcaption class="mapa-titulo"><span id="mapa-titulo">Precipitação média anual, 1961–2025 (mm)</span>
-        <small class="mapa-ajuda" id="mapa-ajuda">Média de 65 anos do SAB (1961–2025), em cada ponto de 0,1° do Brasil.</small></figcaption>
+        <small class="mapa-ajuda" id="mapa-ajuda">Média de 65 anos, em cada ponto de 0,1°.</small></figcaption>
       <div class="mapas" id="mapas">
         <div class="painel"><img id="mapa-capa" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Mapa do Brasil: precipitação média anual, 1961–2025">
           <span class="painel-rot" id="rot-a" hidden></span><span class="leg-faixas" aria-hidden="true"><span class="leg-cores" id="leg-cores-a"></span><span class="leg-marcas" id="leg-marcas-a"></span></span></div>
@@ -584,12 +592,9 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
     }
     document.getElementById('mapa-titulo').textContent = titulo;
     var pr0 = V[k] === 'precipitacao';
-    document.getElementById('mapa-ajuda').textContent = !J
-      ? 'Média de 65 anos do SAB (1961–2025), em cada ponto de 0,1° do Brasil.'
-      : (pr0 ? 'À esquerda, quanto precipitou. À direita, a comparação com a média de 1961–2025 nos mesmos dias do ano: '
-               + '0% = normal; −50% = metade; +100% = o dobro.'
-             : 'À esquerda, a média do período. À direita, a comparação com a média de 1961–2025 nos mesmos dias do ano: '
-               + '0 = normal; +2 °C = 2 graus mais quente.');
+    document.getElementById('mapa-ajuda').textContent = !J ? 'Média de 65 anos, em cada ponto de 0,1°.'
+      : (pr0 ? 'Esquerda: total em mm · Direita: comparação com 1961–2025 (0% = normal)'
+             : 'Esquerda: média em °C · Direita: comparação com 1961–2025 (0 = normal)');
     if (R) agora();
     for (var i = 0; i < abas.length; i++) abas[i].setAttribute('aria-selected', String(i === k));
     // no computador, a coluna do mapa guarda a maior altura já vista (o título ao lado não se mexe)
@@ -605,21 +610,34 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
     var J = R.janelas[periodo === 'proximos' ? 'proximos' : 'ultimos30'];
     if (!J) { caixa.hidden = true; return; }
     var v = V[atual], pr = v === 'precipitacao', E = J.el_nino;
-    var rot = periodo === 'proximos' ? 'Próximos dias (previsão), ' : 'Últimos 30 dias, ';
-    var h = '<span class="rot">' + rot + dm(J.inicio) + ' a ' + dm(J.fim) + '</span>';
-    if (R.enso && R.enso.classe !== 'neutro') {
-      var MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-      h += '<span class="enso">Contexto: ' + R.enso.classe + ' (RONI ' + rotulo(R.enso.roni, true) + ' °C em ' + MES[R.enso.mes - 1]
-        + ' de ' + R.enso.ano + ').</span>';
-    }
-    var campo = pr ? 'precipitacao_pct' : v + '_C';
-    var fmt = function (x) { return x === null || x === undefined ? '—' : rotulo(Math.round(x * (pr ? 1 : 10)) / (pr ? 1 : 10), true) + (pr ? '%' : ' °C'); };
-    h += '<span>' + NOME[v] + ': diferença para o normal de 1961–2025' + (E ? ' e o que aconteceu nos El Niño fortes de ' + E.anos.join(', ') : '') + ', nos mesmos dias do ano.</span>';
-    h += '<table><thead><tr><th>Região</th><th>' + (periodo === 'proximos' ? 'Previsão 2026' : '2026') + '</th>' + (E ? '<th>El Niño fortes</th>' : '') + '</tr></thead><tbody>';
+    var campo = pr ? 'precipitacao_pct' : v + '_C', lim = pr ? 10 : 0.5;
+    var cor = function (x) { return x === null || x === undefined || Math.abs(x) < lim ? '' : pr ? (x < 0 ? 'seco' : 'umido') : (x < 0 ? 'frio' : 'quente'); };
+    // regra do responsável: sempre o valor (mm ou °C) junto com a diferença
+    // arredondamento usual: o meio vai para longe do zero (92,5 → 93; −41,5 → −42; 29,25 → 29,3)
+    var arred = function (x, d) { var p = Math.pow(10, d); return (x < 0 ? -1 : 1) * Math.round(Math.abs(x) * p + 1e-9) / p; };
+    var num = function (x, d) { return Math.abs(arred(x, d)).toFixed(d).replace('.', ','); };
+    var dif = function (x) {
+      if (x === null || x === undefined) return '—';
+      var r = arred(x, pr ? 0 : 1);
+      return (r > 0 ? '+' : r < 0 ? '−' : '') + num(x, pr ? 0 : 1) + (pr ? '%' : ' °C');
+    };
+    var val = function (x) { return x === null || x === undefined ? '—' : (x < 0 && arred(x, pr ? 0 : 1) ? '−' : '') + num(x, pr ? 0 : 1) + (pr ? ' mm' : ' °C'); };
+    var cv = pr ? 'precipitacao_mm' : v + '_media_C', cn = pr ? 'precipitacao_normal_mm' : v + '_normal_C';
+    var cel = function (g) { return g ? '<td><b>' + val(g[cv]) + '</b><span class="' + cor(g[campo]) + '">' + dif(g[campo]) + '</span></td>' : '<td>—</td>'; };
+    var h = '<div class="cab-agora"><span class="rot">' + (periodo === 'proximos' ? 'Próximos dias (previsão)' : 'Últimos 30 dias')
+      + ' · ' + dm(J.inicio) + ' a ' + dm(J.fim) + '</span>'
+      + (R.enso && R.enso.classe !== 'neutro' ? '<span class="enso">' + R.enso.classe + '</span>' : '') + '</div>';
+    h += '<table><thead><tr><th>' + NOME[v] + '</th><th>2026</th>' + (E ? '<th>El Niño forte*</th>' : '') + '<th>Normal</th></tr></thead><tbody>';
     Object.keys(J.regioes).forEach(function (n) {
-      h += '<tr><td>' + n + '</td><td>' + fmt(J.regioes[n][campo]) + '</td>' + (E && E.regioes[n] ? '<td>' + fmt(E.regioes[n][campo]) + '</td>' : '') + '</tr>';
+      var g = J.regioes[n], ge = E ? E.regioes[n] : null, a = g[campo], b = ge ? ge[campo] : null;
+      var fora = b !== null && a !== null && a * b < 0 && Math.abs(a) >= lim && Math.abs(b) >= lim;
+      h += '<tr><td>' + n + (fora ? '<span class="fora">fora do padrão</span>' : '') + '</td>' + cel(g) + (E ? cel(ge) : '')
+        + '<td class="normal">' + val(g[cn]) + '</td></tr>';
     });
-    h += '</tbody></table><small>' + R.aviso + '</small>';
+    h += '</tbody></table>';
+    if (E) h += '<small>* média de ' + E.anos.join(', ').replace(/, (\d+)$/, ' e $1') + ' nos mesmos dias (RONI ≥ +1,5).'
+      + (R.enso ? ' Agora: RONI ' + rotulo(R.enso.roni, true) + ' (' + ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][R.enso.mes - 1] + '/' + R.enso.ano + ').' : '') + '</small>';
+    h += '<small>Diferença para a média de 1961–2025. 2026 ainda sem as correções V1.8' + (periodo === 'proximos' ? '; previsão erra mais.' : '.') + '</small>';
     caixa.innerHTML = h;
     caixa.hidden = false;
   }

@@ -99,13 +99,33 @@ console.log(JSON.stringify(out));await b.close();})();
                 un_v, un_d = ('(mm)', '(%)') if x['v'] == 0 else ('(°C)', '(°C)')
                 ok(x['paineis'][0]['rot'].endswith(un_v) and x['paineis'][1]['rot'].endswith(un_d),
                    f'{rot}: unidades dos dois painéis ({x["paineis"][0]["rot"]} | {x["paineis"][1]["rot"]})')
-                campo = 'precipitacao_pct' if x['v'] == 0 else ('tmax_C', 'tmin_C')[x['v'] - 1]
+                pr = x['v'] == 0
+                vn = ('precipitacao', 'tmax', 'tmin')[x['v']]
+                campo, cv, cn = (('precipitacao_pct', 'precipitacao_mm', 'precipitacao_normal_mm') if pr
+                                 else (f'{vn}_C', f'{vn}_media_C', f'{vn}_normal_C'))
+
+                from decimal import Decimal, ROUND_HALF_UP   # o meio vai para longe do zero, como na página
+
+                def arred(z):
+                    return Decimal(str(z)).quantize(Decimal('1') if pr else Decimal('0.1'), ROUND_HALF_UP)
+
+                def val(z):
+                    r_ = arred(z)
+                    return ('−' if r_ < 0 else '') + str(abs(r_)).replace('.', ',') + (' mm' if pr else ' °C')
+
+                def dif(z):
+                    r_ = arred(z)
+                    return ('+' if r_ > 0 else '−' if r_ < 0 else '') + str(abs(r_)).replace('.', ',') + ('%' if pr else ' °C')
+                E_ = J.get('el_nino')
                 for n, g in J['regioes'].items():
-                    val = g[campo] if x['v'] == 0 else round(g[campo], 1)
-                    txt = (f'{round(val):+d}%' if x['v'] == 0 else f'{val:+.1f} °C'.replace('.', ',')).replace('-', '−')
-                    ok(f'{n}\t{txt}' in x['agora'], f'{rot}: tabela da caixa Agora com {n} {txt}')
+                    partes = [val(g[cv]), dif(g[campo])]
+                    if E_:
+                        partes += [val(E_['regioes'][n][cv]), dif(E_['regioes'][n][campo])]
+                    partes.append(val(g[cn]))
+                    padrao = re.escape(n) + r'\s*(fora do padrão)?\s*' + r'\s*'.join(re.escape(p) for p in partes)
+                    ok(re.search(padrao, x['agora']) is not None, f'{rot}: {n} = {" | ".join(partes)} (valor, diferença, El Niño forte, normal)')
                 if J.get('el_nino'):
-                    ok(', '.join(map(str, J['el_nino']['anos'])) in x['agora'], f'{rot}: anos de El Niño forte na caixa')
+                    ok(all(str(a) in x['agora'] for a in J['el_nino']['anos']), f'{rot}: anos de El Niño forte na caixa')
                 if res.get('enso'):
                     ok(res['enso']['classe'] in x['agora'], f'{rot}: contexto do ENSO na caixa')
             for k, pn in enumerate(x['paineis']):
