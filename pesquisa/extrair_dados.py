@@ -281,6 +281,8 @@ if __name__ == '__main__':
     ee.Initialize(project=sp.PROJETO)
     t = time.time()
     if 'd16' in sys.argv:                          # [D16] vento do ERA5 nos pontos e o hindcast do vento com 3 alvos
+        import subprocess                          # o requirements do motor não traz numpy, pandas e scipy
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'numpy', 'pandas', 'scipy'], check=True)
         import d16_vento
         d16_vento.main(ee, sp, quinzenas, com_retentativa, pontos(), LOTE_PONTOS)
         print(f'✅ D16 em {(time.time() - t) / 60:.0f} min.')
