@@ -1,0 +1,18 @@
+
+===== 30/11/2026 17:17 (Brasília), tentativa 1 =====
+código: commit bc5cd992a5de601a0202ece60724fd4eb71e2b06 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da anomalia: ok (Sul +50 %, Norte +1,2 °C, Nordeste +19 % fica "perto do normal")
+   últimos 30 dias: 2026-10-25 a 2026-11-23; previsão: 15 dias (2026-11-30 a 2026-12-14)
+✅ ultimos30 (2026-10-25 a 2026-11-23): Norte: precipitação -43% em relação ao normal | Norte: temperatura máxima do ar +2,9 °C em relação ao normal
+      Norte: precipitação 43% abaixo do normal; temperatura máxima do ar 2,9 °C acima do normal
+      Nordeste: precipitação perto do normal; temperatura máxima do ar 2,1 °C acima do normal
+      Centro-Oeste: precipitação perto do normal; temperatura máxima do ar 1,5 °C acima do normal
+      Sudeste: precipitação perto do normal; temperatura máxima do ar 0,9 °C acima do normal
+      Sul: precipitação perto do normal; temperatura máxima do ar perto do normal
+✅ proximos (2026-11-30 a 2026-12-14): Sul: precipitação +90% em relação ao normal | Nordeste: temperatura máxima do ar +2,7 °C em relação ao normal
+      Norte: precipitação perto do normal; temperatura máxima do ar 1,2 °C acima do normal
+      Nordeste: precipitação 56% abaixo do normal; temperatura máxima do ar 2,7 °C acima do normal
+      Centro-Oeste: precipitação 34% abaixo do normal; temperatura máxima do ar 2,2 °C acima do normal
+      Sudeste: precipitação perto do normal; temperatura máxima do ar 1,9 °C acima do normal
+      Sul: precipitação 90% acima do normal; temperatura máxima do ar 0,9 °C abaixo do normal
+✅ /home/runner/work/sab-pedidos/sab-pedidos/pesquisa/dados/capa_anomalia

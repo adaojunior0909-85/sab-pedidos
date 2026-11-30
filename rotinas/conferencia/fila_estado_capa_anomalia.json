@@ -400,7 +400,10 @@
  },
  "capa_anomalia": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 17:17"
+  "situacao": "ok",
+  "inicio": "30/11 17:17",
+  "fim": "30/11 17:18",
+  "minutos": 1,
+  "codigo": 0
  }
 }

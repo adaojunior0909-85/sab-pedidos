@@ -1,0 +1,143 @@
+{
+ "gerado_em": "2026-11-30 17:17",
+ "normal": "1961–2025",
+ "aviso": "Os dias de 2026 ainda não têm a correção V1.8 da precipitação por região; a previsão (GFS) tem erro maior que o histórico.",
+ "janelas": {
+  "ultimos30": {
+   "inicio": "2026-10-25",
+   "fim": "2026-11-23",
+   "dias": 30,
+   "regioes": {
+    "Norte": {
+     "precipitacao_pct": -43.3,
+     "tmax_C": 2.93,
+     "tmin_C": 1.91
+    },
+    "Nordeste": {
+     "precipitacao_pct": -17.3,
+     "tmax_C": 2.08,
+     "tmin_C": 1.44
+    },
+    "Centro-Oeste": {
+     "precipitacao_pct": -17.7,
+     "tmax_C": 1.49,
+     "tmin_C": 1.27
+    },
+    "Sudeste": {
+     "precipitacao_pct": 13.4,
+     "tmax_C": 0.88,
+     "tmin_C": 1.07
+    },
+    "Sul": {
+     "precipitacao_pct": 16.4,
+     "tmax_C": 0.03,
+     "tmin_C": 0.77
+    }
+   },
+   "frases": [
+    {
+     "regiao": "Norte",
+     "texto": "precipitação 43% abaixo do normal; temperatura máxima do ar 2,9 °C acima do normal"
+    },
+    {
+     "regiao": "Nordeste",
+     "texto": "precipitação perto do normal; temperatura máxima do ar 2,1 °C acima do normal"
+    },
+    {
+     "regiao": "Centro-Oeste",
+     "texto": "precipitação perto do normal; temperatura máxima do ar 1,5 °C acima do normal"
+    },
+    {
+     "regiao": "Sudeste",
+     "texto": "precipitação perto do normal; temperatura máxima do ar 0,9 °C acima do normal"
+    },
+    {
+     "regiao": "Sul",
+     "texto": "precipitação perto do normal; temperatura máxima do ar perto do normal"
+    }
+   ],
+   "destaques": [
+    {
+     "regiao": "Norte",
+     "var": "precipitacao",
+     "valor": -43.3,
+     "texto": "Norte: precipitação -43% em relação ao normal"
+    },
+    {
+     "regiao": "Norte",
+     "var": "tmax",
+     "valor": 2.93,
+     "texto": "Norte: temperatura máxima do ar +2,9 °C em relação ao normal"
+    }
+   ]
+  },
+  "proximos": {
+   "inicio": "2026-11-30",
+   "fim": "2026-12-14",
+   "dias": 15,
+   "regioes": {
+    "Norte": {
+     "precipitacao_pct": -9.6,
+     "tmax_C": 1.17,
+     "tmin_C": 1.28
+    },
+    "Nordeste": {
+     "precipitacao_pct": -55.6,
+     "tmax_C": 2.71,
+     "tmin_C": 1.24
+    },
+    "Centro-Oeste": {
+     "precipitacao_pct": -34.4,
+     "tmax_C": 2.17,
+     "tmin_C": 1.26
+    },
+    "Sudeste": {
+     "precipitacao_pct": -9.8,
+     "tmax_C": 1.91,
+     "tmin_C": 1.38
+    },
+    "Sul": {
+     "precipitacao_pct": 90.0,
+     "tmax_C": -0.92,
+     "tmin_C": 0.75
+    }
+   },
+   "frases": [
+    {
+     "regiao": "Norte",
+     "texto": "precipitação perto do normal; temperatura máxima do ar 1,2 °C acima do normal"
+    },
+    {
+     "regiao": "Nordeste",
+     "texto": "precipitação 56% abaixo do normal; temperatura máxima do ar 2,7 °C acima do normal"
+    },
+    {
+     "regiao": "Centro-Oeste",
+     "texto": "precipitação 34% abaixo do normal; temperatura máxima do ar 2,2 °C acima do normal"
+    },
+    {
+     "regiao": "Sudeste",
+     "texto": "precipitação perto do normal; temperatura máxima do ar 1,9 °C acima do normal"
+    },
+    {
+     "regiao": "Sul",
+     "texto": "precipitação 90% acima do normal; temperatura máxima do ar 0,9 °C abaixo do normal"
+    }
+   ],
+   "destaques": [
+    {
+     "regiao": "Sul",
+     "var": "precipitacao",
+     "valor": 90.0,
+     "texto": "Sul: precipitação +90% em relação ao normal"
+    },
+    {
+     "regiao": "Nordeste",
+     "var": "tmax",
+     "valor": 2.71,
+     "texto": "Nordeste: temperatura máxima do ar +2,7 °C em relação ao normal"
+    }
+   ]
+  }
+ }
+}
