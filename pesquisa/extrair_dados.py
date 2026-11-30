@@ -280,6 +280,11 @@ if __name__ == '__main__':
     os.makedirs(DADOS, exist_ok=True)
     ee.Initialize(project=sp.PROJETO)
     t = time.time()
+    if 'd16' in sys.argv:                          # [D16] vento do ERA5 nos pontos e o hindcast do vento com 3 alvos
+        import d16_vento
+        d16_vento.main(ee, sp, quinzenas, com_retentativa, pontos(), LOTE_PONTOS)
+        print(f'✅ D16 em {(time.time() - t) / 60:.0f} min.')
+        sys.exit(0)
     if 'rodada3' in sys.argv:                      # [Rodada 3] só as variáveis novas
         sab_r3(pontos())
         print(f'✅ Rodada 3 extraída em {(time.time() - t) / 60:.0f} min.')
