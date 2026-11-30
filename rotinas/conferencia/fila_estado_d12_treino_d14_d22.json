@@ -424,7 +424,10 @@
  },
  "d12_treino": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 19:46"
+  "situacao": "ok",
+  "inicio": "30/11 19:46",
+  "fim": "30/11 19:55",
+  "minutos": 9,
+  "codigo": 0
  }
 }
