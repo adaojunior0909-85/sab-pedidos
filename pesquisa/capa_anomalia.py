@@ -13,6 +13,10 @@
 #            senão "perto do normal"; temperaturas "acima" se ≥ +0,5 °C, "abaixo" se ≤ −0,5 °C, senão "perto do
 #            normal". Destaques: a região de maior |anomalia| da precipitação e a de maior |anomalia| da temperatura
 #            máxima do ar, só se passarem do limite.
+#   Emenda 1 (30/11/2026, 21h, pedido do responsável; só a apresentação, as regras acima não mudam): mapas também
+#            com o VALOR da janela (precipitação total em mm; médias das temperaturas em °C) e destaques com o valor,
+#            o normal e a diferença. Escalas: precipitação 0 a 500 mm × dias/30; temperatura máxima 18 a 38 °C;
+#            temperatura mínima 6 a 26 °C.
 #   Aviso fixo: 2026 ainda sem a correção V1.8 da precipitação por região (D5/D6); previsão GFS tem erro maior.
 #
 # Saídas: pesquisa/dados/capa_anomalia/<ultimos30|proximos>_<precipitacao|tmax|tmin>.png e resumo.json
@@ -33,6 +37,8 @@ SECO = 0.5            # mm/dia
 LIM_PR, LIM_T = 20.0, 0.5
 PAL_PR = ['8c510a', 'bf812d', 'dfc27d', 'f6e8c3', 'f5f5f5', 'c7eae5', '80cdc1', '35978f', '01665e']
 PAL_T = ['2166ac', '4393c3', '92c5de', 'd1e5f0', 'f7f7f7', 'fddbc7', 'f4a582', 'd6604d', 'b2182b']
+CHUVA = ['e8d9a8', 'c9dcae', '9fd0c9', '6db3d1', '3f93c6', '1b6fac', '0b4f8a', '062d57']   # as do capa_mapa.py
+TEMP = ['313695', '4575b4', '74add1', 'abd9e9', 'fee090', 'fdae61', 'f46d43', 'd73027', 'a50026']
 NOMES = {'precipitacao': 'precipitação', 'tmax': 'temperatura máxima do ar', 'tmin': 'temperatura mínima do ar'}
 
 
@@ -45,7 +51,7 @@ def anomalias(obs, nor):
     return {'precipitacao': pr, 'tmax': obs['tmax'] - nor['tmax'], 'tmin': obs['tmin'] - nor['tmin'], 'seco': seco}
 
 
-def por_regiao(obs, nor, reg):
+def por_regiao(obs, nor, reg, dias=30):
     out = {}
     for k, nome in enumerate(REGIOES, 1):
         m = (reg == k) & np.isfinite(obs['pr']) & np.isfinite(nor['pr'])
@@ -54,7 +60,13 @@ def por_regiao(obs, nor, reg):
         sp_, sn = obs['pr'][m].sum(), nor['pr'][m].sum()
         out[nome] = {'precipitacao_pct': round(float((sp_ / sn - 1) * 100), 1) if sn > 0 else None,
                      'tmax_C': round(float(np.nanmean(obs['tmax'][m] - nor['tmax'][m])), 2),
-                     'tmin_C': round(float(np.nanmean(obs['tmin'][m] - nor['tmin'][m])), 2)}
+                     'tmin_C': round(float(np.nanmean(obs['tmin'][m] - nor['tmin'][m])), 2),
+                     'precipitacao_mm': round(float(obs['pr'][m].mean() * dias), 1),
+                     'precipitacao_normal_mm': round(float(nor['pr'][m].mean() * dias), 1),
+                     'tmax_media_C': round(float(np.nanmean(obs['tmax'][m])), 2),
+                     'tmax_normal_C': round(float(np.nanmean(nor['tmax'][m])), 2),
+                     'tmin_media_C': round(float(np.nanmean(obs['tmin'][m])), 2),
+                     'tmin_normal_C': round(float(np.nanmean(nor['tmin'][m])), 2)}
     return out
 
 
@@ -76,13 +88,17 @@ def frases(regs):
             if r['precipitacao_pct'] is not None and abs(r['precipitacao_pct']) >= LIM_PR]
     if cand:
         _, n, p = max(cand)
+        r = regs[n]
         dest.append({'regiao': n, 'var': 'precipitacao', 'valor': p,
-                     'texto': f'{n}: precipitação {_num(p)}% em relação ao normal'})
+                     'texto': f'{n}: precipitação de {r["precipitacao_mm"]:.0f} mm (normal {r["precipitacao_normal_mm"]:.0f} mm, '
+                              f'{_num(p)}%)'})
     cand = [(abs(r['tmax_C']), n, r['tmax_C']) for n, r in regs.items() if abs(r['tmax_C']) >= LIM_T]
     if cand:
         _, n, t = max(cand)
+        r = regs[n]
         dest.append({'regiao': n, 'var': 'tmax', 'valor': t,
-                     'texto': f'{n}: temperatura máxima do ar {_num(t, 1)} °C em relação ao normal'})
+                     'texto': f'{n}: temperatura máxima do ar média de {r["tmax_media_C"]:.1f} °C (normal '
+                              f'{r["tmax_normal_C"]:.1f} °C, {_num(t, 1)} °C)'.replace('.', ',')})
     return linhas, dest
 
 
@@ -116,12 +132,15 @@ def teste():
     assert a['seco'][5, 25] and np.isnan(a['precipitacao'][5, 25]) and not a['seco'][0, 0]
     assert np.isnan(a['precipitacao'][0, 0])
     r = por_regiao(obs, nor, reg)
+    assert abs(r['Sul']['precipitacao_mm'] - 180) < 0.1 and abs(r['Sul']['precipitacao_normal_mm'] - 120) < 0.1
+    assert abs(r['Norte']['tmax_media_C'] - 31.2) < 0.01 and abs(r['Norte']['tmax_normal_C'] - 30) < 0.01
     assert abs(r['Sul']['precipitacao_pct'] - 50) < 0.1 and abs(r['Norte']['tmax_C'] - 1.2) < 0.01
     assert 'Centro-Oeste' not in r
     linhas, dest = frases(r)
     # o Nordeste tem metade seca com 5× a normal: soma/soma = (10×1 + 10×4)/(10×0,2 + 10×4) − 1 = +19 % → não passa
     assert abs(r['Nordeste']['precipitacao_pct'] - 19.05) < 0.1 and dest[0]['regiao'] == 'Sul', (r, dest)
-    assert dest[1]['regiao'] == 'Norte' and '+1,2 °C' in dest[1]['texto']
+    assert dest[1]['regiao'] == 'Norte' and '+1,2 °C' in dest[1]['texto'] and '31,2 °C (normal 30,0 °C' in dest[1]['texto']
+    assert dest[0]['texto'] == 'Sul: precipitação de 180 mm (normal 120 mm, +50%)', dest[0]['texto']
     assert any('Sul' == l['regiao'] and '50% acima' in l['texto'] for l in linhas)
     assert any('Sudeste' == l['regiao'] and 'precipitação perto do normal' in l['texto'] for l in linhas)
     print('✅ teste sintético da anomalia: ok (Sul +50 %, Norte +1,2 °C, Nordeste +19 % fica "perto do normal")')
@@ -213,9 +232,15 @@ def main():
                                      ('tmin', -4, 4, PAL_T)):
             png(a[var], a['seco'] if var == 'precipitacao' else np.zeros_like(a['seco']), vmin, vmax, pal,
                 os.path.join(SAIDA, f'{nome}_{var}.png'))
-        regs = por_regiao(obs, nor, reg)
+        dias = (d1 - d0).days + 1
+        teto = int(round(500 * dias / 30 / 10.0)) * 10
+        nada = np.zeros_like(a['seco'])
+        for var, v, vmin, vmax, pal in (('precipitacao', obs['pr'] * dias, 0, teto, CHUVA), ('tmax', obs['tmax'], 18, 38, TEMP),
+                                        ('tmin', obs['tmin'], 6, 26, TEMP)):
+            png(v, nada, vmin, vmax, pal, os.path.join(SAIDA, f'{nome}_valor_{var}.png'))
+        regs = por_regiao(obs, nor, reg, dias)
         linhas, dest = frases(regs)
-        resumo['janelas'][nome] = {'inicio': str(d0), 'fim': str(d1), 'dias': (d1 - d0).days + 1,
+        resumo['janelas'][nome] = {'inicio': str(d0), 'fim': str(d1), 'dias': dias, 'escala_mm': teto,
                                    'regioes': regs, 'frases': linhas, 'destaques': dest}
         print(f'✅ {nome} ({d0} a {d1}): ' + ' | '.join(x['texto'] for x in dest), flush=True)
         for l in linhas:
