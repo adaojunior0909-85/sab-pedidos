@@ -38,6 +38,7 @@ TESTES = [
     ('06 painel', [sys.executable, 'testes/teste_06_2026_11_5.py'], ''),
     ('06 painel', [sys.executable, 'testes/teste_06_2026_12_1.py'], ''),
     ('06 painel', [sys.executable, 'testes/teste_06_2026_12_2.py'], ''),
+    ('06 painel', [sys.executable, 'testes/teste_06_2026_12_3.py'], ''),
     ('06 painel', [sys.executable, 'montar_painel_pronto.py'], ''),
     ('06 painel', [sys.executable, 'testes/teste_06_pronto.py'], ''),
     ('07 normais', [sys.executable, 'testes/teste_07.py'], ''),

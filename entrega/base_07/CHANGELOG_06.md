@@ -7,6 +7,13 @@
 - **Diff:** 46 linhas removidas e 257 incluídas. Todas estão marcadas com `// [V4 <ID>]` ou ficam dentro de um bloco marcado. O resto está byte a byte igual, inclusive os espaços no fim de linha.
 - **Teste offline:** `/home/claude/sab/v4/testes/teste_06_enso.js` (Node). O teste foi escrito em JS e não em Python, como pedia a tarefa, para extrair e executar o código do próprio painel.
 
+## 2026.12.3 (30/11/2026)
+- **Gráficos**, a pedido do responsável: depois de PROCESSAR, a seção **📈 Gráficos** (no painel dos downloads) mostra a
+  série da variável escolhida no local escolhido (média da área), no período da busca: dia a dia até 3 anos, por mês até
+  15 anos e por ano acima disso (soma para chuva, chuva efetiva, escoamentos, ETo, ET real, transpiração e déficit; média
+  para as demais). O passo pode ser escolhido. O ícone ↗ do Earth Engine abre o gráfico em tela cheia e baixa PNG, SVG ou CSV.
+- Nenhuma conta muda: só linhas acrescentadas, marcadas [2026.12.3] (teste: `testes/teste_06_2026_12_3.py`).
+
 ## 2026.12.2 (30/11/2026)
 - Só a interface da busca de município, a pedido do responsável ("não lembrei que precisava dar Enter"; "usar um ou
   outro, está confuso"): botão **🔍 Buscar** ao lado da caixa (o Enter também busca; o Earth Engine não avisa a cada
