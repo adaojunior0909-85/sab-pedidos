@@ -3,6 +3,44 @@
 **SAB: Banco de Dados Agrometeorológicos Diários do Brasil (1961–2026)**
 Projeto Earth Engine `clima-492922` · Responsável: RODRIGUES JUNIOR, Adão Alves (UTFPR, Pato Branco)
 
+## ▶ 30/11/2026: VERSÃO 2026.12.01: MAPA DE MUNICÍPIOS GAUL 2025, BUSCA DE MUNICÍPIO E PÁGINA DE PEDIDO
+
+**O que muda** (os dados do banco não mudam; muda o recorte por município e os nomes):
+- **Mapa de municípios GAUL 2025** no e-mail (`sab_pedido.py` **2026.12.01**) e no painel (**2026.12.1**). O GAUL 2015
+  (obsoleto no Earth Engine) não tinha 65 municípios (ex.: Luís Eduardo Magalhães-BA, Mesquita-RJ, Pinto Bandeira-RS,
+  Balneário Rincão-SC), tinha 54 nomes antigos (Embu, Parati, Moji das Cruzes...), nomes sem acento e fronteiras erradas
+  em alguns municípios (Laranjal do Jari-AP: 2.493 × 30.655 km²). Comparação completa: `rotinas/dados/COMPARACAO_GAUL.md`.
+  Pedidos com o nome antigo continuam valendo (53 nomes trocados sozinhos; sem acento já casava).
+- **Busca de município:** no painel, digite parte do nome e aperte Enter: as cidades viram botões (o Earth Engine não
+  avisa a cada letra); na **página de pedido** nova, a lista filtra enquanto se digita.
+- **Página de pedido** (App da Web, `Formulario.html`): o mesmo formulário do Google Forms, com a busca; monta o código
+  pela mesma função do Forms e registra pelo mesmo caminho do painel. O Google Forms continua como reserva.
+- **Aviso de erro:** erro inesperado ao registrar um pedido da página ou do botão do painel manda um e-mail ao responsável.
+- **Dicionário:** linha `Estado e Municipio`; avisos da verdade de chão (chuva, UR, vento, radiação, ETo de 2026);
+  notas do ENSO (os 2 últimos trimestres do CPC são estimativa; a fase segue o RONI, não o ONI antigo).
+- **K16 v8** (caso novo A8, Pinto Bandeira-RS, só no GAUL 2025). **60 testes offline OK.**
+
+**Clique a clique (tudo no mesmo dia, fora das 22h50–01h00):**
+1. **P1, K16 v8** (Colab, 30–60 min): Arquivo → Novo notebook → cole o `K16_validacao_identidade_email.py` inteiro
+   (`02_Colab/validacoes/`) → Ctrl+Enter. 1ª linha: `VALIDAÇÃO K16 v8`. Me envie o zip `validacao_K16_….zip`.
+   **Com ❌, pare aqui.**
+2. **P2, só com ✅:** me avise; eu abro um PR só com o `sab_pedido.py` 2026.12.01 e o `listar_municipios.py` (GAUL 2025)
+   → **Merge pull request** → **Confirm merge**.
+3. **P3, painel:** Code Editor → script do painel → Ctrl+A → Delete → cole o `06_painel_sab_2026_12_1_PRONTO.js` → Save →
+   Run (confira a busca: Paraná, "pato" + Enter) → Apps → lápis da linha `adao-alves-rodrigues-junior-sab` →
+   *Overwrite with current contents of editor* → Update.
+4. **P4, Apps Script** (planilha de pedidos → Extensões → Apps Script):
+   a. `Codigo.gs`: Ctrl+A → Delete → cole o `Codigo.gs` 2026.12.01 → Salvar.
+   b. **+** ao lado de "Arquivos" → **HTML** → nome `Formulario` (sem `.html`) → apague o conteúdo → cole o
+      `Formulario.html` inteiro → Salvar.
+   c. **Implantar → Gerenciar implantações** → lápis → Versão: **Nova versão** → **Implantar** (o endereço não muda).
+   d. Abra o endereço do App da Web (termina em `/exec`) sem nada depois: aparece a página de pedido. Faça um pedido com
+      o seu e-mail (vai para a aba Pedidos_Teste).
+5. **P5, lista do Google Forms:** GitHub → `sab-pedidos` → Actions → **Lista de municípios** → Run workflow (main) →
+   destino `drive`; depois, no Apps Script, rode `montarFormulario`.
+
+---
+
 ## ▶ 29/11/2026: A CHUVA DE 2020–2025 CONFIRMADA PELOS PLUVIÔMETROS E A VERDADE DE CHÃO DE 2026
 
 - **A chuva do BR-DWGD desde 2020 está certa** (análise decisiva, `03_GitHub_sab-pedidos/pesquisa/resultados_decisiva/`):

@@ -7,6 +7,13 @@
 - **Diff:** 46 linhas removidas e 257 incluídas. Todas estão marcadas com `// [V4 <ID>]` ou ficam dentro de um bloco marcado. O resto está byte a byte igual, inclusive os espaços no fim de linha.
 - **Teste offline:** `/home/claude/sab/v4/testes/teste_06_enso.js` (Node). O teste foi escrito em JS e não em Python, como pedia a tarefa, para extrair e executar o código do próprio painel.
 
+## 2026.12.1 (30/11/2026)
+- Mapa de municípios FAO/GAUL/2025 (`CFG.assets`, `CFG.gaul` = GAUL0/1/2_NAME), sem a feição `Waterbody`.
+- Busca de município: caixa "Buscar: parte do nome + Enter" e botões com as cidades que batem (até 15), sem ligar para acento.
+- Dicionário: linha `Estado e Municipio`; textos de Precipitacao_mm, Umidade_Relativa_Porc, Vento_ms, Radiacao_Solar_MJ_m2 e
+  Evapotranspiracao_Potencial_mm iguais aos do `sab_pedido.py` 2026.12.01; notas do ENSO (RONI × ONI; estimativa).
+- Cálculos e códigos de pedido iguais aos da 2026.11.5 (teste: `testes/teste_06_2026_12_1.py`; K16 v8).
+
 ## Validação feita
 
 | Checagem | Resultado |

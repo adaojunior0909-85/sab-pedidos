@@ -46,6 +46,14 @@ token do GitHub com validade, conta institucional (@alunos.utfpr.edu.br) pode se
 | 31/10/2026 | (versões do usuário) | 2026.10.31_Oficial / 2026.11.01_Segura | Brasil inteiro bloqueado à mão depois do estouro de memória do pedido P20261031213150mffz; testes do GitHub desligados; spam, Excel, PIX e IDs sequenciais no Apps Script. Auditadas e incorporadas abaixo (com as correções listadas). |
 | 01/11/2026 | `sab_pedido.py` / `sab_xlsx.py` / `listar_municipios.py` / workflows / `Codigo.gs` / painel / K16 v2 / `colab_credencial.py` v3 / motor no GitHub | 2026.11.01 / 2026.10.6 | Ver abaixo. |
 
+## 2026.12.01 (30/11/2026): sab_pedido.py e Codigo.gs
+- `sab_pedido.py` 2026.12.01: mapa GAUL 2025; `NOMES_GAUL2015` (53 nomes antigos trocados pelo novo, só no estado certo);
+  avisos do dicionário (verdade de chão, ENSO) e a linha `Estado e Municipio`.
+- `Codigo.gs` 2026.12.01: o App da Web sem código abre a página de pedido (`Formulario.html`, gerado por
+  `apps_script/montar_pagina_pedido.py`); `enviarPedidoPagina` usa a `montarCodigo_` do Forms e o `registrarPedidoDireto_`
+  (o caminho do painel); erro inesperado avisa o responsável (`avisarErroRegistro_`); lista do Forms `SAB_municipios_GAUL2025.csv`.
+- Testes: `apps_script/teste_pagina_gs.js` (novo), `teste_codigo_gs.js`, `teste_formulario_gs.js`; página conferida no navegador.
+
 ## 2026.11.01 (01/11/2026)
 
 **Auditoria das versões coladas pelo usuário (31/10 e 01/11) antes de mudar:**
