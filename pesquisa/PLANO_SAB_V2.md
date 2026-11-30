@@ -43,6 +43,8 @@ somente o escoamento que está com problemas."** Nenhuma variável fica fora sem
 | Temperatura do solo / da folha | vazias na previsão; abaixo do GLDAS em 2026 no N e CO | D10; D8-c (módulo opcional) | protocolo |
 | Amplitude, déficit | derivadas: recalculadas das corrigidas | automático | — |
 
+**Escoamento treinado com a vazão dos rios (D12, `pesquisa/PROTOCOLO_D12_ESCOAMENTO_TREINADO.md`):** modelo que aprende o fator de correção mensal do escoamento (Brasil todo, por região hidrográfica e IBGE, mês, estação, década, umidade, tamanho e aridez), testado em bacias novas, regiões inteiras de fora e período novo; só substitui o E3 + R2 se melhorar sem piorar nenhuma região nem estação.
+
 A auditoria geral pode achar problemas novos; cada um entra nesta tabela com protocolo próprio antes de corrigir.
 
 **Auditoria geral (30/11, `pesquisa/auditoria_v2/AUDITORIA_GERAL.md`, 300 pontos, dia 15 de cada mês, 1961–2026):**
