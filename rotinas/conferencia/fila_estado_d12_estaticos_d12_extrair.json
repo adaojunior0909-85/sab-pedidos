@@ -240,7 +240,10 @@
  },
  "d12_extrair": {
   "tentativas": 2,
-  "situacao": "rodando",
-  "inicio": "30/11 09:06"
+  "situacao": "pendente",
+  "inicio": "30/11 09:06",
+  "fim": "30/11 09:08",
+  "minutos": 2,
+  "codigo": 1
  }
 }
