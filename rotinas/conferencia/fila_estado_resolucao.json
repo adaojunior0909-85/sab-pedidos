@@ -37,9 +37,11 @@
   "inicio": "25/11 04:15"
  },
  "resolucao": {
-  "situacao": "rodando",
-  "tentativas": 1,
-  "inicio": "29/11 20:30"
+  "situacao": "pendente",
+  "tentativas": 0,
+  "inicio": "29/11 20:30",
+  "fim": "30/11 01:45",
+  "codigo": "tempo"
  },
  "multifonte_gldas21": {
   "tentativas": 1,
