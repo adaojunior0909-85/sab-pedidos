@@ -10,6 +10,8 @@ Todos os dias de 2024–2026 (histórico = BR-DWGD/ERA5 gravado até 2025; ERA5 
 | histórico | 1,462,000 | 1.2 | 2.4 | 8.3 | 22.1 | 0.0111 | 0.0133 | 0.0060 | 5.0 | 0.53 |
 | previsão GFS | 44,000 | 49.6 | 5.5 | 66.9 | 6.9 | 0.0425 | 0.0535 | 0.0216 | 53.2 | 1.03 |
 
+Com a porosidade + 0,05 m³/m³ (ressalva da emenda 4, só relato): ERA5 2026 1.9%, histórico 1.7%, previsão GFS 21.8%.
+
 Por região: `etapaA_auditoria.csv`.
 
 ## 4: contra o SMAP L3 (satélite, 2015–2026, dias com dado)

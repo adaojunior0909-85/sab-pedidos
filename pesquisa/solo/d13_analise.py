@@ -63,7 +63,8 @@ def tabela_auditoria(d):
                   'parado_chuva10_100cm_%': 100 * (c10.d_sm100.abs() < 0.001).mean() if len(c10) else np.nan,
                   'mudanca_5cm_chuva10': c10.d_sm5.mean(), 'mudanca_5cm_chuva30': c30.d_sm5.mean(),
                   'mudanca_5cm_chuva50': c50.d_sm5.mean(), 'mudanca_100cm_chuva30': c30.d_sm100.mean(),
-                  'acima_porosidade_%': 100 * g.acima_por.mean(), 'corr_5_x_100': g.sm5.corr(g.sm100),
+                  'acima_porosidade_%': 100 * g.acima_por.mean(),
+                  'acima_porosidade_mais_005_%': 100 * (g.sm5 > g.porosidade + 0.05).mean(), 'corr_5_x_100': g.sm5.corr(g.sm100),
                   'umidade5_sobre_porosidade_mediana': (g.sm5 / g.porosidade).median()})
     return pd.DataFrame(L)
 
@@ -128,6 +129,8 @@ def main():
                  f"{f(v['parado_chuva10_5cm_%'])} | {f(v['parado_chuva10_100cm_%'])} | "
                  f"{f(v.mudanca_5cm_chuva30, 4)} | {f(v.mudanca_5cm_chuva50, 4)} | {f(v.mudanca_100cm_chuva30, 4)} | "
                  f"{f(v['acima_porosidade_%'])} | {f(v.umidade5_sobre_porosidade_mediana, 2)} |")
+    L += ['', 'Com a porosidade + 0,05 m³/m³ (ressalva da emenda 4, só relato): ' + ', '.join(
+        f"{v.rota} {v['acima_porosidade_mais_005_%']:.1f}%" for _, v in A[A.regiao == 'Brasil'].iterrows()) + '.']
     L += ['', 'Por região: `etapaA_auditoria.csv`.', '', '## 4: contra o SMAP L3 (satélite, 2015–2026, dias com dado)', '',
           '| Região | Pares | Viés | ubRMSE | r dias | r anomalias | p95 SAB − SMAP | p5 SAB − SMAP |', '|---|---|---|---|---|---|---|---|']
     for r in S.itertuples():
