@@ -32,6 +32,9 @@
 #            do mês central da janela ≥ +1,5 °C, por rotinas/resultados/roni/d19_serie_completa.csv. Por região:
 #            média desses anos × normal (mesmas contas das frases). Contexto: o último RONI da série e a classe
 #            (fraco 0,5–0,9; moderado 1,0–1,4; forte 1,5–1,9; muito forte ≥ 2,0).
+#   Emenda 5b (30/11/2026, 23h20, antes da primeira rodada diária com a emenda 5): o RONI vem de sp.serie_roni() (o
+#            mesmo do painel e dos pedidos: CPC no Earth Engine, atualizado todo mês, + estimativa OISST nos meses sem
+#            CPC); a tabela do D19 fica só de reserva e para o teste sintético.
 #   Aviso fixo: 2026 ainda sem a correção V1.8 da precipitação por região (D5/D6); previsão GFS tem erro maior.
 #
 # Saídas: pesquisa/dados/capa_anomalia/<ultimos30|proximos>_<precipitacao|tmax|tmin>.png e resumo.json
@@ -215,7 +218,12 @@ def main():
             tot = s if tot is None else {k: tot[k] + s[k] for k in s}
         return media(tot)
 
-    RONI = roni_tabela()
+    try:                       # emenda 5b: a série do painel e dos pedidos (CPC no Earth Engine + estimativa OISST)
+        serie, parciais = sp.serie_roni()
+        RONI = {(x['ano'], x['mes']): x['RONI'] for x in list(serie) + list(parciais)}
+    except Exception as e:  # noqa: BLE001
+        print(f'   ⚠️ RONI do Earth Engine: {str(e)[:120]}; uso a tabela do D19', flush=True)
+        RONI = roni_tabela()
     col26 = ee.ImageCollection(sp.SAB).filterDate('2026-01-01', '2027-06-01')
     hoje = datetime.now(sp.BRT).date()
     ult = ee.Date(col26.filter(ee.Filter.neq('fonte', FONTE_GFS)).aggregate_max('system:time_start')).format(
