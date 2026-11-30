@@ -1,10 +1,10 @@
 {
  "rotina": "previsao",
- "quando": "29/11/2026 22:18",
+ "quando": "30/11/2026 08:35",
  "situacao": "ok",
  "resumo": [
-  "fotografia de 2026-11-29 já existe",
-  "0 dia(s) previsto(s) conferido(s) nesta execução",
+  "fotografia de 2026-11-30: 21 dias GFS (2026-11-24 a 2026-12-14) e a persistência (2026-11-23)",
+  "12 dia(s) previsto(s) conferido(s) nesta execução",
   "ainda nenhum dia previsto virou ERA5 (o primeiro resultado sai em cerca de uma semana)"
  ],
  "pasta": "rotinas/resultados/previsao/",
