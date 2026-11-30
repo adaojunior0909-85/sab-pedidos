@@ -1,5 +1,15 @@
 # Para continuar numa conversa nova (estado em 30/11/2026, ~09h de Brasília)
 
+## 30/11, 20h20: estado para a outra conta
+- Regra 0 em vigor: qualquer alteração precisa do "pode" do responsável.
+- Rodando: `d13_etapaB` (autorizada e disparada às 20h20) e `d12_treino,d14_d22` (disparada às 19h50).
+- Esperando o responsável:
+  - juntar o PR #21 (regra 0 na `main`);
+  - dizer se apaga as tarefas agendadas da conversa antiga;
+  - confirmar se colou e implantou o `Formulario.html` da capa nova.
+- Próximo passo da conversa nova: ler `registro/PAINEL_FILA.md` e relatar D12, D14, D22 e D13 etapa B quando
+  terminarem.
+
 ## 30/11, 20h10: REGRA 0 (pedido do responsável)
 - Qualquer alteração precisa da autorização do responsável. Sem um "pode" dele, só ler, conferir e relatar. A regra
   vale também para as tarefas agendadas e para o encadeamento automático (só dispara linhas com `"autorizado"`).

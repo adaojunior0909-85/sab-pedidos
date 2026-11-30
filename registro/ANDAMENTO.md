@@ -1,6 +1,6 @@
 # Andamento das auditorias e correções do SAB
 
-Atualizado em **30/11/2026, 19h50 (Brasília)**. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
+Atualizado em **30/11/2026, 20h20 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
 ## ✅ Concluídos
@@ -22,7 +22,7 @@ Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actio
 | Protocolo | O que está fazendo | Depois |
 |---|---|---|
 | D12 | Extração pronta (65 anos, 897 bacias); treino disparado em 30/11, 19h50 (`so=d12_treino,d14_d22`) | Decisão do escoamento; D14 (evapotranspiração real) e D22 (balanço) |
-| D13 | Umidade do solo de todos os dias de 2015–2023 (2.000 pixels) | Etapa B: escolhe o método de correção da umidade |
+| D13 | Dias de 2015–2023 prontos; etapa B disparada em 30/11, 20h20 (autorizada) | Escolhe o método de correção da umidade volumétrica do solo |
 | D17 / D21 | ✅ Concluídos: fica o X1 com aviso nos extremos; fica o F0 (sem fusão) | Levar ao ESTATISTICAS |
 | D23 | ✅ Concluído (diário e mensal); ressalva: 1961–2025 não é independente (BR-DWGD usa essas estações) | Separar 2026; emenda 1 com ERA5-Land, GLDAS, CHIRPS etc. |
 
