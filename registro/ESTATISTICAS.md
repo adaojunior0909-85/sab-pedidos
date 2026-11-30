@@ -127,28 +127,28 @@ velocidade do vento do TerraClimate); estações e pluviômetros são a verdade 
 ### Diário × mensal: o quanto o SAB acompanha a referência (correlação, 0 a 1)
 
 Mensal: mediana no Brasil contra a melhor referência disponível. Diário: ⏳ = o D23 (estações do INMET), o D15
-(satélite MODIS) ou o D13 (satélite SMAP) preenche.
+(satélite MODIS) ou o D13 (satélite SMAP) preenche. 🟢 r ≥ 0,8 · 🟡 0,6 a 0,8 · 🔴 abaixo de 0,6.
 
-| Variável | Diário | | Mensal | |
-|---|---|---|---|---|
-| Precipitação | 0,65 | `█████████████░░░░░░░` | 0,97 | `███████████████████░` |
-| Temperatura máxima do ar | ⏳ D23 | | 0,89 | `██████████████████░░` |
-| Temperatura mínima do ar | ⏳ D23 | | 0,79 | `████████████████░░░░` |
-| Amplitude térmica | ⏳ D23 | | ⏳ D23 | |
-| Umidade relativa do ar | ⏳ D23 | | ⏳ D23 | |
-| Déficit de pressão de vapor | ⏳ D23 | | 0,63 | `█████████████░░░░░░░` |
-| Radiação solar | ⏳ D23 | | 0,67 | `█████████████░░░░░░░` |
-| Velocidade do vento a 2 m | ⏳ D23 | | 0,70 | `██████████████░░░░░░` |
-| Evapotranspiração de referência | ⏳ D23 | | 0,81 | `████████████████░░░░` |
-| Evapotranspiração real | — | | 0,66 | `█████████████░░░░░░░` |
-| Transpiração | — | | ⏳ D14 | |
-| Déficit hídrico | — | | ⏳ D14 | |
-| Temperatura do solo | ⏳ D15 | | 0,80 | `████████████████░░░░` |
-| Temperatura de superfície (folha) | ⏳ D15 | | 0,80 | `████████████████░░░░` |
-| Umidade volumétrica do solo 0–5 cm | 0,63 (variações 0,37) | `█████████████░░░░░░░` | 0,89 | `██████████████████░░` |
-| Umidade volumétrica do solo 0–100 cm | ⏳ D13 | | 0,70 | `██████████████░░░░░░` |
-| Escoamento superficial + subsuperficial | (não se mede no dia) | | 0,65 | `█████████████░░░░░░░` |
-| Precipitação efetiva | — | | (segue a precipitação) | |
+| Variável | Diário | Mensal |
+|---|---|---|
+| Precipitação | 🟡 0,65 | 🟢 0,97 |
+| Temperatura máxima do ar | ⏳ D23 | 🟢 0,89 |
+| Temperatura mínima do ar | ⏳ D23 | 🟡 0,79 |
+| Amplitude térmica | ⏳ D23 | ⏳ D23 |
+| Umidade relativa do ar | ⏳ D23 | ⏳ D23 |
+| Déficit de pressão de vapor | ⏳ D23 | 🟡 0,63 |
+| Radiação solar | ⏳ D23 | 🟡 0,67 |
+| Velocidade do vento a 2 m | ⏳ D23 | 🟡 0,70 |
+| Evapotranspiração de referência | ⏳ D23 | 🟢 0,81 |
+| Evapotranspiração real | — | 🟡 0,66 |
+| Transpiração | — | ⏳ D14 |
+| Déficit hídrico | — | ⏳ D14 |
+| Temperatura do solo | ⏳ D15 | 🟢 0,80 |
+| Temperatura de superfície (folha) | ⏳ D15 | 🟢 0,80 |
+| Umidade volumétrica do solo 0–5 cm | 🟡 0,63 (variações 0,37) | 🟢 0,89 |
+| Umidade volumétrica do solo 0–100 cm | ⏳ D13 | 🟡 0,70 |
+| Escoamento superficial + subsuperficial | (não se mede no dia) | 🟡 0,65 |
+| Precipitação efetiva | — | (segue a precipitação) |
 
 Para radiação, vento e déficit de pressão de vapor, o mensal acima é contra o TerraClimate (produto de modelo, cujo
 próprio erro baixa o r); contra as estações, o viés mensal é de −1,6%, −2,7% e −0,01 kPa (D6), e o D23 dará o r.

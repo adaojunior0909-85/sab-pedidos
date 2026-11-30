@@ -372,11 +372,7 @@
   "codigo": 0
  },
  "capa_mapa": {
-  "tentativas": 3,
-  "situacao": "falhou",
-  "inicio": "30/11 15:52",
-  "fim": "30/11 15:52",
-  "minutos": 0,
-  "codigo": 1
+  "tentativas": 0,
+  "situacao": "pendente"
  }
 }

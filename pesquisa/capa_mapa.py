@@ -17,7 +17,7 @@ col = ee.ImageCollection(sp.SAB).filterDate('1991-01-01', '2021-01-01').map(
     lambda i: ec.padronizar(i).select(['pr_mm', 'tmax_C', 'tmin_C']))
 pr = col.select('pr_mm').sum().divide(30).rename('precipitacao_mm_ano')
 tt = col.select(['tmax_C', 'tmin_C']).mean().rename(['tmax_C', 'tmin_C'])
-img = pr.addBands(tt).toFloat()
+img = pr.addBands(tt).toFloat().setDefaultProjection(crs=sp.CRS, crsTransform=sp.TRANSFORM)   # a soma perde a projeção
 grade = ee.Projection('EPSG:4326').scale(0.5, 0.5)
 media = img.reduceResolution(ee.Reducer.mean(), maxPixels=1024).reproject(grade)
 pts = media.addBands(ee.Image.pixelLonLat()).sample(region=ee.Geometry.Rectangle([-74.5, -34.5, -28.5, 5.5]),
