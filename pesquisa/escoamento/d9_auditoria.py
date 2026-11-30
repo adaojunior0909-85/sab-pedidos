@@ -42,6 +42,9 @@ def imagem_do_dia(data):
     alg = ee.String(ee.Algorithms.If(sab.size().gt(0), ee.Algorithms.If(
         sab.first().propertyNames().contains('versao_algoritmo'), sab.first().get('versao_algoritmo'), 'V1.0'), 'sem'))
     g = g0.select(['pr_mm', 'runoff_sup_mm', 'runoff_sub_mm'], ['g_pr', 'g_sup', 'g_sub'])
+    seg = ee.ImageCollection(sp.SAB).filterDate(d.advance(1, 'day'), d.advance(2, 'day'))
+    g_seg = ee.Image(ee.Algorithms.If(seg.size().gt(0), ec.padronizar(seg.first()).select('pr_mm'),
+                                      ee.Image.constant(-9999.0))).rename('g_pr_seg')
     c = sp._correcao_mes(int(data[5:7]))
     v10 = alg.equals('V1.0')
     e = ee.Image.cat([
@@ -53,7 +56,7 @@ def imagem_do_dia(data):
     r = ee.Image(ee.Algorithms.If(era.size().gt(0), ee.Image(era.first()).select(
         ['total_precipitation_sum', 'surface_runoff_sum', 'sub_surface_runoff_sum']).multiply(1000),
         ee.Image.constant([-9999.0] * 3))).rename(['r_pr', 'r_sup', 'r_sub'])
-    return ee.Image.cat([g, e, b.unmask(-9999), r]).toFloat().set('alg', alg)
+    return ee.Image.cat([g, g_seg, e, b.unmask(-9999), r]).toFloat().set('alg', alg)
 
 
 def amostrar(data, pontos):
@@ -100,9 +103,16 @@ def parte_b():
     pts = ee.FeatureCollection.randomPoints(brasil, N_PONTOS * 3, SEMENTE)
     pts = mascara.reduceRegions(collection=pts, reducer=ee.Reducer.first().setOutputs(['ok']), crs=sp.CRS,
                                 crsTransform=sp.TRANSFORM).filter(ee.Filter.eq('ok', 1)).limit(N_PONTOS)
-    coords = [f['geometry']['coordinates'] for f in pts.getInfo()['features']]   # fixa os pontos (mesmos todo dia)
-    pts = ee.FeatureCollection([ee.Feature(ee.Geometry.Point(c), {'ponto': i, 'lon': c[0], 'lat': c[1]})
-                                for i, c in enumerate(coords)])
+    estados = ee.FeatureCollection(sp.GAUL_ESTADOS).filter(ee.Filter.eq(sp.GAUL_PAIS, 'Brazil'))
+    pts = pts.map(lambda f: f.set('uf', ee.Algorithms.If(estados.filterBounds(f.geometry()).size().gt(0),
+                                                         ee.Feature(estados.filterBounds(f.geometry()).first()).get(sp.GAUL_UF),
+                                                         'sem estado')))
+    info = pts.getInfo()['features']                                  # fixa os pontos (mesmos todo dia)
+    pts = ee.FeatureCollection([ee.Feature(ee.Geometry.Point(f['geometry']['coordinates']),
+                                           {'ponto': i, 'lon': f['geometry']['coordinates'][0],
+                                            'lat': f['geometry']['coordinates'][1], 'uf': f['properties'].get('uf')})
+                                for i, f in enumerate(info)])
+    coords = info
     print(f'   B: {len(coords)} pontos', flush=True)
     datas = [f'{a}-{m:02d}-15' for a0, a1 in PERIODOS.values() for a in range(a0, a1 + 1) for m in range(1, 13)
              if not (a == 2026 and m > 11)]
@@ -147,6 +157,70 @@ def identidade(d, a, b):
                                                           f'{razao.quantile(0.95):.2f})' if len(razao) else '-')
 
 
+REGIOES = {'Norte': ['Acre', 'Amapá', 'Amazonas', 'Pará', 'Rondônia', 'Roraima', 'Tocantins'],
+           'Nordeste': ['Alagoas', 'Bahia', 'Ceará', 'Maranhão', 'Paraíba', 'Pernambuco', 'Piauí', 'Rio Grande do Norte',
+                        'Sergipe'],
+           'Centro-Oeste': ['Distrito Federal', 'Goiás', 'Mato Grosso', 'Mato Grosso do Sul'],
+           'Sudeste': ['Espírito Santo', 'Minas Gerais', 'Rio de Janeiro', 'São Paulo'],
+           'Sul': ['Paraná', 'Rio Grande do Sul', 'Santa Catarina']}
+
+
+def _sem_acento(t):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFD', str(t)) if unicodedata.category(c) != 'Mn').lower().strip()
+
+
+REGIAO_DA_UF = {_sem_acento(e): r for r, es in REGIOES.items() for e in es}
+CAUSAS = ['o ERA5 sozinho já passa da própria chuva', 'o fator SMAP/calibração (o ERA5 cru caberia na chuva)',
+          'janela 12-12 UTC (a chuva entrou no dia seguinte do SAB)', 'o modelo choveu e o pluviômetro não (fonte)',
+          'outra']
+
+
+def causa(x, ate_2025):
+    """Por que, neste pixel-dia, o escoamento entregue passou da chuva (a primeira que explica, nesta ordem)."""
+    if pd.notna(x.r_sup) and pd.notna(x.r_pr) and x.r_sup > x.r_pr + TOL:
+        return CAUSAS[0]
+    if pd.notna(x.r_sup) and x.r_sup <= x.g_pr + TOL:
+        return CAUSAS[1]
+    if ate_2025 and pd.notna(x.g_pr_seg) and x.e_sup <= x.g_pr + x.g_pr_seg + TOL:
+        return CAUSAS[2]
+    if pd.notna(x.r_pr) and x.r_pr > x.g_pr + TOL:
+        return CAUSAS[3]
+    return CAUSAS[4]
+
+
+def secao_causas(a, b):
+    L = ['', '## 4. Por que passa (cada pixel-dia em que o entregue passa da chuva + 0,1 mm)', '',
+         '| Amostra | Casos | ' + ' | '.join(CAUSAS) + ' |', '|---|---|' + '---|' * len(CAUSAS)]
+    for nome, g, ate in [('A: TESTE-0015', a, False)] + [(f'B: {p}', x, p != '2026') for p, x in b.groupby('periodo', sort=False)]:
+        ex = g[(g.e_sup > g.g_pr + TOL) & g.e_sup.notna() & g.g_pr.notna()]
+        cs = ex.apply(lambda x: causa(x, ate), axis=1).value_counts()
+        L.append(f'| {nome} | {len(ex)} | ' + ' | '.join(pct(cs.get(c, 0) / len(ex)) if len(ex) else '-' for c in CAUSAS) + ' |')
+    return L
+
+
+def secao_regioes(b):
+    L = ['', '## 5. Onde passa (amostra B, 1961-2025 e 2026 juntos, por região)', '',
+         '| Região | Pontos | Pixel-dias | Passa da chuva | Excesso médio quando passa (mm) | Chuva média nesses dias (mm) |',
+         '|---|---|---|---|---|---|']
+    b = b.assign(regiao=b.uf.map(lambda u: REGIAO_DA_UF.get(_sem_acento(u), 'sem estado')))
+    for reg, g in b.groupby('regiao'):
+        ok = g.e_sup.notna() & g.g_pr.notna()
+        g = g[ok]
+        ex = g[g.e_sup > g.g_pr + TOL]
+        L.append(f'| {reg} | {g.ponto.nunique()} | {len(g)} | {pct(len(ex) / len(g)) if len(g) else "-"} | '
+                 f'{(ex.e_sup - ex.g_pr).mean():.1f} | {ex.g_pr.mean():.1f} |')
+    return L
+
+
+NOTA_ALAGAMENTO = ['', '## 6. Isso indica alagamento?', '',
+    'Não. No ERA5-Land, o escoamento de cada pixel nasce só da chuva que cai **nele mesmo** (o que não infiltra ou '
+    'transborda do solo). O modelo não tem rios nem leva água de um pixel para outro: não existe "água que veio de '
+    'cima" no escoamento de um pixel. Por isso, escoamento maior que a chuva do mesmo pixel e dia não é enchente nem '
+    'alagamento; é mistura de fontes ou de janelas de horário (tabela 4). Alagamento e cheia pedem um modelo de '
+    'propagação nos rios (por exemplo, o GloFAS) ou a vazão medida (ANA), que é a régua da validação (CAMELS-BR).']
+
+
 def main():
     os.makedirs(PASTA, exist_ok=True)
     a = parte_a()
@@ -165,7 +239,7 @@ def main():
          'Entregue | Entregue > chuva + 10 mm |', '|---|---|---|---|---|---|---|',
          tabela_etapas(a, 'A: TESTE-0015, 01-21/11/2026')]
     for per, g in b.groupby('periodo', sort=False):
-        L.append(tabela_etapas(g, f'B: {per} (dia 15, {N_PONTOS} pontos)'))
+        L.append(tabela_etapas(g, f'B: {per} (dia 15, {g.ponto.nunique()} pontos)'))
     L += ['', 'Leitura: se a coluna "ERA5 bruto: escoamento > chuva do ERA5" é ~0 e as seguintes não, o problema '
           'nasce quando o escoamento do modelo é juntado com outra chuva (a observada ou a calibrada) e/ou '
           'multiplicado pelo fator SMAP.', '',
@@ -190,6 +264,7 @@ def main():
     for x in piores.itertuples():
         L.append(f'| {x.data} | {x.Municipio} | {x.N_Ponto} | {x.Precipitacao_mm:.1f} | {x.Runoff_Superficial_mm:.1f} | '
                  f'{x.g_sup:.1f} | {x.r_sup:.1f} | {x.r_pr:.1f} | {x.g_sup / x.r_sup if x.r_sup else float("nan"):.2f} |')
+    L += secao_causas(a, b) + secao_regioes(b) + NOTA_ALAGAMENTO
     with open(os.path.join(SAIDA, 'AUDITORIA.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(L) + '\n')
     print('\n'.join(L))
