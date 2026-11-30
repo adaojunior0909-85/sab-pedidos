@@ -49,19 +49,22 @@ select, input, textarea { max-width: 100%; }
 .hero-deco { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 120px; opacity: 0.32; pointer-events: none; }
 .hero-in { position: relative; max-width: 1148px; margin: 0 auto; display: grid; gap: 24px 48px; align-items: center; }
 @media (min-width: 900px) {
-  .hero-in { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); column-gap: 40px; grid-template-areas: "texto mapa" "agora mapa"; }
+  .hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; grid-template-areas: "texto mapa" "agora mapa"; }
   .hero-texto { grid-area: texto; align-self: end; }
   .hero-mapa { grid-area: mapa; }
   .mapa-agora { grid-area: agora; align-self: start; }
 }
 .hero-texto { display: grid; gap: 16px; justify-items: start; text-align: left; }
 .hero-mapa { margin: 0; display: grid; gap: 8px; justify-items: center; }
-.hero-mapa > * { width: 100%; max-width: 560px; }
-.hero-mapa img { display: block; width: 100%; height: auto; max-height: 470px; aspect-ratio: 1 / 1; object-fit: contain; }
-#mapa-titulo { display: block; min-height: 2.8em; flex: 1 1 100%; }
-.mapa-modo.oculto { visibility: hidden; }
-.mapa-legendas { height: 34px; display: flex; align-items: center; width: 100%; }
-.leg-faixas { display: grid; gap: 3px; width: 100%; max-width: 440px; }
+.hero-mapa > * { width: 100%; max-width: 600px; }
+.mapa-titulo { font-size: 0.9rem; font-weight: 600; line-height: 1.35; color: #e6f0f7; min-height: 1.35em; }
+.mapas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 14px; align-content: center; }
+.mapas.duplo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 560px) { .mapas.duplo { grid-template-columns: minmax(0, 1fr); } }
+.painel { display: grid; gap: 6px; align-content: start; }
+.painel img { display: block; width: 100%; height: auto; max-height: 470px; aspect-ratio: 1 / 1; object-fit: contain; }
+.painel-rot { font-size: 0.8rem; font-weight: 600; color: #ffffff; }
+.leg-faixas { display: grid; gap: 3px; width: 100%; max-width: 440px; padding: 0 8px; box-sizing: border-box; }
 .leg-cores { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; }
 .leg-cores i { display: block; height: 10px; border-radius: 2px; }
 .leg-marcas { position: relative; height: 14px; font-size: 0.7rem; font-weight: 600; color: #ffffff; font-variant-numeric: tabular-nums; }
@@ -72,14 +75,9 @@ select, input, textarea { max-width: 100%; }
   border: 1px solid rgb(255 255 255 / 0.25); border-radius: 99px; padding: 5px 11px; cursor: pointer; }
 .mapa-aba[aria-selected="true"] { background: #ffffff; color: #0a2c45; border-color: #ffffff; }
 .mapa-aba:focus-visible { outline: 2px solid #7fc8a0; outline-offset: 2px; }
-.hero-mapa figcaption { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; font-size: 0.82rem; line-height: 1.4; color: #c9dbe8; }
 .mapa-periodos { display: inline-flex; flex-wrap: wrap; gap: 0; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 999px; padding: 2px; width: fit-content; }
 .mapa-periodo { font: inherit; font-size: 0.8rem; font-weight: 600; color: #dbe8f1; background: transparent; border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
 .mapa-periodo[aria-pressed="true"] { background: #7fc8a0; color: #08263b; }
-.mapa-modo { display: inline-flex; gap: 0; border: 1px solid rgb(255 255 255 / 0.22); border-radius: 999px; padding: 2px; width: fit-content; }
-.mapa-modo button { font: inherit; font-size: 0.76rem; font-weight: 600; color: #c9dbe8; background: transparent; border: 0; border-radius: 999px; padding: 4px 11px; cursor: pointer; }
-.mapa-modo button[aria-pressed="true"] { background: rgb(255 255 255 / 0.18); color: #ffffff; }
-.mapa-modo button:focus-visible { outline: 2px solid #ffffff; outline-offset: 1px; }
 .mapa-periodo:focus-visible { outline: 2px solid #ffffff; outline-offset: 1px; }
 .mapa-agora { display: grid; gap: 4px; margin: 0; width: 100%; padding: 10px 12px; border-radius: 10px; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.16); font-size: 0.84rem; line-height: 1.4; color: #e6f0f7; }
 .mapa-agora b { color: #ffffff; }
@@ -90,7 +88,7 @@ select, input, textarea { max-width: 100%; }
 .marca { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase; color: #cfe7dd; }
 .marca .selo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgb(255 255 255 / 0.14);
   border: 1px solid rgb(255 255 255 / 0.25); font-family: var(--f-titulo); font-size: 0.95rem; letter-spacing: 0; color: #ffffff; text-transform: none; }
-.hero h1 { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.04; letter-spacing: -0.015em; text-wrap: balance; }
+.hero h1 { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.04; letter-spacing: -0.015em; text-wrap: balance; }
 .hero p.sub { font-weight: 500; font-size: clamp(1.02rem, 1.8vw, 1.16rem); color: #dbe8f1; max-width: 34em; }
 .hero-texto > .marca, .hero h1, .hero p.sub { justify-self: center; text-align: center; }
 .hero p.sub { text-wrap: balance; }
@@ -349,22 +347,19 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
         <button type="button" class="mapa-periodo" data-p="ultimos30" aria-pressed="false">Últimos 30 dias</button>
         <button type="button" class="mapa-periodo" data-p="proximos" aria-pressed="false">Próximos dias</button>
       </div>
-      <div class="mapa-modo oculto" id="mapa-modo">
-        <button type="button" data-modo="valor" aria-pressed="true">Valor (mm, °C)</button>
-        <button type="button" data-modo="dif" aria-pressed="false">Diferença do normal</button>
-      </div>
       <div class="mapa-abas" role="tablist" aria-label="Variável do mapa">
         <button type="button" role="tab" class="mapa-aba" data-m="0" aria-selected="true">Precipitação</button>
         <button type="button" role="tab" class="mapa-aba" data-m="1" aria-selected="false">Temperatura máxima do ar</button>
         <button type="button" role="tab" class="mapa-aba" data-m="2" aria-selected="false">Temperatura mínima do ar</button>
       </div>
       </div>
-      <img id="mapa-capa" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Mapa do Brasil: precipitação média anual, 1961–2025">
-      <figcaption>
-        <span id="mapa-titulo">Precipitação média anual, 1961–2025 (mm)</span>
-        <span class="mapa-legendas"><span class="leg-faixas" aria-hidden="true"><span class="leg-cores" id="leg-cores"></span><span class="leg-marcas" id="leg-marcas"></span></span></span>
-        <span class="leg-faixas" id="leg-faixas" hidden></span></span>
-      </figcaption>
+      <figcaption class="mapa-titulo" id="mapa-titulo">Precipitação média anual, 1961–2025 (mm)</figcaption>
+      <div class="mapas" id="mapas">
+        <div class="painel"><img id="mapa-capa" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Mapa do Brasil: precipitação média anual, 1961–2025">
+          <span class="painel-rot" id="rot-a" hidden></span><span class="leg-faixas" aria-hidden="true"><span class="leg-cores" id="leg-cores-a"></span><span class="leg-marcas" id="leg-marcas-a"></span></span></div>
+        <div class="painel" id="painel-b" hidden><img id="mapa-dif" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+          <span class="painel-rot" id="rot-b"></span><span class="leg-faixas" aria-hidden="true"><span class="leg-cores" id="leg-cores-b"></span><span class="leg-marcas" id="leg-marcas-b"></span></span></div>
+      </div>
     </figure>
       <div class="mapa-agora" id="mapa-agora" hidden aria-live="polite"></div>
   </div>
@@ -541,38 +536,51 @@ var MUNICIPIOS = __MUNICIPIOS__;
     {src: '__MAPA_tmin__', t: 'Temperatura mínima do ar média, 1961–2025 (°C)', f: FN.normal_tmin}];
   var img = document.getElementById('mapa-capa'), abas = document.querySelectorAll('.mapa-aba');
   if (!img || !abas.length) return;
-  var atual = 0, periodo = 'normal', modo = 'valor', R = null, timer = null;
+  var atual = 0, periodo = 'normal', R = null, timer = null;
   function dm(d) { var p = d.split('-'); return p[2] + '/' + p[1]; }
-  function item(k) {
-    if (periodo === 'normal' || !R || !R.janelas[periodo]) return M[k];
-    var J = R.janelas[periodo], v = V[k], pr = v === 'precipitacao', prev = periodo === 'proximos';
-    var quando = dm(J.inicio) + ' a ' + dm(J.fim);
-    var src = ANOM + periodo + (modo === 'valor' ? '_valor_' : '_') + v + '.png?v=' + encodeURIComponent(R.gerado_em);
-    if (modo === 'valor') {
-      return {src: src, f: R.faixas['valor_' + v],
-              t: (pr ? 'Precipitação total' : NOME[v] + ' média') + (prev ? ' prevista, ' : ', ') + quando + ' (' + UN[v] + ')'};
-    }
-    return {src: src, f: R.faixas['dif_' + v],
-            t: NOME[v] + (prev ? ' prevista' : '') + ': diferença para o normal, ' + quando + ' (' + (pr ? '%' : '°C') + ')'};
-  }
   function rotulo(n, sinal) {
-    var s = String(Math.abs(n)).replace('.', ',');
-    if (n >= 1000) s = Math.abs(n).toLocaleString('pt-BR');
+    var s = Math.abs(n) >= 1000 ? Math.abs(n).toLocaleString('pt-BR') : String(Math.abs(n)).replace('.', ',');
     return (n < 0 ? '−' : (sinal && n > 0 ? '+' : '')) + s;
   }
+  function legenda(x, f, sinal) {
+    document.getElementById('leg-cores-' + x).innerHTML = f.cor.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('');
+    document.getElementById('leg-marcas-' + x).innerHTML = f.lim.map(function (l, i) {
+      return '<span style="left:' + ((i + 1) / f.cor.length * 100).toFixed(3) + '%">' + rotulo(l, sinal) + '</span>';
+    }).join('');
+  }
+  var fig = document.querySelector('.hero-mapa'), alto = 0;
   function mostrar(k) {
     atual = k;
-    var x = item(k);
-    img.src = x.src;
-    img.alt = 'Mapa do Brasil: ' + x.t;
-    document.getElementById('mapa-titulo').textContent = x.t;
-    var sinal = x.f.un === '%' || /diferença/.test(x.t);
-    document.getElementById('leg-cores').innerHTML = x.f.cor.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('');
-    document.getElementById('leg-marcas').innerHTML = x.f.lim.map(function (l, i) {
-      return '<span style="left:' + ((i + 1) / x.f.cor.length * 100).toFixed(3) + '%">' + rotulo(l, sinal) + '</span>';
-    }).join('');
+    var v = V[k], J = periodo !== 'normal' && R ? R.janelas[periodo] : null;
+    var b = document.getElementById('painel-b'), ra = document.getElementById('rot-a'), titulo;
+    if (!J) {
+      titulo = M[k].t;
+      img.src = M[k].src;
+      img.alt = 'Mapa do Brasil: ' + titulo;
+      legenda('a', M[k].f, false);
+      ra.hidden = true; b.hidden = true;
+      document.getElementById('mapas').classList.remove('duplo');
+    } else {
+      var pr = v === 'precipitacao', prev = periodo === 'proximos', q = '?v=' + encodeURIComponent(R.gerado_em);
+      titulo = NOME[v] + (prev ? ' prevista' : '') + ', ' + dm(J.inicio) + ' a ' + dm(J.fim);
+      img.src = ANOM + periodo + '_valor_' + v + '.png' + q;
+      ra.textContent = (pr ? 'Total' : 'Média') + ' (' + UN[v] + ')';
+      img.alt = 'Mapa do Brasil: ' + titulo + ', ' + ra.textContent.toLowerCase();
+      legenda('a', R.faixas['valor_' + v], false);
+      var d = document.getElementById('mapa-dif');
+      d.src = ANOM + periodo + '_' + v + '.png' + q;
+      document.getElementById('rot-b').textContent = 'Diferença do normal 1961–2025 (' + (pr ? '%' : '°C') + ')';
+      d.alt = 'Mapa do Brasil: ' + titulo + ', diferença para o normal';
+      legenda('b', R.faixas['dif_' + v], true);
+      ra.hidden = false; b.hidden = false;
+      document.getElementById('mapas').classList.add('duplo');
+    }
+    document.getElementById('mapa-titulo').textContent = titulo;
     for (var i = 0; i < abas.length; i++) abas[i].setAttribute('aria-selected', String(i === k));
+    // no computador, a coluna do mapa guarda a maior altura já vista (o título ao lado não se mexe)
+    if (window.innerWidth >= 900 && fig.offsetHeight > alto) { alto = fig.offsetHeight; fig.style.minHeight = alto + 'px'; }
   }
+  window.addEventListener('resize', function () { alto = 0; fig.style.minHeight = ''; mostrar(atual); });
   function parar() { if (timer) clearInterval(timer); timer = null; }
   for (var i = 0; i < abas.length; i++) {
     abas[i].addEventListener('click', function () { parar(); mostrar(Number(this.dataset.m)); });
@@ -611,16 +619,8 @@ var MUNICIPIOS = __MUNICIPIOS__;
       bot[i].addEventListener('click', function () {
         periodo = this.dataset.p;
         for (var k = 0; k < bot.length; k++) bot[k].setAttribute('aria-pressed', String(bot[k] === this));
-        document.getElementById('mapa-modo').classList.toggle('oculto', periodo === 'normal');
+        parar();
         agora();
-        mostrar(atual);
-      });
-    }
-    var mb = document.querySelectorAll('#mapa-modo button');
-    for (var m = 0; m < mb.length; m++) {
-      mb[m].addEventListener('click', function () {
-        modo = this.dataset.modo;
-        for (var k = 0; k < mb.length; k++) mb[k].setAttribute('aria-pressed', String(mb[k] === this));
         mostrar(atual);
       });
     }

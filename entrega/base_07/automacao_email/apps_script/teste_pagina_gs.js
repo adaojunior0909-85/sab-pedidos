@@ -130,7 +130,9 @@ const nomesAlt = modelo.match(/__ALT_\w+?__/g) || [];
 const semAlturas = semLogos.replace(/--h: \d+px/g, () => '--h: ' + nomesAlt[kAlt++]);
 confere(kAlt === 4, 'cada logo com a sua altura (mesma área visual)');
 confere(kLogo === nomesImg.length && nomesLogo.length === 4, `as 4 logos (e ${nomesImg.length - 4} imagem(ns) de mapa) embutidas como PNG`);
-confere(semAlturas.replace(m[0], 'var MUNICIPIOS = __MUNICIPIOS__;\n') === modelo, 'Formulario.html = o modelo + a lista + as logos (nada mais)');
+// [capa] as faixas de cor dos mapas do normal entram no lugar de __FAIXAS_NORMAL__ (pesquisa/dados/capa_mapa_faixas.json)
+const semFaixas = semAlturas.replace(/var FN = \{"normal_precipitacao".*?\}\};/, 'var FN = __FAIXAS_NORMAL__;');
+confere(semFaixas.replace(m[0], 'var MUNICIPIOS = __MUNICIPIOS__;\n') === modelo, 'Formulario.html = o modelo + a lista + as logos (nada mais)');
 confere((pagina.match(/<\?!= config \?>/g) || []).length === 1, 'um único ponto de entrada do CONFIG (<?!= config ?>)');
 const js = pagina.slice(pagina.indexOf('<script>') + 8, pagina.lastIndexOf('</script>')).replace('<?!= config ?>', JSON.stringify(cfg));
 const tmp = path.join(require('os').tmpdir(), 'pagina_sab_' + process.pid + '.js');
