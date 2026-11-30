@@ -184,7 +184,9 @@ const ctx = {
               },
               zip: (blobs, nome) => { const b = blobs.reduce((s, x) => s + x.tamanho, 0) * 0.15;
                                       return {getName: () => nome, getBytes: () => ({length: b})}; }},
-  HtmlService: {createHtmlOutput: (h) => ({html: h, setTitle: function () { return this; }})},
+  HtmlService: {createHtmlOutput: (h) => ({html: h, setTitle: function () { return this; }}),
+                createTemplateFromFile: (n) => ({evaluate: () => ({html: 'MODELO:' + n, setTitle: function () { return this; },
+                                                               addMetaTag: function () { return this; }})})},   // [2026.12.01]
   ScriptApp: {getProjectTriggers: () => gatilhos.concat(rapidos).filter((t) => !t.apagado).map((t) => ({getHandlerFunction: () => t.f, _t: t})),
               deleteTrigger: (x) => { x._t.apagado = true; },
               newTrigger: (f) => { const t = {f}; const enc = {forSpreadsheet: () => enc, onFormSubmit: () => enc, timeBased: () => enc,
@@ -455,7 +457,7 @@ confere(/LGPD/.test(pg.html) && ultimo()['Nome completo'] !== 'X', 'sem aceite: 
 pg = ctx.doGet({parameter: {codigo: 'v=1;res=D;tipo=E;uf=Paraná;ini=2025-01-01;fim=2025-12-31', nome: 'Y', email: 'sem-arroba', aceite: '1'}});
 confere(/não é válido/.test(pg.html), 'e-mail inválido explicado na página');
 pg = ctx.doGet({parameter: {}});
-confere(/recebe os pedidos/.test(pg.html), 'sem pedido: página explica para que serve');
+confere(pg.html === 'MODELO:Formulario', '[2026.12.01] sem pedido: abre a página de pedido (Formulario.html)');
 pg = ctx.doGet({parameter: {codigo: COD_P, nome: '<script>', email: 'z@x.com', aceite: '1', resumo: '<b>x</b>'}});
 confere(pg.html.indexOf('<script>') === -1 && pg.html.indexOf('<b>x</b>') === -1, 'texto da pessoa escapado na página');
 

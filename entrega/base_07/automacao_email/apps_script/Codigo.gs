@@ -1,5 +1,13 @@
 /**
- * SAB: ENVIO DOS DADOS POR E-MAIL (Apps Script da planilha de respostas do formulário). Versão 2026.11.15
+ * SAB: ENVIO DOS DADOS POR E-MAIL (Apps Script da planilha de respostas do formulário). Versão 2026.12.01
+ * [2026.12.01] PÁGINA DE PEDIDO COM BUSCA DE MUNICÍPIO E AVISO DE ERRO. (1) O endereço do App da Web, aberto sem código,
+ *   mostra a página de pedido (arquivo Formulario.html deste projeto): o mesmo formulário do Google Forms, com a busca
+ *   de município enquanto se digita (sem acento, maiúscula ou hífen; lista do GAUL 2025, a do painel 2026.12.1). A página
+ *   manda os campos para enviarPedidoPagina, que monta o código pela MESMA montarCodigo_ das respostas do Forms e registra
+ *   pelo MESMO caminho do botão do painel (registrarPedidoDireto_): fila, limites e e-mails iguais. (2) Erro inesperado ao
+ *   registrar um pedido da página ou do painel avisa o responsável por e-mail (antes só o solicitante via na tela; no
+ *   Forms o Google já mandava o aviso de falha do acionador). (3) A lista de municípios do Forms passa a ser a do GAUL 2025
+ *   (SAB_municipios_GAUL2025.csv, workflow "Lista de municípios"). O Google Forms continua funcionando como reserva.
  * [2026.11.15] TETO GERAL DE PEDIDOS POR DIA (CONFIG.MAX_PEDIDOS_DIA = 30, de todos os e-mails, recusados inclusive). O
  *   endereço do App da Web está no painel público; antes, o único limite era por e-mail, e pedidos com e-mails
  *   diferentes podiam esgotar a cota diária do Gmail e mandar e-mails da conta do SAB para qualquer endereço. Acima do
@@ -171,7 +179,7 @@ const CONFIG = {
        'podemos calcular e entregar por dia. Doações ajudam a manter e melhorar a automação e a atualização diária ' +
        'dos dados e da previsão. Chave PIX (celular): (46) 99907-5852. A doação é voluntária e não muda em nada o ' +
        'atendimento dos pedidos.',
-  ARQUIVO_MUNICIPIOS: 'SAB_municipios_GAUL2015.csv',   // gravado pelo workflow "Lista de municípios" (GitHub)
+  ARQUIVO_MUNICIPIOS: 'SAB_municipios_GAUL2025.csv',   // [2026.12.01] GAUL 2025; workflow "Lista de municípios" (GitHub)
   COLUNAS: ['ID_Pedido', 'Status', 'Detalhe', 'Enviado_em', 'Entregue_em', 'Link', 'Conversao_em'],
   // [2026.11.04] Registro: uma linha por pedido, em ordem de chegada, numa aba só do script
   ABA_PEDIDOS: 'Pedidos',
@@ -181,7 +189,9 @@ const CONFIG = {
   CABECALHO: ['ID_Pedido', 'Recebido_em', 'Status', 'Detalhe', 'Origem', 'Nome completo', 'E-mail', 'Instituição',
               'Finalidade do uso dos dados', 'Consentimento', 'Código do pedido', 'Resumo do pedido', 'Enviado_em',
               'Entregue_em', 'Link', 'Conversao_em', 'Resposta_formulario'],
-  ORIGEM_REGISTRO: {formulario: 'Formulário', painel: 'Painel SAB'},
+  ORIGEM_REGISTRO: {formulario: 'Formulário', painel: 'Painel SAB', pagina: 'Página de pedido'},   // [2026.12.01] pagina
+  // [2026.12.01] finalidades da página de pedido (as mesmas do painel)
+  FINALIDADES: ['Pesquisa acadêmica', 'Ensino', 'Extensão ou assistência técnica', 'Produção agrícola', 'Outro'],
   // Forma de citar o banco (aparece no e-mail de entrega); troque quando houver artigo, tese ou DOI
   CITACAO: 'RODRIGUES JUNIOR, Adão Alves. SAB - Banco de Dados Agrometeorológicos Diários do Brasil (1961-2026), ' +
            'versão 2026.10. Pato Branco: Universidade Tecnológica Federal do Paraná, 2026. Conjunto de dados no ' +
@@ -363,58 +373,130 @@ function registrarResposta_(abaForm, colForm, linhaForm) {
 // fosse uma resposta do formulário, e mostra o resultado. Publicar em Implantar > Nova implantação > App da Web.
 function doGet(e) {
   const p = (e && e.parameter) || {};
-  if (!p.codigo) {
-    return pagina_('Pedido de dados SAB', 'Esta página recebe os pedidos feitos pelo painel SAB. Para pedir dados, use ' +
-                   'o botão "Receber por e-mail" do painel ou o formulário.', null);
-  }
+  if (!p.codigo) return paginaPedido_();               // [2026.12.01] sem código: a página de pedido com busca
   if (p.aceite !== '1') {
     return pagina_('Pedido não registrado', 'É preciso aceitar o uso dos dados (LGPD) no painel antes de enviar.', false);
   }
-  const codigo = String(p.codigo).slice(0, 6000);
-  const email = String(p.email || '').trim().slice(0, 120);
+  const dados = {codigo: String(p.codigo).slice(0, 6000), email: String(p.email || '').trim().slice(0, 120),
+    resumo: String(p.resumo || '').slice(0, 500), nome: String(p.nome || '').slice(0, 120),
+    inst: String(p.inst || '').slice(0, 160), fin: String(p.fin || '').slice(0, 80), consent: 'Aceito no painel SAB'};
+  const r = registrarPedidoDireto_(dados, CONFIG.ORIGEM_REGISTRO.painel);
+  return pagina_(r.titulo, r.texto, r.ok);
+}
+
+// [2026.12.01] Registro de um pedido que já chega com o código (botão do painel ou página de pedido). É o corpo do doGet
+// até a 2026.11.15, sem mudança de regra; só passou a ser uma função para a página usar o mesmo caminho. Devolve
+// {titulo, texto, ok, id}. Erro inesperado (não um pedido inválido) avisa o responsável por e-mail.
+function registrarPedidoDireto_(d, origem) {
+  const codigo = d.codigo, email = d.email;
   let reg, aba, col;
   try {
     reg = registroDoEmail_(abasRegistro_(), email.toLowerCase());   // [2026.11.04] Pedidos ou Pedidos_Teste
     aba = reg.aba;
     col = reg.col;
   } catch (erro) {
-    return pagina_('Pedido não registrado', 'Erro ao abrir a planilha de pedidos: ' + String(erro.message || erro) +
-                   '. Tente de novo em alguns minutos.', false);
+    avisarErroRegistro_(origem, email, codigo, erro);
+    return {titulo: 'Pedido não registrado', ok: false, texto: 'Erro ao abrir a planilha de pedidos: ' +
+            String(erro.message || erro) + '. Tente de novo em alguns minutos.'};
   }
   // [2026.11.03] Página recarregada ou link clicado duas vezes: não registra o mesmo pedido de novo
   const repetido = pedidoRepetido_(aba, col, email, codigo);
   if (repetido) {
-    return pagina_('Pedido já recebido', (repetido.id ? 'Este pedido já foi registrado como ' + repetido.id + '. ' :
-      'Este pedido já foi recebido e está sendo registrado. ') + 'Não precisa enviar de novo: a confirmação vai para ' +
-      email + ' e, quando os arquivos ficarem prontos, chega outro e-mail com o link.', true);
+    return {titulo: 'Pedido já recebido', ok: true, id: repetido.id, texto: (repetido.id ? 'Este pedido já foi registrado como ' +
+      repetido.id + '. ' : 'Este pedido já foi recebido e está sendo registrado. ') + 'Não precisa enviar de novo: a ' +
+      'confirmação vai para ' + email + ' e, quando os arquivos ficarem prontos, chega outro e-mail com o link.'};
   }
-  const dados = {recebido: new Date(), origem: CONFIG.ORIGEM_REGISTRO.painel, codigo: codigo,
-    resumo: String(p.resumo || '').slice(0, 500), nome: String(p.nome || '').slice(0, 120), email: email,
-    inst: String(p.inst || '').slice(0, 160), fin: String(p.fin || '').slice(0, 80), consent: 'Aceito no painel SAB'};
+  const dados = {recebido: new Date(), origem: origem, codigo: codigo, resumo: d.resumo, nome: d.nome, email: email,
+    inst: d.inst, fin: d.fin, consent: d.consent};
   const trava = LockService.getScriptLock();
   // [2026.11.03] Antes: waitLock(30000), que derrubava a página com "Tempo limite do bloqueio" quando o
   // verificarPedidos estava com a trava. Agora, sem a trava, a linha é gravada sem ID e entra em 1 a 2 minutos.
   if (!trava.tryLock(20000)) {
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      return pagina_('Pedido não registrado', 'O e-mail "' + email + '" não é válido.', false);
+      return {titulo: 'Pedido não registrado', ok: false, texto: 'O e-mail "' + email + '" não é válido.'};
     }
     dados.detalhe = 'Aguardando registro (sistema ocupado)';
     anexarPedido_(reg, dados);
     marcarPendente_();
-    return pagina_('Pedido recebido', 'O sistema está ocupado neste momento, mas o seu pedido foi guardado. Em 1 a ' +
-      '2 minutos você recebe o e-mail de confirmação com o número do pedido; quando os arquivos ficarem prontos, ' +
-      'chega outro e-mail com o link. Não precisa enviar de novo.' + (p.resumo ? '\n\n' + String(p.resumo) : ''), true);
+    return {titulo: 'Pedido recebido', ok: true, texto: 'O sistema está ocupado neste momento, mas o seu pedido foi guardado. ' +
+      'Em 1 a 2 minutos você recebe o e-mail de confirmação com o número do pedido; quando os arquivos ficarem prontos, ' +
+      'chega outro e-mail com o link. Não precisa enviar de novo.' + (d.resumo ? '\n\n' + String(d.resumo) : '')};
   }
   let r;
   try {
     r = processarLinha_(aba, anexarPedido_(reg, dados));
   } catch (erro) {
+    avisarErroRegistro_(origem, email, codigo, erro);
     r = {ok: false, mensagem: 'Erro ao registrar o pedido: ' + String(erro.message || erro)};
   } finally {
     trava.releaseLock();
   }
-  return pagina_(r.ok ? 'Pedido recebido' : 'Pedido não registrado',
-                 (r.id ? 'Pedido ' + r.id + '. ' : '') + r.mensagem + (r.resumo ? '\n\n' + r.resumo : ''), r.ok);
+  return {titulo: r.ok ? 'Pedido recebido' : 'Pedido não registrado', ok: r.ok, id: r.id,
+          texto: (r.id ? 'Pedido ' + r.id + '. ' : '') + r.mensagem + (r.resumo ? '\n\n' + r.resumo : '')};
+}
+
+// [2026.12.01] Erro inesperado ao registrar pedido do painel ou da página: o solicitante vê na tela; o responsável recebe
+// um e-mail (no máximo um igual a cada 6 horas, como os outros avisos).
+function avisarErroRegistro_(origem, email, codigo, erro) {
+  try {
+    avisarResponsavel_('[SAB] Erro ao registrar pedido (' + origem + ')',
+      'Um pedido feito pelo ' + origem + ' não foi registrado por um erro inesperado.\n\nErro: ' +
+      String((erro && (erro.stack || erro.message)) || erro).slice(0, 1500) + '\nE-mail do solicitante: ' + email +
+      '\nCódigo do pedido: ' + String(codigo || '').slice(0, 600) + '\n\nO solicitante viu a mensagem de erro na tela. ' +
+      'Confira o Apps Script (Execuções) e, se precisar, responda a ele.');
+  } catch (e2) {
+    Logger.log('Aviso de erro não enviado: ' + e2);
+  }
+}
+
+// [2026.12.01] Página de pedido (Formulario.html), com as listas do CONFIG
+function paginaPedido_() {
+  const t = HtmlService.createTemplateFromFile('Formulario');
+  t.config = JSON.stringify(configPagina_());
+  return t.evaluate().setTitle('Pedido de dados SAB').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function configPagina_() {
+  return {nome: CONFIG.NOME, locais: CONFIG.LOCAIS, regioes: CONFIG.REGIOES, variaveis: CONFIG.VARIAVEIS,
+          formatos: CONFIG.FORMATOS, enso: CONFIG.ENSO, limites: CONFIG.LIMITES, uf: CONFIG.UF,
+          finalidades: CONFIG.FINALIDADES, avisoEntrega: CONFIG.AVISO_ENTREGA};
+}
+
+// [2026.12.01] Chamada pela página (google.script.run). f: {local: 'E'|'M'|'C'|'P', estados: [...], municipios:
+// [{uf, nome}], pontos, vertices, dataIni, dataFim (AAAA-MM-DD), previsao (true/false), resolucao ('Diária'|'Mensal'),
+// enso (rótulo do CONFIG.ENSO), formato (rótulo do CONFIG.FORMATOS), variaveis ([rótulos]), nome, email, inst, fin,
+// aceite}. Monta o código pela montarCodigo_ (a do Forms) e registra como o painel. Devolve {titulo, texto, ok, id}.
+function enviarPedidoPagina(f) {
+  f = f || {};
+  try {
+    if (f.aceite !== true) return {titulo: 'Pedido não enviado', ok: false, texto: 'É preciso marcar a concordância com o uso dos dados (LGPD).'};
+    const email = String(f.email || '').trim().slice(0, 120);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return {titulo: 'Pedido não enviado', ok: false, texto: 'O e-mail "' + email + '" não é válido.'};
+    const sigla = {};
+    Object.keys(CONFIG.UF).forEach(function (k) { sigla[CONFIG.UF[k]] = k; });
+    const muns = (f.municipios || []).map(function (m) {
+      const uf = estadoCanonico_(m.uf);
+      return String(m.nome || '').replace(/\s+/g, ' ').trim() + ' - ' + (sigla[uf] || '');
+    }).join('\n');
+    const v = {local: CONFIG.LOCAIS[f.local] || '', resolucao: String(f.resolucao || ''),
+      dataIni: String(f.dataIni || ''), dataFim: String(f.dataFim || ''), previsao: f.previsao ? 'Sim' : 'Não',
+      enso: String(f.enso || ''), formato: String(f.formato || ''), variaveis: (f.variaveis || []).join(', '),
+      estadosSel: (f.estados || []).join(', '), estados: '', estadoMun: '', munPorEstado: {}, municipios: muns, munOutros: '',
+      pontos: String(f.pontos || ''), vertices: String(f.vertices || '')};
+    let m;
+    try {
+      m = montarCodigo_(v, new Date());
+    } catch (erro) {                                    // pedido inválido: só a mensagem, sem aviso ao responsável
+      return {titulo: 'Pedido não enviado', ok: false, texto: String(erro.message || erro)};
+    }
+    return registrarPedidoDireto_({codigo: m.codigo, resumo: m.resumo, email: email,
+      nome: String(f.nome || '').trim().slice(0, 120), inst: String(f.inst || '').trim().slice(0, 160),
+      fin: String(f.fin || '').trim().slice(0, 80), consent: 'Aceito na página de pedido'}, CONFIG.ORIGEM_REGISTRO.pagina);
+  } catch (erro) {
+    avisarErroRegistro_(CONFIG.ORIGEM_REGISTRO.pagina, String((f && f.email) || ''), '', erro);
+    return {titulo: 'Pedido não registrado', ok: false, texto: 'Erro inesperado: ' + String(erro.message || erro) +
+            '. O responsável foi avisado. Tente de novo em alguns minutos.'};
+  }
 }
 
 function pagina_(titulo, texto, ok) {

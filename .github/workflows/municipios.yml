@@ -1,4 +1,4 @@
-# SAB: grava no Drive a lista de municípios do GAUL 2015 que o formulário usa (versão 2026.11.01)
+# SAB: grava no Drive a lista de municípios do GAUL 2025 que o formulário usa (versão 2026.12.01)
 # Rode à mão UMA vez (aba Actions > Lista de municípios > Run workflow), antes do montarFormulario do Apps Script.
 # Só lê o Earth Engine e exporta 1 CSV para a pasta SAB_config do Drive. Não grava asset.
 name: Lista de municípios
