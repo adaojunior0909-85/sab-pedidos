@@ -336,7 +336,10 @@
  },
  "d15_analise": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 12:22"
+  "situacao": "pendente",
+  "inicio": "30/11 12:22",
+  "fim": "30/11 12:23",
+  "minutos": 1,
+  "codigo": 1
  }
 }
