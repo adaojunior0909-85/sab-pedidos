@@ -11,49 +11,51 @@ Só registro e conferência: o painel e o e-mail continuam pelo RONI oficial. ON
 
 Sensibilidade (2011 em diante): réplica com a base 1991-2020 → viés -0.03, maior diferença 0.50; com a base trocando até 1996-2025 → viés +0.03, maior diferença 0.52. A que ficar mais perto do oficial indica a base que o CPC está usando (só relato).
 
+ONI oficial de 1 casa (o das fases): da página v6 do CPC em todos os trimestres. Os 2 últimos trimestres são estimativa (o CPC avisa que podem mudar até 2 meses).
+
 ## 2. ONI × RONI (os dois oficiais do CPC)
 
-921 trimestres em comum (1950-2026): ONI − RONI médio -0.00 °C; maior diferença 0.78 °C; mesma fase em 83%.
+921 trimestres em comum (1950-2026): ONI − RONI médio -0.00 °C; maior diferença 0.80 °C; mesma fase em 83%.
 
 | Ano | ONI − RONI médio (°C) | Trimestres em El Niño (ONI / RONI) | Em La Niña (ONI / RONI) |
 |---|---|---|---|
-| 1990 | -0.01 | 0 / 0 | 0 / 0 |
-| 1991 | -0.25 | 8 / 8 | 0 / 0 |
-| 1992 | -0.37 | 6 / 7 | 0 / 0 |
+| 1990 | -0.00 | 0 / 0 | 0 / 0 |
+| 1991 | -0.24 | 8 / 8 | 0 / 0 |
+| 1992 | -0.35 | 6 / 7 | 0 / 0 |
 | 1993 | -0.30 | 0 / 10 | 0 / 0 |
 | 1994 | -0.23 | 4 / 6 | 0 / 0 |
-| 1995 | -0.04 | 3 / 3 | 5 / 5 |
-| 1996 | -0.04 | 0 / 0 | 3 / 3 |
-| 1997 | -0.08 | 8 / 9 | 0 / 0 |
+| 1995 | -0.02 | 3 / 3 | 5 / 5 |
+| 1996 | -0.03 | 0 / 0 | 3 / 3 |
+| 1997 | -0.09 | 8 / 9 | 0 / 0 |
 | 1998 | +0.23 | 4 / 4 | 6 / 7 |
-| 1999 | +0.00 | 0 / 0 | 12 / 12 |
-| 2000 | -0.01 | 0 / 0 | 10 / 9 |
-| 2001 | -0.00 | 0 / 0 | 2 / 3 |
-| 2002 | -0.03 | 7 / 6 | 0 / 0 |
-| 2003 | +0.08 | 2 / 2 | 0 / 0 |
-| 2004 | -0.03 | 5 / 6 | 0 / 0 |
-| 2005 | +0.02 | 2 / 1 | 2 / 2 |
-| 2006 | +0.01 | 4 / 4 | 4 / 4 |
+| 1999 | +0.03 | 0 / 0 | 12 / 12 |
+| 2000 | -0.02 | 0 / 0 | 10 / 9 |
+| 2001 | +0.01 | 0 / 0 | 2 / 3 |
+| 2002 | -0.01 | 7 / 6 | 0 / 0 |
+| 2003 | +0.07 | 2 / 2 | 0 / 0 |
+| 2004 | -0.04 | 5 / 6 | 0 / 0 |
+| 2005 | +0.03 | 2 / 1 | 2 / 2 |
+| 2006 | +0.01 | 4 / 4 | 3 / 4 |
 | 2007 | -0.02 | 1 / 1 | 6 / 6 |
 | 2008 | -0.01 | 0 / 0 | 8 / 8 |
 | 2009 | +0.08 | 6 / 4 | 3 / 3 |
 | 2010 | +0.16 | 3 / 3 | 7 / 8 |
 | 2011 | +0.02 | 0 / 0 | 10 / 9 |
 | 2012 | +0.07 | 0 / 0 | 2 / 3 |
-| 2013 | +0.16 | 0 / 0 | 0 / 0 |
-| 2014 | +0.16 | 3 / 2 | 0 / 0 |
+| 2013 | +0.18 | 0 / 0 | 0 / 0 |
+| 2014 | +0.18 | 3 / 2 | 0 / 0 |
 | 2015 | +0.20 | 12 / 12 | 0 / 0 |
-| 2016 | +0.46 | 5 / 4 | 0 / 6 |
+| 2016 | +0.47 | 5 / 4 | 0 / 6 |
 | 2017 | +0.40 | 0 / 0 | 2 / 6 |
 | 2018 | +0.23 | 4 / 3 | 3 / 4 |
 | 2019 | +0.35 | 9 / 4 | 0 / 0 |
-| 2020 | +0.49 | 3 / 0 | 4 / 8 |
+| 2020 | +0.48 | 3 / 0 | 4 / 8 |
 | 2021 | +0.32 | 0 / 0 | 9 / 12 |
-| 2022 | +0.30 | 0 / 0 | 12 / 12 |
-| 2023 | +0.46 | 8 / 6 | 1 / 3 |
-| 2024 | +0.65 | 4 / 2 | 0 / 6 |
+| 2022 | +0.29 | 0 / 0 | 12 / 12 |
+| 2023 | +0.47 | 8 / 6 | 1 / 3 |
+| 2024 | +0.66 | 4 / 2 | 0 / 6 |
 | 2025 | +0.44 | 0 / 0 | 0 / 10 |
-| 2026 | +0.47 | 6 / 5 | 0 / 2 |
+| 2026 | +0.48 | 6 / 5 | 0 / 2 |
 
 ### Trechos em que a fase muda conforme o índice
 
@@ -76,13 +78,14 @@ Sensibilidade (2011 em diante): réplica com a base 1991-2020 → viés -0.03, m
 | MAM 1972 | MAM 1972 | 1 | Neutro | El Niño |
 | JJA 1974 | JJA 1974 | 1 | La Niña | Neutro |
 | ASO 1974 | MAM 1975 | 8 | La Niña | Neutro |
-| FMA 1976 | MAM 1976 | 2 | La Niña | Neutro |
+| FMA 1976 | FMA 1976 | 1 | La Niña | Neutro |
 | JJA 1976 | JAS 1976 | 2 | Neutro | El Niño |
 | FMA 1977 | FMA 1977 | 1 | Neutro | El Niño |
 | MJJ 1977 | JAS 1977 | 3 | Neutro | El Niño |
 | MAM 1982 | MAM 1982 | 1 | Neutro | El Niño |
 | ASO 1983 | ASO 1983 | 1 | Neutro | La Niña |
 | FMA 1984 | MJJ 1984 | 4 | Neutro | La Niña |
+| MAM 1988 | MAM 1988 | 1 | Neutro | La Niña |
 | JJA 1992 | JJA 1992 | 1 | Neutro | El Niño |
 | DJF 1993 | SON 1993 | 10 | Neutro | El Niño |
 | JJA 1994 | JAS 1994 | 2 | Neutro | El Niño |
@@ -93,6 +96,7 @@ Sensibilidade (2011 em diante): réplica com a base 1991-2020 → viés -0.03, m
 | MJJ 2002 | MJJ 2002 | 1 | El Niño | Neutro |
 | JJA 2004 | JJA 2004 | 1 | Neutro | El Niño |
 | JFM 2005 | JFM 2005 | 1 | El Niño | Neutro |
+| MAM 2006 | MAM 2006 | 1 | Neutro | La Niña |
 | JJA 2009 | JAS 2009 | 2 | El Niño | Neutro |
 | AMJ 2010 | AMJ 2010 | 1 | Neutro | La Niña |
 | JAS 2011 | JAS 2011 | 1 | La Niña | Neutro |
@@ -114,13 +118,13 @@ Sensibilidade (2011 em diante): réplica com a base 1991-2020 → viés -0.03, m
 | JAS 2025 | JFM 2026 | 7 | Neutro | La Niña |
 | MAM 2026 | MAM 2026 | 1 | El Niño | Neutro |
 
-## 3. Últimos trimestres
+## 3. Últimos trimestres (os 2 últimos: estimativa)
 
-| Trimestre | ONI oficial | ONI réplica | RONI oficial | Fase ONI | Fase RONI |
-|---|---|---|---|---|---|
-| MAM 2026 | +0.46 | +0.48 | +0.00 | El Niño | Neutro |
-| AMJ 2026 | +0.95 | +1.01 | +0.50 | El Niño | El Niño |
-| MJJ 2026 | +1.39 | +1.55 | +1.00 | El Niño | El Niño |
-| JJA 2026 | +1.80 | +2.10 | +1.40 | El Niño | El Niño |
-| JAS 2026 | +2.16 | +2.55 | +1.70 | El Niño | El Niño |
-| ASO 2026 | +2.46 | +2.96 | +2.00 | El Niño | El Niño |
+| Trimestre | ONI oficial (1 casa) | ONI arquivo (2 casas) | ONI réplica | RONI oficial | Fase ONI | Fase RONI |
+|---|---|---|---|---|---|---|
+| MAM 2026 | +0.50 | +0.46 | +0.48 | +0.00 | El Niño | Neutro |
+| AMJ 2026 | +0.90 | +0.95 | +1.01 | +0.50 | El Niño | El Niño |
+| MJJ 2026 | +1.40 | +1.39 | +1.55 | +1.00 | El Niño | El Niño |
+| JJA 2026 | +1.80 | +1.80 | +2.10 | +1.40 | El Niño | El Niño |
+| JAS 2026 * | +2.20 | +2.16 | +2.55 | +1.70 | El Niño | El Niño |
+| ASO 2026 * | +2.50 | +2.46 | +2.96 | +2.00 | El Niño | El Niño |
