@@ -192,5 +192,10 @@
   "fim": "30/11 04:28",
   "minutos": 5,
   "codigo": 0
+ },
+ "d9_metricas": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 04:28"
  }
 }
