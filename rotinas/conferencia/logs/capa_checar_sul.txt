@@ -103,3 +103,44 @@ Traceback (most recent call last):
     raise _translate_cloud_exception(e)  # pylint: disable=raise-missing-from
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ee.ee_exception.EEException: Dictionary.get: Dictionary does not contain key: 'pr_mm'.
+
+===== 30/11/2026 18:02 (Brasília), tentativa 1 =====
+código: commit 55a0ce3ca3510bdfe3d74796fdc22549270d09a6 | earthengine-api 1.7.51 | Python 3.12.16
+Janela 2026-10-25 a 2026-11-23 (30 dias)
+Fontes dos dias do SAB: {'ECMWF/ERA5_LAND/DAILY_AGGR': 30}
+Dias com dado: SAB 30, ERA5-Land 30, CHIRPS 0, IMERG meias-horas 1440 (de 1440)
+| Campanha RS (Bagé/Uruguaiana) | 27 mm | 27 mm | 79 mm | nan mm (0) |
+   dia a dia (Campanha): data | SAB | IMERG | ERA5-Land
+   25/10 | 1.8 | 0.4 | 2.0
+   26/10 | 0.0 | 0.0 | 0.0
+   27/10 | 0.1 | 1.2 | 0.1
+   28/10 | 0.1 | 0.0 | 0.1
+   29/10 | 0.0 | 0.0 | 0.0
+   30/10 | 0.0 | 0.0 | 0.0
+   31/10 | 0.1 | 0.1 | 0.1
+   01/11 | 0.2 | 0.5 | 0.1
+   02/11 | 0.3 | 0.4 | 0.2
+   03/11 | 4.0 | 9.1 | 4.2
+   04/11 | 7.2 | 14.4 | 7.3
+   05/11 | 0.0 | 0.0 | 0.0
+   06/11 | 0.0 | 0.2 | 0.0
+   07/11 | 0.5 | 2.8 | 0.8
+   08/11 | 0.0 | 0.0 | 0.0
+   09/11 | 0.0 | 0.0 | 0.0
+   10/11 | 0.0 | 0.0 | 0.0
+   11/11 | 3.3 | 14.8 | 3.4
+   12/11 | 0.2 | 0.0 | 0.1
+   13/11 | 0.0 | 0.2 | 0.0
+   14/11 | 0.0 | 0.6 | 0.1
+   15/11 | 0.4 | 0.1 | 0.3
+   16/11 | 0.0 | 0.7 | 0.0
+   17/11 | 3.0 | 8.7 | 3.8
+   18/11 | 0.3 | 1.2 | 0.4
+   19/11 | 0.3 | 0.0 | 0.3
+   20/11 | 4.4 | 21.0 | 3.2
+   21/11 | 0.0 | 0.0 | 0.0
+   22/11 | 1.2 | 2.9 | 0.9
+   23/11 | 0.0 | 0.1 | 0.0
+| Sul do RS (Pelotas/Jaguarão) | 47 mm | 46 mm | 29 mm | nan mm (0) |
+| Norte RS (Passo Fundo) | 247 mm | 262 mm | 188 mm | nan mm (0) |
+| Oeste SC | 262 mm | 270 mm | 206 mm | nan mm (0) |

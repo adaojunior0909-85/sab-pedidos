@@ -407,8 +407,11 @@
   "codigo": 0
  },
  "capa_checar_sul": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "30/11 18:02"
+  "inicio": "30/11 18:02",
+  "fim": "30/11 18:02",
+  "minutos": 0,
+  "codigo": 0
  }
 }
