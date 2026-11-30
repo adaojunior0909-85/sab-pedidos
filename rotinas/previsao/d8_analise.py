@@ -330,6 +330,14 @@ def main():
         print('Nenhum dia previsto virou ERA5 ainda.')
         return 0
     f = montar(fot, ref, pts)
+    if f.empty:      # nenhum dia previsto (prazo >= 1) já virou ERA5: só o relato de espera
+        os.makedirs(SAIDA, exist_ok=True)
+        with open(os.path.join(SAIDA, 'RESULTADOS_D8.md'), 'w', encoding='utf-8') as fo:
+            fo.write('# D8: correção da previsão GFS (relato)\n\nNenhum dia previsto já foi substituído pelo ERA5 '
+                     f'(fotografias de {fot.emissao.min()} a {fot.emissao.max()}; último dia ERA5 relido: '
+                     f'{ref.data.max()}). A conferência começa quando o ERA5 alcançar os dias previstos.\n')
+        print('Nenhum dia previsto conferido ainda.')
+        return 0
     tab, fat = avaliar(f)
     relatorio(tab, fat, f, ref)
     return 0
