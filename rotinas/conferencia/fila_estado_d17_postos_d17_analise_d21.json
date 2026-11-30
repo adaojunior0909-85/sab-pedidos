@@ -392,7 +392,10 @@
  },
  "d21": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 16:37"
+  "situacao": "ok",
+  "inicio": "30/11 16:37",
+  "fim": "30/11 16:41",
+  "minutos": 4,
+  "codigo": 0
  }
 }
