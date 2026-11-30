@@ -1,6 +1,28 @@
 {
- "gerado_em": "2026-11-30 17:48",
+ "gerado_em": "2026-11-30 18:12",
  "normal": "1961–2025",
+ "faixas_mm": [
+  0,
+  10,
+  25,
+  50,
+  75,
+  100,
+  150,
+  200,
+  300
+ ],
+ "cores_faixas": [
+  "#f3efe2",
+  "#e8d9a8",
+  "#c9dcae",
+  "#9fd0c9",
+  "#6db3d1",
+  "#3f93c6",
+  "#1b6fac",
+  "#0b4f8a",
+  "#062d57"
+ ],
  "aviso": "Os dias de 2026 vêm do ERA5-Land calibrado e ainda não têm as correções V1.8; a previsão (GFS) erra mais que o histórico.",
  "janelas": {
   "ultimos30": {
