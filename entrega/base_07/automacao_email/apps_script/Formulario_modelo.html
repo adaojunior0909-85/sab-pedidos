@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- SAB: PÁGINA DE PEDIDO (App da Web do Apps Script). Versão 2026.12.01 (visual 2026.12.01b).
+<!-- SAB: PÁGINA DE PEDIDO (App da Web do Apps Script). Versão 2026.12.01 (visual 2026.12.01c).
      NÃO EDITE o Formulario.html: ele é gerado deste modelo por montar_pagina_pedido.py, que põe a lista de municípios
      do GAUL 2025 no lugar do marcador da variável MUNICIPIOS. A variável CONFIG é preenchida pelo Codigo.gs (configPagina_). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,16 +46,18 @@ select, input, textarea { max-width: 100%; }
 .hero::before { content: ""; position: absolute; inset: 0; opacity: 0.16;
   background-image: radial-gradient(circle, #ffffff 1px, transparent 1.4px); background-size: 18px 18px;
   -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 85%); mask-image: linear-gradient(100deg, transparent 30%, #000 85%); }
-.hero-deco { position: absolute; right: -10px; bottom: 0; width: min(560px, 70%); height: 150px; opacity: 0.5; pointer-events: none; }
-.hero-in { position: relative; max-width: 1120px; margin: 0 auto; display: grid; gap: 14px; }
+.hero-deco { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 120px; opacity: 0.32; pointer-events: none; }
+.hero-in { position: relative; max-width: 1120px; margin: 0 auto; display: grid; gap: 14px; justify-items: center; text-align: center; }
 .marca { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase; color: #cfe7dd; }
 .marca .selo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgb(255 255 255 / 0.14);
   border: 1px solid rgb(255 255 255 / 0.25); font-family: var(--f-titulo); font-size: 0.95rem; letter-spacing: 0; color: #ffffff; text-transform: none; }
-.hero h1 { font-family: var(--f-titulo); font-weight: 650; font-size: clamp(1.7rem, 4.2vw, 2.6rem); line-height: 1.1; max-width: 22ch; letter-spacing: -0.01em; }
-.hero p.lead { max-width: 60ch; color: #d6e9e1; font-size: 1.02rem; }
-.numeros { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.hero h1 { font-family: var(--f-titulo); font-weight: 650; font-size: clamp(1.8rem, 4.6vw, 3rem); line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+.hero p.sub { font-family: var(--f-titulo); font-weight: 500; font-size: clamp(1.02rem, 2vw, 1.22rem); color: #e4f2ec; text-wrap: balance; max-width: 46ch; }
+.hero .filete { width: 64px; height: 3px; border-radius: 99px; background: #ffd27a; margin: 2px 0; }
+.hero p.lead { max-width: 58ch; color: #cfe3da; font-size: 0.98rem; text-wrap: balance; }
+.numeros { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
 .numero { background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.2); border-radius: 12px; padding: 9px 14px;
-  display: grid; gap: 1px; min-width: 118px; backdrop-filter: blur(2px); }
+  display: grid; gap: 1px; min-width: 128px; text-align: center; backdrop-filter: blur(2px); }
 .numero b { font-family: var(--f-titulo); font-weight: 650; font-size: 1.25rem; line-height: 1.15; color: #ffffff; font-variant-numeric: tabular-nums; }
 .numero span { font-size: 0.78rem; color: #cfe3da; }
 
@@ -68,15 +70,16 @@ select, input, textarea { max-width: 100%; }
 form { display: grid; gap: 16px; }
 .bloco { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--sombra); padding: 20px; display: grid; gap: 16px; }
 @media (min-width: 640px) { .bloco { padding: 24px 26px; } }
-.cab { display: flex; gap: 14px; align-items: center; }
+.cab { display: grid; justify-items: center; gap: 8px; text-align: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .passo { position: relative; flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
   background: var(--accent-soft); color: var(--accent); font-family: var(--f-titulo); font-weight: 650; font-size: 1.15rem; transition: background .2s, color .2s; }
 .passo .ico { display: none; }
 .passo.feito { background: var(--accent); color: var(--on-accent); }
 .passo.feito .n { display: none; }
 .passo.feito .ico { display: block; stroke-width: 2.6; }
-.cab h2 { font-family: var(--f-titulo); font-weight: 650; font-size: 1.28rem; line-height: 1.2; }
-.cab p { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+.cab h2 { font-family: var(--f-titulo); font-weight: 650; font-size: 1.4rem; line-height: 1.2; }
+.cab .etapa { display: block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.cab p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
 
 /* escolha do local: cartões */
 .tipos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
@@ -101,6 +104,11 @@ form { display: grid; gap: 16px; }
 .pilulas small { color: var(--muted); font-weight: 400; }
 
 .rotulo { font-weight: 600; font-size: 0.86rem; }
+.secao { display: grid; gap: 10px; justify-items: center; text-align: center; }
+.secao > .rotulo { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.secao > .pilulas { justify-content: center; }
+.secao > .enso-linha, .secao > .escala, .secao > .escala-leg, .secao > .ajuda { justify-self: stretch; }
+.secao > .ajuda { text-align: justify; }
 label.campo { display: grid; gap: 6px; font-weight: 600; font-size: 0.86rem; }
 label.campo > select, label.campo > input { width: 100%; }
 .linha { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
@@ -111,7 +119,7 @@ select, input[type="search"], input[type="text"], input[type="email"], input[typ
 select:hover, input:hover, textarea:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 input:disabled { opacity: 0.45; }
 textarea { width: 100%; min-height: 130px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88rem; }
-.ajuda { font-size: 0.83rem; color: var(--muted); white-space: pre-line; }
+.ajuda { font-size: 0.85rem; color: var(--muted); white-space: pre-line; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .caixa-ajuda { display: flex; gap: 10px; align-items: flex-start; background: var(--surface-2); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; }
 .caixa-ajuda .ico { width: 18px; height: 18px; color: var(--accent); margin-top: 1px; }
 
@@ -143,14 +151,14 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1
 /* estados */
 .grade-estados { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px 18px; }
 .regiao { display: grid; gap: 4px; align-content: start; }
-.regiao b { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.regiao b { font-size: 0.74rem; border-bottom: 1px solid var(--line); padding-bottom: 4px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
 .regiao label, .grupo label { display: flex; gap: 8px; align-items: flex-start; font-size: 0.92rem; padding: 3px 0; cursor: pointer; }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width: 16px; height: 16px; margin: 3px 0 0; flex: none; }
 
 /* variáveis em grupos */
 .grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .grupo { border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; align-content: start; border: 1px solid var(--line); }
-.grupo h3 { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+.grupo h3 { display: flex; align-items: center; justify-content: center; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
 .grupo h3 .ico { width: 18px; height: 18px; }
 .grupo.agua { background: var(--agua-soft); } .grupo.agua h3 { color: var(--agua); }
 .grupo.temp { background: var(--sol-soft); } .grupo.temp h3 { color: var(--sol); }
@@ -170,7 +178,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .escala-leg { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); }
 
 /* LGPD */
-.consentimento { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; font-size: 0.9rem;
+.consentimento { text-align: justify; hyphens: auto; display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; font-size: 0.9rem;
   background: var(--surface-2); cursor: pointer; }
 .consentimento:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 .aviso { display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 12px 14px; background: var(--sol-soft); font-size: 0.85rem; }
@@ -178,7 +186,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 
 /* lateral: resumo e envio */
 .resumo { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--sombra); overflow: hidden; }
-.resumo-topo { padding: 16px 20px; background: linear-gradient(135deg, var(--hero-1), var(--hero-2)); color: #ffffff; display: flex; gap: 10px; align-items: center; }
+.resumo-topo { padding: 16px 20px; background: linear-gradient(135deg, var(--hero-1), var(--hero-2)); color: #ffffff; display: flex; gap: 10px; align-items: center; justify-content: center; }
 .resumo-topo h2 { font-family: var(--f-titulo); font-weight: 650; font-size: 1.15rem; }
 .resumo dl { margin: 0; padding: 8px 20px 4px; display: grid; }
 .resumo dl > div { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; }
@@ -200,16 +208,19 @@ button.enviar:disabled { opacity: 0.65; cursor: wait; }
 .erro:empty { display: none; }
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .resultado { border-radius: 16px; padding: 18px 20px; display: grid; gap: 8px; white-space: pre-line; border: 1px solid var(--line); box-shadow: var(--sombra); }
-.resultado h2 { display: flex; gap: 10px; align-items: center; font-family: var(--f-titulo); font-weight: 650; font-size: 1.15rem; }
+.resultado { text-align: center; }
+.resultado p { text-align: justify; hyphens: auto; }
+.resultado h2 { display: flex; gap: 10px; align-items: center; justify-content: center; font-family: var(--f-titulo); font-weight: 650; font-size: 1.15rem; }
 .resultado.ok { background: var(--accent-soft); border-color: var(--accent); }
 .resultado.ok h2 { color: var(--accent-strong); }
 .resultado.falha { background: var(--bad-soft); border-color: var(--bad); }
 .resultado.falha h2 { color: var(--bad); }
 .resultado p { font-size: 0.92rem; }
-.fontes { font-size: 0.8rem; color: var(--muted); padding: 0 4px; display: grid; gap: 6px; }
+.fontes { font-size: 0.8rem; color: var(--muted); padding: 0 4px; display: grid; gap: 6px; text-align: justify; hyphens: auto; }
 
 footer { max-width: 1120px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
-  color: var(--muted); font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 18px; }
+  color: var(--muted); font-size: 0.82rem; display: grid; gap: 4px; justify-items: center; text-align: center; border-top: 1px solid var(--line); padding-top: 22px; }
+footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
@@ -251,8 +262,10 @@ footer { max-width: 1120px; margin: 0 auto; padding: 8px max(16px, env(safe-area
   </svg>
   <div class="hero-in">
     <span class="marca"><span class="selo">SAB</span>Pedido de dados por e-mail</span>
-    <h1>Banco de Dados Agrometeorológicos Diários do Brasil</h1>
-    <p class="lead">Escolha o local, o período e as variáveis. Os arquivos chegam por e-mail, num link para uma pasta que abre no navegador sem conta Google.</p>
+    <h1>Sistema Agrometeorológico Brasileiro</h1>
+    <p class="sub">Banco de dados agrometeorológicos diários em grade de 0,1° para todo o Brasil</p>
+    <span class="filete" aria-hidden="true"></span>
+    <p class="lead">Escolha o local, o período e as variáveis. Os arquivos chegam por e&#8209;mail, num link para uma pasta que abre no navegador sem conta Google.</p>
     <div class="numeros">
       <div class="numero"><b>1961 → hoje</b><span>dados diários</span></div>
       <div class="numero"><b id="n-prev">+15 dias</b><span>de previsão do tempo</span></div>
@@ -268,7 +281,7 @@ footer { max-width: 1120px; margin: 0 auto; padding: 8px max(16px, env(safe-area
     <section class="bloco" aria-labelledby="t-local">
       <div class="cab">
         <span class="passo" id="p1"><span class="n">1</span><svg class="ico"><use href="#i-check"/></svg></span>
-        <div><h2 id="t-local">Local</h2><p>Onde você quer os dados?</p></div>
+        <div><span class="etapa">Etapa 1 de 4</span><h2 id="t-local">Local</h2><p>Onde você quer os dados?</p></div>
       </div>
       <div class="tipos" role="radiogroup" aria-labelledby="t-local">
         <label class="tipo"><input type="radio" name="local" value="M" id="local-M" checked><svg class="ico"><use href="#i-pin"/></svg><b>Municípios</b><small>Busque pelo nome, até 30</small></label>
@@ -324,21 +337,21 @@ footer { max-width: 1120px; margin: 0 auto; padding: 8px max(16px, env(safe-area
     <section class="bloco" aria-labelledby="t-periodo">
       <div class="cab">
         <span class="passo" id="p2"><span class="n">2</span><svg class="ico"><use href="#i-check"/></svg></span>
-        <div><h2 id="t-periodo">Período e resolução</h2><p>De 1961 até a previsão dos próximos dias.</p></div>
+        <div><span class="etapa">Etapa 2 de 4</span><h2 id="t-periodo">Período e resolução</h2><p>De 1961 até a previsão dos próximos dias.</p></div>
       </div>
       <div class="linha">
         <label class="campo" for="data-ini">Data inicial <input type="date" id="data-ini" min="1961-01-01"></label>
         <label class="campo" for="data-fim">Data final <input type="date" id="data-fim" min="1961-01-01"></label>
       </div>
       <label class="consentimento" style="align-items:center"><input type="checkbox" id="previsao"><span><b>Incluir a previsão do tempo</b><br><span class="muted" id="t-prev">Vai até o último dia da previsão (15 dias à frente); a data final fica de fora.</span></span></label>
-      <div style="display:grid;gap:8px">
+      <div class="secao">
         <span class="rotulo">Resolução</span>
         <div class="pilulas" role="radiogroup" aria-label="Resolução">
           <label><input type="radio" name="resolucao" value="Diária" checked><span>Diária <small>um valor por dia</small></span></label>
           <label><input type="radio" name="resolucao" value="Mensal"><span>Mensal <small>soma ou média do mês</small></span></label>
         </div>
       </div>
-      <div style="display:grid;gap:8px">
+      <div class="secao">
         <label class="rotulo" for="enso">Filtrar por El Niño / La Niña</label>
         <div class="enso-linha"><span class="enso-cor" id="enso-cor" aria-hidden="true"></span><select id="enso"></select></div>
         <div class="escala" aria-hidden="true">
@@ -353,14 +366,14 @@ footer { max-width: 1120px; margin: 0 auto; padding: 8px max(16px, env(safe-area
     <section class="bloco" aria-labelledby="t-vars">
       <div class="cab">
         <span class="passo" id="p3"><span class="n">3</span><svg class="ico"><use href="#i-check"/></svg></span>
-        <div><h2 id="t-vars">Variáveis e formato</h2><p>Chuva, temperatura, ar, evapotranspiração e solo.</p></div>
+        <div><span class="etapa">Etapa 3 de 4</span><h2 id="t-vars">Variáveis e formato</h2><p>Chuva, temperatura, ar, evapotranspiração e solo.</p></div>
       </div>
       <div class="todas">
         <label><input type="checkbox" id="todas" checked> Todas as variáveis</label>
         <span class="contador" id="vars-contador"></span>
       </div>
       <div id="vars-grade" class="grupos" hidden></div>
-      <div style="display:grid;gap:8px">
+      <div class="secao">
         <span class="rotulo">Formato dos arquivos</span>
         <div class="pilulas" role="radiogroup" aria-label="Formato" id="formatos"></div>
       </div>
@@ -369,7 +382,7 @@ footer { max-width: 1120px; margin: 0 auto; padding: 8px max(16px, env(safe-area
     <section class="bloco" aria-labelledby="t-dados">
       <div class="cab">
         <span class="passo" id="p4"><span class="n">4</span><svg class="ico"><use href="#i-check"/></svg></span>
-        <div><h2 id="t-dados">Seus dados</h2><p>Para onde mandar o link dos arquivos.</p></div>
+        <div><span class="etapa">Etapa 4 de 4</span><h2 id="t-dados">Seus dados</h2><p>Para onde mandar o link dos arquivos.</p></div>
       </div>
       <div class="linha">
         <label class="campo" for="nome" style="flex:1 1 260px">Nome completo <input type="text" id="nome" autocomplete="name"></label>
@@ -410,7 +423,8 @@ footer { max-width: 1120px; margin: 0 auto; padding: 8px max(16px, env(safe-area
 </main>
 
 <footer>
-  <span>SAB · Banco de Dados Agrometeorológicos Diários do Brasil · UTFPR, Pato Branco</span>
+  <b>SAB · Sistema Agrometeorológico Brasileiro</b>
+  <span>Universidade Tecnológica Federal do Paraná (UTFPR), Pato Branco</span>
   <span>Dúvidas: responda ao e-mail de entrega.</span>
 </footer>
 
