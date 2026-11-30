@@ -331,5 +331,60 @@
   "fim": "30/11 16:30",
   "minutos": 286,
   "codigo": 0
+ },
+ "d13_diario": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 12:14"
+ },
+ "d15_analise": {
+  "tentativas": 3,
+  "situacao": "falhou",
+  "inicio": "30/11 12:24",
+  "fim": "30/11 12:24",
+  "minutos": 1,
+  "codigo": 1
+ },
+ "d20_extrair": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 12:43"
+ },
+ "d20_analise": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 14:31",
+  "fim": "30/11 14:33",
+  "minutos": 1,
+  "codigo": 0
+ },
+ "d23_extrair": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 15:36",
+  "fim": "30/11 15:48",
+  "minutos": 12,
+  "codigo": 0
+ },
+ "d23_analise": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 15:48",
+  "fim": "30/11 15:49",
+  "minutos": 1,
+  "codigo": 0
+ },
+ "capa_mapa": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 15:53",
+  "fim": "30/11 15:57",
+  "minutos": 3,
+  "codigo": 0
+ },
+ "d17_analise": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 16:31"
  }
 }
