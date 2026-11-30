@@ -1,0 +1,107 @@
+🔎 K16: identidade do envio por e-mail com o painel | 2026-11-30 02:21 (BRT)
+   rotina sab_pedido.py 2026.12.01 | SHA-256 91df7e63ce56b89152c1a256bb8273a02832e76fec640cb29fb003962d6d015a
+   painel de referência: 2026.10.4 (revisao 18h30 de 22/10/2026)
+   [v3] painel que gera os CSV de comparação: 2026.12.1 | SHA-256 59cbd297a17328a0f32bc75747ccf1a869222da8b00e1d1233b4f2cfee329315
+
+A/B) Pedidos montados pela rotina do e-mail e exportados para a pasta K16_teste_2026.12.01
+   A1: Município(s): Pato Branco (Paraná) | Pato Branco: 15 pontos | 1 arquivo(s): Diaria_Pato_Branco_2025
+      🚀 Diaria_Pato_Branco_2025: tarefa XG7SLZJWYQCMZ6U4ZZTRBY24
+      🚀 00_Dicionario_Variaveis_SAB: tarefa YZTGG2YDZMVKLNJAY4JQCBNU
+   A2: Município(s): Pato Branco, Clevelândia (Paraná) | Clevelândia: 16 pontos, Pato Branco: 15 pontos | 2 arquivo(s): Diaria_Clevelandia_2025, Diaria_Pato_Branco_2025
+      🚀 Diaria_Clevelandia_2025: tarefa QLMOBCNTHIJPZIYKPDUZ66LG
+      🚀 Diaria_Pato_Branco_2025: tarefa Z7LMCLRDFFOF4ZG7NAUQU4PC
+   A3: Município(s): Pato Branco (Paraná) | Pato Branco: 15 pontos | 1 arquivo(s): Mensal_Pato_Branco_2025
+      🚀 Mensal_Pato_Branco_2025: tarefa 563LIL2RVTYHIHA52CZIQXV7
+   A4: 1 polígono(s) desenhado(s) | Poligono_1: 6 pontos | 1 arquivo(s): Diaria_Poligono_1_2025
+      🚀 Diaria_Poligono_1_2025: tarefa MG3B2FIXQMH2ZVCTMKLNP7WJ
+   A5: Município(s): Pato Branco (Paraná) | Pato Branco: 15 pontos | 2 arquivo(s): Diaria_Pato_Branco_2015_El_Nino_Forte, Diaria_Pato_Branco_2016_El_Nino_Forte | Filtro ENSO El Nino forte: 3 mês(es) do passado no período (a previsão entra sempre).
+      🚀 Diaria_Pato_Branco_2015_El_Nino_Forte: tarefa 7VC4TM2I3GETCSZHSN4BVTE4
+      🚀 Diaria_Pato_Branco_2016_El_Nino_Forte: tarefa WQF4ER6MVTMFIDIEFF4T75GV
+   A6: 1 polígono(s) desenhado(s) | Poligono_1: 20 pontos | 1 arquivo(s): Diaria_Poligono_1_2024
+      🚀 Diaria_Poligono_1_2024: tarefa RBOQY6KIBC3EZME6Z5ZUZO56
+   B1: Município(s): Pato Branco (Paraná) | Pato Branco: 15 pontos | 1 arquivo(s): Diaria_Pato_Branco_2025
+      🚀 Diaria_Pato_Branco_2025: tarefa FQNO2WPTXUMRHJDAQN2INSHZ
+   B2: Município(s): Pato Branco (Paraná) | Pato Branco: 15 pontos | 1 arquivo(s): Diaria_Pato_Branco_2025
+      🚀 Diaria_Pato_Branco_2025: tarefa 2ZHXFWEMTJPFGSNQXTDHD6M3
+   A7: 1 polígono(s) desenhado(s) | Poligono_1: 20 pontos | 1 arquivo(s): Diaria_Poligono_1_2026
+      🚀 Diaria_Poligono_1_2026: tarefa GUSBSHBYRC2DV777QDOZPQN3
+   A8: Município(s): Pinto Bandeira (Rio Grande do Sul) | Pinto Bandeira: 4 pontos | 1 arquivo(s): Diaria_Pinto_Bandeira_2025
+      🚀 Diaria_Pinto_Bandeira_2025: tarefa TCUCKT5CPMNDZ4ZFK7XI4SEX
+
+E1) Pato Branco, 01/09/2026 a 2026-12-15: 1 arquivo(s), 1575 linhas
+      🚀 Diaria_Pato_Branco_2026: tarefa LHPBJCRRVCAXXE4O576Z2PEV
+
+P) CSV do painel, gerados pelo próprio painel (Node.js + Earth Engine), em MeuDrive/K16_painel/<caso>/
+   instalando a biblioteca JavaScript do Earth Engine (@google/earthengine, a do Code Editor)...
+   rodando o painel 2026.12.1 para A1, A2, A3, A4, A5, A6, A7, A8 (de 2 a 20 min por caso)...
+   Earth Engine iniciado (biblioteca JavaScript v1)
+   A1: preenchendo a tela
+   A1: processando (esperando 2 link(s))
+   ✅ painel A1: 2 arquivo(s) em 58 s
+   A2: preenchendo a tela
+   A2: processando (esperando 2 link(s))
+   ✅ painel A2: 3 arquivo(s) em 56 s
+   A3: preenchendo a tela
+   A3: processando (esperando 1 link(s))
+   ✅ painel A3: 2 arquivo(s) em 30 s
+   A4: preenchendo a tela
+   A4: processando (esperando 1 link(s))
+   ✅ painel A4: 2 arquivo(s) em 15 s
+   A5: preenchendo a tela
+   A5: processando (esperando 2 link(s))
+   ✅ painel A5: 3 arquivo(s) em 52 s
+   A6: preenchendo a tela
+   A6: processando (esperando 1 link(s))
+   ✅ painel A6: 2 arquivo(s) em 23 s
+   A7: preenchendo a tela
+   A7: processando (esperando 1 link(s))
+   ✅ painel A7: 2 arquivo(s) em 16 s
+   A8: preenchendo a tela
+   A8: processando (esperando 1 link(s))
+   ✅ painel A8: 2 arquivo(s) em 25 s
+
+C) Link na hora do Paraná, 01/01 a 31/03/2025: 19 variáveis x 3 (pr, tmax, tmin), alternados
+   RODAR_PARTE_C = False: não medido nesta versão (a regra da radiação não muda o tempo do link; v6: o limite é o mesmo para qualquer escolha)
+
+   Acompanhando as exportações a cada 30 s (até 3 h)
+
+Comparação com os CSV do painel (MeuDrive/K16_painel/<caso>/)
+   (achado em outra pasta do Drive: K16_teste_2026.12.01 (1)/K16_20261130_0221_A1__Diaria_Pato_Branco_2025.csv)
+   ✅ A1 Diaria_Pato_Branco_2025: 5475 linhas idênticas (+ 6 coluna(s) ENSO só na rotina)
+   ✅ A1 dicionário: 36 variáveis do painel; 30 idênticas, 6 com texto novo de propósito, + Fonte_ENSO
+   (achado em outra pasta do Drive: K16_teste_2026.12.01 (1)/K16_20261130_0221_A2__Diaria_Clevelandia_2025.csv)
+   ✅ A2 Diaria_Clevelandia_2025: 5840 linhas idênticas (+ 6 coluna(s) ENSO só na rotina)
+   (achado em outra pasta do Drive: K16_teste_2026.12.01 (1)/K16_20261130_0221_A2__Diaria_Pato_Branco_2025.csv)
+   ✅ A2 Diaria_Pato_Branco_2025: 5475 linhas idênticas (+ 6 coluna(s) ENSO só na rotina)
+   (achado em outra pasta do Drive: K16_teste_2026.12.01 (1)/K16_20261130_0221_A3__Mensal_Pato_Branco_2025.csv)
+   ✅ A3 Mensal_Pato_Branco_2025: 180 linhas idênticas (+ 6 coluna(s) ENSO só na rotina)
+   (achado em outra pasta do Drive: K16_teste_2026.12.01 (1)/K16_20261130_0221_A4__Diaria_Poligono_1_2025.csv)
+   ✅ A4 Diaria_Poligono_1_2025: 540 linhas idênticas (+ 6 coluna(s) ENSO só na rotina)
+   (achado em outra pasta do Drive: K16_teste_2026.12.01 (1)/K16_20261130_0221_A5__Diaria_Pato_Branco_2015_El_Nino_Forte.csv)
+   ✅ A5 Diaria_Pato_Branco_2015_El_Nino_Forte: 915 linhas idênticas (+ 1 coluna(s) ENSO só na rotina)
+   (achado em outra pasta do Drive: K16_teste_2026.12.01 (1)/K16_20261130_0221_A5__Diaria_Pato_Branco_2016_El_Nino_Forte.csv)
+   ✅ A5 Diaria_Pato_Branco_2016_El_Nino_Forte: 435 linhas idênticas (+ 1 coluna(s) ENSO só na rotina)
+   (achado em outra pasta do Drive: K16_teste_2026.12.01 (1)/K16_20261130_0221_A6__Diaria_Poligono_1_2024.csv)
+   ✅ A6 Diaria_Poligono_1_2024: 1820 linhas idênticas (+ 6 coluna(s) ENSO só na rotina)
+   (achado em outra pasta do Drive: K16_teste_2026.12.01 (1)/K16_20261130_0221_B1__Diaria_Pato_Branco_2025.csv)
+   ✅ B1 Diaria_Pato_Branco_2025: 5475 linhas idênticas (+ 6 coluna(s) ENSO só na rotina)
+   (achado em outra pasta do Drive: K16_teste_2026.12.01 (1)/K16_20261130_0221_B2__Diaria_Pato_Branco_2025.csv)
+   ✅ B2 Diaria_Pato_Branco_2025: 5475 linhas idênticas (+ 6 coluna(s) ENSO só na rotina)
+   (achado em outra pasta do Drive: K16_teste_2026.12.01 (1)/K16_20261130_0221_A7__Diaria_Poligono_1_2026.csv)
+   ✅ A7 Diaria_Poligono_1_2026: 620 linhas idênticas (+ 6 coluna(s) ENSO só na rotina)
+   (achado em outra pasta do Drive: K16_teste_2026.12.01 (1)/K16_20261130_0221_A8__Diaria_Pinto_Bandeira_2025.csv)
+   ✅ A8 Diaria_Pinto_Bandeira_2025: 360 linhas idênticas (+ 6 coluna(s) ENSO só na rotina)
+   (achado em outra pasta do Drive: K16_teste_2026.12.01 (1)/K16_20261130_0221_E1__Diaria_Pato_Branco_2026.csv)
+   ✅ E1 colunas ENSO na previsão: 1575 linhas, 345 de previsão; Fonte_ENSO na previsão ['Persistencia']; Sem_Dado 0; fontes no período ['CPC', 'Estimativa_OISST_parcial', 'Persistencia']
+   (achado em outra pasta do Drive: K16_teste_2026.12.01 (1)/K16_20261130_0221_A7__Diaria_Poligono_1_2026.csv)
+   ❌ R7 radiação impossível vazia (A7, Lagoa Mirim, 03/2026): 527 linhas com dado (93 sem dado nenhum, fora da conta); 0 célula(s) de radiação vazias em 0 dia(s) (- a -); fora da janela []; radiação abaixo de 0,5 MJ/m² 0; nessas linhas ETo ou déficit preenchidos 0, ET real vazia 0; ETo vazia com a radiação preenchida 0
+
+====================================================================================================
+RESULTADO FINAL K16
+====================================================================================================
+   ❌ IDENTIDADE NÃO APROVADA: A1=True, A2=True, A3=True, A4=True, A5=True, A6=True, B1=True, B2=True, A7=True, A8=True, E1=True, R7=False. NÃO ligue o envio por e-mail; me envie o zip.
+   Links (s): 19 variáveis [] | 3 variáveis [] | razões []
+   ➖ Parte C não rodada nesta versão (RODAR_PARTE_C = False); vale a medida da v6.
+
+Tempo desta execução: 6 min. Nada foi gravado no Earth Engine.
+Os CSV estão em K16_teste_2026.12.01 e K16_painel_2026.12.1 no seu Drive; pode apagá-las depois de me enviar o zip.

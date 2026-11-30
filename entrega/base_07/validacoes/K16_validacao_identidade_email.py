@@ -1,4 +1,10 @@
-# >>> VALIDAÇÃO K16 v8 (30/11/2026): o envio por e-mail entrega o MESMO arquivo do painel? Cole inteiro, sem editar. <<<
+# >>> VALIDAÇÃO K16 v8.1 (30/11/2026): o envio por e-mail entrega o MESMO arquivo do painel? Cole inteiro, sem editar. <<<
+# [v8.1, 30/11/2026] (1) R7: a corrida da v8 (02h21) deu todos os casos idênticos (A1-A8, B1, B2, E1) e só o R7 ❌, porque
+#   o banco não tem mais radiação impossível no A7: em 25/11 o motor V1.7 regravou 2026 e a K26 (rodada 2, 29/11) achou 0
+#   pixel-dias com Rs = 0 nesses pixels. O R7 exigia ao menos uma radiação vazia; agora passa também sem nenhuma, desde que
+#   nenhum valor impossível (abaixo de 0,5 MJ/m²) chegue ao arquivo e ETo/déficit sigam a radiação. (2) Painel 2026.12.1
+#   com o texto novo do aviso de velocidade do ENSO (item A; só texto da tela, os CSV não mudam). Rodar de novo reaproveita
+#   as exportações e os CSV do painel: só a comparação é refeita (poucos minutos).
 # [v8, 30/11/2026] rotina sab_pedido.py 2026.12.01 e painel 2026.12.1: o mapa de municípios passa do FAO/GAUL/2015 (obsoleto
 #   no Earth Engine; sem 65 municípios, 54 nomes antigos, sem acentos) para o FAO/GAUL/2025, nos dois; o dicionário ganha a
 #   linha 'Estado e Municipio' e os avisos da verdade de chão (chuva, UR, vento, radiação, ETo), com o mesmo texto nos dois.
@@ -4320,12 +4326,18 @@ function montarTextosEnso(res) {
       var tMax = trajs[iMaisRapido];
       var maisRapidoAgora = res.tendencia >= 0 ? res.tendencia > tMax + 0.04 : res.tendencia < tMax - 0.04;
       if (maisRapidoAgora && Math.abs(res.tendencia) >= 0.5) {
-        // [V4.1 22/10, correção 4] evento mais rápido que todos os análogos: força subestimada
-        var verboT = res.tendencia >= 0 ? 'aquecimento' : 'resfriamento';
-        avisoForca = '⚠️ Atenção: o ' + verboT + ' de agora (' + sinal(res.tendencia) + dec(res.tendencia) +
-                     ' °C em 5 meses) é maior que o de todos os anos parecidos (no máximo ' +
-                     (tMax >= 0 ? '+' : '−') + dec(tMax) + ' °C, em ' + anos[iMaisRapido] + '). Por isso, a força ' +
-                     'real tende a ser maior que a indicada aqui.';
+        // [V4.1 22/10, correção 4] evento mais rápido que todos os análogos
+        // [2026.12.1] texto com o ponto de partida e a chegada (a subida não é o nível do índice) e sem afirmar que a
+        // força será maior: o caso não tem igual no passado, então a estimativa é menos segura
+        var verboT = res.tendencia >= 0 ? 'subiu' : 'caiu';
+        var comSinal = function(v) { return sinal(v) + dec(v); };
+        var nivA = (res.roniEstacaoAnalogos || [])[iMaisRapido];
+        avisoForca = '⚠️ Atenção: nos últimos 5 meses o índice ' + verboT + ' ' + dec(res.tendencia) + ' °C (de ' +
+                     comSinal(res.roniInicioTendencia) + ' para ' + comSinal(res.roniAtual) + ' °C). Nenhum dos anos ' +
+                     'parecidos ' + verboT + ' tanto nesse período: o que mais ' + verboT + ' foi ' + anos[iMaisRapido] +
+                     ' (' + (nivA === undefined ? '' : 'de ' + comSinal(nivA - tMax) + ' para ' + comSinal(nivA) + ' °C: ') +
+                     verboT + ' ' + dec(tMax) + ' °C). Como o caso de agora não tem um ' +
+                     'igual no passado, esta estimativa é menos segura que o normal.';
         det.push(avisoForca);
       }
     }
@@ -5960,8 +5972,10 @@ def conferir_r7(df):
     juntas = int(((df.loc[vazio, eto] != '') | (df.loc[vazio, dfc] != '')).sum())
     etr_vazia = int((df.loc[vazio, etr] == '').sum())
     eto_sumiu = int((df.loc[~vazio, eto] == '').sum())
-    ok = bool(vazio.any()) and not fora and baixos == 0 and juntas == 0 and etr_vazia == 0 and eto_sumiu == 0
-    return ok, (f'{len(df)} linhas com dado ({sem_dado} sem dado nenhum, fora da conta); '
+    # [v8.1] sem nenhuma radiação vazia também passa: o banco já não tem Rs impossível na janela (motor V1.7, 25/11)
+    ok = not fora and baixos == 0 and juntas == 0 and etr_vazia == 0 and eto_sumiu == 0
+    nota = '' if vazio.any() else 'nenhuma radiação impossível no banco nesta janela (corrigida na fonte: motor V1.7, 25/11); '
+    return ok, (nota + f'{len(df)} linhas com dado ({sem_dado} sem dado nenhum, fora da conta); '
                 f'{int(vazio.sum())} célula(s) de radiação vazias em {len(datas)} dia(s) '
                 f'({datas[0] if datas else "-"} a {datas[-1] if datas else "-"}); fora da janela {fora[:3]}; '
                 f'radiação abaixo de 0,5 MJ/m² {baixos}; nessas linhas ETo ou déficit preenchidos {juntas}, ET real '

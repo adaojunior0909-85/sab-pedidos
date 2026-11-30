@@ -36,7 +36,10 @@ PERMITIDO = re.compile(r"\[2026\.12\.1\]|CFG\.gaul|'Variavel': '(Precipitacao_mm
                        r"logInfo\('Município adicionado|cid && cid !== |var q = |if \(!q\) return;|return;|"
                        r"painel_municipios\.add|ui\.Label\(|ia - ib|var ia = |GAUL/2025|"
                        # o lado antigo das trocas (linhas que saem da 2026.11.5)
-                       r"ADM[012]_NAME|FAO/GAUL/2015|versao: '2026\.11\.5'|btn_add_cidade\.onClick|select_cidade\.getValue\(\)")
+                       r"ADM[012]_NAME|FAO/GAUL/2015|versao: '2026\.11\.5'|btn_add_cidade\.onClick|select_cidade\.getValue\(\)|"
+                       # [2026.12.1] aviso de velocidade do ENSO (item A): texto novo
+                       r"avisoForca|verboT|comSinal|nivA|correção 4|estimativa é menos segura|real tende a ser maior|"
+                       r"tMax >= 0|°C em 5 meses|parecidos|igual no passado|o ponto de partida|força será maior")
 cab = re.compile(r"// VERSÃO 2026\.12\.1 .*?(?=// VERSÃO 2026\.11\.5)", re.S)
 diff = [l for l in difflib.unified_diff(cab.sub('', velho).splitlines(), cab.sub('', novo).splitlines(), lineterm='', n=0)
         if l[:1] in '+-' and not l.startswith(('+++', '---'))]

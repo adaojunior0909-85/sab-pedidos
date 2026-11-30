@@ -95,7 +95,9 @@ base['Temperatura_Maxima_C'] = ['30.1', '28.4', '29.0', '27.7']
 ok, det = k16.conferir_r7(base)
 confere(ok and '1 célula(s)' in det, 'um dia vazio em 04-20/03, ETo e déficit vazios junto, ET real preenchida: passa (' + det + ')')
 confere(not k16.conferir_r7(base.assign(**{R: ['27.47', '0.00', '19.02', '22.10']}))[0], 'Rs 0.00 no lugar do vazio: reprova')
-confere(not k16.conferir_r7(base.assign(**{R: ['27.47', '19.0', '19.02', '22.10']}))[0], 'nenhum vazio (regra não aplicada): reprova')
+ok, det = k16.conferir_r7(base.assign(**{R: ['27.47', '19.0', '19.02', '22.10'], E: ['5.22', '3.0', '3.10', '4.00'],
+                                         F: ['2.0', '1.1', '1.0', '1.5']}))
+confere(ok and 'corrigida na fonte' in det, '[v8.1] nenhum vazio e nenhuma radiação impossível (banco já corrigido): passa')
 confere(not k16.conferir_r7(base.assign(**{R: ['27.47', '', '19.02', '']}))[0], 'vazio fora da janela 04-20/03: reprova')
 confere(not k16.conferir_r7(base.assign(**{E: ['5.22', '2.27', '3.10', '4.00']}))[0], 'ETo preenchida com o Rs vazio: reprova')
 confere(not k16.conferir_r7(base.assign(**{F: ['2.0', '0.9', '1.0', '1.5']}))[0], 'déficit preenchido com o Rs vazio: reprova')

@@ -397,7 +397,9 @@ var a65 = E.analogos.filter(function (x) { return x.Ano === 1965; })[0];
 confere(a65.RONI_OND_C === '2.0' && a65.Trajetoria_5_Meses_C === '1.3', 'correção 3: 1965 OND = "2.0" (uma casa decimal)');
 var t4 = ctx.montar(res);
 confere(t4.nota.indexOf('o RONI de outubro a dezembro foi no máximo +2,3 °C. Ele não consegue indicar um evento mais forte que esse') !== -1, 'correção 4: limite do método (máx. +2,3)');
-confere(t4.detalhes.indexOf('⚠️ Atenção: o aquecimento de agora (+2,1 °C em 5 meses) é maior que o de todos os anos parecidos (no máximo +1,6 °C, em 1997). Por isso, a força real tende a ser maior que a indicada aqui.') !== -1 && t4.avisoForca !== null, 'correção 4: aquecimento atual acima de todos os análogos (visível, fora do "Como ler")');
+// [2026.12.1] texto novo: a subida com o ponto de partida e a chegada, e "menos segura" em vez de "força maior"
+confere(/⚠️ Atenção: nos últimos 5 meses o índice subiu 2,1 °C \(de [+−]?\d,\d para \+\d,\d °C\)\. Nenhum dos anos parecidos subiu tanto nesse período: o que mais subiu foi 1997 \(de \+\d,\d para \+\d,\d °C: subiu 1,6 °C\)\. Como o caso de agora não tem um igual no passado, esta estimativa é menos segura que o normal\./.test(t4.detalhes) &&
+        t4.detalhes.indexOf('força real tende a ser maior') === -1 && t4.avisoForca !== null, 'correção 4 [2026.12.1]: subida acima de todos os análogos, com partida e chegada (visível, fora do "Como ler")');
 var rLento = JSON.parse(JSON.stringify(res)); rLento.tendencia = 1.0;
 confere(ctx.montar(rLento).detalhes.indexOf('Atenção:') === -1 && ctx.montar(rLento).avisoForca === null, 'correção 4: sem o aviso quando o aquecimento atual não é o maior');
 var a51 = E.analogos.filter(function (x) { return x.Ano === 1951; })[0];

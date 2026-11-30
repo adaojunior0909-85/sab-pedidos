@@ -2491,12 +2491,18 @@ function montarTextosEnso(res) {
       var tMax = trajs[iMaisRapido];
       var maisRapidoAgora = res.tendencia >= 0 ? res.tendencia > tMax + 0.04 : res.tendencia < tMax - 0.04;
       if (maisRapidoAgora && Math.abs(res.tendencia) >= 0.5) {
-        // [V4.1 22/10, correção 4] evento mais rápido que todos os análogos: força subestimada
-        var verboT = res.tendencia >= 0 ? 'aquecimento' : 'resfriamento';
-        avisoForca = '⚠️ Atenção: o ' + verboT + ' de agora (' + sinal(res.tendencia) + dec(res.tendencia) +
-                     ' °C em 5 meses) é maior que o de todos os anos parecidos (no máximo ' +
-                     (tMax >= 0 ? '+' : '−') + dec(tMax) + ' °C, em ' + anos[iMaisRapido] + '). Por isso, a força ' +
-                     'real tende a ser maior que a indicada aqui.';
+        // [V4.1 22/10, correção 4] evento mais rápido que todos os análogos
+        // [2026.12.1] texto com o ponto de partida e a chegada (a subida não é o nível do índice) e sem afirmar que a
+        // força será maior: o caso não tem igual no passado, então a estimativa é menos segura
+        var verboT = res.tendencia >= 0 ? 'subiu' : 'caiu';
+        var comSinal = function(v) { return sinal(v) + dec(v); };
+        var nivA = (res.roniEstacaoAnalogos || [])[iMaisRapido];
+        avisoForca = '⚠️ Atenção: nos últimos 5 meses o índice ' + verboT + ' ' + dec(res.tendencia) + ' °C (de ' +
+                     comSinal(res.roniInicioTendencia) + ' para ' + comSinal(res.roniAtual) + ' °C). Nenhum dos anos ' +
+                     'parecidos ' + verboT + ' tanto nesse período: o que mais ' + verboT + ' foi ' + anos[iMaisRapido] +
+                     ' (' + (nivA === undefined ? '' : 'de ' + comSinal(nivA - tMax) + ' para ' + comSinal(nivA) + ' °C: ') +
+                     verboT + ' ' + dec(tMax) + ' °C). Como o caso de agora não tem um ' +
+                     'igual no passado, esta estimativa é menos segura que o normal.';
         det.push(avisoForca);
       }
     }
