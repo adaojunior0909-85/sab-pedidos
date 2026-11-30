@@ -97,3 +97,7 @@ Traceback (most recent call last):
     raise _translate_cloud_exception(e)  # pylint: disable=raise-missing-from
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ee.ee_exception.EEException: Image.reduceResolution: The input to reduceResolution does not have a valid default projection. Use setDefaultProjection() first.
+
+===== 30/11/2026 15:54 (Brasília), tentativa 1 =====
+código: commit edd54b625ccf3857e8b0054e7b318f3559f9de5d | earthengine-api 1.7.51 | Python 3.12.16
+✅ 3081 células; precipitação 385–3756 mm/ano
