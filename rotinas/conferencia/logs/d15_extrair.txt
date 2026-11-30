@@ -126,3 +126,65 @@ Traceback (most recent call last):
   File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_extrair.py", line 97, in um_lote
     raise RuntimeError(f'{fonte} {ano} lote {k}: não deu')
 RuntimeError: gldas 2026 lote 0: não deu
+
+===== 30/11/2026 09:28 (Brasília), tentativa 3 =====
+código: commit 0e89d50dd1a260e87cd9cfb0af9e75020ff46f51 | earthengine-api 1.7.51 | Python 3.12.16
+   52 de 824 lotes prontos
+   ⚠️ gldas 2026 lote 2: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 4: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 5: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 1: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 0: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 3: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 4: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 2: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 1: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 5: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 0: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 3: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 4: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 2: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 5: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 1: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 0: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 3: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 4: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 2: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 5: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 1: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 0: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 3: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 7: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 6: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 7: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 6: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 7: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 6: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 7: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas 2026 lote 6: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_extrair.py", line 147, in <module>
+    main()
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_extrair.py", line 141, in main
+    feitos += sum(ex.map(lambda t: um_lote(t[0], t[1], t[2] // LOTE, p[t[2]:t[2] + LOTE]), falta[i:i + 12]))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_extrair.py", line 141, in <lambda>
+    feitos += sum(ex.map(lambda t: um_lote(t[0], t[1], t[2] // LOTE, p[t[2]:t[2] + LOTE]), falta[i:i + 12]))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_extrair.py", line 97, in um_lote
+    raise RuntimeError(f'{fonte} {ano} lote {k}: não deu')
+RuntimeError: gldas 2026 lote 0: não deu

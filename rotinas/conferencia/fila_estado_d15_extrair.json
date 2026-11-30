@@ -318,7 +318,10 @@
  },
  "d15_extrair": {
   "tentativas": 3,
-  "situacao": "rodando",
-  "inicio": "30/11 09:28"
+  "situacao": "falhou",
+  "inicio": "30/11 09:28",
+  "fim": "30/11 09:34",
+  "minutos": 7,
+  "codigo": 1
  }
 }
