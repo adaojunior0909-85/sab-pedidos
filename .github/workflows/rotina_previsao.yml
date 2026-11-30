@@ -47,6 +47,14 @@ jobs:
           PYTHONUNBUFFERED: '1'
         run: python -W ignore rotinas/previsao/acerto_previsao.py
 
+      # [30/11/2026] D8 (pesquisa/PROTOCOLO_D8_PREVISAO_GFS.md, congelado): relato diário; a decisão sai sozinha quando
+      # as células tiverem 10 dias-alvo por dobra. Não muda nada no banco. Se quebrar, não derruba a rotina.
+      - name: D8 (correção da previsão, relato e decisão)
+        continue-on-error: true
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: python -W ignore rotinas/previsao/d8_analise.py
+
       - name: Apagar a credencial da máquina
         if: always()
         run: rm -f ~/.config/earthengine/credentials
@@ -56,7 +64,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rotinas
+          git add rotinas pesquisa/resultados_d8 2>/dev/null || git add rotinas
           if git diff --cached --quiet; then echo "Nada novo para subir."; exit 0; fi
           git commit -m "Rotina: acerto da previsão ($(date -u +%Y-%m-%d))"
           git pull --rebase -X theirs origin "$GITHUB_REF_NAME"
