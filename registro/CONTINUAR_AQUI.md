@@ -34,6 +34,11 @@
 - **Defeito na forma de liberar tarefas:** a fila junta TODOS os fila_estado*.json na leitura (o da cadeia por último).
   Apagar a entrada não liberava: o D12 (extração) e a análise do D15 continuavam "falhou" e NÃO rodaram. Liberados
   com {'situacao': 'pendente', 'tentativas': 0} no arquivo da própria cadeia e redisparados (nota no fila.py).
+- **D20 RESULTADO** (`pesquisa/resultados_d20/RESULTADOS.md`, 11,9 milhões de pixel-dias 1961–2026): **fica o J0**
+  (como hoje). Pôr tudo na janela 12–12 não melhora a ligação chuva → umidade (0,18 → 0,16) e só reduz o escoamento >
+  chuva de 8,7% para 7,6% (a janela explica pouco; o E3 resolve por construção). Ressalvas: transpiração +31% no J1
+  (provável sinal da banda horária) e temperatura do solo −0,8 °C (estado das 12h UTC = 9h local); não mudam a decisão.
+- D12 e D15 recomeçaram às 14h35 (confirmado).
 - Rodando: d17_postos (desde 11h44, encadeia sozinho), d13_diario (desde 12h14), d20_extrair+d20_analise (17h25 UTC),
   D12 e D15 (redisparados 14h35). Próxima conferência: 17h41 (trig_01HqBHo2YA37LkkfKWjwPSnf).
 
