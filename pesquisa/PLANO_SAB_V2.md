@@ -127,3 +127,7 @@ E3 melhora o Brasil (KGE 0,26 → 0,30) com alertas pequenos no Atlântico Sul (
 R2 melhora o Brasil (KGE 0,30 → 0,36; viés −39% → −19%) mas **piora no semiárido** (Parnaíba, São Francisco, Nordeste
 ocidental), como em 1981–2018. Vai ao responsável antes do SAB_V2.
 
+## Escoamento subsuperficial: escada de decisão (30/11/2026, decisão do responsável)
+Sem divisas no mapa (literatura de regionalização: correção contínua pelas características físicas). Ordem: (1) D12;
+(2) R2A, piso do fator contínuo pela aridez, ajustado em metade das bacias e testado na outra (D11, emenda 3);
+(3) R2 igual no Brasil todo, com aviso no semiárido.

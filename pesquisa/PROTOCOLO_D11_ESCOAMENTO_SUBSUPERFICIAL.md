@@ -45,3 +45,20 @@ Pela regra "só limites físicos", o limite [0,5; 2] do R2 é testado com outros
 Relato: se o KGE mediano no Brasil de todos ficar a ±0,03 do R2 e o |viés| a ±5 pontos, o limite não distorce o
 resultado (fica registrado). Se algum ficar mais de 0,05 acima do R2 no KGE, o caso vai ao responsável. O D12 continua
 sendo o substituto preferido (correção aprendida dos rios, sem limite fixo).
+
+## Emenda 3 (30/11/2026, antes de rodar): sem divisas no mapa — a escada de decisão
+O teste histórico (1961–1979) e a régua 1981–2018 mostram que o R2 piora no semiárido (Parnaíba, São Francisco,
+Nordeste ocidental). Pela literatura de regionalização (Samaniego et al., 2010 e 2017; Mizukami et al., 2017), a
+correção **não** é separada por região (isso cria descontinuidades artificiais nas divisas); ela tem de ser uma
+função contínua das características físicas do lugar. Decisão do responsável (30/11): a escada abaixo, nesta ordem.
+1. **D12** (modelo treinado com aridez, solo e relevo, contínuo): se passar, substitui o R2.
+2. **R2A, piso contínuo pela aridez** (se o D12 não passar): o fator SMAP do mês, limitado por baixo por um piso que
+   varia suavemente com o índice de aridez do lugar (IA = chuva ÷ ETo média 1991–2020):
+   piso(IA) = mín(1; máx(0; a + b × ln(IA))), teto 2. Os 2 números (a, b) são ajustados em **metade das bacias**
+   (sorteio por região, semente 20261130), maximizando a mediana do KGE do escoamento total (superficial E3 +
+   subsuperficial), e testados na **outra metade** (e em 1961–1979).
+   Regra: o R2A entra se, na metade de teste, (i) a mediana do KGE no Brasil ficar ≥ a do R2 − 0,01; (ii) nas regiões do
+   semiárido (Parnaíba, São Francisco, Nordeste ocidental e oriental) o KGE não ficar mais de 0,02 abaixo do R0; (iii)
+   nas demais, não mais de 0,02 abaixo do R2; (iv) o mesmo em 1961–1979.
+3. **Se 1 e 2 falharem:** R2 igual no Brasil todo, com aviso no dicionário (o subsuperficial tende a sair alto no
+   semiárido).
