@@ -70,3 +70,45 @@ no mês os erros de cada dia se compensam.
 | 1–15 dias | Diário | Umidade do solo | trava no teto em ~50% dos dias | D13 etapa A |
 | 16–31 dias | Quinzena | Células região × estação aprovadas | Tmin 13/20; Tmax 8/20; chuva 2/20 | rodada 2 |
 | 31–90 dias | Mês | Idem | Tmin 11–12/20; Tmax 4–6/20; chuva 2–3/20 | rodada 2 |
+
+---
+
+## 4. Resumo para interpretar
+
+**Legenda:** 🟢 confiável · 🟡 usar com cuidado · 🔴 com defeito conhecido (sendo corrigido) · ⏳ em análise
+
+### Semáforo por variável
+
+| Variável | Histórico diário | Histórico mensal | 2026 (mensal) | Previsão 1–15 dias | Em uma frase |
+|---|---|---|---|---|---|
+| Chuva | 🟡 r 0,65 | 🟢 viés −0,6% | 🟢 com a V1.8 | ⏳ | Ótima no total do mês; no dia, a chuva de um ponto é difícil para qualquer grade |
+| Tmax / Tmin | ⏳ D23 | 🟢 ±0,02 °C | 🟢 ±0,1 °C | ⏳ (salto de +1,5 °C na emenda) | Muito confiáveis |
+| Umidade do ar / VPD | ⏳ D23 | 🟢 +0,2 ponto | 🟢 −1,5 ponto | ⏳ | Muito confiáveis |
+| Radiação / Vento / ETo | ⏳ D23 | 🟢 até 3% | 🟢 com a V1.8 | ⏳ | Confiáveis; Norte e Nordeste corrigidos em 2026 |
+| Umidade do solo | 🔴 r anom. 0,37 | 🟡 r anom. 0,89 (Norte 0,42) | 🔴 teto | 🔴 trava em ~50% dos dias | Ritmo mensal bom; dia a dia e previsão com defeito → correção obrigatória (D13) |
+| Temperatura do solo e da folha | ⏳ | 🟢 ritmo r 0,80 | 🟢 (nível fica) | 🔴 vazia hoje | Boas no histórico; previsão vai ser preenchida |
+| ET real e transpiração | — | 🟡 r 0,47 (Norte 🔴 0,06) | 🟡 | — | Usar como índice; teste contra o balanço das bacias (D14) |
+| Escoamento | 🔴 21% dos dias acima da chuva | 🔴 KGE 0,31 → 🟡 0,44 com a correção | 🔴 → 🟡 | — | Corrigido (E3 + R2): nunca mais acima da chuva; modelo treinado em teste (D12) |
+| Previsão 16–90 dias | — | Tmin 🟡 · Tmax 🟡 · chuva 🔴 | — | — | Tmin a mais útil; chuva estendida acerta pouco (normal) |
+
+### Diário × mensal: o quanto o SAB acompanha a referência (correlação, 0 a 1)
+
+```
+                         DIÁRIO                         MENSAL
+Chuva                    ████████████▌        0,65      ███████████████████   0,95
+Umidade do solo 0–5 cm   ████████████▌        0,63      █████████████████▊    0,89
+  (só as variações)      ███████▍             0,37      █████████████████▊    0,89
+Tmax / Tmin              ⏳ D23                         █████████████████▌    0,79–0,96
+Temperatura do solo      ⏳ D15                         ████████████████      0,80
+ET real                  —                              █████████▍            0,47
+```
+
+**Como interpretar:**
+1. **No mês, quase tudo acompanha bem a realidade** (r ≈ 0,8 a 0,95). É a escala certa para clima, safra, balanço
+   hídrico e comparação entre anos.
+2. **No dia, o erro é maior para todo produto em grade**, porque o pixel tem ~11 km e a estação mede um ponto. Para uso
+   diário (ex.: dia de chuva para plantio), use a informação como tendência da região, não como a medida exata do sítio.
+3. **As três variáveis com defeito confirmado já estão sendo corrigidas:** escoamento (corrigido), umidade do solo
+   (método sendo escolhido) e ET real (em teste). Até a correção entrar, use-as com o aviso do dicionário.
+4. **A previsão de 1 a 15 dias ainda está sendo medida** (D8): os números entram aqui conforme os dias previstos são
+   conferidos com o dado real.
