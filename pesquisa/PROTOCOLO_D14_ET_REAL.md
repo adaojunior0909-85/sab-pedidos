@@ -28,3 +28,15 @@ Substitui o T0 se, nas bacias e períodos de teste (bacias novas, região de for
 2. a correlação das anomalias mensais contra GLEAM e MOD16 não cair mais de 0,02 em nenhuma região;
 3. física: ET real ≤ ETo; transpiração ≤ ET real; ET + vazão ≤ chuva + 10% no ano (relato quando passar).
 Se mais de um passar, fica o de menor |viés|.
+
+## Emenda 1 (30/11/2026, antes de rodar nos dados reais): detalhes
+- Dados: a tabela bacia-mês do D12 (1961–2025) e a vazão do CAMELS-BR; o **GLEAM** por bacia vem do arquivo 08 do
+  CAMELS-BR v1.1 (somado por mês: `pesquisa/dados/camels_d12/et_gleam_mensal.csv.gz`). O MOD16 por bacia fica para uma
+  extração à parte; nesta rodada o ritmo é conferido só contra o GLEAM (e isso é dito).
+- **T1:** um fator por região hidrográfica (ano todo), do balanço do treino; a versão por mês do calendário não é
+  possível com o balanço anual (relato só).
+- **T2:** gradient boosting (como o M2 do D12) no log(ET_bal ÷ ET do SAB) do ano hidrológico, limitado a ±ln 2, com as
+  entradas do núcleo do D12 (médias do ano) e a chuva, ETo e ET do ano.
+- Como o T1 e o T2 só mudam o nível (fator por bacia-ano), a correlação das anomalias mensais não muda (condição 2
+  cumprida por construção; relatada). Teste sintético passou (T0 com −20% planted: T2 recupera em V1, V2, V3 e V5; T1
+  não corrige quando a região inteira fica de fora, como devia).

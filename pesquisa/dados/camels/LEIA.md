@@ -9,3 +9,6 @@ Gerados por `pesquisa/escoamento/preparar_camels.py` (seleção e simplificaçã
 - `bacias.csv`: as 512 bacias selecionadas e os atributos usados na seleção;
 - `bacias.geojson`: os contornos simplificados (tolerância 0,01°);
 - `vazao_mensal.csv.gz`: a vazão mensal observada (mm/mês), 1981–2018, nos meses com pelo menos 25 dias observados.
+
+`../camels_d12/et_gleam_mensal.csv.gz` (30/11/2026, D14): ET real do GLEAM por bacia (arquivo 08 do CAMELS-BR v1.1,
+mesma citação e licença), somada por mês nos meses com ≥ 25 dias, 897 bacias.
