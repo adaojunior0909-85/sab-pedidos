@@ -440,7 +440,10 @@
  },
  "d13_etapaB": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 20:21"
+  "situacao": "ok",
+  "inicio": "30/11 20:21",
+  "fim": "30/11 20:26",
+  "minutos": 5,
+  "codigo": 0
  }
 }
