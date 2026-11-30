@@ -57,7 +57,9 @@ select, input, textarea { max-width: 100%; }
 .hero-texto { display: grid; gap: 16px; justify-items: start; text-align: left; }
 .hero-mapa { margin: 0; display: grid; gap: 8px; justify-items: center; }
 .hero-mapa > * { width: 100%; max-width: 560px; }
-.hero-mapa img { display: block; width: 100%; height: auto; max-height: 470px; object-fit: contain; }
+.hero-mapa img { display: block; width: 100%; height: auto; max-height: 470px; aspect-ratio: 1 / 1; object-fit: contain; }
+#mapa-titulo { display: block; min-height: 2.8em; flex: 1 1 100%; }
+.mapa-modo.oculto { visibility: hidden; }
 .mapa-controles { display: grid; gap: 6px; }
 .mapa-abas { display: flex; flex-wrap: wrap; gap: 6px; }
 .mapa-aba { font: inherit; font-size: 0.82rem; font-weight: 600; color: #dbe8f1; background: rgb(255 255 255 / 0.08);
@@ -343,7 +345,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
         <button type="button" class="mapa-periodo" data-p="ultimos30" aria-pressed="false">Últimos 30 dias</button>
         <button type="button" class="mapa-periodo" data-p="proximos" aria-pressed="false">Próximos dias</button>
       </div>
-      <div class="mapa-modo" id="mapa-modo" hidden>
+      <div class="mapa-modo oculto" id="mapa-modo">
         <button type="button" data-modo="valor" aria-pressed="true">Valor (mm, °C)</button>
         <button type="button" data-modo="dif" aria-pressed="false">Diferença do normal</button>
       </div>
@@ -553,7 +555,7 @@ var MUNICIPIOS = __MUNICIPIOS__;
               alt: t.toLowerCase()};
     }
     return {src: ANOM + periodo + '_' + v + '.png?v=' + encodeURIComponent(R.gerado_em),
-            t: NOME[v] + ': diferença para o normal 1961–2025, ' + quando + (pr ? ' (cinza: época seca)' : ''),
+            t: NOME[v] + ': diferença para o normal 1961–2025, ' + quando,
             a: pr ? '−100%' : '−4 °C', b: pr ? '+100%' : '+4 °C', c: pr ? CPR : CT,
             alt: 'diferença da ' + NOME[v].toLowerCase() + ' para o normal, ' + quando};
   }
@@ -606,7 +608,7 @@ var MUNICIPIOS = __MUNICIPIOS__;
       bot[i].addEventListener('click', function () {
         periodo = this.dataset.p;
         for (var k = 0; k < bot.length; k++) bot[k].setAttribute('aria-pressed', String(bot[k] === this));
-        document.getElementById('mapa-modo').hidden = periodo === 'normal';
+        document.getElementById('mapa-modo').classList.toggle('oculto', periodo === 'normal');
         agora();
         mostrar(atual);
       });

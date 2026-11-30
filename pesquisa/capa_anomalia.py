@@ -17,6 +17,9 @@
 #            com o VALOR da janela (precipitação total em mm; médias das temperaturas em °C) e destaques com o valor,
 #            o normal e a diferença. Escalas: precipitação 0 a 500 mm × dias/30; temperatura máxima 18 a 38 °C;
 #            temperatura mínima 6 a 26 °C.
+#   Emenda 2 (30/11/2026, 21h40, antes de rodar; o responsável achou estranho o bloco cinza no litoral do CE/RN):
+#            no mapa da precipitação em %, onde a normal é < 0,5 mm/dia a base passa a ser 0,5 mm/dia:
+#            % = (média da janela − normal) / max(normal; 0,5) × 100. Sem cinza. As frases por região não mudam.
 #   Aviso fixo: 2026 ainda sem a correção V1.8 da precipitação por região (D5/D6); previsão GFS tem erro maior.
 #
 # Saídas: pesquisa/dados/capa_anomalia/<ultimos30|proximos>_<precipitacao|tmax|tmin>.png e resumo.json
@@ -45,7 +48,7 @@ NOMES = {'precipitacao': 'precipitação', 'tmax': 'temperatura máxima do ar', 
 # ---------------------------------------------------------------- contas (as mesmas no teste sintético e no real)
 def anomalias(obs, nor):
     """obs/nor: dicionários com médias diárias por pixel (pr, tmax, tmin). Devolve as três anomalias por pixel."""
-    pr = np.where(nor['pr'] >= SECO, (obs['pr'] / np.where(nor['pr'] > 0, nor['pr'], np.nan) - 1) * 100, np.nan)
+    pr = (obs['pr'] - nor['pr']) / np.maximum(nor['pr'], SECO) * 100          # emenda 2: base mínima de 0,5 mm/dia
     pr = np.where(np.isfinite(obs['pr']) & np.isfinite(nor['pr']), pr, np.nan)
     seco = np.isfinite(nor['pr']) & (nor['pr'] < SECO) & np.isfinite(obs['pr'])
     return {'precipitacao': pr, 'tmax': obs['tmax'] - nor['tmax'], 'tmin': obs['tmin'] - nor['tmin'], 'seco': seco}
@@ -129,7 +132,7 @@ def teste():
     obs['pr'][0, 0] = np.nan                  # pixel sem dado
     a = anomalias(obs, nor)
     assert abs(a['precipitacao'][30, 30] - 50) < 1e-9 and abs(a['tmax'][5, 5] - 1.2) < 1e-9
-    assert a['seco'][5, 25] and np.isnan(a['precipitacao'][5, 25]) and not a['seco'][0, 0]
+    assert a['seco'][5, 25] and abs(a['precipitacao'][5, 25] - 160) < 1e-9 and not a['seco'][0, 0]
     assert np.isnan(a['precipitacao'][0, 0])
     r = por_regiao(obs, nor, reg)
     assert abs(r['Sul']['precipitacao_mm'] - 180) < 0.1 and abs(r['Sul']['precipitacao_normal_mm'] - 120) < 0.1
@@ -230,7 +233,7 @@ def main():
         a = anomalias(obs, nor)
         for var, vmin, vmax, pal in (('precipitacao', -100, 100, PAL_PR), ('tmax', -4, 4, PAL_T),
                                      ('tmin', -4, 4, PAL_T)):
-            png(a[var], a['seco'] if var == 'precipitacao' else np.zeros_like(a['seco']), vmin, vmax, pal,
+            png(a[var], np.zeros_like(a['seco']), vmin, vmax, pal,
                 os.path.join(SAIDA, f'{nome}_{var}.png'))
         dias = (d1 - d0).days + 1
         teto = int(round(500 * dias / 30 / 10.0)) * 10
