@@ -27,6 +27,15 @@
   Sem CHIRPS na janela, então pelo critério fixado fica inconclusivo. O padrão (sul e Campanha secos, norte molhado)
   aparece nas duas bases independentes; a intensidade na Campanha diverge. Próximo: estações automáticas do INMET
   2026 (ZIP no Drive) e o CHIRPS em ~3 semanas.
+- Checagem final com as estações telemétricas da ANA (`pesquisa/capa_checar_ana.py`, `resultados_capa/CHECAGEM_ANA.md`;
+  regra fixada antes: ±35% = SAB certo, ≥ 2× = SAB subestima). Só 15 de 241 estações tinham dado na janela.
+  | Caixa | ANA (mediana) | SAB | IMERG | Veredito |
+  |---|---|---|---|---|
+  | Campanha do RS | 38 mm (6 estações; 19–75 mm) | 27 mm | 79 mm | parcial (ANA/SAB 1,40) |
+  | Norte do RS | 225 mm (8 estações) | 247 mm | 188 mm | SAB certo (0,91) |
+  | Sul do RS | sem estação válida | 47 mm | 29 mm | — |
+
+  A seca da Campanha é real e o SAB está perto das estações; o IMERG exagerou na Campanha.
 - PR #19 (`rotina_capa.yml`, diária às 17h37, faz checkout do validacoes-2 e sobe os arquivos): JUNTADO em 30/11.
 - Prévia copiada para `Formulario_modelo.html` e `Formulario.html` gerado (728 KB; 4 testes ok). Falta o responsável colar e implantar.
 - Depois da aprovação: copiar a prévia para `Formulario_modelo.html`, gerar o `Formulario.html`, rodar os testes e dar
