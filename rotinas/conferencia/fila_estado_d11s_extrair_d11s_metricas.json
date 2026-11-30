@@ -273,7 +273,18 @@
  },
  "d11s_extrair": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 08:11"
+  "situacao": "ok",
+  "inicio": "30/11 08:11",
+  "fim": "30/11 08:17",
+  "minutos": 5,
+  "codigo": 0
+ },
+ "d11s_metricas": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 08:17",
+  "fim": "30/11 08:17",
+  "minutos": 0,
+  "codigo": 0
  }
 }
