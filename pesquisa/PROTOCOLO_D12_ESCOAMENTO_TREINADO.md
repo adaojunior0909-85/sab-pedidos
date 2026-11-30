@@ -133,3 +133,8 @@ Recomendação aceita pelo responsável ("se você acha que pode melhorar pode i
 - **V5, teste histórico:** o modelo treinado em 1981–2018 é testado em **1961–1979**, com a vazão do CAMELS-BR em m³/s
   convertida para mm (`pesquisa/dados/camels_d12/vazao_mensal_1961_1979.csv.gz`; 771 bacias, 365 de avaliação com
   ≥ 5 anos). A regra da seção 7 vale também em V5 (itens 2 a 5: nenhuma região nem estação pior que o M0).
+
+## Emenda 5 (30/11/2026, antes de treinar): a extração começa em 1961
+O SAB começa em 01/01/1961; 1960 não existe na grade (a extração quebrava em 1960-01). As entradas de memória de
+1961 (1 a 12 meses antes) ficam vazias nos meses sem passado suficiente; o treino usa só os meses com todas as entradas
+(1962 em diante para a memória de 12 meses), e isso é dito no resultado.
