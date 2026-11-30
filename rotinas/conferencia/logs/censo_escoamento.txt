@@ -1,0 +1,21 @@
+
+===== 30/11/2026 07:57 (Brasília), tentativa 1 =====
+código: commit ca632e37eeb71758ee8a6c1a460d0488316da7f6 | earthengine-api 1.7.51 | Python 3.12.16
+   1965 estados: 27 unidades em 125 s
+   1965 grade: 3058 unidades em 1386 s
+   1975 estados: 27 unidades em 106 s
+   1975 grade: 3058 unidades em 1411 s
+   1985 estados: 27 unidades em 91 s
+   1985 grade: 3058 unidades em 1431 s
+   1995 estados: 27 unidades em 94 s
+   1995 grade: 3058 unidades em 1432 s
+   2005 estados: 27 unidades em 95 s
+   2005 grade: 3058 unidades em 1298 s
+   2015 estados: 27 unidades em 96 s
+   2015 grade: 3058 unidades em 1461 s
+   2024 estados: 27 unidades em 86 s
+   2024 grade: 3058 unidades em 1256 s
+   2025 estados: 27 unidades em 128 s
+   2025 grade: 3058 unidades em 1463 s
+   2026 estados: 27 unidades em 82 s
+   2026 grade: 3058 unidades em 1331 s
