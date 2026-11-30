@@ -294,5 +294,10 @@
   "fim": "30/11 08:37",
   "minutos": 0,
   "codigo": 0
+ },
+ "d19": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 08:37"
  }
 }
