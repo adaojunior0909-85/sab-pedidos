@@ -63,7 +63,7 @@ select, input, textarea { max-width: 100%; }
 .hero-texto { display: grid; gap: 16px; justify-items: start; text-align: left; }
 .hero-mapa { margin: 0; display: grid; gap: 8px; justify-items: center; align-content: start; }
 .hero-mapa > * { width: 100%; }
-.mapa-titulo { display: grid; gap: 2px; font-size: 0.9rem; font-weight: 600; line-height: 1.35; color: #e6f0f7; }
+.mapa-titulo { display: grid; gap: 2px; text-align: center; justify-items: center; font-size: 0.9rem; font-weight: 600; line-height: 1.35; color: #e6f0f7; }
 .mapa-ajuda { display: block; min-height: 1.35em; font-size: 0.76rem; font-weight: 400; line-height: 1.35; color: #b9cfdf; }
 .mapas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 14px; align-content: center; }
 .mapas.duplo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -77,8 +77,8 @@ select, input, textarea { max-width: 100%; }
 .leg-cores i { display: block; height: 10px; border-radius: 2px; }
 .leg-marcas { position: relative; height: 14px; font-size: 0.7rem; font-weight: 600; color: #ffffff; font-variant-numeric: tabular-nums; }
 .leg-marcas span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
-.mapa-controles { display: grid; gap: 6px; }
-.mapa-abas { display: flex; flex-wrap: wrap; gap: 6px; }
+.mapa-controles { display: grid; gap: 6px; justify-items: center; }   /* botões, título e "como ler" centralizados sobre os mapas */
+.mapa-abas { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .mapa-aba { font: inherit; font-size: 0.82rem; font-weight: 600; color: #dbe8f1; background: rgb(255 255 255 / 0.08);
   border: 1px solid rgb(255 255 255 / 0.25); border-radius: 99px; padding: 5px 11px; cursor: pointer; }
 .mapa-aba[aria-selected="true"] { background: #ffffff; color: #0a2c45; border-color: #ffffff; }
