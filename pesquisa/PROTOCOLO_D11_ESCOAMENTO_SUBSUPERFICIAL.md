@@ -1,0 +1,36 @@
+# Protocolo D11: escoamento subsuperficial (o fator SMAP tira ~91% da água)
+
+Fixado em 30/11/2026, **antes** de rodar (`pesquisa/escoamento/d11_extrair.py` e `d11_metricas.py`). Nada aqui muda
+depois de rodar. Faz parte do plano do SAB_V2 ("as correções devem ser analisadas em todas as variáveis").
+
+## Por quê
+- Auditoria geral (`pesquisa/auditoria_v2/AUDITORIA_GERAL.md`, seção 1): o escoamento subsuperficial gravado é, na
+  mediana, **0,08 a 0,10 vezes** o do ERA5-Land bruto em todas as décadas (faixa 5–95%: 0,00 a 0,86). É o fator
+  SMAP/ERA5 da calibração (média mensal do SMAP L4 ÷ média do ERA5-Land), que aqui reduz em vez de aumentar.
+- Contra a vazão de 512 rios (CAMELS-BR, 1981–2018), o escoamento total do SAB fica **35% abaixo** do rio (KGE 0,31);
+  o ERA5-Land puro fica 10% abaixo (KGE 0,27); o D9 escolheu o E3 para o superficial (KGE 0,35, viés −36%).
+  Esses números já eram conhecidos ao escrever este protocolo; os métodos R2 e R3 abaixo ainda não foram medidos.
+- A "teto2" aprovada na K26 limita o fator a 2 por cima; não mexe onde o fator é pequeno (o caso aqui).
+
+## Métodos (escoamento subsuperficial do mês, por pixel; o superficial é sempre o E3 do D9)
+- **R0, atual:** o subsuperficial entregue hoje.
+- **R1, sem fator:** o ERA5-Land puro (`sub_surface_runoff_sum` do `MONTHLY_AGGR`).
+- **R2, fator limitado:** ERA5-Land × fator SMAP/ERA5 do mês (o mesmo da calibração), limitado a [0,5; 2].
+- **R3, coeficiente do ERA5 × chuva do SAB:** (subsuperficial ÷ chuva do ERA5-Land no mês, limitado a 0–1) × chuva do
+  SAB no mês.
+
+## Avaliação
+A mesma régua do D9: 512 bacias, 1981–2018, total mensal na bacia, KGE, viés e r; escoamento total = superficial E3 +
+subsuperficial do método. Relato: soma do subsuperficial por mês do ano e por região, em relação ao R0.
+
+## Regra de decisão (o R0 fica, a menos que um candidato seja claramente melhor)
+Um candidato substitui o R0 se, **nas três janelas** (1981–2018, 1981–1999, 2000–2018):
+1. a mediana do KGE subir pelo menos **0,05**; e
+2. a mediana do |viés| não piorar.
+
+Se mais de um passar, fica o de maior mediana do KGE em 1981–2018. Se nenhum passar, o R0 fica e o dicionário ganha o
+aviso quantitativo (o subsuperficial é ~9% do ERA5-Land e o total fica abaixo dos rios).
+
+## O que acontece depois
+O método escolhido entra na V1.8 (2026 e previsão) e no SAB_V2 (1961 em diante), com as auditorias do plano e o OK do
+responsável. A chuva efetiva não muda (depende só do superficial).

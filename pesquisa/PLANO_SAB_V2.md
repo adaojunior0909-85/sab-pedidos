@@ -36,14 +36,23 @@ somente o escoamento que está com problemas."** Nenhuma variável fica fora sem
 | Vento | 2026 NE +23%; vento dos dias ERA5 subestimado (componentes médias); "previsível demais" na rodada 3; degraus no NE | D6 ×0,825 NE; "era_hora/variância"; D10 | aprovadas; protocolo |
 | ETo | 2026 N +5,5%, NE +8,7%; 2001–10 Norte degrau | D6 ×0,928 / ×0,923; D10 | aprovada; protocolo |
 | ET real, transpiração | ET real r = 0,47 com MOD16 (Norte 0,06); ET real ≤ ETo e transpiração ≤ ET real (hoje só na leitura) | D10 + invariantes no V2 | protocolo |
-| Escoamento superficial | acima da chuva em ~14% dos pixel-dias (1961–2025) e em 2026; 35% abaixo dos rios | D9 | auditoria rodando |
-| Escoamento subsuperficial | fator SMAP; acima das referências em 2026 (Norte, Sul) | "teto2" (aprovado); D10 | aprovada; protocolo |
+| Escoamento superficial | acima da chuva em 5–9% dos pixel-dias (1961–2025) e 0,5% em 2026 (auditoria geral); causa: fator SMAP (~50%), janela 12–12 UTC (~32%), fonte (~16%) | **D9 → E3 (coef. do SAB × chuva)**: KGE 0,31 → 0,35, r 0,73 → 0,79, enxurrada −5% no total | **aprovado pela regra (30/11)** |
+| Escoamento subsuperficial | **achado da auditoria geral:** o gravado é ~9% do ERA5-Land bruto (fator SMAP 0,08–0,10 em todas as décadas); total 35% abaixo dos rios | **D11** (R0 atual × sem fator × fator [0,5; 2] × coef. ERA5 × chuva); "teto2" só limita por cima | protocolo D11 rodando |
 | Chuva efetiva | herda o escoamento (zerada à força) | recalculada após o D9 | depende do D9 |
 | Umidade do solo 0–5 / 0–100 cm | fator SMAP e teto; anomalias boas (r 0,89) | D10 + auditoria geral | protocolo |
 | Temperatura do solo / da folha | vazias na previsão; abaixo do GLDAS em 2026 no N e CO | D10; D8-c (módulo opcional) | protocolo |
 | Amplitude, déficit | derivadas: recalculadas das corrigidas | automático | — |
 
 A auditoria geral pode achar problemas novos; cada um entra nesta tabela com protocolo próprio antes de corrigir.
+
+**Auditoria geral (30/11, `pesquisa/auditoria_v2/AUDITORIA_GERAL.md`, 300 pontos, dia 15 de cada mês, 1961–2026):**
+- o núcleo gravado (chuva, Tmax, Tmin, UR, ETo, radiação, vento, VPD) é **100% igual ao BR-DWGD** em todas as décadas
+  de 1961–2025: nenhum defeito de gravação;
+- das 17 regras físicas, **só uma falha: escoamento superficial > chuva** (8,8% em 1961–70 → 5,1% em 2021–25 → 0,5% em
+  2026); ET real ≤ ETo, transpiração ≤ ET real, Tmin ≤ Tmax, UR, solo abaixo do teto, VPD coerente e derivadas: 0%;
+- calibração de 2026 sobre o ERA5-Land bruto: Tmax +1,8 °C, Tmin −0,7 °C, vento ×1,10, chuva ×0,97, radiação ×0,97
+  (o D6 conferiu contra as estações); umidade do solo −0,08 m³/m³ (calibração SMAP, de propósito);
+- **novo:** escoamento subsuperficial ~9% do ERA5-Land → protocolo D11.
 
 ## 3. O que não muda
 - Regra de decisão fixada antes de rodar, em todo protocolo.
