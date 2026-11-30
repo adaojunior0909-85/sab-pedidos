@@ -121,3 +121,9 @@ calibração (razões entre modelos) só podem ter limite se o limite for justif
 satélite, estações) e testado em sensibilidade; o preferido é aprender a correção da verdade de chão (D12, D14).
 Consequência imediata: o fator limitado do D11 (R2, [0,5; 2]) fica como passo intermediário até o D12, com o teste de
 sensibilidade abaixo; o teto estatístico da umidade sai (D13, emenda 2).
+
+## Teste histórico 1961–1979 (30/11/2026): resultado
+E3 melhora o Brasil (KGE 0,26 → 0,30) com alertas pequenos no Atlântico Sul (|viés| +6) e Tocantins-Araguaia (KGE −0,03).
+R2 melhora o Brasil (KGE 0,30 → 0,36; viés −39% → −19%) mas **piora no semiárido** (Parnaíba, São Francisco, Nordeste
+ocidental), como em 1981–2018. Vai ao responsável antes do SAB_V2.
+

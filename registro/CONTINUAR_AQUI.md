@@ -1,4 +1,4 @@
-# Para continuar numa conversa nova (estado em 30/11/2026, tarde, de Brasília)
+# Para continuar numa conversa nova (estado em 30/11/2026, ~09h de Brasília)
 
 ## ATUALIZAÇÃO DE 30/11/2026 (leia primeiro; mesma conversa session_01SALJFdnT7ebSmQgmhWUJcL)
 - **K16 v8.1 APROVADA** (30/11 02:49; `validacoes/resultados/K16_v8.1_2026-11-30`). A v8 só reprovou o R7 porque o banco
@@ -29,6 +29,29 @@
   https://script.google.com/macros/s/AKfycbzNDVBp7HJgZo1xzi6BlhNUNJuTG9EwW_eYfhxSpTBu7XaB__MF-btlSTytz2mphPVC/exec ;
   painel https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab ; Forms (reserva)
   https://docs.google.com/forms/d/e/1FAIpQLSc8hJszkC52uXCeDFZMgnkS90eJziTWbFfFlu54Mlhg3USuzQ/viewform
+
+## 30/11, manhã (06h40–09h): resultados, decisões e protocolos novos (leia primeiro)
+**Decidido**
+- D9 → **E3** (escoamento superficial = chuva × k3 do mês; KGE rios 0,31 → 0,35). D9-B: k3 ≥ 0,8 em 0,55% dos
+  pixel-meses, 72% em mês encharcado → **E3 fica** (responsável confirmou).
+- D11 → **R2** (fator do subsuperficial limitado a [0,5; 2]; total × rios KGE 0,35 → 0,44, viés −36% → −17%).
+- Auditoria geral (19 variáveis, 1961–2026): núcleo 100% = BR-DWGD; só "escoamento > chuva" falha; subsuperficial
+  ~9% do ERA5 (→ D11).
+- **V1.8 vai no pacote completo de 2026** (não grava sozinha). Simulação de 08h00: sab-motor run 46405222961.
+- **Regras novas do V2:** todas as correções valem de 1961 até hoje, com teste no período antigo; toda decisão de
+  amostra é confirmada no censo de todos os pixels por estado; **só limites físicos** (nada de limite estatístico).
+**Teste histórico 1961–1979 (pesquisa/resultados_historico_escoamento/RESULTADOS.md) — vai ao responsável**
+- E3: Brasil KGE 0,26 → 0,30; ⚠️ Atlântico Sul (|viés| +6) e Tocantins-Araguaia (KGE −0,03).
+- R2: Brasil KGE 0,30 → 0,36, viés −39% → −19%; ⚠️ piora no semiárido: Parnaíba, São Francisco, Nordeste ocidental
+  (o mesmo padrão de 1981–2018).
+**Protocolos fixados hoje:** D12 (escoamento treinado, emendas 1–4), D13 (umidade do solo, emendas 1–3: defeitos
+obrigatórios, censo), D14 ET real, D15 temperatura do solo/folha, D16 vento, D17 extremos de chuva, D18 UR/VPD da
+previsão, D19 RONI estimado, D20 janela 12–12 UTC, D21 chuva × pluviômetros, D22 balanço hídrico; quadro no
+`pesquisa/PLANO_SAB_V2.md`.
+**Rodando (validacoes-2):** D12 extração (estáticos + mensal 1960–2025), D13 (2.000 pixels e censo), censo do
+escoamento, D11 sensibilidade do limite, cadeia `resolucao`.
+**Próximo:** script do D8 (antes de ~03/12); D16, D19, D17; D14, D15; D20–D22; painel 2026.12.2 (responsável cola e
+atualiza o app).
 
 ## 30/11, 04h50: pausa até a renovação do limite (retomada agendada para 09h37 de Brasília)
 - **Rodando no GitHub (validacoes-2):** auditoria geral das 19 variáveis (run 46371381944) e validação do escoamento

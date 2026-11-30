@@ -48,6 +48,10 @@
 | Auditoria do escoamento (D9, etapa 0) | https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d9/AUDITORIA.md |
 | Validação do escoamento (D9; sai hoje) | https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d9/RESULTADOS.md |
 | Auditoria geral das 19 variáveis (sai hoje) | https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/auditoria_v2/AUDITORIA_GERAL.md |
+| D9-B: E3 em solo encharcado | https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d9b/RESULTADOS_A.md |
+| D11: escoamento subsuperficial | https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d11/RESULTADOS.md |
+| Teste histórico 1961–1979 do escoamento | https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_historico_escoamento/RESULTADOS.md |
+| Plano do V2 (quadro de todos os protocolos) | https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/PLANO_SAB_V2.md |
 | Escoamento × vazão dos rios (CAMELS-BR) | https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_escoamento/RESULTADOS.md |
 | O banco × várias referências (multifonte) | https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_multifonte/RESULTADOS.md |
 | D6: estações automáticas do INMET 2025–2026 | https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_decisiva/RESULTADOS_D6.md |
