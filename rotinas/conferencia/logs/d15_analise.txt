@@ -1,0 +1,162 @@
+
+===== 30/11/2026 12:22 (Brasília), tentativa 1 =====
+código: commit bf09f1a07353f5b7ba06a707802a05c78a3a8af9 | earthengine-api 1.7.51 | Python 3.12.16
+   artefato grandes-46441911468: 824 arquivos novos de d15
+   artefato grandes-46416456893: 0 arquivos novos de d15
+   artefato grandes-46414619043: 0 arquivos novos de d15
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 3816, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 172, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 201, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 6345, in pandas._libs.hashtable.UInt8HashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 6369, in pandas._libs.hashtable.UInt8HashTable.get_item
+KeyError: 1
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "pandas/_libs/index.pyx", line 936, in pandas._libs.index.BaseMultiIndexCodesEngine.get_loc
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 3823, in get_loc
+    raise KeyError(key) from err
+KeyError: True
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/multi.py", line 3707, in get_loc
+    return self._engine.get_loc(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 939, in pandas._libs.index.BaseMultiIndexCodesEngine.get_loc
+KeyError: ('tfolha', True)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_analise.py", line 185, in <module>
+    main()
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_analise.py", line 151, in main
+    A = etapa_a(sab, gl, md, reg)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_analise.py", line 94, in etapa_a
+    rm = resumo_delta(delta(x, var, 'modis'), reg)
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_analise.py", line 71, in delta
+    return ((g[(a, True)] - g[(a, False)]) - (g[(b, True)] - g[(b, False)])).rename('delta').reset_index()
+             ~^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 4329, in __getitem__
+    return self._getitem_multilevel(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 4410, in _getitem_multilevel
+    loc = self.columns.get_loc(key)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/multi.py", line 3709, in get_loc
+    raise KeyError(key) from err
+KeyError: ('tfolha', True)
+
+===== 30/11/2026 12:23 (Brasília), tentativa 2 =====
+código: commit 413ab9c7e847287f5380c765cbb93c5c33fad6e3 | earthengine-api 1.7.51 | Python 3.12.16
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 3816, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 172, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 201, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 6345, in pandas._libs.hashtable.UInt8HashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 6369, in pandas._libs.hashtable.UInt8HashTable.get_item
+KeyError: 1
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "pandas/_libs/index.pyx", line 936, in pandas._libs.index.BaseMultiIndexCodesEngine.get_loc
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 3823, in get_loc
+    raise KeyError(key) from err
+KeyError: True
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/multi.py", line 3707, in get_loc
+    return self._engine.get_loc(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 939, in pandas._libs.index.BaseMultiIndexCodesEngine.get_loc
+KeyError: ('tfolha', True)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_analise.py", line 185, in <module>
+    main()
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_analise.py", line 151, in main
+    A = etapa_a(sab, gl, md, reg)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_analise.py", line 94, in etapa_a
+    rm = resumo_delta(delta(x, var, 'modis'), reg)
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_analise.py", line 71, in delta
+    return ((g[(a, True)] - g[(a, False)]) - (g[(b, True)] - g[(b, False)])).rename('delta').reset_index()
+             ~^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 4329, in __getitem__
+    return self._getitem_multilevel(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 4410, in _getitem_multilevel
+    loc = self.columns.get_loc(key)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/multi.py", line 3709, in get_loc
+    raise KeyError(key) from err
+KeyError: ('tfolha', True)
+
+===== 30/11/2026 12:24 (Brasília), tentativa 3 =====
+código: commit d00e11734d707ba0cc781ccd45e13c454fd6e643 | earthengine-api 1.7.51 | Python 3.12.16
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 3816, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 172, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 201, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 6345, in pandas._libs.hashtable.UInt8HashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 6369, in pandas._libs.hashtable.UInt8HashTable.get_item
+KeyError: 1
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "pandas/_libs/index.pyx", line 936, in pandas._libs.index.BaseMultiIndexCodesEngine.get_loc
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 3823, in get_loc
+    raise KeyError(key) from err
+KeyError: True
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/multi.py", line 3707, in get_loc
+    return self._engine.get_loc(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 939, in pandas._libs.index.BaseMultiIndexCodesEngine.get_loc
+KeyError: ('tfolha', True)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_analise.py", line 185, in <module>
+    main()
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_analise.py", line 151, in main
+    A = etapa_a(sab, gl, md, reg)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_analise.py", line 94, in etapa_a
+    rm = resumo_delta(delta(x, var, 'modis'), reg)
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_analise.py", line 71, in delta
+    return ((g[(a, True)] - g[(a, False)]) - (g[(b, True)] - g[(b, False)])).rename('delta').reset_index()
+             ~^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 4329, in __getitem__
+    return self._getitem_multilevel(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 4410, in _getitem_multilevel
+    loc = self.columns.get_loc(key)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexes/multi.py", line 3709, in get_loc
+    raise KeyError(key) from err
+KeyError: ('tfolha', True)
