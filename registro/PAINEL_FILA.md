@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 30/11/2026 19:51, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 30/11/2026 19:54, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou.
 
