@@ -30,6 +30,15 @@
   painel https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab ; Forms (reserva)
   https://docs.google.com/forms/d/e/1FAIpQLSc8hJszkC52uXCeDFZMgnkS90eJziTWbFfFlu54Mlhg3USuzQ/viewform
 
+## 30/11, 17h (Brasília): prévia do visual e aviso do Google Workspace
+- **Prévia da página** (`Formulario_modelo_previa.html`, não está no ar): mapa do Brasil na resolução nativa 0,1°,
+  alternando precipitação / temperatura máxima / temperatura mínima do ar (médias 1961–2025, somadas por década em
+  `pesquisa/capa_mapa.py`, tarefa `capa_mapa`), botões + troca automática a cada 6 s. Falta: gerar com os três PNG,
+  mandar as capturas e ajustar até o responsável aprovar.
+- **Aviso do Google Cloud (Workspace, 30/11):** o projeto clima-492922 usa Gmail/Drive pelas APIs. Fica no nível
+  Standard (gratuito); nada a fazer agora. **Lembrete: em jan/2027 conferir o painel de uso das APIs do Workspace** (o
+  limite gratuito passa a valer em 01/02/2027; só há cobrança se escolher o nível Scaled).
+
 ## 30/11, 16h (Brasília): PASSAGEM PARA OUTRA CONVERSA (leia primeiro)
 O responsável vai ficar sem limite em ~2 dias. **`CLAUDE.md` na raiz** (validacoes-2 e, depois do PR, main) tem tudo
 para outra conversa continuar: regras, fila, dados do Drive, protocolos, próximos passos, agendamentos a recriar.
