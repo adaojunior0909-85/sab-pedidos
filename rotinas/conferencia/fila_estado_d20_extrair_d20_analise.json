@@ -344,7 +344,10 @@
  },
  "d20_extrair": {
   "tentativas": 2,
-  "situacao": "rodando",
-  "inicio": "30/11 14:25"
+  "situacao": "ok",
+  "inicio": "30/11 14:25",
+  "fim": "30/11 14:31",
+  "minutos": 6,
+  "codigo": 0
  }
 }

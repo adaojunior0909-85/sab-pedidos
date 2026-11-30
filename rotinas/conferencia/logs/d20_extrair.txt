@@ -139,3 +139,58 @@ código: commit f269b21d882657e4c1a1e27a7c41075f80266beb | earthengine-api 1.7.5
    lotes: 1572 de 1584 (34 min)
    lotes: 1584 de 1584 (34 min)
 ✅ D20: extração pronta
+
+===== 30/11/2026 14:25 (Brasília), tentativa 2 =====
+código: commit aed00ed316645ebb69fd4fc394c4fba900041e8c | earthengine-api 1.7.51 | Python 3.12.16
+   artefato grandes-46453477454: 1584 arquivos novos de d20
+   artefato grandes-46454040377: 0 arquivos novos de d20
+   artefato grandes-46449342743: 0 arquivos novos de d20
+   artefato grandes-46441911468: 0 arquivos novos de d20
+   artefato grandes-46416456893: 0 arquivos novos de d20
+   artefato grandes-46414619043: 0 arquivos novos de d20
+   5954 dias sorteados; 1584 de 2112 lotes prontos
+   lotes: 12 de 528 (0 min)
+   lotes: 24 de 528 (0 min)
+   lotes: 36 de 528 (0 min)
+   lotes: 48 de 528 (0 min)
+   lotes: 60 de 528 (1 min)
+   lotes: 72 de 528 (1 min)
+   lotes: 84 de 528 (1 min)
+   lotes: 96 de 528 (1 min)
+   lotes: 108 de 528 (1 min)
+   lotes: 120 de 528 (1 min)
+   lotes: 132 de 528 (1 min)
+   lotes: 144 de 528 (1 min)
+   lotes: 156 de 528 (1 min)
+   lotes: 168 de 528 (2 min)
+   lotes: 180 de 528 (2 min)
+   lotes: 192 de 528 (2 min)
+   lotes: 204 de 528 (2 min)
+   lotes: 216 de 528 (2 min)
+   lotes: 228 de 528 (2 min)
+   lotes: 240 de 528 (2 min)
+   lotes: 252 de 528 (2 min)
+   lotes: 264 de 528 (3 min)
+   lotes: 276 de 528 (3 min)
+   lotes: 288 de 528 (3 min)
+   lotes: 300 de 528 (3 min)
+   lotes: 312 de 528 (3 min)
+   lotes: 324 de 528 (3 min)
+   lotes: 336 de 528 (3 min)
+   lotes: 348 de 528 (3 min)
+   lotes: 360 de 528 (3 min)
+   lotes: 372 de 528 (3 min)
+   lotes: 384 de 528 (3 min)
+   lotes: 396 de 528 (4 min)
+   lotes: 408 de 528 (4 min)
+   lotes: 420 de 528 (4 min)
+   lotes: 432 de 528 (4 min)
+   lotes: 444 de 528 (4 min)
+   lotes: 456 de 528 (4 min)
+   lotes: 468 de 528 (4 min)
+   lotes: 480 de 528 (4 min)
+   lotes: 492 de 528 (4 min)
+   lotes: 504 de 528 (4 min)
+   lotes: 516 de 528 (5 min)
+   lotes: 528 de 528 (5 min)
+✅ D20: extração pronta
