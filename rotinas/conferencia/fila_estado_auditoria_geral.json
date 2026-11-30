@@ -182,7 +182,10 @@
  },
  "auditoria_geral": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 04:08"
+  "situacao": "ok",
+  "inicio": "30/11 04:08",
+  "fim": "30/11 04:45",
+  "minutos": 37,
+  "codigo": 0
  }
 }
