@@ -118,7 +118,13 @@ const total = Object.values(mun).reduce((a, v) => a + v.length, 0);
 confere(Object.keys(mun).length === 27 && total === 5570 && mun['Rio Grande do Sul'].indexOf('Pinto Bandeira') !== -1 &&
         mun['São Paulo'].indexOf('Embu Das Artes') !== -1 && !JSON.stringify(mun).match(/Waterbody|Unknown/i),
         `lista do GAUL 2025: ${total} municípios em ${Object.keys(mun).length} estados`);
-confere(pagina.replace(m[0], 'var MUNICIPIOS = __MUNICIPIOS__;\n') === modelo, 'Formulario.html = o modelo + a lista (nada mais)');
+const nomesLogo = modelo.match(/__LOGO_\w+?__/g) || [];
+confere(nomesLogo.join(',') === '__LOGO_utfpr__,__LOGO_ppgag__,__LOGO_labspec__,__LOGO_nubrava__',
+        'logos na ordem UTFPR, PPGAG, LabSpec, NUBRAVA');
+let kLogo = 0;
+const semLogos = pagina.replace(/data:image\/png;base64,[A-Za-z0-9+/=]+/g, () => nomesLogo[kLogo++]);
+confere(kLogo === 4, 'as 4 logos embutidas como PNG');
+confere(semLogos.replace(m[0], 'var MUNICIPIOS = __MUNICIPIOS__;\n') === modelo, 'Formulario.html = o modelo + a lista + as logos (nada mais)');
 confere((pagina.match(/<\?!= config \?>/g) || []).length === 1, 'um único ponto de entrada do CONFIG (<?!= config ?>)');
 const js = pagina.slice(pagina.indexOf('<script>') + 8, pagina.lastIndexOf('</script>')).replace('<?!= config ?>', JSON.stringify(cfg));
 const tmp = path.join(require('os').tmpdir(), 'pagina_sab_' + process.pid + '.js');

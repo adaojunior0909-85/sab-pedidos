@@ -19,6 +19,22 @@ def norm(t):
     return ''.join(c for c in t if unicodedata.category(c) != 'Mn').lower().strip()
 
 
+def com_logos(html):
+    """Troca __LOGO_<nome>__ pela logo de logos/<nome>.png embutida (128 px de altura, 2× a exibida; paleta de 128
+    cores), para a página do Apps Script não depender de arquivo de fora."""
+    import base64
+    import io
+    from PIL import Image
+    for nome in re.findall(r'__LOGO_(\w+?)__', html):
+        i = Image.open(os.path.join(AQUI, 'logos', f'{nome}.png')).convert('RGBA')
+        i = i.resize((round(i.width * 128 / i.height), 128), Image.LANCZOS)
+        b = io.BytesIO()
+        i.quantize(colors=128, method=Image.FASTOCTREE, dither=Image.Dither.NONE).save(b, 'PNG', optimize=True)
+        html = html.replace(f'__LOGO_{nome}__', 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode())
+    assert '__LOGO_' not in html
+    return html
+
+
 def main():
     arq = sys.argv[1] if len(sys.argv) > 1 else next((c for c in CANDIDATOS if os.path.exists(c)), CANDIDATOS[0])
     uf = dict(re.findall(r"([A-Z]{2}): '([^']+)'", open(os.path.join(AQUI, 'Codigo.gs'), encoding='utf-8').read()
@@ -37,6 +53,7 @@ def main():
     alvo = 'var MUNICIPIOS = __MUNICIPIOS__;'
     assert modelo.count(alvo) == 1
     saida = modelo.replace(alvo, 'var MUNICIPIOS = ' + json.dumps(dados, ensure_ascii=False, separators=(',', ':')) + ';')
+    saida = com_logos(saida)
     open(os.path.join(AQUI, 'Formulario.html'), 'w', encoding='utf-8').write(saida)
     print(f'Formulario.html: {sum(len(v) for v in dados.values())} municípios em {len(dados)} estados ({len(saida) // 1024} KB)')
 
