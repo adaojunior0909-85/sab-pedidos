@@ -198,8 +198,8 @@ def main():
 
     os.makedirs(SAIDA, exist_ok=True)
     resumo = {'gerado_em': datetime.now(sp.BRT).strftime('%Y-%m-%d %H:%M'), 'normal': '1961–2025',
-              'aviso': 'Os dias de 2026 ainda não têm a correção V1.8 da precipitação por região; a previsão (GFS) '
-                       'tem erro maior que o histórico.', 'janelas': {}}
+              'aviso': 'Os dias de 2026 vêm do ERA5-Land calibrado e ainda não têm as correções V1.8; a previsão '
+                       '(GFS) erra mais que o histórico.', 'janelas': {}}
     janelas = [('ultimos30', ini_obs, fim_obs, col26.filter(ee.Filter.neq('fonte', FONTE_GFS)))]
     if datas_gfs:
         d0 = datetime.strptime(datas_gfs[0], '%Y-%m-%d').date()
