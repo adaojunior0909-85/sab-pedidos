@@ -99,6 +99,8 @@ TAREFAS = [
     {'id': 'd15_analise', 'nome': 'D15: nível de 2026 (GLDAS e MODIS) e a previsão das temperaturas do solo e da folha (fase 1)',
      'cmd': PY + ['pesquisa/solo/d15_analise.py'], 'min': 60, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_d15/RESULTADOS.md'},
+    {'id': 'd20_extrair', 'nome': 'D20: ERA5-Land na janela 12-12 UTC x 0-24 UTC e o SAB gravado, 2.000 pixels, dias sorteados 1961-2026',
+     'cmd': PY + ['pesquisa/solo/d20_extrair.py'], 'min': 60, 'parcial': True, 'so_disparo': True},
     {'id': 'd15_extrair', 'nome': 'D15: tsolo, tfolha e entradas do SAB (1981-2026), MODIS LST (2000-2025) e GLDAS (2020-2026) nos 2.000 pixels',
      'cmd': PY + ['pesquisa/solo/d15_extrair.py'], 'min': 60, 'parcial': True, 'so_disparo': True},
     {'id': 'd11s_extrair', 'nome': 'D11 emenda 2: sensibilidade do limite do fator (1981-2018)',
