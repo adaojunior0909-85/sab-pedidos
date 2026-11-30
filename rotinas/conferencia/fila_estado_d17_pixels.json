@@ -305,7 +305,10 @@
  },
  "d17_pixels": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 09:02"
+  "situacao": "ok",
+  "inicio": "30/11 09:02",
+  "fim": "30/11 09:32",
+  "minutos": 31,
+  "codigo": 0
  }
 }
