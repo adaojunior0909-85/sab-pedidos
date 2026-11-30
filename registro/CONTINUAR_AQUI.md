@@ -1,5 +1,13 @@
 # Para continuar numa conversa nova (estado em 30/11/2026, ~09h de Brasília)
 
+## 30/11, 20h: PASSAGEM PARA OUTRA CONTA (estado atualizado)
+- Comece pelo `CLAUDE.md` (atualizado hoje às 20h): regras, fila, protocolos decididos, o que roda, próximos passos
+  em ordem, capa da página e tarefas agendadas a recriar.
+- Página: a capa nova está aprovada e pronta no link raw (`registro/LINKS.md`); `Codigo.gs` 2026.12.03 já colado.
+  Perguntar ao responsável se colou e implantou o `Formulario.html` novo.
+- Rodando: `d12_treino,d14_d22` (disparada às 19h50) e `d13_diario` (depois `so=d13_etapaB`).
+- A anomalia da capa se atualiza sozinha todo dia (`rotina_capa.yml`, 17h37).
+
 ## 30/11, 20h30: anomalia atual no mapa da capa
 - Pedido: mostrar a anomalia atual no mapa (ex.: "Sul mais chuvoso, Norte mais quente").
 - `pesquisa/capa_anomalia.py`, com as regras fixadas no cabeçalho antes de rodar e o teste sintético ok:
