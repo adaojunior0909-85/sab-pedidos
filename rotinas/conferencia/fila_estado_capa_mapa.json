@@ -372,12 +372,9 @@
   "codigo": 0
  },
  "capa_mapa": {
-  "tentativas": 1,
-  "situacao": "pendente",
-  "inicio": "30/11 16:52",
-  "fim": "30/11 16:57",
-  "minutos": 5,
-  "codigo": 1
+  "tentativas": 2,
+  "situacao": "rodando",
+  "inicio": "30/11 16:57"
  },
  "d17_analise": {
   "tentativas": 1,
