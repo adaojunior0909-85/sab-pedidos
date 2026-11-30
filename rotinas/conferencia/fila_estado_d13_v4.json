@@ -452,11 +452,8 @@
   "inicio": "30/11 20:33"
  },
  "d13_v4": {
-  "tentativas": 1,
-  "situacao": "pendente",
-  "inicio": "30/11 20:36",
-  "fim": "30/11 20:38",
-  "minutos": 2,
-  "codigo": 1
+  "tentativas": 2,
+  "situacao": "rodando",
+  "inicio": "30/11 20:38"
  }
 }
