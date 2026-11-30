@@ -27,6 +27,11 @@
 #   Emenda 4 (30/11/2026, 22h30, pedido do responsável): TODOS os mapas (valor e diferença, as três variáveis) em
 #            faixas fixas de capa_faixas.py, em três famílias de cor; a legenda da página lê as mesmas faixas do
 #            resumo.json. Só a apresentação; os números não mudam.
+#   Emenda 5 (30/11/2026, 23h, pedido do responsável: ano de super El Niño): além do normal 1961–2025, a mesma
+#            janela nos anos de El Niño forte = anos de 1961–2025 com RONI (CPC; estimativa do SAB onde o CPC não tem)
+#            do mês central da janela ≥ +1,5 °C, por rotinas/resultados/roni/d19_serie_completa.csv. Por região:
+#            média desses anos × normal (mesmas contas das frases). Contexto: o último RONI da série e a classe
+#            (fraco 0,5–0,9; moderado 1,0–1,4; forte 1,5–1,9; muito forte ≥ 2,0).
 #   Aviso fixo: 2026 ainda sem a correção V1.8 da precipitação por região (D5/D6); previsão GFS tem erro maior.
 #
 # Saídas: pesquisa/dados/capa_anomalia/<ultimos30|proximos>_<precipitacao|tmax|tmin>.png e resumo.json
@@ -35,7 +40,7 @@ import json
 import os
 import sys
 import unicodedata
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 import numpy as np
 
@@ -76,6 +81,25 @@ def por_regiao(obs, nor, reg, dias=30):
                      'tmin_media_C': round(float(np.nanmean(obs['tmin'][m])), 2),
                      'tmin_normal_C': round(float(np.nanmean(nor['tmin'][m])), 2)}
     return out
+
+
+def roni_tabela():
+    import csv
+    arq = os.path.join(os.path.dirname(AQUI), 'rotinas', 'resultados', 'roni', 'd19_serie_completa.csv')
+    v = {}
+    for r in csv.DictReader(open(arq, encoding='utf-8'), delimiter=';'):
+        x = (r['RONI'] or r['RONI_SAB']).replace(',', '.')
+        if x:
+            v[(int(r['ano']), int(r['mes']))] = float(x)
+    return v
+
+
+def classe_enso(x):
+    a = abs(x)
+    if a < 0.5:
+        return 'neutro'
+    nome = 'El Niño' if x > 0 else 'La Niña'
+    return nome + (' fraco' if a < 1 else ' moderado' if a < 1.5 else ' forte' if a < 2 else ' muito forte')
 
 
 def _num(x, casas=0):
@@ -139,6 +163,9 @@ def teste():
     assert any('Sul' == l['regiao'] and '50% acima' in l['texto'] for l in linhas)
     assert any('Sudeste' == l['regiao'] and 'precipitação perto do normal' in l['texto'] for l in linhas)
     CF.teste()
+    v = roni_tabela()
+    assert [y for y in range(1961, 2026) if v.get((y, 11), -9) >= 1.5] == [1982, 1991, 1997, 2015]
+    assert classe_enso(2.3) == 'El Niño muito forte' and classe_enso(-0.7) == 'La Niña fraco' and classe_enso(0.2) == 'neutro'
     print('✅ teste sintético da anomalia: ok (Sul +50 %, Norte +1,2 °C, Nordeste +19 % fica "perto do normal")')
 
 
@@ -188,6 +215,7 @@ def main():
             tot = s if tot is None else {k: tot[k] + s[k] for k in s}
         return media(tot)
 
+    RONI = roni_tabela()
     col26 = ee.ImageCollection(sp.SAB).filterDate('2026-01-01', '2027-06-01')
     hoje = datetime.now(sp.BRT).date()
     ult = ee.Date(col26.filter(ee.Filter.neq('fonte', FONTE_GFS)).aggregate_max('system:time_start')).format(
@@ -214,6 +242,8 @@ def main():
     os.makedirs(SAIDA, exist_ok=True)
     resumo = {'gerado_em': datetime.now(sp.BRT).strftime('%Y-%m-%d %H:%M'), 'normal': '1961–2025',
               'faixas': CF.para_json([f'{m}_{v}' for m in ('valor', 'dif') for v in ('precipitacao', 'tmax', 'tmin')]),
+              'enso': {'roni': RONI[max(RONI)], 'ano': max(RONI)[0], 'mes': max(RONI)[1],
+                       'classe': classe_enso(RONI[max(RONI)])},
               'aviso': 'Os dias de 2026 vêm do ERA5-Land calibrado e ainda não têm as correções V1.8; a previsão '
                        '(GFS) erra mais que o histórico.', 'janelas': {}}
     janelas = [('ultimos30', ini_obs, fim_obs, col26.filter(ee.Filter.neq('fonte', FONTE_GFS)))]
@@ -231,9 +261,23 @@ def main():
             CF.png(dif, f'dif_{var}', os.path.join(SAIDA, f'{nome}_{var}.png'))
             CF.png(val, f'valor_{var}', os.path.join(SAIDA, f'{nome}_valor_{var}.png'))
         regs = por_regiao(obs, nor, reg, dias)
+        meio = d0 + (d1 - d0) / 2                                   # emenda 5: El Niño fortes do passado
+        anos = [y for y in range(1961, 2026) if RONI.get((y, meio.month), -9) >= 1.5]
+        comp = None
+        for y in anos:
+            a_, b_ = date(y, d0.month, d0.day), date(y + (1 if d1.year > d0.year else 0), d1.month, d1.day)
+            m_ = media(soma(ee.ImageCollection(sp.SAB).filterDate(str(a_), str(b_ + timedelta(days=1)))))
+            comp = m_ if comp is None else {k: comp[k] + m_[k] for k in m_}
+        el_nino = None
+        if anos:
+            comp = {k: comp[k] / len(anos) for k in comp}
+            el_nino = {'anos': anos, 'mes_central': meio.month, 'regioes': por_regiao(comp, nor, reg, dias)}
+            print(f'   El Niño fortes ({anos}): ' + ', '.join(f'{n} {g["precipitacao_pct"]:+.0f}%'
+                                                          for n, g in el_nino['regioes'].items()), flush=True)
         linhas, dest = frases(regs)
         resumo['janelas'][nome] = {'inicio': str(d0), 'fim': str(d1), 'dias': dias,
-                                   'regioes': regs, 'frases': linhas, 'destaques': dest}
+                                   'regioes': regs, 'frases': linhas, 'destaques': dest,
+                                   'el_nino': el_nino}
         print(f'✅ {nome} ({d0} a {d1}): ' + ' | '.join(x['texto'] for x in dest), flush=True)
         for l in linhas:
             print(f'      {l["regiao"]}: {l["texto"]}', flush=True)
