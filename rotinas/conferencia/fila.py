@@ -72,6 +72,10 @@ TAREFAS = [
     {'id': 'd19', 'nome': 'D19: teste retrospectivo do RONI estimado',
      'cmd': PY + ['rotinas/roni/d19_roni_estimado.py'], 'min': 5, 'depois_de': 'd19_dados',
      'resultado': 'rotinas/resultados/roni/D19_RESULTADOS.md'},
+    # [30/11] D17, emenda 1 (1961-2026): chuva diária do SAB e do ERA5-Land nos pixels dos pluviômetros da ANA; os
+    # dados diários ficam fora do repositório (grandes/, artefato do GitHub que a rodada seguinte baixa)
+    {'id': 'd17_pixels', 'nome': 'D17: chuva diária do SAB (1961-2026) e do ERA5-Land (1981-2026) nos pixels dos pluviômetros',
+     'cmd': PY + ['pesquisa/chuva/d17_pixels.py'], 'min': 60, 'parcial': True},
     {'id': 'd11s_extrair', 'nome': 'D11 emenda 2: sensibilidade do limite do fator (1981-2018)',
      'cmd': PY + ['pesquisa/escoamento/d11_extrair.py'], 'env': {'D11_SENSIBILIDADE': '1'}, 'min': 30, 'parcial': True},
     {'id': 'd11s_metricas', 'nome': 'D11 emenda 2: relato da sensibilidade',

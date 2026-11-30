@@ -56,6 +56,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python -W ignore rotinas/conferencia/fila.py
 
+      - name: Guardar os dados grandes (artefato; a rodada seguinte baixa o último)
+        if: always() && hashFiles('grandes/**/*.npz') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: grandes-${{ github.run_id }}
+          path: grandes/
+          retention-days: 30
+          compression-level: 0
+
       - name: Apagar a credencial da máquina
         if: always()
         run: rm -f ~/.config/earthengine/credentials
