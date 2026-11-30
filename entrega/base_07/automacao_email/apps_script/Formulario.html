@@ -318,7 +318,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
   </div>
 </section>
 <header class="hero">
-  <!-- enfeite: barras de chuva e curva de temperatura -->
+  <!-- enfeite: barras de precipitação e curva de temperatura -->
   <div class="hero-in">
     <div class="hero-texto">
       <span class="marca"><span class="selo">SAB</span>Pedido de dados por e&#8209;mail</span>
@@ -461,7 +461,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
     <section class="bloco" aria-labelledby="t-vars">
       <div class="cab">
         <span class="passo" id="p3"><span class="n">3</span><svg class="ico"><use href="#i-check"/></svg></span>
-        <div><span class="etapa">Etapa 3 de 4</span><h2 id="t-vars">Variáveis e formato</h2><p>Chuva, temperatura, ar, evapotranspiração e solo.</p></div>
+        <div><span class="etapa">Etapa 3 de 4</span><h2 id="t-vars">Variáveis e formato</h2><p>Precipitação, temperaturas, umidade do ar, radiação solar, evapotranspiração e solo.</p></div>
       </div>
       <div class="todas">
         <label><input type="checkbox" id="todas" checked> Todas as variáveis</label>
@@ -657,7 +657,7 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
   });
   $('estados-grade').innerHTML = g;
   // variáveis em grupos (pelo código da rotina; código desconhecido vai para "Outras")
-  var GRUPOS = [['agua', 'gota', 'Chuva e água', ['pr', 'ce', 'rsup', 'rsub']],
+  var GRUPOS = [['agua', 'gota', 'Precipitação e escoamento', ['pr', 'ce', 'rsup', 'rsub']],
     ['temp', 'termo', 'Temperatura', ['tmax', 'tmin', 'amp', 'tsolo', 'tfolha']],
     ['ar', 'vento', 'Ar e radiação', ['ur', 'vento', 'rad', 'dpv']],
     ['ar', 'sol', 'Evapotranspiração e balanço', ['etp', 'etr', 'transp', 'def']],

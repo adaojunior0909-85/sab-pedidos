@@ -1,5 +1,8 @@
 /**
- * SAB: ENVIO DOS DADOS POR E-MAIL (Apps Script da planilha de respostas do formulário). Versão 2026.12.02
+ * SAB: ENVIO DOS DADOS POR E-MAIL (Apps Script da planilha de respostas do formulário). Versão 2026.12.03
+ * [2026.12.03] NOMES DAS VARIÁVEIS PELO DICIONÁRIO DO SAB (precipitação efetiva, temperatura máxima/mínima do ar,
+ *   velocidade do vento a 2 m, evapotranspiração de referência, umidade volumétrica do solo...); os nomes antigos
+ *   continuam aceitos (CONFIG.VARIAVEIS_ANTIGAS).
  * [2026.12.02] CONTADOR DE ACESSOS DA PÁGINA: cada abertura da página de pedido soma 1 na linha do dia da aba "Acessos"
  *   da planilha (só a data e o número; nenhum dado da pessoa, nem e-mail, nem IP: dentro da LGPD). Se a planilha estiver
  *   ocupada (trava por 2 s) ou der erro, aquela abertura não é contada e a página abre do mesmo jeito.
@@ -133,14 +136,21 @@ const CONFIG = {
             'Sudeste': ['Espírito Santo', 'Minas Gerais', 'Rio de Janeiro', 'São Paulo'],
             'Sul': ['Paraná', 'Rio Grande do Sul', 'Santa Catarina']},
   // rótulo no formulário -> código da rotina (sem vírgulas: o Forms junta as caixas marcadas com ", ")
-  VARIAVEIS: [['Todas as variáveis', 'todas'], ['Precipitação (mm)', 'pr'], ['Chuva efetiva (mm)', 'ce'],
+  VARIAVEIS: [['Todas as variáveis', 'todas'], ['Precipitação (mm)', 'pr'], ['Precipitação efetiva (mm)', 'ce'],
     ['Escoamento superficial (mm)', 'rsup'], ['Escoamento subsuperficial (mm)', 'rsub'],
-    ['Temperatura máxima (°C)', 'tmax'], ['Temperatura mínima (°C)', 'tmin'], ['Amplitude térmica (°C)', 'amp'],
-    ['Temperatura do solo (°C)', 'tsolo'], ['Temperatura de superfície (°C)', 'tfolha'],
-    ['Umidade relativa do ar (%)', 'ur'], ['Vento a 2 m (m/s)', 'vento'], ['Radiação solar (MJ/m²)', 'rad'],
-    ['Evapotranspiração potencial (mm)', 'etp'], ['Evapotranspiração real (mm)', 'etr'],
+    ['Temperatura máxima do ar (°C)', 'tmax'], ['Temperatura mínima do ar (°C)', 'tmin'],
+    ['Amplitude térmica do ar (°C)', 'amp'], ['Temperatura do solo (°C)', 'tsolo'],
+    ['Temperatura de superfície da folha (°C)', 'tfolha'], ['Umidade relativa do ar (%)', 'ur'],
+    ['Velocidade do vento a 2 m (m/s)', 'vento'], ['Radiação solar (MJ/m²)', 'rad'],
+    ['Evapotranspiração de referência (mm)', 'etp'], ['Evapotranspiração real (mm)', 'etr'],
     ['Transpiração (mm)', 'transp'], ['Déficit hídrico (mm)', 'def'], ['Déficit de pressão de vapor (kPa)', 'dpv'],
-    ['Umidade do solo de 0 a 5 cm (m³/m³)', 'us5'], ['Umidade do solo de 0 a 100 cm (m³/m³)', 'us100']],
+    ['Umidade volumétrica do solo de 0 a 5 cm (m³/m³)', 'us5'],
+    ['Umidade volumétrica do solo de 0 a 100 cm (m³/m³)', 'us100']],
+  // [2026.12.03] nomes antigos (antes do dicionário do SAB): continuam valendo para formulários e páginas antigos
+  VARIAVEIS_ANTIGAS: [['Chuva efetiva (mm)', 'ce'], ['Temperatura máxima (°C)', 'tmax'], ['Temperatura mínima (°C)', 'tmin'],
+    ['Amplitude térmica (°C)', 'amp'], ['Temperatura de superfície (°C)', 'tfolha'], ['Vento a 2 m (m/s)', 'vento'],
+    ['Evapotranspiração potencial (mm)', 'etp'], ['Umidade do solo de 0 a 5 cm (m³/m³)', 'us5'],
+    ['Umidade do solo de 0 a 100 cm (m³/m³)', 'us100']],
   // rótulo no formulário -> fmt do código (sem vírgulas)
   FORMATOS: [['CSV (abre em qualquer programa; no Excel siga as instruções do e-mail)', 'csv'],
              ['Excel (.xlsx) com os números prontos para usar', 'xlsx'], ['CSV e Excel (.xlsx)', 'ambos']],
@@ -1207,7 +1217,7 @@ function montarCodigo_(v, agora) {
 
   // variáveis, filtro ENSO e formato
   const mapa = {};
-  CONFIG.VARIAVEIS.forEach(function (par) { mapa[par[0]] = par[1]; });
+  CONFIG.VARIAVEIS.concat(CONFIG.VARIAVEIS_ANTIGAS || []).forEach(function (par) { mapa[par[0]] = par[1]; });
   let cods = separar_(v.variaveis).map(function (x) { return mapa[x]; }).filter(function (x) { return x; });
   if (!cods.length || cods.indexOf('todas') !== -1) cods = ['todas'];
   const nVars = cods[0] === 'todas' ? 'todas as variáveis' : cods.length + ' variável(is)';
@@ -1500,7 +1510,7 @@ function montarFormulario(limiteMs) {
     'trimestres seguidos, como no painel SAB); os dias de previsão entram sempre.');
   enso.setChoiceValues(CONFIG.ENSO.map(function (p) { return p[0]; }));
   const resol = escolha(T.resolucao).setRequired(true)
-    .setHelpText('Mensal: somas (chuva, evapotranspiração) e médias (temperaturas, umidade) de cada mês.');
+    .setHelpText('Mensal: somas (precipitação, evapotranspiração) e médias (temperaturas, umidade relativa do ar) de cada mês.');
   resol.setChoiceValues(['Diária', 'Mensal']);
   const formato = escolha(T.formato).setRequired(true).setHelpText(
     'CSV: texto com ponto decimal, abre em qualquer programa (no Excel, siga as instruções que vão no e-mail). ' +
