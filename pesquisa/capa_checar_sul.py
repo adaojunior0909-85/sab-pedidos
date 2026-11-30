@@ -42,11 +42,15 @@ def main():
     print(f'Fontes dos dias do SAB: {sab.aggregate_histogram("fonte").getInfo()}')
     print(f'Dias com dado: SAB {sab.size().getInfo()}, ERA5-Land {era.size().getInfo()}, CHIRPS {chirps.size().getInfo()}, '
           f'IMERG meias-horas {imerg_hh.size().getInfo()} (de {48 * len(dias)})')
+    n_chirps = chirps.size().getInfo()
     linhas = ['| Caixa | SAB | ERA5-Land bruto | IMERG | CHIRPS (dias) |', '|---|---|---|---|---|']
     for nome, bb in CAIXAS.items():
         g = ee.Geometry.Rectangle(bb)
         v = {}
         for k, col in (('SAB', sab), ('ERA5', era), ('IMERG', imerg), ('CHIRPS', chirps)):
+            if k == 'CHIRPS' and n_chirps == 0:      # o CHIRPS sai com ~3 semanas de atraso
+                v[k] = float('nan')
+                continue
             x = col.sum().reduceRegion(ee.Reducer.mean(), g, 11132, maxPixels=1e9).get('pr_mm')
             v[k] = ee.Number(ee.Algorithms.If(x, x, -1)).getInfo()
         nch = chirps.size().getInfo()
