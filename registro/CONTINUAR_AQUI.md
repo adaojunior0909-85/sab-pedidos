@@ -30,6 +30,18 @@
   painel https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab ; Forms (reserva)
   https://docs.google.com/forms/d/e/1FAIpQLSc8hJszkC52uXCeDFZMgnkS90eJziTWbFfFlu54Mlhg3USuzQ/viewform
 
+## 30/11, 13h–14h30 (Brasília): página com logos, contador de acessos, D14/D20/D22, PR #17
+- **Página de pedido:** faixa de logos no topo (UTFPR, PPGAG, LabSpec, NUBRAVA; PNG em
+  `entrega/base_07/automacao_email/apps_script/logos/`; quadradas com 116 px, UTFPR 69 px). O responsável já colou e
+  implantou uma versão (viu as logos no link); a versão final do Formulario.html foi enviada.
+- **Apps Script 2026.12.02** (`Codigo.gs`, enviado): contador de acessos na aba "Acessos" (data e número; sem dado
+  pessoal); teste `teste_acessos_gs.js`. Falta o responsável colar o Codigo.gs e fazer Nova versão.
+- **D20:** extração pronta; emenda 2 (estado no fim da janela, fator do pixel), mostrada pelo sintético; disparado
+  so=d20_extrair,d20_analise (busca o estado das 12h UTC e analisa).
+- **D14 e D22-A:** `pesquisa/escoamento/d14_d22.py` (GLEAM do CAMELS-BR baixado do Zenodo); esperam o D12 (so=d14_d22).
+- **D15:** MODIS 2026 faltava; corrigido; so=d15_extrair,d15_analise rodando.
+- **PR adaojunior0909-85/sab-pedidos#17** (D16 → main) aberto; o responsável junta.
+
 ## 30/11, 12h–12h40 (Brasília): adiantado o que dava
 - **D13 Etapa A pronta** (`pesquisa/resultados_d13/ETAPA_A.md`): o U0 falha nas condições físicas nas 3 rotas; a
   previsão GFS fica no teto em ~50% dos dias (0–5 cm), parada em 67% dos dias de chuva, 53% acima da porosidade.
