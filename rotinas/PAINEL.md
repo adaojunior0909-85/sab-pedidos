@@ -1,11 +1,11 @@
 # Painel de controle das rotinas automáticas do SAB
 
-Atualizado em 29/11/2026 20:48 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
+Atualizado em 29/11/2026 21:14 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
 
 | Rotina | Quando roda | Última execução | Situação | Resumo |
 |---|---|---|---|---|
 | Conferência da gravação (o motor gravou?) | toda segunda-feira, 14h29 | 24/11/2026 20:27 | ✅ | 343 dias de 2026 (319 ERA5 até 2026-11-15, 24 GFS até 2026-12-09); dia 2026-11-24 gravado há 11 h; versões {'V1.6': 343}; histórico intocado |
-| RONI do mês (02_auditoria_roni_cpc.py) | todo dia 11, 10h23 | 24/11/2026 21:14 | ✅ | asset RONI_CPC_v6 regravado e conferido (921 estações) |
+| RONI do mês (02_auditoria_roni_cpc.py) | todo dia 11, 10h23 | 29/11/2026 21:14 | ✅ | teste (só auditoria; GRAVAR_ASSET = False): rodou sem erro; nada foi gravado |
 | K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 26/11/2026 20:02 | 👀 | 345 dias de 2026 (até 2026-12-11); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK |
 | Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 29/11/2026 17:15 | ✅ | fotografia de 2026-11-29: 23 dias GFS (2026-11-22 a 2026-12-14) e a persistência (2026-11-21) |
 | Conferência final (validações, escoamento e K26 de 1961 até a previsão) | de 2 em 2 horas, 10h17 a 20h17, até a fila acabar (depois desliga sozinha) | 29/11/2026 20:48 | ⏳ | 11 de 17 tarefas prontas |
@@ -21,11 +21,13 @@ Atualizado em 29/11/2026 20:48 (Brasília). Cada rotina roda sozinha no GitHub A
 
 ### RONI do mês (02_auditoria_roni_cpc.py)
 
-✅ 24/11/2026 21:14 (Brasília)
+✅ 29/11/2026 21:14 (Brasília)
 
-- asset RONI_CPC_v6 regravado e conferido (921 estações)
+- teste (só auditoria; GRAVAR_ASSET = False): rodou sem erro; nada foi gravado
 - Estações acrescentadas do arquivo do CPC: [[2026, 'ASO', 1.97, 2.0]]
-- Resultados: `rotinas/resultados/roni/2026-11-24`
+- ONI réplica × oficial (base exata): viés +0.01 °C, maior diferença 0.50, mesma fase em 94%
+- ONI × RONI: mesma fase em 83% de 921 trimestres; 54 trecho(s) com fase diferente
+- Resultados: `rotinas/resultados/roni/2026-11-29`
 
 ### K26, rodada 1 (2026 inteiro, só leitura)
 
