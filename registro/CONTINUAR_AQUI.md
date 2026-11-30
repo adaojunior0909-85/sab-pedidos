@@ -30,6 +30,17 @@
   painel https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab ; Forms (reserva)
   https://docs.google.com/forms/d/e/1FAIpQLSc8hJszkC52uXCeDFZMgnkS90eJziTWbFfFlu54Mlhg3USuzQ/viewform
 
+## 30/11, 04h50: pausa até a renovação do limite (retomada agendada para 09h37 de Brasília)
+- **Rodando no GitHub (validacoes-2):** auditoria geral das 19 variáveis (run 46371381944) e validação do escoamento
+  contra os rios (run 46373297757). Se alguma sair com código 3 (parcial), disparar de novo o rotina_conferencia.yml com
+  so=auditoria_geral ou so=d9_extrair,d9_metricas.
+- **Falta o responsável:** colar o painel **2026.12.2 PRONTO** (só a busca: botão Buscar, sem a lista suspensa) e
+  ATUALIZAR O APP (Apps → lápis → conteúdo do editor → Update; abrir o link em janela anônima). O app parecia o antigo
+  porque salvar o script não atualiza o app.
+- **Depois:** explicar os resultados (método do escoamento; problemas novos → PLANO_SAB_V2.md), pacote V1.8 (todas as
+  correções de 2026), script do D8 antes de ~03/12 (lembrete 01/12 10h07), D10 etapa 1.
+- Todos os links: `registro/LINKS.md`.
+
 ## RESUMO DE 29/11/2026, ~22h40 (leia primeiro; conversa session_01SALJFdnT7ebSmQgmhWUJcL)
 **Feito nesta conversa (nada gravado no banco; nada juntado na main):**
 - **K26 de 2026 destravada**: a fila não conseguia subir arquivos > 100 MB (K26_R_serie.csv 135 MB) e repetia a K26
