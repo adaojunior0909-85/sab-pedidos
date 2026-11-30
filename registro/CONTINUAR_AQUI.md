@@ -1,5 +1,12 @@
 # Para continuar numa conversa nova (estado em 30/11/2026, ~09h de Brasília)
 
+## 30/11, 20h40: D12, D14 e D22 (etapa A) concluídos
+- D12: fica o M0. Melhor modelo M2: KGE mediano 0,44 → 0,74 no Brasil, mas piora a Amazônia e o Nordeste atlântico
+  (regra da seção 7).
+- D14: fica o T0. T2: |viés| 8,4% → 4,4% (V1), sem cair os 5 pontos em todos os testes.
+- D22 etapa A: resíduo 40 mm/ano (+3%) no Brasil; Norte 212 mm (+11%), Sul 12 mm (+1%). B1 e B2 vêm depois.
+- Rodando: D13 etapa B (autorizada às 20h20).
+
 ## 30/11, 20h20: estado para a outra conta
 - Regra 0 em vigor: qualquer alteração precisa do "pode" do responsável.
 - Rodando: `d13_etapaB` (autorizada e disparada às 20h20) e `d12_treino,d14_d22` (disparada às 19h50).

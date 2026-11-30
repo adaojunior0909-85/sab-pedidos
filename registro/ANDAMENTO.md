@@ -1,6 +1,6 @@
 # Andamento das auditorias e correções do SAB
 
-Atualizado em **30/11/2026, 20h20 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
+Atualizado em **30/11/2026, 20h40 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
 ## ✅ Concluídos
@@ -13,6 +13,9 @@ Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actio
 | D13, etapa A | Umidade do solo entregue hoje | **Precisa corrigir**: a previsão GFS trava no teto em ~50% dos dias; o histórico e 2026 também falham nas condições físicas |
 | D15 | Temperatura do solo e da folha | **Nível de 2026 fica** (o GLDAS diz −0,8 °C e o satélite MODIS diz +1,6 °C: as referências discordam). **Previsão desses dias**: a regressão erra metade da persistência → segue para o teste com a previsão GFS real |
 | D16 | Vento "previsível demais" na previsão estendida | Fica no piloto, **com aviso** (PR #17 juntado) |
+| D12 | Escoamento treinado com a vazão de 897 bacias | **Fica o atual (M0)**: o melhor modelo (KGE 0,44 → 0,74 no Brasil) piora a Amazônia e o Nordeste atlântico |
+| D14 | Evapotranspiração real contra o balanço das bacias | **Fica a atual (T0)**: o T2 baixa o viés de 8,4% para 4,4%, mas não cai os 5 pontos em todos os testes |
+| D22, etapa A | Quanto o balanço hídrico não fecha | Sobram 40 mm/ano (+3% da precipitação) no Brasil; Norte 212 mm (+11%), Sul 12 mm (+1%) |
 | D19 | RONI estimado nos meses sem número do NOAA | **Fica o atual** |
 | D20 | O mesmo "dia" (12h–12h UTC) para todas as variáveis | **Fica como hoje** (a mudança não melhora o bastante) |
 | Página e painel | Logos, duas portas, contador de acessos, gráficos no painel 2026.12.3 | **No ar** (implantado pelo responsável) |
@@ -21,7 +24,7 @@ Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actio
 
 | Protocolo | O que está fazendo | Depois |
 |---|---|---|
-| D12 | Extração pronta (65 anos, 897 bacias); treino disparado em 30/11, 19h50 (`so=d12_treino,d14_d22`) | Decisão do escoamento; D14 (evapotranspiração real) e D22 (balanço) |
+
 | D13 | Dias de 2015–2023 prontos; etapa B disparada em 30/11, 20h20 (autorizada) | Escolhe o método de correção da umidade volumétrica do solo |
 | D17 / D21 | ✅ Concluídos: fica o X1 com aviso nos extremos; fica o F0 (sem fusão) | Levar ao ESTATISTICAS |
 | D23 | ✅ Concluído (diário e mensal); ressalva: 1961–2025 não é independente (BR-DWGD usa essas estações) | Separar 2026; emenda 1 com ERA5-Land, GLDAS, CHIRPS etc. |
