@@ -37,11 +37,9 @@
   "inicio": "25/11 04:15"
  },
  "resolucao": {
-  "situacao": "pendente",
-  "tentativas": 0,
-  "inicio": "30/11 07:02",
-  "fim": "30/11 12:17",
-  "codigo": "tempo"
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "30/11 12:18"
  },
  "multifonte_gldas21": {
   "tentativas": 1,
@@ -220,5 +218,117 @@
   "tentativas": 1,
   "situacao": "rodando",
   "inicio": "30/11 06:55"
+ },
+ "d9b_analise": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 07:02",
+  "fim": "30/11 07:02",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "d12_estaticos": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 07:29"
+ },
+ "d13_extrair": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 07:42"
+ },
+ "hist_d9": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 07:48",
+  "fim": "30/11 07:51",
+  "minutos": 2,
+  "codigo": 0
+ },
+ "hist_d11": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 07:51"
+ },
+ "hist_escoamento": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 07:54",
+  "fim": "30/11 07:54",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "d13_censo": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 07:54"
+ },
+ "censo_escoamento": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 07:57",
+  "fim": "30/11 11:40",
+  "minutos": 223,
+  "codigo": 0
+ },
+ "d11s_extrair": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 08:11",
+  "fim": "30/11 08:17",
+  "minutos": 5,
+  "codigo": 0
+ },
+ "d11s_metricas": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 08:17",
+  "fim": "30/11 08:17",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "d19_dados": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 08:37",
+  "fim": "30/11 08:37",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "d19": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 08:37",
+  "fim": "30/11 08:37",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "d17_pixels": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 09:02"
+ },
+ "d12_extrair": {
+  "tentativas": 3,
+  "situacao": "falhou",
+  "inicio": "30/11 09:08",
+  "fim": "30/11 09:10",
+  "minutos": 2,
+  "codigo": 1
+ },
+ "d15_extrair": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 11:43"
+ },
+ "d17_postos": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 11:44"
+ },
+ "d13_diario": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 12:14"
  }
 }
