@@ -58,3 +58,9 @@ Fixadas antes de abrir as séries (só o inventário foi visto: 20.847 postos de
 - **Parte H (só relato, vai ao D10 e ao SAB_V2):** BR ÷ posto do Rx1day, Rx3day, p95, p99 e dias ≥ 50 mm por década e
   região; **fator de redução por área:** nos pixels com ≥ 2 postos válidos nos mesmos meses, Rx1day da média dos postos ÷
   média dos Rx1day de cada posto (por região) — o quanto um pixel de ~11 km "deveria" ficar abaixo do posto isolado.
+
+## Emenda 3 (30/11/2026, antes de olhar qualquer dado): o X2 sem degrau no p90
+Escrito como na emenda 2, o mapeamento leva o p90 do X1 direto ao p90 do BR-DWGD: os dias logo abaixo do p90 ficam
+iguais e os logo acima saltam (e a ordem dos valores pode se inverter). Passa a ser feito pela **razão**: X2 = X1 × r(X1),
+com r = 1 até o p90 do X1, r = q_BR(L) ÷ q_X1(L) nos níveis 91, …, 99, 99,5 e 99,9, linear (em mm) entre eles e
+constante acima do 99,9. Contínuo no p90; o resto da emenda 2 fica igual.
