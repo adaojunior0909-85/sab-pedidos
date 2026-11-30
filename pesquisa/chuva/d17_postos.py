@@ -14,6 +14,7 @@ import os
 import re
 import sys
 import time
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
@@ -30,6 +31,7 @@ DADOS = os.path.join(RAIZ, 'pesquisa', 'dados', 'd17')
 X0, Y0, DX = -73.9000015258789, 5.400000095367432, 0.09999847412109375   # sab_pedido.TRANSFORM
 DIA0 = date(1961, 1, 1).toordinal()
 NDIAS = date(2026, 12, 31).toordinal() - DIA0 + 1
+PERIODO = {}
 
 
 def inventario():
@@ -68,9 +70,18 @@ def inventario():
     return d
 
 
-def serie(cod):
-    s = D.baixar(f'{D.API}/HidroSerieHistorica?codEstacao={cod}&dataInicio=01/01/1961&dataFim=31/12/2026&tipoDados=2'
-                 '&nivelConsistencia=')
+def _url(cod, a0, a1):
+    return (f'{D.API}/HidroSerieHistorica?codEstacao={cod}&dataInicio=01/01/{a0}&dataFim=31/12/{a1}'
+            '&tipoDados=2&nivelConsistencia=')
+
+
+def serie(cod, a0=1961, a1=2026):
+    """A série no período do inventário; se o servidor estourar o tempo (504), em blocos de 10 anos."""
+    try:
+        with urllib.request.urlopen(_url(cod, a0, a1), timeout=120) as r:
+            s = r.read().decode('utf-8', errors='replace')
+    except Exception:  # noqa: BLE001
+        s = ''.join(D.baixar(_url(cod, b0, min(b0 + 9, a1))) for b0 in range(a0, a1 + 1, 10))
     val = np.full(NDIAS, -1, np.int16)      # décimos de mm; -1 = sem valor
     st = np.zeros(NDIAS, np.int8)
     niv = {}
@@ -108,12 +119,15 @@ def series(inv, workers=int(os.environ.get('D17_WORKERS') or 6)):
     vazios_arq = os.path.join(LOCAL, 'sem_dados.txt')
     vazios = set(int(x) for x in open(vazios_arq).read().split()) if os.path.exists(vazios_arq) else set()
     falta = [c for c in inv[inv.candidato].codigo if c not in feitos and c not in vazios]
+    ini = pd.to_numeric(inv.inicio, errors='coerce').fillna(1961).clip(1961, 2026).astype(int)
+    fim = pd.to_numeric(inv.fim, errors='coerce').fillna(2026).clip(1961, 2026).astype(int)
+    PERIODO.update({c: (a, max(a, b)) for c, a, b in zip(inv.codigo, ini, fim)})
     print(f'   séries: {len(feitos)} prontas, {len(vazios)} sem dados, {len(falta)} faltam', flush=True)
     seguidas, t0 = 0, time.time()
 
     def um(cod):
         try:
-            return cod, serie(cod)
+            return cod, serie(cod, *PERIODO.get(cod, (1961, 2026)))
         except RuntimeError:
             return cod, None
 
