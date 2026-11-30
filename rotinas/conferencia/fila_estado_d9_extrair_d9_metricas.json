@@ -195,7 +195,10 @@
  },
  "d9_metricas": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 04:28"
+  "situacao": "ok",
+  "inicio": "30/11 04:28",
+  "fim": "30/11 04:28",
+  "minutos": 0,
+  "codigo": 0
  }
 }
