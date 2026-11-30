@@ -7,6 +7,13 @@
 - **Diff:** 46 linhas removidas e 257 incluídas. Todas estão marcadas com `// [V4 <ID>]` ou ficam dentro de um bloco marcado. O resto está byte a byte igual, inclusive os espaços no fim de linha.
 - **Teste offline:** `/home/claude/sab/v4/testes/teste_06_enso.js` (Node). O teste foi escrito em JS e não em Python, como pedia a tarefa, para extrair e executar o código do próprio painel.
 
+## 2026.12.2 (30/11/2026)
+- Só a interface da busca de município, a pedido do responsável ("não lembrei que precisava dar Enter"; "usar um ou
+  outro, está confuso"): botão **🔍 Buscar** ao lado da caixa (o Enter também busca; o Earth Engine não avisa a cada
+  letra), frase de instrução, aviso "Carregando os municípios..." e a lista suspensa com "+ Adicionar" fora da tela.
+- Nenhuma conta muda: fora da tela dos municípios o painel é idêntico ao 2026.12.1, e as funções de busca e de
+  adicionar são as mesmas (teste: `testes/teste_06_2026_12_2.py`). A K16 v8.1 continua valendo.
+
 ## 2026.12.1 (30/11/2026)
 - Mapa de municípios FAO/GAUL/2025 (`CFG.assets`, `CFG.gaul` = GAUL0/1/2_NAME), sem a feição `Waterbody`.
 - Busca de município: caixa "Buscar: parte do nome + Enter" e botões com as cidades que batem (até 15), sem ligar para acento.
