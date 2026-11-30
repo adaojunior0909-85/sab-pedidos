@@ -108,6 +108,10 @@ auditorias do pacote inteiro. A simulação de 30/11 08h (sab-motor run 46405222
 | **D17** | extremos de chuva em 2026 | protocolo fixado |
 | **D18** | UR e VPD da previsão × estações (veto do D8) | protocolo fixado; espera dados de dezembro do INMET |
 | **D19** | RONI estimado nos meses sem CPC | protocolo fixado |
+| **D20** | o mesmo "dia" (12–12 UTC) para todas as variáveis | protocolo fixado |
+| **D21** | chuva de 2026 juntada aos pluviômetros da ANA, dia a dia | protocolo fixado |
+| **D22** | balanço hídrico fechado (chuva = ET + escoamentos + água do solo) | protocolo fixado; etapa A usa os dados do D12 |
+| (próximos) | correção pela altitude; conferência diária de picos isolados; faixa de incerteza; previsão por conjunto (GEFS) | a abrir |
 
 ## Regra: só limites físicos (30/11/2026, decisão do responsável)
 "Como limitar algo climático e físico?" No SAB_V2 **nenhuma variável física tem limite estatístico arbitrário**; só
