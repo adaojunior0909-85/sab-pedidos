@@ -105,7 +105,30 @@ def encadear(cad):
         open(p, 'a', encoding='utf-8').write('**Próximos passos planejados:** ' + '; '.join(aguardando) + '.\n')
 
 
+def resumo_resultados():
+    """registro/RESUMO_RESULTADOS.md: a decisão de cada teste de todas as variáveis (seção "## Decisão" de cada arquivo
+    de pesquisa/resultados_*/), para o responsável e o Claude só lerem. Gerado sozinho; nada é decidido aqui."""
+    import re
+    L = ['# Resumo de todos os resultados (gerado sozinho a cada 3 h; só leitura)', '',
+         f'Atualizado em {datetime.now(BRT).strftime("%d/%m/%Y %H:%M")} (Brasília). Cada linha é a seção "Decisão" de um '
+         'arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.', '',
+         '| Teste | Arquivo | Decisão |', '|---|---|---|']
+    n = 0
+    for arq in sorted(glob.glob(os.path.join(RAIZ, 'pesquisa', 'resultados_*', '*.md'))):
+        txt = open(arq, encoding='utf-8', errors='replace').read()
+        m = re.search(r'^## Decis[^\n]*\n+(.+?)(?:\n\n|\Z)', txt, re.S | re.M)
+        if not m:
+            continue
+        dec = ' '.join(m.group(1).split()).replace('|', '/')[:400]
+        teste = os.path.basename(os.path.dirname(arq)).replace('resultados_', '').upper()
+        L.append(f'| {teste} | `{os.path.relpath(arq, RAIZ)}` | {dec} |')
+        n += 1
+    open(os.path.join(RAIZ, 'registro', 'RESUMO_RESULTADOS.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    print(f'resumo: {n} decisões')
+
+
 if __name__ == '__main__':
     c = cadeias()
     painel(c)
     encadear(c)
+    resumo_resultados()

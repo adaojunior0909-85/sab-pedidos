@@ -40,3 +40,15 @@ Se mais de um passar, fica o de menor |viés|.
 - Como o T1 e o T2 só mudam o nível (fator por bacia-ano), a correlação das anomalias mensais não muda (condição 2
   cumprida por construção; relatada). Teste sintético passou (T0 com −20% planted: T2 recupera em V1, V2, V3 e V5; T1
   não corrige quando a região inteira fica de fora, como devia).
+
+## Emenda 2 (30/11/2026, 21h, autorizada pelo responsável; ANTES de baixar qualquer vazão de 2019–2025): teste V4
+O T0 continua o resultado da rodada anterior; a regra antiga não muda. O T2 passa por um teste novo, em dados nunca
+vistos, com a regra fixada aqui.
+- **V4:** anos hidrológicos (out–set) de 2019/20 a 2024/25 com 12 meses de vazão da ANA (como na emenda 7 do D12) e
+  do SAB; ET_bal = precipitação − vazão. O T2 é treinado com todas as bacias e anos do CAMELS (1961–2018), depois
+  ET ≤ ETo.
+- **O T2 é adotado no SAB_V2 se, em V4:**
+  1. a mediana do |viés| anual no Brasil cair pelo menos 2 pontos **e** pelo menos 20% do valor do T0;
+  2. nenhuma região hidrográfica com ≥ 5 bacias piorar mais de 3 pontos.
+  Senão, fica o T0.
+- Saída: `pesquisa/resultados_d14/V4.md`, escrita sozinha pela fila (`so=d12_d14_v4`).

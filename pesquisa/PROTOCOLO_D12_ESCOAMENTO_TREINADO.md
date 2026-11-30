@@ -149,3 +149,22 @@ O SAB começa em 01/01/1961; 1960 não existe na grade (a extração quebrava em
 - **V4** (vazão da ANA 2019–2025) fica fora desta rodada; a regra vale em V2, V3 e V5 (V5 sem o item 1, como na emenda 4).
 - Teste sintético (seção 8) passou: com um fator conhecido dependente da umidade, o KGE mediano em V2 vai de 0,75 (M0)
   a 0,99 (M2); com rios = M0, fica igual (0,992 × 0,992).
+
+## Emenda 7 (30/11/2026, 21h, autorizada pelo responsável; ANTES de baixar qualquer vazão de 2019–2025): teste V4
+O responsável viu a decisão da seção 7 (fica o M0) e perguntou se a melhora do M2 compensa. A regra da seção 7 **não
+muda**: o M0 continua o resultado desta rodada. Para não escolher o resultado depois de ver os números, o M2 passa por
+um teste novo, em dados que ninguém olhou, com a regra fixada aqui. A regra serve ao uso real: o modelo final é
+treinado com todas as bacias e regiões.
+- **V4:** vazão mensal da ANA (HidroSerieHistorica, tipo 3, média do mês; em cada mês fica o nível de consistência mais
+  alto), 2019–2025, nos postos do CAMELS-BR, convertida em mm pela área (`area_gsim`). Entram as bacias de avaliação
+  com ≥ 36 meses de vazão.
+- **Treino:** M2 (mesmos hiperparâmetros e entradas do núcleo) com as 897 bacias e todos os meses com vazão do CAMELS
+  (1961–2018). **Física:** o total simulado no mês fica ≤ a precipitação do mês (relatar quantos meses foram cortados).
+- **O M2 é adotado no SAB_V2 se, em V4:**
+  1. a mediana do KGE no Brasil subir pelo menos 0,05 sobre o M0;
+  2. nenhuma região hidrográfica com ≥ 5 bacias ficar com a mediana do KGE mais de 0,05 abaixo do M0;
+  3. nenhuma região do IBGE ficar com a mediana do KGE mais de 0,05 abaixo do M0;
+  4. a mediana do |viés| no Brasil não piorar, e em nenhuma região hidrográfica piorar mais de 10 pontos.
+  Senão, fica o M0. A tolerância de 0,05 (e não 0,02) é fixada antes porque o V4 tem só 7 anos por bacia.
+- Teste sintético antes (o M2 com o fator verdadeiro tem de passar; o M2 igual ao M0 não pode passar no item 1).
+- Saída: `pesquisa/resultados_d12/V4.md`, escrita sozinha pela fila (`so=d12_d14_v4`).
