@@ -239,11 +239,8 @@
   "codigo": 0
  },
  "d12_extrair": {
-  "tentativas": 1,
-  "situacao": "pendente",
-  "inicio": "30/11 09:05",
-  "fim": "30/11 09:06",
-  "minutos": 2,
-  "codigo": 1
+  "tentativas": 2,
+  "situacao": "rodando",
+  "inicio": "30/11 09:06"
  }
 }
