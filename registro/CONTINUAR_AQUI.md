@@ -16,6 +16,17 @@
 - **Proposta aberta (versão futura, com K16):** a estimativa OISST do RONI dos meses sem CPC sai inflada (ASO: 2,3 x 2,0
   do CPC); descontar o desvio recente OISST - CPC.
 
+## 30/11, madrugada (depois da atualização acima)
+- **SAB_V2 autorizado** (regra nova acima; `pesquisa/PLANO_SAB_V2.md`): correções e auditoria em TODAS as variáveis.
+- **D9** (escoamento superficial ≤ chuva): protocolo + auditoria bruto × gravado × entregue (`pesquisa/resultados_d9/AUDITORIA.md`);
+  a validação contra o CAMELS (`d9_extrair`, `d9_metricas`) só entra na fila DEPOIS que o responsável vir a auditoria.
+- **Auditoria geral** (19 variáveis, 1961–2026, `pesquisa/auditoria_v2/auditoria_geral.py`, fila `auditoria_geral`).
+- **D10** (emendas e degraus, todas as referências, INMET automáticas 2000–2026 e BDMEP 1961–2026): protocolo fixado.
+- **D8 aprovado e congelado** (branch claude/vigilant-newton-7vpy3m, PR #14 junto da rodada 3; PR #14 ainda ABERTO,
+  juntar antes de 03/12 08h17). Falta o script `rotinas/previsao/d8_analise.py` antes de ~03/12 (lembrete 01/12 10h07).
+- Página de pedido 2026.12.01c ("Sistema Agrometeorológico Brasileiro", textos centralizados, frases do topo em uma
+  linha): falta o responsável colar o `Formulario.html` novo e implantar Nova versão. P4 feito (versão 9).
+
 ## RESUMO DE 29/11/2026, ~22h40 (leia primeiro; conversa session_01SALJFdnT7ebSmQgmhWUJcL)
 **Feito nesta conversa (nada gravado no banco; nada juntado na main):**
 - **K26 de 2026 destravada**: a fila não conseguia subir arquivos > 100 MB (K26_R_serie.csv 135 MB) e repetia a K26
@@ -92,7 +103,7 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
 - Responder só em português; passo a passo clique a clique quando o responsável tiver de fazer algo.
 - Nunca pôr credenciais em arquivo ou conversa (a do Earth Engine fica só no segredo `EE_CREDENCIAL` do GitHub).
 - Não juntar nada na `main` sem o responsável pedir: abrir PR e ele faz o merge.
-- Tudo no Earth Engine é SÓ LEITURA nas validações; o histórico 1961–2025 nunca é regravado.
+- Tudo no Earth Engine é SÓ LEITURA nas validações. [30/11] O `SAB_V1` nunca é regravado; as correções vão para um `SAB_V2` em paralelo, auditado antes, em todas as variáveis (`pesquisa/PLANO_SAB_V2.md`).
 - Toda regra de decisão é fixada ANTES de rodar (está no cabeçalho de cada script).
 - Não tentar contornar sites que bloqueiam acesso (INMET).
 - **Google Drive do responsável:** entregas (pacotes `SAB_entrega_final_<data>.zip`, um arquivo só, mesma organização

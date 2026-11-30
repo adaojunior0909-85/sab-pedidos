@@ -55,6 +55,9 @@ TAREFAS = [
      'cmd': PY + ['pesquisa/escoamento/d9_auditoria.py'], 'min': 40, 'parcial': True,
      'resultado': 'pesquisa/resultados_d9/AUDITORIA.md'},
     # d9_extrair e d9_metricas entram aqui DEPOIS que o responsável vir a auditoria
+    {'id': 'auditoria_geral', 'nome': 'Auditoria geral antes do SAB_V2: bruto x gravado x entregue, 19 variáveis, 1961-2026',
+     'cmd': PY + ['pesquisa/auditoria_v2/auditoria_geral.py'], 'min': 60, 'parcial': True,
+     'resultado': 'pesquisa/auditoria_v2/AUDITORIA_GERAL.md'},
     {'id': 'metodo_2026_A', 'nome': 'As 16 variáveis: o método de 2026 aplicado a 2021-2025 (contra o BR-DWGD)',
      'cmd': PY + ['pesquisa/validar_metodo_2026.py', 'A'], 'min': 30, 'parcial': True,
      'resultado': 'pesquisa/resultados_metodo_2026/RESULTADOS_A.md'},
