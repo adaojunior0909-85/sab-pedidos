@@ -174,7 +174,10 @@
  },
  "d9_auditoria": {
   "tentativas": 2,
-  "situacao": "rodando",
-  "inicio": "30/11 03:43"
+  "situacao": "ok",
+  "inicio": "30/11 03:43",
+  "fim": "30/11 03:49",
+  "minutos": 6,
+  "codigo": 0
  }
 }
