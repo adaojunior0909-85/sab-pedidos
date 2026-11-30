@@ -372,12 +372,8 @@
   "codigo": 0
  },
  "capa_mapa": {
-  "tentativas": 1,
-  "situacao": "ok",
-  "inicio": "30/11 16:45",
-  "fim": "30/11 16:49",
-  "minutos": 5,
-  "codigo": 0
+  "tentativas": 0,
+  "situacao": "pendente"
  },
  "d17_analise": {
   "tentativas": 1,
