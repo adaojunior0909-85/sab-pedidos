@@ -99,8 +99,15 @@ console.log(JSON.stringify(out));await b.close();})();
                 un_v, un_d = ('(mm)', '(%)') if x['v'] == 0 else ('(°C)', '(°C)')
                 ok(x['paineis'][0]['rot'].endswith(un_v) and x['paineis'][1]['rot'].endswith(un_d),
                    f'{rot}: unidades dos dois painéis ({x["paineis"][0]["rot"]} | {x["paineis"][1]["rot"]})')
-                for de in J['destaques']:
-                    ok(de['texto'].split(': ', 1)[1] in x['agora'], f'{rot}: caixa Agora traz "{de["texto"][:40]}..."')
+                campo = 'precipitacao_pct' if x['v'] == 0 else ('tmax_C', 'tmin_C')[x['v'] - 1]
+                for n, g in J['regioes'].items():
+                    val = g[campo] if x['v'] == 0 else round(g[campo], 1)
+                    txt = (f'{round(val):+d}%' if x['v'] == 0 else f'{val:+.1f} °C'.replace('.', ',')).replace('-', '−')
+                    ok(f'{n}\t{txt}' in x['agora'], f'{rot}: tabela da caixa Agora com {n} {txt}')
+                if J.get('el_nino'):
+                    ok(', '.join(map(str, J['el_nino']['anos'])) in x['agora'], f'{rot}: anos de El Niño forte na caixa')
+                if res.get('enso'):
+                    ok(res['enso']['classe'] in x['agora'], f'{rot}: contexto do ENSO na caixa')
             for k, pn in enumerate(x['paineis']):
                 src = pn['src']
                 dados = (base64.b64decode(src.split(',', 1)[1]) if src.startswith('data:')
