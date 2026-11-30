@@ -60,6 +60,8 @@ TAREFAS = [
     {'id': 'd9_metricas', 'nome': 'D9: métricas e decisão do protocolo',
      'cmd': PY + ['pesquisa/escoamento/d9_metricas.py'], 'min': 5, 'depois_de': 'd9_extrair',
      'resultado': 'pesquisa/resultados_d9/RESULTADOS.md'},
+    {'id': 'd13_extrair', 'nome': 'D13: umidade do solo nos 2.000 pixels (todos os dias 2024-2026 e dia 15 de 1961-2023) x SMAP',
+     'cmd': PY + ['pesquisa/solo/d13_extrair.py'], 'min': 60, 'parcial': True},
     {'id': 'd12_estaticos', 'nome': 'D12: entradas fixas do lugar nas 897 bacias (relevo, solo, uso da terra)',
      'cmd': PY + ['pesquisa/escoamento/d12_estaticos.py'], 'min': 60, 'resultado': 'pesquisa/resultados_d12/FONTES.md'},
     {'id': 'd12_extrair', 'nome': 'D12: entradas mês a mês nas 897 bacias (1980-2025)',
