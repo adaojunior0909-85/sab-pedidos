@@ -80,3 +80,18 @@ passam a ser **condições físicas obrigatórias** para a umidade entregue, em 
 A Etapa C passa a escolher, entre o balde novo e variantes dele, o que cumpre 1–3 com o menor erro contra o dia ERA5 que
 substitui a previsão (a exigência de melhorar 10% sai; o erro não pode piorar mais de 5%). Na Etapa B, se nenhum método
 de calibração passar na seção 4, fica o fator atual **sem o teto**, com o limite da porosidade, desde que cumpra 1–3.
+
+## Emenda 3 (30/11/2026, antes de qualquer análise): censo de todos os pixels
+Pedido do responsável ("de 70 mil, só 2 mil não é pouco? não podemos deixar mais robusto nem que demore?"). Além dos
+2.000 pixels (que dão as séries dia a dia), a Etapa A passa a ter um **censo de TODOS os pixels entregues** (~70 mil),
+calculado no próprio Earth Engine (só leitura; nada é gravado nem exportado), e resumido por **estado (27), região
+(5), bioma** e numa grade de 0,5° (para mapas):
+1. % de dias no limite superior e % de dias "parados" com chuva ≥ 10 mm, por rota (histórico 2024–2025, ERA5 2026,
+   previsão GFS);
+2. mudança média da 0–5 cm em dia com chuva ≥ 30 mm;
+3. % de dias acima da porosidade (Saxton e Rawls, 2006, pela argila e areia);
+4. contra o SMAP L3 (todos os dias de 2015 a 2025 com dado): correlação, viés e ubRMSE, pixel a pixel;
+5. contra o GLDAS-2.0 (1961–2014) e 2.1 (2000–2025): correlação das anomalias mensais, por década.
+As decisões das seções 4 e das emendas 1 e 2 passam a ser conferidas também no censo: uma condição só é cumprida se
+valer no censo em todos os estados (com no mínimo 30 pixels) e regiões. O mesmo censo é refeito com o método escolhido
+antes de entrar na V1.8 e no SAB_V2.
