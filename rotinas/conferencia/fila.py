@@ -76,6 +76,17 @@ TAREFAS = [
     # dados diários ficam fora do repositório (grandes/, artefato do GitHub que a rodada seguinte baixa)
     {'id': 'd17_pixels', 'nome': 'D17: chuva diária do SAB (1961-2026) e do ERA5-Land (1981-2026) nos pixels dos pluviômetros',
      'cmd': PY + ['pesquisa/chuva/d17_pixels.py'], 'min': 60, 'parcial': True, 'so_disparo': True},
+    # [30/11, 11h50] as séries da ANA e as análises do D17 e do D21 também no GitHub (o artefato não desce para o
+    # contêiner da conversa: o servidor dos artefatos não está liberado na rede dela)
+    {'id': 'd17_postos', 'nome': 'D17: séries diárias de 16.652 pluviômetros da ANA (1961-2026)',
+     'cmd': PY + ['pesquisa/chuva/d17_postos.py', 'series'], 'min': 60, 'parcial': True, 'so_disparo': True,
+     'env': {'D17_WORKERS': '3'}},
+    {'id': 'd17_analise', 'nome': 'D17: extremos de chuva, partes H e M, e a decisão',
+     'cmd': PY + ['pesquisa/chuva/d17_analise.py'], 'min': 60, 'so_disparo': True, 'depois_de': 'd17_postos',
+     'resultado': 'pesquisa/resultados_d17/RESULTADOS.md'},
+    {'id': 'd21', 'nome': 'D21: chuva juntada aos pluviômetros dia a dia (1981-2026), validação cruzada',
+     'cmd': PY + ['pesquisa/chuva/d21_fusao.py'], 'min': 60, 'so_disparo': True, 'depois_de': 'd17_postos',
+     'resultado': 'pesquisa/resultados_d21/RESULTADOS.md'},
     {'id': 'd15_extrair', 'nome': 'D15: tsolo, tfolha e entradas do SAB (1981-2026), MODIS LST (2000-2025) e GLDAS (2020-2026) nos 2.000 pixels',
      'cmd': PY + ['pesquisa/solo/d15_extrair.py'], 'min': 60, 'parcial': True, 'so_disparo': True},
     {'id': 'd11s_extrair', 'nome': 'D11 emenda 2: sensibilidade do limite do fator (1981-2018)',

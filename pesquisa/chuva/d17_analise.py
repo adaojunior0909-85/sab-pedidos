@@ -11,10 +11,13 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
-LOCAL = os.environ.get('D17_LOCAL') or '/home/user/d17'
-GRANDES = os.environ.get('D17_GRANDES') or os.path.join(LOCAL, 'grandes', 'd17')
+NO_GITHUB = os.environ.get('GITHUB_ACTIONS') == 'true'
+LOCAL = os.environ.get('D17_LOCAL') or (os.path.join(RAIZ, 'grandes', 'd17') if NO_GITHUB else '/home/user/d17')
+GRANDES = os.environ.get('D17_GRANDES') or (LOCAL if NO_GITHUB else os.path.join(LOCAL, 'grandes', 'd17'))
 DADOS = os.environ.get('D17_DADOS') or os.path.join(RAIZ, 'pesquisa', 'dados', 'd17')
 SAIDA = os.environ.get('D17_SAIDA') or os.path.join(RAIZ, 'pesquisa', 'resultados_d17')
 REGIOES = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul']
@@ -228,7 +231,14 @@ def razoes(t, H, tipo, f, regs, ests, pers):
             'tot': s[f'{f}_tot'].sum() / max(s.posto_tot.sum(), 1e-9)}
 
 
+def restaurar():
+    if NO_GITHUB:
+        import d17_pixels
+        d17_pixels.restaurar()
+
+
 def main():
+    restaurar()
     os.makedirs(SAIDA, exist_ok=True)
     inv = pd.read_csv(os.path.join(DADOS, 'inventario.csv'))
     inv = inv[inv.candidato].copy()

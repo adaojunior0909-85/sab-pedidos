@@ -26,7 +26,8 @@ RAIZ = os.path.dirname(os.path.dirname(AQUI))
 sys.path.insert(0, os.path.join(RAIZ, 'pesquisa'))
 import decisiva_d1 as D  # noqa: E402  (baixar, campo, API, REGIAO_UF; não inicia o Earth Engine)
 
-LOCAL = os.environ.get('D17_LOCAL') or '/home/user/d17'
+NO_GITHUB = os.environ.get('GITHUB_ACTIONS') == 'true'
+LOCAL = os.environ.get('D17_LOCAL') or (os.path.join(RAIZ, 'grandes', 'd17') if NO_GITHUB else '/home/user/d17')
 DADOS = os.path.join(RAIZ, 'pesquisa', 'dados', 'd17')
 X0, Y0, DX = -73.9000015258789, 5.400000095367432, 0.09999847412109375   # sab_pedido.TRANSFORM
 DIA0 = date(1961, 1, 1).toordinal()
@@ -131,8 +132,12 @@ def series(inv, workers=int(os.environ.get('D17_WORKERS') or 6)):
         except RuntimeError:
             return cod, None
 
+    limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
     with ThreadPoolExecutor(workers) as ex:
         for k in range(0, len(falta), 60):
+            if time.time() > limite:
+                print('Tempo desta vez acabou; a próxima retoma daqui (do artefato).', flush=True)
+                raise SystemExit(3)
             for cod, r in ex.map(um, falta[k:k + 60]):
                 if r is None:
                     seguidas += 1
@@ -153,6 +158,10 @@ def series(inv, workers=int(os.environ.get('D17_WORKERS') or 6)):
 
 
 if __name__ == '__main__':
+    if NO_GITHUB:                      # junta o que as rodadas anteriores baixaram (artefato grandes-*)
+        sys.path.insert(0, AQUI)
+        import d17_pixels
+        d17_pixels.restaurar()
     inv = inventario()
     if 'series' in sys.argv:
         series(inv)

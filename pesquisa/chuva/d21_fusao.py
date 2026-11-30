@@ -144,6 +144,7 @@ def metricas(inv, P, X, sel_dias):
 
 
 def main():
+    A.restaurar()
     os.makedirs(SAIDA, exist_ok=True)
     inv, P, G = montar()
     print(f'{len(inv)} postos com ≥ 1 ano válido em 1981–2026', flush=True)
