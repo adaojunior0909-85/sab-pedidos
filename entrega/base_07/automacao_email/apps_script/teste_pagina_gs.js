@@ -122,12 +122,14 @@ const nomesLogo = modelo.match(/__LOGO_\w+?__/g) || [];
 confere(nomesLogo.join(',') === '__LOGO_utfpr__,__LOGO_ppgag__,__LOGO_labspec__,__LOGO_nubrava__',
         'logos na ordem UTFPR, PPGAG, LabSpec, NUBRAVA');
 let kLogo = 0;
-const semLogos = pagina.replace(/data:image\/png;base64,[A-Za-z0-9+/=]+/g, () => nomesLogo[kLogo++]);
+// [visual 2026.12.04] imagens na ordem em que aparecem no modelo: as 4 logos e, se houver, os mapas da capa (0,1°)
+const nomesImg = modelo.match(/__(?:LOGO|MAPA)_\w+?__/g) || [];
+const semLogos = pagina.replace(/data:image\/png;base64,[A-Za-z0-9+/=]+/g, () => nomesImg[kLogo++]);
 let kAlt = 0;
 const nomesAlt = modelo.match(/__ALT_\w+?__/g) || [];
 const semAlturas = semLogos.replace(/--h: \d+px/g, () => '--h: ' + nomesAlt[kAlt++]);
 confere(kAlt === 4, 'cada logo com a sua altura (mesma área visual)');
-confere(kLogo === 4, 'as 4 logos embutidas como PNG');
+confere(kLogo === nomesImg.length && nomesLogo.length === 4, `as 4 logos (e ${nomesImg.length - 4} imagem(ns) de mapa) embutidas como PNG`);
 confere(semAlturas.replace(m[0], 'var MUNICIPIOS = __MUNICIPIOS__;\n') === modelo, 'Formulario.html = o modelo + a lista + as logos (nada mais)');
 confere((pagina.match(/<\?!= config \?>/g) || []).length === 1, 'um único ponto de entrada do CONFIG (<?!= config ?>)');
 const js = pagina.slice(pagina.indexOf('<script>') + 8, pagina.lastIndexOf('</script>')).replace('<?!= config ?>', JSON.stringify(cfg));
