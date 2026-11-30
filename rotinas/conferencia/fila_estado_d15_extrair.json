@@ -315,5 +315,10 @@
   "fim": "30/11 09:10",
   "minutos": 2,
   "codigo": 1
+ },
+ "d15_extrair": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 11:43"
  }
 }
