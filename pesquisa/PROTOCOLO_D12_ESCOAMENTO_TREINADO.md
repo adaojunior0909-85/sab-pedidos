@@ -74,3 +74,34 @@ A. Extração das entradas por bacia-mês (512 bacias, 1981–2018) e por pixel-
 B. Teste sintético; V1, V2, V3 (e V4); tabelas da seção 6; decisão da seção 7.
 C. Se aprovado: mapa do fator c por pixel-mês de 1961 a hoje (meses sem rio usam o modelo), auditoria física e
    inclusão no pacote do SAB_V2.
+
+## Emenda 1 (30/11/2026, antes de qualquer extração ou treino): o maior número de entradas possível
+Pedido do responsável: "podemos incluir o maior número de variáveis para reduzir os erros?". A seção 3 passa a ser:
+
+**Nível 1 (existem de 1961 até hoje; entram no modelo principal):**
+- **As 19 variáveis do SAB no mês:** chuva, Tmax, Tmin, amplitude, UR, VPD, radiação, vento, ETo, ET real,
+  transpiração, déficit, umidade do solo 0–5 e 0–100 cm, temperatura do solo e da folha, escoamento superficial e
+  subsuperficial (M0) e chuva efetiva.
+- **Memória (o encharcamento):** chuva, ETo e déficit acumulados nos 1, 2, 3, 6 e 12 meses anteriores; umidade do solo
+  do mês anterior; percentis no próprio lugar e mês do calendário (chuva, antecedente, umidade).
+- **Como a chuva caiu no mês (o "5 dias de chuva e 2 de sol"):** número de dias com chuva ≥ 1, ≥ 10, ≥ 30 e ≥ 50 mm;
+  maior chuva de 1 dia e de 3 dias seguidos; maior sequência de dias chuvosos; fração da chuva do mês em dias ≥ 30 mm.
+- **ERA5-Land bruto:** chuva, escoamento superficial e subsuperficial, água do solo nas 4 camadas, evaporação.
+- **El Niño / La Niña:** RONI do trimestre e a fase.
+- **Do lugar:** altitude, declividade, índice topográfico de umidade (onde a água se acumula) e distância vertical à
+  drenagem (de mapas hidrográficos do Earth Engine); argila, areia, silte, profundidade do solo e grupo hidrológico do
+  solo; uso e cobertura da terra do ano (fração de floresta, lavoura, pasto, área urbana, água); aridez e chuva média
+  anual (1991–2020).
+- **Calendário:** mês (seno e cosseno).
+
+**Nível 2 (só existem a partir de 2000; modelo separado "2000+", testado à parte):** NDVI e EVI (MODIS), umidade do
+solo do SMAP (2015+), armazenamento total de água do GRACE (2002+), chuva do IMERG.
+
+**Regras para as entradas (fixadas antes):**
+- toda entrada é calculada do mesmo jeito na bacia e no pixel; latitude, longitude e código da bacia não entram;
+- nada derivado da vazão observada entra;
+- **teste de ablação:** o modelo é treinado com o Nível 1 inteiro e também só com o núcleo da seção 3 original; o
+  Nível 1 inteiro só fica se melhorar o KGE do Brasil em V2 em pelo menos 0,02; o modelo 2000+ só é usado de 2000 em
+  diante e só se melhorar o KGE em V3 em pelo menos 0,02 sobre o modelo do Nível 1 no mesmo período;
+- importância de cada entrada (por permutação, nas bacias de teste) é relatada, por região e estação;
+- fonte que o Earth Engine não tiver fica de fora e isso é dito.
