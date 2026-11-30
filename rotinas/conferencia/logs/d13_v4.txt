@@ -34,3 +34,25 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/series.py", line 7365, in _cmp_method
     raise ValueError("Can only compare identically-labeled Series objects")
 ValueError: Can only compare identically-labeled Series objects
+
+===== 30/11/2026 20:38 (Brasília), tentativa 2 =====
+código: commit 41336682fb2760bd1883161087ab7f7faeee118d | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da regra do D13 V4: ok
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d13_v4.py", line 109, in <module>
+    main()
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d13_v4.py", line 87, in main
+    pl = parado_livre(tes.rename(columns={m: 'x'}), 'x', lim)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d13_v4.py", line 21, in parado_livre
+    livre = t[col] < lim - 0.02
+            ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/ops/common.py", line 140, in new_method
+    return method(self, other)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/arraylike.py", line 53, in __lt__
+    return self._cmp_method(other, operator.lt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/series.py", line 7365, in _cmp_method
+    raise ValueError("Can only compare identically-labeled Series objects")
+ValueError: Can only compare identically-labeled Series objects
