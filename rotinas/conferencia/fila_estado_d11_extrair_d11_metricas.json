@@ -203,7 +203,10 @@
  },
  "d11_extrair": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 06:44"
+  "situacao": "ok",
+  "inicio": "30/11 06:44",
+  "fim": "30/11 06:49",
+  "minutos": 4,
+  "codigo": 0
  }
 }
