@@ -39,6 +39,10 @@
   chuva de 8,7% para 7,6% (a janela explica pouco; o E3 resolve por construção). Ressalvas: transpiração +31% no J1
   (provável sinal da banda horária) e temperatura do solo −0,8 °C (estado das 12h UTC = 9h local); não mudam a decisão.
 - D12 e D15 recomeçaram às 14h35 (confirmado).
+- **D15 RESULTADO** (`pesquisa/resultados_d15/RESULTADOS.md`): nível de 2026 fica (GLDAS −0,8 °C × MODIS +1,6 °C:
+  referências discordam; 1 de 54 células com direção confirmada, Nordeste/novembro); previsão das temperaturas do solo
+  e da folha: P2 erra 0,4–0,7× a persistência com entradas perfeitas → fase 2 (fotografias GFS, ≥ 30 dias).
+- **`registro/ANDAMENTO.md`**: quadro simples para o responsável acompanhar (atualizar a cada conferência).
 - Rodando: d17_postos (desde 11h44, encadeia sozinho), d13_diario (desde 12h14), d20_extrair+d20_analise (17h25 UTC),
   D12 e D15 (redisparados 14h35). Próxima conferência: 17h41 (trig_01HqBHo2YA37LkkfKWjwPSnf).
 
