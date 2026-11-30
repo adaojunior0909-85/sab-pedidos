@@ -73,3 +73,6 @@ obrigatória; o resultado registra a perda e o dicionário avisa.
 O método escolhido entra **na leitura** (painel e `sab_pedido.py`, como a correção dos dias V1.0): o banco gravado no
 Earth Engine não muda. Isso pede versão nova do painel e da rotina dos pedidos, K16 nova e o OK do responsável antes
 de ir ao ar. A K26 passa a ter o item "escoamento superficial > chuva" como reprovação obrigatória.
+
+## Emenda 1 (30/11/2026, antes de rodar a validação; a regra de decisão NÃO muda)
+Destino do método escolhido, pela regra nova do responsável (`pesquisa/PLANO_SAB_V2.md`): em vez de só na leitura, entra na gravação da V1.8 (dias de 2026 e previsão, no `SAB_V1`) e do `SAB_V2` (1961 em diante), com as auditorias do plano. Até lá, pode entrar na leitura como correção urgente, com K16.

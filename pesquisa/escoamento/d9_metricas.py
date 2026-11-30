@@ -94,8 +94,8 @@ def main():
     L += ['', '## Decisão', '']
     if eleg:
         L.append(f'**{NOMES[esc]}**: elegível e com a maior mediana do KGE em 1981-2018 '
-                 f'({med[("1981-2018", esc)][0]:.2f}; E0 {med[("1981-2018", "E0")][0]:.2f}). Entra na leitura (painel e '
-                 '`sab_pedido.py`) numa versão nova, com K16 e o OK do responsável. O banco gravado não muda.')
+                 f'({med[("1981-2018", esc)][0]:.2f}; E0 {med[("1981-2018", "E0")][0]:.2f}). Entra na V1.8 (2026 e '
+                 'previsão) e no SAB_V2 (1961 em diante), com as auditorias e o OK do responsável (PLANO_SAB_V2.md).')
     else:
         L.append(f'Nenhum método foi elegível. Pela regra (a condição física é obrigatória) fica **{NOMES[esc]}**, o de '
                  f'maior KGE ({med[("1981-2018", esc)][0]:.2f}; E0 {med[("1981-2018", "E0")][0]:.2f}), com a perda '
