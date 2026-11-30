@@ -113,3 +113,17 @@ solo do SMAP (2015+), armazenamento total de água do GRACE (2002+), chuva do IM
   infiltração, solo exposto na entressafra). Ficam no nível 2 (2000+) e só são mantidos se passarem no teste de ablação
   (KGE +0,02 em V3). As variáveis do próprio SAB que já refletem a vegetação (transpiração, ET real, temperatura da
   folha) estão no nível 1.
+
+## Emenda 3 (30/11/2026, antes de qualquer extração ou treino): mais dados, conjunto de modelos e modelos regionais
+Recomendação aceita pelo responsável ("se você acha que pode melhorar pode iniciar"):
+1. **Mais bacias no treino:** as 897 bacias do CAMELS-BR, com a marca de interferência (regulação e uso consuntivo,
+   área). O **treino** usa todas, com a marca como entrada; a **avaliação** (seções 5–7) continua só nas bacias sem
+   interferência (as 512 do D9/D11: área 500–50.000 km², regulação < 10%, uso < 10%), para a régua não mudar.
+2. **Mais anos (V4):** vazão da ANA de 2019 a 2025 nas mesmas bacias, se o acesso funcionar; entra no teste V4 e,
+   depois da decisão, no treino final.
+3. **Conjunto de modelos:** **M4 = média de M1 e M2** (e do M3, se houver), concorrendo pela mesma regra da seção 7.
+   Todo modelo entrega também a **faixa de 80%** (percentis 10 e 90 do erro nas bacias de teste, por região e estação),
+   que vira coluna de incerteza no SAB_V2 se o modelo for aprovado.
+4. **Nacional × regional:** **M2r = um M2 por macrorregião do IBGE** (treinado só com as bacias da região), concorrendo
+   com o M2 nacional. No teste V2 (região inteira de fora) o M2r não se aplica (não há bacias da região no treino) e
+   usa o M2 nacional; ele concorre em V1 e V3.
