@@ -54,6 +54,7 @@ select, input, textarea { max-width: 100%; }
     grid-template-areas: "texto texto" "mapa portas" "mapa agora"; grid-template-rows: auto auto 1fr; }
   .hero-texto { grid-area: texto; justify-items: center; margin-bottom: 12px; }
   .hero-texto .numeros { width: 100%; max-width: 760px; justify-self: center; text-align: left; }
+  .hero .hero-texto p.sub { max-width: none; white-space: nowrap; text-wrap: nowrap; }   /* computador: subtítulo numa linha só */
   .hero-portas { grid-area: portas; align-self: start; }
   .hero-mapa { grid-area: mapa; }
   .mapa-agora { grid-area: agora; align-self: start; }
