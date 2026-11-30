@@ -1,4 +1,20 @@
-# Para continuar numa conversa nova (estado em 29/11/2026, ~22h40 de Brasília)
+# Para continuar numa conversa nova (estado em 30/11/2026, tarde, de Brasília)
+
+## ATUALIZAÇÃO DE 30/11/2026 (leia primeiro; mesma conversa session_01SALJFdnT7ebSmQgmhWUJcL)
+- **K16 v8.1 APROVADA** (30/11 02:49; `validacoes/resultados/K16_v8.1_2026-11-30`). A v8 só reprovou o R7 porque o banco
+  não tem mais radiação impossível (motor V1.7); a v8.1 aceita isso.
+- **Juntados na main:** PR #12 (fila que comprime > 90 MB, K26 2026, ONI, D8 rascunho), PR #13 (`sab_pedido.py`
+  2026.12.01 + `listar_municipios.py` GAUL 2025) e PR #14 (resultados da rodada 3 da previsão estendida,
+  `pesquisa/resultados_rodada3/`, ver `LEIA.md`). Branch claude/vigilant-newton-7vpy3m apagado no GitHub depois do #14.
+- **Rodada 3 (aprovadas de 60):** vento 60 (suspeito: rede de estações do BR-DWGD; conferir contra ERA5-Land), tsolo 45,
+  tfolha 45, sm100 40, vpd 38, ur 36, amp 36, def 25, tr 23, etr 22, rsub 21, sm5 20, eto 19, rs 9, rsup 7, ce 6.
+  O piloto (emissões dias 3 e 17) já carrega as 18 variáveis.
+- **Implantação 2026.12.01:** P1 ✅, P2 ✅, **P3 ✅ (painel 2026.12.1 colado e App atualizado pelo responsável)**.
+  **FALTA P4** (Apps Script: `Codigo.gs` + arquivo HTML `Formulario` + Gerenciar implantações → Nova versão) e **P5**
+  (Actions → Lista de municípios → destino drive; depois `montarFormulario`). Até o P4, o e-mail usa o GAUL 2025
+  (sab_pedido na main) mas o Forms ainda lista os nomes do GAUL 2015 (os 53 nomes antigos são trocados sozinhos).
+- **Proposta aberta (versão futura, com K16):** a estimativa OISST do RONI dos meses sem CPC sai inflada (ASO: 2,3 x 2,0
+  do CPC); descontar o desvio recente OISST - CPC.
 
 ## RESUMO DE 29/11/2026, ~22h40 (leia primeiro; conversa session_01SALJFdnT7ebSmQgmhWUJcL)
 **Feito nesta conversa (nada gravado no banco; nada juntado na main):**
