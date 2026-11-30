@@ -317,11 +317,8 @@
   "codigo": 1
  },
  "d15_extrair": {
-  "tentativas": 2,
-  "situacao": "pendente",
-  "inicio": "30/11 09:21",
-  "fim": "30/11 09:28",
-  "minutos": 7,
-  "codigo": 1
+  "tentativas": 3,
+  "situacao": "rodando",
+  "inicio": "30/11 09:28"
  }
 }
