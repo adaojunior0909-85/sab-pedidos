@@ -12,6 +12,8 @@ import traceback
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(AQUI))
 import estado  # noqa: E402
+sys.path.insert(0, AQUI)
+import oni  # noqa: E402  [30/11/2026] ONI (legado do CPC) ao lado do RONI, só registro
 
 SCRIPT = os.path.join(AQUI, '02_auditoria_roni_cpc.py')
 TESTE = os.environ.get('ROTINA_TESTE') == '1'
@@ -41,9 +43,10 @@ def main():
     antes = sys.stdout
     sys.stdout = Tee(antes, log)
     erro = None
+    g = {'__name__': '__main__'}
     try:
         os.chdir(pasta)                 # os CSV locais do script (RONI_CPC_v6.csv, auditoria_...) ficam no resultado
-        exec(compile(src, SCRIPT, 'exec'), {'__name__': '__main__'})
+        exec(compile(src, SCRIPT, 'exec'), g)
     except BaseException as e:          # noqa: BLE001  (SystemExit também conta)
         erro = e
         print('\n' + traceback.format_exc())
@@ -65,6 +68,12 @@ def main():
         resumo = [f'asset RONI_CPC_v6 regravado e conferido ({conferidas[-1]} estações)' if conferidas
                   else 'rodou sem erro (veja o log)']
     resumo += acrescentadas
+    # [30/11/2026] ONI: oficial do CPC + réplica pela mesma série mensal do OISST (g['df']); nunca derruba o RONI
+    try:
+        resumo += oni.rodar(g['df'], pasta)
+    except Exception as e:  # noqa: BLE001
+        resumo.append(f'ONI: não rodou ({type(e).__name__}: {str(e)[:120]}); o RONI não é afetado')
+        print('\n' + traceback.format_exc())
     estado.registrar('roni', 'ok', resumo, pasta_rel)
 
 
