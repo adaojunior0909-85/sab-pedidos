@@ -30,6 +30,23 @@
   painel https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab ; Forms (reserva)
   https://docs.google.com/forms/d/e/1FAIpQLSc8hJszkC52uXCeDFZMgnkS90eJziTWbFfFlu54Mlhg3USuzQ/viewform
 
+## 30/11, 09h–09h20 (Brasília): período longo, D19 fechado, D17 e D21 em andamento (leia primeiro)
+- **Regra nova (cobrança do responsável):** todo teste usa o período mais longo em que a referência existe
+  (`pesquisa/PLANO_SAB_V2.md`). Emendas antes de rodar: D17 (1961–2026), D21 (1981–2026), D20 (1961–2026), D15 (MODIS 2002–2025).
+- **D19 fechado:** o O0 (RONI pelo OISST como hoje) fica; nenhum desconto reduz o erro 20% (`rotinas/resultados/roni/D19_RESULTADOS.md`).
+- **D16:** alvo (c) sem tendência, rodado aqui: 60 de 60 aprovadas (igual ao alvo a) → "artefato" já está descartado
+  pela regra; falta o alvo (b) ERA5 (workflow pesquisa_extrair, etapa d16, branch claude; a 1ª rodada parou por falta do
+  numpy, corrigido em `pesquisa/extrair_dados.py`).
+- **D17 (extremos de chuva, 1961–2026):** emendas 2 e 3 (definições e X2 contínuo, antes de abrir dados).
+  `pesquisa/chuva/d17_postos.py` baixa AQUI as séries diárias de 16.652 postos da ANA (inventário completo, inclusive
+  desativados) para /home/user/d17/postos (fora do repo; ANA deu 504 com 6 pedidos, roda com 2 e pausa sozinho:
+  /home/user/d17/rodar_series.sh, log /home/user/d17/series.log). `d17_pixels.py` na fila (chuva diária do SAB
+  1961–2026 e do ERA5-Land 1981–2026 em 9.661 pixels; dados grandes como artefato `grandes-<run>` do GitHub; a rodada
+  seguinte baixa o último). `d17_analise.py` + `d17_teste_sintetico.py` (passa).
+- **D21 (fusão com pluviômetros):** emenda 2 (alinhamento do dia, grupos, condições por célula); `d21_fusao.py`
+  conferido com dados sintéticos; roda com os mesmos dados do D17.
+- Se a sessão cair: os postos baixados se perdem (estão no contêiner); rodar de novo `rodar_series.sh` (retoma do zero).
+
 ## 30/11, manhã (06h40–09h): resultados, decisões e protocolos novos (leia primeiro)
 **Decidido**
 - D9 → **E3** (escoamento superficial = chuva × k3 do mês; KGE rios 0,31 → 0,35). D9-B: k3 ≥ 0,8 em 0,55% dos
