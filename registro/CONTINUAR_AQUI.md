@@ -1,6 +1,45 @@
-# Para continuar numa conversa nova (estado em 29/11/2026, ~20h de Brasília)
+# Para continuar numa conversa nova (estado em 29/11/2026, ~22h40 de Brasília)
 
-## RESUMO DE 29/11/2026, ~20h (leia primeiro)
+## RESUMO DE 29/11/2026, ~22h40 (leia primeiro; conversa session_01SALJFdnT7ebSmQgmhWUJcL)
+**Feito nesta conversa (nada gravado no banco; nada juntado na main):**
+- **K26 de 2026 destravada**: a fila não conseguia subir arquivos > 100 MB (K26_R_serie.csv 135 MB) e repetia a K26
+  desde 27/11. Correção em `rotinas/conferencia/fila.py` (comprime > 90 MB) no branch **claude/vigilant-newton-7vpy3m**;
+  K26 rodadas 2, 3 e 4 rodaram e estão salvas nesse branch. Achados: Rs = 0 do litoral sumiu (V1.7 ok); vento dos dias
+  ERA5 aprovado "era_hora/variância" (erro 28,7% -> 21,0%) e escoamento subsuperficial "teto2" aprovados (decisão do
+  responsável, numa versão depois da V1.8); umidade do solo ok; escoamento superficial sem método aprovado.
+- **ONI ao lado do RONI** (rotina mensal, só registro): `rotinas/roni/oni.py`; fases pela tabela de 1 casa da página v6
+  do CPC (empates do arquivo de 2 casas resolvidos); ONI x RONI 83% iguais; desde 2016 ONI fica +0,2 a +0,65 acima;
+  2024-2025 La Niña pelo RONI, neutro pelo ONI. Branch claude/vigilant-newton-7vpy3m.
+- **D8 (rascunho, espera aprovação)**: `pesquisa/PROTOCOLO_D8_PREVISAO_GFS.md` (correção da previsão GFS nas 14 variáveis);
+  rotina do acerto passa a fotografar as 14 e a guardar as fotografias (branch claude/vigilant-newton-7vpy3m).
+- **Previsão estendida, rodada 3** (16 variáveis novas, pré-registrada em `pesquisa/PROTOCOLO.md`): extração disparada
+  (Actions run 46324938133, workflow pesquisa_extrair.yml etapa rodada3, no branch claude/vigilant-newton-7vpy3m); hindcast
+  ajustado e conferido (reproduz a rodada 2 sem diferença); piloto já aceita as variáveis aprovadas. FALTA: quando a
+  extração subir `pesquisa/dados/sab/`, rodar `python pesquisa/hindcast.py --variaveis ur,vpd,rs,u2,eto,etr,tr,rsup,rsub,sm5,sm100,tsolo,tfolha,amp,def,ce --saida pesquisa/resultados_rodada3`
+  (~2 h; pip install scipy) e subir; se não terminou em 300 min, disparar a extração de novo (retoma).
+- **GAUL 2025** (pedido do responsável): comparação em `rotinas/dados/COMPARACAO_GAUL.md` (GAUL 2015 sem 65 municípios,
+  54 nomes antigos, sem acentos, fronteiras erradas em alguns). Responsável aprovou trocar.
+- **Versão coordenada 2026.12.01 no validacoes-2 (60 testes OK)**: `sab_pedido.py` 2026.12.01 (GAUL 2025, 53 nomes antigos
+  aceitos, avisos do dicionário, notas RONI/ONI), painel `entrega/base_07/06_painel_sab_2026_12_1.js` (+ _PRONTO; busca de
+  cidade por Enter, pois o Earth Engine não avisa a cada letra), **K16 v8** (caso A8 Pinto Bandeira), Apps Script
+  `Codigo.gs` 2026.12.01 (página de pedido `Formulario.html` com busca enquanto digita, gerada por
+  `montar_pagina_pedido.py`; aviso de erro ao responsável; lista do Forms GAUL 2025), `listar_municipios.py` GAUL 2025.
+  Prévia aprovada pelo responsável: https://claude.ai/artifact/2c8T1Jpsj6FGUueGwNLo7F
+
+**FALTA (agendado para 30/11 08h37 nesta conversa):**
+1. Guia/CHANGELOG/LEIA_PRIMEIRO da versão 2026.12.01 e o PASSO A PASSO de implantação para o responsável: rodar a K16 v8
+   no Colab (painel 2026.12.1 + sab_pedido 2026.12.01) -> com ✅: colar o painel PRONTO no Code Editor e publicar o app;
+   no Apps Script colar Codigo.gs, criar o arquivo HTML "Formulario" (Formulario.html) e implantar nova versão do App da Web;
+   rodar o workflow "Lista de municípios" (Drive) e depois montarFormulario; juntar o sab_pedido.py na main (PR).
+2. PR do branch claude/vigilant-newton-7vpy3m -> main (combinado: manhã de 30/11, o responsável junta antes das 16h13).
+   Antes: devolver `rotinas/estado/roni.json` ao da main e refazer o PAINEL.md (a rodada de teste do RONI mudou o estado).
+   Conflitos esperados com o validacoes-2 depois: listar_municipios.py e .github/workflows/municipios.yml.
+3. Rodada 3 da previsão estendida (acima) e, com as variáveis aprovadas, o piloto de 03/12 (precisa do PR na main).
+4. Simulação da V1.8 revista 30/11 10h07 (lembrete na conversa antiga session_01SALJFcBTQz9NscQLdh7LpR) -> "pode gravar".
+5. Pendente de resposta do responsável: recriar a vigia e os lembretes nesta conversa; aprovar o D8.
+6. Commit 7576813 (branch claude/...) ficou com o link da conversa antiga no trailer (reescrever foi bloqueado).
+
+## RESUMO DE 29/11/2026, ~20h
 - **Nada gravado no banco.** Histórico 1961–2025 travado; 2026 gravado pela **V1.7** (motor da `main` do sab-motor).
 - **Verdade de chão concluída:** D1 (chuva do histórico confirmada pelos pluviômetros da ANA); D5 (1.964 pluviômetros
   de 2026); D6 (651 automáticas do INMET 2025–26); D6C (convencionais do BDMEP, confirma); D6-H (histórico 2010–24 sem
