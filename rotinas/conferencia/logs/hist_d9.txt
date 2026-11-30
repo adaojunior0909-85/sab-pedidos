@@ -1,0 +1,23 @@
+
+===== 30/11/2026 07:48 (Brasília), tentativa 1 =====
+código: commit 2b6b8f62810dfcb71f8ad709ba6623e1a74269bb | earthengine-api 1.7.51 | Python 3.12.16
+   1961: 512 bacias em 5 s
+   1962: 512 bacias em 6 s
+   1963: 512 bacias em 6 s
+   1964: 512 bacias em 6 s
+   1965: 512 bacias em 4 s
+   1966: 512 bacias em 6 s
+   1967: 512 bacias em 7 s
+   1968: 512 bacias em 6 s
+   1969: 512 bacias em 5 s
+   1970: 512 bacias em 7 s
+   1971: 512 bacias em 6 s
+   1972: 512 bacias em 12 s
+   1973: 512 bacias em 8 s
+   1974: 512 bacias em 21 s
+   1975: 512 bacias em 8 s
+   1976: 512 bacias em 7 s
+   1977: 512 bacias em 7 s
+   1978: 512 bacias em 5 s
+   1979: 512 bacias em 7 s
+Anos prontos: 57
