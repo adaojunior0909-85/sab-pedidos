@@ -49,6 +49,12 @@ TAREFAS = [
     {'id': 'escoamento_metricas', 'nome': 'Escoamento x CAMELS-BR: métricas e decisão do protocolo',
      'cmd': PY + ['pesquisa/escoamento/escoamento_metricas.py'], 'min': 5, 'depois_de': 'escoamento_extrair',
      'resultado': 'pesquisa/resultados_escoamento/RESULTADOS.md'},
+    # [30/11/2026] Protocolo D9 (escoamento superficial nunca acima da chuva): primeiro a auditoria bruto x gravado x
+    # entregue (pedido do responsável), a validação (d9_extrair, d9_metricas) só depois
+    {'id': 'd9_auditoria', 'nome': 'D9 etapa 0: auditoria do escoamento (bruto x gravado x entregue)',
+     'cmd': PY + ['pesquisa/escoamento/d9_auditoria.py'], 'min': 40, 'parcial': True,
+     'resultado': 'pesquisa/resultados_d9/AUDITORIA.md'},
+    # d9_extrair e d9_metricas entram aqui DEPOIS que o responsável vir a auditoria
     {'id': 'metodo_2026_A', 'nome': 'As 16 variáveis: o método de 2026 aplicado a 2021-2025 (contra o BR-DWGD)',
      'cmd': PY + ['pesquisa/validar_metodo_2026.py', 'A'], 'min': 30, 'parcial': True,
      'resultado': 'pesquisa/resultados_metodo_2026/RESULTADOS_A.md'},
