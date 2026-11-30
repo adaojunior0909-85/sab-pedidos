@@ -105,3 +105,19 @@ dados diários ficam no artefato do GitHub (grandes/d13) e a Etapa B roda na fil
 **Ressalva da Etapa A:** a porosidade de Saxton e Rawls (2006) é conhecida por subestimar a de solos tropicais muito
 argilosos (Latossolos); por isso a fração "acima da porosidade" é relatada com essa ressalva, e a condição 3 da
 emenda 2 também é conferida com a porosidade + 0,05 m³/m³ (relato, não muda a regra).
+
+## Emenda 5 (30/11/2026, 21h30, autorizada pelo responsável; ANTES de olhar 2026): teste V4 em 2026
+A etapa B não teve vencedor (nenhum método cumpriu tudo). A regra antiga não muda. Os candidatos passam por um teste
+novo, nos dias de 2026 (janeiro a novembro, nunca usados), contra o SMAP L3, com a regra fixada aqui:
+- **Calibração:** 2015–2025 inteiro (uso real), SMAP L4, por pixel e mês, como na etapa B.
+- **Candidatos:** U0T = o atual com teto na porosidade (min(U0; porosidade)); UF = fator sem o teto de 0,5, limite =
+  porosidade; U1 = CDF por pixel e mês. Referência: U0 (o atual).
+- **"Parado com precipitação":** conta só os dias abaixo do limite − 0,02 (solo saturado que não sobe é físico, não
+  travamento).
+- **Um candidato é adotado no SAB_V2 se, em 2026:**
+  1. acima da porosidade em ≤ 1% dos dias;
+  2. ubRMSE no Brasil ≤ U0 + 0,005, e correlação das anomalias no Brasil ≥ U0 − 0,02, sem nenhuma região cair mais
+     de 0,05;
+  3. "parado com precipitação ≥ 10 mm" (dias abaixo do limite) ≤ o do U0 + 2 pontos.
+  Se mais de um passar, fica o de menor ubRMSE; empate até 0,002 → o mais simples (U0T, depois UF, depois U1).
+- Saída: `pesquisa/resultados_d13/V4.md`, escrita sozinha pela fila (`so=d13_v4`).

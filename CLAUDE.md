@@ -73,12 +73,15 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
     Norte fica com 212 mm (+11%) e o Sul com 12 mm (+1%) (`pesquisa/resultados_d22/ETAPA_A.md`). B1 e B2 vêm depois.
   - D23 (SAB × 626 estações do INMET, diário e mensal: tabelas prontas em `pesquisa/resultados_d23/`). Ressalva:
     1961–2025 não é independente (o BR-DWGD usa essas estações); separar 2026.
-- **Rodando na fila:**
-  - `d13_etapaB`, disparada em 30/11 às 20h20, com a autorização do responsável (o `d13_diario` terminou às 20h05).
-    Escolhe o método de correção da umidade volumétrica do solo pela regra do protocolo.
+- **D13 etapa B (concluída):** nenhum método cumpriu tudo; o caso foi ao responsável, que autorizou a segunda chance.
+- **Segunda chance em dados nunca vistos (D24, `pesquisa/PROTOCOLO_D24_SEGUNDA_CHANCE.md`, autorizada em 30/11):**
+  - rodando: `d12_d14_v4` (M2 e T2 contra a vazão da ANA 2019–2025) e `d13_v4` (U0T, UF e U1 contra o SMAP L3 2026);
+  - a escrever, nesta ordem, com o teste sintético antes: D17 X2c e D21 F1/F2 (estações automáticas do INMET
+    2000–2026, ZIPs no Drive) e D23 emenda 1 (outras bases). O disparo de cada um já está autorizado.
+  - Os resultados saem sozinhos em `pesquisa/resultados_*/V4.md` e no `registro/RESUMO_RESULTADOS.md`.
 - **Pendentes (próximos passos, nesta ordem):**
-  1. Ler a etapa B do D13 quando terminar e relatar a decisão pela regra do protocolo (gravar no registro só com
-     autorização, regra 0). Depois, D22 B1/B2 (já com as decisões do D12 e do D14).
+  1. Ler os V4 (D12, D14, D13) quando saírem e relatar ao responsável; escrever os scripts do D24 que faltam (D17 X2c,
+     D21 F1/F2, D23 emenda 1). Depois, D22 B1/B2 (com as decisões finais do D12 e do D14).
   2. Levar D12, D14, D17, D21, D22 e D23 (com 2026 à parte) ao `registro/ESTATISTICAS.md`, trocando os ⏳, diário e mensal.
   3. D23 emenda 1 (antes de rodar): ERA5-Land, GLDAS 2.0/2.1, NASA POWER (se acessível), CHIRPS, IMERG e PERSIANN
      contra as mesmas estações, diário e mensal; seção "SAB × outras bases" no ESTATISTICAS.
