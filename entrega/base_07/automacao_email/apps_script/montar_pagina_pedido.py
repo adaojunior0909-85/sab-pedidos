@@ -19,19 +19,27 @@ def norm(t):
     return ''.join(c for c in t if unicodedata.category(c) != 'Mn').lower().strip()
 
 
+AREA_LOGO = 7400          # px² na tela do computador: a mesma área visual para todas as logos
+ALTURA_MAX = 84           # px: nenhuma passa disso (as quase quadradas)
+
+
 def com_logos(html):
-    """Troca __LOGO_<nome>__ pela logo de logos/<nome>.png embutida (128 px de altura, 2× a exibida; paleta de 128
-    cores), para a página do Apps Script não depender de arquivo de fora."""
+    """Troca __LOGO_<nome>__ pela logo de logos/<nome>.png embutida e __ALT_<nome>__ pela altura de exibição. A altura
+    de cada uma sai da mesma área visual (altura = raiz(área ÷ proporção), até ALTURA_MAX): a larga fica mais baixa, as
+    quadradas mais altas. A imagem embutida tem 2× a altura exibida (nítida em tela de alta densidade), paleta de 128 cores.
+    A página não depende de arquivo de fora."""
     import base64
     import io
     from PIL import Image
     for nome in re.findall(r'__LOGO_(\w+?)__', html):
         i = Image.open(os.path.join(AQUI, 'logos', f'{nome}.png')).convert('RGBA')
-        i = i.resize((round(i.width * 128 / i.height), 128), Image.LANCZOS)
+        h = min(ALTURA_MAX, round((AREA_LOGO / (i.width / i.height)) ** 0.5))
+        i = i.resize((round(i.width * 2 * h / i.height), 2 * h), Image.LANCZOS)
         b = io.BytesIO()
         i.quantize(colors=128, method=Image.FASTOCTREE, dither=Image.Dither.NONE).save(b, 'PNG', optimize=True)
         html = html.replace(f'__LOGO_{nome}__', 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode())
-    assert '__LOGO_' not in html
+        html = html.replace(f'__ALT_{nome}__', f'{h}px')
+    assert '__LOGO_' not in html and '__ALT_' not in html
     return html
 
 
