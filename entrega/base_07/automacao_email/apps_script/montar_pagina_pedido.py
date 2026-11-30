@@ -48,10 +48,10 @@ def com_logos(html):
 def com_mapa(html):
     """Troca __MAPA__ (se houver) pelas células de 0,5° do mapa da capa: [lon, lat, precipitação mm/ano], média 1991–2020
     do SAB (pesquisa/dados/capa_mapa.csv, gerado por pesquisa/capa_mapa.py)."""
-    if '__MAPA_IMG__' in html:                   # mapa na resolução nativa (0,1°), PNG do Earth Engine
-        import base64
-        png = os.path.join(AQUI, '..', '..', '..', '..', 'pesquisa', 'dados', 'capa_mapa_01.png')
-        html = html.replace('__MAPA_IMG__', 'data:image/png;base64,' + base64.b64encode(open(png, 'rb').read()).decode())
+    import base64                                 # mapas na resolução nativa (0,1°), PNG do Earth Engine
+    for nome in re.findall(r'__MAPA_(precipitacao|tmax|tmin)__', html):
+        png = os.path.join(AQUI, '..', '..', '..', '..', 'pesquisa', 'dados', f'capa_mapa_{nome}.png')
+        html = html.replace(f'__MAPA_{nome}__', 'data:image/png;base64,' + base64.b64encode(open(png, 'rb').read()).decode())
     if '__MAPA__' not in html:
         return html
     arq = next(c for c in [os.path.join(AQUI, '..', '..', '..', '..', 'pesquisa', 'dados', 'capa_mapa.csv'),
