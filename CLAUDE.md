@@ -16,6 +16,11 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
   `claude/vigilant-newton-7vpy3m` (código que vai para a `main` por PR).
 
 ## Regras (não negociáveis)
+0. **QUALQUER ALTERAÇÃO PRECISA DE AUTORIZAÇÃO DO RESPONSÁVEL** (pedido dele, 30/11/2026, 20h). Sem um "pode" dele na
+   conversa, só **ler, conferir e relatar**. Precisam de autorização, pedida antes em uma linha: commit, push, PR,
+   disparar a fila ou qualquer rotina, corrigir código, mudar página, painel, protocolo, registro ou a
+   `encadeamento.json`, criar, mudar ou apagar tarefas agendadas. Uma autorização vale para o que foi pedido, não
+   para o resto. As tarefas agendadas também só relatam.
 1. **Nunca** pôr credencial em arquivo ou conversa (a do Earth Engine fica só no segredo `EE_CREDENCIAL` do GitHub).
 2. **Nada na `main` sem o responsável:** abrir PR (`gh api -X POST repos/.../pulls`), ele junta.
 3. **Earth Engine só leitura** nas validações. **Nunca gravar** no EE nem rodar o motor em modo gravar sem o
@@ -63,7 +68,8 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
     1961–2025 não é independente (o BR-DWGD usa essas estações); separar 2026.
 - **Rodando na fila:**
   - `d12_treino,d14_d22`, disparada em 30/11 às 19h50; a extração do D12 tem 65 anos prontos.
-  - `d13_diario`: os dias de 2015–2023 baixaram. Quando ficar "ok", disparar `so=d13_etapaB`.
+  - `d13_diario`: os dias de 2015–2023 baixaram. Quando ficar "ok", a etapa B (`so=d13_etapaB`) espera a autorização
+    do responsável.
 - **Pendentes (próximos passos, nesta ordem):**
   1. Ler D12, D14 e D22 quando terminarem e decidir pela regra de cada protocolo; disparar `so=d13_etapaB` e decidir.
   2. Levar D17, D21 e D23 (com 2026 à parte) ao `registro/ESTATISTICAS.md`, trocando os ⏳, diário e mensal.
@@ -112,18 +118,19 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
 
 ## Automação (roda sozinha no GitHub, sem conversa do Claude)
 - `rotina_encadear.yml` (a cada 3 h): atualiza `registro/PAINEL_FILA.md` (estado de cada cadeia e última linha do
-  LOG; **leia este painel primeiro**) e dispara as análises seguintes já planejadas em
-  `rotinas/conferencia/encadeamento.json` quando as anteriores terminam (cada uma uma vez só; o registro fica em
-  `encadeado.json`). Para planejar um passo novo, acrescente uma linha nesse JSON.
+  LOG; **leia este painel primeiro**). Também dispara as análises seguintes de `rotinas/conferencia/encadeamento.json`
+  quando as anteriores terminam, mas **só as que têm `"autorizado"` com a data do "pode" do responsável** (regra 0).
+  Sem isso, o painel mostra "esperando autorização" e nada é disparado.
 - `rotina_capa.yml` (17h37), `rotina_previsao.yml` (16h13), `rotina_saude.yml` (segunda), `rotina_roni.yml` (dia 11),
   `rotina_k26.yml` (dia 15), `piloto_temperatura.yml` (dias 3 e 17) e o motor da noite (sab-motor).
 
 ## Tarefas agendadas do Claude (ficam presas à conversa que as criou)
-Uma conversa nova **não herda** os agendamentos. Ao assumir, crie as de `registro/TAREFAS_AGENDADAS.md` (nomes,
-horários e textos exatos): vigia diária às 19h43, D8 em 01/12 e CEMADEN em 21/12. A conferência a cada 3 h não é
+Uma conversa nova **não herda** os agendamentos. Com autorização do responsável (regra 0), crie as de
+`registro/TAREFAS_AGENDADAS.md` (nomes, horários e textos exatos): vigia diária às 19h43, D8 em 01/12 e CEMADEN em
+21/12. Todas só leem e relatam. A conferência a cada 3 h não é
 mais necessária: a `rotina_encadear.yml` faz isso no GitHub.
 
 ## Skills
 Não há skill própria do SAB para instalar: as que foram usadas (design de páginas, gráficos) já vêm no Claude.
-O que garante a continuidade é este arquivo + o `registro/`. Ao terminar qualquer trabalho: commit, push no
+O que garante a continuidade é este arquivo + o `registro/`. Ao terminar um trabalho **autorizado**: commit, push no
 `validacoes-2` e atualizar `registro/CONTINUAR_AQUI.md` e `registro/ANDAMENTO.md`.
