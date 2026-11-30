@@ -1,0 +1,60 @@
+# ROTINA DIÁRIA DA CAPA: todo dia, às 17h37 de Brasília (depois do motor e da rotina da previsão), calcula a anomalia
+# dos últimos 30 dias e dos próximos dias (previsão GFS) em relação ao normal 1961–2025 do SAB e sobe os mapas e o
+# resumo em pesquisa/dados/capa_anomalia/ do branch validacoes-2. A página de pedido lê esses arquivos direto do
+# GitHub (não precisa colar nada de novo no Apps Script). SÓ LEITURA no Earth Engine.
+name: Rotina - anomalia da capa
+
+on:
+  schedule:
+    - cron: '37 20 * * *'       # 17h37 de Brasília, todo dia
+  workflow_dispatch:
+
+permissions:
+  contents: write     # só para subir pesquisa/dados/capa_anomalia
+
+concurrency:
+  group: rotina-capa
+  cancel-in-progress: false
+
+jobs:
+  rotina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: validacoes-2
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Instalar as bibliotecas
+        run: pip install -r requirements.txt -r pesquisa/requirements.txt
+
+      - name: Credencial do Earth Engine
+        env:
+          EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+        run: |
+          if [ -z "$EE_CREDENCIAL" ]; then echo "Falta o segredo EE_CREDENCIAL"; exit 1; fi
+          mkdir -p ~/.config/earthengine
+          printf '%s' "$EE_CREDENCIAL" > ~/.config/earthengine/credentials
+
+      - name: Anomalia atual
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: python -W ignore pesquisa/capa_anomalia.py
+
+      - name: Apagar a credencial da máquina
+        if: always()
+        run: rm -f ~/.config/earthengine/credentials
+
+      - name: Subir os mapas e o resumo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pesquisa/dados/capa_anomalia
+          if git diff --cached --quiet; then echo "Nada novo para subir."; exit 0; fi
+          git commit -m "Capa: anomalia atual ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3 4; do git pull --rebase -q origin validacoes-2 && git push -q origin HEAD:validacoes-2 && exit 0; sleep $((i*10)); done
+          exit 1
