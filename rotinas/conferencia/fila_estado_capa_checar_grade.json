@@ -416,7 +416,10 @@
  },
  "capa_checar_grade": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 18:31"
+  "situacao": "ok",
+  "inicio": "30/11 18:31",
+  "fim": "30/11 18:35",
+  "minutos": 3,
+  "codigo": 0
  }
 }
