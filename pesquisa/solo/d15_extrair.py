@@ -127,7 +127,7 @@ def main():
     P17.restaurar()
     p = pontos()
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
-    tarefas = [(f, a, k) for f, anos in [('gldas', range(2020, 2027)), ('myd', range(2002, 2026)),
+    tarefas = [(f, a, k) for f, anos in [('gldas', range(2020, 2027)), ('myd', range(2002, 2027)),
                                          ('sab', range(1981, 2027)), ('mod', range(2000, 2026))]
                for a in anos for k in range(0, len(p), LOTE)]
     for f in ('sab', 'myd', 'mod', 'gldas'):

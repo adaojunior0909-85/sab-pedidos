@@ -97,7 +97,7 @@ TAREFAS = [
      'cmd': PY + ['pesquisa/escoamento/d12_treino.py'], 'min': 120, 'parcial': True, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_d12/RESULTADOS.md'},
     {'id': 'd15_analise', 'nome': 'D15: nível de 2026 (GLDAS e MODIS) e a previsão das temperaturas do solo e da folha (fase 1)',
-     'cmd': PY + ['pesquisa/solo/d15_analise.py'], 'min': 60, 'so_disparo': True,
+     'cmd': PY + ['pesquisa/solo/d15_analise.py'], 'min': 60, 'so_disparo': True, 'depois_de': 'd15_extrair',
      'resultado': 'pesquisa/resultados_d15/RESULTADOS.md'},
     {'id': 'd20_extrair', 'nome': 'D20: ERA5-Land na janela 12-12 UTC x 0-24 UTC e o SAB gravado, 2.000 pixels, dias sorteados 1961-2026',
      'cmd': PY + ['pesquisa/solo/d20_extrair.py'], 'min': 60, 'parcial': True, 'so_disparo': True},

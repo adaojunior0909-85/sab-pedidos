@@ -68,6 +68,8 @@ def delta(x, a, b):
     x = x[x.ano.isin([2022, 2023, 2024, 2026])]
     g = x.groupby(['ponto', 'mes', x.ano == 2026])[[a, b]].mean().unstack(2)
     g = g.dropna()
+    if (a, True) not in g.columns or (a, False) not in g.columns:
+        return pd.DataFrame(columns=['ponto', 'mes', 'delta'])
     return ((g[(a, True)] - g[(a, False)]) - (g[(b, True)] - g[(b, False)])).rename('delta').reset_index()
 
 
