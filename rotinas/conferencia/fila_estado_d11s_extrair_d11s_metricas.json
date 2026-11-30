@@ -281,7 +281,10 @@
  },
  "d11s_metricas": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 08:17"
+  "situacao": "ok",
+  "inicio": "30/11 08:17",
+  "fim": "30/11 08:17",
+  "minutos": 0,
+  "codigo": 0
  }
 }
