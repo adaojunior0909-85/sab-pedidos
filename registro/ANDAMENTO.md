@@ -38,4 +38,5 @@ Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actio
 
 | O quê | Como |
 |---|---|
-| Visual novo da página | Aprovar a prévia (sai na retomada das 16h41) |
+| Visual novo da página | Aprovar a prévia com a anomalia atual (Normal / Últimos 30 dias / Próximos dias + caixa "Agora") |
+| PR #19 (rotina diária da anomalia) | Juntar na `main`: GitHub → Pull requests → #19 → Merge |

@@ -1,5 +1,22 @@
 # Para continuar numa conversa nova (estado em 30/11/2026, ~09h de Brasília)
 
+## 30/11, 20h30: anomalia atual no mapa da capa
+- Pedido: mostrar a anomalia atual no mapa (ex.: "Sul mais chuvoso, Norte mais quente").
+- `pesquisa/capa_anomalia.py`, com as regras fixadas no cabeçalho antes de rodar e o teste sintético ok:
+  - janelas: últimos 30 dias não GFS e próximos dias GFS, contra o normal 1961–2025 nos mesmos dias do ano;
+  - precipitação em % (cinza onde o normal fica abaixo de 0,5 mm/dia); temperaturas em °C;
+  - frases por região com limites de ±20% e ±0,5 °C.
+- Tarefa `capa_anomalia` na fila (so_disparo). Primeira rodada em 30/11:
+  - 25/10–23/11: Norte com precipitação −43% e temperatura máxima do ar +2,9 °C;
+  - previsão 30/11–14/12: Sul com precipitação +90% e Nordeste com temperatura máxima do ar +2,7 °C.
+- Prévia (`Formulario_modelo_previa.html`):
+  - botões Normal 1961–2025 / Últimos 30 dias / Próximos dias e uma caixa "Agora" com os destaques;
+  - lê `resumo.json` e os PNGs de raw.githubusercontent (validacoes-2/pesquisa/dados/capa_anomalia/); se falhar, fica só com as normais;
+  - cada mapa normal embutido uma vez só (728 KB).
+- PR #19 (`rotina_capa.yml`, diária às 17h37, faz checkout do validacoes-2 e sobe os arquivos): falta o responsável juntar.
+- Depois da aprovação: copiar a prévia para `Formulario_modelo.html`, gerar o `Formulario.html`, rodar os testes e dar
+  o link raw + passos para colar.
+
 ## ATUALIZAÇÃO DE 30/11/2026 (leia primeiro; mesma conversa session_01SALJFdnT7ebSmQgmhWUJcL)
 - **K16 v8.1 APROVADA** (30/11 02:49; `validacoes/resultados/K16_v8.1_2026-11-30`). A v8 só reprovou o R7 porque o banco
   não tem mais radiação impossível (motor V1.7); a v8.1 aceita isso.
