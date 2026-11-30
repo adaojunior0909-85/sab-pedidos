@@ -331,8 +331,11 @@
  },
  "d13_diario": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 17:30"
+  "situacao": "ok",
+  "inicio": "30/11 17:30",
+  "fim": "30/11 20:05",
+  "minutos": 155,
+  "codigo": 0
  },
  "d15_analise": {
   "tentativas": 3,

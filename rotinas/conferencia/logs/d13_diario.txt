@@ -122,3 +122,19 @@ código: commit 272703cf60351271390ba8768ee6269f064504b7 | earthengine-api 1.7.5
    2023: 318 dias
    2023: 348 dias
    2023: 365 dias
+
+===== 30/11/2026 17:30 (Brasília), tentativa 1 =====
+código: commit 6633fe1135afabf122f69e90569cb27eaec45caa | earthengine-api 1.7.51 | Python 3.12.16
+   artefato grandes-46447868124: 9 arquivos novos de d13
+   artefato grandes-46495962814: 0 arquivos novos de d13
+   artefato grandes-46442197142: 0 arquivos novos de d13
+   artefato grandes-46486093270: 0 arquivos novos de d13
+   artefato grandes-46474535517: 0 arquivos novos de d13
+   artefato grandes-46473108252: 0 arquivos novos de d13
+   artefato grandes-46453477454: 0 arquivos novos de d13
+   artefato grandes-46454040377: 0 arquivos novos de d13
+   artefato grandes-46449342743: 0 arquivos novos de d13
+   artefato grandes-46441911468: 0 arquivos novos de d13
+   artefato grandes-46416456893: 0 arquivos novos de d13
+   artefato grandes-46414619043: 0 arquivos novos de d13
+Dias que faltam: 0
