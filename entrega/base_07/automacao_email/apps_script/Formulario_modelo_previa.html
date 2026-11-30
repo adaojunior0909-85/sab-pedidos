@@ -53,7 +53,7 @@ select, input, textarea { max-width: 100%; }
   .hero-in { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 40px; row-gap: 16px;
     grid-template-areas: "texto texto" "mapa portas" "mapa agora"; grid-template-rows: auto auto 1fr; }
   .hero-texto { grid-area: texto; justify-items: center; margin-bottom: 12px; }
-  .hero-texto .numeros { width: 100%; max-width: 760px; justify-self: center; text-align: left; }
+  .hero-texto .numeros { width: 100%; max-width: 760px; justify-self: center; }
   .hero .hero-texto p.sub { max-width: none; white-space: nowrap; text-wrap: nowrap; }   /* computador: subtítulo numa linha só */
   .hero-portas { grid-area: portas; align-self: start; }
   .hero-mapa { grid-area: mapa; }
@@ -117,7 +117,7 @@ select, input, textarea { max-width: 100%; }
 .hero p.lead { color: #cfe3da; font-size: 0.98rem; }
 .numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; width: 100%; border-top: 1px solid rgb(255 255 255 / 0.2); border-bottom: 1px solid rgb(255 255 255 / 0.2); }
 @media (max-width: 560px) { .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.numero { padding: 10px 12px 10px 0; display: grid; gap: 1px; text-align: left; }
+.numero { padding: 10px 6px; display: grid; gap: 1px; text-align: center; justify-items: center; }   /* número centralizado sobre a sua legenda */
 .numero b { font-family: var(--f-titulo); font-weight: 700; font-size: 1.55rem; line-height: 1.15; color: #ffffff; font-variant-numeric: tabular-nums; }
 .numero span { font-size: 0.8rem; color: #c9dbe8; }
 /* as duas portas do SAB: pedido por e-mail (aqui) e painel interativo (mapas e gráficos) */
