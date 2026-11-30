@@ -48,6 +48,7 @@
 obrigatórios, censo), D14 ET real, D15 temperatura do solo/folha, D16 vento, D17 extremos de chuva, D18 UR/VPD da
 previsão, D19 RONI estimado, D20 janela 12–12 UTC, D21 chuva × pluviômetros, D22 balanço hídrico; quadro no
 `pesquisa/PLANO_SAB_V2.md`.
+**Simulação da V1.8 revista (30/11 08h, sab-motor run 46405222961, nada gravado): ✅ todos os critérios.** Igual à de 29/11 nos dias ERA5 (radiação N −5,9%, vento NE −17,5%, ETo N −4,5% e NE −3,0%, chuva NE +13,5%, CO +21,4%, Sul +8,2%, N e SE 0; coerência física 0%). Rota GFS: salto da Tmax máxima nacional na emenda +1,5 °C (dentro de ±2; em 29/11 era +2,3). Não grava: vai no pacote completo de 2026 (decisão do responsável).
 **Rodando (validacoes-2):** D12 extração (estáticos + mensal 1960–2025), D13 (2.000 pixels e censo), censo do
 escoamento, D11 sensibilidade do limite, cadeia `resolucao`.
 **Próximo:** script do D8 (antes de ~03/12); D16, D19, D17; D14, D15; D20–D22; painel 2026.12.2 (responsável cola e
