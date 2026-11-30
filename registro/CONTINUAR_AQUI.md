@@ -24,8 +24,11 @@
 - **D10** (emendas e degraus, todas as referências, INMET automáticas 2000–2026 e BDMEP 1961–2026): protocolo fixado.
 - **D8 aprovado e congelado** (branch claude/vigilant-newton-7vpy3m, PR #14 junto da rodada 3; PR #14 ainda ABERTO,
   juntar antes de 03/12 08h17). Falta o script `rotinas/previsao/d8_analise.py` antes de ~03/12 (lembrete 01/12 10h07).
-- Página de pedido 2026.12.01c ("Sistema Agrometeorológico Brasileiro", textos centralizados, frases do topo em uma
-  linha): falta o responsável colar o `Formulario.html` novo e implantar Nova versão. P4 feito (versão 9).
+- **Implantação 2026.12.01 COMPLETA (30/11, 04h21):** P3 painel, P4 Apps Script com a página 2026.12.01c (implantada),
+  P5 Forms remontado (27 estados, 5.570 municípios GAUL 2025). Links: página de pedido (oficial)
+  https://script.google.com/macros/s/AKfycbzNDVBp7HJgZo1xzi6BlhNUNJuTG9EwW_eYfhxSpTBu7XaB__MF-btlSTytz2mphPVC/exec ;
+  painel https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab ; Forms (reserva)
+  https://docs.google.com/forms/d/e/1FAIpQLSc8hJszkC52uXCeDFZMgnkS90eJziTWbFfFlu54Mlhg3USuzQ/viewform
 
 ## RESUMO DE 29/11/2026, ~22h40 (leia primeiro; conversa session_01SALJFdnT7ebSmQgmhWUJcL)
 **Feito nesta conversa (nada gravado no banco; nada juntado na main):**
