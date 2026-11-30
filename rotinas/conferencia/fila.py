@@ -67,6 +67,8 @@ TAREFAS = [
     {'id': 'hist_escoamento', 'nome': 'Histórico 1961-1979: E3 e R2 contra a vazão dos rios',
      'cmd': PY + ['pesquisa/escoamento/hist_escoamento.py'], 'min': 5, 'depois_de': ['hist_d9', 'hist_d11'],
      'resultado': 'pesquisa/resultados_historico_escoamento/RESULTADOS.md'},
+    {'id': 'd13_censo', 'nome': 'D13: censo da umidade do solo em todos os pixels (2015-2026), por estado e grade de 0,5 grau',
+     'cmd': PY + ['pesquisa/solo/d13_censo.py'], 'min': 60, 'parcial': True},
     {'id': 'd13_extrair', 'nome': 'D13: umidade do solo nos 2.000 pixels (todos os dias 2024-2026 e dia 15 de 1961-2023) x SMAP',
      'cmd': PY + ['pesquisa/solo/d13_extrair.py'], 'min': 60, 'parcial': True},
     {'id': 'd12_estaticos', 'nome': 'D12: entradas fixas do lugar nas 897 bacias (relevo, solo, uso da terra)',
