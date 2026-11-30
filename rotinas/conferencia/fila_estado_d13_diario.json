@@ -330,8 +330,10 @@
   "inicio": "30/11 11:44"
  },
  "d13_diario": {
-  "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 12:14"
+  "tentativas": 0,
+  "situacao": "pendente",
+  "inicio": "30/11 12:14",
+  "fim": "30/11 17:29",
+  "codigo": "tempo"
  }
 }
