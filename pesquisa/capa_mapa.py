@@ -1,5 +1,5 @@
 # Dados do mapa da capa da página de pedido: média anual de 1991–2020 do SAB (precipitação, temperatura máxima e
-# mínima do ar) em células de 0,5°, para desenhar o Brasil em mosaico. Só leitura. Saída: pesquisa/dados/capa_mapa.csv
+# mínima do ar) em células de 0,5° (tabela) e o mapa da precipitação em PNG na resolução nativa (0,1°). Só leitura. Saída: pesquisa/dados/capa_mapa.csv
 #     python pesquisa/capa_mapa.py
 import os
 import sys
@@ -22,6 +22,15 @@ grade = ee.Projection('EPSG:4326').scale(0.5, 0.5)
 media = img.reduceResolution(ee.Reducer.mean(), maxPixels=1024).reproject(grade)
 pts = media.addBands(ee.Image.pixelLonLat()).sample(region=ee.Geometry.Rectangle([-74.5, -34.5, -28.5, 5.5]),
                                                     projection=grade, geometries=False, dropNulls=True)
+# [pedido do responsável] o mapa na resolução NATIVA (0,1°): imagem PNG gerada no Earth Engine, leve para a página
+import urllib.request  # noqa: E402
+PALETA = ['e8d9a8', 'c9dcae', '9fd0c9', '6db3d1', '3f93c6', '1b6fac', '0b4f8a', '062d57']
+url = pr.updateMask(ee.Image(ee.ImageCollection(sp.SAB).first()).select(0).mask()).getThumbURL({
+    'min': 400, 'max': 3800, 'palette': PALETA, 'region': ee.Geometry.Rectangle([-74.0, -34.0, -34.6, 5.4], None, False),
+    'dimensions': 800, 'format': 'png', 'crs': 'EPSG:4326'})
+with urllib.request.urlopen(url, timeout=300) as r, open(os.path.join(AQUI, 'dados', 'capa_mapa_01.png'), 'wb') as f:
+    f.write(r.read())
+print('✅ mapa 0,1° em PNG:', os.path.getsize(os.path.join(AQUI, 'dados', 'capa_mapa_01.png')) // 1024, 'KB')
 d = pd.DataFrame([f['properties'] for f in pts.getInfo()['features']])
 d = d.rename(columns={'longitude': 'lon', 'latitude': 'lat'}).round(2)
 os.makedirs(os.path.join(AQUI, 'dados'), exist_ok=True)

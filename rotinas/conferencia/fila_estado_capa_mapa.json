@@ -372,11 +372,7 @@
   "codigo": 0
  },
  "capa_mapa": {
-  "tentativas": 1,
-  "situacao": "ok",
-  "inicio": "30/11 15:53",
-  "fim": "30/11 15:57",
-  "minutos": 3,
-  "codigo": 0
+  "tentativas": 0,
+  "situacao": "pendente"
  }
 }
