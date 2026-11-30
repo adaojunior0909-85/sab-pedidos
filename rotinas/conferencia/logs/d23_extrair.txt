@@ -1,0 +1,31 @@
+
+===== 30/11/2026 15:36 (Brasília), tentativa 1 =====
+código: commit 2c82fac70596db16db5dc5cb9005c1763f74d259 | earthengine-api 1.7.51 | Python 3.12.16
+   artefato grandes-46474535517: 0 arquivos novos de d23
+   artefato grandes-46473108252: 0 arquivos novos de d23
+   artefato grandes-46453477454: 0 arquivos novos de d23
+   artefato grandes-46454040377: 0 arquivos novos de d23
+   artefato grandes-46449342743: 0 arquivos novos de d23
+   artefato grandes-46441911468: 0 arquivos novos de d23
+   artefato grandes-46416456893: 0 arquivos novos de d23
+   artefato grandes-46414619043: 0 arquivos novos de d23
+   626 estações; 8,856,823 dias
+   0 de 198 lotes prontos
+   lotes: 12 de 198
+   lotes: 24 de 198
+   lotes: 36 de 198
+   lotes: 48 de 198
+   lotes: 60 de 198
+   lotes: 72 de 198
+   lotes: 84 de 198
+   lotes: 96 de 198
+   lotes: 108 de 198
+   lotes: 120 de 198
+   lotes: 132 de 198
+   lotes: 144 de 198
+   lotes: 156 de 198
+   lotes: 168 de 198
+   lotes: 180 de 198
+   lotes: 192 de 198
+   lotes: 198 de 198
+✅ D23: extração pronta
