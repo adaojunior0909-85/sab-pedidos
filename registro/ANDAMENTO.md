@@ -1,6 +1,6 @@
 # Andamento das auditorias e correções do SAB
 
-Atualizado em **30/11/2026, 16h (Brasília)**. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
+Atualizado em **30/11/2026, 19h50 (Brasília)**. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
 ## ✅ Concluídos
@@ -21,10 +21,10 @@ Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actio
 
 | Protocolo | O que está fazendo | Depois |
 |---|---|---|
-| D12 | Extraindo as variáveis por bacia, 1961–2025 (897 bacias) | Treino do escoamento com a vazão dos rios; D14 (ET real) e D22 (balanço) |
+| D12 | Extração pronta (65 anos, 897 bacias); treino disparado em 30/11, 19h50 (`so=d12_treino,d14_d22`) | Decisão do escoamento; D14 (evapotranspiração real) e D22 (balanço) |
 | D13 | Umidade do solo de todos os dias de 2015–2023 (2.000 pixels) | Etapa B: escolhe o método de correção da umidade |
-| D17 | Baixando as séries diárias de 16.652 pluviômetros da ANA (1961–2026) | Extremos de precipitação (D17) e precipitação juntada aos pluviômetros (D21), diário e mensal |
-| D23 | SAB × 626 estações convencionais do INMET (1961–2026), diário e mensal | Quadro de estatísticas; depois, com ERA5-Land, GLDAS, CHIRPS etc. |
+| D17 / D21 | ✅ Concluídos: fica o X1 com aviso nos extremos; fica o F0 (sem fusão) | Levar ao ESTATISTICAS |
+| D23 | ✅ Concluído (diário e mensal); ressalva: 1961–2025 não é independente (BR-DWGD usa essas estações) | Separar 2026; emenda 1 com ERA5-Land, GLDAS, CHIRPS etc. |
 
 ## ⌛ Esperando
 
