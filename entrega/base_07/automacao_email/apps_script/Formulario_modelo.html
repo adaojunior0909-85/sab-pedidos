@@ -48,14 +48,15 @@ select, input, textarea { max-width: 100%; }
   -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 85%); mask-image: linear-gradient(100deg, transparent 30%, #000 85%); }
 .hero-deco { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 120px; opacity: 0.32; pointer-events: none; }
 .hero-in { position: relative; max-width: 1148px; margin: 0 auto; display: grid; gap: 24px 48px; align-items: center; }
-/* computador: em cima o texto e as portas; embaixo a faixa de mapas, com a tabela "Agora" ao lado */
+/* computador: título na largura toda; embaixo o mapa à esquerda e, à direita, as portas e a tabela "Agora" */
 @media (min-width: 900px) {
-  .hero-in { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 40px; row-gap: 28px;
-    grid-template-areas: "texto portas" "mapa agora"; }
-  .hero-texto { grid-area: texto; align-self: center; }
-  .hero-portas { grid-area: portas; align-self: center; }
+  .hero-in { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 40px; row-gap: 16px;
+    grid-template-areas: "texto texto" "mapa portas" "mapa agora"; grid-template-rows: auto auto 1fr; }
+  .hero-texto { grid-area: texto; justify-items: center; margin-bottom: 12px; }
+  .hero-texto .numeros { width: 100%; max-width: 760px; justify-self: center; text-align: left; }
+  .hero-portas { grid-area: portas; align-self: start; }
   .hero-mapa { grid-area: mapa; }
-  .mapa-agora { grid-area: agora; align-self: start; margin-top: 6px; }
+  .mapa-agora { grid-area: agora; align-self: start; }
 }
 .hero-portas { display: grid; gap: 16px; }
 .hero-texto { display: grid; gap: 16px; justify-items: start; text-align: left; }
@@ -341,14 +342,14 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
       <span class="marca"><span class="selo">SAB</span>Pedido de dados por e&#8209;mail</span>
       <h1>Sistema Agrometeorológico Brasileiro</h1>
       <p class="sub">Dados agrometeorológicos diários em grade de 0,1° para todo o Brasil, de 1961 até a previsão dos próximos 15 dias.</p>
-    </div>
-    <div class="hero-portas">
       <div class="numeros">
         <div class="numero"><b>1961</b><span>início da série diária</span></div>
         <div class="numero"><b id="n-prev">+15 dias</b><span>de previsão do tempo</span></div>
         <div class="numero"><b id="n-vars">19</b><span>variáveis</span></div>
         <div class="numero"><b id="n-mun">5.570</b><span>municípios</span></div>
       </div>
+    </div>
+    <div class="hero-portas">
       <!-- duas portas: esta página recebe os arquivos por e-mail; o painel mostra mapas e gráficos na hora -->
       <div class="caminhos">
         <div class="caminho atual" aria-current="page">
