@@ -60,3 +60,17 @@ A auditoria geral pode achar problemas novos; cada um entra nesta tabela com pro
 - Regra de decisão fixada antes de rodar, em todo protocolo.
 - Toda conta do painel igual à dos pedidos (K16).
 - Nada é gravado no Earth Engine sem o "pode gravar" do responsável; as auditorias são só leitura.
+
+## Toda a parte histórica (30/11/2026, pedido do responsável)
+"Preciso que faça em toda parte histórica também todas essas correções." **Todas as correções aprovadas valem de 1961
+até hoje** no SAB_V2 (escoamento superficial E3, subsuperficial R2, umidade do solo D13, emendas D10, modelo do D12,
+ajustes de 2026 e a previsão D8 nos dias futuros). E **cada uma tem de provar que funciona também no período antigo**,
+não só onde há satélite ou rio recente:
+- **Escoamento (D9, D11, D12):** vazão do CAMELS-BR em m³/s de 1961–1979 convertida para mm (365 das 512 bacias de
+  avaliação com ≥ 5 anos; conversão conferida igual ao arquivo oficial): `pesquisa/escoamento/hist_escoamento.py`;
+  regra: o método escolhido não pode ficar mais de 0,02 abaixo do atual no KGE, nem 5 pontos acima no |viés|, no Brasil
+  e em cada região; se ficar, o caso vai ao responsável.
+- **Umidade do solo (D13):** sem satélite antes de 2015; o método é calibrado em 2015–2020 e aplicado de 1961 em diante;
+  teste histórico contra o GLDAS-2.0 (1961–2014) e o 2.1 (2000–2025), por década e região, e sem degrau em 2015 (D10).
+- **Emendas e degraus (D10):** é o próprio teste do histórico (estações BDMEP 1961–2026, automáticas 2000–2026).
+- **Auditoria do V2:** a auditoria geral, a K26 e a comparação V1 × V2 cobrem 1961 até hoje, década por década.

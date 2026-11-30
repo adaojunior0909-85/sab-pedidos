@@ -119,7 +119,7 @@ def extrair(ano, m, feats):
     raise RuntimeError(f'{ano}-{m:02d}: não deu')
 
 
-def main(a0=1980, a1=2025):
+def main(a0=1960, a1=2025):
     os.makedirs(SAIDA, exist_ok=True)
     feats = bacias()
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)

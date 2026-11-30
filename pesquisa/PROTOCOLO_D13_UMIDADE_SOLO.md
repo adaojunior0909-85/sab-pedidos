@@ -63,3 +63,9 @@ para menos de 5%.
 
 ## 6. Também entra no D12
 A umidade corrigida (método escolhido) é a que entra como entrada no modelo do escoamento.
+
+## Emenda 1 (30/11/2026, antes de rodar a Etapa B): toda a parte histórica
+O método escolhido vale de 1961 em diante (calibrado em 2015–2020, aplicado a toda a série do ERA5-Land). Condição a
+mais para trocar o U0: contra o GLDAS-2.0 (1961–2014) e o GLDAS-2.1 (2000–2025), a correlação das anomalias mensais
+da 0–5 e da 0–100 cm não pode cair mais de 0,02 em nenhuma combinação de década e região; e o D10 não pode achar degrau
+em 2015 (o início do SMAP).

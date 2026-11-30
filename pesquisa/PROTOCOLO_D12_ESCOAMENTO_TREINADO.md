@@ -127,3 +127,9 @@ Recomendação aceita pelo responsável ("se você acha que pode melhorar pode i
 4. **Nacional × regional:** **M2r = um M2 por macrorregião do IBGE** (treinado só com as bacias da região), concorrendo
    com o M2 nacional. No teste V2 (região inteira de fora) o M2r não se aplica (não há bacias da região no treino) e
    usa o M2 nacional; ele concorre em V1 e V3.
+
+## Emenda 4 (30/11/2026, antes de qualquer treino): toda a parte histórica
+- A extração das entradas vai de **1960** (memória de 12 meses) a 2025, e o fator c é aplicado de 1961 em diante.
+- **V5, teste histórico:** o modelo treinado em 1981–2018 é testado em **1961–1979**, com a vazão do CAMELS-BR em m³/s
+  convertida para mm (`pesquisa/dados/camels_d12/vazao_mensal_1961_1979.csv.gz`; 771 bacias, 365 de avaliação com
+  ≥ 5 anos). A regra da seção 7 vale também em V5 (itens 2 a 5: nenhuma região nem estação pior que o M0).

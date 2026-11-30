@@ -76,3 +76,7 @@ de ir ao ar. A K26 passa a ter o item "escoamento superficial > chuva" como repr
 
 ## Emenda 1 (30/11/2026, antes de rodar a validação; a regra de decisão NÃO muda)
 Destino do método escolhido, pela regra nova do responsável (`pesquisa/PLANO_SAB_V2.md`): em vez de só na leitura, entra na gravação da V1.8 (dias de 2026 e previsão, no `SAB_V1`) e do `SAB_V2` (1961 em diante), com as auditorias do plano. Até lá, pode entrar na leitura como correção urgente, com K16.
+
+## Emenda 2 (30/11/2026, antes do teste histórico): 1961–1979
+O E3 vale de 1961 em diante. Teste histórico contra a vazão de 1961–1979 (CAMELS-BR m³/s → mm) em
+`pesquisa/escoamento/hist_escoamento.py`; a regra está no `pesquisa/PLANO_SAB_V2.md` ("Toda a parte histórica").

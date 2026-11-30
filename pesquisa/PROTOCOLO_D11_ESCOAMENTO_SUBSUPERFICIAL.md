@@ -34,3 +34,7 @@ aviso quantitativo (o subsuperficial é ~9% do ERA5-Land e o total fica abaixo d
 ## O que acontece depois
 O método escolhido entra na V1.8 (2026 e previsão) e no SAB_V2 (1961 em diante), com as auditorias do plano e o OK do
 responsável. A chuva efetiva não muda (depende só do superficial).
+
+## Emenda 1 (30/11/2026, antes do teste histórico): 1961–1979
+O R2 vale de 1961 em diante. Teste histórico contra a vazão de 1961–1979 (CAMELS-BR m³/s → mm) em
+`pesquisa/escoamento/hist_escoamento.py`; a regra está no `pesquisa/PLANO_SAB_V2.md` ("Toda a parte histórica").
