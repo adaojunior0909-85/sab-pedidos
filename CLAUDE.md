@@ -52,7 +52,7 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
   baixa com `curl -L "https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t"`.
 - ZIPs anuais das automáticas (2000–2026) e "BDMEP.zip" na mesma pasta (ids pelo conector do Drive).
 
-## Protocolos (pesquisa/PROTOCOLO_D*.md) e situação em 30/11/2026, 20h (Brasília)
+## Protocolos (pesquisa/PROTOCOLO_D*.md) e situação em 30/11/2026, 20h20 (Brasília)
 - **Decididos:**
   - D5/D6 (V1.8 revista: precipitação por região, radiação N × 0,941, vento NE × 0,825, ETo refeita).
   - D9/D9-B (escoamento superficial E3: nunca acima da precipitação).
@@ -68,10 +68,11 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
     1961–2025 não é independente (o BR-DWGD usa essas estações); separar 2026.
 - **Rodando na fila:**
   - `d12_treino,d14_d22`, disparada em 30/11 às 19h50; a extração do D12 tem 65 anos prontos.
-  - `d13_diario`: os dias de 2015–2023 baixaram. Quando ficar "ok", a etapa B (`so=d13_etapaB`) espera a autorização
-    do responsável.
+  - `d13_etapaB`, disparada em 30/11 às 20h20, com a autorização do responsável (o `d13_diario` terminou às 20h05).
+    Escolhe o método de correção da umidade volumétrica do solo pela regra do protocolo.
 - **Pendentes (próximos passos, nesta ordem):**
-  1. Ler D12, D14 e D22 quando terminarem e decidir pela regra de cada protocolo; disparar `so=d13_etapaB` e decidir.
+  1. Ler D12, D14, D22 e a etapa B do D13 quando terminarem e relatar a decisão pela regra de cada protocolo
+     (gravar no registro só com autorização, regra 0).
   2. Levar D17, D21 e D23 (com 2026 à parte) ao `registro/ESTATISTICAS.md`, trocando os ⏳, diário e mensal.
   3. D23 emenda 1 (antes de rodar): ERA5-Land, GLDAS 2.0/2.1, NASA POWER (se acessível), CHIRPS, IMERG e PERSIANN
      contra as mesmas estações, diário e mensal; seção "SAB × outras bases" no ESTATISTICAS.
@@ -112,6 +113,8 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
 - Página de pedido: `Codigo.gs` 2026.12.03 (nomes das variáveis pelo dicionário do SAB; os antigos continuam aceitos)
   já colado. O `Formulario.html` da capa nova está pronto no link (`registro/LINKS.md`); confirmar com o responsável
   se ele já colou e implantou a versão nova.
+- Tarefas agendadas da conversa antiga (conta anterior), já só de leitura: vigia diária às 19h43, D8 em 01/12 e
+  CEMADEN em 21/12. Antes de criar as da conversa nova, perguntar ao responsável se apaga as antigas (regra 8).
 - Painel 2026.12.3 (gráficos) no Code Editor do Earth Engine.
 - Como o responsável implanta: abrir o link raw → Ctrl+F5 → Ctrl+A, Ctrl+C → Apps Script → arquivo → Ctrl+A,
   Ctrl+V → Salvar → Implantar → Gerenciar implantações → lápis → Nova versão → Implantar.
