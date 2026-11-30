@@ -19,8 +19,8 @@ def norm(t):
     return ''.join(c for c in t if unicodedata.category(c) != 'Mn').lower().strip()
 
 
-AREA_LOGO = 7400          # px² na tela do computador: a mesma área visual para todas as logos
-ALTURA_MAX = 84           # px: nenhuma passa disso (as quase quadradas)
+AREA_LOGO = 13000         # px² na tela do computador: a mesma área visual para todas as logos
+ALTURA_MAX = 116          # px: nenhuma passa disso (as quase quadradas)
 
 
 def com_logos(html):
