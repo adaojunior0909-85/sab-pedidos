@@ -247,5 +247,10 @@
   "fim": "30/11 07:51",
   "minutos": 2,
   "codigo": 0
+ },
+ "hist_d11": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 07:51"
  }
 }
