@@ -187,7 +187,10 @@
  },
  "d9_extrair": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 04:23"
+  "situacao": "ok",
+  "inicio": "30/11 04:23",
+  "fim": "30/11 04:28",
+  "minutos": 5,
+  "codigo": 0
  }
 }
