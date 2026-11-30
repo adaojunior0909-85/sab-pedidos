@@ -92,3 +92,20 @@ O responsável decidiu **não gravar a V1.8 revista sozinha**: ela entra junto c
 (escoamento E3 + R2, umidade do solo D13 e o que mais for aprovado), numa gravação só, com uma simulação e as
 auditorias do pacote inteiro. A simulação de 30/11 08h (sab-motor run 46405222961) fica como referência.
 
+## Quadro de todos os protocolos de correção (30/11/2026)
+| Protocolo | Variável | Situação |
+|---|---|---|
+| V1.8 revista | chuva, radiação N, vento NE, ETo, ET real ≤ ETo (2026) | aprovada nos testes; grava no pacote completo |
+| D8 | previsão GFS, 14 variáveis | aprovado e congelado; resultado ~23–26/12 |
+| D9 / D9-B | escoamento superficial (E3) | decidido; histórico 1961–1979 e censo rodando |
+| D10 | degraus e emendas, 19 variáveis | protocolo; etapa 1 (estações) em andamento |
+| D11 | escoamento subsuperficial (R2) | decidido; histórico e censo rodando |
+| D12 | escoamento treinado com os rios | extração rodando |
+| D13 | umidade do solo 0–5 e 0–100 cm | auditoria e censo rodando |
+| **D14** | ET real e transpiração (balanço das bacias, GLEAM, MOD16) | protocolo fixado |
+| **D15** | temperatura do solo e da folha (nível 2026 e previsão) | protocolo fixado |
+| **D16** | vento "previsível demais" (artefato da rede?) | protocolo fixado |
+| **D17** | extremos de chuva em 2026 | protocolo fixado |
+| **D18** | UR e VPD da previsão × estações (veto do D8) | protocolo fixado; espera dados de dezembro do INMET |
+| **D19** | RONI estimado nos meses sem CPC | protocolo fixado |
+
