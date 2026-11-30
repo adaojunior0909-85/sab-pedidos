@@ -1,4 +1,11 @@
 [
- {"cadeia": "d13_diario", "quando": ["d13_diario"], "disparar": "d13_etapaB",
-  "motivo": "D13: com os dias de 2015-2023 baixados, a etapa B escolhe o método de correção da umidade do solo (regra fixada no protocolo)"}
+ {
+  "cadeia": "d13_diario",
+  "quando": [
+   "d13_diario"
+  ],
+  "disparar": "d13_etapaB",
+  "motivo": "D13: com os dias de 2015-2023 baixados, a etapa B escolhe o método de correção da umidade do solo (regra fixada no protocolo)",
+  "autorizado": ""
+ }
 ]

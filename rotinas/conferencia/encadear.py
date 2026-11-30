@@ -4,6 +4,8 @@
 #   2. Encadeamento: rotinas/conferencia/encadeamento.json lista "quando estas tarefas estiverem ok nesta cadeia,
 #      dispare esta outra cadeia". Só dispara análises já planejadas (só leitura no Earth Engine), uma vez cada uma
 #      (rotinas/conferencia/encadeado.json guarda o que já foi disparado). Nunca grava no Earth Engine, nunca faz merge.
+#      [30/11/2026, 20h] Regra 0 do CLAUDE.md: só dispara a linha que tem "autorizado" preenchido (a data do "pode" do
+#      responsável); sem isso, o painel mostra "ESPERANDO AUTORIZAÇÃO".
 #     python rotinas/conferencia/encadear.py          (ENCADEAR_SECO=1: só mostra o que faria, sem disparar)
 import glob
 import json
@@ -80,19 +82,27 @@ def encadear(cad):
     arq_feito = os.path.join(AQUI, 'encadeado.json')
     feito = ler(arq_feito, {})
     seco = os.environ.get('ENCADEAR_SECO') == '1'
+    aguardando = []
     for r in regras:
         alvo = r['disparar']
         if alvo in feito or os.path.exists(os.path.join(AQUI, f'fila_estado_{alvo.replace(",", "_")}.json')):
             continue
         est = cad.get(r['cadeia'], {})
         prontas = all(est.get(t, {}).get('situacao') == 'ok' for t in r['quando'])
-        print(f'{alvo}: {"pronto para disparar" if prontas else "esperando " + ", ".join(r["quando"])}')
-        if prontas and not seco:
+        autorizado = bool(str(r.get('autorizado') or '').strip())      # regra 0: só com o "pode" do responsável
+        situ = ('esperando ' + ', '.join(r['quando']) if not prontas
+                else 'pronto para disparar' if autorizado else 'pronto, ESPERANDO AUTORIZAÇÃO do responsável')
+        print(f'{alvo}: {situ}')
+        aguardando.append(f'{alvo}: {situ}')
+        if prontas and autorizado and not seco:
             disparar(alvo)
             feito[alvo] = {'disparado_em': datetime.now(BRT).strftime('%d/%m/%Y %H:%M'), 'motivo': r.get('motivo', '')}
             print(f'   ✅ disparado: {alvo}')
     if not seco:
         json.dump(feito, open(arq_feito, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    if aguardando:                                                      # o painel mostra o que espera
+        p = os.path.join(RAIZ, 'registro', 'PAINEL_FILA.md')
+        open(p, 'a', encoding='utf-8').write('**Próximos passos planejados:** ' + '; '.join(aguardando) + '.\n')
 
 
 if __name__ == '__main__':

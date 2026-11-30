@@ -1,5 +1,10 @@
 # Para continuar numa conversa nova (estado em 30/11/2026, ~09h de Brasília)
 
+## 30/11, 20h10: REGRA 0 (pedido do responsável)
+- Qualquer alteração precisa da autorização do responsável. Sem um "pode" dele, só ler, conferir e relatar. A regra
+  vale também para as tarefas agendadas e para o encadeamento automático (só dispara linhas com `"autorizado"`).
+- Esperando autorização agora: a etapa B do D13 (`so=d13_etapaB`); o D13 diário terminou.
+
 ## 30/11, 20h: PASSAGEM PARA OUTRA CONTA (estado atualizado)
 - Comece pelo `CLAUDE.md` (atualizado hoje às 20h): regras, fila, protocolos decididos, o que roda, próximos passos
   em ordem, capa da página e tarefas agendadas a recriar.
