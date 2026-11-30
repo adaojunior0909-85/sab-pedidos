@@ -338,13 +338,19 @@
   "inicio": "30/11 12:14"
  },
  "d15_analise": {
-  "tentativas": 0,
-  "situacao": "pendente",
-  "obs": "liberada em 30/11 14h35 (o arquivo da própria cadeia tem prioridade na leitura)"
+  "tentativas": 1,
+  "situacao": "rodando",
+  "obs": "liberada em 30/11 14h35 (o arquivo da própria cadeia tem prioridade na leitura)",
+  "inicio": "30/11 14:33"
  },
  "d20_extrair": {
   "tentativas": 1,
   "situacao": "rodando",
   "inicio": "30/11 12:43"
+ },
+ "d20_analise": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 14:31"
  }
 }
