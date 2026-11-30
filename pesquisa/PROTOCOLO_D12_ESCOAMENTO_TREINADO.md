@@ -105,3 +105,11 @@ solo do SMAP (2015+), armazenamento total de água do GRACE (2002+), chuva do IM
   diante e só se melhorar o KGE em V3 em pelo menos 0,02 sobre o modelo do Nível 1 no mesmo período;
 - importância de cada entrada (por permutação, nas bacias de teste) é relatada, por região e estação;
 - fonte que o Earth Engine não tiver fica de fora e isso é dito.
+
+## Emenda 2 (30/11/2026, antes de qualquer extração ou treino)
+- **Uso e cobertura da terra:** o mapa anual começa em 1985, não em 1961. De 1961 a 1984 entra o mapa de 1985 (fixo),
+  e isso é dito. Sensibilidade relatada: o modelo treinado só com 1985–2018 contra o treinado com o mapa fixo.
+- **NDVI e EVI:** não são variáveis do SAB e não entram nos arquivos; seriam só pistas da vegetação (interceptação,
+  infiltração, solo exposto na entressafra). Ficam no nível 2 (2000+) e só são mantidos se passarem no teste de ablação
+  (KGE +0,02 em V3). As variáveis do próprio SAB que já refletem a vegetação (transpiração, ET real, temperatura da
+  folha) estão no nível 1.
