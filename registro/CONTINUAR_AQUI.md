@@ -61,6 +61,10 @@
 - Emenda 5 da capa: tabela por região na caixa "Agora" (2026 × El Niño fortes pelo RONI ≥ 1,5 no mês central: 1982,
   1991, 1997, 2015 em novembro), linha "como ler" e o contexto do ENSO. Valor e diferença lado a lado; todos os mapas
   em faixas (`pesquisa/capa_faixas.py`); auditoria automática `apps_script/teste_capa.py`.
+- Fontes externas sobre a estiagem no sul do RS (`pesquisa/resultados_capa/FONTES_SUL.md`): o boletim agro do INMET
+  (outubro: só o extremo sul do RS com solo abaixo de 70% da capacidade), o informativo nº 44 do INMET (< 10 mm no RS
+  de 29/10 a 02/11), a Emater/RS (20 e 21/11 sem tempestade na região Sudeste), a MetSul (24/11) e o Climatempo
+  (Bagé com 32 mm, 27% da média, até 28/11) confirmam o contraste da capa.
 - PR #19 (`rotina_capa.yml`, diária às 17h37, faz checkout do validacoes-2 e sobe os arquivos): JUNTADO em 30/11.
 - Prévia copiada para `Formulario_modelo.html` e `Formulario.html` gerado (728 KB; 4 testes ok). Falta o responsável colar e implantar.
 - Depois da aprovação: copiar a prévia para `Formulario_modelo.html`, gerar o `Formulario.html`, rodar os testes e dar
