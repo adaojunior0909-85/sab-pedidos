@@ -19,7 +19,7 @@
 | O quê | Link |
 |---|---|
 | Painel 2026.12.3 PRONTO (gráficos; texto puro para copiar) | https://raw.githubusercontent.com/adaojunior0909-85/sab-pedidos/validacoes-2/entrega/base_07/06_painel_sab_2026_12_3_PRONTO.js |
-| Página de pedido (Formulario.html: logos e as duas portas; texto puro) | https://raw.githubusercontent.com/adaojunior0909-85/sab-pedidos/validacoes-2/entrega/base_07/automacao_email/apps_script/Formulario.html |
+| Página de pedido (Formulario.html: visual novo, mapas 0,1° 1961–2025 e anomalia atual; texto puro) | https://raw.githubusercontent.com/adaojunior0909-85/sab-pedidos/validacoes-2/entrega/base_07/automacao_email/apps_script/Formulario.html |
 | Codigo.gs 2026.12.02 (contador de acessos; texto puro) | https://raw.githubusercontent.com/adaojunior0909-85/sab-pedidos/validacoes-2/entrega/base_07/automacao_email/apps_script/Codigo.gs |
 | Rotina dos pedidos (sab_pedido.py 2026.12.01, no ar) | https://github.com/adaojunior0909-85/sab-pedidos/blob/main/sab_pedido.py |
 
