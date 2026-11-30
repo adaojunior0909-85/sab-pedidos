@@ -1,14 +1,11 @@
 {
  "rotina": "roni",
- "quando": "29/11/2026 21:18",
+ "quando": "24/11/2026 21:14",
  "situacao": "ok",
  "resumo": [
-  "teste (só auditoria; GRAVAR_ASSET = False): rodou sem erro; nada foi gravado",
-  "Estações acrescentadas do arquivo do CPC: [[2026, 'ASO', 1.97, 2.0]]",
-  "ONI réplica × oficial (base exata): viés +0.01 °C, maior diferença 0.50, mesma fase em 94%",
-  "ONI: página v6 (921 trimestres) × arquivo de 2 casas: iguais dentro do arredondamento",
-  "ONI × RONI: mesma fase em 83% de 921 trimestres; 56 trecho(s) com fase diferente"
+  "asset RONI_CPC_v6 regravado e conferido (921 estações)",
+  "Estações acrescentadas do arquivo do CPC: [[2026, 'ASO', 1.97, 2.0]]"
  ],
- "pasta": "rotinas/resultados/roni/2026-11-29",
+ "pasta": "rotinas/resultados/roni/2026-11-24",
  "detalhes": {}
 }
