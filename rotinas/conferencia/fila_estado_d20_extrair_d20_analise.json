@@ -349,5 +349,10 @@
   "fim": "30/11 14:31",
   "minutos": 6,
   "codigo": 0
+ },
+ "d20_analise": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 14:31"
  }
 }
