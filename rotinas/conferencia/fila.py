@@ -107,6 +107,12 @@ TAREFAS = [
     {'id': 'd20_analise', 'nome': 'D20: J0 x J1 (janela 12-12 UTC; estado no fim da janela) e a decisão',
      'cmd': PY + ['pesquisa/solo/d20_analise.py'], 'min': 30, 'so_disparo': True, 'depois_de': 'd20_extrair',
      'resultado': 'pesquisa/resultados_d20/RESULTADOS.md'},
+    # [30/11] D23: diário e mensal contra as 626 estações convencionais do INMET (1961-2026)
+    {'id': 'd23_extrair', 'nome': 'D23: SAB diário (8 variáveis, 1961-2026) no pixel das 626 estações convencionais do INMET',
+     'cmd': PY + ['pesquisa/d23_validacao_diaria.py', 'extrair'], 'min': 60, 'parcial': True, 'so_disparo': True},
+    {'id': 'd23_analise', 'nome': 'D23: medidas diárias e mensais por variável, região e década',
+     'cmd': PY + ['pesquisa/d23_validacao_diaria.py', 'analise'], 'min': 60, 'so_disparo': True, 'depois_de': 'd23_extrair',
+     'resultado': 'pesquisa/resultados_d23/RESULTADOS.md'},
     {'id': 'd15_extrair', 'nome': 'D15: tsolo, tfolha e entradas do SAB (1981-2026), MODIS LST (2000-2025) e GLDAS (2020-2026) nos 2.000 pixels',
      'cmd': PY + ['pesquisa/solo/d15_extrair.py'], 'min': 60, 'parcial': True, 'so_disparo': True},
     {'id': 'd11s_extrair', 'nome': 'D11 emenda 2: sensibilidade do limite do fator (1981-2018)',
