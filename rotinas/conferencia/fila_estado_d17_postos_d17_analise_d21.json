@@ -384,7 +384,10 @@
  },
  "d17_analise": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 16:31"
+  "situacao": "ok",
+  "inicio": "30/11 16:31",
+  "fim": "30/11 16:37",
+  "minutos": 6,
+  "codigo": 0
  }
 }
