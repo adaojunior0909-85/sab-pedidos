@@ -138,3 +138,14 @@ Recomendação aceita pelo responsável ("se você acha que pode melhorar pode i
 O SAB começa em 01/01/1961; 1960 não existe na grade (a extração quebrava em 1960-01). As entradas de memória de
 1961 (1 a 12 meses antes) ficam vazias nos meses sem passado suficiente; o treino usa só os meses com todas as entradas
 (1962 em diante para a memória de 12 meses), e isso é dito no resultado.
+
+## Emenda 6 (30/11/2026, antes de treinar nos dados reais): detalhes da montagem
+- **Área da bacia não entra como entrada** (o pixel não tem área de bacia; entraria um valor que não existe na
+  aplicação). Regulação e uso consuntivo entram (no pixel valem 0, a situação natural).
+- **Região do IBGE de cada bacia:** a UF do pluviômetro da ANA mais próximo do posto fluviométrico (inventário do D17).
+- **Classe de umidade (como o D9-B):** encharcado = percentil da chuva do mês e do antecedente de 3 meses ≥ 0,67, ou
+  umidade 0–100 ≥ 95% do máximo da bacia; seco = os dois percentis ≤ 0,33; o resto, normal.
+- **Percentis no próprio lugar e mês** usam toda a série de entradas (não usam a vazão).
+- **V4** (vazão da ANA 2019–2025) fica fora desta rodada; a regra vale em V2, V3 e V5 (V5 sem o item 1, como na emenda 4).
+- Teste sintético (seção 8) passou: com um fator conhecido dependente da umidade, o KGE mediano em V2 vai de 0,75 (M0)
+  a 0,99 (M2); com rios = M0, fica igual (0,992 × 0,992).
