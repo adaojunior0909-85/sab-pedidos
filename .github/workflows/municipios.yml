@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       destino:
-        description: 'drive = exporta para SAB_config (o de sempre); repo = grava rotinas/dados/municipios_gaul2015.csv no branch'
+        description: 'drive = exporta para SAB_config (o de sempre); repo = grava no branch as listas do GAUL 2015 e do mais novo, com a comparação (rotinas/dados)'
         required: false
         default: 'drive'
 
@@ -45,12 +45,13 @@ jobs:
         if: inputs.destino == 'repo'
         run: |
           mkdir -p rotinas/dados
-          python listar_municipios.py --arquivo rotinas/dados/municipios_gaul2015.csv
+          # a lista do GAUL 2015 (a de hoje) e a comparação com o GAUL mais novo do Earth Engine (só leitura)
+          python rotinas/municipios/comparar_gaul.py rotinas/dados
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rotinas/dados/municipios_gaul2015.csv
+          git add rotinas/dados
           git diff --cached --quiet && exit 0
-          git commit -m "Lista de municípios do GAUL 2015 no repositório (formulário e painel com busca)"
+          git commit -m "Municípios: listas do GAUL 2015 e do GAUL mais novo, com a comparação (formulário e painel com busca)"
           for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((10 * i)); done
 
       - name: Apagar a credencial da máquina
