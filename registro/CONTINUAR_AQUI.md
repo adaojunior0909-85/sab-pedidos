@@ -37,6 +37,12 @@
 - **D16:** alvo (c) sem tendência, rodado aqui: 60 de 60 aprovadas (igual ao alvo a) → "artefato" já está descartado
   pela regra; falta o alvo (b) ERA5 (workflow pesquisa_extrair, etapa d16, branch claude; a 1ª rodada parou por falta do
   numpy, corrigido em `pesquisa/extrair_dados.py`).
+- **D16 RESULTADO (12h, sab-pedidos branch claude, `pesquisa/dados/d16/D16_RESULTADOS.md`):** aprovadas de 60:
+  (a) SAB 60, (b) ERA5-Land 8, (c) SAB sem tendência 60 → pela regra, "entre as faixas": o vento fica no piloto **com
+  aviso**. Leitura: a previsibilidade some no vento independente da rede (ERA5) mas não sai tirando a reta → se for
+  artefato, é de degraus/mudanças não lineares da rede do BR-DWGD; o D10 procura degraus no vento. Falta PR do branch claude.
+- **D15:** emenda 2 e `pesquisa/solo/d15_extrair.py` na fila (disparada pelo nome; tarefas de dados grandes agora só
+  rodam quando disparadas pelo nome, e a restauração junta todos os artefatos).
 - **D17 (extremos de chuva, 1961–2026):** emendas 2 e 3 (definições e X2 contínuo, antes de abrir dados).
   `pesquisa/chuva/d17_postos.py` baixa AQUI as séries diárias de 16.652 postos da ANA (inventário completo, inclusive
   desativados) para /home/user/d17/postos (fora do repo; ANA deu 504 com 6 pedidos, roda com 2 e pausa sozinho:
