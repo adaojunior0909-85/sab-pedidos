@@ -352,7 +352,10 @@
  },
  "d20_analise": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 14:31"
+  "situacao": "ok",
+  "inicio": "30/11 14:31",
+  "fim": "30/11 14:33",
+  "minutos": 1,
+  "codigo": 0
  }
 }
