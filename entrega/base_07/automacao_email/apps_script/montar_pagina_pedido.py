@@ -45,6 +45,19 @@ def com_logos(html):
     return html
 
 
+def com_mapa(html):
+    """Troca __MAPA__ (se houver) pelas células de 0,5° do mapa da capa: [lon, lat, precipitação mm/ano], média 1991–2020
+    do SAB (pesquisa/dados/capa_mapa.csv, gerado por pesquisa/capa_mapa.py)."""
+    if '__MAPA__' not in html:
+        return html
+    arq = next(c for c in [os.path.join(AQUI, '..', '..', '..', '..', 'pesquisa', 'dados', 'capa_mapa.csv'),
+                           os.path.join(AQUI, 'capa_mapa.csv')] if os.path.exists(c))
+    with open(arq, encoding='utf-8') as f:
+        cel = [[round(float(l['lon']), 2), round(float(l['lat']), 2), int(round(float(l['precipitacao_mm_ano'])))]
+               for l in csv.DictReader(f)]
+    return html.replace('__MAPA__', json.dumps(cel, separators=(',', ':')))
+
+
 def main():
     arq = sys.argv[1] if len(sys.argv) > 1 else next((c for c in CANDIDATOS if os.path.exists(c)), CANDIDATOS[0])
     uf = dict(re.findall(r"([A-Z]{2}): '([^']+)'", open(os.path.join(AQUI, 'Codigo.gs'), encoding='utf-8').read()
@@ -59,12 +72,12 @@ def main():
             por.setdefault(canon[norm(e)], set()).add(m)
     assert len(por) == 27, sorted(por)
     dados = {e: sorted(v, key=norm) for e, v in sorted(por.items())}
-    modelo = open(os.path.join(AQUI, 'Formulario_modelo.html'), encoding='utf-8').read()
+    modelo = open(os.path.join(AQUI, os.environ.get('SAB_MODELO') or 'Formulario_modelo.html'), encoding='utf-8').read()
     alvo = 'var MUNICIPIOS = __MUNICIPIOS__;'
     assert modelo.count(alvo) == 1
     saida = modelo.replace(alvo, 'var MUNICIPIOS = ' + json.dumps(dados, ensure_ascii=False, separators=(',', ':')) + ';')
-    saida = com_logos(saida)
-    open(os.path.join(AQUI, 'Formulario.html'), 'w', encoding='utf-8').write(saida)
+    saida = com_mapa(com_logos(saida))
+    open(os.path.join(AQUI, os.environ.get('SAB_SAIDA') or 'Formulario.html'), 'w', encoding='utf-8').write(saida)
     print(f'Formulario.html: {sum(len(v) for v in dados.values())} municípios em {len(dados)} estados ({len(saida) // 1024} KB)')
 
 
