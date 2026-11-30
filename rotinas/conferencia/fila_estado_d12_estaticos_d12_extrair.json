@@ -232,7 +232,10 @@
  },
  "d12_estaticos": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 07:29"
+  "situacao": "ok",
+  "inicio": "30/11 07:29",
+  "fim": "30/11 09:05",
+  "minutos": 96,
+  "codigo": 0
  }
 }

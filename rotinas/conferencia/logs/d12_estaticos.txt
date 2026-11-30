@@ -1,0 +1,49 @@
+
+===== 30/11/2026 07:29 (Brasília), tentativa 1 =====
+código: commit 4f8ed3b085d33eae523fd83fbcc62a1932fee16e | earthengine-api 1.7.51 | Python 3.12.16
+   ✅ SRTM (relevo)
+   ✅ MERIT Hydro (índice topográfico de umidade, altura acima da drenagem)
+   ✅ OpenLandMap (argila e areia)
+   uso da terra 1985
+   uso da terra 1986
+   uso da terra 1987
+   uso da terra 1988
+   uso da terra 1989
+   uso da terra 1990
+   uso da terra 1991
+   uso da terra 1992
+   uso da terra 1993
+   uso da terra 1994
+   uso da terra 1995
+   uso da terra 1996
+   uso da terra 1997
+   uso da terra 1998
+   uso da terra 1999
+   uso da terra 2000
+   uso da terra 2001
+   uso da terra 2002
+   uso da terra 2003
+   uso da terra 2004
+   uso da terra 2005
+   uso da terra 2006
+   uso da terra 2007
+   uso da terra 2008
+   uso da terra 2009
+   uso da terra 2010
+   uso da terra 2011
+   uso da terra 2012
+   uso da terra 2013
+   uso da terra 2014
+   uso da terra 2015
+   uso da terra 2016
+   uso da terra 2017
+   uso da terra 2018
+   uso da terra 2019
+   uso da terra 2020
+   uso da terra 2021
+   uso da terra 2022
+   uso da terra 2023
+- ✅ SRTM (relevo)
+- ✅ MERIT Hydro (índice topográfico de umidade, altura acima da drenagem)
+- ✅ OpenLandMap (argila e areia)
+- ✅ MapBiomas (projects/mapbiomas-public/assets/brazil/lulc/collection9/mapbiomas_collection90_integration_v1), 1985–2023
