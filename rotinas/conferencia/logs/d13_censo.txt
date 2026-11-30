@@ -14,3 +14,18 @@ código: commit c1e46a396eab1e41b61ed9dd1f3a00d5df5d27fd | earthengine-api 1.7.5
    2020 estados: 27 unidades em 799 s
    2020 grade: 3058 unidades em 1975 s
 Tempo desta vez acabou; a próxima retoma daqui.
+
+===== 30/11/2026 13:03 (Brasília), tentativa 1 =====
+código: commit a7c13aec36dc964c1ff5a0d1c01f8c5f6a035f55 | earthengine-api 1.7.51 | Python 3.12.16
+   2021 estados: 27 unidades em 697 s
+   2021 grade: 3058 unidades em 1893 s
+   2022 estados: 27 unidades em 566 s
+   2022 grade: 3058 unidades em 1814 s
+   2023 estados: 27 unidades em 775 s
+   2023 grade: 3058 unidades em 1798 s
+   2024 estados: 27 unidades em 962 s
+   2024 grade: 3058 unidades em 1974 s
+   2025 estados: 27 unidades em 934 s
+   2025 grade: 3058 unidades em 1976 s
+   2026 estados: 27 unidades em 345 s
+   2026 grade: 3058 unidades em 1702 s
