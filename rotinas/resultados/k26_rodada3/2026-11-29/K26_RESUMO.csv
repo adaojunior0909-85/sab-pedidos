@@ -1,0 +1,2 @@
+item;status;titulo;texto
+V;ATENCAO;vento: correção dos dias ERA5 fora da amostra;hoje (componentes diárias, média): viés +0.050 m/s, erro 28.7%, razão dos desvios 1.57 | melhor aprovado: era_hora/variancia (viés +0.043, erro 21.0%, razão 1.10)

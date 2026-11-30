@@ -80,10 +80,38 @@ def git(*a, ok=False):
     return r.returncode == 0
 
 
+LIMITE_MB = 90     # o GitHub recusa o push inteiro se um arquivo passar de 100 MB (K26_R_serie.csv da rodada 2: 135 MB)
+
+
+def comprimir_grandes():
+    """Troca por .gz todo arquivo de rotinas/ e pesquisa/ acima de LIMITE_MB (o conteúdo é o mesmo; pandas lê .csv.gz).
+    Se nem comprimido couber, o arquivo fica fora do commit (.git/info/exclude) e o aviso sai no LOG do job."""
+    import gzip
+    import shutil
+    for base in ('rotinas', 'pesquisa'):
+        for raiz, _, arqs in os.walk(os.path.join(RAIZ, base)):
+            for a in arqs:
+                p = os.path.join(raiz, a)
+                if a.endswith('.gz') or os.path.getsize(p) < LIMITE_MB * 1e6:
+                    continue
+                with open(p, 'rb') as ent, gzip.open(p + '.gz', 'wb', compresslevel=9) as sai:
+                    shutil.copyfileobj(ent, sai)
+                os.remove(p)
+                rel = os.path.relpath(p, RAIZ)
+                git('rm', '-q', '--cached', '--ignore-unmatch', rel, ok=True)
+                mb = os.path.getsize(p + '.gz') / 1e6
+                print(f'   {rel}: grande demais; guardado comprimido ({mb:.0f} MB)', flush=True)
+                if mb >= LIMITE_MB:
+                    with open(os.path.join(RAIZ, '.git', 'info', 'exclude'), 'a') as f:
+                        f.write(rel + '.gz\n')
+                    print(f'   {rel}.gz ainda passa de {LIMITE_MB} MB: fica fora do commit', flush=True)
+
+
 def subir(msg):
     """Sobe resultados, LOG e estado (sem perder o que outra rotina subiu no meio tempo)."""
     if os.environ.get('GITHUB_ACTIONS') != 'true':
         return
+    comprimir_grandes()
     git('add', 'rotinas', 'pesquisa')
     if git('diff', '--cached', '--quiet', ok=True):
         return

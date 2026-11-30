@@ -15,6 +15,19 @@ fc = mun.map(lambda f: ee.Feature(None, {'Estado': f.get('ADM1_NAME'), 'Municipi
     .distinct(['Estado', 'Municipio']).sort('Municipio').sort('Estado')
 n = fc.size().getInfo()
 print(f'📋 {n} municípios (Estado + Município distintos) no GAUL 2015 do Brasil')
+# [30/11/2026] --arquivo CAMINHO: grava a MESMA lista num CSV local (para o repositório: busca do formulário novo e do
+# painel), em vez de exportar para o Drive. Sem a opção, nada muda.
+import sys  # noqa: E402
+if '--arquivo' in sys.argv:
+    import csv  # noqa: E402
+    destino = sys.argv[sys.argv.index('--arquivo') + 1]
+    linhas = fc.toList(n).map(lambda f: ee.Feature(f).toDictionary(['Estado', 'Municipio'])).getInfo()
+    with open(destino, 'w', newline='', encoding='utf-8') as fh:
+        w = csv.DictWriter(fh, fieldnames=['Estado', 'Municipio'])
+        w.writeheader()
+        w.writerows(linhas)
+    print(f'✅ {len(linhas)} municípios gravados em {destino}')
+    raise SystemExit(0)
 t = ee.batch.Export.table.toDrive(collection=fc, description='SAB_lista_municipios', folder='SAB_config',
                                   fileNamePrefix='SAB_municipios_GAUL2015', fileFormat='CSV',
                                   selectors=['Estado', 'Municipio'])

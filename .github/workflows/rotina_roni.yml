@@ -2,6 +2,8 @@
 # asset RONI_CPC_v6 que o painel usa (com cópia de segurança e conferência: se algo não bater, o próprio script
 # restaura a versão anterior). Se parar num empate do CPC, o painel de controle (rotinas/PAINEL.md) diz o que fazer.
 # Fora da main (o teste na branch) roda só a auditoria, sem gravar nada (ROTINA_TESTE=1).
+# [30/11/2026] Depois do RONI, rotinas/roni/oni.py guarda o ONI oficial do CPC (legado) e a réplica pelo OISST,
+# com a tabela ONI x RONI (ONI_RONI.md/.csv na pasta do mês). Só registro: o painel continua pelo RONI.
 name: Rotina - RONI do mes
 
 on:

@@ -35,6 +35,10 @@ PASTA = os.path.join(AQUI, 'piloto')
 DADOS = os.path.join(AQUI, 'dados')
 ESCOLHA = {'tx': os.path.join(AQUI, 'resultados_rodada2', 'metodo_escolhido_por_celula.csv'),
            'tn': os.path.join(AQUI, 'resultados', 'metodo_escolhido_por_celula.csv')}
+# [Rodada 3, 30/11/2026] as variáveis novas aprovadas entram pelo resultado da rodada 3 (PROTOCOLO.md), se existir
+ARQ_R3 = os.path.join(AQUI, 'resultados_rodada3', 'metodo_escolhido_por_celula.csv')
+if os.path.exists(ARQ_R3):
+    ESCOLHA.update({v: ARQ_R3 for v in hc.VARIAVEIS_R3})
 SEM = 'sem sinal: média histórica'
 NORMAL = (1991, 2020)
 COLS_PREV = ['emissao', 'emitida_em', 'id', 'lat', 'lon', 'uf', 'regiao', 'celula', 'variavel', 'alvo', 'inicio', 'fim', 'metodo',
@@ -104,6 +108,40 @@ def extrair_sab(ano, ate, pontos):
     return pd.DataFrame(linhas), [n for n in nomes]
 
 
+def extrair_sab_r3(ano, ate, pontos):
+    """[Rodada 3] As variáveis novas por quinzena, do sab_pedido.colecao() (a mesma conta do treino), só com dias
+    ANTES de 'ate'. Mesmas colunas do pesquisa/dados/sab/AAAA.csv.gz."""
+    ee, sp = _ee()
+    import extrair_dados as ex
+    area = ee.Geometry.Point([-47.85, -15.75])
+    bandas, nomes = [], []
+    for q in range(24):
+        d0, d1 = inicio_quinzena(ano, q), fim_quinzena(ano, q) + timedelta(days=1)
+        if d0 >= ate:
+            break
+        c = sp.colecao(area, str(d0), str(min(d1, ate))).select([b for _, b, _ in ex.VARS_R3])
+        vazio = ee.Image.constant(0).toFloat().updateMask(0)
+        ou = (lambda red, c=c: ee.Image(ee.Algorithms.If(c.size().gt(0), red, vazio)))
+        for cod, b, soma in ex.VARS_R3:
+            bandas.append(ou(c.select(b).sum() if soma else c.select(b).mean()))
+            nomes.append(f'{cod}_{q:02d}')
+        bandas.append(ou(c.select('RH').count().toFloat()))
+        nomes.append(f'n_{q:02d}')
+    if not bandas:
+        return pd.DataFrame(columns=['id', 'ano']), []
+    img = ee.Image.cat(bandas).rename(nomes)
+    linhas = []
+    for i in range(0, len(pontos), 250):
+        fc = ee.FeatureCollection([ee.Feature(ee.Geometry.Point([float(p['lon']), float(p['lat'])]), {'id': p['id']})
+                                   for _, p in pontos.iloc[i:i + 250].iterrows()])
+        r = ex.com_retentativa(lambda: img.reduceRegions(collection=fc, reducer=ee.Reducer.first(), crs=sp.CRS,
+                                                          crsTransform=sp.TRANSFORM, tileScale=4).getInfo())
+        for f in r['features']:
+            p = f['properties']
+            linhas.append({'id': p['id'], 'ano': ano, **{n: p.get(n) for n in nomes}})
+    return pd.DataFrame(linhas), nomes
+
+
 def atualizar_sst(pasta):
     """Os meses novos do OISST (o extrator pula os que já tem)."""
     import extrair_dados as ex
@@ -147,6 +185,11 @@ def emitir(data_emissao):
         base = sab[['id', 'ano'] + [n for n in nomes if not n.startswith(('gfs_', 'era5_'))]]
         with gzip.open(os.path.join(dados, 'brdwgd', f'{a_}.csv.gz'), 'wt', newline='', encoding='utf-8') as f:
             base.to_csv(f, index=False)
+        if any(v in hc.VARIAVEIS_R3 for v in ESCOLHA):                     # [Rodada 3]
+            r3, _ = extrair_sab_r3(a_, min(emissao, date(a_ + 1, 1, 1)), pts)
+            os.makedirs(os.path.join(dados, 'sab'), exist_ok=True)
+            with gzip.open(os.path.join(dados, 'sab', f'{a_}.csv.gz'), 'wt', newline='', encoding='utf-8') as f:
+                r3.to_csv(f, index=False)
     q1, q2 = (q - 1) % 24, (q - 2) % 24
     gfs_pers = int(sum(np.nan_to_num(pd.to_numeric(sab.get(f'gfs_{x:02d}', pd.Series([0.0])), errors='coerce').max())
                        for x in (q1, q2)))
@@ -160,7 +203,7 @@ def emitir(data_emissao):
     esc = escolhas()
     est = estacao_de(emissao.month)
     linhas = []
-    for v in ('tx', 'tn'):
+    for v in ESCOLHA:                                     # [Rodada 3] tx, tn e as novas aprovadas
         for alvo, offs in hc.ALVOS.items():
             celulas = {}
             for i in range(len(pts_c)):
@@ -173,6 +216,8 @@ def emitir(data_emissao):
             iy, Y, SS, PERS, EN = hc.montar(serie, anos, sst, v, alvo)
             j = int(np.where(iy == ano)[0][0])
             prev = hc.rodar_config(Y, SS, PERS, EN, iy, reg_id, 'mm', [])
+            if v in hc.RAIZ and any(m.endswith('_raiz') for m in celulas):    # [Rodada 3] métodos na raiz
+                prev.update(hc.rodar_config(Y, SS, PERS, EN, iy, reg_id, 'raiz', []))
             tr = iy <= 2025
             normal = (iy >= NORMAL[0]) & (iy <= NORMAL[1])
             t1 = np.nanpercentile(Y[q][:, normal], 100 / 3, axis=-1)
@@ -227,6 +272,10 @@ def conferir(hoje):
     obs = {}
     for ano in sorted({int(x[:4]) for x in prev['inicio']} | {int(x[:4]) for x in prev['fim']}):
         df, _ = extrair_sab(ano, min(hoje, date(ano + 1, 1, 1)), pts)
+        if prev['variavel'].isin(hc.VARIAVEIS_R3).any():                  # [Rodada 3]
+            r3, _ = extrair_sab_r3(ano, min(hoje, date(ano + 1, 1, 1)), pts)
+            if len(r3):
+                df = df.merge(r3.drop(columns=['ano'] + [c for c in r3 if c.startswith('n_')]), on='id', how='left')
         obs[ano] = df.set_index('id')
     novas = []
     for _, r in prev.iterrows():
@@ -245,7 +294,7 @@ def conferir(hoje):
             d = fim_quinzena(d.year, q) + timedelta(days=1)
         if not ok:
             continue
-        y = float(np.mean(vals))
+        y = float(np.sum(vals) if r['variavel'] in hc.SOMA else np.mean(vals))   # [Rodada 3] totais somam
         cat = 0 if y <= r['limite_abaixo'] else (2 if y > r['limite_acima'] else 1)
         cat_p = int(np.argmax([r['p_abaixo'], r['p_normal'], r['p_acima']]))
         o1, o12 = float(cat == 0), float(cat <= 1)
@@ -270,7 +319,7 @@ def resumo(c):
          'Cada linha da tabela junta as previsões já conferidas. MSESS > 0 = a previsão errou menos que a média '
          'histórica; acerto do tercil: 33% = acaso; RPSS > 0 = as probabilidades foram melhores que 1/3 para cada '
          'tercil. Com poucas emissões, os números ainda oscilam muito.', '',
-         '| Variável | Alvo | Emissões | Previsões | MSESS | Erro médio previsto (°C) | Erro médio média histórica (°C) | '
+         '| Variável | Alvo | Emissões | Previsões | MSESS | Erro médio previsto | Erro médio média histórica | '
          'Acerto do tercil | RPSS |', '|---|---|---|---|---|---|---|---|---|']
     for (v, a), g in c.groupby(['variavel', 'alvo']):
         msess = 1 - (g['erro_previsto'] ** 2).sum() / (g['erro_climatologia'] ** 2).sum()

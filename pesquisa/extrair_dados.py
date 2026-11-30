@@ -13,6 +13,7 @@
 #      relativo, como o RONI), Atlântico Norte tropical (TNA), Atlântico Sul tropical (TSA), Atlântico Sudoeste
 #      (ATSW, frente ao Sul/Sudeste) e os dois polos do Dipolo do Índico (IOD).
 #   4. roni_cpc.csv: a série oficial do RONI (asset RONI_CPC_v6), para conferência.
+#   5. [Rodada 3, 30/11/2026] sab/AAAA.csv.gz: as outras 16 variáveis, do sab_pedido.colecao() (python ... rodada3).
 import csv
 import gzip
 import os
@@ -161,6 +162,64 @@ def brdwgd(lista):
         print(f'   BR-DWGD {ano}: {len(linhas)} pontos x {len(nomes) // 4} quinzenas em {time.time() - t0:.0f} s')
 
 
+# ------------------------------------------------------------------------------- [Rodada 3] as outras 16 variáveis
+# PROTOCOLO.md, "Rodada 3": o que o usuário recebe (sab_pedido.colecao), nos mesmos pontos classe A, por quinzena.
+# (código, banda da colecao, soma?) — a soma vale para totais (mm); o resto é média dos dias.
+VARS_R3 = [('ur', 'RH', False), ('vpd', 'vpd', False), ('rs', 'rs', False), ('u2', 'u2', False),
+           ('eto', 'et_potencial', True), ('etr', 'et_real', True), ('tr', 'transpiracao_mm', True),
+           ('rsup', 'runoff_sup_mm', True), ('rsub', 'runoff_sub_mm', True),
+           ('sm5', 'soil_moisture_0_5cm_m3_m3', False), ('sm100', 'soil_moisture_0_100cm_m3_m3', False),
+           ('tsolo', 'tsolo_C', False), ('tfolha', 'tfolha_C', False), ('amp', 'amplitude_diaria', False),
+           ('def', 'deficit_diario', True), ('ce', 'chuva_efetiva', True)]
+ANO_FIM_R3 = 2025            # o histórico definitivo; 2026 (provisório) fica para o piloto
+
+
+def sab_r3(lista):
+    pasta = os.path.join(DADOS, 'sab')
+    os.makedirs(pasta, exist_ok=True)
+    # Um ponto do interior (classe A) como "área": colecao() então não aplica a correção dos pixels B, que não muda
+    # nada nos pontos classe A e custaria uma leitura do BR-DWGD por dia. As imagens do SAB_V1 cobrem o Brasil todo.
+    area = ee.Geometry.Point([-47.85, -15.75])
+    fcs = [ee.FeatureCollection([ee.Feature(ee.Geometry.Point([float(p['lon']), float(p['lat'])]), {'id': p['id']})
+                                 for p in lista[i:i + LOTE_PONTOS]]) for i in range(0, len(lista), LOTE_PONTOS)]
+    for ano in range(ANO_INI_BR, ANO_FIM_R3 + 1):
+        arq = os.path.join(pasta, f'{ano}.csv.gz')
+        if os.path.exists(arq):
+            continue
+        t0 = time.time()
+        linhas = {}
+        nomes_ano = []
+        for meio in (0, 1):                        # meio ano por vez (menos memória no Earth Engine)
+            bandas, nomes = [], []
+            for q, d0, d1 in quinzenas(ano):
+                if q // 12 != meio:
+                    continue
+                c = sp.colecao(area, str(d0), str(d1)).select([b for _, b, _ in VARS_R3])
+                for cod, b, soma in VARS_R3:
+                    bandas.append(c.select(b).sum() if soma else c.select(b).mean())
+                    nomes.append(f'{cod}_{q:02d}')
+                bandas.append(c.select('RH').count().toFloat())
+                nomes.append(f'n_{q:02d}')
+            img = ee.Image.cat(bandas).rename(nomes)
+            nomes_ano += nomes
+            for fc in fcs:
+                r = com_retentativa(lambda: img.reduceRegions(collection=fc, reducer=ee.Reducer.first(),
+                                                               crs=sp.CRS, crsTransform=sp.TRANSFORM, tileScale=4).getInfo())
+                for f in r['features']:
+                    pr_ = f['properties']
+                    linha = linhas.setdefault(pr_['id'], {'id': pr_['id'], 'ano': ano})
+                    for n in nomes:
+                        v = pr_.get(n)
+                        linha[n] = '' if v is None else (str(int(v)) if n.startswith('n_') else f'{v:.4f}')
+        with gzip.open(arq + '.tmp', 'wt', newline='', encoding='utf-8') as f:
+            w = csv.DictWriter(f, fieldnames=['id', 'ano'] + nomes_ano)
+            w.writeheader()
+            w.writerows(sorted(linhas.values(), key=lambda x: x['id']))
+        os.replace(arq + '.tmp', arq)
+        print(f'   SAB (rodada 3) {ano}: {len(linhas)} pontos x 24 quinzenas x {len(VARS_R3)} variáveis em '
+              f'{time.time() - t0:.0f} s', flush=True)
+
+
 # ----------------------------------------------------------------------------------------------------------- OISST
 def sst():
     arq = os.path.join(DADOS, 'sst_mensal.csv')
@@ -221,6 +280,10 @@ if __name__ == '__main__':
     os.makedirs(DADOS, exist_ok=True)
     ee.Initialize(project=sp.PROJETO)
     t = time.time()
+    if 'rodada3' in sys.argv:                      # [Rodada 3] só as variáveis novas
+        sab_r3(pontos())
+        print(f'✅ Rodada 3 extraída em {(time.time() - t) / 60:.0f} min.')
+        sys.exit(0)
     roni_cpc()
     print('✅ RONI do CPC')
     sst()

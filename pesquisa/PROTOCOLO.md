@@ -122,3 +122,49 @@ Mudanças da rodada 2 (cada uma corrige um defeito visto na rodada 1, não é aj
    para frente 2000-2010) compara ENSt x ENS.
 
 Antes de rodar com os dados reais, o teste artificial (`teste_sintetico.py`, 3 sementes) precisa continuar passando.
+
+## Rodada 3: todas as variáveis do banco (escrita em 30/11/2026, ANTES de extrair qualquer dado novo)
+
+Pedido do responsável (30/11): "atualize e teste o máximo de variáveis possíveis". As rodadas 1 e 2 testaram só a chuva,
+a Tmax e a Tmin. A rodada 3 testa as outras 13 variáveis do SAB e as 3 que a leitura calcula. **Os dados dessas 16 ainda
+não foram extraídos nem vistos**: para elas, este teste é pré-registrado como a rodada 1 (o teste 2011-2025 delas
+nunca foi olhado). Chuva, Tmax e Tmin não mudam: continuam com o resultado e o método das rodadas 1 e 2.
+
+**Variáveis novas e alvo de cada uma:**
+
+| Variável | Código | Alvo (Q1, M2, M3) | Escala do teste |
+|---|---|---|---|
+| Umidade relativa (%) | ur | média | direta |
+| VPD (kPa) | vpd | média | direta |
+| Radiação solar (MJ/m²/dia) | rs | média | direta |
+| Vento a 2 m (m/s) | u2 | média | direta |
+| ETo (mm) | eto | total | direta |
+| ET real (mm) | etr | total | direta |
+| Transpiração (mm) | tr | total | direta |
+| Escoamento superficial (mm) | rsup | total | direta e raiz (como a chuva) |
+| Escoamento subsuperficial (mm) | rsub | total | direta e raiz |
+| Umidade do solo 0-5 cm (m³/m³) | sm5 | média | direta |
+| Umidade do solo 0-100 cm (m³/m³) | sm100 | média | direta |
+| Temperatura do solo (°C) | tsolo | média | direta |
+| Temperatura da folha (°C) | tfolha | média | direta |
+| Amplitude térmica (°C) | amp | média | direta |
+| Déficit hídrico (mm) | def | total | direta |
+| Chuva efetiva (mm) | ce | total | direta e raiz |
+
+**Dados:** o que o usuário recebe, `sab_pedido.colecao()` (versão no cabeçalho do `sab_pedido.py`), nos MESMOS pontos
+classe A de `pesquisa/dados/pontos.csv`, por quinzena (soma ou média dos dias, como na tabela), 1981-2025, com o nº de
+dias válidos; quinzena incompleta fica de fora, como no BR-DWGD. Nos pontos classe A as variáveis do núcleo (UR, VPD,
+radiação, vento, ETo) são as do BR-DWGD; as do solo, da folha, a ET real, a transpiração e o escoamento são do ERA5-Land
+com a correção de leitura dos dias V1.0 (SMAP). Arquivo: `pesquisa/dados/sab/AAAA.csv.gz`.
+
+**Métodos, validação, escolha e regra de aprovação:** exatamente os da rodada 2 (o código do `hindcast.py` como está),
+sem nenhum ajuste para as variáveis novas. A persistência entra na escala de cada variável (na raiz onde o teste usa a
+raiz). A regra de aprovação (seção "Regra de aprovação") não muda.
+
+**Ressalva escrita antes:** o ERA5-Land (solo, folha, ET real, transpiração, escoamento) é modelo, não observação; um
+acerto dessas variáveis mede a previsibilidade do modelo, não a do campo. O vento do BR-DWGD vem de poucas estações.
+Uma variável aprovada aqui entra no piloto (previsões guardadas e conferidas depois): o piloto é a prova definitiva,
+como para a temperatura.
+
+Saída: `pesquisa/resultados_rodada3/` (o mesmo `RESULTADOS.md`, `metricas_todos_os_metodos.csv` e
+`metodo_escolhido_por_celula.csv` da rodada 2).

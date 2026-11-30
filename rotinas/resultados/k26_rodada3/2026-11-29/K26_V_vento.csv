@@ -1,0 +1,7 @@
+fonte;metodo;n_ponto_dias;vies_m_s;mae_m_s;erro_rel_pct;razao_desvio;corr_diaria;aprovado
+era_dia;cru;273900;-0,01505;0,37324;33,39413;1,41242;0,75669;False
+era_dia;media;273900;0,04966;0,32083;28,7049;1,56881;0,78123;False
+era_dia;variancia;273900;0,03985;0,24642;22,0472;1,10745;0,83719;True
+era_hora;cru;273900;0,1562;0,34673;31,02211;1,18245;0,7863;False
+era_hora;media;273900;0,04406;0,23777;21,27399;1,08625;0,85063;True
+era_hora;variancia;273900;0,04293;0,23422;20,95592;1,10023;0,85236;True

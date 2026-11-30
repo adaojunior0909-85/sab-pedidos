@@ -64,8 +64,27 @@
   "codigo": 0
  },
  "k26_rodada2": {
-  "tentativas": 5,
-  "situacao": "rodando",
-  "inicio": "29/11 18:18"
+  "tentativas": 6,
+  "situacao": "ok",
+  "inicio": "29/11 20:13",
+  "fim": "29/11 20:30",
+  "minutos": 17,
+  "codigo": 0
+ },
+ "k26_rodada3": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "29/11 20:30",
+  "fim": "29/11 20:35",
+  "minutos": 5,
+  "codigo": 0
+ },
+ "k26_rodada4": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "29/11 20:35",
+  "fim": "29/11 20:48",
+  "minutos": 13,
+  "codigo": 0
  }
 }

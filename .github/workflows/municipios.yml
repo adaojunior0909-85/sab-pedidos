@@ -1,13 +1,19 @@
 # SAB: grava no Drive a lista de municípios do GAUL 2015 que o formulário usa (versão 2026.11.01)
 # Rode à mão UMA vez (aba Actions > Lista de municípios > Run workflow), antes do montarFormulario do Apps Script.
 # Só lê o Earth Engine e exporta 1 CSV para a pasta SAB_config do Drive. Não grava asset.
+# [30/11/2026] destino = repo: grava a mesma lista em rotinas/dados/municipios_gaul2015.csv no branch (não usa o Drive).
 name: Lista de municípios
 
 on:
   workflow_dispatch:
+    inputs:
+      destino:
+        description: 'drive = exporta para SAB_config (o de sempre); repo = grava no branch as listas do GAUL 2015 e do mais novo, com a comparação (rotinas/dados)'
+        required: false
+        default: 'drive'
 
 permissions:
-  contents: read
+  contents: write     # só no destino 'repo' (sobe o CSV para o próprio branch)
 
 jobs:
   listar:
@@ -32,7 +38,21 @@ jobs:
           printf '%s' "$EE_CREDENCIAL" > ~/.config/earthengine/credentials
 
       - name: Exportar a lista
+        if: inputs.destino != 'repo'
         run: python listar_municipios.py
+
+      - name: Gravar a lista no repositório (destino repo)
+        if: inputs.destino == 'repo'
+        run: |
+          mkdir -p rotinas/dados
+          # a lista do GAUL 2015 (a de hoje) e a comparação com o GAUL mais novo do Earth Engine (só leitura)
+          python rotinas/municipios/comparar_gaul.py rotinas/dados
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rotinas/dados
+          git diff --cached --quiet && exit 0
+          git commit -m "Municípios: listas do GAUL 2015 e do GAUL mais novo, com a comparação (formulário e painel com busca)"
+          for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((10 * i)); done
 
       - name: Apagar a credencial da máquina
         if: always()

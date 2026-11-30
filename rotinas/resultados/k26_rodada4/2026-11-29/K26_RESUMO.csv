@@ -1,0 +1,2 @@
+item;status;titulo;texto
+S;OK;umidade do solo: correção fora da amostra;soil_moisture_0_5cm_m3_m3: hoje viés -0.005, erro 0.028 m³/m³, razão 0.98 -> melhor aprovado: atual (erro 0.028) | soil_moisture_0_100cm_m3_m3: hoje viés -0.005, erro 0.021 m³/m³, razão 1.06 -> melhor aprovado: atual (erro 0.021)
