@@ -24,7 +24,7 @@ def confere(cond, msg):
 
 print('[rotina embutida]')
 confere(k16.ROTINA_SRC == rotina, 'a K16 embute a rotina sab_pedido.py sem mudança')
-confere(k16.sp.VERSAO_ROTINA == '2026.11.22' and len(k16.sp.DICIONARIO) == 36, 'rotina carregada como módulo')
+confere(k16.sp.VERSAO_ROTINA == '2026.12.01' and len(k16.sp.DICIONARIO) == 37, 'rotina carregada como módulo')
 
 print('[comparar]')
 a = pd.DataFrame({'N_Ponto': ['P1', 'P2'], 'Data_Completa': ['d1', 'd1'], 'Tmax': ['18.40', '']})
@@ -69,7 +69,7 @@ confere(not k16.conferir_e1(e1.assign(Fonte_ENSO=['Sem_Dado', 'Persistencia']))[
 confere(not k16.conferir_e1(e1.iloc[:1])[0], 'E1: sem dias de previsão acusa')
 
 print('[decidir_k16]')
-todos = {c: True for c in ('A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'B1', 'B2', 'E1', 'R7')}
+todos = {c: True for c in ('A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'B1', 'B2', 'E1', 'R7')}
 d = k16.decidir_k16(todos, {'19': [300, 320], '3': [150, 200]})
 confere(d['aprovado'] and d['acelera'] and d['razoes'] == [0.5, 0.62], 'tudo idêntico e link 38-50% mais rápido')
 confere(not k16.decidir_k16(dict(todos, A4=None), {})['aprovado'], 'caso sem CSV do painel: não aprova')
@@ -78,7 +78,7 @@ confere(not k16.decidir_k16({c: v for c, v in todos.items() if c != 'A6'}, {})['
 confere(not k16.decidir_k16({c: v for c, v in todos.items() if c not in ('A7', 'R7')}, {})['aprovado'],
         '[v7] sem o caso da Lagoa Mirim (A7 e R7): não aprova')
 confere(not k16.decidir_k16(dict(todos, R7=False), {})['aprovado'], '[v7] radiação impossível não vazia (R7): não aprova')
-confere(k16.PASTA_PAINEL == 'K16_painel_2026.11.5' and k16.PASTA_DRIVE == 'K16_teste_2026.11.22', 'pastas do Drive com a versão')
+confere(k16.PASTA_PAINEL == 'K16_painel_2026.12.1' and k16.PASTA_DRIVE == 'K16_teste_2026.12.01', 'pastas do Drive com a versão')
 confere(not k16.decidir_k16(dict(todos, E1=False), {})['aprovado'], 'E1 com Sem_Dado: não aprova')
 confere(not k16.decidir_k16(dict(todos, A2=False), {})['aprovado'], 'um caso diferente: não aprova')
 confere(not k16.decidir_k16(dict(todos, D=False), {})['aprovado'], 'pasta do GitHub diferente: não aprova')
@@ -112,10 +112,16 @@ confere(not k16.conferir_r7(sem)[0], '[v7.1] só linhas sem dado: reprova')
 confere(not k16.conferir_r7(pd.concat([com.assign(**{R: ['', '', '19.02', '22.10'], E: ['', '', '3.10', '4.00'],
                                                   F: ['', '', '1.0', '1.5']}), sem], ignore_index=True))[0],
         '[v7.1] linha COM dado e radiação vazia fora da janela (01/03): continua reprovando')
-confere([c for c, _ in k16.CASOS][-1] == 'A7' and 'A7' in k16.TELA_PAINEL and
+confere([c for c, _ in k16.CASOS][-2] == 'A7' and 'A7' in k16.TELA_PAINEL and
         k16.TELA_PAINEL['A7']['ini'] == '01/03/2026' and 'ini=2026-03-01;fim=2026-03-31' in dict(k16.CASOS)['A7'],
         'A7 igual no e-mail e na tela do painel (Lagoa Mirim, março de 2026)')
 confere(k16.RODAR_PARTE_C is False, 'parte C desligada na v7 (medida na v6)')
+
+print('[v8: mapa GAUL 2025, caso A8]')
+confere([c for c, _ in k16.CASOS][-1] == 'A8' and 'A8' in k16.TELA_PAINEL and 'mun=Pinto Bandeira' in dict(k16.CASOS)['A8']
+        and k16.TELA_PAINEL['A8']['local']['mun'] == ['Pinto Bandeira'], 'A8 igual no e-mail e na tela do painel (Pinto Bandeira, RS)')
+confere(not k16.decidir_k16({c: v for c, v in todos.items() if c != 'A8'}, {})['aprovado'], '[v8] sem o A8 (mapa novo): não aprova')
+confere("versao: '2026.12.1'" in k16.PAINEL_SRC and 'FAO/GAUL/2025/level2' in k16.PAINEL_SRC, 'painel embutido = 2026.12.1, GAUL 2025')
 
 print('\n' + (f'{falhas} FALHA(S)' if falhas else 'TODOS OS TESTES PASSARAM'))
 sys.exit(1 if falhas else 0)

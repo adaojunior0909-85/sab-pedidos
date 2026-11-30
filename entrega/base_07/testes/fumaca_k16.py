@@ -122,6 +122,8 @@ def avaliar_falso(ped):
         return None, D(), D(), 1889, [('Paraná', 1889)], [], [date(2025, 1, 1) + timedelta(days=i) for i in range(90)]
     if ped['tipo'] == 'P':
         return None, D(), D(), 7, [('Poligono_1', 7)], [], ANO
+    if ped['municipios'] == ['Pinto Bandeira']:      # [v8] A8: município só do GAUL 2025
+        return None, D(), D(), 7, [('Pinto Bandeira', 7)], [], ANO
     locais = [('Clevelandia', 7), ('Pato Branco', 7)] if len(ped['municipios']) == 2 else [('Pato Branco', 7)]
     return None, D(), D(), 7 * len(locais), locais, [], ANO
 
@@ -137,7 +139,8 @@ for caso, nomes, cols in [('A1', ['Diaria_Pato_Branco_2025'], COL_D),
                           ('A3', ['Mensal_Pato_Branco_2025'], COL_M), ('A4', ['Diaria_Poligono_1_2025'], COL_D),
                           ('A5', ['Diaria_Pato_Branco_2025_El_Nino_Forte'], COL_D + sp.COLUNAS_ENSO_PAINEL),
                           ('A6', ['Diaria_Poligono_1_2025'], COL_D),    # o avaliar falso usa 2025
-                          ('A7', ['Diaria_Poligono_1_2025'], COL_D)]:
+                          ('A7', ['Diaria_Poligono_1_2025'], COL_D),
+                          ('A8', ['Diaria_Pinto_Bandeira_2025'], COL_D)]:     # [v8]
     os.makedirs(os.path.join(DRIVE, ns['PASTA_PAINEL'], caso), exist_ok=True)
     for n in nomes:
         open(os.path.join(DRIVE, ns['PASTA_PAINEL'], caso, n + '.csv'), 'w').write(
@@ -158,7 +161,7 @@ def confere(c, m):
 
 
 print('\n[fumaça K16]' + (f' com {ESTRAGAR} alterado' if ESTRAGAR else ''))
-confere(sp.VERSAO_ROTINA == '2026.11.22' and 'SHA-256' in log, 'rotina embutida carregada e impressão digital no LOG')
+confere(sp.VERSAO_ROTINA == '2026.12.01' and 'SHA-256' in log, 'rotina embutida carregada e impressão digital no LOG')
 if ESTRAGAR:
     confere('IDENTIDADE NÃO APROVADA' in log and '18.41' in log, 'uma célula diferente reprova e aparece no LOG')
 else:

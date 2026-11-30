@@ -4,7 +4,7 @@
 // Rodar: node testes/teste_06_pedido_email.js
 const fs = require('fs');
 const path = require('path');
-const src = fs.readFileSync(path.join(__dirname, '..', '06_painel_sab_2026_11_5.js'), 'utf8');
+const src = fs.readFileSync(path.join(__dirname, '..', '06_painel_sab_2026_12_1.js'), 'utf8');
 
 function funcao(nome) {                       // texto de "function nome(...) { ... }" com chaves balanceadas
   const i = src.indexOf('function ' + nome + '(');
@@ -121,9 +121,9 @@ confere(pf.codigo === pp.codigo + ';fmt=ambos', 'os dois: ;fmt=ambos');
 codigos.push(pf.codigo);
 confere(F.FORMATOS_EMAIL.length === 3 && /spam/i.test(src.slice(src.indexOf('var label_email_spam'), src.indexOf('var check_email_lgpd'))),
         'caixa do e-mail com os 3 formatos e o aviso de spam');
-confere(src.indexOf("'2026.11.5'") !== -1 && /máximo 6 estados/.test(src), 'versão 2026.11.5 e limite de 6 estados no e-mail');
+confere(src.indexOf("'2026.12.1'") !== -1 && /máximo 6 estados/.test(src), 'versão 2026.12.1 e limite de 6 estados no e-mail');
 
 fs.mkdirSync(path.join(__dirname, 'dados'), { recursive: true });
-fs.writeFileSync(path.join(__dirname, 'dados', 'codigos_painel_2026_11_5.txt'), codigos.join('\n') + '\n');
+fs.writeFileSync(path.join(__dirname, 'dados', 'codigos_painel_2026_12_1.txt'), codigos.join('\n') + '\n');
 console.log('\n' + (falhas ? falhas + ' FALHA(S)' : 'PAINEL: FUNÇÕES NOVAS OK'));
 process.exit(falhas ? 1 : 0);

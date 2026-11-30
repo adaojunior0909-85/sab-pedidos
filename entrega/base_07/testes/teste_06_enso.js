@@ -18,7 +18,7 @@ var vm = require('vm');
 
 var DIR = path.resolve(__dirname, '..');
 var ARQ_02 = path.join(DIR, '02_auditoria_roni_cpc.py');
-var ARQ_06 = path.join(DIR, '06_painel_sab_2026_11_5.js');
+var ARQ_06 = path.join(DIR, '06_painel_sab_2026_12_1.js');
 var ORDEM = ['DJF', 'JFM', 'FMA', 'MAM', 'AMJ', 'MJJ', 'JJA', 'JAS', 'ASO', 'SON', 'OND', 'NDJ'];
 
 var falhas = 0, total = 0;

@@ -195,8 +195,9 @@ confere(sp.colunas_do_pedido('D', ['pr', 'tmax'], enso=False) == PAINEL_BASE[:11
                                                                           'Confianca_Prazo'], 'subconjunto')
 confere(sp.bandas_do_pedido(['amp', 'def']) == ['amplitude_diaria', 'deficit_diario'], 'bandas derivadas')
 confere(set(sp.BANDAS_SOMA) | set(sp.BANDAS_MEDIA) == {v[2] for v in sp.VARIAVEIS}, 'soma + média = 19 bandas')
-confere(len(sp.DICIONARIO) == 36 and sp.DICIONARIO[0][0] == 'Tipo_Dado' and
-        any(v == 'Fonte_ENSO' for v, _, _ in sp.DICIONARIO), 'dicionário: 35 do painel + Fonte_ENSO')
+confere(len(sp.DICIONARIO) == 37 and sp.DICIONARIO[0][0] == 'Tipo_Dado' and
+        any(v == 'Fonte_ENSO' for v, _, _ in sp.DICIONARIO) and any(v == 'Estado e Municipio' for v, _, _ in sp.DICIONARIO),
+        'dicionário: 36 do painel 2026.12.1 + Fonte_ENSO')
 confere(all(',' not in u for _, _, u in sp.DICIONARIO) and 'UTF-8' in dict((v, d) for v, d, _ in sp.DICIONARIO)[
     '(formato dos numeros)'], 'dicionário explica a importação no Excel (UTF-8, não detectar tipos)')
 
@@ -340,6 +341,20 @@ confere(corpo.index('corrigir_pixels_b(im)') < corpo.index("im.select('et_real')
 desc = {v: d for v, d, u in sp.DICIONARIO}['Radiacao_Solar_MJ_m2']
 confere('3% da radiacao no topo da atmosfera' in desc and 'Evapotranspiracao_Potencial_mm' in desc and 'K26' in desc,
         'dicionário explica a célula vazia da radiação, da ETo e do déficit')
+
+print('[2026.12.01: GAUL 2025 e nomes antigos do GAUL 2015]')
+confere(sp.GAUL_MUNICIPIOS == 'FAO/GAUL/2025/level2' and sp.GAUL_ESTADOS == 'FAO/GAUL/2025/level1'
+        and (sp.GAUL_PAIS, sp.GAUL_UF, sp.GAUL_MUN) == ('GAUL0_NAME', 'GAUL1_NAME', 'GAUL2_NAME'), 'constantes do GAUL 2025')
+confere(len(sp.NOMES_GAUL2015) == 53, '53 nomes trocados do GAUL 2015')
+novos = ['Embu Das Artes', 'Pato Branco', 'Mogi Das Cruzes', 'Paraty']
+confere(sp.trocar_nomes_gaul2015(['Embu', 'Pato Branco', 'moji das cruzes'], ['São Paulo', 'Paraná'], novos)
+        == ['Embu Das Artes', 'Pato Branco', 'Mogi Das Cruzes'], 'Embu e Moji das Cruzes viram os nomes novos; Pato Branco fica')
+confere(sp.trocar_nomes_gaul2015(['Parati'], ['Paraná'], novos) == ['Parati'], 'nome antigo só troca no estado certo (Parati é do RJ)')
+confere(sp.trocar_nomes_gaul2015(['Parati'], ['Rio de Janeiro'], novos) == ['Paraty'], 'Parati (RJ) vira Paraty')
+confere(sp.trocar_nomes_gaul2015(['Vila Alta'], ['Paraná'], ['Vila Alta', 'Alto Paraíso']) == ['Vila Alta'],
+        'nome que ainda existe no mapa novo não é trocado')
+confere(sp.casar_municipios(['Clevelandia', 'sao jose dos pinhais'], ['Clevelândia', 'São José Dos Pinhais'])[0]
+        == ['Clevelândia', 'São José Dos Pinhais'], 'nome sem acento (GAUL 2015) casa com o GAUL 2025')
 
 print('\n' + (f'{falhas} FALHA(S)' if falhas else 'TODOS OS TESTES PASSARAM'))
 sys.exit(1 if falhas else 0)

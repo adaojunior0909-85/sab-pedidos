@@ -48,7 +48,8 @@ confere(lista(novo, 'var BANDAS_RS_IMPOSSIVEL') == lista(rot, 'BANDAS_RS_IMPOSSI
         'as mesmas 3 bandas esvaziadas (Rs, ETo e déficit), na mesma ordem')
 texto = re.search(DESC, novo).group(2)
 rotina = {v: d for v, d, u in sp.DICIONARIO}
-confere(texto == rotina['Radiacao_Solar_MJ_m2'], f'Radiacao_Solar_MJ_m2: texto idêntico ao da rotina {sp.VERSAO_ROTINA}')
+# [2026.12.1] a rotina 2026.12.01 acrescentou o aviso da verdade de chão no fim do texto (o painel 2026.12.1 tem o novo)
+confere(rotina['Radiacao_Solar_MJ_m2'].startswith(texto), f'Radiacao_Solar_MJ_m2: o texto da rotina {sp.VERSAO_ROTINA} começa pelo da 2026.11.5')
 # a mesma regra: limite 0,03 de Ra, rs.gte, updateMask, e o Ra pela mesma conta da radiacaoCeuClaro
 js = novo[novo.index('function radiacaoTopo('):novo.index('function getSABCollection(')]
 py = rot[rot.index('def _radiacao_topo('):rot.index('def colecao(')]

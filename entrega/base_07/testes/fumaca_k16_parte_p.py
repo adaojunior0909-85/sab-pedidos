@@ -39,11 +39,11 @@ function responder(c) {
   if (/^ee\.Dictionary\(\{n:.*nPares:/.test(c)) return {n: 15, nPares: 15};
   if (/^ee\.Dictionary\(\{qtd_periodo:/.test(c)) return {qtd_periodo: 365};
   if (/bandNames\(\)$/.test(c)) return ['classe'];
-  if (/aggregate_array\("ADM2_NAME"\)$/.test(c)) return ['Clevelandia', 'Pato Branco'];
+  if (/aggregate_array\("(ADM2|GAUL2)_NAME"\)$/.test(c)) return ['Clevelandia', 'Pato Branco', 'Pinto Bandeira'];   // [v8] GAUL 2025
   var fim = c.slice(-80);
   if (/aggregate_array\("system:time_start"\)/.test(fim)) return [2015, 2016];
   if (/aggregate_array\("Nome_Local_Export"\)/.test(fim)) {
-    var n = []; if (/"Pato Branco"/.test(c)) n.push('Pato Branco'); if (/"Clevelandia"/.test(c)) n.push('Clevelandia');
+    var n = []; if (/"Pato Branco"/.test(c)) n.push('Pato Branco'); if (/"Clevelandia"/.test(c)) n.push('Clevelandia'); if (/"Pinto Bandeira"/.test(c)) n.push('Pinto Bandeira');
     return n.length ? n : ['Poligono_1']; }
   if (/reduceRegion/.test(c)) return new Proxy({}, {get: function (t, k) { return typeof k === 'string' ? 1 : undefined; }});
   return null; }
@@ -100,9 +100,9 @@ planos = {'A1': ['Diaria_Pato_Branco_2025'], 'A2': ['Diaria_Clevelandia_2025', '
           'A3': ['Mensal_Pato_Branco_2025'], 'A4': ['Diaria_Poligono_1_2025'],
           'A5': ['Diaria_Pato_Branco_2015_El_Nino_Forte', 'Diaria_Pato_Branco_2016_El_Nino_Forte'],
           'A6': ['Diaria_Poligono_1_2024'], 'A7': ['Diaria_Poligono_1_2026']}
-confere(ns['casos_sem_painel'](DRIVE) == ['A1', 'A2', 'A4', 'A5', 'A6', 'A7'], 'só os casos sem CSV vão para o Node')
+confere(ns['casos_sem_painel'](DRIVE) == ['A1', 'A2', 'A4', 'A5', 'A6', 'A7', 'A8'], 'só os casos sem CSV vão para o Node')
 res = ns['gerar_csv_painel'](DRIVE, planos)
-confere(sorted(res) == ['A1', 'A2', 'A4', 'A5', 'A6', 'A7'], 'o Node devolveu um resultado por caso: ' + ', '.join(sorted(res)))
+confere(sorted(res) == ['A1', 'A2', 'A4', 'A5', 'A6', 'A7', 'A8'], 'o Node devolveu um resultado por caso: ' + ', '.join(sorted(res)))
 confere(all(not r['faltando'] and not r['erros'] for r in res.values()), 'nenhum arquivo faltando nem com erro')
 for caso, nomes in planos.items():
     if caso == 'A3':
@@ -116,7 +116,7 @@ confere(open(os.path.join(DRIVE, ns['PASTA_PAINEL'], 'A3', 'Mensal_Pato_Branco_2
 confere(ns['casos_sem_painel'](DRIVE) == [], 'depois da parte P, nenhum caso sem CSV do painel')
 log = open(ns['LOG'], encoding='utf-8').read()
 confere('TOKEN_FALSO' not in log, 'o token não aparece no LOG')
-confere(ns['VERSAO_PAINEL_JS'] == '2026.11.5', 'versão do painel embutido lida: ' + ns['VERSAO_PAINEL_JS'])
+confere(ns['VERSAO_PAINEL_JS'] == '2026.12.1', 'versão do painel embutido lida: ' + ns['VERSAO_PAINEL_JS'])
 shutil.rmtree(BASE, ignore_errors=True)
 shutil.rmtree(DRIVE, ignore_errors=True)
 print('\n' + (f'{falhas} FALHA(S)' if falhas else 'FUMAÇA PARTE P OK'))

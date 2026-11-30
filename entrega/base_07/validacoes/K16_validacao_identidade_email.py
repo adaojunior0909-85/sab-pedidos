@@ -1,4 +1,10 @@
-# >>> VALIDAÇÃO K16 v7.1 (23/11/2026): o envio por e-mail entrega o MESMO arquivo do painel? Cole inteiro, sem editar. <<<
+# >>> VALIDAÇÃO K16 v8 (30/11/2026): o envio por e-mail entrega o MESMO arquivo do painel? Cole inteiro, sem editar. <<<
+# [v8, 30/11/2026] rotina sab_pedido.py 2026.12.01 e painel 2026.12.1: o mapa de municípios passa do FAO/GAUL/2015 (obsoleto
+#   no Earth Engine; sem 65 municípios, 54 nomes antigos, sem acentos) para o FAO/GAUL/2025, nos dois; o dicionário ganha a
+#   linha 'Estado e Municipio' e os avisos da verdade de chão (chuva, UR, vento, radiação, ETo), com o mesmo texto nos dois.
+#   Caso novo A8: Pinto Bandeira (RS), município que só existe no GAUL 2025, diária, jan-mar/2025: painel e e-mail têm de
+#   achar o mesmo contorno novo e entregar o mesmo arquivo. Os casos A1-A7 continuam (Pato Branco e Clevelândia agora com o
+#   contorno do GAUL 2025; o nome do arquivo não muda). Pastas do Drive com as versões novas: nada da v7 é reaproveitado.
 # [v7.1, 23/11/2026] três consertos da própria K16, depois da corrida de 22/11 21h54 (todos os casos A, B e o A7 já
 #   saíram idênticos ao painel 2026.11.5): (1) o R7 contava também as linhas SEM DADO nenhum (pixels do polígono sem
 #   valor em nenhuma variável, 3 x 31 dias); agora só as linhas com dado entram; (2) a linha do E1 no log saía com o
@@ -68,6 +74,7 @@
 #      as 19 variáveis e com 3 (pr, tmax, tmin), alternados: 19, 3, 19, 3.
 #   A7 [v7] Lagoa Mirim (RS), polígono -32,5/-53,0 a -32,8/-52,7, diária, 01/03 a 31/03/2026 (pixels B com o Rs gravado
 #      = 0 em 04-20/03): identidade com o painel, como os outros A, e a conferência R7 da radiação vazia.
+#   A8 [v8] Pinto Bandeira (RS), só no GAUL 2025, diária, 01/01 a 31/03/2025 (o mapa novo nos dois lados)
 #   E1 Pato Branco, diária, de 01/09/2026 até o fim da previsão (sem filtro): nenhuma linha Sem_Dado em Fonte_ENSO,
 #      os dias de previsão com Fonte_ENSO Persistencia (ou Estimativa_OISST_parcial) e Filtro_ENSO = Sem filtro.
 #   D  (opcional) PASTA_PEDIDO: nome de uma pasta SAB_pedido_<ID> feita pelo GitHub para o pedido do A1;
@@ -123,7 +130,9 @@ CASOS = [
     # [v6] UMA variável só: com a rotina antiga a coluna saía vazia
     ('B2', 'v=1;res=D;tipo=M;uf=Paraná;mun=Pato Branco;ini=2025-01-01;fim=2025-12-31;var=pr'),
     # [v7] Lagoa Mirim (RS), março de 2026: pixels B com Rs gravado = 0 de 04 a 20/03 (K26): a radiação sai vazia
-    ('A7', 'v=1;res=D;tipo=P;pol=-32.5 -53.0,-32.5 -52.7,-32.8 -52.7,-32.8 -53.0;ini=2026-03-01;fim=2026-03-31;var=todas')]
+    ('A7', 'v=1;res=D;tipo=P;pol=-32.5 -53.0,-32.5 -52.7,-32.8 -52.7,-32.8 -53.0;ini=2026-03-01;fim=2026-03-31;var=todas'),
+    # [v8] Pinto Bandeira (RS): só existe no GAUL 2025 (o mapa novo do painel 2026.12.1 e da rotina 2026.12.01)
+    ('A8', 'v=1;res=D;tipo=M;uf=Rio Grande do Sul;mun=Pinto Bandeira;ini=2025-01-01;fim=2025-03-31;var=todas')]
 CASO_E1 = 'v=1;res=D;tipo=M;uf=Paraná;mun=Pato Branco;ini=2026-09-01;fim=<FIM>;var=pr,tmax'
 # linhas do dicionário cujo texto mudou de propósito na rotina 2026.11.01 (as demais têm de ser idênticas às do painel)
 DICIONARIO_MUDADO = ('Filtro_ENSO', 'Fase_ENSO', 'Intensidade_ENSO', 'RONI_Trimestre_C', 'Trimestre_CPC',
@@ -143,14 +152,16 @@ TELA_PAINEL = {
     'A6': {'res': 'Diária', 'local': {'tipo': 'P', 'pontos': [[-30.9, -51.4], [-30.9, -51.1], [-31.2, -51.1], [-31.2, -51.4]]},
            'ini': '01/01/2024', 'fim': '31/03/2024', 'enso': None},
     'A7': {'res': 'Diária', 'local': {'tipo': 'P', 'pontos': [[-32.5, -53.0], [-32.5, -52.7], [-32.8, -52.7], [-32.8, -53.0]]},
-           'ini': '01/03/2026', 'fim': '31/03/2026', 'enso': None}}
+           'ini': '01/03/2026', 'fim': '31/03/2026', 'enso': None},
+    'A8': {'res': 'Diária', 'local': {'tipo': 'M', 'uf': ['Rio Grande do Sul'], 'mun': ['Pinto Bandeira']},
+           'ini': '01/01/2025', 'fim': '31/03/2025', 'enso': None}}
 # [v7] R7: a janela em que a K26 achou o Rs gravado = 0 nos pixels B da Lagoa Mirim
 JANELA_R7 = ('2026-03-04', '2026-03-20')
 CODIGO_C = {'19': 'v=1;res=D;tipo=E;uf=Paraná;ini=2025-01-01;fim=2025-03-31;var=todas',
             '3': 'v=1;res=D;tipo=E;uf=Paraná;ini=2025-01-01;fim=2025-03-31;var=pr,tmax,tmin'}
 
 # ------------------------------------------------------------------ a rotina do e-mail, sem mudança
-ROTINA_SRC = r'''# >>> SAB: ATENDIMENTO AUTOMÁTICO DOS PEDIDOS POR E-MAIL (rotina do GitHub Actions). Versão 2026.11.22 <<<
+ROTINA_SRC = r'''# >>> SAB: ATENDIMENTO AUTOMÁTICO DOS PEDIDOS POR E-MAIL (rotina do GitHub Actions). Versão 2026.12.01 <<<
 # =========================================================================================
 # O QUE FAZ
 #   Recebe UM pedido (painel SAB ou formulário -> Apps Script -> GitHub) e manda o Earth Engine exportar os
@@ -162,6 +173,13 @@ ROTINA_SRC = r'''# >>> SAB: ATENDIMENTO AUTOMÁTICO DOS PEDIDOS POR E-MAIL (roti
 #   Apps Script entrega o link quando todos os arquivos do manifesto estiverem na pasta. Quem pediu Excel
 #   recebe também os .xlsx, feitos depois pela rotina sab_xlsx.py.
 #
+# [2026.12.01] MAPA DE MUNICÍPIOS: GAUL 2025 (o mesmo do painel 2026.12.1). O FAO/GAUL/2015 está obsoleto no Earth Engine e
+#   não tinha 65 municípios (criados depois do mapa; ex.: Luís Eduardo Magalhães-BA, Mesquita-RJ, Pinto Bandeira-RS),
+#   trazia 54 nomes antigos, nomes sem acento e fronteiras erradas em alguns municípios (comparação em
+#   rotinas/dados/COMPARACAO_GAUL.md). Agora FAO/GAUL/2025/level1 e level2 (propriedades GAUL0/1/2_NAME), sem a feição
+#   "Waterbody". Pedidos com o nome do GAUL 2015 continuam valendo: sem acento já casavam; os 53 nomes trocados
+#   (NOMES_GAUL2015) viram o nome novo. Dicionário: avisos da verdade de chão (chuva, UR, vento, radiação, ETo) e do ENSO
+#   (os 2 últimos trimestres do CPC são estimativa; a fase segue o RONI, não o ONI antigo). K16 nova.
 # [2026.11.22] RADIAÇÃO IMPOSSÍVEL SAI VAZIA (o mesmo do painel 2026.11.5). A auditoria K26 (1961-2026) achou Rs = 0 nos
 #   pixels C_interior em todas as décadas (1.698 pixel-dias até 2025), em pixels do litoral em 04-20/03 e 23/09-08/10/2026
 #   (em 10/03: 27 B, 1 A e 1 C_interior entregues, em pixels inteiros) e em pixels A nos dias da previsão GFS. De dia, a radiação nunca fica abaixo de 3% da radiação no
@@ -223,7 +241,7 @@ import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 
-VERSAO_ROTINA = '2026.11.22'
+VERSAO_ROTINA = '2026.12.01'
 VERSAO_PAINEL = '2026.10.4 (revisao 18h30 de 22/10/2026)'
 
 # ------------------------------------------------------------------ parâmetros
@@ -260,6 +278,67 @@ ESTADOS = {  # dicionario_regioes do painel
     'Sudeste': ['Espírito Santo', 'Minas Gerais', 'Rio de Janeiro', 'São Paulo'],
     'Sul': ['Paraná', 'Rio Grande do Sul', 'Santa Catarina']}
 LISTA_ESTADOS = [e for lista in ESTADOS.values() for e in lista]
+# [2026.12.01] Mapa de estados e municípios: GAUL 2025 (o 2015 está obsoleto no Earth Engine)
+GAUL_ESTADOS = 'FAO/GAUL/2025/level1'
+GAUL_MUNICIPIOS = 'FAO/GAUL/2025/level2'
+GAUL_PAIS, GAUL_UF, GAUL_MUN = 'GAUL0_NAME', 'GAUL1_NAME', 'GAUL2_NAME'
+# Nomes do GAUL 2015 que mudaram no 2025 (mesmo lugar: centro a até 5 km e área a até 40%): (estado, nome antigo), sem
+# acento e em minúsculas -> nome do GAUL 2025. Os que só mudam de acento já casam por casar_municipios.
+NOMES_GAUL2015 = {
+    ('bahia', 'livramento do brumado'): 'Livramento De Nossa Senhora',
+    ('bahia', 'muquem de sao francisco'): 'Muquém Do São Francisco',
+    ('bahia', 'santa teresinha'): 'Santa Terezinha',
+    ('ceara', 'itapage'): 'Itapajé',
+    ('mato grosso', 'cana brava do norte'): 'Canabrava Do Norte',
+    ('mato grosso', 'poxoreo'): 'Poxoréu',
+    ('mato grosso do sul', 'bataipora'): 'Batayporã',
+    ('minas gerais', 'brasopolis'): 'Brazópolis',
+    ('minas gerais', 'gouvea'): 'Gouveia',
+    ('minas gerais', 'itabirinha de mantena'): 'Itabirinha',
+    ('minas gerais', 'piui'): 'Piumhi',
+    ('minas gerais', 'queluzita'): 'Queluzito',
+    ('minas gerais', 'sao thome das letras'): 'São Tomé Das Letras',
+    ('para', 'eldorado dos carajas'): 'Eldorado Do Carajás',
+    ('para', 'santa isabel do para'): 'Santa Izabel Do Pará',
+    ('paraiba', 'pedro regio'): 'Pedro Régis',
+    ('paraiba', 'santarem'): 'Joca Claudino',
+    ('paraiba', 'sao bento de pombal'): 'São Bentinho',
+    ('paraiba', 'sao domingos de pombal'): 'São Domingos',
+    ('paraiba', 'serido'): 'São Vicente Do Seridó',
+    ('parana', 'bela vista do caroba'): 'Bela Vista Da Caroba',
+    ('parana', 'vila alta'): 'Alto Paraíso',
+    ('pernambuco', 'belem de sao francisco'): 'Belém Do São Francisco',
+    ('pernambuco', 'iguaraci'): 'Iguaracy',
+    ('pernambuco', 'itamaraca'): 'Ilha De Itamaracá',
+    ('pernambuco', 'lagoa do itaenga'): 'Lagoa De Itaenga',
+    ('piaui', 'petronio portela'): 'Nova Santa Rita',
+    ('rio de janeiro', 'armacao de buzios'): 'Armação Dos Búzios',
+    ('rio de janeiro', 'parati'): 'Paraty',
+    ('rio de janeiro', 'trajano de morais'): 'Trajano De Moraes',
+    ('rio grande do norte', 'augusto severo'): 'Campo Grande',
+    ('rio grande do norte', 'presidente juscelino'): 'Serra Caiada',
+    ('rio grande do norte', 'sao miguel de touros'): 'São Miguel Do Gostoso',
+    ('rio grande do sul', 'chiapeta'): 'Chiapetta',
+    ('rio grande do sul', 'santana do livramento'): "Sant'Ana Do Livramento",
+    ('rondonia', 'jamari'): 'Itapuã Do Oeste',
+    ('santa catarina', 'picarras'): 'Balneário Piçarras',
+    ('santa catarina', 'presidente castelo branco'): 'Presidente Castello Branco',
+    ('santa catarina', 'sao miguel d oeste'): 'São Miguel Do Oeste',
+    ('sao paulo', 'brodosqui'): 'Brodowski',
+    ('sao paulo', 'embu'): 'Embu Das Artes',
+    ('sao paulo', 'florinia'): 'Florínea',
+    ('sao paulo', 'ipaucu'): 'Ipaussu',
+    ('sao paulo', 'moji das cruzes'): 'Mogi Das Cruzes',
+    ('sao paulo', 'moji guacu'): 'Mogi Guaçu',
+    ('sao paulo', 'moji mirim'): 'Mogi Mirim',
+    ('sao paulo', 'sao luis do paraitinga'): 'São Luiz Do Paraitinga',
+    ('sao paulo', 'sud menucci'): 'Sud Mennucci',
+    ('sergipe', 'amparo de sao francisco'): 'Amparo Do São Francisco',
+    ('tocantins', 'couto de magalhaes'): 'Couto Magalhães',
+    ('tocantins', 'fortaleza do tabocao'): 'Tabocão',
+    ('tocantins', 'mosquito'): 'Palmeiras Do Tocantins',
+    ('tocantins', 'sao valerio da natividade'): 'São Valério',
+}
 # [2026.11.01] Área (km², IBGE) e latitude do centro de cada estado: só para estimar o número de pixels de 0,1° antes
 # de chamar o Earth Engine (pixel de 0,1° ~ 123,9 km² x cos(latitude)). A grade real conta ~5 a 10% a mais (borda).
 AREA_LAT_ESTADO = {
@@ -349,7 +428,7 @@ DICIONARIO = [
      'Fenomeno escolhido no filtro ENSO do pedido, ou Sem filtro. Com filtro, o arquivo traz so os meses do passado em que ele ocorreu (meses com Fonte_ENSO CPC ou Estimativa_OISST); os dias de previsao entram sempre. As colunas ENSO vem em todo pedido por e-mail.',
      '-'),
     ('Fase_ENSO',
-     'Fase do trimestre centrado no mes do dia: El Nino, La Nina ou Neutro (episodio = 5 trimestres seguidos acima de +0,5 ou abaixo de -0,5 C); Indefinida = fim da serie, sinal de El Nino ou La Nina que ainda nao completou 5 trimestres; Sem_Dado = mes sem RONI. Nos meses estimados e nos dias de previsao, a fase do ultimo trimestre calculado (ver Fonte_ENSO).',
+     'Fase do trimestre centrado no mes do dia: El Nino, La Nina ou Neutro (episodio = 5 trimestres seguidos acima de +0,5 ou abaixo de -0,5 C); Indefinida = fim da serie, sinal de El Nino ou La Nina que ainda nao completou 5 trimestres; Sem_Dado = mes sem RONI. Nos meses estimados e nos dias de previsao, a fase do ultimo trimestre calculado (ver Fonte_ENSO). A fase segue o RONI, indice oficial do CPC/NOAA desde 02/2026; pelo ONI antigo (sem descontar o aquecimento dos oceanos tropicais) alguns anos mudam de fase, por exemplo 2024-2025 (La Nina pelo RONI, neutro pelo ONI) e 2020-2023 (uma La Nina continua pelo RONI).',
      '-'),
     ('Intensidade_ENSO',
      'Intensidade pelo RONI do trimestre: Fraco (0,5 a 0,9), Moderado (1,0 a 1,4), Forte (1,5 a 1,9) ou Muito forte/Super (2,0 ou mais), em modulo; - no Neutro, na fase Indefinida e sem dado.',
@@ -361,7 +440,7 @@ DICIONARIO = [
      'Sigla do trimestre do CPC centrado no mes (ex.: OND = outubro a dezembro, usado nos dias de novembro). Nos meses por persistencia, o trimestre de onde o valor foi copiado.',
      '-'),
     ('Fonte_ENSO',
-     'Origem do RONI do mes. CPC: valor oficial do CPC/NOAA (ERSSTv6). Estimativa_OISST: trimestre completo calculado pelo SAB com o satelite OISST, enquanto o CPC nao publica. Estimativa_OISST_parcial: so 2 dos 3 meses do trimestre ja existem (estimativa provisoria). Persistencia: mes atual e dias de previsao, com o ultimo valor calculado (o ENSO muda devagar, em meses; em ate 15 dias a persistencia e a melhor estimativa simples). Os dois ultimos tipos nao entram nos filtros.',
+     'Origem do RONI do mes. CPC: valor oficial do CPC/NOAA (ERSSTv6). Estimativa_OISST: trimestre completo calculado pelo SAB com o satelite OISST, enquanto o CPC nao publica. Estimativa_OISST_parcial: so 2 dos 3 meses do trimestre ja existem (estimativa provisoria). Persistencia: mes atual e dias de previsao, com o ultimo valor calculado (o ENSO muda devagar, em meses; em ate 15 dias a persistencia e a melhor estimativa simples). Os dois ultimos tipos nao entram nos filtros. Os 2 trimestres mais recentes do CPC sao estimativa: o CPC avisa que podem mudar ate 2 meses depois de publicados (ex.: 2,0 que vira 1,9 muda a intensidade de Muito forte para Forte).',
      '-'),
     ('Confianca_Prazo',
      'CSV diario. Confianca da previsao GFS pelo prazo, gravada pelo motor a partir da V1.5: alta (prazo de 1 a 5 dias), media (6 a 10), baixa (11 em diante). Vazia nos demais dias e nos dias gravados pelas versoes V1.3 e V1.4.',
@@ -381,11 +460,14 @@ DICIONARIO = [
     ('Longitude',
      'Longitude do centro do pixel da grade de 0,1 grau (nao e a sede do municipio).',
      'graus'),
+    ('Estado e Municipio',
+     'Nomes do mapa de limites FAO GAUL 2025 (5.570 municipios, os do IBGE), desde a rotina 2026.12.01 e o painel 2026.12.1; antes, o GAUL 2015 (sem acentos, sem os 65 municipios mais novos e com 53 nomes antigos, ex.: Embu, hoje Embu das Artes). Um pixel entra no municipio pelo contorno desse mapa. Pedidos com o nome antigo continuam valendo.',
+     '-'),
     ('Qualidade_Pixel',
      'CSV diario. Classe do pixel na mascara de qualidade: A = SAB igual ao BR-DWGD; B = lagoas e estuarios onde o motor V1.0 descartou o BR-DWGD (desde o painel 2026.11.1 os dias de 1961 a 2025 saem com o BR-DWGD em chuva, temperaturas, UR, VPD, ETo, radiacao e vento, corrigidos na leitura); C = sem BR-DWGD, preenchido com ERA5, centro do pixel no Brasil (desde 2026.11.1 a radiacao dos dias de 1961 a 2025 e limitada a de ceu claro, FAO-56). Com a mascara, os pixels sem BR-DWGD com centro fora do Brasil (borda) ficam fora do CSV. Vazia se o pixel nao tem classe ou se a mascara ainda nao existe.',
      '-'),
     ('Precipitacao_mm',
-     'Volume total de chuva no periodo. A janela de acumulo de cada dia esta na coluna Janela_Chuva_UTC.',
+     'Volume total de chuva no periodo. A janela de acumulo de cada dia esta na coluna Janela_Chuva_UTC. VALIDACAO COM PLUVIOMETROS (29/11/2026): de 1961 a 2025 a chuva e a do BR-DWGD, interpolada de pluviometros; 1.279 pluviometros da ANA com serie estavel confirmam o BR-DWGD tambem em 2020-2024 (diferenca de -0,6%). Desde 2020, produtos de satelite e reanalise (CHIRPS, IMERG, PERSIANN, ERA5-Land, TerraClimate) ficam de 7% a 11% abaixo desses pluviometros: em comparacoes com essas bases a partir de 2020 o SAB sai mais chuvoso por esse motivo, nao por erro do SAB. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: chuva abaixo dos pluviometros da ANA (cerca de -5% no Brasil, -16% no Nordeste e -12% no Centro-Oeste; 1.964 pluviometros, jan-ago/2026); a correcao esta em teste e, quando gravada, aparece em Versao_Algoritmo.',
      'mm'),
     ('(formato dos numeros)',
      'CSV em UTF-8, separado por virgula, com PONTO decimal (ex.: 18.40); celula vazia = sem dado. No Excel em portugues, NAO abra com duplo clique: Dados > Obter Dados > De Texto/CSV; Origem do arquivo 65001: Unicode (UTF-8); Delimitador Virgula; Deteccao de tipo de dados: Nao detectar tipos de dados; Transformar Dados; selecione as colunas numericas > botao direito > Alterar Tipo > Usando a Localidade > Numero Decimal, Ingles (Estados Unidos); Fechar e Carregar. Ou peca o formato Excel (.xlsx), que ja vem com os numeros prontos.',
@@ -415,16 +497,16 @@ DICIONARIO = [
      'Temperatura de superficie (skin temperature do ERA5-Land): temperatura teorica que fecha o balanco de energia da superficie. Nao e medida direta da folha. Vazia nos dias de previsao GFS.',
      'Celsius (C)'),
     ('Umidade_Relativa_Porc',
-     'Umidade relativa do ar. Nos dias provisorios, calculada das medias diarias de temperatura e ponto de orvalho do ERA5-Land e calibrada pelo BR-DWGD.',
+     'Umidade relativa do ar. Nos dias provisorios, calculada das medias diarias de temperatura e ponto de orvalho do ERA5-Land e calibrada pelo BR-DWGD. VALIDACAO COM ESTACOES DO INMET (29/11/2026): o historico acompanha as estacoes automaticas tambem desde 2020 (sem degrau); bases de satelite e reanalise ficam 1 a 2 pontos mais secas desde 2020. Em 2026 (V1.7), cerca de 1,5 ponto abaixo das estacoes, dentro da tolerancia.',
      '%'),
     ('Vento_ms',
-     'Velocidade media do vento a 2 metros de altura (convertida de 10 m pelo fator FAO-56).',
+     'Velocidade media do vento a 2 metros de altura (convertida de 10 m pelo fator FAO-56). Dias Provisorio_ERA5 de 2026 gravados pela V1.7: no Nordeste, cerca de 23% acima das estacoes do INMET (correcao em teste).',
      'm/s'),
     ('Radiacao_Solar_MJ_m2',
-     'Radiacao solar global incidente na superficie. Vazia nos dias em que o valor gravado fica abaixo de 3% da radiacao no topo da atmosfera, o que nao acontece de dia (ex.: 0); nesses dias a Evapotranspiracao_Potencial_mm e o Deficit_Hidrico_mm, calculados com essa radiacao, tambem saem vazios. Auditoria K26: cerca de 0,0001% dos pixel-dias de 1961 a 2025; em 2026, pixels do litoral em 04-20/03 e 23/09-08/10 (o ERA5-Land traz radiacao 0 nesses pontos) e alguns dias da previsao.',
+     'Radiacao solar global incidente na superficie. Vazia nos dias em que o valor gravado fica abaixo de 3% da radiacao no topo da atmosfera, o que nao acontece de dia (ex.: 0); nesses dias a Evapotranspiracao_Potencial_mm e o Deficit_Hidrico_mm, calculados com essa radiacao, tambem saem vazios. Auditoria K26: cerca de 0,0001% dos pixel-dias de 1961 a 2025; em 2026, pixels do litoral em 04-20/03 e 23/09-08/10 (o ERA5-Land traz radiacao 0 nesses pontos) e alguns dias da previsao. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: no Norte, cerca de 6% acima das estacoes do INMET (correcao em teste).',
      'MJ/m2'),
     ('Evapotranspiracao_Potencial_mm',
-     'Evapotranspiracao de Referencia FAO-56 Penman-Monteith (demanda da atmosfera). No historico vem do BR-DWGD; nos dias provisorios e na previsao e calculada com a meteorologia calibrada.',
+     'Evapotranspiracao de Referencia FAO-56 Penman-Monteith (demanda da atmosfera). No historico vem do BR-DWGD; nos dias provisorios e na previsao e calculada com a meteorologia calibrada. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: cerca de 5% a 9% acima da calculada com as estacoes do INMET no Norte e no Nordeste, por causa da radiacao e do vento (correcao em teste).',
      'mm'),
     ('Evapotranspiracao_Real_mm',
      'Evapotranspiracao Real (ERA5-Land no historico e nos dias provisorios; balanco de agua no solo na previsao), nunca maior que a potencial.',
@@ -653,6 +735,23 @@ def centro_do_pixel(lat, lon):
 
 def normalizar_nome(t):
     return re.sub(r'\s+', ' ', remover_acentos(str(t)).lower().replace('-', ' ').replace("'", ' ')).strip()
+
+
+def trocar_nomes_gaul2015(pedidos, estados, nomes_gaul):
+    """[2026.12.01] Nome do GAUL 2015 que mudou no 2025 (NOMES_GAUL2015) vira o nome novo, só nos estados do pedido e
+    só se o nome pedido não existir no mapa novo. O resto fica como veio (casar_municipios cuida de acento e grafia)."""
+    existentes = {normalizar_nome(n) for n in nomes_gaul or []}
+    ufs = {normalizar_nome(e) for e in estados or []}
+    saida = []
+    for p in pedidos:
+        novo = None
+        if normalizar_nome(p) not in existentes:
+            novo = next((v for (uf, antigo), v in NOMES_GAUL2015.items()
+                         if uf in ufs and antigo == normalizar_nome(p)), None)
+        if novo:
+            print(f'   município com o nome antigo do GAUL 2015: "{p}" -> "{novo}"')
+        saida.append(novo or p)
+    return saida
 
 
 def casar_municipios(pedidos, nomes_gaul):
@@ -964,11 +1063,24 @@ def _ee():
     return ee
 
 
+def gaul_estados():
+    """[2026.12.01] Estados do Brasil no GAUL 2025."""
+    ee = _ee()
+    return ee.FeatureCollection(GAUL_ESTADOS).filter(ee.Filter.eq(GAUL_PAIS, 'Brazil'))
+
+
+def gaul_municipios():
+    """[2026.12.01] Municípios do Brasil no GAUL 2025, sem a feição 'Waterbody' (lagoa, não município)."""
+    ee = _ee()
+    return ee.FeatureCollection(GAUL_MUNICIPIOS).filter(ee.Filter.eq(GAUL_PAIS, 'Brazil')) \
+        .filter(ee.Filter.neq(GAUL_MUN, 'Waterbody'))
+
+
 def poligonos_do_pedido(ped):
     """construirRegiaoSelecionada do painel: polígonos com Nome_Local_Export, Estado e Municipio."""
     ee = _ee()
-    estados = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM0_NAME', 'Brazil'))
-    municipios = ee.FeatureCollection('FAO/GAUL/2015/level2').filter(ee.Filter.eq('ADM0_NAME', 'Brazil'))
+    estados = gaul_estados()
+    municipios = gaul_municipios()
     if ped['tipo'] == 'P':
         feats = [ee.Feature(ee.Geometry.Polygon([v]), {'Nome_Local_Export': f'Poligono_{i + 1}', 'Estado': 'Customizado',
                                                       'Municipio': 'Area_Desenhada'})
@@ -977,13 +1089,13 @@ def poligonos_do_pedido(ped):
     var_uf = variacoes_busca(ped['estados'])
     if ped['tipo'] == 'M':
         var_mun = variacoes_busca(ped['municipios'])
-        return municipios.filter(ee.Filter.And(ee.Filter.inList('ADM1_NAME', var_uf),
-                                               ee.Filter.inList('ADM2_NAME', var_mun))).map(
-            lambda f: f.set({'Nome_Local_Export': f.get('ADM2_NAME'), 'Municipio': f.get('ADM2_NAME'),
-                             'Estado': f.get('ADM1_NAME')}))
+        return municipios.filter(ee.Filter.And(ee.Filter.inList(GAUL_UF, var_uf),
+                                               ee.Filter.inList(GAUL_MUN, var_mun))).map(
+            lambda f: f.set({'Nome_Local_Export': f.get(GAUL_MUN), 'Municipio': f.get(GAUL_MUN),
+                             'Estado': f.get(GAUL_UF)}))
     nome_exp = ped['estados'][0] if len(ped['estados']) == 1 else 'Grupo_Estados'
-    return estados.filter(ee.Filter.inList('ADM1_NAME', var_uf)).map(
-        lambda f: f.set({'Nome_Local_Export': nome_exp, 'Municipio': 'Estado_Completo', 'Estado': f.get('ADM1_NAME')}))
+    return estados.filter(ee.Filter.inList(GAUL_UF, var_uf)).map(
+        lambda f: f.set({'Nome_Local_Export': nome_exp, 'Municipio': 'Estado_Completo', 'Estado': f.get(GAUL_UF)}))
 
 
 def montar_grade(poligonos):
@@ -1370,9 +1482,10 @@ def _dias(lista_ms):
 def resolver_municipios(ped):
     """[E-MAIL] Troca os nomes digitados pelos nomes do GAUL (sem ligar para acento, maiúscula ou hífen). Pedidos do
     painel já vêm com o nome do GAUL e ficam iguais."""
-    ee = _ee()
-    nomes = ee.FeatureCollection('FAO/GAUL/2015/level2').filter(ee.Filter.eq('ADM0_NAME', 'Brazil')) \
-        .filter(ee.Filter.inList('ADM1_NAME', variacoes_busca(ped['estados']))).aggregate_array('ADM2_NAME').getInfo()
+    _ee()
+    nomes = gaul_municipios().filter(_ee().Filter.inList(GAUL_UF, variacoes_busca(ped['estados']))) \
+        .aggregate_array(GAUL_MUN).getInfo()
+    ped['municipios'] = trocar_nomes_gaul2015(ped['municipios'], ped['estados'], nomes)   # [2026.12.01]
     achados, faltam = casar_municipios(ped['municipios'], nomes)
     if faltam:
         raise PedidoInvalido('Município não encontrado nos estados pedidos: ' + '; '.join(faltam) + '.')
@@ -1716,6 +1829,14 @@ SHA_ROTINA = hashlib.sha256(ROTINA_SRC.encode('utf-8')).hexdigest()
 # ------------------------------------------------------------------ [v3] o painel, sem mudança, e quem o opera no Node
 PAINEL_SRC = r'''// ============================================================
 // PAINEL SAB (BRASIL / GLOBAL + PREVISÃO + ENSO)
+// VERSÃO 2026.12.1 (30/11/2026): MAPA DE MUNICÍPIOS GAUL 2025 E BUSCA DE CIDADE (os dados do banco não mudam).
+//   O FAO/GAUL/2015 (obsoleto no Earth Engine) não tinha 65 municípios (criados depois do mapa: Luís Eduardo Magalhães-BA,
+//   Mesquita-RJ, Pinto Bandeira-RS...), tinha 54 nomes antigos (Embu, Parati...), nomes sem acento e fronteiras erradas em
+//   alguns municípios (rotinas/dados/COMPARACAO_GAUL.md). Agora FAO/GAUL/2025/level1 e level2 (CFG.gaul: GAUL0/1/2_NAME), sem
+//   a feição 'Waterbody'. Busca de município: digite parte do nome (sem ligar para acento) e aperte Enter; as cidades que
+//   batem aparecem como botões (o Earth Engine não avisa a cada letra, só no Enter ou ao sair da caixa). Dicionário: linha
+//   'Estado e Municipio' e os avisos da verdade de chão (chuva, UR, vento, radiação, ETo), com o mesmo texto do
+//   sab_pedido.py 2026.12.01 (K16 v8); notas do ENSO (RONI x ONI; os 2 últimos trimestres do CPC são estimativa).
 // VERSÃO 2026.11.5 (22/11/2026): RADIAÇÃO IMPOSSÍVEL SAI VAZIA (o banco não muda). A auditoria K26 (1961-2026) achou
 //   Rs = 0 nos CSV: pixels C_interior em todas as décadas (1.698 pixel-dias até 2025), pixels do litoral em 04-20/03 e
 //   23/09-08/10/2026 (em 10/03: 27 B, 1 A e 1 C_interior, em pixels inteiros) e pixels A nos dias da previsão GFS. De dia, a radiação nunca fica abaixo de 3% da
@@ -1820,7 +1941,7 @@ var estiloLimpo = [
 // MODULO 2: PARAMETROS GLOBAIS E VARIAVEIS DE ESTADO (CFG E APP)
 // ============================================================
 var CFG = {
-  versao: '2026.11.5', // [2026.11.5] radiação abaixo de 3% de Ra sai vazia; [2026.11.4] aviso do escoamento no dicionário; [2026.11.3] envio por e-mail num clique; [2026.11.2] autoria e link oficial no topo; [2026.11.1] correção de leitura dos pixels B e da radiação dos pixels C ([2026.10.7] textos ENSO)
+  versao: '2026.12.1', // [2026.12.1] GAUL 2025 e busca de cidade; [2026.11.5] radiação abaixo de 3% de Ra sai vazia; [2026.11.4] aviso do escoamento no dicionário; [2026.11.3] envio por e-mail num clique; [2026.11.2] autoria e link oficial no topo; [2026.11.1] correção de leitura dos pixels B e da radiação dos pixels C ([2026.10.7] textos ENSO)
   // [2026.10.5] Envio por e-mail (validações K13 a K15): o link na hora aguenta ~100 mil linhas por arquivo; acima
   // disso, ou com arquivos demais, o painel mostra só a opção "Receber por e-mail".
   limiteLinhasLink: 100000,
@@ -1853,8 +1974,8 @@ var CFG = {
   classesMapBiomasProdutivas: [9, 15, 20, 21, 35, 39, 40, 41, 46, 47, 48, 62],
   pastaDrive: 'SAB',
   assets: {
-    estados: 'FAO/GAUL/2015/level1',
-    municipios: 'FAO/GAUL/2015/level2',
+    estados: 'FAO/GAUL/2025/level1',      // [2026.12.1] GAUL 2025 (o 2015 está obsoleto)
+    municipios: 'FAO/GAUL/2025/level2',
     bancoDadosSAB: 'projects/clima-492922/assets/SAB_V1',
     era5Daily: 'ECMWF/ERA5_LAND/DAILY_AGGR',
     hlss30: 'NASA/HLS/HLSS30/v002',
@@ -1866,6 +1987,7 @@ var CFG = {
     mascaraQualidade: 'projects/clima-492922/assets/SAB_MASCARA_QUALIDADE',
     roniPassado: 'projects/clima-492922/assets/RONI_CPC_v6' // RONI oficial do CPC (ERSSTv6), gerado pelo script de auditoria
   },
+  gaul: {pais: 'GAUL0_NAME', uf: 'GAUL1_NAME', mun: 'GAUL2_NAME'},   // [2026.12.1] propriedades do GAUL 2025
   bandasSAB: [
     'pr_mm', 'tmax_C', 'tmin_C', 'RH', 'et_potencial', 'et_real', 'vpd', 
     'rs', 'u2', 'tsolo_C', 'tfolha_C', 'transpiracao_mm', 
@@ -1992,8 +2114,9 @@ var dicionario_regioes = {
 // [V4 F1/M06-01] Só o Brasil: o GAUL é mundial e a busca é por nome sem acento (J3: Amazonas na
 // Colômbia, no Peru e na Venezuela; Distrito Federal no México; "Para" no Suriname). Todas as
 // seleções, a lista de municípios do passo 3, os contornos e o centerObject partem destas duas.
-var estados = ee.FeatureCollection(CFG.assets.estados).filter(ee.Filter.eq('ADM0_NAME', 'Brazil'));
-var municipios = ee.FeatureCollection(CFG.assets.municipios).filter(ee.Filter.eq('ADM0_NAME', 'Brazil'));
+var estados = ee.FeatureCollection(CFG.assets.estados).filter(ee.Filter.eq(CFG.gaul.pais, 'Brazil'));
+var municipios = ee.FeatureCollection(CFG.assets.municipios).filter(ee.Filter.eq(CFG.gaul.pais, 'Brazil'))
+  .filter(ee.Filter.neq(CFG.gaul.mun, 'Waterbody'));   // [2026.12.1] lagoa no GAUL 2025, não município
 
 // ============================================================
 // MODULO 5: PREPARACAO INICIAL E VISUAL DO MAPA
@@ -2374,6 +2497,12 @@ var btn_add_cidade = ui.Button({ label: '+ Adicionar', style: {color: 'green'} }
 painel_add_muni.add(select_cidade);
 painel_add_muni.add(btn_add_cidade);
 painel_municipios.add(painel_add_muni);
+// [2026.12.1] Busca de município: digite parte do nome e aperte Enter; as cidades que batem viram botões (1 clique)
+var box_busca_cidade = ui.Textbox({ placeholder: 'Buscar: parte do nome + Enter', style: {width: '230px'} });
+painel_municipios.add(box_busca_cidade);
+var painel_achados_cidades = ui.Panel({ layout: ui.Panel.Layout.flow('horizontal', true) });
+painel_municipios.add(painel_achados_cidades);
+var cidades_disponiveis = [];
 
 var painel_lista_cidades = ui.Panel({ layout: ui.Panel.Layout.flow('horizontal') });
 var label_lista_cidades = ui.Label('Municípios: Nenhum', {fontSize: '11px', color: '#1d70b8', stretch: 'horizontal'});
@@ -2956,6 +3085,8 @@ function atualizarListaCidades() {
     select_cidade.items().reset(['Adicione um estado primeiro']);
     select_cidade.setValue('Adicione um estado primeiro');
     select_cidade.setDisabled(true);
+    cidades_disponiveis = [];                                   // [2026.12.1]
+    mostrarCidadesAchadas(box_busca_cidade.getValue());
     return;
   }
 
@@ -2964,9 +3095,9 @@ function atualizarListaCidades() {
   select_cidade.setDisabled(true);
 
   var variacoesListaEstados = listaVariacoesBusca(lista_estados_array);
-  var filtro = municipios.filter(ee.Filter.inList('ADM1_NAME', variacoesListaEstados));
+  var filtro = municipios.filter(ee.Filter.inList(CFG.gaul.uf, variacoesListaEstados));
 
-  filtro.aggregate_array('ADM2_NAME').evaluate(function(lista, erro) {
+  filtro.aggregate_array(CFG.gaul.mun).evaluate(function(lista, erro) {
     if (erro) {
       logError('Falha ao buscar municípios no servidor.', erro);
       select_cidade.items().reset(['Erro de conexão']);
@@ -2984,6 +3115,8 @@ function atualizarListaCidades() {
     select_cidade.items().reset(lista_unica);
     select_cidade.setValue(lista_unica[0]);
     select_cidade.setDisabled(false);
+    cidades_disponiveis = lista_unica;                          // [2026.12.1] a busca usa a mesma lista
+    mostrarCidadesAchadas(box_busca_cidade.getValue());
     logInfo('Municípios carregados e prontos para seleção.');
   });
 }
@@ -3130,14 +3263,49 @@ btn_limpar_estados.onClick(function() {
   logInfo('Lista de estados completamente limpa.');
 });
 
-btn_add_cidade.onClick(function() {
-  var cid = select_cidade.getValue();
+// [2026.12.1] adicionarCidade: o mesmo do botão '+ Adicionar', também usado pelos botões da busca
+function adicionarCidade(cid) {
   if (cid && cid !== 'Adicione um estado primeiro' && cid !== 'Nenhum município encontrado' && lista_cidades_array.indexOf(cid) === -1) {
     lista_cidades_array.push(cid);
     atualizarTextoListaMunis();
     logInfo('Município adicionado ao escopo: ' + cid);
   }
-});
+}
+
+btn_add_cidade.onClick(function() { adicionarCidade(select_cidade.getValue()); });
+
+// [2026.12.1] Busca: sem acento, maiúscula, hífen ou apóstrofo; qualquer parte do nome; até 15 botões
+function normalizarBuscaCidade(t) {
+  return removerAcentos(String(t || '')).toLowerCase().replace(/[-']/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function mostrarCidadesAchadas(texto) {
+  painel_achados_cidades.clear();
+  var q = normalizarBuscaCidade(texto);
+  if (!q) return;
+  if (cidades_disponiveis.length === 0) {
+    painel_achados_cidades.add(ui.Label('Adicione um estado primeiro.', {fontSize: '11px', color: '#8c510a'}));
+    return;
+  }
+  var achadas = cidades_disponiveis.filter(function(c) { return normalizarBuscaCidade(c).indexOf(q) !== -1; });
+  achadas.sort(function(a, b) {
+    var ia = normalizarBuscaCidade(a).indexOf(q) === 0 ? 0 : 1, ib = normalizarBuscaCidade(b).indexOf(q) === 0 ? 0 : 1;
+    return ia - ib || (a < b ? -1 : a > b ? 1 : 0);
+  });
+  if (achadas.length === 0) {
+    painel_achados_cidades.add(ui.Label('Nenhum município com "' + texto + '" nos estados escolhidos.', {fontSize: '11px', color: '#8c510a'}));
+    return;
+  }
+  achadas.slice(0, 15).forEach(function(c) {
+    painel_achados_cidades.add(ui.Button({ label: c, style: {margin: '2px', fontSize: '11px'},
+                                           onClick: function() { adicionarCidade(c); } }));
+  });
+  if (achadas.length > 15) {
+    painel_achados_cidades.add(ui.Label('+' + (achadas.length - 15) + ': digite mais letras', {fontSize: '11px', color: '#666'}));
+  }
+}
+
+box_busca_cidade.onChange(mostrarCidadesAchadas);
 
 btn_limpar_cidades.onClick(function() {
   lista_cidades_array = [];
@@ -3285,7 +3453,7 @@ function construirRegiaoSelecionada() {
     }
     
     var variacoesListaEstados = listaVariacoesBusca(lista_estados_array);
-    estados_contorno_fc = estados.filter(ee.Filter.inList('ADM1_NAME', variacoesListaEstados));
+    estados_contorno_fc = estados.filter(ee.Filter.inList(CFG.gaul.uf, variacoesListaEstados));
     
     if (check_filtrar_munis.getValue()) {
       if (lista_cidades_array.length === 0) {
@@ -3294,28 +3462,28 @@ function construirRegiaoSelecionada() {
       }
       var variacoesListaCidades = listaVariacoesBusca(lista_cidades_array);
       poligonos_base = municipios.filter(ee.Filter.and(
-        ee.Filter.inList('ADM1_NAME', variacoesListaEstados),
-        ee.Filter.inList('ADM2_NAME', variacoesListaCidades)
+        ee.Filter.inList(CFG.gaul.uf, variacoesListaEstados),
+        ee.Filter.inList(CFG.gaul.mun, variacoesListaCidades)
       )).map(function(f) { 
         var coords = f.geometry().centroid().coordinates();
-        return f.set('Nome_Local_Export', f.get('ADM2_NAME'))
-                .set('Municipio', f.get('ADM2_NAME'))
-                .set('Estado', f.get('ADM1_NAME'))
-                .set('ID_Ponto', f.get('ADM2_NAME'))
+        return f.set('Nome_Local_Export', f.get(CFG.gaul.mun))
+                .set('Municipio', f.get(CFG.gaul.mun))
+                .set('Estado', f.get(CFG.gaul.uf))
+                .set('ID_Ponto', f.get(CFG.gaul.mun))
                 .set('Longitude', coords.get(0))
                 .set('Latitude', coords.get(1));
       });
       
       nome_local = lista_cidades_array.length === 1 ? lista_cidades_array[0] : 'Grupo_Municipios';
     } else {
-      poligonos_base = estados.filter(ee.Filter.inList('ADM1_NAME', variacoesListaEstados))
+      poligonos_base = estados.filter(ee.Filter.inList(CFG.gaul.uf, variacoesListaEstados))
         .map(function(f) { 
           var nomeExp = lista_estados_array.length === 1 ? lista_estados_array[0] : 'Grupo_Estados';
           var coords = f.geometry().centroid().coordinates();
           return f.set('Nome_Local_Export', nomeExp)
                   .set('Municipio', 'Estado_Completo')
-                  .set('Estado', f.get('ADM1_NAME'))
-                  .set('ID_Ponto', f.get('ADM1_NAME'))
+                  .set('Estado', f.get(CFG.gaul.uf))
+                  .set('ID_Ponto', f.get(CFG.gaul.uf))
                   .set('Longitude', coords.get(0))
                   .set('Latitude', coords.get(1));
         });
@@ -4908,9 +5076,9 @@ var dicionario = [
       ee.Feature(null, {'Variavel': 'Janela_Chuva_UTC', 'Descricao': 'CSV diario. Janela de acumulo da chuva do dia, em UTC. 12-12 UTC (D-1 a D): BR-DWGD (historico), de 12 UTC do dia anterior a 12 UTC do dia (9 h a 9 h de Brasilia). 00-24 UTC: ERA5 e GFS, dia civil em UTC (21 h do dia anterior a 21 h do dia em Brasilia). Os valores nao sao ajustados entre as janelas.', 'Unidade': '-'}),
       // [V4.1 22/10] colunas que só aparecem com o filtro ENSO do item B ligado
       ee.Feature(null, {'Variavel': 'Filtro_ENSO', 'Descricao': 'So com o filtro ENSO do item B ligado. Fenomeno escolhido no filtro: o arquivo traz so os meses do passado em que ele ocorreu (os dias de previsao continuam todos e ficam com as colunas ENSO vazias).', 'Unidade': '-'}),
-      ee.Feature(null, {'Variavel': 'Fase_ENSO', 'Descricao': 'So com o filtro ENSO. Fase do trimestre do CPC centrado no mes do dia: El Nino, La Nina ou Neutro (episodio = 5 trimestres seguidos acima de +0,5 ou abaixo de -0,5 C). Nos dias de previsao: Previsao (sem classificacao), com - na intensidade e no RONI.', 'Unidade': '-'}),
+      ee.Feature(null, {'Variavel': 'Fase_ENSO', 'Descricao': 'So com o filtro ENSO. Fase do trimestre do CPC centrado no mes do dia: El Nino, La Nina ou Neutro (episodio = 5 trimestres seguidos acima de +0,5 ou abaixo de -0,5 C). Nos dias de previsao: Previsao (sem classificacao), com - na intensidade e no RONI. A fase segue o RONI, indice oficial do CPC/NOAA desde 02/2026; pelo ONI antigo alguns anos mudam de fase, por exemplo 2024-2025 (La Nina pelo RONI, neutro pelo ONI).', 'Unidade': '-'}),
       ee.Feature(null, {'Variavel': 'Intensidade_ENSO', 'Descricao': 'So com o filtro ENSO. Intensidade pelo RONI do trimestre: Fraco (0,5 a 0,9), Moderado (1,0 a 1,4), Forte (1,5 a 1,9) ou Muito forte/Super (2,0 ou mais), em modulo; - no Neutro.', 'Unidade': '-'}),
-      ee.Feature(null, {'Variavel': 'RONI_Trimestre_C', 'Descricao': 'So com o filtro ENSO. Indice RONI do CPC/NOAA do trimestre centrado no mes (anomalia relativa da temperatura do mar no Nino 3.4).', 'Unidade': 'C'}),
+      ee.Feature(null, {'Variavel': 'RONI_Trimestre_C', 'Descricao': 'So com o filtro ENSO. Indice RONI do CPC/NOAA do trimestre centrado no mes (anomalia relativa da temperatura do mar no Nino 3.4). Os 2 trimestres mais recentes sao estimativa: o CPC avisa que podem mudar ate 2 meses depois de publicados.', 'Unidade': 'C'}),
       ee.Feature(null, {'Variavel': 'Trimestre_CPC', 'Descricao': 'So com o filtro ENSO. Sigla do trimestre do CPC centrado no mes (ex.: OND = outubro a dezembro, usado nos dias de novembro).', 'Unidade': '-'}),
       ee.Feature(null, {'Variavel': 'Confianca_Prazo', 'Descricao': 'CSV diario. Confianca da previsao GFS pelo prazo, gravada pelo motor a partir da V1.5: alta (prazo de 1 a 5 dias), media (6 a 10), baixa (11 em diante). Vazia nos demais dias e nos dias gravados pelas versoes V1.3 e V1.4.', 'Unidade': '-'}),
       ee.Feature(null, {'Variavel': 'N_Dias', 'Descricao': 'CSV mensal. Numero de imagens diarias usadas no mes (dentro do periodo pedido e do filtro ENSO).', 'Unidade': 'dias'}),
@@ -4919,9 +5087,10 @@ var dicionario = [
       // [V4 F9/M06-11, V4 Q1] posicao e qualidade do ponto
       ee.Feature(null, {'Variavel': 'Latitude', 'Descricao': 'Latitude do centro do pixel da grade de 0,1 grau (nao e a sede do municipio).', 'Unidade': 'graus'}),
       ee.Feature(null, {'Variavel': 'Longitude', 'Descricao': 'Longitude do centro do pixel da grade de 0,1 grau (nao e a sede do municipio).', 'Unidade': 'graus'}),
+      ee.Feature(null, {'Variavel': 'Estado e Municipio', 'Descricao': 'Nomes do mapa de limites FAO GAUL 2025 (5.570 municipios, os do IBGE), desde a rotina 2026.12.01 e o painel 2026.12.1; antes, o GAUL 2015 (sem acentos, sem os 65 municipios mais novos e com 53 nomes antigos, ex.: Embu, hoje Embu das Artes). Um pixel entra no municipio pelo contorno desse mapa. Pedidos com o nome antigo continuam valendo.', 'Unidade': '-'}),   // [2026.12.1]
       ee.Feature(null, {'Variavel': 'Qualidade_Pixel', 'Descricao': 'CSV diario. Classe do pixel na mascara de qualidade: A = SAB igual ao BR-DWGD; B = lagoas e estuarios onde o motor V1.0 descartou o BR-DWGD (desde o painel 2026.11.1 os dias de 1961 a 2025 saem com o BR-DWGD em chuva, temperaturas, UR, VPD, ETo, radiacao e vento, corrigidos na leitura); C = sem BR-DWGD, preenchido com ERA5, centro do pixel no Brasil (desde 2026.11.1 a radiacao dos dias de 1961 a 2025 e limitada a de ceu claro, FAO-56). Com a mascara, os pixels sem BR-DWGD com centro fora do Brasil (borda) ficam fora do CSV. Vazia se o pixel nao tem classe ou se a mascara ainda nao existe.', 'Unidade': '-'}),
       // [V4 F8/M06-05] referencia a janela do dia
-      ee.Feature(null, {'Variavel': 'Precipitacao_mm', 'Descricao': 'Volume total de chuva no periodo. A janela de acumulo de cada dia esta na coluna Janela_Chuva_UTC.', 'Unidade': 'mm'}),
+      ee.Feature(null, {'Variavel': 'Precipitacao_mm', 'Descricao': 'Volume total de chuva no periodo. A janela de acumulo de cada dia esta na coluna Janela_Chuva_UTC. VALIDACAO COM PLUVIOMETROS (29/11/2026): de 1961 a 2025 a chuva e a do BR-DWGD, interpolada de pluviometros; 1.279 pluviometros da ANA com serie estavel confirmam o BR-DWGD tambem em 2020-2024 (diferenca de -0,6%). Desde 2020, produtos de satelite e reanalise (CHIRPS, IMERG, PERSIANN, ERA5-Land, TerraClimate) ficam de 7% a 11% abaixo desses pluviometros: em comparacoes com essas bases a partir de 2020 o SAB sai mais chuvoso por esse motivo, nao por erro do SAB. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: chuva abaixo dos pluviometros da ANA (cerca de -5% no Brasil, -16% no Nordeste e -12% no Centro-Oeste; 1.964 pluviometros, jan-ago/2026); a correcao esta em teste e, quando gravada, aparece em Versao_Algoritmo.', 'Unidade': 'mm'}),
       // [K12, 22/10] formato dos números
       ee.Feature(null, {'Variavel': '(formato dos numeros)', 'Descricao': 'Desde 22/10/2026 os valores saem com PONTO decimal (ex.: 18.40), com as mesmas casas de antes; celula vazia = sem dado. No Excel em portugues, abra por Dados > De Texto/CSV e escolha o ponto como separador decimal.', 'Unidade': '-'}),
       // [V4 F9/M06-11] escoamento e chuva efetiva: indices nao validados (auditoria E3)
@@ -4934,10 +5103,10 @@ var dicionario = [
       // [V4 F9/M06-11] Tsolo e Tfolha vazias nos dias GFS
       ee.Feature(null, {'Variavel': 'Temperatura_Solo_C', 'Descricao': 'Temperatura media da camada de 0 a 7 cm do solo (ERA5-Land). Vazia nos dias de previsao GFS.', 'Unidade': 'Celsius (C)'}),
       ee.Feature(null, {'Variavel': 'Temperatura_Folha_C', 'Descricao': 'Temperatura de superficie (skin temperature do ERA5-Land): temperatura teorica que fecha o balanco de energia da superficie. Nao e medida direta da folha. Vazia nos dias de previsao GFS.', 'Unidade': 'Celsius (C)'}),
-      ee.Feature(null, {'Variavel': 'Umidade_Relativa_Porc', 'Descricao': 'Umidade relativa do ar. Nos dias provisorios, calculada das medias diarias de temperatura e ponto de orvalho do ERA5-Land e calibrada pelo BR-DWGD.', 'Unidade': '%'}),
-      ee.Feature(null, {'Variavel': 'Vento_ms', 'Descricao': 'Velocidade media do vento a 2 metros de altura (convertida de 10 m pelo fator FAO-56).', 'Unidade': 'm/s'}),
-      ee.Feature(null, {'Variavel': 'Radiacao_Solar_MJ_m2', 'Descricao': 'Radiacao solar global incidente na superficie. Vazia nos dias em que o valor gravado fica abaixo de 3% da radiacao no topo da atmosfera, o que nao acontece de dia (ex.: 0); nesses dias a Evapotranspiracao_Potencial_mm e o Deficit_Hidrico_mm, calculados com essa radiacao, tambem saem vazios. Auditoria K26: cerca de 0,0001% dos pixel-dias de 1961 a 2025; em 2026, pixels do litoral em 04-20/03 e 23/09-08/10 (o ERA5-Land traz radiacao 0 nesses pontos) e alguns dias da previsao.', 'Unidade': 'MJ/m2'}),
-      ee.Feature(null, {'Variavel': 'Evapotranspiracao_Potencial_mm', 'Descricao': 'Evapotranspiracao de Referencia FAO-56 Penman-Monteith (demanda da atmosfera). No historico vem do BR-DWGD; nos dias provisorios e na previsao e calculada com a meteorologia calibrada.', 'Unidade': 'mm'}),
+      ee.Feature(null, {'Variavel': 'Umidade_Relativa_Porc', 'Descricao': 'Umidade relativa do ar. Nos dias provisorios, calculada das medias diarias de temperatura e ponto de orvalho do ERA5-Land e calibrada pelo BR-DWGD. VALIDACAO COM ESTACOES DO INMET (29/11/2026): o historico acompanha as estacoes automaticas tambem desde 2020 (sem degrau); bases de satelite e reanalise ficam 1 a 2 pontos mais secas desde 2020. Em 2026 (V1.7), cerca de 1,5 ponto abaixo das estacoes, dentro da tolerancia.', 'Unidade': '%'}),
+      ee.Feature(null, {'Variavel': 'Vento_ms', 'Descricao': 'Velocidade media do vento a 2 metros de altura (convertida de 10 m pelo fator FAO-56). Dias Provisorio_ERA5 de 2026 gravados pela V1.7: no Nordeste, cerca de 23% acima das estacoes do INMET (correcao em teste).', 'Unidade': 'm/s'}),
+      ee.Feature(null, {'Variavel': 'Radiacao_Solar_MJ_m2', 'Descricao': 'Radiacao solar global incidente na superficie. Vazia nos dias em que o valor gravado fica abaixo de 3% da radiacao no topo da atmosfera, o que nao acontece de dia (ex.: 0); nesses dias a Evapotranspiracao_Potencial_mm e o Deficit_Hidrico_mm, calculados com essa radiacao, tambem saem vazios. Auditoria K26: cerca de 0,0001% dos pixel-dias de 1961 a 2025; em 2026, pixels do litoral em 04-20/03 e 23/09-08/10 (o ERA5-Land traz radiacao 0 nesses pontos) e alguns dias da previsao. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: no Norte, cerca de 6% acima das estacoes do INMET (correcao em teste).', 'Unidade': 'MJ/m2'}),
+      ee.Feature(null, {'Variavel': 'Evapotranspiracao_Potencial_mm', 'Descricao': 'Evapotranspiracao de Referencia FAO-56 Penman-Monteith (demanda da atmosfera). No historico vem do BR-DWGD; nos dias provisorios e na previsao e calculada com a meteorologia calibrada. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: cerca de 5% a 9% acima da calculada com as estacoes do INMET no Norte e no Nordeste, por causa da radiacao e do vento (correcao em teste).', 'Unidade': 'mm'}),
       ee.Feature(null, {'Variavel': 'Evapotranspiracao_Real_mm', 'Descricao': 'Evapotranspiracao Real (ERA5-Land no historico e nos dias provisorios; balanco de agua no solo na previsao), nunca maior que a potencial.', 'Unidade': 'mm'}),
       // [V4 F9/M06-11] origem real da transpiracao
       ee.Feature(null, {'Variavel': 'Transpiracao_Planta_mm', 'Descricao': 'Vem da banda de evaporacao do solo do ERA5-Land (evaporation_from_bare_soil_sum), que o motor usa como transpiracao por causa da troca de bandas apontada no catalogo do GEE; limitada a ET real. Nos dias GFS vem do balanco de agua do motor. Nao e medida da transpiracao da cultura.', 'Unidade': 'mm'}),
@@ -5802,7 +5971,7 @@ def conferir_r7(df):
 def decidir_k16(identidade, tempos):
     """identidade: {caso: True/False/None (sem CSV do painel)}; tempos: {'19': [s, s], '3': [s, s]}."""
     aprovado = bool(identidade) and all(v is True for v in identidade.values()) and \
-        all(identidade.get(c) is True for c in ('A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'B1', 'B2', 'E1', 'R7'))
+        all(identidade.get(c) is True for c in ('A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'B1', 'B2', 'E1', 'R7'))
     t19, t3 = tempos.get('19', []), tempos.get('3', [])
     razoes = [round(b / a, 2) for a, b in zip(t19, t3) if a and b]
     acelera = len(razoes) == 2 and all(r <= MARGEM_VARIAVEIS for r in razoes)

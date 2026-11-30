@@ -3,7 +3,7 @@
 var fs = require('fs');
 var path = require('path');
 var vm = require('vm');
-var src = fs.readFileSync(path.join(__dirname, '..', '06_painel_sab_2026_11_5.js'), 'utf8');
+var src = fs.readFileSync(path.join(__dirname, '..', '06_painel_sab_2026_12_1.js'), 'utf8');
 var falhas = 0;
 
 function confere(cond, msg) {

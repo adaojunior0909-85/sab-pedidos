@@ -8,7 +8,7 @@ const path = require('path');
 const os = require('os');
 const DIR = path.resolve(__dirname, '..');
 const H = require(path.join(DIR, 'automacao_email', 'k16_painel_node.js'));
-const painelSrc = fs.readFileSync(path.join(DIR, '06_painel_sab_2026_11_5.js'), 'utf8');
+const painelSrc = fs.readFileSync(path.join(DIR, '06_painel_sab_2026_12_1.js'), 'utf8');
 
 let falhas = 0;
 const confere = (c, m) => { console.log((c ? '  ok   ' : '  FALHA ') + m); if (!c) falhas++; };
@@ -54,14 +54,14 @@ function ser(a, prof) {
   if (Array.isArray(a)) return '[' + a.map((x) => ser(x, prof + 1)).join(',') + ']';
   return '{' + Object.keys(a).map((k) => k + ':' + ser(a[k], prof + 1)).join(',') + '}';
 }
-const MUNIS = ['Abatia', 'Clevelandia', 'Pato Branco', 'Palmas'];
+const MUNIS = ['Abatia', 'Clevelandia', 'Pato Branco', 'Palmas', 'Pinto Bandeira'];   // [v8] A8: Pinto Bandeira (RS)
 let anosEnso = [2015, 2016];
 function responder(c) {
   if (/^ee\.Dictionary\(\{Indefinida:/.test(c)) return {Indefinida: [], Sem_Dado: []};
   if (/^ee\.Dictionary\(\{n:.*nPares:/.test(c)) return {n: 15, nPares: 15};
   if (/^ee\.Dictionary\(\{qtd_periodo:/.test(c)) return {qtd_periodo: 365};
   if (/bandNames\(\)$/.test(c)) return ['classe'];
-  if (/aggregate_array\("ADM2_NAME"\)/.test(c)) return MUNIS.concat(['Pato Branco']);
+  if (/aggregate_array\("(ADM2|GAUL2)_NAME"\)/.test(c)) return MUNIS.concat(['Pato Branco']);   // [2026.12.1] GAUL 2025
   if (/\{n:.*nPares:/.test(c)) return {n: 15, nPares: 15};
   if (/\{qtd_periodo:/.test(c)) return {qtd_periodo: 365};
   const fim = c.slice(-80);

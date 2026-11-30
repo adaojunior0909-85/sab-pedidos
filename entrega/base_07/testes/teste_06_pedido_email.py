@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(AQUI, '..', 'automacao_email', 'sab_pedidos'))
 import sab_pedido as sp  # noqa: E402
 
 falhas = 0
-for linha in open(os.path.join(AQUI, 'dados', 'codigos_painel_2026_11_5.txt'), encoding='utf-8'):
+for linha in open(os.path.join(AQUI, 'dados', 'codigos_painel_2026_12_1.txt'), encoding='utf-8'):
     cod = linha.strip()
     if not cod:
         continue

@@ -2,7 +2,7 @@
 // revisões B-08 a B-10. Rodar: node testes/teste_06_colunas.js  (a partir da pasta do pacote)
 var fs = require('fs');
 var path = require('path');
-var src = fs.readFileSync(path.join(__dirname, '..', '06_painel_sab_2026_11_5.js'), 'utf8');
+var src = fs.readFileSync(path.join(__dirname, '..', '06_painel_sab_2026_12_1.js'), 'utf8');
 var falhas = 0;
 
 function confere(cond, msg) {
