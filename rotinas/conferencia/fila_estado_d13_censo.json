@@ -254,8 +254,11 @@
   "inicio": "30/11 07:51"
  },
  "d13_censo": {
-  "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 07:54"
+  "tentativas": 0,
+  "situacao": "pendente",
+  "inicio": "30/11 07:54",
+  "fim": "30/11 13:02",
+  "minutos": 307,
+  "codigo": 3
  }
 }
