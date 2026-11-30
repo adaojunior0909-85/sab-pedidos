@@ -255,5 +255,10 @@
   "fim": "30/11 07:54",
   "minutos": 3,
   "codigo": 0
+ },
+ "hist_escoamento": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 07:54"
  }
 }
