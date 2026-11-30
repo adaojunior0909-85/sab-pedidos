@@ -25,3 +25,8 @@ Entra o F1 ou o F2 (o de menor erro) se, nos postos deixados de fora, em todas a
 médio absoluto diário cair pelo menos **10%**; a detecção de dias ≥ 10 mm não piorar e o alarme falso não subir mais de
 2 pontos; o total mensal continuar dentro da regra do D5. Operação: o motor diário passa a baixar os postos da ANA do
 dia; sem posto disponível no dia, fica o F0 (e isso vai numa coluna).
+
+## Emenda 1 (30/11/2026, antes de rodar): 1981–2026
+A fusão é testada em **todos os anos de 1981 a 2026** (chuva do ERA5-Land calibrada como na V1.8, calculada para o
+passado, juntada aos pluviômetros da ANA de cada dia), com a mesma validação deixando postos de fora; a regra vale em
+cada década e em 2026. Assim a fusão também serve de alternativa para preencher falhas do histórico.

@@ -131,3 +131,9 @@ ocidental), como em 1981–2018. Vai ao responsável antes do SAB_V2.
 Sem divisas no mapa (literatura de regionalização: correção contínua pelas características físicas). Ordem: (1) D12;
 (2) R2A, piso do fator contínuo pela aridez, ajustado em metade das bacias e testado na outra (D11, emenda 3);
 (3) R2 igual no Brasil todo, com aviso no semiárido.
+
+## Regra: sempre o período mais longo disponível (30/11/2026, cobrança do responsável)
+"Já não foi decidido que quanto mais robusto melhor, indiferente se irá demorar?" Todo teste usa **o período mais
+longo em que a referência existe**, não uma janela curta por conveniência; o custo e o tempo são relatados, não decidem.
+Janela curta só onde a própria referência é curta (SMAP desde 2015, MODIS desde 2000/2002, GRACE desde 2002, INMET
+automáticas desde 2000), e isso é dito. Emendas nos protocolos D15, D17, D20 e D21 (30/11).

@@ -25,3 +25,7 @@ janela (mesmos métodos já aprovados: E3, R2 ou o que vier, D13).
 O J1 é adotado se, no Brasil e em todas as regiões: (1) a correlação chuva × aumento da umidade 0–5 cm subir pelo menos
 0,05; (2) os casos de escoamento > chuva pela janela caírem pelo menos 80%; (3) as somas mensais mudarem no máximo ±1%;
 (4) em 2026 a correlação diária com os pluviômetros não cair. O custo (ERA5 horário, ~24× mais imagens) é relatado.
+
+## Emenda 1 (30/11/2026, antes de rodar): 1961–2026
+A amostra de dias passa a cobrir **todos os anos de 1961 a 2026** (12 dias sorteados por ano e por estação do ano, semente
+20261130, nos 2.000 pixels; o ERA5 horário custa ~24× o diário, então se sorteiam dias, não anos).

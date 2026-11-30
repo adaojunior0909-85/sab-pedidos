@@ -20,3 +20,8 @@ e mês é proposto e conferido por validação cruzada (metade dos pixels calibr
 - Teste como no D8: contra o dia ERA5 que substitui o dia previsto, por prazo (1, 2–5, 6–10, 11–15 dias).
 - **Regra:** entra o de menor erro médio absoluto que ganhe da persistência em pelo menos 10% nos prazos 1–5, e que não
   fique pior que a persistência em nenhum prazo; senão a previsão continua vazia nessas duas variáveis.
+
+## Emenda 1 (30/11/2026, antes de rodar): todo o período do satélite
+O nível e o ritmo são conferidos contra o MODIS LST em **todo o período do Aqua (07/2002–2025)** e do Terra
+(2000–2025, relato), não só 2016–2021; a previsão (Etapa B) é treinada em todos os dias ERA5 de 1981–2025 e testada
+fora da amostra (2016–2025 e 2026).
