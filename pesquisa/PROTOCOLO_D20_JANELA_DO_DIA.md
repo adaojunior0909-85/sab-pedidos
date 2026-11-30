@@ -29,3 +29,13 @@ O J1 é adotado se, no Brasil e em todas as regiões: (1) a correlação chuva �
 ## Emenda 1 (30/11/2026, antes de rodar): 1961–2026
 A amostra de dias passa a cobrir **todos os anos de 1961 a 2026** (12 dias sorteados por ano e por estação do ano, semente
 20261130, nos 2.000 pixels; o ERA5 horário custa ~24× o diário, então se sorteiam dias, não anos).
+
+## Emenda 2 (30/11/2026, antes de rodar a análise nos dados reais): estado no fim da janela; fator por pixel
+O teste sintético da análise (chuva hora a hora conhecida) mostrou dois defeitos do método J1 como escrito:
+1. **Variáveis de estado** (umidade, temperaturas): a **média** na janela 12–12 responde à chuva com meio dia de
+   atraso (a correlação chuva × aumento da umidade CAIU de 0,85 para 0,61 no sintético). Passam a usar o **valor no fim
+   da janela** (12h UTC do dia D, ERA5-Land horário); a média na janela fica como variante relatada (J1m).
+2. **Acumuladas** (ET, transpiração, escoamentos; chuva de 2026): a razão dia a dia ERA5 12–12 ÷ 0–24 divide por quase
+   zero e perde água (−25% no sintético). Passam a ser: ERA5 12–12 × **fator do pixel** (Σ gravado ÷ Σ ERA5 0–24 nos
+   dias sorteados daquele pixel e variável), o que mantém a calibração e a média.
+A regra de decisão não muda.

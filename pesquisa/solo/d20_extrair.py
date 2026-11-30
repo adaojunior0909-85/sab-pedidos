@@ -51,6 +51,9 @@ def colecao(fonte, ano):
             acc = h.select([v + '_hourly' for v in ACUM.values()], list(ACUM)).sum().multiply(1000)
             est = h.select(list(ESTADO.values()), list(ESTADO)).mean()
             img = ee.Image.cat([acc, est])
+        elif fonte == 'j1f':      # [emenda 2] estado no fim da janela (12h UTC do dia D)
+            h = ee.ImageCollection('ECMWF/ERA5_LAND/HOURLY').filterDate(t.advance(12, 'hour'), t.advance(13, 'hour'))
+            img = ee.Image(h.first()).select(list(ESTADO.values()), list(ESTADO))
         elif fonte == 'j0':
             e = ee.ImageCollection('ECMWF/ERA5_LAND/DAILY_AGGR').filterDate(t, t.advance(1, 'day')).first()
             img = ee.Image.cat([ee.Image(e).select([v + '_sum' for v in ACUM.values()], list(ACUM)).multiply(1000),
@@ -71,10 +74,10 @@ def main():
     import time
     from concurrent.futures import ThreadPoolExecutor
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
-    for f in ('j1', 'j0', 'sab'):
+    for f in ('j1', 'j0', 'sab', 'j1f'):
         os.makedirs(os.path.join(X.GRANDES, f), exist_ok=True)
     anos_sab = range(1961, 2027)
-    tarefas = [(f, a, k) for f in ('j1', 'j0', 'sab') for a in anos_sab for k in range(0, len(p), X.LOTE)]
+    tarefas = [(f, a, k) for f in ('j1', 'j0', 'sab', 'j1f') for a in anos_sab for k in range(0, len(p), X.LOTE)]
     falta = [t for t in tarefas if not os.path.exists(os.path.join(X.GRANDES, t[0], f'{t[1]}_{t[2] // X.LOTE:02d}.npz'))]
     print(f'   {len(DIAS)} dias sorteados; {len(tarefas) - len(falta)} de {len(tarefas)} lotes prontos', flush=True)
     feitos, t0 = 0, time.time()
