@@ -67,7 +67,9 @@ def colecao(fonte, ano):
         return ee.ImageCollection(cid).filterDate(ini, fim).map(lst)
     g = ee.ImageCollection('NASA/GLDAS/V021/NOAH/G025/T3H').filterDate(ini, fim).select(
         ['AvgSurfT_inst', 'SoilTMP0_10cm_inst'], ['tsup', 'tsolo10'])
-    dias = ee.List.sequence(0, ee.Date(fim).difference(ee.Date(ini), 'day').subtract(1))
+    # só até o último dia com dado (o GLDAS-2.1 sai com ~2 meses de atraso; dia sem imagem quebrava a média)
+    ultimo = ee.Date(g.aggregate_max('system:time_start'))
+    dias = ee.List.sequence(0, ultimo.difference(ee.Date(ini), 'day').floor())
     return ee.ImageCollection(dias.map(lambda k: g.filterDate(ee.Date(ini).advance(k, 'day'),
                                                               ee.Date(ini).advance(ee.Number(k).add(1), 'day'))
                                        .mean().subtract(273.15).toFloat()

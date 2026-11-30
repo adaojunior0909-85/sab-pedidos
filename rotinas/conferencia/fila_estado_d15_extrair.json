@@ -315,13 +315,5 @@
   "fim": "30/11 09:10",
   "minutos": 2,
   "codigo": 1
- },
- "d15_extrair": {
-  "tentativas": 3,
-  "situacao": "falhou",
-  "inicio": "30/11 09:28",
-  "fim": "30/11 09:34",
-  "minutos": 7,
-  "codigo": 1
  }
 }
