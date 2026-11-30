@@ -36,6 +36,15 @@
   | Sul do RS | sem estação válida | 47 mm | 29 mm | — |
 
   A seca da Campanha é real e o SAB está perto das estações; o IMERG exagerou na Campanha.
+- Emendas 2 e 3 da capa: sem o cinza da época seca; precipitação em faixas fixas (0, 10, 25, 50, 75, 100, 150, 200,
+  300+ mm) em três famílias de cor (marrom→amarelo, verde, azul), com legenda numerada. Título parado em todas as
+  combinações.
+- `Codigo.gs` 2026.12.03: nomes das variáveis pelo dicionário do SAB (precipitação efetiva, temperatura máxima/mínima
+  do ar, velocidade do vento a 2 m, evapotranspiração de referência, umidade volumétrica do solo...). Os nomes antigos
+  continuam aceitos (`CONFIG.VARIAVEIS_ANTIGAS`). A página não tem mais "chuva".
+- Pendente (PR para a `main`): o `sab_pedido.py` ainda usa "chuva" nas descrições do dicionário dos arquivos
+  entregues e na coluna `Chuva_Efetiva_mm`. Trocar o nome de coluna afeta quem já usa os arquivos; decidir com o
+  responsável.
 - PR #19 (`rotina_capa.yml`, diária às 17h37, faz checkout do validacoes-2 e sobe os arquivos): JUNTADO em 30/11.
 - Prévia copiada para `Formulario_modelo.html` e `Formulario.html` gerado (728 KB; 4 testes ok). Falta o responsável colar e implantar.
 - Depois da aprovação: copiar a prévia para `Formulario_modelo.html`, gerar o `Formulario.html`, rodar os testes e dar
