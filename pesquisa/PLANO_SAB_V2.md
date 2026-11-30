@@ -87,3 +87,8 @@ de entrar no SAB_V2. O censo confere, em cada estado com ≥ 30 pixels:
 Se o censo discordar da amostra em algum estado, o caso vai ao responsável antes do SAB_V2. O censo é refeito com o
 SAB_V2 pronto (auditoria final, 1961 até hoje).
 
+## Decisão de 30/11/2026, 08h: a V1.8 vai no pacote completo
+O responsável decidiu **não gravar a V1.8 revista sozinha**: ela entra junto com as demais correções de 2026
+(escoamento E3 + R2, umidade do solo D13 e o que mais for aprovado), numa gravação só, com uma simulação e as
+auditorias do pacote inteiro. A simulação de 30/11 08h (sab-motor run 46405222961) fica como referência.
+
