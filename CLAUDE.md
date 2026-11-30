@@ -26,6 +26,8 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
 6. Nomes das variáveis sempre os do dicionário do SAB (precipitação, temperatura máxima/mínima do ar, umidade relativa
    do ar, velocidade do vento a 2 m, radiação solar, déficit de pressão de vapor, evapotranspiração de referência,
    evapotranspiração real, umidade volumétrica do solo...), nunca "chuva", "Tmax", "ET".
+6b. Em qualquer número mostrado ao público ou ao responsável: **sempre o valor (mm, °C...) junto com a diferença
+   (%, °C)**, nunca só a porcentagem (pedido do responsável, 30/11/2026).
 7. GitHub: só `gh api` (REST). Disparar a fila:
    `gh api -X POST repos/adaojunior0909-85/sab-pedidos/actions/workflows/rotina_conferencia.yml/dispatches -f ref=validacoes-2 -f "inputs[so]=<tarefas separadas por vírgula>"`
 8. Uma conversa por vez mexendo no repositório.

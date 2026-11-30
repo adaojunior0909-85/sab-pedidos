@@ -636,7 +636,7 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
     });
     h += '</tbody></table>';
     if (E) h += '<small>* média de ' + E.anos.join(', ').replace(/, (\d+)$/, ' e $1') + ' nos mesmos dias (RONI ≥ +1,5).'
-      + (R.enso ? ' Agora: RONI ' + rotulo(R.enso.roni, true) + ' (' + ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][R.enso.mes - 1] + '/' + R.enso.ano + ').' : '') + '</small>';
+      + (R.enso ? ' Agora: RONI ' + (R.enso.roni > 0 ? '+' : R.enso.roni < 0 ? '−' : '') + Math.abs(R.enso.roni).toFixed(1).replace('.', ',') + ' °C (' + ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][R.enso.mes - 1] + '/' + R.enso.ano + ').' : '') + '</small>';
     h += '<small>Diferença para a média de 1961–2025. 2026 ainda sem as correções V1.8' + (periodo === 'proximos' ? '; previsão erra mais.' : '.') + '</small>';
     caixa.innerHTML = h;
     caixa.hidden = false;
