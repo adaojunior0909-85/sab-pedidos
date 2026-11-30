@@ -1,0 +1,49 @@
+# Plano do SAB_V2: a base corrigida, montada em paralelo
+
+**Autorizado pelo responsável em 30/11/2026.** Regra nova (substitui "o histórico 1961–2025 nunca é regravado"):
+
+> **O `SAB_V1` nunca é regravado** (fica congelado, só leitura, como registro do que já foi entregue e citado).
+> **As correções aprovadas vão para um `SAB_V2`**, gravado em paralelo de 1961 até hoje, auditado antes de valer, e
+> só depois, com o OK do responsável, o painel e os pedidos passam a ler o V2.
+
+Condição do responsável: **"as correções devem ser analisadas em todas as variáveis e a auditoria também, pois não é
+somente o escoamento que está com problemas."** Nenhuma variável fica fora sem motivo escrito.
+
+## 1. Etapas
+1. **Auditoria geral (etapa 0, todas as variáveis):** `pesquisa/auditoria_v2/auditoria_geral.py`: bruto (BR-DWGD e
+   ERA5-Land sem calibração) × gravado (`SAB_V1`) × entregue (leitura do painel), nas 16 bandas e nas 3 derivadas, 300
+   pontos, dia 15 de cada mês de 1961 a 2026, e os invariantes físicos no que é entregue. Mais a auditoria do
+   escoamento (D9, etapa 0), mais detalhada nos pixels do TESTE-0015.
+2. **Protocolos de correção, todos com regra fixada antes:** D9 (escoamento ≤ chuva), D10 (emendas e degraus, 19
+   variáveis, todas as referências), D8 (previsão GFS, 14 variáveis), e os já aprovados (lista da seção 2).
+3. **Montagem do V2:** o motor grava num asset novo (`SAB_V2`), com todas as correções aprovadas aplicadas na gravação
+   e a leitura do painel reduzida ao mínimo. Gravado uma vez, com o pacote fechado, não a cada correção.
+4. **Auditoria do V2 antes de valer:** a auditoria geral de novo (agora V2), K26 completa (1961 até a previsão), K17,
+   K16 (painel = pedidos), e a comparação V1 × V2 variável por variável, por região e década, com cada diferença
+   explicada por uma correção aprovada (diferença sem explicação = defeito).
+5. **Troca:** com o OK do responsável, painel e pedidos leem o V2; dicionário, citação e `Versao_Algoritmo` mostram a
+   versão. O V1 continua disponível.
+
+## 2. As 19 variáveis: o que se sabe e o que vai ser analisado
+| Variável | Problema conhecido | Correção | Situação |
+|---|---|---|---|
+| Chuva | 2026 (ERA5) −9,6% no Brasil (pior: NE, CO); 2021–2025 confirmada pelos pluviômetros (D1) | C3 (janela de 5 anos) | aprovada no teste; falta motor |
+| Tmax, Tmin | Tmin 1961–70 com degrau contra 2 referências; salto na emenda GFS (+2,3 °C na máxima nacional) | D10; D8 | protocolos |
+| UR, VPD | VPD 2001–10 e NE 1961–70 com degrau; VPD coerente com T e UR? | D10; auditoria geral | protocolo |
+| Radiação | 2026 Norte +6% (estações); 2021–25 degrau contra 3 referências; Rs impossível (já vazio na leitura) | D6 ×0,941 Norte; D10 | aprovada (D6); protocolo |
+| Vento | 2026 NE +23%; vento dos dias ERA5 subestimado (componentes médias); "previsível demais" na rodada 3; degraus no NE | D6 ×0,825 NE; "era_hora/variância"; D10 | aprovadas; protocolo |
+| ETo | 2026 N +5,5%, NE +8,7%; 2001–10 Norte degrau | D6 ×0,928 / ×0,923; D10 | aprovada; protocolo |
+| ET real, transpiração | ET real r = 0,47 com MOD16 (Norte 0,06); ET real ≤ ETo e transpiração ≤ ET real (hoje só na leitura) | D10 + invariantes no V2 | protocolo |
+| Escoamento superficial | acima da chuva em ~14% dos pixel-dias (1961–2025) e em 2026; 35% abaixo dos rios | D9 | auditoria rodando |
+| Escoamento subsuperficial | fator SMAP; acima das referências em 2026 (Norte, Sul) | "teto2" (aprovado); D10 | aprovada; protocolo |
+| Chuva efetiva | herda o escoamento (zerada à força) | recalculada após o D9 | depende do D9 |
+| Umidade do solo 0–5 / 0–100 cm | fator SMAP e teto; anomalias boas (r 0,89) | D10 + auditoria geral | protocolo |
+| Temperatura do solo / da folha | vazias na previsão; abaixo do GLDAS em 2026 no N e CO | D10; D8-c (módulo opcional) | protocolo |
+| Amplitude, déficit | derivadas: recalculadas das corrigidas | automático | — |
+
+A auditoria geral pode achar problemas novos; cada um entra nesta tabela com protocolo próprio antes de corrigir.
+
+## 3. O que não muda
+- Regra de decisão fixada antes de rodar, em todo protocolo.
+- Toda conta do painel igual à dos pedidos (K16).
+- Nada é gravado no Earth Engine sem o "pode gravar" do responsável; as auditorias são só leitura.
