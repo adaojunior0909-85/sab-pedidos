@@ -26,6 +26,8 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
 6. Nomes das variáveis sempre os do dicionário do SAB (precipitação, temperatura máxima/mínima do ar, umidade relativa
    do ar, velocidade do vento a 2 m, radiação solar, déficit de pressão de vapor, evapotranspiração de referência,
    evapotranspiração real, umidade volumétrica do solo...), nunca "chuva", "Tmax", "ET".
+6b. Em qualquer número mostrado ao público ou ao responsável: **sempre o valor (mm, °C...) junto com a diferença
+   (%, °C)**, nunca só a porcentagem (pedido do responsável, 30/11/2026).
 7. GitHub: só `gh api` (REST). Disparar a fila:
    `gh api -X POST repos/adaojunior0909-85/sab-pedidos/actions/workflows/rotina_conferencia.yml/dispatches -f ref=validacoes-2 -f "inputs[so]=<tarefas separadas por vírgula>"`
 8. Uma conversa por vez mexendo no repositório.
@@ -45,39 +47,81 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
   baixa com `curl -L "https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t"`.
 - ZIPs anuais das automáticas (2000–2026) e "BDMEP.zip" na mesma pasta (ids pelo conector do Drive).
 
-## Protocolos (pesquisa/PROTOCOLO_D*.md) e situação em 30/11/2026, 16h
-- **Decididos:** D5/D6 (V1.8 revista: precipitação por região, radiação N × 0,941, vento NE × 0,825, ETo refeita),
-  D9/D9-B (escoamento superficial E3: nunca acima da precipitação), D11 (subsuperficial R2 + escada contínua no
-  semiárido), D13 etapa A (umidade do solo: correção obrigatória), D15 (nível 2026 fica; previsão das temperaturas do
-  solo e de superfície segue para a fase 2), D16 (vento fica no piloto com aviso; PR #17 juntado), D19 (RONI fica),
-  D20 (janela do dia fica como hoje).
-- **Rodando na fila:** `d17_postos,d17_analise,d21` (pluviômetros ANA 1961–2026; extremos e fusão),
-  `d13_diario` → depois `so=d13_etapaB`, `d12_estaticos,d12_extrair` → quando houver 65 anos em
-  `pesquisa/resultados_d12/mensal`: `so=d12_treino` e `so=d14_d22`, `d23_extrair,d23_analise` (diário e mensal × 626
-  estações do INMET).
+## Protocolos (pesquisa/PROTOCOLO_D*.md) e situação em 30/11/2026, 20h (Brasília)
+- **Decididos:**
+  - D5/D6 (V1.8 revista: precipitação por região, radiação N × 0,941, vento NE × 0,825, ETo refeita).
+  - D9/D9-B (escoamento superficial E3: nunca acima da precipitação).
+  - D11 (subsuperficial R2 + escada contínua no semiárido).
+  - D13 etapa A (umidade do solo: correção obrigatória).
+  - D15 (nível 2026 fica; previsão das temperaturas do solo e de superfície segue para a fase 2).
+  - D16 (vento fica no piloto com aviso; PR #17 juntado).
+  - D17 (extremos: fica o X1 com aviso).
+  - D19 (RONI fica).
+  - D20 (janela do dia fica como hoje).
+  - D21 (fusão com pluviômetros: fica o F0, sem fusão).
+  - D23 (SAB × 626 estações do INMET, diário e mensal: tabelas prontas em `pesquisa/resultados_d23/`). Ressalva:
+    1961–2025 não é independente (o BR-DWGD usa essas estações); separar 2026.
+- **Rodando na fila:**
+  - `d12_treino,d14_d22`, disparada em 30/11 às 19h50; a extração do D12 tem 65 anos prontos.
+  - `d13_diario`: os dias de 2015–2023 baixaram. Quando ficar "ok", disparar `so=d13_etapaB`.
 - **Pendentes (próximos passos, nesta ordem):**
-  1. Prévia do novo visual da página de pedido: `entrega/base_07/automacao_email/apps_script/Formulario_modelo_previa.html`
-     (mapa da capa com `pesquisa/dados/capa_mapa.csv`; gerar com `SAB_MODELO=Formulario_modelo_previa.html
-     SAB_SAIDA=/tmp/previa.html python3 .../montar_pagina_pedido.py`), capturas no computador e no celular, ajustar até
-     o responsável aprovar. Não mexer no `Formulario_modelo.html` antes da aprovação.
-  2. D23 emenda 1 (antes de rodar): comparar também ERA5-Land, GLDAS 2.0/2.1, NASA POWER (se acessível), CHIRPS,
-     IMERG e PERSIANN contra as mesmas estações, diário e mensal; seção "SAB × outras bases" no ESTATISTICAS.
-  3. Ler e contar os resultados de D17, D21, D23, D12, D13, D14, D22 (decisão pela regra de cada protocolo) e trocar
-     os ⏳ do `registro/ESTATISTICAS.md`; manter `registro/ANDAMENTO.md` em dia.
+  1. Ler D12, D14 e D22 quando terminarem e decidir pela regra de cada protocolo; disparar `so=d13_etapaB` e decidir.
+  2. Levar D17, D21 e D23 (com 2026 à parte) ao `registro/ESTATISTICAS.md`, trocando os ⏳, diário e mensal.
+  3. D23 emenda 1 (antes de rodar): ERA5-Land, GLDAS 2.0/2.1, NASA POWER (se acessível), CHIRPS, IMERG e PERSIANN
+     contra as mesmas estações, diário e mensal; seção "SAB × outras bases" no ESTATISTICAS.
   4. D15: tabela diária contra o MODIS; fase 2 com as fotografias da previsão (≥ 30 dias).
   5. D10 (degraus no histórico), D18 (UR/DPV da previsão × INMET, dados de janeiro), D22 B1/B2.
   6. Pacote V1.8 (todas as correções de 2026 numa gravação, com o "pode gravar") e SAB_V2 (histórico corrigido,
-     auditado, montado à parte).
+     auditado, montado à parte). A correção V1.8 da precipitação deve olhar a Campanha do RS: em 25/10–23/11/2026 o
+     SAB deu 27 mm e as estações da ANA, 38 mm (`pesquisa/resultados_capa/`).
+  7. Decidir com o responsável: trocar "chuva" por "precipitação" no dicionário dos arquivos entregues e na coluna
+     `Chuva_Efetiva_mm` (`sab_pedido.py`, via PR). Trocar o nome da coluna afeta quem já usa os arquivos.
 
-## O que está no ar (o responsável já implantou)
-- Página de pedido (Apps Script, `Formulario.html` com logos e as duas portas; `Codigo.gs` 2026.12.02 com o contador
-  de acessos na aba "Acessos"). Link: ver `registro/LINKS.md`.
+## Página de pedido: capa com mapas (aprovada pelo responsável em 30/11/2026)
+- Modelo: `entrega/base_07/automacao_email/apps_script/Formulario_modelo.html`. A `_previa` é uma cópia igual.
+- Gerar: `python3 montar_pagina_pedido.py` → `Formulario.html` (~280 KB, para colar no Apps Script).
+- Testes: `teste_codigo_gs.js`, `teste_formulario_gs.js`, `teste_pagina_gs.js`, `teste_acessos_gs.js` (node) e
+  `teste_capa.py`. O `teste_capa.py` faz a auditoria da capa (Playwright, 214 conferências): cores × legenda, título
+  parado, unidades, datas e a tabela da caixa "Agora" × `resumo.json`.
+- Desenho da capa:
+  - em cima, título, subtítulo (uma linha no computador) e números; embaixo, o mapa à esquerda e, à direita, as duas
+    portas e a tabela "Agora";
+  - períodos Normal 1961–2025 / Últimos 30 dias / Próximos dias; nos dois últimos, valor e diferença do normal lado
+    a lado;
+  - legendas em faixas de três famílias de cor (`pesquisa/capa_faixas.py`, a única definição das faixas).
+- Mapas do normal (0,1°, 1961–2025): `pesquisa/capa_mapa.py` (fila `so=capa_mapa`; guarda
+  `pesquisa/dados/capa_mapa_medias.npz`; `CAPA_SO_DESENHAR=1` redesenha sem o Earth Engine). Vão embutidos na página.
+- Anomalia atual: `pesquisa/capa_anomalia.py`, com as regras e as emendas 1 a 5b no cabeçalho, fixadas antes de rodar.
+  - Roda todo dia às 17h37 pela `rotina_capa.yml` (main; faz checkout do validacoes-2 e sobe os arquivos em
+    `pesquisa/dados/capa_anomalia/`).
+  - A página lê `resumo.json` e os PNG direto do raw.githubusercontent, então se atualiza sozinha, sem colar de novo.
+  - Compara com o normal 1961–2025 e com os El Niño fortes do passado (RONI ≥ +1,5 no mês central, pela
+    `sp.serie_roni()`).
+- Checagens da anomalia (`pesquisa/resultados_capa/`):
+  - `CHECAGEM_GRADE.md`: cada base contra o próprio histórico; a anomalia é real e a troca de fonte não distorce;
+  - `CHECAGEM_ANA.md`: estações telemétricas;
+  - `FONTES_SUL.md`: INMET, Emater, MetSul e Climatempo confirmam a estiagem no sul do RS em out–nov/2026.
+
+## O que está no ar (o responsável implanta colando no Apps Script)
+- Página de pedido: `Codigo.gs` 2026.12.03 (nomes das variáveis pelo dicionário do SAB; os antigos continuam aceitos)
+  já colado. O `Formulario.html` da capa nova está pronto no link (`registro/LINKS.md`); confirmar com o responsável
+  se ele já colou e implantou a versão nova.
 - Painel 2026.12.3 (gráficos) no Code Editor do Earth Engine.
+- Como o responsável implanta: abrir o link raw → Ctrl+F5 → Ctrl+A, Ctrl+C → Apps Script → arquivo → Ctrl+A,
+  Ctrl+V → Salvar → Implantar → Gerenciar implantações → lápis → Nova versão → Implantar.
 
-## Tarefas agendadas (ficam presas à conversa que as criou)
-Uma conversa nova **não herda** os agendamentos. Se a conversa antiga parar, recrie com `create_trigger` / `send_later`
-(nomes em português; chamar de "tarefas agendadas"): vigia diária às 19h43 (Brasília), conferência da fila a cada
-~3 h enquanto houver algo rodando, D8 em 01/12 13h07 UTC, CEMADEN em 21/12 (protocolo Informa.BR 01217.009278/2026-17).
+## Automação (roda sozinha no GitHub, sem conversa do Claude)
+- `rotina_encadear.yml` (a cada 3 h): atualiza `registro/PAINEL_FILA.md` (estado de cada cadeia e última linha do
+  LOG; **leia este painel primeiro**) e dispara as análises seguintes já planejadas em
+  `rotinas/conferencia/encadeamento.json` quando as anteriores terminam (cada uma uma vez só; o registro fica em
+  `encadeado.json`). Para planejar um passo novo, acrescente uma linha nesse JSON.
+- `rotina_capa.yml` (17h37), `rotina_previsao.yml` (16h13), `rotina_saude.yml` (segunda), `rotina_roni.yml` (dia 11),
+  `rotina_k26.yml` (dia 15), `piloto_temperatura.yml` (dias 3 e 17) e o motor da noite (sab-motor).
+
+## Tarefas agendadas do Claude (ficam presas à conversa que as criou)
+Uma conversa nova **não herda** os agendamentos. Ao assumir, crie as de `registro/TAREFAS_AGENDADAS.md` (nomes,
+horários e textos exatos): vigia diária às 19h43, D8 em 01/12 e CEMADEN em 21/12. A conferência a cada 3 h não é
+mais necessária: a `rotina_encadear.yml` faz isso no GitHub.
 
 ## Skills
 Não há skill própria do SAB para instalar: as que foram usadas (design de páginas, gráficos) já vêm no Claude.
