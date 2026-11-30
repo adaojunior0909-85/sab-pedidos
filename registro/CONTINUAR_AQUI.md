@@ -30,6 +30,13 @@
   painel https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab ; Forms (reserva)
   https://docs.google.com/forms/d/e/1FAIpQLSc8hJszkC52uXCeDFZMgnkS90eJziTWbFfFlu54Mlhg3USuzQ/viewform
 
+## 30/11, 14h35 (Brasília): conferência da tarde
+- **Defeito na forma de liberar tarefas:** a fila junta TODOS os fila_estado*.json na leitura (o da cadeia por último).
+  Apagar a entrada não liberava: o D12 (extração) e a análise do D15 continuavam "falhou" e NÃO rodaram. Liberados
+  com {'situacao': 'pendente', 'tentativas': 0} no arquivo da própria cadeia e redisparados (nota no fila.py).
+- Rodando: d17_postos (desde 11h44, encadeia sozinho), d13_diario (desde 12h14), d20_extrair+d20_analise (17h25 UTC),
+  D12 e D15 (redisparados 14h35). Próxima conferência: 17h41 (trig_01HqBHo2YA37LkkfKWjwPSnf).
+
 ## 30/11, 13h–14h30 (Brasília): página com logos, contador de acessos, D14/D20/D22, PR #17
 - **Página de pedido:** faixa de logos no topo (UTFPR, PPGAG, LabSpec, NUBRAVA; PNG em
   `entrega/base_07/automacao_email/apps_script/logos/`; quadradas com 116 px, UTFPR 69 px). O responsável já colou e
