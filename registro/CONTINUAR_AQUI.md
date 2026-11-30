@@ -16,6 +16,17 @@
 - Emenda 1 (21h, pedido do responsável): mapas também em valor (precipitação total em mm; médias das temperaturas em
   °C) e destaques com valor, normal e diferença. Na página, o botão "Valor (mm, °C) / Diferença do normal" abre no valor.
   Capa centralizada (título e subtítulo), margens menores, caixa "Agora" ao lado do texto (depois do mapa no celular).
+- Checagem do Sul (`pesquisa/capa_checar_sul.py`, `pesquisa/resultados_capa/CHECAGEM_SUL.md`), 25/10–23/11:
+  | Caixa | SAB | ERA5-Land bruto | IMERG |
+  |---|---|---|---|
+  | Campanha RS | 27 mm | 27 mm | 79 mm |
+  | Sul do RS | 47 mm | 46 mm | 29 mm |
+  | Norte do RS | 247 mm | 262 mm | 188 mm |
+  | Oeste de SC | 262 mm | 270 mm | 206 mm |
+
+  Sem CHIRPS na janela, então pelo critério fixado fica inconclusivo. O padrão (sul e Campanha secos, norte molhado)
+  aparece nas duas bases independentes; a intensidade na Campanha diverge. Próximo: estações automáticas do INMET
+  2026 (ZIP no Drive) e o CHIRPS em ~3 semanas.
 - PR #19 (`rotina_capa.yml`, diária às 17h37, faz checkout do validacoes-2 e sobe os arquivos): JUNTADO em 30/11.
 - Prévia copiada para `Formulario_modelo.html` e `Formulario.html` gerado (728 KB; 4 testes ok). Falta o responsável colar e implantar.
 - Depois da aprovação: copiar a prévia para `Formulario_modelo.html`, gerar o `Formulario.html`, rodar os testes e dar
