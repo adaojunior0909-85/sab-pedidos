@@ -54,7 +54,12 @@ TAREFAS = [
     {'id': 'd9_auditoria', 'nome': 'D9 etapa 0: auditoria do escoamento (bruto x gravado x entregue)',
      'cmd': PY + ['pesquisa/escoamento/d9_auditoria.py'], 'min': 40, 'parcial': True,
      'resultado': 'pesquisa/resultados_d9/AUDITORIA.md'},
-    # d9_extrair e d9_metricas entram aqui DEPOIS que o responsável vir a auditoria
+    # [30/11] o responsável viu a auditoria e autorizou a validação
+    {'id': 'd9_extrair', 'nome': 'D9: escoamento superficial pelos 4 métodos x vazão do CAMELS-BR (1981-2018)',
+     'cmd': PY + ['pesquisa/escoamento/d9_extrair.py'], 'min': 30, 'parcial': True, 'depois_de': 'd9_auditoria'},
+    {'id': 'd9_metricas', 'nome': 'D9: métricas e decisão do protocolo',
+     'cmd': PY + ['pesquisa/escoamento/d9_metricas.py'], 'min': 5, 'depois_de': 'd9_extrair',
+     'resultado': 'pesquisa/resultados_d9/RESULTADOS.md'},
     {'id': 'auditoria_geral', 'nome': 'Auditoria geral antes do SAB_V2: bruto x gravado x entregue, 19 variáveis, 1961-2026',
      'cmd': PY + ['pesquisa/auditoria_v2/auditoria_geral.py'], 'min': 60, 'parcial': True,
      'resultado': 'pesquisa/auditoria_v2/AUDITORIA_GERAL.md'},
