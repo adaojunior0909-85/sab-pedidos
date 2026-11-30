@@ -71,7 +71,7 @@ def por_regiao(obs, nor, reg, dias=30):
 
 
 def _num(x, casas=0):
-    return f'{x:+.{casas}f}'.replace('.', ',')
+    return f'{x:+.{casas}f}'.replace('.', ',').replace('-', '−')
 
 
 def frases(regs):

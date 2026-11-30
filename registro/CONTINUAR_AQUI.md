@@ -13,6 +13,9 @@
   - botões Normal 1961–2025 / Últimos 30 dias / Próximos dias e uma caixa "Agora" com os destaques;
   - lê `resumo.json` e os PNGs de raw.githubusercontent (validacoes-2/pesquisa/dados/capa_anomalia/); se falhar, fica só com as normais;
   - cada mapa normal embutido uma vez só (728 KB).
+- Emenda 1 (21h, pedido do responsável): mapas também em valor (precipitação total em mm; médias das temperaturas em
+  °C) e destaques com valor, normal e diferença. Na página, o botão "Valor (mm, °C) / Diferença do normal" abre no valor.
+  Capa centralizada (título e subtítulo), margens menores, caixa "Agora" ao lado do texto (depois do mapa no celular).
 - PR #19 (`rotina_capa.yml`, diária às 17h37, faz checkout do validacoes-2 e sobe os arquivos): JUNTADO em 30/11.
 - Prévia copiada para `Formulario_modelo.html` e `Formulario.html` gerado (728 KB; 4 testes ok). Falta o responsável colar e implantar.
 - Depois da aprovação: copiar a prévia para `Formulario_modelo.html`, gerar o `Formulario.html`, rodar os testes e dar
