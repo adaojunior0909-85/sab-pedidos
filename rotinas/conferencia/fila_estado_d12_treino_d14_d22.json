@@ -432,7 +432,10 @@
  },
  "d14_d22": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 19:55"
+  "situacao": "ok",
+  "inicio": "30/11 19:55",
+  "fim": "30/11 19:56",
+  "minutos": 0,
+  "codigo": 0
  }
 }
