@@ -22,7 +22,8 @@
 #            % = (média da janela − normal) / max(normal; 0,5) × 100. Sem cinza. As frases por região não mudam.
 #   Emenda 3 (30/11/2026, 22h; o responsável leu 25–47 mm como "0 mm" na escala contínua): o mapa do VALOR da
 #            precipitação passa a ser em faixas fixas, cada uma com sua cor: 0–10, 10–25, 25–50, 50–75, 75–100,
-#            100–150, 150–200, 200–300 e > 300 mm. Só a apresentação; os números não mudam.
+#            100–150, 150–200, 200–300 e > 300 mm, em três famílias de cor (marrom→amarelo: pouca; verde: média;
+#            azul: muita; pedido do responsável). Só a apresentação; os números não mudam.
 #   Aviso fixo: 2026 ainda sem a correção V1.8 da precipitação por região (D5/D6); previsão GFS tem erro maior.
 #
 # Saídas: pesquisa/dados/capa_anomalia/<ultimos30|proximos>_<precipitacao|tmax|tmin>.png e resumo.json
@@ -46,7 +47,7 @@ PAL_T = ['2166ac', '4393c3', '92c5de', 'd1e5f0', 'f7f7f7', 'fddbc7', 'f4a582', '
 CHUVA = ['e8d9a8', 'c9dcae', '9fd0c9', '6db3d1', '3f93c6', '1b6fac', '0b4f8a', '062d57']   # as do capa_mapa.py
 TEMP = ['313695', '4575b4', '74add1', 'abd9e9', 'fee090', 'fdae61', 'f46d43', 'd73027', 'a50026']
 FAIXAS_MM = [0, 10, 25, 50, 75, 100, 150, 200, 300]
-CORES_FAIXAS = ['f3efe2', 'e8d9a8', 'c9dcae', '9fd0c9', '6db3d1', '3f93c6', '1b6fac', '0b4f8a', '062d57']
+CORES_FAIXAS = ['8c510a', 'd8a35d', 'f6e08b', 'c7e9a0', '7fc97f', '2e9e5b', '6baed6', '2171b5', '08306b']   # marrom→amarelo, verde, azul
 NOMES = {'precipitacao': 'precipitação', 'tmax': 'temperatura máxima do ar', 'tmin': 'temperatura mínima do ar'}
 
 
