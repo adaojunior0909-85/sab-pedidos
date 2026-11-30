@@ -372,8 +372,9 @@
   "codigo": 0
  },
  "capa_mapa": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "30/11 18:22"
  },
  "d17_analise": {
   "tentativas": 1,
@@ -389,6 +390,22 @@
   "inicio": "30/11 16:37",
   "fim": "30/11 16:41",
   "minutos": 4,
+  "codigo": 0
+ },
+ "capa_anomalia": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 17:17",
+  "fim": "30/11 17:18",
+  "minutos": 1,
+  "codigo": 0
+ },
+ "capa_checar_sul": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "30/11 18:02",
+  "fim": "30/11 18:02",
+  "minutos": 0,
   "codigo": 0
  }
 }
