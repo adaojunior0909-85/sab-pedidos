@@ -75,7 +75,9 @@ TAREFAS = [
     # [30/11] D17, emenda 1 (1961-2026): chuva diária do SAB e do ERA5-Land nos pixels dos pluviômetros da ANA; os
     # dados diários ficam fora do repositório (grandes/, artefato do GitHub que a rodada seguinte baixa)
     {'id': 'd17_pixels', 'nome': 'D17: chuva diária do SAB (1961-2026) e do ERA5-Land (1981-2026) nos pixels dos pluviômetros',
-     'cmd': PY + ['pesquisa/chuva/d17_pixels.py'], 'min': 60, 'parcial': True},
+     'cmd': PY + ['pesquisa/chuva/d17_pixels.py'], 'min': 60, 'parcial': True, 'so_disparo': True},
+    {'id': 'd15_extrair', 'nome': 'D15: tsolo, tfolha e entradas do SAB (1981-2026), MODIS LST (2000-2025) e GLDAS (2020-2026) nos 2.000 pixels',
+     'cmd': PY + ['pesquisa/solo/d15_extrair.py'], 'min': 60, 'parcial': True, 'so_disparo': True},
     {'id': 'd11s_extrair', 'nome': 'D11 emenda 2: sensibilidade do limite do fator (1981-2018)',
      'cmd': PY + ['pesquisa/escoamento/d11_extrair.py'], 'env': {'D11_SENSIBILIDADE': '1'}, 'min': 30, 'parcial': True},
     {'id': 'd11s_metricas', 'nome': 'D11 emenda 2: relato da sensibilidade',
@@ -223,6 +225,8 @@ def pode(t, st, agora, sobra_min):
     e = st.get(t['id'], {})
     if e.get('situacao') in ('ok', 'falhou'):
         return False, 'já feita'
+    if t.get('so_disparo') and not os.environ.get('FILA_SO'):
+        return False, 'só quando disparada pelo nome (dados grandes num artefato próprio)'
     antes = t.get('depois_de') or []
     antes = [antes] if isinstance(antes, str) else antes
     falta = [x for x in antes if st.get(x, {}).get('situacao') not in ('ok', 'falhou')]

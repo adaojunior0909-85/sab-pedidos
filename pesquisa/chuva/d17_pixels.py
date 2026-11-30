@@ -47,15 +47,20 @@ def restaurar():
     arts = [a for a in json.loads(r.stdout or '{}').get('artifacts', [])
             if a['name'].startswith('grandes-') and not a['expired']]
     os.makedirs(GRANDES, exist_ok=True)
-    if arts:
-        a = max(arts, key=lambda a: a['created_at'])
+    # junta TODOS os artefatos (cada arquivo é o mesmo em qualquer rodada; os que já existem ficam)
+    pasta = os.path.basename(GRANDES)
+    for a in sorted(arts, key=lambda a: a['created_at'], reverse=True):
         z = os.path.join(RAIZ, 'grandes', 'ultimo.zip')
         with open(z, 'wb') as f:
             subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts/{a["id"]}/zip'], stdout=f, check=True)
+        n = 0
         with zipfile.ZipFile(z) as zz:
-            zz.extractall(os.path.join(RAIZ, 'grandes'))
+            for nome in zz.namelist():
+                if nome.startswith(pasta + '/') and not os.path.exists(os.path.join(RAIZ, 'grandes', nome)):
+                    zz.extract(nome, os.path.join(RAIZ, 'grandes'))
+                    n += 1
         os.remove(z)
-        print(f'   restaurado o artefato {a["name"]} ({a["size_in_bytes"] / 1e6:.0f} MB)', flush=True)
+        print(f'   artefato {a["name"]}: {n} arquivos novos de {pasta}', flush=True)
     open(os.path.join(GRANDES, '.restaurado'), 'w').close()
 
 
