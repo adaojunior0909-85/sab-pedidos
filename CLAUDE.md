@@ -110,15 +110,18 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
 - Como o responsável implanta: abrir o link raw → Ctrl+F5 → Ctrl+A, Ctrl+C → Apps Script → arquivo → Ctrl+A,
   Ctrl+V → Salvar → Implantar → Gerenciar implantações → lápis → Nova versão → Implantar.
 
-## Tarefas agendadas (ficam presas à conversa que as criou)
-Uma conversa nova **não herda** os agendamentos. Ao assumir, recrie com `create_trigger` / `send_later` (nomes em
-português; chamar de "tarefas agendadas"):
-- vigia diária às 19h43 (Brasília): rotinas, fila e motor; avisar no celular só se algo quebrou;
-- conferência da fila a cada ~3 h enquanto houver algo rodando;
-- D8 em 01/12 às 13h07 UTC;
-- CEMADEN em 21/12 (protocolo Informa.BR 01217.009278/2026-17).
+## Automação (roda sozinha no GitHub, sem conversa do Claude)
+- `rotina_encadear.yml` (a cada 3 h): atualiza `registro/PAINEL_FILA.md` (estado de cada cadeia e última linha do
+  LOG; **leia este painel primeiro**) e dispara as análises seguintes já planejadas em
+  `rotinas/conferencia/encadeamento.json` quando as anteriores terminam (cada uma uma vez só; o registro fica em
+  `encadeado.json`). Para planejar um passo novo, acrescente uma linha nesse JSON.
+- `rotina_capa.yml` (17h37), `rotina_previsao.yml` (16h13), `rotina_saude.yml` (segunda), `rotina_roni.yml` (dia 11),
+  `rotina_k26.yml` (dia 15), `piloto_temperatura.yml` (dias 3 e 17) e o motor da noite (sab-motor).
 
-A `rotina_capa.yml` roda sozinha no GitHub; não precisa de agendamento.
+## Tarefas agendadas do Claude (ficam presas à conversa que as criou)
+Uma conversa nova **não herda** os agendamentos. Ao assumir, crie as de `registro/TAREFAS_AGENDADAS.md` (nomes,
+horários e textos exatos): vigia diária às 19h43, D8 em 01/12 e CEMADEN em 21/12. A conferência a cada 3 h não é
+mais necessária: a `rotina_encadear.yml` faz isso no GitHub.
 
 ## Skills
 Não há skill própria do SAB para instalar: as que foram usadas (design de páginas, gráficos) já vêm no Claude.

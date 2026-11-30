@@ -1,0 +1,101 @@
+# ENCADEAMENTO AUTOMÁTICO DA FILA + PAINEL (roda no GitHub a cada 3 h pela rotina_encadear.yml; não depende do Claude).
+#   1. Painel: registro/PAINEL_FILA.md com cada cadeia (arquivo fila_estado_<cadeia>.json), as tarefas DELA, a situação,
+#      o fim e a última linha do LOG. Marcas antigas copiadas de outras cadeias não entram (só as tarefas do nome).
+#   2. Encadeamento: rotinas/conferencia/encadeamento.json lista "quando estas tarefas estiverem ok nesta cadeia,
+#      dispare esta outra cadeia". Só dispara análises já planejadas (só leitura no Earth Engine), uma vez cada uma
+#      (rotinas/conferencia/encadeado.json guarda o que já foi disparado). Nunca grava no Earth Engine, nunca faz merge.
+#     python rotinas/conferencia/encadear.py          (ENCADEAR_SECO=1: só mostra o que faria, sem disparar)
+import glob
+import json
+import os
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(os.path.dirname(AQUI))
+BRT = timezone(timedelta(hours=-3))
+REPO = os.environ.get('GITHUB_REPOSITORY') or 'adaojunior0909-85/sab-pedidos'
+ICONE = {'ok': '✅', 'rodando': '⏳', 'pendente': '⌛', 'falhou': '❌'}
+
+
+def ler(arq, padrao):
+    try:
+        return json.load(open(arq, encoding='utf-8'))
+    except Exception:  # noqa: BLE001
+        return padrao
+
+
+def cadeias():
+    out = {}
+    for arq in sorted(glob.glob(os.path.join(AQUI, 'fila_estado_*.json'))):
+        nome = os.path.basename(arq)[len('fila_estado_'):-5]
+        out[nome] = ler(arq, {})
+    return out
+
+
+def tarefas_da_cadeia(nome, estado):
+    """As tarefas que a cadeia rodou de fato: as do nome (d12_treino_d14_d22 → d12_treino, d14_d22)."""
+    return [t for t in estado if nome == t or nome.startswith(t + '_') or nome.endswith('_' + t) or f'_{t}_' in nome]
+
+
+def ultima_linha(tarefa):
+    arq = os.path.join(AQUI, 'logs', f'{tarefa}.txt')
+    try:
+        linhas = [l.strip() for l in open(arq, encoding='utf-8', errors='replace') if l.strip()]
+        return linhas[-1][:140].replace('|', '/') if linhas else ''
+    except OSError:
+        return ''
+
+
+def painel(cad):
+    agora = datetime.now(BRT).strftime('%d/%m/%Y %H:%M')
+    L = [f'# Painel da fila (atualizado sozinho a cada 3 h; último: {agora}, Brasília)', '',
+         'Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou.', '',
+         '| Cadeia | Tarefa | Situação | Fim | Última linha do LOG |', '|---|---|---|---|---|']
+    abertas = []
+    for nome, est in sorted(cad.items()):
+        for t in tarefas_da_cadeia(nome, est):
+            e = est[t]
+            s = e.get('situacao', '?')
+            L.append(f'| `{nome}` | {t} | {ICONE.get(s, s)} {s} | {e.get("fim") or "—"} | {ultima_linha(t)} |')
+            if s != 'ok':
+                abertas.append(f'{t} ({s})')
+    L += ['', f'**Em aberto:** {", ".join(abertas) if abertas else "nada"}.', '']
+    os.makedirs(os.path.join(RAIZ, 'registro'), exist_ok=True)
+    open(os.path.join(RAIZ, 'registro', 'PAINEL_FILA.md'), 'w', encoding='utf-8').write('\n'.join(L))
+    print(f'painel: {len(L) - 6} linhas; em aberto: {len(abertas)}')
+
+
+def disparar(so):
+    tok = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
+    req = urllib.request.Request(
+        f'https://api.github.com/repos/{REPO}/actions/workflows/rotina_conferencia.yml/dispatches',
+        data=json.dumps({'ref': 'validacoes-2', 'inputs': {'so': so}}).encode(), method='POST',
+        headers={'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json'})
+    urllib.request.urlopen(req, timeout=60).read()
+
+
+def encadear(cad):
+    regras = ler(os.path.join(AQUI, 'encadeamento.json'), [])
+    arq_feito = os.path.join(AQUI, 'encadeado.json')
+    feito = ler(arq_feito, {})
+    seco = os.environ.get('ENCADEAR_SECO') == '1'
+    for r in regras:
+        alvo = r['disparar']
+        if alvo in feito or os.path.exists(os.path.join(AQUI, f'fila_estado_{alvo.replace(",", "_")}.json')):
+            continue
+        est = cad.get(r['cadeia'], {})
+        prontas = all(est.get(t, {}).get('situacao') == 'ok' for t in r['quando'])
+        print(f'{alvo}: {"pronto para disparar" if prontas else "esperando " + ", ".join(r["quando"])}')
+        if prontas and not seco:
+            disparar(alvo)
+            feito[alvo] = {'disparado_em': datetime.now(BRT).strftime('%d/%m/%Y %H:%M'), 'motivo': r.get('motivo', '')}
+            print(f'   ✅ disparado: {alvo}')
+    if not seco:
+        json.dump(feito, open(arq_feito, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
+if __name__ == '__main__':
+    c = cadeias()
+    painel(c)
+    encadear(c)
