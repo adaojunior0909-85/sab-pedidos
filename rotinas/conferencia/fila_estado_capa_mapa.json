@@ -372,7 +372,8 @@
   "codigo": 0
  },
  "capa_mapa": {
-  "tentativas": 0,
-  "situacao": "pendente"
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "30/11 15:53"
  }
 }
