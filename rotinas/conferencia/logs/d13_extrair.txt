@@ -117,3 +117,8 @@ código: commit b2249e9ee3b7bf541496e2bc5ad1b244a32f0856 | earthengine-api 1.7.5
    2026: 343 dias
    2026: 348 dias
 Dias que faltam: 1
+
+===== 30/11/2026 10:09 (Brasília), tentativa 1 =====
+código: commit 27558bce5cf533b59534c60c706c089da57e826b | earthengine-api 1.7.51 | Python 3.12.16
+   2026: 349 dias
+Dias que faltam: 0

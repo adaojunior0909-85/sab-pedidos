@@ -237,7 +237,10 @@
  },
  "d13_extrair": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "30/11 10:09"
+  "situacao": "ok",
+  "inicio": "30/11 10:09",
+  "fim": "30/11 11:21",
+  "minutos": 73,
+  "codigo": 0
  }
 }
