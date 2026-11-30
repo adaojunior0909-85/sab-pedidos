@@ -30,6 +30,15 @@
   painel https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab ; Forms (reserva)
   https://docs.google.com/forms/d/e/1FAIpQLSc8hJszkC52uXCeDFZMgnkS90eJziTWbFfFlu54Mlhg3USuzQ/viewform
 
+## 30/11, 15h–16h (Brasília): diário × mensal
+- **`registro/ESTATISTICAS.md`**: todos os números separados em diário e mensal (histórico, 2026, previsão); ⏳ =
+  em análise, com o protocolo que preenche. As conferências trocam os ⏳ pelos números.
+- **D23 (novo):** SAB × 626 estações convencionais do INMET, diário e mensal, 1961–2026 (BDMEP conv.zip do Drive, lido
+  pelo link; protocolo fixado antes; sintético ok). Disparado so=d23_extrair,d23_analise.
+- **D17:** passou a ter medidas diárias e mensais (estatisticas_diarias.csv / estatisticas_mensais.csv). O gerador
+  sintético ligava posto ao pixel errado (corrigido). Se a análise rodar com o código antigo (job das 11h43), liberar
+  d17_analise e d21 como pendente e redisparar.
+
 ## 30/11, 14h35 (Brasília): conferência da tarde
 - **Defeito na forma de liberar tarefas:** a fila junta TODOS os fila_estado*.json na leitura (o da cadeia por último).
   Apagar a entrada não liberava: o D12 (extração) e a análise do D15 continuavam "falhou" e NÃO rodaram. Liberados
