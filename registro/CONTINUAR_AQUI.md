@@ -30,6 +30,17 @@
   painel https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab ; Forms (reserva)
   https://docs.google.com/forms/d/e/1FAIpQLSc8hJszkC52uXCeDFZMgnkS90eJziTWbFfFlu54Mlhg3USuzQ/viewform
 
+## 30/11, 11h41–12h (Brasília): retomada
+- **D17 pixels:** extração pronta (2.240 lotes, 30 min; artefato grandes-46414619043, 328 MB).
+- **O artefato não desce para o contêiner da conversa** (servidor do GitHub fora da rede liberada). Por isso o D17 e o
+  D21 passaram INTEIROS para a fila: tarefas `d17_postos` (baixa as 16.652 séries da ANA no GitHub, retomável),
+  `d17_analise` e `d21` (depois de d17_postos). Disparadas com so=d17_postos,d17_analise,d21. Se d17_postos sair
+  com código 3, disparar de novo com o mesmo so. O download local foi parado.
+- **D15:** falhou no GLDAS de 2026 (sem dado nos últimos ~2 meses) → corrigido, estado liberado, redisparado.
+- **D12:** falhou porque começava em 1960 (o SAB começa em 1961) → corrigido (emenda 5), redisparado.
+- **D13:** d13_extrair e censo_escoamento ok; d13_censo ainda rodando. Falta escrever d13_analise (etapa A) e o
+  d12_tabela/d12_treino.
+
 ## 30/11, 09h–09h20 (Brasília): período longo, D19 fechado, D17 e D21 em andamento (leia primeiro)
 - **Regra nova (cobrança do responsável):** todo teste usa o período mais longo em que a referência existe
   (`pesquisa/PLANO_SAB_V2.md`). Emendas antes de rodar: D17 (1961–2026), D21 (1981–2026), D20 (1961–2026), D15 (MODIS 2002–2025).
