@@ -103,7 +103,7 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
 - Responder só em português; passo a passo clique a clique quando o responsável tiver de fazer algo.
 - Nunca pôr credenciais em arquivo ou conversa (a do Earth Engine fica só no segredo `EE_CREDENCIAL` do GitHub).
 - Não juntar nada na `main` sem o responsável pedir: abrir PR e ele faz o merge.
-- Tudo no Earth Engine é SÓ LEITURA nas validações. [30/11] O `SAB_V1` nunca é regravado; as correções vão para um `SAB_V2` em paralelo, auditado antes, em todas as variáveis (`pesquisa/PLANO_SAB_V2.md`).
+- Tudo no Earth Engine é SÓ LEITURA nas validações. [30/11] O histórico 1961–2025 do `SAB_V1` nunca é regravado (2026 e a previsão seguem no V1 até a troca); as correções vão para um `SAB_V2` em paralelo, auditado antes, em todas as variáveis (`pesquisa/PLANO_SAB_V2.md`).
 - Toda regra de decisão é fixada ANTES de rodar (está no cabeçalho de cada script).
 - Não tentar contornar sites que bloqueiam acesso (INMET).
 - **Google Drive do responsável:** entregas (pacotes `SAB_entrega_final_<data>.zip`, um arquivo só, mesma organização

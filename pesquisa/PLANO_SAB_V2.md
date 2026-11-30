@@ -2,7 +2,9 @@
 
 **Autorizado pelo responsável em 30/11/2026.** Regra nova (substitui "o histórico 1961–2025 nunca é regravado"):
 
-> **O `SAB_V1` nunca é regravado** (fica congelado, só leitura, como registro do que já foi entregue e citado).
+> **O histórico 1961–2025 do `SAB_V1` nunca é regravado** (fica como registro do que já foi entregue e citado).
+> Até a troca, o motor continua gravando no V1 os dias novos (2026 provisório) e a previsão, como hoje; uma versão
+> nova do motor para 2026 (ex.: V1.8) continua dependendo do "pode gravar" do responsável.
 > **As correções aprovadas vão para um `SAB_V2`**, gravado em paralelo de 1961 até hoje, auditado antes de valer, e
 > só depois, com o OK do responsável, o painel e os pedidos passam a ler o V2.
 

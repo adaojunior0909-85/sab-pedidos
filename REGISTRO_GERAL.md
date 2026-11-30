@@ -53,7 +53,7 @@ todas as mudanças do repositório) é refeito sozinho pela fila da conferência
 
 1. **Audite antes de mudar e simule antes de gravar** (01a antes do 01b, 05a antes do 05b). A K16 vem antes de abrir
    ao público qualquer mudança de cálculo.
-2. **O `SAB_V1` nunca é regravado** (congelado, só leitura). **[30/11/2026, autorizado pelo responsável]** as correções aprovadas vão para um **`SAB_V2`** montado em paralelo, auditado antes de valer, em **todas as variáveis** (`pesquisa/PLANO_SAB_V2.md`). Até a troca, correção urgente entra na leitura (painel e e-mail).
+2. **O histórico 1961–2025 do `SAB_V1` nunca é regravado** (os dias novos de 2026 e a previsão seguem no V1 até a troca). **[30/11/2026, autorizado pelo responsável]** as correções aprovadas vão para um **`SAB_V2`** montado em paralelo, auditado antes de valer, em **todas as variáveis** (`pesquisa/PLANO_SAB_V2.md`). Até a troca, correção urgente entra na leitura (painel e e-mail).
 3. **Regra de decisão fixada ANTES de rodar** em toda pesquisa que pode mudar o banco (K21, escoamento, solo/folha,
    método de 2026, histórico por década): o resultado não muda a regra.
 4. **Toda mudança no cálculo do painel exige a mesma mudança no `sab_pedido.py` e uma K16 nova.**
