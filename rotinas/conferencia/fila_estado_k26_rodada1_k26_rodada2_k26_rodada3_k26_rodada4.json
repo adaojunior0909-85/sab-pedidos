@@ -543,9 +543,12 @@
   "codigo": 0
  },
  "k26_rodada4": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 10:05"
+  "inicio": "01/12 10:05",
+  "fim": "01/12 10:16",
+  "minutos": 11,
+  "codigo": 0
  },
  "d23b_analise": {
   "situacao": "ok",

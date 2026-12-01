@@ -1,0 +1,184 @@
+
+===== 01/12/2026 10:05 (Brasília), tentativa 1 =====
+código: commit 3de87db49b600527a7b7637eee225c4c1da58859 | earthengine-api 1.7.51 | Python 3.12.16
+========================================================================================================
+K26 v1.12 (22/11/2026 10h00): SEQUÊNCIA DE RODADAS [4] | 2026-12-01 10:05 (BRT) | estimativa 60 min
+   rodada 4: 2026-2026 ('S', 'Z') (~60 min)
+========================================================================================================
+========================================================================================================
+K26 v1.12 (22/11/2026 10h00): AUDITORIA FINAL (somente leitura) | 2026-12-01 10:05 (BRT)
+   rodada 4 | anos 2026-2026 | partes ('S', 'Z') | leitura entregue | alfa = 0.05
+========================================================================================================
+🔒 Trava de somente leitura ativa.
+
+
+[S] umidade do solo: 5 correções contra o SMAP L4, treino (2015, 2020), teste (2021, 2025), 300 pontos de classe A (os mesmos da parte R)
+   meses a ler: 129 de 129
+   S: 2015-04 lido (9000 ponto-dias)
+   S: 2015-05 lido (9300 ponto-dias)
+   S: 2015-06 lido (9000 ponto-dias)
+   S: 2015-07 lido (9300 ponto-dias)
+   S: 2015-08 lido (9300 ponto-dias)
+   S: 2015-09 lido (9000 ponto-dias)
+   S: 2015-10 lido (9300 ponto-dias)
+   S: 2015-11 lido (9000 ponto-dias)
+   S: 2015-12 lido (9300 ponto-dias)
+   S: 2016-01 lido (9300 ponto-dias)
+   S: 2016-02 lido (8700 ponto-dias)
+   S: 2016-03 lido (9300 ponto-dias)
+   S: 2016-04 lido (9000 ponto-dias)
+   S: 2016-05 lido (9300 ponto-dias)
+   S: 2016-06 lido (9000 ponto-dias)
+   S: 2016-07 lido (9300 ponto-dias)
+   S: 2016-08 lido (9300 ponto-dias)
+   S: 2016-09 lido (9000 ponto-dias)
+   S: 2016-10 lido (9300 ponto-dias)
+   S: 2016-11 lido (9000 ponto-dias)
+   S: 2016-12 lido (9300 ponto-dias)
+   S: 2017-01 lido (9300 ponto-dias)
+   S: 2017-02 lido (8400 ponto-dias)
+   S: 2017-03 lido (9300 ponto-dias)
+   S: 2017-04 lido (9000 ponto-dias)
+   S: 2017-05 lido (9300 ponto-dias)
+   S: 2017-06 lido (9000 ponto-dias)
+   S: 2017-07 lido (9300 ponto-dias)
+   S: 2017-08 lido (9300 ponto-dias)
+   S: 2017-09 lido (9000 ponto-dias)
+   S: 2017-10 lido (9300 ponto-dias)
+   S: 2017-11 lido (9000 ponto-dias)
+   S: 2017-12 lido (9300 ponto-dias)
+   S: 2018-01 lido (9300 ponto-dias)
+   S: 2018-02 lido (8400 ponto-dias)
+   S: 2018-03 lido (9300 ponto-dias)
+   S: 2018-04 lido (9000 ponto-dias)
+   S: 2018-05 lido (9300 ponto-dias)
+   S: 2018-06 lido (9000 ponto-dias)
+   S: 2018-07 lido (9300 ponto-dias)
+   S: 2018-08 lido (9300 ponto-dias)
+   S: 2018-09 lido (9000 ponto-dias)
+   S: 2018-10 lido (9300 ponto-dias)
+   S: 2018-11 lido (9000 ponto-dias)
+   S: 2018-12 lido (9300 ponto-dias)
+   S: 2019-01 lido (9300 ponto-dias)
+   S: 2019-02 lido (8400 ponto-dias)
+   S: 2019-03 lido (9300 ponto-dias)
+   S: 2019-04 lido (9000 ponto-dias)
+   S: 2019-05 lido (9300 ponto-dias)
+   S: 2019-06 lido (9000 ponto-dias)
+   S: 2019-07 lido (9300 ponto-dias)
+   S: 2019-08 lido (9300 ponto-dias)
+   S: 2019-09 lido (9000 ponto-dias)
+   S: 2019-10 lido (9300 ponto-dias)
+   S: 2019-11 lido (9000 ponto-dias)
+   S: 2019-12 lido (9300 ponto-dias)
+   S: 2020-01 lido (9300 ponto-dias)
+   S: 2020-02 lido (8700 ponto-dias)
+   S: 2020-03 lido (9300 ponto-dias)
+   S: 2020-04 lido (9000 ponto-dias)
+   S: 2020-05 lido (9300 ponto-dias)
+   S: 2020-06 lido (9000 ponto-dias)
+   S: 2020-07 lido (9300 ponto-dias)
+   S: 2020-08 lido (9300 ponto-dias)
+   S: 2020-09 lido (9000 ponto-dias)
+   S: 2020-10 lido (9300 ponto-dias)
+   S: 2020-11 lido (9000 ponto-dias)
+   S: 2020-12 lido (9300 ponto-dias)
+   S: 2021-01 lido (9300 ponto-dias)
+   S: 2021-02 lido (8400 ponto-dias)
+   S: 2021-03 lido (9300 ponto-dias)
+   S: 2021-04 lido (9000 ponto-dias)
+   S: 2021-05 lido (9300 ponto-dias)
+   S: 2021-06 lido (9000 ponto-dias)
+   S: 2021-07 lido (9300 ponto-dias)
+   S: 2021-08 lido (9300 ponto-dias)
+   S: 2021-09 lido (9000 ponto-dias)
+   S: 2021-10 lido (9300 ponto-dias)
+   S: 2021-11 lido (9000 ponto-dias)
+   S: 2021-12 lido (9300 ponto-dias)
+   S: 2022-01 lido (9300 ponto-dias)
+   S: 2022-02 lido (8400 ponto-dias)
+   S: 2022-03 lido (9300 ponto-dias)
+   S: 2022-04 lido (9000 ponto-dias)
+   S: 2022-05 lido (9300 ponto-dias)
+   S: 2022-06 lido (9000 ponto-dias)
+   S: 2022-07 lido (9300 ponto-dias)
+   S: 2022-08 lido (9300 ponto-dias)
+   S: 2022-09 lido (9000 ponto-dias)
+   S: 2022-10 lido (9300 ponto-dias)
+   S: 2022-11 lido (9000 ponto-dias)
+   S: 2022-12 lido (9300 ponto-dias)
+   S: 2023-01 lido (9300 ponto-dias)
+   S: 2023-02 lido (8400 ponto-dias)
+   S: 2023-03 lido (9300 ponto-dias)
+   S: 2023-04 lido (9000 ponto-dias)
+   S: 2023-05 lido (9300 ponto-dias)
+   S: 2023-06 lido (9000 ponto-dias)
+   S: 2023-07 lido (9300 ponto-dias)
+   S: 2023-08 lido (9300 ponto-dias)
+   S: 2023-09 lido (9000 ponto-dias)
+   S: 2023-10 lido (9300 ponto-dias)
+   S: 2023-11 lido (9000 ponto-dias)
+   S: 2023-12 lido (9300 ponto-dias)
+   S: 2024-01 lido (9300 ponto-dias)
+   S: 2024-02 lido (8700 ponto-dias)
+   S: 2024-03 lido (9300 ponto-dias)
+   S: 2024-04 lido (9000 ponto-dias)
+   S: 2024-05 lido (9300 ponto-dias)
+   S: 2024-06 lido (9000 ponto-dias)
+   S: 2024-07 lido (9300 ponto-dias)
+   S: 2024-08 lido (9300 ponto-dias)
+   S: 2024-09 lido (9000 ponto-dias)
+   S: 2024-10 lido (9300 ponto-dias)
+   S: 2024-11 lido (9000 ponto-dias)
+   S: 2024-12 lido (9300 ponto-dias)
+   S: 2025-01 lido (9300 ponto-dias)
+   S: 2025-02 lido (8400 ponto-dias)
+   S: 2025-03 lido (9300 ponto-dias)
+   S: 2025-04 lido (9000 ponto-dias)
+   S: 2025-05 lido (9300 ponto-dias)
+   S: 2025-06 lido (9000 ponto-dias)
+   S: 2025-07 lido (9300 ponto-dias)
+   S: 2025-08 lido (9300 ponto-dias)
+   S: 2025-09 lido (9000 ponto-dias)
+   S: 2025-10 lido (9300 ponto-dias)
+   S: 2025-11 lido (9000 ponto-dias)
+   S: 2025-12 lido (9300 ponto-dias)
+
+                   variavel candidato  n_ponto_dias    vies  mae_diario  ubrmse  corr_diaria  razao_desvio  aprovado
+  soil_moisture_0_5cm_m3_m3     atual        547800 -0.0054      0.0284  0.0389       0.9568        0.9832      True
+  soil_moisture_0_5cm_m3_m3       cru        547800  0.0769      0.1090  0.1086       0.6149        1.3773     False
+  soil_moisture_0_5cm_m3_m3   aditivo        547800 -0.0075      0.0318  0.0424       0.9510        1.3664     False
+  soil_moisture_0_5cm_m3_m3 variancia        547800 -0.0067      0.0285  0.0399       0.9556        1.2562     False
+  soil_moisture_0_5cm_m3_m3       eqm        547800 -0.0067      0.0282  0.0389       0.9578        1.3222     False
+soil_moisture_0_100cm_m3_m3     atual        547800 -0.0051      0.0213  0.0299       0.9756        1.0590      True
+soil_moisture_0_100cm_m3_m3       cru        547800  0.0683      0.1082  0.1206       0.4987        1.3329     False
+soil_moisture_0_100cm_m3_m3   aditivo        547800 -0.0070      0.0248  0.0328       0.9717        1.3293     False
+soil_moisture_0_100cm_m3_m3 variancia        547800 -0.0058      0.0216  0.0305       0.9749        1.3334     False
+soil_moisture_0_100cm_m3_m3       eqm        547800 -0.0050      0.0214  0.0301       0.9754        1.4642     False
+✅ S OK: umidade do solo: correção fora da amostra
+   soil_moisture_0_5cm_m3_m3: hoje viés -0.005, erro 0.028 m³/m³, razão 0.98 -> melhor aprovado: atual (erro 0.028) | soil_moisture_0_100cm_m3_m3: hoje viés -0.005, erro 0.021 m³/m³, razão 1.06 -> melhor aprovado: atual (erro 0.021)
+
+[Z] estatística: descritivo, outliers, bootstrap de blocos e teste de permutação
+   nível de significância declarado: alfa = 0.05; 1000 réplicas de bootstrap, 10000 permutações; unidade de reamostragem: bloco de 5 dias consecutivos
+
+========================================================================================================
+RESULTADO K26
+========================================================================================================
+   S    OK       umidade do solo: correção fora da amostra
+
+   ✅ Tudo dentro dos critérios declarados nos dias varridos.
+
+Tempo: 10 min. Nada foi gravado no Earth Engine (trava de somente leitura).
+📦 /tmp/k26_a613z4jn/K26_rodada4_20261201_100548.zip  <- me envie este zip
+   Para continuar esta rodada: suba os CSV deste zip para /tmp/k26_a613z4jn/K26_acumulado_rodada4/ antes de rodar de novo.
+   rodada 4: terminou | zip: /tmp/k26_a613z4jn/K26_rodada4_20261201_100548.zip | 10:16
+
+========================================================================================================
+SEQUÊNCIA: 11 min
+   rodada 4: terminou
+📦 /tmp/k26_a613z4jn/K26_SEQUENCIA_20261201_100548.zip  <- me envie ESTE zip (tem os 1 zips das rodadas e este log)
+{
+ "status": {
+  "S": "OK"
+ }
+}
