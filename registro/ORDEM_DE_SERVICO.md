@@ -30,3 +30,7 @@ novo, com o erro já corrigido). A `resolucao` anda devagar sozinha (o MODIS est
   2003 1idCPsp0RNf8Jr_IagbkPKZ4tcJhRARww · 2004 1f01ftnBb_hWmXuD3SqlN5uFUxBYJALey · 2005 1jDe-L0XghvBYk1K1lijSp4sApG32jUNq ·
   2006 1UctBlJQ9vGrgM4kvoQ_u_rQXWxN9R5_M · 2007 1Zi7SwKc1iPp1urOpbaAsH5jf93aWTb-K · 2008 1T59G4R5IJkXzM_PyEkcnlrtGAMFOOviS ·
   2009 18pNcwP87HIC-qy9mBLfZ9A5Fu6sh98L4 · 2025 1_X1Lg9TBORH1yRPJd5M3CPRgffbIKIXG · 2026 (até 31/10) 1BmvnWwAGwUpa3qxbsp1KRdK9X25R4TZi
+
+## Andamento (01/12, tarde)
+- Item 5 concluído (D22 B: fica o B0). Novos e rodando: D25 nas estações, D26 (degraus nas divisas), D27 (cascata pela
+  influência). Faltam: itens 2 e 3 (D17 X2c, D21 F1/F2), o D25 completo no motor (simulação do PR #4) e o item 6.

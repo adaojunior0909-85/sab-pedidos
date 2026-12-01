@@ -82,6 +82,14 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
 - **Ordem de serviço (01/12):** `registro/ORDEM_DE_SERVICO.md`: os testes a escrever de uma vez (D25 teste final
   integrado, D17 X2c, D21 F1/F2, D23 emenda 1, D22 B1/B2, estatísticas), já autorizados. Rodando: `d12_opcoes`
   (exploratório) e `agua` (de novo).
+- **Testes de 01/12 (todos só leitura, rodando na fila; resultados saem sozinhos):**
+  - D22 etapa B (concluído): fica o B0; fechar o balanço piora o escoamento contra os rios.
+  - D23 emenda 1, SAB × 6 bases (`so=d23b_extrair,d23b_analise` → `pesquisa/resultados_d23/BASES.md`).
+  - D25 nas estações, V1.7 × V1.8 × V1.8 suave (`resultados_d25/ESTACOES.md`).
+  - D26, degraus nas divisas entre regiões (`resultados_d26/BORDAS.md`).
+  - D27, cascata pela influência (`resultados_d27/CASCATA.md`).
+  - D12, opções exploratórias (`resultados_d12/OPCOES.md`).
+  - Faltam escrever: D17 X2c e D21 F1/F2 (estações automáticas; IDs no `registro/ORDEM_DE_SERVICO.md`).
 - **Pendentes (próximos passos, nesta ordem):**
   1. Ler os V4 (D12, D14, D13) quando saírem e relatar ao responsável; escrever os scripts do D24 que faltam (D17 X2c,
      D21 F1/F2, D23 emenda 1). Depois, D22 B1/B2 (com as decisões finais do D12 e do D14).
