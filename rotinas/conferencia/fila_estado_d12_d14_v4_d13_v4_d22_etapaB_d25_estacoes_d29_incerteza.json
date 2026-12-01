@@ -455,9 +455,12 @@
   "codigo": 0
  },
  "d13_v4": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 04:04"
+  "inicio": "01/12 04:04",
+  "fim": "01/12 04:07",
+  "minutos": 3,
+  "codigo": 0
  },
  "d12_opcoes": {
   "tentativas": 3,
