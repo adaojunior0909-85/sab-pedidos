@@ -127,6 +127,8 @@ TAREFAS = [
      'cmd': PY + ['pesquisa/d25_integrado.py'], 'min': 40, 'so_disparo': True, 'resultado': 'pesquisa/resultados_d25/ESTACOES.md'},
     {'id': 'd27_cascata', 'nome': 'D27: cascata das correções da V1.8, da mais influente à menos, nas 626 estações (2026)',
      'cmd': PY + ['pesquisa/d27_cascata.py'], 'min': 40, 'so_disparo': True, 'resultado': 'pesquisa/resultados_d27/CASCATA.md'},
+    {'id': 'd28_tempo', 'nome': 'D28: degraus no tempo (virada do mês, 2025 → 2026, observado → previsão) com e sem a V1.8',
+     'cmd': PY + ['pesquisa/d28_tempo.py'], 'min': 90, 'so_disparo': True, 'resultado': 'pesquisa/resultados_d28/TEMPO.md'},
     {'id': 'capa_mapa', 'nome': 'Página de pedido: médias 1991-2020 do SAB em células de 0,5 grau (mapa da capa)',
      'cmd': PY + ['pesquisa/capa_mapa.py'], 'min': 30, 'so_disparo': True, 'resultado': 'pesquisa/dados/capa_mapa.csv'},
     {'id': 'capa_anomalia', 'nome': 'Página de pedido: anomalia atual (últimos 30 dias e previsão) × normal 1961-2025',

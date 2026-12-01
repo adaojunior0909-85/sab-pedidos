@@ -88,6 +88,9 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
   - D25 nas estações, V1.7 × V1.8 × V1.8 suave (`resultados_d25/ESTACOES.md`).
   - D26, degraus nas divisas entre regiões (`resultados_d26/BORDAS.md`).
   - D27, cascata pela influência (`resultados_d27/CASCATA.md`).
+  - D28, degraus no tempo (`resultados_d28/TEMPO.md`). Parte A (só as tabelas): a precipitação da V1.8 salta até
+    26% na virada do mês (Centro-Oeste, junho → julho); a interpolação que preserva a média do mês resolve (≤ 1,5% por
+    dia, média exata). A transição suave no espaço é o D26.
   - D12, opções exploratórias (`resultados_d12/OPCOES.md`).
   - Faltam escrever: D17 X2c e D21 F1/F2 (estações automáticas; IDs no `registro/ORDEM_DE_SERVICO.md`).
 - **Pendentes (próximos passos, nesta ordem):**
