@@ -468,9 +468,12 @@
   "inicio": "01/12 03:39"
  },
  "d22_etapaB": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 04:00"
+  "inicio": "01/12 04:00",
+  "fim": "01/12 04:01",
+  "minutos": 0,
+  "codigo": 0
  },
  "d26_bordas": {
   "tentativas": 1,
