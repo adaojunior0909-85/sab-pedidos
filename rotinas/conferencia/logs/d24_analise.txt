@@ -1,0 +1,72 @@
+
+===== 01/12/2026 09:46 (Brasília), tentativa 1 =====
+código: commit 50a0d2e65cc6c0f77d92c0cdb83ff42e3040b05d | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético do D24 (automáticas): ok (dia 12–12, X2c conserva o total, alinhamento, fusão no ponto)
+   artefato grandes-46640300931: 0 arquivos novos de d17
+   artefato grandes-46639297980: 0 arquivos novos de d17
+   artefato grandes-46621737645: 0 arquivos novos de d17
+   artefato grandes-46592067349: 0 arquivos novos de d17
+   artefato grandes-46616528362: 0 arquivos novos de d17
+   artefato grandes-46594786778: 0 arquivos novos de d17
+   artefato grandes-46594789652: 0 arquivos novos de d17
+   artefato grandes-46592789812: 0 arquivos novos de d17
+   artefato grandes-46593009055: 0 arquivos novos de d17
+   artefato grandes-46587541549: 0 arquivos novos de d17
+   artefato grandes-46538005322: 0 arquivos novos de d17
+   artefato grandes-46535806132: 0 arquivos novos de d17
+   artefato grandes-46506712210: 0 arquivos novos de d17
+   artefato grandes-46447868124: 0 arquivos novos de d17
+   artefato grandes-46495962814: 12650 arquivos novos de d17
+   artefato grandes-46442197142: 0 arquivos novos de d17
+   artefato grandes-46486093270: 0 arquivos novos de d17
+   artefato grandes-46474535517: 0 arquivos novos de d17
+   artefato grandes-46473108252: 0 arquivos novos de d17
+   artefato grandes-46453477454: 0 arquivos novos de d17
+   artefato grandes-46454040377: 0 arquivos novos de d17
+   artefato grandes-46449342743: 0 arquivos novos de d17
+   artefato grandes-46441911468: 0 arquivos novos de d17
+   artefato grandes-46416456893: 0 arquivos novos de d17
+   artefato grandes-46414619043: 0 arquivos novos de d17
+# D24, itens A e B: estações automáticas do INMET, 2000–2026 (dados nunca vistos pelo D17 e pelo D21)
+
+687 estações; dia da estação de 12 a 12 UTC (≥ 22 horas). Alinhamento: estação D ↔ grade D+1 (correlação mediana 2000–2010: D-1 0.189, D+0 0.400, D+1 0.429).
+
+## A. D17 X2c (extremos com o total do mês conservado)
+
+| Período | Lugar | Estações | Erro mediano do p99: X1 | X2 | X2c | Correlação diária: X1 | X2 | X2c |
+|---|---|---|---|---|---|---|---|---|
+| 2000–2026 | Brasil | 687 | 38.1% | 30.6% | 34.6% | 0.429 | 0.431 | 0.430 |
+| 2000–2026 | Norte | 88 | 47.6% | 38.6% | 43.3% | 0.348 | 0.348 | 0.347 |
+| 2000–2026 | Nordeste | 154 | 35.8% | 30.9% | 34.5% | 0.411 | 0.422 | 0.420 |
+| 2000–2026 | Centro-Oeste | 141 | 42.5% | 38.2% | 39.8% | 0.387 | 0.392 | 0.391 |
+| 2000–2026 | Sudeste | 153 | 41.5% | 27.7% | 34.8% | 0.471 | 0.465 | 0.467 |
+| 2000–2026 | Sul | 151 | 22.2% | 20.0% | 22.2% | 0.486 | 0.482 | 0.485 |
+| 2011–2026 | Brasil | 687 | 37.6% | 31.0% | 34.7% | 0.432 | 0.431 | 0.430 |
+| 2011–2026 | Norte | 88 | 47.2% | 38.4% | 42.9% | 0.348 | 0.347 | 0.346 |
+| 2011–2026 | Nordeste | 154 | 35.4% | 31.4% | 34.6% | 0.411 | 0.424 | 0.418 |
+| 2011–2026 | Centro-Oeste | 141 | 42.1% | 38.5% | 39.8% | 0.387 | 0.390 | 0.390 |
+| 2011–2026 | Sudeste | 153 | 40.6% | 27.2% | 34.6% | 0.476 | 0.470 | 0.471 |
+| 2011–2026 | Sul | 151 | 22.9% | 21.2% | 23.5% | 0.490 | 0.489 | 0.491 |
+
+Total do mês do X2c × X1: maior diferença 0.00 mm (por construção, deve ser ~0).
+
+## B. D21 F1/F2 (fusão com os pluviômetros da ANA; automáticas do INMET como verdade independente)
+
+8385 postos da ANA (alinhamento do D21: lag 0); 587 das 687 estações têm ≥ 3 postos a até 50 km (nas outras, F1 = F2 = F0). Medidas em todas as estações.
+
+| Lugar | Correlação diária: F0 | F1 | F2 | |viés| mensal: F0 | F1 | F2 | Detecção ≥ 1 mm: F0 / F1 / F2 | Alarme falso: F0 / F1 / F2 |
+|---|---|---|---|---|---|---|---|---|
+| Brasil | 0.429 | 0.580 | 0.599 | 3.1% | 5.5% | 2.6% | 81.9 / 82.8 / 82.5% | 47.4 / 37.4 / 38.3% |
+| Norte | 0.348 | 0.369 | 0.369 | 0.1% | 0.8% | 0.0% | 87.1 / 84.5 / 84.4% | 45.7 / 42.9 / 43.3% |
+| Nordeste | 0.411 | 0.530 | 0.546 | 9.4% | 5.9% | 3.8% | 81.7 / 77.2 / 77.4% | 51.8 / 39.7 / 40.8% |
+| Centro-Oeste | 0.387 | 0.426 | 0.440 | 14.6% | 12.7% | 10.4% | 84.1 / 80.5 / 80.7% | 48.9 / 42.8 / 43.5% |
+| Sudeste | 0.471 | 0.666 | 0.692 | 5.6% | 3.4% | 0.9% | 81.5 / 86.2 / 85.4% | 45.1 / 34.8 / 35.8% |
+| Sul | 0.486 | 0.776 | 0.812 | 3.1% | 5.6% | 1.9% | 76.7 / 84.6 / 83.9% | 45.2 / 28.1 / 29.2% |
+
+As telemétricas da ANA de 2026 não entram nesta rodada (a série diária delas não está guardada).
+
+## Decisão (regras fixadas antes: D24, itens A e B, e emenda 1)
+
+- **A (D17): o X2c não passa; fica o X1 com aviso:** erro do p99 38.1% → 34.6% (precisa cair 10%).
+- **B (D21): fica o F0 (sem fusão):** F1: Norte: detecção 87.1 → 84.5%, alarme falso 45.7 → 42.9%; Nordeste: detecção 81.7 → 77.2%, alarme falso 51.8 → 39.7%; Centro-Oeste: detecção 84.1 → 80.5%, alarme falso 48.9 → 42.8% | F2: Norte: detecção 87.1 → 84.4%, alarme falso 45.7 → 43.3%; Nordeste: detecção 81.7 → 77.4%, alarme falso 51.8 → 40.8%; Centro-Oeste: detecção 84.1 → 80.7%, alarme falso 48.9 → 43.5%.
+

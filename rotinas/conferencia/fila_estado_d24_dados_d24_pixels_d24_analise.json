@@ -580,8 +580,11 @@
   "codigo": 0
  },
  "d24_analise": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 09:46"
+  "inicio": "01/12 09:46",
+  "fim": "01/12 09:54",
+  "minutos": 8,
+  "codigo": 0
  }
 }
