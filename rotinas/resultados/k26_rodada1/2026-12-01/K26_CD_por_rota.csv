@@ -1,0 +1,3 @@
+rota;n_pix;rs_gt_rso_motor;rs_gt_rso_audit;etr_gt_eto;transp_gt_etr;tmax_lt_tmin;rh_fora;solo_gt_max;runoff_sup_gt_pr;i_runoff_total_gt_pr;negativo;eto_zero_com_rs;vpd_incoerente;i_sm5_muito_acima_sm100;pr_ge_450;rs_ge_ra;rs_lt_003ra;u2_fora;t_fora;runoff_sup_gt_pr_10;runoff_sup_gt_pr_50;runoff_sup_gt_200;rs_zero
+ERA5;23151273;43;0;0;0;0;0;0;118205;2027593;0;0;0;0;0;0;13;0;0;35708;8645;3853;0
+GFS;1628377;0;0;0;0;0;0;0;0;21683;0;0;0;178855;0;0;659;0;0;0;0;0;170

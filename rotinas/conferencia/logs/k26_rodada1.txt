@@ -456,3 +456,465 @@ SEQUÊNCIA: 39 min
   "H": "OK"
  }
 }
+
+===== 01/12/2026 09:15 (Brasília), tentativa 1 =====
+código: commit 7b4ac9969efd68c53936aabeff311ffa6f743e9a | earthengine-api 1.7.51 | Python 3.12.16
+========================================================================================================
+K26 v1.12 (22/11/2026 10h00): SEQUÊNCIA DE RODADAS [1] | 2026-12-01 09:15 (BRT) | estimativa 45 min
+   rodada 1: 2026-2026 ('A', 'B', 'C', 'G', 'H', 'P', 'Z') (~45 min)
+========================================================================================================
+========================================================================================================
+K26 v1.12 (22/11/2026 10h00): AUDITORIA FINAL (somente leitura) | 2026-12-01 09:15 (BRT)
+   rodada 1 | anos 2026-2026 | partes ('A', 'B', 'C', 'G', 'H', 'P', 'Z') | leitura entregue | alfa = 0.05
+========================================================================================================
+🔒 Trava de somente leitura ativa.
+
+
+[P] pixels com ETo divergente ou Rs acima do céu claro: entradas, elevação e ETo refeita
+   23 pixel-data(s) achados nas 4 datas
+ℹ️ P INFO: pixels da ETo divergente e do Rs acima do céu claro
+   21 pixel(s) por data, 0 pixel-dias divergentes > 0.5 mm na janela de ±10 dias; destes, 0 batem com a ETo refeita com a elevação sem máscara (SRTM vazio = 0 m). Série dia a dia em K26_P_pixels.csv.
+[A] inventário, proveniência e contagem por classe
+✅ A1 OK: dias gravados, sem buraco e sem repetição
+   350 dias de 2026-01-01 a 2026-12-16; esperados 350; buracos 0; datas repetidas 0
+ℹ️ A2 INFO: proveniência e versão do algoritmo
+   ERA5 327 | GFS 23 || versões: V1.7=350 || métodos: UR eqm; vento media
+ classe       nome  celulas
+      1          A    70633
+      2          B      301
+      3 C_interior       48
+      4    C_borda     1064
+      0      TOTAL    72046
+   2026-01-01: 70,799 com valor; 70,799 também com classe; 0 com valor e sem classe; 1,247 com classe e sem valor
+   2026-06-25: 70,799 com valor; 70,799 também com classe; 0 com valor e sem classe; 1,247 com classe e sem valor
+   2026-12-16: 70,799 com valor; 70,799 também com classe; 0 com valor e sem classe; 1,247 com classe e sem valor
+
+confronto das contagens:
+      data rota  com_valor_total     A   B  C_interior  C_borda  com_valor_e_classe  com_valor_sem_classe  classe_sem_valor
+2026-01-01 ERA5            70799 70364 204          24      207               70799                     0              1247
+2026-06-25 ERA5            70799 70364 204          24      207               70799                     0              1247
+2026-12-16  GFS            70799 70364 204          24      207               70799                     0              1247
+⚠️ A3 ATENCAO: contagem por classe e confronto com a máscara do dia
+   MÁSCARA DE QUALIDADE (é esta que vai ao artigo): A 70,633 | B 301 | C_interior 48 | C_borda 1,064 || total 72,046. DISCORDÂNCIA: em 2026-01-01..2026-12-16 há até 1,247 células classificadas sem valor no dia (e até 0 com valor e sem classe). As duas contagens medem coisas diferentes: a máscara é estática e o dia é um dia. Para o artigo use a máscara (72,046); cite o número do dia só se disser qual dia.
+
+[B] perfil das 16 variáveis: momentos por classe e percentis exatos por histograma
+   meses a fazer: 12 de 12
+   B: 2026-01 pronto
+   B: 2026-02 pronto
+   B: 2026-03 pronto
+   B: 2026-04 pronto
+   B: 2026-05 pronto
+   B: 2026-06 pronto
+   B: 2026-07 pronto
+   B: 2026-08 pronto
+   B: 2026-09 pronto
+   B: 2026-10 pronto
+   B: 2026-11 pronto
+   B2 2026-12 tsolo_C: sem histograma; segui
+   B2 2026-12 tfolha_C: sem histograma; segui
+   B: 2026-12 pronto
+
+percentis exatos (histograma de 512 bins), último mês varrido:
+                   variavel            n      p1     p50     p99   p99.9  degrau_estimado  frac_acima_faixa
+                      pr_mm 1132776.5333 -0.3516  2.6953 41.2891 99.1797              NaN               0.0
+                     tmax_C 1132776.5333 22.8641 33.2234 37.8547 39.4391              NaN               0.0
+                     tmin_C 1132776.5333 15.0137 22.8340 26.0738 27.5262              NaN               0.0
+                         RH 1132776.5333 46.8516 77.1172 91.9453 94.5859              NaN               0.0
+               et_potencial 1132776.5333  1.1777  4.1941  6.6621  7.2105              NaN               0.0
+                    et_real 1132776.5333  0.3246  3.1582  5.6871  6.3574              NaN               0.0
+                        vpd 1132776.5333  0.2367  0.8867  2.3898  2.8367              NaN               0.0
+                         rs 1132776.5333  4.8129 18.3410 28.3957 30.7723              NaN               0.0
+                         u2 1132776.5333  0.4055  1.0758  2.7211  3.9398              NaN               0.0
+            transpiracao_mm 1132776.5333  0.0504  1.8480  3.9504  4.6512              NaN               0.0
+              runoff_sup_mm 1132776.5333 -0.3516 -0.3516 18.9453 65.6641              NaN               0.0
+              runoff_sub_mm 1132776.5333 -0.3516 -0.3516  5.7422 10.8203              NaN               0.0
+  soil_moisture_0_5cm_m3_m3 1132776.5333 -0.0007  0.4991  0.4991  0.5782              NaN               0.0
+soil_moisture_0_100cm_m3_m3 1132776.5333  0.0437  0.2444  0.5126  0.6882              NaN               0.0
+
+extremos absolutos fora da faixa declarada (pior mês de cada variável):
+    mes nome_classe      variavel  minimo_absoluto  maximo_absoluto  lo    hi  excesso
+2026-02           A runoff_sup_mm              0.0         1099.547   0 500.0  599.547
+⚠️ B ATENCAO: perfil das variáveis nos pixels entregues (A, B, C_interior)
+   16 variáveis x 12 meses; fora da faixa declarada: runoff_sup_mm (2 variável-mês pelo histograma, 8 mês-classe pelos extremos absolutos; detalhe em K26_B_extremos_fora_da_faixa.csv)
+ℹ️ B_borda INFO: perfil: fora da faixa só na C_borda (não vai às planilhas)
+   runoff_sup_mm (2 mês-classe)
+
+[C+D] invariantes físicas e limites de Xavier et al. (2022), todos os dias, por classe
+   CD: 2026-01-01 a 2026-01-04 lidos
+   CD: 2026-01-05 a 2026-01-08 lidos
+   CD: 2026-01-09 a 2026-01-12 lidos
+   CD: 2026-01-13 a 2026-01-16 lidos
+   CD: 2026-01-17 a 2026-01-20 lidos
+   CD: 2026-01-21 a 2026-01-24 lidos
+   CD: 2026-01-25 a 2026-01-28 lidos
+   CD: 2026-01-29 a 2026-01-31 lidos
+   CD: 2026-02-01 a 2026-02-04 lidos
+   CD: 2026-02-05 a 2026-02-08 lidos
+   CD: 2026-02-09 a 2026-02-12 lidos
+   CD: 2026-02-13 a 2026-02-16 lidos
+   CD: 2026-02-17 a 2026-02-20 lidos
+   CD: 2026-02-21 a 2026-02-24 lidos
+   CD: 2026-02-25 a 2026-02-28 lidos
+   CD: 2026-03-01 a 2026-03-04 lidos
+   CD: 2026-03-05 a 2026-03-08 lidos
+   CD: 2026-03-09 a 2026-03-12 lidos
+   CD: 2026-03-13 a 2026-03-16 lidos
+   CD: 2026-03-17 a 2026-03-20 lidos
+   CD: 2026-03-21 a 2026-03-24 lidos
+   CD: 2026-03-25 a 2026-03-28 lidos
+   CD: 2026-03-29 a 2026-03-31 lidos
+   CD: 2026-04-01 a 2026-04-04 lidos
+   CD: 2026-04-05 a 2026-04-08 lidos
+   CD: 2026-04-09 a 2026-04-12 lidos
+   CD: 2026-04-13 a 2026-04-16 lidos
+   CD: 2026-04-17 a 2026-04-20 lidos
+   CD: 2026-04-21 a 2026-04-24 lidos
+   CD: 2026-04-25 a 2026-04-28 lidos
+   CD: 2026-04-29 a 2026-04-30 lidos
+   CD: 2026-05-01 a 2026-05-04 lidos
+   CD: 2026-05-05 a 2026-05-08 lidos
+   CD: 2026-05-09 a 2026-05-12 lidos
+   CD: 2026-05-13 a 2026-05-16 lidos
+   CD: 2026-05-17 a 2026-05-20 lidos
+   CD: 2026-05-21 a 2026-05-24 lidos
+   CD: 2026-05-25 a 2026-05-28 lidos
+   CD: 2026-05-29 a 2026-05-31 lidos
+   CD: 2026-06-01 a 2026-06-04 lidos
+   CD: 2026-06-05 a 2026-06-08 lidos
+   CD: 2026-06-09 a 2026-06-12 lidos
+   CD: 2026-06-13 a 2026-06-16 lidos
+   CD: 2026-06-17 a 2026-06-20 lidos
+   CD: 2026-06-21 a 2026-06-24 lidos
+   CD: 2026-06-25 a 2026-06-28 lidos
+   CD: 2026-06-29 a 2026-06-30 lidos
+   CD: 2026-07-01 a 2026-07-04 lidos
+   CD: 2026-07-05 a 2026-07-08 lidos
+   CD: 2026-07-09 a 2026-07-12 lidos
+   CD: 2026-07-13 a 2026-07-16 lidos
+   CD: 2026-07-17 a 2026-07-20 lidos
+   CD: 2026-07-21 a 2026-07-24 lidos
+   CD: 2026-07-25 a 2026-07-28 lidos
+   CD: 2026-07-29 a 2026-07-31 lidos
+   CD: 2026-08-01 a 2026-08-04 lidos
+   CD: 2026-08-05 a 2026-08-08 lidos
+   CD: 2026-08-09 a 2026-08-12 lidos
+   CD: 2026-08-13 a 2026-08-16 lidos
+   CD: 2026-08-17 a 2026-08-20 lidos
+   CD: 2026-08-21 a 2026-08-24 lidos
+   CD: 2026-08-25 a 2026-08-28 lidos
+   CD: 2026-08-29 a 2026-08-31 lidos
+   CD: 2026-09-01 a 2026-09-04 lidos
+   CD: 2026-09-05 a 2026-09-08 lidos
+   CD: 2026-09-09 a 2026-09-12 lidos
+   CD: 2026-09-13 a 2026-09-16 lidos
+   CD: 2026-09-17 a 2026-09-20 lidos
+   CD: 2026-09-21 a 2026-09-24 lidos
+   CD: 2026-09-25 a 2026-09-28 lidos
+   CD: 2026-09-29 a 2026-09-30 lidos
+   CD: 2026-10-01 a 2026-10-04 lidos
+   CD: 2026-10-05 a 2026-10-08 lidos
+   CD: 2026-10-09 a 2026-10-12 lidos
+   CD: 2026-10-13 a 2026-10-16 lidos
+   CD: 2026-10-17 a 2026-10-20 lidos
+   CD: 2026-10-21 a 2026-10-24 lidos
+   CD: 2026-10-25 a 2026-10-28 lidos
+   CD: 2026-10-29 a 2026-10-31 lidos
+   CD: 2026-11-01 a 2026-11-04 lidos
+   CD: 2026-11-05 a 2026-11-08 lidos
+   CD: 2026-11-09 a 2026-11-12 lidos
+   CD: 2026-11-13 a 2026-11-16 lidos
+   CD: 2026-11-17 a 2026-11-20 lidos
+   CD: 2026-11-21 a 2026-11-24 lidos
+   CD: 2026-11-25 a 2026-11-28 lidos
+   CD: 2026-11-29 a 2026-11-30 lidos
+   CD: 2026-12-01 a 2026-12-04 lidos
+   CD: 2026-12-05 a 2026-12-08 lidos
+   CD: 2026-12-09 a 2026-12-12 lidos
+   CD: 2026-12-13 a 2026-12-16 lidos
+❌ C FALHA: invariantes físicas e limites absolutos nos pixels entregues (A, B, C_interior)
+   24,707,200 pixel-dias; violações: rs_gt_rso_motor 25, rs_lt_003ra 670, rs_zero 170, runoff_sup_gt_200 3,829, runoff_sup_gt_pr 117,781, runoff_sup_gt_pr_10 35,560, runoff_sup_gt_pr_50 8,598; informativos, não são violação: i_runoff_total_gt_pr 2,043,377, i_sm5_muito_acima_sm100 178,410
+ℹ️ C_borda INFO: invariantes na C_borda (fora das planilhas; só informação)
+   FALHA: 72,450 pixel-dias; violações: rs_gt_rso_motor 18, rs_lt_003ra 2, runoff_sup_gt_200 24, runoff_sup_gt_pr 424, runoff_sup_gt_pr_10 148, runoff_sup_gt_pr_50 47; informativos, não são violação: i_runoff_total_gt_pr 5,899, i_sm5_muito_acima_sm100 445
+
+violações por classe:
+                n_pix  rs_gt_rso_motor  runoff_sup_gt_pr  i_runoff_total_gt_pr  i_sm5_muito_acima_sm100  rs_lt_003ra  runoff_sup_gt_pr_10  runoff_sup_gt_pr_50  runoff_sup_gt_200  rs_zero
+nome_classe                                                                                                                                                                               
+A            24627400                0            117146               2037455                   177603          669                35206                 8459               3758      170
+B               71400               21               593                  5165                      720            1                  340                  139                 71        0
+C_borda         72450               18               424                  5899                      445            2                  148                   47                 24        0
+C_interior       8400                4                42                   757                       87            0                   14                    0                  0        0
+
+violações por rota:
+         n_pix  rs_gt_rso_motor  runoff_sup_gt_pr  i_runoff_total_gt_pr  i_sm5_muito_acima_sm100  rs_lt_003ra  runoff_sup_gt_pr_10  runoff_sup_gt_pr_50  runoff_sup_gt_200  rs_zero
+rota                                                                                                                                                                               
+ERA5  23151273               43            118205               2027593                        0           13                35708                 8645               3853        0
+GFS    1628377                0                 0                 21683                   178855          659                    0                    0                  0      170
+
+   localizando os pixels violadores em 350 dia(s)
+
+[G] coerência das derivadas: ETo e VPD recalculados das primárias gravadas
+   G: 2026-01-01 a 2026-01-04 lidos
+   G: 2026-01-05 a 2026-01-08 lidos
+   G: 2026-01-09 a 2026-01-12 lidos
+   G: 2026-01-13 a 2026-01-16 lidos
+   G: 2026-01-17 a 2026-01-20 lidos
+   G: 2026-01-21 a 2026-01-24 lidos
+   G: 2026-01-25 a 2026-01-28 lidos
+   G: 2026-01-29 a 2026-01-31 lidos
+   G: 2026-02-01 a 2026-02-04 lidos
+   G: 2026-02-05 a 2026-02-08 lidos
+   G: 2026-02-09 a 2026-02-12 lidos
+   G: 2026-02-13 a 2026-02-16 lidos
+   G: 2026-02-17 a 2026-02-20 lidos
+   G: 2026-02-21 a 2026-02-24 lidos
+   G: 2026-02-25 a 2026-02-28 lidos
+   G: 2026-03-01 a 2026-03-04 lidos
+   G: 2026-03-05 a 2026-03-08 lidos
+   G: 2026-03-09 a 2026-03-12 lidos
+   G: 2026-03-13 a 2026-03-16 lidos
+   G: 2026-03-17 a 2026-03-20 lidos
+   G: 2026-03-21 a 2026-03-24 lidos
+   G: 2026-03-25 a 2026-03-28 lidos
+   G: 2026-03-29 a 2026-03-31 lidos
+   G: 2026-04-01 a 2026-04-04 lidos
+   G: 2026-04-05 a 2026-04-08 lidos
+   G: 2026-04-09 a 2026-04-12 lidos
+   G: 2026-04-13 a 2026-04-16 lidos
+   G: 2026-04-17 a 2026-04-20 lidos
+   G: 2026-04-21 a 2026-04-24 lidos
+   G: 2026-04-25 a 2026-04-28 lidos
+   G: 2026-04-29 a 2026-04-30 lidos
+   G: 2026-05-01 a 2026-05-04 lidos
+   G: 2026-05-05 a 2026-05-08 lidos
+   G: 2026-05-09 a 2026-05-12 lidos
+   G: 2026-05-13 a 2026-05-16 lidos
+   G: 2026-05-17 a 2026-05-20 lidos
+   G: 2026-05-21 a 2026-05-24 lidos
+   G: 2026-05-25 a 2026-05-28 lidos
+   G: 2026-05-29 a 2026-05-31 lidos
+   G: 2026-06-01 a 2026-06-04 lidos
+   G: 2026-06-05 a 2026-06-08 lidos
+   G: 2026-06-09 a 2026-06-12 lidos
+   G: 2026-06-13 a 2026-06-16 lidos
+   G: 2026-06-17 a 2026-06-20 lidos
+   G: 2026-06-21 a 2026-06-24 lidos
+   G: 2026-06-25 a 2026-06-28 lidos
+   G: 2026-06-29 a 2026-06-30 lidos
+   G: 2026-07-01 a 2026-07-04 lidos
+   G: 2026-07-05 a 2026-07-08 lidos
+   G: 2026-07-09 a 2026-07-12 lidos
+   G: 2026-07-13 a 2026-07-16 lidos
+   G: 2026-07-17 a 2026-07-20 lidos
+   G: 2026-07-21 a 2026-07-24 lidos
+   G: 2026-07-25 a 2026-07-28 lidos
+   G: 2026-07-29 a 2026-07-31 lidos
+   G: 2026-08-01 a 2026-08-04 lidos
+   G: 2026-08-05 a 2026-08-08 lidos
+   G: 2026-08-09 a 2026-08-12 lidos
+   G: 2026-08-13 a 2026-08-16 lidos
+   G: 2026-08-17 a 2026-08-20 lidos
+   G: 2026-08-21 a 2026-08-24 lidos
+   G: 2026-08-25 a 2026-08-28 lidos
+   G: 2026-08-29 a 2026-08-31 lidos
+   G: 2026-09-01 a 2026-09-04 lidos
+   G: 2026-09-05 a 2026-09-08 lidos
+   G: 2026-09-09 a 2026-09-12 lidos
+   G: 2026-09-13 a 2026-09-16 lidos
+   G: 2026-09-17 a 2026-09-20 lidos
+   G: 2026-09-21 a 2026-09-24 lidos
+   G: 2026-09-25 a 2026-09-28 lidos
+   G: 2026-09-29 a 2026-09-30 lidos
+   G: 2026-10-01 a 2026-10-04 lidos
+   G: 2026-10-05 a 2026-10-08 lidos
+   G: 2026-10-09 a 2026-10-12 lidos
+   G: 2026-10-13 a 2026-10-16 lidos
+   G: 2026-10-17 a 2026-10-20 lidos
+   G: 2026-10-21 a 2026-10-24 lidos
+   G: 2026-10-25 a 2026-10-28 lidos
+   G: 2026-10-29 a 2026-10-31 lidos
+   G: 2026-11-01 a 2026-11-04 lidos
+   G: 2026-11-05 a 2026-11-08 lidos
+   G: 2026-11-09 a 2026-11-12 lidos
+   G: 2026-11-13 a 2026-11-16 lidos
+   G: 2026-11-17 a 2026-11-20 lidos
+   G: 2026-11-21 a 2026-11-24 lidos
+   G: 2026-11-25 a 2026-11-28 lidos
+   G: 2026-11-29 a 2026-11-30 lidos
+   G: 2026-12-01 a 2026-12-04 lidos
+   G: 2026-12-05 a 2026-12-08 lidos
+   G: 2026-12-09 a 2026-12-12 lidos
+   G: 2026-12-13 a 2026-12-16 lidos
+
+      dias         n  eto_difere  vpd_difere  eto_dif_max  vpd_dif_max
+rota                                                                  
+ERA5   327  23150292          40           1     0.077913     0.028966
+GFS     23   1628308           0           0     0.025918     0.008493
+❌ G FALHA: ETo e VPD gravados conferem com as primárias (dias ERA5 e GFS)
+   41 pixel-dias divergem (tolerância ETo 0.01 mm, VPD 0.005 kPa); maior divergência ETo 0.0779 mm, VPD 0.0290 kPa; 0 dia(s) com algum pixel acima de 1 mm (classes ): a parte P procura a causa.
+
+[H] máscara banda a banda e balanço hídrico
+   H: 2026-01-01 a 2026-01-04 lidos
+   H: 2026-01-05 a 2026-01-08 lidos
+   H: 2026-01-09 a 2026-01-12 lidos
+   H: 2026-01-13 a 2026-01-16 lidos
+   H: 2026-01-17 a 2026-01-20 lidos
+   H: 2026-01-21 a 2026-01-24 lidos
+   H: 2026-01-25 a 2026-01-28 lidos
+   H: 2026-01-29 a 2026-01-31 lidos
+   H: 2026-02-01 a 2026-02-04 lidos
+   H: 2026-02-05 a 2026-02-08 lidos
+   H: 2026-02-09 a 2026-02-12 lidos
+   H: 2026-02-13 a 2026-02-16 lidos
+   H: 2026-02-17 a 2026-02-20 lidos
+   H: 2026-02-21 a 2026-02-24 lidos
+   H: 2026-02-25 a 2026-02-28 lidos
+   H: 2026-03-01 a 2026-03-04 lidos
+   H: 2026-03-05 a 2026-03-08 lidos
+   H: 2026-03-09 a 2026-03-12 lidos
+   H: 2026-03-13 a 2026-03-16 lidos
+   H: 2026-03-17 a 2026-03-20 lidos
+   H: 2026-03-21 a 2026-03-24 lidos
+   H: 2026-03-25 a 2026-03-28 lidos
+   H: 2026-03-29 a 2026-03-31 lidos
+   H: 2026-04-01 a 2026-04-04 lidos
+   H: 2026-04-05 a 2026-04-08 lidos
+   H: 2026-04-09 a 2026-04-12 lidos
+   H: 2026-04-13 a 2026-04-16 lidos
+   H: 2026-04-17 a 2026-04-20 lidos
+   H: 2026-04-21 a 2026-04-24 lidos
+   H: 2026-04-25 a 2026-04-28 lidos
+   H: 2026-04-29 a 2026-04-30 lidos
+   H: 2026-05-01 a 2026-05-04 lidos
+   H: 2026-05-05 a 2026-05-08 lidos
+   H: 2026-05-09 a 2026-05-12 lidos
+   H: 2026-05-13 a 2026-05-16 lidos
+   H: 2026-05-17 a 2026-05-20 lidos
+   H: 2026-05-21 a 2026-05-24 lidos
+   H: 2026-05-25 a 2026-05-28 lidos
+   H: 2026-05-29 a 2026-05-31 lidos
+   H: 2026-06-01 a 2026-06-04 lidos
+   H: 2026-06-05 a 2026-06-08 lidos
+   H: 2026-06-09 a 2026-06-12 lidos
+   H: 2026-06-13 a 2026-06-16 lidos
+   H: 2026-06-17 a 2026-06-20 lidos
+   H: 2026-06-21 a 2026-06-24 lidos
+   H: 2026-06-25 a 2026-06-28 lidos
+   H: 2026-06-29 a 2026-06-30 lidos
+   H: 2026-07-01 a 2026-07-04 lidos
+   H: 2026-07-05 a 2026-07-08 lidos
+   H: 2026-07-09 a 2026-07-12 lidos
+   H: 2026-07-13 a 2026-07-16 lidos
+   H: 2026-07-17 a 2026-07-20 lidos
+   H: 2026-07-21 a 2026-07-24 lidos
+   H: 2026-07-25 a 2026-07-28 lidos
+   H: 2026-07-29 a 2026-07-31 lidos
+   H: 2026-08-01 a 2026-08-04 lidos
+   H: 2026-08-05 a 2026-08-08 lidos
+   H: 2026-08-09 a 2026-08-12 lidos
+   H: 2026-08-13 a 2026-08-16 lidos
+   H: 2026-08-17 a 2026-08-20 lidos
+   H: 2026-08-21 a 2026-08-24 lidos
+   H: 2026-08-25 a 2026-08-28 lidos
+   H: 2026-08-29 a 2026-08-31 lidos
+   H: 2026-09-01 a 2026-09-04 lidos
+   H: 2026-09-05 a 2026-09-08 lidos
+   H: 2026-09-09 a 2026-09-12 lidos
+   H: 2026-09-13 a 2026-09-16 lidos
+   H: 2026-09-17 a 2026-09-20 lidos
+   H: 2026-09-21 a 2026-09-24 lidos
+   H: 2026-09-25 a 2026-09-28 lidos
+   H: 2026-09-29 a 2026-09-30 lidos
+   H: 2026-10-01 a 2026-10-04 lidos
+   H: 2026-10-05 a 2026-10-08 lidos
+   H: 2026-10-09 a 2026-10-12 lidos
+   H: 2026-10-13 a 2026-10-16 lidos
+   H: 2026-10-17 a 2026-10-20 lidos
+   H: 2026-10-21 a 2026-10-24 lidos
+   H: 2026-10-25 a 2026-10-28 lidos
+   H: 2026-10-29 a 2026-10-31 lidos
+   H: 2026-11-01 a 2026-11-04 lidos
+   H: 2026-11-05 a 2026-11-08 lidos
+   H: 2026-11-09 a 2026-11-12 lidos
+   H: 2026-11-13 a 2026-11-16 lidos
+   H: 2026-11-17 a 2026-11-20 lidos
+   H: 2026-11-21 a 2026-11-24 lidos
+   H: 2026-11-25 a 2026-11-28 lidos
+   H: 2026-11-29 a 2026-11-30 lidos
+   H: 2026-12-01 a 2026-12-04 lidos
+   H: 2026-12-05 a 2026-12-08 lidos
+   H: 2026-12-09 a 2026-12-12 lidos
+   H: 2026-12-13 a 2026-12-16 lidos
+✅ H OK: máscara igual nas 16 bandas nos pixels entregues (A, B, C_interior)
+   as 16 bandas têm o mesmo número de pixels em todos os dias varridos
+
+[Z] estatística: descritivo, outliers, bootstrap de blocos e teste de permutação
+   nível de significância declarado: alfa = 0.05; 1000 réplicas de bootstrap, 10000 permutações; unidade de reamostragem: bloco de 5 dias consecutivos
+
+tabela                     metrica                variavel classe grupo  n_dias   media  mediana  desvio  ic95_inf  ic95_sup  outliers_15iqr  outliers_30iqr  limite_inf_tukey  limite_sup_tukey
+    CD         pct_rs_gt_rso_motor         rs_gt_rso_motor  todas  ERA5     327  0.0002   0.0000  0.0007    0.0001    0.0003              27              27            0.0000            0.0000
+    CD         pct_rs_gt_rso_motor         rs_gt_rso_motor  todas   GFS      23  0.0000   0.0000  0.0000    0.0000    0.0000               0               0            0.0000            0.0000
+    CD        pct_runoff_sup_gt_pr        runoff_sup_gt_pr  todas  ERA5     327  0.5106   0.3009  0.6379    0.3903    0.6419              26               9           -0.7235            1.4714
+    CD        pct_runoff_sup_gt_pr        runoff_sup_gt_pr  todas   GFS      23  0.0000   0.0000  0.0000    0.0000    0.0000               0               0            0.0000            0.0000
+    CD    pct_i_runoff_total_gt_pr    i_runoff_total_gt_pr  todas  ERA5     327  8.7580   7.2162  6.6021    7.4589   10.3845               6               0           -9.5513           25.4972
+    CD    pct_i_runoff_total_gt_pr    i_runoff_total_gt_pr  todas   GFS      23  1.3316   1.2613  0.7126    0.9061    1.7637               0               0           -0.8411            3.6731
+    CD pct_i_sm5_muito_acima_sm100 i_sm5_muito_acima_sm100  todas  ERA5     327  0.0000   0.0000  0.0000    0.0000    0.0000               0               0            0.0000            0.0000
+    CD pct_i_sm5_muito_acima_sm100 i_sm5_muito_acima_sm100  todas   GFS      23 10.9836  12.5044  3.8475    8.9171   13.1494               3               1            5.6717           18.0221
+    CD             pct_rs_lt_003ra             rs_lt_003ra  todas  ERA5     327  0.0001   0.0000  0.0009    0.0000    0.0002               2               2            0.0000            0.0000
+    CD             pct_rs_lt_003ra             rs_lt_003ra  todas   GFS      23  0.0405   0.0000  0.0892    0.0122    0.0946               4               3           -0.0297            0.0494
+    CD     pct_runoff_sup_gt_pr_10     runoff_sup_gt_pr_10  todas  ERA5     327  0.1542   0.0438  0.2782    0.1136    0.2044              36              21           -0.2415            0.4138
+    CD     pct_runoff_sup_gt_pr_10     runoff_sup_gt_pr_10  todas   GFS      23  0.0000   0.0000  0.0000    0.0000    0.0000               0               0            0.0000            0.0000
+    CD     pct_runoff_sup_gt_pr_50     runoff_sup_gt_pr_50  todas  ERA5     327  0.0373   0.0000  0.0894    0.0263    0.0509              52              41           -0.0413            0.0689
+    CD     pct_runoff_sup_gt_pr_50     runoff_sup_gt_pr_50  todas   GFS      23  0.0000   0.0000  0.0000    0.0000    0.0000               0               0            0.0000            0.0000
+    CD       pct_runoff_sup_gt_200       runoff_sup_gt_200  todas  ERA5     327  0.0166   0.0000  0.0453    0.0113    0.0231              68              58           -0.0064            0.0106
+    CD       pct_runoff_sup_gt_200       runoff_sup_gt_200  todas   GFS      23  0.0000   0.0000  0.0000    0.0000    0.0000               0               0            0.0000            0.0000
+    CD                 pct_rs_zero                 rs_zero  todas  ERA5     327  0.0000   0.0000  0.0000    0.0000    0.0000               0               0            0.0000            0.0000
+    CD                 pct_rs_zero                 rs_zero  todas   GFS      23  0.0104   0.0000  0.0459    0.0000    0.0313               3               3            0.0000            0.0000
+
+========================================================================================================
+RESULTADO K26
+========================================================================================================
+   P    INFO     pixels da ETo divergente e do Rs acima do céu claro
+   A1   OK       dias gravados, sem buraco e sem repetição
+   A2   INFO     proveniência e versão do algoritmo
+   A3   ATENCAO  contagem por classe e confronto com a máscara do dia
+   B    ATENCAO  perfil das variáveis nos pixels entregues (A, B, C_interior)
+   B_borda INFO     perfil: fora da faixa só na C_borda (não vai às planilhas)
+   C    FALHA    invariantes físicas e limites absolutos nos pixels entregues (A, B, C_interior)
+   C_borda INFO     invariantes na C_borda (fora das planilhas; só informação)
+   G    FALHA    ETo e VPD gravados conferem com as primárias (dias ERA5 e GFS)
+   H    OK       máscara igual nas 16 bandas nos pixels entregues (A, B, C_interior)
+
+   ❌ 2 falha(s) e 2 ponto(s) de atenção. Me envie o zip.
+
+Tempo: 33 min. Nada foi gravado no Earth Engine (trava de somente leitura).
+📦 /tmp/k26_u8o91azd/K26_rodada1_20261201_091538.zip  <- me envie este zip
+   Para continuar esta rodada: suba os CSV deste zip para /tmp/k26_u8o91azd/K26_acumulado_rodada1/ antes de rodar de novo.
+   rodada 1: terminou | zip: /tmp/k26_u8o91azd/K26_rodada1_20261201_091538.zip | 09:48
+
+========================================================================================================
+SEQUÊNCIA: 33 min
+   rodada 1: terminou
+📦 /tmp/k26_u8o91azd/K26_SEQUENCIA_20261201_091538.zip  <- me envie ESTE zip (tem os 1 zips das rodadas e este log)
+{
+ "pixel_dias": 24707200,
+ "rs_zero": 170,
+ "rs_lt_003ra": 670,
+ "rs_gt_rso_motor": 25,
+ "runoff_sup_gt_pr": 117781,
+ "runoff_sup_gt_200": 3829,
+ "eto_difere": 40,
+ "dias": 350,
+ "ultimo_dia": "2026-12-16",
+ "status": {
+  "P": "INFO",
+  "A1": "OK",
+  "A2": "INFO",
+  "A3": "ATENCAO",
+  "B": "ATENCAO",
+  "B_borda": "INFO",
+  "C": "FALHA",
+  "C_borda": "INFO",
+  "G": "FALHA",
+  "H": "OK"
+ }
+}

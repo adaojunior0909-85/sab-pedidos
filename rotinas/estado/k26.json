@@ -1,22 +1,22 @@
 {
  "rotina": "k26",
- "quando": "26/11/2026 20:02",
+ "quando": "01/12/2026 09:48",
  "situacao": "conferir",
  "resumo": [
-  "345 dias de 2026 (até 2026-12-11); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK",
-  "Rs = 0 (pixels entregues, pixel-dias pesados pela máscara): 296 (antes 1150)",
-  "Rs abaixo de 3% de Ra: 280 (antes 827) · Rs acima do céu claro: 25 (antes 19)",
-  "ETo gravada diferente da recalculada (G): 40 (antes 693)",
-  "escoamento > chuva: 116731 (antes 116517) · escoamento > 200 mm: 3823 (antes 3823)",
+  "350 dias de 2026 (até 2026-12-16); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK",
+  "Rs = 0 (pixels entregues, pixel-dias pesados pela máscara): 170 (antes 296)",
+  "Rs abaixo de 3% de Ra: 670 (antes 280) · Rs acima do céu claro: 25 (antes 25)",
+  "ETo gravada diferente da recalculada (G): 40 (antes 40)",
+  "escoamento > chuva: 117781 (antes 116731) · escoamento > 200 mm: 3829 (antes 3823)",
   "C e G com FALHA são esperados (escoamento x chuva; Rs = 0 do litoral, que a leitura deixa vazio): o que importa é a tendência dos números entre uma execução e outra"
  ],
- "pasta": "rotinas/resultados/k26_rodada1/2026-11-26",
+ "pasta": "rotinas/resultados/k26_rodada1/2026-12-01",
  "detalhes": {
-  "rs_zero": 296,
-  "rs_lt_003ra": 280,
+  "rs_zero": 170,
+  "rs_lt_003ra": 670,
   "rs_gt_rso_motor": 25,
-  "runoff_sup_gt_pr": 116731,
-  "runoff_sup_gt_200": 3823,
+  "runoff_sup_gt_pr": 117781,
+  "runoff_sup_gt_200": 3829,
   "eto_difere": 40
  }
 }
