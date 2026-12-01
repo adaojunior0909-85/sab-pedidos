@@ -1,10 +1,14 @@
-# D34 (pesquisa/PROTOCOLO_D34_CASCATA.md): testes de cada etapa da cascata. Lê o asset de simulação
-# (SAB_SIM/E<k>, só leitura) nos pontos e nas bacias de 2026, mede contra as verdades de chão (INMET convencionais e
-# automáticas, telemétricas da ANA no Sul, vazão da ANA de 2026, SMAP L3) e escreve o veredito (regras fixadas antes).
+# D34/D35: testes de cada etapa da cascata com o QUADRO DE EVIDÊNCIAS (pesquisa/PROTOCOLO_D35_EVIDENCIAS.md).
+# Lê o asset de simulação (SAB_SIM/E<k>, só leitura) nos pontos e nas bacias de 2026 e mede contra as verdades de chão
+# (INMET convencionais e automáticas, telemétricas da ANA no Sul, vazão da ANA de 2026, SMAP L3), por estrato (região,
+# clima, altitude, litoral × interior, estação do ano, mês, intensidade da precipitação), com e sem os meses marcados
+# pelo controle de qualidade, estação por estação (quem melhora e quem piora), intervalo de confiança por bootstrap,
+# degraus nas divisas (grade), entre dias e na passagem 2025 → 2026. A régua do D34 sai só como referência.
 #     python pesquisa/cascata/testes.py E1        (CASCATA_SINTETICO=1: só o teste sintético)
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 import zipfile
@@ -17,85 +21,143 @@ PESQ = os.path.dirname(AQUI)
 RAIZ = os.path.dirname(PESQ)
 for p in (AQUI, PESQ, RAIZ, os.path.join(PESQ, 'escoamento'), os.path.join(PESQ, 'solo')):
     sys.path.insert(0, p)
+import estratos as X  # noqa: E402
 import sim as S  # noqa: E402
 
 CACHE = os.path.join(RAIZ, 'grandes', 'cascata')
 SAIDA = S.SAIDA
-REGS = ['Brasil'] + S.REG
 ALVO = {'E1': ['pr'], 'E2': ['rs', 'eto'], 'E3': ['u2', 'eto'], 'E4': ['esc'], 'E5': ['solo']}
 NOME_VAR = {'pr': 'precipitação', 'rs': 'radiação solar', 'u2': 'velocidade do vento a 2 m',
             'eto': 'evapotranspiração de referência', 'esc': 'escoamento (superficial + subsuperficial)',
             'solo': 'umidade volumétrica do solo (0–5 cm)'}
 UNID = {'pr': 'mm/mês', 'rs': 'MJ/m²/dia', 'u2': 'm/s', 'eto': 'mm/dia', 'esc': 'mm/mês', 'solo': 'm³/m³'}
+FONTE = {'conv': 'INMET convencionais (entraram na calibração da V1.8)', 'auto': 'INMET automáticas (entraram na calibração da V1.8)',
+         'ana': 'telemétricas da ANA no Sul (independentes)', 'smap': 'SMAP L3 (independente)',
+         'bacias': 'vazão da ANA de 2026 (independente)'}
+ESTRATOS = ['regiao', 'clima', 'altitude', 'costa', 'estacao', 'mes']
+BANDA = {'pr': 'pr_mm', 'rs': 'rs', 'u2': 'u2', 'eto': 'et_potencial', 'solo': 'soil_moisture_0_5cm_m3_m3'}
 
 
-# ---------------------------------------------------------------- medidas (puras, testadas no sintético)
+# ---------------------------------------------------------------- medidas (puras; testadas no sintético)
 def mensal(x, soma, minimo):
-    """x: codigo, data, regiao, e, s (pareados). Meses com ≥ 'minimo' dias; soma (precipitação) ou média."""
+    """x: codigo, data, e, s (+ atributos). Meses com ≥ 'minimo' dias com os dois; soma ou média."""
     x = x.dropna(subset=['e', 's'])
-    g = x.groupby(['codigo', 'regiao', x.data.dt.month.rename('mes')])
-    m = (g[['e', 's']].sum() if soma else g[['e', 's']].mean())[(g.size() >= minimo).to_numpy()]
-    return m.reset_index()
+    attrs = [c for c in ('regiao', 'clima', 'altitude', 'costa') if c in x]
+    g = x.groupby(['codigo', x.data.dt.month.rename('mes')])
+    m = (g[['e', 's']].sum() if soma else g[['e', 's']].mean())[(g.size() >= minimo).to_numpy()].reset_index()
+    if attrs:
+        m = m.merge(x.drop_duplicates('codigo')[['codigo'] + attrs], on='codigo', how='left')
+    m['estacao'] = m.mes.map(X.ESTACAO)
+    return m
 
 
-def medir_estacoes(x, soma):
-    """Por lugar: média da estação e do SAB (por mês), |viés| da soma (%) e correlação diária mediana por estação."""
+def vies(h):
+    return float(100 * (h.s.sum() / h.e.sum() - 1)) if h.e.sum() else np.nan
+
+
+def medir(x, soma):
+    """Tabela longa: estrato, valor, estações, média da verdade, média do SAB, viés (%) e correlação diária mediana."""
     m = mensal(x, soma, 28 if soma else 25)
-    r = x.dropna(subset=['e', 's']).groupby('codigo').apply(
-        lambda g: g.e.corr(g.s) if len(g) >= 200 and g.e.std() > 0 and g.s.std() > 0 else np.nan)
-    reg_de = x.drop_duplicates('codigo').set_index('codigo').regiao
-    out = {}
-    for lugar in REGS:
-        h = m if lugar == 'Brasil' else m[m.regiao == lugar]
-        rr = r if lugar == 'Brasil' else r[reg_de.reindex(r.index).to_numpy() == lugar]
-        if len(h) == 0:
+    xx = x.dropna(subset=['e', 's'])
+    r = xx.groupby('codigo').apply(lambda g: g.e.corr(g.s) if len(g) >= 200 and g.e.std() > 0 and g.s.std() > 0 else np.nan)
+    attrs = m.drop_duplicates('codigo').set_index('codigo')
+    L = []
+    grupos = [('Brasil', 'Brasil', m)] + [(t, v, h) for t in ESTRATOS if t in m for v, h in m.groupby(t) if v is not None]
+    for tipo, valor, h in grupos:
+        rr = r.reindex(h.codigo.unique())
+        L.append({'estrato': tipo, 'valor': str(valor), 'n': int(h.codigo.nunique()), 'verdade': float(h.e.mean()),
+                  'sab': float(h.s.mean()), 'vies': vies(h),
+                  'r': float(rr.median()) if tipo in ('Brasil', 'regiao', 'clima', 'altitude', 'costa') and rr.notna().any() else np.nan})
+    del attrs
+    return pd.DataFrame(L)
+
+
+def por_intensidade(x):
+    """Precipitação: viés por classe de intensidade do dia da estação, e detecção / alarme falso de dia ≥ 1 mm."""
+    x = x.dropna(subset=['e', 's'])
+    cl = pd.cut(x.e, [-0.01, 1, 10, 30, 50, 1e9], labels=['< 1 mm', '1–10 mm', '10–30 mm', '30–50 mm', '≥ 50 mm'], right=False)
+    L = [{'estrato': 'intensidade', 'valor': str(c), 'n': int(len(h)), 'verdade': float(h.e.mean()), 'sab': float(h.s.mean()),
+          'vies': vies(h), 'r': np.nan} for c, h in x.groupby(cl, observed=True)]
+    eo, so = x.e >= 1, x.s >= 1
+    L.append({'estrato': 'dias ≥ 1 mm', 'valor': 'detecção (%)', 'n': int(eo.sum()), 'verdade': np.nan, 'sab': np.nan,
+              'vies': float(100 * (eo & so).sum() / max(eo.sum(), 1)), 'r': np.nan})
+    L.append({'estrato': 'dias ≥ 1 mm', 'valor': 'alarme falso (%)', 'n': int(so.sum()), 'verdade': np.nan, 'sab': np.nan,
+              'vies': float(100 * (so & ~eo).sum() / max(so.sum(), 1)), 'r': np.nan})
+    return pd.DataFrame(L)
+
+
+def marcar_qualidade(x, viz_km=50):
+    """Meses suspeitos da ESTAÇÃO (só pelos dados dela e dos vizinhos, nunca pelo SAB), fixados antes:
+    parada (todos os dias 0 com ≥ 25 dias), persistência (mesmo valor ≥ 1 mm em ≥ 5 dias seguidos) e pico (total do
+    mês > 5 × a mediana dos vizinhos a até 50 km + 20 mm, com ≥ 3 vizinhos)."""
+    from scipy.spatial import cKDTree
+    x = x.dropna(subset=['e']).copy()
+    x['mes'] = x.data.dt.month
+    flag = set()
+    for (c, m), g in x.groupby(['codigo', 'mes']):
+        e = g.sort_values('data').e.to_numpy()
+        if len(e) >= 25 and (e == 0).all():
+            flag.add((c, m))
+        run = 1
+        for a, b in zip(e[:-1], e[1:]):
+            run = run + 1 if (a == b and a >= 1) else 1
+            if run >= 5:
+                flag.add((c, m))
+                break
+    tot = x.groupby(['codigo', 'mes']).e.sum().reset_index()
+    pos = x.drop_duplicates('codigo').set_index('codigo')[['lat', 'lon']]
+    for m, g in tot.groupby('mes'):
+        p = pos.reindex(g.codigo).to_numpy()
+        ok = np.isfinite(p).all(1)
+        g, p = g[ok], p[ok]
+        if len(g) < 4:
             continue
-        out[lugar] = {'n': int(h.codigo.nunique()), 'estacao': float(h.e.mean()), 'sab': float(h.s.mean()),
-                      'vies': float(100 * (h.s.sum() / h.e.sum() - 1)) if h.e.sum() else np.nan,
-                      'r': float(rr.median()) if rr.notna().any() else np.nan}
-    return out
+        t = cKDTree(np.c_[p[:, 0] * 111, p[:, 1] * 111 * np.cos(np.radians(p[:, 0]))])
+        for k, viz in enumerate(t.query_ball_point(t.data, viz_km)):
+            viz = [v for v in viz if v != k]
+            if len(viz) >= 3 and g.e.iloc[k] > 5 * np.median(g.e.iloc[viz]) + 20:
+                flag.add((g.codigo.iloc[k], m))
+    return flag
 
 
-def veredito_alvo(antes, depois):
-    """Regra do protocolo para a variável corrigida na etapa (antes/depois: saída de medir_*)."""
-    b0, b1 = antes.get('Brasil'), depois.get('Brasil')
-    if not b0 or not b1:
-        return 'sem dados', []
-    mot = []
-    piora = abs(b1['vies']) > abs(b0['vies']) + 1
-    for lugar in S.REG:
-        if lugar in antes and lugar in depois and abs(depois[lugar]['vies']) > abs(antes[lugar]['vies']) + 3:
-            piora = True
-            mot.append(f"{lugar}: {abs(antes[lugar]['vies']):.1f}% → {abs(depois[lugar]['vies']):.1f}%")
-    if piora:
-        return 'piora', [f"Brasil: {abs(b0['vies']):.1f}% → {abs(b1['vies']):.1f}%"] + mot
-    if abs(b1['vies']) <= abs(b0['vies']) - 1 and not (b1['r'] < b0['r'] - 0.01):
-        return 'melhora', [f"Brasil: {abs(b0['vies']):.1f}% → {abs(b1['vies']):.1f}%"]
-    return 'neutra', [f"Brasil: {abs(b0['vies']):.1f}% → {abs(b1['vies']):.1f}%"]
+def por_estacao(x, soma):
+    """Uma linha por estação: Σ verdade e Σ SAB nos meses completos (para quem melhora e quem piora)."""
+    m = mensal(x, soma, 28 if soma else 25)
+    return m.groupby('codigo').agg(e=('e', 'sum'), s=('s', 'sum'), meses=('mes', 'size'))
 
 
-def efeito(antes, depois):
-    """Efeito colateral: 'sem efeito' se nada mudar mais de 0,5 ponto (|viés|) ou 0,005 (correlação)."""
-    ds = []
-    for lugar in REGS:
-        if lugar in antes and lugar in depois:
-            dv = abs(depois[lugar]['vies']) - abs(antes[lugar]['vies'])
-            dr = (depois[lugar]['r'] - antes[lugar]['r']) if np.isfinite(antes[lugar]['r']) and np.isfinite(depois[lugar]['r']) else 0
-            if abs(dv) > 0.5 or abs(dr) > 0.005:
-                ds.append(f"{lugar}: |viés| {dv:+.1f} ponto(s), r {dr:+.3f}")
-    return ('sem efeito', []) if not ds else ('efeito', ds)
+def ic_mudanca(a, b, n=1000, semente=20261201):
+    """IC 95% da mudança no |viés| (pontos) do conjunto, sorteando estações; a, b: por_estacao de duas etapas."""
+    j = a.join(b, lsuffix='_a', rsuffix='_b', how='inner')
+    j = j[j.meses_a == j.meses_b]
+    if len(j) < 5:
+        return np.nan, np.nan, np.nan
+    f = lambda h: abs(100 * (h.s_b.sum() / h.e_b.sum() - 1)) - abs(100 * (h.s_a.sum() / h.e_a.sum() - 1))  # noqa: E731
+    rng = np.random.default_rng(semente)
+    v = [f(j.iloc[rng.integers(0, len(j), len(j))]) for _ in range(n)]
+    return f(j), *np.percentile(v, [2.5, 97.5])
 
 
 def maior_salto(serie):
-    """Maior salto (%) de um dia para o outro numa série diária de razões (etapa ÷ anterior)."""
     s = serie.dropna()
     s = s[s > 0]
     return float(100 * np.abs(np.diff(np.log(s.to_numpy()))).max()) if len(s) > 1 else 0.0
 
 
+def degrau_divisas(razao, regiao):
+    """Mediana de |Δ log| entre pixels vizinhos de regiões diferentes ÷ a de vizinhos da mesma região (≈ 1: sem degrau)."""
+    a = np.log(np.where(razao > 0, razao, np.nan))
+    d_h, d_v = np.abs(a[:, 1:] - a[:, :-1]), np.abs(a[1:, :] - a[:-1, :])
+    b_h, b_v = regiao[:, 1:] != regiao[:, :-1], regiao[1:, :] != regiao[:-1, :]
+    ok_h = (regiao[:, 1:] > 0) & (regiao[:, :-1] > 0) & np.isfinite(d_h)
+    ok_v = (regiao[1:, :] > 0) & (regiao[:-1, :] > 0) & np.isfinite(d_v)
+    borda = np.r_[d_h[b_h & ok_h], d_v[b_v & ok_v]]
+    dentro = np.r_[d_h[~b_h & ok_h], d_v[~b_v & ok_v]]
+    return float(100 * np.median(borda)) if len(borda) else np.nan, float(100 * np.median(dentro)) if len(dentro) else np.nan
+
+
 # ---------------------------------------------------------------- dados
 def restaurar(pastas):
-    """Baixa os artefatos 'grandes-*' uma vez e extrai só as pastas pedidas (as que ainda não existem)."""
     if os.environ.get('GITHUB_ACTIONS') != 'true':
         return
     repo = os.environ['GITHUB_REPOSITORY']
@@ -115,54 +177,47 @@ def restaurar(pastas):
 
 def pontos():
     import d23_validacao_diaria as D
+    import d13_etapaB as B13
     meta, _ = D.estacoes_diario()
-    c = meta.assign(codigo='c:' + meta.codigo.astype(str))[['codigo', 'lat', 'lon', 'regiao']]
+    c = meta.assign(codigo='c:' + meta.codigo.astype(str))[['codigo', 'lat', 'lon', 'alt', 'regiao']]
     a = pd.read_csv(os.path.join(PESQ, 'dados', 'd24', 'estacoes.csv'), dtype={'codigo': str})
-    a = a.assign(codigo='a:' + a.codigo)[['codigo', 'lat', 'lon', 'regiao']]
+    a = a.assign(codigo='a:' + a.codigo)[['codigo', 'lat', 'lon', 'alt', 'regiao']]
     n = pd.read_csv(os.path.join(RAIZ, 'grandes', 'd32', 'estacoes.csv'), dtype={'codigo': str})
     usadas = set(pd.read_csv(os.path.join(PESQ, 'resultados_d32', 'estacao_mes.csv'), dtype={'codigo': str}).codigo)
-    n = n[n.codigo.isin(usadas)].assign(codigo=lambda d: 'n:' + d.codigo, regiao='Sul')[['codigo', 'lat', 'lon', 'regiao']]
-    sm = pd.DataFrame(json.load(open(os.path.join(PESQ, 'resultados_d9b', 'pontos.json'))))
-    import d13_analise as A13
-    sm = sm.assign(codigo='s:' + sm.ponto.astype(str), regiao=sm.uf.str.upper().map(A13.D.REGIAO_UF)
-                   if hasattr(A13, 'D') else 'Brasil')[['codigo', 'lat', 'lon', 'regiao']]
-    return pd.concat([c, a, n, sm], ignore_index=True)
+    n = n[n.codigo.isin(usadas)].assign(codigo=lambda d: 'n:' + d.codigo, regiao='Sul', alt=np.nan)[['codigo', 'lat', 'lon', 'alt', 'regiao']]
+    sp_ = pd.DataFrame(json.load(open(os.path.join(PESQ, 'resultados_d9b', 'pontos.json'))))
+    sp_ = sp_.merge(B13.pontos(), on='ponto', how='left')
+    sm = sp_.assign(codigo='s:' + sp_.ponto.astype(str), alt=np.nan)[['codigo', 'lat', 'lon', 'alt', 'regiao']]
+    p = pd.concat([c, a, n, sm], ignore_index=True)
+    e = X.estratos(p.lat, p.lon, p.alt)
+    return p.assign(clima=e['clima'], costa=e['costa'], altitude=e['altitude'])
 
 
-def extrair(ee, etapa, pts):
-    """Valores diários do asset da etapa nos pontos (cache em grandes/cascata/<etapa>/)."""
-    pasta = os.path.join(CACHE, etapa)
+def extrair(ee, colecao, pasta, pts, grupos, anos_meses):
     os.makedirs(pasta, exist_ok=True)
-    grupos = {'c': ['pr_mm', 'rs', 'u2', 'et_potencial', 'runoff_sup_mm'], 'a': ['pr_mm'], 'n': ['pr_mm'],
-              's': ['soil_moisture_0_5cm_m3_m3']}
-    col = ee.ImageCollection(f'{S.SIM}/{etapa}')
+    col = ee.ImageCollection(colecao) if isinstance(colecao, str) else colecao
     partes = []
     for g, bandas in grupos.items():
         p = pts[pts.codigo.str.startswith(g + ':')].reset_index(drop=True)
-        for mes in range(1, 13):
+        for (ano, mes, d0, d1) in anos_meses:
             for k in range(0, len(p), 400):
-                arq = os.path.join(pasta, f'{g}_{mes:02d}_{k // 400:02d}.csv.gz')
+                arq = os.path.join(pasta, f'{g}_{ano}{mes:02d}_{k // 400:02d}.csv.gz')
                 if not os.path.exists(arq):
-                    ini = ee.Date.fromYMD(2026, mes, 1)
-                    c = col.filterDate(ini, ini.advance(1, 'month')).select(bandas)
-                    if c.size().getInfo() == 0:
-                        pd.DataFrame(columns=['codigo', 'data', 'banda', 'v']).to_csv(arq, index=False)
-                        continue
-                    fc = ee.FeatureCollection([ee.Feature(ee.Geometry.Point([r.lon, r.lat]), {'codigo': r.codigo})
-                                               for r in p.iloc[k:k + 400].itertuples()])
-                    res = c.toBands().reduceRegions(collection=fc, reducer=ee.Reducer.first(), crs='EPSG:4326',
-                                                    crsTransform=S.TRANSFORM, tileScale=4).getInfo()['features']
+                    c = col.filterDate(f'{ano}-{mes:02d}-{d0:02d}', ee.Date.fromYMD(ano, mes, d1).advance(1, 'day')).select(bandas)
                     L = []
-                    for f in res:
-                        pr = f['properties']
-                        for nome, v in pr.items():
-                            if nome == 'codigo' or v is None:
-                                continue
-                            dia, banda = nome[:8], nome[9:]
-                            L.append((pr['codigo'], dia, banda, float(v)))
+                    if c.size().getInfo() > 0:
+                        fc = ee.FeatureCollection([ee.Feature(ee.Geometry.Point([r.lon, r.lat]), {'codigo': r.codigo})
+                                                   for r in p.iloc[k:k + 400].itertuples()])
+                        res = c.toBands().reduceRegions(collection=fc, reducer=ee.Reducer.first(), crs='EPSG:4326',
+                                                        crsTransform=S.TRANSFORM, tileScale=4).getInfo()['features']
+                        for f in res:
+                            pr = f['properties']
+                            for nome, v in pr.items():
+                                m_ = re.match(r'.*?(\d{8})_(.+)$', nome)
+                                if nome != 'codigo' and v is not None and m_:
+                                    L.append((pr['codigo'], m_.group(1), m_.group(2), float(v)))
                     pd.DataFrame(L, columns=['codigo', 'data', 'banda', 'v']).to_csv(arq, index=False)
                 partes.append(pd.read_csv(arq, dtype={'data': str}))
-        print(f'   {etapa} {g}: pronto', flush=True)
     x = pd.concat(partes, ignore_index=True)
     x['data'] = pd.to_datetime(x.data, format='%Y%m%d', errors='coerce')
     return x.dropna(subset=['data']).pivot_table(index=['codigo', 'data'], columns='banda', values='v').reset_index()
@@ -188,148 +243,236 @@ def bacias_mensal(ee, etapa, ids):
             L += [{'id': f['properties']['id'], 'mes': mes, **{k: f['properties'].get(k) for k in
                                                                 ('pr_mm', 'runoff_sup_mm', 'runoff_sub_mm')}} for f in res]
     b = pd.DataFrame(L)
+    os.makedirs(os.path.dirname(arq), exist_ok=True)
     b.to_csv(arq, index=False)
     return b
+
+
+def grade_regiao(ee):
+    est = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM0_NAME', 'Brazil'))
+    img = ee.Image(0).toFloat()
+    for k, (reg, ufs) in enumerate(S.UFS.items(), 1):
+        img = img.paint(est.filter(ee.Filter.inList('ADM1_NAME', ufs)), k)
+    return img.rename('reg')
+
+
+def pixels(ee, img):
+    G = {'dimensions': {'width': 394, 'height': 394}, 'crsCode': 'EPSG:4326',
+         'affineTransform': {'scaleX': S.TRANSFORM[0], 'shearX': 0, 'translateX': S.TRANSFORM[2], 'shearY': 0,
+                             'scaleY': S.TRANSFORM[4], 'translateY': S.TRANSFORM[5]}}
+    a = ee.data.computePixels({'expression': img, 'fileFormat': 'NUMPY_NDARRAY', 'grid': G})
+    return {n: np.array(a[n], float) for n in a.dtype.names}
 
 
 # ---------------------------------------------------------------- etapa
 def medir_etapa(etapa):
     ee = S._ee()
-    restaurar({'d23', 'd24', 'd32', 'd33', 'cascata'})
+    import d13_etapaB as B13
+    restaurar({'d23', 'd24', 'd32', 'd33', 'cascata', os.path.relpath(B13.GRANDES, os.path.join(RAIZ, 'grandes')).split('/')[0]})
     import d23_validacao_diaria as D
     pts = pontos()
-    reg = pts.set_index('codigo').regiao
-    v = extrair(ee, etapa, pts)
-    v['regiao'] = v.codigo.map(reg)
-    M = {}
-    # INMET convencionais
+    meses = [(2026, m, 1, [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]) for m in range(1, 13)]
+    grupos = {'c': ['pr_mm', 'rs', 'u2', 'et_potencial'], 'a': ['pr_mm'], 'n': ['pr_mm'], 's': ['soil_moisture_0_5cm_m3_m3']}
+    v = extrair(ee, f'{S.SIM}/{etapa}', os.path.join(CACHE, etapa), pts, grupos, meses)
+    v = v.merge(pts, on='codigo', how='left')
+    T, EST, QC = [], {}, {}
+
+    def juntar(fonte, var, x, soma):
+        x = x.dropna(subset=['e', 's'])
+        if fonte in ('conv', 'auto', 'ana') and var == 'pr':
+            flag = marcar_qualidade(x)
+            QC[fonte] = len(flag)
+            limpo = x[[(c, d.month) not in flag for c, d in zip(x.codigo, x.data)]]
+            t = medir(limpo, soma).assign(qc='sem os meses marcados')
+            T.append(pd.concat([t, por_intensidade(limpo).assign(qc='sem os meses marcados')]).assign(fonte=fonte, var=var))
+            T.append(medir(x, soma).query("estrato == 'Brasil'").assign(qc='com tudo', fonte=fonte, var=var))
+            x = limpo
+        else:
+            T.append(medir(x, soma).assign(qc='com tudo', fonte=fonte, var=var))
+        EST[f'{fonte}:{var}'] = por_estacao(x, soma)
+
     meta, est = D.estacoes_diario()
     est = est[est.data.dt.year == 2026].assign(codigo='c:' + est.codigo.astype(str))
-    c = v[v.codigo.str.startswith('c:')].merge(est, on=['codigo', 'data'], how='inner')
-    for var, col_s, col_e, soma in (('pr', 'pr_mm', 'chuva', True), ('rs', 'rs', 'rs', False), ('u2', 'u2', 'u2', False),
-                                    ('eto', 'et_potencial', 'eto', False)):
-        if col_s in c and col_e in c:
-            M[f'conv:{var}'] = medir_estacoes(c.rename(columns={col_e: 'e', col_s: 's'})[['codigo', 'data', 'regiao', 'e', 's']], soma)
-    # INMET automáticas (estação D ↔ grade D+1, D24)
+    c = v[v.codigo.str.startswith('c:')].merge(est, on=['codigo', 'data'])
+    for var, cs, ce, soma in (('pr', 'pr_mm', 'chuva', True), ('rs', 'rs', 'rs', False), ('u2', 'u2', 'u2', False),
+                              ('eto', 'et_potencial', 'eto', False)):
+        if cs in c and ce in c:
+            juntar('conv', var, c.rename(columns={ce: 'e', cs: 's'}), soma)
     au = pd.read_csv(os.path.join(RAIZ, 'grandes', 'd24', 'estacoes', '2026.csv.gz'), dtype={'codigo': str}, parse_dates=['data'])
     au = au.assign(codigo='a:' + au.codigo, data=au.data + pd.Timedelta(days=1)).rename(columns={'chuva': 'e'})
-    a = v[v.codigo.str.startswith('a:')].merge(au, on=['codigo', 'data']).rename(columns={'pr_mm': 's'})
-    M['auto:pr'] = medir_estacoes(a[['codigo', 'data', 'regiao', 'e', 's']], True)
-    # telemétricas da ANA no Sul (D32; sai o mês de estação parada)
+    juntar('auto', 'pr', v[v.codigo.str.startswith('a:')].merge(au, on=['codigo', 'data']).rename(columns={'pr_mm': 's'}), True)
     L = []
     for arq in glob.glob(os.path.join(RAIZ, 'grandes', 'd32', 'ana', '*.json')):
-        cod = os.path.basename(arq).split('_')[0]
-        L += [('n:' + cod, d, x) for d, x in json.load(open(arq)).items()]
-    an = pd.DataFrame(L, columns=['codigo', 'data', 'e'])
-    an['data'] = pd.to_datetime(an.data)
-    n = v[v.codigo.str.startswith('n:')].merge(an, on=['codigo', 'data']).rename(columns={'pr_mm': 's'})
-    mm = n.groupby(['codigo', n.data.dt.month])[['e', 's']].sum()
-    parada = {k for k, r in mm.iterrows() if r.e < 1 and r.s >= 50}
-    n = n[[(cc, d.month) not in parada for cc, d in zip(n.codigo, n.data)]]
-    M['ana:pr'] = medir_estacoes(n[['codigo', 'data', 'regiao', 'e', 's']], True)
-    # bacias × vazão de 2026 (D33)
+        L += [('n:' + os.path.basename(arq).split('_')[0], d, x) for d, x in json.load(open(arq)).items()]
+    an = pd.DataFrame(L, columns=['codigo', 'data', 'e']).assign(data=lambda d: pd.to_datetime(d.data))
+    juntar('ana', 'pr', v[v.codigo.str.startswith('n:')].merge(an, on=['codigo', 'data']).rename(columns={'pr_mm': 's'}), True)
+    extra = {}
+    try:
+        d13, _ = B13.carregar()
+        d13 = d13[d13.data.dt.year == 2026].assign(codigo='s:' + d13.ponto.astype(str)).merge(B13.pontos(), on='ponto', how='left')
+        s = v[v.codigo.str.startswith('s:')].merge(d13[['codigo', 'data', 'smap3', 'porosidade']], on=['codigo', 'data'])
+        juntar('smap', 'solo', s.rename(columns={'smap3': 'e', 'soil_moisture_0_5cm_m3_m3': 's'}), False)
+        s = s.dropna(subset=['smap3', 'soil_moisture_0_5cm_m3_m3'])
+        ub = s.groupby('codigo').apply(lambda g: ((g.soil_moisture_0_5cm_m3_m3 - g.soil_moisture_0_5cm_m3_m3.mean())
+                                                  - (g.smap3 - g.smap3.mean())).std() if len(g) >= 20 else np.nan)
+        extra['ubRMSE mediano da umidade do solo contra o SMAP L3 (m³/m³)'] = float(ub.median())
+        extra['dias-ponto com umidade do solo acima da porosidade (%)'] = float(100 * (s.soil_moisture_0_5cm_m3_m3 > s.porosidade + 1e-6).mean())
+    except Exception as e:  # noqa: BLE001
+        extra['SMAP: não deu'] = str(e)[:150]
+    # bacias × vazão de 2026
     q = pd.read_csv(os.path.join(RAIZ, 'grandes', 'd33', 'vazao_2026.csv'))
     bac = pd.read_csv(os.path.join(PESQ, 'dados', 'camels_d12', 'bacias.csv'))
-    import d12_tabela as T
-    bac['regiao'] = T.regiao_ibge(bac)
+    import d12_tabela as TB
+    bac['regiao'] = TB.regiao_ibge(bac)
+    eb = X.estratos(bac.gauge_lat, bac.gauge_lon)
+    bac = bac.assign(clima=eb['clima'], costa=eb['costa'])
     b = bacias_mensal(ee, etapa, set(q.id.astype(int))).merge(q, on=['id', 'mes']) \
-        .merge(bac[['gauge_id', 'regiao']].rename(columns={'gauge_id': 'id'}), on='id')
+        .merge(bac[['gauge_id', 'regiao', 'clima', 'costa', 'gauge_region']].rename(columns={'gauge_id': 'id'}), on='id')
     b['esc'] = b.runoff_sup_mm + b.runoff_sub_mm
     por = b.groupby('id').filter(lambda g: len(g) >= 6).groupby('id').agg(
-        e=('q26_mm', 'sum'), s=('esc', 'sum'), regiao=('regiao', 'first'))
-    M['bacias:esc'] = {}
-    for lugar in REGS:
-        h = por if lugar == 'Brasil' else por[por.regiao == lugar]
-        if len(h):
+        e=('q26_mm', 'sum'), s=('esc', 'sum'), regiao=('regiao', 'first'), clima=('clima', 'first'),
+        costa=('costa', 'first'), bacia=('gauge_region', 'first'), meses=('mes', 'size'))
+    LB = []
+    for tipo in ('Brasil', 'regiao', 'clima', 'costa', 'bacia'):
+        for valor, h in ([('Brasil', por)] if tipo == 'Brasil' else por.groupby(tipo)):
             vb = 100 * (h.s / h.e.replace(0, np.nan) - 1)
-            M['bacias:esc'][lugar] = {'n': int(len(h)), 'estacao': float(h.e.mean()), 'sab': float(h.s.mean()),
-                                      'vies': float(vb.abs().median()), 'r': np.nan}
-    M['bacias:esc_acima_pr_%'] = float(100 * (b.esc > b.pr_mm + 0.01).mean())
-    # SMAP L3 de 2026 (D13) e porosidade
-    try:
-        import d13_etapaB as B13
-        d, _ = B13.carregar()
-        d = d[d.data.dt.year == 2026].assign(codigo='s:' + d.ponto.astype(str))
-        s = v[v.codigo.str.startswith('s:')].merge(d[['codigo', 'data', 'smap3', 'porosidade']], on=['codigo', 'data'])
-        s = s.dropna(subset=['smap3', 'soil_moisture_0_5cm_m3_m3'])
-        ub = s.groupby('codigo').apply(lambda g: (g.soil_moisture_0_5cm_m3_m3 - g.soil_moisture_0_5cm_m3_m3.mean()
-                                                  - (g.smap3 - g.smap3.mean())).std() if len(g) >= 20 else np.nan)
-        M['smap:solo'] = {'Brasil': {'n': int(ub.notna().sum()), 'estacao': float(s.smap3.mean()),
-                                     'sab': float(s.soil_moisture_0_5cm_m3_m3.mean()),
-                                     'vies': float(100 * (s.soil_moisture_0_5cm_m3_m3.mean() / s.smap3.mean() - 1)),
-                                     'r': float('nan')}}
-        M['smap:ubrmse_m3m3'] = float(ub.median())
-        M['smap:acima_porosidade_%'] = float(100 * (s.soil_moisture_0_5cm_m3_m3 > s.porosidade + 1e-6).mean())
-    except Exception as e:  # noqa: BLE001
-        M['smap:erro'] = str(e)[:200]
-    # degraus no tempo (razão etapa ÷ anterior, média diária por região, nos pontos das convencionais)
+            LB.append({'estrato': tipo, 'valor': str(valor), 'n': int(len(h)), 'verdade': float(h.e.mean()),
+                       'sab': float(h.s.mean()), 'vies': float(vb.median()), 'r': np.nan})
+    T.append(pd.DataFrame(LB).assign(qc='com tudo', fonte='bacias', var='esc'))
+    EST['bacias:esc'] = por[['e', 's', 'meses']]
+    extra['bacia-meses com escoamento acima da precipitação (%)'] = float(100 * (b.esc > b.pr_mm + 0.01).mean())
+    # degraus: entre dias (pontos), nas divisas (grade) e na passagem 2025 → 2026 (pontos)
     k = S.ETAPAS.index(etapa)
+    deg = {}
     if k >= 1:
-        ant = pd.concat([pd.read_csv(a_, dtype={'data': str}) for a_ in glob.glob(os.path.join(CACHE, S.ETAPAS[k - 1], 'c_*.csv.gz'))])
-        ant['data'] = pd.to_datetime(ant.data, format='%Y%m%d', errors='coerce')
-        ant = ant.pivot_table(index=['codigo', 'data'], columns='banda', values='v').reset_index()
+        ant = extrair(ee, f'{S.SIM}/{S.ETAPAS[k - 1]}', os.path.join(CACHE, S.ETAPAS[k - 1]), pts,
+                      {'c': grupos['c']}, meses)
         j = v[v.codigo.str.startswith('c:')].merge(ant, on=['codigo', 'data'], suffixes=('', '_ant'))
-        M['degraus'] = {}
-        for banda in ('pr_mm', 'rs', 'u2', 'et_potencial'):
-            if banda in j and banda + '_ant' in j:
-                for lugar, h in j.groupby('regiao'):
-                    serie = h.groupby('data')[banda].mean() / h.groupby('data')[banda + '_ant'].mean()
-                    M['degraus'][f'{banda}|{lugar}'] = maior_salto(serie)
-    return M
+        for banda in grupos['c']:
+            for lugar, h in j.groupby('regiao'):
+                sr = h.groupby('data')[banda].mean() / h.groupby('data')[banda + '_ant'].mean()
+                deg[f'dia a dia · {banda} · {lugar}'] = maior_salto(sr)
+        try:
+            col_a, col_b = ee.ImageCollection(f'{S.SIM}/{S.ETAPAS[k - 1]}'), ee.ImageCollection(f'{S.SIM}/{etapa}')
+            bandas = ['pr_mm', 'rs', 'u2', 'et_potencial', 'runoff_sup_mm', 'runoff_sub_mm', 'soil_moisture_0_5cm_m3_m3']
+            img = col_b.select(bandas).mean().divide(col_a.select(bandas).mean().max(1e-6)).addBands(grade_regiao(ee))
+            px = pixels(ee, img)
+            for banda in bandas:
+                borda, dentro = degrau_divisas(px[banda], px['reg'].astype(int))
+                deg[f'divisas · {banda}'] = (borda, dentro)
+        except Exception as e:  # noqa: BLE001
+            deg['divisas: não deu'] = str(e)[:150]
+    try:
+        import sab_pedido as sp
+        import escoamento_camels as ec
+        dez = extrair(ee, ee.ImageCollection(sp.SAB).filterDate('2025-12-17', '2026-01-01').map(ec.padronizar),
+                      os.path.join(CACHE, 'sab_v1_dez2025'), pts, {'c': grupos['c']}, [(2025, 12, 17, 31)])
+        jan = v[v.codigo.str.startswith('c:') & (v.data <= '2026-01-15')]
+        e25 = D.estacoes_diario()[1]
+        e25 = e25.assign(codigo='c:' + e25.codigo.astype(str))
+        for banda, ce in (('pr_mm', 'chuva'), ('rs', 'rs'), ('u2', 'u2'), ('et_potencial', 'eto')):
+            for lugar in ['Brasil'] + S.REG:
+                sel = (lambda d: d) if lugar == 'Brasil' else (lambda d, L_=lugar: d[d.regiao == L_])
+                a_ = sel(dez.merge(pts, on='codigo'))[banda].mean()
+                b_ = sel(jan)[banda].mean()
+                ee_a = sel(e25[e25.data.between('2025-12-17', '2025-12-31')].merge(pts, on='codigo'))[ce].mean()
+                ee_b = sel(e25[e25.data.between('2026-01-01', '2026-01-15')].merge(pts, on='codigo'))[ce].mean()
+                if all(np.isfinite([a_, b_, ee_a, ee_b])) and min(a_, b_, ee_a, ee_b) > 0:
+                    deg[f'2025 → 2026 · {banda} · {lugar}'] = float(100 * (np.log(b_ / a_) - np.log(ee_b / ee_a)))
+    except Exception as e:  # noqa: BLE001
+        deg['2025 → 2026: não deu'] = str(e)[:150]
+    return pd.concat(T, ignore_index=True), EST, extra, deg, QC
 
 
-def relatar(etapa, M):
+def relatar(etapa, T, EST, extra, deg, QC):
     os.makedirs(SAIDA, exist_ok=True)
-    json.dump(M, open(os.path.join(SAIDA, f'metricas_{etapa}.json'), 'w'), indent=1, default=float)
+    pasta = os.path.join(SAIDA, etapa)
+    os.makedirs(pasta, exist_ok=True)
+    T.to_csv(os.path.join(pasta, 'medidas.csv'), index=False)
+    for k_, e_ in EST.items():
+        e_.to_csv(os.path.join(pasta, f"estacoes_{k_.replace(':', '_')}.csv"))
+    json.dump({'extra': extra, 'degraus': deg, 'qc': QC}, open(os.path.join(pasta, 'outros.json'), 'w'), indent=1, default=str)
     k = S.ETAPAS.index(etapa)
-    ant = json.load(open(os.path.join(SAIDA, f'metricas_{S.ETAPAS[k - 1]}.json'))) if k >= 1 else None
-    L = [f'# D34, etapa {etapa}: {S.NOMES[etapa]} (asset `{S.SIM}/{etapa}`, 2026)', '']
-    for chave, x in M.items():
-        if not isinstance(x, dict) or chave == 'degraus' or not x:
-            continue
-        fonte, var = chave.split(':')
-        L += [f'## {NOME_VAR.get(var, var).capitalize()} × {fonte}', '',
-              f'| Lugar | Pontos | Verdade | SAB nesta etapa | |viés| antes → agora | Correlação antes → agora |',
-              '|---|---|---|---|---|---|']
-        for lugar, z in x.items():
-            a0 = ant.get(chave, {}).get(lugar) if ant else None
-            u = UNID.get(var, '')
-            L.append(f"| {lugar} | {z['n']} | {z['estacao']:.2f} {u} | {z['sab']:.2f} {u} ({z['vies']:+.1f}%) | "
-                     + (f"{abs(a0['vies']):.1f}% → {abs(z['vies']):.1f}%" if a0 else '—') + ' | '
-                     + (f"{a0['r']:.3f} → {z['r']:.3f}" if a0 and np.isfinite(a0['r']) and np.isfinite(z['r']) else '—') + ' |')
-        L.append('')
-    nomes = {'bacias:esc_acima_pr_%': 'bacia-meses com escoamento acima da precipitação (%)',
-             'smap:acima_porosidade_%': 'dias-ponto com umidade do solo acima da porosidade (%)',
-             'smap:ubrmse_m3m3': 'ubRMSE mediano da umidade do solo contra o SMAP L3 (m³/m³)'}
-    for chave, nome in nomes.items():
-        if chave in M:
-            L.append(f"- {nome}: {M[chave]:.3f}" + (f" (antes {ant[chave]:.3f})" if ant and chave in ant else ''))
-    if M.get('degraus'):
-        alertas = {k_: v_ for k_, v_ in M['degraus'].items() if v_ > 5}
-        L += ['', '## Degraus no tempo (razão etapa ÷ anterior, maior salto de um dia para o outro)', '',
-              (f'⚠️ {len(alertas)} alerta(s) acima de 5%: ' + '; '.join(f'{k_} {v_:.1f}%' for k_, v_ in alertas.items())
-               if alertas else f"Sem salto acima de 5% (maior: {max(M['degraus'].values()):.2f}%).")]
-    ver = []
-    if ant:
-        for chave, x in M.items():
-            if not isinstance(x, dict) or chave == 'degraus' or chave not in ant:
-                continue
-            var = chave.split(':')[1]
-            if var in ALVO.get(etapa, []):
-                v_, mot = veredito_alvo(ant[chave], x)
-                ver.append(f"- **{NOME_VAR[var]} × {chave.split(':')[0]} (corrigida): {v_}** — " + '; '.join(mot))
+    ant = S.ETAPAS[k - 1] if k >= 1 else None
+    TA = pd.read_csv(os.path.join(SAIDA, ant, 'medidas.csv')) if ant and os.path.exists(os.path.join(SAIDA, ant, 'medidas.csv')) else None
+    L = [f'# D34/D35, etapa {etapa}: {S.NOMES[etapa]} (asset `{S.SIM}/{etapa}`, 2026)', '',
+         'Cada célula: média da verdade e do SAB (com unidade) e o viés da soma (%); "antes" = etapa anterior. '
+         'Sem régua de passar ou não passar: o quadro é para a decisão do responsável.', '']
+    ficha = []
+    for (fonte, var), h in T.groupby(['fonte', 'var'], sort=False):
+        u = UNID.get(var, '')
+        L += [f'## {NOME_VAR.get(var, var).capitalize()} × {FONTE.get(fonte, fonte)}', '',
+              '| Estrato | Valor | Pontos | Verdade | SAB agora | |viés| antes → agora | Correlação antes → agora |',
+              '|---|---|---|---|---|---|---|']
+        melhora = piora = 0
+        pior = (None, 0)
+        for r in h.itertuples():
+            a0 = None
+            if TA is not None:
+                a0 = TA[(TA.fonte == fonte) & (TA['var'] == var) & (TA.estrato == r.estrato) & (TA.valor == r.valor) & (TA.qc == r.qc)]
+                a0 = a0.iloc[0] if len(a0) else None
+            muda = (abs(r.vies) - abs(a0.vies)) if a0 is not None and np.isfinite(a0.vies) else np.nan
+            conta = np.isfinite(muda) and r.estrato not in ('Brasil', 'dias ≥ 1 mm') and \
+                (fonte not in ('conv', 'auto', 'ana') or var != 'pr' or r.qc == 'sem os meses marcados')
+            if conta:
+                melhora += muda < -0.5
+                piora += muda > 0.5
+                if muda > pior[1]:
+                    pior = (f'{r.estrato} {r.valor}', muda)
+            tag = ' (com os meses marcados)' if (r.qc == 'com tudo' and fonte in ('conv', 'auto', 'ana') and var == 'pr') else ''
+            u = 'mm/dia' if r.estrato == 'intensidade' else UNID.get(var, '')
+            ver = f"{r.verdade:.2f} {u}" if np.isfinite(r.verdade) else '—'
+            sab = f"{r.sab:.2f} {u} ({r.vies:+.1f}%)" if np.isfinite(r.sab) else f'{r.vies:.1f}'
+            L.append(f"| {r.estrato}{tag} | {r.valor} | {r.n} | {ver} | {sab} | "
+                     + (f"{abs(a0.vies):.1f}% → {abs(r.vies):.1f}%" if a0 is not None and np.isfinite(a0.vies) else '—') + ' | '
+                     + (f"{a0.r:.3f} → {r.r:.3f}" if a0 is not None and np.isfinite(a0.r) and np.isfinite(r.r) else '—') + ' |')
+        # estação por estação e intervalo de confiança
+        chave = f'{fonte}:{var}'
+        txt = ''
+        arq_a = os.path.join(SAIDA, ant, f"estacoes_{chave.replace(':', '_')}.csv") if ant else None
+        if arq_a and os.path.exists(arq_a) and chave in EST:
+            a = pd.read_csv(arq_a, index_col=0)
+            a.index = a.index.astype(str)
+            b = EST[chave].copy()
+            b.index = b.index.astype(str)
+            j = a.join(b, lsuffix='_a', rsuffix='_b', how='inner')
+            va, vb = (100 * (j.s_a / j.e_a.replace(0, np.nan) - 1)).abs(), (100 * (j.s_b / j.e_b.replace(0, np.nan) - 1)).abs()
+            d, lo, hi = ic_mudanca(a, b)
+            piores = (vb - va).sort_values(ascending=False).head(8)
+            txt = (f"Pontos: {int(((vb - va) < -0.5).sum())} melhoram, {int(((vb - va) > 0.5).sum())} pioram (> 0,5 ponto), de {len(j)}. "
+                   f"Mudança no |viés| do conjunto: {d:+.1f} pontos (IC 95% {lo:+.1f} a {hi:+.1f})."
+                   + (' Os que mais pioram: ' + ', '.join(f'{i} ({x_:+.1f})' for i, x_ in piores.items() if x_ > 0.5) + '.'
+                      if (piores > 0.5).any() else ''))
+        L += ['', txt, ''] if txt else ['']
+        if TA is not None:
+            ficha.append(f"- **{NOME_VAR.get(var, var)} × {fonte}**" + (' (corrigida nesta etapa)' if var in ALVO.get(etapa, []) else '')
+                         + f": estratos que melhoram {melhora}, que pioram {piora}"
+                         + (f"; o pior: {pior[0]} (+{pior[1]:.1f} pontos)" if pior[0] else '') + '. ' + txt)
+    if extra:
+        L += ['## Outras medidas', ''] + [f'- {k_}: {v_:.3f}' if isinstance(v_, float) else f'- {k_}: {v_}' for k_, v_ in extra.items()] + ['']
+    if QC:
+        L += [f"Controle de qualidade (só pela estação e seus vizinhos): meses marcados — "
+              + ', '.join(f'{k_} {v_}' for k_, v_ in QC.items()) + '.', '']
+    if deg:
+        L += ['## Degraus', '', '| Onde | Medida |', '|---|---|']
+        for k_, v_ in deg.items():
+            if isinstance(v_, (list, tuple)):
+                L.append(f'| {k_} | borda {v_[0]:.2f}% × dentro {v_[1]:.2f}% (mediana do salto entre vizinhos) |')
+            elif isinstance(v_, float):
+                L.append(f'| {k_} | {v_:+.2f}% |' if '2025' in k_ else f'| {k_} | {v_:.2f}% |')
             else:
-                v_, mot = efeito(ant[chave], x)
-                ver.append(f"- {NOME_VAR.get(var, var)} × {chave.split(':')[0]}: {v_}" + (' — ' + '; '.join(mot[:4]) if mot else ''))
-    L += ['', '## Veredito (regras fixadas antes; a decisão é do responsável)', ''] + (ver or ['- E0 é a base: sem veredito.'])
+                L.append(f'| {k_} | {v_} |')
+        L.append('')
+    L += ['## Ficha da etapa (para a decisão)', ''] + (ficha or ['- E0 é a base.'])
     open(os.path.join(SAIDA, f'{etapa}.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
-    # VEREDITOS.md: todas as etapas prontas
-    V = ['# D34: vereditos da cascata (uma variável por vez; 2026; simulação, nada no SAB_V1)', '']
+    V = ['# D34/D35: fichas da cascata (2026; simulação, nada no SAB_V1)', '',
+         'Uma ficha por etapa: em quantos estratos cada variável melhora ou piora, o pior caso, quantos pontos melhoram e '
+         'pioram e a mudança do conjunto com intervalo de confiança. O detalhe está em `E<k>.md`.', '']
     for e in S.ETAPAS[1:]:
         arq = os.path.join(SAIDA, f'{e}.md')
         if os.path.exists(arq):
             t = open(arq, encoding='utf-8').read()
-            V += [f'## {e}: {S.NOMES[e]}', '', t.split('## Veredito')[1].split('\n', 2)[2].strip(), '']
+            V += [f'## {e}: {S.NOMES[e]}', '', t.split('## Ficha da etapa (para a decisão)')[1].strip(), '']
     open(os.path.join(SAIDA, 'VEREDITOS.md'), 'w', encoding='utf-8').write('\n'.join(V) + '\n')
     print('\n'.join(L), flush=True)
 
@@ -338,26 +481,40 @@ def sintetico():
     rng = np.random.default_rng(34)
     datas = pd.date_range('2026-01-01', '2026-06-30')
     L = []
-    for k in range(20):
+    for k in range(30):
         e = rng.gamma(0.6, 8, len(datas))
-        L.append(pd.DataFrame({'codigo': str(k), 'data': datas, 'regiao': 'Sul' if k < 10 else 'Norte', 'e': e,
-                               's': e * 0.8 + rng.normal(0, 1, len(datas)).clip(0)}))
+        L.append(pd.DataFrame({'codigo': str(k), 'data': datas, 'regiao': 'Sul' if k < 15 else 'Norte', 'clima': 'úmido',
+                               'altitude': '< 200 m', 'costa': 'interior', 'lat': -25 - k * 0.1, 'lon': -50.0,
+                               'e': e, 's': e * 0.8 + rng.normal(0, 1, len(datas)).clip(0)}))
     x = pd.concat(L)
-    a = medir_estacoes(x, True)
-    b = medir_estacoes(x.assign(s=x.e), True)
-    assert -25 < a['Brasil']['vies'] < -5 and abs(b['Brasil']['vies']) < 1e-9, (a['Brasil'], b['Brasil'])
-    assert veredito_alvo(a, b)[0] == 'melhora' and veredito_alvo(b, a)[0] == 'piora'
-    assert efeito(a, a)[0] == 'sem efeito' and efeito(a, b)[0] == 'efeito'
-    s = pd.Series([1.0, 1.0, 1.10, 1.10])
-    assert abs(maior_salto(s) - 100 * np.log(1.1)) < 1e-9
+    t = medir(x, True)
+    b = t[t.estrato == 'Brasil'].iloc[0]
+    assert -25 < b.vies < -5 and {'regiao', 'clima', 'estacao', 'mes'} <= set(t.estrato), t
+    assert abs(medir(x.assign(s=x.e), True).query("estrato == 'Brasil'").vies.iloc[0]) < 1e-9
     x2 = x.copy()
-    x2.loc[x2.data.dt.day == 3, 'e'] = np.nan                      # dia sem estação: fora dos dois lados
-    assert abs(medir_estacoes(x2.assign(s=x2.e), True)['Brasil']['vies']) < 1e-9
-    print('✅ teste sintético dos testes da cascata: ok (medidas pareadas, veredito, efeito colateral, degrau)', flush=True)
+    x2.loc[x2.data.dt.day == 3, 'e'] = np.nan
+    assert abs(medir(x2.assign(s=x2.e), True).query("estrato == 'Brasil'").vies.iloc[0]) < 1e-9
+    pi = por_intensidade(x)
+    assert {'< 1 mm', '≥ 50 mm', 'detecção (%)'} <= set(pi.valor), pi
+    y = x.copy()
+    y.loc[(y.codigo == '0') & (y.data.dt.month == 2), 'e'] = 0.0                  # estação parada em fevereiro
+    y.loc[(y.codigo == '1') & (y.data.dt.month == 3), 'e'] = 600.0                # pico absurdo em março
+    f = marcar_qualidade(y)
+    assert ('0', 2) in f and ('1', 3) in f, f
+    a, bb = por_estacao(x, True), por_estacao(x.assign(s=x.e), True)
+    d, lo, hi = ic_mudanca(a, bb)
+    assert d < 0 and hi < 0, (d, lo, hi)
+    assert abs(maior_salto(pd.Series([1.0, 1.0, 1.1])) - 100 * np.log(1.1)) < 1e-9
+    reg = np.ones((10, 10), int)
+    reg[:, 5:] = 2
+    raz = np.where(reg == 1, 1.0, 1.2)
+    borda, dentro = degrau_divisas(raz, reg)
+    assert borda > 15 and dentro < 1e-9, (borda, dentro)
+    print('✅ teste sintético dos testes da cascata: ok (estratos, intensidade, qualidade, IC, degraus)', flush=True)
 
 
 if __name__ == '__main__':
     sintetico()
     if os.environ.get('CASCATA_SINTETICO') != '1':
         e = sys.argv[1]
-        relatar(e, medir_etapa(e))
+        relatar(e, *medir_etapa(e))
