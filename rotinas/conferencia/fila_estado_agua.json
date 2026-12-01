@@ -75,9 +75,12 @@
   "inicio": "26/11 07:30"
  },
  "agua": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 03:31"
+  "inicio": "01/12 03:31",
+  "fim": "01/12 03:31",
+  "minutos": 0,
+  "codigo": 0
  },
  "power": {
   "situacao": "ok",
