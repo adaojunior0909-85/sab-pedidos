@@ -57,6 +57,32 @@ def numeros(pasta):
     return n
 
 
+def guardar(origem, destino, rodada):
+    """Copia os resultados. [01/12] O GitHub recusa arquivos acima de 100 MB (a rodada 2 de 29/11 terminou, mas o
+    K26_R_serie.csv de 135 MB travou o envio e a fila repetiu a rodada 5 vezes): acima de 40 MB, compacta (.gz); se
+    ainda passar de 90 MB, vai para grandes/ (artefato do GitHub), fora do repositório."""
+    import gzip
+    os.makedirs(destino, exist_ok=True)
+    for f in os.listdir(origem):
+        p = os.path.join(origem, f)
+        if not os.path.isfile(p):
+            continue
+        if os.path.getsize(p) <= 40e6:
+            shutil.copy2(p, destino)
+            continue
+        gz = os.path.join(destino, f + '.gz')
+        with open(p, 'rb') as i, gzip.open(gz, 'wb') as o:
+            shutil.copyfileobj(i, o)
+        if os.path.getsize(gz) > 90e6:
+            os.remove(gz)
+            g = os.path.join(estado.RAIZ, 'grandes', f'k26_rodada{rodada}')
+            os.makedirs(g, exist_ok=True)
+            shutil.copy2(p, g)
+            print(f'   {f}: {os.path.getsize(p) / 1e6:.0f} MB, foi para grandes/k26_rodada{rodada}/ (artefato)', flush=True)
+        else:
+            print(f'   {f}: {os.path.getsize(p) / 1e6:.0f} MB, compactado ({os.path.getsize(gz) / 1e6:.0f} MB)', flush=True)
+
+
 def outra_rodada(rodada):
     """Uma rodada que não é a 1 (ex.: 7 = 1981-1990): só guarda os CSV e o LOG; o painel não muda."""
     dia = estado.agora().strftime('%Y-%m-%d')
@@ -68,8 +94,7 @@ def outra_rodada(rodada):
     os.makedirs(destino, exist_ok=True)
     for p in sorted(glob.glob(os.path.join(trabalho, f'K26_rodada{rodada}_*'))):
         if os.path.isdir(p):
-            for f in os.listdir(p):
-                shutil.copy2(os.path.join(p, f), destino)
+            guardar(p, destino, rodada)
     print(json.dumps(numeros(destino), ensure_ascii=False, indent=1))
     if not feitas or not feitas[0][1]:
         raise SystemExit(1)
@@ -94,8 +119,7 @@ def main():
     pastas = sorted(p for p in glob.glob(os.path.join(trabalho, 'K26_rodada1_*')) if os.path.isdir(p))
     os.makedirs(destino, exist_ok=True)
     for p in pastas[-1:]:
-        for f in os.listdir(p):
-            shutil.copy2(os.path.join(p, f), destino)
+        guardar(p, destino, 1)
     for f in glob.glob(os.path.join(trabalho, 'K26_SEQUENCIA_*', 'LOG_SEQUENCIA.txt')):
         shutil.copy2(f, destino)
     if erro is not None or not feitas or not pastas:

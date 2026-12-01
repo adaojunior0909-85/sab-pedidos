@@ -2,6 +2,15 @@
 
 
 
+
+## 01/12, ~07h (Brasília): K26 rodadas 2 a 4
+- Não estavam travadas: terminaram em 29/11 (20h30–20h48) pela fila da `main`; resultados em
+  `rotinas/resultados/k26_rodada{2,3,4}/2026-11-29/` (na `main`). O "rodando" do validacoes-2 era cópia antiga do estado
+  (corrigido em `fila_estado_k26_rodada2.json`).
+- A causa das 5 repetições: o `K26_R_serie.csv` (135 MB) passava do limite de 100 MB do GitHub. Agora o
+  `rodar_rodada1.py` compacta acima de 40 MB (e manda para `grandes/` se passar de 90 MB). A fila disparada fora do
+  horário da K26 (11h–22h50) espera a janela em vez de parar. As duas mudanças estão só no validacoes-2; a `main` precisa de PR.
+
 ## 01/12, ~06h30 (Brasília): correção do D25, D29 e D30 (autorizada)
 - A 1ª rodada do D25 comparou o SAB também nos dias sem dado na estação (|viés| absurdo: radiação solar no Sul +574%).
   O D30 e as linhas do D25 no D29 tinham a mesma falha. Corrigido: só os dias com dado nos dois (pareado), com teste

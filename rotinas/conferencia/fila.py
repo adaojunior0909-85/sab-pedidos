@@ -326,6 +326,17 @@ def pode(t, st, agora, sobra_min):
     return True, ''
 
 
+def minutos_ate_janela_k26(agora, ano2026):
+    """[01/12] Minutos até a K26 poder começar (0 se já pode): das 11h (2026) ou 7h (histórico) até 22h50."""
+    m = agora.hour * 60 + agora.minute
+    abre = 11 * 60 if ano2026 else 7 * 60
+    if m < abre:
+        return abre - m
+    if m > FIM_DA_JANELA - 30:
+        return 24 * 60 - m + abre
+    return 0
+
+
 _V17 = {}
 
 
@@ -468,6 +479,17 @@ def main():
     if SO and not acabou and os.environ.get('GITHUB_ACTIONS') == 'true':
         presas = [t['id'] for t in TAREFAS if st.get(t['id'], {}).get('situacao') not in ('ok', 'falhou')
                   and pode(t, st, estado.agora(), ORCAMENTO_MIN)[0]]
+        # [01/12] disparada fora do horário da K26: em vez de parar, espera a janela abrir (até o fim do orçamento
+        # deste job) e chama a fila de novo; o job seguinte começa já dentro da janela, com o orçamento inteiro
+        fora = [t for t in TAREFAS if st.get(t['id'], {}).get('situacao') not in ('ok', 'falhou')
+                and pode(t, st, estado.agora(), ORCAMENTO_MIN)[1] == 'fora do horário da K26']
+        if not presas and fora:
+            falta = min(minutos_ate_janela_k26(estado.agora(), x.get('ano2026')) for x in fora)
+            espera = max(1, min(falta, ORCAMENTO_MIN - (time.time() - inicio) / 60 - 10))
+            print(f'{[x["id"] for x in fora]} fora do horário da K26: esperando {espera:.0f} min e chamando a fila de novo.',
+                  flush=True)
+            time.sleep(espera * 60)
+            presas = [x['id'] for x in fora]
         if presas:
             print(f'Ainda faltam {presas}: chamando a fila de novo neste branch.')
             for i in range(4):          # [25/11] o GitHub às vezes responde 500/502: sem repetir, a cadeia parava
