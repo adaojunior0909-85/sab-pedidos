@@ -1,0 +1,50 @@
+{
+ "cascata_e0_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e0_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e1_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e1_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e2_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e2_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e3_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e3_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e4_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e4_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e5_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e5_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ }
+}

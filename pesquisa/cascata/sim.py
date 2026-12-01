@@ -1,0 +1,269 @@
+# D34 (pesquisa/PROTOCOLO_D34_CASCATA.md): monta o asset de SIMULAÇÃO da cascata, uma etapa por vez, em
+# projects/clima-492922/assets/SAB_SIM/E<k> (os dias de 2026 do SAB_V1, congelados). Grava SÓ dentro do SAB_SIM
+# (autorizado pelo responsável em 01/12/2026); o SAB_V1 nunca é escrito. Retomável (código 3 enquanto há tarefas).
+#     python pesquisa/cascata/sim.py E1          (CASCATA_SINTETICO=1: só o teste sintético)
+import json
+import math
+import os
+import sys
+import time
+
+import numpy as np
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+PESQ = os.path.dirname(AQUI)
+RAIZ = os.path.dirname(PESQ)
+for p in (AQUI, PESQ, RAIZ, os.path.join(PESQ, 'escoamento')):
+    sys.path.insert(0, p)
+SIM = 'projects/clima-492922/assets/SAB_SIM'
+SAIDA = os.path.join(PESQ, 'resultados_cascata')
+ETAPAS = ['E0', 'E1', 'E2', 'E3', 'E4', 'E5']
+NOMES = {'E0': 'base (SAB_V1 de 2026, sem correção)', 'E1': 'precipitação', 'E2': 'radiação solar',
+         'E3': 'velocidade do vento a 2 m', 'E4': 'escoamento', 'E5': 'umidade volumétrica do solo'}
+REG = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul']
+UFS = {'Norte': ['Acre', 'Amapa', 'Amazonas', 'Para', 'Rondonia', 'Roraima', 'Tocantins'],
+       'Nordeste': ['Alagoas', 'Bahia', 'Ceara', 'Maranhao', 'Paraiba', 'Pernambuco', 'Piaui', 'Rio Grande Do Norte', 'Sergipe'],
+       'Centro-Oeste': ['Distrito Federal', 'Goias', 'Mato Grosso', 'Mato Grosso Do Sul'],
+       'Sudeste': ['Espirito Santo', 'Minas Gerais', 'Rio De Janeiro', 'Sao Paulo'],
+       'Sul': ['Parana', 'Rio Grande Do Sul', 'Santa Catarina']}
+FATOR_RS = {'Norte': 0.941}
+FATOR_U2 = {'Nordeste': 0.825}
+ORDEM = ['pr_mm', 'tmax_C', 'tmin_C', 'RH', 'et_potencial', 'et_real', 'vpd', 'rs', 'u2', 'tsolo_C', 'tfolha_C',
+         'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm', 'soil_moisture_0_5cm_m3_m3', 'soil_moisture_0_100cm_m3_m3']
+TRANSFORM = [0.09999847412109375, 0, -73.9000015258789, 0, -0.09999847412109375, 5.400000095367432]
+
+
+def fatores_pr_diarios():
+    """Fator da precipitação de cada dia de 2026 por região (E1): razão C3 (Norte e Sudeste = 1) com a interpolação
+    que preserva a média do mês (D28, emenda 1)."""
+    import d26_bordas as B
+    import d28_tempo as T
+    out = {}
+    for k, reg in enumerate(REG):
+        f_mes = {m: (1.0 if reg in ('Norte', 'Sudeste') else B.RAZAO_C3[m][k]) for m in range(1, 13)}
+        s = T.diario_preserva(f_mes, 2026)
+        out[reg] = {d.strftime('%Y%m%d'): float(v) for d, v in s.items()}
+    return out
+
+
+def destino_ok(asset_id):
+    if not asset_id.startswith(SIM + '/') or 'SAB_V1' in asset_id:
+        raise RuntimeError(f'destino recusado (fora do SAB_SIM): {asset_id}')
+    return asset_id
+
+
+# ---------------------------------------------------------------- Earth Engine
+def _ee():
+    import ee
+    import escoamento_camels  # noqa: F401  (inicializa o Earth Engine)
+    return ee
+
+
+def regiao_fator(ee, valores):
+    """Imagem com o valor de cada região (estados do FAO/GAUL 2015, como o motor); fora delas, 1."""
+    est = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM0_NAME', 'Brazil'))
+    img = ee.Image.constant(1.0).toFloat()
+    for reg, ufs in UFS.items():
+        if reg in valores:
+            img = img.paint(est.filter(ee.Filter.inList('ADM1_NAME', ufs)), valores[reg])
+    return img
+
+
+def eto_pm(ee, tmax, tmin, rh, u2, rs, data_str, elev):
+    """ETo FAO-56 Penman-Monteith, a mesma conta do motor (eto_penman_monteith, V1.8)."""
+    d = ee.Date(data_str)
+    lat = ee.Image.pixelLonLat().select('latitude').multiply(math.pi / 180.0)
+    pa = elev.multiply(-0.0065).add(293.0).divide(293.0).pow(5.26).multiply(101.3)
+    gam = pa.multiply(0.000665)
+    tm = tmax.add(tmin).divide(2)
+    es_ = lambda T: T.expression('0.6108 * exp(17.625 * T / (T + 243.04))', {'T': T})  # noqa: E731
+    es = es_(tmax).add(es_(tmin)).divide(2)
+    ea = es.multiply(rh).divide(100)
+    vpd = es.subtract(ea).max(0)
+    J = ee.Number(d.getRelative('day', 'year')).add(1)
+    dr = J.multiply(2.0 * math.pi / 365.0).cos().multiply(0.033).add(1.0)
+    ds = J.multiply(2.0 * math.pi / 365.0).subtract(1.39).sin().multiply(0.409)
+    ws = lat.tan().multiply(ds.tan()).multiply(-1.0).clamp(-1.0, 1.0).acos()
+    Ra = ws.multiply(lat.sin()).multiply(ds.sin()).add(lat.cos().multiply(ds.cos()).multiply(ws.sin())) \
+        .multiply(dr).multiply((24.0 * 60.0 / math.pi) * 0.0820)
+    Rso = elev.multiply(0.00002).add(0.75).multiply(Ra)
+    Rn = rs.multiply(0.77).subtract(
+        tmax.add(273.16).pow(4).add(tmin.add(273.16).pow(4)).divide(2.0).multiply(4.903e-9)
+        .multiply(ea.sqrt().multiply(-0.14).add(0.34)).multiply(rs.divide(Rso).clamp(0.0, 1.0).multiply(1.35).subtract(0.35)).max(0))
+    dp = tm.expression('4283.58 * (0.6108 * exp(17.625 * T / (T + 243.04))) / ((T + 243.04) ** 2)', {'T': tm})
+    num = dp.multiply(Rn).multiply(0.408).add(gam.multiply(ee.Image(900).divide(tm.add(273))).multiply(u2).multiply(vpd))
+    den = dp.add(gam.multiply(ee.Image(1).add(u2.multiply(0.34))))
+    return num.divide(den).max(0).rename('et_potencial')
+
+
+def porosidade(ee):
+    """Saxton e Rawls (2006), matéria orgânica 2,5% (como o D13), areia e argila de 0 cm do OpenLandMap."""
+    S = ee.Image('OpenLandMap/SOL/SOL_SAND-WFRACTION_USDA-3A1A1A_M/v02').select('b0').divide(100)
+    C = ee.Image('OpenLandMap/SOL/SOL_CLAY-WFRACTION_USDA-3A1A1A_M/v02').select('b0').divide(100)
+    om = 2.5
+    t33 = S.multiply(-0.251).add(C.multiply(0.195)).add(0.011 * om).add(S.multiply(0.006 * om)) \
+        .subtract(C.multiply(0.027 * om)).add(S.multiply(C).multiply(0.452)).add(0.299)
+    th33 = t33.add(t33.pow(2).multiply(1.283).subtract(t33.multiply(0.374)).subtract(0.015))
+    ts = S.multiply(0.278).add(C.multiply(0.034)).add(0.022 * om).subtract(S.multiply(0.018 * om)) \
+        .subtract(C.multiply(0.027 * om)).subtract(S.multiply(C).multiply(0.584)).add(0.078)
+    ths33 = ts.add(ts.multiply(0.636).subtract(0.107))
+    return th33.add(ths33).subtract(S.multiply(0.097)).add(0.043).rename('porosidade')
+
+
+def k3_do_mes(ee, base, mes):
+    """E3 do D9: Σ escoamento superficial do SAB ÷ Σ precipitação do ERA5-Land nos dias ERA5 do mês (limitado a [0, 1])."""
+    ini = ee.Date.fromYMD(2026, mes, 1)
+    fim = ini.advance(1, 'month')
+    era = ee.ImageCollection('ECMWF/ERA5_LAND/DAILY_AGGR').filterDate(ini, fim)
+    tp = era.select('total_precipitation_sum').sum().multiply(1000).max(1)
+    s0 = base.filterDate(ini, fim).filter(ee.Filter.eq('versao', 'provisoria_era5')).select('runoff_sup_mm').sum()
+    return s0.divide(tp).clamp(0, 1)
+
+
+def corrigir(ee, img, etapa, info, aux):
+    """img: imagem da etapa anterior (todas as bandas de ORDEM); devolve a da etapa."""
+    b = {n: img.select(n) for n in ORDEM}
+    d = info['id']
+    data_str = f'{d[:4]}-{d[4:6]}-{d[6:]}'
+    if etapa == 'E1':
+        b['pr_mm'] = b['pr_mm'].multiply(regiao_fator(ee, {r: aux['fpr'][r].get(d, 1.0) for r in REG}))
+    elif etapa in ('E2', 'E3'):
+        if etapa == 'E2':
+            b['rs'] = b['rs'].multiply(aux['f_rs'])
+        else:
+            b['u2'] = b['u2'].multiply(aux['f_u2'])
+        b['et_potencial'] = eto_pm(ee, b['tmax_C'], b['tmin_C'], b['RH'], b['u2'], b['rs'], data_str, aux['elev'])
+    elif etapa == 'E4':
+        mes = int(d[4:6])
+        k3 = aux['k3'].get(mes) or aux['k3'].get(mes - 1)
+        b['runoff_sup_mm'] = k3.multiply(b['pr_mm']).min(b['pr_mm'])
+        if info['versao'] == 'provisoria_era5':
+            era = ee.ImageCollection('ECMWF/ERA5_LAND/DAILY_AGGR').filterDate(data_str, ee.Date(data_str).advance(1, 'day'))
+            ssro = ee.Image(era.first()).select('sub_surface_runoff_sum').multiply(1000).max(0)
+            b['runoff_sub_mm'] = ssro.multiply(aux['f_rsub'][mes].clamp(0.5, 2)).unmask(b['runoff_sub_mm'])
+    elif etapa == 'E5':
+        sm = b['soil_moisture_0_5cm_m3_m3']
+        b['soil_moisture_0_5cm_m3_m3'] = sm.min(aux['poro'])
+    out = ee.Image.cat([b[n].rename(n) for n in ORDEM]).toFloat()
+    return out.updateMask(img.select('pr_mm').mask()).copyProperties(img).set('system:time_start', img.get('system:time_start'))
+
+
+def dias_congelados(ee):
+    arq = os.path.join(SAIDA, 'dias.json')
+    if os.path.exists(arq):
+        return json.load(open(arq))
+    import sab_pedido as sp
+    col = ee.ImageCollection(sp.SAB).filterDate('2026-01-01', '2027-01-01')
+    ids = col.aggregate_array('system:index').getInfo()
+    ver = col.aggregate_array('versao').getInfo()
+    dias = [{'id': i[-8:], 'origem': i, 'versao': v} for i, v in zip(ids, ver)]
+    os.makedirs(SAIDA, exist_ok=True)
+    json.dump(dias, open(arq, 'w'), indent=0)
+    print(f'   {len(dias)} dias de 2026 congelados ({sum(x["versao"] == "provisoria_era5" for x in dias)} ERA5)', flush=True)
+    return dias
+
+
+def existentes(ee, col):
+    out, tok = set(), None
+    while True:
+        r = ee.data.listAssets({'parent': col, 'pageSize': 1000, **({'pageToken': tok} if tok else {})})
+        out |= {a['name'].split('/')[-1] for a in r.get('assets', [])}
+        tok = r.get('nextPageToken')
+        if not tok:
+            return out
+
+
+def garantir(ee, path, tipo):
+    try:
+        ee.data.getAsset(path)
+    except Exception:  # noqa: BLE001
+        ee.data.createAsset({'type': tipo}, destino_ok(path) if path != SIM else path)
+        print(f'   criado {tipo}: {path}', flush=True)
+
+
+def exportar(etapa):
+    ee = _ee()
+    import sab_pedido as sp
+    garantir(ee, SIM, 'FOLDER')
+    col = f'{SIM}/{etapa}'
+    garantir(ee, col, 'IMAGE_COLLECTION')
+    dias = dias_congelados(ee)
+    k = ETAPAS.index(etapa)
+    anterior = ee.ImageCollection(sp.SAB) if etapa == 'E0' else ee.ImageCollection(f'{SIM}/{ETAPAS[k - 1]}')
+    if etapa != 'E0':
+        prontos_ant = existentes(ee, f'{SIM}/{ETAPAS[k - 1]}')
+        if len(prontos_ant) < len(dias):
+            raise RuntimeError(f'a etapa anterior ({ETAPAS[k - 1]}) não está completa: {len(prontos_ant)} de {len(dias)}')
+    aux = {}
+    if etapa == 'E1':
+        aux['fpr'] = fatores_pr_diarios()
+    if etapa in ('E2', 'E3'):
+        aux['elev'] = ee.Image('USGS/SRTMGL1_003').unmask(0)
+        aux['f_rs'] = regiao_fator(ee, FATOR_RS)
+        aux['f_u2'] = regiao_fator(ee, FATOR_U2)
+    if etapa == 'E4':
+        import d11_extrair as d11
+        base = ee.ImageCollection(f'{SIM}/E0')
+        aux['k3'] = {m: k3_do_mes(ee, base, m) for m in range(1, 13)
+                     if any(x['id'][4:6] == f'{m:02d}' and x['versao'] == 'provisoria_era5' for x in dias)}
+        aux['f_rsub'] = {m: d11.fator_rsub(m) for m in range(1, 13)}
+    if etapa == 'E5':
+        aux['poro'] = porosidade(ee)
+    regiao = ee.FeatureCollection('FAO/GAUL/2015/level0').filter(ee.Filter.eq('ADM0_NAME', 'Brazil')).geometry().bounds()
+    limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
+    while True:
+        prontos = existentes(ee, col)
+        ativos = {t['description'] for t in ee.data.getTaskList() if t.get('state') in ('READY', 'RUNNING')}
+        falta = [x for x in dias if x['id'] not in prontos]
+        print(f'   {etapa}: {len(prontos)} de {len(dias)} dias prontos; {len(ativos)} tarefas ativas', flush=True)
+        if not falta:
+            break
+        enviados = 0
+        for x in falta:
+            desc = f'SIM_{etapa}_{x["id"]}'
+            if desc in ativos or enviados >= 300:
+                continue
+            if etapa == 'E0':
+                img = ee.Image(f'{sp.SAB}/{x["origem"]}')
+                img = ee.Image(img).select(ORDEM).toFloat().copyProperties(img) \
+                    .set('system:time_start', img.get('system:time_start'))
+            else:
+                img = corrigir(ee, ee.Image(f'{SIM}/{ETAPAS[k - 1]}/{x["id"]}'), etapa, x, aux)
+            img = ee.Image(img).set({'etapa': etapa, 'etapa_nome': NOMES[etapa], 'simulacao': 'D34'})
+            ee.batch.Export.image.toAsset(image=img, description=desc, assetId=destino_ok(f'{col}/{x["id"]}'),
+                                          region=regiao, crs='EPSG:4326', crsTransform=TRANSFORM, maxPixels=1e13).start()
+            enviados += 1
+        print(f'   {etapa}: {enviados} exportações enviadas', flush=True)
+        if time.time() > limite:
+            print('Tempo desta vez acabou; a próxima retoma daqui.', flush=True)
+            raise SystemExit(3)
+        time.sleep(120)
+    print(f'✅ {etapa} ({NOMES[etapa]}): {len(dias)} dias no {col}', flush=True)
+
+
+def sintetico():
+    assert destino_ok(f'{SIM}/E1/20260101')
+    for ruim in ('projects/clima-492922/assets/SAB_V1/20260101', f'{SIM}x/E1', 'projects/x/SAB_SIM/E1'):
+        try:
+            destino_ok(ruim)
+            raise AssertionError(ruim)
+        except RuntimeError:
+            pass
+    f = fatores_pr_diarios()
+    import d26_bordas as B
+    import pandas as pd
+    for k, reg in enumerate(REG):
+        s = pd.Series(f[reg])
+        s.index = pd.to_datetime(s.index)
+        for m in range(1, 13):
+            alvo = 1.0 if reg in ('Norte', 'Sudeste') else B.RAZAO_C3[m][k]
+            assert abs(s[s.index.month == m].mean() / alvo - 1) < 0.01, (reg, m)
+        assert np.abs(np.diff(np.log(s.to_numpy()))).max() < 0.02, reg       # sem salto > 2% de um dia para o outro
+    print('✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)',
+          flush=True)
+
+
+if __name__ == '__main__':
+    sintetico()
+    if os.environ.get('CASCATA_SINTETICO') != '1':
+        exportar(sys.argv[1])

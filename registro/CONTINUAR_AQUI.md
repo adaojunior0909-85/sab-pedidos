@@ -9,6 +9,18 @@
 
 
 
+
+## 01/12, ~11h30 (Brasília): D34, correções em cascata num asset de simulação (autorizado)
+- Pedido do responsável: corrigir uma variável por vez e repetir todos os testes a cada etapa, tudo automático; ele só
+  decide. Protocolo e regras do veredito: `pesquisa/PROTOCOLO_D34_CASCATA.md` (fixados antes).
+- Asset de simulação (autorizado: "Crie um asset simulação"): `projects/clima-492922/assets/SAB_SIM/E0..E5`, dias de 2026
+  congelados (`pesquisa/resultados_cascata/dias.json`). O código recusa gravar fora do SAB_SIM; o SAB_V1 não é tocado.
+- Etapas: E0 base · E1 precipitação · E2 radiação solar (+ETo) · E3 vento (+ETo) · E4 escoamento (E3 + R2) · E5 umidade
+  do solo (U0T). E6 (evapotranspiração real T2) só nas bacias (já testada no D14 V4).
+- Código: `pesquisa/cascata/sim.py` (exporta) e `pesquisa/cascata/testes.py` (mede e dá o veredito). Fila: uma cadeia só,
+  `cascata_e0_asset → cascata_e0_testes → … → cascata_e5_testes`. Resultados: `pesquisa/resultados_cascata/E<k>.md` e
+  `VEREDITOS.md`.
+
 ## 01/12, ~10h45 (Brasília): resultados de D24, D32, D33 e K26
 - D24 A (D17 X2c, 687 automáticas do INMET 2000–2026): erro mediano do p99 38,1% (X1) → 34,6% (X2c), queda de 9% (a
   regra pede 10%): fica o X1 com aviso. O X2 cai a 30,6%, mas muda o total do mês.
