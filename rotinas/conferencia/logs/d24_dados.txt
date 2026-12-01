@@ -1,0 +1,84 @@
+
+===== 01/12/2026 09:30 (Brasília), tentativa 1 =====
+código: commit ec3e6e6e897dde65f0907da4c4270c7e4a2de9e5 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético do D24 (automáticas): ok (dia 12–12, X2c conserva o total, alinhamento, fusão no ponto)
+   2000: 5 estações, 787 dias
+   2001: 16 estações, 2414 dias
+   2002: 26 estações, 4927 dias
+   2003: 53 estações, 12693 dias
+   2004: 52 estações, 12957 dias
+   2005: 61 estações, 15804 dias
+   2006: 150 estações, 24572 dias
+   2007: 259 estações, 65023 dias
+   2008: 415 estações, 118699 dias
+   2009: 431 estações, 139416 dias
+   2010: 443 estações, 140166 dias
+   2011: 452 estações, 138959 dias
+   2012: 465 estações, 151565 dias
+   2013: 470 estações, 154639 dias
+   2014: 472 estações, 148065 dias
+   2015: 479 estações, 144716 dias
+   ⚠️ INMET_NE_MA_S108_SAO BENTO_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S102_PEF IPIRANGA_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S103_CRMN MANAUS_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S105_DTCEA TABATINGA_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S115_PEF YAUARETE_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S116_PEF ESTIRAO DO EQUADOR_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S117_DTCEA TEFE_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S121_SANTA ISABEL DO RIO NEGRO_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S107_DOM ELISEU_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S111_ULIANOPOLIS_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S120_DTCEA JACAREACANGA_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S101_FORTE PRINCIPE_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S104_DTCEA VILHENA_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S110_DTCEA GUAJARA-MIRIM_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RR_S113_BALIZA_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RR_S114_PACARAIMA_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_SE_MG_S122_EB_PEF_BONFIM_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   2016: 510 estações, 152475 dias
+   ⚠️ INMET_NE_MA_S108_SAO BENTO_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S102_PEF IPIRANGA_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S103_CRMN MANAUS_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S105_DTCEA TABATINGA_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S115_PEF YAUARETE_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S116_PEF ESTIRAO DO EQUADOR_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S117_DTCEA TEFE_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S121_SANTA ISABEL DO RIO NEGRO_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S107_DOM ELISEU_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S111_ULIANOPOLIS_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S120_DTCEA JACAREACANGA_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S101_FORTE PRINCIPE_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S104_DTCEA VILHENA_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S110_DTCEA GUAJARA-MIRIM_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RR_S113_BALIZA_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RR_S114_PACARAIMA_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_SE_MG_S122_EB_PEF_BONFIM_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   2017: 543 estações, 160352 dias
+   ⚠️ INMET_NE_MA_S108_SAO BENTO_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S102_PEF IPIRANGA_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S103_CRMN MANAUS_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S105_DTCEA TABATINGA_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S115_PEF YAUARETE_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S116_PEF ESTIRAO DO EQUADOR_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S117_DTCEA TEFE_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S121_SANTA ISABEL DO RIO NEGRO_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S107_DOM ELISEU_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S111_ULIANOPOLIS_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S120_DTCEA JACAREACANGA_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S101_FORTE PRINCIPE_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S104_DTCEA VILHENA_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S110_DTCEA GUAJARA-MIRIM_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RR_S113_BALIZA_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RR_S114_PACARAIMA_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_SE_MG_S122_EB_PEF_BONFIM_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   2018: 577 estações, 175816 dias
+   2019: 586 estações, 178540 dias
+   2020: 547 estações, 142399 dias
+   2021: 423 estações, 97900 dias
+   2022: 518 estações, 123564 dias
+   2023: 536 estações, 154147 dias
+   2024: 520 estações, 145582 dias
+   2025: 469 estações, 120210 dias
+   ⚠️ INMET_CO_MS_A772_AMAMBAI - NOVO HORIZONTE_18-02-2026_A_31-10-2026.CSV: could not convert string to float: 'NULL'
+   2026: 520 estações, 109604 dias
+✅ D24: estações prontas
