@@ -1,0 +1,194 @@
+
+===== 01/12/2026 14:28 (Brasília), tentativa 1 =====
+código: commit 7a6d4bb5add73bb74ff6ce82d806921145475bb3 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)
+   criado IMAGE_COLLECTION: projects/clima-492922/assets/SAB_SIM/E1
+   E1: 0 de 350 dias prontos; 0 tarefas ativas
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   E1: 300 exportações enviadas
+   E1: 2 de 350 dias prontos; 298 tarefas ativas
+   E1: 50 exportações enviadas
+   E1: 3 de 350 dias prontos; 347 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 6 de 350 dias prontos; 344 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 8 de 350 dias prontos; 342 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 10 de 350 dias prontos; 340 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 13 de 350 dias prontos; 337 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 16 de 350 dias prontos; 334 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 18 de 350 dias prontos; 332 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 20 de 350 dias prontos; 330 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 24 de 350 dias prontos; 326 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 25 de 350 dias prontos; 325 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 29 de 350 dias prontos; 321 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 31 de 350 dias prontos; 319 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 33 de 350 dias prontos; 317 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 34 de 350 dias prontos; 316 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 35 de 350 dias prontos; 315 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 37 de 350 dias prontos; 313 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 40 de 350 dias prontos; 310 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 42 de 350 dias prontos; 308 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 46 de 350 dias prontos; 304 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 48 de 350 dias prontos; 302 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 50 de 350 dias prontos; 300 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 52 de 350 dias prontos; 298 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 54 de 350 dias prontos; 296 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 57 de 350 dias prontos; 293 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 59 de 350 dias prontos; 291 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 61 de 350 dias prontos; 289 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 62 de 350 dias prontos; 288 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 64 de 350 dias prontos; 286 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 69 de 350 dias prontos; 281 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 74 de 350 dias prontos; 276 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 78 de 350 dias prontos; 272 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 83 de 350 dias prontos; 268 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 90 de 350 dias prontos; 261 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 95 de 350 dias prontos; 267 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 100 de 350 dias prontos; 262 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 105 de 350 dias prontos; 257 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 109 de 350 dias prontos; 253 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 114 de 350 dias prontos; 248 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 119 de 350 dias prontos; 243 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 123 de 350 dias prontos; 239 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 130 de 350 dias prontos; 232 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 135 de 350 dias prontos; 227 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 139 de 350 dias prontos; 223 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 145 de 350 dias prontos; 217 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 148 de 350 dias prontos; 214 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 152 de 350 dias prontos; 210 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 158 de 350 dias prontos; 204 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 161 de 350 dias prontos; 201 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 167 de 350 dias prontos; 195 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 170 de 350 dias prontos; 192 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 173 de 350 dias prontos; 189 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 177 de 350 dias prontos; 185 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 183 de 350 dias prontos; 179 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 188 de 350 dias prontos; 174 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 193 de 350 dias prontos; 169 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 199 de 350 dias prontos; 163 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 203 de 350 dias prontos; 159 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 206 de 350 dias prontos; 155 tarefas ativas
+   E1: 1 exportações enviadas
+   E1: 211 de 350 dias prontos; 152 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 216 de 350 dias prontos; 147 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 220 de 350 dias prontos; 143 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 224 de 350 dias prontos; 139 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 230 de 350 dias prontos; 133 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 234 de 350 dias prontos; 129 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 238 de 350 dias prontos; 124 tarefas ativas
+   E1: 1 exportações enviadas
+   E1: 244 de 350 dias prontos; 119 tarefas ativas
+   E1: 1 exportações enviadas
+   E1: 248 de 350 dias prontos; 117 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 253 de 350 dias prontos; 112 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 258 de 350 dias prontos; 107 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 261 de 350 dias prontos; 103 tarefas ativas
+   E1: 1 exportações enviadas
+   E1: 266 de 350 dias prontos; 100 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 271 de 350 dias prontos; 95 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 275 de 350 dias prontos; 89 tarefas ativas
+   E1: 2 exportações enviadas
+   E1: 282 de 350 dias prontos; 86 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 286 de 350 dias prontos; 82 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 292 de 350 dias prontos; 76 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 299 de 350 dias prontos; 69 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 304 de 350 dias prontos; 64 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 309 de 350 dias prontos; 59 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 314 de 350 dias prontos; 54 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 316 de 350 dias prontos; 52 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 321 de 350 dias prontos; 47 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 327 de 350 dias prontos; 41 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 333 de 350 dias prontos; 35 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 338 de 350 dias prontos; 30 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 344 de 350 dias prontos; 24 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 348 de 350 dias prontos; 20 tarefas ativas
+   E1: 0 exportações enviadas
+   E1: 350 de 350 dias prontos; 13 tarefas ativas
+✅ E1 (precipitação): 350 dias no projects/clima-492922/assets/SAB_SIM/E1
