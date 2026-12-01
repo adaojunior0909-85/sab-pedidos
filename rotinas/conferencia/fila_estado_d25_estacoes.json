@@ -490,7 +490,10 @@
  },
  "d25_estacoes": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "01/12 03:45"
+  "situacao": "ok",
+  "inicio": "01/12 03:45",
+  "fim": "01/12 03:50",
+  "minutos": 5,
+  "codigo": 0
  }
 }
