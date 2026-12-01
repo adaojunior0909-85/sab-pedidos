@@ -136,8 +136,9 @@
   "codigo": 0
  },
  "k26_rodada2": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "01/12 09:48"
  },
  "decisiva_d5": {
   "tentativas": 1,
