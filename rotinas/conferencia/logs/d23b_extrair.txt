@@ -1,0 +1,1259 @@
+
+===== 01/12/2026 03:39 (Brasília), tentativa 1 =====
+código: commit f654c2f0e316f8474a9eb82ab561251337013732 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético do D23 emenda 1: ok (defasagem recuperada; viés de +30% medido)
+   artefato grandes-46587541549: 0 arquivos novos de d23
+   artefato grandes-46538005322: 0 arquivos novos de d23
+   artefato grandes-46535806132: 0 arquivos novos de d23
+   artefato grandes-46506712210: 0 arquivos novos de d23
+   artefato grandes-46447868124: 0 arquivos novos de d23
+   artefato grandes-46495962814: 0 arquivos novos de d23
+   artefato grandes-46442197142: 0 arquivos novos de d23
+   artefato grandes-46486093270: 198 arquivos novos de d23
+   artefato grandes-46474535517: 0 arquivos novos de d23
+   artefato grandes-46473108252: 0 arquivos novos de d23
+   artefato grandes-46453477454: 0 arquivos novos de d23
+   artefato grandes-46454040377: 0 arquivos novos de d23
+   artefato grandes-46449342743: 0 arquivos novos de d23
+   artefato grandes-46441911468: 0 arquivos novos de d23
+   artefato grandes-46416456893: 0 arquivos novos de d23
+   artefato grandes-46414619043: 0 arquivos novos de d23
+   626 estações; 8,856,823 dias
+   bases no Earth Engine: 0 de 789 lotes prontos
+   ⚠️ era5 1961 lote 0: User memory limit exceeded.
+   ⚠️ era5 1962 lote 0: User memory limit exceeded.
+   ⚠️ era5 1963 lote 0: User memory limit exceeded.
+   ⚠️ era5 1964 lote 0: User memory limit exceeded.
+   ⚠️ era5 1961 lote 0: User memory limit exceeded.
+   ⚠️ era5 1962 lote 0: User memory limit exceeded.
+   ⚠️ era5 1963 lote 0: User memory limit exceeded.
+   ⚠️ era5 1964 lote 0: User memory limit exceeded.
+   ⚠️ era5 1962 lote 0: User memory limit exceeded.
+   ⚠️ era5 1961 lote 0: User memory limit exceeded.
+   ⚠️ era5 1963 lote 0: User memory limit exceeded.
+   ⚠️ era5 1964 lote 0: User memory limit exceeded.
+   ⚠️ era5 1961 lote 0: User memory limit exceeded.
+   ⚠️ era5 1962 lote 0: User memory limit exceeded.
+   ⚠️ era5 1963 lote 0: User memory limit exceeded.
+   ⚠️ era5 1964 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 1961, 0): era5 1961 lote 0: não deu
+   ⚠️ pulado ('era5', 1962, 0): era5 1962 lote 0: não deu
+   ⚠️ pulado ('era5', 1963, 0): era5 1963 lote 0: não deu
+   ⚠️ pulado ('era5', 1964, 0): era5 1964 lote 0: não deu
+   lotes: 12 de 789
+   ⚠️ era5 1966 lote 0: User memory limit exceeded.
+   ⚠️ era5 1965 lote 0: User memory limit exceeded.
+   ⚠️ era5 1967 lote 0: User memory limit exceeded.
+   ⚠️ era5 1968 lote 0: User memory limit exceeded.
+   ⚠️ era5 1966 lote 0: User memory limit exceeded.
+   ⚠️ era5 1967 lote 0: User memory limit exceeded.
+   ⚠️ era5 1965 lote 0: User memory limit exceeded.
+   ⚠️ era5 1968 lote 0: User memory limit exceeded.
+   ⚠️ era5 1966 lote 0: User memory limit exceeded.
+   ⚠️ era5 1967 lote 0: User memory limit exceeded.
+   ⚠️ era5 1965 lote 0: User memory limit exceeded.
+   ⚠️ era5 1968 lote 0: User memory limit exceeded.
+   ⚠️ era5 1966 lote 0: User memory limit exceeded.
+   ⚠️ era5 1967 lote 0: User memory limit exceeded.
+   ⚠️ era5 1965 lote 0: User memory limit exceeded.
+   ⚠️ era5 1968 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 1966, 0): era5 1966 lote 0: não deu
+   ⚠️ pulado ('era5', 1967, 0): era5 1967 lote 0: não deu
+   ⚠️ pulado ('era5', 1965, 0): era5 1965 lote 0: não deu
+   ⚠️ pulado ('era5', 1968, 0): era5 1968 lote 0: não deu
+   lotes: 24 de 789
+   ⚠️ era5 1969 lote 0: User memory limit exceeded.
+   ⚠️ era5 1971 lote 0: User memory limit exceeded.
+   ⚠️ era5 1972 lote 0: User memory limit exceeded.
+   ⚠️ era5 1970 lote 0: User memory limit exceeded.
+   ⚠️ era5 1969 lote 0: User memory limit exceeded.
+   ⚠️ era5 1972 lote 0: User memory limit exceeded.
+   ⚠️ era5 1971 lote 0: User memory limit exceeded.
+   ⚠️ era5 1970 lote 0: User memory limit exceeded.
+   ⚠️ era5 1972 lote 0: User memory limit exceeded.
+   ⚠️ era5 1971 lote 0: User memory limit exceeded.
+   ⚠️ era5 1969 lote 0: User memory limit exceeded.
+   ⚠️ era5 1970 lote 0: User memory limit exceeded.
+   ⚠️ era5 1972 lote 0: User memory limit exceeded.
+   ⚠️ era5 1971 lote 0: User memory limit exceeded.
+   ⚠️ era5 1969 lote 0: User memory limit exceeded.
+   ⚠️ era5 1970 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 1972, 0): era5 1972 lote 0: não deu
+   ⚠️ pulado ('era5', 1971, 0): era5 1971 lote 0: não deu
+   ⚠️ pulado ('era5', 1969, 0): era5 1969 lote 0: não deu
+   ⚠️ pulado ('era5', 1970, 0): era5 1970 lote 0: não deu
+   lotes: 36 de 789
+   ⚠️ era5 1974 lote 0: User memory limit exceeded.
+   ⚠️ era5 1973 lote 0: User memory limit exceeded.
+   ⚠️ era5 1975 lote 0: User memory limit exceeded.
+   ⚠️ era5 1976 lote 0: User memory limit exceeded.
+   ⚠️ era5 1974 lote 0: User memory limit exceeded.
+   ⚠️ era5 1973 lote 0: User memory limit exceeded.
+   ⚠️ era5 1975 lote 0: User memory limit exceeded.
+   ⚠️ era5 1976 lote 0: User memory limit exceeded.
+   ⚠️ era5 1974 lote 0: User memory limit exceeded.
+   ⚠️ era5 1973 lote 0: User memory limit exceeded.
+   ⚠️ era5 1975 lote 0: User memory limit exceeded.
+   ⚠️ era5 1976 lote 0: User memory limit exceeded.
+   ⚠️ era5 1973 lote 0: User memory limit exceeded.
+   ⚠️ era5 1975 lote 0: User memory limit exceeded.
+   ⚠️ era5 1974 lote 0: User memory limit exceeded.
+   ⚠️ era5 1976 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 1973, 0): era5 1973 lote 0: não deu
+   ⚠️ pulado ('era5', 1975, 0): era5 1975 lote 0: não deu
+   ⚠️ pulado ('era5', 1974, 0): era5 1974 lote 0: não deu
+   ⚠️ pulado ('era5', 1976, 0): era5 1976 lote 0: não deu
+   lotes: 48 de 789
+   ⚠️ era5 1978 lote 0: User memory limit exceeded.
+   ⚠️ era5 1977 lote 0: User memory limit exceeded.
+   ⚠️ era5 1979 lote 0: User memory limit exceeded.
+   ⚠️ era5 1980 lote 0: User memory limit exceeded.
+   ⚠️ era5 1978 lote 0: User memory limit exceeded.
+   ⚠️ era5 1977 lote 0: User memory limit exceeded.
+   ⚠️ era5 1980 lote 0: User memory limit exceeded.
+   ⚠️ era5 1979 lote 0: User memory limit exceeded.
+   ⚠️ era5 1978 lote 0: User memory limit exceeded.
+   ⚠️ era5 1977 lote 0: User memory limit exceeded.
+   ⚠️ era5 1980 lote 0: User memory limit exceeded.
+   ⚠️ era5 1979 lote 0: User memory limit exceeded.
+   ⚠️ era5 1978 lote 0: User memory limit exceeded.
+   ⚠️ era5 1977 lote 0: User memory limit exceeded.
+   ⚠️ era5 1980 lote 0: User memory limit exceeded.
+   ⚠️ era5 1979 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 1978, 0): era5 1978 lote 0: não deu
+   ⚠️ pulado ('era5', 1977, 0): era5 1977 lote 0: não deu
+   ⚠️ pulado ('era5', 1980, 0): era5 1980 lote 0: não deu
+   ⚠️ pulado ('era5', 1979, 0): era5 1979 lote 0: não deu
+   lotes: 60 de 789
+   ⚠️ era5 1981 lote 0: User memory limit exceeded.
+   ⚠️ era5 1982 lote 0: User memory limit exceeded.
+   ⚠️ era5 1983 lote 0: User memory limit exceeded.
+   ⚠️ era5 1984 lote 0: User memory limit exceeded.
+   ⚠️ era5 1981 lote 0: User memory limit exceeded.
+   ⚠️ era5 1982 lote 0: User memory limit exceeded.
+   ⚠️ era5 1983 lote 0: User memory limit exceeded.
+   ⚠️ era5 1984 lote 0: User memory limit exceeded.
+   ⚠️ era5 1982 lote 0: User memory limit exceeded.
+   ⚠️ era5 1981 lote 0: User memory limit exceeded.
+   ⚠️ era5 1983 lote 0: User memory limit exceeded.
+   ⚠️ era5 1984 lote 0: User memory limit exceeded.
+   ⚠️ era5 1981 lote 0: User memory limit exceeded.
+   ⚠️ era5 1982 lote 0: User memory limit exceeded.
+   ⚠️ era5 1983 lote 0: User memory limit exceeded.
+   ⚠️ era5 1984 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 1981, 0): era5 1981 lote 0: não deu
+   ⚠️ pulado ('era5', 1982, 0): era5 1982 lote 0: não deu
+   ⚠️ pulado ('era5', 1983, 0): era5 1983 lote 0: não deu
+   ⚠️ pulado ('era5', 1984, 0): era5 1984 lote 0: não deu
+   lotes: 72 de 789
+   ⚠️ era5 1985 lote 0: User memory limit exceeded.
+   ⚠️ era5 1986 lote 0: User memory limit exceeded.
+   ⚠️ era5 1987 lote 0: User memory limit exceeded.
+   ⚠️ era5 1988 lote 0: User memory limit exceeded.
+   ⚠️ era5 1987 lote 0: User memory limit exceeded.
+   ⚠️ era5 1985 lote 0: User memory limit exceeded.
+   ⚠️ era5 1988 lote 0: User memory limit exceeded.
+   ⚠️ era5 1986 lote 0: User memory limit exceeded.
+   ⚠️ era5 1987 lote 0: User memory limit exceeded.
+   ⚠️ era5 1988 lote 0: User memory limit exceeded.
+   ⚠️ era5 1985 lote 0: User memory limit exceeded.
+   ⚠️ era5 1986 lote 0: User memory limit exceeded.
+   ⚠️ era5 1987 lote 0: User memory limit exceeded.
+   ⚠️ era5 1988 lote 0: User memory limit exceeded.
+   ⚠️ era5 1986 lote 0: User memory limit exceeded.
+   ⚠️ era5 1985 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 1987, 0): era5 1987 lote 0: não deu
+   ⚠️ pulado ('era5', 1988, 0): era5 1988 lote 0: não deu
+   ⚠️ pulado ('era5', 1986, 0): era5 1986 lote 0: não deu
+   ⚠️ pulado ('era5', 1985, 0): era5 1985 lote 0: não deu
+   lotes: 84 de 789
+   ⚠️ era5 1990 lote 0: User memory limit exceeded.
+   ⚠️ era5 1989 lote 0: User memory limit exceeded.
+   ⚠️ era5 1991 lote 0: User memory limit exceeded.
+   ⚠️ era5 1992 lote 0: User memory limit exceeded.
+   ⚠️ era5 1989 lote 0: User memory limit exceeded.
+   ⚠️ era5 1991 lote 0: User memory limit exceeded.
+   ⚠️ era5 1990 lote 0: User memory limit exceeded.
+   ⚠️ era5 1992 lote 0: User memory limit exceeded.
+   ⚠️ era5 1989 lote 0: User memory limit exceeded.
+   ⚠️ era5 1991 lote 0: User memory limit exceeded.
+   ⚠️ era5 1990 lote 0: User memory limit exceeded.
+   ⚠️ era5 1992 lote 0: User memory limit exceeded.
+   ⚠️ era5 1989 lote 0: User memory limit exceeded.
+   ⚠️ era5 1991 lote 0: User memory limit exceeded.
+   ⚠️ era5 1990 lote 0: User memory limit exceeded.
+   ⚠️ era5 1992 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 1989, 0): era5 1989 lote 0: não deu
+   ⚠️ pulado ('era5', 1991, 0): era5 1991 lote 0: não deu
+   ⚠️ pulado ('era5', 1990, 0): era5 1990 lote 0: não deu
+   ⚠️ pulado ('era5', 1992, 0): era5 1992 lote 0: não deu
+   lotes: 96 de 789
+   ⚠️ era5 1993 lote 0: User memory limit exceeded.
+   ⚠️ era5 1994 lote 0: User memory limit exceeded.
+   ⚠️ era5 1995 lote 0: User memory limit exceeded.
+   ⚠️ era5 1996 lote 0: User memory limit exceeded.
+   ⚠️ era5 1994 lote 0: User memory limit exceeded.
+   ⚠️ era5 1995 lote 0: User memory limit exceeded.
+   ⚠️ era5 1996 lote 0: User memory limit exceeded.
+   ⚠️ era5 1993 lote 0: User memory limit exceeded.
+   ⚠️ era5 1995 lote 0: User memory limit exceeded.
+   ⚠️ era5 1994 lote 0: User memory limit exceeded.
+   ⚠️ era5 1996 lote 0: User memory limit exceeded.
+   ⚠️ era5 1993 lote 0: User memory limit exceeded.
+   ⚠️ era5 1995 lote 0: User memory limit exceeded.
+   ⚠️ era5 1994 lote 0: User memory limit exceeded.
+   ⚠️ era5 1993 lote 0: User memory limit exceeded.
+   ⚠️ era5 1996 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 1995, 0): era5 1995 lote 0: não deu
+   ⚠️ pulado ('era5', 1994, 0): era5 1994 lote 0: não deu
+   ⚠️ pulado ('era5', 1993, 0): era5 1993 lote 0: não deu
+   ⚠️ pulado ('era5', 1996, 0): era5 1996 lote 0: não deu
+   lotes: 108 de 789
+   ⚠️ era5 1997 lote 0: User memory limit exceeded.
+   ⚠️ era5 1998 lote 0: User memory limit exceeded.
+   ⚠️ era5 1999 lote 0: User memory limit exceeded.
+   ⚠️ era5 2000 lote 0: User memory limit exceeded.
+   ⚠️ era5 1997 lote 0: User memory limit exceeded.
+   ⚠️ era5 1998 lote 0: User memory limit exceeded.
+   ⚠️ era5 1999 lote 0: User memory limit exceeded.
+   ⚠️ era5 2000 lote 0: User memory limit exceeded.
+   ⚠️ era5 1997 lote 0: User memory limit exceeded.
+   ⚠️ era5 1998 lote 0: User memory limit exceeded.
+   ⚠️ era5 2000 lote 0: User memory limit exceeded.
+   ⚠️ era5 1999 lote 0: User memory limit exceeded.
+   ⚠️ era5 1997 lote 0: User memory limit exceeded.
+   ⚠️ era5 1998 lote 0: User memory limit exceeded.
+   ⚠️ era5 2000 lote 0: User memory limit exceeded.
+   ⚠️ era5 1999 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 1997, 0): era5 1997 lote 0: não deu
+   ⚠️ pulado ('era5', 1998, 0): era5 1998 lote 0: não deu
+   ⚠️ pulado ('era5', 2000, 0): era5 2000 lote 0: não deu
+   ⚠️ pulado ('era5', 1999, 0): era5 1999 lote 0: não deu
+   lotes: 120 de 789
+   ⚠️ era5 2002 lote 0: User memory limit exceeded.
+   ⚠️ era5 2001 lote 0: User memory limit exceeded.
+   ⚠️ era5 2003 lote 0: User memory limit exceeded.
+   ⚠️ era5 2004 lote 0: User memory limit exceeded.
+   ⚠️ era5 2001 lote 0: User memory limit exceeded.
+   ⚠️ era5 2002 lote 0: User memory limit exceeded.
+   ⚠️ era5 2003 lote 0: User memory limit exceeded.
+   ⚠️ era5 2004 lote 0: User memory limit exceeded.
+   ⚠️ era5 2001 lote 0: User memory limit exceeded.
+   ⚠️ era5 2002 lote 0: User memory limit exceeded.
+   ⚠️ era5 2003 lote 0: User memory limit exceeded.
+   ⚠️ era5 2004 lote 0: User memory limit exceeded.
+   ⚠️ era5 2001 lote 0: User memory limit exceeded.
+   ⚠️ era5 2002 lote 0: User memory limit exceeded.
+   ⚠️ era5 2003 lote 0: User memory limit exceeded.
+   ⚠️ era5 2004 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 2001, 0): era5 2001 lote 0: não deu
+   ⚠️ pulado ('era5', 2002, 0): era5 2002 lote 0: não deu
+   ⚠️ pulado ('era5', 2003, 0): era5 2003 lote 0: não deu
+   ⚠️ pulado ('era5', 2004, 0): era5 2004 lote 0: não deu
+   lotes: 132 de 789
+   ⚠️ era5 2006 lote 0: User memory limit exceeded.
+   ⚠️ era5 2007 lote 0: User memory limit exceeded.
+   ⚠️ era5 2005 lote 0: User memory limit exceeded.
+   ⚠️ era5 2008 lote 0: User memory limit exceeded.
+   ⚠️ era5 2006 lote 0: User memory limit exceeded.
+   ⚠️ era5 2007 lote 0: User memory limit exceeded.
+   ⚠️ era5 2005 lote 0: User memory limit exceeded.
+   ⚠️ era5 2008 lote 0: User memory limit exceeded.
+   ⚠️ era5 2005 lote 0: User memory limit exceeded.
+   ⚠️ era5 2008 lote 0: User memory limit exceeded.
+   ⚠️ era5 2006 lote 0: User memory limit exceeded.
+   ⚠️ era5 2007 lote 0: User memory limit exceeded.
+   ⚠️ era5 2006 lote 0: User memory limit exceeded.
+   ⚠️ era5 2005 lote 0: User memory limit exceeded.
+   ⚠️ era5 2007 lote 0: User memory limit exceeded.
+   ⚠️ era5 2008 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 2006, 0): era5 2006 lote 0: não deu
+   ⚠️ pulado ('era5', 2005, 0): era5 2005 lote 0: não deu
+   ⚠️ pulado ('era5', 2007, 0): era5 2007 lote 0: não deu
+   ⚠️ pulado ('era5', 2008, 0): era5 2008 lote 0: não deu
+   lotes: 144 de 789
+   ⚠️ era5 2010 lote 0: User memory limit exceeded.
+   ⚠️ era5 2009 lote 0: User memory limit exceeded.
+   ⚠️ era5 2011 lote 0: User memory limit exceeded.
+   ⚠️ era5 2012 lote 0: User memory limit exceeded.
+   ⚠️ era5 2010 lote 0: User memory limit exceeded.
+   ⚠️ era5 2009 lote 0: User memory limit exceeded.
+   ⚠️ era5 2011 lote 0: User memory limit exceeded.
+   ⚠️ era5 2012 lote 0: User memory limit exceeded.
+   ⚠️ era5 2010 lote 0: User memory limit exceeded.
+   ⚠️ era5 2009 lote 0: User memory limit exceeded.
+   ⚠️ era5 2011 lote 0: User memory limit exceeded.
+   ⚠️ era5 2012 lote 0: User memory limit exceeded.
+   ⚠️ era5 2010 lote 0: User memory limit exceeded.
+   ⚠️ era5 2009 lote 0: User memory limit exceeded.
+   ⚠️ era5 2011 lote 0: User memory limit exceeded.
+   ⚠️ era5 2012 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 2010, 0): era5 2010 lote 0: não deu
+   ⚠️ pulado ('era5', 2009, 0): era5 2009 lote 0: não deu
+   ⚠️ pulado ('era5', 2011, 0): era5 2011 lote 0: não deu
+   ⚠️ pulado ('era5', 2012, 0): era5 2012 lote 0: não deu
+   lotes: 156 de 789
+   ⚠️ era5 2013 lote 0: User memory limit exceeded.
+   ⚠️ era5 2014 lote 0: User memory limit exceeded.
+   ⚠️ era5 2015 lote 0: User memory limit exceeded.
+   ⚠️ era5 2016 lote 0: User memory limit exceeded.
+   ⚠️ era5 2013 lote 0: User memory limit exceeded.
+   ⚠️ era5 2014 lote 0: User memory limit exceeded.
+   ⚠️ era5 2015 lote 0: User memory limit exceeded.
+   ⚠️ era5 2016 lote 0: User memory limit exceeded.
+   ⚠️ era5 2014 lote 0: User memory limit exceeded.
+   ⚠️ era5 2015 lote 0: User memory limit exceeded.
+   ⚠️ era5 2013 lote 0: User memory limit exceeded.
+   ⚠️ era5 2016 lote 0: User memory limit exceeded.
+   ⚠️ era5 2014 lote 0: User memory limit exceeded.
+   ⚠️ era5 2015 lote 0: User memory limit exceeded.
+   ⚠️ era5 2013 lote 0: User memory limit exceeded.
+   ⚠️ era5 2016 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 2014, 0): era5 2014 lote 0: não deu
+   ⚠️ pulado ('era5', 2015, 0): era5 2015 lote 0: não deu
+   ⚠️ pulado ('era5', 2013, 0): era5 2013 lote 0: não deu
+   ⚠️ pulado ('era5', 2016, 0): era5 2016 lote 0: não deu
+   lotes: 168 de 789
+   ⚠️ era5 2018 lote 0: User memory limit exceeded.
+   ⚠️ era5 2019 lote 0: User memory limit exceeded.
+   ⚠️ era5 2017 lote 0: User memory limit exceeded.
+   ⚠️ era5 2020 lote 0: User memory limit exceeded.
+   ⚠️ era5 2018 lote 0: User memory limit exceeded.
+   ⚠️ era5 2019 lote 0: User memory limit exceeded.
+   ⚠️ era5 2017 lote 0: User memory limit exceeded.
+   ⚠️ era5 2020 lote 0: User memory limit exceeded.
+   ⚠️ era5 2018 lote 0: User memory limit exceeded.
+   ⚠️ era5 2019 lote 0: User memory limit exceeded.
+   ⚠️ era5 2017 lote 0: User memory limit exceeded.
+   ⚠️ era5 2020 lote 0: User memory limit exceeded.
+   ⚠️ era5 2018 lote 0: User memory limit exceeded.
+   ⚠️ era5 2019 lote 0: User memory limit exceeded.
+   ⚠️ era5 2017 lote 0: User memory limit exceeded.
+   ⚠️ era5 2020 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 2018, 0): era5 2018 lote 0: não deu
+   ⚠️ pulado ('era5', 2019, 0): era5 2019 lote 0: não deu
+   ⚠️ pulado ('era5', 2017, 0): era5 2017 lote 0: não deu
+   ⚠️ pulado ('era5', 2020, 0): era5 2020 lote 0: não deu
+   lotes: 180 de 789
+   ⚠️ era5 2022 lote 0: User memory limit exceeded.
+   ⚠️ era5 2021 lote 0: User memory limit exceeded.
+   ⚠️ era5 2023 lote 0: User memory limit exceeded.
+   ⚠️ era5 2024 lote 0: User memory limit exceeded.
+   ⚠️ era5 2022 lote 0: User memory limit exceeded.
+   ⚠️ era5 2021 lote 0: User memory limit exceeded.
+   ⚠️ era5 2023 lote 0: User memory limit exceeded.
+   ⚠️ era5 2021 lote 0: User memory limit exceeded.
+   ⚠️ era5 2023 lote 0: User memory limit exceeded.
+   ⚠️ era5 2024 lote 0: User memory limit exceeded.
+   ⚠️ era5 2022 lote 0: User memory limit exceeded.
+   ⚠️ era5 2021 lote 0: User memory limit exceeded.
+   ⚠️ era5 2023 lote 0: User memory limit exceeded.
+   ⚠️ era5 2022 lote 0: User memory limit exceeded.
+   ⚠️ era5 2024 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 2021, 0): era5 2021 lote 0: não deu
+   ⚠️ pulado ('era5', 2023, 0): era5 2023 lote 0: não deu
+   ⚠️ pulado ('era5', 2022, 0): era5 2022 lote 0: não deu
+   ⚠️ era5 2024 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 2024, 0): era5 2024 lote 0: não deu
+   lotes: 192 de 789
+   ⚠️ era5 2025 lote 0: User memory limit exceeded.
+   ⚠️ era5 2026 lote 0: User memory limit exceeded.
+   ⚠️ era5 2025 lote 0: User memory limit exceeded.
+   ⚠️ era5 2026 lote 0: User memory limit exceeded.
+   ⚠️ era5 2025 lote 0: User memory limit exceeded.
+   ⚠️ era5 2026 lote 0: User memory limit exceeded.
+   ⚠️ era5 2025 lote 0: User memory limit exceeded.
+   ⚠️ era5 2026 lote 0: User memory limit exceeded.
+   ⚠️ pulado ('era5', 2025, 0): era5 2025 lote 0: não deu
+   ⚠️ pulado ('era5', 2026, 0): era5 2026 lote 0: não deu
+   lotes: 204 de 789
+   lotes: 216 de 789
+   lotes: 228 de 789
+   lotes: 240 de 789
+   lotes: 252 de 789
+   lotes: 264 de 789
+   lotes: 276 de 789
+   lotes: 288 de 789
+   lotes: 300 de 789
+   lotes: 312 de 789
+   lotes: 324 de 789
+   lotes: 336 de 789
+   lotes: 348 de 789
+   lotes: 360 de 789
+   lotes: 372 de 789
+   lotes: 384 de 789
+   lotes: 396 de 789
+   lotes: 408 de 789
+   lotes: 420 de 789
+   lotes: 432 de 789
+   lotes: 444 de 789
+   lotes: 456 de 789
+   lotes: 468 de 789
+   lotes: 480 de 789
+   lotes: 492 de 789
+   lotes: 504 de 789
+   lotes: 516 de 789
+   lotes: 528 de 789
+   lotes: 540 de 789
+   ⚠️ imerg 2026 lote 1: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ imerg 2026 lote 2: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ imerg 2026 lote 0: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas20 1961 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1961 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1961 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ imerg 2026 lote 2: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ imerg 2026 lote 1: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ imerg 2026 lote 0: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas20 1961 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1961 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1961 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ imerg 2026 lote 2: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ imerg 2026 lote 0: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ imerg 2026 lote 1: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas20 1961 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1961 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1961 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ imerg 2026 lote 2: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ imerg 2026 lote 0: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ imerg 2026 lote 1: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas20 1961 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1961 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1961 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('imerg', 2026, 500): imerg 2026 lote 2: não deu
+   ⚠️ pulado ('imerg', 2026, 0): imerg 2026 lote 0: não deu
+   ⚠️ gldas20 1962 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('imerg', 2026, 250): imerg 2026 lote 1: não deu
+   ⚠️ gldas20 1962 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1962 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1961, 250): gldas20 1961 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1961, 0): gldas20 1961 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1961, 500): gldas20 1961 lote 2: não deu
+   ⚠️ gldas20 1962 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1962 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1962 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1962 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1962 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1962 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1962 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1962 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1962 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1962, 0): gldas20 1962 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1962, 500): gldas20 1962 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1962, 250): gldas20 1962 lote 1: não deu
+   lotes: 552 de 789
+   ⚠️ gldas20 1963 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1964 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1963 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1963 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1964 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1964 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1963 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1964 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1963 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1964 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1963 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1964 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1964 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1963 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1963 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1963 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1964 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1964 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1963 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1963 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1964 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1964 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1963 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1964 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1963, 0): gldas20 1963 lote 0: não deu   ⚠️ pulado ('gldas20', 1963, 500): gldas20 1963 lote 2: não deu
+
+   ⚠️ pulado ('gldas20', 1964, 500): gldas20 1964 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1964, 250): gldas20 1964 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1963, 250): gldas20 1963 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1964, 0): gldas20 1964 lote 0: não deu
+   ⚠️ gldas20 1966 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1966 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1965 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1966 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1965 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1965 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1966 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1966 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1966 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1965 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1965 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1965 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1966 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1965 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1966 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1965 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1966 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1965 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1965 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1966 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1966 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1965 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1966 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1965 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1965, 500): gldas20 1965 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1966, 500): gldas20 1966 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1966, 250): gldas20 1966 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1965, 250): gldas20 1965 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1966, 0): gldas20 1966 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1965, 0): gldas20 1965 lote 0: não deu
+   lotes: 564 de 789
+   ⚠️ gldas20 1968 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1968 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1967 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1967 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1967 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1968 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1968 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1967 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1967 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1968 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1968 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1967 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1968 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1967 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1967 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1968 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1968 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1967 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1968 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1967 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1968 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1967 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1968 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1967 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1968, 500): gldas20 1968 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1967, 0): gldas20 1967 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1968, 250): gldas20 1968 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1967, 500): gldas20 1967 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1968, 0): gldas20 1968 lote 0: não deu
+   ⚠️ gldas20 1969 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1970 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1969 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1969 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1967, 250): gldas20 1967 lote 1: não deu
+   ⚠️ gldas20 1970 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1970 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1969 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1969 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1969 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1970 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1970 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1970 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1969 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1969 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1969 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1970 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1970 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1970 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1969 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1969 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1969 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1970 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1970 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1970 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1969, 500): gldas20 1969 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1969, 0): gldas20 1969 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1969, 250): gldas20 1969 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1970, 250): gldas20 1970 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1970, 0): gldas20 1970 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1970, 500): gldas20 1970 lote 2: não deu
+   lotes: 576 de 789
+   ⚠️ gldas20 1971 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1972 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1971 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1972 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1971 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1972 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1971 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1972 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1971 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1971 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1972 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1972 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1971 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1972 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1971 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1971 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1972 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1972 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1971 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1971 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1972 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1971 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1972 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1972 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1971, 500): gldas20 1971 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1971, 250): gldas20 1971 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1972, 500): gldas20 1972 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1971, 0): gldas20 1971 lote 0: não deu
+   ⚠️ gldas20 1973 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1972, 0): gldas20 1972 lote 0: não deu
+   ⚠️ gldas20 1973 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1974 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1973 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1974 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1972, 250): gldas20 1972 lote 1: não deu
+   ⚠️ gldas20 1974 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1973 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1973 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1974 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1973 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1974 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1974 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1973 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1973 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1974 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1973 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1974 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1974 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1973 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1974 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1973 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1973 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1974 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1974 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1973, 500): gldas20 1973 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1974, 0): gldas20 1974 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1973, 0): gldas20 1973 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1973, 250): gldas20 1973 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1974, 250): gldas20 1974 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1974, 500): gldas20 1974 lote 2: não deu
+   lotes: 588 de 789
+   ⚠️ gldas20 1975 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1975 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1976 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1976 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1975 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1976 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1975 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1976 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1975 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1976 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1975 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1976 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1975 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1976 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1975 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1976 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1975 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1976 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1975 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1976 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1975 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1976 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1975 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1976 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1975, 0): gldas20 1975 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1976, 250): gldas20 1976 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1975, 500): gldas20 1975 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1976, 0): gldas20 1976 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1975, 250): gldas20 1975 lote 1: não deu
+   ⚠️ gldas20 1977 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1976, 500): gldas20 1976 lote 2: não deu
+   ⚠️ gldas20 1977 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead   ⚠️ gldas20 1977 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+
+   ⚠️ gldas20 1978 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1978 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1978 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1977 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1977 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1978 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1978 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1977 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1978 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1977 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1978 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1977 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1978 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1978 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1977 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1977 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead   ⚠️ gldas20 1977 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+
+   ⚠️ gldas20 1978 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1978 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1977 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1978 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1977, 500): gldas20 1977 lote 2: não deu   ⚠️ pulado ('gldas20', 1978, 0): gldas20 1978 lote 0: não deu
+
+   ⚠️ pulado ('gldas20', 1977, 0): gldas20 1977 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1978, 500): gldas20 1978 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1977, 250): gldas20 1977 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1978, 250): gldas20 1978 lote 1: não deu
+   lotes: 600 de 789
+   ⚠️ gldas20 1979 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1980 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1979 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1979 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1980 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1980 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1979 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1979 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1980 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1979 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1980 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1980 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1979 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1980 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1979 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1979 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1980 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1980 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1979 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1980 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1979 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1979 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1980 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1980 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1979, 500): gldas20 1979 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1980, 500): gldas20 1980 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1979, 0): gldas20 1979 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1979, 250): gldas20 1979 lote 1: não deu
+   ⚠️ gldas20 1981 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1981 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1981 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1980, 250): gldas20 1980 lote 1: não deu
+   ⚠️ gldas20 1982 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1980, 0): gldas20 1980 lote 0: não deu
+   ⚠️ gldas20 1982 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1982 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1981 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1981 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1982 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1981 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1982 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1982 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1981 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1981 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1982 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1981 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1982 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1982 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1981 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1981 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1981 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1982 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1982 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1982 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1981, 500): gldas20 1981 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1981, 0): gldas20 1981 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1981, 250): gldas20 1981 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1982, 0): gldas20 1982 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1982, 500): gldas20 1982 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1982, 250): gldas20 1982 lote 1: não deu
+   lotes: 612 de 789
+   ⚠️ gldas20 1983 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1983 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1983 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1984 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1984 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1984 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1983 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1983 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1984 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1984 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1984 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1983 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1983 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1984 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1983 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1984 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1984 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1983 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1983 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1984 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1983 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1984 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1984 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1983 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1983, 0): gldas20 1983 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1984, 0): gldas20 1984 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1983, 500): gldas20 1983 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1984, 250): gldas20 1984 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1984, 500): gldas20 1984 lote 2: não deu   ⚠️ gldas20 1985 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+
+   ⚠️ gldas20 1985 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1983, 250): gldas20 1983 lote 1: não deu
+   ⚠️ gldas20 1985 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1986 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1986 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1986 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1985 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1985 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1985 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1986 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1986 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1986 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1985 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1986 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1985 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1985 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1986 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1986 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1986 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1985 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1985 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1985 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1986 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1986 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1986, 500): gldas20 1986 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1985, 0): gldas20 1985 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1985, 500): gldas20 1985 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1985, 250): gldas20 1985 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1986, 250): gldas20 1986 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1986, 0): gldas20 1986 lote 0: não deu
+   lotes: 624 de 789
+   ⚠️ gldas20 1987 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1988 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1987 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1988 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1988 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1987 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1988 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1987 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1987 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1988 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1987 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1988 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1988 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1987 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1987 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1988 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1987 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1988 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1988 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1987 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1988 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1987 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1987 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1988 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1988, 500): gldas20 1988 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1987, 0): gldas20 1987 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1988, 250): gldas20 1988 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1987, 500): gldas20 1987 lote 2: não deu
+   ⚠️ gldas20 1989 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1989 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1989 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1990 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1987, 250): gldas20 1987 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1988, 0): gldas20 1988 lote 0: não deu
+   ⚠️ gldas20 1990 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1990 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1989 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1989 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1990 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1989 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1990 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1990 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1989 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1990 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1989 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1989 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1990 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1990 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1989 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1990 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1989 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1989 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1990 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1990 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1989, 0): gldas20 1989 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1990, 0): gldas20 1990 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1989, 500): gldas20 1989 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1989, 250): gldas20 1989 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1990, 250): gldas20 1990 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1990, 500): gldas20 1990 lote 2: não deu
+   lotes: 636 de 789
+   ⚠️ gldas20 1991 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1991 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1992 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1992 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1992 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1991 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1991 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1992 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1992 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1991 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1991 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1992 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1991 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1992 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1991 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1992 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1991 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1992 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1991 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1991 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1992 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1992 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1991 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1992 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1991, 500): gldas20 1991 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1991, 250): gldas20 1991 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1992, 250): gldas20 1992 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1992, 500): gldas20 1992 lote 2: não deu
+   ⚠️ gldas20 1993 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1993 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1991, 0): gldas20 1991 lote 0: não deu
+   ⚠️ gldas20 1994 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1993 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1994 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1992, 0): gldas20 1992 lote 0: não deu
+   ⚠️ gldas20 1994 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1993 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1993 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1994 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1993 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1994 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1994 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1993 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1993 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1993 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1994 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1994 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1994 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1993 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1993 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1993 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1994 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1994 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1994 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1993, 250): gldas20 1993 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1993, 0): gldas20 1993 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1993, 500): gldas20 1993 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1994, 0): gldas20 1994 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1994, 500): gldas20 1994 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1994, 250): gldas20 1994 lote 1: não deu
+   lotes: 648 de 789
+   ⚠️ gldas20 1996 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1995 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1996 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1996 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1995 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1995 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1996 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1995 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1995 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1996 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1995 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1996 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1995 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1996 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1996 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1995 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1995 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1996 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1996 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1995 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1995 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1996 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1995 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1996 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1996, 500): gldas20 1996 lote 2: não deu   ⚠️ pulado ('gldas20', 1995, 500): gldas20 1995 lote 2: não deu
+
+   ⚠️ pulado ('gldas20', 1995, 250): gldas20 1995 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1996, 250): gldas20 1996 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1995, 0): gldas20 1995 lote 0: não deu
+   ⚠️ gldas20 1997 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1997 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1996, 0): gldas20 1996 lote 0: não deu
+   ⚠️ gldas20 1998 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead   ⚠️ gldas20 1997 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+
+   ⚠️ gldas20 1998 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1998 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1997 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1997 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1998 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1997 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1998 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1998 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1997 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1997 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1998 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1998 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1997 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1998 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1997 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1997 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1998 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1997 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1998 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1998 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1997, 250): gldas20 1997 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1997, 500): gldas20 1997 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1998, 500): gldas20 1998 lote 2: não deu
+   ⚠️ pulado ('gldas20', 1997, 0): gldas20 1997 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1998, 0): gldas20 1998 lote 0: não deu
+   ⚠️ pulado ('gldas20', 1998, 250): gldas20 1998 lote 1: não deu
+   lotes: 660 de 789
+   ⚠️ gldas20 1999 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1999 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2000 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1999 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2000 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2000 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1999 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2000 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1999 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1999 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2000 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2000 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1999 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2000 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1999 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2000 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2000 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1999 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1999 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2000 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1999 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2000 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 1999 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2000 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1999, 500): gldas20 1999 lote 2: não deu
+   ⚠️ pulado ('gldas20', 2000, 250): gldas20 2000 lote 1: não deu
+   ⚠️ pulado ('gldas20', 1999, 0): gldas20 1999 lote 0: não deu
+   ⚠️ pulado ('gldas20', 2000, 0): gldas20 2000 lote 0: não deu
+   ⚠️ gldas20 2001 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 1999, 250): gldas20 1999 lote 1: não deu
+   ⚠️ gldas20 2001 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2001 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 2000, 500): gldas20 2000 lote 2: não deu
+   ⚠️ gldas20 2002 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2002 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2002 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2001 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2001 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2002 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2002 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2001 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2002 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2001 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2002 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2001 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2002 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2002 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2001 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2001 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2002 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2001 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2002 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2002 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2001 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 2001, 500): gldas20 2001 lote 2: não deu
+   ⚠️ pulado ('gldas20', 2002, 0): gldas20 2002 lote 0: não deu
+   ⚠️ pulado ('gldas20', 2001, 250): gldas20 2001 lote 1: não deu
+   ⚠️ pulado ('gldas20', 2002, 250): gldas20 2002 lote 1: não deu
+   ⚠️ pulado ('gldas20', 2002, 500): gldas20 2002 lote 2: não deu
+   ⚠️ pulado ('gldas20', 2001, 0): gldas20 2001 lote 0: não deu
+   lotes: 672 de 789
+   ⚠️ gldas20 2003 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2003 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2004 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2004 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2003 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2004 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2003 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2003 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2004 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2004 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2004 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2003 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2003 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2003 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2004 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2004 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2004 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2003 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2003 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2004 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2003 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2004 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2004 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2003 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 2003, 500): gldas20 2003 lote 2: não deu
+   ⚠️ pulado ('gldas20', 2004, 500): gldas20 2004 lote 2: não deu
+   ⚠️ pulado ('gldas20', 2003, 0): gldas20 2003 lote 0: não deu
+   ⚠️ pulado ('gldas20', 2004, 250): gldas20 2004 lote 1: não deu
+   ⚠️ gldas20 2005 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2005 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2005 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2006 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 2004, 0): gldas20 2004 lote 0: não deu
+   ⚠️ pulado ('gldas20', 2003, 250): gldas20 2003 lote 1: não deu
+   ⚠️ gldas20 2006 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2006 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2005 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2005 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2005 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2006 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2006 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2006 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2005 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2005 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2005 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2006 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2006 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2006 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2005 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2005 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2005 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2006 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2006 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2006 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 2005, 250): gldas20 2005 lote 1: não deu
+   ⚠️ pulado ('gldas20', 2005, 500): gldas20 2005 lote 2: não deu
+   ⚠️ pulado ('gldas20', 2005, 0): gldas20 2005 lote 0: não deu
+   ⚠️ pulado ('gldas20', 2006, 0): gldas20 2006 lote 0: não deu
+   ⚠️ pulado ('gldas20', 2006, 500): gldas20 2006 lote 2: não deu
+   ⚠️ pulado ('gldas20', 2006, 250): gldas20 2006 lote 1: não deu
+   lotes: 684 de 789
+   ⚠️ gldas20 2008 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2007 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2008 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2007 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2008 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2007 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2007 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2008 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2007 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2008 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2008 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2007 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2008 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2007 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2007 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2007 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2008 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2008 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2007 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2008 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2007 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2007 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2008 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2008 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 2007, 500): gldas20 2007 lote 2: não deu
+   ⚠️ pulado ('gldas20', 2008, 500): gldas20 2008 lote 2: não deu
+   ⚠️ pulado ('gldas20', 2007, 0): gldas20 2007 lote 0: não deu
+   ⚠️ pulado ('gldas20', 2007, 250): gldas20 2007 lote 1: não deu
+   ⚠️ gldas20 2009 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 2008, 0): gldas20 2008 lote 0: não deu
+   ⚠️ gldas20 2009 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 2008, 250): gldas20 2008 lote 1: não deu
+   ⚠️ gldas20 2010 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2009 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2010 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2010 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2009 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2009 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2010 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2010 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2009 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2010 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2009 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2010 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2009 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2010 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2009 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2010 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2009 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2009 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2010 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2009 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2010 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2010 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 2009, 500): gldas20 2009 lote 2: não deu
+   ⚠️ pulado ('gldas20', 2009, 0): gldas20 2009 lote 0: não deu
+   ⚠️ pulado ('gldas20', 2010, 500): gldas20 2010 lote 2: não deu
+   ⚠️ pulado ('gldas20', 2009, 250): gldas20 2009 lote 1: não deu
+   ⚠️ pulado ('gldas20', 2010, 0): gldas20 2010 lote 0: não deu
+   ⚠️ pulado ('gldas20', 2010, 250): gldas20 2010 lote 1: não deu
+   lotes: 696 de 789
+   ⚠️ gldas20 2011 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2011 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2011 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2012 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2012 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2012 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2011 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2012 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2011 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2011 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2012 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2012 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2011 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2012 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2011 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2012 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2011 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2012 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2011 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2011 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2012 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2012 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2012 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2011 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 2011, 500): gldas20 2011 lote 2: não deu
+   ⚠️ pulado ('gldas20', 2011, 0): gldas20 2011 lote 0: não deu
+   ⚠️ gldas20 2013 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 2012, 500): gldas20 2012 lote 2: não deu
+   ⚠️ pulado ('gldas20', 2012, 0): gldas20 2012 lote 0: não deu
+   ⚠️ gldas20 2013 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 2012, 250): gldas20 2012 lote 1: não deu
+   ⚠️ pulado ('gldas20', 2011, 250): gldas20 2011 lote 1: não deu
+   ⚠️ gldas20 2013 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2014 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2014 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2014 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2013 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2013 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2013 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2014 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2014 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2014 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2013 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2013 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2013 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2014 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2014 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2014 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2013 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2013 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2014 lote 0: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2014 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2014 lote 2: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ gldas20 2013 lote 1: ImageCollection.load: Collecion NASA/GLDAS/V020/NOAH/G025/T3H is unavailable. Please use NASA/GLDAS/V20/NOAH/G025/T3H instead
+   ⚠️ pulado ('gldas20', 2013, 0): gldas20 2013 lote 0: não deu
+   ⚠️ pulado ('gldas20', 2013, 500): gldas20 2013 lote 2: não deu
+   ⚠️ pulado ('gldas20', 2014, 0): gldas20 2014 lote 0: não deu
+   ⚠️ pulado ('gldas20', 2014, 250): gldas20 2014 lote 1: não deu   ⚠️ pulado ('gldas20', 2014, 500): gldas20 2014 lote 2: não deu
+
+   ⚠️ pulado ('gldas20', 2013, 250): gldas20 2013 lote 1: não deu
+   lotes: 708 de 789
+   lotes: 720 de 789
+   lotes: 732 de 789
+   lotes: 744 de 789
+   lotes: 756 de 789
+   lotes: 768 de 789
+   lotes: 780 de 789
+   ⚠️ gldas21 2026 lote 2: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas21 2026 lote 1: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas21 2026 lote 0: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas21 2026 lote 2: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas21 2026 lote 0: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas21 2026 lote 1: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas21 2026 lote 0: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas21 2026 lote 2: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas21 2026 lote 1: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas21 2026 lote 2: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas21 2026 lote 1: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ gldas21 2026 lote 0: Image.multiply: If one image has no bands, the other must also have no bands. Got 0 and 1.
+   ⚠️ pulado ('gldas21', 2026, 500): gldas21 2026 lote 2: não deu
+   ⚠️ pulado ('gldas21', 2026, 250): gldas21 2026 lote 1: não deu
+   ⚠️ pulado ('gldas21', 2026, 0): gldas21 2026 lote 0: não deu
+   lotes: 789 de 789
+✅ D23 emenda 1: extração pronta

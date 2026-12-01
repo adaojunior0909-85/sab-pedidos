@@ -472,7 +472,10 @@
  },
  "d23b_extrair": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "01/12 03:39"
+  "situacao": "ok",
+  "inicio": "01/12 03:39",
+  "fim": "01/12 06:42",
+  "minutos": 182,
+  "codigo": 0
  }
 }
