@@ -477,5 +477,10 @@
   "fim": "01/12 06:42",
   "minutos": 182,
   "codigo": 0
+ },
+ "d23b_analise": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "01/12 06:42"
  }
 }
