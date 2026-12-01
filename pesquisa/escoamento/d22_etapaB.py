@@ -87,6 +87,10 @@ def main():
         te['ET_B0'], te['Q_B0'], te['ET_B1'], te['Q_B1'], te['ET_B2'], te['Q_B2'] = te.et, te.q_sim, et1, q1, et2, q2
         linhas.append(te.assign(validacao=v))
     t = pd.concat(linhas)
+    s0 = os.path.join(T.RAIZ, 'pesquisa', 'resultados_d22')
+    os.makedirs(s0, exist_ok=True)
+    t[['validacao', 'id', 'ano_h', 'gauge_region', 'chuva', 'ds', 'et_bal', 'eto', 'ET_B0', 'Q_B0', 'ET_B1', 'Q_B1', 'ET_B2', 'Q_B2']] \
+        .to_csv(os.path.join(s0, 'etapaB_bacia_ano.csv.gz'), index=False)      # para o bootstrap (D29)
     for v, g in t.groupby('validacao'):
         x = {'res': {}, 'kge': {}, 'vies_et': {}, 'fis': {}, 'n': {}}
         mm = mens.merge(g[['id', 'ano_h', 'Q_B0', 'Q_B1', 'Q_B2', 'gauge_region']], on=['id', 'ano_h'])

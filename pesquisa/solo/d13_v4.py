@@ -87,6 +87,18 @@ def main():
         pl = parado_livre(tes.rename(columns={m: 'x'}), 'x', lim)
         T[m] = {r: dict(v, **{'parado_livre_%': pl.get(r, np.nan)}) for r, v in med.items()}
     esc, mot = regra(T)
+    # por pixel, para o bootstrap (D29), e a referência do que é possível: o próprio SMAP L4 contra o L3
+    tes['L4'] = tes.smap4_sm5
+    P = []
+    for m in ['U0'] + ORDEM + ['L4']:
+        x = tes[tes.smap3.notna() & tes[m].notna()]
+        cl = x.groupby(['ponto', 'mes'])[[m, 'smap3']].transform('mean')
+        x = x.assign(a=x[m] - cl[m], b=x.smap3 - cl.smap3, e=x[m] - x.smap3)
+        for p, g in x.groupby('ponto'):
+            if len(g) >= 30:
+                P.append({'metodo': m, 'ponto': p, 'regiao': g.regiao.iloc[0], 'ubrmse': float(g.e.std()),
+                          'r_anom': float(g.a.corr(g.b)), 'acima_por': float(100 * (g[m] > g.porosidade + 1e-6).mean())})
+    pd.DataFrame(P).to_csv(os.path.join(B.R13, 'v4_pixels.csv'), index=False)
     L = ['# D13, teste V4: umidade volumétrica do solo (0–5 cm) em 2026 contra o SMAP L3 (emenda 5)', '',
          f'{tes.ponto.nunique()} pixels, {tes.data.min():%d/%m} a {tes.data.max():%d/%m/%Y}; calibração 2015–2025 (SMAP L4).', '',
          '| Método | Viés | ubRMSE | r anomalias | Acima da porosidade | Parado com precipitação ≥ 10 mm (fora da saturação) |',

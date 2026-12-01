@@ -106,7 +106,7 @@ def main():
     est['codigo'] = est.codigo.astype(str)
     x = est[est.data.dt.year == 2026].merge(sab[sab.data.dt.year == 2026], on=['codigo', 'data'], suffixes=('_e', '_s')) \
         .merge(meta[['codigo', 'regiao', 'i', 'j']], on='codigo')
-    M = {}
+    M, partes = {}, []
     for v, var in VARS.items():
         if f'{v}_s' not in x.columns:
             continue
@@ -122,7 +122,10 @@ def main():
             f18[sel], f18s[sel] = np.nan_to_num(f[ii, jj], nan=1.0), np.nan_to_num(fs[ii, jj], nan=1.0)
         y = x[['codigo', 'data', 'regiao', f'{v}_e']].assign(V17=x[f'{v}_s'], V18=x[f'{v}_s'] * f18, V18S=x[f'{v}_s'] * f18s)
         M[v] = {k: metricas(y, v, k) for k in ('V17', 'V18', 'V18S')}
+        partes.append(y.rename(columns={f'{v}_e': 'estacao'}).assign(variavel=v))
     ok18, oks, m18, ms = regras(M)
+    os.makedirs(os.path.join(AQUI, 'resultados_d25'), exist_ok=True)
+    pd.concat(partes).to_csv(os.path.join(AQUI, 'resultados_d25', 'estacao_dia.csv.gz'), index=False)   # bootstrap (D29)
     L = ['# D25, teste final integrado nas estações (2026): atual × V1.8 × V1.8 com transição suave', '',
          'Ressalva: estas estações entram na calibração da V1.8 (D6); o teste confere a integração e a transição suave, '
          'não é independente. Cada célula: |viés| mensal (%), sempre o SAB contra a estação.', '']

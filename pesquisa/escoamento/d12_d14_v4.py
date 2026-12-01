@@ -171,6 +171,7 @@ def main():
              + '\n\n## Decisão (regra da emenda 7, fixada antes)\n\n'
              + ('**O M2 é adotado no SAB_V2.**' if ok12 else '**Fica o M0.** ' + '; '.join(mot12)) + '\n')
     os.makedirs(os.path.join(T.R12), exist_ok=True)
+    bb.to_csv(os.path.join(T.R12, 'v4_bacias.csv'), index=False)          # por bacia, para o bootstrap (D29)
     open(os.path.join(T.R12, 'V4.md'), 'w', encoding='utf-8').write(txt12)
     print(txt12, flush=True)
     # ---- D14 V4
@@ -199,6 +200,7 @@ def main():
              + ('**O T2 é adotado no SAB_V2.**' if ok14 else '**Fica o T0.** ' + '; '.join(mot14)) + '\n')
     s14 = os.path.join(T.RAIZ, 'pesquisa', 'resultados_d14')
     os.makedirs(s14, exist_ok=True)
+    vb.to_csv(os.path.join(s14, 'v4_bacias.csv'), index=False)            # por bacia, para o bootstrap (D29)
     open(os.path.join(s14, 'V4.md'), 'w', encoding='utf-8').write(txt14)
     print(txt14, flush=True)
 
