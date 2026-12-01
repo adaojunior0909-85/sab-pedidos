@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 01/12/2026 04:06, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 01/12/2026 06:27, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -25,7 +25,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d13_diario | `d13_diario` | ✅ ok | 30/11 20:05 | Dias que faltam: 0 |
 | d13_etapaB | `d13_etapaB` | ✅ ok | 30/11 20:26 | Falta (emenda 1): conferir o método escolhido contra o GLDAS por década (1961–2025) e o degrau em 2015 (D10), antes de entrar no SAB_V2. Por |
 | d13_extrair | `d13_extrair` | ✅ ok | 30/11 11:21 | Dias que faltam: 0 |
-| d13_v4 | `d12_d14_v4_d13_v4_d22_etapaB_d25_estacoes_d29_incerteza` | ⏳ rodando | — | - U1: passou |
+| d13_v4 | `d12_d14_v4_d13_v4_d22_etapaB_d25_estacoes_d29_incerteza` | ✅ ok | 01/12 04:07 | - U1: passou |
 | d14_d22 | `d12_treino_d14_d22` | ✅ ok | 30/11 19:56 | Os métodos B1 e B2 rodam depois das decisões do D12 e do D14 (o fechamento usa as variáveis já corrigidas). |
 | d15_analise | `d15_extrair_d15_analise` | ✅ ok | 30/11 14:36 | - tsolo: **o P2 segue para a fase 2** (teste com as entradas da previsão GFS, quando houver ≥ 30 dias de fotografias) |
 | d15_extrair | `d15_extrair_d15_analise` | ✅ ok | 30/11 12:47 | ✅ D15: extração pronta |
@@ -41,11 +41,11 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d23_analise | `d23_extrair_d23_analise` | ✅ ok | 30/11 15:49 | Por região e por década (diário e mensal): `medidas.csv`. |
 | d23_extrair | `d23_extrair_d23_analise` | ✅ ok | 30/11 15:48 | ✅ D23: extração pronta |
 | d23b_extrair | `d23b_extrair_d23b_analise` | ⏳ rodando | — |  |
-| d25_estacoes | `d12_d14_v4_d13_v4_d22_etapaB_d25_estacoes_d29_incerteza` | ✅ ok | 01/12 04:04 | **A transição suave (V1.8 suave) substitui o salto na divisa.** |
+| d25_estacoes | `d25_estacoes_d29_incerteza_d30_continuo` | ⏳ rodando | — | **A transição suave (V1.8 suave) substitui o salto na divisa.** |
 | d26_bordas | `d26_bordas` | ✅ ok | 01/12 03:44 | **Degrau em 18 variável-mês, e a transição suave não resolve tudo** (ou muda a média da região mais de 1%): vai ao responsável. |
 | d27_cascata | `d27_cascata` | ✅ ok | 01/12 03:48 | **A cascata para no passo 1**: a correção desse passo piora outra variável além da tolerância (ver a tabela). |
-| d28_tempo | `d28_tempo` | ⏳ rodando | — |  |
-| d29_incerteza | `d12_d14_v4_d13_v4_d22_etapaB_d25_estacoes_d29_incerteza` | ⌛ pendente | — |  |
+| d28_tempo | `d28_tempo` | ✅ ok | 01/12 05:07 | - Virada 2025 → 2026 e passagem para a previsão: **a V1.8 não cria degrau novo.** |
+| d29_incerteza | `d12_d14_v4_d13_v4_d22_etapaB_d25_estacoes_d29_incerteza` | ✅ ok | 01/12 04:09 | **6 de 12 diferenças são estatisticamente seguras** (IC 95% de um lado só, depois de Holm). As outras estão dentro do acaso: a decisão delas |
 | d30_continuo | `d30_continuo` | ✅ ok | 01/12 04:02 | - velocidade do vento a 2 m: **fica o fator por região** (Brasil 42.4% → 39.8% (precisa cair 10%); Sudeste: 49.0% → 60.0%). |
 | d9_auditoria | `d9_auditoria` | ✅ ok | 30/11 03:49 | Não. No ERA5-Land, o escoamento de cada pixel nasce só da chuva que cai **nele mesmo** (o que não infiltra ou transborda do solo). O modelo  |
 | d9_extrair | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | Anos prontos: 38 |
@@ -70,4 +70,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | power | `power` | ✅ ok | 26/11 09:31 | pares: 124740 linhas, 1981–2025 |
 | resolucao | `resolucao` | ⏳ rodando | — | ⚠️ modis_terra_lst 2009-10: Computation timed out. |
 
-**Em aberto:** d13_v4 (rodando), d23b_extrair (rodando), d28_tempo (rodando), d29_incerteza (pendente), resolucao (rodando).
+**Em aberto:** d23b_extrair (rodando), d25_estacoes (rodando), resolucao (rodando).
