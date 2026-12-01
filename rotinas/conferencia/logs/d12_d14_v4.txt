@@ -56,3 +56,60 @@ código: commit 8cdd91351b5b6c68a210a7d2f2e67313a554b176 | earthengine-api 1.7.5
 
 **O T2 é adotado no SAB_V2.**
 
+
+===== 01/12/2026 04:04 (Brasília), tentativa 1 =====
+código: commit c813e1555d46129d7b8981a8d0c7bddb980a9115 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético das regras V4: ok
+# D12, teste V4 (vazão da ANA 2019–2025, nunca vista; emenda 7)
+
+439 bacias de avaliação com ≥ 36 meses de vazão; M2 treinado com o CAMELS 1961–2018; 4506 meses cortados pela física (total ≤ precipitação).
+
+| Região | Bacias | KGE M0 | KGE M2 | Diferença | |viés| M0 | |viés| M2 |
+|---|---|---|---|---|---|---|
+| Brasil | 439 | 0.45 | 0.67 | +0.23 | 30% | 17% |
+| Centro-Oeste | 51 | 0.29 | 0.60 | +0.31 | 53% | 29% |
+| Nordeste | 72 | 0.09 | 0.33 | +0.24 | 37% | 30% |
+| Norte | 34 | 0.56 | 0.73 | +0.17 | 27% | 14% |
+| Sudeste | 163 | 0.37 | 0.72 | +0.35 | 29% | 17% |
+| Sul | 119 | 0.63 | 0.73 | +0.10 | 25% | 13% |
+| amazon | 21 | 0.68 | 0.78 | +0.10 | 19% | 11% |
+| e_atlantic | 38 | 0.29 | 0.53 | +0.24 | 40% | 25% |
+| eastern_ne_atlantic | 6 | 0.19 | 0.34 | +0.15 | 62% | 45% |
+| paraguay | 1 | 0.26 | 0.67 | +0.41 | 62% | 29% |
+| parana | 122 | 0.44 | 0.68 | +0.24 | 32% | 17% |
+| parnaiba | 9 | -0.20 | 0.16 | +0.37 | 16% | 30% |
+| s_atlantic | 37 | 0.64 | 0.74 | +0.09 | 24% | 13% |
+| sao_francisco | 44 | -0.10 | 0.61 | +0.71 | 31% | 14% |
+| se_atlantic | 72 | 0.44 | 0.72 | +0.28 | 28% | 18% |
+| tocantins-araguaia | 28 | 0.39 | 0.63 | +0.24 | 49% | 24% |
+| uruguay | 36 | 0.73 | 0.73 | +0.00 | 22% | 13% |
+| western_ne_atlantic | 25 | -0.16 | 0.53 | +0.69 | 41% | 27% |
+
+## Decisão (regra da emenda 7, fixada antes)
+
+**Fica o M0.** parnaiba: |viés| piorou mais de 10 pontos
+
+# D14, teste V4 (anos hidrológicos 2019/20–2024/25 com vazão da ANA, nunca vistos; emenda 2)
+
+441 bacias de avaliação; T2 treinado com o CAMELS 1961–2018; ET ≤ ETo.
+
+| Região | Bacias | ET do balanço (ano) | T0 (ano) | T2 (ano) | |viés| T0 | |viés| T2 |
+|---|---|---|---|---|---|---|
+| Brasil | 441 | 939 mm | 939 mm | 926 mm | 11.2% | 5.5% |
+| amazon | 21 | 1275 mm | 1142 mm | 1192 mm | 11.7% | 6.5% |
+| e_atlantic | 39 | 835 mm | 816 mm | 827 mm | 11.6% | 4.4% |
+| eastern_ne_atlantic | 6 | 901 mm | 797 mm | 976 mm | 10.6% | 11.3% |
+| paraguay | 1 | 1063 mm | 997 mm | 1038 mm | 6.2% | 2.3% |
+| parana | 122 | 958 mm | 941 mm | 940 mm | 8.7% | 6.2% |
+| parnaiba | 9 | 1078 mm | 852 mm | 1052 mm | 19.6% | 3.6% |
+| s_atlantic | 37 | 936 mm | 999 mm | 909 mm | 10.9% | 10.3% |
+| sao_francisco | 45 | 918 mm | 859 mm | 889 mm | 11.5% | 4.9% |
+| se_atlantic | 72 | 881 mm | 937 mm | 866 mm | 9.0% | 6.0% |
+| tocantins-araguaia | 28 | 1063 mm | 939 mm | 1053 mm | 15.4% | 5.9% |
+| uruguay | 36 | 910 mm | 1032 mm | 970 mm | 10.9% | 5.0% |
+| western_ne_atlantic | 25 | 1211 mm | 903 mm | 1155 mm | 22.7% | 3.8% |
+
+## Decisão (regra da emenda 2, fixada antes)
+
+**O T2 é adotado no SAB_V2.**
+

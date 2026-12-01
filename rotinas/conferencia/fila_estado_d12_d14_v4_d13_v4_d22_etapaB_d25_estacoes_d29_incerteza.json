@@ -447,9 +447,12 @@
   "codigo": 0
  },
  "d12_d14_v4": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 04:04"
+  "inicio": "01/12 04:04",
+  "fim": "01/12 04:04",
+  "minutos": 0,
+  "codigo": 0
  },
  "d13_v4": {
   "situacao": "pendente",
