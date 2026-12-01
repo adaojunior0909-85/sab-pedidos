@@ -75,7 +75,7 @@ def casos():
     if os.path.exists(R('resultados_d25', 'estacao_dia.csv.gz')):
         e = pd.read_csv(R('resultados_d25', 'estacao_dia.csv.gz'), parse_dates=['data'])
         for v, nome in (('chuva', 'precipitação'), ('rs', 'radiação solar'), ('u2', 'velocidade do vento a 2 m')):
-            x = e[e.variavel == v]
+            x = e[e.variavel == v].dropna(subset=['estacao', 'V17', 'V18', 'V18S'])     # pareado (correção de 01/12)
             if x.empty:
                 continue
 

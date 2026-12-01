@@ -1,6 +1,16 @@
 # Para continuar numa conversa nova (estado em 30/11/2026, ~09h de Brasília)
 
 
+
+## 01/12, ~06h30 (Brasília): correção do D25, D29 e D30 (autorizada)
+- A 1ª rodada do D25 comparou o SAB também nos dias sem dado na estação (|viés| absurdo: radiação solar no Sul +574%).
+  O D30 e as linhas do D25 no D29 tinham a mesma falha. Corrigido: só os dias com dado nos dois (pareado), com teste
+  sintético novo. Rodando de novo: `so=d25_estacoes,d29_incerteza,d30_continuo`.
+- Conta feita na conversa, pareada (não oficial): a V1.8 melhora a precipitação no Brasil (−11,5% → −6,1%), no
+  Centro-Oeste e no Nordeste, mas piora o Sul (−0,8% → +8,8%, acima do limite de 3 pontos).
+- D29 (válido nas linhas do D12, D13, D14 e D22): 6 de 12 seguras; o veto do Parnaíba ao M2 (9 bacias) está dentro do
+  acaso. D28: a interpolação que preserva a média do mês entra; a V1.8 não cria degrau novo em 2025→2026 nem na previsão.
+
 ## 01/12, ~05h (Brasília): D29, D30 e a vigia dos agendamentos
 - Prontos: D12 V4, D13 V4, D14 V4, D22 etapa B, D12 opções, D25 estações, D26 divisas, D27 cascata.
 - Rodando: D23 bases (`so=d23b_extrair,d23b_analise`), D28 tempo.

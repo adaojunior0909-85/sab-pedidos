@@ -27,7 +27,8 @@ NOME = {'chuva': 'precipitação', 'rs': 'radiação solar', 'u2': 'velocidade d
 
 
 def metricas(x, v, col):
-    """|viés| mensal (%) por região e Brasil, e r diário do Brasil."""
+    """|viés| mensal (%) por região e Brasil, e r diário do Brasil. Só os dias com dado na estação e no SAB (pareado)."""
+    x = x.dropna(subset=[f'{v}_e', col])
     g = x.groupby(['codigo', x.data.dt.month])
     n = g.data.count()
     if v == 'chuva':
@@ -74,6 +75,10 @@ def sintetico():
     assert ok18 and oks, (m1, m2)
     M['chuva']['V18'] = metricas(x.assign(V18=x.chuva_e * 1.3), 'chuva', 'V18')
     assert not regras(M)[0]
+    # dias sem dado na estação não podem entrar (erro da 1ª rodada, 01/12): 2 dias vazios por mês não mudam o viés
+    y = x.assign(V18=x.chuva_e).copy()
+    y.loc[y.data.dt.day.isin([10, 20]), 'chuva_e'] = np.nan
+    assert abs(metricas(y, 'chuva', 'V18')['Brasil']) < 1e-9, metricas(y, 'chuva', 'V18')
     print('✅ teste sintético do D25 (estações): ok', flush=True)
 
 

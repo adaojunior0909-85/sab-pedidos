@@ -28,6 +28,7 @@ def dist_km(la1, lo1, la2, lo2):
 
 
 def mensal(x, v):
+    x = x.dropna(subset=[f'{v}_e', f'{v}_s'])          # pareado: só os dias com dado na estação e no SAB
     g = x.groupby(['codigo', x.data.dt.month.rename('mes')])
     n = g.data.count()
     agg = g[[f'{v}_e', f'{v}_s']].sum(min_count=1) if v == 'chuva' else g[[f'{v}_e', f'{v}_s']].mean()
@@ -102,6 +103,12 @@ def sintetico():
     res = avaliar(m)
     ok, mot = decidir(res)
     assert ok and res['Brasil']['FC'] < min(res['Brasil']['FR'], res['Brasil']['F0']), (res, mot)
+    # dias sem dado na estação não podem baixar a razão do mês (erro da 1ª rodada, 01/12)
+    datas = pd.date_range('2026-01-01', '2026-01-31')
+    zz = pd.DataFrame({'codigo': '1', 'data': datas, 'chuva_s': 5.0, 'chuva_e': 5.0})
+    zz.loc[[0, 1], 'chuva_e'] = np.nan
+    r = mensal(zz, 'chuva')
+    assert len(r) == 1 and abs(r.razao.iloc[0] - 1) < 1e-9, r
     print(f"✅ teste sintético do D30: ok (|viés| F0 {res['Brasil']['F0']:.1f}% → FR {res['Brasil']['FR']:.1f}% → "
           f"FC {res['Brasil']['FC']:.1f}%)", flush=True)
 
