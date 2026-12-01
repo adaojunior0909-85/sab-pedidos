@@ -463,11 +463,8 @@
   "codigo": 1
  },
  "d12_opcoes": {
-  "tentativas": 2,
-  "situacao": "pendente",
-  "inicio": "01/12 03:31",
-  "fim": "01/12 03:32",
-  "minutos": 0,
-  "codigo": 1
+  "tentativas": 3,
+  "situacao": "rodando",
+  "inicio": "01/12 03:32"
  }
 }
