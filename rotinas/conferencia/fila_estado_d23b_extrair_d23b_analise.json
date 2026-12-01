@@ -480,7 +480,10 @@
  },
  "d23b_analise": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "01/12 06:42"
+  "situacao": "pendente",
+  "inicio": "01/12 06:42",
+  "fim": "01/12 06:43",
+  "minutos": 1,
+  "codigo": 1
  }
 }
