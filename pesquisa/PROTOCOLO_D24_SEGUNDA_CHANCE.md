@@ -46,6 +46,26 @@ SAB. É adotado se, nas estações automáticas do INMET (2000–2026; dia de 12
 2. o |viés| mensal não piorar mais de 3 pontos em nenhuma região;
 3. a detecção de dia com ≥ 1 mm não cair, e o alarme falso não subir mais de 3 pontos.
 
+## Emenda 1 (01/12/2026, antes de baixar ou abrir os dados das automáticas): detalhes da conta dos itens A e B
+- **Dados:** ZIPs anuais do portal do INMET (2000–2026; 2026 até 31/10), na pasta "SAB INMET" do Drive do responsável
+  (só leitura). Precipitação horária de cada estação automática (valores fora de 0–150 mm/h viram falta, como no D6).
+- **Dia da estação:** soma das horas de 12 UTC do dia D até 11 UTC do dia D+1; vale se tiver ≥ 22 das 24 horas (90%).
+- **Grade no ponto:** pixel do SAB que contém a estação. X1 = como no D17 (1981–2025: ERA5-Land × fator da média,
+  limitado pelo teto do dia; 2026: a precipitação gravada pela V1.7) × razão da V1.8 (C3, Norte e Sudeste = 1). X2 = X1 ×
+  r(X1), com a calibração do D17 (`resultados_d17/x2_calibracao_1981_2010.csv`, emenda 3 do D17). **X2c = X2 × (Σ X1 ÷
+  Σ X2) em cada mês do pixel** (o total do mês volta ao do X1; o formato do X2 fica).
+- **Alinhamento:** entre "estação D ↔ grade D−1, D ou D+1", fica o de maior correlação diária mediana entre as estações em
+  2000–2010 (relatado), para tudo.
+- **Medidas (item A):** por estação, p99 dos dias com ≥ 1 mm (cada série nos próprios dias, só os dias com estação e
+  grade), com ≥ 100 dias com ≥ 1 mm; erro = |p99 do método ÷ p99 da estação − 1|; "erro mediano" = mediana entre as
+  estações. Correlação diária = mediana das correlações por estação (≥ 365 dias). Vale em 2000–2026 e, à parte, em
+  2011–2026 (fora da calibração do X2).
+- **Item B:** os pluviômetros que entram na fusão são os da ANA do D17/D21 (com o alinhamento escolhido no D21); as
+  automáticas do INMET ficam todas de fora (verdade independente). A fusão no ponto da estação usa os postos da ANA a até
+  50 km (peso 1 ÷ distância², ≥ 3 postos, como no D21; senão fica o F0). |viés| mensal: soma dos meses com ≥ 28 dias, por
+  região. Detecção e alarme falso: dias com ≥ 1 mm. As telemétricas da ANA de 2026 não entram nesta rodada (a série
+  diária delas não está guardada); o relato diz isso.
+
 ## Automação
 - Cada teste vira uma tarefa da fila (`so_disparo`); o resultado vai para `pesquisa/resultados_*/V4.md`.
 - O `registro/RESUMO_RESULTADOS.md` junta as decisões a cada 3 h (`rotina_encadear`).

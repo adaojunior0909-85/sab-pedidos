@@ -242,6 +242,14 @@ TAREFAS = [
     tarefa_k26(7),                                   # a única década que ainda estava na contagem antiga (v1.8)
     *[tarefa_k26(r, '2026-11-26') for r in (1, 2, 3, 4)],        # 2026 e a previsão, depois da regravação V1.7
     *[tarefa_k26(r, '2026-12-01') for r in (5, 6, 8, 9, 10, 11)],  # o histórico (travado) de novo, no mês seguinte
+    {'id': 'd24_dados', 'nome': 'D24 A/B: estações automáticas do INMET 2000–2026 (ZIPs do Drive, dia de 12 a 12 UTC)',
+     'cmd': PY + ['pesquisa/chuva/d24_automaticas.py', 'dados'], 'min': 120, 'parcial': True, 'so_disparo': True},
+    {'id': 'd24_pixels', 'nome': 'D24 A/B: ERA5-Land 2000–2025, SAB 2026, fator e teto nos pixels das automáticas (só leitura)',
+     'cmd': PY + ['pesquisa/chuva/d24_automaticas.py', 'pixels'], 'min': 60, 'parcial': True, 'so_disparo': True,
+     'depois_de': 'd24_dados'},
+    {'id': 'd24_analise', 'nome': 'D24 A/B: D17 X2c e D21 F1/F2 nas automáticas do INMET, e as decisões',
+     'cmd': PY + ['pesquisa/chuva/d24_automaticas.py', 'analise'], 'min': 90, 'so_disparo': True,
+     'depois_de': 'd24_pixels', 'resultado': 'pesquisa/resultados_d24/V4.md'},
     {'id': 'd31_sul', 'nome': 'D31: por que a V1.8 piora a precipitação no Sul (diagnóstico)',
      'cmd': PY + ['pesquisa/d31_sul.py'], 'min': 40, 'so_disparo': True, 'resultado': 'pesquisa/resultados_d31/SUL.md'},
     {'id': 'd30_continuo', 'nome': 'D30: fator contínuo no espaço × fator por região, validação cruzada por blocos de 5° (2026)',
