@@ -5,6 +5,14 @@
 
 
 
+
+## 01/12, ~09h (Brasília): motor à mão e K26 depois dele
+- O motor da noite (23h07) vem rodando com 8–9 h de atraso no GitHub; o de 30/11 não tinha rodado às 8h50. Com o
+  "pode rodar" do responsável (01/12, resposta ao pedido de "pode gravar"), o motor foi disparado em modo gravar às 8h53.
+- A fila agora deixa a K26 de 2026 começar assim que o motor da noite terminar (ou às 11h), conferindo a cada 5 min
+  (`motor_de_hoje_terminou` na `fila.py`, só no validacoes-2). K26 rodadas 1–4 disparadas de novo; a antiga (que esperava
+  as 11h) foi cancelada.
+
 ## 01/12, ~09h (Brasília): resultados e D31 (Sul)
 - D25 (pareado): a V1.8 melhora a precipitação no Brasil (−11,5% → −6,1%), Nordeste e Centro-Oeste, radiação solar no
   Norte e vento no Nordeste, mas piora o Sul (−0,8% → +8,8%): não passa inteira. A transição suave não passa (CO 16,6% → 18,0%).
