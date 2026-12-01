@@ -123,6 +123,8 @@ TAREFAS = [
      'resultado': 'pesquisa/resultados_d22/ETAPA_B.md'},
     {'id': 'd26_bordas', 'nome': 'D26: degraus nas divisas entre regiões criados pelas correções por região da V1.8 (2026)',
      'cmd': PY + ['pesquisa/d26_bordas.py'], 'min': 40, 'so_disparo': True, 'resultado': 'pesquisa/resultados_d26/BORDAS.md'},
+    {'id': 'd25_estacoes', 'nome': 'D25: V1.7 × V1.8 × V1.8 com transição suave nas 626 estações do INMET (2026)',
+     'cmd': PY + ['pesquisa/d25_integrado.py'], 'min': 40, 'so_disparo': True, 'resultado': 'pesquisa/resultados_d25/ESTACOES.md'},
     {'id': 'capa_mapa', 'nome': 'Página de pedido: médias 1991-2020 do SAB em células de 0,5 grau (mapa da capa)',
      'cmd': PY + ['pesquisa/capa_mapa.py'], 'min': 30, 'so_disparo': True, 'resultado': 'pesquisa/dados/capa_mapa.csv'},
     {'id': 'capa_anomalia', 'nome': 'Página de pedido: anomalia atual (últimos 30 dias e previsão) × normal 1961-2025',
