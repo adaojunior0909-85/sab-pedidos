@@ -1,5 +1,18 @@
 # Para continuar numa conversa nova (estado em 30/11/2026, ~09h de Brasília)
 
+
+## 01/12, ~05h (Brasília): D29, D30 e a vigia dos agendamentos
+- Prontos: D12 V4, D13 V4, D14 V4, D22 etapa B, D12 opções, D25 estações, D26 divisas, D27 cascata.
+- Rodando: D23 bases (`so=d23b_extrair,d23b_analise`), D28 tempo.
+- Disparados: `so=d12_d14_v4,d13_v4,d22_etapaB,d25_estacoes,d29_incerteza`. Os quatro primeiros rodam de novo só para
+  guardar os valores por bacia, pixel e estação; o D29 (`pesquisa/d29_incerteza.py`) tira deles o IC 95% por bootstrap
+  por blocos, a correção de Holm e a sensibilidade ao limite ±50% → `pesquisa/resultados_d29/INCERTEZA.md`.
+- Disparado: `so=d30_continuo` (`pesquisa/d30_fator_continuo.py`): fator contínuo × fator por região, validação cruzada
+  por blocos de 5° → `pesquisa/resultados_d30/CONTINUO.md`.
+- Vigia (`rotinas/conferencia/vigia_agendamentos.py`): a fila e o encadear conferem o painel (a cada 3 h) e a capa
+  (17h37); se o GitHub pulou o horário, disparam à mão. O agendamento do painel não tinha rodado nenhuma vez.
+- Próximo: ler esses resultados e relatar; depois D17 X2c e D21 F1/F2 (estações automáticas).
+
 ## 30/11, 20h40: D12, D14 e D22 (etapa A) concluídos
 - D12: fica o M0. Melhor modelo M2: KGE mediano 0,44 → 0,74 no Brasil, mas piora a Amazônia e o Nordeste atlântico
   (regra da seção 7).

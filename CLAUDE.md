@@ -92,6 +92,10 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
     26% na virada do mês (Centro-Oeste, junho → julho); a interpolação que preserva a média do mês resolve (≤ 1,5% por
     dia, média exata). A transição suave no espaço é o D26.
   - D12, opções exploratórias (`resultados_d12/OPCOES.md`).
+  - D29, incerteza das decisões (IC 95% por bootstrap, Holm, limite ±50%; `resultados_d29/INCERTEZA.md`) e D30, fator
+    contínuo × por região com validação cruzada por blocos (`resultados_d30/CONTINUO.md`).
+  - Vigia dos agendamentos (`rotinas/conferencia/vigia_agendamentos.py`): se o GitHub pular o horário do painel ou da
+    capa, a fila e o encadear disparam à mão.
   - Faltam escrever: D17 X2c e D21 F1/F2 (estações automáticas; IDs no `registro/ORDEM_DE_SERVICO.md`).
 - **Pendentes (próximos passos, nesta ordem):**
   1. Ler os V4 (D12, D14, D13) quando saírem e relatar ao responsável; escrever os scripts do D24 que faltam (D17 X2c,
