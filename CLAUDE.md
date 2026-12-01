@@ -79,6 +79,24 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
   - a escrever, nesta ordem, com o teste sintético antes: D17 X2c e D21 F1/F2 (estações automáticas do INMET
     2000–2026, ZIPs no Drive) e D23 emenda 1 (outras bases). O disparo de cada um já está autorizado.
   - Os resultados saem sozinhos em `pesquisa/resultados_*/V4.md` e no `registro/RESUMO_RESULTADOS.md`.
+- **Ordem de serviço (01/12):** `registro/ORDEM_DE_SERVICO.md`: os testes a escrever de uma vez (D25 teste final
+  integrado, D17 X2c, D21 F1/F2, D23 emenda 1, D22 B1/B2, estatísticas), já autorizados. Rodando: `d12_opcoes`
+  (exploratório) e `agua` (de novo).
+- **Testes de 01/12 (todos só leitura, rodando na fila; resultados saem sozinhos):**
+  - D22 etapa B (concluído): fica o B0; fechar o balanço piora o escoamento contra os rios.
+  - D23 emenda 1, SAB × 6 bases (`so=d23b_extrair,d23b_analise` → `pesquisa/resultados_d23/BASES.md`).
+  - D25 nas estações, V1.7 × V1.8 × V1.8 suave (`resultados_d25/ESTACOES.md`).
+  - D26, degraus nas divisas entre regiões (`resultados_d26/BORDAS.md`).
+  - D27, cascata pela influência (`resultados_d27/CASCATA.md`).
+  - D28, degraus no tempo (`resultados_d28/TEMPO.md`). Parte A (só as tabelas): a precipitação da V1.8 salta até
+    26% na virada do mês (Centro-Oeste, junho → julho); a interpolação que preserva a média do mês resolve (≤ 1,5% por
+    dia, média exata). A transição suave no espaço é o D26.
+  - D12, opções exploratórias (`resultados_d12/OPCOES.md`).
+  - D29, incerteza das decisões (IC 95% por bootstrap, Holm, limite ±50%; `resultados_d29/INCERTEZA.md`) e D30, fator
+    contínuo × por região com validação cruzada por blocos (`resultados_d30/CONTINUO.md`).
+  - Vigia dos agendamentos (`rotinas/conferencia/vigia_agendamentos.py`): se o GitHub pular o horário do painel ou da
+    capa, a fila e o encadear disparam à mão.
+  - Faltam escrever: D17 X2c e D21 F1/F2 (estações automáticas; IDs no `registro/ORDEM_DE_SERVICO.md`).
 - **Pendentes (próximos passos, nesta ordem):**
   1. Ler os V4 (D12, D14, D13) quando saírem e relatar ao responsável; escrever os scripts do D24 que faltam (D17 X2c,
      D21 F1/F2, D23 emenda 1). Depois, D22 B1/B2 (com as decisões finais do D12 e do D14).
