@@ -10,6 +10,17 @@
 
 
 
+
+## 01/12, ~12h30 (Brasília): D35 (quadro de evidências), D36 e cascata do histórico (autorizados)
+- O responsável trocou as réguas por um quadro de evidências (`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`): estratos de
+  região, clima (aridez do SAB), altitude, litoral × interior, estação do ano, mês, intensidade; controle de qualidade
+  objetivo (com e sem os meses marcados); quem melhora e quem piora; IC 95%; degraus entre dias, nas divisas e 2025 → 2026.
+  Já ligado aos testes da cascata (`pesquisa/cascata/testes.py`, `estratos.py`).
+- D36 (`pesquisa/d36_fator_clima.py` → `resultados_d36/FATOR_CLIMA.md`): fator por clima, clima × região e pixel × por região.
+- Cascata do histórico (`pesquisa/cascata/historico.py` → `resultados_cascata/HISTORICO.md`). Já calculado aqui: escoamento
+  E3 + R2 sobe o KGE mediano de 0,32 para 0,43 (512 bacias; 364 melhoram, 129 pioram), mas o Nordeste piora (−0,09 →
+  −0,17); |viés| 39% → 23%. T2: |viés| 11,2% → 5,5% (321 melhoram, 93 pioram). Disparo: `so=d36_fator_clima,cascata_historico`.
+
 ## 01/12, ~11h30 (Brasília): D34, correções em cascata num asset de simulação (autorizado)
 - Pedido do responsável: corrigir uma variável por vez e repetir todos os testes a cada etapa, tudo automático; ele só
   decide. Protocolo e regras do veredito: `pesquisa/PROTOCOLO_D34_CASCATA.md` (fixados antes).
