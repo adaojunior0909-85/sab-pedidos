@@ -535,9 +535,12 @@
   "codigo": 0
  },
  "k26_rodada3": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 10:01"
+  "inicio": "01/12 10:01",
+  "fim": "01/12 10:05",
+  "minutos": 4,
+  "codigo": 0
  },
  "k26_rodada4": {
   "situacao": "pendente",
