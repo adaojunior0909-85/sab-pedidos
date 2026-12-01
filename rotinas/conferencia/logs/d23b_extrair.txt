@@ -1465,3 +1465,47 @@ código: commit 5b9ced5b1b19329241487f6caa5258de09f8d506 | earthengine-api 1.7.5
    ⚠️ pulado ('gldas21', 2026, 500): unsupported operand type(s) for -: 'Number' and 'int'
    lotes: 165 de 165
 ✅ D23 emenda 1: extração pronta
+
+===== 01/12/2026 08:45 (Brasília), tentativa 1 =====
+código: commit 36ac6064ce88359964f0b7509a33d268c01926b8 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético do D23 emenda 1: ok (defasagem recuperada; viés de +30% medido; base vazia pulada)
+   artefato grandes-46621737645: 1380 arquivos novos de d23
+   artefato grandes-46592067349: 0 arquivos novos de d23
+   artefato grandes-46616528362: 0 arquivos novos de d23
+   artefato grandes-46594786778: 0 arquivos novos de d23
+   artefato grandes-46594789652: 0 arquivos novos de d23
+   artefato grandes-46592789812: 0 arquivos novos de d23
+   artefato grandes-46593009055: 0 arquivos novos de d23
+   artefato grandes-46587541549: 0 arquivos novos de d23
+   artefato grandes-46538005322: 0 arquivos novos de d23
+   artefato grandes-46535806132: 0 arquivos novos de d23
+   artefato grandes-46506712210: 0 arquivos novos de d23
+   artefato grandes-46447868124: 0 arquivos novos de d23
+   artefato grandes-46495962814: 0 arquivos novos de d23
+   artefato grandes-46442197142: 0 arquivos novos de d23
+   artefato grandes-46486093270: 0 arquivos novos de d23
+   artefato grandes-46474535517: 0 arquivos novos de d23
+   artefato grandes-46473108252: 0 arquivos novos de d23
+   artefato grandes-46453477454: 0 arquivos novos de d23
+   artefato grandes-46454040377: 0 arquivos novos de d23
+   artefato grandes-46449342743: 0 arquivos novos de d23
+   artefato grandes-46441911468: 0 arquivos novos de d23
+   artefato grandes-46416456893: 0 arquivos novos de d23
+   artefato grandes-46414619043: 0 arquivos novos de d23
+   626 estações; 8,856,823 dias
+   bases no Earth Engine: 624 de 789 lotes prontos
+   lotes: 12 de 165
+   lotes: 24 de 165
+   lotes: 36 de 165
+   lotes: 48 de 165
+   lotes: 60 de 165
+   lotes: 72 de 165
+   lotes: 84 de 165
+   lotes: 96 de 165
+   lotes: 108 de 165
+   lotes: 120 de 165
+   lotes: 132 de 165
+   lotes: 144 de 165
+   lotes: 156 de 165
+   lotes: 165 de 165
+✅ D23 emenda 1: extração pronta

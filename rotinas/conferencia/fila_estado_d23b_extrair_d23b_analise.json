@@ -487,9 +487,12 @@
   "codigo": 1
  },
  "d23b_extrair": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 08:44"
+  "inicio": "01/12 08:44",
+  "fim": "01/12 08:51",
+  "minutos": 7,
+  "codigo": 0
  },
  "d22_etapaB": {
   "tentativas": 1,
