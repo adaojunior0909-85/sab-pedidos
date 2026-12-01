@@ -498,7 +498,10 @@
  },
  "d27_cascata": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "01/12 03:46"
+  "situacao": "ok",
+  "inicio": "01/12 03:46",
+  "fim": "01/12 03:48",
+  "minutos": 2,
+  "codigo": 0
  }
 }
