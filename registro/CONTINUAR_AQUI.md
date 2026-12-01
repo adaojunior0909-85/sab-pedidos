@@ -23,6 +23,8 @@
   Se algo falhar: o LOG está em `rotinas/conferencia/logs/<tarefa>.txt`; corrigir, gravar `{"situacao": "pendente",
   "tentativas": 0}` no arquivo da cadeia e disparar de novo (regra 7 do CLAUDE.md).
 
+**Passo a passo clique a clique para configurar a outra conta:** `registro/PASSO_A_PASSO_OUTRA_CONTA.md`.
+
 **Primeira mensagem sugerida na outra conta:**
 > Leia o CLAUDE.md e o registro/CONTINUAR_AQUI.md do branch validacoes-2 (seção "PASSAGEM PARA OUTRA CONTA") e me
 > mostre os resultados da cascata (VEREDITOS.md), do D36 e do histórico, em resumo, com valores e diferenças.
