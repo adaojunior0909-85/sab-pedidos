@@ -6,6 +6,16 @@
 
 
 
+
+## 01/12, ~10h (Brasília): D31 lido e D24 A/B disparado
+- D31 (Sul): a "piora" da V1.8 (−0,8% → +8,8%) vem de só 4 estações convencionais com meses completos em 2026, e 2 delas
+  pesam quase tudo (83936 RS norte, 83767 PR). Mediana por estação: atual −6,3%, V1.8 +0,7% (melhor). A razão estação ÷
+  ERA5-Land no Sul varia ±20% entre os anos (10–90%: ~0,8–1,2), mais que o fator (1,01–1,18); o ENSO quase não muda a
+  mediana. 2026 teve março, agosto e setembro fora da faixa. ERA5, CHIRPS e PERSIANN contam a mesma história.
+  Conclusão: amostra pequena demais para decidir; contraprova proposta: telemétricas da ANA de 2026 no Sul.
+- D24 A/B (`pesquisa/chuva/d24_automaticas.py`, emenda 1 do PROTOCOLO_D24 fixada antes): `so=d24_dados,d24_pixels,d24_analise`
+  → `pesquisa/resultados_d24/V4.md`.
+
 ## 01/12, ~09h (Brasília): motor à mão e K26 depois dele
 - O motor da noite (23h07) vem rodando com 8–9 h de atraso no GitHub; o de 30/11 não tinha rodado às 8h50. Com o
   "pode rodar" do responsável (01/12, resposta ao pedido de "pode gravar"), o motor foi disparado em modo gravar às 8h53.
