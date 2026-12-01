@@ -430,6 +430,13 @@ def escrever_final(st, acabou):
 
 
 def main():
+    try:                                   # dispara à mão o painel e a capa se o GitHub pulou o horário
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import vigia_agendamentos
+        if os.environ.get('GITHUB_ACTIONS') == 'true' and '--lista' not in sys.argv:
+            vigia_agendamentos.vigiar()
+    except Exception as e:
+        print('vigia:', e, flush=True)
     st = ler()
     if '--lista' in sys.argv:
         for t in TAREFAS:

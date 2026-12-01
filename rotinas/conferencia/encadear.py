@@ -147,6 +147,11 @@ def resumo_resultados():
 
 
 if __name__ == '__main__':
+    try:                                   # dispara à mão a capa se o GitHub pulou o horário
+        import vigia_agendamentos
+        vigia_agendamentos.vigiar()
+    except Exception as e:
+        print('vigia:', e)
     c = cadeias()
     painel(c)
     encadear(c)
