@@ -15,3 +15,19 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 8727, in dropna
     raise KeyError(np.array(subset)[check].tolist())
 KeyError: ['e']
+
+===== 01/12/2026 14:24 (Brasília), tentativa 2 =====
+código: commit 2f99afe9b5ad597004ab0b2de6085a068a301d6f | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético dos testes da cascata: ok (estratos, intensidade, qualidade, IC, degraus)
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/testes.py", line 520, in <module>
+    relatar(e, *medir_etapa(e))
+                ^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/testes.py", line 300, in medir_etapa
+    juntar('conv', var, c.rename(columns={ce: 'e', cs: 's'}), soma)
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/testes.py", line 281, in juntar
+    x = x.dropna(subset=['e', 's'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 8727, in dropna
+    raise KeyError(np.array(subset)[check].tolist())
+KeyError: ['e']
