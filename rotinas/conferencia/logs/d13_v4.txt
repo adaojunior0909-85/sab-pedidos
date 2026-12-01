@@ -78,3 +78,40 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/series.py", line 7365, in _cmp_method
     raise ValueError("Can only compare identically-labeled Series objects")
 ValueError: Can only compare identically-labeled Series objects
+
+===== 01/12/2026 03:04 (Brasília), tentativa 1 =====
+código: commit a88990c857fb36ffc52317d9093642be46187fa7 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da regra do D13 V4: ok
+   artefato grandes-46538005322: 9 arquivos novos de d13
+   artefato grandes-46535806132: 0 arquivos novos de d13
+   artefato grandes-46506712210: 0 arquivos novos de d13
+   artefato grandes-46447868124: 0 arquivos novos de d13
+   artefato grandes-46495962814: 0 arquivos novos de d13
+   artefato grandes-46442197142: 0 arquivos novos de d13
+   artefato grandes-46486093270: 0 arquivos novos de d13
+   artefato grandes-46474535517: 0 arquivos novos de d13
+   artefato grandes-46473108252: 0 arquivos novos de d13
+   artefato grandes-46453477454: 0 arquivos novos de d13
+   artefato grandes-46454040377: 0 arquivos novos de d13
+   artefato grandes-46449342743: 0 arquivos novos de d13
+   artefato grandes-46441911468: 0 arquivos novos de d13
+   artefato grandes-46416456893: 0 arquivos novos de d13
+   artefato grandes-46414619043: 0 arquivos novos de d13
+# D13, teste V4: umidade volumétrica do solo (0–5 cm) em 2026 contra o SMAP L3 (emenda 5)
+
+2000 pixels, 01/01 a 23/11/2026; calibração 2015–2025 (SMAP L4).
+
+| Método | Viés | ubRMSE | r anomalias | Acima da porosidade | Parado com precipitação ≥ 10 mm (fora da saturação) |
+|---|---|---|---|---|---|
+| U0 | -0.036 m³/m³ | 0.124 | 0.36 | 5.7% | 7.8% |
+| U0T | -0.039 m³/m³ | 0.122 | 0.36 | 0.0% | 8.0% |
+| UF | -0.039 m³/m³ | 0.125 | 0.35 | 0.0% | 7.5% |
+| U1 | -0.038 m³/m³ | 0.125 | 0.35 | 0.0% | 3.6% |
+
+## Decisão (regra da emenda 5, fixada antes)
+
+**Entra o U0T no SAB_V2.**
+
+- U0T: passou
+- UF: passou
+- U1: passou
