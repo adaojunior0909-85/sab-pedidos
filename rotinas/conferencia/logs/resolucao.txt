@@ -941,3 +941,87 @@ Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL
    ⚠️ modis_terra_lst 2009-09: Computation timed out.
    ⚠️ modis_terra_lst 2009-09: sem resultado depois de 4 tentativas; mês pulado
    ⚠️ modis_terra_lst 2009-10: Computation timed out.
+
+===== 01/12/2026 04:06 (Brasília), tentativa 1 =====
+código: commit 1c28067d1382c9d2814249520fceb8be3cae66a7 | earthengine-api 1.7.51 | Python 3.12.16
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   ⚠️ modis_terra_lst 2003-09: Computation timed out.
+   ⚠️ modis_terra_lst 2003-09: Computation timed out.
+   ⚠️ modis_terra_lst 2003-09: Computation timed out.
+   ⚠️ modis_terra_lst 2003-09: Computation timed out.
+   ⚠️ modis_terra_lst 2003-09: sem resultado depois de 4 tentativas; mês pulado
+   ⚠️ modis_terra_lst 2003-10: Computation timed out.
+   ⚠️ modis_terra_lst 2003-10: Computation timed out.
+   ⚠️ modis_terra_lst 2003-10: Computation timed out.
+   ⚠️ modis_terra_lst 2003-10: Computation timed out.
+   ⚠️ modis_terra_lst 2003-10: sem resultado depois de 4 tentativas; mês pulado
+   modis_terra_lst 2003 pronto em 2867 s
+   ⚠️ modis_terra_lst 2004-09: Computation timed out.
+   ⚠️ modis_terra_lst 2004-09: Computation timed out.
+   ⚠️ modis_terra_lst 2004-09: Computation timed out.
+   ⚠️ modis_terra_lst 2004-09: Computation timed out.
+   ⚠️ modis_terra_lst 2004-09: sem resultado depois de 4 tentativas; mês pulado
+   ⚠️ modis_terra_lst 2004-10: Computation timed out.
+   ⚠️ modis_terra_lst 2004-10: Computation timed out.
+   ⚠️ modis_terra_lst 2004-10: Computation timed out.
+   ⚠️ modis_terra_lst 2004-10: Computation timed out.
+   ⚠️ modis_terra_lst 2004-10: sem resultado depois de 4 tentativas; mês pulado
+   modis_terra_lst 2004 pronto em 2842 s
+   ⚠️ modis_terra_lst 2005-09: Computation timed out.
+   ⚠️ modis_terra_lst 2005-09: Computation timed out.
+   ⚠️ modis_terra_lst 2005-09: Computation timed out.
+   ⚠️ modis_terra_lst 2005-09: Computation timed out.
+   ⚠️ modis_terra_lst 2005-09: sem resultado depois de 4 tentativas; mês pulado
+   ⚠️ modis_terra_lst 2005-10: Computation timed out.
+   ⚠️ modis_terra_lst 2005-10: Computation timed out.
+   ⚠️ modis_terra_lst 2005-10: Computation timed out.
+   ⚠️ modis_terra_lst 2005-10: Computation timed out.
+   ⚠️ modis_terra_lst 2005-10: sem resultado depois de 4 tentativas; mês pulado
+   modis_terra_lst 2005 pronto em 2833 s
+   ⚠️ modis_terra_lst 2006-09: Computation timed out.
+   ⚠️ modis_terra_lst 2006-09: Computation timed out.
+   ⚠️ modis_terra_lst 2006-09: Computation timed out.
+   ⚠️ modis_terra_lst 2006-09: Computation timed out.
+   ⚠️ modis_terra_lst 2006-09: sem resultado depois de 4 tentativas; mês pulado
+   ⚠️ modis_terra_lst 2006-10: Computation timed out.
+   ⚠️ modis_terra_lst 2006-10: Computation timed out.
+   ⚠️ modis_terra_lst 2006-10: Computation timed out.
+   ⚠️ modis_terra_lst 2006-10: Computation timed out.
+   ⚠️ modis_terra_lst 2006-10: sem resultado depois de 4 tentativas; mês pulado
+   modis_terra_lst 2006 pronto em 2844 s
+   ⚠️ modis_terra_lst 2007-09: Computation timed out.
+   ⚠️ modis_terra_lst 2007-09: Computation timed out.
+   ⚠️ modis_terra_lst 2007-09: Computation timed out.
+   ⚠️ modis_terra_lst 2007-09: Computation timed out.
+   ⚠️ modis_terra_lst 2007-09: sem resultado depois de 4 tentativas; mês pulado
+   ⚠️ modis_terra_lst 2007-10: Computation timed out.
+   ⚠️ modis_terra_lst 2007-10: Computation timed out.
+   ⚠️ modis_terra_lst 2007-10: Computation timed out.
+   ⚠️ modis_terra_lst 2007-10: Computation timed out.
+   ⚠️ modis_terra_lst 2007-10: sem resultado depois de 4 tentativas; mês pulado
+   modis_terra_lst 2007 pronto em 2825 s
+   ⚠️ modis_terra_lst 2008-09: Computation timed out.
+   ⚠️ modis_terra_lst 2008-09: Computation timed out.
+   ⚠️ modis_terra_lst 2008-09: Computation timed out.
+   ⚠️ modis_terra_lst 2008-09: Computation timed out.
+   ⚠️ modis_terra_lst 2008-09: sem resultado depois de 4 tentativas; mês pulado
+   ⚠️ modis_terra_lst 2008-10: Computation timed out.
+   ⚠️ modis_terra_lst 2008-10: Computation timed out.
+   ⚠️ modis_terra_lst 2008-10: Computation timed out.
+   ⚠️ modis_terra_lst 2008-10: Computation timed out.
+   ⚠️ modis_terra_lst 2008-10: sem resultado depois de 4 tentativas; mês pulado
+   modis_terra_lst 2008 pronto em 2850 s
+   ⚠️ modis_terra_lst 2009-09: Computation timed out.
+   ⚠️ modis_terra_lst 2009-09: Computation timed out.
+   ⚠️ modis_terra_lst 2009-09: Computation timed out.
+   ⚠️ modis_terra_lst 2009-09: Computation timed out.
+   ⚠️ modis_terra_lst 2009-09: sem resultado depois de 4 tentativas; mês pulado
+   ⚠️ modis_terra_lst 2009-10: Computation timed out.
