@@ -548,8 +548,11 @@
   "codigo": 0
  },
  "d23b_analise": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 07:00"
+  "inicio": "01/12 07:00",
+  "fim": "01/12 07:02",
+  "minutos": 2,
+  "codigo": 0
  }
 }
