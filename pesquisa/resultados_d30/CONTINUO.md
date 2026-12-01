@@ -6,37 +6,37 @@ Cada célula: mediana do |viés| mensal por estação (%), cada bloco corrigido 
 
 | Região | Sem correção (F0) | Por região (FR) | Contínuo (FC) |
 |---|---|---|---|
-| Brasil | 22.7% | 20.4% | 22.5% |
-| Centro-Oeste | 24.6% | 19.9% | 20.8% |
-| Nordeste | 23.8% | 28.2% | 32.1% |
-| Norte | 25.3% | 21.6% | 20.2% |
-| Sudeste | 20.4% | 21.7% | 20.3% |
-| Sul | 9.4% | 15.8% | 15.8% |
+| Brasil | 21.9% | 25.2% | 28.8% |
+| Centro-Oeste | 37.2% | 22.6% | 22.5% |
+| Nordeste | 21.8% | 31.2% | 31.2% |
+| Norte | 20.6% | 38.9% | 38.9% |
+| Sudeste | 16.6% | 22.3% | 23.9% |
+| Sul | 10.9% | 14.4% | 14.4% |
 
 ## Radiação solar
 
 | Região | Sem correção (F0) | Por região (FR) | Contínuo (FC) |
 |---|---|---|---|
-| Brasil | 3.6% | 4.8% | 4.9% |
-| Centro-Oeste | 3.9% | 2.1% | 2.4% |
-| Nordeste | 3.6% | 4.5% | 4.7% |
-| Norte | 3.2% | 5.4% | 6.0% |
-| Sudeste | 2.9% | 4.0% | 2.1% |
-| Sul | 7.5% | 12.1% | 12.1% |
+| Brasil | 3.0% | 4.8% | 3.8% |
+| Centro-Oeste | 3.3% | 2.6% | 2.1% |
+| Nordeste | 3.6% | 4.3% | 4.3% |
+| Norte | 2.1% | 6.1% | 5.9% |
+| Sudeste | 2.9% | 3.5% | 1.8% |
+| Sul | 4.2% | 9.8% | 9.8% |
 
 ## Velocidade do vento a 2 m
 
 | Região | Sem correção (F0) | Por região (FR) | Contínuo (FC) |
 |---|---|---|---|
-| Brasil | 41.4% | 42.4% | 39.8% |
-| Centro-Oeste | 121.3% | 77.8% | 55.7% |
-| Nordeste | 28.7% | 32.3% | 34.1% |
-| Norte | 50.5% | 35.6% | 35.5% |
-| Sudeste | 45.7% | 49.0% | 60.0% |
-| Sul | 17.0% | 26.9% | 28.5% |
+| Brasil | 45.5% | 38.2% | 38.6% |
+| Centro-Oeste | 86.1% | 61.4% | 65.0% |
+| Nordeste | 35.4% | 34.1% | 35.0% |
+| Norte | 76.7% | 38.2% | 42.6% |
+| Sudeste | 35.9% | 48.1% | 45.4% |
+| Sul | 7.9% | 9.1% | 9.1% |
 
 ## Decisão (regra fixada antes)
 
-- precipitação: **fica o fator por região** (Brasil 20.4% → 22.5% (precisa cair 10%); Nordeste: 28.2% → 32.1%).
-- radiação solar: **fica o fator por região** (Brasil 4.8% → 4.9% (precisa cair 10%)).
-- velocidade do vento a 2 m: **fica o fator por região** (Brasil 42.4% → 39.8% (precisa cair 10%); Sudeste: 49.0% → 60.0%).
+- precipitação: **fica o fator por região** (Brasil 25.2% → 28.8% (precisa cair 10%)).
+- radiação solar: **o fator contínuo substitui o fator por região.**
+- velocidade do vento a 2 m: **fica o fator por região** (Brasil 38.2% → 38.6% (precisa cair 10%); Centro-Oeste: 61.4% → 65.0%; Norte: 38.2% → 42.6%).
