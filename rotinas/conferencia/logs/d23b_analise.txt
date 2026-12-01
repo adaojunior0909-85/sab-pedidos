@@ -56,3 +56,32 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/reshape/concat.py", line 842, in _clean_keys_and_objs
     raise ValueError("No objects to concatenate")
 ValueError: No objects to concatenate
+
+===== 01/12/2026 06:44 (Brasília), tentativa 3 =====
+código: commit 21800ad9b0811372ab7ff647bbb9cc956b6c1f8c | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético do D23 emenda 1: ok (defasagem recuperada; viés de +30% medido)
+   era5 chuva: 38 linhas
+   era5 tmax: 38 linhas
+   era5 tmin: 38 linhas
+   era5 rs: 38 linhas
+   chirps chuva: 35 linhas
+   persiann chuva: 35 linhas
+   imerg chuva: 12 linhas
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/d23_bases.py", line 304, in <module>
+    {'extrair': extrair, 'analise': analise}[sys.argv[1]]()
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/d23_bases.py", line 232, in analise
+    base = ler_base(b)
+           ^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/d23_bases.py", line 144, in ler_base
+    x = A.ler(b)
+        ^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/d15_analise.py", line 55, in ler
+    return pd.concat(partes, ignore_index=True).groupby(['ponto', 'data'], as_index=False).first()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/reshape/concat.py", line 426, in concat
+    objs, keys, ndims = _clean_keys_and_objs(objs, keys)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/reshape/concat.py", line 842, in _clean_keys_and_objs
+    raise ValueError("No objects to concatenate")
+ValueError: No objects to concatenate
