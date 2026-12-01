@@ -14,6 +14,10 @@
 
 ## ⭐ PASSAGEM PARA OUTRA CONTA (01/12/2026, ~12h45 Brasília) — leia primeiro
 **Rodando sozinho no GitHub (não precisa disparar nada):**
+- [01/12, 19h50] Os testes da E0 e da E1 falharam (a radiação solar e o vento têm o mesmo nome no SAB e na estação);
+  corrigido (`pares_conv` em `testes.py`, com teste sintético) e rodando de novo em `so=cascata_e0_testes,cascata_e1_testes`.
+  Os assets E0 e E1 estão completos (350 dias cada); a cadeia principal segue na E2. D36: sem correção teve o menor
+  erro mediano por estação (3,2% × 4,4% do fator por região).
 - Cascata de 2026 (D34/D35): `cascata_e0_asset → … → cascata_e5_testes` (asset `projects/clima-492922/assets/SAB_SIM/E0..E5`,
   só simulação; o SAB_V1 não é tocado). Fichas em `pesquisa/resultados_cascata/VEREDITOS.md`; detalhe em `E<k>.md` e
   `E<k>/medidas.csv`. Leva 12–24 h no total.
