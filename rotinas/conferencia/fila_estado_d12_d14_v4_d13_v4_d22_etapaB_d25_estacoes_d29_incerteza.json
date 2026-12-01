@@ -513,8 +513,11 @@
   "inicio": "01/12 03:50"
  },
  "d29_incerteza": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 04:07"
+  "inicio": "01/12 04:07",
+  "fim": "01/12 04:09",
+  "minutos": 2,
+  "codigo": 0
  }
 }
