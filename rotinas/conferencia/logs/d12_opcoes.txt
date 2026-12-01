@@ -1,0 +1,15 @@
+
+===== 01/12/2026 03:31 (Brasília), tentativa 1 =====
+código: commit f7f2ac3d82569750cad2050fed0263075ffab360 | earthengine-api 1.7.51 | Python 3.12.16
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/escoamento/d12_opcoes.py", line 79, in <module>
+    main()
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/escoamento/d12_opcoes.py", line 66, in main
+    ok, mot = V.regra_d12(bb.rename(columns={f'kge_{k}': 'kge_M2', f'vies_{k}': 'vies_M2'}))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/escoamento/d12_d14_v4.py", line 29, in regra_d12
+    if k2 < k0 + 0.05:
+       ^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/generic.py", line 1445, in __bool__
+    raise ValueError(
+ValueError: The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all().
