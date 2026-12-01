@@ -584,8 +584,11 @@
   "tentativas": 0
  },
  "d33_parnaiba": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 09:37"
+  "inicio": "01/12 09:37",
+  "fim": "01/12 09:50",
+  "minutos": 13,
+  "codigo": 0
  }
 }
