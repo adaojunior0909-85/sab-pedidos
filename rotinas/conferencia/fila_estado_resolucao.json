@@ -37,11 +37,9 @@
   "inicio": "25/11 04:15"
  },
  "resolucao": {
-  "situacao": "pendente",
-  "tentativas": 0,
-  "inicio": "01/12 04:06",
-  "fim": "01/12 09:21",
-  "codigo": "tempo"
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "01/12 09:22"
  },
  "multifonte_gldas21": {
   "tentativas": 1,
@@ -515,6 +513,38 @@
   "inicio": "01/12 04:00",
   "fim": "01/12 04:02",
   "minutos": 2,
+  "codigo": 0
+ },
+ "k26_rodada3": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "29/11 20:30",
+  "fim": "29/11 20:35",
+  "minutos": 5,
+  "codigo": 0
+ },
+ "k26_rodada4": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "29/11 20:35",
+  "fim": "29/11 20:48",
+  "minutos": 13,
+  "codigo": 0
+ },
+ "d23b_analise": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 08:51",
+  "fim": "01/12 08:55",
+  "minutos": 3,
+  "codigo": 0
+ },
+ "d31_sul": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 08:51",
+  "fim": "01/12 08:56",
+  "minutos": 5,
   "codigo": 0
  }
 }
