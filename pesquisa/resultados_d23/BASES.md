@@ -1,7 +1,7 @@
 # D23 emenda 1: SAB × outras bases nas 626 estações do INMET (mesma amostra em cada par)
 
 Ressalva: em 1961–2025 o BR-DWGD (a base do SAB) foi feito com estas estações; a comparação justa é a de 2026.
-Defasagem do dia da precipitação (regra 2): era5 +0, chirps +0, persiann +0, imerg +0, gldas21 +0, power +0.
+Defasagem do dia da precipitação (regra 2): era5 +0, chirps +0, persiann +0, imerg +0, gldas20 +0, gldas21 +0, power +0.
 
 ## Precipitação
 
@@ -21,10 +21,18 @@ Defasagem do dia da precipitação (regra 2): era5 +0, chirps +0, persiann +0, i
 | era5 | 2001–2025 | mensal | 33429 | 0.93 | 0.85 | -4% | -5% | ✅ |
 | era5 | 2026 | diário | 9902 | 0.45 | 0.46 | -15% | -18% | ❌ |
 | era5 | 2026 | mensal | 205 | 0.81 | 0.83 | -10% | -16% | ❌ |
+| gldas20 | 1961–1980 | diário | 1988304 | 0.81 | 0.28 | -2% | -1% | ✅ |
+| gldas20 | 1961–1980 | mensal | 63453 | 0.92 | 0.85 | -2% | -2% | ✅ |
+| gldas20 | 1981–2000 | diário | 2029690 | 0.81 | 0.29 | -2% | -2% | ✅ |
+| gldas20 | 1981–2000 | mensal | 65070 | 0.94 | 0.86 | -2% | -2% | ✅ |
+| gldas20 | 2001–2025 | diário | 1493458 | 0.72 | 0.29 | -4% | -1% | ❌ |
+| gldas20 | 2001–2025 | mensal | 48523 | 0.91 | 0.85 | -4% | -1% | ❌ |
 | gldas21 | 1981–2000 | diário | 113728 | 0.81 | 0.45 | -3% | +4% | ✅ |
 | gldas21 | 1981–2000 | mensal | 3697 | 0.94 | 0.88 | -3% | +4% | ✅ |
 | gldas21 | 2001–2025 | diário | 2176558 | 0.74 | 0.42 | -4% | +3% | ✅ |
 | gldas21 | 2001–2025 | mensal | 67684 | 0.92 | 0.84 | -4% | +3% | ✅ |
+| gldas21 | 2026 | diário | 22320 | 0.42 | 0.40 | -16% | -19% | ✅ |
+| gldas21 | 2026 | mensal | 349 | 0.83 | 0.87 | -12% | -14% | ❌ |
 | imerg | 2001–2025 | diário | 2232064 | 0.74 | 0.53 | -5% | -1% | ❌ |
 | imerg | 2001–2025 | mensal | 69441 | 0.92 | 0.91 | -4% | -1% | ❌ |
 | persiann | 1981–2000 | diário | 1799134 | 0.80 | 0.44 | -3% | +4% | ✅ |
@@ -52,10 +60,18 @@ Defasagem do dia da precipitação (regra 2): era5 +0, chirps +0, persiann +0, i
 | era5 | 2001–2025 | mensal | 32744 | 0.99 | 0.96 | -0.14 °C | -1.93 °C | ✅ |
 | era5 | 2026 | diário | 7024 | 0.93 | 0.90 | -0.37 °C | -2.00 °C | ✅ |
 | era5 | 2026 | mensal | 182 | 0.98 | 0.94 | -0.41 °C | -1.91 °C | ✅ |
+| gldas20 | 1961–1980 | diário | 1893410 | 0.98 | 0.78 | -0.15 °C | -0.02 °C | ✅ |
+| gldas20 | 1961–1980 | mensal | 61371 | 0.98 | 0.92 | -0.15 °C | -0.02 °C | ✅ |
+| gldas20 | 1981–2000 | diário | 2019797 | 0.99 | 0.78 | -0.07 °C | +0.06 °C | ✅ |
+| gldas20 | 1981–2000 | mensal | 65750 | 0.99 | 0.91 | -0.07 °C | +0.06 °C | ✅ |
+| gldas20 | 2001–2025 | diário | 1455024 | 0.99 | 0.81 | -0.11 °C | -0.02 °C | ✅ |
+| gldas20 | 2001–2025 | mensal | 47543 | 0.99 | 0.92 | -0.11 °C | -0.02 °C | ✅ |
 | gldas21 | 1981–2000 | diário | 112653 | 0.99 | 0.80 | -0.08 °C | -1.62 °C | ✅ |
 | gldas21 | 1981–2000 | mensal | 3674 | 0.99 | 0.85 | -0.08 °C | -1.62 °C | ✅ |
 | gldas21 | 2001–2025 | diário | 2051600 | 0.99 | 0.87 | -0.10 °C | -1.73 °C | ✅ |
 | gldas21 | 2001–2025 | mensal | 66527 | 0.99 | 0.90 | -0.10 °C | -1.73 °C | ✅ |
+| gldas21 | 2026 | diário | 15103 | 0.93 | 0.86 | -0.24 °C | -1.26 °C | ✅ |
+| gldas21 | 2026 | mensal | 363 | 0.98 | 0.90 | -0.21 °C | -1.11 °C | ✅ |
 | power | 1981–2000 | diário | 2061922 | 0.99 | 0.80 | -0.07 °C | -0.69 °C | ✅ |
 | power | 1981–2000 | mensal | 67134 | 0.99 | 0.84 | -0.07 °C | -0.69 °C | ✅ |
 | power | 2001–2025 | diário | 2102283 | 0.99 | 0.83 | -0.10 °C | -0.63 °C | ✅ |
@@ -75,10 +91,18 @@ Defasagem do dia da precipitação (regra 2): era5 +0, chirps +0, persiann +0, i
 | era5 | 2001–2025 | mensal | 32939 | 0.99 | 0.94 | -0.04 °C | +0.54 °C | ✅ |
 | era5 | 2026 | diário | 9117 | 0.92 | 0.87 | -0.47 °C | -0.14 °C | ❌ |
 | era5 | 2026 | mensal | 235 | 0.96 | 0.88 | -0.57 °C | -0.24 °C | ❌ |
+| gldas20 | 1961–1980 | diário | 1934730 | 0.98 | 0.84 | +0.02 °C | +0.64 °C | ✅ |
+| gldas20 | 1961–1980 | mensal | 62725 | 0.98 | 0.92 | +0.01 °C | +0.64 °C | ✅ |
+| gldas20 | 1981–2000 | diário | 2040184 | 0.98 | 0.84 | -0.00 °C | +0.49 °C | ✅ |
+| gldas20 | 1981–2000 | mensal | 66371 | 0.99 | 0.92 | -0.00 °C | +0.49 °C | ✅ |
+| gldas20 | 2001–2025 | diário | 1444601 | 0.99 | 0.86 | -0.00 °C | +0.54 °C | ✅ |
+| gldas20 | 2001–2025 | mensal | 47244 | 0.99 | 0.94 | -0.00 °C | +0.53 °C | ✅ |
 | gldas21 | 1981–2000 | diário | 112313 | 0.99 | 0.87 | -0.03 °C | +0.35 °C | ✅ |
 | gldas21 | 1981–2000 | mensal | 3668 | 0.99 | 0.92 | -0.03 °C | +0.35 °C | ✅ |
 | gldas21 | 2001–2025 | diário | 2082675 | 0.99 | 0.89 | +0.02 °C | -0.23 °C | ✅ |
 | gldas21 | 2001–2025 | mensal | 67329 | 0.99 | 0.93 | +0.02 °C | -0.23 °C | ✅ |
+| gldas21 | 2026 | diário | 18933 | 0.88 | 0.84 | -0.06 °C | -0.63 °C | ✅ |
+| gldas21 | 2026 | mensal | 467 | 0.92 | 0.87 | -0.17 °C | -0.66 °C | ✅ |
 | power | 1981–2000 | diário | 2081426 | 0.98 | 0.88 | -0.01 °C | +0.25 °C | ✅ |
 | power | 1981–2000 | mensal | 67718 | 0.98 | 0.92 | -0.01 °C | +0.25 °C | ✅ |
 | power | 2001–2025 | diário | 2135742 | 0.99 | 0.90 | +0.01 °C | +0.18 °C | ✅ |
@@ -98,10 +122,18 @@ Defasagem do dia da precipitação (regra 2): era5 +0, chirps +0, persiann +0, i
 | era5 | 2001–2025 | mensal | 25666 | 0.97 | 0.94 | +0% | +4% | ✅ |
 | era5 | 2026 | diário | 5160 | 0.83 | 0.83 | +1% | +4% | ✅ |
 | era5 | 2026 | mensal | 142 | 0.95 | 0.95 | +1% | +4% | ❌ |
+| gldas20 | 1961–1980 | diário | 1345844 | 0.91 | 0.58 | -0% | -0% | ✅ |
+| gldas20 | 1961–1980 | mensal | 43368 | 0.96 | 0.86 | -0% | -0% | ✅ |
+| gldas20 | 1981–2000 | diário | 1728804 | 0.92 | 0.60 | -0% | +1% | ✅ |
+| gldas20 | 1981–2000 | mensal | 55817 | 0.96 | 0.89 | -0% | +1% | ✅ |
+| gldas20 | 2001–2025 | diário | 1236565 | 0.93 | 0.61 | -0% | +0% | ✅ |
+| gldas20 | 2001–2025 | mensal | 40251 | 0.96 | 0.87 | -0% | +0% | ✅ |
 | gldas21 | 1981–2000 | diário | 94699 | 0.93 | 0.69 | -0% | +1% | ✅ |
 | gldas21 | 1981–2000 | mensal | 3089 | 0.96 | 0.91 | -0% | +1% | ✅ |
 | gldas21 | 2001–2025 | diário | 1751588 | 0.93 | 0.79 | -1% | +5% | ✅ |
 | gldas21 | 2001–2025 | mensal | 56318 | 0.96 | 0.89 | -1% | +4% | ✅ |
+| gldas21 | 2026 | diário | 12159 | 0.78 | 0.77 | +1% | +5% | ✅ |
+| gldas21 | 2026 | mensal | 308 | 0.92 | 0.87 | +1% | +5% | ✅ |
 | power | 1981–2000 | diário | 1448183 | 0.91 | 0.84 | -0% | +4% | ✅ |
 | power | 1981–2000 | mensal | 46819 | 0.95 | 0.91 | -0% | +4% | ✅ |
 | power | 2001–2025 | diário | 1796572 | 0.92 | 0.89 | -1% | +3% | ✅ |
@@ -111,11 +143,11 @@ Defasagem do dia da precipitação (regra 2): era5 +0, chirps +0, persiann +0, i
 
 ## Decisão (regra 4 da emenda 1, fixada antes; descritiva)
 
-- precipitação, diário, 2026: o SAB fica à frente de 0 de 4 bases (nenhuma).
-- precipitação, mensal, 2026: o SAB fica à frente de 0 de 4 bases (nenhuma).
-- temperatura máxima do ar, diário, 2026: o SAB fica à frente de 2 de 2 bases (era5, power).
-- temperatura máxima do ar, mensal, 2026: o SAB fica à frente de 2 de 2 bases (era5, power).
-- temperatura mínima do ar, diário, 2026: o SAB fica à frente de 1 de 2 bases (power).
-- temperatura mínima do ar, mensal, 2026: o SAB fica à frente de 1 de 2 bases (power).
-- radiação solar, diário, 2026: o SAB fica à frente de 1 de 2 bases (era5).
-- radiação solar, mensal, 2026: o SAB fica à frente de 1 de 2 bases (power).
+- precipitação, diário, 2026: o SAB fica à frente de 1 de 5 bases (gldas21).
+- precipitação, mensal, 2026: o SAB fica à frente de 0 de 5 bases (nenhuma).
+- temperatura máxima do ar, diário, 2026: o SAB fica à frente de 3 de 3 bases (era5, gldas21, power).
+- temperatura máxima do ar, mensal, 2026: o SAB fica à frente de 3 de 3 bases (era5, gldas21, power).
+- temperatura mínima do ar, diário, 2026: o SAB fica à frente de 2 de 3 bases (gldas21, power).
+- temperatura mínima do ar, mensal, 2026: o SAB fica à frente de 2 de 3 bases (gldas21, power).
+- radiação solar, diário, 2026: o SAB fica à frente de 2 de 3 bases (era5, gldas21).
+- radiação solar, mensal, 2026: o SAB fica à frente de 2 de 3 bases (gldas21, power).
