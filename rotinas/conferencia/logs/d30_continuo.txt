@@ -1,0 +1,65 @@
+
+===== 01/12/2026 04:00 (Brasília), tentativa 1 =====
+código: commit 25155d7079c096c660f480493a58585fc5704e9a | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético do D30: ok (|viés| F0 19.2% → FR 20.3% → FC 4.1%)
+   artefato grandes-46592789812: 198 arquivos novos de d23
+   artefato grandes-46593009055: 0 arquivos novos de d23
+   artefato grandes-46587541549: 0 arquivos novos de d23
+   artefato grandes-46538005322: 0 arquivos novos de d23
+   artefato grandes-46535806132: 0 arquivos novos de d23
+   artefato grandes-46506712210: 0 arquivos novos de d23
+   artefato grandes-46447868124: 0 arquivos novos de d23
+   artefato grandes-46495962814: 0 arquivos novos de d23
+   artefato grandes-46442197142: 0 arquivos novos de d23
+   artefato grandes-46486093270: 0 arquivos novos de d23
+   artefato grandes-46474535517: 0 arquivos novos de d23
+   artefato grandes-46473108252: 0 arquivos novos de d23
+   artefato grandes-46453477454: 0 arquivos novos de d23
+   artefato grandes-46454040377: 0 arquivos novos de d23
+   artefato grandes-46449342743: 0 arquivos novos de d23
+   artefato grandes-46441911468: 0 arquivos novos de d23
+   artefato grandes-46416456893: 0 arquivos novos de d23
+   artefato grandes-46414619043: 0 arquivos novos de d23
+   626 estações; 8,856,823 dias
+# D30: fator contínuo no espaço × fator por região (validação cruzada por blocos de 5°, estações do INMET, 2026)
+
+Cada célula: mediana do |viés| mensal por estação (%), cada bloco corrigido só com as estações dos outros blocos.
+
+## Precipitação
+
+| Região | Sem correção (F0) | Por região (FR) | Contínuo (FC) |
+|---|---|---|---|
+| Brasil | 22.7% | 20.4% | 22.5% |
+| Centro-Oeste | 24.6% | 19.9% | 20.8% |
+| Nordeste | 23.8% | 28.2% | 32.1% |
+| Norte | 25.3% | 21.6% | 20.2% |
+| Sudeste | 20.4% | 21.7% | 20.3% |
+| Sul | 9.4% | 15.8% | 15.8% |
+
+## Radiação solar
+
+| Região | Sem correção (F0) | Por região (FR) | Contínuo (FC) |
+|---|---|---|---|
+| Brasil | 3.6% | 4.8% | 4.9% |
+| Centro-Oeste | 3.9% | 2.1% | 2.4% |
+| Nordeste | 3.6% | 4.5% | 4.7% |
+| Norte | 3.2% | 5.4% | 6.0% |
+| Sudeste | 2.9% | 4.0% | 2.1% |
+| Sul | 7.5% | 12.1% | 12.1% |
+
+## Velocidade do vento a 2 m
+
+| Região | Sem correção (F0) | Por região (FR) | Contínuo (FC) |
+|---|---|---|---|
+| Brasil | 41.4% | 42.4% | 39.8% |
+| Centro-Oeste | 121.3% | 77.8% | 55.7% |
+| Nordeste | 28.7% | 32.3% | 34.1% |
+| Norte | 50.5% | 35.6% | 35.5% |
+| Sudeste | 45.7% | 49.0% | 60.0% |
+| Sul | 17.0% | 26.9% | 28.5% |
+
+## Decisão (regra fixada antes)
+
+- precipitação: **fica o fator por região** (Brasil 20.4% → 22.5% (precisa cair 10%); Nordeste: 28.2% → 32.1%).
+- radiação solar: **fica o fator por região** (Brasil 4.8% → 4.9% (precisa cair 10%)).
+- velocidade do vento a 2 m: **fica o fator por região** (Brasil 42.4% → 39.8% (precisa cair 10%); Sudeste: 49.0% → 60.0%).
