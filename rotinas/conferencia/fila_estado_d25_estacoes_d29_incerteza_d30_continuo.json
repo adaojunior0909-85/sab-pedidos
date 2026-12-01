@@ -492,9 +492,12 @@
   "codigo": 0
  },
  "d25_estacoes": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 06:27"
+  "inicio": "01/12 06:27",
+  "fim": "01/12 06:33",
+  "minutos": 6,
+  "codigo": 0
  },
  "d27_cascata": {
   "tentativas": 1,
