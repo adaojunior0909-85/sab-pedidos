@@ -1257,3 +1257,211 @@ código: commit f654c2f0e316f8474a9eb82ab561251337013732 | earthengine-api 1.7.5
    ⚠️ pulado ('gldas21', 2026, 0): gldas21 2026 lote 0: não deu
    lotes: 789 de 789
 ✅ D23 emenda 1: extração pronta
+
+===== 01/12/2026 06:58 (Brasília), tentativa 1 =====
+código: commit 5b9ced5b1b19329241487f6caa5258de09f8d506 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético do D23 emenda 1: ok (defasagem recuperada; viés de +30% medido; base vazia pulada)
+   artefato grandes-46592067349: 1380 arquivos novos de d23
+   artefato grandes-46616528362: 0 arquivos novos de d23
+   artefato grandes-46594786778: 0 arquivos novos de d23
+   artefato grandes-46594789652: 0 arquivos novos de d23
+   artefato grandes-46592789812: 0 arquivos novos de d23
+   artefato grandes-46593009055: 0 arquivos novos de d23
+   artefato grandes-46587541549: 0 arquivos novos de d23
+   artefato grandes-46538005322: 0 arquivos novos de d23
+   artefato grandes-46535806132: 0 arquivos novos de d23
+   artefato grandes-46506712210: 0 arquivos novos de d23
+   artefato grandes-46447868124: 0 arquivos novos de d23
+   artefato grandes-46495962814: 0 arquivos novos de d23
+   artefato grandes-46442197142: 0 arquivos novos de d23
+   artefato grandes-46486093270: 0 arquivos novos de d23
+   artefato grandes-46474535517: 0 arquivos novos de d23
+   artefato grandes-46473108252: 0 arquivos novos de d23
+   artefato grandes-46453477454: 0 arquivos novos de d23
+   artefato grandes-46454040377: 0 arquivos novos de d23
+   artefato grandes-46449342743: 0 arquivos novos de d23
+   artefato grandes-46441911468: 0 arquivos novos de d23
+   artefato grandes-46416456893: 0 arquivos novos de d23
+   artefato grandes-46414619043: 0 arquivos novos de d23
+   626 estações; 8,856,823 dias
+   bases no Earth Engine: 624 de 789 lotes prontos
+   ⚠️ pulado ('gldas20', 1961, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1961, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1961, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1962, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1962, 500): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1963, 0): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1962, 250): unsupported operand type(s) for -: 'Number' and 'int'
+
+
+   ⚠️ pulado ('gldas20', 1964, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1964, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1964, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1963, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1963, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   lotes: 12 de 165
+   ⚠️ pulado ('gldas20', 1965, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1965, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1965, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1966, 0): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1967, 500): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1966, 500): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 1967, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1966, 250): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1967, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1968, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1968, 250): unsupported operand type(s) for -: 'Number' and 'int'
+
+
+   ⚠️ pulado ('gldas20', 1968, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   lotes: 24 de 165
+   ⚠️ pulado ('gldas20', 1969, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1969, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1971, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1969, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1970, 0): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1971, 250): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 1970, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1970, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1972, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1972, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1971, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1972, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   lotes: 36 de 165
+   ⚠️ pulado ('gldas20', 1973, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1973, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1973, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1975, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1974, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1975, 250): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1974, 500): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 1974, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1975, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1976, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1976, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1976, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   lotes: 48 de 165
+   ⚠️ pulado ('gldas20', 1977, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1977, 0): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1978, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1977, 250): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 1979, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1978, 250): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1979, 500): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 1978, 0): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1980, 0): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 1980, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1979, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1980, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   lotes: 60 de 165
+   ⚠️ pulado ('gldas20', 1981, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1981, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1982, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1981, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1982, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1984, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1983, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1983, 250): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1984, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1983, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1982, 500): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 1984, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   lotes: 72 de 165
+   ⚠️ pulado ('gldas20', 1985, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1985, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1985, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1986, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1986, 250): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1987, 0): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1988, 0): unsupported operand type(s) for -: 'Number' and 'int'
+
+
+   ⚠️ pulado ('gldas20', 1987, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1987, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1988, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1988, 250): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1986, 500): unsupported operand type(s) for -: 'Number' and 'int'
+
+   lotes: 84 de 165
+   ⚠️ pulado ('gldas20', 1989, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1990, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1990, 0): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1989, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1990, 250): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 1989, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1991, 0): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1992, 500): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 1991, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1992, 0): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1992, 250): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 1991, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   lotes: 96 de 165
+   ⚠️ pulado ('gldas20', 1993, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1994, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1993, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1993, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1994, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1995, 500): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1995, 250): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 1996, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1994, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1995, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1996, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1996, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   lotes: 108 de 165
+   ⚠️ pulado ('gldas20', 1997, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1998, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1997, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1997, 0): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 1999, 250): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 1999, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1998, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1999, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2000, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 1998, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2000, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2000, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   lotes: 120 de 165
+   ⚠️ pulado ('gldas20', 2001, 0): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 2002, 0): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 2001, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2001, 250): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 2003, 0): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 2003, 250): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 2002, 250): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 2003, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2002, 500): unsupported operand type(s) for -: 'Number' and 'int'
+
+
+   ⚠️ pulado ('gldas20', 2004, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2004, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2004, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   lotes: 132 de 165
+   ⚠️ pulado ('gldas20', 2005, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2005, 0): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 2006, 0): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 2005, 250): unsupported operand type(s) for -: 'Number' and 'int'
+
+
+   ⚠️ pulado ('gldas20', 2006, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2007, 250): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 2006, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2008, 0): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 2008, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2007, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2007, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2008, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   lotes: 144 de 165
+   ⚠️ pulado ('gldas20', 2009, 500): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 2009, 250): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 2010, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2010, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2009, 0): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 2010, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2012, 0): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas20', 2011, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2012, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2012, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2011, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2011, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   lotes: 156 de 165
+   ⚠️ pulado ('gldas20', 2013, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2013, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2014, 500): unsupported operand type(s) for -: 'Number' and 'int'   ⚠️ pulado ('gldas20', 2014, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas21', 2026, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2014, 250): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas20', 2013, 500): unsupported operand type(s) for -: 'Number' and 'int'
+
+   ⚠️ pulado ('gldas21', 2026, 0): unsupported operand type(s) for -: 'Number' and 'int'
+   ⚠️ pulado ('gldas21', 2026, 500): unsupported operand type(s) for -: 'Number' and 'int'
+   lotes: 165 de 165
+✅ D23 emenda 1: extração pronta
