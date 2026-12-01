@@ -1,0 +1,3 @@
+item;status;titulo;texto
+R;ATENCAO;escoamento: fator SMAP/ERA5 fora da amostra;runoff_sup_mm: hoje viés +5.4%, p99 x1.65, máx 816 mm (SMAP 230) -> NENHUM candidato aprovado | runoff_sub_mm: hoje viés -2.9%, p99 x1.14, máx 106 mm (SMAP 13) -> melhor aprovado: teto2
+Q;INFO;ERA5-Land cru nos pixels do Rs = 0;"0 pixel-dias com Rs gravado = 0 nos 5 pixels; no ERA5-Land cru de hoje: 0 sem valor (máscara), 0 com radiação 0, 0 com radiação > 0 (o ERA5 foi revisto depois da gravação ou o motor perdeu o valor). Detalhe em K26_Q_era5_cru.csv."
