@@ -515,7 +515,10 @@
  },
  "d30_continuo": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "01/12 04:00"
+  "situacao": "ok",
+  "inicio": "01/12 04:00",
+  "fim": "01/12 04:02",
+  "minutos": 2,
+  "codigo": 0
  }
 }
