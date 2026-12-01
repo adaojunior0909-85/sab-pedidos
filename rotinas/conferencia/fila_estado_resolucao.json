@@ -37,11 +37,9 @@
   "inicio": "25/11 04:15"
  },
  "resolucao": {
-  "situacao": "pendente",
-  "tentativas": 0,
-  "inicio": "30/11 17:34",
-  "fim": "30/11 22:49",
-  "codigo": "tempo"
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "30/11 22:50"
  },
  "multifonte_gldas21": {
   "tentativas": 1,
@@ -401,5 +399,61 @@
   "fim": "30/11 17:18",
   "minutos": 1,
   "codigo": 0
+ },
+ "capa_checar_sul": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "30/11 18:02",
+  "fim": "30/11 18:02",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "capa_checar_grade": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 18:31",
+  "fim": "30/11 18:35",
+  "minutos": 3,
+  "codigo": 0
+ },
+ "d12_treino": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 19:46",
+  "fim": "30/11 19:55",
+  "minutos": 9,
+  "codigo": 0
+ },
+ "d14_d22": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 19:55",
+  "fim": "30/11 19:56",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "d13_etapaB": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 20:21",
+  "fim": "30/11 20:26",
+  "minutos": 5,
+  "codigo": 0
+ },
+ "d12_d14_v4": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "30/11 20:33",
+  "fim": "30/11 20:42",
+  "minutos": 9,
+  "codigo": 0
+ },
+ "d13_v4": {
+  "tentativas": 3,
+  "situacao": "falhou",
+  "inicio": "30/11 20:39",
+  "fim": "30/11 20:39",
+  "minutos": 0,
+  "codigo": 1
  }
 }
