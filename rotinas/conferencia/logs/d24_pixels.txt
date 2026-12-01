@@ -1,0 +1,58 @@
+
+===== 01/12/2026 09:36 (Brasília), tentativa 1 =====
+código: commit 36bbe6c9e8bf3508fb1d5aa26655111d01c4992a | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético do D24 (automáticas): ok (dia 12–12, X2c conserva o total, alinhamento, fusão no ponto)
+   artefato grandes-46640300931: 0 arquivos novos de d24
+   artefato grandes-46639297980: 0 arquivos novos de d24
+   artefato grandes-46621737645: 0 arquivos novos de d24
+   artefato grandes-46592067349: 0 arquivos novos de d24
+   artefato grandes-46616528362: 0 arquivos novos de d24
+   artefato grandes-46594786778: 0 arquivos novos de d24
+   artefato grandes-46594789652: 0 arquivos novos de d24
+   artefato grandes-46592789812: 0 arquivos novos de d24
+   artefato grandes-46593009055: 0 arquivos novos de d24
+   artefato grandes-46587541549: 0 arquivos novos de d24
+   artefato grandes-46538005322: 0 arquivos novos de d24
+   artefato grandes-46535806132: 0 arquivos novos de d24
+   artefato grandes-46506712210: 0 arquivos novos de d24
+   artefato grandes-46447868124: 0 arquivos novos de d24
+   artefato grandes-46495962814: 0 arquivos novos de d24
+   artefato grandes-46442197142: 0 arquivos novos de d24
+   artefato grandes-46486093270: 0 arquivos novos de d24
+   artefato grandes-46474535517: 0 arquivos novos de d24
+   artefato grandes-46473108252: 0 arquivos novos de d24
+   artefato grandes-46453477454: 0 arquivos novos de d24
+   artefato grandes-46454040377: 0 arquivos novos de d24
+   artefato grandes-46449342743: 0 arquivos novos de d24
+   artefato grandes-46441911468: 0 arquivos novos de d24
+   artefato grandes-46416456893: 0 arquivos novos de d24
+   artefato grandes-46414619043: 0 arquivos novos de d24
+   estático: 680 pixels
+   era5 2000: pronto
+   era5 2001: pronto
+   era5 2002: pronto
+   era5 2003: pronto
+   era5 2004: pronto
+   era5 2005: pronto
+   era5 2006: pronto
+   era5 2007: pronto
+   era5 2008: pronto
+   era5 2009: pronto
+   era5 2010: pronto
+   era5 2011: pronto
+   era5 2012: pronto
+   era5 2013: pronto
+   era5 2014: pronto
+   era5 2015: pronto
+   era5 2016: pronto
+   era5 2017: pronto
+   era5 2018: pronto
+   era5 2019: pronto
+   era5 2020: pronto
+   era5 2021: pronto
+   era5 2022: pronto
+   era5 2023: pronto
+   era5 2024: pronto
+   era5 2025: pronto
+   sab 2026: pronto
+✅ D24: grade pronta (680 pixels de 687 estações)
