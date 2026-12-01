@@ -3,6 +3,13 @@
 
 
 
+
+## 01/12, ~07h10 (Brasília): K26 de novo e D23 bases corrigido
+- K26 rodadas 1–4 (2026) disparadas (`so=k26_rodada1,...,k26_rodada4`); a fila espera as 11h e roda sozinha.
+- D23 bases: a análise falhou (base sem dados). Causas: o Earth Engine renomeou o GLDAS 2.0 (`NASA/GLDAS/V20/...`) e o
+  GLDAS 2.1 de 2026 tinha dias sem imagem. Corrigido (só os dias até a última imagem; base vazia é pulada); os lotes
+  pulados antigos do GLDAS são refeitos. Rodando de novo: `so=d23b_extrair,d23b_analise`.
+
 ## 01/12, ~07h (Brasília): K26 rodadas 2 a 4
 - Não estavam travadas: terminaram em 29/11 (20h30–20h48) pela fila da `main`; resultados em
   `rotinas/resultados/k26_rodada{2,3,4}/2026-11-29/` (na `main`). O "rodando" do validacoes-2 era cópia antiga do estado

@@ -27,8 +27,8 @@ PERIODOS = [('1961–1980', 1961, 1980), ('1981–2000', 1981, 2000), ('2001–2
 def colecao_base(ee, fonte, ano):
     ini, fim = ee.Date(f'{ano}-01-01'), ee.Date(f'{ano + 1}-01-01')
 
-    def por_dia(col, f):
-        n = fim.difference(ini, 'day').round()
+    def por_dia(col, f, ate=None):
+        n = (ate or fim).difference(ini, 'day').round()
         dias = ee.List.sequence(0, n.subtract(1))
         return ee.ImageCollection(dias.map(lambda k: f(col.filterDate(ini.advance(k, 'day'), ini.advance(ee.Number(k).add(1), 'day')))
                                                      .set('system:time_start', ini.advance(k, 'day').millis())))
@@ -47,13 +47,17 @@ def colecao_base(ee, fonte, ano):
         hh = ee.ImageCollection('NASA/GPM_L3/IMERG_V07').filterDate(ini, fim).select('precipitation')
         return por_dia(hh, lambda c: c.sum().multiply(0.5).rename('chuva').toFloat())
     if fonte in ('gldas20', 'gldas21'):
-        cid = 'NASA/GLDAS/V020/NOAH/G025/T3H' if fonte == 'gldas20' else 'NASA/GLDAS/V021/NOAH/G025/T3H'
+        # [01/12] o Earth Engine renomeou a coleção do GLDAS 2.0 (V020 → V20); e o GLDAS 2.1 sai com ~2 meses de atraso:
+        # os dias depois da última imagem ficam de fora (antes, um dia sem imagem derrubava o lote inteiro)
+        cid = 'NASA/GLDAS/V20/NOAH/G025/T3H' if fonte == 'gldas20' else 'NASA/GLDAS/V021/NOAH/G025/T3H'
         c3 = ee.ImageCollection(cid).filterDate(ini, fim)
+        ate = ee.Date(ee.Number(c3.aggregate_max('system:time_start')).min(fim.millis() - 1)).advance(1, 'day')
+        ate = ee.Date.fromYMD(ate.get('year'), ate.get('month'), ate.get('day'))
         return por_dia(c3, lambda c: ee.Image.cat(
             c.select('Rainf_f_tavg').sum().multiply(3 * 3600).rename('chuva'),
             c.select('Tair_f_inst').max().subtract(273.15).rename('tmax'),
             c.select('Tair_f_inst').min().subtract(273.15).rename('tmin'),
-            c.select('SWdown_f_tavg').mean().multiply(86400 / 1e6).rename('rs')).toFloat())
+            c.select('SWdown_f_tavg').mean().multiply(86400 / 1e6).rename('rs')).toFloat(), ate)
     raise ValueError(fonte)
 
 
@@ -72,6 +76,7 @@ def extrair():
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
     pulados = os.path.join(D.GRANDES, 'PULADOS.txt')
     feito = set(open(pulados).read().split()) if os.path.exists(pulados) else set()
+    feito = {c for c in feito if not c.startswith('gldas')} | {c[:-3] for c in feito if c.endswith('_v2')}
     tarefas = [(b, a, k) for b, (a0, a1) in BASES.items() if b != 'power' for a in range(a0, a1 + 1)
                for k in range(0, len(p), X.LOTE)]
     for b in BASES:
@@ -86,7 +91,8 @@ def extrair():
             X.um_lote(t[0], t[1], t[2] // X.LOTE, p[t[2]:t[2] + X.LOTE])
         except Exception as e:  # noqa: BLE001   (lote que estoura o tempo: anotado e pulado, como na resolução)
             with open(pulados, 'a') as fo:
-                fo.write(f'{t[0]}_{t[1]}_{t[2] // X.LOTE}\n')
+                # [01/12] GLDAS com a coleção corrigida: os pulados antigos (sem _v2) não valem mais
+                fo.write(f'{t[0]}_{t[1]}_{t[2] // X.LOTE}' + ('_v2' if t[0].startswith('gldas') else '') + '\n')
             print(f'   ⚠️ pulado {t}: {str(e)[:100]}', flush=True)
     with ThreadPoolExecutor(6) as ex:
         for i in range(0, len(falta), 12):
@@ -141,7 +147,10 @@ def ler_base(b):
     sys.path.insert(0, os.path.join(AQUI, 'solo'))
     import d15_analise as A
     A.GRANDES = D.GRANDES
-    x = A.ler(b)
+    try:
+        x = A.ler(b)
+    except ValueError:                      # [01/12] base sem nenhum lote extraído: pula, em vez de derrubar a análise
+        return pd.DataFrame(columns=['codigo', 'data'])
     x['codigo'] = x.ponto.astype(str)
     return x.drop(columns='ponto')
 
@@ -295,7 +304,13 @@ def sintetico():
     assert abs(r.base_vies_pct - 30) < 8 and r.base_r > 0.8, r   # +30% plantado (± ruído de ~4%), r alto
     assert a_frente(r, 'chuva')                                 # o SAB (sem viés) fica à frente
     del BASES['teste']
-    print('✅ teste sintético do D23 emenda 1: ok (defasagem recuperada; viés de +30% medido)', flush=True)
+    # [01/12] base sem nenhum lote extraído não derruba a análise
+    import tempfile
+    g0 = D.GRANDES
+    D.GRANDES = tempfile.mkdtemp()
+    assert ler_base('gldas20').empty
+    D.GRANDES = g0
+    print('✅ teste sintético do D23 emenda 1: ok (defasagem recuperada; viés de +30% medido; base vazia pulada)', flush=True)
 
 
 if __name__ == '__main__':
