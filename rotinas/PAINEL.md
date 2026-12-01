@@ -1,10 +1,10 @@
 # Painel de controle das rotinas automáticas do SAB
 
-Atualizado em 01/12/2026 00:54 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
+Atualizado em 01/12/2026 04:50 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
 
 | Rotina | Quando roda | Última execução | Situação | Resumo |
 |---|---|---|---|---|
-| Conferência da gravação (o motor gravou?) | toda segunda-feira, 14h29 | 24/11/2026 20:27 | ✅ | 343 dias de 2026 (319 ERA5 até 2026-11-15, 24 GFS até 2026-12-09); dia 2026-11-24 gravado há 11 h; versões {'V1.6': 343}; histórico intocado |
+| Conferência da gravação (o motor gravou?) | toda segunda-feira, 14h29 | 01/12/2026 04:50 | ✅ | 349 dias de 2026 (327 ERA5 até 2026-11-23, 22 GFS até 2026-12-15); dia 2026-12-01 gravado há 20 h; versões {'V1.7': 349}; histórico intocado |
 | RONI do mês (02_auditoria_roni_cpc.py) | todo dia 11, 10h23 | 24/11/2026 21:14 | ✅ | asset RONI_CPC_v6 regravado e conferido (921 estações) |
 | K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 26/11/2026 20:02 | 👀 | 345 dias de 2026 (até 2026-12-11); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK |
 | Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 30/11/2026 08:35 | ✅ | fotografia de 2026-11-30: 21 dias GFS (2026-11-24 a 2026-12-14) e a persistência (2026-11-23) |
@@ -15,9 +15,9 @@ Atualizado em 01/12/2026 00:54 (Brasília). Cada rotina roda sozinha no GitHub A
 
 ### Conferência da gravação (o motor gravou?)
 
-✅ 24/11/2026 20:27 (Brasília)
+✅ 01/12/2026 04:50 (Brasília)
 
-- 343 dias de 2026 (319 ERA5 até 2026-11-15, 24 GFS até 2026-12-09); dia 2026-11-24 gravado há 11 h; versões {'V1.6': 343}; histórico intocado
+- 349 dias de 2026 (327 ERA5 até 2026-11-23, 22 GFS até 2026-12-15); dia 2026-12-01 gravado há 20 h; versões {'V1.7': 349}; histórico intocado
 
 ### RONI do mês (02_auditoria_roni_cpc.py)
 
