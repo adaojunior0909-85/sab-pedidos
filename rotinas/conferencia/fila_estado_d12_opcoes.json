@@ -464,7 +464,10 @@
  },
  "d12_opcoes": {
   "tentativas": 3,
-  "situacao": "rodando",
-  "inicio": "01/12 03:32"
+  "situacao": "falhou",
+  "inicio": "01/12 03:32",
+  "fim": "01/12 03:32",
+  "minutos": 0,
+  "codigo": 1
  }
 }
