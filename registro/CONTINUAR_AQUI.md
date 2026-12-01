@@ -4,6 +4,19 @@
 
 
 
+
+## 01/12, ~09h (Brasília): resultados e D31 (Sul)
+- D25 (pareado): a V1.8 melhora a precipitação no Brasil (−11,5% → −6,1%), Nordeste e Centro-Oeste, radiação solar no
+  Norte e vento no Nordeste, mas piora o Sul (−0,8% → +8,8%): não passa inteira. A transição suave não passa (CO 16,6% → 18,0%).
+- D29: seguras a melhora da precipitação (−4,6 pontos) e do vento (−9,6); radiação solar dentro do acaso.
+- D30 (estações fora da correção): precipitação sem correção 21,9%, por região 25,2%, contínuo 28,8% (corrigir piora as
+  estações novas); radiação solar: o contínuo substitui o por região; vento: fica o por região.
+- D23 bases, 2026: na precipitação o CHIRPS (r 0,93, −4%) e o PERSIANN ficam à frente do SAB (r 0,81–0,83, −10 a −12%);
+  na temperatura máxima o SAB fica à frente. GLDAS refeito (erro na correção: `fim.millis().subtract(1)`).
+- D31 (`pesquisa/d31_sul.py`, `so=d31_sul` → `resultados_d31/SUL.md`): diagnóstico da piora no Sul, só conferência
+  (mês a mês, estado, seco × úmido, estações que pesam, qualidade, razão estação ÷ ERA5-Land 1961–2026 por ENSO, outras bases).
+- Decisões do responsável: V1.8 da precipitação no Sul (fora ou com aviso); teste "corrigir só perto de estação".
+
 ## 01/12, ~07h10 (Brasília): K26 de novo e D23 bases corrigido
 - K26 rodadas 1–4 (2026) disparadas (`so=k26_rodada1,...,k26_rodada4`); a fila espera as 11h e roda sozinha.
 - D23 bases: a análise falhou (base sem dados). Causas: o Earth Engine renomeou o GLDAS 2.0 (`NASA/GLDAS/V20/...`) e o
