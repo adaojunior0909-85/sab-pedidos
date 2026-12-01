@@ -37,11 +37,9 @@
   "inicio": "25/11 04:15"
  },
  "resolucao": {
-  "situacao": "pendente",
-  "tentativas": 0,
-  "inicio": "01/12 09:22",
-  "fim": "01/12 14:37",
-  "codigo": "tempo"
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "01/12 14:38"
  },
  "multifonte_gldas21": {
   "tentativas": 1,
@@ -547,6 +545,99 @@
   "inicio": "01/12 08:51",
   "fim": "01/12 08:56",
   "minutos": 5,
+  "codigo": 0
+ },
+ "d32_sul_ana": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "d24_dados": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 09:30",
+  "fim": "01/12 09:36",
+  "minutos": 6,
+  "codigo": 0
+ },
+ "d24_pixels": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "d24_analise": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "d33_parnaiba": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 09:37",
+  "fim": "01/12 09:50",
+  "minutos": 13,
+  "codigo": 0
+ },
+ "cascata_e0_asset": {
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "01/12 11:06"
+ },
+ "cascata_e0_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e1_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e1_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e2_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e2_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e3_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e3_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e4_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e4_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e5_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e5_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "d36_fator_clima": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 11:22",
+  "fim": "01/12 11:39",
+  "minutos": 17,
+  "codigo": 0
+ },
+ "cascata_historico": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 11:39",
+  "fim": "01/12 11:55",
+  "minutos": 16,
   "codigo": 0
  }
 }
