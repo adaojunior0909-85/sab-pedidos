@@ -37,11 +37,9 @@
   "inicio": "25/11 04:15"
  },
  "resolucao": {
-  "situacao": "pendente",
-  "tentativas": 0,
-  "inicio": "30/11 22:50",
-  "fim": "01/12 04:05",
-  "codigo": "tempo"
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "01/12 04:06"
  },
  "multifonte_gldas21": {
   "tentativas": 1,
@@ -457,5 +455,64 @@
   "fim": "30/11 20:39",
   "minutos": 0,
   "codigo": 1
+ },
+ "d12_opcoes": {
+  "tentativas": 3,
+  "situacao": "falhou",
+  "inicio": "01/12 03:32",
+  "fim": "01/12 03:32",
+  "minutos": 0,
+  "codigo": 1
+ },
+ "d23b_extrair": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "01/12 03:39"
+ },
+ "d22_etapaB": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "01/12 03:41",
+  "fim": "01/12 03:42",
+  "minutos": 1,
+  "codigo": 0
+ },
+ "d26_bordas": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "01/12 03:44",
+  "fim": "01/12 03:44",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "d25_estacoes": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "01/12 03:45"
+ },
+ "d27_cascata": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "01/12 03:46",
+  "fim": "01/12 03:48",
+  "minutos": 2,
+  "codigo": 0
+ },
+ "d28_tempo": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "01/12 03:50"
+ },
+ "d29_incerteza": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "d30_continuo": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "01/12 04:00",
+  "fim": "01/12 04:02",
+  "minutos": 2,
+  "codigo": 0
  }
 }
