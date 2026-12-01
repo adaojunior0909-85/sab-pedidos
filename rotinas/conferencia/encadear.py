@@ -49,23 +49,42 @@ def ultima_linha(tarefa):
         return ''
 
 
+def _quando(e):
+    """Momento da marca (dd/mm HH:MM do fim ou do início); marca sem hora (cópia antiga) fica por último."""
+    t = e.get('fim') or e.get('inicio') or ''
+    try:
+        dm, hm = t.split()
+        d, m = dm.split('/')
+        h, mi = hm.split(':')
+        return (int(m), int(d), int(h), int(mi))
+    except ValueError:
+        return (0, 0, 0, 0)
+
+
 def painel(cad):
+    """Uma linha por tarefa, com a marca mais recente entre todas as cadeias (as cópias antigas de "rodando" que
+    ficam nos arquivos de outras cadeias não contam)."""
     agora = datetime.now(BRT).strftime('%d/%m/%Y %H:%M')
-    L = [f'# Painel da fila (atualizado sozinho a cada 3 h; último: {agora}, Brasília)', '',
-         'Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou.', '',
-         '| Cadeia | Tarefa | Situação | Fim | Última linha do LOG |', '|---|---|---|---|---|']
-    abertas = []
-    for nome, est in sorted(cad.items()):
+    melhor = {}
+    for nome, est in cad.items():
         for t in tarefas_da_cadeia(nome, est):
             e = est[t]
-            s = e.get('situacao', '?')
-            L.append(f'| `{nome}` | {t} | {ICONE.get(s, s)} {s} | {e.get("fim") or "—"} | {ultima_linha(t)} |')
-            if s != 'ok':
-                abertas.append(f'{t} ({s})')
+            if t not in melhor or _quando(e) > _quando(melhor[t][1]):
+                melhor[t] = (nome, e)
+    L = [f'# Painel da fila (atualizado sozinho a cada 3 h; último: {agora}, Brasília)', '',
+         'Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa '
+         '(a marca mais recente).', '',
+         '| Tarefa | Cadeia | Situação | Fim | Última linha do LOG |', '|---|---|---|---|---|']
+    abertas = []
+    for t, (nome, e) in sorted(melhor.items()):
+        s = e.get('situacao', '?')
+        L.append(f'| {t} | `{nome}` | {ICONE.get(s, s)} {s} | {e.get("fim") or "—"} | {ultima_linha(t)} |')
+        if s != 'ok':
+            abertas.append(f'{t} ({s})')
     L += ['', f'**Em aberto:** {", ".join(abertas) if abertas else "nada"}.', '']
     os.makedirs(os.path.join(RAIZ, 'registro'), exist_ok=True)
     open(os.path.join(RAIZ, 'registro', 'PAINEL_FILA.md'), 'w', encoding='utf-8').write('\n'.join(L))
-    print(f'painel: {len(L) - 6} linhas; em aberto: {len(abertas)}')
+    print(f'painel: {len(melhor)} tarefas; em aberto: {len(abertas)}')
 
 
 def disparar(so):
