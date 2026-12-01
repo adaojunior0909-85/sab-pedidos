@@ -477,7 +477,10 @@
  },
  "d22_etapaB": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "01/12 03:41"
+  "situacao": "ok",
+  "inicio": "01/12 03:41",
+  "fim": "01/12 03:42",
+  "minutos": 1,
+  "codigo": 0
  }
 }
