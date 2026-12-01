@@ -463,7 +463,13 @@
   "codigo": 1
  },
  "d12_opcoes": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "01/12 03:41"
+ },
+ "d23b_extrair": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "01/12 03:39"
  }
 }
