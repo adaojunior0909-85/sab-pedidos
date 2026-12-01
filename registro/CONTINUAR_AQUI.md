@@ -11,6 +11,38 @@
 
 
 
+
+## ⭐ PASSAGEM PARA OUTRA CONTA (01/12/2026, ~12h45 Brasília) — leia primeiro
+**Rodando sozinho no GitHub (não precisa disparar nada):**
+- Cascata de 2026 (D34/D35): `cascata_e0_asset → … → cascata_e5_testes` (asset `projects/clima-492922/assets/SAB_SIM/E0..E5`,
+  só simulação; o SAB_V1 não é tocado). Fichas em `pesquisa/resultados_cascata/VEREDITOS.md`; detalhe em `E<k>.md` e
+  `E<k>/medidas.csv`. Leva 12–24 h no total.
+- D36 (fator por clima/pixel × por região) → `pesquisa/resultados_d36/FATOR_CLIMA.md`.
+- Cascata do histórico (1961–2025) → `pesquisa/resultados_cascata/HISTORICO.md`.
+- Para ver o andamento: `registro/PAINEL_FILA.md` (atualizado a cada 3 h) ou os `rotinas/conferencia/fila_estado_*.json`.
+  Se algo falhar: o LOG está em `rotinas/conferencia/logs/<tarefa>.txt`; corrigir, gravar `{"situacao": "pendente",
+  "tentativas": 0}` no arquivo da cadeia e disparar de novo (regra 7 do CLAUDE.md).
+
+**Primeira mensagem sugerida na outra conta:**
+> Leia o CLAUDE.md e o registro/CONTINUAR_AQUI.md do branch validacoes-2 (seção "PASSAGEM PARA OUTRA CONTA") e me
+> mostre os resultados da cascata (VEREDITOS.md), do D36 e do histórico, em resumo, com valores e diferenças.
+
+**O responsável decidiu trocar as réguas por um quadro de evidências** (`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`): olhar
+tudo junto (estratos, quem melhora e quem piora, IC, degraus) e decidir no fim. Caso isolado só vira "fora do padrão"
+por critério objetivo (defeito no dado, representatividade, amostra pequena), nunca porque piorou.
+
+**Decisões que esperam o responsável:**
+1. D12: adotar o M2 (escoamento treinado)? O veto do Parnaíba caiu no D33 (2026: Parnaíba 50,7% → 44,5%).
+2. D21: fusão com pluviômetros (F2) só no Sul e Sudeste? (Sul: correlação 0,49 → 0,81; a régua barrou pela detecção no N/NE/CO.)
+3. D17: X2c ficou a 1 ponto (erro do p99 38,1% → 34,6%); manter X1 com aviso ou testar mais forte?
+4. Precipitação da V1.8 por região ou por clima/pixel (D36)? No D32 (ANA, 45 estações) a V1.8 se confirmou no Sul.
+5. Escoamento E3 + R2: no histórico melhora o Brasil (KGE 0,32 → 0,43) mas piora o Nordeste (−0,09 → −0,17), e os
+   meses com escoamento acima da precipitação sobem de 4,6% para 7,8% (escoamento de base? conferir).
+6. No fim: pacote V1.8 (2026 + previsão) e SAB_V2 (histórico), com o "pode gravar".
+
+**Tarefas agendadas desta conta** (só leitura; não passam para a outra conta): conferência da K26 (11h20 de 01/12, já
+sem efeito: a K26 terminou) e as da conta antiga (vigia 19h43, CEMADEN 21/12). A automação do GitHub não depende delas.
+
 ## 01/12, ~12h30 (Brasília): D35 (quadro de evidências), D36 e cascata do histórico (autorizados)
 - O responsável trocou as réguas por um quadro de evidências (`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`): estratos de
   região, clima (aridez do SAB), altitude, litoral × interior, estação do ano, mês, intensidade; controle de qualidade
