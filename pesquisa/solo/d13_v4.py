@@ -15,10 +15,10 @@ ORDEM = ['U0T', 'UF', 'U1']                 # do mais simples ao mais complexo (
 
 def parado_livre(t, col, lim):
     """% de dias com precipitação ≥ 10 mm em que a umidade não mudou, só nos dias abaixo do limite − 0,02."""
-    t = t.sort_values(['ponto', 'data'])
+    t = t.assign(_lim=np.asarray(lim, float)).sort_values(['ponto', 'data'])   # o limite anda junto com a linha
     seg = t.groupby('ponto').data.diff().dt.days.eq(1)
     dlt = t.groupby('ponto')[col].diff().where(seg)
-    livre = t[col] < lim - 0.02
+    livre = t[col] < t._lim - 0.02
     m = (t.chuva >= 10) & livre & dlt.notna()
     return pd.Series(100 * (dlt[m].abs() < 0.001).groupby(t.loc[m, 'regiao']).mean()).to_dict() | \
         {'Brasil': 100 * (dlt[m].abs() < 0.001).mean()}

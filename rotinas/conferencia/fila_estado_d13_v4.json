@@ -452,11 +452,7 @@
   "inicio": "30/11 20:33"
  },
  "d13_v4": {
-  "tentativas": 3,
-  "situacao": "falhou",
-  "inicio": "30/11 20:39",
-  "fim": "30/11 20:39",
-  "minutos": 0,
-  "codigo": 1
+  "situacao": "pendente",
+  "tentativas": 0
  }
 }
