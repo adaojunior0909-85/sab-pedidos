@@ -8,6 +8,20 @@
 
 
 
+
+## 01/12, ~10h45 (Brasília): resultados de D24, D32, D33 e K26
+- D24 A (D17 X2c, 687 automáticas do INMET 2000–2026): erro mediano do p99 38,1% (X1) → 34,6% (X2c), queda de 9% (a
+  regra pede 10%): fica o X1 com aviso. O X2 cai a 30,6%, mas muda o total do mês.
+- D24 B (D21, fusão com 8.385 postos da ANA, automáticas como verdade): correlação diária 0,43 → 0,60 (F2), Sul 0,49 →
+  0,81, alarme falso 47% → 38%; mas a detecção de dia ≥ 1 mm cai 3–5 pontos no Norte, Nordeste e Centro-Oeste: pela regra,
+  fica o F0. Decisão a levar ao responsável (a fusão ajuda muito no Sul e Sudeste).
+- D32 (45 telemétricas da ANA no Sul, 2026): soma −5,5% → +4,2%, mediana por estação 16,6% → 15,5%: a V1.8 se confirma
+  no Sul. Piora no RS sul (5 estações) e em agosto e outubro.
+- D33 parte D (240 bacias, 2026): M2 melhora o Brasil (35,9% → 25,9%) e o Parnaíba (50,7% → 44,5%); só o Nordeste
+  ocidental piora (+6,1). Leitura fixada: o veto do Parnaíba não se sustenta. Decisão do D12 volta ao responsável.
+- K26 1–4 (hoje): 350 dias, sem buraco; C e G com falha conhecida (escoamento > precipitação, a corrigir pela E3 na V1.8;
+  ETo com divergência máxima de 0,08 mm); R, V e S como em 29/11.
+
 ## 01/12, ~10h30 (Brasília): contraprovas D32 (Sul × ANA) e D33 (Parnaíba)
 - D32 (`pesquisa/d32_sul_ana.py`, `so=d32_sul_ana` → `resultados_d32/SUL_ANA.md`): V1.8 no Sul × telemétricas da ANA de 2026
   (fora da calibração). Regra fixada antes: confirma se a soma do Sul e a mediana por estação não pioram > 3 pontos.
