@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 01/12/2026 06:27, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 01/12/2026 08:45, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -40,13 +40,14 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d22_etapaB | `d12_d14_v4_d13_v4_d22_etapaB_d25_estacoes_d29_incerteza` | ✅ ok | 01/12 04:01 | - B2: V1: parana KGE 0.45 → 0.26; V1: se_atlantic KGE 0.40 → 0.17; V1: tocantins-araguaia KGE 0.41 → 0.28; V2: parana KGE 0.45 → 0.24; V2: s |
 | d23_analise | `d23_extrair_d23_analise` | ✅ ok | 30/11 15:49 | Por região e por década (diário e mensal): `medidas.csv`. |
 | d23_extrair | `d23_extrair_d23_analise` | ✅ ok | 30/11 15:48 | ✅ D23: extração pronta |
-| d23b_extrair | `d23b_extrair_d23b_analise` | ⏳ rodando | — |  |
-| d25_estacoes | `d25_estacoes_d29_incerteza_d30_continuo` | ⏳ rodando | — | **A transição suave (V1.8 suave) substitui o salto na divisa.** |
+| d23b_analise | `d23b_extrair_d23b_analise` | ⌛ pendente | — | - radiação solar, mensal, 2026: o SAB fica à frente de 1 de 2 bases (power). |
+| d23b_extrair | `d23b_extrair_d23b_analise` | ⏳ rodando | — | ✅ D23 emenda 1: extração pronta |
+| d25_estacoes | `d25_estacoes_d29_incerteza_d30_continuo` | ✅ ok | 01/12 06:33 | **A transição suave não passa:** precipitação, Centro-Oeste: suave 18.0% × com salto 16.6% |
 | d26_bordas | `d26_bordas` | ✅ ok | 01/12 03:44 | **Degrau em 18 variável-mês, e a transição suave não resolve tudo** (ou muda a média da região mais de 1%): vai ao responsável. |
 | d27_cascata | `d27_cascata` | ✅ ok | 01/12 03:48 | **A cascata para no passo 1**: a correção desse passo piora outra variável além da tolerância (ver a tabela). |
 | d28_tempo | `d28_tempo` | ✅ ok | 01/12 05:07 | - Virada 2025 → 2026 e passagem para a previsão: **a V1.8 não cria degrau novo.** |
-| d29_incerteza | `d12_d14_v4_d13_v4_d22_etapaB_d25_estacoes_d29_incerteza` | ✅ ok | 01/12 04:09 | **6 de 12 diferenças são estatisticamente seguras** (IC 95% de um lado só, depois de Holm). As outras estão dentro do acaso: a decisão delas |
-| d30_continuo | `d30_continuo` | ✅ ok | 01/12 04:02 | - velocidade do vento a 2 m: **fica o fator por região** (Brasil 42.4% → 39.8% (precisa cair 10%); Sudeste: 49.0% → 60.0%). |
+| d29_incerteza | `d25_estacoes_d29_incerteza_d30_continuo` | ✅ ok | 01/12 06:35 | **6 de 12 diferenças são estatisticamente seguras** (IC 95% de um lado só, depois de Holm). As outras estão dentro do acaso: a decisão delas |
+| d30_continuo | `d25_estacoes_d29_incerteza_d30_continuo` | ✅ ok | 01/12 06:33 | - velocidade do vento a 2 m: **fica o fator por região** (Brasil 38.2% → 38.6% (precisa cair 10%); Centro-Oeste: 61.4% → 65.0%; Norte: 38.2% |
 | d9_auditoria | `d9_auditoria` | ✅ ok | 30/11 03:49 | Não. No ERA5-Land, o escoamento de cada pixel nasce só da chuva que cai **nele mesmo** (o que não infiltra ou transborda do solo). O modelo  |
 | d9_extrair | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | Anos prontos: 38 |
 | d9_metricas | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | **E3 coef. do SAB × chuva**: elegível e com a maior mediana do KGE em 1981-2018 (0.35; E0 0.31). Entra na V1.8 (2026 e previsão) e no SAB_V2 |
@@ -62,6 +63,10 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | hist_d9 | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:51 | Anos prontos: 57 |
 | hist_escoamento | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:54 | ⚠️ **Piora em 1961–1979 em: parnaiba, sao_francisco, western_ne_atlantic**. O caso vai ao responsável antes do SAB_V2. |
 | historico | `historico` | ✅ ok | 25/11 19:52 | Chuva (TerraClimate), Norte, 2021-2025; Chuva (TerraClimate), Nordeste, 2021-2025; Chuva (TerraClimate), Centro-Oeste, 2021-2025; Chuva (Ter |
+| k26_rodada1 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ⌛ pendente | — | } |
+| k26_rodada2 | `k26_rodada2` | ✅ ok | 29/11 20:30 |  |
+| k26_rodada3 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ⌛ pendente | — |  |
+| k26_rodada4 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ⌛ pendente | — |  |
 | multifonte_chuva | `multifonte_chuva` | ✅ ok | 26/11 05:53 | / 1981-1990 / Norte / -1.0 / 0.96 / - / -2.8 / 0.93 / +3.7 / 0.87 / |
 | multifonte_era5 | `multifonte_era5` | ✅ ok | 26/11 11:22 | / Tmin / Centro-Oeste / 1961-1970 / ERA5-Land, TerraClimate / |
 | multifonte_gldas20 | `multifonte_gldas20` | ✅ ok | 26/11 09:53 | / Escoamento total / Nordeste / 1991-2000 / GLDAS, TerraClimate / |
@@ -70,4 +75,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | power | `power` | ✅ ok | 26/11 09:31 | pares: 124740 linhas, 1981–2025 |
 | resolucao | `resolucao` | ⏳ rodando | — | ⚠️ modis_terra_lst 2009-10: Computation timed out. |
 
-**Em aberto:** d23b_extrair (rodando), d25_estacoes (rodando), resolucao (rodando).
+**Em aberto:** d23b_analise (pendente), d23b_extrair (rodando), k26_rodada1 (pendente), k26_rodada3 (pendente), k26_rodada4 (pendente), resolucao (rodando).

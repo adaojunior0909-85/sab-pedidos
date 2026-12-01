@@ -1,6 +1,6 @@
 # Resumo de todos os resultados (gerado sozinho a cada 3 h; só leitura)
 
-Atualizado em 01/12/2026 06:27 (Brasília). Cada linha é a seção "Decisão" de um arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.
+Atualizado em 01/12/2026 08:45 (Brasília). Cada linha é a seção "Decisão" de um arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.
 
 | Teste | Arquivo | Decisão |
 |---|---|---|
@@ -17,12 +17,13 @@ Atualizado em 01/12/2026 06:27 (Brasília). Cada linha é a seção "Decisão" d
 | D20 | `pesquisa/resultados_d20/RESULTADOS.md` | **Fica o J0 (como hoje)**: o J1 não cumpriu todas as condições. |
 | D21 | `pesquisa/resultados_d21/RESULTADOS.md` | **Fica o F0** (V1.8 revista sem pluviômetro): nenhuma fusão passou em todas as células. |
 | D22 | `pesquisa/resultados_d22/ETAPA_B.md` | **Fica o B0** (sem fechamento); o resíduo por região vira aviso no dicionário. |
-| D25 | `pesquisa/resultados_d25/ESTACOES.md` | **A V1.8 piora em algum ponto:** precipitação: /viés/ do Brasil 65.2% → 74.8%; precipitação, Centro-Oeste: 11.4% → 27.6%; precipitação, Nordeste: 68.6% → 90.4%; precipitação, Sul: 166.1% → 189.6% **A transição suave (V1.8 suave) substitui o salto na divisa.** |
+| D23 | `pesquisa/resultados_d23/BASES.md` | - precipitação, diário, 2026: o SAB fica à frente de 0 de 4 bases (nenhuma). - precipitação, mensal, 2026: o SAB fica à frente de 0 de 4 bases (nenhuma). - temperatura máxima do ar, diário, 2026: o SAB fica à frente de 2 de 2 bases (era5, power). - temperatura máxima do ar, mensal, 2026: o SAB fica à frente de 2 de 2 bases (era5, power). - temperatura mínima do ar, diário, 2026: o SAB fica à frent |
+| D25 | `pesquisa/resultados_d25/ESTACOES.md` | **A V1.8 piora em algum ponto:** precipitação, Sul: 0.8% → 8.8% **A transição suave não passa:** precipitação, Centro-Oeste: suave 18.0% × com salto 16.6% |
 | D26 | `pesquisa/resultados_d26/BORDAS.md` | **Degrau em 18 variável-mês, e a transição suave não resolve tudo** (ou muda a média da região mais de 1%): vai ao responsável. |
 | D27 | `pesquisa/resultados_d27/CASCATA.md` | **A cascata para no passo 1**: a correção desse passo piora outra variável além da tolerância (ver a tabela). |
 | D28 | `pesquisa/resultados_d28/TEMPO.md` | - Virada do mês: **14 saltos acima de 5%.** **A interpolação que preserva a média do mês (emenda 1) resolve e entra na V1.8 e no SAB_V2** (mudança diária ≤ 2% e média do mês mantida em 1%). - Virada 2025 → 2026 e passagem para a previsão: **a V1.8 não cria degrau novo.** |
 | D29 | `pesquisa/resultados_d29/INCERTEZA.md` | **6 de 12 diferenças são estatisticamente seguras** (IC 95% de um lado só, depois de Holm). As outras estão dentro do acaso: a decisão delas vale pela regra, mas deve ser dita com essa ressalva. |
-| D30 | `pesquisa/resultados_d30/CONTINUO.md` | - precipitação: **fica o fator por região** (Brasil 20.4% → 22.5% (precisa cair 10%); Nordeste: 28.2% → 32.1%). - radiação solar: **fica o fator por região** (Brasil 4.8% → 4.9% (precisa cair 10%)). - velocidade do vento a 2 m: **fica o fator por região** (Brasil 42.4% → 39.8% (precisa cair 10%); Sudeste: 49.0% → 60.0%). |
+| D30 | `pesquisa/resultados_d30/CONTINUO.md` | - precipitação: **fica o fator por região** (Brasil 25.2% → 28.8% (precisa cair 10%)). - radiação solar: **o fator contínuo substitui o fator por região.** - velocidade do vento a 2 m: **fica o fator por região** (Brasil 38.2% → 38.6% (precisa cair 10%); Centro-Oeste: 61.4% → 65.0%; Norte: 38.2% → 42.6%). |
 | D9 | `pesquisa/resultados_d9/RESULTADOS.md` | **E3 coef. do SAB × chuva**: elegível e com a maior mediana do KGE em 1981-2018 (0.35; E0 0.31). Entra na V1.8 (2026 e previsão) e no SAB_V2 (1961 em diante), com as auditorias e o OK do responsável (PLANO_SAB_V2.md). |
 | D9B | `pesquisa/resultados_d9b/RESULTADOS_A.md` | Entre as duas faixas da regra (72% encharcado, 11% seco/normal): **o E3 fica**, e o caso vai ao responsável com estes números. |
 | DECISIVA | `pesquisa/resultados_decisiva/DECISAO_FINAL.md` | / O quê / Decisão / /---/---/ / Histórico 2020–2025 (chuva) / **manter o BR-DWGD**; o ajuste do M5 na chuva 2021–25 NÃO deve ser aplicado / / 2026 (dias ERA5) / **a V1.8 (C3) está na direção certa**: ela leva o ERA5-Land ao nível do BR-DWGD, que concorda com os pluviômetros; o C3G (que passou na leva 1) é a versão melhorada / / Previsão (matriz do GFS 2021–2025) / **manter**: a calibração foi feit |
