@@ -94,9 +94,14 @@ nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito,
   - D12, opções exploratórias (`resultados_d12/OPCOES.md`).
   - D29, incerteza das decisões (IC 95% por bootstrap, Holm, limite ±50%; `resultados_d29/INCERTEZA.md`) e D30, fator
     contínuo × por região com validação cruzada por blocos (`resultados_d30/CONTINUO.md`).
+  - D34, cascata (uma variável por vez, asset de simulação `SAB_SIM/E0..E5`, só 2026; autorizado em 01/12):
+    `pesquisa/PROTOCOLO_D34_CASCATA.md`; vereditos em `pesquisa/resultados_cascata/VEREDITOS.md`.
   - Vigia dos agendamentos (`rotinas/conferencia/vigia_agendamentos.py`): se o GitHub pular o horário do painel ou da
     capa, a fila e o encadear disparam à mão.
-  - Faltam escrever: D17 X2c e D21 F1/F2 (estações automáticas; IDs no `registro/ORDEM_DE_SERVICO.md`).
+  - D31 (Sul), D32 (Sul × telemétricas da ANA: a V1.8 se confirma), D33 (veto do Parnaíba não se sustenta), D24 A/B
+    (D17 X2c a 1 ponto; D21 F2 barrado pela detecção, melhora muito no Sul/Sudeste), D36 (fator por clima/pixel) e a
+    cascata do histórico: resultados e decisões pendentes no topo do `registro/CONTINUAR_AQUI.md`.
+  - **Desde 01/12 o responsável decide pelo quadro de evidências (D35), não por réguas de passar ou não passar.**
 - **Pendentes (próximos passos, nesta ordem):**
   1. Ler os V4 (D12, D14, D13) quando saírem e relatar ao responsável; escrever os scripts do D24 que faltam (D17 X2c,
      D21 F1/F2, D23 emenda 1). Depois, D22 B1/B2 (com as decisões finais do D12 e do D14).
