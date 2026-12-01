@@ -549,8 +549,11 @@
   "tentativas": 0
  },
  "d31_sul": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 08:51"
+  "inicio": "01/12 08:51",
+  "fim": "01/12 08:56",
+  "minutos": 5,
+  "codigo": 0
  }
 }
