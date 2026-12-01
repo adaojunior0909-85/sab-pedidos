@@ -156,6 +156,20 @@ def degrau_divisas(razao, regiao):
     return float(100 * np.median(borda)) if len(borda) else np.nan, float(100 * np.median(dentro)) if len(dentro) else np.nan
 
 
+def pares_conv(v_c, est):
+    """[01/12] SAB × estação convencional por variável. As colunas da estação ganham o prefixo 'est_' antes de juntar:
+    radiação solar e vento têm o mesmo nome nos dois lados (a 1ª versão trocava um pelo outro e falhava)."""
+    e = est.rename(columns={c: f'est_{c}' for c in est.columns if c not in ('codigo', 'data')})
+    c = v_c.merge(e, on=['codigo', 'data'])
+    out = {}
+    for var, cs, ce, soma in (('pr', 'pr_mm', 'chuva', True), ('rs', 'rs', 'rs', False), ('u2', 'u2', 'u2', False),
+                              ('eto', 'et_potencial', 'eto', False)):
+        if cs in c and f'est_{ce}' in c:
+            x = c.drop(columns=[k for k in ('e', 's') if k in c]).rename(columns={f'est_{ce}': 'e', cs: 's'})
+            out[var] = (x, soma)
+    return out
+
+
 # ---------------------------------------------------------------- dados
 def restaurar(pastas):
     if os.environ.get('GITHUB_ACTIONS') != 'true':
@@ -293,11 +307,8 @@ def medir_etapa(etapa):
 
     meta, est = D.estacoes_diario()
     est = est[est.data.dt.year == 2026].assign(codigo='c:' + est.codigo.astype(str))
-    c = v[v.codigo.str.startswith('c:')].merge(est, on=['codigo', 'data'])
-    for var, cs, ce, soma in (('pr', 'pr_mm', 'chuva', True), ('rs', 'rs', 'rs', False), ('u2', 'u2', 'u2', False),
-                              ('eto', 'et_potencial', 'eto', False)):
-        if cs in c and ce in c:
-            juntar('conv', var, c.rename(columns={ce: 'e', cs: 's'}), soma)
+    for var, (x_, soma) in pares_conv(v[v.codigo.str.startswith('c:')], est).items():
+        juntar('conv', var, x_, soma)
     au = pd.read_csv(os.path.join(RAIZ, 'grandes', 'd24', 'estacoes', '2026.csv.gz'), dtype={'codigo': str}, parse_dates=['data'])
     au = au.assign(codigo='a:' + au.codigo, data=au.data + pd.Timedelta(days=1)).rename(columns={'chuva': 'e'})
     juntar('auto', 'pr', v[v.codigo.str.startswith('a:')].merge(au, on=['codigo', 'data']).rename(columns={'pr_mm': 's'}), True)
@@ -510,7 +521,15 @@ def sintetico():
     raz = np.where(reg == 1, 1.0, 1.2)
     borda, dentro = degrau_divisas(raz, reg)
     assert borda > 15 and dentro < 1e-9, (borda, dentro)
-    print('✅ teste sintético dos testes da cascata: ok (estratos, intensidade, qualidade, IC, degraus)', flush=True)
+    vc = pd.DataFrame({'codigo': ['c:1'] * 3, 'data': datas[:3], 'pr_mm': [1.0, 2, 3], 'rs': [10.0, 11, 12], 'u2': [2.0, 2, 2],
+                       'et_potencial': [4.0, 4, 4]})
+    es = pd.DataFrame({'codigo': ['c:1'] * 3, 'data': datas[:3], 'chuva': [1.5, 2, 3], 'rs': [20.0, 21, 22], 'u2': [1.0, 1, 1],
+                       'eto': [5.0, 5, 5]})
+    pc = pares_conv(vc, es)
+    assert set(pc) == {'pr', 'rs', 'u2', 'eto'}, pc.keys()
+    assert list(pc['rs'][0].e) == [20.0, 21, 22] and list(pc['rs'][0].s) == [10.0, 11, 12], pc['rs'][0]
+    assert list(pc['u2'][0].e) == [1.0, 1, 1] and list(pc['u2'][0].s) == [2.0, 2, 2]
+    print('✅ teste sintético dos testes da cascata: ok (estratos, intensidade, qualidade, IC, degraus, estação × SAB)', flush=True)
 
 
 if __name__ == '__main__':
