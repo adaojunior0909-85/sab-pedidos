@@ -349,7 +349,10 @@ def pode(t, st, agora, sobra_min):
         return False, 'não cabe no tempo deste job'
     if t.get('k26'):
         m = agora.hour * 60 + agora.minute
-        if m < (11 * 60 if t.get('ano2026') else 7 * 60) or m + t['min'] * 1.3 > FIM_DA_JANELA:
+        cedo = m < (11 * 60 if t.get('ano2026') else 7 * 60)
+        if cedo and t.get('ano2026') and motor_de_hoje_terminou(agora):
+            cedo = False                    # [01/12] o motor da noite já gravou: não precisa esperar as 11h
+        if cedo or m + t['min'] * 1.3 > FIM_DA_JANELA:
             return False, 'fora do horário da K26'
         if t.get('ano2026') and not motor_v17_pronto():
             return False, 'o motor V1.7 ainda não regravou 2026'
@@ -365,6 +368,38 @@ def minutos_ate_janela_k26(agora, ano2026):
     if m > FIM_DA_JANELA - 30:
         return 24 * 60 - m + abre
     return 0
+
+
+_MOTOR = {}
+
+
+def motor_de_hoje_terminou(agora, runs=None):
+    """[01/12] A rodada do motor (sab-motor, público) depois das 23h07 de ontem terminou com sucesso e nenhuma outra está
+    rodando ou na espera. Só leitura da API do GitHub; guarda a resposta por 4 min."""
+    import datetime as dt
+    if runs is None:
+        if _MOTOR.get('t', 0) > time.time() - 240:
+            runs = _MOTOR['runs']
+        else:
+            try:
+                import json as _j
+                import urllib.request
+                tok = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
+                req = urllib.request.Request('https://api.github.com/repos/adaojunior0909-85/sab-motor/actions/runs?per_page=10',
+                                             headers={'Accept': 'application/vnd.github+json',
+                                                      **({'Authorization': f'Bearer {tok}'} if tok else {})})
+                runs = _j.loads(urllib.request.urlopen(req, timeout=30).read())['workflow_runs']
+            except Exception as e:  # noqa: BLE001
+                print(f'   motor de hoje: não consegui conferir ({str(e)[:120]})', flush=True)
+                return False
+            _MOTOR.update(t=time.time(), runs=runs)
+    corte = agora.replace(hour=23, minute=7, second=0, microsecond=0)
+    if agora < corte:
+        corte -= dt.timedelta(days=1)
+    corte_utc = (corte + dt.timedelta(hours=3)).strftime('%Y-%m-%dT%H:%M:%SZ')      # Brasília = UTC − 3
+    if any(r['status'] != 'completed' for r in runs):
+        return False
+    return any(r['conclusion'] == 'success' and r['created_at'] >= corte_utc for r in runs)
 
 
 _V17 = {}
@@ -514,11 +549,13 @@ def main():
         fora = [t for t in TAREFAS if st.get(t['id'], {}).get('situacao') not in ('ok', 'falhou')
                 and pode(t, st, estado.agora(), ORCAMENTO_MIN)[1] == 'fora do horário da K26']
         if not presas and fora:
-            falta = min(minutos_ate_janela_k26(estado.agora(), x.get('ano2026')) for x in fora)
-            espera = max(1, min(falta, ORCAMENTO_MIN - (time.time() - inicio) / 60 - 10))
-            print(f'{[x["id"] for x in fora]} fora do horário da K26: esperando {espera:.0f} min e chamando a fila de novo.',
-                  flush=True)
-            time.sleep(espera * 60)
+            # [01/12] confere a cada 5 min (o motor da noite pode terminar antes das 11h)
+            print(f'{[x["id"] for x in fora]} fora do horário da K26: conferindo a cada 5 min.', flush=True)
+            while ORCAMENTO_MIN - (time.time() - inicio) / 60 > 15:
+                time.sleep(300)
+                if any(pode(x, st, estado.agora(), ORCAMENTO_MIN)[0] for x in fora):
+                    print(f'{estado.agora():%H:%M}: a K26 já pode começar.', flush=True)
+                    break
             presas = [x['id'] for x in fora]
         if presas:
             print(f'Ainda faltam {presas}: chamando a fila de novo neste branch.')
