@@ -581,8 +581,11 @@
   "tentativas": 0
  },
  "d32_sul_ana": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 09:37"
+  "inicio": "01/12 09:37",
+  "fim": "01/12 10:24",
+  "minutos": 47,
+  "codigo": 0
  }
 }

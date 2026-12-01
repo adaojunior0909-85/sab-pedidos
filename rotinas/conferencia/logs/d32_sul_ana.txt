@@ -1,0 +1,75 @@
+
+===== 01/12/2026 09:37 (Brasília), tentativa 1 =====
+código: commit dd4b72658fbefb439e20a9538bd8990b885b6368 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético do D32: ok (dia com ≥ 22 horas, viés da soma e por estação, regra)
+   artefato grandes-46640300931: 0 arquivos novos de d32
+   artefato grandes-46639297980: 0 arquivos novos de d32
+   artefato grandes-46621737645: 0 arquivos novos de d32
+   artefato grandes-46592067349: 0 arquivos novos de d32
+   artefato grandes-46616528362: 0 arquivos novos de d32
+   artefato grandes-46594786778: 0 arquivos novos de d32
+   artefato grandes-46594789652: 0 arquivos novos de d32
+   artefato grandes-46592789812: 0 arquivos novos de d32
+   artefato grandes-46593009055: 0 arquivos novos de d32
+   artefato grandes-46587541549: 0 arquivos novos de d32
+   artefato grandes-46538005322: 0 arquivos novos de d32
+   artefato grandes-46535806132: 0 arquivos novos de d32
+   artefato grandes-46506712210: 0 arquivos novos de d32
+   artefato grandes-46447868124: 0 arquivos novos de d32
+   artefato grandes-46495962814: 0 arquivos novos de d32
+   artefato grandes-46442197142: 0 arquivos novos de d32
+   artefato grandes-46486093270: 0 arquivos novos de d32
+   artefato grandes-46474535517: 0 arquivos novos de d32
+   artefato grandes-46473108252: 0 arquivos novos de d32
+   artefato grandes-46453477454: 0 arquivos novos de d32
+   artefato grandes-46454040377: 0 arquivos novos de d32
+   artefato grandes-46449342743: 0 arquivos novos de d32
+   artefato grandes-46441911468: 0 arquivos novos de d32
+   artefato grandes-46416456893: 0 arquivos novos de d32
+   artefato grandes-46414619043: 0 arquivos novos de d32
+   2037 estações telemétricas (PR, SC, RS)
+   ANA: 49 de 2037 estações com dado em outubro de 2026
+   ANA: faltam 441 estação-meses
+   ANA: 40 de 441
+   ANA: 80 de 441
+   ANA: 120 de 441
+   ANA: 160 de 441
+   ANA: 200 de 441
+   ANA: 240 de 441
+   ANA: 280 de 441
+   ANA: 320 de 441
+   ANA: 360 de 441
+   ANA: 400 de 441
+   ANA: 440 de 441
+   ANA: 441 de 441
+# D32: V1.8 da precipitação no Sul × estações telemétricas da ANA, 2026 (contraprova do D25/D31)
+
+45 estações com mês completo (de 2037 telemétricas em PR, SC e RS); 41 meses de estação parada fora. Alinhamento: estação D ↔ SAB D+0 (correlação mediana: D-1 0.160, D+0 0.663, D+1 0.258).
+
+| Lugar | Estações | Estação | Atual (V1.7) | V1.8 | Mediana do |viés| por estação: atual → V1.8 |
+|---|---|---|---|---|---|
+| Sul | 45 | 172 mm | 162 mm (-5.5%) | 179 mm (+4.2%) | 16.6% → 15.5% |
+| PR | 14 | 214 mm | 185 mm (-13.4%) | 203 mm (-5.0%) | 17.1% → 27.7% |
+| RS norte | 24 | 156 mm | 154 mm (-1.4%) | 171 mm (+9.3%) | 16.3% → 10.5% |
+| RS sul | 5 | 106 mm | 120 mm (+13.2%) | 131 mm (+24.0%) | 29.2% → 41.2% |
+| SC | 2 | 166 mm | 166 mm (-0.3%) | 184 mm (+10.3%) | 4.0% → 12.6% |
+
+## Mês a mês (Sul)
+
+| Mês | Estações | Estação | Atual (V1.7) | V1.8 | Fator da V1.8 | Fator que acertaria |
+|---|---|---|---|---|---|---|
+| 01 | 31 | 127 mm | 112 mm (-11.8%) | 118 mm (-7.2%) | 1.053 | 1.134 |
+| 02 | 22 | 153 mm | 112 mm (-26.6%) | 117 mm (-23.4%) | 1.043 | 1.362 |
+| 03 | 33 | 117 mm | 114 mm (-2.5%) | 121 mm (+3.6%) | 1.062 | 1.025 |
+| 04 | 34 | 127 mm | 119 mm (-6.2%) | 120 mm (-4.9%) | 1.013 | 1.066 |
+| 05 | 38 | 160 mm | 131 mm (-18.2%) | 150 mm (-6.4%) | 1.145 | 1.223 |
+| 06 | 35 | 144 mm | 130 mm (-9.2%) | 154 mm (+7.1%) | 1.179 | 1.101 |
+| 07 | 36 | 234 mm | 202 mm (-13.8%) | 230 mm (-1.8%) | 1.139 | 1.160 |
+| 08 | 38 | 171 mm | 191 mm (+11.7%) | 216 mm (+26.4%) | 1.131 | 0.895 |
+| 09 | 40 | 245 mm | 235 mm (-4.4%) | 265 mm (+7.9%) | 1.128 | 1.046 |
+| 10 | 32 | 214 mm | 242 mm (+13.1%) | 254 mm (+18.7%) | 1.050 | 0.885 |
+
+## Decisão (regra fixada antes)
+
+**A V1.8 se confirma no Sul** (nenhuma das duas medidas piora mais de 3 pontos).
+
