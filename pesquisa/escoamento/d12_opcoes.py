@@ -63,7 +63,8 @@ def main():
         linhas.append([nome, len(g)] + [f'{g[f"kge_{k}"].median():.2f} / {g[f"vies_{k}"].abs().median():.0f}%' for k in OPCOES])
     passa = []
     for k in OPCOES[1:]:
-        ok, mot = V.regra_d12(bb.rename(columns={f'kge_{k}': 'kge_M2', f'vies_{k}': 'vies_M2'}))
+        sub = bb[['id', 'gauge_region', 'regiao_ibge', 'kge_M0', 'vies_M0', f'kge_{k}', f'vies_{k}']]
+        ok, mot = V.regra_d12(sub.rename(columns={f'kge_{k}': 'kge_M2', f'vies_{k}': 'vies_M2'}))
         passa.append(f'- **{k}**: ' + ('passaria na regra da emenda 7' if ok else 'não passaria: ' + '; '.join(mot)))
     txt = ('# D12, opções do escoamento treinado (EXPLORATÓRIO; não decide)\n\n'
            f'Teste V4 (vazão da ANA 2019–2025, {len(bb)} bacias de avaliação). Cada célula: **KGE mediano / |viés| mediano**. '
