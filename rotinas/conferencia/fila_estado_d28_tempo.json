@@ -506,7 +506,10 @@
  },
  "d28_tempo": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "01/12 03:50"
+  "situacao": "ok",
+  "inicio": "01/12 03:50",
+  "fim": "01/12 05:07",
+  "minutos": 77,
+  "codigo": 0
  }
 }
