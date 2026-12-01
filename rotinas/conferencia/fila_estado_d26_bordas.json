@@ -485,7 +485,10 @@
  },
  "d26_bordas": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "01/12 03:44"
+  "situacao": "ok",
+  "inicio": "01/12 03:44",
+  "fim": "01/12 03:44",
+  "minutos": 0,
+  "codigo": 0
  }
 }
