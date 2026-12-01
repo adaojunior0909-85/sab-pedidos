@@ -649,8 +649,11 @@
   "codigo": 0
  },
  "cascata_historico": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "01/12 11:39"
+  "inicio": "01/12 11:39",
+  "fim": "01/12 11:55",
+  "minutos": 16,
+  "codigo": 0
  }
 }
