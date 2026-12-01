@@ -7,6 +7,16 @@
 
 
 
+
+## 01/12, ~10h30 (Brasília): contraprovas D32 (Sul × ANA) e D33 (Parnaíba)
+- D32 (`pesquisa/d32_sul_ana.py`, `so=d32_sul_ana` → `resultados_d32/SUL_ANA.md`): V1.8 no Sul × telemétricas da ANA de 2026
+  (fora da calibração). Regra fixada antes: confirma se a soma do Sul e a mediana por estação não pioram > 3 pontos.
+  Telemétricas são brutas (há estação travada em 0); entram só as ativas em outubro; sai o mês de estação parada.
+- D33 (`pesquisa/escoamento/d33_parnaiba.py`, `so=d33_parnaiba` → `resultados_d12/D33_PARNAIBA.md`). Já calculado aqui
+  (A–C): tirando 1 bacia, a piora do Parnaíba fica entre +6,6 e +17,9 pontos (acima de 10 em 5 de 9); nas vizinhas o M2
+  MELHORA o |viés| (São Francisco −17, Tocantins −25, semiárido junto −9,5, IC −19,6 a −1,6); seriam precisas ~66 bacias
+  para separar 10 pontos do acaso (há 9). A parte D (2026) roda no GitHub.
+
 ## 01/12, ~10h (Brasília): D31 lido e D24 A/B disparado
 - D31 (Sul): a "piora" da V1.8 (−0,8% → +8,8%) vem de só 4 estações convencionais com meses completos em 2026, e 2 delas
   pesam quase tudo (83936 RS norte, 83767 PR). Mediana por estação: atual −6,3%, V1.8 +0,7% (melhor). A razão estação ÷
