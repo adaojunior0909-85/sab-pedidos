@@ -6,6 +6,7 @@ Leituras não alteram nada e não entram aqui, exceto quando geram um achado que
 
 | Data e hora | Ação | Onde | Autorização do responsável | Como conferir |
 |---|---|---|---|---|
+| 02/12 ~13h35 BRT | ANDAMENTO atualizado com o inventário (c44fe84, feito por outra conversa) e o estado de 02/12 | `registro/ANDAMENTO.md` | pedido no chat do projeto (regra do CLAUDE.md: ANDAMENTO a cada gravação) | ler o parágrafo "02/12" no topo |
 | 02/12 ~13h45 BRT | Correção dos testes da cascata: id da bacia comparado como inteiro (o geojson tem texto), cache `bacias.csv` vazio é apagado e refeito, erro claro se nada casar; download de artefatos tenta 4× (HTTP 503) e pula o artefato | `pesquisa/cascata/testes.py` (`bacias_mensal`, `baixar_artefato`, `restaurar`), commit 58d3776 | "Anote tudo o que falta e vamos continuar com as correções" | teste sintético `testes.sintetico()` ok; LOG de `cascata_e0_testes` |
 | 02/12 ~13h45 BRT | Mesmo download com 4 tentativas no D10 etapa 2 (a 1ª tentativa caiu em HTTP 503) | `pesquisa/d10/d10_etapa2.py`, commit 58d3776 | idem | `D10_SINTETICO=1` ok; LOG de `d10_etapa2` |
 | 02/12 ~13h45 BRT | Testes da E0 liberados numa cadeia própria (a cadeia longa está no meio da E1 e regravaria o estado antigo) | `rotinas/conferencia/fila_estado_cascata_e0_testes.json` (pendente, 0) + disparo `so=cascata_e0_testes` | idem | run no Actions; `pesquisa/resultados_cascata/E0.md` |

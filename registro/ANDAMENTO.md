@@ -1,7 +1,12 @@
 # Andamento das auditorias e correções do SAB
 
-Atualizado em **01/12/2026, ~12h45 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
+Atualizado em **02/12/2026, ~13h35 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
+
+**02/12:** inventário do que estava fora do repositório (commit c44fe84): `registro/INVENTARIO_FORA_DO_REPOSITORIO.md`,
+5 notebooks do Drive em `registro/drive_colab_2026-12-02/` e `entrega/extras/teste_k25.py` (passou). Cascata corrigida
+(id do dia; id da bacia; downloads com novas tentativas), E1 refeita (350/350), testes da E0 redisparados; D27 refeito
+(pareado); D10 etapa 2 e resolução rodando. Lista única do que falta: topo do `registro/CONTINUAR_AQUI.md`.
 
 **01/12, tarde:** prontos D23 bases, D24 (D17 X2c e D21 nas automáticas), D25, D29, D30, D31, D32 (Sul × ANA: V1.8
 confirmada), D33 (veto do Parnaíba não se sustenta), K26 1–4. Rodando: cascata de 2026 (D34/D35, asset SAB_SIM), D36 e
