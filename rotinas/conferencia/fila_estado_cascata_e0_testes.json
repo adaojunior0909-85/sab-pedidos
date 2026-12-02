@@ -1,6 +1,7 @@
 {
  "cascata_e0_testes": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "02/12 16:28"
  }
 }
