@@ -89,7 +89,10 @@
  },
  "k26_rodada5": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "02/12 08:50"
+  "situacao": "ok",
+  "inicio": "02/12 08:50",
+  "fim": "02/12 09:48",
+  "minutos": 58,
+  "codigo": 0
  }
 }
