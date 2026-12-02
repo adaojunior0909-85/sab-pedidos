@@ -56,9 +56,9 @@ def vies(h):
     return float(100 * (h.s.sum() / h.e.sum() - 1)) if h.e.sum() else np.nan
 
 
-def medir(x, soma):
+def medir(x, soma, minimo=None):
     """Tabela longa: estrato, valor, estações, média da verdade, média do SAB, viés (%) e correlação diária mediana."""
-    m = mensal(x, soma, 28 if soma else 25)
+    m = mensal(x, soma, minimo or (28 if soma else 25))
     xx = x.dropna(subset=['e', 's'])
     r = xx.groupby('codigo').apply(lambda g: g.e.corr(g.s) if len(g) >= 200 and g.e.std() > 0 and g.s.std() > 0 else np.nan)
     attrs = m.drop_duplicates('codigo').set_index('codigo')
@@ -121,9 +121,9 @@ def marcar_qualidade(x, viz_km=50):
     return flag
 
 
-def por_estacao(x, soma):
+def por_estacao(x, soma, minimo=None):
     """Uma linha por estação: Σ verdade e Σ SAB nos meses completos (para quem melhora e quem piora)."""
-    m = mensal(x, soma, 28 if soma else 25)
+    m = mensal(x, soma, minimo or (28 if soma else 25))
     return m.groupby('codigo').agg(e=('e', 'sum'), s=('s', 'sum'), meses=('mes', 'size'))
 
 
@@ -225,6 +225,9 @@ def pontos():
 def banda_data(nome):
     """[02/12] Nome da banda do toBands() → (AAAAMMDD, banda). O SAB_SIM usa ids '26_01_01' (a 1ª versão só aceitava
     8 dígitos seguidos, não lia nenhuma banda e os testes da E0 e da E1 falhavam com KeyError 's')."""
+    m_ = re.match(r'^(?:.*?_)?((?:19|20)\d{2})_(\d{2})_(\d{2})_(.+)$', nome)   # [02/12] SAB_V1: 'SAB_2025_12_17_pr_mm'
+    if m_:
+        return m_.group(1) + m_.group(2) + m_.group(3), m_.group(4)
     m_ = re.match(r'^(\d{2})_(\d{2})_(\d{2})_(.+)$', nome)
     if m_:
         return '20' + m_.group(1) + m_.group(2) + m_.group(3), m_.group(4)
@@ -255,6 +258,10 @@ def extrair(ee, colecao, pasta, pts, grupos, anos_meses):
                                 db = banda_data(nome)
                                 if nome != 'codigo' and v is not None and db:
                                     L.append((pr['codigo'], db[0], db[1], float(v)))
+                        if not L:                                # [02/12] não guarda cache vazio (nome de banda não lido)
+                            print(f'   aviso: nenhuma banda lida ({ano}-{mes:02d}, {g}); nomes como '
+                                  f'{list(res[0]["properties"])[:3] if res else "?"}; sem cache', flush=True)
+                            continue
                     pd.DataFrame(L, columns=['codigo', 'data', 'banda', 'v']).to_csv(arq, index=False)
                 partes.append(pd.read_csv(arq, dtype={'data': str}))
     x = pd.concat(partes, ignore_index=True)
@@ -345,7 +352,11 @@ def medir_etapa(etapa):
             T.append(medir(x, soma).query("estrato == 'Brasil'").assign(qc='com tudo', fonte=fonte, var=var))
             x = limpo
         else:
-            T.append(medir(x, soma).assign(qc='com tudo', fonte=fonte, var=var))
+            # [02/12] o SMAP L3 passa a cada 2–3 dias: com o mínimo de 25 dias/mês a tabela saía vazia (E0: 0 pontos)
+            mn = 8 if fonte == 'smap' else None
+            T.append(medir(x, soma, mn).assign(qc='com tudo', fonte=fonte, var=var))
+            EST[f'{fonte}:{var}'] = por_estacao(x, soma, mn)
+            return
         EST[f'{fonte}:{var}'] = por_estacao(x, soma)
 
     meta, est = D.estacoes_diario()
@@ -420,7 +431,7 @@ def medir_etapa(etapa):
         import sab_pedido as sp
         import escoamento_camels as ec
         dez = extrair(ee, ee.ImageCollection(sp.SAB).filterDate('2025-12-17', '2026-01-01').map(ec.padronizar),
-                      os.path.join(CACHE, 'sab_v1_dez2025'), pts, {'c': grupos['c']}, [(2025, 12, 17, 31)])
+                      os.path.join(CACHE, 'sab_v1_dez2025_v2'), pts, {'c': grupos['c']}, [(2025, 12, 17, 31)])
         jan = v[v.codigo.str.startswith('c:') & (v.data <= '2026-01-15')]
         e25 = D.estacoes_diario()[1]
         e25 = e25.assign(codigo='c:' + e25.codigo.astype(str))
@@ -575,6 +586,8 @@ def sintetico():
     assert banda_data('26_01_01_pr_mm') == ('20260101', 'pr_mm')
     assert banda_data('26_12_16_soil_moisture_0_5cm_m3_m3') == ('20261216', 'soil_moisture_0_5cm_m3_m3')
     assert banda_data('20260101_pr_mm') == ('20260101', 'pr_mm') and banda_data('codigo') is None
+    assert banda_data('SAB_2025_12_17_pr_mm') == ('20251217', 'pr_mm')
+    assert banda_data('SAB_2025_12_31_et_potencial') == ('20251231', 'et_potencial')
     print('✅ teste sintético dos testes da cascata: ok (estratos, intensidade, qualidade, IC, degraus, estação × SAB)', flush=True)
 
 
