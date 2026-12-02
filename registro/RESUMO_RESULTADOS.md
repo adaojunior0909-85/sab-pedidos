@@ -1,6 +1,6 @@
 # Resumo de todos os resultados (gerado sozinho a cada 3 h; só leitura)
 
-Atualizado em 02/12/2026 14:52 (Brasília). Cada linha é a seção "Decisão" de um arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.
+Atualizado em 02/12/2026 14:53 (Brasília). Cada linha é a seção "Decisão" de um arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.
 
 | Teste | Arquivo | Decisão |
 |---|---|---|

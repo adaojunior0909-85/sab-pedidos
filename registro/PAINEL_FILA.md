@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 02/12/2026 14:52, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 02/12/2026 14:53, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -23,9 +23,10 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | cascata_e4_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
 | cascata_e5_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
 | cascata_e5_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
+| cascata_ensaio | `cascata_ensaio` | ⏳ rodando | — |  |
 | cascata_historico | `d36_fator_clima_cascata_historico` | ✅ ok | 01/12 11:55 | Dias acima da porosidade por década (H2): 2010s 6.63%, 2020s 5.56%. |
 | censo_escoamento | `censo_escoamento` | ✅ ok | 30/11 11:40 | 2026 grade: 3058 unidades em 1331 s |
-| d10_etapa2 | `d10_etapa2` | ⌛ pendente | — | **5 degrau(s) de DADOS** nas quebras de data desconhecida; as correções aprovadas vão ao responsável como proposta (correção na leitura, K16 |
+| d10_etapa2 | `d10_etapa2` | ⏳ rodando | — | **5 degrau(s) de DADOS** nas quebras de data desconhecida; as correções aprovadas vão ao responsável como proposta (correção na leitura, K16 |
 | d11_extrair | `d11_extrair_d11_metricas` | ✅ ok | 30/11 06:49 | Anos prontos: 38 |
 | d11_metricas | `d11_extrair_d11_metricas` | ✅ ok | 30/11 06:49 | **R2 fator limitado a [0,5; 2]** substitui o R0 (KGE 0.44; R0 0.35). Entra na V1.8 (2026 e previsão) e no SAB_V2, com as auditorias e o OK d |
 | d11s_extrair | `d11s_extrair_d11s_metricas` | ✅ ok | 30/11 08:17 | Anos prontos: 38 |
@@ -97,4 +98,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | resolucao | `resolucao` | ⏳ rodando | — | ⚠️ modis_terra_lst 2009-10: Computation timed out. |
 | resolucao_ensaio | `resolucao_ensaio` | ⏳ rodando | — |  |
 
-**Em aberto:** cascata_e0_testes (falhou), cascata_e1_asset (rodando), cascata_e1_testes (falhou), cascata_e2_asset (pendente), cascata_e2_testes (pendente), cascata_e3_asset (pendente), cascata_e3_testes (pendente), cascata_e4_asset (pendente), cascata_e4_testes (pendente), cascata_e5_asset (pendente), cascata_e5_testes (pendente), d10_etapa2 (pendente), resolucao (rodando), resolucao_ensaio (rodando).
+**Em aberto:** cascata_e0_testes (falhou), cascata_e1_asset (rodando), cascata_e1_testes (falhou), cascata_e2_asset (pendente), cascata_e2_testes (pendente), cascata_e3_asset (pendente), cascata_e3_testes (pendente), cascata_e4_asset (pendente), cascata_e4_testes (pendente), cascata_e5_asset (pendente), cascata_e5_testes (pendente), cascata_ensaio (rodando), d10_etapa2 (rodando), resolucao (rodando), resolucao_ensaio (rodando).
