@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 01/12/2026 22:41, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 02/12/2026 03:48, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -11,10 +11,10 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | capa_checar_grade | `capa_checar_grade` | ✅ ok | 30/11 18:35 | / Oeste de SC e PR / +110% / +95% / +32% / +173% / +51% / |
 | capa_checar_sul | `capa_checar_sul` | ✅ ok | 30/11 18:02 | / Oeste SC / 262 mm / 270 mm / 206 mm / nan mm (0) / |
 | capa_mapa | `capa_mapa` | ✅ ok | 30/11 18:31 | ✅ 2968 células de 0,5°; precipitação 396–3833 mm/ano; Tmax 17.4–34.2 °C; Tmin 6.7–24.6 °C |
-| cascata_e0_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ✅ ok | 01/12 14:17 | ✅ E0 (base (SAB_V1 de 2026, sem correção)): 350 dias no projects/clima-492922/assets/SAB_SIM/E0 |
-| cascata_e0_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ❌ falhou | 01/12 14:28 | KeyError: ['e'] |
-| cascata_e1_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ✅ ok | 01/12 17:31 | ✅ E1 (precipitação): 350 dias no projects/clima-492922/assets/SAB_SIM/E1 |
-| cascata_e1_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ❌ falhou | 01/12 17:58 | KeyError: ['e'] |
+| cascata_e0_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes` | ✅ ok | 01/12 14:17 | ✅ E0 (base (SAB_V1 de 2026, sem correção)): 350 dias no projects/clima-492922/assets/SAB_SIM/E0 |
+| cascata_e0_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes` | ❌ falhou | 02/12 02:08 | KeyError: ['s'] |
+| cascata_e1_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes` | ✅ ok | 01/12 17:31 | ✅ E1 (precipitação): 350 dias no projects/clima-492922/assets/SAB_SIM/E1 |
+| cascata_e1_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes` | ❌ falhou | 02/12 02:55 | KeyError: ['s'] |
 | cascata_e2_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⏳ rodando | — | Tempo desta vez acabou; a próxima retoma daqui. |
 | cascata_e2_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
 | cascata_e3_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
