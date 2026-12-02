@@ -15,7 +15,7 @@
 ## 🔎 AUDITORIA INDEPENDENTE (02/12, ~20h55 Brasília) — leia junto com a lista abaixo
 Só leitura, feita pela conta principal. Detalhes em `registro/AUDITORIA_PROJETO.md`, seção "Auditoria independente de 02/12 (noite)".
 Antes de qualquer "pode gravar" da V1.8 ou do SAB_V2, o responsável precisa decidir:
-1. D27 refeito diz "a cascata para no passo 1", e a cadeia E0 → E5 segue rodando: segue ou pausa, e como o D27 pesa.
+1. ~~D27 × cascata~~ **Decidido (02/12, 20h53): a cascata segue até a E5** no SAB_SIM; o D27 entra como critério na decisão final da V1.8.
 2. Se o encadeamento automático (`encadeamento.json`) continua disparando sozinho (conflita com a regra 0).
 3. Fixar a regra de veto regional antes das fichas da E2 à E5 (proposta na seção 11 do documento "Decisões pendentes").
 4. Refazer o D36 com o fator da V1.8 (o da ANA) e com o litoral novo; o D36 atual usa um FR reestimado no INMET.
