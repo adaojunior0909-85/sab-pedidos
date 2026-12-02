@@ -1,6 +1,6 @@
 # Conferência final do SAB (1961 até a previsão)
 
-Atualizado em 02/12/2026 16:42 (Brasília) pela fila automática (`rotinas/conferencia/fila.py`). Ainda há tarefas na fila.
+Atualizado em 02/12/2026 17:09 (Brasília) pela fila automática (`rotinas/conferencia/fila.py`). **Todas as tarefas terminaram.**
 
 | Tarefa | Situação | Tentativas | Quando | Resultado |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ Atualizado em 02/12/2026 16:42 (Brasília) pela fila automática (`rotinas/confe
 | K26 rodada 8 (1991-2000) | ✅ pronta | 1 | 02/12 12:16 | pasta rotinas/resultados/k26_rodada8/2026-12-02/; itens: A1 OK, A2 INFO, A3 ATENCAO, B ATENCAO, B_borda INFO, C FALHA, C_borda INFO, H OK |
 | K26 rodada 9 (2001-2010) | ✅ pronta | 1 | 02/12 15:39 | pasta rotinas/resultados/k26_rodada9/2026-12-02/; itens: A1 OK, A2 INFO, A3 ATENCAO, B ATENCAO, B_borda INFO, C FALHA, C_borda INFO, H OK |
 | K26 rodada 10 (2011-2020) | ✅ pronta | 1 | 02/12 16:42 | pasta rotinas/resultados/k26_rodada10/2026-12-02/; itens: A1 OK, A2 INFO, A3 ATENCAO, B ATENCAO, B_borda INFO, C FALHA, C_borda INFO, H OK |
-| K26 rodada 11 (2021-2025) | ⏳ na fila | 0 |  | rotinas/resultados/k26_rodada11/ |
+| K26 rodada 11 (2021-2025) | ✅ pronta | 1 | 02/12 17:09 | pasta rotinas/resultados/k26_rodada11/2026-12-02/; itens: A1 OK, A2 INFO, A3 ATENCAO, B ATENCAO, B_borda INFO, C FALHA, C_borda INFO, H OK |
 
 O LOG de cada tarefa fica em `rotinas/conferencia/logs/<tarefa>.txt`. ❌ = me mande esse LOG.
 

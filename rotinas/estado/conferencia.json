@@ -1,9 +1,9 @@
 {
  "rotina": "conferencia",
- "quando": "02/12/2026 16:42",
- "situacao": "esperando",
+ "quando": "02/12/2026 17:09",
+ "situacao": "conferir",
  "resumo": [
-  "16 de 17 tarefas prontas"
+  "17 de 17 tarefas prontas; TERMINOU: leia o CONFERENCIA_FINAL.md"
  ],
  "pasta": "rotinas/conferencia/CONFERENCIA_FINAL.md",
  "detalhes": {}
