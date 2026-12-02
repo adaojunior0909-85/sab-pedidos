@@ -28,6 +28,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import ee  # noqa: E402
 import validar_historico as vh  # noqa: E402  (inicia o Earth Engine; TerraClimate e CHIRPS)
+from hindcast import UF_REGIAO  # noqa: E402
 
 vm, v, sp = vh.vm, vh.v, vh.sp
 SAIDA = os.path.join(AQUI, 'resultados_resolucao')
@@ -41,18 +42,55 @@ def tol(var):
                      'soil_moisture_0_100cm_m3_m3': 0.004, 'smap_0_5cm': 0.004, 'agua_solo': None}.get(var))
 
 
+LOTE_UF = 3   # estados por pedido na escala nativa
+
+
 def duas_escalas(img, nativa, regs):
-    """Média de cada região na grade do SAB e na projeção nativa da fonte, num pedido só."""
+    """Média de cada região na grade do SAB e na projeção nativa da fonte.
+    [02/12] A escala nativa era pedida para o Brasil, as 5 regiões e os 27 estados num pedido só; no MODIS de 1 km
+    isso passa do tempo do Earth Engine em todo mês. Agora a nativa sai por estado (média e número de pixels, poucos
+    estados por pedido) e as regiões e o Brasil são a média ponderada pelos pixels dos seus estados (a mesma média)."""
     m = img.updateMask(v.ENTREGUE)
     g = m.reduceRegions(collection=regs, reducer=ee.Reducer.mean(), crs=sp.CRS, crsTransform=sp.TRANSFORM, tileScale=16)
-    n = m.reduceRegions(collection=regs, reducer=ee.Reducer.mean(), crs=nativa, tileScale=16)
-    r = (g.map(lambda f: f.set('escala_', 'g')).merge(n.map(lambda f: f.set('escala_', 'n')))
-         .map(lambda f: f.setGeometry(None)).getInfo())
-    por = {'g': {}, 'n': {}}
-    for f in r['features']:
+    g = g.map(lambda f: f.setGeometry(None)).getInfo()
+    por_g = {}
+    for f in g['features']:
         p = dict(f['properties'])
-        por[p.pop('escala_')][p['regiao']] = p
-    return por['g'], por['n']
+        por_g[p['regiao']] = p
+    bandas = m.bandNames().getInfo()
+    red = ee.Reducer.mean().combine(ee.Reducer.count(), sharedInputs=True)
+    ufs = regs.filter(ee.Filter.stringStartsWith('regiao', 'UF '))
+    nomes = ufs.aggregate_array('regiao').getInfo()
+    por_uf = {}
+    for i in range(0, len(nomes), LOTE_UF):
+        lote = ufs.filter(ee.Filter.inList('regiao', nomes[i:i + LOTE_UF]))
+        r = m.reduceRegions(collection=lote, reducer=red, crs=nativa, tileScale=16) \
+            .map(lambda f: f.setGeometry(None)).getInfo()
+        for f in r['features']:
+            p = dict(f['properties'])
+            por_uf[p['regiao']] = p
+    return por_g, agregar_nativa(por_uf, bandas)
+
+
+def agregar_nativa(por_uf, bandas):
+    """{'UF x': {b_mean, b_count}} -> {regiao: {b: média}} para os estados, as 5 regiões e o Brasil (ponderada)."""
+    out, soma = {}, {}
+    for uf, p in por_uf.items():
+        reg = UF_REGIAO.get(uf[3:])
+        out[uf] = {'regiao': uf}
+        for b in bandas:
+            mu, n = p.get(f'{b}_mean'), p.get(f'{b}_count') or 0
+            if mu is None or n == 0:
+                continue
+            out[uf][b] = mu
+            for alvo in (reg, 'Brasil'):
+                if alvo:
+                    s = soma.setdefault(alvo, {}).setdefault(b, [0.0, 0])
+                    s[0] += mu * n
+                    s[1] += n
+    for alvo, d in soma.items():
+        out[alvo] = {'regiao': alvo, **{b: s / n for b, (s, n) in d.items() if n}}
+    return out
 
 
 def mes_fim(ano, mes):
@@ -151,10 +189,22 @@ def main():
                             continue
                         linhas.append({'fonte': nome, 'variavel': var, 'regiao': reg, 'ano': ano, 'mes': mes,
                                        'grade_sab': val, 'nativa': n.get(reg, {}).get(var)})
-            if linhas:
-                pd.DataFrame(linhas).to_csv(arq, index=False)
+            # [02/12] o ano fica marcado como feito mesmo sem linhas (todos os meses pulados): antes ele era refeito
+            # em toda rodada e o MODIS Terra repetia 2003–2008 sem sair do lugar
+            pd.DataFrame(linhas, columns=['fonte', 'variavel', 'regiao', 'ano', 'mes', 'grade_sab', 'nativa']) \
+                .to_csv(arq, index=False)
             print(f'   {nome} {ano} pronto em {time.time() - t0:.0f} s', flush=True)
     resumo()
+
+
+def sintetico():
+    p = {'UF A': {'x_mean': 1.0, 'x_count': 1}, 'UF B': {'x_mean': 4.0, 'x_count': 3}}
+    import hindcast as H
+    ufs = list(H.UF_REGIAO.items())
+    (a, ra), (b, rb) = ufs[0], next(x for x in ufs if x[1] == ufs[0][1] and x[0] != ufs[0][0])
+    o = agregar_nativa({f'UF {a}': p['UF A'], f'UF {b}': p['UF B']}, ['x'])
+    assert abs(o[ra]['x'] - 3.25) < 1e-12 and abs(o['Brasil']['x'] - 3.25) < 1e-12 and o[f'UF {a}']['x'] == 1.0, o
+    print('✅ teste sintético da resolução: ok (média ponderada pelos pixels dos estados)', flush=True)
 
 
 def resumo():
@@ -193,4 +243,5 @@ def resumo():
 
 
 if __name__ == '__main__':
+    sintetico()
     main()
