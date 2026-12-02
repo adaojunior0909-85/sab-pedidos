@@ -96,3 +96,30 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 8727, in dropna
     raise KeyError(np.array(subset)[check].tolist())
 KeyError: ['s']
+
+===== 02/12/2026 12:01 (Brasília), tentativa 1 =====
+código: commit 75be52ef75782d6ed9052a92a8a3e700aedc0a2f | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético dos testes da cascata: ok (estratos, intensidade, qualidade, IC, degraus, estação × SAB)
+   626 estações; 8,856,823 dias
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/testes.py", line 556, in <module>
+    relatar(e, *medir_etapa(e))
+                ^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/testes.py", line 354, in medir_etapa
+    b = bacias_mensal(ee, etapa, set(q.id.astype(int))).merge(q, on=['id', 'mes']) \
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 16192, in merge
+    return merge(
+           ^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/reshape/merge.py", line 391, in merge
+    op = _MergeOperation(
+         ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/reshape/merge.py", line 1014, in __init__
+    ) = self._get_merge_keys()
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/reshape/merge.py", line 1646, in _get_merge_keys
+    left_keys.append(left._get_label_or_level_values(lk))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/generic.py", line 1708, in _get_label_or_level_values
+    raise KeyError(key)
+KeyError: 'id'
