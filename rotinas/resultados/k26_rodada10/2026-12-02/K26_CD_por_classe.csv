@@ -1,0 +1,5 @@
+nome_classe;n_pix;rs_gt_rso_motor;rs_gt_rso_audit;etr_gt_eto;transp_gt_etr;tmax_lt_tmin;rh_fora;solo_gt_max;runoff_sup_gt_pr;i_runoff_total_gt_pr;negativo;eto_zero_com_rs;vpd_incoerente;i_sm5_muito_acima_sm100;pr_ge_450;rs_ge_ra;rs_lt_003ra;u2_fora;t_fora;runoff_sup_gt_pr_10;runoff_sup_gt_pr_50;runoff_sup_gt_200;rs_zero
+A;257038142;76388;11700;0;0;0;0;0;30974406;58307864;0;0;0;0;0;0;5;0;0;1748837;183874;18587;0
+B;1099553;13;1;0;0;0;0;0;122471;200228;0;0;0;0;0;0;0;0;0;8065;1596;324;0
+C_borda;756051;14039;11739;0;0;0;0;0;4155;66599;0;734;0;0;0;1337;30;0;0;1151;264;131;2417
+C_interior;86002;0;0;0;0;0;0;0;295;7553;0;49;0;0;0;0;4;0;0;77;27;17;250

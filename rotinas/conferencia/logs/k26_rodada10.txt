@@ -1,0 +1,385 @@
+
+===== 02/12/2026 15:39 (Brasília), tentativa 1 =====
+========================================================================================================
+K26 v1.12 (22/11/2026 10h00): SEQUÊNCIA DE RODADAS [10] | 2026-12-02 15:39 (BRT) | estimativa 90 min
+   rodada 10: 2011-2020 ('A', 'B', 'C', 'H', 'Z') (~90 min)
+========================================================================================================
+========================================================================================================
+K26 v1.12 (22/11/2026 10h00): AUDITORIA FINAL (somente leitura) | 2026-12-02 15:39 (BRT)
+   rodada 10 | anos 2011-2020 | partes ('A', 'B', 'C', 'H', 'Z') | leitura entregue | alfa = 0.05
+========================================================================================================
+🔒 Trava de somente leitura ativa.
+
+[A] inventário, proveniência e contagem por classe
+✅ A1 OK: dias gravados, sem buraco e sem repetição
+   3653 dias de 2011-01-01 a 2020-12-31; esperados 3653; buracos 0; datas repetidas 0
+ℹ️ A2 INFO: proveniência e versão do algoritmo
+   BR-DWGD 3653 || versões: V1.0 (sem propriedade)=3653 || métodos: nenhum
+ classe       nome  celulas
+      1          A    70633
+      2          B      301
+      3 C_interior       48
+      4    C_borda     1064
+      0      TOTAL    72046
+   2011-01-01: 70,799 com valor; 70,799 também com classe; 0 com valor e sem classe; 1,247 com classe e sem valor
+   2016-01-01: 70,799 com valor; 70,799 também com classe; 0 com valor e sem classe; 1,247 com classe e sem valor
+   2020-12-31: 70,799 com valor; 70,799 também com classe; 0 com valor e sem classe; 1,247 com classe e sem valor
+
+confronto das contagens:
+      data    rota  com_valor_total     A   B  C_interior  C_borda  com_valor_e_classe  com_valor_sem_classe  classe_sem_valor
+2011-01-01 BR-DWGD            70799 70364 204          24      207               70799                     0              1247
+2016-01-01 BR-DWGD            70799 70364 204          24      207               70799                     0              1247
+2020-12-31 BR-DWGD            70799 70364 204          24      207               70799                     0              1247
+⚠️ A3 ATENCAO: contagem por classe e confronto com a máscara do dia
+   MÁSCARA DE QUALIDADE (é esta que vai ao artigo): A 70,633 | B 301 | C_interior 48 | C_borda 1,064 || total 72,046. DISCORDÂNCIA: em 2011-01-01..2020-12-31 há até 1,247 células classificadas sem valor no dia (e até 0 com valor e sem classe). As duas contagens medem coisas diferentes: a máscara é estática e o dia é um dia. Para o artigo use a máscara (72,046); cite o número do dia só se disser qual dia.
+
+[B] perfil das 16 variáveis: momentos por classe e percentis exatos por histograma
+   meses a fazer: 120 de 120
+   modo rápido: anos a fazer 10 de 10 (sem histograma por mês)
+   B: 2011 pronto
+   B: 2012 pronto
+   B: 2013 pronto
+   B: 2014 pronto
+   B: 2015 pronto
+   B: 2016 pronto
+   B: 2017 pronto
+   B: 2018 pronto
+   B: 2019 pronto
+   B: 2020 pronto
+
+extremos absolutos fora da faixa declarada (pior mês de cada variável):
+ mes nome_classe      variavel  minimo_absoluto  maximo_absoluto  lo    hi  excesso
+2014           B runoff_sup_mm              0.0         1300.067   0 500.0  800.067
+2020     C_borda  et_potencial              0.0           32.927   0  15.0   17.927
+2013     C_borda            rs              0.0           59.043   0  45.0   14.043
+⚠️ B ATENCAO: perfil das variáveis nos pixels entregues (A, B, C_interior)
+   16 variáveis x 10 meses; fora da faixa declarada: runoff_sup_mm (0 variável-mês pelo histograma, 25 mês-classe pelos extremos absolutos; detalhe em K26_B_extremos_fora_da_faixa.csv)
+ℹ️ B_borda INFO: perfil: fora da faixa só na C_borda (não vai às planilhas)
+   et_potencial, rs, runoff_sup_mm (29 mês-classe)
+
+[C+D] invariantes físicas e limites de Xavier et al. (2022), todos os dias, por classe
+   modo rápido: meses a fazer 120 de 120 (contagem por mês)
+   CD: 2011-01 lido
+   CD: 2011-02 lido
+   CD: 2011-03 lido
+   CD: 2011-04 lido
+   CD: 2011-05 lido
+   CD: 2011-06 lido
+   CD: 2011-07 lido
+   CD: 2011-08 lido
+   CD: 2011-09 lido
+   CD: 2011-10 lido
+   CD: 2011-11 lido
+   CD: 2011-12 lido
+   CD: 2012-01 lido
+   CD: 2012-02 lido
+   CD: 2012-03 lido
+   CD: 2012-04 lido
+   CD: 2012-05 lido
+   CD: 2012-06 lido
+   CD: 2012-07 lido
+   CD: 2012-08 lido
+   CD: 2012-09 lido
+   CD: 2012-10 lido
+   CD: 2012-11 lido
+   CD: 2012-12 lido
+   CD: 2013-01 lido
+   CD: 2013-02 lido
+   CD: 2013-03 lido
+   CD: 2013-04 lido
+   CD: 2013-05 lido
+   CD: 2013-06 lido
+   CD: 2013-07 lido
+   CD: 2013-08 lido
+   CD: 2013-09 lido
+   CD: 2013-10 lido
+   CD: 2013-11 lido
+   CD: 2013-12 lido
+   CD: 2014-01 lido
+   CD: 2014-02 lido
+   CD: 2014-03 lido
+   CD: 2014-04 lido
+   CD: 2014-05 lido
+   CD: 2014-06 lido
+   CD: 2014-07 lido
+   CD: 2014-08 lido
+   CD: 2014-09 lido
+   CD: 2014-10 lido
+   CD: 2014-11 lido
+   CD: 2014-12 lido
+   CD: 2015-01 lido
+   CD: 2015-02 lido
+   CD: 2015-03 lido
+   CD: 2015-04 lido
+   CD: 2015-05 lido
+   CD: 2015-06 lido
+   CD: 2015-07 lido
+   CD: 2015-08 lido
+   CD: 2015-09 lido
+   CD: 2015-10 lido
+   CD: 2015-11 lido
+   CD: 2015-12 lido
+   CD: 2016-01 lido
+   CD: 2016-02 lido
+   CD: 2016-03 lido
+   CD: 2016-04 lido
+   CD: 2016-05 lido
+   CD: 2016-06 lido
+   CD: 2016-07 lido
+   CD: 2016-08 lido
+   CD: 2016-09 lido
+   CD: 2016-10 lido
+   CD: 2016-11 lido
+   CD: 2016-12 lido
+   CD: 2017-01 lido
+   CD: 2017-02 lido
+   CD: 2017-03 lido
+   CD: 2017-04 lido
+   CD: 2017-05 lido
+   CD: 2017-06 lido
+   CD: 2017-07 lido
+   CD: 2017-08 lido
+   CD: 2017-09 lido
+   CD: 2017-10 lido
+   CD: 2017-11 lido
+   CD: 2017-12 lido
+   CD: 2018-01 lido
+   CD: 2018-02 lido
+   CD: 2018-03 lido
+   CD: 2018-04 lido
+   CD: 2018-05 lido
+   CD: 2018-06 lido
+   CD: 2018-07 lido
+   CD: 2018-08 lido
+   CD: 2018-09 lido
+   CD: 2018-10 lido
+   CD: 2018-11 lido
+   CD: 2018-12 lido
+   CD: 2019-01 lido
+   CD: 2019-02 lido
+   CD: 2019-03 lido
+   CD: 2019-04 lido
+   CD: 2019-05 lido
+   CD: 2019-06 lido
+   CD: 2019-07 lido
+   CD: 2019-08 lido
+   CD: 2019-09 lido
+   CD: 2019-10 lido
+   CD: 2019-11 lido
+   CD: 2019-12 lido
+   CD: 2020-01 lido
+   CD: 2020-02 lido
+   CD: 2020-03 lido
+   CD: 2020-04 lido
+   CD: 2020-05 lido
+   CD: 2020-06 lido
+   CD: 2020-07 lido
+   CD: 2020-08 lido
+   CD: 2020-09 lido
+   CD: 2020-10 lido
+   CD: 2020-11 lido
+   CD: 2020-12 lido
+❌ C FALHA: invariantes físicas e limites absolutos nos pixels entregues (A, B, C_interior)
+   258,223,697 pixel-dias; violações: eto_zero_com_rs 49, rs_gt_rso_audit 11,701, rs_gt_rso_motor 76,401, rs_lt_003ra 9, rs_zero 250, runoff_sup_gt_200 18,928, runoff_sup_gt_pr 31,097,172, runoff_sup_gt_pr_10 1,756,979, runoff_sup_gt_pr_50 185,497; informativos, não são violação: i_runoff_total_gt_pr 58,515,645 || Nos dias definitivos (até 2025) a chuva é a OBSERVADA (BR-DWGD, 12-12 UTC) e o escoamento é do ERA5-Land (00-24 UTC), que responde à chuva do próprio modelo: dia a dia eles não batem, embora no total o escoamento seja ~21% da chuva. Teste do alinhamento das janelas rejeitado; correção proposta (coeficiente do ERA5 x chuva observada) em pesquisa/ESCOAMENTO.md do sab-pedidos.
+ℹ️ C_borda INFO: invariantes na C_borda (fora das planilhas; só informação)
+   FALHA: 756,051 pixel-dias; violações: eto_zero_com_rs 734, rs_ge_ra 1,337, rs_gt_rso_audit 11,739, rs_gt_rso_motor 14,039, rs_lt_003ra 30, rs_zero 2,417, runoff_sup_gt_200 131, runoff_sup_gt_pr 4,155, runoff_sup_gt_pr_10 1,151, runoff_sup_gt_pr_50 264; informativos, não são violação: i_runoff_total_gt_pr 66,599
+
+violações por classe:
+                 n_pix  rs_gt_rso_motor  rs_gt_rso_audit  runoff_sup_gt_pr  i_runoff_total_gt_pr  eto_zero_com_rs  rs_ge_ra  rs_lt_003ra  runoff_sup_gt_pr_10  runoff_sup_gt_pr_50  runoff_sup_gt_200  rs_zero
+nome_classe                                                                                                                                                                                                   
+A            257038142            76388            11700          30974406              58307864                0         0            5              1748837               183874              18587        0
+B              1099553               13                1            122471                200228                0         0            0                 8065                 1596                324        0
+C_borda         756051            14039            11739              4155                 66599              734      1337           30                 1151                  264                131     2417
+C_interior       86002                0                0               295                  7553               49         0            4                   77                   27                 17      250
+
+violações por rota:
+             n_pix  rs_gt_rso_motor  rs_gt_rso_audit  runoff_sup_gt_pr  i_runoff_total_gt_pr  eto_zero_com_rs  rs_ge_ra  rs_lt_003ra  runoff_sup_gt_pr_10  runoff_sup_gt_pr_50  runoff_sup_gt_200  rs_zero
+rota                                                                                                                                                                                                      
+BR-DWGD  258979748            90440            23440          31101327              58582244              783      1337           39              1758130               185761              19059     2667
+
+   modo rápido: 120 mês(es) com violação; os pixels não são localizados aqui (a contagem é por mês). Para localizar, rode o mês com ANO_FIM >= 2026 ou peça uma parte nova.
+
+[H] máscara banda a banda e balanço hídrico
+   modo rápido: meses a fazer 120 de 120 (pixel-dias por mês)
+   H: 2011-01 lido
+   H: 2011-02 lido
+   H: 2011-03 lido
+   H: 2011-04 lido
+   H: 2011-05 lido
+   H: 2011-06 lido
+   H: 2011-07 lido
+   H: 2011-08 lido
+   H: 2011-09 lido
+   H: 2011-10 lido
+   H: 2011-11 lido
+   H: 2011-12 lido
+   H: 2012-01 lido
+   H: 2012-02 lido
+   H: 2012-03 lido
+   H: 2012-04 lido
+   H: 2012-05 lido
+   H: 2012-06 lido
+   H: 2012-07 lido
+   H: 2012-08 lido
+   H: 2012-09 lido
+   H: 2012-10 lido
+   H: 2012-11 lido
+   H: 2012-12 lido
+   H: 2013-01 lido
+   H: 2013-02 lido
+   H: 2013-03 lido
+   H: 2013-04 lido
+   H: 2013-05 lido
+   H: 2013-06 lido
+   H: 2013-07 lido
+   H: 2013-08 lido
+   H: 2013-09 lido
+   H: 2013-10 lido
+   H: 2013-11 lido
+   H: 2013-12 lido
+   H: 2014-01 lido
+   H: 2014-02 lido
+   H: 2014-03 lido
+   H: 2014-04 lido
+   H: 2014-05 lido
+   H: 2014-06 lido
+   H: 2014-07 lido
+   H: 2014-08 lido
+   H: 2014-09 lido
+   H: 2014-10 lido
+   H: 2014-11 lido
+   H: 2014-12 lido
+   H: 2015-01 lido
+   H: 2015-02 lido
+   H: 2015-03 lido
+   H: 2015-04 lido
+   H: 2015-05 lido
+   H: 2015-06 lido
+   H: 2015-07 lido
+   H: 2015-08 lido
+   H: 2015-09 lido
+   H: 2015-10 lido
+   H: 2015-11 lido
+   H: 2015-12 lido
+   H: 2016-01 lido
+   H: 2016-02 lido
+   H: 2016-03 lido
+   H: 2016-04 lido
+   H: 2016-05 lido
+   H: 2016-06 lido
+   H: 2016-07 lido
+   H: 2016-08 lido
+   H: 2016-09 lido
+   H: 2016-10 lido
+   H: 2016-11 lido
+   H: 2016-12 lido
+   H: 2017-01 lido
+   H: 2017-02 lido
+   H: 2017-03 lido
+   H: 2017-04 lido
+   H: 2017-05 lido
+   H: 2017-06 lido
+   H: 2017-07 lido
+   H: 2017-08 lido
+   H: 2017-09 lido
+   H: 2017-10 lido
+   H: 2017-11 lido
+   H: 2017-12 lido
+   H: 2018-01 lido
+   H: 2018-02 lido
+   H: 2018-03 lido
+   H: 2018-04 lido
+   H: 2018-05 lido
+   H: 2018-06 lido
+   H: 2018-07 lido
+   H: 2018-08 lido
+   H: 2018-09 lido
+   H: 2018-10 lido
+   H: 2018-11 lido
+   H: 2018-12 lido
+   H: 2019-01 lido
+   H: 2019-02 lido
+   H: 2019-03 lido
+   H: 2019-04 lido
+   H: 2019-05 lido
+   H: 2019-06 lido
+   H: 2019-07 lido
+   H: 2019-08 lido
+   H: 2019-09 lido
+   H: 2019-10 lido
+   H: 2019-11 lido
+   H: 2019-12 lido
+   H: 2020-01 lido
+   H: 2020-02 lido
+   H: 2020-03 lido
+   H: 2020-04 lido
+   H: 2020-05 lido
+   H: 2020-06 lido
+   H: 2020-07 lido
+   H: 2020-08 lido
+   H: 2020-09 lido
+   H: 2020-10 lido
+   H: 2020-11 lido
+   H: 2020-12 lido
+✅ H OK: máscara igual nas 16 bandas nos pixels entregues (A, B, C_interior)
+   as 16 bandas têm o mesmo número de pixels em todos os dias varridos
+
+[Z] estatística: descritivo, outliers, bootstrap de blocos e teste de permutação
+   nível de significância declarado: alfa = 0.05; 1000 réplicas de bootstrap, 10000 permutações; unidade de reamostragem: bloco de 5 dias consecutivos
+
+tabela                  metrica             variavel classe   grupo  n_dias   media  mediana  desvio  ic95_inf  ic95_sup  outliers_15iqr  outliers_30iqr  limite_inf_tukey  limite_sup_tukey
+    CD      pct_rs_gt_rso_motor      rs_gt_rso_motor  todas BR-DWGD     120  0.0347   0.0244  0.0421    0.0271    0.0445               3               1           -0.0640            0.1194
+    CD      pct_rs_gt_rso_audit      rs_gt_rso_audit  todas BR-DWGD     120  0.0090   0.0026  0.0123    0.0072    0.0111               3               1           -0.0231            0.0386
+    CD     pct_runoff_sup_gt_pr     runoff_sup_gt_pr  todas BR-DWGD     120 12.0215  11.9536  3.1877   11.1764   12.8993               0               0            2.4051           22.0109
+    CD pct_i_runoff_total_gt_pr i_runoff_total_gt_pr  todas BR-DWGD     120 22.6147  20.9507  6.5223   21.0188   24.5794               0               0            3.4808           41.1107
+    CD      pct_eto_zero_com_rs      eto_zero_com_rs  todas BR-DWGD     120  0.0003   0.0003  0.0001    0.0003    0.0003               4               0           -0.0001            0.0007
+    CD             pct_rs_ge_ra             rs_ge_ra  todas BR-DWGD     120  0.0005   0.0000  0.0017    0.0003    0.0007              30              28           -0.0000            0.0000
+    CD          pct_rs_lt_003ra          rs_lt_003ra  todas BR-DWGD     120  0.0000   0.0000  0.0000    0.0000    0.0000              16              16            0.0000            0.0000
+    CD  pct_runoff_sup_gt_pr_10  runoff_sup_gt_pr_10  todas BR-DWGD     120  0.6804   0.5203  0.4115    0.5737    0.7947               0               0           -0.5583            1.8679
+    CD  pct_runoff_sup_gt_pr_50  runoff_sup_gt_pr_50  todas BR-DWGD     120  0.0719   0.0435  0.0735    0.0539    0.0916               5               0           -0.1099            0.2331
+    CD    pct_runoff_sup_gt_200    runoff_sup_gt_200  todas BR-DWGD     120  0.0074   0.0036  0.0095    0.0051    0.0098              11               1           -0.0135            0.0250
+    CD              pct_rs_zero              rs_zero  todas BR-DWGD     120  0.0010   0.0000  0.0019    0.0009    0.0012              30              26           -0.0010            0.0016
+
+========================================================================================================
+RESULTADO K26
+========================================================================================================
+   A1   OK       dias gravados, sem buraco e sem repetição
+   A2   INFO     proveniência e versão do algoritmo
+   A3   ATENCAO  contagem por classe e confronto com a máscara do dia
+   B    ATENCAO  perfil das variáveis nos pixels entregues (A, B, C_interior)
+   B_borda INFO     perfil: fora da faixa só na C_borda (não vai às planilhas)
+   C    FALHA    invariantes físicas e limites absolutos nos pixels entregues (A, B, C_interior)
+   C_borda INFO     invariantes na C_borda (fora das planilhas; só informação)
+   H    OK       máscara igual nas 16 bandas nos pixels entregues (A, B, C_interior)
+
+   ❌ 1 falha(s) e 2 ponto(s) de atenção. Me envie o zip.
+
+Tempo: 63 min. Nada foi gravado no Earth Engine (trava de somente leitura).
+📦 /tmp/k26_r6iorddg/K26_rodada10_20261202_153927.zip  <- me envie este zip
+   Para continuar esta rodada: suba os CSV deste zip para /tmp/k26_r6iorddg/K26_acumulado_rodada10/ antes de rodar de novo.
+   rodada 10: terminou | zip: /tmp/k26_r6iorddg/K26_rodada10_20261202_153927.zip | 16:42
+
+========================================================================================================
+SEQUÊNCIA: 63 min
+   rodada 10: terminou
+📦 /tmp/k26_r6iorddg/K26_SEQUENCIA_20261202_153927.zip  <- me envie ESTE zip (tem os 1 zips das rodadas e este log)
+{
+ "pixel_dias": 258223697,
+ "rs_zero": 250,
+ "rs_lt_003ra": 9,
+ "rs_gt_rso_motor": 76401,
+ "runoff_sup_gt_pr": 31097172,
+ "runoff_sup_gt_200": 18928,
+ "dias": 3653,
+ "ultimo_dia": "2020-12-31",
+ "status": {
+  "A1": "OK",
+  "A2": "INFO",
+  "A3": "ATENCAO",
+  "B": "ATENCAO",
+  "B_borda": "INFO",
+  "C": "FALHA",
+  "C_borda": "INFO",
+  "H": "OK"
+ }
+}
