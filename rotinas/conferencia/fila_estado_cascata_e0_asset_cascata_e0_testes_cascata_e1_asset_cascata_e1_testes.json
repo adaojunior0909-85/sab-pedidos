@@ -600,12 +600,9 @@
   "codigo": 0
  },
  "cascata_e0_testes": {
-  "situacao": "pendente",
-  "tentativas": 2,
-  "inicio": "02/12 01:36",
-  "fim": "02/12 01:52",
-  "minutos": 16,
-  "codigo": 1
+  "situacao": "rodando",
+  "tentativas": 3,
+  "inicio": "02/12 01:52"
  },
  "cascata_e1_asset": {
   "situacao": "ok",
