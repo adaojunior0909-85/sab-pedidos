@@ -33,8 +33,13 @@ Leituras não alteram nada e não entram aqui, exceto quando geram um achado que
   (06h30). Os valores (ex.: radiação solar |viés| 174,9%) parecem ter o mesmo defeito do D25 antigo. Não usar antes de
   conferir; a pergunta ao responsável está aberta.
 
+- 02/12 12:25: a `resolucao` estava presa num ciclo desde 25/11. O pedido único a 1 km (Brasil, 5 regiões e 27
+  estados) estourava o tempo do Earth Engine em todo mês do MODIS Terra (169 meses pulados, 2003-09 a 2009-09), e o ano
+  sem nenhuma linha não era gravado, então cada rodada recomeçava em 2003. Corrigido no commit de 12h28 (acima). A
+  correção não foi testada no Earth Engine antes do disparo (só o teste sintético da média ponderada).
+
 ## Fora do GitHub (para registro)
 
 - Relatório de todos os resultados (só leitura), num documento do Claude: "SAB: todos os resultados (02/12/2026)".
-- Patch da correção guardado nos arquivos do projeto: `cascata/correcao_ids_cascata.patch`.
+- Patches guardados nos arquivos do projeto: `cascata/correcao_ids_cascata.patch` e `cascata/correcao_resolucao.patch`.
 - Tarefa agendada desta conversa: conferir os testes da E0 às 14h35 de 02/12 (só leitura).
