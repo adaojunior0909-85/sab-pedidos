@@ -87,3 +87,11 @@ código: commit b67b4e319514ee6a79535d1a35112b5fe044f9df | earthengine-api 1.7.5
 ## Decisão (seção 6, fixada antes)
 
 **5 degrau(s) de DADOS** nas quebras de data desconhecida; as correções aprovadas vão ao responsável como proposta (correção na leitura, K16). Já decidido e não reaberto: a precipitação de 2020–2025 (D1) e o histórico sem degrau em 2020 nas automáticas (D6-H), salvo família nova marcando DADOS.
+
+===== 02/12/2026 14:52 (Brasília), tentativa 1 =====
+código: commit d8caea1f4c01b96871a52b308e6f94232c974e16 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético do D10 etapa 2: ok (degrau na grade = DADOS; na referência = REFERÊNCIA; tendência igual = sem quebra; conta em dobro; razões)
+✅ D10 etapa 2: grade pronta
+## Decisão (seção 6, fixada antes)
+
+**5 degrau(s) de DADOS** nas quebras de data desconhecida; as correções aprovadas vão ao responsável como proposta (correção na leitura, K16). Já decidido e não reaberto: a precipitação de 2020–2025 (D1) e o histórico sem degrau em 2020 nas automáticas (D6-H), salvo família nova marcando DADOS.

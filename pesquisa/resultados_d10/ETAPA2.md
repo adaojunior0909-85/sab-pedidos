@@ -1,6 +1,6 @@
 # D10, etapa 2: degraus no histórico do SAB (8 variáveis medidas nas estações)
 
-Protocolo `pesquisa/PROTOCOLO_D10_EMENDAS.md` (fixado em 30/11/2026). Rodado em 02/12/2026 17:24 UTC. D = SAB − referência (temperaturas, UR, VPD) ou ln(SAB ÷ referência) (radiação, vento, ETo, precipitação), sem o ciclo do ano. Famílias: S1 = estações automáticas do INMET; S2 = estações convencionais do INMET (BDMEP); F2 = TerraClimate; F5 = ERA5-Land. As estações entram no BR-DWGD: em 1961–2025 servem para achar degrau, não como régua independente. Valores com o degrau na unidade da variável (°C, p.p., kPa) ou em % (razões).
+Protocolo `pesquisa/PROTOCOLO_D10_EMENDAS.md` (fixado em 30/11/2026). Rodado em 02/12/2026 18:04 UTC. D = SAB − referência (temperaturas, UR, VPD) ou ln(SAB ÷ referência) (radiação, vento, ETo, precipitação), sem o ciclo do ano. Famílias: S1 = estações automáticas do INMET; S2 = estações convencionais do INMET (BDMEP); F2 = TerraClimate; F5 = ERA5-Land. As estações entram no BR-DWGD: em 1961–2025 servem para achar degrau, não como régua independente. Valores com o degrau na unidade da variável (°C, p.p., kPa) ou em % (razões).
 
 Fora desta etapa: as 11 variáveis sem estação, os pluviômetros da ANA (S3) e as famílias F1, F3, F4, F6 e F7.
 
@@ -10,48 +10,48 @@ Fora desta etapa: as 11 variáveis sem estação, os pluviômetros da ANA (S3) e
 
 | Variável | Região | S1: estações | S1: Δ | S2: estações | S2: Δ | Decisão |
 |---|---|---|---|---|---|---|
-| temperatura máxima do ar | Norte | 48 | +0.26 °C (+0.03 a +0.50) | 12 | -0.22 °C (-0.54 a +0.37) | inconclusivo |
-| temperatura máxima do ar | Nordeste | 68 | -0.25 °C (-0.46 a -0.03) | 18 | +0.00 °C (-0.20 a +0.20) | sem degrau |
-| temperatura máxima do ar | Centro-Oeste | 76 | +0.02 °C (-0.13 a +0.10) | 11 | -0.28 °C (-0.57 a -0.06) | inconclusivo |
-| temperatura máxima do ar | Sudeste | 136 | +0.24 °C (+0.15 a +0.33) | 10 | -0.23 °C (-0.46 a +0.35) | inconclusivo |
-| temperatura máxima do ar | Sul | 67 | -0.02 °C (-0.13 a +0.09) | 3 | +0.12 °C (-0.60 a +0.33) | inconclusivo |
-| temperatura máxima do ar | Brasil | 395 | +0.09 °C (+0.01 a +0.13) | 54 | -0.12 °C (-0.29 a +0.12) | sem degrau |
-| temperatura mínima do ar | Norte | 48 | +0.08 °C (-0.06 a +0.28) | 11 | -0.11 °C (-0.50 a +0.18) | inconclusivo |
-| temperatura mínima do ar | Nordeste | 68 | -0.03 °C (-0.22 a +0.01) | 27 | -0.07 °C (-0.32 a +0.35) | sem degrau |
-| temperatura mínima do ar | Centro-Oeste | 76 | -0.33 °C (-0.48 a -0.09) | 11 | -0.31 °C (-0.77 a -0.00) | inconclusivo |
-| temperatura mínima do ar | Sudeste | 136 | -0.11 °C (-0.20 a +0.00) | 18 | -0.32 °C (-0.49 a -0.24) | sem degrau |
-| temperatura mínima do ar | Sul | 68 | -0.03 °C (-0.17 a +0.08) | 4 | -0.28 °C (-0.74 a +0.19) | inconclusivo |
-| temperatura mínima do ar | Brasil | 396 | -0.09 °C (-0.14 a -0.02) | 71 | -0.28 °C (-0.34 a -0.11) | sem degrau |
-| umidade relativa do ar | Norte | 38 | -1.09 p.p. (-1.86 a -0.46) | 12 | -0.58 p.p. (-1.16 a +0.19) | inconclusivo |
-| umidade relativa do ar | Nordeste | 56 | -2.06 p.p. (-3.51 a -1.44) | 19 | -3.28 p.p. (-4.43 a -2.05) | inconclusivo |
-| umidade relativa do ar | Centro-Oeste | 73 | -0.94 p.p. (-1.61 a -0.09) | 10 | -0.43 p.p. (-1.74 a +0.43) | inconclusivo |
-| umidade relativa do ar | Sudeste | 126 | -1.06 p.p. (-1.62 a -0.85) | 11 | -0.18 p.p. (-2.13 a +1.54) | inconclusivo |
-| umidade relativa do ar | Sul | 59 | -2.27 p.p. (-3.40 a -1.79) | 3 | -0.36 p.p. (-3.32 a +3.27) | inconclusivo |
-| umidade relativa do ar | Brasil | 352 | -1.47 p.p. (-1.75 a -1.07) | 55 | -1.07 p.p. (-2.05 a -0.56) | sem degrau |
-| déficit de pressão de vapor | Norte | 38 | +0.04 kPa (+0.03 a +0.08) | 11 | +0.01 kPa (-0.01 a +0.08) | inconclusivo |
+| temperatura máxima do ar | Norte | 48 | +0.26 °C (+0.03 a +0.50) | 12 | -0.21 °C (-0.58 a +0.37) | inconclusivo |
+| temperatura máxima do ar | Nordeste | 68 | -0.25 °C (-0.46 a -0.03) | 18 | +0.03 °C (-0.20 a +0.21) | sem degrau |
+| temperatura máxima do ar | Centro-Oeste | 76 | +0.02 °C (-0.13 a +0.10) | 11 | -0.28 °C (-0.60 a -0.07) | inconclusivo |
+| temperatura máxima do ar | Sudeste | 136 | +0.24 °C (+0.15 a +0.33) | 10 | -0.26 °C (-0.47 a +0.35) | inconclusivo |
+| temperatura máxima do ar | Sul | 67 | -0.02 °C (-0.13 a +0.09) | 3 | +0.15 °C (-0.60 a +0.36) | inconclusivo |
+| temperatura máxima do ar | Brasil | 395 | +0.09 °C (+0.01 a +0.13) | 54 | -0.13 °C (-0.28 a +0.11) | sem degrau |
+| temperatura mínima do ar | Norte | 48 | +0.08 °C (-0.06 a +0.28) | 11 | -0.11 °C (-0.52 a +0.18) | inconclusivo |
+| temperatura mínima do ar | Nordeste | 68 | -0.03 °C (-0.22 a +0.01) | 27 | -0.08 °C (-0.32 a +0.34) | sem degrau |
+| temperatura mínima do ar | Centro-Oeste | 76 | -0.33 °C (-0.48 a -0.09) | 11 | -0.32 °C (-0.80 a +0.00) | inconclusivo |
+| temperatura mínima do ar | Sudeste | 136 | -0.11 °C (-0.20 a +0.00) | 18 | -0.37 °C (-0.55 a -0.24) | sem degrau |
+| temperatura mínima do ar | Sul | 68 | -0.03 °C (-0.17 a +0.08) | 4 | -0.30 °C (-0.74 a +0.14) | inconclusivo |
+| temperatura mínima do ar | Brasil | 396 | -0.09 °C (-0.14 a -0.02) | 71 | -0.28 °C (-0.39 a -0.11) | sem degrau |
+| umidade relativa do ar | Norte | 38 | -1.09 p.p. (-1.86 a -0.46) | 12 | -0.53 p.p. (-1.08 a +0.19) | inconclusivo |
+| umidade relativa do ar | Nordeste | 56 | -2.06 p.p. (-3.51 a -1.44) | 19 | -3.25 p.p. (-4.43 a -2.05) | inconclusivo |
+| umidade relativa do ar | Centro-Oeste | 73 | -0.94 p.p. (-1.61 a -0.09) | 10 | -0.49 p.p. (-1.64 a +0.57) | inconclusivo |
+| umidade relativa do ar | Sudeste | 126 | -1.06 p.p. (-1.62 a -0.85) | 11 | -0.18 p.p. (-2.32 a +1.51) | inconclusivo |
+| umidade relativa do ar | Sul | 59 | -2.27 p.p. (-3.40 a -1.79) | 3 | -0.46 p.p. (-3.52 a +3.27) | inconclusivo |
+| umidade relativa do ar | Brasil | 352 | -1.47 p.p. (-1.75 a -1.07) | 55 | -1.06 p.p. (-2.05 a -0.53) | sem degrau |
+| déficit de pressão de vapor | Norte | 38 | +0.04 kPa (+0.03 a +0.08) | 11 | +0.01 kPa (-0.01 a +0.06) | inconclusivo |
 | déficit de pressão de vapor | Nordeste | 55 | +0.07 kPa (+0.03 a +0.13) | 14 | +0.16 kPa (+0.09 a +0.22) | inconclusivo |
-| déficit de pressão de vapor | Centro-Oeste | 73 | +0.02 kPa (-0.01 a +0.04) | 10 | -0.01 kPa (-0.03 a +0.02) | inconclusivo |
-| déficit de pressão de vapor | Sudeste | 125 | +0.05 kPa (+0.02 a +0.06) | 7 | +0.00 kPa (-0.07 a +0.10) | inconclusivo |
-| déficit de pressão de vapor | Sul | 57 | +0.04 kPa (+0.02 a +0.06) | 3 | +0.01 kPa (-0.15 a +0.07) | inconclusivo |
-| déficit de pressão de vapor | Brasil | 348 | +0.04 kPa (+0.03 a +0.05) | 45 | +0.03 kPa (+0.01 a +0.09) | sem degrau |
-| radiação solar | Norte | 44 | +6.1% (+3.6 a +9.6%) | 9 | +4.7% (-0.2 a +6.8%) | inconclusivo |
-| radiação solar | Nordeste | 61 | +4.6% (+3.3 a +5.7%) | 20 | +1.8% (+0.8 a +3.8%) | sem degrau |
+| déficit de pressão de vapor | Centro-Oeste | 73 | +0.02 kPa (-0.01 a +0.04) | 10 | -0.02 kPa (-0.03 a +0.02) | inconclusivo |
+| déficit de pressão de vapor | Sudeste | 125 | +0.05 kPa (+0.02 a +0.06) | 7 | +0.00 kPa (-0.06 a +0.11) | inconclusivo |
+| déficit de pressão de vapor | Sul | 57 | +0.04 kPa (+0.02 a +0.06) | 3 | +0.02 kPa (-0.15 a +0.07) | inconclusivo |
+| déficit de pressão de vapor | Brasil | 348 | +0.04 kPa (+0.03 a +0.05) | 45 | +0.03 kPa (+0.00 a +0.09) | sem degrau |
+| radiação solar | Norte | 44 | +6.1% (+3.6 a +9.6%) | 9 | +5.2% (-0.6 a +6.8%) | inconclusivo |
+| radiação solar | Nordeste | 61 | +4.6% (+3.3 a +5.7%) | 20 | +1.8% (+0.6 a +4.0%) | sem degrau |
 | radiação solar | Centro-Oeste | 73 | +0.4% (+0.0 a +1.9%) | 5 | +0.7% (-2.7 a +4.9%) | inconclusivo |
-| radiação solar | Sudeste | 129 | +0.5% (-0.4 a +1.7%) | 10 | -0.3% (-1.2 a +0.8%) | inconclusivo |
-| radiação solar | Sul | 60 | +0.6% (-0.4 a +1.4%) | 3 | -1.3% (-1.6 a +3.6%) | inconclusivo |
-| radiação solar | Brasil | 367 | +1.6% (+0.9 a +2.4%) | 47 | +1.2% (+0.0 a +2.6%) | sem degrau |
-| velocidade do vento a 2 m | Norte | 45 | +8.7% (-0.3 a +14.4%) | 16 | +21.0% (+6.1 a +50.2%) | inconclusivo |
-| velocidade do vento a 2 m | Nordeste | 59 | +20.5% (+16.2 a +29.2%) | 18 | +19.3% (+8.2 a +39.1%) | DADOS |
-| velocidade do vento a 2 m | Centro-Oeste | 69 | -2.3% (-10.8 a +5.7%) | 8 | +17.5% (+2.2 a +63.8%) | inconclusivo |
-| velocidade do vento a 2 m | Sudeste | 126 | -0.4% (-2.5 a +3.7%) | 13 | +5.8% (-2.1 a +21.8%) | inconclusivo |
-| velocidade do vento a 2 m | Sul | 59 | -4.8% (-12.8 a -1.0%) | 3 | -3.4% (-10.3 a +7.7%) | inconclusivo |
-| velocidade do vento a 2 m | Brasil | 358 | +3.3% (-0.3 a +5.0%) | 58 | +14.7% (+8.2 a +22.2%) | inconclusivo |
-| evapotranspiração de referência | Norte | 28 | +5.2% (+2.5 a +9.9%) | 8 | +5.3% (+0.6 a +8.6%) | inconclusivo |
-| evapotranspiração de referência | Nordeste | 41 | +5.1% (+3.3 a +9.0%) | 9 | +6.2% (+2.3 a +8.2%) | inconclusivo |
-| evapotranspiração de referência | Centro-Oeste | 61 | -1.3% (-2.6 a +0.1%) | 4 | -1.7% (-4.2 a +9.1%) | inconclusivo |
-| evapotranspiração de referência | Sudeste | 108 | -1.1% (-1.9 a -0.2%) | 5 | -2.3% (-6.8 a +5.8%) | inconclusivo |
-| evapotranspiração de referência | Sul | 40 | -1.2% (-3.0 a +0.5%) | 2 | -4.1% (-6.5 a -1.7%) | inconclusivo |
-| evapotranspiração de referência | Brasil | 278 | -0.2% (-1.0 a +1.5%) | 28 | +3.1% (-0.1 a +6.4%) | inconclusivo |
+| radiação solar | Sudeste | 129 | +0.5% (-0.4 a +1.7%) | 10 | -0.4% (-2.2 a +0.1%) | inconclusivo |
+| radiação solar | Sul | 60 | +0.6% (-0.4 a +1.4%) | 3 | -1.3% (-1.3 a +3.7%) | inconclusivo |
+| radiação solar | Brasil | 367 | +1.6% (+0.9 a +2.4%) | 47 | +1.2% (-0.1 a +2.5%) | sem degrau |
+| velocidade do vento a 2 m | Norte | 45 | +8.7% (-0.3 a +14.4%) | 16 | +21.0% (+6.1 a +51.7%) | inconclusivo |
+| velocidade do vento a 2 m | Nordeste | 59 | +20.5% (+16.2 a +29.2%) | 18 | +19.3% (+9.0 a +39.1%) | DADOS |
+| velocidade do vento a 2 m | Centro-Oeste | 69 | -2.3% (-10.8 a +5.7%) | 8 | +17.3% (+2.4 a +63.8%) | inconclusivo |
+| velocidade do vento a 2 m | Sudeste | 126 | -0.4% (-2.5 a +3.7%) | 13 | +5.3% (-2.1 a +21.8%) | inconclusivo |
+| velocidade do vento a 2 m | Sul | 59 | -4.8% (-12.8 a -1.0%) | 3 | -3.3% (-10.3 a +7.7%) | inconclusivo |
+| velocidade do vento a 2 m | Brasil | 358 | +3.3% (-0.3 a +5.0%) | 58 | +14.7% (+9.0 a +22.5%) | inconclusivo |
+| evapotranspiração de referência | Norte | 28 | +5.2% (+2.5 a +9.9%) | 8 | +5.5% (+0.4 a +8.6%) | inconclusivo |
+| evapotranspiração de referência | Nordeste | 41 | +5.1% (+3.3 a +9.0%) | 9 | +6.2% (+2.3 a +7.9%) | inconclusivo |
+| evapotranspiração de referência | Centro-Oeste | 61 | -1.3% (-2.6 a +0.1%) | 4 | -1.8% (-4.2 a +9.1%) | inconclusivo |
+| evapotranspiração de referência | Sudeste | 108 | -1.1% (-1.9 a -0.2%) | 5 | -2.3% (-7.1 a +5.8%) | inconclusivo |
+| evapotranspiração de referência | Sul | 40 | -1.2% (-3.0 a +0.5%) | 2 | -4.0% (-6.5 a -1.4%) | inconclusivo |
+| evapotranspiração de referência | Brasil | 278 | -0.2% (-1.0 a +1.5%) | 28 | +3.1% (-0.1 a +6.6%) | inconclusivo |
 | precipitação | Norte | 19 | +6.7% (-22.7 a +57.5%) | 7 | -7.3% (-36.0 a +11.7%) | inconclusivo |
 | precipitação | Nordeste | 28 | -18.4% (-46.4 a +7.2%) | 13 | +2.5% (-26.5 a +16.4%) | inconclusivo |
 | precipitação | Centro-Oeste | 36 | -28.7% (-42.6 a -8.8%) | 8 | -11.2% (-41.8 a +19.3%) | inconclusivo |
@@ -66,7 +66,6 @@ Degrau = mediana das estações estáveis (≥ 6 anos de cada lado) de (5 anos d
 | Variável | Região | Data | Achada em | S1 | S2 | F2 | F5 | Decisão |
 |---|---|---|---|---|---|---|---|---|
 | temperatura máxima do ar | Nordeste | 1997-06 | F2 | — | +0.00 °C (+0.00 a +0.00) [94] | +0.19 °C (+0.16 a +0.24) [113] | +0.13 °C (+0.06 a +0.17) [111] | sem degrau |
-| temperatura máxima do ar | Nordeste | 2009-01 | S2 | -0.01 °C (-0.07 a +0.15) [16] | +0.01 °C (+0.00 a +0.02) [93] | +0.16 °C (+0.13 a +0.23) [127] | +0.18 °C (+0.12 a +0.22) [124] | sem degrau |
 | temperatura máxima do ar | Brasil | 1971-09 | F2 | — | -0.01 °C (-0.04 a -0.01) [212] | -0.38 °C (-0.45 a -0.30) [342] | -0.21 °C (-0.27 a -0.10) [325] | sem degrau |
 | temperatura máxima do ar | Brasil | 1983-07 | F2 | — | +0.01 °C (+0.00 a +0.01) [290] | +0.26 °C (+0.22 a +0.33) [397] | +0.12 °C (+0.07 a +0.15) [382] | sem degrau |
 | temperatura máxima do ar | Brasil | 1994-08 | F2 | — | +0.01 °C (+0.00 a +0.01) [309] | +0.23 °C (+0.18 a +0.30) [377] | +0.14 °C (+0.10 a +0.19) [364] | sem degrau |
