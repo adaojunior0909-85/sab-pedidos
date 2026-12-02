@@ -1,0 +1,40 @@
+# Auditoria das ações feitas pelo projeto "SAB" (Claude, outra conta)
+
+Pedido do responsável (02/12/2026, 12h19, Brasília): toda alteração feita por esta conversa deixa aqui uma anotação,
+para a auditoria pela conta principal do Claude. Uma linha por ação, a mais recente em cima. Horários de Brasília.
+Leituras não alteram nada e não entram aqui, exceto quando geram um achado que precisa de conferência.
+
+| Data e hora | Ação | Onde | Autorização do responsável | Como conferir |
+|---|---|---|---|---|
+| 02/12 12:20 | Criado este arquivo de auditoria | `registro/AUDITORIA_PROJETO.md` (validacoes-2) | Pedido às 12h19 ("deixa uma anotação no GitHub para que seja feita uma auditoria") | Este commit |
+| 02/12 12:00 | Disparo da cadeia da cascata: `so=cascata_e0_asset,…,cascata_e5_testes` (a E0 já pronta é pulada; começou por `cascata_e0_testes`) | GitHub Actions, `rotina_conferencia.yml`, execução 46909302396 | Cartão de decisão às 11h59: "Cancelar a rodada e disparar" | Commit 75be52e ("começou cascata_e0_testes"); `registro/PAINEL_FILA.md` |
+| 02/12 11:59 | Cancelada a execução 46875420945 (E2 com o código antigo: 0 de 350 dias desde 01/12 17h58, exportações falhando por data inválida) | GitHub Actions, `rotina_conferencia.yml` | Cartão de decisão às 11h59: "Cancelar a rodada e disparar" | Aba Actions, execução 46875420945 "cancelled"; o estado da cadeia não foi regravado por ela |
+| 02/12 11:58 | Commit ba40953 no validacoes-2: correção do id do dia na cascata | `pesquisa/cascata/sim.py`, `pesquisa/cascata/testes.py`, `fila_estado_cascata_e0_asset_…_cascata_e5_testes.json`, `registro/CONTINUAR_AQUI.md` | "pode" às 11h44 (procurar a causa e corrigir) e cartão às 11h47: "Corrigir, refazer E1 e seguir" | `git show ba40953`; testes sintéticos de `sim.py` e `testes.py` (`CASCATA_SINTETICO=1`) |
+
+## Detalhe do commit ba40953
+
+- **Causa:** o id dos dias no `SAB_SIM` é `26_01_01` (fim de `SAB_2026_01_01`), mas o código esperava `20260101`.
+  - Testes da E0 e da E1: o leitor de bandas só aceitava 8 dígitos seguidos, não leu nenhum valor do SAB e quebrou com
+    `KeyError 's'` (3 tentativas cada, até 02/12 02h55).
+  - E2: a data virava `26_0-1_-01` e todas as exportações falhavam no Earth Engine.
+  - **E1 antiga sem a correção:** o fator da precipitação de cada dia não era achado e ficava 1,0. Os 350 dias da E1
+    eram cópia da E0.
+- **Correção:** `ymd()` em `sim.py` (id → AAAAMMDD), `banda_data()` e checagem de bandas em `testes.py`, cache novo
+  `grandes/cascata/v2`, testes sintéticos que pegam o erro.
+- **Earth Engine (só no SAB_SIM, nunca no SAB_V1):** a partir da E1, imagens sem a propriedade `ids = v2` são apagadas
+  (`apagar_antigos`) e refeitas. Isso apaga os 350 dias antigos da E1 quando a `cascata_e1_asset` rodar. A E0 não é
+  tocada.
+- **Estado da fila:** `cascata_e0_testes`, `cascata_e1_asset`, `cascata_e1_testes` e `cascata_e2_asset` gravados como
+  `{"situacao": "pendente", "tentativas": 0}` no arquivo da cadeia longa.
+
+## Achados de leitura que pedem conferência
+
+- 02/12 12:15: o D27 (`pesquisa/resultados_d27/CASCATA.md`) rodou em 01/12 às 03h48, antes da correção do pareamento
+  (06h30). Os valores (ex.: radiação solar |viés| 174,9%) parecem ter o mesmo defeito do D25 antigo. Não usar antes de
+  conferir; a pergunta ao responsável está aberta.
+
+## Fora do GitHub (para registro)
+
+- Relatório de todos os resultados (só leitura), num documento do Claude: "SAB: todos os resultados (02/12/2026)".
+- Patch da correção guardado nos arquivos do projeto: `cascata/correcao_ids_cascata.patch`.
+- Tarefa agendada desta conversa: conferir os testes da E0 às 14h35 de 02/12 (só leitura).
