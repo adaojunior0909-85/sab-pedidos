@@ -1,6 +1,6 @@
 # Conferência final do SAB (1961 até a previsão)
 
-Atualizado em 02/12/2026 09:48 (Brasília) pela fila automática (`rotinas/conferencia/fila.py`). Ainda há tarefas na fila.
+Atualizado em 02/12/2026 10:56 (Brasília) pela fila automática (`rotinas/conferencia/fila.py`). Ainda há tarefas na fila.
 
 | Tarefa | Situação | Tentativas | Quando | Resultado |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ Atualizado em 02/12/2026 09:48 (Brasília) pela fila automática (`rotinas/confe
 | K26 rodada 3 (2026: vento) | ✅ pronta | 1 | 29/11 20:35 | pasta rotinas/resultados/k26_rodada3/2026-11-29/; itens: V ATENCAO |
 | K26 rodada 4 (2026: umidade do solo) | ✅ pronta | 1 | 29/11 20:48 | pasta rotinas/resultados/k26_rodada4/2026-11-29/; itens: S OK |
 | K26 rodada 5 (1961-1970) | ✅ pronta | 1 | 02/12 09:48 | pasta rotinas/resultados/k26_rodada5/2026-12-02/; itens: A1 OK, A2 INFO, A3 ATENCAO, B ATENCAO, B_borda INFO, C FALHA, C_borda INFO, H OK |
-| K26 rodada 6 (1971-1980) | ⏳ na fila | 0 |  | rotinas/resultados/k26_rodada6/ |
+| K26 rodada 6 (1971-1980) | ✅ pronta | 1 | 02/12 10:56 | pasta rotinas/resultados/k26_rodada6/2026-12-02/; itens: A1 OK, A2 INFO, A3 ATENCAO, B ATENCAO, B_borda INFO, C FALHA, C_borda INFO, H OK |
 | K26 rodada 8 (1991-2000) | ⏳ na fila | 0 |  | rotinas/resultados/k26_rodada8/ |
 | K26 rodada 9 (2001-2010) | ⏳ na fila | 0 |  | rotinas/resultados/k26_rodada9/ |
 | K26 rodada 10 (2011-2020) | ⏳ na fila | 0 |  | rotinas/resultados/k26_rodada10/ |
