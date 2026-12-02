@@ -1,10 +1,11 @@
 # Resumo de todos os resultados (gerado sozinho a cada 3 h; só leitura)
 
-Atualizado em 02/12/2026 12:43 (Brasília). Cada linha é a seção "Decisão" de um arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.
+Atualizado em 02/12/2026 14:52 (Brasília). Cada linha é a seção "Decisão" de um arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.
 
 | Teste | Arquivo | Decisão |
 |---|---|---|
 | CORRECAO_ERA5 | `pesquisa/resultados_correcao_era5/RESULTADOS.md` | ### Chuva |
+| D10 | `pesquisa/resultados_d10/ETAPA2.md` | **5 degrau(s) de DADOS** nas quebras de data desconhecida; as correções aprovadas vão ao responsável como proposta (correção na leitura, K16). Já decidido e não reaberto: a precipitação de 2020–2025 (D1) e o histórico sem degrau em 2020 nas automáticas (D6-H), salvo família nova marcando DADOS. |
 | D11 | `pesquisa/resultados_d11/RESULTADOS.md` | **R2 fator limitado a [0,5; 2]** substitui o R0 (KGE 0.44; R0 0.35). Entra na V1.8 (2026 e previsão) e no SAB_V2, com as auditorias e o OK do responsável (PLANO_SAB_V2.md). |
 | D12 | `pesquisa/resultados_d12/RESULTADOS.md` | **O M0 fica**: nenhum modelo passou a regra em V2, V3 e V5. As tabelas viram o aviso por região e período. |
 | D12 | `pesquisa/resultados_d12/V4.md` | **Fica o M0.** parnaiba: /viés/ piorou mais de 10 pontos |
