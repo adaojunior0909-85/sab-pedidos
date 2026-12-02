@@ -31,7 +31,8 @@ Leituras não alteram nada e não entram aqui, exceto quando geram um achado que
 
 - 02/12 12:15: o D27 (`pesquisa/resultados_d27/CASCATA.md`) rodou em 01/12 às 03h48, antes da correção do pareamento
   (06h30). Os valores (ex.: radiação solar |viés| 174,9%) parecem ter o mesmo defeito do D25 antigo. Não usar antes de
-  conferir; a pergunta ao responsável está aberta.
+  conferir. Confirmado: o D27 usa `d25_integrado.metricas`, que só passou a parear os dias às 06h30 (o LOG do D27 mostra o
+  commit b18ea34, anterior). Refeito com autorização às 12h36 (acima).
 
 - 02/12 12:25: a `resolucao` estava presa num ciclo desde 25/11. O pedido único a 1 km (Brasil, 5 regiões e 27
   estados) estourava o tempo do Earth Engine em todo mês do MODIS Terra (169 meses pulados, 2003-09 a 2009-09), e o ano
