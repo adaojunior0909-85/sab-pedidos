@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 02/12/2026 11:43, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 02/12/2026 12:43, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -12,10 +12,10 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | capa_checar_sul | `capa_checar_sul` | ✅ ok | 30/11 18:02 | / Oeste SC / 262 mm / 270 mm / 206 mm / nan mm (0) / |
 | capa_mapa | `capa_mapa` | ✅ ok | 30/11 18:31 | ✅ 2968 células de 0,5°; precipitação 396–3833 mm/ano; Tmax 17.4–34.2 °C; Tmin 6.7–24.6 °C |
 | cascata_e0_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes` | ✅ ok | 01/12 14:17 | ✅ E0 (base (SAB_V1 de 2026, sem correção)): 350 dias no projects/clima-492922/assets/SAB_SIM/E0 |
-| cascata_e0_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes` | ❌ falhou | 02/12 02:08 | KeyError: ['s'] |
+| cascata_e0_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⏳ rodando | — | KeyError: 'id' |
 | cascata_e1_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes` | ✅ ok | 01/12 17:31 | ✅ E1 (precipitação): 350 dias no projects/clima-492922/assets/SAB_SIM/E1 |
 | cascata_e1_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes` | ❌ falhou | 02/12 02:55 | KeyError: ['s'] |
-| cascata_e2_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⏳ rodando | — | Tempo desta vez acabou; a próxima retoma daqui. |
+| cascata_e2_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — | Tempo desta vez acabou; a próxima retoma daqui. |
 | cascata_e2_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
 | cascata_e3_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
 | cascata_e3_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
@@ -60,7 +60,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d24_pixels | `d24_dados_d24_pixels_d24_analise` | ✅ ok | 01/12 09:46 | ✅ D24: grade pronta (680 pixels de 687 estações) |
 | d25_estacoes | `d25_estacoes_d29_incerteza_d30_continuo` | ✅ ok | 01/12 06:33 | **A transição suave não passa:** precipitação, Centro-Oeste: suave 18.0% × com salto 16.6% |
 | d26_bordas | `d26_bordas` | ✅ ok | 01/12 03:44 | **Degrau em 18 variável-mês, e a transição suave não resolve tudo** (ou muda a média da região mais de 1%): vai ao responsável. |
-| d27_cascata | `d27_cascata` | ✅ ok | 01/12 03:48 | **A cascata para no passo 1**: a correção desse passo piora outra variável além da tolerância (ver a tabela). |
+| d27_cascata | `d27_cascata` | ✅ ok | 02/12 12:38 | **A cascata para no passo 1**: a correção desse passo piora outra variável além da tolerância (ver a tabela). |
 | d28_tempo | `d28_tempo` | ✅ ok | 01/12 05:07 | - Virada 2025 → 2026 e passagem para a previsão: **a V1.8 não cria degrau novo.** |
 | d29_incerteza | `d25_estacoes_d29_incerteza_d30_continuo` | ✅ ok | 01/12 06:35 | **6 de 12 diferenças são estatisticamente seguras** (IC 95% de um lado só, depois de Holm). As outras estão dentro do acaso: a decisão delas |
 | d30_continuo | `d25_estacoes_d29_incerteza_d30_continuo` | ✅ ok | 01/12 06:33 | - velocidade do vento a 2 m: **fica o fator por região** (Brasil 38.2% → 38.6% (precisa cair 10%); Centro-Oeste: 61.4% → 65.0%; Norte: 38.2% |
@@ -95,4 +95,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | power | `power` | ✅ ok | 26/11 09:31 | pares: 124740 linhas, 1981–2025 |
 | resolucao | `resolucao` | ⏳ rodando | — | ⚠️ modis_terra_lst 2009-10: Computation timed out. |
 
-**Em aberto:** cascata_e0_testes (falhou), cascata_e1_testes (falhou), cascata_e2_asset (rodando), cascata_e2_testes (pendente), cascata_e3_asset (pendente), cascata_e3_testes (pendente), cascata_e4_asset (pendente), cascata_e4_testes (pendente), cascata_e5_asset (pendente), cascata_e5_testes (pendente), resolucao (rodando).
+**Em aberto:** cascata_e0_testes (rodando), cascata_e1_testes (falhou), cascata_e2_asset (pendente), cascata_e2_testes (pendente), cascata_e3_asset (pendente), cascata_e3_testes (pendente), cascata_e4_asset (pendente), cascata_e4_testes (pendente), cascata_e5_asset (pendente), cascata_e5_testes (pendente), resolucao (rodando).
