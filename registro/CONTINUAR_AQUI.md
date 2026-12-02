@@ -22,10 +22,11 @@ Atualizada a cada mudança; cada alteração também vai para `registro/AUDITORI
    Antes de soltar E1 → E5: ensaio curto `so=cascata_ensaio` (E1–E5 em 2 dias reais + testes da E1 em janeiro).
 2. Resolução (`so=resolucao`): o MODIS Terra seguiu esgotando o tempo em todo mês mesmo com eb4b6c8 (2003–2009 sem
    nenhum mês). Pacote 02/12: tentativas por pedido (grade e cada estado), 1 estado por pedido no MODIS, região sem
-   valor nativo se faltar estado, "incompleto" no resumo. Antes: ensaio `so=resolucao_ensaio` (1 mês por fonte).
+   valor nativo se faltar estado, "incompleto" no resumo. Ensaio ok (02/12), mas o MODIS custa 22–64 min por mês
+   (Terra 48 meses ≈ 22 h; Aqua 72 ≈ 26 h; MOD16 72 ≈ 77 h): **espera decisão do responsável** antes de rodar inteiro.
 3. D10 etapa 2: **concluída 14h27** (`pesquisa/resultados_d10/ETAPA2.md`: 5 degraus de DADOS, todos no vento a 2 m;
    EA: vento do Nordeste DADOS, +20,5% S1 e +19,3% S2). Refeita só a análise com 2026 até outubro (sem dias GFS).
-4. K26 rodadas 9–11 (décadas 2001–2025), na `main`, janela das 7h–22h50. Única K que falta rodar.
+4. K26 rodadas 9–11: **concluídas em 02/12** (17h09; mesmo padrão das outras rodadas: C FALHA, A3 e B ATENÇÃO). Toda a K26 rodada.
 5. Falhas antigas sem nova tentativa marcada: `decisiva_d3`, `d12_extrair`, `d12_opcoes`, `d13_v4`, `d15_analise`
    (estado "falhou" no arquivo da fila) e `d33_parnaiba` pendente; conferir se ainda importam antes de refazer.
 
