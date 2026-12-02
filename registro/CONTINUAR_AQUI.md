@@ -12,6 +12,14 @@
 
 
 
+## 02/12, ~13h05 (Brasília): inventário do que estava fora do repositório (autorizado)
+- Novo `registro/INVENTARIO_FORA_DO_REPOSITORIO.md`: situação de cada K (código, resultado, teste) e o que está no Drive.
+- Copiados do Drive para `registro/drive_colab_2026-12-02/`: Cancelamento, 7-Auditoria valores, NOAA RONI, K16 v3 e
+  K16 v7.1 (os outros notebooks já estavam no repositório). Novo `entrega/extras/teste_k25.py` (passou).
+- **Ainda fora:** código da K1–K7 (`auditoria_K_decisoes.py`, `auditoria_K1d_corrigida.py`, no computador), resultados
+  da K8–K25 (`SAB_RESULTADOS_TESE`) e o conteúdo do `SAB_entrega_final_2026-11-29.zip` (284 MB, montado à mão; não
+  deu para abrir daqui). Quando o responsável mandar a lista de arquivos do zip, comparar com o inventário.
+
 ## 02/12, ~11h50 (Brasília): cascata corrigida (id do dia) e E1 refeita (autorizado)
 - Causa única: o id do dia no SAB_SIM é `26_01_01` (fim de `SAB_2026_01_01`), não `20260101`. Os testes não liam
   nenhuma banda (`KeyError 's'`), a E2 montava data inválida (todas as exportações falhavam, 0 de 350 por 17 h) e a
