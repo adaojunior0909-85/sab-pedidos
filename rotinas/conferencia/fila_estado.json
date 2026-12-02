@@ -105,7 +105,10 @@
  },
  "k26_rodada8": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "02/12 10:56"
+  "situacao": "ok",
+  "inicio": "02/12 10:56",
+  "fim": "02/12 12:16",
+  "minutos": 80,
+  "codigo": 0
  }
 }
