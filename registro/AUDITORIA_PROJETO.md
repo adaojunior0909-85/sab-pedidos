@@ -6,6 +6,8 @@ Leituras não alteram nada e não entram aqui, exceto quando geram um achado que
 
 | Data e hora | Ação | Onde | Autorização do responsável | Como conferir |
 |---|---|---|---|---|
+| 02/12 ~20h55 BRT | Anotação da auditoria independente (esta linha, a seção "Auditoria independente de 02/12 (noite)" abaixo e o bloco no topo do `CONTINUAR_AQUI.md`). Nada foi disparado, cancelado ou mudado em código, fila ou dados | `registro/AUDITORIA_PROJETO.md`, `registro/CONTINUAR_AQUI.md` | "pode" do responsável às 20h50 (chat do projeto) | este commit |
+| 02/12 ~20h20 BRT | Correção dos erros E1–E20 nos 3 documentos do Claude ("Decisões pendentes", "O que falta", "Regra científica"); "dias de chuva" → "dias com precipitação" | Claude Docs (fora do GitHub) | Cartão de decisão: "Chrome e corrigir os documentos" | histórico de versões de cada documento |
 | 02/12 ~17h45 BRT | Resolução: MODIS Terra, Aqua e MOD16 com amostra de 12 meses espalhados no período (o resto das fontes completo); nota no RESULTADOS; disparada `so=resolucao` | `pesquisa/sensibilidade_resolucao.py` (`AMOSTRA`, `amostra`) | Cartão de decisão: "Amostra de 12 meses por fonte" (responsável, 17h31) | sintético de `amostra` ok; `pesquisa/resultados_resolucao/RESULTADOS.md` |
 | 02/12 ~17h45 BRT | Conferido achado da consolidação: no ensaio (só janeiro) defasagem "nan", bacias 0 e SMAP sem ubRMSE são esperados (exigem ≥ 200 dias / ≥ 6 meses). Na E0 real (424d5a3): defasagem 0 nas automáticas (correlação 0,458 × 0,451 em +1 e 0,200 em −1) e na ANA (0,687 × 0,267 e 0,163), 240 bacias, SMAP com 1.989 pontos e ubRMSE 0,062. A cadeia reusa a defasagem da E0 em todas as etapas. Antes era fixa: +1 nas automáticas (a outra conta), 0 na ANA | `pesquisa/resultados_cascata/E0/outros.json`, LOG `cascata_e0_testes` | idem (pacote da auditoria) | LOG e `outros.json` |
 | 02/12 ~17h45 BRT | ANDAMENTO: corrigido "E1 350/350" e marcadas como pendentes do responsável (D35) as decisões antigas por régua (M0, T0, X1, F0) | `registro/ANDAMENTO.md` | pedido no chat do projeto | ler a tabela "Concluídos" |
@@ -33,6 +35,45 @@ Leituras não alteram nada e não entram aqui, exceto quando geram um achado que
 | 02/12 12:00 | Disparo da cadeia da cascata: `so=cascata_e0_asset,…,cascata_e5_testes` (a E0 já pronta é pulada; começou por `cascata_e0_testes`) | GitHub Actions, `rotina_conferencia.yml`, execução 46909302396 | Cartão de decisão às 11h59: "Cancelar a rodada e disparar" | Commit 75be52e ("começou cascata_e0_testes"); `registro/PAINEL_FILA.md` |
 | 02/12 11:59 | Cancelada a execução 46875420945 (E2 com o código antigo: 0 de 350 dias desde 01/12 17h58, exportações falhando por data inválida) | GitHub Actions, `rotina_conferencia.yml` | Cartão de decisão às 11h59: "Cancelar a rodada e disparar" | Aba Actions, execução 46875420945 "cancelled"; o estado da cadeia não foi regravado por ela |
 | 02/12 11:58 | Commit ba40953 no validacoes-2: correção do id do dia na cascata | `pesquisa/cascata/sim.py`, `pesquisa/cascata/testes.py`, `fila_estado_cascata_e0_asset_…_cascata_e5_testes.json`, `registro/CONTINUAR_AQUI.md` | "pode" às 11h44 (procurar a causa e corrigir) e cartão às 11h47: "Corrigir, refazer E1 e seguir" | `git show ba40953`; testes sintéticos de `sim.py` e `testes.py` (`CASCATA_SINTETICO=1`) |
+
+
+## Auditoria independente de 02/12 (noite)
+
+Feita por outra conversa (conta principal), **só leitura**, entre 19h25 e 20h50 de Brasília. Foram lidas inteiras e em
+ordem as 3 conversas da outra conta (início, parte 1, parte 2), conferidos os números dos 3 documentos do Claude contra
+o repositório (`validacoes-2`) e conferido o estado da fila pela API do GitHub. Relatório completo e notas ficam nos
+arquivos do projeto do Claude (`auditoria/AUDITORIA_INDEPENDENTE_2026-12-02.md` e `auditoria/leitura_sequencial.md`).
+
+**Erros corrigidos nos documentos (E1–E20, resumo):** o D36 é fora da amostra (blocos de 5°), mas o FR dele é
+reestimado no INMET e não é o fator da V1.8; KGE 0,15 → −1,22 é só o Atlântico NE ocidental (a Amazônia melhora com
+E3 + R2); a tabela por região do T2 existe (nenhuma região piora mais de 0,7 ponto); D22 na ET é piora de +0,3 ponto,
+não ganho; D29 Parnaíba IC −9,2 a +33,9; D10 EA radiação Norte +5,2% (−0,6 a +6,8); "degrau de 1 °C → 0,06 °C" sem
+fonte (o D10 aprovou 4 de 5 correções, Sul 1986-02 reprovada); D17 com 7.929 postos, p99 −35%, Rx1day −25%; X2 muda o
+mês em 1,6–6,8%; a tabela "D21" é do D24 item B; o D27 para no passo 1; a emenda D35 é das 11h19 de 01/12 (commit
+d318a56); já havia vetos regionais fixados antes (D30, D27, D12 emenda 7, D32); os 5 degraus do D10 são do histórico,
+nenhum no Nordeste; as redes discordam também no NE e no CO; em 2026 as 5 bases ficam à frente da V1.7; PRs #12–#24
+juntados; o D13 etapa B já rodou e o V4 escolheu o U0T.
+
+**Achados que pedem decisão ou conferência do responsável:**
+1. **D27 × cascata:** o D27 refeito (02/12 12h36) diz que a cascata para no passo 1, mas a cadeia E0 → E5 segue
+   rodando no SAB_SIM. Decidir se segue (só gasta máquina) e como o D27 entra no julgamento da V1.8.
+2. **Ações sem "pode" explícito** (conversa parte 2): disparo do treino do escoamento e do D14/D22 na vigia de 30/11
+   (base: regra do CLAUDE.md escrita pelo próprio Claude); marcação dos assets E0 e E1 como "ok" e novo disparo na
+   mensagem final "Resultados" (essa E1 era cópia da E0, achado do commit ba40953); "considero o visual aprovado"
+   decidido pelo Claude; PR #17 aberto por iniciativa própria; tentativa de envio forçado (bloqueada).
+3. **Encadeamento automático** (`rotina_encadear.yml`, ativo desde o PR #20): cada linha do `encadeamento.json` é,
+   na prática, uma autorização permanente de disparo, o que conflita com a regra 0 (30/11). Decidir se fica.
+4. **Repositório público:** o `Codigo.gs` publicado traz a chave PIX (número de celular) no texto de apoio do e-mail.
+   É intencional, mas fica visível para qualquer pessoa. Decidir se mantém.
+5. **Validação circular:** D23 contra o INMET em 1961–2025 usa as mesmas estações do BR-DWGD; só 2026 conta.
+6. **Litoral × interior** mudou em 02/12 15h30 (8.060 pixels): D36 e cascata do histórico já publicados usam a
+   classificação antiga.
+7. **Capa:** "5.570 municípios" na página; a malha GAUL do painel tem 5.506 polígonos. Conferir qual malha a página usa.
+   A checagem da grade da Campanha usou só 6 estações da ANA (15 de 241 ativas); a frase da MetSul veio só do resumo
+   da busca; Bagé (1–28/11) e SAB (25/10–23/11) são janelas diferentes.
+8. **Números contraditórios na conversa:** radiação "erro ≤ 3%" (o D36 dá 3,2–4,4%); "muito confiáveis, r > 0,8"
+   com radiação 0,67 e vento 0,70; lista de El Niño forte 1982/1997/2015/2023 (checagem da grade) × 1982/1991/1997/2015
+   (regra do RONI); "quatro fontes" quando a checagem tinha 3 testes.
 
 ## Detalhe do commit ba40953
 
