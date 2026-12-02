@@ -1,0 +1,12 @@
+tabela;metrica;variavel;classe;grupo;n_dias;media;mediana;desvio;ic95_inf;ic95_sup;outliers_15iqr;outliers_30iqr;limite_inf_tukey;limite_sup_tukey
+CD;pct_rs_gt_rso_motor;rs_gt_rso_motor;todas;BR-DWGD;120;0,007948;0,000739;0,011112;0,005982;0,009537;0;0;-0,029762;0,049604
+CD;pct_rs_gt_rso_audit;rs_gt_rso_audit;todas;BR-DWGD;120;0,004872;0,0;0,008443;0,004053;0,005529;6;0;-0,015304;0,025507
+CD;pct_runoff_sup_gt_pr;runoff_sup_gt_pr;todas;BR-DWGD;120;13,58641;13,725959;2,692449;12,82282;14,315349;0;0;6,924895;20,414613
+CD;pct_i_runoff_total_gt_pr;i_runoff_total_gt_pr;todas;BR-DWGD;120;25,207407;22,592955;6,963365;23,429756;27,334638;0;0;2,368612;47,912739
+CD;pct_eto_zero_com_rs;eto_zero_com_rs;todas;BR-DWGD;120;0,000302;0,000282;0,000148;0,000271;0,00033;1;0;-0,000144;0,000742
+CD;pct_rs_ge_ra;rs_ge_ra;todas;BR-DWGD;120;0,000528;0,0;0,001749;0,000289;0,000783;30;26;-1,8e-05;2,9e-05
+CD;pct_rs_lt_003ra;rs_lt_003ra;todas;BR-DWGD;120;1,5e-05;0,0;5,3e-05;8e-06;2,5e-05;16;16;0,0;0,0
+CD;pct_runoff_sup_gt_pr_10;runoff_sup_gt_pr_10;todas;BR-DWGD;120;0,652328;0,505001;0,362535;0,558945;0,760539;1;0;-0,453496;1,74204
+CD;pct_runoff_sup_gt_pr_50;runoff_sup_gt_pr_50;todas;BR-DWGD;120;0,069351;0,040678;0,072901;0,052504;0,090884;5;1;-0,110973;0,239056
+CD;pct_runoff_sup_gt_200;runoff_sup_gt_200;todas;BR-DWGD;120;0,007773;0,003185;0,012368;0,00518;0,011451;10;5;-0,011805;0,022411
+CD;pct_rs_zero;rs_zero;todas;BR-DWGD;120;0,001039;0,0;0,001969;0,000863;0,001179;30;24;-0,000987;0,001646
