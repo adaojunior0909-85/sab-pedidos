@@ -39,6 +39,9 @@ Leituras não alteram nada e não entram aqui, exceto quando geram um achado que
   sem nenhuma linha não era gravado, então cada rodada recomeçava em 2003. Corrigido no commit de 12h28 (acima). A
   correção não foi testada no Earth Engine antes do disparo (só o teste sintético da média ponderada).
 
+- 02/12 12:50: a etapa 2 do D10 cobre só as 8 variáveis medidas nas estações e as famílias S1, S2, F2 e F5. Ficam para
+  depois as 11 variáveis sem estação, os pluviômetros da ANA (S3) e as famílias F1, F3, F4, F6 e F7.
+
 ## Fora do GitHub (para registro)
 
 - Relatório de todos os resultados (só leitura), num documento do Claude: "SAB: todos os resultados (02/12/2026)".
