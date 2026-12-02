@@ -1,0 +1,37 @@
+
+===== 02/12/2026 14:52 (Brasília), tentativa 1 =====
+código: commit bcda3aacc8076aa11cdcd91b25d7717261faa1a1 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da resolução: ok (média ponderada pelos pixels dos estados; estado pulado tira a região)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   ensaio chirps 2026-01: 329 s; 28 regiões nativas; estados pulados: nenhum
+   ensaio terraclimate 2024-01: 321 s; 34 regiões nativas; estados pulados: nenhum
+   modis_terra_lst 2026-09 UF amazonas: 198 s
+   modis_terra_lst 2026-09 UF mato grosso: 136 s
+   modis_terra_lst 2026-09 UF para: 182 s
+   ensaio modis_terra_lst 2026-09: 1622 s; 28 regiões nativas; estados pulados: nenhum
+   ensaio modis_aqua_lst 2021-01: 1296 s; 34 regiões nativas; estados pulados: nenhum
+   ⚠️ modis_mod16_et 2021-01 UF amazonas: Computation timed out.
+   modis_mod16_et 2021-01 UF amazonas: 226 s
+   ⚠️ modis_mod16_et 2021-01 UF bahia: Computation timed out.
+   ⚠️ modis_mod16_et 2021-01 UF bahia: Computation timed out.
+   modis_mod16_et 2021-01 UF bahia: 182 s
+   modis_mod16_et 2021-01 UF maranhao: 214 s
+   modis_mod16_et 2021-01 UF mato grosso: 162 s
+   modis_mod16_et 2021-01 UF mato grosso do sul: 170 s
+   modis_mod16_et 2021-01 UF para: 270 s
+   modis_mod16_et 2021-01 UF piaui: 132 s
+   modis_mod16_et 2021-01 UF rondonia: 194 s
+   ensaio modis_mod16_et 2021-01: 3816 s; 28 regiões nativas; estados pulados: nenhum
+   ensaio smap 2021-01: 322 s; 28 regiões nativas; estados pulados: nenhum
+   ensaio gldas 2026-01: 365 s; 34 regiões nativas; estados pulados: nenhum
+**smap: ainda sem nenhum mês medido** (não entra como irrelevante).
+
+**gldas: ainda sem nenhum mês medido** (não entra como irrelevante).

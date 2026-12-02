@@ -1,7 +1,10 @@
 {
  "resolucao_ensaio": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "02/12 14:52"
+  "situacao": "ok",
+  "inicio": "02/12 14:52",
+  "fim": "02/12 17:06",
+  "minutos": 135,
+  "codigo": 0
  }
 }
