@@ -497,7 +497,172 @@
   "inicio": "01/12 03:45"
  },
  "d27_cascata": {
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "02/12 12:32"
+ },
+ "d28_tempo": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "01/12 03:50",
+  "fim": "01/12 05:07",
+  "minutos": 77,
+  "codigo": 0
+ },
+ "d29_incerteza": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 04:07",
+  "fim": "01/12 04:09",
+  "minutos": 2,
+  "codigo": 0
+ },
+ "d30_continuo": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 06:33",
+  "fim": "01/12 06:33",
+  "minutos": 0,
+  "codigo": 0
+ },
+ "k26_rodada3": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "29/11 20:30",
+  "fim": "29/11 20:35",
+  "minutos": 5,
+  "codigo": 0
+ },
+ "k26_rodada4": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "29/11 20:35",
+  "fim": "29/11 20:48",
+  "minutos": 13,
+  "codigo": 0
+ },
+ "d23b_analise": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 08:51",
+  "fim": "01/12 08:55",
+  "minutos": 3,
+  "codigo": 0
+ },
+ "d31_sul": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 08:51",
+  "fim": "01/12 08:56",
+  "minutos": 5,
+  "codigo": 0
+ },
+ "d32_sul_ana": {
   "situacao": "pendente",
   "tentativas": 0
+ },
+ "d24_dados": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 09:30",
+  "fim": "01/12 09:36",
+  "minutos": 6,
+  "codigo": 0
+ },
+ "d24_pixels": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "d24_analise": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "d33_parnaiba": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 09:37",
+  "fim": "01/12 09:50",
+  "minutos": 13,
+  "codigo": 0
+ },
+ "cascata_e0_asset": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 11:06",
+  "fim": "01/12 14:17",
+  "minutos": 191,
+  "codigo": 0
+ },
+ "cascata_e0_testes": {
+  "situacao": "falhou",
+  "tentativas": 3,
+  "inicio": "02/12 01:52",
+  "fim": "02/12 02:08",
+  "minutos": 16,
+  "codigo": 1
+ },
+ "cascata_e1_asset": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 14:28",
+  "fim": "01/12 17:31",
+  "minutos": 183,
+  "codigo": 0
+ },
+ "cascata_e1_testes": {
+  "situacao": "falhou",
+  "tentativas": 3,
+  "inicio": "02/12 02:40",
+  "fim": "02/12 02:55",
+  "minutos": 15,
+  "codigo": 1
+ },
+ "cascata_e2_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e2_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e3_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e3_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e4_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e4_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e5_asset": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e5_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "d36_fator_clima": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 11:22",
+  "fim": "01/12 11:39",
+  "minutos": 17,
+  "codigo": 0
+ },
+ "cascata_historico": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 11:39",
+  "fim": "01/12 11:55",
+  "minutos": 16,
+  "codigo": 0
  }
 }
