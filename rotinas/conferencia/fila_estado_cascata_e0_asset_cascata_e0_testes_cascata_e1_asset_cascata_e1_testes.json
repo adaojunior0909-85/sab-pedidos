@@ -1,0 +1,26 @@
+{
+ "cascata_e0_asset": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 11:06",
+  "fim": "01/12 14:17",
+  "minutos": 191,
+  "codigo": 0
+ },
+ "cascata_e0_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ },
+ "cascata_e1_asset": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 14:28",
+  "fim": "01/12 17:31",
+  "minutos": 183,
+  "codigo": 0
+ },
+ "cascata_e1_testes": {
+  "situacao": "pendente",
+  "tentativas": 0
+ }
+}
