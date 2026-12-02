@@ -529,3 +529,279 @@ Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL
    E2: 0 de 350 dias prontos; 308 tarefas ativas
    E2: 42 exportações enviadas
 Tempo desta vez acabou; a próxima retoma daqui.
+
+===== 02/12/2026 03:47 (Brasília), tentativa 1 =====
+código: commit 61145be69dc3cc31ed2b491fbad0118de4e08bf0 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   E2: 0 de 350 dias prontos; 320 tarefas ativas
+   E2: 30 exportações enviadas
+   E2: 0 de 350 dias prontos; 315 tarefas ativas
+   E2: 35 exportações enviadas
+   E2: 0 de 350 dias prontos; 316 tarefas ativas
+   E2: 34 exportações enviadas
+   E2: 0 de 350 dias prontos; 318 tarefas ativas
+   E2: 32 exportações enviadas
+   E2: 0 de 350 dias prontos; 314 tarefas ativas
+   E2: 36 exportações enviadas
+   E2: 0 de 350 dias prontos; 311 tarefas ativas
+   E2: 39 exportações enviadas
+   E2: 0 de 350 dias prontos; 311 tarefas ativas
+   E2: 39 exportações enviadas
+   E2: 0 de 350 dias prontos; 305 tarefas ativas
+   E2: 45 exportações enviadas
+   E2: 0 de 350 dias prontos; 304 tarefas ativas
+   E2: 46 exportações enviadas
+   E2: 0 de 350 dias prontos; 307 tarefas ativas
+   E2: 43 exportações enviadas
+   E2: 0 de 350 dias prontos; 313 tarefas ativas
+   E2: 37 exportações enviadas
+   E2: 0 de 350 dias prontos; 308 tarefas ativas
+   E2: 42 exportações enviadas
+   E2: 0 de 350 dias prontos; 316 tarefas ativas
+   E2: 34 exportações enviadas
+   E2: 0 de 350 dias prontos; 344 tarefas ativas
+   E2: 6 exportações enviadas
+   E2: 0 de 350 dias prontos; 313 tarefas ativas
+   E2: 37 exportações enviadas
+   E2: 0 de 350 dias prontos; 324 tarefas ativas
+   E2: 26 exportações enviadas
+   E2: 0 de 350 dias prontos; 316 tarefas ativas
+   E2: 34 exportações enviadas
+   E2: 0 de 350 dias prontos; 315 tarefas ativas
+   E2: 35 exportações enviadas
+   E2: 0 de 350 dias prontos; 311 tarefas ativas
+   E2: 39 exportações enviadas
+   E2: 0 de 350 dias prontos; 307 tarefas ativas
+   E2: 43 exportações enviadas
+   E2: 0 de 350 dias prontos; 311 tarefas ativas
+   E2: 39 exportações enviadas
+   E2: 0 de 350 dias prontos; 306 tarefas ativas
+   E2: 44 exportações enviadas
+   E2: 0 de 350 dias prontos; 317 tarefas ativas
+   E2: 33 exportações enviadas
+   E2: 0 de 350 dias prontos; 304 tarefas ativas
+   E2: 46 exportações enviadas
+   E2: 0 de 350 dias prontos; 318 tarefas ativas
+   E2: 32 exportações enviadas
+   E2: 0 de 350 dias prontos; 309 tarefas ativas
+   E2: 41 exportações enviadas
+   E2: 0 de 350 dias prontos; 306 tarefas ativas
+   E2: 44 exportações enviadas
+   E2: 0 de 350 dias prontos; 319 tarefas ativas
+   E2: 31 exportações enviadas
+   E2: 0 de 350 dias prontos; 318 tarefas ativas
+   E2: 32 exportações enviadas
+   E2: 0 de 350 dias prontos; 307 tarefas ativas
+   E2: 43 exportações enviadas
+   E2: 0 de 350 dias prontos; 310 tarefas ativas
+   E2: 40 exportações enviadas
+   E2: 0 de 350 dias prontos; 306 tarefas ativas
+   E2: 44 exportações enviadas
+   E2: 0 de 350 dias prontos; 308 tarefas ativas
+   E2: 42 exportações enviadas
+   E2: 0 de 350 dias prontos; 308 tarefas ativas
+   E2: 42 exportações enviadas
+   E2: 0 de 350 dias prontos; 308 tarefas ativas
+   E2: 42 exportações enviadas
+   E2: 0 de 350 dias prontos; 313 tarefas ativas
+   E2: 37 exportações enviadas
+   E2: 0 de 350 dias prontos; 320 tarefas ativas
+   E2: 30 exportações enviadas
+   E2: 0 de 350 dias prontos; 341 tarefas ativas
+   E2: 9 exportações enviadas
+   E2: 0 de 350 dias prontos; 309 tarefas ativas
+   E2: 41 exportações enviadas
+   E2: 0 de 350 dias prontos; 319 tarefas ativas
+   E2: 31 exportações enviadas
+   E2: 0 de 350 dias prontos; 334 tarefas ativas
+   E2: 16 exportações enviadas
+   E2: 0 de 350 dias prontos; 317 tarefas ativas
+   E2: 33 exportações enviadas
+   E2: 0 de 350 dias prontos; 316 tarefas ativas
+   E2: 34 exportações enviadas
+   E2: 0 de 350 dias prontos; 309 tarefas ativas
+   E2: 41 exportações enviadas
+   E2: 0 de 350 dias prontos; 315 tarefas ativas
+   E2: 35 exportações enviadas
+   E2: 0 de 350 dias prontos; 308 tarefas ativas
+   E2: 42 exportações enviadas
+   E2: 0 de 350 dias prontos; 307 tarefas ativas
+   E2: 43 exportações enviadas
+   E2: 0 de 350 dias prontos; 305 tarefas ativas
+   E2: 45 exportações enviadas
+   E2: 0 de 350 dias prontos; 308 tarefas ativas
+   E2: 42 exportações enviadas
+   E2: 0 de 350 dias prontos; 306 tarefas ativas
+   E2: 44 exportações enviadas
+   E2: 0 de 350 dias prontos; 304 tarefas ativas
+   E2: 46 exportações enviadas
+   E2: 0 de 350 dias prontos; 320 tarefas ativas
+   E2: 30 exportações enviadas
+   E2: 0 de 350 dias prontos; 307 tarefas ativas
+   E2: 43 exportações enviadas
+   E2: 0 de 350 dias prontos; 308 tarefas ativas
+   E2: 42 exportações enviadas
+   E2: 0 de 350 dias prontos; 318 tarefas ativas
+   E2: 32 exportações enviadas
+   E2: 0 de 350 dias prontos; 307 tarefas ativas
+   E2: 43 exportações enviadas
+   E2: 0 de 350 dias prontos; 307 tarefas ativas
+   E2: 43 exportações enviadas
+   E2: 0 de 350 dias prontos; 314 tarefas ativas
+   E2: 36 exportações enviadas
+   E2: 0 de 350 dias prontos; 322 tarefas ativas
+   E2: 28 exportações enviadas
+   E2: 0 de 350 dias prontos; 311 tarefas ativas
+   E2: 39 exportações enviadas
+   E2: 0 de 350 dias prontos; 306 tarefas ativas
+   E2: 44 exportações enviadas
+   E2: 0 de 350 dias prontos; 304 tarefas ativas
+   E2: 46 exportações enviadas
+   E2: 0 de 350 dias prontos; 303 tarefas ativas
+   E2: 47 exportações enviadas
+   E2: 0 de 350 dias prontos; 309 tarefas ativas
+   E2: 41 exportações enviadas
+   E2: 0 de 350 dias prontos; 313 tarefas ativas
+   E2: 37 exportações enviadas
+   E2: 0 de 350 dias prontos; 307 tarefas ativas
+   E2: 43 exportações enviadas
+   E2: 0 de 350 dias prontos; 308 tarefas ativas
+   E2: 42 exportações enviadas
+   E2: 0 de 350 dias prontos; 318 tarefas ativas
+   E2: 32 exportações enviadas
+   E2: 0 de 350 dias prontos; 308 tarefas ativas
+   E2: 42 exportações enviadas
+   E2: 0 de 350 dias prontos; 305 tarefas ativas
+   E2: 45 exportações enviadas
+   E2: 0 de 350 dias prontos; 307 tarefas ativas
+   E2: 43 exportações enviadas
+   E2: 0 de 350 dias prontos; 316 tarefas ativas
+   E2: 34 exportações enviadas
+   E2: 0 de 350 dias prontos; 322 tarefas ativas
+   E2: 28 exportações enviadas
+   E2: 0 de 350 dias prontos; 339 tarefas ativas
+   E2: 11 exportações enviadas
+   E2: 0 de 350 dias prontos; 328 tarefas ativas
+   E2: 22 exportações enviadas
+   E2: 0 de 350 dias prontos; 316 tarefas ativas
+   E2: 34 exportações enviadas
+   E2: 0 de 350 dias prontos; 315 tarefas ativas
+   E2: 35 exportações enviadas
+   E2: 0 de 350 dias prontos; 349 tarefas ativas
+   E2: 1 exportações enviadas
+   E2: 0 de 350 dias prontos; 336 tarefas ativas
+   E2: 14 exportações enviadas
+   E2: 0 de 350 dias prontos; 310 tarefas ativas
+   E2: 40 exportações enviadas
+   E2: 0 de 350 dias prontos; 309 tarefas ativas
+   E2: 41 exportações enviadas
+   E2: 0 de 350 dias prontos; 309 tarefas ativas
+   E2: 41 exportações enviadas
+   E2: 0 de 350 dias prontos; 314 tarefas ativas
+   E2: 36 exportações enviadas
+   E2: 0 de 350 dias prontos; 317 tarefas ativas
+   E2: 33 exportações enviadas
+   E2: 0 de 350 dias prontos; 330 tarefas ativas
+   E2: 20 exportações enviadas
+   E2: 0 de 350 dias prontos; 310 tarefas ativas
+   E2: 40 exportações enviadas
+   E2: 0 de 350 dias prontos; 298 tarefas ativas
+   E2: 52 exportações enviadas
+   E2: 0 de 350 dias prontos; 300 tarefas ativas
+   E2: 50 exportações enviadas
+   E2: 0 de 350 dias prontos; 319 tarefas ativas
+   E2: 31 exportações enviadas
+   E2: 0 de 350 dias prontos; 329 tarefas ativas
+   E2: 21 exportações enviadas
+   E2: 0 de 350 dias prontos; 331 tarefas ativas
+   E2: 19 exportações enviadas
+   E2: 0 de 350 dias prontos; 319 tarefas ativas
+   E2: 31 exportações enviadas
+   E2: 0 de 350 dias prontos; 305 tarefas ativas
+   E2: 45 exportações enviadas
+   E2: 0 de 350 dias prontos; 306 tarefas ativas
+   E2: 44 exportações enviadas
+   E2: 0 de 350 dias prontos; 307 tarefas ativas
+   E2: 43 exportações enviadas
+   E2: 0 de 350 dias prontos; 319 tarefas ativas
+   E2: 31 exportações enviadas
+   E2: 0 de 350 dias prontos; 312 tarefas ativas
+   E2: 38 exportações enviadas
+   E2: 0 de 350 dias prontos; 310 tarefas ativas
+   E2: 40 exportações enviadas
+   E2: 0 de 350 dias prontos; 322 tarefas ativas
+   E2: 28 exportações enviadas
+   E2: 0 de 350 dias prontos; 313 tarefas ativas
+   E2: 37 exportações enviadas
+   E2: 0 de 350 dias prontos; 309 tarefas ativas
+   E2: 41 exportações enviadas
+   E2: 0 de 350 dias prontos; 315 tarefas ativas
+   E2: 35 exportações enviadas
+   E2: 0 de 350 dias prontos; 326 tarefas ativas
+   E2: 24 exportações enviadas
+   E2: 0 de 350 dias prontos; 345 tarefas ativas
+   E2: 5 exportações enviadas
+   E2: 0 de 350 dias prontos; 309 tarefas ativas
+   E2: 41 exportações enviadas
+   E2: 0 de 350 dias prontos; 322 tarefas ativas
+   E2: 28 exportações enviadas
+   E2: 0 de 350 dias prontos; 317 tarefas ativas
+   E2: 33 exportações enviadas
+   E2: 0 de 350 dias prontos; 312 tarefas ativas
+   E2: 38 exportações enviadas
+   E2: 0 de 350 dias prontos; 319 tarefas ativas
+   E2: 31 exportações enviadas
+   E2: 0 de 350 dias prontos; 323 tarefas ativas
+   E2: 27 exportações enviadas
+   E2: 0 de 350 dias prontos; 312 tarefas ativas
+   E2: 38 exportações enviadas
+   E2: 0 de 350 dias prontos; 307 tarefas ativas
+   E2: 43 exportações enviadas
+   E2: 0 de 350 dias prontos; 311 tarefas ativas
+   E2: 39 exportações enviadas
+   E2: 0 de 350 dias prontos; 336 tarefas ativas
+   E2: 14 exportações enviadas
+   E2: 0 de 350 dias prontos; 350 tarefas ativas
+   E2: 0 exportações enviadas
+   E2: 0 de 350 dias prontos; 329 tarefas ativas
+   E2: 21 exportações enviadas
+   E2: 0 de 350 dias prontos; 322 tarefas ativas
+   E2: 28 exportações enviadas
+   E2: 0 de 350 dias prontos; 310 tarefas ativas
+   E2: 40 exportações enviadas
+   E2: 0 de 350 dias prontos; 310 tarefas ativas
+   E2: 40 exportações enviadas
+   E2: 0 de 350 dias prontos; 319 tarefas ativas
+   E2: 31 exportações enviadas
+   E2: 0 de 350 dias prontos; 323 tarefas ativas
+   E2: 27 exportações enviadas
+   E2: 0 de 350 dias prontos; 315 tarefas ativas
+   E2: 35 exportações enviadas
+   E2: 0 de 350 dias prontos; 307 tarefas ativas
+   E2: 43 exportações enviadas
+   E2: 0 de 350 dias prontos; 318 tarefas ativas
+   E2: 32 exportações enviadas
+   E2: 0 de 350 dias prontos; 305 tarefas ativas
+   E2: 45 exportações enviadas
+   E2: 0 de 350 dias prontos; 328 tarefas ativas
+   E2: 22 exportações enviadas
+   E2: 0 de 350 dias prontos; 312 tarefas ativas
+   E2: 38 exportações enviadas
+   E2: 0 de 350 dias prontos; 309 tarefas ativas
+   E2: 41 exportações enviadas
+   E2: 0 de 350 dias prontos; 312 tarefas ativas
+   E2: 38 exportações enviadas
+   E2: 0 de 350 dias prontos; 308 tarefas ativas
+   E2: 42 exportações enviadas
+   E2: 0 de 350 dias prontos; 308 tarefas ativas
+   E2: 42 exportações enviadas
+Tempo desta vez acabou; a próxima retoma daqui.
