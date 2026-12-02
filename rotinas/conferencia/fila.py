@@ -242,7 +242,7 @@ TAREFAS = [
      'cmd': PY + ['pesquisa/sensibilidade_resolucao.py'], 'env': {'RESOLUCAO_ENSAIO': '1'}, 'min': 40, 'so_disparo': True},
     {'id': 'cascata_ensaio', 'nome': 'Ensaio da cascata: E1–E5 em 2 dias reais (SAB_SIM/ENSAIO) e testes da E1 só em janeiro',
      'cmd': ['bash', '-c', f'{" ".join(PY)} pesquisa/cascata/sim.py ensaio && CASCATA_ENSAIO=1 {" ".join(PY)} pesquisa/cascata/testes.py E1'],
-     'min': 90, 'so_disparo': True, 'resultado': 'pesquisa/resultados_cascata/ensaio/E1.md'},
+     'min': 90, 'parcial': True, 'so_disparo': True, 'resultado': 'pesquisa/resultados_cascata/ensaio/E1.md'},
     {'id': 'resolucao', 'nome': 'Sensibilidade à resolução: cada referência na grade do SAB x na resolução nativa',
      'cmd': PY + ['pesquisa/sensibilidade_resolucao.py'], 'min': 30, 'parcial': True,
      'resultado': 'pesquisa/resultados_resolucao/RESULTADOS.md'},

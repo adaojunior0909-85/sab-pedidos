@@ -258,38 +258,54 @@ def ensaio():
     garantir(ee, SIM, 'FOLDER')
     col = f'{SIM}/ENSAIO'
     garantir(ee, col, 'IMAGE_COLLECTION')
-    for i in sorted(existentes(ee, col)):
-        ee.data.deleteAsset(destino_ok(f'{col}/{i}'))
     dias = dias_congelados(ee)
     era = [x for x in dias if x['versao'] == 'provisoria_era5']
     teste = [era[0], [x for x in era if ymd(x)[4:6] == '11'][-1]]
     regiao = ee.FeatureCollection('FAO/GAUL/2015/level0').filter(ee.Filter.eq('ADM0_NAME', 'Brazil')).geometry().bounds()
-    descs = []
+    # [02/12] retomável: a fila de exportações do Earth Engine é a mesma da E1 (centenas de dias); imagem já pronta e
+    # exportação ainda na fila não são refeitas, e o tempo esgotado sai com código 3 (a fila chama de novo)
+    prontos = existentes(ee, col)
+    tarefas = ee.data.getTaskList()
+    ativos = {t['description'].rsplit('_', 1)[0] for t in tarefas
+              if t.get('state') in ('READY', 'RUNNING') and t.get('description', '').startswith('ENSAIO_')}
+    pedidos = []
     for etapa in ETAPAS[1:]:
-        aux = montar_aux(ee, etapa, dias)
+        aux = None
         for x in teste:
-            img = corrigir(ee, ee.Image(f'{SIM}/E0/{x["id"]}'), etapa, x, aux)
             nome = f'{etapa}_{x["id"]}'
-            desc = f'ENSAIO_{nome}_{int(time.time())}'
-            ee.batch.Export.image.toAsset(image=ee.Image(img).set({'ensaio': 1}), description=desc,
+            pedidos.append(nome)
+            if nome in prontos or f'ENSAIO_{nome}' in ativos:
+                continue
+            aux = aux or montar_aux(ee, etapa, dias)
+            img = corrigir(ee, ee.Image(f'{SIM}/E0/{x["id"]}'), etapa, x, aux)
+            ee.batch.Export.image.toAsset(image=ee.Image(img).set({'ensaio': 1}), description=f'ENSAIO_{nome}_{int(time.time())}',
                                           assetId=destino_ok(f'{col}/{nome}'), region=regiao, crs='EPSG:4326',
                                           crsTransform=TRANSFORM, maxPixels=1e13).start()
-            descs.append(desc)
-    print(f'   ensaio: {len(descs)} exportações enviadas', flush=True)
-    fim = time.time() + 40 * 60
-    while time.time() < fim:
-        est = {t['description']: t for t in ee.data.getTaskList() if t.get('description') in descs}
-        falhas = {d_: t.get('error_message', '?') for d_, t in est.items() if t.get('state') in ('FAILED', 'CANCELLED')}
-        if falhas:
-            for d_, m_ in falhas.items():
-                print(f'   ❌ {d_}: {m_[:300]}', flush=True)
-            raise RuntimeError(f'ensaio: {len(falhas)} exportações falharam')
-        ok = sum(t.get('state') == 'COMPLETED' for t in est.values())
-        if ok == len(descs):
+            print(f'   ensaio: enviada {nome}', flush=True)
+    limite = time.time() + 60 * min(float(os.environ.get('TEMPO_MAX_MIN') or 40), 40)
+    while True:
+        prontos = existentes(ee, col)
+        falta = [n for n in pedidos if n not in prontos]
+        if not falta:
             break
-        time.sleep(30)
-    else:
-        raise RuntimeError('ensaio: as exportações não terminaram em 40 min')
+        tarefas = ee.data.getTaskList()
+        ativos = {t['description'].rsplit('_', 1)[0] for t in tarefas if t.get('state') in ('READY', 'RUNNING')}
+        ruins = {}
+        for t in tarefas:
+            d_ = t.get('description', '')
+            if t.get('state') == 'FAILED' and d_.startswith('ENSAIO_') and d_.rsplit('_', 1)[0][7:] in falta \
+                    and d_.rsplit('_', 1)[0] not in ativos:
+                ruins[d_] = t.get('error_message', '?')
+        if ruins:
+            for d_, m_ in ruins.items():
+                print(f'   ❌ {d_}: {m_[:300]}', flush=True)
+            raise RuntimeError(f'ensaio: {len(ruins)} exportações falharam')
+        print(f'   ensaio: {len(pedidos) - len(falta)} de {len(pedidos)} prontas; '
+              f'{sum(t.get("state") in ("READY", "RUNNING") for t in tarefas)} exportações na fila do projeto', flush=True)
+        if time.time() > limite:
+            print('Exportações ainda na fila do Earth Engine; a próxima rodada retoma daqui.', flush=True)
+            raise SystemExit(3)
+        time.sleep(60)
     alvo = {'E1': 'pr_mm', 'E2': 'rs', 'E3': 'u2', 'E4': 'runoff_sup_mm'}
     for etapa in ETAPAS[1:]:
         mudou = False
