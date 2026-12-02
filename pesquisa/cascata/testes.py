@@ -24,7 +24,7 @@ for p in (AQUI, PESQ, RAIZ, os.path.join(PESQ, 'escoamento'), os.path.join(PESQ,
 import estratos as X  # noqa: E402
 import sim as S  # noqa: E402
 
-CACHE = os.path.join(RAIZ, 'grandes', 'cascata')
+CACHE = os.path.join(RAIZ, 'grandes', 'cascata', 'v2')   # [02/12] v2: o cache antigo pode ter tabelas vazias
 SAIDA = S.SAIDA
 ALVO = {'E1': ['pr'], 'E2': ['rs', 'eto'], 'E3': ['u2', 'eto'], 'E4': ['esc'], 'E5': ['solo']}
 NOME_VAR = {'pr': 'precipitação', 'rs': 'radiação solar', 'u2': 'velocidade do vento a 2 m',
@@ -207,6 +207,16 @@ def pontos():
     return p.assign(clima=e['clima'], costa=e['costa'], altitude=e['altitude'])
 
 
+def banda_data(nome):
+    """[02/12] Nome da banda do toBands() → (AAAAMMDD, banda). O SAB_SIM usa ids '26_01_01' (a 1ª versão só aceitava
+    8 dígitos seguidos, não lia nenhuma banda e os testes da E0 e da E1 falhavam com KeyError 's')."""
+    m_ = re.match(r'^(\d{2})_(\d{2})_(\d{2})_(.+)$', nome)
+    if m_:
+        return '20' + m_.group(1) + m_.group(2) + m_.group(3), m_.group(4)
+    m_ = re.match(r'.*?(\d{8})_(.+)$', nome)
+    return (m_.group(1), m_.group(2)) if m_ else None
+
+
 def extrair(ee, colecao, pasta, pts, grupos, anos_meses):
     os.makedirs(pasta, exist_ok=True)
     col = ee.ImageCollection(colecao) if isinstance(colecao, str) else colecao
@@ -227,14 +237,18 @@ def extrair(ee, colecao, pasta, pts, grupos, anos_meses):
                         for f in res:
                             pr = f['properties']
                             for nome, v in pr.items():
-                                m_ = re.match(r'.*?(\d{8})_(.+)$', nome)
-                                if nome != 'codigo' and v is not None and m_:
-                                    L.append((pr['codigo'], m_.group(1), m_.group(2), float(v)))
+                                db = banda_data(nome)
+                                if nome != 'codigo' and v is not None and db:
+                                    L.append((pr['codigo'], db[0], db[1], float(v)))
                     pd.DataFrame(L, columns=['codigo', 'data', 'banda', 'v']).to_csv(arq, index=False)
                 partes.append(pd.read_csv(arq, dtype={'data': str}))
     x = pd.concat(partes, ignore_index=True)
     x['data'] = pd.to_datetime(x.data, format='%Y%m%d', errors='coerce')
-    return x.dropna(subset=['data']).pivot_table(index=['codigo', 'data'], columns='banda', values='v').reset_index()
+    x = x.dropna(subset=['data']).pivot_table(index=['codigo', 'data'], columns='banda', values='v').reset_index()
+    falta = sorted({b for bs in grupos.values() for b in bs} - set(x.columns))
+    if falta:                                                    # [02/12] falha clara em vez de seguir sem o SAB
+        raise RuntimeError(f'extração sem as bandas {falta} ({colecao}): confira o nome das bandas e o cache em {pasta}')
+    return x
 
 
 def bacias_mensal(ee, etapa, ids):
@@ -529,6 +543,9 @@ def sintetico():
     assert set(pc) == {'pr', 'rs', 'u2', 'eto'}, pc.keys()
     assert list(pc['rs'][0].e) == [20.0, 21, 22] and list(pc['rs'][0].s) == [10.0, 11, 12], pc['rs'][0]
     assert list(pc['u2'][0].e) == [1.0, 1, 1] and list(pc['u2'][0].s) == [2.0, 2, 2]
+    assert banda_data('26_01_01_pr_mm') == ('20260101', 'pr_mm')
+    assert banda_data('26_12_16_soil_moisture_0_5cm_m3_m3') == ('20261216', 'soil_moisture_0_5cm_m3_m3')
+    assert banda_data('20260101_pr_mm') == ('20260101', 'pr_mm') and banda_data('codigo') is None
     print('✅ teste sintético dos testes da cascata: ok (estratos, intensidade, qualidade, IC, degraus, estação × SAB)', flush=True)
 
 

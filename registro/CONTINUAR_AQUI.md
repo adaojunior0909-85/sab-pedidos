@@ -12,6 +12,14 @@
 
 
 
+## 02/12, ~11h50 (Brasília): cascata corrigida (id do dia) e E1 refeita (autorizado)
+- Causa única: o id do dia no SAB_SIM é `26_01_01` (fim de `SAB_2026_01_01`), não `20260101`. Os testes não liam
+  nenhuma banda (`KeyError 's'`), a E2 montava data inválida (todas as exportações falhavam, 0 de 350 por 17 h) e a
+  **E1 antiga ficou sem o fator da precipitação** (fator 1,0: cópia da E0).
+- Corrigido (`ymd()` em `sim.py`, `banda_data()` e checagem de bandas em `testes.py`, cache `grandes/cascata/v2`,
+  testes sintéticos). A partir da E1, imagens sem `ids = v2` são apagadas (só no SAB_SIM) e refeitas.
+- Cadeia redisparada desde `cascata_e0_testes` (E1 e E2 refeitas). Leva ~18 h.
+
 ## ⭐ PASSAGEM PARA OUTRA CONTA (01/12/2026, ~12h45 Brasília) — leia primeiro
 **Rodando sozinho no GitHub (não precisa disparar nada):**
 - [01/12, 19h50] Os testes da E0 e da E1 falharam (a radiação solar e o vento têm o mesmo nome no SAB e na estação);

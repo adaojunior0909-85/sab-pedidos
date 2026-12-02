@@ -5,6 +5,7 @@
 import json
 import math
 import os
+import re
 import sys
 import time
 
@@ -44,6 +45,19 @@ def fatores_pr_diarios():
         s = T.diario_preserva(f_mes, 2026)
         out[reg] = {d.strftime('%Y%m%d'): float(v) for d, v in s.items()}
     return out
+
+
+def ymd(x):
+    """[02/12] Data AAAAMMDD de um dia congelado. O id é o fim do system:index do SAB ('SAB_2026_01_01' → '26_01_01'),
+    não AAAAMMDD: a 1ª versão lia d[:4] como ano, então a E1 não achava o fator do dia (ficava 1,0) e a E2 montava uma
+    data inválida (todas as exportações falhavam)."""
+    i = x['id'] if isinstance(x, dict) else x
+    dig = re.sub(r'\D', '', i)
+    if len(dig) == 6:
+        dig = '20' + dig
+    if len(dig) != 8:
+        raise ValueError(f'id de dia inesperado: {i}')
+    return dig
 
 
 def destino_ok(asset_id):
@@ -123,7 +137,7 @@ def k3_do_mes(ee, base, mes):
 def corrigir(ee, img, etapa, info, aux):
     """img: imagem da etapa anterior (todas as bandas de ORDEM); devolve a da etapa."""
     b = {n: img.select(n) for n in ORDEM}
-    d = info['id']
+    d = ymd(info)
     data_str = f'{d[:4]}-{d[4:6]}-{d[6:]}'
     if etapa == 'E1':
         b['pr_mm'] = b['pr_mm'].multiply(regiao_fator(ee, {r: aux['fpr'][r].get(d, 1.0) for r in REG}))
@@ -173,6 +187,25 @@ def existentes(ee, col):
             return out
 
 
+IDS_OK = 'v2'   # [02/12] imagens feitas depois da correção do id do dia (a E1 antiga ficou sem o fator da precipitação)
+
+
+def validos(ee, col):
+    return set(ee.ImageCollection(col).filter(ee.Filter.eq('ids', IDS_OK)).aggregate_array('system:index').getInfo())
+
+
+def apagar_antigos(ee, col):
+    """[02/12, autorizado pelo responsável] Apaga, só dentro do SAB_SIM e só a partir da E1, as imagens feitas antes da
+    correção do id do dia (sem a propriedade ids = v2). Com a correção, a etapa é refeita sozinha."""
+    if col.endswith('/E0'):
+        return
+    velhos = sorted(existentes(ee, col) - validos(ee, col))
+    for i in velhos:
+        ee.data.deleteAsset(destino_ok(f'{col}/{i}'))
+    if velhos:
+        print(f'   {col}: {len(velhos)} imagens antigas apagadas (feitas antes da correção do id do dia)', flush=True)
+
+
 def garantir(ee, path, tipo):
     try:
         ee.data.getAsset(path)
@@ -191,7 +224,10 @@ def exportar(etapa):
     k = ETAPAS.index(etapa)
     anterior = ee.ImageCollection(sp.SAB) if etapa == 'E0' else ee.ImageCollection(f'{SIM}/{ETAPAS[k - 1]}')
     if etapa != 'E0':
+        apagar_antigos(ee, col)
         prontos_ant = existentes(ee, f'{SIM}/{ETAPAS[k - 1]}')
+        if ETAPAS[k - 1] != 'E0':
+            prontos_ant &= validos(ee, f'{SIM}/{ETAPAS[k - 1]}')
         if len(prontos_ant) < len(dias):
             raise RuntimeError(f'a etapa anterior ({ETAPAS[k - 1]}) não está completa: {len(prontos_ant)} de {len(dias)}')
     aux = {}
@@ -205,7 +241,7 @@ def exportar(etapa):
         import d11_extrair as d11
         base = ee.ImageCollection(f'{SIM}/E0')
         aux['k3'] = {m: k3_do_mes(ee, base, m) for m in range(1, 13)
-                     if any(x['id'][4:6] == f'{m:02d}' and x['versao'] == 'provisoria_era5' for x in dias)}
+                     if any(ymd(x)[4:6] == f'{m:02d}' and x['versao'] == 'provisoria_era5' for x in dias)}
         aux['f_rsub'] = {m: d11.fator_rsub(m) for m in range(1, 13)}
     if etapa == 'E5':
         aux['poro'] = porosidade(ee)
@@ -229,7 +265,7 @@ def exportar(etapa):
                     .set('system:time_start', img.get('system:time_start'))
             else:
                 img = corrigir(ee, ee.Image(f'{SIM}/{ETAPAS[k - 1]}/{x["id"]}'), etapa, x, aux)
-            img = ee.Image(img).set({'etapa': etapa, 'etapa_nome': NOMES[etapa], 'simulacao': 'D34'})
+            img = ee.Image(img).set({'etapa': etapa, 'etapa_nome': NOMES[etapa], 'simulacao': 'D34', 'ids': IDS_OK})
             ee.batch.Export.image.toAsset(image=img, description=desc, assetId=destino_ok(f'{col}/{x["id"]}'),
                                           region=regiao, crs='EPSG:4326', crsTransform=TRANSFORM, maxPixels=1e13).start()
             enviados += 1
@@ -259,6 +295,11 @@ def sintetico():
             alvo = 1.0 if reg in ('Norte', 'Sudeste') else B.RAZAO_C3[m][k]
             assert abs(s[s.index.month == m].mean() / alvo - 1) < 0.01, (reg, m)
         assert np.abs(np.diff(np.log(s.to_numpy()))).max() < 0.02, reg       # sem salto > 2% de um dia para o outro
+    assert ymd({'id': '26_01_01'}) == '20260101' and ymd('20261231') == '20261231'
+    arq = os.path.join(SAIDA, 'dias.json')
+    if os.path.exists(arq):                                                  # cada dia congelado acha o seu fator
+        dias = json.load(open(arq))
+        assert all(ymd(x) in f['Sul'] for x in dias), 'dia congelado sem fator da precipitação'
     print('✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)',
           flush=True)
 
