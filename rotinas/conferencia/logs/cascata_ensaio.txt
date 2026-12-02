@@ -1,0 +1,22 @@
+
+===== 02/12/2026 14:52 (Brasília), tentativa 1 =====
+código: commit 1e2c9847d2165047e3574e2c133cb8823a390ae3 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)
+   criado IMAGE_COLLECTION: projects/clima-492922/assets/SAB_SIM/ENSAIO
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   ensaio: 10 exportações enviadas
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/sim.py", line 408, in <module>
+    ensaio() if sys.argv[1] == 'ensaio' else exportar(sys.argv[1])
+    ^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/sim.py", line 292, in ensaio
+    raise RuntimeError('ensaio: as exportações não terminaram em 40 min')
+RuntimeError: ensaio: as exportações não terminaram em 40 min
