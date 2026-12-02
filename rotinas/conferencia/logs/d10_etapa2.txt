@@ -1,0 +1,15 @@
+
+===== 02/12/2026 12:49 (Brasília), tentativa 1 =====
+código: commit 5d3cccea042aa55d599712386b902b5e47dda80d | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético do D10 etapa 2: ok (degrau na grade = DADOS; na referência = REFERÊNCIA; tendência igual = sem quebra; conta em dobro; razões)
+gh: HTTP 503
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/d10/d10_etapa2.py", line 554, in <module>
+    grade()
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/d10/d10_etapa2.py", line 90, in grade
+    restaurar()
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/d10/d10_etapa2.py", line 79, in restaurar
+    subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts/{a["id"]}/zip'], stdout=f, check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gh', 'api', 'repos/adaojunior0909-85/sab-pedidos/actions/artifacts/15490808220/zip']' returned non-zero exit status 1.
