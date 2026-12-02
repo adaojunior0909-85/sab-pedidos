@@ -66,3 +66,65 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
     raise CalledProcessError(retcode, process.args,
 subprocess.CalledProcessError: Command '['gh', 'api', 'repos/adaojunior0909-85/sab-pedidos/actions/artifacts/15484074344/zip']' returned non-zero exit status 1.
+
+===== 02/12/2026 12:33 (Brasília), tentativa 2 =====
+código: commit eace9a09710a79757f23fec17f49d22bea24053c | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético do D27: ok (passo bom mantido; passo que piora outra região é barrado)
+   artefato grandes-46809018214: 0 arquivos novos de d23
+   artefato grandes-46738778658: 0 arquivos novos de d23
+   artefato grandes-46701328561: 0 arquivos novos de d23
+   artefato grandes-46666505484: 0 arquivos novos de d23
+   artefato grandes-46647841799: 0 arquivos novos de d23
+   artefato grandes-46646711299: 0 arquivos novos de d23
+   artefato grandes-46647845479: 0 arquivos novos de d23
+   artefato grandes-46640300931: 0 arquivos novos de d23
+   artefato grandes-46639297980: 0 arquivos novos de d23
+   artefato grandes-46621737645: 0 arquivos novos de d23
+   artefato grandes-46592067349: 0 arquivos novos de d23
+   artefato grandes-46616528362: 0 arquivos novos de d23
+   artefato grandes-46594786778: 0 arquivos novos de d23
+   artefato grandes-46594789652: 0 arquivos novos de d23
+   artefato grandes-46592789812: 0 arquivos novos de d23
+   artefato grandes-46593009055: 0 arquivos novos de d23
+   artefato grandes-46587541549: 0 arquivos novos de d23
+   artefato grandes-46538005322: 0 arquivos novos de d23
+   artefato grandes-46535806132: 0 arquivos novos de d23
+   artefato grandes-46506712210: 0 arquivos novos de d23
+   artefato grandes-46447868124: 0 arquivos novos de d23
+   artefato grandes-46495962814: 0 arquivos novos de d23
+   artefato grandes-46442197142: 0 arquivos novos de d23
+   artefato grandes-46486093270: 0 arquivos novos de d23
+   artefato grandes-46474535517: 0 arquivos novos de d23
+   artefato grandes-46473108252: 0 arquivos novos de d23
+   artefato grandes-46453477454: 0 arquivos novos de d23
+   artefato grandes-46454040377: 0 arquivos novos de d23
+   artefato grandes-46449342743: 0 arquivos novos de d23
+   artefato grandes-46441911468: 0 arquivos novos de d23
+   artefato grandes-46416456893: 0 arquivos novos de d23
+   artefato grandes-46414619043: 0 arquivos novos de d23
+   626 estações; 8,856,823 dias
+# D27: cascata das correções da V1.8, da mais influente para a menos (estações do INMET, 2026)
+
+Ressalva: estas estações entraram na calibração da V1.8 (D6); o teste mostra a interação entre as correções.
+
+## Influência de cada correção (onde ela vale)
+
+| Correção | Dias-estação afetados | Precipitação | Radiação solar | Vento a 2 m | Evapotranspiração de referência | Variáveis derivadas que mudam junto |
+|---|---|---|---|---|---|---|
+| precipitação | 23877 | 12.6% | 0.0% | 0.0% | 0.0% | 7: precipitação efetiva, escoamento superficial, escoamento subsuperficial, evapotranspiração real (T2), déficit hídrico, transpiração, balanço hídrico |
+| radiação solar | 8293 | 0.0% | 5.9% | 0.0% | 4.4% | 4: evapotranspiração de referência, déficit hídrico, teto da evapotranspiração real, transpiração |
+| velocidade do vento a 2 m | 14962 | 0.0% | 0.0% | 17.5% | 2.7% | 3: evapotranspiração de referência, déficit hídrico, teto da evapotranspiração real |
+
+## Cascata (|viés| mensal no Brasil e r diário; tolerância: +3 pontos por região, −0,01 no r)
+
+| Passo | O que entra | precipitação | radiação solar | velocidade do vento a 2 m | evapotranspiração de referência | temperatura máxima do ar | temperatura mínima do ar | umidade relativa do ar | déficit de pressão de vapor | Mantido? |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | atual | 11.5% / 0.42 | 1.2% / 0.78 | 21.0% / 0.52 | 4.7% / 0.84 | 0.7% / 0.93 | 0.8% / 0.88 | 4.1% / 0.80 | 6.9% / 0.83 | ✅ |
+| 1 | + precipitação | 6.1% / 0.42 | 1.2% / 0.78 | 21.0% / 0.52 | 4.7% / 0.84 | 0.7% / 0.93 | 0.8% / 0.88 | 4.1% / 0.80 | 6.9% / 0.83 | ❌ precipitação, Sul: |viés| 0.8% → 8.8% |
+| 2 | + radiação solar | 6.1% / 0.42 | 0.0% / 0.78 | 21.0% / 0.52 | 3.4% / 0.84 | 0.7% / 0.93 | 0.8% / 0.88 | 4.1% / 0.80 | 6.9% / 0.83 | ❌ precipitação, Sul: |viés| 0.8% → 8.8% |
+| 3 | + velocidade do vento | 6.1% / 0.42 | 0.0% / 0.78 | 11.2% / 0.49 | 2.3% / 0.84 | 0.7% / 0.93 | 0.8% / 0.88 | 4.1% / 0.80 | 6.9% / 0.83 | ❌ precipitação, Sul: |viés| 0.8% → 8.8%; velocidade do vento a 2 m: r diário 0.52 → 0.49 |
+
+## Decisão (regras fixadas antes)
+
+**A cascata para no passo 1**: a correção desse passo piora outra variável além da tolerância (ver a tabela).
+
