@@ -1,0 +1,92 @@
+{
+ "extra": {
+  "defasagem auto (dias somados \u00e0 data da esta\u00e7\u00e3o)": -1.0,
+  "defasagem ana (dias somados \u00e0 data da esta\u00e7\u00e3o)": -1.0,
+  "ubRMSE mediano da umidade do solo contra o SMAP L3 (m\u00b3/m\u00b3)": NaN,
+  "dias-ponto com umidade do solo acima da porosidade (%)": 2.7277852465414805,
+  "bacia-meses com escoamento acima da precipita\u00e7\u00e3o (%)": 0.0
+ },
+ "degraus": {
+  "dia a dia \u00b7 pr_mm \u00b7 Centro-Oeste": 1.742130956934801,
+  "dia a dia \u00b7 pr_mm \u00b7 Nordeste": 1.4258496206459887,
+  "dia a dia \u00b7 pr_mm \u00b7 Norte": 0.0,
+  "dia a dia \u00b7 pr_mm \u00b7 Sudeste": 0.43545846996604803,
+  "dia a dia \u00b7 pr_mm \u00b7 Sul": 1.4764242604838682,
+  "dia a dia \u00b7 rs \u00b7 Centro-Oeste": 0.0,
+  "dia a dia \u00b7 rs \u00b7 Nordeste": 0.0,
+  "dia a dia \u00b7 rs \u00b7 Norte": 0.0,
+  "dia a dia \u00b7 rs \u00b7 Sudeste": 0.0,
+  "dia a dia \u00b7 rs \u00b7 Sul": 0.0,
+  "dia a dia \u00b7 u2 \u00b7 Centro-Oeste": 0.0,
+  "dia a dia \u00b7 u2 \u00b7 Nordeste": 0.0,
+  "dia a dia \u00b7 u2 \u00b7 Norte": 0.0,
+  "dia a dia \u00b7 u2 \u00b7 Sudeste": 0.0,
+  "dia a dia \u00b7 u2 \u00b7 Sul": 0.0,
+  "dia a dia \u00b7 et_potencial \u00b7 Centro-Oeste": 0.0,
+  "dia a dia \u00b7 et_potencial \u00b7 Nordeste": 0.0,
+  "dia a dia \u00b7 et_potencial \u00b7 Norte": 0.0,
+  "dia a dia \u00b7 et_potencial \u00b7 Sudeste": 0.0,
+  "dia a dia \u00b7 et_potencial \u00b7 Sul": 0.0,
+  "divisas \u00b7 pr_mm": [
+   13.115034524352673,
+   0.0
+  ],
+  "divisas \u00b7 rs": [
+   0.0,
+   0.0
+  ],
+  "divisas \u00b7 u2": [
+   0.0,
+   0.0
+  ],
+  "divisas \u00b7 et_potencial": [
+   0.0,
+   0.0
+  ],
+  "divisas \u00b7 runoff_sup_mm": [
+   0.0,
+   0.0
+  ],
+  "divisas \u00b7 runoff_sub_mm": [
+   0.0,
+   0.0
+  ],
+  "divisas \u00b7 soil_moisture_0_5cm_m3_m3": [
+   0.0,
+   0.0
+  ],
+  "2025 \u2192 2026 \u00b7 pr_mm \u00b7 Brasil": 11.469467017195175,
+  "2025 \u2192 2026 \u00b7 pr_mm \u00b7 Norte": 1.1404155669200722,
+  "2025 \u2192 2026 \u00b7 pr_mm \u00b7 Nordeste": -4.962766944641118,
+  "2025 \u2192 2026 \u00b7 pr_mm \u00b7 Centro-Oeste": -0.922000387328624,
+  "2025 \u2192 2026 \u00b7 pr_mm \u00b7 Sudeste": 7.610048923629787,
+  "2025 \u2192 2026 \u00b7 pr_mm \u00b7 Sul": 57.25017353561957,
+  "2025 \u2192 2026 \u00b7 rs \u00b7 Brasil": 0.062436763811816925,
+  "2025 \u2192 2026 \u00b7 rs \u00b7 Norte": 14.391079023983297,
+  "2025 \u2192 2026 \u00b7 rs \u00b7 Nordeste": 6.061092988471245,
+  "2025 \u2192 2026 \u00b7 rs \u00b7 Centro-Oeste": 6.261371188764427,
+  "2025 \u2192 2026 \u00b7 rs \u00b7 Sudeste": -4.102247021220336,
+  "2025 \u2192 2026 \u00b7 rs \u00b7 Sul": -8.37074904281994,
+  "2025 \u2192 2026 \u00b7 u2 \u00b7 Brasil": 2.7464125627665315,
+  "2025 \u2192 2026 \u00b7 u2 \u00b7 Norte": -2.1085958166179495,
+  "2025 \u2192 2026 \u00b7 u2 \u00b7 Nordeste": 17.379457243802932,
+  "2025 \u2192 2026 \u00b7 u2 \u00b7 Centro-Oeste": -7.768389440971149,
+  "2025 \u2192 2026 \u00b7 u2 \u00b7 Sudeste": -1.9353525937777727,
+  "2025 \u2192 2026 \u00b7 u2 \u00b7 Sul": -24.96343229778917,
+  "2025 \u2192 2026 \u00b7 et_potencial \u00b7 Brasil": 2.087703351516646,
+  "2025 \u2192 2026 \u00b7 et_potencial \u00b7 Norte": 16.595230904259946,
+  "2025 \u2192 2026 \u00b7 et_potencial \u00b7 Nordeste": 8.923424171939834,
+  "2025 \u2192 2026 \u00b7 et_potencial \u00b7 Centro-Oeste": 6.967111694412479,
+  "2025 \u2192 2026 \u00b7 et_potencial \u00b7 Sudeste": -0.21727490810295041,
+  "2025 \u2192 2026 \u00b7 et_potencial \u00b7 Sul": -33.26401058890285
+ },
+ "qc": {
+  "conv": 0,
+  "auto": 1,
+  "ana": 0
+ },
+ "defasagem": {
+  "auto": -1,
+  "ana": -1
+ }
+}

@@ -1,7 +1,10 @@
 {
  "cascata_ensaio": {
   "tentativas": 3,
-  "situacao": "rodando",
-  "inicio": "02/12 16:13"
+  "situacao": "ok",
+  "inicio": "02/12 16:13",
+  "fim": "02/12 17:21",
+  "minutos": 68,
+  "codigo": 0
  }
 }
