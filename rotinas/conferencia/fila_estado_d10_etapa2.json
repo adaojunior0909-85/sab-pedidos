@@ -1,6 +1,7 @@
 {
  "d10_etapa2": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "02/12 14:52"
  }
 }
