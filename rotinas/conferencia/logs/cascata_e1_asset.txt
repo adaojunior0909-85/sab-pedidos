@@ -192,3 +192,18 @@ Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL
    E1: 0 exportações enviadas
    E1: 350 de 350 dias prontos; 13 tarefas ativas
 ✅ E1 (precipitação): 350 dias no projects/clima-492922/assets/SAB_SIM/E1
+
+===== 02/12/2026 17:31 (Brasília), tentativa 2 =====
+código: commit 1613e9e42c4391d7e2481773c5371ef90a28f390 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   E1: 350 de 350 dias prontos; 0 tarefas ativas
+✅ E1 (precipitação): 350 dias no projects/clima-492922/assets/SAB_SIM/E1
