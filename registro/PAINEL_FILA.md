@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 02/12/2026 14:53, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 02/12/2026 17:31, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -12,7 +12,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | capa_checar_sul | `capa_checar_sul` | ✅ ok | 30/11 18:02 | / Oeste SC / 262 mm / 270 mm / 206 mm / nan mm (0) / |
 | capa_mapa | `capa_mapa` | ✅ ok | 30/11 18:31 | ✅ 2968 células de 0,5°; precipitação 396–3833 mm/ano; Tmax 17.4–34.2 °C; Tmin 6.7–24.6 °C |
 | cascata_e0_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes` | ✅ ok | 01/12 14:17 | ✅ E0 (base (SAB_V1 de 2026, sem correção)): 350 dias no projects/clima-492922/assets/SAB_SIM/E0 |
-| cascata_e0_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ❌ falhou | 02/12 13:04 | - E0 é a base. |
+| cascata_e0_testes | `cascata_e0_testes` | ✅ ok | 02/12 16:36 | - E0 é a base. |
 | cascata_e1_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⏳ rodando | — | ✅ E1 (precipitação): 350 dias no projects/clima-492922/assets/SAB_SIM/E1 |
 | cascata_e1_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes` | ❌ falhou | 02/12 02:55 | KeyError: ['s'] |
 | cascata_e2_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — | Tempo desta vez acabou; a próxima retoma daqui. |
@@ -23,10 +23,10 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | cascata_e4_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
 | cascata_e5_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
 | cascata_e5_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
-| cascata_ensaio | `cascata_ensaio` | ⏳ rodando | — |  |
+| cascata_ensaio | `cascata_ensaio` | ✅ ok | 02/12 17:21 | - E0 é a base. |
 | cascata_historico | `d36_fator_clima_cascata_historico` | ✅ ok | 01/12 11:55 | Dias acima da porosidade por década (H2): 2010s 6.63%, 2020s 5.56%. |
 | censo_escoamento | `censo_escoamento` | ✅ ok | 30/11 11:40 | 2026 grade: 3058 unidades em 1331 s |
-| d10_etapa2 | `d10_etapa2` | ⏳ rodando | — | **5 degrau(s) de DADOS** nas quebras de data desconhecida; as correções aprovadas vão ao responsável como proposta (correção na leitura, K16 |
+| d10_etapa2 | `d10_etapa2` | ✅ ok | 02/12 15:05 | **5 degrau(s) de DADOS** nas quebras de data desconhecida; as correções aprovadas vão ao responsável como proposta (correção na leitura, K16 |
 | d11_extrair | `d11_extrair_d11_metricas` | ✅ ok | 30/11 06:49 | Anos prontos: 38 |
 | d11_metricas | `d11_extrair_d11_metricas` | ✅ ok | 30/11 06:49 | **R2 fator limitado a [0,5; 2]** substitui o R0 (KGE 0.44; R0 0.35). Entra na V1.8 (2026 e previsão) e no SAB_V2, com as auditorias e o OK d |
 | d11s_extrair | `d11s_extrair_d11s_metricas` | ✅ ok | 30/11 08:17 | Anos prontos: 38 |
@@ -96,6 +96,6 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | multifonte_mod16 | `multifonte_mod16` | ✅ ok | 26/11 02:14 | / 1971-1980 / Nordeste / - / -6.9 / 0.92 / -6.3 / 1.00 / - / - / - / -4.4 / 1.00 / |
 | power | `power` | ✅ ok | 26/11 09:31 | pares: 124740 linhas, 1981–2025 |
 | resolucao | `resolucao` | ⏳ rodando | — | ⚠️ modis_terra_lst 2009-10: Computation timed out. |
-| resolucao_ensaio | `resolucao_ensaio` | ⏳ rodando | — |  |
+| resolucao_ensaio | `resolucao_ensaio` | ✅ ok | 02/12 17:06 | **gldas: ainda sem nenhum mês medido** (não entra como irrelevante). |
 
-**Em aberto:** cascata_e0_testes (falhou), cascata_e1_asset (rodando), cascata_e1_testes (falhou), cascata_e2_asset (pendente), cascata_e2_testes (pendente), cascata_e3_asset (pendente), cascata_e3_testes (pendente), cascata_e4_asset (pendente), cascata_e4_testes (pendente), cascata_e5_asset (pendente), cascata_e5_testes (pendente), cascata_ensaio (rodando), d10_etapa2 (rodando), resolucao (rodando), resolucao_ensaio (rodando).
+**Em aberto:** cascata_e1_asset (rodando), cascata_e1_testes (falhou), cascata_e2_asset (pendente), cascata_e2_testes (pendente), cascata_e3_asset (pendente), cascata_e3_testes (pendente), cascata_e4_asset (pendente), cascata_e4_testes (pendente), cascata_e5_asset (pendente), cascata_e5_testes (pendente), resolucao (rodando).
