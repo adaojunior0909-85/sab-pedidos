@@ -673,7 +673,10 @@
  },
  "d10_etapa2": {
   "tentativas": 2,
-  "situacao": "rodando",
-  "inicio": "02/12 12:53"
+  "situacao": "ok",
+  "inicio": "02/12 12:53",
+  "fim": "02/12 14:27",
+  "minutos": 94,
+  "codigo": 0
  }
 }

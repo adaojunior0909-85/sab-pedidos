@@ -13,3 +13,77 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
     raise CalledProcessError(retcode, process.args,
 subprocess.CalledProcessError: Command '['gh', 'api', 'repos/adaojunior0909-85/sab-pedidos/actions/artifacts/15490808220/zip']' returned non-zero exit status 1.
+
+===== 02/12/2026 12:53 (Brasília), tentativa 2 =====
+código: commit b67b4e319514ee6a79535d1a35112b5fe044f9df | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético do D10 etapa 2: ok (degrau na grade = DADOS; na referência = REFERÊNCIA; tendência igual = sem quebra; conta em dobro; razões)
+   grade 1961: 626 estações em 27 s
+   grade 1962: 626 estações em 27 s
+   grade 1963: 626 estações em 24 s
+   grade 1964: 626 estações em 32 s
+   grade 1965: 626 estações em 36 s
+   grade 1966: 626 estações em 37 s
+   grade 1967: 626 estações em 36 s
+   grade 1968: 626 estações em 37 s
+   grade 1969: 626 estações em 37 s
+   grade 1970: 626 estações em 35 s
+   grade 1971: 626 estações em 34 s
+   grade 1972: 626 estações em 27 s
+   grade 1973: 626 estações em 28 s
+   grade 1974: 626 estações em 35 s
+   grade 1975: 626 estações em 32 s
+   grade 1976: 626 estações em 29 s
+   grade 1977: 626 estações em 32 s
+   grade 1978: 626 estações em 31 s
+   grade 1979: 626 estações em 36 s
+   grade 1980: 626 estações em 31 s
+   grade 1981: 626 estações em 56 s
+   grade 1982: 626 estações em 31 s
+   grade 1983: 626 estações em 28 s
+   grade 1984: 626 estações em 40 s
+   grade 1985: 626 estações em 43 s
+   grade 1986: 626 estações em 40 s
+   grade 1987: 626 estações em 41 s
+   grade 1988: 626 estações em 44 s
+   grade 1989: 626 estações em 35 s
+   grade 1990: 626 estações em 35 s
+   grade 1991: 626 estações em 49 s
+   grade 1992: 626 estações em 40 s
+   grade 1993: 626 estações em 60 s
+   grade 1994: 626 estações em 58 s
+   grade 1995: 626 estações em 41 s
+   grade 1996: 626 estações em 39 s
+   grade 1997: 626 estações em 43 s
+   grade 1998: 626 estações em 36 s
+   grade 1999: 626 estações em 31 s
+   grade 2000: 1313 estações em 70 s
+   grade 2001: 1313 estações em 80 s
+   grade 2002: 1313 estações em 75 s
+   grade 2003: 1313 estações em 68 s
+   grade 2004: 1313 estações em 84 s
+   grade 2005: 1313 estações em 88 s
+   grade 2006: 1313 estações em 83 s
+   grade 2007: 1313 estações em 72 s
+   grade 2008: 1313 estações em 73 s
+   grade 2009: 1313 estações em 67 s
+   grade 2010: 1313 estações em 79 s
+   grade 2011: 1313 estações em 88 s
+   grade 2012: 1313 estações em 67 s
+   grade 2013: 1313 estações em 75 s
+   grade 2014: 1313 estações em 66 s
+   grade 2015: 1313 estações em 74 s
+   grade 2016: 1313 estações em 72 s
+   grade 2017: 1313 estações em 70 s
+   grade 2018: 1313 estações em 96 s
+   grade 2019: 1313 estações em 73 s
+   grade 2020: 1313 estações em 81 s
+   grade 2021: 1313 estações em 97 s
+   grade 2022: 1313 estações em 90 s
+   grade 2023: 1313 estações em 111 s
+   grade 2024: 1313 estações em 95 s
+   grade 2025: 1313 estações em 89 s
+   grade 2026: 1313 estações em 77 s
+✅ D10 etapa 2: grade pronta
+## Decisão (seção 6, fixada antes)
+
+**5 degrau(s) de DADOS** nas quebras de data desconhecida; as correções aprovadas vão ao responsável como proposta (correção na leitura, K16). Já decidido e não reaberto: a precipitação de 2020–2025 (D1) e o histórico sem degrau em 2020 nas automáticas (D6-H), salvo família nova marcando DADOS.
