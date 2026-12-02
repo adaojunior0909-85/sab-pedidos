@@ -37,8 +37,9 @@
   "inicio": "25/11 04:15"
  },
  "resolucao": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "02/12 12:28"
  },
  "multifonte_gldas21": {
   "tentativas": 1,
@@ -455,6 +456,14 @@
   "minutos": 0,
   "codigo": 1
  },
+ "d33_parnaiba": {
+  "situacao": "ok",
+  "tentativas": 1,
+  "inicio": "01/12 09:37",
+  "fim": "01/12 09:50",
+  "minutos": 13,
+  "codigo": 0
+ },
  "d12_opcoes": {
   "tentativas": 3,
   "situacao": "falhou",
@@ -546,10 +555,6 @@
   "minutos": 5,
   "codigo": 0
  },
- "d32_sul_ana": {
-  "situacao": "pendente",
-  "tentativas": 0
- },
  "d24_dados": {
   "situacao": "ok",
   "tentativas": 1,
@@ -566,13 +571,9 @@
   "situacao": "pendente",
   "tentativas": 0
  },
- "d33_parnaiba": {
-  "situacao": "ok",
-  "tentativas": 1,
-  "inicio": "01/12 09:37",
-  "fim": "01/12 09:50",
-  "minutos": 13,
-  "codigo": 0
+ "d32_sul_ana": {
+  "situacao": "pendente",
+  "tentativas": 0
  },
  "cascata_e0_asset": {
   "situacao": "rodando",
