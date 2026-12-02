@@ -1,5 +1,7 @@
 {
  "extra": {
+  "defasagem auto (dias somados \u00e0 data da esta\u00e7\u00e3o)": 0.0,
+  "defasagem ana (dias somados \u00e0 data da esta\u00e7\u00e3o)": 0.0,
   "ubRMSE mediano da umidade do solo contra o SMAP L3 (m\u00b3/m\u00b3)": 0.06200995159971165,
   "dias-ponto com umidade do solo acima da porosidade (%)": 5.516322002008083,
   "bacia-meses com escoamento acima da precipita\u00e7\u00e3o (%)": 2.3400936037441498
@@ -31,8 +33,12 @@
   "2025 \u2192 2026 \u00b7 et_potencial \u00b7 Sul": -33.26401058890285
  },
  "qc": {
-  "conv": 64,
-  "auto": 237,
+  "conv": 63,
+  "auto": 239,
   "ana": 10
+ },
+ "defasagem": {
+  "auto": 0,
+  "ana": 0
  }
 }

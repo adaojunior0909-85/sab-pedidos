@@ -1,7 +1,10 @@
 {
  "cascata_e0_testes": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "02/12 16:28"
+  "inicio": "02/12 16:28",
+  "fim": "02/12 16:36",
+  "minutos": 8,
+  "codigo": 0
  }
 }
