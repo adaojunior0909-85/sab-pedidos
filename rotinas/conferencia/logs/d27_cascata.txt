@@ -44,3 +44,25 @@ Ressalva: estas estações entraram na calibração da V1.8 (D6); o teste mostra
 
 **A cascata para no passo 1**: a correção desse passo piora outra variável além da tolerância (ver a tabela).
 
+
+===== 02/12/2026 12:32 (Brasília), tentativa 1 =====
+código: commit c31a5b35af6459af59d46e23bb8d4a0beaa80e2a | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético do D27: ok (passo bom mantido; passo que piora outra região é barrado)
+   artefato grandes-46809018214: 1545 arquivos novos de d23
+   artefato grandes-46738778658: 0 arquivos novos de d23
+   artefato grandes-46701328561: 0 arquivos novos de d23
+   artefato grandes-46666505484: 0 arquivos novos de d23
+   artefato grandes-46647841799: 0 arquivos novos de d23
+   artefato grandes-46646711299: 0 arquivos novos de d23
+   artefato grandes-46647845479: 0 arquivos novos de d23
+gh: HTTP 503
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/d27_cascata.py", line 163, in <module>
+    main()
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/d27_cascata.py", line 79, in main
+    d17_pixels.restaurar()
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/chuva/d17_pixels.py", line 55, in restaurar
+    subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts/{a["id"]}/zip'], stdout=f, check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gh', 'api', 'repos/adaojunior0909-85/sab-pedidos/actions/artifacts/15484074344/zip']' returned non-zero exit status 1.
