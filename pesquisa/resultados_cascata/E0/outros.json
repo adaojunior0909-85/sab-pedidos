@@ -5,7 +5,30 @@
   "bacia-meses com escoamento acima da precipita\u00e7\u00e3o (%)": 2.3400936037441498
  },
  "degraus": {
-  "2025 \u2192 2026: n\u00e3o deu": "extra\u00e7\u00e3o sem as bandas ['et_potencial', 'pr_mm', 'rs', 'u2'] (ee.ImageCollection({\n  \"functionInvocationValue\": {\n    \"functionName\": \"Collection.map\""
+  "2025 \u2192 2026 \u00b7 pr_mm \u00b7 Brasil": 9.10179519223353,
+  "2025 \u2192 2026 \u00b7 pr_mm \u00b7 Norte": 1.1404155669200722,
+  "2025 \u2192 2026 \u00b7 pr_mm \u00b7 Nordeste": -17.260840631354558,
+  "2025 \u2192 2026 \u00b7 pr_mm \u00b7 Centro-Oeste": -8.49833735103241,
+  "2025 \u2192 2026 \u00b7 pr_mm \u00b7 Sudeste": 7.5401781506044045,
+  "2025 \u2192 2026 \u00b7 pr_mm \u00b7 Sul": 52.551926606845875,
+  "2025 \u2192 2026 \u00b7 rs \u00b7 Brasil": 0.062436763811816925,
+  "2025 \u2192 2026 \u00b7 rs \u00b7 Norte": 14.391079023983297,
+  "2025 \u2192 2026 \u00b7 rs \u00b7 Nordeste": 6.061092988471245,
+  "2025 \u2192 2026 \u00b7 rs \u00b7 Centro-Oeste": 6.261371188764427,
+  "2025 \u2192 2026 \u00b7 rs \u00b7 Sudeste": -4.102247021220336,
+  "2025 \u2192 2026 \u00b7 rs \u00b7 Sul": -8.37074904281994,
+  "2025 \u2192 2026 \u00b7 u2 \u00b7 Brasil": 2.7464125627665315,
+  "2025 \u2192 2026 \u00b7 u2 \u00b7 Norte": -2.1085958166179495,
+  "2025 \u2192 2026 \u00b7 u2 \u00b7 Nordeste": 17.379457243802932,
+  "2025 \u2192 2026 \u00b7 u2 \u00b7 Centro-Oeste": -7.768389440971149,
+  "2025 \u2192 2026 \u00b7 u2 \u00b7 Sudeste": -1.9353525937777727,
+  "2025 \u2192 2026 \u00b7 u2 \u00b7 Sul": -24.96343229778917,
+  "2025 \u2192 2026 \u00b7 et_potencial \u00b7 Brasil": 2.087703351516646,
+  "2025 \u2192 2026 \u00b7 et_potencial \u00b7 Norte": 16.595230904259946,
+  "2025 \u2192 2026 \u00b7 et_potencial \u00b7 Nordeste": 8.923424171939834,
+  "2025 \u2192 2026 \u00b7 et_potencial \u00b7 Centro-Oeste": 6.967111694412479,
+  "2025 \u2192 2026 \u00b7 et_potencial \u00b7 Sudeste": -0.21727490810295041,
+  "2025 \u2192 2026 \u00b7 et_potencial \u00b7 Sul": -33.26401058890285
  },
  "qc": {
   "conv": 64,
