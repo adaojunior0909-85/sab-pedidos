@@ -12,6 +12,43 @@
 
 
 
+## 📋 LISTA ÚNICA DO QUE FALTA (02/12, ~13h40 Brasília) — leia primeiro
+Atualizada a cada mudança; cada alteração também vai para `registro/AUDITORIA_PROJETO.md`.
+
+**A. Rodando ou para refazer no GitHub (branch validacoes-2)**
+1. Cascata 2026 (D34): E0 asset ok; E1 asset refeito (350/350, ids v2). **Testes da E0 falharam 3×** (id da bacia
+   em texto no geojson × número na vazão → `bacias.csv` vazio → `EmptyDataError`); corrigido em 02/12 e redisparado
+   à parte (`so=cascata_e0_testes`). A cadeia segue E1 asset → E1 testes → E2 … E5 (já com a correção). Faltam os
+   vereditos E0–E5 em `pesquisa/resultados_cascata/VEREDITOS.md`.
+2. Resolução (MODIS × grade, `so=resolucao`): laço infinito corrigido (eb4b6c8); rodada de 02/12 12h27 ainda sem
+   resultado conferido.
+3. D10 etapa 2 (EA/EC, quebras na grade × TerraClimate/ERA5-Land): 1ª tentativa caiu num HTTP 503 do GitHub ao baixar
+   artefato; o download agora tenta 4× e pula o artefato. O restante do escopo do D10 fica para depois da etapa 2.
+4. K26 rodadas 9–11 (décadas 2001–2025), na `main`, janela das 7h–22h50. Única K que falta rodar.
+5. Falhas antigas sem nova tentativa marcada: `decisiva_d3`, `d12_extrair`, `d12_opcoes`, `d13_v4`, `d15_analise`
+   (estado "falhou" no arquivo da fila) e `d33_parnaiba` pendente; conferir se ainda importam antes de refazer.
+
+**B. Esperando dado ou tempo**
+6. D15 fase 2 (temperatura do solo e da folha com as entradas da previsão GFS): espera ≥ 30 dias de fotografias.
+7. D18 (UR e VPD da previsão × estações): protocolo fixado; espera os dados de dezembro do INMET.
+
+**C. Decisões do responsável** (quadro de evidências do D35; nenhuma tomada por régua)
+8. D12: adotar o M2 (escoamento treinado)? Veto do Parnaíba caiu no D33 (2026: 50,7% → 44,5%).
+9. D21: fusão com pluviômetros (F2) só no Sul e Sudeste? (Sul: correlação 0,49 → 0,81.)
+10. D17: X2c (p99 38,1% → 34,6%, a 1 ponto) ou manter X1 com aviso?
+11. D36: precipitação da V1.8 por região ou por clima/pixel?
+12. Escoamento E3 + R2 no histórico (Brasil KGE 0,32 → 0,43; Nordeste −0,09 → −0,17).
+13. D26: degraus nas bordas (o que fazer com eles).
+14. Trocar o nome "chuva" por "precipitação" onde ainda aparece.
+15. D27 refeito (pareado): a cascata para no passo 1 (precipitação Brasil 11,5% → 6,1%; vento 21,0% → 11,2%;
+    Sul 0,8% → 8,8%). Só leitura; entra no quadro do D35.
+16. No fim: pacote V1.8 (2026 + previsão) e SAB_V2 (histórico) — exige "pode gravar".
+
+**D. Fora do repositório** (detalhe em `registro/INVENTARIO_FORA_DO_REPOSITORIO.md`)
+17. `SAB_entrega_final_2026-11-29.zip` (284 MB) não conferido; falta a lista de arquivos.
+18. Código da K1–K7 no computador; resultados da K8–K25 em `SAB_RESULTADOS_TESE` (zips no Drive).
+19. Notebooks Untitled8–22 do Drive não lidos; `SAB_config` e o cache da K9A seguem só no Drive.
+
 ## 02/12, ~13h05 (Brasília): inventário do que estava fora do repositório (autorizado)
 - Novo `registro/INVENTARIO_FORA_DO_REPOSITORIO.md`: situação de cada K (código, resultado, teste) e o que está no Drive.
 - Copiados do Drive para `registro/drive_colab_2026-12-02/`: Cancelamento, 7-Auditoria valores, NOAA RONI, K16 v3 e

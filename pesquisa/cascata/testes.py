@@ -10,6 +10,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import sys
 import zipfile
 
@@ -171,6 +172,19 @@ def pares_conv(v_c, est):
 
 
 # ---------------------------------------------------------------- dados
+
+def baixar_artefato(repo, art_id, z, tentativas=4):
+    """Baixa o zip de um artefato; o GitHub às vezes responde 503, então tenta de novo com espera."""
+    for k in range(tentativas):
+        with open(z, 'wb') as f:
+            r = subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts/{art_id}/zip'], stdout=f)
+        if r.returncode == 0 and zipfile.is_zipfile(z):
+            return True
+        time.sleep(15 * (k + 1))
+    if os.path.exists(z):
+        os.remove(z)
+    return False
+
 def restaurar(pastas):
     if os.environ.get('GITHUB_ACTIONS') != 'true':
         return
@@ -180,8 +194,9 @@ def restaurar(pastas):
     for a in sorted(arts, key=lambda a: a['created_at'], reverse=True):
         z = os.path.join(RAIZ, 'grandes', 'art.zip')
         os.makedirs(os.path.dirname(z), exist_ok=True)
-        with open(z, 'wb') as f:
-            subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts/{a["id"]}/zip'], stdout=f, check=True)
+        if not baixar_artefato(repo, a['id'], z):
+            print(f'artefato {a["id"]} não baixou depois de 4 tentativas; segue sem ele', flush=True)
+            continue
         with zipfile.ZipFile(z) as zz:
             for nome in zz.namelist():
                 if nome.split('/')[0] in pastas and not os.path.exists(os.path.join(RAIZ, 'grandes', nome)):
@@ -253,10 +268,21 @@ def extrair(ee, colecao, pasta, pts, grupos, anos_meses):
 
 def bacias_mensal(ee, etapa, ids):
     arq = os.path.join(CACHE, etapa, 'bacias.csv')
+    ids = {int(i) for i in ids}
     if os.path.exists(arq):
-        return pd.read_csv(arq)
+        try:
+            b = pd.read_csv(arq)
+            if len(b):
+                return b
+        except pd.errors.EmptyDataError:
+            pass
+        os.remove(arq)                                      # cache vazio de rodada anterior: refaz
     g = json.load(open(os.path.join(PESQ, 'dados', 'camels_d12', 'bacias.geojson')))['features']
-    feats = [ee.Feature(ee.Geometry(f['geometry']), {'id': f['properties']['id']}) for f in g if f['properties']['id'] in ids]
+    # o id no geojson é texto ('10500000') e na vazão é número: compara sempre como inteiro
+    feats = [ee.Feature(ee.Geometry(f['geometry']), {'id': int(f['properties']['id'])}) for f in g
+             if int(f['properties']['id']) in ids]
+    if not feats:
+        raise RuntimeError(f'nenhuma bacia do geojson casa com os {len(ids)} ids da vazão de 2026')
     col = ee.ImageCollection(f'{S.SIM}/{etapa}')
     L = []
     for mes in range(1, 13):
@@ -271,6 +297,9 @@ def bacias_mensal(ee, etapa, ids):
             L += [{'id': f['properties']['id'], 'mes': mes, **{k: f['properties'].get(k) for k in
                                                                 ('pr_mm', 'runoff_sup_mm', 'runoff_sub_mm')}} for f in res]
     b = pd.DataFrame(L)
+    if b.empty:
+        raise RuntimeError(f'{etapa}: nenhuma média de bacia saiu do Earth Engine')
+    b['id'] = b.id.astype(int)
     os.makedirs(os.path.dirname(arq), exist_ok=True)
     b.to_csv(arq, index=False)
     return b

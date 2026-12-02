@@ -65,6 +65,19 @@ def mensal_estacoes():
 
 
 # ------------------------------------------------------------------ grade (Earth Engine)
+
+def baixar_artefato(repo, art_id, z, tentativas=4):
+    """Baixa o zip de um artefato; o GitHub às vezes responde 503, então tenta de novo com espera."""
+    for k in range(tentativas):
+        with open(z, 'wb') as f:
+            r = subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts/{art_id}/zip'], stdout=f)
+        if r.returncode == 0 and zipfile.is_zipfile(z):
+            return True
+        time.sleep(15 * (k + 1))
+    if os.path.exists(z):
+        os.remove(z)
+    return False
+
 def restaurar():
     """Junta os artefatos grandes-* anteriores (só no GitHub), como a cascata."""
     if os.environ.get('GITHUB_ACTIONS') != 'true':
@@ -75,8 +88,9 @@ def restaurar():
     for a in sorted(arts, key=lambda a: a['created_at'], reverse=True):
         z = os.path.join(RAIZ, 'grandes', 'art.zip')
         os.makedirs(os.path.dirname(z), exist_ok=True)
-        with open(z, 'wb') as f:
-            subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts/{a["id"]}/zip'], stdout=f, check=True)
+        if not baixar_artefato(repo, a['id'], z):
+            print(f'artefato {a["id"]} não baixou depois de 4 tentativas; segue sem ele', flush=True)
+            continue
         with zipfile.ZipFile(z) as zz:
             for nome in zz.namelist():
                 if nome.split('/')[0] == 'd10' and not os.path.exists(os.path.join(RAIZ, 'grandes', nome)):
