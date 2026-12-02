@@ -123,3 +123,19 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/generic.py", line 1708, in _get_label_or_level_values
     raise KeyError(key)
 KeyError: 'id'
+
+===== 02/12/2026 12:32 (Brasília), tentativa 2 =====
+código: commit 163b13aa9506f291254d1260a642261f1b31a48d | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético dos testes da cascata: ok (estratos, intensidade, qualidade, IC, degraus, estação × SAB)
+gh: HTTP 503
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/testes.py", line 556, in <module>
+    relatar(e, *medir_etapa(e))
+                ^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/testes.py", line 299, in medir_etapa
+    restaurar({'d23', 'd24', 'd32', 'd33', 'cascata', os.path.relpath(B13.GRANDES, os.path.join(RAIZ, 'grandes')).split('/')[0]})
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/testes.py", line 184, in restaurar
+    subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts/{a["id"]}/zip'], stdout=f, check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gh', 'api', 'repos/adaojunior0909-85/sab-pedidos/actions/artifacts/15460554416/zip']' returned non-zero exit status 1.
