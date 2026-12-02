@@ -4,7 +4,10 @@
 #            (pesquisa/dados/capa_mapa_medias.npz; ETo de Hargreaves-Samani com Tmax e Tmin médias e Ra anual médio):
 #            semiárido (< 0,5) · subúmido seco (0,5–0,65) · subúmido úmido (0,65–1,0) · úmido (1,0–1,5) · muito úmido (≥ 1,5)
 #   altitude < 200 m · 200–500 m · 500–800 m · ≥ 800 m
-#   costa    litoral (< 100 km do mar, pela máscara de terra da grade do SAB) · interior
+#   costa    litoral (< 100 km do mar) · interior. [02/12, auditoria item 8] 'mar' = fora da terra da grade e a leste do
+#            Brasil na mesma linha (ao norte só a leste de 51,5° O, por causa das Guianas) ou ao norte dele na mesma
+#            coluna a leste de 51,5° O. Antes era a distância a qualquer pixel fora do Brasil: Foz do Iguaçu, Uruguaiana,
+#            Corumbá, Tabatinga e Ponta Porã saíam 'litoral'.
 #   estacao  DJF · MAM · JJA · SON (do mês)
 import os
 
@@ -49,8 +52,21 @@ def grade():
         ra = np.repeat(ra_anual(lat)[:, None], n, 1)
         eto = 0.0023 * 0.408 * ra * ((tx + tn) / 2 + 17.8) * np.sqrt(np.clip(tx - tn, 0, None)) * 365
         terra = np.isfinite(pr)
-        _GRADE.update(ai=pr / eto, terra=terra, dist_km=distance_transform_edt(terra) * 11.1)
+        _GRADE.update(ai=pr / eto, terra=terra, dist_km=distance_transform_edt(~mascara_mar(terra)) * 11.1)
     return _GRADE
+
+
+def mascara_mar(terra):
+    n = terra.shape[0]
+    lon = TRANSFORM[2] + (np.arange(n) + 0.5) * TRANSFORM[0]
+    lat = TRANSFORM[5] + (np.arange(n) + 0.5) * TRANSFORM[4]
+    J, I = np.meshgrid(np.arange(n), np.arange(n))
+    LON, LAT = np.meshgrid(lon, lat)
+    maxj = np.where(terra.any(1), np.where(terra, J, -1).max(1), n)
+    mini = np.where(terra.any(0), np.where(terra, I, n).min(0), -1)
+    leste = (J > maxj[:, None]) & ((LAT < 2) | (LON > -51.5))
+    norte = (I < mini[None, :]) & (LON > -51.5)
+    return ~terra & (leste | norte)
 
 
 def ij(lat, lon):
@@ -77,6 +93,8 @@ def sintetico():
     e = estratos([-9.0, -3.1, -25.4], [-40.5, -60.0, -49.3], [400, 50, 900])
     assert e['clima'][0] in ('semiárido', 'subúmido seco'), e          # Petrolina
     assert e['clima'][1] in ('úmido', 'muito úmido'), e               # Manaus
+    f = estratos([-25.5, -29.75, -19.0, -4.25, -22.53, -22.9, -33.69, -8.05], [-54.6, -57.08, -57.65, -69.94, -55.73, -43.2, -53.46, -34.95])
+    assert list(f['costa']) == ['interior'] * 5 + ['litoral'] * 3, f['costa']      # fronteira seca não é litoral
     assert e['costa'][1] == 'interior' and list(e['altitude']) == ['200–500 m', '< 200 m', '≥ 800 m'], e
     print('✅ teste sintético dos estratos: ok (aridez, costa, altitude)', flush=True)
 

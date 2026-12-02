@@ -12,21 +12,26 @@
 
 
 
-## 📋 LISTA ÚNICA DO QUE FALTA (02/12, ~13h40 Brasília) — leia primeiro
+## 📋 LISTA ÚNICA DO QUE FALTA (02/12, ~15h30 Brasília) — leia primeiro
 Atualizada a cada mudança; cada alteração também vai para `registro/AUDITORIA_PROJETO.md`.
 
 **A. Rodando ou para refazer no GitHub (branch validacoes-2)**
-1. Cascata 2026 (D34): E0 asset ok; E1 asset refeito (350/350, ids v2). **Testes da E0 falharam 3×** (id da bacia
-   em texto no geojson × número na vazão → `bacias.csv` vazio → `EmptyDataError`); corrigido em 02/12 e redisparado
-   à parte (`so=cascata_e0_testes`). A cadeia segue E1 asset → E1 testes → E2 … E5 (já com a correção). Faltam os
-   vereditos E0–E5 em `pesquisa/resultados_cascata/VEREDITOS.md`.
-2. Resolução (MODIS × grade, `so=resolucao`): laço infinito corrigido (eb4b6c8); rodada de 02/12 12h27 ainda sem
-   resultado conferido.
-3. D10 etapa 2 (EA/EC, quebras na grade × TerraClimate/ERA5-Land): 1ª tentativa caiu num HTTP 503 do GitHub ao baixar
-   artefato; o download agora tenta 4× e pula o artefato. O restante do escopo do D10 fica para depois da etapa 2.
+1. Cascata 2026 (D34): E0 asset ok. Testes da E0 passaram 2× (13h49 e 14h31), mas serão refeitos com o pacote
+   da auditoria (só dias ERA5, defasagem escolhida, litoral corrigido). **E1 asset: NÃO confirmado** — o "350/350"
+   anotado antes era do LOG de 01/12; a E1 está sendo refeita desde 13h05 (imagens sem `ids = v2` apagadas).
+   Antes de soltar E1 → E5: ensaio curto `so=cascata_ensaio` (E1–E5 em 2 dias reais + testes da E1 em janeiro).
+2. Resolução (`so=resolucao`): o MODIS Terra seguiu esgotando o tempo em todo mês mesmo com eb4b6c8 (2003–2009 sem
+   nenhum mês). Pacote 02/12: tentativas por pedido (grade e cada estado), 1 estado por pedido no MODIS, região sem
+   valor nativo se faltar estado, "incompleto" no resumo. Antes: ensaio `so=resolucao_ensaio` (1 mês por fonte).
+3. D10 etapa 2: **concluída 14h27** (`pesquisa/resultados_d10/ETAPA2.md`: 5 degraus de DADOS, todos no vento a 2 m;
+   EA: vento do Nordeste DADOS, +20,5% S1 e +19,3% S2). Refeita só a análise com 2026 até outubro (sem dias GFS).
 4. K26 rodadas 9–11 (décadas 2001–2025), na `main`, janela das 7h–22h50. Única K que falta rodar.
 5. Falhas antigas sem nova tentativa marcada: `decisiva_d3`, `d12_extrair`, `d12_opcoes`, `d13_v4`, `d15_analise`
    (estado "falhou" no arquivo da fila) e `d33_parnaiba` pendente; conferir se ainda importam antes de refazer.
+
+**Pacote da auditoria ponta a ponta (02/12, "pode" 14h40)** — `/mnt/project-files/auditoria/AUDITORIA_PONTA_A_PONTA_2026-12-02.md`
+(20 itens). Aplicado: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (parcial: falha clara, ainda baixa todos os artefatos), 11, 12, 13,
+14, 16, 17, 18, 19, 20; 15 (K26 9–11 disparada no main às 14h41). Detalhe em `registro/AUDITORIA_PROJETO.md`.
 
 **B. Esperando dado ou tempo**
 6. D15 fase 2 (temperatura do solo e da folha com as entradas da previsão GFS): espera ≥ 30 dias de fotografias.

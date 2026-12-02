@@ -1,7 +1,11 @@
 # Andamento das auditorias e correções do SAB
 
-Atualizado em **02/12/2026, ~13h35 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
+Atualizado em **02/12/2026, ~15h30 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
+
+**02/12, tarde:** pacote da auditoria ponta a ponta aplicado (cascata, fila, D10, resolução; detalhe na auditoria).
+D10 etapa 2 concluída (5 degraus de DADOS, todos no vento a 2 m). K26 rodadas 9–11 disparadas no main. Ensaios curtos
+com dados reais antes de soltar a cascata E1 → E5 e a resolução.
 
 **02/12:** inventário do que estava fora do repositório (commit c44fe84): `registro/INVENTARIO_FORA_DO_REPOSITORIO.md`,
 5 notebooks do Drive em `registro/drive_colab_2026-12-02/` e `entrega/extras/teste_k25.py` (passou). Cascata corrigida

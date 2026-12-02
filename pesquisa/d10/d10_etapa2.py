@@ -30,6 +30,7 @@ GRANDES = os.path.join(RAIZ, 'grandes', 'd10')
 SAIDA = os.path.join(PESQ, 'resultados_d10')
 DEC = os.path.join(PESQ, 'resultados_decisiva')
 SEMENTE = 20261130
+ULTIMO_MES_ERA5_2026 = 10     # último mês inteiro de ERA5 no SAB de 2026 congelado (ERA5 até 23/11; pesquisa/resultados_cascata/dias.json)
 REGIOES = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul']
 # variável: (banda do SAB, aditiva?, tolerância T da seção 6; nas razões T em fração)
 VARS = {'tmax': ('tmax_C', True, 0.5), 'tmin': ('tmin_C', True, 0.5), 'ur': ('RH', True, 3.0),
@@ -78,10 +79,14 @@ def baixar_artefato(repo, art_id, z, tentativas=4):
         os.remove(z)
     return False
 
+_RESTAURADO = []
+
+
 def restaurar():
     """Junta os artefatos grandes-* anteriores (só no GitHub), como a cascata."""
-    if os.environ.get('GITHUB_ACTIONS') != 'true':
+    if os.environ.get('GITHUB_ACTIONS') != 'true' or _RESTAURADO:
         return
+    _RESTAURADO.append(1)                                       # [02/12, auditoria item 10] baixa uma vez só
     repo = os.environ['GITHUB_REPOSITORY']
     r = subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts?per_page=100'], capture_output=True, text=True)
     arts = [a for a in json.loads(r.stdout or '{}').get('artifacts', []) if a['name'].startswith('grandes-') and not a['expired']]
@@ -142,6 +147,8 @@ def grade():
             for var, (b, _, _) in VARS.items():
                 col = sab.select(b)
                 bandas.append((col.sum() if var == 'chuva' else col.mean()).rename(f'br_{var}_{m}'))
+            if ano == 2026 and m > ULTIMO_MES_ERA5_2026:
+                continue                                    # [02/12, auditoria item 1] sem ERA5 inteiro: mês fora
             er = e5.filterDate(ini, fim).map(era_dia)
             for var in ('tmax', 'tmin', 'ur', 'vpd', 'u2', 'rs'):
                 bandas.append(er.select(var).mean().rename(f'era5_{var}_{m}'))
@@ -386,6 +393,9 @@ def analise():
     st = mensal_estacoes()
     gr = pd.concat(pd.read_csv(a) for a in sorted(glob.glob(os.path.join(GRANDES, 'grade_*.csv.gz'))))
     tab = montar(st, gr, est)
+    # [02/12, auditoria item 1] 2026 só nos meses inteiros de ERA5: o SAB congelado tem ERA5 até 23/11 e previsão GFS
+    # depois (novembro e dezembro ficam fora do EA e das séries)
+    tab = tab[~((tab.ano == 2026) & (tab.mes > ULTIMO_MES_ERA5_2026))]
     os.makedirs(SAIDA, exist_ok=True)
     L = ['# D10, etapa 2: degraus no histórico do SAB (8 variáveis medidas nas estações)', '',
          f'Protocolo `pesquisa/PROTOCOLO_D10_EMENDAS.md` (fixado em 30/11/2026). Rodado em {time.strftime("%d/%m/%Y %H:%M")} UTC. '
@@ -403,9 +413,10 @@ def analise():
             m26 = d[d.ano == 2026].groupby('codigo').agg(D=('D', 'mean'), meses=('mes', lambda s: set(s)))
             for reg in REGIOES + ['Brasil']:
                 dd = d if reg == 'Brasil' else d[d.regiao == reg]
+                cods = set(dd.codigo)                       # [02/12, auditoria item 19] uma vez por região
                 vals = []
                 for cod, r in m26.iterrows():
-                    if cod not in set(dd.codigo):
+                    if cod not in cods:
                         continue
                     base = dd[(dd.codigo == cod) & dd.ano.between(2021, 2025) & dd.mes.isin(r.meses)]
                     if base.ano.nunique() >= 3:

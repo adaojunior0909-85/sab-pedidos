@@ -42,17 +42,37 @@ def tol(var):
                      'soil_moisture_0_100cm_m3_m3': 0.004, 'smap_0_5cm': 0.004, 'agua_solo': None}.get(var))
 
 
-LOTE_UF = 3   # estados por pedido na escala nativa
+LOTE_UF = 3   # estados por pedido na escala nativa (1 nas fontes de 1 km e 500 m)
+ENSAIO = os.environ.get('RESOLUCAO_ENSAIO') == '1'   # [02/12] ensaio: 1 mês de cada fonte, sem gravar o resultado
 
 
-def duas_escalas(img, nativa, regs):
+def tentar(rotulo, fn, n=4):
+    """[02/12, auditoria item 3] Repete só o pedido que falhou (não o mês todo); None depois de n tentativas."""
+    for t in range(n):
+        try:
+            t0 = time.time()
+            r = fn()
+            if time.time() - t0 > 120:
+                print(f'   {rotulo}: {time.time() - t0:.0f} s', flush=True)
+            return r
+        except Exception as e:  # noqa: BLE001
+            print(f'   ⚠️ {rotulo}: {str(e)[:150]}', flush=True)
+            time.sleep(15 * (t + 1))
+    return None
+
+
+def duas_escalas(img, nativa, regs, lote=LOTE_UF, rotulo=''):
     """Média de cada região na grade do SAB e na projeção nativa da fonte.
-    [02/12] A escala nativa era pedida para o Brasil, as 5 regiões e os 27 estados num pedido só; no MODIS de 1 km
-    isso passa do tempo do Earth Engine em todo mês. Agora a nativa sai por estado (média e número de pixels, poucos
-    estados por pedido) e as regiões e o Brasil são a média ponderada pelos pixels dos seus estados (a mesma média)."""
+    [02/12] A escala nativa sai por estado (média e número de pixels, poucos estados por pedido) e as regiões e o Brasil
+    são a média ponderada pelos pixels dos seus estados. [02/12, auditoria item 3] Cada pedido (a grade; cada lote de
+    estados) tem as suas tentativas: um estado que não fecha fica de fora sozinho (e a região dele fica sem valor
+    nativo nesse mês), em vez de perder o mês inteiro. Devolve também a lista dos estados pulados."""
     m = img.updateMask(v.ENTREGUE)
-    g = m.reduceRegions(collection=regs, reducer=ee.Reducer.mean(), crs=sp.CRS, crsTransform=sp.TRANSFORM, tileScale=16)
-    g = g.map(lambda f: f.setGeometry(None)).getInfo()
+    g = tentar(f'{rotulo} grade', lambda: m.reduceRegions(collection=regs, reducer=ee.Reducer.mean(), crs=sp.CRS,
+                                                          crsTransform=sp.TRANSFORM, tileScale=16)
+               .map(lambda f: f.setGeometry(None)).getInfo())
+    if g is None:
+        return None, None, ['(grade)']
     por_g = {}
     for f in g['features']:
         p = dict(f['properties'])
@@ -61,20 +81,27 @@ def duas_escalas(img, nativa, regs):
     red = ee.Reducer.mean().combine(ee.Reducer.count(), sharedInputs=True)
     ufs = regs.filter(ee.Filter.stringStartsWith('regiao', 'UF '))
     nomes = ufs.aggregate_array('regiao').getInfo()
-    por_uf = {}
-    for i in range(0, len(nomes), LOTE_UF):
-        lote = ufs.filter(ee.Filter.inList('regiao', nomes[i:i + LOTE_UF]))
-        r = m.reduceRegions(collection=lote, reducer=red, crs=nativa, tileScale=16) \
-            .map(lambda f: f.setGeometry(None)).getInfo()
+    por_uf, pulados = {}, []
+    for i in range(0, len(nomes), lote):
+        sel = nomes[i:i + lote]
+        lote_fc = ufs.filter(ee.Filter.inList('regiao', sel))
+        r = tentar(f'{rotulo} {", ".join(sel)}', lambda: m.reduceRegions(collection=lote_fc, reducer=red, crs=nativa,
+                                                                          tileScale=16)
+                   .map(lambda f: f.setGeometry(None)).getInfo())
+        if r is None:
+            pulados += sel
+            continue
         for f in r['features']:
             p = dict(f['properties'])
             por_uf[p['regiao']] = p
-    return por_g, agregar_nativa(por_uf, bandas)
+    return por_g, agregar_nativa(por_uf, bandas, pulados), pulados
 
 
-def agregar_nativa(por_uf, bandas):
-    """{'UF x': {b_mean, b_count}} -> {regiao: {b: média}} para os estados, as 5 regiões e o Brasil (ponderada)."""
+def agregar_nativa(por_uf, bandas, pulados=()):
+    """{'UF x': {b_mean, b_count}} -> {regiao: {b: média}} para os estados, as 5 regiões e o Brasil (ponderada).
+    Região (e o Brasil) com estado pulado fica sem valor nativo: média de parte dos estados não é a mesma média."""
     out, soma = {}, {}
+    sem = {UF_REGIAO.get(u[3:]) for u in pulados} | ({'Brasil'} if pulados else set())
     for uf, p in por_uf.items():
         reg = UF_REGIAO.get(uf[3:])
         out[uf] = {'regiao': uf}
@@ -89,7 +116,8 @@ def agregar_nativa(por_uf, bandas):
                     s[0] += mu * n
                     s[1] += n
     for alvo, d in soma.items():
-        out[alvo] = {'regiao': alvo, **{b: s / n for b, (s, n) in d.items() if n}}
+        if alvo not in sem:
+            out[alvo] = {'regiao': alvo, **{b: s / n for b, (s, n) in d.items() if n}}
     return out
 
 
@@ -156,6 +184,15 @@ def main():
     ult_chirps = v.ultimo(vh.CHIRPS.filterDate('2026-01-01', '2027-01-01'))
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
     for nome, nativa, anos, meses, f in fontes():
+        lote = 1 if nome.startswith('modis') else LOTE_UF
+        if ENSAIO:
+            a0, m0 = list(anos)[-1], list(meses)[0]
+            t0 = time.time()
+            g, n, pul = duas_escalas(f(a0, m0), nativa, regs, lote, f'{nome} {a0}-{m0:02d}')
+            print(f'   ensaio {nome} {a0}-{m0:02d}: {time.time() - t0:.0f} s; '
+                  + ('grade não fechou' if g is None else f'{len(n)} regiões nativas; estados pulados: {pul or "nenhum"}'),
+                  flush=True)
+            continue
         pasta = os.path.join(SAIDA, nome)
         os.makedirs(pasta, exist_ok=True)
         for ano in anos:
@@ -170,18 +207,11 @@ def main():
                 if nome == 'chirps' and f'{ano}-{mes:02d}-26' > ult_chirps:
                     continue                                    # CHIRPS ainda sem o mês inteiro
                 img = f(ano, mes)
-                for tentativa in range(4):
-                    try:
-                        g, n = duas_escalas(img, nativa, regs)
-                        break
-                    except Exception as e:  # noqa: BLE001
-                        print(f'   ⚠️ {nome} {ano}-{mes:02d}: {str(e)[:150]}', flush=True)
-                        time.sleep(20 * (tentativa + 1))
-                else:
-                    # o Earth Engine não fecha a conta desse mês (ex.: MODIS Terra 09/2003, 1 km): pula e registra
-                    print(f'   ⚠️ {nome} {ano}-{mes:02d}: sem resultado depois de 4 tentativas; mês pulado', flush=True)
+                g, n, pul = duas_escalas(img, nativa, regs, lote, f'{nome} {ano}-{mes:02d}')
+                if pul:
                     with open(os.path.join(SAIDA, 'MESES_PULADOS.txt'), 'a', encoding='utf-8') as fp:
-                        fp.write(f'{nome} {ano}-{mes:02d}: tempo esgotado no Earth Engine (4 tentativas)\n')
+                        fp.write(f'{nome} {ano}-{mes:02d}: sem resultado (4 tentativas) em {", ".join(pul)}\n')
+                if g is None:
                     continue
                 for reg in g:
                     for var, val in g[reg].items():
@@ -204,7 +234,11 @@ def sintetico():
     (a, ra), (b, rb) = ufs[0], next(x for x in ufs if x[1] == ufs[0][1] and x[0] != ufs[0][0])
     o = agregar_nativa({f'UF {a}': p['UF A'], f'UF {b}': p['UF B']}, ['x'])
     assert abs(o[ra]['x'] - 3.25) < 1e-12 and abs(o['Brasil']['x'] - 3.25) < 1e-12 and o[f'UF {a}']['x'] == 1.0, o
-    print('✅ teste sintético da resolução: ok (média ponderada pelos pixels dos estados)', flush=True)
+    pul = [f'UF {b}']
+    o = agregar_nativa({f'UF {a}': p['UF A']}, ['x'], pul)
+    assert ra not in o and 'Brasil' not in o and o[f'UF {a}']['x'] == 1.0, o      # região com estado pulado: sem valor
+    print('✅ teste sintético da resolução: ok (média ponderada pelos pixels dos estados; estado pulado tira a região)',
+          flush=True)
 
 
 def resumo():
@@ -217,12 +251,17 @@ def resumo():
          '| Fonte | Variável | Região | Meses | Mediana da diferença | P95 de \\|diferença\\| | Limite | Resultado |',
          '|---|---|---|---|---|---|---|---|']
     relevantes, ufs = [], []
+    # [02/12, auditoria item 3] fonte com meses faltando não ganha "irrelevante": o total esperado é o maior número de
+    # meses que alguma região/variável da fonte teve na grade (o calendário da fonte)
+    esperado = df.groupby(['fonte', 'variavel', 'regiao']).size().groupby('fonte').max().to_dict()
     for (fonte, var, reg), g in df.groupby(['fonte', 'variavel', 'regiao']):
         tipo, lim = tol(var)
         d = (100 * (g.nativa / g.grade_sab - 1)).where(g.grade_sab.abs() > 1e-6) if tipo == '%' else g.nativa - g.grade_sab
         d = d.dropna()
         p95, med = d.abs().quantile(0.95), d.median()
-        if lim is None:
+        if len(d) < esperado.get(fonte, 0):
+            res = f'⏳ incompleto ({len(d)} de {esperado[fonte]} meses)'
+        elif lim is None:
             res = 'só correlação (unidade diferente)'
         elif p95 <= lim:
             res = '✅ irrelevante'
@@ -237,6 +276,14 @@ def resumo():
                  f'{"-" if lim is None else f"{lim}{un}"} | {res} |')
     L += ['', f'**Nos 27 estados** (fora da tabela; todos no CSV): {sum(ufs)} de {len(ufs)} combinações irrelevantes.']
     L += ['', '**Onde a resolução pesa:** ' + ('; '.join(relevantes) if relevantes else 'em nenhuma combinação.')]
+    arq_p = os.path.join(SAIDA, 'MESES_PULADOS.txt')
+    if os.path.exists(arq_p):
+        pul = sorted(set(open(arq_p, encoding='utf-8').read().splitlines()))
+        L += ['', f'**Meses ou estados que o Earth Engine não fechou** ({len(pul)}; a fonte fica "incompleta" onde faltam):', '']
+        L += [f'- {x}' for x in pul]
+    for fonte in ('modis_terra_lst', 'modis_aqua_lst', 'modis_mod16_et', 'smap', 'gldas'):
+        if fonte not in set(df.fonte):
+            L += ['', f'**{fonte}: ainda sem nenhum mês medido** (não entra como irrelevante).']
     with open(os.path.join(SAIDA, 'RESULTADOS.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(L) + '\n')
     print('\n'.join(L[-3:]))

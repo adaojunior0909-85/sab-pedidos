@@ -73,6 +73,16 @@ def _ee():
     return ee
 
 
+def checar_ufs(ee):
+    """[02/12, auditoria item 16] Os 27 nomes de UFS têm de existir no FAO/GAUL 2015; nome que não casasse ficaria
+    com fator 1 em silêncio."""
+    est = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM0_NAME', 'Brazil'))
+    nomes = set(est.aggregate_array('ADM1_NAME').getInfo())
+    falta = sorted({u for ufs in UFS.values() for u in ufs} - nomes)
+    if falta:
+        raise RuntimeError(f'estados sem par no FAO/GAUL 2015: {falta} (no GAUL: {sorted(nomes)})')
+
+
 def regiao_fator(ee, valores):
     """Imagem com o valor de cada região (estados do FAO/GAUL 2015, como o motor); fora delas, 1."""
     est = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM0_NAME', 'Brazil'))
@@ -124,10 +134,13 @@ def porosidade(ee):
     return th33.add(ths33).subtract(S.multiply(0.097)).add(0.043).rename('porosidade')
 
 
-def k3_do_mes(ee, base, mes):
-    """E3 do D9: Σ escoamento superficial do SAB ÷ Σ precipitação do ERA5-Land nos dias ERA5 do mês (limitado a [0, 1])."""
+def k3_do_mes(ee, base, mes, ultimo):
+    """E3 do D9: Σ escoamento superficial do SAB ÷ Σ precipitação do ERA5-Land nos dias ERA5 do mês (limitado a [0, 1]).
+    [02/12, auditoria item 7] Os dois lados só até 'ultimo' (último dia ERA5 do SAB congelado, AAAAMMDD): antes o
+    ERA5-Land entrava com o mês todo disponível e o k3 de novembro saía baixo."""
     ini = ee.Date.fromYMD(2026, mes, 1)
-    fim = ini.advance(1, 'month')
+    fim_u = ee.Date.fromYMD(int(ultimo[:4]), int(ultimo[4:6]), int(ultimo[6:])).advance(1, 'day')
+    fim = ee.Date(ee.Algorithms.If(ini.advance(1, 'month').millis().lt(fim_u.millis()), ini.advance(1, 'month'), fim_u))
     era = ee.ImageCollection('ECMWF/ERA5_LAND/DAILY_AGGR').filterDate(ini, fim)
     tp = era.select('total_precipitation_sum').sum().multiply(1000).max(1)
     s0 = base.filterDate(ini, fim).filter(ee.Filter.eq('versao', 'provisoria_era5')).select('runoff_sup_mm').sum()
@@ -140,7 +153,7 @@ def corrigir(ee, img, etapa, info, aux):
     d = ymd(info)
     data_str = f'{d[:4]}-{d[4:6]}-{d[6:]}'
     if etapa == 'E1':
-        b['pr_mm'] = b['pr_mm'].multiply(regiao_fator(ee, {r: aux['fpr'][r].get(d, 1.0) for r in REG}))
+        b['pr_mm'] = b['pr_mm'].multiply(regiao_fator(ee, {r: aux['fpr'][r][d] for r in REG}))  # [02/12] sem o dia: erro (antes fator 1)
     elif etapa in ('E2', 'E3'):
         if etapa == 'E2':
             b['rs'] = b['rs'].multiply(aux['f_rs'])
@@ -187,6 +200,7 @@ def existentes(ee, col):
             return out
 
 
+FALHAS_DESDE_MS = 1796223600000   # 02/12/2026 15h UTC: falhas de antes (id do dia errado) não contam
 IDS_OK = 'v2'   # [02/12] imagens feitas depois da correção do id do dia (a E1 antiga ficou sem o fator da precipitação)
 
 
@@ -214,6 +228,89 @@ def garantir(ee, path, tipo):
         print(f'   criado {tipo}: {path}', flush=True)
 
 
+def montar_aux(ee, etapa, dias):
+    aux = {}
+    if etapa in ('E1', 'E2', 'E3'):
+        checar_ufs(ee)
+    if etapa == 'E1':
+        aux['fpr'] = fatores_pr_diarios()
+    if etapa in ('E2', 'E3'):
+        aux['elev'] = ee.Image('USGS/SRTMGL1_003').unmask(0)
+        aux['f_rs'] = regiao_fator(ee, FATOR_RS)
+        aux['f_u2'] = regiao_fator(ee, FATOR_U2)
+    if etapa == 'E4':
+        import d11_extrair as d11
+        base = ee.ImageCollection(f'{SIM}/E0')
+        ultimo = max(ymd(x) for x in dias if x['versao'] == 'provisoria_era5')
+        aux['k3'] = {m: k3_do_mes(ee, base, m, ultimo) for m in range(1, 13)
+                     if any(ymd(x)[4:6] == f'{m:02d}' and x['versao'] == 'provisoria_era5' for x in dias)}
+        aux['f_rsub'] = {m: d11.fator_rsub(m) for m in range(1, 13)}
+    if etapa == 'E5':
+        aux['poro'] = porosidade(ee)
+    return aux
+
+
+def ensaio():
+    """[02/12, pedido do responsável] Ensaio curto com dados reais antes de soltar a cadeia: cada etapa E1–E5 aplicada
+    a 2 dias da E0 (1 de janeiro e um dia ERA5 de novembro), exportada em SAB_SIM/ENSAIO, esperando o fim das
+    exportações. Pega em minutos o erro que antes só aparecia depois de horas de fila."""
+    ee = _ee()
+    garantir(ee, SIM, 'FOLDER')
+    col = f'{SIM}/ENSAIO'
+    garantir(ee, col, 'IMAGE_COLLECTION')
+    for i in sorted(existentes(ee, col)):
+        ee.data.deleteAsset(destino_ok(f'{col}/{i}'))
+    dias = dias_congelados(ee)
+    era = [x for x in dias if x['versao'] == 'provisoria_era5']
+    teste = [era[0], [x for x in era if ymd(x)[4:6] == '11'][-1]]
+    regiao = ee.FeatureCollection('FAO/GAUL/2015/level0').filter(ee.Filter.eq('ADM0_NAME', 'Brazil')).geometry().bounds()
+    descs = []
+    for etapa in ETAPAS[1:]:
+        aux = montar_aux(ee, etapa, dias)
+        for x in teste:
+            img = corrigir(ee, ee.Image(f'{SIM}/E0/{x["id"]}'), etapa, x, aux)
+            nome = f'{etapa}_{x["id"]}'
+            desc = f'ENSAIO_{nome}_{int(time.time())}'
+            ee.batch.Export.image.toAsset(image=ee.Image(img).set({'ensaio': 1}), description=desc,
+                                          assetId=destino_ok(f'{col}/{nome}'), region=regiao, crs='EPSG:4326',
+                                          crsTransform=TRANSFORM, maxPixels=1e13).start()
+            descs.append(desc)
+    print(f'   ensaio: {len(descs)} exportações enviadas', flush=True)
+    fim = time.time() + 40 * 60
+    while time.time() < fim:
+        est = {t['description']: t for t in ee.data.getTaskList() if t.get('description') in descs}
+        falhas = {d_: t.get('error_message', '?') for d_, t in est.items() if t.get('state') in ('FAILED', 'CANCELLED')}
+        if falhas:
+            for d_, m_ in falhas.items():
+                print(f'   ❌ {d_}: {m_[:300]}', flush=True)
+            raise RuntimeError(f'ensaio: {len(falhas)} exportações falharam')
+        ok = sum(t.get('state') == 'COMPLETED' for t in est.values())
+        if ok == len(descs):
+            break
+        time.sleep(30)
+    else:
+        raise RuntimeError('ensaio: as exportações não terminaram em 40 min')
+    alvo = {'E1': 'pr_mm', 'E2': 'rs', 'E3': 'u2', 'E4': 'runoff_sup_mm'}
+    for etapa in ETAPAS[1:]:
+        mudou = False
+        for x in teste:
+            img = ee.Image(f'{col}/{etapa}_{x["id"]}')
+            b = img.bandNames().getInfo()
+            if b != ORDEM:
+                raise RuntimeError(f'ensaio {etapa} {x["id"]}: bandas {b}')
+            m = img.reduceRegion(ee.Reducer.mean(), regiao, 50000, maxPixels=1e9).getInfo()
+            base = ee.Image(f'{SIM}/E0/{x["id"]}').reduceRegion(ee.Reducer.mean(), regiao, 50000, maxPixels=1e9).getInfo()
+            mud = {k_: f'{base[k_]:.3g} → {m[k_]:.3g}' for k_ in ORDEM
+                   if m.get(k_) is not None and base.get(k_) is not None and abs(m[k_] - base[k_]) > 1e-6 * max(1, abs(base[k_]))}
+            if any(m.get(k_) is None for k_ in ORDEM):
+                raise RuntimeError(f'ensaio {etapa} {x["id"]}: banda vazia {[k_ for k_ in ORDEM if m.get(k_) is None]}')
+            print(f'   {etapa} {x["id"]}: muda {mud or "nada"}', flush=True)
+            mudou |= alvo.get(etapa) in mud
+        if etapa in alvo and not mudou:
+            raise RuntimeError(f'ensaio {etapa}: a banda corrigida ({alvo[etapa]}) não mudou em nenhum dos 2 dias')
+    print('✅ ensaio da cascata: E1–E5 exportam com dados reais', flush=True)
+
+
 def exportar(etapa):
     ee = _ee()
     import sab_pedido as sp
@@ -230,26 +327,27 @@ def exportar(etapa):
             prontos_ant &= validos(ee, f'{SIM}/{ETAPAS[k - 1]}')
         if len(prontos_ant) < len(dias):
             raise RuntimeError(f'a etapa anterior ({ETAPAS[k - 1]}) não está completa: {len(prontos_ant)} de {len(dias)}')
-    aux = {}
-    if etapa == 'E1':
-        aux['fpr'] = fatores_pr_diarios()
-    if etapa in ('E2', 'E3'):
-        aux['elev'] = ee.Image('USGS/SRTMGL1_003').unmask(0)
-        aux['f_rs'] = regiao_fator(ee, FATOR_RS)
-        aux['f_u2'] = regiao_fator(ee, FATOR_U2)
-    if etapa == 'E4':
-        import d11_extrair as d11
-        base = ee.ImageCollection(f'{SIM}/E0')
-        aux['k3'] = {m: k3_do_mes(ee, base, m) for m in range(1, 13)
-                     if any(ymd(x)[4:6] == f'{m:02d}' and x['versao'] == 'provisoria_era5' for x in dias)}
-        aux['f_rsub'] = {m: d11.fator_rsub(m) for m in range(1, 13)}
-    if etapa == 'E5':
-        aux['poro'] = porosidade(ee)
+    aux = montar_aux(ee, etapa, dias)
     regiao = ee.FeatureCollection('FAO/GAUL/2015/level0').filter(ee.Filter.eq('ADM0_NAME', 'Brazil')).geometry().bounds()
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
     while True:
         prontos = existentes(ee, col)
-        ativos = {t['description'] for t in ee.data.getTaskList() if t.get('state') in ('READY', 'RUNNING')}
+        tarefas = ee.data.getTaskList()
+        ativos = {t['description'] for t in tarefas if t.get('state') in ('READY', 'RUNNING')}
+        # [02/12, auditoria item 2] exportação que falha não é reenviada para sempre: 2 falhas do mesmo dia (desde a
+        # correção do id do dia, nas últimas 24 h) param a etapa com o erro do Earth Engine
+        desde = max(FALHAS_DESDE_MS, (time.time() - 86400) * 1000)
+        falhas = {}
+        for t in tarefas:
+            if t.get('state') == 'FAILED' and t.get('description', '').startswith(f'SIM_{etapa}_') \
+                    and float(t.get('creation_timestamp_ms', 0)) >= desde \
+                    and t['description'].split(f'SIM_{etapa}_')[1] not in prontos:
+                falhas.setdefault(t['description'], []).append(t.get('error_message', '?'))
+        ruins = {d_: m_ for d_, m_ in falhas.items() if len(m_) >= 2}
+        if ruins:
+            for d_, m_ in list(ruins.items())[:5]:
+                print(f'   {d_}: falhou {len(m_)}× — {m_[-1][:300]}', flush=True)
+            raise RuntimeError(f'{etapa}: {len(ruins)} dias com exportação falhando 2× ou mais; parado (sem reenvio)')
         falta = [x for x in dias if x['id'] not in prontos]
         print(f'   {etapa}: {len(prontos)} de {len(dias)} dias prontos; {len(ativos)} tarefas ativas', flush=True)
         if not falta:
@@ -307,4 +405,4 @@ def sintetico():
 if __name__ == '__main__':
     sintetico()
     if os.environ.get('CASCATA_SINTETICO') != '1':
-        exportar(sys.argv[1])
+        ensaio() if sys.argv[1] == 'ensaio' else exportar(sys.argv[1])

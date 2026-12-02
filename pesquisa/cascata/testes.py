@@ -25,8 +25,9 @@ for p in (AQUI, PESQ, RAIZ, os.path.join(PESQ, 'escoamento'), os.path.join(PESQ,
 import estratos as X  # noqa: E402
 import sim as S  # noqa: E402
 
+ENSAIO = os.environ.get('CASCATA_ENSAIO') == '1'   # [02/12] ensaio curto: só janeiro, saída em resultados_cascata/ensaio
 CACHE = os.path.join(RAIZ, 'grandes', 'cascata', 'v2')   # [02/12] v2: o cache antigo pode ter tabelas vazias
-SAIDA = S.SAIDA
+SAIDA = os.path.join(S.SAIDA, 'ensaio') if ENSAIO else S.SAIDA
 ALVO = {'E1': ['pr'], 'E2': ['rs', 'eto'], 'E3': ['u2', 'eto'], 'E4': ['esc'], 'E5': ['solo']}
 NOME_VAR = {'pr': 'precipitação', 'rs': 'radiação solar', 'u2': 'velocidade do vento a 2 m',
             'eto': 'evapotranspiração de referência', 'esc': 'escoamento (superficial + subsuperficial)',
@@ -185,9 +186,18 @@ def baixar_artefato(repo, art_id, z, tentativas=4):
         os.remove(z)
     return False
 
-def restaurar(pastas):
-    if os.environ.get('GITHUB_ACTIONS') != 'true':
-        return
+def restaurar(pastas, exigidos=()):
+    """Junta os artefatos grandes-* (só no GitHub). [02/12, auditoria item 10] No fim confere os arquivos exigidos e
+    falha com a lista do que falta e dos artefatos que não baixaram (antes o erro aparecia depois, sem causa)."""
+    pulados = []
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        _restaurar_github(pastas, pulados)
+    falta = [e for e in exigidos if not glob.glob(os.path.join(RAIZ, 'grandes', e))]
+    if falta:
+        raise RuntimeError(f'faltam arquivos grandes: {falta}; artefatos que não baixaram: {pulados or "nenhum"}')
+
+
+def _restaurar_github(pastas, pulados):
     repo = os.environ['GITHUB_REPOSITORY']
     r = subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts?per_page=100'], capture_output=True, text=True)
     arts = [a for a in json.loads(r.stdout or '{}').get('artifacts', []) if a['name'].startswith('grandes-') and not a['expired']]
@@ -196,6 +206,7 @@ def restaurar(pastas):
         os.makedirs(os.path.dirname(z), exist_ok=True)
         if not baixar_artefato(repo, a['id'], z):
             print(f'artefato {a["id"]} não baixou depois de 4 tentativas; segue sem ele', flush=True)
+            pulados.append(a['name'])
             continue
         with zipfile.ZipFile(z) as zz:
             for nome in zz.namelist():
@@ -273,14 +284,59 @@ def extrair(ee, colecao, pasta, pts, grupos, anos_meses):
     return x
 
 
-def bacias_mensal(ee, etapa, ids):
-    arq = os.path.join(CACHE, etapa, 'bacias.csv')
+def ultimo_era5():
+    """[02/12, auditoria item 6] Último dia ERA5 do 2026 congelado (depois dele são dias de previsão GFS, fora dos testes)."""
+    dias = json.load(open(os.path.join(S.SAIDA, 'dias.json')))
+    era = [S.ymd(x) for x in dias if x['versao'] == 'provisoria_era5']
+    u = max(era)
+    return pd.Timestamp(f'{u[:4]}-{u[4:6]}-{u[6:]}')
+
+
+def meses_completos_era5():
+    """Meses de 2026 inteiros dentro dos dias ERA5 (para as bacias, cuja vazão é do mês todo)."""
+    u = ultimo_era5()
+    if ENSAIO:
+        return [1]
+    return [m for m in range(1, 13) if (pd.Timestamp(2026, m, 1) + pd.offsets.MonthEnd(0)) <= u]
+
+
+def versao_asset(ee, col):
+    """[02/12, auditoria item 11] Versão da coleção = última atualização das imagens; entra no nome do cache, para
+    uma etapa refeita não ser lida do cache velho."""
+    ult, tok = '', None
+    while True:
+        r = ee.data.listAssets({'parent': col, 'pageSize': 1000, **({'pageToken': tok} if tok else {})})
+        for a in r.get('assets', []):
+            ult = max(ult, a.get('updateTime', ''))
+        tok = r.get('nextPageToken')
+        if not tok:
+            break
+    if not ult:
+        raise RuntimeError(f'{col}: coleção vazia')
+    return re.sub(r'\D', '', ult)[:14]
+
+
+def escolher_defasagem(v_sub, verdade, fixa=None):
+    """[02/12, auditoria item 9] Junta SAB e estação com a defasagem (−1, 0, +1 dia na data da estação) de maior
+    correlação diária mediana, como no D24/D32. 'fixa': usa a da E0, para as etapas serem comparáveis."""
+    cor = {}
+    for lag in ([fixa] if fixa is not None else (-1, 0, 1)):
+        y = v_sub.merge(verdade.assign(data=verdade.data + pd.Timedelta(days=lag)), on=['codigo', 'data'])
+        yy = y.dropna(subset=['e', 'pr_mm'])
+        cor[lag] = (float(yy.groupby('codigo').apply(lambda g: g.e.corr(g.pr_mm) if len(g) >= 200 else np.nan).median())
+                    if len(yy) else np.nan, y)
+    lag = max(cor, key=lambda k_: -9 if not np.isfinite(cor[k_][0]) else cor[k_][0])
+    return lag, cor[lag][1], {k_: c_[0] for k_, c_ in cor.items()}
+
+
+def bacias_mensal(ee, etapa, ids, pasta):
+    arq = os.path.join(pasta, 'bacias_ensaio.csv' if ENSAIO else 'bacias.csv')
     ids = {int(i) for i in ids}
     if os.path.exists(arq):
         try:
             b = pd.read_csv(arq)
             if len(b):
-                return b
+                return b[b.mes.isin(meses_completos_era5())]
         except pd.errors.EmptyDataError:
             pass
         os.remove(arq)                                      # cache vazio de rodada anterior: refaz
@@ -292,7 +348,7 @@ def bacias_mensal(ee, etapa, ids):
         raise RuntimeError(f'nenhuma bacia do geojson casa com os {len(ids)} ids da vazão de 2026')
     col = ee.ImageCollection(f'{S.SIM}/{etapa}')
     L = []
-    for mes in range(1, 13):
+    for mes in meses_completos_era5():                     # [02/12] só meses inteiros de ERA5 (sem previsão GFS)
         ini = ee.Date.fromYMD(2026, mes, 1)
         c = col.filterDate(ini, ini.advance(1, 'month'))
         if c.size().getInfo() == 0:
@@ -332,12 +388,24 @@ def pixels(ee, img):
 def medir_etapa(etapa):
     ee = S._ee()
     import d13_etapaB as B13
-    restaurar({'d23', 'd24', 'd32', 'd33', 'cascata', os.path.relpath(B13.GRANDES, os.path.join(RAIZ, 'grandes')).split('/')[0]})
+    restaurar({'d23', 'd24', 'd32', 'd33', 'cascata', os.path.relpath(B13.GRANDES, os.path.join(RAIZ, 'grandes')).split('/')[0]},
+              exigidos=('d33/vazao_2026.csv', 'd24/estacoes/2026.csv.gz', 'd32/estacoes.csv', 'd32/ana/*.json'))
     import d23_validacao_diaria as D
     pts = pontos()
     meses = [(2026, m, 1, [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]) for m in range(1, 13)]
     grupos = {'c': ['pr_mm', 'rs', 'u2', 'et_potencial'], 'a': ['pr_mm'], 'n': ['pr_mm'], 's': ['soil_moisture_0_5cm_m3_m3']}
-    v = extrair(ee, f'{S.SIM}/{etapa}', os.path.join(CACHE, etapa), pts, grupos, meses)
+    k = S.ETAPAS.index(etapa)
+    if ENSAIO:
+        meses = meses[:1]
+    elif k >= 1 and not os.path.exists(os.path.join(SAIDA, S.ETAPAS[k - 1], 'medidas.csv')):
+        # [02/12, auditoria item 4] sem a etapa anterior o relatório sairia sem "antes → agora" e sem ficha
+        print(f'Falta {S.ETAPAS[k - 1]}/medidas.csv: os testes da {etapa} esperam os da etapa anterior.', flush=True)
+        raise SystemExit(3)
+    ver = versao_asset(ee, f'{S.SIM}/{etapa}')
+    pasta_cache = os.path.join(CACHE, etapa, ver)
+    print(f'   {etapa}: versão do asset {ver}; dias ERA5 até {ultimo_era5():%d/%m} (previsão GFS fora)', flush=True)
+    v = extrair(ee, f'{S.SIM}/{etapa}', pasta_cache, pts, grupos, meses)
+    v = v[v.data <= ultimo_era5()]                         # [02/12, auditoria item 6] só dias ERA5
     v = v.merge(pts, on='codigo', how='left')
     T, EST, QC = [], {}, {}
 
@@ -364,14 +432,25 @@ def medir_etapa(etapa):
     for var, (x_, soma) in pares_conv(v[v.codigo.str.startswith('c:')], est).items():
         juntar('conv', var, x_, soma)
     au = pd.read_csv(os.path.join(RAIZ, 'grandes', 'd24', 'estacoes', '2026.csv.gz'), dtype={'codigo': str}, parse_dates=['data'])
-    au = au.assign(codigo='a:' + au.codigo, data=au.data + pd.Timedelta(days=1)).rename(columns={'chuva': 'e'})
-    juntar('auto', 'pr', v[v.codigo.str.startswith('a:')].merge(au, on=['codigo', 'data']).rename(columns={'pr_mm': 's'}), True)
+    au = au.assign(codigo='a:' + au.codigo).rename(columns={'chuva': 'e'})
+    lags_e0 = {}
+    arq_e0 = os.path.join(SAIDA, 'E0', 'outros.json')
+    if etapa != 'E0' and os.path.exists(arq_e0):
+        lags_e0 = json.load(open(arq_e0)).get('defasagem', {})
+    DEF = {}
+    lag, j_, cor = escolher_defasagem(v[v.codigo.str.startswith('a:')], au[['codigo', 'data', 'e']], lags_e0.get('auto'))
+    DEF['auto'] = lag
+    print(f'   automáticas: estação D ↔ SAB D{lag:+d} (correlação mediana {cor})', flush=True)
+    juntar('auto', 'pr', j_.rename(columns={'pr_mm': 's'}), True)
     L = []
     for arq in glob.glob(os.path.join(RAIZ, 'grandes', 'd32', 'ana', '*.json')):
         L += [('n:' + os.path.basename(arq).split('_')[0], d, x) for d, x in json.load(open(arq)).items()]
     an = pd.DataFrame(L, columns=['codigo', 'data', 'e']).assign(data=lambda d: pd.to_datetime(d.data))
-    juntar('ana', 'pr', v[v.codigo.str.startswith('n:')].merge(an, on=['codigo', 'data']).rename(columns={'pr_mm': 's'}), True)
-    extra = {}
+    lag, j_, cor = escolher_defasagem(v[v.codigo.str.startswith('n:')], an, lags_e0.get('ana'))
+    DEF['ana'] = lag
+    print(f'   ANA: estação D ↔ SAB D{lag:+d} (correlação mediana {cor})', flush=True)
+    juntar('ana', 'pr', j_.rename(columns={'pr_mm': 's'}), True)
+    extra = {f'defasagem {k_} (dias somados à data da estação)': float(v_) for k_, v_ in DEF.items()}
     try:
         d13, _ = B13.carregar()
         d13 = d13[d13.data.dt.year == 2026].assign(codigo='s:' + d13.ponto.astype(str)).merge(B13.pontos(), on='ponto', how='left')
@@ -391,7 +470,7 @@ def medir_etapa(etapa):
     bac['regiao'] = TB.regiao_ibge(bac)
     eb = X.estratos(bac.gauge_lat, bac.gauge_lon)
     bac = bac.assign(clima=eb['clima'], costa=eb['costa'])
-    b = bacias_mensal(ee, etapa, set(q.id.astype(int))).merge(q, on=['id', 'mes']) \
+    b = bacias_mensal(ee, etapa, set(q.id.astype(int)), pasta_cache).merge(q, on=['id', 'mes']) \
         .merge(bac[['gauge_id', 'regiao', 'clima', 'costa', 'gauge_region']].rename(columns={'gauge_id': 'id'}), on='id')
     b['esc'] = b.runoff_sup_mm + b.runoff_sub_mm
     por = b.groupby('id').filter(lambda g: len(g) >= 6).groupby('id').agg(
@@ -407,10 +486,9 @@ def medir_etapa(etapa):
     EST['bacias:esc'] = por[['e', 's', 'meses']]
     extra['bacia-meses com escoamento acima da precipitação (%)'] = float(100 * (b.esc > b.pr_mm + 0.01).mean())
     # degraus: entre dias (pontos), nas divisas (grade) e na passagem 2025 → 2026 (pontos)
-    k = S.ETAPAS.index(etapa)
     deg = {}
     if k >= 1:
-        ant = extrair(ee, f'{S.SIM}/{S.ETAPAS[k - 1]}', os.path.join(CACHE, S.ETAPAS[k - 1]), pts,
+        ant = extrair(ee, f'{S.SIM}/{S.ETAPAS[k - 1]}', os.path.join(CACHE, S.ETAPAS[k - 1], versao_asset(ee, f'{S.SIM}/{S.ETAPAS[k - 1]}')), pts,
                       {'c': grupos['c']}, meses)
         j = v[v.codigo.str.startswith('c:')].merge(ant, on=['codigo', 'data'], suffixes=('', '_ant'))
         for banda in grupos['c']:
@@ -418,7 +496,9 @@ def medir_etapa(etapa):
                 sr = h.groupby('data')[banda].mean() / h.groupby('data')[banda + '_ant'].mean()
                 deg[f'dia a dia · {banda} · {lugar}'] = maior_salto(sr)
         try:
-            col_a, col_b = ee.ImageCollection(f'{S.SIM}/{S.ETAPAS[k - 1]}'), ee.ImageCollection(f'{S.SIM}/{etapa}')
+            fim_era = (ultimo_era5() + pd.Timedelta(days=1)).strftime('%Y-%m-%d')      # só dias ERA5
+            col_a = ee.ImageCollection(f'{S.SIM}/{S.ETAPAS[k - 1]}').filterDate('2026-01-01', fim_era)
+            col_b = ee.ImageCollection(f'{S.SIM}/{etapa}').filterDate('2026-01-01', fim_era)
             bandas = ['pr_mm', 'rs', 'u2', 'et_potencial', 'runoff_sup_mm', 'runoff_sub_mm', 'soil_moisture_0_5cm_m3_m3']
             img = col_b.select(bandas).mean().divide(col_a.select(bandas).mean().max(1e-6)).addBands(grade_regiao(ee))
             px = pixels(ee, img)
@@ -456,7 +536,8 @@ def relatar(etapa, T, EST, extra, deg, QC):
     T.to_csv(os.path.join(pasta, 'medidas.csv'), index=False)
     for k_, e_ in EST.items():
         e_.to_csv(os.path.join(pasta, f"estacoes_{k_.replace(':', '_')}.csv"))
-    json.dump({'extra': extra, 'degraus': deg, 'qc': QC}, open(os.path.join(pasta, 'outros.json'), 'w'), indent=1, default=str)
+    defas = {k_.split()[1]: int(v_) for k_, v_ in extra.items() if k_.startswith('defasagem ')}
+    json.dump({'extra': extra, 'degraus': deg, 'qc': QC, 'defasagem': defas}, open(os.path.join(pasta, 'outros.json'), 'w'), indent=1, default=str)
     k = S.ETAPAS.index(etapa)
     ant = S.ETAPAS[k - 1] if k >= 1 else None
     TA = pd.read_csv(os.path.join(SAIDA, ant, 'medidas.csv')) if ant and os.path.exists(os.path.join(SAIDA, ant, 'medidas.csv')) else None
@@ -528,8 +609,21 @@ def relatar(etapa, T, EST, extra, deg, QC):
             else:
                 L.append(f'| {k_} | {v_} |')
         L.append('')
+    if etapa in ('E2', 'E3'):     # [02/12, auditoria item 20]
+        L += ['Nota: esta etapa refaz a evapotranspiração de referência (ETo), mas **não** refaz a evapotranspiração '
+              'real nem o VPD, que seguem os da etapa anterior.', '']
+    L += [f'Dias medidos: só os de ERA5 (até {ultimo_era5():%d/%m/%Y}); os dias de previsão GFS ficam fora. '
+          'Bacias: só os meses inteiros de ERA5.', '']
     L += ['## Ficha da etapa (para a decisão)', ''] + (ficha or ['- E0 é a base.'])
     open(os.path.join(SAIDA, f'{etapa}.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    if not ENSAIO:
+        escrever_vereditos()
+    print('\n'.join(L), flush=True)
+
+
+def escrever_vereditos():
+    """[02/12, auditoria item 14] Refaz o VEREDITOS.md a partir dos E<k>.md do disco; a fila chama de novo depois do
+    git pull, para duas cadeias não apagarem a ficha uma da outra."""
     V = ['# D34/D35: fichas da cascata (2026; simulação, nada no SAB_V1)', '',
          'Uma ficha por etapa: em quantos estratos cada variável melhora ou piora, o pior caso, quantos pontos melhoram e '
          'pioram e a mudança do conjunto com intervalo de confiança. O detalhe está em `E<k>.md`.', '']
@@ -539,7 +633,6 @@ def relatar(etapa, T, EST, extra, deg, QC):
             t = open(arq, encoding='utf-8').read()
             V += [f'## {e}: {S.NOMES[e]}', '', t.split('## Ficha da etapa (para a decisão)')[1].strip(), '']
     open(os.path.join(SAIDA, 'VEREDITOS.md'), 'w', encoding='utf-8').write('\n'.join(V) + '\n')
-    print('\n'.join(L), flush=True)
 
 
 def sintetico():
@@ -588,10 +681,24 @@ def sintetico():
     assert banda_data('20260101_pr_mm') == ('20260101', 'pr_mm') and banda_data('codigo') is None
     assert banda_data('SAB_2025_12_17_pr_mm') == ('20251217', 'pr_mm')
     assert banda_data('SAB_2025_12_31_et_potencial') == ('20251231', 'et_potencial')
+    # defasagem: a estação anotada 1 dia antes do SAB tem de sair com +1
+    dd = pd.date_range('2026-01-01', periods=300)
+    rng = np.random.default_rng(1)
+    pr = rng.gamma(0.5, 8, 300)
+    vs = pd.DataFrame({'codigo': 'a:1', 'data': dd, 'pr_mm': pr})
+    ve = pd.DataFrame({'codigo': 'a:1', 'data': dd - pd.Timedelta(days=1), 'e': pr})
+    lag_, j_, _ = escolher_defasagem(vs, ve)
+    assert lag_ == 1 and np.allclose(j_.e, j_.pr_mm), lag_
+    assert escolher_defasagem(vs, ve, fixa=0)[0] == 0
+    if os.path.exists(os.path.join(SAIDA, 'dias.json')):
+        assert ultimo_era5() == pd.Timestamp('2026-11-23') and (ENSAIO or meses_completos_era5() == list(range(1, 11)))
     print('✅ teste sintético dos testes da cascata: ok (estratos, intensidade, qualidade, IC, degraus, estação × SAB)', flush=True)
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--vereditos']:
+        escrever_vereditos()
+        raise SystemExit(0)
     sintetico()
     if os.environ.get('CASCATA_SINTETICO') != '1':
         e = sys.argv[1]

@@ -23,6 +23,7 @@ LOGS = os.path.join(AQUI, 'logs')
 FINAL = os.path.join(AQUI, 'CONFERENCIA_FINAL.md')
 ORCAMENTO_MIN = float(os.environ.get('FILA_MINUTOS') or 320)     # o job tem 350 min
 MAX_TENTATIVAS = 3
+MAX_PARCIAIS = 12      # [02/12] rodadas seguidas com código 3 ou corte por tempo antes de virar 'falhou'
 PY = [sys.executable, '-W', 'ignore']
 K26 = PY + ['rotinas/k26/rodar_rodada1.py']
 FIM_DA_JANELA = 22 * 60 + 50                                     # a K26 não começa se não acabar antes das 22h50
@@ -236,6 +237,12 @@ TAREFAS = [
     {'id': 'decisiva_d6h', 'nome': 'D6-H: estações estáveis do INMET (2010-2024) x BR-DWGD, ERA5-Land, TerraClimate e POWER',
      'cmd': PY + ['pesquisa/decisiva_d6h.py'], 'min': 90, 'parcial': True,
      'resultado': 'pesquisa/resultados_decisiva/RESULTADOS_D6H.md'},
+    # [02/12, pedido do responsável] ensaios curtos com dados reais antes das cadeias longas
+    {'id': 'resolucao_ensaio', 'nome': 'Ensaio da resolução: 1 mês de cada fonte (sem gravar resultado)',
+     'cmd': PY + ['pesquisa/sensibilidade_resolucao.py'], 'env': {'RESOLUCAO_ENSAIO': '1'}, 'min': 40, 'so_disparo': True},
+    {'id': 'cascata_ensaio', 'nome': 'Ensaio da cascata: E1–E5 em 2 dias reais (SAB_SIM/ENSAIO) e testes da E1 só em janeiro',
+     'cmd': ['bash', '-c', f'{" ".join(PY)} pesquisa/cascata/sim.py ensaio && CASCATA_ENSAIO=1 {" ".join(PY)} pesquisa/cascata/testes.py E1'],
+     'min': 90, 'so_disparo': True, 'resultado': 'pesquisa/resultados_cascata/ensaio/E1.md'},
     {'id': 'resolucao', 'nome': 'Sensibilidade à resolução: cada referência na grade do SAB x na resolução nativa',
      'cmd': PY + ['pesquisa/sensibilidade_resolucao.py'], 'min': 30, 'parcial': True,
      'resultado': 'pesquisa/resultados_resolucao/RESULTADOS.md'},
@@ -259,32 +266,42 @@ TAREFAS = [
     {'id': 'cascata_e0_asset', 'nome': 'D34 E0: asset de simulação SAB_SIM/E0 (base (cópia do SAB_V1 de 2026))',
      'cmd': PY + ['pesquisa/cascata/sim.py', 'E0'], 'min': 60, 'parcial': True, 'so_disparo': True},
     {'id': 'cascata_e0_testes', 'nome': 'D34 E0: testes da etapa (base (cópia do SAB_V1 de 2026)) e veredito',
-     'cmd': PY + ['pesquisa/cascata/testes.py', 'E0'], 'min': 150, 'so_disparo': True, 'depois_de': 'cascata_e0_asset',
+     'cmd': PY + ['pesquisa/cascata/testes.py', 'E0'], 'min': 150, 'so_disparo': True, 'depois_de_ok': True, 'depois_de': 'cascata_e0_asset',
      'resultado': 'pesquisa/resultados_cascata/VEREDITOS.md'},
     {'id': 'cascata_e1_asset', 'nome': 'D34 E1: asset de simulação SAB_SIM/E1 (precipitação)',
-     'cmd': PY + ['pesquisa/cascata/sim.py', 'E1'], 'min': 60, 'parcial': True, 'so_disparo': True, 'depois_de': 'cascata_e0_testes'},
+     'cmd': PY + ['pesquisa/cascata/sim.py', 'E1'], 'min': 60, 'parcial': True, 'so_disparo': True, 'depois_de_ok': True,
+     'depois_de': 'cascata_e0_testes'},
     {'id': 'cascata_e1_testes', 'nome': 'D34 E1: testes da etapa (precipitação) e veredito',
-     'cmd': PY + ['pesquisa/cascata/testes.py', 'E1'], 'min': 150, 'so_disparo': True, 'depois_de': 'cascata_e1_asset',
+     'cmd': PY + ['pesquisa/cascata/testes.py', 'E1'], 'min': 150, 'so_disparo': True, 'depois_de_ok': True,
+     'depois_de': ['cascata_e1_asset', 'cascata_e0_testes'],
      'resultado': 'pesquisa/resultados_cascata/VEREDITOS.md'},
     {'id': 'cascata_e2_asset', 'nome': 'D34 E2: asset de simulação SAB_SIM/E2 (radiação solar)',
-     'cmd': PY + ['pesquisa/cascata/sim.py', 'E2'], 'min': 60, 'parcial': True, 'so_disparo': True, 'depois_de': 'cascata_e1_testes'},
+     'cmd': PY + ['pesquisa/cascata/sim.py', 'E2'], 'min': 60, 'parcial': True, 'so_disparo': True, 'depois_de_ok': True,
+     'depois_de': 'cascata_e1_testes'},
     {'id': 'cascata_e2_testes', 'nome': 'D34 E2: testes da etapa (radiação solar) e veredito',
-     'cmd': PY + ['pesquisa/cascata/testes.py', 'E2'], 'min': 150, 'so_disparo': True, 'depois_de': 'cascata_e2_asset',
+     'cmd': PY + ['pesquisa/cascata/testes.py', 'E2'], 'min': 150, 'so_disparo': True, 'depois_de_ok': True,
+     'depois_de': ['cascata_e2_asset', 'cascata_e1_testes'],
      'resultado': 'pesquisa/resultados_cascata/VEREDITOS.md'},
     {'id': 'cascata_e3_asset', 'nome': 'D34 E3: asset de simulação SAB_SIM/E3 (velocidade do vento a 2 m)',
-     'cmd': PY + ['pesquisa/cascata/sim.py', 'E3'], 'min': 60, 'parcial': True, 'so_disparo': True, 'depois_de': 'cascata_e2_testes'},
+     'cmd': PY + ['pesquisa/cascata/sim.py', 'E3'], 'min': 60, 'parcial': True, 'so_disparo': True, 'depois_de_ok': True,
+     'depois_de': 'cascata_e2_testes'},
     {'id': 'cascata_e3_testes', 'nome': 'D34 E3: testes da etapa (velocidade do vento a 2 m) e veredito',
-     'cmd': PY + ['pesquisa/cascata/testes.py', 'E3'], 'min': 150, 'so_disparo': True, 'depois_de': 'cascata_e3_asset',
+     'cmd': PY + ['pesquisa/cascata/testes.py', 'E3'], 'min': 150, 'so_disparo': True, 'depois_de_ok': True,
+     'depois_de': ['cascata_e3_asset', 'cascata_e2_testes'],
      'resultado': 'pesquisa/resultados_cascata/VEREDITOS.md'},
     {'id': 'cascata_e4_asset', 'nome': 'D34 E4: asset de simulação SAB_SIM/E4 (escoamento)',
-     'cmd': PY + ['pesquisa/cascata/sim.py', 'E4'], 'min': 60, 'parcial': True, 'so_disparo': True, 'depois_de': 'cascata_e3_testes'},
+     'cmd': PY + ['pesquisa/cascata/sim.py', 'E4'], 'min': 60, 'parcial': True, 'so_disparo': True, 'depois_de_ok': True,
+     'depois_de': 'cascata_e3_testes'},
     {'id': 'cascata_e4_testes', 'nome': 'D34 E4: testes da etapa (escoamento) e veredito',
-     'cmd': PY + ['pesquisa/cascata/testes.py', 'E4'], 'min': 150, 'so_disparo': True, 'depois_de': 'cascata_e4_asset',
+     'cmd': PY + ['pesquisa/cascata/testes.py', 'E4'], 'min': 150, 'so_disparo': True, 'depois_de_ok': True,
+     'depois_de': ['cascata_e4_asset', 'cascata_e3_testes'],
      'resultado': 'pesquisa/resultados_cascata/VEREDITOS.md'},
     {'id': 'cascata_e5_asset', 'nome': 'D34 E5: asset de simulação SAB_SIM/E5 (umidade do solo)',
-     'cmd': PY + ['pesquisa/cascata/sim.py', 'E5'], 'min': 60, 'parcial': True, 'so_disparo': True, 'depois_de': 'cascata_e4_testes'},
+     'cmd': PY + ['pesquisa/cascata/sim.py', 'E5'], 'min': 60, 'parcial': True, 'so_disparo': True, 'depois_de_ok': True,
+     'depois_de': 'cascata_e4_testes'},
     {'id': 'cascata_e5_testes', 'nome': 'D34 E5: testes da etapa (umidade do solo) e veredito',
-     'cmd': PY + ['pesquisa/cascata/testes.py', 'E5'], 'min': 150, 'so_disparo': True, 'depois_de': 'cascata_e5_asset',
+     'cmd': PY + ['pesquisa/cascata/testes.py', 'E5'], 'min': 150, 'so_disparo': True, 'depois_de_ok': True,
+     'depois_de': ['cascata_e5_asset', 'cascata_e4_testes'],
      'resultado': 'pesquisa/resultados_cascata/VEREDITOS.md'},
     {'id': 'd10_etapa2', 'nome': 'D10 etapa 2: degraus no histórico (8 variáveis das estações; SAB, TerraClimate e ERA5-Land no ponto, 1961–2026)',
      'cmd': PY + ['pesquisa/d10/d10_etapa2.py'], 'min': 60, 'parcial': True, 'so_disparo': True,
@@ -325,8 +342,39 @@ def ler():
 
 
 def gravar(st):
+    # [02/12, auditoria item 13] numa cadeia FILA_SO, o arquivo guarda só as tarefas dela (antes copiava todas, e o
+    # painel mostrava "rodando" de tarefas de outras cadeias)
+    ids = {t['id'] for t in TAREFAS}
     with open(ARQ_ESTADO, 'w') as f:
-        json.dump(st, f, ensure_ascii=False, indent=1)
+        json.dump({k: v for k, v in st.items() if not SO or k in ids}, f, ensure_ascii=False, indent=1)
+
+
+def _quando(e):
+    """Momento da última mudança de uma entrada de estado ('dd/mm HH:MM' de fim ou início). Liberada à mão
+    ({'situacao': 'pendente', 'tentativas': 0}, sem horário) conta como a mais nova."""
+    for k in ('fim', 'inicio'):
+        try:
+            return datetime.strptime(f"2026/{e[k]}", '%Y/%d/%m %H:%M')
+        except (KeyError, ValueError, TypeError):
+            pass
+    return datetime.max if e.get('situacao') == 'pendente' else datetime.min
+
+
+def situacao_dep(x, st):
+    """[02/12, auditoria item 4] Situação de uma tarefa da qual outra depende: a entrada MAIS NOVA entre os arquivos
+    das cadeias que têm essa tarefa (a cadeia longa da cascata guardava a E0 testes 'falhou' enquanto outra cadeia já
+    a tinha refeito 'ok')."""
+    melhor = st.get(x)
+    for arq in glob.glob(os.path.join(AQUI, 'fila_estado_*.json')):
+        if arq == ARQ_ESTADO or x not in os.path.basename(arq):
+            continue
+        try:
+            e = json.load(open(arq)).get(x)
+        except (OSError, ValueError):
+            continue
+        if e and (melhor is None or _quando(e) > _quando(melhor)):
+            melhor = e
+    return (melhor or {}).get('situacao')
 
 
 def git(*a, ok=False):
@@ -377,6 +425,10 @@ def subir(msg):
         git('pull', '-q', '--rebase', '-X', 'theirs', 'origin', ramo, ok=True)
         subprocess.run(PY + ['rotinas/estado.py'], cwd=RAIZ, capture_output=True)
         git('add', 'rotinas/PAINEL.md')
+        if os.path.exists(os.path.join(RAIZ, 'pesquisa', 'resultados_cascata')):
+            # [02/12, auditoria item 14] VEREDITOS refeito dos E<k>.md depois do pull (duas cadeias não se apagam)
+            subprocess.run(PY + ['pesquisa/cascata/testes.py', '--vereditos'], cwd=RAIZ, capture_output=True)
+            git('add', 'pesquisa/resultados_cascata/VEREDITOS.md')
         git('diff', '--cached', '--quiet', ok=True) or git('commit', '-q', '--amend', '--no-edit')
         if git('push', '-q', 'origin', f'HEAD:{ramo}'):
             return
@@ -391,9 +443,13 @@ def pode(t, st, agora, sobra_min):
         return False, 'só quando disparada pelo nome (dados grandes num artefato próprio)'
     antes = t.get('depois_de') or []
     antes = [antes] if isinstance(antes, str) else antes
-    falta = [x for x in antes if st.get(x, {}).get('situacao') not in ('ok', 'falhou')]
+    sit = {x: situacao_dep(x, st) for x in antes}
+    falta = [x for x in antes if sit[x] not in ('ok', 'falhou')]
     if falta:
         return False, f"espera {', '.join(falta)}"
+    falhou = [x for x in antes if sit[x] == 'falhou']
+    if falhou and t.get('depois_de_ok'):
+        return False, f"{', '.join(falhou)} falhou: corrigir e liberar antes"
     if t.get('nao_antes') and agora.strftime('%Y-%m-%d') < t['nao_antes']:
         return False, f"só a partir de {t['nao_antes']}"
     if t['min'] * 1.5 > sobra_min:
@@ -502,8 +558,14 @@ def rodar(t, st, sobra_min):
     dur = (time.time() - t0) / 60
     if p.returncode == 0:
         e['situacao'] = 'ok'
+        e.pop('parciais', None)
     elif p.returncode == 3:
         e['situacao'], e['tentativas'] = 'pendente', 0       # adiantou: não conta como tentativa
+        # [02/12, auditoria item 12] mas não para sempre: depois de MAX_PARCIAIS rodadas seguidas sem terminar, 'falhou'
+        e['parciais'] = e.get('parciais', 0) + 1
+        if e['parciais'] >= MAX_PARCIAIS:
+            e['situacao'] = 'falhou'
+            print(f"   {t['id']}: {e['parciais']} rodadas seguidas sem terminar -> falhou (conferir o LOG)", flush=True)
     else:
         e['situacao'] = 'falhou' if e['tentativas'] >= MAX_TENTATIVAS else 'pendente'
     e.update(fim=estado.agora().strftime('%d/%m %H:%M'), minutos=round(dur), codigo=p.returncode)
@@ -582,7 +644,11 @@ def main():
             rodar(t, st, sobra)
         except subprocess.TimeoutExpired:
             # [26/11] corte por tempo com progresso salvo não é falha: não conta como tentativa
-            st[t['id']].update(situacao='pendente', tentativas=0, fim=estado.agora().strftime('%d/%m %H:%M'), codigo='tempo')
+            e_ = st[t['id']]
+            e_.update(situacao='pendente', tentativas=0, fim=estado.agora().strftime('%d/%m %H:%M'), codigo='tempo',
+                      parciais=e_.get('parciais', 0) + 1)
+            if e_['parciais'] >= MAX_PARCIAIS:              # [02/12, auditoria item 12]
+                e_['situacao'] = 'falhou'
             gravar(st)
         acabou = all(st.get(x['id'], {}).get('situacao') in ('ok', 'falhou') for x in TAREFAS)
         escrever_final(st, acabou)
