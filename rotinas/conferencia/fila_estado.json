@@ -94,5 +94,10 @@
   "fim": "02/12 09:48",
   "minutos": 58,
   "codigo": 0
+ },
+ "k26_rodada6": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "02/12 09:48"
  }
 }
