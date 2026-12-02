@@ -9,7 +9,7 @@ com dados reais antes de soltar a cascata E1 → E5 e a resolução.
 
 **02/12:** inventário do que estava fora do repositório (commit c44fe84): `registro/INVENTARIO_FORA_DO_REPOSITORIO.md`,
 5 notebooks do Drive em `registro/drive_colab_2026-12-02/` e `entrega/extras/teste_k25.py` (passou). Cascata corrigida
-(id do dia; id da bacia; downloads com novas tentativas), E1 refeita (350/350), testes da E0 redisparados; D27 refeito
+(id do dia; id da bacia; downloads com novas tentativas), E1 sendo refeita (o "350/350" anotado antes era do LOG de 01/12), testes da E0 redisparados; D27 refeito
 (pareado); D10 etapa 2 e resolução rodando. Lista única do que falta: topo do `registro/CONTINUAR_AQUI.md`.
 
 **01/12, tarde:** prontos D23 bases, D24 (D17 X2c e D21 nas automáticas), D25, D29, D30, D31, D32 (Sul × ANA: V1.8
@@ -30,8 +30,8 @@ a capa quando o GitHub pula o horário. Estado do dia em `registro/CONTINUAR_AQU
 | D13, etapa A | Umidade do solo entregue hoje | **Precisa corrigir**: a previsão GFS trava no teto em ~50% dos dias; o histórico e 2026 também falham nas condições físicas |
 | D15 | Temperatura do solo e da folha | **Nível de 2026 fica** (o GLDAS diz −0,8 °C e o satélite MODIS diz +1,6 °C: as referências discordam). **Previsão desses dias**: a regressão erra metade da persistência → segue para o teste com a previsão GFS real |
 | D16 | Vento "previsível demais" na previsão estendida | Fica no piloto, **com aviso** (PR #17 juntado) |
-| D12 | Escoamento treinado com a vazão de 897 bacias | **Fica o atual (M0)**: o melhor modelo (KGE 0,44 → 0,74 no Brasil) piora a Amazônia e o Nordeste atlântico |
-| D14 | Evapotranspiração real contra o balanço das bacias | **Fica a atual (T0)**: o T2 baixa o viés de 8,4% para 4,4%, mas não cai os 5 pontos em todos os testes |
+| D12 | Escoamento treinado com a vazão de 897 bacias | **Fica o atual (M0)**: o melhor modelo (KGE 0,44 → 0,74 no Brasil) piora a Amazônia e o Nordeste atlântico ⚠️ *Resultado pela régua antiga; desde o D35 (01/12) a decisão é do responsável pelo quadro de evidências: pendente (lista em `registro/CONTINUAR_AQUI.md`, seção C).* |
+| D14 | Evapotranspiração real contra o balanço das bacias | **Fica a atual (T0)**: o T2 baixa o viés de 8,4% para 4,4%, mas não cai os 5 pontos em todos os testes ⚠️ *Resultado pela régua antiga; desde o D35 (01/12) a decisão é do responsável pelo quadro de evidências: pendente (lista em `registro/CONTINUAR_AQUI.md`, seção C).* |
 | D22, etapa A | Quanto o balanço hídrico não fecha | Sobram 40 mm/ano (+3% da precipitação) no Brasil; Norte 212 mm (+11%), Sul 12 mm (+1%) |
 | D19 | RONI estimado nos meses sem número do NOAA | **Fica o atual** |
 | D20 | O mesmo "dia" (12h–12h UTC) para todas as variáveis | **Fica como hoje** (a mudança não melhora o bastante) |
@@ -43,7 +43,7 @@ a capa quando o GitHub pula o horário. Estado do dia em `registro/CONTINUAR_AQU
 |---|---|---|
 
 | D13 | Dias de 2015–2023 prontos; etapa B disparada em 30/11, 20h20 (autorizada) | Escolhe o método de correção da umidade volumétrica do solo |
-| D17 / D21 | ✅ Concluídos: fica o X1 com aviso nos extremos; fica o F0 (sem fusão) | Levar ao ESTATISTICAS |
+| D17 / D21 | ✅ Concluídos: fica o X1 com aviso nos extremos; fica o F0 (sem fusão) ⚠️ *Resultado pela régua antiga; desde o D35 (01/12) a decisão é do responsável pelo quadro de evidências: pendente (lista em `registro/CONTINUAR_AQUI.md`, seção C).* | Levar ao ESTATISTICAS |
 | D23 | ✅ Concluído (diário e mensal); ressalva: 1961–2025 não é independente (BR-DWGD usa essas estações) | Separar 2026; emenda 1 com ERA5-Land, GLDAS, CHIRPS etc. |
 
 ## ⌛ Esperando

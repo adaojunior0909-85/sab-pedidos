@@ -43,7 +43,18 @@ def tol(var):
 
 
 LOTE_UF = 3   # estados por pedido na escala nativa (1 nas fontes de 1 km e 500 m)
-ENSAIO = os.environ.get('RESOLUCAO_ENSAIO') == '1'   # [02/12] ensaio: 1 mês de cada fonte, sem gravar o resultado
+ENSAIO = os.environ.get('RESOLUCAO_ENSAIO') == '1'
+# [02/12, decisão do responsável no cartão "Amostra de 12 meses por fonte"] o MODIS custa 22–64 min por mês no Earth
+# Engine (ensaio de 02/12); Terra, Aqua e MOD16 entram com 12 meses espalhados igualmente no período, não todos
+AMOSTRA = {'modis_terra_lst': 12, 'modis_aqua_lst': 12, 'modis_mod16_et': 12}
+
+
+def amostra(nome, anos, meses):
+    todos = [(a, m) for a in anos for m in meses]
+    k = AMOSTRA.get(nome)
+    if not k or k >= len(todos):
+        return set(todos)
+    return {todos[round(i * (len(todos) - 1) / (k - 1))] for i in range(k)}   # [02/12] ensaio: 1 mês de cada fonte, sem gravar o resultado
 
 
 def tentar(rotulo, fn, n=4):
@@ -195,7 +206,8 @@ def main():
             continue
         pasta = os.path.join(SAIDA, nome)
         os.makedirs(pasta, exist_ok=True)
-        for ano in anos:
+        sel = amostra(nome, anos, meses)
+        for ano in sorted({a for a, _ in sel}):
             arq = os.path.join(pasta, f'{ano}.csv')
             if os.path.exists(arq):
                 continue
@@ -204,6 +216,8 @@ def main():
                 raise SystemExit(3)
             t0, linhas = time.time(), []
             for mes in meses:
+                if (ano, mes) not in sel:
+                    continue
                 if nome == 'chirps' and f'{ano}-{mes:02d}-26' > ult_chirps:
                     continue                                    # CHIRPS ainda sem o mês inteiro
                 img = f(ano, mes)
@@ -237,6 +251,9 @@ def sintetico():
     pul = [f'UF {b}']
     o = agregar_nativa({f'UF {a}': p['UF A']}, ['x'], pul)
     assert ra not in o and 'Brasil' not in o and o[f'UF {a}']['x'] == 1.0, o      # região com estado pulado: sem valor
+    a_ = amostra('modis_aqua_lst', range(2016, 2022), range(1, 13))
+    assert len(a_) == 12 and (2016, 1) in a_ and (2021, 12) in a_, sorted(a_)
+    assert len(amostra('modis_terra_lst', range(2003, 2027), (9, 10))) == 12 and len(amostra('chirps', range(1981, 1983), range(1, 13))) == 24
     print('✅ teste sintético da resolução: ok (média ponderada pelos pixels dos estados; estado pulado tira a região)',
           flush=True)
 
@@ -274,6 +291,8 @@ def resumo():
             continue
         L.append(f'| {fonte} | {var} | {reg} | {len(d)} | {med:+.3f}{un} | {p95:.3f}{un} | '
                  f'{"-" if lim is None else f"{lim}{un}"} | {res} |')
+    L += ['', 'MODIS Terra, Aqua e MOD16: amostra de 12 meses espalhados no período (decisão do responsável em 02/12; '
+          'o mês custa 22–64 min no Earth Engine).']
     L += ['', f'**Nos 27 estados** (fora da tabela; todos no CSV): {sum(ufs)} de {len(ufs)} combinações irrelevantes.']
     L += ['', '**Onde a resolução pesa:** ' + ('; '.join(relevantes) if relevantes else 'em nenhuma combinação.')]
     arq_p = os.path.join(SAIDA, 'MESES_PULADOS.txt')
