@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- SAB: PÁGINA DE PEDIDO (App da Web do Apps Script). Versão 2026.12.01 (visual 2026.12.03j: quadro de validação com todas as validações; 2026.12.03i no ramo pagina-antes-2026-12-03j; visual 2026.12.03i: quadro de validação completo; 2026.12.03h no ramo pagina-antes-2026-12-03i; visual 2026.12.03h: linha do Brasil, cabeçalhos do período, clique sem abrir página, textos justificados; 2026.12.03g no ramo pagina-antes-2026-12-03h; visual 2026.12.03g: larguras alinhadas, "Receber os dados" rola até a etapa 1, maiúsculas e pontos, guia de interpretação, dados no Earth Engine; 2026.12.03f no ramo pagina-antes-2026-12-03g; visual 2026.12.03e: metodologia no fim, autor no rodapé, portas centralizadas, textos justificados; 2026.12.03d no ramo pagina-antes-2026-12-03e; visual 2026.12.03d: guia de leitura em faixa própria com conta e exemplo, tabela mais larga, climatologia com as três variáveis, metodologia aberta em cartões; 2026.12.03c no ramo pagina-antes-2026-12-03d; 2026.12.03b no ramo pagina-antes-2026-12-03c; a anterior está no ramo pagina-antes-2026-12-03).
+<!-- SAB: PÁGINA DE PEDIDO (App da Web do Apps Script). Versão 2026.12.01 (visual 2026.12.03k: dois números de 2026 corrigidos no quadro de validação (vento 1,37 m/s; escoamento 154,7 mm); 2026.12.03j no ramo pagina-antes-2026-12-03k; visual 2026.12.03j: quadro de validação com todas as validações; 2026.12.03i no ramo pagina-antes-2026-12-03j; visual 2026.12.03i: quadro de validação completo; 2026.12.03h no ramo pagina-antes-2026-12-03i; visual 2026.12.03h: linha do Brasil, cabeçalhos do período, clique sem abrir página, textos justificados; 2026.12.03g no ramo pagina-antes-2026-12-03h; visual 2026.12.03g: larguras alinhadas, "Receber os dados" rola até a etapa 1, maiúsculas e pontos, guia de interpretação, dados no Earth Engine; 2026.12.03f no ramo pagina-antes-2026-12-03g; visual 2026.12.03e: metodologia no fim, autor no rodapé, portas centralizadas, textos justificados; 2026.12.03d no ramo pagina-antes-2026-12-03e; visual 2026.12.03d: guia de leitura em faixa própria com conta e exemplo, tabela mais larga, climatologia com as três variáveis, metodologia aberta em cartões; 2026.12.03c no ramo pagina-antes-2026-12-03d; 2026.12.03b no ramo pagina-antes-2026-12-03c; a anterior está no ramo pagina-antes-2026-12-03).
      NÃO EDITE o Formulario.html: ele é gerado deste modelo por montar_pagina_pedido.py, que põe a lista de municípios
      do GAUL 2025 no lugar do marcador da variável MUNICIPIOS. A variável CONFIG é preenchida pelo Codigo.gs (configPagina_). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -711,12 +711,12 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
               <tr><td>Diária</td><td>Déficit de pressão de vapor</td><td>Erro médio absoluto de 0,27 kPa; viés de +0,10 kPa; r 0,83.</td></tr>
               <tr><td>Diária</td><td>Precipitação</td><td>r 0,42; detecta 80% dos dias com ≥ 1 mm (alarme falso de 43%).</td></tr>
               <tr><td>Média do período</td><td>Radiação solar</td><td>18,35 contra 18,13 MJ/m²/dia (+1,2%); r 0,78.</td></tr>
-              <tr><td>Média do período</td><td>Velocidade do vento a 2 m</td><td>1,38 contra 1,14 m/s (+21,0%); r 0,42.</td></tr>
+              <tr><td>Média do período</td><td>Velocidade do vento a 2 m</td><td>1,37 contra 1,14 m/s (+21,0%); r 0,42.</td></tr>
               <tr><td>Média do período</td><td>Evapotranspiração de referência</td><td>4,19 contra 4,01 mm/dia (+4,5%); r 0,84.</td></tr>
               <tr><td>452 estações automáticas do INMET</td><td>Mensal</td><td>Precipitação</td><td>116,7 contra 124,4 mm/mês (−6,2%).</td></tr>
               <tr><td>45 pluviômetros telemétricos da ANA no Sul</td><td>Mensal</td><td>Precipitação</td><td>161,3 contra 167,7 mm/mês (−3,8%).</td></tr>
               <tr><td>Satélite CHIRPS (janeiro a setembro)</td><td>Total do período</td><td>Precipitação</td><td>1.187 contra 1.260 mm (−5,8%); correlação espacial de 0,83 (em 2024, com dados observados: 0,86).</td></tr>
-              <tr><td>Vazão de 240 rios da ANA</td><td>Total do período</td><td>Escoamento superficial + subsuperficial</td><td>145,9 contra 247,6 mm (−41,1%).</td></tr>
+              <tr><td>Vazão de 240 rios da ANA</td><td>Total do período</td><td>Escoamento superficial + subsuperficial</td><td>154,7 contra 247,6 mm (mediana do viés por bacia: −41,1%).</td></tr>
               <tr><td>Satélite SMAP L3</td><td>Média do período</td><td>Umidade volumétrica do solo 0–5 cm</td><td>0,252 contra 0,289 m³/m³ (−12,7%).</td></tr>
               <tr class="val-grupo"><th colspan="4">Previsão</th></tr>
               <tr><td>Dia do ERA5-Land calibrado que substitui o dia previsto</td><td>Diária, 1 a 15 dias</td><td>Todas</td><td>Em conferência desde 22/11/2026 (D8): os números entram aqui quando houver dias suficientes.</td></tr>
@@ -732,7 +732,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
   <span>Universidade Tecnológica Federal do Paraná (UTFPR), Pato Branco</span>
   <span>Dúvidas: responda ao e-mail de entrega.</span>
   <span>Autor e desenvolvedor da base de dados: <strong>Adão Alves Rodrigues Junior</strong> · DOI: <a href="https://doi.org/10.5281/zenodo.24022219" target="_blank" rel="noopener">10.5281/zenodo.24022219</a></span>
-  <!-- página versão 2026.12.03j (DOI que reúne todas as versões no Zenodo; a versão SAB de 06/11/2026 é 10.5281/zenodo.24022220) -->
+  <!-- página versão 2026.12.03k (DOI que reúne todas as versões no Zenodo; a versão SAB de 06/11/2026 é 10.5281/zenodo.24022220) -->
 </footer>
 
 <script>

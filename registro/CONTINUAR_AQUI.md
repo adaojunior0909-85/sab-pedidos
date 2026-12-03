@@ -1,10 +1,10 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
-## 03/12, 18h31 (Brasília): RESUMO DO DIA da página de pedido (para a auditoria na conta principal)
-- **Versão pronta: 2026.12.03j** (commit no `validacoes-2`; link raw em `registro/LINKS.md`). **Falta o responsável colar** o `Formulario.html` no Apps Script e implantar (a versão no ar é a das 11h40 ou a que ele colou depois; o rodapé não mostra mais a versão: ela está num comentário no fim do HTML).
-- Sequência do dia (cada uma com linha na `registro/AUDITORIA_PROJETO.md`). Ramos de volta, cada um com a versão anterior à seguinte: `pagina-antes-2026-12-03` = 11h40; `-03c` = 03b; `-03d` = 03c; `-03e` = 03d; `-03g` = 03f (03e + DOI); `-03h` = 03g; `-03i` = 03h; `-03j` = 03i. A 03e (1ea4f4f) não tem ramo próprio (o 03f só acrescentou o DOI).
+## 03/12, 18h55 (Brasília): RESUMO DO DIA da página de pedido (para a auditoria na conta principal)
+- **Versão pronta: 2026.12.03k** (03j com dois números de 2026 corrigidos no quadro: vento 1,37 m/s e escoamento 154,7 mm; commit no `validacoes-2`; link raw em `registro/LINKS.md`). **Falta o responsável colar** o `Formulario.html` no Apps Script e implantar (a versão no ar é a das 11h40 ou a que ele colou depois; o rodapé não mostra mais a versão: ela está num comentário no fim do HTML).
+- Sequência do dia (cada uma com linha na `registro/AUDITORIA_PROJETO.md`). Ramos de volta, cada um com a versão anterior à seguinte: `pagina-antes-2026-12-03` = 11h40; `-03c` = 03b; `-03d` = 03c; `-03e` = 03d; `-03g` = 03f (03e + DOI); `-03h` = 03g; `-03i` = 03h; `-03j` = 03i; `-03k` = 03j. A 03e (1ea4f4f) não tem ramo próprio (o 03f só acrescentou o DOI).
 - **Validações:** inventário completo em `registro/VALIDACOES_SAB.md`, gerado por `pesquisa/quadro_validacoes.py` (a mesma lista da página). Ao gravar a V1.8, trocar o grupo "2026" pelos números da versão gravada e gerar de novo.
-- **Pendentes com o responsável:** (1) colar a página; (2) compartilhar o asset `SAB_V1` como "Qualquer pessoa pode ler" (senão o link do Earth Engine só abre para quem tem acesso); (3) pôr o nome completo dele como autor no registro do Zenodo (hoje aparece "adaojunior0909-85"); (4) "pode" para atualizar `registro/ESTATISTICAS.md` (parado em 30/11, 48 ⏳ de testes já concluídos); (5) RONI oficial de set–nov sai em 10/12 (CPC) e a rotina de 11/12 grava: conferir a página nesse dia.
+- **Pendentes com o responsável:** (1) colar a página; (2) compartilhar o asset `SAB_V1` como "Qualquer pessoa pode ler" (senão o link do Earth Engine só abre para quem tem acesso); (3) pôr o nome completo dele como autor no registro do Zenodo (hoje aparece "adaojunior0909-85"); (4) feito às 18h55: `registro/ESTATISTICAS.md` atualizado com todos os testes concluídos (ficam ⏳ só o D15 diário e o D8); (5) RONI oficial de set–nov sai em 10/12 (CPC) e a rotina de 11/12 grava: conferir a página nesse dia.
 - **DOI da base:** 10.5281/zenodo.24022219 (todas as versões; versão "SAB" de 06/11/2026 = 10.5281/zenodo.24022220).
 
 ## 03/12, 18h28 (Brasília): ANÁLISES DOS DADOS (sequência da V1.8 e MODIS); só esperar, nada à mão
@@ -17,7 +17,7 @@
 - Todas as ações estão em `registro/AUDITORIA_PROJETO.md` (linhas de 03/12).
 ## 03/12, 18h15 (Brasília): página de pedido 2026.12.03i (quadro de validação); falta colar no Apps Script
 - Quadro de validação na metodologia (ver `registro/AUDITORIA_PROJETO.md`, 18h15). Quando a V1.8 for gravada, trocar a parte de 2026 pelos números da versão gravada.
-- `registro/ESTATISTICAS.md` está desatualizado (30/11, 48 ⏳ de testes já concluídos: D23, D12/D13/D14 V4, D17, D21, cascata). Atualizar com o "pode" do responsável.
+- `registro/ESTATISTICAS.md` atualizado em 03/12, 18h55 (todos os testes concluídos; ficam ⏳ só o D15 diário e o D8).
 - Ponto de volta mais recente: ramo `pagina-antes-2026-12-03i` (= 2026.12.03h).
 
 ## 03/12, 17h43 (Brasília): página de pedido 2026.12.03h; falta colar no Apps Script

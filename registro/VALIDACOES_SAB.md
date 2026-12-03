@@ -2,7 +2,7 @@
 
 Levantamento de todas as validações com resultado no GitHub (`sab-pedidos`, branch `validacoes-2`). O `sab-motor` só tem o motor
 (05a/05b, `rodar_motor.py`, README): nenhum resultado de validação. Este arquivo e o quadro "Validação" da página de pedido
-(2026.12.03j) saem da mesma lista: `pesquisa/quadro_validacoes.py` (funções `html()` e `md()`).
+(2026.12.03k) saem da mesma lista: `pesquisa/quadro_validacoes.py` (funções `html()` e `md()`).
 
 | Grupo | Referência | Escala | Variável | Resultado | Arquivo de origem |
 |---|---|---|---|---|---|
@@ -37,12 +37,12 @@ Levantamento de todas as validações com resultado no GitHub (`sab-pedidos`, br
 | 2026 | Estações convencionais do INMET | Diária | Déficit de pressão de vapor | Erro médio absoluto de 0,27 kPa; viés de +0,10 kPa; r 0,83. | `pesquisa/resultados_d23/medidas.csv` |
 | 2026 | Estações convencionais do INMET | Diária | Precipitação | r 0,42; detecta 80% dos dias com ≥ 1 mm (alarme falso de 43%). | `pesquisa/resultados_d23/medidas.csv` |
 | 2026 | Estações convencionais do INMET | Média do período | Radiação solar | 18,35 contra 18,13 MJ/m²/dia (+1,2%); r 0,78. | `registro/VALORES_ATUAIS_E_V18.md` |
-| 2026 | Estações convencionais do INMET | Média do período | Velocidade do vento a 2 m | 1,38 contra 1,14 m/s (+21,0%); r 0,42. | `registro/VALORES_ATUAIS_E_V18.md` |
+| 2026 | Estações convencionais do INMET | Média do período | Velocidade do vento a 2 m | 1,37 contra 1,14 m/s (+21,0%); r 0,42. | `registro/VALORES_ATUAIS_E_V18.md` |
 | 2026 | Estações convencionais do INMET | Média do período | Evapotranspiração de referência | 4,19 contra 4,01 mm/dia (+4,5%); r 0,84. | `registro/VALORES_ATUAIS_E_V18.md` |
 | 2026 | 452 estações automáticas do INMET | Mensal | Precipitação | 116,7 contra 124,4 mm/mês (−6,2%). | `registro/VALORES_ATUAIS_E_V18.md` |
 | 2026 | 45 pluviômetros telemétricos da ANA no Sul | Mensal | Precipitação | 161,3 contra 167,7 mm/mês (−3,8%). | `registro/VALORES_ATUAIS_E_V18.md` |
 | 2026 | Satélite CHIRPS (janeiro a setembro) | Total do período | Precipitação | 1.187 contra 1.260 mm (−5,8%); correlação espacial de 0,83 (em 2024, com dados observados: 0,86). | `pesquisa/resultados_2026/RESULTADOS.md` |
-| 2026 | Vazão de 240 rios da ANA | Total do período | Escoamento superficial + subsuperficial | 145,9 contra 247,6 mm (−41,1%). | `registro/VALORES_ATUAIS_E_V18.md` |
+| 2026 | Vazão de 240 rios da ANA | Total do período | Escoamento superficial + subsuperficial | 154,7 contra 247,6 mm (mediana do viés por bacia: −41,1%). | `registro/VALORES_ATUAIS_E_V18.md` |
 | 2026 | Satélite SMAP L3 | Média do período | Umidade volumétrica do solo 0–5 cm | 0,252 contra 0,289 m³/m³ (−12,7%). | `registro/VALORES_ATUAIS_E_V18.md` |
 | Previsão | Dia do ERA5-Land calibrado que substitui o dia previsto | Diária, 1 a 15 dias | Todas | Em conferência desde 22/11/2026 (D8): os números entram aqui quando houver dias suficientes. | `registro/ESTATISTICAS.md` |
 
@@ -53,4 +53,4 @@ previsão estendida de 16 a 90 dias (`pesquisa/resultados_rodada2/`, pesquisa, f
 (`registro/RESUMO_RESULTADOS.md`), cascata da V1.8 (`pesquisa/resultados_cascata/`), sensibilidade à resolução 
 (`pesquisa/resultados_resolucao/RESULTADOS.md`) e checagens da capa (`pesquisa/resultados_capa/`).
 
-**Desatualizado em 03/12:** `registro/ESTATISTICAS.md` (30/11) ainda marca ⏳ em testes já concluídos (D23, D12/D13/D14 V4, D17, D21, cascata).
+**Tabela completa por variável, diário × mensal e 2026 à parte:** `registro/ESTATISTICAS.md` (atualizado em 03/12/2026, 18h50).
