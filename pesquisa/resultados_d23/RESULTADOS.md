@@ -25,11 +25,11 @@ Viés (SAB − estação) e correlação (r). 1961–2026 = histórico (BR-DWGD,
 **Principais achados**
 
 1. **Temperaturas máxima e mínima do ar, umidade relativa do ar, déficit de pressão de vapor, radiação solar e evapotranspiração de referência ficam quase iguais às estações** no histórico (r de 0,89 a 0,99 no diário, viés de no máximo 1%). Lembre: em 1961–2025 essas estações entram no BR-DWGD.
-2. **Precipitação: o total está certo (−2,9%), o dia é mais difícil** (r 0,78). O SAB marca 91% dos dias com ≥ 1 mm na estação, com 34% de alarme falso. Nos 7.929 pluviômetros da ANA, os extremos de um dia ficam 25% a 35% abaixo do posto (a grade de 11 km suaviza o ponto).
+2. **Precipitação: o total está certo (−2,9%), o dia é mais difícil** (r 0,78). O SAB marca 91% dos dias com ≥ 1 mm na estação, com 34% de alarme falso.
 3. **Velocidade do vento a 2 m: nível certo (+0,9%), mas o ritmo diário é o mais fraco** (r 0,69).
 4. **2026 (V1.7, independente) é a parte fraca:** as temperaturas seguem boas (r 0,88 a 0,93), mas a precipitação cai para r 0,42 (−15,5%), o vento fica 22,7% acima e a umidade relativa do ar 3,4 pontos abaixo. A V1.8 corrige o nível da precipitação e do vento.
 5. **Outras 7 bases nas mesmas estações:** de 1961 a 2025 o SAB tem o r maior em todos os pares (precipitação diária 0,72–0,85 contra 0,28–0,53); em 2026, na precipitação, empata no diário e fica atrás no mensal.
-6. **Fora da tabela:** a amplitude térmica (das temperaturas máxima e mínima) ainda não foi calculada à parte; as outras 10 variáveis do SAB não são medidas por estação e estão no `registro/ESTATISTICAS.md`.
+6. **Fora deste teste:** pluviômetros da ANA (D17), estações automáticas do INMET e as outras variáveis estão no `registro/ESTATISTICAS.md`. A amplitude térmica (das temperaturas máxima e mínima) ainda não foi calculada à parte.
 
 ## Tabelas completas
 
@@ -89,29 +89,7 @@ Precipitação diária: detecção de dia ≥ 1 mm 80% (alarme falso 43%); ≥ 1
 | Evapotranspiração de referência (mm) | 29 | 166 | +0.18 | +4.5% | 0.30 | 0.40 | 0.93 | 0.50 |
 | Precipitação (mm/mês) | 50 | 295 | -16.49 | -13.4% | 44.44 | 73.83 | 0.81 | 0.60 |
 
-## Outras referências para as mesmas variáveis
-
-### Pluviômetros da ANA (precipitação)
-
-| Referência | Período | Escala | Viés | Erro | r e acerto do dia | Arquivo |
-|---|---|---|---|---|---|---|
-| 7.929 pluviômetros (≥ 120 meses completos) | 1961–2025 | Diário | −0,1% | EMA 2,7 mm | r 0,76; detecção ≥ 1 mm 93% (alarme falso 40%); ≥ 10 mm 69% (34%) | `resultados_d17/RESULTADOS.md` |
-| Idem | 1961–2025 | Mensal | 0,0% | EMA 25 mm/mês | r 0,92 | idem |
-| Idem, extremos | 1961–2025 | Diário | total 0%; máximo de 1 dia −25%; percentil 99 −35% (só o efeito da área do pixel já dá −11%) | — | — | idem |
-| 1.279 pluviômetros estáveis | 2010–2024 | Mensal | −0,6% (IC 95%: −1,1% a 0,0%) | — | — | `resultados_decisiva/RESULTADOS_D1.md` |
-| 45 pluviômetros telemétricos no Sul (V1.7) | 2026 | Mensal | 161,3 × 167,7 mm/mês (−3,8%) | — | r 0,70 | `registro/VALORES_ATUAIS_E_V18.md` |
-| Pluviômetros por região (V1.7) | 2026 | Diário | — | EMA de 4,10 mm/dia (Nordeste) a 8,70 mm/dia (Norte) | — | `resultados_d21/RESULTADOS.md` |
-
-### Estações automáticas do INMET
-
-| Referência | Período | Escala | Resultado | Arquivo |
-|---|---|---|---|---|
-| 452 estações automáticas (V1.7) | 2026 | Mensal | Precipitação 116,7 × 124,4 mm/mês (−6,2%); r 0,46 | `registro/VALORES_ATUAIS_E_V18.md` |
-| Estações automáticas | 2025 | Mensal | Temperatura máxima do ar +0,01 °C; mínima +0,02 °C; umidade relativa do ar +0,2 ponto; déficit de pressão de vapor −0,01 kPa; radiação solar −1,6%; velocidade do vento a 2 m −2,7%; evapotranspiração de referência −0,6% | D6 (`registro/ESTATISTICAS.md`, versão de 30/11) |
-
-As automáticas ainda não entram na tabela diária de 1961–2026 acima (só as convencionais).
-
-### Outras bases nas mesmas estações do INMET (D23 emenda 1, `BASES.md`)
+## Outras bases nas mesmas estações do INMET (D23 emenda 1, `BASES.md`)
 
 Faixa da correlação (r) do SAB e das outras bases, cada par na mesma amostra. Em 2026 o SAB é a V1.7.
 

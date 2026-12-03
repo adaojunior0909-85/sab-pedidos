@@ -234,7 +234,7 @@ def outras_bases():
         return []
     d = pd.read_csv(f)
     d = d[d.regiao == 'Brasil']
-    L = ['### Outras bases nas mesmas estações do INMET (D23 emenda 1, `BASES.md`)', '',
+    L = ['## Outras bases nas mesmas estações do INMET (D23 emenda 1, `BASES.md`)', '',
          'Faixa da correlação (r) do SAB e das outras bases, cada par na mesma amostra. Em 2026 o SAB é a V1.7.', '',
          '| Variável | Período | Escala | Bases | r do SAB | r das bases |', '|---|---|---|---|---|---|']
     fx = lambda x: f'{x.min():.2f}' if abs(x.max() - x.min()) < 0.005 else f'{x.min():.2f} a {x.max():.2f}'
@@ -276,16 +276,14 @@ def resumo(R):
           'evapotranspiração de referência ficam quase iguais às estações** no histórico (r de 0,89 a 0,99 no diário, viés '
           'de no máximo 1%). Lembre: em 1961–2025 essas estações entram no BR-DWGD.',
           f'2. **Precipitação: o total está certo ({br(c.vies_pct, 1)}%), o dia é mais difícil** (r {rr(c.r)}). O SAB marca '
-          f'{100 * c.pod1:.0f}% dos dias com ≥ 1 mm na estação, com {100 * c.far1:.0f}% de alarme falso. Nos 7.929 pluviômetros '
-          'da ANA, os extremos de um dia ficam 25% a 35% abaixo do posto (a grade de 11 km suaviza o ponto).',
+          f'{100 * c.pod1:.0f}% dos dias com ≥ 1 mm na estação, com {100 * c.far1:.0f}% de alarme falso.',
           f'3. **Velocidade do vento a 2 m: nível certo ({br(w.vies_pct, 1)}%), mas o ritmo diário é o mais fraco** (r {rr(w.r)}).',
           f'4. **2026 (V1.7, independente) é a parte fraca:** as temperaturas seguem boas (r 0,88 a 0,93), mas a precipitação '
           f'cai para r {rr(c6.r)} ({br(c6.vies_pct, 1)}%), o vento fica {br(w6.vies_pct, 1).lstrip("+")}% acima e a umidade relativa do ar '
           '3,4 pontos abaixo. A V1.8 corrige o nível da precipitação e do vento.',
           '5. **Outras 7 bases nas mesmas estações:** de 1961 a 2025 o SAB tem o r maior em todos os pares (precipitação '
           'diária 0,72–0,85 contra 0,28–0,53); em 2026, na precipitação, empata no diário e fica atrás no mensal.',
-          '6. **Fora da tabela:** a amplitude térmica (das temperaturas máxima e mínima) ainda não foi calculada à parte; as '
-          'outras 10 variáveis do SAB não são medidas por estação e estão no `registro/ESTATISTICAS.md`.', '']
+          '6. **Fora deste teste:** pluviômetros da ANA (D17), estações automáticas do INMET e as outras variáveis estão no `registro/ESTATISTICAS.md`. A amplitude térmica (das temperaturas máxima e mínima) ainda não foi calculada à parte.', '']
     return L
 
 
@@ -320,7 +318,7 @@ def escrever_resultados(R, n_est):
                 L += [f'Precipitação diária: detecção de dia ≥ 1 mm {100 * c.pod1:.0f}% (alarme falso {100 * c.far1:.0f}%); ≥ 10 mm '
                       f'{100 * c.pod10:.0f}% (alarme falso {100 * c.far10:.0f}%). Correlação com a leitura da estação no mesmo dia '
                       f'{c.r:.2f} × no dia seguinte {c.r_dia_seguinte:.2f}.', '']
-    L += list(ANA_AUTO) + outras_bases() + list(OUTRAS)
+    L += outras_bases() + list(OUTRAS)
     L += ['Por região e por década (diário e mensal): `medidas.csv` (a coluna `variavel` usa os códigos: tmax, tmin, ur, vpd, rs, u2, eto = evapotranspiração de referência, chuva = precipitação).']
     with open(os.path.join(SAIDA, 'RESULTADOS.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(L) + '\n')
