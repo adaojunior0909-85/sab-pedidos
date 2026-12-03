@@ -349,7 +349,19 @@ TAREFAS = [
      'cmd': PY + ['pesquisa/d29_incerteza.py'], 'min': 60, 'so_disparo': True,
      'depois_de': ['d12_d14_v4', 'd13_v4', 'd22_etapaB', 'd25_estacoes'],
      'resultado': 'pesquisa/resultados_d29/INCERTEZA.md'},
-]
+    # [03/12] K1-K7 RECONSTRUÍDAS (o código original de 20/10/2026 se perdeu): reproduzir os números do roteiro, parte
+    # A.3. Só leitura no Earth Engine. Só rodam disparadas pelo nome, depois do "pode" do responsável para rodar.
+] + [{'id': f'k1k7_{n}', 'nome': f'K1-K7 reconstruídas: {d}',
+      'cmd': PY + ['entrega/base_07/validacoes/K1_K7_reconstrucao.py'],
+      'env': {'K1K7_PARTES': partes, 'K1K7_SAIDA': f'rotinas/resultados/k1_k7/{n}',
+              'K1K7_CACHE': 'grandes/cache_K1_K7'},
+      'min': m, 'so_disparo': True, 'resultado': f'rotinas/resultados/k1_k7/{n}/K1_K7_esperado_x_obtido.csv'}
+     for n, partes, m, d in (
+         ('grade', 'K1d,K1a,K1c,K6', 180, 'pixels de borda (K1d, K1a, K1c) e escoamento (K6), grade inteira'),
+         ('k4', 'K4', 15, 'completude e atraso das rodadas do GFS (K4)'),
+         ('k2k5', 'K2,K5', 200, 'GFS por versão (K2) e precipitação da previsão na seca (K5)'),
+         ('k3', 'K3a,K3b', 150, 'prazos dentro da faixa (K3a) e janela da precipitação (K3b)'),
+         ('k7', 'K7', 90, 'temperatura máxima da previsão com a matriz V1 (K7)'))]
 
 # FILA_SO=id1,id2 roda só essas tarefas (ex.: num branch de teste); nesse modo a fila se chama de novo enquanto
 # faltar alguma e nunca desliga o agendamento

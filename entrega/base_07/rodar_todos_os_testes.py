@@ -80,6 +80,7 @@ TESTES = [
     ('Apps Script', ['node', 'apps_script/teste_acessos_gs.js'], 'automacao_email'),
     ('Apps Script', ['node', 'testes/teste_limite.js'], 'automacao_email/apps_script'),
     ('Scripts originais (registro)', [sys.executable, 'montar_originais.py'], 'originais_somente_registro'),
+    ('K1-K7 reconstruídas (03/12/2026)', [sys.executable, 'testes/teste_K1_K7_reconstrucao.py'], ''),
 ]
 
 
