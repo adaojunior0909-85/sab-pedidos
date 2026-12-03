@@ -24,11 +24,8 @@
   "codigo": 0
  },
  "v18e_ensaio": {
-  "tentativas": 2,
-  "situacao": "pendente",
-  "inicio": "03/12 05:36",
-  "fim": "03/12 05:37",
-  "minutos": 0,
-  "codigo": 1
+  "tentativas": 3,
+  "situacao": "rodando",
+  "inicio": "03/12 05:37"
  }
 }
