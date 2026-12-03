@@ -419,7 +419,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
         <p><b>2026 e previsão:</b> os dados de 2026 são preliminares, e a previsão erra mais quanto mais distante.</p>
       </div></details>
       <details class="explica"><summary>Método e fontes (para quem quer os detalhes)</summary><div>
-        <p><b>Bases:</b> 1961–2025, BR-DWGD (Xavier et al., 2022) com variáveis do ERA5-Land, em grade de 0,1°; 2026, ERA5-Land calibrado pelo SAB; próximos dias, previsão GFS (NOAA). RONI: CPC/NOAA.</p>
+        <p><b>Bases:</b> 1961–2025, BR-DWGD (Xavier et al., 2022), complementado pelo ERA5-Land (Muñoz-Sabater et al., 2021), em grade de 0,1°; 2026, ERA5-Land calibrado pelo SAB; próximos dias, previsão GFS (NOAA/NCEP). El Niño / La Niña: RONI (CPC/NOAA; L’Heureux et al., 2024).</p>
         <p><b>Regiões:</b> média de todos os pontos de 0,1° dos estados de cada região do IBGE. Precipitação: total do período ÷ normal do mesmo período − 1. Temperaturas: média das diferenças.</p>
         <p><b>Mapas da diferença:</b> na precipitação, onde a normal é menor que 0,5 mm/dia, a conta usa 0,5 mm/dia como base, para a % não explodir onde quase não chove.</p>
         <p><b>Cores da tabela:</b> acima ou abaixo do normal a partir de ±20% (precipitação) e ±0,5 °C (temperaturas). <b>Anos de El Niño forte:</b> anos de 1961–2025 com RONI ≥ +1,5 °C no mês do meio do período.</p>
@@ -577,10 +577,10 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
     <div class="fontes">
       <p><b>Fontes</b></p>
       <ul>
-        <li><b>1961–2025:</b> BR-DWGD (Xavier et al., 2022) + ERA5-Land</li>
-        <li><b>2026:</b> ERA5-Land calibrado pelo SAB</li>
-        <li><b>Previsão:</b> GFS (NOAA)</li>
-        <li><b>El Niño / La Niña:</b> RONI (CPC/NOAA)</li>
+        <li><b>1961–2025:</b> BR-DWGD (Xavier et al., 2022), complementado pelo ERA5-Land (Muñoz-Sabater et al., 2021).</li>
+        <li><b>2026:</b> ERA5-Land (Muñoz-Sabater et al., 2021), calibrado pelo SAB.</li>
+        <li><b>Previsão (até 15 dias):</b> GFS (NOAA/NCEP).</li>
+        <li><b>El Niño / La Niña:</b> Índice Oceânico Niño Relativo, RONI (CPC/NOAA; L’Heureux et al., 2024).</li>
       </ul>
     </div>
   </aside>
