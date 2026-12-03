@@ -350,3 +350,5 @@ Os erros que aparecem nos LOGs são de tentativas anteriores, porque os LOGs acu
 `gdown` com "Too many users" e "identically-labeled Series".
 
 **Decisão:** só confirmar o encerramento. Não precisa de rodada.
+
+**Decidido (03/12, 09h47, mensagem do responsável: "Se não vai afetar o banco encerre"):** as seis encerradas. Só registro: nada muda no banco, nos assets ou na fila.

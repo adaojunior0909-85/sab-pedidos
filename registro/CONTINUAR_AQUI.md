@@ -16,6 +16,7 @@
 - **Decidido 03/12 09h41:** ficha 9, fusão F2 fora da V1.8; testar no SAB_V2 pelo D35.
 - **Decidido 03/12 09h42:** ficha 10, "chuva" → "precipitação": textos e coluna `Precipitacao_Efetiva_mm` (com a antiga por uma versão) na versão coordenada da V1.8, por PR. **Pendente:** a mudança no `sab_pedido.py`.
 - **Decidido 03/12 09h42:** ficha 11, resolução segue rodando; rever depois da V18E.
+- **Decidido 03/12 09h47:** ficha 12, falhas antigas (d3, d12_extrair, d12_opcoes, d13_v4, d15_analise, d33) encerradas; só registro.
 - Precisam de rodada nova (cada uma com "pode"): V18E com transição suave (ficha 2), D36 com o litoral novo (4), porosidade e GLDAS por década do U0T (5), M2 no SAB_SIM (6), D35 de extremos (8).
 
 ## 03/12, ~09h25 (Brasília): K1–K7 reconstruídas para replicação (autorizado; PR #29, não juntado)
