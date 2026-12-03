@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 03/12/2026 14:51, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 03/12/2026 19:48, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -6,7 +6,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 |---|---|---|---|---|
 | agua | `agua` | ✅ ok | 01/12 03:31 | / Brasil / 0.0092 → 0.0124 / 0.0095 → 0.0112 / neutra / |
 | alternativas_fase_a | `alternativas_fase_a` | ✅ ok | 02/12 23:19 | fase A ok: pesquisa/resultados_alternativas/FASE_A.md |
-| appeears_login | `appeears_login` | ⏳ rodando | — |  |
+| appeears_login | `appeears_login` | ✅ ok | 03/12 14:51 | LOGIN APPEEARS: ok (token recebido; validade 2026-12-04T17:52:20Z) |
 | auditoria_geral | `auditoria_geral` | ✅ ok | 30/11 04:45 | Leitura: na seção 1, um núcleo que não é ~100% igual ao BR-DWGD nos dias até 2025 é defeito de gravação; uma calibração com faixa 5–95% muit |
 | brdwgd | `brdwgd` | ✅ ok | 26/11 09:38 | / 2012 / 366 / u2 Tmin pr Tmax RH ET Rs / BAND_ET_ADD BAND_ET_MULT BAND_ET_UNIT BAND_RH_ADD BAND_RH_MULT BAND_RH_UNIT BAND_Rs_ADD BAND_Rs_MU |
 | capa_anomalia | `capa_anomalia` | ✅ ok | 30/11 17:18 | ✅ /home/runner/work/sab-pedidos/sab-pedidos/pesquisa/dados/capa_anomalia |
@@ -72,6 +72,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d32_sul_ana | `d32_sul_ana` | ✅ ok | 01/12 10:24 | **A V1.8 se confirma no Sul** (nenhuma das duas medidas piora mais de 3 pontos). |
 | d33_parnaiba | `d33_parnaiba` | ✅ ok | 01/12 09:50 | E (mais bacias no Parnaíba fora do CAMELS-BR) fica para depois: precisa do contorno e dos atributos de cada bacia nova. |
 | d36_fator_clima | `d36_fator_clima_cascata_historico` | ✅ ok | 01/12 11:39 | Menor mediana do /viés/ por estação no Brasil: **F0** (3.2%; F0 3.2%, FR 4.4%). Régua do D30, só como referência: o FK cairia ≥ 10% sobre o  |
+| d36_litoral | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 19:00 | Menor mediana do /viés/ por estação no Brasil: **F0** (3.2%; F0 3.2%, FR 4.4%). Régua do D30, só como referência: o FK cairia ≥ 10% sobre o  |
 | d9_auditoria | `d9_auditoria` | ✅ ok | 30/11 03:49 | Não. No ERA5-Land, o escoamento de cada pixel nasce só da chuva que cai **nele mesmo** (o que não infiltra ou transborda do solo). O modelo  |
 | d9_extrair | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | Anos prontos: 38 |
 | d9_metricas | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | **E3 coef. do SAB × chuva**: elegível e com a maior mediana do KGE em 1981-2018 (0.35; E0 0.31). Entra na V1.8 (2026 e previsão) e no SAB_V2 |
@@ -87,10 +88,13 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | hist_d9 | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:51 | Anos prontos: 57 |
 | hist_escoamento | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:54 | ⚠️ **Piora em 1961–1979 em: parnaiba, sao_francisco, western_ne_atlantic**. O caso vai ao responsável antes do SAB_V2. |
 | historico | `historico` | ✅ ok | 25/11 19:52 | Chuva (TerraClimate), Norte, 2021-2025; Chuva (TerraClimate), Nordeste, 2021-2025; Chuva (TerraClimate), Centro-Oeste, 2021-2025; Chuva (Ter |
+| k17 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 19:32 | } |
+| k19 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ⏳ rodando | — |  |
 | k26_rodada1 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 09:48 | } |
 | k26_rodada2 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:01 | } |
 | k26_rodada3 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:05 | } |
 | k26_rodada4 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:16 | } |
+| metricas_completas | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 18:42 | / Precipitação (ANA telemétricas no Sul (independente); mm) / mensal / Brasil / V18E / 45 / 346 / +5.8% / 15.5% / 70.08 / 101.45 / 100.99 /  |
 | multifonte_chuva | `multifonte_chuva` | ✅ ok | 26/11 05:53 | / 1981-1990 / Norte / -1.0 / 0.96 / - / -2.8 / 0.93 / +3.7 / 0.87 / |
 | multifonte_era5 | `multifonte_era5` | ✅ ok | 26/11 11:22 | / Tmin / Centro-Oeste / 1961-1970 / ERA5-Land, TerraClimate / |
 | multifonte_gldas20 | `multifonte_gldas20` | ✅ ok | 26/11 09:53 | / Escoamento total / Nordeste / 1991-2000 / GLDAS, TerraClimate / |
@@ -105,8 +109,9 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18e_asset | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 11:41 | ✅ V18E (V1.8 estratificada (passo 3: todas as correções com o λ de cada estrato, a partir da E0)): 350 dias no projects/clima-492922/assets/ |
 | v18e_ensaio | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:54 | ✅ ensaio da cascata: V18E exportam com dados reais |
 | v18e_testes | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 12:50 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 1; o pior: bacia west |
-| v18s_asset | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ⏳ rodando | — |  |
+| v18s_asset | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:16 | ✅ V18S (V1.8 estratificada com transição suave nas divisas (D26: fator médio num disco de 1°)): 350 dias no projects/clima-492922/assets/SAB |
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
+| v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** appeears_login (rodando), v18s_asset (rodando).
+**Em aberto:** k19 (rodando).
 **Próximos passos planejados:** resolucao_modis: esperando fim_sequencia_v18s; resolucao_appeears: esperando resolucao_modis.
