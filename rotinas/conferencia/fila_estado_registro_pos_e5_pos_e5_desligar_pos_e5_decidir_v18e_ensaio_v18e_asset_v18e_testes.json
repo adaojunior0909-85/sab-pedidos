@@ -14,5 +14,10 @@
   "fim": "03/12 05:11",
   "minutos": 0,
   "codigo": 0
+ },
+ "pos_e5_decidir": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "03/12 05:11"
  }
 }
