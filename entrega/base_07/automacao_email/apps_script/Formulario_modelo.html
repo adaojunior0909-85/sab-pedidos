@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- SAB: PÁGINA DE PEDIDO (App da Web do Apps Script). Versão 2026.12.01 (visual 2026.12.03k: dois números de 2026 corrigidos no quadro de validação (vento 1,37 m/s; escoamento 154,7 mm); 2026.12.03j no ramo pagina-antes-2026-12-03k; visual 2026.12.03j: quadro de validação com todas as validações; 2026.12.03i no ramo pagina-antes-2026-12-03j; visual 2026.12.03i: quadro de validação completo; 2026.12.03h no ramo pagina-antes-2026-12-03i; visual 2026.12.03h: linha do Brasil, cabeçalhos do período, clique sem abrir página, textos justificados; 2026.12.03g no ramo pagina-antes-2026-12-03h; visual 2026.12.03g: larguras alinhadas, "Receber os dados" rola até a etapa 1, maiúsculas e pontos, guia de interpretação, dados no Earth Engine; 2026.12.03f no ramo pagina-antes-2026-12-03g; visual 2026.12.03e: metodologia no fim, autor no rodapé, portas centralizadas, textos justificados; 2026.12.03d no ramo pagina-antes-2026-12-03e; visual 2026.12.03d: guia de leitura em faixa própria com conta e exemplo, tabela mais larga, climatologia com as três variáveis, metodologia aberta em cartões; 2026.12.03c no ramo pagina-antes-2026-12-03d; 2026.12.03b no ramo pagina-antes-2026-12-03c; a anterior está no ramo pagina-antes-2026-12-03).
+<!-- SAB: PÁGINA DE PEDIDO (App da Web do Apps Script). Versão 2026.12.01 (visual 2026.12.03l: tabela única de validação, uma linha por variável, com a V1.8 das métricas de 03/12; 2026.12.03k no ramo pagina-antes-2026-12-03l; visual 2026.12.03k: dois números de 2026 corrigidos no quadro de validação (vento 1,37 m/s; escoamento 154,7 mm); 2026.12.03j no ramo pagina-antes-2026-12-03k; visual 2026.12.03j: quadro de validação com todas as validações; 2026.12.03i no ramo pagina-antes-2026-12-03j; visual 2026.12.03i: quadro de validação completo; 2026.12.03h no ramo pagina-antes-2026-12-03i; visual 2026.12.03h: linha do Brasil, cabeçalhos do período, clique sem abrir página, textos justificados; 2026.12.03g no ramo pagina-antes-2026-12-03h; visual 2026.12.03g: larguras alinhadas, "Receber os dados" rola até a etapa 1, maiúsculas e pontos, guia de interpretação, dados no Earth Engine; 2026.12.03f no ramo pagina-antes-2026-12-03g; visual 2026.12.03e: metodologia no fim, autor no rodapé, portas centralizadas, textos justificados; 2026.12.03d no ramo pagina-antes-2026-12-03e; visual 2026.12.03d: guia de leitura em faixa própria com conta e exemplo, tabela mais larga, climatologia com as três variáveis, metodologia aberta em cartões; 2026.12.03c no ramo pagina-antes-2026-12-03d; 2026.12.03b no ramo pagina-antes-2026-12-03c; a anterior está no ramo pagina-antes-2026-12-03).
      NÃO EDITE o Formulario.html: ele é gerado deste modelo por montar_pagina_pedido.py, que põe a lista de municípios
      do GAUL 2025 no lugar do marcador da variável MUNICIPIOS. A variável CONFIG é preenchida pelo Codigo.gs (configPagina_). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,6 +137,9 @@ footer a { color: var(--accent); }
 .val td:last-child { color: #ffffff; }
 .val tr.val-grupo th { padding-top: 10px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: #9fd6b6; }
 @media (max-width: 640px) { .val { min-width: 560px; } }
+.val-unica tbody th { font-weight: 600; color: #ffffff; text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid rgb(255 255 255 / 0.1); }
+.val-unica td:last-child { color: #b9cfdf; }
+@media (max-width: 640px) { .val.val-unica { min-width: 820px; } }
 .metodo-item code { font-size: 0.76rem; word-break: break-all; color: #ffffff; }
 .metodo-item p { margin: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; } .metodo-item a { color: #9fd6b6; } .metodo-item i { font-style: italic; }
 .mapa-agora td span.pal { font-size: 0.66rem; font-weight: 600; }
@@ -673,56 +676,28 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
         <div class="metodo-item gee"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg><b>Dados no Google Earth Engine</b></div>
           <p>A grade diária completa do SAB (0,1°, de 1961 até a previsão) está no Google Earth Engine, no asset <code>projects/clima-492922/assets/SAB_V1</code>. <a href="https://code.earthengine.google.com/?asset=projects/clima-492922/assets/SAB_V1" target="_blank" rel="noopener">Abrir no Earth Engine</a>. Abrir no Earth Engine pede uma conta Google cadastrada no Earth Engine (gratuita para uso acadêmico e não comercial); sem conta, use o <a href="https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab" target="_blank" rel="noopener">painel interativo</a>. Para citar: DOI <a href="https://doi.org/10.5281/zenodo.24022219" target="_blank" rel="noopener">10.5281/zenodo.24022219</a>.</p></div>
         <div class="metodo-item validacao"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><b>Validação</b></div>
-          <div class="val-rolar"><table class="val"><colgroup><col style="width:30%"><col style="width:8%"><col style="width:22%"><col></colgroup>
-            <thead><tr><th>Referência</th><th>Escala</th><th>Variável</th><th>Resultado</th></tr></thead>
+          <div class="val-rolar"><table class="val val-unica"><colgroup><col style="width:17%"><col style="width:16%"><col style="width:17%"><col style="width:18%"><col style="width:13%"><col></colgroup>
+            <thead><tr><th>Variável</th><th>1961–2025, diário</th><th>1961–2025, mensal</th><th>2026, versão em uso (V1.7)</th><th>2026 com a V1.8</th><th>Referência</th></tr></thead>
             <tbody>
-              <tr class="val-grupo"><th colspan="4">1961–2025, estações e postos (as estações do INMET entram na base BR-DWGD: comparação não independente)</th></tr>
-              <tr><td rowspan="9">626 estações convencionais do INMET</td><td>Diária</td><td>Temperatura máxima do ar</td><td>Erro médio absoluto de 0,33 °C; viés de −0,11 °C; r 0,99.</td></tr>
-              <tr><td>Diária</td><td>Temperatura mínima do ar</td><td>Erro médio absoluto de 0,38 °C; viés de 0,00 °C; r 0,98.</td></tr>
-              <tr><td>Diária</td><td>Precipitação</td><td>r 0,78; detecta 91% dos dias com ≥ 1 mm (alarme falso de 34%) e 71% dos dias com ≥ 10 mm (alarme falso de 33%).</td></tr>
-              <tr><td>Mensal</td><td>Precipitação</td><td>Viés de −3,6 mm/mês (−2,9%); erro médio absoluto de 27,0 mm/mês; r 0,93.</td></tr>
-              <tr><td>Diária</td><td>Umidade relativa do ar</td><td>Erro médio absoluto de 4,5 pontos; viés de −0,5 ponto; r 0,89.</td></tr>
-              <tr><td>Diária</td><td>Déficit de pressão de vapor</td><td>Erro médio absoluto de 0,15 kPa; viés de +0,01 kPa; r 0,93.</td></tr>
-              <tr><td>Diária</td><td>Radiação solar</td><td>Erro médio absoluto de 1,62 MJ/m²; viés de −0,08 MJ/m² (−0,5%); r 0,91.</td></tr>
-              <tr><td>Diária</td><td>Velocidade do vento a 2 m</td><td>Erro médio absoluto de 0,57 m/s; viés de +0,01 m/s (+0,9%); r 0,69.</td></tr>
-              <tr><td>Diária</td><td>Evapotranspiração de referência</td><td>Erro médio absoluto de 0,38 mm; viés de +0,03 mm (+0,8%); r 0,93.</td></tr>
-              <tr><td>Postos fora da interpolação (validação cruzada do BR-DWGD, 1961–2020; Xavier et al., 2022)</td><td>Diária</td><td>Precipitação</td><td>r 0,65; raiz do erro quadrático médio de 8,2 mm.</td></tr>
-              <tr><td>1.279 pluviômetros estáveis da ANA (2010–2024)</td><td>Mensal</td><td>Precipitação</td><td>Viés de −0,6% (IC 95%: −1,1% a 0,0%).</td></tr>
-              <tr><td>7.929 postos da ANA, extremos (1961–2025)</td><td>Diária</td><td>Precipitação</td><td>Total igual ao dos postos (0%); o máximo de 1 dia fica 25% menor e o percentil 99, 35% menor: a grade de 11 km suaviza os extremos de um ponto.</td></tr>
-              <tr class="val-grupo"><th colspan="4">1961–2025, outras bases e satélites (independentes)</th></tr>
-              <tr><td>CHIRPS, ERA5-Land, GLDAS, IMERG, PERSIANN e NASA POWER, nas mesmas estações do INMET</td><td>Diária</td><td>Precipitação</td><td>r do SAB de 0,72 a 0,85; das outras bases, de 0,28 a 0,53.</td></tr>
-              <tr><td>CHIRPS, por década (1981–2025)</td><td>Mensal</td><td>Precipitação</td><td>Viés de −0,5% a −4,3%; r das anomalias de 0,87 a 0,97.</td></tr>
-              <tr><td rowspan="3">TerraClimate, por década (1961–2025)</td><td>Mensal</td><td>Precipitação</td><td>Viés de −2,5% a +2,9% (até 2020); r das anomalias de 0,81 a 0,94.</td></tr>
-              <tr><td>Mensal</td><td>Temperaturas máxima e mínima do ar</td><td>r das anomalias de 0,79 a 0,96 (máxima) e de 0,60 a 0,91 (mínima).</td></tr>
-              <tr><td>Mensal</td><td>Evapotranspiração de referência</td><td>r das anomalias de 0,47 a 0,88 (mediana de 0,81).</td></tr>
-              <tr><td>Satélite SMAP L3 (2015–2026)</td><td>Diária</td><td>Umidade volumétrica do solo 0–5 cm</td><td>Viés de −0,038 m³/m³; r 0,63; r das anomalias de 0,37.</td></tr>
-              <tr><td>Satélite SMAP (2016–2021)</td><td>Mensal</td><td>Umidade volumétrica do solo 0–5 cm</td><td>Viés de −0,02 m³/m³; r das anomalias de 0,89 (Norte: 0,42).</td></tr>
-              <tr><td>Satélite MODIS, temperatura de superfície de dia e de noite (2016–2021)</td><td>Mensal</td><td>Temperatura de superfície (folha) e do solo</td><td>r das anomalias de 0,80 nas duas; o nível difere (−7,0 °C e +6,8 °C) porque o satélite mede em outro horário.</td></tr>
-              <tr><td>Satélite MOD16 (2016–2021)</td><td>Mensal</td><td>Evapotranspiração real</td><td>Viés de −8%; r das anomalias de 0,47 (Norte: 0,06). Usar como índice.</td></tr>
-              <tr class="val-grupo"><th colspan="4">Água: vazão dos rios e balanço das bacias (independentes)</th></tr>
-              <tr><td>Vazão de 512 rios (CAMELS-BR; Chagas et al., 2020), 1981–2018</td><td>Mensal</td><td>Escoamento superficial + subsuperficial</td><td>KGE de 0,31 e viés de −35% na versão entregue; com a correção E3 + R2, KGE de 0,44 e viés de −17%.</td></tr>
-              <tr><td>Vazão de 439 rios da ANA, 2019–2025 (dados nunca usados)</td><td>Mensal</td><td>Escoamento superficial + subsuperficial</td><td>KGE de 0,45; |viés| mediano de 30%.</td></tr>
-              <tr><td>Balanço de 441 bacias (precipitação − vazão)</td><td>Anual</td><td>Evapotranspiração real</td><td>939 mm/ano contra 939 mm/ano do balanço (mediana); |viés| mediano por bacia de 11,2%.</td></tr>
-              <tr><td>Balanço hídrico completo das bacias</td><td>Anual</td><td>Precipitação, evapotranspiração real, escoamento e água do solo</td><td>Resíduo mediano de 40 mm/ano (+3% da precipitação).</td></tr>
-              <tr class="val-grupo"><th colspan="4">2026: comparação independente, com a versão em uso (ERA5-Land calibrado, V1.7)</th></tr>
-              <tr><td rowspan="8">Estações convencionais do INMET</td><td>Diária</td><td>Temperatura máxima do ar</td><td>Erro médio absoluto de 1,16 °C; viés de −0,23 °C; r 0,93.</td></tr>
-              <tr><td>Diária</td><td>Temperatura mínima do ar</td><td>Erro médio absoluto de 1,27 °C; viés de −0,06 °C; r 0,88.</td></tr>
-              <tr><td>Diária</td><td>Umidade relativa do ar</td><td>Erro médio absoluto de 6,8 pontos; viés de −3,4 pontos; r 0,80.</td></tr>
-              <tr><td>Diária</td><td>Déficit de pressão de vapor</td><td>Erro médio absoluto de 0,27 kPa; viés de +0,10 kPa; r 0,83.</td></tr>
-              <tr><td>Diária</td><td>Precipitação</td><td>r 0,42; detecta 80% dos dias com ≥ 1 mm (alarme falso de 43%).</td></tr>
-              <tr><td>Média do período</td><td>Radiação solar</td><td>18,35 contra 18,13 MJ/m²/dia (+1,2%); r 0,78.</td></tr>
-              <tr><td>Média do período</td><td>Velocidade do vento a 2 m</td><td>1,37 contra 1,14 m/s (+21,0%); r 0,42.</td></tr>
-              <tr><td>Média do período</td><td>Evapotranspiração de referência</td><td>4,19 contra 4,01 mm/dia (+4,5%); r 0,84.</td></tr>
-              <tr><td>452 estações automáticas do INMET</td><td>Mensal</td><td>Precipitação</td><td>116,7 contra 124,4 mm/mês (−6,2%).</td></tr>
-              <tr><td>45 pluviômetros telemétricos da ANA no Sul</td><td>Mensal</td><td>Precipitação</td><td>161,3 contra 167,7 mm/mês (−3,8%).</td></tr>
-              <tr><td>Satélite CHIRPS (janeiro a setembro)</td><td>Total do período</td><td>Precipitação</td><td>1.187 contra 1.260 mm (−5,8%); correlação espacial de 0,83 (em 2024, com dados observados: 0,86).</td></tr>
-              <tr><td>Vazão de 240 rios da ANA</td><td>Total do período</td><td>Escoamento superficial + subsuperficial</td><td>154,7 contra 247,6 mm (mediana do viés por bacia: −41,1%).</td></tr>
-              <tr><td>Satélite SMAP L3</td><td>Média do período</td><td>Umidade volumétrica do solo 0–5 cm</td><td>0,252 contra 0,289 m³/m³ (−12,7%).</td></tr>
-              <tr class="val-grupo"><th colspan="4">Previsão</th></tr>
-              <tr><td>Dia do ERA5-Land calibrado que substitui o dia previsto</td><td>Diária, 1 a 15 dias</td><td>Todas</td><td>Em conferência desde 22/11/2026 (D8): os números entram aqui quando houver dias suficientes.</td></tr>
+              <tr><th scope="row">Precipitação</th><td>−0,12 mm/dia (−2,9%) ·&nbsp;r&nbsp;0,78</td><td>−3,6 mm/mês (−2,9%) ·&nbsp;r&nbsp;0,93</td><td>116,7 × 124,4 mm/mês (−6,2%) ·&nbsp;r&nbsp;0,84</td><td>123,6 mm/mês (−0,6%)</td><td>Estações do INMET; 7.929 pluviômetros da ANA (total igual, r diário 0,76)</td></tr>
+              <tr><th scope="row">Temperatura máxima do ar</th><td>−0,11 °C ·&nbsp;r&nbsp;0,99</td><td>−0,12 °C ·&nbsp;r&nbsp;0,99</td><td>−0,20 °C ·&nbsp;r&nbsp;0,98</td><td>sem mudança</td><td>Estações convencionais do INMET</td></tr>
+              <tr><th scope="row">Temperatura mínima do ar</th><td>0,00 °C ·&nbsp;r&nbsp;0,98</td><td>0,00 °C ·&nbsp;r&nbsp;0,98</td><td>−0,17 °C ·&nbsp;r&nbsp;0,92</td><td>sem mudança</td><td>Idem</td></tr>
+              <tr><th scope="row">Umidade relativa do ar</th><td>−0,5 ponto ·&nbsp;r&nbsp;0,89</td><td>−0,5 ponto ·&nbsp;r&nbsp;0,91</td><td>−3,1 pontos ·&nbsp;r&nbsp;0,86</td><td>sem mudança</td><td>Idem</td></tr>
+              <tr><th scope="row">Déficit de pressão de vapor</th><td>+0,01 kPa ·&nbsp;r&nbsp;0,93</td><td>0,00 kPa ·&nbsp;r&nbsp;0,94</td><td>+0,07 kPa ·&nbsp;r&nbsp;0,89</td><td>sem mudança</td><td>Idem</td></tr>
+              <tr><th scope="row">Radiação solar</th><td>−0,08 MJ/m² (−0,5%) ·&nbsp;r&nbsp;0,91</td><td>−0,09 MJ/m²/dia (−0,5%) ·&nbsp;r&nbsp;0,96</td><td>18,35 × 18,13 MJ/m²/dia (+1,2%) ·&nbsp;r&nbsp;0,92</td><td>sem mudança</td><td>Idem (pela insolação)</td></tr>
+              <tr><th scope="row">Velocidade do vento a 2 m</th><td>+0,01 m/s (+0,9%) ·&nbsp;r&nbsp;0,69</td><td>+0,01 m/s (+0,8%) ·&nbsp;r&nbsp;0,75</td><td>1,37 × 1,14 m/s (+21,0%) ·&nbsp;r&nbsp;0,64</td><td>1,27 m/s (+11,3%)</td><td>Idem</td></tr>
+              <tr><th scope="row">Evapotranspiração de referência</th><td>+0,03 mm (+0,8%) ·&nbsp;r&nbsp;0,93</td><td>+0,03 mm/dia (+0,7%) ·&nbsp;r&nbsp;0,96</td><td>4,19 × 4,01 mm/dia (+4,5%) ·&nbsp;r&nbsp;0,94</td><td>4,15 mm/dia (+3,4%)</td><td>Idem (FAO-56 com os dados da estação)</td></tr>
+              <tr><th scope="row">Escoamento superficial + subsuperficial</th><td>—</td><td>KGE 0,31 (−35%); com a correção E3 + R2, 0,44 (−17%)</td><td>154,7 × 247,6 mm no período (−37,5%) ·&nbsp;KGE&nbsp;0,21</td><td>208,5 mm (−15,8%) ·&nbsp;KGE&nbsp;0,43</td><td>Vazão de 512 rios (1981–2018) e de 240 rios da ANA (2026)</td></tr>
+              <tr><th scope="row">Evapotranspiração real</th><td>—</td><td>939 × 939 mm/ano (0%); por bacia, |viés| de 11,2%</td><td>—</td><td>—</td><td>Balanço de 441 bacias (precipitação − vazão, 2019–2025)</td></tr>
+              <tr><th scope="row">Balanço hídrico das bacias</th><td>—</td><td>Sobra de 40 mm/ano (+3% da precipitação)</td><td>—</td><td>—</td><td>Precipitação, evapotranspiração real, escoamento e água do solo</td></tr>
+              <tr><th scope="row">Umidade volumétrica do solo 0–5 cm</th><td>−0,038 m³/m³ ·&nbsp;r&nbsp;0,63</td><td>−0,02 m³/m³ ·&nbsp;r&nbsp;anom. 0,89</td><td>0,252 × 0,289 m³/m³ (−12,7%) ·&nbsp;r&nbsp;0,67</td><td>sem mudança</td><td>Satélite SMAP</td></tr>
+              <tr><th scope="row">Umidade volumétrica do solo 0–100 cm</th><td>—</td><td>r anom. 0,70</td><td>—</td><td>—</td><td>TerraClimate (modelo)</td></tr>
+              <tr><th scope="row">Temperatura de superfície (folha) e do solo</th><td>—</td><td>r anom. 0,80</td><td>Nível: −0,8 °C (GLDAS) e +1,6 °C (MODIS)</td><td>—</td><td>Satélite MODIS (mede em outro horário)</td></tr>
+              <tr><th scope="row">Amplitude térmica, precipitação efetiva, transpiração e déficit hídrico</th><td colspan="5">Seguem as variáveis de onde são calculadas.</td></tr>
+              <tr><th scope="row">Previsão de 1 a 15 dias</th><td colspan="5">Em conferência desde 22/11/2026 (D8): os números entram aqui quando houver dias suficientes.</td></tr>
             </tbody>
           </table></div>
-          <p>A correção V1.8 de 2026, em avaliação, leva o viés da precipitação contra as automáticas do INMET de −6,2% para −0,7%, o do vento a 2 m de +21,0% para +11,6% e o do escoamento de −41,1% para cerca de −17%. Erro médio absoluto: média das diferenças em módulo; viés: SAB − referência; r: correlação; KGE: índice de Kling-Gupta (1 = perfeito). <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d23/RESULTADOS.md" target="_blank" rel="noopener">Tabelas do INMET (D23)</a> · <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d23/BASES.md" target="_blank" rel="noopener">outras bases</a> · <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/registro/VALORES_ATUAIS_E_V18.md" target="_blank" rel="noopener">2026 e V1.8</a> · <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/registro/VALIDACOES_SAB.md" target="_blank" rel="noopener">inventário com a origem de cada número</a>.</p></div>
+          <p>Em 1961–2025 as estações do INMET entram na base BR-DWGD, então a comparação mostra o melhor caso; 2026 é a comparação independente. A V1.8, correção de 2026 em avaliação e ainda não gravada (métricas de 03/12/2026), leva a precipitação de 116,7 para 123,6 mm/mês contra 124,4 mm/mês das estações automáticas do INMET (viés de −6,2% para −0,6%), o vento a 2 m de 1,37 para 1,27 m/s contra 1,14 m/s (+21,0% para +11,3%), a evapotranspiração de referência de 4,19 para 4,15 mm/dia contra 4,01 mm/dia (+4,5% para +3,4%) e o escoamento de 154,7 para 208,5 mm contra 247,6 mm (−37,5% para −15,8%; KGE de 0,21 para 0,43). Viés: SAB − referência; r: correlação (1 = acompanha perfeitamente); r anom.: correlação sem o ciclo do ano; KGE: índice de Kling-Gupta para rios (1 = perfeito). Detalhes: <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d23/RESULTADOS.md" target="_blank" rel="noopener">estações do INMET (D23)</a> · <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d23/BASES.md" target="_blank" rel="noopener">outras bases</a> · <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/registro/VALORES_ATUAIS_E_V18.md" target="_blank" rel="noopener">2026 e V1.8</a> · <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/registro/ESTATISTICAS.md" target="_blank" rel="noopener">estatísticas completas</a> · <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/registro/VALIDACOES_SAB.md" target="_blank" rel="noopener">inventário com a origem de cada número</a>.</p></div>
       </div>
     </section>
 </div>
@@ -732,7 +707,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
   <span>Universidade Tecnológica Federal do Paraná (UTFPR), Pato Branco</span>
   <span>Dúvidas: responda ao e-mail de entrega.</span>
   <span>Autor e desenvolvedor da base de dados: <strong>Adão Alves Rodrigues Junior</strong> · DOI: <a href="https://doi.org/10.5281/zenodo.24022219" target="_blank" rel="noopener">10.5281/zenodo.24022219</a></span>
-  <!-- página versão 2026.12.03k (DOI que reúne todas as versões no Zenodo; a versão SAB de 06/11/2026 é 10.5281/zenodo.24022220) -->
+  <!-- página versão 2026.12.03l (DOI que reúne todas as versões no Zenodo; a versão SAB de 06/11/2026 é 10.5281/zenodo.24022220) -->
 </footer>
 
 <script>
