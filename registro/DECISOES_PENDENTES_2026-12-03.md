@@ -65,6 +65,9 @@ auditoria do relatório final marcou isso como o maior risco de método.
 
 **Recomendação:** opção 1. Não precisa de rodada.
 
+**Decidido (03/12, 06h08, cartão):** opção 1, "Escrever a emenda agora". Feito: emenda 4 em
+`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`.
+
 ## Ficha 2. D26: degraus nas divisas entre regiões
 
 **O que é.** Fator por região cria salto entre pixels vizinhos de regiões diferentes. A V18E (passo 3, rodando agora) usa
@@ -77,6 +80,10 @@ auditoria do relatório final marcou isso como o maior risco de método.
   esse degrau some.
 - Velocidade do vento a 2 m: sem degrau em nenhum mês.
 - A transição suave muda a média da região em 0,2% a 2,1%.
+- D25 (`pesquisa/resultados_d25/ESTACOES.md`, INMET, dentro da amostra): com a transição suave, o |viés| da precipitação
+  no Centro-Oeste vai de 16,6% (com salto) para 18,0%, ou seja, +1,4 ponto. No Brasil vai de 6,1% para 6,3%. Pela régua
+  antiga, "a transição suave não passa". Pela emenda 2 do D35, +1,4 ponto fica abaixo da margem de 3 e não veta
+  (régua antiga × D35, aplicada depois de ver, emenda 4).
 
 **Opções.**
 1. **Transição suave antes do "pode gravar"** (recomendada): muda o código do passo 3 e exige rodar a V18E de novo no

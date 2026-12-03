@@ -158,3 +158,28 @@ exporta nada no Earth Engine (só lê valores nos pontos, que em geral já estã
 - **Fase A2 (depois, precisa de leitura nova):** MERGE/CHIRPS como covariável da precipitação, CERES ou nuvens do MODIS
   na radiação, rugosidade pelo MapBiomas no vento (FAO-56), mapeamento de CDF da umidade do solo contra o SMAP (falta o
   SMAP diário por ponto) e balanço no escoamento. Cada uma entra com emenda própria antes de rodar.
+
+## Emenda 4 (03/12/2026, ~06h15 de Brasília): registro datado da troca das réguas pelo quadro de evidências
+
+Escolha do responsável em 03/12/2026, 06h08 (cartão "Decisão 1 de 11: registrar como emenda datada a troca das réguas
+pelo D35?", opção "Escrever a emenda agora"). Lista de decisões: `registro/DECISOES_PENDENTES_2026-12-03.md`, ficha 1.
+**Esta emenda foi escrita depois de ver os resultados** das réguas antigas e das fichas E0–E5; ela não muda nenhuma
+regra, só registra a troca e diz como tratar o que já tinha sido decidido.
+
+- **Quando foi a troca:** 01/12/2026, ~12h30 de Brasília (data registrada no relatório da consolidação de 02/12). Desde
+  então o responsável decide pelo quadro de evidências (este protocolo), não por réguas de passar ou não passar.
+- **Por quê:** pedido do responsável de analisar os dados como um todo, com o máximo de informação, e decidir no fim
+  (cabeçalho deste protocolo). As réguas antigas decidiam por um único número e um único limiar.
+- **Decisões tomadas antes pela régua antiga** (fixada antes de cada teste):
+  - D12, emenda 7 (teste V4, vazão da ANA 2019–2025): "fica o M0" (`pesquisa/resultados_d12/V4.md`);
+  - D14 (`pesquisa/resultados_d14/RESULTADOS.md`): "o T0 fica"; no teste V4, "o T2 é adotado no SAB_V2" (`V4.md`);
+  - D17, D24 item A: "o X2c não passa; fica o X1 com aviso" (`pesquisa/resultados_d24/V4.md`);
+  - D21, D24 item B: "fica o F0 (sem fusão)" (`pesquisa/resultados_d24/V4.md`);
+  - D25: "a V1.8 piora em algum ponto" (precipitação, Sul) e "a transição suave não passa" (precipitação,
+    Centro-Oeste) (`pesquisa/resultados_d25/ESTACOES.md`).
+- **Regra para reabrir:** essas decisões continuam valendo até o responsável decidir outra coisa pela ficha do caso.
+  Cada decisão reaberta mostra, lado a lado, o que a régua antiga disse e o que este protocolo (emendas 1 e 2) diz, com
+  a marca "**aplicada depois de ver os resultados**". As contas novas feitas para isso (IC por estrato) usam o mesmo
+  bootstrap das emendas 1 e 2 (1.000 sorteios, semente 20261201) e ficam descritas na ficha.
+- **O que não muda:** as emendas 1, 2 e 3, as decisões do passo 3 (`pesquisa/resultados_cascata/DECISAO_V18.md`), o
+  SAB_SIM e o SAB_V1. Esta emenda só muda texto.
