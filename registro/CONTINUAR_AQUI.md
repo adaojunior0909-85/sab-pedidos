@@ -17,7 +17,8 @@ Só leitura, feita pela conta principal. Detalhes em `registro/AUDITORIA_PROJETO
 Antes de qualquer "pode gravar" da V1.8 ou do SAB_V2, o responsável precisa decidir:
 1. ~~D27 × cascata~~ **Decidido (02/12, 20h53): a cascata segue até a E5** no SAB_SIM; o D27 entra como critério na decisão final da V1.8.
 2. Se o encadeamento automático (`encadeamento.json`) continua disparando sozinho (conflita com a regra 0).
-3. Fixar a regra de veto regional antes das fichas da E2 à E5 (proposta na seção 11 do documento "Decisões pendentes").
+3. ~~Fixar a regra de veto regional~~ **Fixada em 03/12 ~21h10** como emenda 1 do D35 (`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`), depois das fichas E0–E2 e antes das E3–E5.
+   **Quem executa o plano (decisão de 03/12, 21h04): a conversa da auditoria independente.** Uma conversa por vez (regra 8).
 4. Refazer o D36 com o fator da V1.8 (o da ANA) e com o litoral novo; o D36 atual usa um FR reestimado no INMET.
 5. Chave PIX (número de celular) visível no `Codigo.gs` de um repositório público: manter ou não.
 Não usar fichas da cascata anteriores a 02/12 11h58 (E1 antiga era cópia da E0).

@@ -32,3 +32,41 @@ intensidade (MSWEP, Beck et al. 2019; CHIRPS, Funk et al. 2015; correção de vi
   bacias e nos pontos do SMAP, no mesmo quadro.
 
 A decisão final é do responsável, olhando as fichas de cada variável.
+
+## Emenda 1 (03/12/2026, ~21h10 de Brasília): regra de decisão por estrato
+
+Pedido do responsável em 03/12/2026 ("a literatura valida tratar de forma diferente locais onde afetam mais as
+correções onde as demais melhoram"). Plano: documento do Claude "SAB: plano para fechar do histórico à previsão
+(03/12/2026)". **Quando foi fixada:** depois das fichas E0, E1 e E2 da cascata e antes das fichas E3, E4 e E5. Para a E1
+e a E2 a regra vale do mesmo jeito, mas a decisão delas deve dizer que foi aplicada depois de ver os resultados. Base:
+correção estratificada ou regionalizada (Ringard et al. 2017; Habib et al. 2014), validação cruzada espacial (Roberts
+et al. 2017) e comparações múltiplas (Holm, como no D29).
+
+Uma correção entra num estrato só se cumprir A e B. Os itens C a F dizem o que fazer quando não cumpre.
+
+- **A. Brasil:** a mudança no |viés| do conjunto (bootstrap do item 1, 1.000 sorteios, semente 20261201) tem IC 95%
+  inteiro abaixo de zero.
+- **B. Veto por estrato:** nenhum estrato que decide piora mais que a margem:
+  - variáveis com |viés| em % da soma (precipitação, radiação solar, velocidade do vento a 2 m, ETo, ET real): **3 pontos**;
+  - escoamento nas bacias: **3 pontos** de |viés| ou queda de **0,05** na mediana do KGE do estrato;
+  - umidade do solo contra o SMAP: piora de **0,005 m³/m³** no ubRMSE mediano do estrato.
+- **Estratos que decidem:** a região (5) e o clima pelo índice de aridez do item 2 (5 classes). Litoral × interior,
+  altitude, estação do ano, mês e intensidade do dia **só são relatados**; não vetam, para não multiplicar comparações.
+  Se um deles piorar mais que a margem, o caso ganha aviso no dicionário.
+- **C. Estrato vetado:** a correção não entra nele. O estrato fica sem correção ou com o fator encolhido
+  `λ·f + (1 − λ)·1`, com λ ∈ {0; 0,25; 0,5; 0,75} escolhido por validação cruzada por blocos de 5°, desde que o fator
+  encolhido cumpra A e B no estrato.
+- **D. Estrato pequeno:** com menos de **10** estações (ou 10 bacias, ou 10 pontos SMAP), o estrato não aprova nem veta
+  sozinho. Ele segue a decisão da classe de clima a que pertence e recebe aviso.
+- **E. Fonte que decide:** decidem as fontes independentes da calibração (ANA, vazão, SMAP; item 3). O INMET, que entrou
+  na V1.8, decide só nas variáveis sem outra fonte (radiação solar, velocidade do vento a 2 m, temperaturas, umidade
+  relativa) e aparece como apoio na precipitação.
+- **F. Selo de confiança no dicionário** (por variável e período):
+  - **alta:** validação independente cumpre A e B em todos os estratos que decidem;
+  - **média:** cumpre A, com estratos vetados ou pequenos sob aviso, ou só tem validação circular (BR-DWGD × INMET em
+    1961–2025);
+  - **experimental:** sem referência independente, ou com referências que discordam no sinal.
+- Cada ficha continua mostrando o quadro do item 1 ao 7 e, ao lado, o que a régua antiga diria e o que esta regra diz.
+
+Esta emenda não muda código nem dados. A aplicação (rodada estratificada da V1.8 no SAB_SIM) é o passo 3 do plano e
+grava só no SAB_SIM. O SAB_V1 só muda com o "pode gravar" do responsável.
