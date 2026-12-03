@@ -273,3 +273,56 @@ Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL
    V18E: 311 de 350 dias prontos; 42 tarefas ativas
    V18E: 0 exportações enviadas
 Tempo desta vez acabou; a próxima retoma daqui.
+
+===== 03/12/2026 10:57 (Brasília), tentativa 1 =====
+código: commit 41c9c2eb5b0dfd0d9853936b8130f76f31944376 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   V18E: 313 de 350 dias prontos; 40 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 316 de 350 dias prontos; 37 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 319 de 350 dias prontos; 34 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 322 de 350 dias prontos; 31 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 323 de 350 dias prontos; 30 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 325 de 350 dias prontos; 28 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 326 de 350 dias prontos; 27 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 328 de 350 dias prontos; 25 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 328 de 350 dias prontos; 25 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 330 de 350 dias prontos; 23 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 331 de 350 dias prontos; 22 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 333 de 350 dias prontos; 20 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 334 de 350 dias prontos; 19 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 336 de 350 dias prontos; 17 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 337 de 350 dias prontos; 16 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 339 de 350 dias prontos; 14 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 341 de 350 dias prontos; 12 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 344 de 350 dias prontos; 9 tarefas ativas
+   V18E: 0 exportações enviadas
+   V18E: 346 de 350 dias prontos; 6 tarefas ativas
+   V18E: 1 exportações enviadas
+   V18E: 350 de 350 dias prontos; 0 tarefas ativas
+✅ V18E (V1.8 estratificada (passo 3: todas as correções com o λ de cada estrato, a partir da E0)): 350 dias no projects/clima-492922/assets/SAB_SIM/V18E
