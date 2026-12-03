@@ -8,8 +8,9 @@
   "codigo": 0
  },
  "v18e_asset": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "03/12 05:54"
  },
  "v18e_testes": {
   "situacao": "pendente",
