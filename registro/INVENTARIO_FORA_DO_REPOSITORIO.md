@@ -62,3 +62,27 @@ d523b0b6eafb3267296a604da4e744280bd6fa540b4c015aed041a21464801b9  NOAA_RONI.ipyn
   repositório**.
 - Pasta "SAB INMET" (`registro/LINKS.md`): não aparece na busca do conector nesta conta.
 - `desafio_cnn_grid*`, `resultados_tcc*`: outro trabalho, não é do SAB.
+
+## 5. Atualização de 03/12/2026 (~05h30 de Brasília): varredura do Drive inteiro e saídas de outubro
+
+- **Código da K1–K7** (`auditoria_K_decisoes.py`, `auditoria_K1d_corrigida.py`): **não existe no Drive**, com esse nome ou
+  outro. Só o texto dos resultados, no `00_ROTEIRO_FINAL.md` (parte A.3). Se existir, está no computador
+  (`SAB_ANTIGOS_NAO_USAR`).
+- **Zips de resultado** (`validacao_K9_*`, `validacao_K11_20261022_0830.zip`, `K10_diagnostico_tmax.csv`,
+  `auditoria_SAB_*.zip`): **não existem no Drive**. Se existirem, estão no computador (`SAB_RESULTADOS_TESE`).
+- **Copiados agora** para `registro/drive_colab_2026-12-03/` (os .ipynb do Drive sem mudança, com as saídas, que são a
+  prova dos resultados):
+
+```
+5f21036366d8a792fd5eb5bc7eae553f69015b3af4126ff9e8de65b48e0a6649  K10_diagnostico_tmax_2026-10-22__Untitled15.ipynb
+9c4032a9d5e1d0ae8bc78516f43fabcf6a15ad8b92de031ee4c50b4695cfbefa  K11_K11b_escala_variancia_2026-10-22__Untitled17.ipynb
+1725f3abb874f591a62f632ae2f5faf5156237d251027ef0c3a6b0272d77125c  K12_simulacao_download_estadual_2026-10-22__Untitled18.ipynb
+571448265c83facf8a379eee317281d568148881478ec1ead093c3f37b3b6c93  K14_simulacao_exportacao_lote_2026-10-29__Untitled20.ipynb
+be7e9b43cc7beec825d3bdf39abc48b9667fe03d82e4eb429dec27db29a7b9ba  auditoria_A3_2026-10-22__Untitled14.ipynb
+8de56f6e97c82a06dde30e8a2abc875d90bc4661369a527954e866bff25a4c68  auditoria_A3_2026-10-22__Untitled16.ipynb
+```
+
+- Outros notebooks de outubro (`Untitled8` máscara 01b, `9` RONI, `10` matriz GFS V2.1, `11` motor V1.5 simulação,
+  `12`/`13` normais, `22` limites do PR): o código já está no repositório; não copiados.
+- `cache_validacao_K9A/` no Drive: arquivos intermediários (.pkl) da K9A, ficam no Drive.
+- Ainda sem resultado guardado em lugar nenhum visto: K8, K9, K13, K15, K17–K20, K25.

@@ -2,6 +2,11 @@
 
 > **03/12 05:11 (automático): a cascata E5 terminou. Leia primeiro `registro/RETOMADA_POS_E5.md`** (lista obrigatória, decisões, emendas do D35 e fichas E0–E5).
 
+## 03/12, ~05h33 (Brasília): saídas das K de outubro copiadas do Drive (autorizado)
+- `registro/drive_colab_2026-12-03/`: notebooks com as saídas da K10, K11/K11b, K12, K14 e da auditoria A3 (22/10).
+- Varredura do Drive inteiro: o código da K1–K7 e os zips de resultado de outubro não estão no Drive (detalhe em
+  `registro/INVENTARIO_FORA_DO_REPOSITORIO.md`, seção 5).
+
 ## 🧭 COMECE AQUI — estado em 02/12/2026, ~23h20 (Brasília) — leia este bloco inteiro antes de agir
 
 O responsável conferirá tudo em 03/12 e abrirá uma **conversa nova**. Este bloco junta o que está rodando, onde sai cada
