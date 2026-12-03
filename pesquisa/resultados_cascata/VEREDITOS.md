@@ -46,3 +46,14 @@ Uma ficha por etapa: em quantos estratos cada variável melhora ou piora, o pior
 - **umidade volumétrica do solo (0–5 cm) × smap**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 1989. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
 - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 1; o pior: bacia western_ne_atlantic (+1.4 pontos). Pontos: 182 melhoram, 57 pioram (> 0,5 ponto), de 240. Mudança no |viés| do conjunto: -21.7 pontos (IC 95% -24.2 a -19.4). Os que mais pioram: 33330000 (+119.2), 17090000 (+77.8), 18200000 (+74.5), 33760000 (+62.5), 33170000 (+59.3), 13470000 (+55.0), 33730000 (+54.3), 41685000 (+51.0).
 
+## E5: umidade volumétrica do solo
+
+- **precipitação × conv**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 60. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% -0.0 a +0.0).
+- **radiação solar × conv**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 49. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+- **velocidade do vento a 2 m × conv**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 61. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+- **evapotranspiração de referência × conv**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 29. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+- **precipitação × auto**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 452. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+- **precipitação × ana**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 45. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+- **umidade volumétrica do solo (0–5 cm) × smap** (corrigida nesta etapa): estratos que melhoram 0, que pioram 15; o pior: clima muito úmido (+2.6 pontos). Pontos: 118 melhoram, 169 pioram (> 0,5 ponto), de 1989. Mudança no |viés| do conjunto: +1.1 pontos (IC 95% +0.9 a +1.4). Os que mais pioram: s:1191 (+24.1), s:1920 (+22.4), s:1356 (+19.4), s:1923 (+18.1), s:1239 (+16.6), s:623 (+14.9), s:1163 (+13.2), s:136 (+13.0).
+- **escoamento (superficial + subsuperficial) × bacias**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 240. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+

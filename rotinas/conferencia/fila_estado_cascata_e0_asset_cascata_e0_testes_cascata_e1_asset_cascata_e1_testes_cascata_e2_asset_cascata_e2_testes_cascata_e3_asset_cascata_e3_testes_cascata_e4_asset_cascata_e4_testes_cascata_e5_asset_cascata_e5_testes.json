@@ -88,8 +88,11 @@
   "codigo": 0
  },
  "cascata_e5_testes": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "03/12 04:43"
+  "inicio": "03/12 04:43",
+  "fim": "03/12 04:58",
+  "minutos": 15,
+  "codigo": 0
  }
 }
