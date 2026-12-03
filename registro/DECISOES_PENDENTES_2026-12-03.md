@@ -227,6 +227,8 @@ antiga ficou o M0.
 
 **Recomendação:** opção 1. **Precisa de rodada nova** (M2 no SAB_SIM) para entrar em qualquer versão.
 
+**Decidido (03/12, 09h38, cartão):** opção 1, "V1.8 com E3+R2; M2 no SAB_V2". A V18E não muda. Antes do SAB_V2: rodada do M2 no SAB_SIM, com o D35 e a régua antiga lado a lado (emenda 4), com "pode" próprio.
+
 ## Ficha 7. E3 + R2 no histórico (SAB_V2)
 
 **O que é.** Levar o escoamento E3 + R2 para 1961–2025, que só pode ir para o SAB_V2 (o SAB_V1 histórico nunca é
