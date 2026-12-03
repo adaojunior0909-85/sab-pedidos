@@ -25,7 +25,10 @@
  },
  "metricas_completas": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "03/12 17:45"
+  "situacao": "ok",
+  "inicio": "03/12 17:45",
+  "fim": "03/12 18:42",
+  "minutos": 57,
+  "codigo": 0
  }
 }

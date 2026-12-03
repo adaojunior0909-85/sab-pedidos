@@ -1,0 +1,184 @@
+
+===== 03/12/2026 17:45 (Brasília), tentativa 1 =====
+código: commit 2f7e28d16dd834dd8ec330dab54819afcfe7e157 | earthengine-api 1.7.51 | Python 3.12.16
+   artefato grandes-47120981491: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47064181005: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47060156492: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47039569486: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47017427013: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47017062002: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46996944498: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46963911137: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46934836916: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46952080150: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46934839282: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46909302396: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46932867491: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46919024381: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46926087862: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46915655741: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46809018214: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46738778658: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46701328561: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46666505484: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46647841799: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46646711299: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46647845479: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46640300931: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46639297980: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46621737645: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46592067349: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46616528362: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46594786778: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46594789652: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46592789812: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46593009055: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46587541549: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46538005322: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46535806132: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46506712210: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46447868124: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46495962814: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46442197142: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46486093270: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46474535517: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46473108252: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46453477454: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46454040377: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46449342743: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46441911468: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46416456893: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46414619043: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   E0: versão do asset 20261201171533; dias ERA5 até 23/11 (previsão GFS fora)
+   automáticas: estação D ↔ SAB D+0 (correlação mediana {-1: 0.19955221342293436, 0: 0.45774312722349075, 1: 0.4507539994152324})
+   ANA: estação D ↔ SAB D+0 (correlação mediana {-1: 0.16262405554758866, 0: 0.6872369980919241, 1: 0.2672594817846404})
+E0: 8 fontes/variáveis medidas
+   artefato grandes-47120981491: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47064181005: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47060156492: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47039569486: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47017427013: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47017062002: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46996944498: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46963911137: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46934836916: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46952080150: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46934839282: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46909302396: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46932867491: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46919024381: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46926087862: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46915655741: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46809018214: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46738778658: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46701328561: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46666505484: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46647841799: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46646711299: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46647845479: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46640300931: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46639297980: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46621737645: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46592067349: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46616528362: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46594786778: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46594789652: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46592789812: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46593009055: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46587541549: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46538005322: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46535806132: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46506712210: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46447868124: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46495962814: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46442197142: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46486093270: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46474535517: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46473108252: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46453477454: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46454040377: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46449342743: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46441911468: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46416456893: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46414619043: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   V18E: versão do asset 20261203144005; dias ERA5 até 23/11 (previsão GFS fora)
+   automáticas: estação D ↔ SAB D+0 (correlação mediana {0: 0.45841534999247824})
+   ANA: estação D ↔ SAB D+0 (correlação mediana {0: 0.6912982094023712})
+V18E: 8 fontes/variáveis medidas
+   artefato grandes-47120981491: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47064181005: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47060156492: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47039569486: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47017427013: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47017062002: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46996944498: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46963911137: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46934836916: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46952080150: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46934839282: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46909302396: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46932867491: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46919024381: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46926087862: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46915655741: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46809018214: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46738778658: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46701328561: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46666505484: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46647841799: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46646711299: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46647845479: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46640300931: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46639297980: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46621737645: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46592067349: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46616528362: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46594786778: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46594789652: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46592789812: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46593009055: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46587541549: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46538005322: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46535806132: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46506712210: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46447868124: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46495962814: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46442197142: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46486093270: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46474535517: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46473108252: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46453477454: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46454040377: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46449342743: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46441911468: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46416456893: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46414619043: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   V18S: versão do asset 20261203201450; dias ERA5 até 23/11 (previsão GFS fora)
+   automáticas: estação D ↔ SAB D+0 (correlação mediana {0: 0.45841534999247824})
+   ANA: estação D ↔ SAB D+0 (correlação mediana {0: 0.6911925734123878})
+V18S: 8 fontes/variáveis medidas
+# Métricas completas: hoje (E0) × V1.8 estratificada (V18E, V18S), 2026, por variável, fonte, escala e região
+
+Gerado por `pesquisa/cascata/metricas.py completas` com os mesmos pares estação × SAB dos testes da cascata (depois do controle de qualidade da precipitação; só dias ERA5). Viés = viés da soma; |viés| mediano = mediana por estação; MAE, RMSE e ubRMSE na unidade da variável (por dia ou por mês); r de Pearson; KGE de 2012 (r, β = μ SAB/μ verdade, γ = CV SAB/CV verdade); NSE. "Conjunto" junta todos os pares do grupo; "mediana" é a mediana das estações com pares suficientes (≥ 200 dias, ≥ 20 no SMAP, ≥ 6 meses). Escoamento só mensal.
+
+## Resumo (Brasil)
+
+| Variável (referência) | Escala | Lugar | Versão | Estações | Pares | Viés | |viés| mediano | MAE | RMSE | ubRMSE | r (conjunto · mediana) | β | γ | KGE (conjunto · mediana) | NSE (conjunto · mediana) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Precipitação (INMET convencionais; mm) | diária | Brasil | E0 | 106 | 20907 | -15.6% | 22.9% | 5.13 | 11.81 | 11.79 | 0.41 · 0.42 | 0.84 | 0.85 | 0.37 · 0.30 | 0.07 · 0.11 |
+| Precipitação (INMET convencionais; mm) | diária | Brasil | V18E | 106 | 20907 | -11.3% | 20.7% | 5.22 | 11.96 | 11.95 | 0.41 · 0.41 | 0.89 | 0.85 | 0.38 · 0.32 | 0.05 · 0.10 |
+| Precipitação (INMET convencionais; mm) | diária | Brasil | V18S | 106 | 20907 | -11.4% | 20.8% | 5.22 | 11.96 | 11.95 | 0.41 · 0.41 | 0.89 | 0.85 | 0.38 · 0.32 | 0.05 · 0.10 |
+| Precipitação (INMET convencionais; mm) | mensal | Brasil | E0 | 60 | 306 | -11.6% | 21.4% | 47.65 | 75.76 | 74.15 | 0.80 · 0.89 | 0.88 | 1.06 | 0.76 · 0.71 | 0.61 · 0.64 |
+| Precipitação (INMET convencionais; mm) | mensal | Brasil | V18E | 60 | 306 | -6.9% | 21.2% | 46.80 | 74.47 | 73.89 | 0.81 · 0.90 | 0.93 | 1.03 | 0.79 · 0.71 | 0.63 · 0.63 |
+| Precipitação (INMET convencionais; mm) | mensal | Brasil | V18S | 60 | 306 | -7.1% | 21.2% | 46.71 | 74.46 | 73.86 | 0.81 · 0.90 | 0.93 | 1.03 | 0.79 · 0.71 | 0.63 · 0.63 |
+| Precipitação (INMET automáticas; mm) | diária | Brasil | E0 | 519 | 102368 | -5.1% | 18.2% | 4.35 | 10.47 | 10.46 | 0.44 · 0.46 | 0.95 | 0.81 | 0.41 · 0.38 | 0.09 · 0.12 |
+| Precipitação (INMET automáticas; mm) | diária | Brasil | V18E | 519 | 102368 | +0.8% | 17.8% | 4.47 | 10.68 | 10.68 | 0.44 · 0.46 | 1.01 | 0.81 | 0.41 · 0.37 | 0.05 · 0.10 |
+| Precipitação (INMET automáticas; mm) | diária | Brasil | V18S | 519 | 102368 | +0.9% | 17.8% | 4.47 | 10.69 | 10.69 | 0.44 · 0.46 | 1.01 | 0.81 | 0.41 · 0.37 | 0.05 · 0.10 |
+| Precipitação (INMET automáticas; mm) | mensal | Brasil | E0 | 452 | 2927 | -6.2% | 19.0% | 41.22 | 62.75 | 62.28 | 0.84 · 0.89 | 0.94 | 0.99 | 0.83 · 0.70 | 0.70 · 0.68 |
+| Precipitação (INMET automáticas; mm) | mensal | Brasil | V18E | 452 | 2927 | -0.7% | 18.7% | 41.85 | 63.59 | 63.58 | 0.84 · 0.90 | 0.99 | 0.96 | 0.84 · 0.71 | 0.69 · 0.68 |
+| Precipitação (INMET automáticas; mm) | mensal | Brasil | V18S | 452 | 2927 | -0.6% | 18.7% | 41.84 | 63.56 | 63.55 | 0.84 · 0.90 | 0.99 | 0.96 | 0.84 · 0.71 | 0.69 · 0.68 |
+| Precipitação (ANA telemétricas no Sul (independente); mm) | diária | Brasil | E0 | 45 | 12074 | -2.8% | 15.5% | 4.51 | 11.51 | 11.51 | 0.64 · 0.70 | 0.97 | 0.74 | 0.55 · 0.59 | 0.40 · 0.47 |
+| Precipitação (ANA telemétricas no Sul (independente); mm) | diária | Brasil | V18E | 45 | 12074 | +6.7% | 15.4% | 4.67 | 11.66 | 11.65 | 0.64 · 0.71 | 1.07 | 0.74 | 0.55 · 0.60 | 0.38 · 0.47 |
+| Precipitação (ANA telemétricas no Sul (independente); mm) | diária | Brasil | V18S | 45 | 12074 | +6.6% | 15.4% | 4.67 | 11.67 | 11.66 | 0.64 · 0.71 | 1.07 | 0.74 | 0.55 · 0.60 | 0.38 · 0.47 |
+| Precipitação (ANA telemétricas no Sul (independente); mm) | mensal | Brasil | E0 | 45 | 346 | -3.8% | 17.1% | 67.76 | 100.11 | 99.91 | 0.60 · 0.79 | 0.96 | 0.70 | 0.50 · 0.63 | 0.35 · 0.41 |
+| Precipitação (ANA telemétricas no Sul (independente); mm) | mensal | Brasil | V18E | 45 | 346 | +5.8% | 15.5% | 70.08 | 101.45 | 100.99 | 0.60 · 0.79 | 1.06 | 0.71 | 0.50 · 0.65 |
