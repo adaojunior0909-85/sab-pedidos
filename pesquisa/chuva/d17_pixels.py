@@ -11,12 +11,9 @@
 # seguinte da fila baixa o último artefato e continua). Valores em décimos de mm (int16; -1 = sem dado).
 #     python pesquisa/chuva/d17_pixels.py
 import glob
-import json
 import os
-import subprocess
 import sys
 import time
-import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -39,29 +36,11 @@ EQM = 'projects/clima-492922/assets/SICSB_EQM_1986_2025'
 
 
 def restaurar():
-    """Baixa o último artefato 'grandes-*' deste repositório (rodadas anteriores da fila)."""
-    if os.environ.get('GITHUB_ACTIONS') != 'true' or os.path.exists(os.path.join(GRANDES, '.restaurado')):
-        return
-    repo = os.environ['GITHUB_REPOSITORY']
-    r = subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts?per_page=100'], capture_output=True, text=True)
-    arts = [a for a in json.loads(r.stdout or '{}').get('artifacts', [])
-            if a['name'].startswith('grandes-') and not a['expired']]
-    os.makedirs(GRANDES, exist_ok=True)
-    # junta TODOS os artefatos (cada arquivo é o mesmo em qualquer rodada; os que já existem ficam)
-    pasta = os.path.basename(GRANDES)
-    for a in sorted(arts, key=lambda a: a['created_at'], reverse=True):
-        z = os.path.join(RAIZ, 'grandes', 'ultimo.zip')
-        with open(z, 'wb') as f:
-            subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts/{a["id"]}/zip'], stdout=f, check=True)
-        n = 0
-        with zipfile.ZipFile(z) as zz:
-            for nome in zz.namelist():
-                if nome.startswith(pasta + '/') and not os.path.exists(os.path.join(RAIZ, 'grandes', nome)):
-                    zz.extract(nome, os.path.join(RAIZ, 'grandes'))
-                    n += 1
-        os.remove(z)
-        print(f'   artefato {a["name"]}: {n} arquivos novos de {pasta}', flush=True)
-    open(os.path.join(GRANDES, '.restaurado'), 'w').close()
+    """Junta os artefatos 'grandes-*' das rodadas anteriores na pasta GRANDES (os scripts que usam outra pasta trocam
+    GRANDES antes de chamar)."""
+    sys.path.insert(0, os.path.dirname(AQUI))
+    import artefatos_grandes
+    artefatos_grandes.restaurar({os.path.basename(GRANDES)}, marca=os.path.join(GRANDES, '.restaurado'))
 
 
 def expandir_borda(img):

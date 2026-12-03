@@ -9,10 +9,7 @@ import glob
 import json
 import os
 import re
-import subprocess
-import time
 import sys
-import zipfile
 
 import numpy as np
 import pandas as pd
@@ -175,45 +172,10 @@ def pares_conv(v_c, est):
 
 # ---------------------------------------------------------------- dados
 
-def baixar_artefato(repo, art_id, z, tentativas=4):
-    """Baixa o zip de um artefato; o GitHub às vezes responde 503, então tenta de novo com espera."""
-    for k in range(tentativas):
-        with open(z, 'wb') as f:
-            r = subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts/{art_id}/zip'], stdout=f)
-        if r.returncode == 0 and zipfile.is_zipfile(z):
-            return True
-        time.sleep(15 * (k + 1))
-    if os.path.exists(z):
-        os.remove(z)
-    return False
-
 def restaurar(pastas, exigidos=()):
-    """Junta os artefatos grandes-* (só no GitHub). [02/12, auditoria item 10] No fim confere os arquivos exigidos e
-    falha com a lista do que falta e dos artefatos que não baixaram (antes o erro aparecia depois, sem causa)."""
-    pulados = []
-    if os.environ.get('GITHUB_ACTIONS') == 'true':
-        _restaurar_github(pastas, pulados)
-    falta = [e for e in exigidos if not glob.glob(os.path.join(RAIZ, 'grandes', e))]
-    if falta:
-        raise RuntimeError(f'faltam arquivos grandes: {falta}; artefatos que não baixaram: {pulados or "nenhum"}')
-
-
-def _restaurar_github(pastas, pulados):
-    repo = os.environ['GITHUB_REPOSITORY']
-    r = subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts?per_page=100'], capture_output=True, text=True)
-    arts = [a for a in json.loads(r.stdout or '{}').get('artifacts', []) if a['name'].startswith('grandes-') and not a['expired']]
-    for a in sorted(arts, key=lambda a: a['created_at'], reverse=True):
-        z = os.path.join(RAIZ, 'grandes', 'art.zip')
-        os.makedirs(os.path.dirname(z), exist_ok=True)
-        if not baixar_artefato(repo, a['id'], z):
-            print(f'artefato {a["id"]} não baixou depois de 4 tentativas; segue sem ele', flush=True)
-            pulados.append(a['name'])
-            continue
-        with zipfile.ZipFile(z) as zz:
-            for nome in zz.namelist():
-                if nome.split('/')[0] in pastas and not os.path.exists(os.path.join(RAIZ, 'grandes', nome)):
-                    zz.extract(nome, os.path.join(RAIZ, 'grandes'))
-        os.remove(z)
+    """Junta os artefatos grandes-* (só no GitHub) e confere os arquivos exigidos (artefatos_grandes.restaurar)."""
+    import artefatos_grandes
+    artefatos_grandes.restaurar(pastas, exigidos)
 
 
 def pontos():
