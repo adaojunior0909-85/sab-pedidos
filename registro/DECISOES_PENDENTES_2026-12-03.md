@@ -130,6 +130,10 @@ auditoria) levantou a dúvida de o problema estar na referência (BR-DWGD) e nã
 
 **Recomendação:** opção 1. Não precisa de rodada.
 
+**Decidido (03/12, 09h34, cartão):** opção 1, "Manter o × 0,825, com aviso". Nada muda na V18E (ela já aplica o fator).
+Fica para o dicionário: o aviso de que o fator foi calibrado e conferido nas mesmas estações; e a regra de que o
+"era_hora/variância" só entra depois de novo teste junto com o fator.
+
 ## Ficha 4. D36: precipitação por região ou contínua; refazer com o litoral novo
 
 **O que é.** O D36 comparou, fora da amostra (blocos de 5°), o fator da precipitação por região (FR, o da V1.8), por
