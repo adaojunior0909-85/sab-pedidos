@@ -6,6 +6,7 @@ Leituras não alteram nada e não entram aqui, exceto quando geram um achado que
 
 | Data e hora | Ação | Onde | Autorização do responsável | Como conferir |
 |---|---|---|---|---|
+| 03/12 09h42 BRT | Anotada a decisão 11 da lista: a resolução segue rodando; rever depois da V18E. Nada mexido na fila | `registro/DECISOES_PENDENTES_2026-12-03.md` (ficha 11), `registro/CONTINUAR_AQUI.md` | Cartão de decisão às 09h42: "Deixar terminar; ver após a V18E" | Este commit |
 | 03/12 09h42 BRT | Anotada a decisão 10 da lista: "chuva" → "precipitação" nos textos; coluna Precipitacao_Efetiva_mm com a antiga Chuva_Efetiva_mm por uma versão, na versão coordenada da V1.8 (PR). Código não mudado ainda | `registro/DECISOES_PENDENTES_2026-12-03.md` (ficha 10), `registro/CONTINUAR_AQUI.md` | Cartão de decisão às 09h42: "Textos já; coluna nova + antiga" | Este commit |
 | 03/12 09h41 BRT | Anotada a decisão 9 da lista: fusão F2 fora da V1.8; testar no SAB_V2. Nada disparado | `registro/DECISOES_PENDENTES_2026-12-03.md` (ficha 9), `registro/CONTINUAR_AQUI.md` | Cartão de decisão às 09h41: "Fora da V1.8; testar no SAB_V2" | Este commit |
 | 03/12 09h40 BRT | Anotada a decisão 8 da lista: extremos com X1 e aviso na V1.8; D35 de extremos (QM/LOCI) no SAB_V2. Nada disparado | `registro/DECISOES_PENDENTES_2026-12-03.md` (ficha 8), `registro/CONTINUAR_AQUI.md` | Cartão de decisão às 09h40: "X1 com aviso; extremos no V2" | Este commit |

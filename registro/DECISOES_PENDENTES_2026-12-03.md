@@ -18,6 +18,28 @@ vale o balanço de 6 a 12 meses); radiação solar do Norte (fica sem fator: `DE
 −1,2 pontos com IC −1,9 a +1,1); zip de 29/11; notebooks do Drive; semiárido com fator próprio (o passo 3 decidiu por
 clima: semiárido −9,4 pontos, IC −11,3 a −6,7, entra com λ = 1, `DECISAO_V18.md`).
 
+## Resultado das decisões (03/12, 09h33 a 09h42; a ficha 1 às 06h08)
+
+Todas as 11 decisões foram tomadas pelo responsável em cartões, uma por uma, com a opção recomendada. A ficha 12 é só
+confirmação.
+
+**O que ficou pendente de execução** (nada disto foi feito por esta lista; cada item roda depois da V18E atual, por quem
+cuida da fila, regra 8):
+1. Ficha 2: mudar o passo 3 (`pesquisa/cascata/sim.py`, V18E) para a transição suave nas divisas e rodar a V18E de novo
+   no SAB_SIM. O "pode" é o cartão de 09h33.
+2. Ficha 4: rodar `d36_fator_clima` de novo, com o litoral novo, só para o registro (sem Earth Engine). O "pode" é o
+   cartão de 09h35.
+3. Ficha 10: trocar "chuva" por "precipitação" no `sab_pedido.py` (coluna nova com a antiga por uma versão), no PR da
+   versão coordenada da V1.8.
+4. Ficha 11: rever a resolução depois da V18E.
+
+**Para o SAB_V2, cada um com "pode" próprio:** conferir a porosidade nos pontos do SMAP e o GLDAS por década (ficha 5);
+rodar o M2 no SAB_SIM (6); E3 + R2 no histórico, com aviso no Nordeste (7); D35 de extremos com QM/LOCI (8); F2 pelo
+D35 (9).
+
+**Para o dicionário da V1.8:** vento do Nordeste calibrado nas mesmas estações (3); X1 nos extremos (8); a coluna
+antiga `Chuva_Efetiva_mm` (10).
+
 ## Ordem (da que bloqueia mais para a que bloqueia menos)
 
 | # | Decisão | O que ela bloqueia | Recomendação curta |
@@ -310,6 +332,8 @@ fechar com o que houver e anotar. 2. Cancelar agora e fechar com CHIRPS e TerraC
 fila). 3. Aumentar o tempo por mês (muda código).
 
 **Recomendação:** opção 1. Nada a fazer agora.
+
+**Decidido (03/12, 09h42, cartão):** opção 1, "Deixar terminar; ver após a V18E". Nada muda agora; se o MODIS seguir sem mês medido, fecha com o que houver e anota.
 
 ## Ficha 12. Falhas antigas (decisiva_d3, d12_extrair, d12_opcoes, d13_v4, d15_analise, d33)
 
