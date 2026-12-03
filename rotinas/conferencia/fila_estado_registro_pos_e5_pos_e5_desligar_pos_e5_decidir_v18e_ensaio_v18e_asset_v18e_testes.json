@@ -1,7 +1,10 @@
 {
  "registro_pos_e5": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "03/12 05:11"
+  "situacao": "ok",
+  "inicio": "03/12 05:11",
+  "fim": "03/12 05:11",
+  "minutos": 0,
+  "codigo": 0
  }
 }

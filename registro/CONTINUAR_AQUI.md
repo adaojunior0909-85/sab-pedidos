@@ -1,5 +1,7 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+> **03/12 05:11 (automático): a cascata E5 terminou. Leia primeiro `registro/RETOMADA_POS_E5.md`** (lista obrigatória, decisões, emendas do D35 e fichas E0–E5).
+
 ## 🧭 COMECE AQUI — estado em 02/12/2026, ~23h20 (Brasília) — leia este bloco inteiro antes de agir
 
 O responsável conferirá tudo em 03/12 e abrirá uma **conversa nova**. Este bloco junta o que está rodando, onde sai cada
