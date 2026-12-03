@@ -159,6 +159,9 @@ clima (FK), por clima × região (FKR) e contínuo por pixel (FP). Ele usou a de
 
 **Recomendação:** opção 1. **Rodada curta na fila** (só leitura), com "pode".
 
+**Decidido (03/12, 09h35, cartão):** opção 1, "Por região; refazer D36 só p/ registro". A V18E não muda. A rodada
+`d36_fator_clima` (sem Earth Engine) fica para depois da V18E, pela conversa que cuida da fila (regra 8).
+
 ## Ficha 5. U0T (D13 etapa B): umidade do solo com teto na porosidade
 
 **O que é.** O U0T põe teto na porosidade (`min(U0; porosidade)`). A etapa B não achou método que cumprisse tudo; a
