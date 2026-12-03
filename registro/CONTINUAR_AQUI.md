@@ -1,5 +1,9 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 03/12, 11h14 (Brasília): página de pedido com a capa centralizada (falta colar no Apps Script)
+- O responsável já vê a capa nova (mapa à esquerda; portas e tabela "Agora" à direita). Pediu: centralizar o mapa (era a legenda de cores encostada à esquerda) e os valores da tabela "Agora" (regiões ficam à esquerda). Feito só no CSS, testes ok.
+- **Falta o responsável:** colar o `Formulario.html` novo (link em `registro/LINKS.md`) no arquivo "Formulario" do Apps Script e implantar nova versão.
+
 ## 03/12, 09h58 (Brasília): SEQUÊNCIA AUTOMÁTICA NO GITHUB depois da V18E (não disparar nada à mão)
 - Pedido do responsável (~09h50): "Deixa tudo atualizado no GitHub, tudo automatizado lá tbm, avisar somente se der erro e ou terminar".
 - Quando a `v18e_testes` ficar ok, a própria fila dispara a cadeia `SEQ_V18S` (`rotinas/conferencia/fila.py`): `v18s_ensaio` → `v18s_asset` → `v18s_testes` → `metricas_completas` (todas as métricas no tempo, E0 × V18E × V18S; incluída às 10h27) → `d36_litoral` → `k17` → `k19` → `k1k7_grade` → `k1k7_k4` → `k1k7_k2k5` → `k1k7_k3` → `k1k7_k7` → `fim_sequencia_v18s`.

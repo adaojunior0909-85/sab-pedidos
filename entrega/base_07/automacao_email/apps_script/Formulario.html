@@ -72,7 +72,7 @@ select, input, textarea { max-width: 100%; }
 .painel img { display: block; width: 100%; height: auto; max-height: 430px; aspect-ratio: 1 / 1; object-fit: contain; }
 .mapas.duplo .painel img { max-height: none; }
 .painel-rot { font-size: 0.8rem; font-weight: 600; color: #ffffff; }
-.leg-faixas { display: grid; gap: 3px; width: 100%; max-width: 440px; padding: 0 8px; box-sizing: border-box; }
+.leg-faixas { display: grid; gap: 3px; width: 100%; max-width: 440px; padding: 0 8px; box-sizing: border-box; justify-self: center; }   /* legenda centralizada sob o mapa (03/12) */
 .leg-cores { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; }
 .leg-cores i { display: block; height: 10px; border-radius: 2px; }
 .leg-marcas { position: relative; height: 14px; font-size: 0.7rem; font-weight: 600; color: #ffffff; font-variant-numeric: tabular-nums; }
@@ -87,6 +87,9 @@ select, input, textarea { max-width: 100%; }
 .mapa-periodo { font: inherit; font-size: 0.8rem; font-weight: 600; color: #dbe8f1; background: transparent; border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
 .mapa-periodo[aria-pressed="true"] { background: #7fc8a0; color: #08263b; }
 .mapa-periodo:focus-visible { outline: 2px solid #ffffff; outline-offset: 1px; }
+.mapa-periodos { justify-content: center; }
+@media (max-width: 420px) {   /* celular: os três períodos numa linha só, centralizados (03/12) */
+  .mapa-periodo { font-size: 0.76rem; padding: 5px 9px; } }
 .mapa-agora { display: grid; gap: 4px; margin: 0; width: 100%; padding: 10px 12px; border-radius: 10px; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.16); font-size: 0.84rem; line-height: 1.4; color: #e6f0f7; }
 .mapa-agora b { color: #ffffff; }
 .mapa-agora .rot { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #9fd6b6; }
@@ -94,7 +97,8 @@ select, input, textarea { max-width: 100%; }
 .mapa-agora li::before { content: "● "; color: var(--cor, #ffffff); }
 .mapa-agora small { color: #a9c1d3; }
 .mapa-agora table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
-.mapa-agora th, .mapa-agora td { padding: 3px 6px; text-align: right; border-bottom: 1px solid rgb(255 255 255 / 0.1); }
+.mapa-agora th, .mapa-agora td { padding: 3px 6px; text-align: center;   /* valores centralizados nas colunas; a 1ª (regiões) fica à esquerda (03/12) */
+  border-bottom: 1px solid rgb(255 255 255 / 0.1); }
 .mapa-agora th:first-child, .mapa-agora td:first-child { text-align: left; }
 .mapa-agora th { font-size: 0.7rem; font-weight: 600; color: #b9cfdf; }
 .mapa-agora .cab-agora { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px; }
