@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- SAB: PÁGINA DE PEDIDO (App da Web do Apps Script). Versão 2026.12.01 (visual 2026.12.03e: metodologia no fim, autor no rodapé, portas centralizadas, textos justificados; 2026.12.03d no ramo pagina-antes-2026-12-03e; visual 2026.12.03d: guia de leitura em faixa própria com conta e exemplo, tabela mais larga, climatologia com as três variáveis, metodologia aberta em cartões; 2026.12.03c no ramo pagina-antes-2026-12-03d; 2026.12.03b no ramo pagina-antes-2026-12-03c; a anterior está no ramo pagina-antes-2026-12-03).
+<!-- SAB: PÁGINA DE PEDIDO (App da Web do Apps Script). Versão 2026.12.01 (visual 2026.12.03g: larguras alinhadas, "Receber os dados" rola até a etapa 1, maiúsculas e pontos, guia de interpretação, dados no Earth Engine; 2026.12.03f no ramo pagina-antes-2026-12-03g; visual 2026.12.03e: metodologia no fim, autor no rodapé, portas centralizadas, textos justificados; 2026.12.03d no ramo pagina-antes-2026-12-03e; visual 2026.12.03d: guia de leitura em faixa própria com conta e exemplo, tabela mais larga, climatologia com as três variáveis, metodologia aberta em cartões; 2026.12.03c no ramo pagina-antes-2026-12-03d; 2026.12.03b no ramo pagina-antes-2026-12-03c; a anterior está no ramo pagina-antes-2026-12-03).
      NÃO EDITE o Formulario.html: ele é gerado deste modelo por montar_pagina_pedido.py, que põe a lista de municípios
      do GAUL 2025 no lugar do marcador da variável MUNICIPIOS. A variável CONFIG é preenchida pelo Codigo.gs (configPagina_). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,6 +31,8 @@
     color-scheme: dark; }
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }   /* "Receber os dados" rola até a etapa 1 */
+#etapa-1 { scroll-margin-top: 16px; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-ui); font-size: 15px; line-height: 1.5; }
@@ -47,7 +49,7 @@ select, input, textarea { max-width: 100%; }
   background-image: radial-gradient(circle, #ffffff 1px, transparent 1.4px); background-size: 18px 18px;
   -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 85%); mask-image: linear-gradient(100deg, transparent 30%, #000 85%); }
 .hero-deco { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 120px; opacity: 0.32; pointer-events: none; }
-.hero-in { position: relative; max-width: 1240px; margin: 0 auto; display: grid; gap: 24px 48px; align-items: center; }
+.hero-in { position: relative; max-width: 1280px; margin: 0 auto; display: grid; gap: 24px 48px; align-items: center; }
 .hero-in { grid-template-columns: minmax(0, 1fr); }   /* celular: nada alarga a coluna além da tela (03/12d) */
 /* computador: título na largura toda; embaixo o mapa à esquerda e, à direita, as portas e a tabela "Agora" */
 @media (min-width: 900px) {
@@ -115,7 +117,7 @@ select, input, textarea { max-width: 100%; }
 /* 2026.12.03e: metodologia no fim da página, numa faixa escura como o topo, antes do rodapé */
 .metodo-faixa { margin-top: 40px; color: #f2f7f4; background: linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 58%, var(--hero-3) 100%);
   padding: 28px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); }
-.metodo { display: grid; gap: 12px; width: 100%; max-width: 1180px; margin: 0 auto; }
+.metodo { display: grid; gap: 12px; width: 100%; max-width: 1280px; margin: 0 auto; }
 .metodo-tit, .guia-tit { margin: 0; text-align: center; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9fd6b6; }
 .metodo-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 @media (min-width: 640px) { .metodo-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -124,6 +126,7 @@ select, input, textarea { max-width: 100%; }
   border: 1px solid rgb(255 255 255 / 0.12); font-size: 0.8rem; line-height: 1.45; color: #c9dbe8; text-align: left; }
 .metodo-item .guia-cab b { font-size: 0.86rem; }
 .metodo-item .guia-cab .ico { width: 18px; height: 18px; }
+.metodo-item code { font-size: 0.76rem; word-break: break-all; color: #ffffff; }
 .metodo-item p { margin: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; } .metodo-item a { color: #9fd6b6; } .metodo-item i { font-style: italic; }
 .mapa-agora td span.pal { font-size: 0.66rem; font-weight: 600; }
 .mapa-agora .destaque { font-size: 0.86rem; line-height: 1.4; color: #ffffff; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
@@ -205,9 +208,9 @@ a.caminho:hover, a.caminho:focus-visible { background: rgb(255 255 255 / 0.24); 
 @media (max-width: 560px) { .caminhos { grid-template-columns: 1fr; } }
 
 /* ---------- corpo */
-.layout { position: relative; max-width: 1180px; margin: -40px auto 0; display: grid; gap: 20px; align-items: start;
+.layout { position: relative; max-width: 1312px; margin: -40px auto 0; display: grid; gap: 20px; align-items: start;
   padding: 0 max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
-@media (min-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr) 330px; } .lateral { position: sticky; top: 16px; } }
+@media (min-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr) 360px; } .lateral { position: sticky; top: 16px; } }
 .layout > *, form, .bloco > *, .linha > *, .bloco div, .bloco label { min-width: 0; }
 #enso, #mun-estado, #fin { text-overflow: ellipsis; }
 form { display: grid; gap: 16px; }
@@ -418,19 +421,19 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
       <h1>Sistema Agrometeorológico Brasileiro</h1>
       <p class="sub">Dados agrometeorológicos diários em grade de 0,1° (cerca de 11 km) para todo o Brasil, de 1961 até a previsão dos próximos 15 dias.</p>
       <div class="numeros">
-        <div class="numero"><b>1961</b><span>início da série diária</span></div>
-        <div class="numero"><b id="n-prev">+15 dias</b><span>de previsão do tempo</span></div>
-        <div class="numero"><b id="n-vars">19</b><span>variáveis</span></div>
-        <div class="numero"><b id="n-mun">5.570</b><span>municípios</span></div>
+        <div class="numero"><b>1961</b><span>Início da série diária</span></div>
+        <div class="numero"><b id="n-prev">+15 dias</b><span>Previsão do tempo</span></div>
+        <div class="numero"><b id="n-vars">19</b><span>Variáveis</span></div>
+        <div class="numero"><b id="n-mun">5.570</b><span>Municípios</span></div>
       </div>
     </div>
     <div class="hero-portas">
       <!-- duas portas: esta página recebe os arquivos por e-mail; o painel mostra mapas e gráficos -->
       <div class="caminhos">
-        <div class="caminho atual" aria-current="page">
+        <a class="caminho atual" href="#etapa-1">
           <svg class="ico" aria-hidden="true"><use href="#i-envelope"/></svg>
-          <span><b>Receber os dados</b><small>Escolha abaixo e os arquivos chegam por e&#8209;mail.</small></span>
-        </div>
+          <span><b>Receber os dados</b><small>Escolha abaixo e os arquivos chegam por e&#8209;mail ↓</small></span>
+        </a>
         <a class="caminho" href="https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab" target="_blank" rel="noopener">
           <svg class="ico" aria-hidden="true"><use href="#i-mapa"/></svg>
           <span><b>Ver mapas e gráficos</b><small>Painel interativo do SAB, em outra aba →</small></span>
@@ -455,26 +458,26 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
       <div class="mapas" id="mapas">
         <div class="painel"><span class="painel-tit" id="tit-a" hidden></span><img id="mapa-capa" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Mapa do Brasil: precipitação média anual, 1961–2025">
           <span class="painel-rot" id="rot-a"></span><span class="sr" id="leg-sr-a"></span><span class="leg-faixas" aria-hidden="true"><span class="leg-cores" id="leg-cores-a"></span><span class="leg-marcas" id="leg-marcas-a"></span><span class="leg-pontas" id="leg-pontas-a"></span></span></div>
-        <div class="painel" id="painel-b" hidden><span class="painel-tit" id="tit-b">Anomalia em relação à climatologia<small>diferença para o esperado</small></span><img id="mapa-dif" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+        <div class="painel" id="painel-b" hidden><span class="painel-tit" id="tit-b">Anomalia em relação à climatologia<small>Diferença para o esperado</small></span><img id="mapa-dif" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
           <span class="painel-rot" id="rot-b"></span><span class="sr" id="leg-sr-b"></span><span class="leg-faixas" aria-hidden="true"><span class="leg-cores" id="leg-cores-b"></span><span class="leg-marcas" id="leg-marcas-b"></span><span class="leg-pontas" id="leg-pontas-b"></span></span></div>
       </div>
     </figure>
       <div class="mapa-agora" id="mapa-agora" hidden aria-live="polite"></div>
     <section class="guia" id="guia" aria-labelledby="guia-tit">
-      <h2 class="guia-tit" id="guia-tit">Como ler os mapas e a tabela</h2>
+      <h2 class="guia-tit" id="guia-tit">Guia de interpretação</h2>
       <div class="guia-grade">
       <div class="guia-item" id="guia-clim">
-        <div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><b>Climatologia 1961–2025</b><span class="guia-tag">referência</span></div>
+        <div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><b>Climatologia 1961–2025</b><span class="guia-tag">Referência</span></div>
         <p>Média de 65 anos (1961–2025) dos mesmos dias do ano, em cada ponto de 0,1° (cerca de 11 km): o esperado para a época.</p>
         <p class="guia-ex" id="guia-clim-ex"></p>
       </div>
       <div class="guia-item" id="guia-obs">
-        <div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-mapa"/></svg><b id="guia-obs-t">Valor observado</b><span class="guia-tag" id="guia-obs-tag">período</span></div>
+        <div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-mapa"/></svg><b id="guia-obs-t">Valor observado</b><span class="guia-tag" id="guia-obs-tag">Período</span></div>
         <p id="guia-obs-s">O que aconteceu no período.</p>
         <p class="guia-ex" id="guia-obs-ex"></p>
       </div>
       <div class="guia-item" id="guia-anom">
-        <div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-alvo"/></svg><b>Anomalia</b><span class="guia-tag">diferença</span></div>
+        <div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-alvo"/></svg><b>Anomalia</b><span class="guia-tag">Diferença</span></div>
         <p class="guia-conta" id="guia-conta">Anomalia = valor − climatologia</p>
         <p id="guia-anom-s"></p>
         <div class="guia-escala" aria-hidden="true"><span class="cores" id="guia-cores"></span><span class="pontas" id="guia-pontas"></span></div>
@@ -488,16 +491,16 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
 
 <main class="layout">
   <form id="pedido" novalidate>
-    <section class="bloco" aria-labelledby="t-local">
+    <section class="bloco" id="etapa-1" aria-labelledby="t-local">
       <div class="cab">
         <span class="passo" id="p1"><span class="n">1</span><svg class="ico"><use href="#i-check"/></svg></span>
         <div><span class="etapa">Etapa 1 de 4</span><h2 id="t-local">Local</h2><p>Onde você quer os dados?</p></div>
       </div>
       <div class="tipos" role="radiogroup" aria-labelledby="t-local">
-        <label class="tipo"><input type="radio" name="local" value="M" id="local-M" checked><svg class="ico"><use href="#i-pin"/></svg><b>Municípios</b><small>Busque pelo nome, até 30</small></label>
-        <label class="tipo"><input type="radio" name="local" value="E" id="local-E"><svg class="ico"><use href="#i-mapa"/></svg><b>Estados</b><small>Até 6, um arquivo por estado</small></label>
-        <label class="tipo"><input type="radio" name="local" value="C" id="local-C"><svg class="ico"><use href="#i-alvo"/></svg><b>Pontos</b><small>Coordenadas da fazenda ou da estação</small></label>
-        <label class="tipo"><input type="radio" name="local" value="P" id="local-P"><svg class="ico"><use href="#i-poligono"/></svg><b>Área desenhada</b><small>Polígono pelos vértices</small></label>
+        <label class="tipo"><input type="radio" name="local" value="M" id="local-M" checked><svg class="ico"><use href="#i-pin"/></svg><b>Municípios</b><small>Busque pelo nome, até 30.</small></label>
+        <label class="tipo"><input type="radio" name="local" value="E" id="local-E"><svg class="ico"><use href="#i-mapa"/></svg><b>Estados</b><small>Até 6, um arquivo por estado.</small></label>
+        <label class="tipo"><input type="radio" name="local" value="C" id="local-C"><svg class="ico"><use href="#i-alvo"/></svg><b>Pontos</b><small>Coordenadas da fazenda ou da estação.</small></label>
+        <label class="tipo"><input type="radio" name="local" value="P" id="local-P"><svg class="ico"><use href="#i-poligono"/></svg><b>Área desenhada</b><small>Polígono pelos vértices.</small></label>
       </div>
 
       <div id="painel-M" style="display:grid;gap:12px">
@@ -655,8 +658,8 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
           <p>Índice Oceânico Niño Relativo, RONI (CPC/NOAA; L’Heureux et al., 2024), com as classes do CPC: fraco a partir de ±0,5 °C, moderado de ±1,0, forte de ±1,5 e muito forte de ±2,0 °C. Média de El Niño forte (composto): média, nos mesmos dias do ano, dos anos de 1961–2025 com RONI ≥ +1,5 °C no mês central do período; mostra o que costuma acontecer num El Niño forte.</p></div>
         <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><b>Validação</b></div>
           <p>SAB × 626 estações do INMET (1961–2026): temperatura máxima do ar com erro médio absoluto de 0,3 °C por dia; precipitação mensal com erro de 27 mm (viés de −2,9%). Essas estações entram na base de 1961–2025, então a comparação não é independente. <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d23/RESULTADOS.md" target="_blank" rel="noopener">Ver a validação</a></p></div>
-        <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg><b>Dados abertos</b></div>
-          <p>Os números da tabela são recalculados todo dia às 17h37. <a href="https://raw.githubusercontent.com/adaojunior0909-85/sab-pedidos/validacoes-2/pesquisa/dados/capa_anomalia/resumo.json" target="_blank" rel="noopener">Baixar os números (resumo.json)</a> · <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/capa_anomalia.py" target="_blank" rel="noopener">código do cálculo</a></p></div>
+        <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg><b>Dados no Google Earth Engine</b></div>
+          <p>A grade diária completa do SAB (0,1°, de 1961 até a previsão) está no Google Earth Engine, no asset <code>projects/clima-492922/assets/SAB_V1</code>. <a href="https://code.earthengine.google.com/?asset=projects/clima-492922/assets/SAB_V1" target="_blank" rel="noopener">Abrir no Earth Engine</a>. Para citar: DOI <a href="https://doi.org/10.5281/zenodo.24022219" target="_blank" rel="noopener">10.5281/zenodo.24022219</a>.</p></div>
       </div>
     </section>
 </div>
@@ -666,7 +669,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
   <span>Universidade Tecnológica Federal do Paraná (UTFPR), Pato Branco</span>
   <span>Dúvidas: responda ao e-mail de entrega.</span>
   <span>Autor e desenvolvedor da base de dados: <strong>Adão Alves Rodrigues Junior</strong> · DOI: <a href="https://doi.org/10.5281/zenodo.24022219" target="_blank" rel="noopener">10.5281/zenodo.24022219</a></span>
-  <!-- página versão 2026.12.03f (DOI que reúne todas as versões no Zenodo; a versão SAB de 06/11/2026 é 10.5281/zenodo.24022220) -->
+  <!-- página versão 2026.12.03g (DOI que reúne todas as versões no Zenodo; a versão SAB de 06/11/2026 é 10.5281/zenodo.24022220) -->
 </footer>
 
 <script>
@@ -701,8 +704,8 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
   }
   // palavras nas pontas da legenda (03/12): o leigo lê "mais seco / mais chuvoso" sem precisar dos números
   function pontas(v, dif) {
-    if (v === 'precipitacao') return dif ? ['negativa · mais seco', '', 'positiva · mais chuvoso'] : ['menos precipitação', '', 'mais precipitação'];
-    return dif ? ['negativa · mais frio', '', 'positiva · mais quente'] : ['mais frio', '', 'mais quente'];
+    if (v === 'precipitacao') return dif ? ['Negativa · mais seco', '', 'Positiva · mais chuvoso'] : ['Menos precipitação', '', 'Mais precipitação'];
+    return dif ? ['Negativa · mais frio', '', 'Positiva · mais quente'] : ['Mais frio', '', 'Mais quente'];
   }
   function legenda(x, f, sinal, rot, pt) {
     document.getElementById('leg-pontas-' + x).innerHTML = (pt || []).map(function (t) { return '<span>' + t + '</span>'; }).join('');
@@ -733,7 +736,7 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
       img.alt = 'Mapa do Brasil: ' + titulo + ', ' + ra.textContent.toLowerCase();
       legenda('a', R.faixas['valor_' + v], false, ra.textContent, pontas(v, false));
       var ta = document.getElementById('tit-a');
-      ta.innerHTML = (prev ? 'Valor previsto (GFS)' : 'Valor observado') + '<small>' + (pr ? 'precipitação total no período' : NOME[v].toLowerCase() + ', média do período') + '</small>';
+      ta.innerHTML = (prev ? 'Valor previsto (GFS)' : 'Valor observado') + '<small>' + (pr ? 'Precipitação total no período' : NOME[v] + ', média do período') + '</small>';
       ta.hidden = false;
       var d = document.getElementById('mapa-dif');
       d.src = ANOM + periodo + '_' + v + '.png' + q;
@@ -747,7 +750,7 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
     var pr0 = V[k] === 'precipitacao';
     document.getElementById('mapa-ajuda').textContent = !J ? 'Climatologia: média de 65 anos, em cada ponto de 0,1° (cerca de 11 km).'
       : (periodo === 'proximos' ? 'Previsão do GFS para os próximos dias' : '30 dias mais recentes já observados')
-        + ' · ' + (periodo === 'proximos' ? 'valor previsto' : 'valor observado') + ' (' + (pr0 ? 'mm' : '°C') + ') e anomalia (' + (pr0 ? '%' : '°C') + ')';
+        + ': ' + (periodo === 'proximos' ? 'valor previsto' : 'valor observado') + ' (' + (pr0 ? 'mm' : '°C') + ') e anomalia (' + (pr0 ? '%' : '°C') + ').';
     guia(V[k], J);
     agora();
     for (var i = 0; i < abas.length; i++) abas[i].setAttribute('aria-selected', String(i === k));
@@ -761,13 +764,13 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
     var f = R && R.faixas && R.faixas['dif_' + v], c = f ? f.cor : COR_ANOM[v], gc = document.getElementById('guia-cores');
     gc.style.gridTemplateColumns = 'repeat(' + c.length + ', minmax(0, 1fr))';
     gc.innerHTML = c.map(function (k) { return '<i style="background:' + k + '"></i>'; }).join('');
-    var p = pr ? ['− mais seco', 'mais chuvoso +'] : ['− mais frio', 'mais quente +'];
-    document.getElementById('guia-pontas').innerHTML = '<span>' + p[0] + '</span><span>0 = climatologia</span><span>' + p[1] + '</span>';
+    var p = pr ? ['Mais seco (−)', 'Mais chuvoso (+)'] : ['Mais frio (−)', 'Mais quente (+)'];
+    document.getElementById('guia-pontas').innerHTML = '<span>' + p[0] + '</span><span>Climatologia (0)</span><span>' + p[1] + '</span>';
     document.getElementById('guia-conta').textContent = pr ? 'Anomalia (%) = (valor ÷ climatologia − 1) × 100' : 'Anomalia (°C) = valor − climatologia';
     document.getElementById('guia-anom-s').textContent = pr ? '−50% é metade da precipitação esperada; +50%, uma vez e meia; 0%, igual à climatologia.'
       : '+1,0 °C é um grau acima do esperado para a época; −1,0 °C, um grau abaixo.';
     document.getElementById('guia-obs-t').textContent = prev ? 'Valor previsto' : 'Valor observado';
-    document.getElementById('guia-obs-tag').textContent = prev ? 'próximos dias' : 'últimos 30 dias';
+    document.getElementById('guia-obs-tag').textContent = prev ? 'Próximos dias' : 'Últimos 30 dias';
     document.getElementById('guia-obs-s').textContent = (pr ? 'Precipitação total do período (mm)' : NOME[v] + ', média do período (°C)')
       + (prev ? ', pela previsão do GFS (NOAA/NCEP) para até 15 dias.' : ', em cada ponto. Em 2026: ERA5-Land calibrado pelo SAB.');
     // exemplo: a região com a maior anomalia na janela da tela (ou nos últimos 30 dias, quando a tela mostra a climatologia)
@@ -808,13 +811,13 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
                  [0.5, 1, '#f0b8a4'], [1, 1.5, '#e58a6c'], [1.5, 2, '#cf5a3c'], [2, 3, '#a8321d']];
   function medidor(en) {
     var oficial = R.enso && R.enso.cpc, x = Math.max(-3, Math.min(3, en.roni));
-    var fonte = oficial ? 'oficial do CPC/NOAA, ' + trimestre(R.enso.cpc) : 'estimativa do SAB, ' + trimestre(R.enso) + '; o oficial do CPC/NOAA sai depois';
+    var fonte = oficial ? 'Oficial do CPC/NOAA, ' + trimestre(R.enso.cpc) + '.' : 'Estimativa do SAB, ' + trimestre(R.enso) + '; o oficial do CPC/NOAA sai depois.';
     var est = oficial && R.enso.fonte !== 'CPC' && (R.enso.ano !== R.enso.cpc.ano || R.enso.mes !== R.enso.cpc.mes);
     var h = '<div class="roni"><div class="roni-tit"><span><b>Índice ENSO (RONI): ' + sinal1(en.roni) + ' °C · ' + en.classe + '</b></span><span>' + fonte + '</span></div>';
     h += '<div class="roni-regua" role="img" aria-label="RONI ' + sinal1(en.roni) + ' °C, ' + en.classe + '">'
       + RONI_FX.map(function (f) { return '<i style="width:' + ((f[1] - f[0]) / 6 * 100).toFixed(2) + '%;background:' + f[2] + '"></i>'; }).join('')
       + '<span class="roni-marca" style="left:' + ((x + 3) / 6 * 100).toFixed(2) + '%"></span></div>';
-    h += '<div class="roni-leg"><span>La Niña</span><span>neutro</span><span>El Niño</span></div>';
+    h += '<div class="roni-leg"><span>La Niña</span><span>Neutro</span><span>El Niño</span></div>';
     if (est) h += '<small>Estimativa do SAB para ' + trimestre(R.enso) + ': ' + sinal1(R.enso.roni) + ' °C.</small>';
     return h + '</div>';
   }
@@ -895,7 +898,7 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
     });
     h += '</tbody></table>';
     var ge_ = (R.gerado_em || '').split(' ');
-    if (ge_[0]) h += '<small>Atualizado em ' + dm(ge_[0]) + (ge_[1] ? ' às ' + ge_[1].replace(':', 'h') : '') + ' (todo dia às 17h37).</small>';
+    if (ge_[0]) h += '<small>Atualizado em ' + dm(ge_[0]) + (ge_[1] ? ' às ' + ge_[1].replace(':', 'h') : '') + ' (atualização diária).</small>';
     h += '<small>Em cima, o valor; embaixo, a anomalia em relação à climatologia 1961–2025 dos mesmos dias' + (pr ? ' (%).' : ' (°C).')
       + (algumFora ? ' “fora do padrão”: em 2026 a anomalia tem sinal contrário ao da média dos anos de El Niño forte.' : '') + '</small>';
     if (E) {
@@ -1085,7 +1088,7 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
     if (f.local === 'E' && f.estados.length) loc = f.estados.join(', ');
     if (f.local === 'C' && f.pontos.trim()) loc = linhas(f.pontos) + (linhas(f.pontos) === 1 ? ' ponto' : ' pontos');
     if (f.local === 'P' && f.vertices.trim()) loc = areas(f.vertices) + (areas(f.vertices) === 1 ? ' área' : ' áreas') + ' desenhada' + (areas(f.vertices) === 1 ? '' : 's');
-    poe('r-local', loc, 'escolha o local');
+    poe('r-local', loc, 'Escolha o local');
     var per = f.dataIni ? br(f.dataIni) + (f.previsao ? ' até o fim da previsão' : (f.dataFim ? ' a ' + br(f.dataFim) : '')) : '';
     poe('r-periodo', per, 'escolha as datas');
     poe('r-res', f.resolucao, '');
@@ -1093,7 +1096,7 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
     poe('r-vars', $('todas').checked ? 'Todas (' + VARS.length + ')' : (f.variaveis.length ? f.variaveis.length + ' escolhida' + (f.variaveis.length > 1 ? 's' : '') : ''), 'escolha as variáveis');
     var fi = CONFIG.formatos.filter(function (x) { return x[0] === f.formato; })[0];
     poe('r-fmt', fi ? (CURTO[fi[1]] || fi[0]) : '', '');
-    poe('r-email', f.email, 'seu e-mail');
+    poe('r-email', f.email, 'Seu e-mail');
     var x = falta(f), ok = [
       !x.some(function (s) { return /munic|estado|ponto|vértices/.test(s); }),
       !x.some(function (s) { return /data/.test(s); }),

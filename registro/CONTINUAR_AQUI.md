@@ -1,5 +1,10 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 03/12, 17h24 (Brasília): página de pedido 2026.12.03g; falta colar no Apps Script
+- Larguras alinhadas, "Receber os dados" rola até a etapa 1, maiúsculas e pontos, "Guia de interpretação", "atualização diária", dados no Earth Engine (ver `registro/AUDITORIA_PROJETO.md`, 17h24).
+- Conferir com o responsável se o asset `SAB_V1` está com leitura pública; se não estiver, o link "Abrir no Earth Engine" só abre para quem tem acesso.
+- Ponto de volta mais recente: ramo `pagina-antes-2026-12-03g` (= 2026.12.03f).
+
 ## 03/12, 17h03 (Brasília): página de pedido, visual 2026.12.03e; falta colar no Apps Script e o DOI da base
 - Metodologia no fim, autor no rodapé, portas centralizadas, textos justificados, "Média de El Niño forte" (ver `registro/AUDITORIA_PROJETO.md`, 17h03).
 - 17h06: DOI no rodapé (2026.12.03f): 10.5281/zenodo.24022219 (todas as versões, Zenodo do sab-motor); versão "SAB" de 06/11/2026 = 10.5281/zenodo.24022220.

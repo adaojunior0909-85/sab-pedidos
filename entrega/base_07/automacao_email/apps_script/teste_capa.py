@@ -142,7 +142,7 @@ console.log(JSON.stringify(out));await b.close();})();
                     ok(all(str(a) in x['agora'] for a in J['el_nino']['anos']), f'{rot}: anos de El Niño forte na caixa')
                 if res.get('enso'):
                     ok((res['enso'].get('cpc') or res['enso'])['classe'] in x['agora'], f'{rot}: contexto do ENSO na caixa')
-                    ok(('oficial do CPC' if res['enso'].get('cpc') else 'estimativa do SAB') in x['agora'],
+                    ok(('oficial do cpc' if res['enso'].get('cpc') else 'estimativa do sab') in x['agora'].lower(),
                        f'{rot}: diz se o RONI é oficial ou estimativa')
                 ok(('Previsão' if x['per'] == 'proximos' else '2026') in x['agora'] and 'Climatologia 1961–2025' in x['agora'],
                    f'{rot}: cabeçalhos da tabela')
