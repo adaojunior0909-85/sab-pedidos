@@ -227,8 +227,9 @@ def corrigir_v18e(ee, img, info, aux):
     b['rs'] = b['rs'].multiply(aux['f_rs'].subtract(1).multiply(L['rs']).add(1))
     b['u2'] = b['u2'].multiply(aux['f_u2'].subtract(1).multiply(L['u2']).add(1))
     b['et_potencial'] = eto_pm(ee, b['tmax_C'], b['tmin_C'], b['RH'], b['u2'], b['rs'], data_str, aux['elev'])
-    meio = ee.Image.cat([b[n].rename(n) for n in ORDEM]).toFloat().copyProperties(img) \
-        .set('system:time_start', img.get('system:time_start'))
+    # [03/12 05h40] copyProperties devolve ee.Element (sem .select): sem o ee.Image(...) o corrigir(..., 'E4') quebrava
+    meio = ee.Image(ee.Image.cat([b[n].rename(n) for n in ORDEM]).toFloat().copyProperties(img)
+                    .set('system:time_start', img.get('system:time_start')))
     e4 = corrigir(ee, meio, 'E4', info, aux)
     for n in ('runoff_sup_mm', 'runoff_sub_mm'):
         b[n] = b[n].multiply(ee.Image(1).subtract(L['esc'])).add(e4.select(n).multiply(L['esc']))
