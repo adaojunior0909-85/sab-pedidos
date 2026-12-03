@@ -265,6 +265,8 @@ p99 X1 38,1%, X2 30,6%, X2c 34,6% (a régua pedia queda de 10%, ou seja, até 34
 
 **Recomendação:** opção 1. O D35 de extremos precisa de emenda própria e de rodada.
 
+**Decidido (03/12, 09h40, cartão):** opção 1, "X1 com aviso; extremos no V2". A V1.8 fica com o X1 e aviso no dicionário. No SAB_V2: D35 de extremos com QM/LOCI, com emenda e rodada próprias ("pode" próprio).
+
 ## Ficha 9. D21: fusão F2 com pluviômetros da ANA
 
 **O que os números mostram** (`pesquisa/resultados_d24/V4.md`, 687 automáticas, 2000–2026): correlação diária no Brasil
