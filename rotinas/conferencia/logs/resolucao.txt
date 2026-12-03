@@ -1485,3 +1485,37 @@ Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL
    modis_aqua_lst 2016-01 UF mato grosso: 161 s
    modis_aqua_lst 2016 pronto em 2580 s
 Tempo desta vez acabou; a próxima retoma daqui.
+
+===== 02/12/2026 22:38 (Brasília), tentativa 1 =====
+código: commit 059403c1be734b7446ecf2e6194ab519612ed7cb | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da resolução: ok (média ponderada pelos pixels dos estados; estado pulado tira a região)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   modis_aqua_lst 2017-02 UF minas gerais: 122 s
+   modis_aqua_lst 2017-08 UF amazonas: 159 s
+   modis_aqua_lst 2017-08 UF bahia: 123 s
+   modis_aqua_lst 2017-08 UF para: 207 s
+   modis_aqua_lst 2017 pronto em 2838 s
+   modis_aqua_lst 2018-03 UF para: 131 s
+   modis_aqua_lst 2018-09 UF para: 141 s
+   modis_aqua_lst 2018 pronto em 2569 s
+   modis_aqua_lst 2019-10 UF para: 166 s
+   modis_aqua_lst 2019 pronto em 2411 s
+   modis_aqua_lst 2020-11 UF amazonas: 140 s
+   modis_aqua_lst 2020 pronto em 2434 s
+   modis_aqua_lst 2021-12 UF amazonas: 125 s
+   modis_aqua_lst 2021-12 UF mato grosso: 123 s
+   modis_aqua_lst 2021 pronto em 2523 s
+   modis_mod16_et 2016-01 UF amazonas: 216 s
+   modis_mod16_et 2016-01 UF bahia: 238 s
+   modis_mod16_et 2016-01 UF ceara: 147 s
+   modis_mod16_et 2016-01 UF goias: 133 s
+   modis_mod16_et 2016-01 UF mato grosso: 165 s
+   modis_mod16_et 2016-01 UF minas gerais: 226 s
