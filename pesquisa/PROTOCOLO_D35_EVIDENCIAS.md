@@ -33,9 +33,9 @@ intensidade (MSWEP, Beck et al. 2019; CHIRPS, Funk et al. 2015; correção de vi
 
 A decisão final é do responsável, olhando as fichas de cada variável.
 
-## Emenda 1 (03/12/2026, ~21h10 de Brasília): regra de decisão por estrato
+## Emenda 1 (02/12/2026, ~21h10 de Brasília; antes datada 03/12 por engano): regra de decisão por estrato
 
-Pedido do responsável em 03/12/2026 ("a literatura valida tratar de forma diferente locais onde afetam mais as
+Pedido do responsável em 02/12/2026 ("a literatura valida tratar de forma diferente locais onde afetam mais as
 correções onde as demais melhoram"). Plano: documento do Claude "SAB: plano para fechar do histórico à previsão
 (03/12/2026)". **Quando foi fixada:** depois das fichas E0, E1 e E2 da cascata e antes das fichas E3, E4 e E5. Para a E1
 e a E2 a regra vale do mesmo jeito, mas a decisão delas deve dizer que foi aplicada depois de ver os resultados. Base:
@@ -71,9 +71,9 @@ Uma correção entra num estrato só se cumprir A e B. Os itens C a F dizem o qu
 Esta emenda não muda código nem dados. A aplicação (rodada estratificada da V1.8 no SAB_SIM) é o passo 3 do plano e
 grava só no SAB_SIM. O SAB_V1 só muda com o "pode gravar" do responsável.
 
-## Emenda 2 (03/12/2026, ~21h12 de Brasília): veto só com piora significativa, e sensibilidade da margem
+## Emenda 2 (02/12/2026, ~21h12 de Brasília; antes datada 03/12 por engano): veto só com piora significativa, e sensibilidade da margem
 
-Escolha do responsável em 03/12/2026, 21h10 (cartão "3 pontos + piora significativa"), antes das fichas E3, E4 e E5.
+Escolha do responsável em 02/12/2026, 21h10 (cartão "3 pontos + piora significativa"), antes das fichas E3, E4 e E5.
 Os 3 pontos são convenção do projeto (D32; D27 com +3 por região; D30 com 2), não um número da literatura. A literatura
 pede que o limiar seja fixado antes e que se mostre se a decisão depende dele (comparação de desempenho: DelSole e
 Tippett 2014; Wilks). Por isso o item B da emenda 1 passa a ser:
@@ -88,3 +88,73 @@ Tippett 2014; Wilks). Por isso o item B da emenda 1 passa a ser:
   1, 2, 4 e 5 pontos (no KGE: 0,02, 0,03, 0,07 e 0,08; no ubRMSE: 0,002, 0,003, 0,007 e 0,008 m³/m³). Se a decisão
   mudar com a margem, o caso é marcado na ficha e no dicionário.
 - O resto da emenda 1 (A, C, D, E, F) continua igual.
+
+## Emenda 3 (02/12/2026, ~23h de Brasília): modelos alternativos nos estratos que pioram (fase A)
+
+Pergunta do responsável (02/12, noite): "onde piora não tem como tentar outros tipos de modelos, o máximo possível para
+tentar ajustar sem afetar os degraus que já decidimos?". Escolha no cartão: "Fixar e rodar a fase A". **Fixada antes de
+qualquer resultado das alternativas** (o script `pesquisa/cascata/alternativas.py` foi escrito junto com esta emenda e
+só foi testado com dados sintéticos). Base: correção por fator, mapeamento de quantis (Gudmundsson et al. 2012), LOCI
+(Schmidli et al. 2006), regressão com krigagem dos resíduos (Hengl et al. 2007), validação cruzada espacial aninhada
+(Roberts et al. 2017) e Holm. As referências foram citadas de memória e serão conferidas antes de entrar em texto final.
+
+**O que a fase A é e o que não é.** Só compara, nos pontos de estação, modelos de correção que podem substituir o fator
+da cascata num estrato. Não muda a cascata E0 → E5, nem o passo 3 (emendas 1 e 2), nem o SAB_SIM ou o SAB_V1. Não
+exporta nada no Earth Engine (só lê valores nos pontos, que em geral já estão no cache da cascata). O resultado é uma
+**proposta**; levar um modelo para a grade é a fase B, depois da E5, com novo "pode" do responsável.
+
+- **Dados:** valores diários da **E0** (sem correção) nos pontos, em 2026 até o último dia ERA5. Precipitação contra
+  INMET convencionais, INMET automáticas e ANA (Sul); radiação solar e velocidade do vento a 2 m contra as INMET
+  convencionais. Na E0 a radiação e o vento são os mesmos da E1 e da E2, que só mexem antes deles. Precipitação com os
+  meses marcados pelo controle de qualidade de `testes.marcar_qualidade` fora. Defasagem das automáticas e da ANA: a da
+  E0 (`resultados_cascata/E0/outros.json`).
+- **Medida:** a do D35. Por estação, Σ SAB corrigido ÷ Σ verdade nos meses completos (precipitação: soma, ≥ 28
+  dias; radiação e vento: média mensal, ≥ 25 dias). Por estrato, duas leituras:
+  - **melhora** pela **mediana do |viés| por estação** (um fator por estrato já zera o |viés| do conjunto no treino; o
+    que um modelo alternativo pode ganhar é a diferença entre as estações de dentro do estrato);
+  - **veto** pelo **|viés| do conjunto** (emenda 2: piora > 3 pontos com IC inteiro acima de zero).
+  - Só relatado, não decide: na precipitação, erro na frequência de dias ≥ 1 mm e viés nos dias com ≥ 30 mm na estação.
+- **Lista fixa de candidatos** (nada entra depois de ver resultado):
+  - `F0` sem correção;
+  - `FR` fator multiplicativo por região (Σ verdade ÷ Σ SAB do treino; é o tipo de correção da cascata e a
+    **referência**);
+  - `FK` fator por classe de clima (aridez);
+  - `FRK` fator por região × clima (célula com menos de 10 estações no treino usa o `FR`);
+  - `FS` fator por região × estação do ano, encolhido para o `FR` com peso n ÷ (n + 10) (n = estações da célula);
+  - `QM` mapeamento empírico de quantis diário por região (99 quantis; na precipitação, dias secos pelo limiar que
+    iguala a frequência de dias < 0,1 mm do treino; acima do último quantil, a razão do último quantil);
+  - `LOCI` (só precipitação) por região: limiar de dia com precipitação que iguala a frequência de dias ≥ 1 mm do treino
+    e fator que iguala a média dos dias com precipitação;
+  - `RK` fator por estação: log(Σ verdade ÷ Σ SAB) do treino regredido em latitude, longitude, altitude, litoral e clima,
+    mais os resíduos por inverso do quadrado da distância (vizinhos a até 500 km, mínimo de 3), fator limitado a
+    0,5–2.
+  - Só referência, não candidato: `CASC`, o valor da etapa da cascata que corrige a variável (E1 precipitação, E2
+    radiação, E3 vento), quando o asset existir. No INMET é dentro da amostra (o INMET entrou na V1.8).
+- **Validação sem sorte:**
+  1. **Fora (teste):** blocos de 5° × 5°; cada bloco é previsto por modelos treinados só com as estações dos outros
+     blocos.
+  2. **Dentro (escolha):** no treino de cada bloco de fora, validação deixando um bloco de fora escolhe, **por estrato**,
+     o candidato com a menor mediana do |viés| por estação. Duas escolhas separadas: por região (`SEL_R`) e por clima
+     (`SEL_K`). Estrato com menos de 10 estações no treino fica com o `FR`.
+  3. A escolha aninhada (`SEL_R`, `SEL_K`) é o que conta; o desempenho de cada candidato fixo sai só como informação.
+  4. **Holm:** para cada variável e fonte, os testes "candidato melhor que o `FR`" (mediana do |viés| por estação) de
+     todos os candidatos nos estratos que decidem formam uma família; bootstrap das estações (1.000 sorteios, semente
+     20261201) e p unilateral pela aproximação normal (mudança ÷ desvio-padrão do bootstrap).
+- **Regra (proposta para a fase B):** um modelo alternativo é proposto para um estrato (região ou clima) só se:
+  1. a escolha aninhada for melhor que o `FR` no estrato, com IC 95% da mudança da mediana do |viés| por estação
+     inteiro abaixo de zero, e o candidato escolhido na maioria dos blocos tiver p de Holm < 0,05 contra o `FR`;
+  2. o |viés| do conjunto não piorar contra o `FR` nem contra o `F0` pela emenda 2 (piora > 3 pontos com IC inteiro
+     acima de zero veta);
+  3. o estrato tiver pelo menos 10 estações (emenda 1, item D);
+  4. na precipitação, onde houver pelo menos 10 estações da ANA no estrato (Sul), a ANA (independente; modelos
+     treinados no INMET e aplicados nas estações da ANA) não mostrar piora da mediana do |viés| por estação com IC
+     inteiro acima de zero (emenda 1, item E).
+  Sem modelo que cumpra tudo, o estrato fica com o que o passo 3 decidir (fator encolhido ou sem correção).
+- **Ajustes feitos no teste sintético, antes de qualquer dado real** (registrados para auditoria): (a) no controle
+  positivo (fator que muda com a latitude dentro de uma região), o |viés| do conjunto não via a melhora do `RK` (os erros
+  das estações se cancelam), por isso a melhora passou para a mediana por estação e o conjunto ficou como veto; (b) com o p
+  por contagem do bootstrap (mínimo 1/1001) o Holm de ~70 testes nunca passaria de 0,07, por isso o p usa a aproximação
+  normal. Com os ajustes, o sintético propõe o `RK` no estrato com gradiente e nada nos estratos de fator constante.
+- **Fase A2 (depois, precisa de leitura nova):** MERGE/CHIRPS como covariável da precipitação, CERES ou nuvens do MODIS
+  na radiação, rugosidade pelo MapBiomas no vento (FAO-56), mapeamento de CDF da umidade do solo contra o SMAP (falta o
+  SMAP diário por ponto) e balanço no escoamento. Cada uma entra com emenda própria antes de rodar.

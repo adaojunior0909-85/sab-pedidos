@@ -325,6 +325,11 @@ TAREFAS = [
     {'id': 'v18e_testes', 'nome': 'Passo 3: testes da V1.8 estratificada contra a E0 (mesmo quadro do D35)',
      'cmd': PY + ['pesquisa/cascata/testes.py', 'V18E'], 'min': 150, 'so_disparo': True, 'depois_de_ok': True,
      'depois_de': 'v18e_asset', 'resultado': 'pesquisa/resultados_cascata/V18E.md'},
+    # [02/12/2026 ~23h, cartão do responsável "Fixar e rodar a fase A"] D35 emenda 3: modelos alternativos nos estratos
+    # que pioram, só nos pontos de estação (lê a E0 do cache da cascata; nada é exportado no Earth Engine). Cadeia própria.
+    {'id': 'alternativas_fase_a', 'nome': 'D35 emenda 3, fase A: modelos alternativos por estrato nos pontos (só leitura)',
+     'cmd': PY + ['pesquisa/cascata/alternativas.py'], 'min': 180, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_alternativas/FASE_A.md'},
     {'id': 'd10_etapa2', 'nome': 'D10 etapa 2: degraus no histórico (8 variáveis das estações; SAB, TerraClimate e ERA5-Land no ponto, 1961–2026)',
      'cmd': PY + ['pesquisa/d10/d10_etapa2.py'], 'min': 60, 'parcial': True, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_d10/ETAPA2.md'},

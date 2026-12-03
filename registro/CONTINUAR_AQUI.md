@@ -20,22 +20,22 @@ Quando `cascata_e5_testes` ficar ok, o encadeamento dispara sozinho: `registro_p
 issue #25 (`rotinas/conferencia/aviso_issue.py`), que notifica o responsável. **Nada grava no SAB_V1**: o item 5 espera o
 "pode gravar". Ficaram fora: D36 refeito, semiárido com fator por clima, E3 + R2 no histórico.
 
-## 🔎 DECISÕES DE 02–03/12 (auditoria independente e plano) — LEIA PRIMEIRO (atualizado 03/12, ~21h15 Brasília)
+## 🔎 DECISÕES DE 02–03/12 (auditoria independente e plano) — LEIA PRIMEIRO (atualizado 02/12, ~21h15 Brasília; antes escrito 03/12 por engano)
 Feito pela conversa da auditoria independente (conta principal). Detalhes: `registro/AUDITORIA_PROJETO.md` (linhas de
-02/12 20h20 a 03/12 21h15 e seção "Auditoria independente de 02/12 (noite)"). **O trabalho volta para a conversa
-principal** (pedido do responsável, 03/12 21h11). Uma conversa por vez no repositório (regra 8).
+02/12 20h20 a 02/12 21h15 e seção "Auditoria independente de 02/12 (noite)"). **O trabalho volta para a conversa
+principal** (pedido do responsável, 02/12 21h11). Uma conversa por vez no repositório (regra 8).
 
 **Decidido pelo responsável**
 1. 02/12 20h53: a cascata E0 → E5 **segue até a E5** no SAB_SIM; o D27 ("para no passo 1") entra como critério na
    decisão final da V1.8.
-2. 03/12 21h04: executar o plano "SAB: plano para fechar do histórico à previsão (03/12/2026)" (documento do Claude;
+2. 02/12 21h04: executar o plano "SAB: plano para fechar do histórico à previsão (03/12/2026)" (documento do Claude;
    resumo abaixo).
-3. 03/12 ~21h10: **emenda 1 do D35** (`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`): regra de decisão por estrato. Brasil com
+3. 02/12 ~21h10: **emenda 1 do D35** (`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`): regra de decisão por estrato. Brasil com
    IC 95% abaixo de zero; estratos que decidem = região (5) e clima por aridez (5); estrato vetado fica sem correção ou
    com fator encolhido λ ∈ {0; 0,25; 0,5; 0,75} por validação cruzada; estrato com < 10 estações não decide sozinho;
    fontes independentes decidem; selo de confiança (alta, média, experimental) no dicionário. Fixada depois das fichas
    E0–E2 e antes das E3–E5.
-4. 03/12 21h10: **emenda 2 do D35**: veto só se a piora passar da margem (3 pontos; 0,05 de KGE; 0,005 m³/m³ de
+4. 02/12 21h10: **emenda 2 do D35**: veto só se a piora passar da margem (3 pontos; 0,05 de KGE; 0,005 m³/m³ de
    ubRMSE) **e** o IC 95% da piora no estrato ficar inteiro acima de zero; cada ficha mostra a sensibilidade com margens
    de 1, 2, 4 e 5 pontos (só informação). Os 3 pontos são convenção do projeto (D32, D27, D30), não da literatura.
 
@@ -60,21 +60,29 @@ estendida com novos preditores e C3S, RPSS) → 7 referências novas (CEMADEN 21
 O passo 3 em diante muda código e dispara a fila: **cada um precisa de "pode"**.
 
 **Falta o responsável decidir**
-1. ~~Encadeamento~~ **Decidido (03/12 21h14): ligado até a E5, desligar depois** (recomendação aceita). Correção da auditoria: o `encadear.py` já respeita a
+1. ~~Encadeamento~~ **Decidido (02/12 21h14): ligado até a E5, desligar depois** (recomendação aceita). Correção da auditoria: o `encadear.py` já respeita a
    regra 0 (só dispara linha com "autorizado" preenchido; a única linha, D13, está vazia), então ele não dispara nada
    sozinho. A cadeia da cascata termina sozinha na E5 (é a própria fila, autorizada em 02/12 20h53). Ao desligar
    depois da E5, o painel da fila (a cada 3 h) para junto; avaliar se vale manter só o painel.
-2. ~~Chave PIX~~ **Decidido (03/12 21h14): fica como está** no `Codigo.gs`.
-3. ~~"pode" para o passo 3~~ **Autorizado (03/12 21h14): rodada estratificada da V1.8 no SAB_SIM depois que a E5
+2. ~~Chave PIX~~ **Decidido (02/12 21h14): fica como está** no `Codigo.gs`.
+3. ~~"pode" para o passo 3~~ **Autorizado (02/12 21h14): rodada estratificada da V1.8 no SAB_SIM depois que a E5
    terminar**, executada pela conversa principal, com ensaio curto antes da cadeia longa e cada mudança anotada na
    AUDITORIA. Não inclui gravar no SAB_V1 (isso segue precisando do "pode gravar").
 4. Piloto acima de 15 dias: o vento sai na emissão de 03/12 08h17 com aviso, como o D16 decidiu (sem mudança).
 5. Conferir (não é decisão): "5.570 municípios" na página × 5.506 polígonos GAUL no painel.
-6. **Agendado (03/12 21h20, pedido do responsável às 21h17):** quando `cascata_e5_testes` ficar ok, o encadeamento
+6. **Agendado (02/12 21h20, pedido do responsável às 21h17):** quando `cascata_e5_testes` ficar ok, o encadeamento
    (a cada 3 h) dispara a tarefa `registro_pos_e5` (`registro/registro_pos_e5.py`, só leitura), que gera
    `registro/RETOMADA_POS_E5.md`: lista obrigatória contra os erros do passado, decisões, emendas do D35, fichas E0–E5,
    estado de todas as tarefas, resumo dos resultados e últimas linhas da auditoria. Depois disso, desligar o
    encadeamento (decisão de 21h14), com o "pode" do responsável.
+7. **Fase A dos modelos alternativos (02/12 ~23h, cartão "Fixar e rodar a fase A"):** emenda 3 do D35 em
+   `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md` (lista fixa F0, FR, FK, FRK, FS, QM, LOCI, RK; validação aninhada por blocos de
+   5°; melhora pela mediana do |viés| por estação, veto pelo conjunto; Holm; ANA como checagem independente no Sul).
+   Script `pesquisa/cascata/alternativas.py` (teste sintético ok), tarefa `alternativas_fase_a` na fila em cadeia
+   própria, em paralelo com a cascata; só lê a E0 nos pontos (nada exportado no Earth Engine). Resultado em
+   `pesquisa/resultados_alternativas/FASE_A.md` = **proposta** para a fase B (depois da E5, com novo "pode"); não muda
+   a cascata, o passo 3, o SAB_SIM nem o SAB_V1. Fase A2 (MERGE/CHIRPS, CERES/MODIS, MapBiomas, SMAP diário) fica
+   para depois, com emenda própria.
 
 ## 📋 LISTA ÚNICA DO QUE FALTA (02/12, ~15h30 Brasília) — leia primeiro
 Atualizada a cada mudança; cada alteração também vai para `registro/AUDITORIA_PROJETO.md`.
