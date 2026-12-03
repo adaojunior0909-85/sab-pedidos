@@ -78,7 +78,7 @@ confere(not k16.decidir_k16({c: v for c, v in todos.items() if c != 'A6'}, {})['
 confere(not k16.decidir_k16({c: v for c, v in todos.items() if c not in ('A7', 'R7')}, {})['aprovado'],
         '[v7] sem o caso da Lagoa Mirim (A7 e R7): não aprova')
 confere(not k16.decidir_k16(dict(todos, R7=False), {})['aprovado'], '[v7] radiação impossível não vazia (R7): não aprova')
-confere(k16.PASTA_PAINEL == 'K16_painel_2026.12.1' and k16.PASTA_DRIVE == 'K16_teste_2026.12.01', 'pastas do Drive com a versão')
+confere(k16.PASTA_PAINEL == 'K16_painel_2026.12.3' and k16.PASTA_DRIVE == 'K16_teste_2026.12.01', 'pastas do Drive com a versão')
 confere(not k16.decidir_k16(dict(todos, E1=False), {})['aprovado'], 'E1 com Sem_Dado: não aprova')
 confere(not k16.decidir_k16(dict(todos, A2=False), {})['aprovado'], 'um caso diferente: não aprova')
 confere(not k16.decidir_k16(dict(todos, D=False), {})['aprovado'], 'pasta do GitHub diferente: não aprova')
@@ -123,7 +123,7 @@ print('[v8: mapa GAUL 2025, caso A8]')
 confere([c for c, _ in k16.CASOS][-1] == 'A8' and 'A8' in k16.TELA_PAINEL and 'mun=Pinto Bandeira' in dict(k16.CASOS)['A8']
         and k16.TELA_PAINEL['A8']['local']['mun'] == ['Pinto Bandeira'], 'A8 igual no e-mail e na tela do painel (Pinto Bandeira, RS)')
 confere(not k16.decidir_k16({c: v for c, v in todos.items() if c != 'A8'}, {})['aprovado'], '[v8] sem o A8 (mapa novo): não aprova')
-confere("versao: '2026.12.1'" in k16.PAINEL_SRC and 'FAO/GAUL/2025/level2' in k16.PAINEL_SRC, 'painel embutido = 2026.12.1, GAUL 2025')
+confere("versao: '2026.12.3'" in k16.PAINEL_SRC and 'FAO/GAUL/2025/level2' in k16.PAINEL_SRC, 'painel embutido = 2026.12.3 (o que está no ar), GAUL 2025')
 
 print('\n' + (f'{falhas} FALHA(S)' if falhas else 'TODOS OS TESTES PASSARAM'))
 sys.exit(1 if falhas else 0)

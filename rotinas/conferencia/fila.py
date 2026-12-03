@@ -333,6 +333,10 @@ TAREFAS = [
     {'id': 'd10_etapa2', 'nome': 'D10 etapa 2: degraus no histórico (8 variáveis das estações; SAB, TerraClimate e ERA5-Land no ponto, 1961–2026)',
      'cmd': PY + ['pesquisa/d10/d10_etapa2.py'], 'min': 60, 'parcial': True, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_d10/ETAPA2.md'},
+    # [03/12] K16 no GitHub (autorizado em 03/12, 05h27): identidade do envio por e-mail com o painel 2026.12.3. Só lê o
+    # Earth Engine; exporta CSV de teste para o Drive, como a rotina do e-mail. Só roda disparada pelo nome (so=k16).
+    {'id': 'k16', 'nome': 'K16: o envio por e-mail entrega o mesmo arquivo do painel 2026.12.3? (casos A1-A8, B1, B2, E1, R7)',
+     'cmd': PY + ['rotinas/k16/rodar_k16.py'], 'min': 240, 'so_disparo': True, 'resultado': 'rotinas/resultados/k16/'},
     {'id': 'd36_fator_clima', 'nome': 'D36: fator da precipitação e da radiação por clima, clima × região e pixel × por região (2026)',
      'cmd': PY + ['pesquisa/d36_fator_clima.py'], 'min': 60, 'so_disparo': True, 'resultado': 'pesquisa/resultados_d36/FATOR_CLIMA.md'},
     {'id': 'cascata_historico', 'nome': 'D34/D35: cascata do histórico 1961–2025 (escoamento, ET real, umidade do solo) nas bacias e pontos',
