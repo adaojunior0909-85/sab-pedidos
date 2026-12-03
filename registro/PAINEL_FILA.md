@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 03/12/2026 10:57, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 03/12/2026 14:51, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -6,6 +6,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 |---|---|---|---|---|
 | agua | `agua` | ✅ ok | 01/12 03:31 | / Brasil / 0.0092 → 0.0124 / 0.0095 → 0.0112 / neutra / |
 | alternativas_fase_a | `alternativas_fase_a` | ✅ ok | 02/12 23:19 | fase A ok: pesquisa/resultados_alternativas/FASE_A.md |
+| appeears_login | `appeears_login` | ⏳ rodando | — |  |
 | auditoria_geral | `auditoria_geral` | ✅ ok | 30/11 04:45 | Leitura: na seção 1, um núcleo que não é ~100% igual ao BR-DWGD nos dias até 2025 é defeito de gravação; uma calibração com faixa 5–95% muit |
 | brdwgd | `brdwgd` | ✅ ok | 26/11 09:38 | / 2012 / 366 / u2 Tmin pr Tmax RH ET Rs / BAND_ET_ADD BAND_ET_MULT BAND_ET_UNIT BAND_RH_ADD BAND_RH_MULT BAND_RH_UNIT BAND_Rs_ADD BAND_Rs_MU |
 | capa_anomalia | `capa_anomalia` | ✅ ok | 30/11 17:18 | ✅ /home/runner/work/sab-pedidos/sab-pedidos/pesquisa/dados/capa_anomalia |
@@ -99,11 +100,13 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | pos_e5_desligar | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:11 | código: commit cf033e99e432a2f0dac1c5bc93393a55549fe5e7 / earthengine-api 1.7.51 / Python 3.12.16 |
 | power | `power` | ✅ ok | 26/11 09:31 | pares: 124740 linhas, 1981–2025 |
 | registro_pos_e5 | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:11 | ✅ AUDITORIA_PROJETO.md e CONTINUAR_AQUI.md atualizados |
-| resolucao | `resolucao` | ⏳ rodando | — | modis_mod16_et 2018-09 UF para: 275 s |
+| resolucao | `resolucao` | ✅ ok | 03/12 14:37 | modis_mod16_et 2021-12 UF amapa: 133 s |
 | resolucao_ensaio | `resolucao_ensaio` | ✅ ok | 02/12 17:06 | **gldas: ainda sem nenhum mês medido** (não entra como irrelevante). |
-| v18e_asset | `v18e_ensaio_v18e_asset_v18e_testes` | ⏳ rodando | — | Tempo desta vez acabou; a próxima retoma daqui. |
+| v18e_asset | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 11:41 | ✅ V18E (V1.8 estratificada (passo 3: todas as correções com o λ de cada estrato, a partir da E0)): 350 dias no projects/clima-492922/assets/ |
 | v18e_ensaio | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:54 | ✅ ensaio da cascata: V18E exportam com dados reais |
-| v18e_testes | `v18e_ensaio_v18e_asset_v18e_testes` | ⌛ pendente | — |  |
+| v18e_testes | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 12:50 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 1; o pior: bacia west |
+| v18s_asset | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ⏳ rodando | — |  |
+| v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 
-**Em aberto:** resolucao (rodando), v18e_asset (rodando), v18e_testes (pendente).
-**Próximos passos planejados:** v18s_ensaio,v18s_asset,v18s_testes,metricas_completas,d36_litoral,k17,k19,k1k7_grade,k1k7_k4,k1k7_k2k5,k1k7_k3,k1k7_k7,fim_sequencia_v18s: esperando v18e_testes.
+**Em aberto:** appeears_login (rodando), v18s_asset (rodando).
+**Próximos passos planejados:** resolucao_modis: esperando fim_sequencia_v18s; resolucao_appeears: esperando resolucao_modis.
