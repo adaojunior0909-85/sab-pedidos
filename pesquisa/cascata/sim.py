@@ -230,13 +230,14 @@ def corrigir_v18e(ee, img, info, aux):
     # [03/12 05h40] copyProperties devolve ee.Element (sem .select): sem o ee.Image(...) o corrigir(..., 'E4') quebrava
     meio = ee.Image(ee.Image.cat([b[n].rename(n) for n in ORDEM]).toFloat().copyProperties(img)
                     .set('system:time_start', img.get('system:time_start')))
-    e4 = corrigir(ee, meio, 'E4', info, aux)
+    e4 = ee.Image(corrigir(ee, meio, 'E4', info, aux))       # [03/12 05h50] corrigir devolve ee.Element (copyProperties)
     for n in ('runoff_sup_mm', 'runoff_sub_mm'):
         b[n] = b[n].multiply(ee.Image(1).subtract(L['esc'])).add(e4.select(n).multiply(L['esc']))
     sm = 'soil_moisture_0_5cm_m3_m3'
     b[sm] = b[sm].multiply(ee.Image(1).subtract(L['solo'])).add(b[sm].min(aux['poro']).multiply(L['solo']))
     out = ee.Image.cat([b[n].rename(n) for n in ORDEM]).toFloat()
-    return out.updateMask(img.select('pr_mm').mask()).copyProperties(img).set('system:time_start', img.get('system:time_start'))
+    return ee.Image(out.updateMask(img.select('pr_mm').mask()).copyProperties(img)
+                    .set('system:time_start', img.get('system:time_start')))
 
 
 def aplicar(ee, img, etapa, info, aux):
