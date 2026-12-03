@@ -1,4 +1,8 @@
-# >>> VALIDAÇÃO K16 v8.1 (30/11/2026): o envio por e-mail entrega o MESMO arquivo do painel? Cole inteiro, sem editar. <<<
+# >>> VALIDAÇÃO K16 v8.2 (03/12/2026): o envio por e-mail entrega o MESMO arquivo do painel? Cole inteiro, sem editar. <<<
+# [v8.2, 03/12/2026] Só troca o painel embutido: 2026.12.1 -> 2026.12.3, o que está no ar. A 12.2 mudou só a interface da
+#   busca de município (a lista suspensa sai da tela, mas select_cidade e btn_add_cidade, que o operador do Node usa,
+#   continuam no código e funcionando) e a 12.3 só acrescenta os gráficos depois de processar; nenhuma conta muda. Rotina
+#   sab_pedido.py 2026.12.01, casos A1-A8, B1, B2, E1 e R7 como na v8.1. Pode rodar no GitHub (rotinas/k16/rodar_k16.py).
 # [v8.1, 30/11/2026] (1) R7: a corrida da v8 (02h21) deu todos os casos idênticos (A1-A8, B1, B2, E1) e só o R7 ❌, porque
 #   o banco não tem mais radiação impossível no A7: em 25/11 o motor V1.7 regravou 2026 e a K26 (rodada 2, 29/11) achou 0
 #   pixel-dias com Rs = 0 nesses pixels. O R7 exigia ao menos uma radiação vazia; agora passa também sem nenhuma, desde que
@@ -1835,6 +1839,14 @@ SHA_ROTINA = hashlib.sha256(ROTINA_SRC.encode('utf-8')).hexdigest()
 # ------------------------------------------------------------------ [v3] o painel, sem mudança, e quem o opera no Node
 PAINEL_SRC = r'''// ============================================================
 // PAINEL SAB (BRASIL / GLOBAL + PREVISÃO + ENSO)
+// VERSÃO 2026.12.3 (30/11/2026): GRÁFICOS. Depois de PROCESSAR, a seção "📈 Gráficos" (no painel dos downloads) mostra
+//   a série da variável escolhida no local escolhido (média da área), no período processado: dia a dia até 3 anos, por mês
+//   até 15 anos e por ano acima disso (soma para chuva, escoamento, ET e déficit; média para o resto). O gráfico abre em
+//   tela cheia pelo ícone ↗ do Earth Engine, de onde se baixa a figura (PNG/SVG) ou a tabela (CSV). Nenhuma conta muda.
+// VERSÃO 2026.12.2 (30/11/2026): SÓ A INTERFACE DA BUSCA DE MUNICÍPIO (nenhuma conta muda; a K16 v8.1 continua valendo).
+//   Uma forma só de escolher o município: a busca, com o botão "🔍 Buscar" ao lado da caixa (o Earth Engine não avisa a
+//   cada letra; o Enter também busca) e uma frase de instrução. A lista suspensa com "+ Adicionar" não aparece mais.
+//   Enquanto o Earth Engine traz a lista dos estados escolhidos, aparece "Carregando os municípios...".
 // VERSÃO 2026.12.1 (30/11/2026): MAPA DE MUNICÍPIOS GAUL 2025 E BUSCA DE CIDADE (os dados do banco não mudam).
 //   O FAO/GAUL/2015 (obsoleto no Earth Engine) não tinha 65 municípios (criados depois do mapa: Luís Eduardo Magalhães-BA,
 //   Mesquita-RJ, Pinto Bandeira-RS...), tinha 54 nomes antigos (Embu, Parati...), nomes sem acento e fronteiras erradas em
@@ -1947,7 +1959,7 @@ var estiloLimpo = [
 // MODULO 2: PARAMETROS GLOBAIS E VARIAVEIS DE ESTADO (CFG E APP)
 // ============================================================
 var CFG = {
-  versao: '2026.12.1', // [2026.12.1] GAUL 2025 e busca de cidade; [2026.11.5] radiação abaixo de 3% de Ra sai vazia; [2026.11.4] aviso do escoamento no dicionário; [2026.11.3] envio por e-mail num clique; [2026.11.2] autoria e link oficial no topo; [2026.11.1] correção de leitura dos pixels B e da radiação dos pixels C ([2026.10.7] textos ENSO)
+  versao: '2026.12.3', // [2026.12.3] gráficos depois de processar; [2026.12.2] busca com botão Buscar, sem a lista suspensa; [2026.12.1] GAUL 2025 e busca de cidade; [2026.11.5] radiação abaixo de 3% de Ra sai vazia; [2026.11.4] aviso do escoamento no dicionário; [2026.11.3] envio por e-mail num clique; [2026.11.2] autoria e link oficial no topo; [2026.11.1] correção de leitura dos pixels B e da radiação dos pixels C ([2026.10.7] textos ENSO)
   // [2026.10.5] Envio por e-mail (validações K13 a K15): o link na hora aguenta ~100 mil linhas por arquivo; acima
   // disso, ou com arquivos demais, o painel mostra só a opção "Receber por e-mail".
   limiteLinhasLink: 100000,
@@ -2502,10 +2514,13 @@ var select_cidade = ui.Select({ placeholder: 'Aguardando estados...', style: {wi
 var btn_add_cidade = ui.Button({ label: '+ Adicionar', style: {color: 'green'} });
 painel_add_muni.add(select_cidade);
 painel_add_muni.add(btn_add_cidade);
-painel_municipios.add(painel_add_muni);
+// [2026.12.2] a lista suspensa (painel_add_muni) não aparece mais: uma forma só de escolher, a busca
 // [2026.12.1] Busca de município: digite parte do nome e aperte Enter; as cidades que batem viram botões (1 clique)
-var box_busca_cidade = ui.Textbox({ placeholder: 'Buscar: parte do nome + Enter', style: {width: '230px'} });
-painel_municipios.add(box_busca_cidade);
+var box_busca_cidade = ui.Textbox({ placeholder: 'Digite parte do nome do município', style: {width: '200px'} }); // [2026.12.2]
+var btn_buscar_cidade = ui.Button({ label: '🔍 Buscar', style: {margin: '4px 0'} });                  // [2026.12.2]
+painel_municipios.add(ui.Label('Digite parte do nome e clique em Buscar (ou aperte Enter). Depois clique no nome para adicionar.', // [2026.12.2]
+                               {fontSize: '11px', color: '#555555', margin: '4px 8px 0 8px'}));
+painel_municipios.add(ui.Panel([box_busca_cidade, btn_buscar_cidade], ui.Panel.Layout.flow('horizontal')));   // [2026.12.2]
 var painel_achados_cidades = ui.Panel({ layout: ui.Panel.Layout.flow('horizontal', true) });
 painel_municipios.add(painel_achados_cidades);
 var cidades_disponiveis = [];
@@ -2784,6 +2799,76 @@ function filtrarColunasPorVariaveis(colunas) {
                           .map(function(v) { return v[1]; });
   return colunas.filter(function(c) { return fora.indexOf(c) === -1; });
 }
+
+// [2026.12.3] GRÁFICOS: banda de cada variável na coleção processada e as que se somam no mês e no ano
+var BANDA_GRAFICO = { // [2026.12.3]
+  pr: 'pr_mm', ce: 'chuva_efetiva', rsup: 'runoff_sup_mm', rsub: 'runoff_sub_mm', tmax: 'tmax_C', tmin: 'tmin_C', // [2026.12.3]
+  amp: 'amplitude_diaria', tsolo: 'tsolo_C', tfolha: 'tfolha_C', ur: 'RH', vento: 'u2', rad: 'rs', dpv: 'vpd', // [2026.12.3]
+  etp: 'et_potencial', etr: 'et_real', transp: 'transpiracao_mm', def: 'deficit_diario', // [2026.12.3]
+  us5: 'soil_moisture_0_5cm_m3_m3', us100: 'soil_moisture_0_100cm_m3_m3' }; // [2026.12.3]
+var SOMA_GRAFICO = ['pr', 'ce', 'rsup', 'rsub', 'etp', 'etr', 'transp', 'def']; // [2026.12.3]
+
+// [2026.12.3] Série agregada por mês ou por ano (soma ou média), uma imagem por intervalo com dado
+function serieAgregada(ic, inicio, fim, unidade, somar) { // [2026.12.3]
+  var d0 = ee.Date(inicio), d1 = ee.Date(fim); // [2026.12.3]
+  var n = d1.difference(d0, unidade).ceil(); // [2026.12.3]
+  var lista = ee.List.sequence(0, n.subtract(1)).map(function(k) { // [2026.12.3]
+    var a = d0.advance(ee.Number(k), unidade); // [2026.12.3]
+    var sub = ic.filterDate(a, a.advance(1, unidade)); // [2026.12.3]
+    var img = ee.Image(ee.Algorithms.If(somar, sub.sum(), sub.mean())); // [2026.12.3]
+    return img.set('system:time_start', a.millis()).set('n_dias', sub.size()); // [2026.12.3]
+  }); // [2026.12.3]
+  return ee.ImageCollection.fromImages(lista).filter(ee.Filter.gt('n_dias', 0)); // [2026.12.3]
+} // [2026.12.3]
+
+// [2026.12.3] A seção "📈 Gráficos" no painel dos downloads, depois de processar
+function montarPainelGraficos(ic_periodo, nomesTarget, datas) { // [2026.12.3]
+  var escolhidas = variaveisEscolhidas(); // [2026.12.3]
+  var vars = VARIAVEIS_SAB.filter(function(v) { return !escolhidas || escolhidas.indexOf(v[0]) !== -1; }); // [2026.12.3]
+  if (!vars.length || !nomesTarget || !nomesTarget.length) return; // [2026.12.3]
+  var selVar = ui.Select({ items: vars.map(function(v) { return { label: v[2], value: v[0] }; }), value: vars[0][0], // [2026.12.3]
+                           style: { stretch: 'horizontal' } }); // [2026.12.3]
+  var selLocal = ui.Select({ items: nomesTarget.slice(0, 300), value: nomesTarget[0], style: { stretch: 'horizontal' } }); // [2026.12.3]
+  var selPasso = ui.Select({ items: ['Automático', 'Diário', 'Mensal', 'Anual'], value: 'Automático' }); // [2026.12.3]
+  var caixa = ui.Panel(); // [2026.12.3]
+  var btn = ui.Button({ label: '📈 Mostrar gráfico', style: { stretch: 'horizontal', color: '#1b5e20', fontWeight: 'bold' } }); // [2026.12.3]
+  btn.onClick(function() { // [2026.12.3]
+    var cod = selVar.getValue(), local = selLocal.getValue(); // [2026.12.3]
+    var rotulo = VARIAVEIS_SAB.filter(function(v) { return v[0] === cod; })[0][2]; // [2026.12.3]
+    var passo = selPasso.getValue(); // [2026.12.3]
+    if (passo === 'Automático') passo = datas.totalDias <= 1100 ? 'Diário' : (datas.totalDias <= 5500 ? 'Mensal' : 'Anual'); // [2026.12.3]
+    if (passo === 'Diário' && datas.totalDias > 4500) passo = 'Mensal';   // [2026.12.3] o Earth Engine desenha até ~5 mil pontos
+    var somar = SOMA_GRAFICO.indexOf(cod) !== -1; // [2026.12.3]
+    var ic = ic_periodo.select(BANDA_GRAFICO[cod]); // [2026.12.3]
+    var fim = datas.dataFimGEE || ee.Date(datas.isoFim).advance(1, 'day'); // [2026.12.3] com a previsão, até o último dia dela
+    if (passo === 'Mensal') ic = serieAgregada(ic, datas.isoInicio, fim, 'month', somar); // [2026.12.3]
+    if (passo === 'Anual') ic = serieAgregada(ic, datas.isoInicio, fim, 'year', somar); // [2026.12.3]
+    var geom = APP.regiaoFC.filter(ee.Filter.eq('Nome_Local_Export', local)).geometry(); // [2026.12.3]
+    var titulo = rotulo + (passo === 'Diário' ? '' : (somar ? ' (soma ' : ' (média ') + (passo === 'Mensal' ? 'do mês)' : 'do ano)')) + // [2026.12.3]
+                 ' – ' + local; // [2026.12.3]
+    caixa.clear(); // [2026.12.3]
+    caixa.add(ui.Label('⏳ Montando o gráfico...', { fontSize: '11px', color: '#555555' })); // [2026.12.3]
+    var grafico = ui.Chart.image.series({ imageCollection: ic, region: geom, reducer: ee.Reducer.mean(), // [2026.12.3]
+                                          scale: APP.escalaAtual || CFG.escalaArea, xProperty: 'system:time_start' }) // [2026.12.3]
+      .setChartType(cod === 'pr' || (somar && passo !== 'Diário') ? 'ColumnChart' : 'LineChart') // [2026.12.3]
+      .setSeriesNames([rotulo]) // [2026.12.3]
+      .setOptions({ title: titulo, legend: { position: 'none' }, lineWidth: 1.5, pointSize: 0, // [2026.12.3]
+                    colors: [cod === 'pr' || cod === 'ce' ? '#1f6fb2' : (cod.indexOf('us') === 0 ? '#8d6e3f' : '#2e7d32')], // [2026.12.3]
+                    hAxis: { title: passo === 'Diário' ? 'Dia' : (passo === 'Mensal' ? 'Mês' : 'Ano') }, vAxis: { title: rotulo } }); // [2026.12.3]
+    caixa.clear(); // [2026.12.3]
+    caixa.add(grafico); // [2026.12.3]
+    caixa.add(ui.Label('Média da área do local. O ícone ↗ no canto do gráfico abre em tela cheia e permite baixar a figura ou a tabela.', // [2026.12.3]
+                       { fontSize: '10px', color: '#555555' })); // [2026.12.3]
+  }); // [2026.12.3]
+  painel_downloads_app.add(ui.Label('📈 Gráficos', { fontWeight: 'bold', margin: '12px 0 2px 0' })); // [2026.12.3]
+  painel_downloads_app.add(ui.Label('Escolha a variável e o local e clique em Mostrar gráfico (período desta busca).', // [2026.12.3]
+                                    { fontSize: '11px', color: '#555555', margin: '0 0 4px 0' })); // [2026.12.3]
+  painel_downloads_app.add(selVar); // [2026.12.3]
+  painel_downloads_app.add(selLocal); // [2026.12.3]
+  painel_downloads_app.add(ui.Panel([ui.Label('Passo:', { margin: '8px 4px 0 8px' }), selPasso], ui.Panel.Layout.flow('horizontal'))); // [2026.12.3]
+  painel_downloads_app.add(btn); // [2026.12.3]
+  painel_downloads_app.add(caixa); // [2026.12.3]
+} // [2026.12.3]
 
 var btn_processar = ui.Button({ label: 'PROCESSAR DADOS CLIMÁTICOS', style: { stretch: 'horizontal', color: 'darkblue', fontWeight: 'bold', shown: false } });
 painel.add(btn_processar);
@@ -3097,6 +3182,9 @@ function atualizarListaCidades() {
   }
 
   logStep('Atualizando lista de municípios disponíveis...');
+  cidades_disponiveis = [];                                     // [2026.12.2] aviso enquanto carrega
+  painel_achados_cidades.clear();                               // [2026.12.2]
+  painel_achados_cidades.add(ui.Label('Carregando os municípios dos estados escolhidos...', {fontSize: '11px', color: '#666'})); // [2026.12.2]
   select_cidade.setPlaceholder('Carregando municípios...');
   select_cidade.setDisabled(true);
 
@@ -3106,6 +3194,8 @@ function atualizarListaCidades() {
   filtro.aggregate_array(CFG.gaul.mun).evaluate(function(lista, erro) {
     if (erro) {
       logError('Falha ao buscar municípios no servidor.', erro);
+      painel_achados_cidades.clear();                           // [2026.12.2]
+      painel_achados_cidades.add(ui.Label('Erro de conexão ao buscar os municípios. Tente de novo.', {fontSize: '11px', color: '#b2182b'})); // [2026.12.2]
       select_cidade.items().reset(['Erro de conexão']);
       select_cidade.setValue('Erro de conexão');
       return;
@@ -3312,6 +3402,7 @@ function mostrarCidadesAchadas(texto) {
 }
 
 box_busca_cidade.onChange(mostrarCidadesAchadas);
+btn_buscar_cidade.onClick(function() { mostrarCidadesAchadas(box_busca_cidade.getValue()); });   // [2026.12.2]
 
 btn_limpar_cidades.onClick(function() {
   lista_cidades_array = [];
@@ -5535,6 +5626,8 @@ function iniciarProcessamentoReal() {
                                             {fontSize: '11px', color: '#1d70b8', margin: '2px 0'}));
           logInfo('Recorte grande (' + entrega.linhas + ' linhas): links na hora não gerados; envio por e-mail oferecido.');
         }
+        try { montarPainelGraficos(ic_periodo, nomesTarget, datas); }   // [2026.12.3]
+        catch (eG) { logWarn('Não foi possível montar os gráficos.', eG.message); }   // [2026.12.3]
         if (CFG.urlPedidoEmail) {
           mostrarPedidoEmail(entrega.motivo, montarCodigoPedido(datas));   // qualquer busca, com ou sem filtro ENSO
         } else if (entrega.grande) {
