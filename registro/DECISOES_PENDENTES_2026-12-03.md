@@ -295,6 +295,8 @@ só no SAB_V2.
 **Recomendação:** opção 1, na versão coordenada do pacote V1.8 (PR para a `main`). Não precisa de rodada; precisa de
 mudança de código com "pode".
 
+**Decidido (03/12, 09h42, cartão):** opção 1, "Textos já; coluna nova + antiga". Na versão coordenada da V1.8 (PR para a `main`): textos com "precipitação"; coluna `Precipitacao_Efetiva_mm` e a antiga `Chuva_Efetiva_mm` juntas por uma versão, com aviso. A mudança no `sab_pedido.py` ainda não foi feita.
+
 ## Ficha 11. Fim da resolução (MODIS)
 
 **O que mostra** (`pesquisa/resultados_resolucao/RESULTADOS.md` e o LOG `rotinas/conferencia/logs/resolucao.txt`): o
