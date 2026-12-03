@@ -2,7 +2,7 @@
 
 ## 03/12, 17h03 (Brasília): página de pedido, visual 2026.12.03e; falta colar no Apps Script e o DOI da base
 - Metodologia no fim, autor no rodapé, portas centralizadas, textos justificados, "Média de El Niño forte" (ver `registro/AUDITORIA_PROJETO.md`, 17h03).
-- Falta o responsável mandar o DOI da base (não há no repositório) para entrar no rodapé ao lado do nome dele.
+- 17h06: DOI no rodapé (2026.12.03f): 10.5281/zenodo.24022219 (todas as versões, Zenodo do sab-motor); versão "SAB" de 06/11/2026 = 10.5281/zenodo.24022220.
 - Pontos de volta: ramo `pagina-antes-2026-12-03e` (= 2026.12.03d), `pagina-antes-2026-12-03d` (= 03c), `pagina-antes-2026-12-03c` (= 03b), `pagina-antes-2026-12-03` (= 11h40). A versão fica num comentário no rodapé do HTML.
 
 ## 03/12, 16h49 (Brasília): página de pedido, visual 2026.12.03d (capa redesenhada); falta colar no Apps Script
