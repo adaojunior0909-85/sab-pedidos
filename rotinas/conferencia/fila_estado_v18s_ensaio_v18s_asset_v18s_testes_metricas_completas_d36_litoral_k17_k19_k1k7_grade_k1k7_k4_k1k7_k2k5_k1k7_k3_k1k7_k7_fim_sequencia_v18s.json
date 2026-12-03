@@ -41,7 +41,10 @@
  },
  "k17": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "03/12 19:00"
+  "situacao": "ok",
+  "inicio": "03/12 19:00",
+  "fim": "03/12 19:32",
+  "minutos": 32,
+  "codigo": 0
  }
 }

@@ -1,0 +1,193 @@
+﻿comparacao;grupo;banda;n;frac_iguais;n_diferentes;dif_media;dif_max;so_um_ausente
+V1.0 x V1.3;A;pr_mm;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.3;A;tmax_C;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.3;A;tmin_C;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.3;A;RH;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.3;A;et_potencial;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.3;A;et_real;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.3;A;vpd;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.3;A;rs;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.3;A;u2;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.3;A;tsolo_C;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.3;A;tfolha_C;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.3;A;transpiracao_mm;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.3;A;runoff_sup_mm;5600;0,8044642857142857;1095;0,35635929786893605;15,63113784790039;0
+V1.0 x V1.3;A;runoff_sub_mm;5600;0,99;56;0,11478050173069018;1,255275011062622;0
+V1.0 x V1.3;A;soil_moisture_0_5cm_m3_m3;5600;0,9401785714285714;335;0,0613111778871337;0,4468204081058502;0
+V1.0 x V1.3;A;soil_moisture_0_100cm_m3_m3;5600;0,9351785714285714;363;0,029589721753413355;0,31277957558631897;0
+V1.0 x V1.3;B;pr_mm;2408;1,0;0;0,0;0,0;0
+V1.0 x V1.3;B;tmax_C;2408;1,0;0;0,0;0,0;0
+V1.0 x V1.3;B;tmin_C;2408;1,0;0;0,0;0,0;0
+V1.0 x V1.3;B;RH;2408;1,0;0;0,0;0,0;0
+V1.0 x V1.3;B;et_potencial;2408;0,0012458471760797341;2405;0,740185414964097;3,7228641510009766;0
+V1.0 x V1.3;B;et_real;2408;0,3014950166112957;1682;0,4760911176944601;3,237616539001465;0
+V1.0 x V1.3;B;vpd;2408;1,0;0;0,0;0,0;0
+V1.0 x V1.3;B;rs;2408;1,0;0;0,0;0,0;0
+V1.0 x V1.3;B;u2;2408;1,0;0;0,0;0,0;0
+V1.0 x V1.3;B;tsolo_C;2408;1,0;0;0,0;0,0;0
+V1.0 x V1.3;B;tfolha_C;2408;1,0;0;0,0;0,0;0
+V1.0 x V1.3;B;transpiracao_mm;2408;0,9530730897009967;113;0,16133966118888518;0,5529599189758301;0
+V1.0 x V1.3;B;runoff_sup_mm;2408;0,3745847176079734;1506;0,34902627171710776;26,693511962890625;0
+V1.0 x V1.3;B;runoff_sub_mm;2408;0,9871262458471761;31;0,018543328244930074;0,19991181790828705;0
+V1.0 x V1.3;B;soil_moisture_0_5cm_m3_m3;2408;0,9148671096345515;205;0,01986791753187412;0,14431816339492798;0
+V1.0 x V1.3;B;soil_moisture_0_100cm_m3_m3;2408;0,8691860465116279;315;0,017335362330315605;0,1534845232963562;0
+V1.0 x V1.3;C;pr_mm;384;1,0;0;0,0;0,0;0
+V1.0 x V1.3;C;tmax_C;384;1,0;0;0,0;0,0;0
+V1.0 x V1.3;C;tmin_C;384;1,0;0;0,0;0,0;0
+V1.0 x V1.3;C;RH;384;1,0;0;0,0;0,0;0
+V1.0 x V1.3;C;et_potencial;384;0,0;384;0,6377832366464039;3,9355320930480957;0
+V1.0 x V1.3;C;et_real;384;0,19791666666666666;308;0,472103846731124;1,863966703414917;0
+V1.0 x V1.3;C;vpd;384;1,0;0;0,0;0,0;0
+V1.0 x V1.3;C;rs;384;1,0;0;0,0;0,0;0
+V1.0 x V1.3;C;u2;384;1,0;0;0,0;0,0;0
+V1.0 x V1.3;C;tsolo_C;384;1,0;0;0,0;0,0;0
+V1.0 x V1.3;C;tfolha_C;384;1,0;0;0,0;0,0;0
+V1.0 x V1.3;C;transpiracao_mm;384;0,84375;60;0,40594613949457803;1,6911869049072266;0
+V1.0 x V1.3;C;runoff_sup_mm;384;0,7473958333333334;97;0,42630649413361416;25,01150631904602;0
+V1.0 x V1.3;C;runoff_sub_mm;384;1,0;0;0,0;0,0;0
+V1.0 x V1.3;C;soil_moisture_0_5cm_m3_m3;384;0,9791666666666666;8;0,009331785142421722;0,0223427414894104;0
+V1.0 x V1.3;C;soil_moisture_0_100cm_m3_m3;384;0,96875;12;0,017387510587771732;0,035148948431015015;0
+V1.0 x V1.3;borda;pr_mm;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.3;borda;tmax_C;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.3;borda;tmin_C;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.3;borda;RH;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.3;borda;et_potencial;1200;0,0033333333333333335;1196;0,7222714958133107;6,571321487426758;0
+V1.0 x V1.3;borda;et_real;1200;0,32083333333333336;815;0,47244074801725844;2,8081811666488647;0
+V1.0 x V1.3;borda;vpd;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.3;borda;rs;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.3;borda;u2;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.3;borda;tsolo_C;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.3;borda;tfolha_C;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.3;borda;transpiracao_mm;1200;0,9216666666666666;94;0,33164703845977783;0,9710874557495117;0
+V1.0 x V1.3;borda;runoff_sup_mm;1200;0,72;336;0,39392800478665213;14,232161521911621;0
+V1.0 x V1.3;borda;runoff_sub_mm;1200;0,99;12;0,050906352194336556;0,42819541692733765;0
+V1.0 x V1.3;borda;soil_moisture_0_5cm_m3_m3;1200;0,9733333333333334;32;0,03398652048781514;0,11925648152828217;0
+V1.0 x V1.3;borda;soil_moisture_0_100cm_m3_m3;1200;0,9566666666666667;52;0,026156248668065436;0,13211065530776978;0
+V1.0 x V1.5;A;pr_mm;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.5;A;tmax_C;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.5;A;tmin_C;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.5;A;RH;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.5;A;et_potencial;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.5;A;et_real;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.5;A;vpd;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.5;A;rs;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.5;A;u2;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.5;A;tsolo_C;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.5;A;tfolha_C;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.5;A;transpiracao_mm;5600;1,0;0;0,0;0,0;0
+V1.0 x V1.5;A;runoff_sup_mm;5600;0,8044642857142857;1095;0,35635929786893605;15,63113784790039;0
+V1.0 x V1.5;A;runoff_sub_mm;5600;0,99;56;0,11478050173069018;1,255275011062622;0
+V1.0 x V1.5;A;soil_moisture_0_5cm_m3_m3;5600;0,1969642857142857;4497;0,016558273484375784;0,4468204081058502;0
+V1.0 x V1.5;A;soil_moisture_0_100cm_m3_m3;5600;0,23982142857142857;4257;0,015274948684425598;0,31277957558631897;0
+V1.0 x V1.5;B;pr_mm;2408;0,012458471760797342;2378;6,022107879949834;65,23341232538223;0
+V1.0 x V1.5;B;tmax_C;2408;0,9102990033222591;216;1,1488929368831493;7,244359016418457;0
+V1.0 x V1.5;B;tmin_C;2408;0,9107142857142857;215;0,9412355334259743;4,139936447143555;0
+V1.0 x V1.5;B;RH;2408;0,9107142857142857;215;4,205617736106695;13,736503601074219;0
+V1.0 x V1.5;B;et_potencial;2408;0,0008305647840531562;2406;0,7648063731733601;3,7228641510009766;0
+V1.0 x V1.5;B;et_real;2408;0,3010797342192691;1683;0,4821540305321229;2,585808277130127;0
+V1.0 x V1.5;B;vpd;2408;0,9102990033222591;216;0,143068792125969;0,6621854305267334;0
+V1.0 x V1.5;B;rs;2408;0,9107142857142857;215;2,327434229296307;9,890958309173584;0
+V1.0 x V1.5;B;u2;2408;0,9102990033222591;216;0,5588538943341484;2,2906036376953125;0
+V1.0 x V1.5;B;tsolo_C;2408;1,0;0;0,0;0,0;0
+V1.0 x V1.5;B;tfolha_C;2408;1,0;0;0,0;0,0;0
+V1.0 x V1.5;B;transpiracao_mm;2408;0,9518272425249169;116;0,16320931757318563;0,5529599189758301;0
+V1.0 x V1.5;B;runoff_sup_mm;2408;0,3745847176079734;1506;0,34902627171710776;26,693511962890625;0
+V1.0 x V1.5;B;runoff_sub_mm;2408;0,9871262458471761;31;0,018543328244930074;0,19991181790828705;0
+V1.0 x V1.5;B;soil_moisture_0_5cm_m3_m3;2408;0,053156146179401995;2280;0,02714565501041841;0,17366328835487366;0
+V1.0 x V1.5;B;soil_moisture_0_100cm_m3_m3;2408;0,0473421926910299;2294;0,0331874800681152;0,2505606710910797;0
+V1.0 x V1.5;C;pr_mm;384;1,0;0;0,0;0,0;0
+V1.0 x V1.5;C;tmax_C;384;1,0;0;0,0;0,0;0
+V1.0 x V1.5;C;tmin_C;384;1,0;0;0,0;0,0;0
+V1.0 x V1.5;C;RH;384;1,0;0;0,0;0,0;0
+V1.0 x V1.5;C;et_potencial;384;0,0;384;0,6377832366464039;3,9355320930480957;0
+V1.0 x V1.5;C;et_real;384;0,19791666666666666;308;0,472103846731124;1,863966703414917;0
+V1.0 x V1.5;C;vpd;384;1,0;0;0,0;0,0;0
+V1.0 x V1.5;C;rs;384;1,0;0;0,0;0,0;0
+V1.0 x V1.5;C;u2;384;1,0;0;0,0;0,0;0
+V1.0 x V1.5;C;tsolo_C;384;1,0;0;0,0;0,0;0
+V1.0 x V1.5;C;tfolha_C;384;1,0;0;0,0;0,0;0
+V1.0 x V1.5;C;transpiracao_mm;384;0,84375;60;0,40594613949457803;1,6911869049072266;0
+V1.0 x V1.5;C;runoff_sup_mm;384;0,7473958333333334;97;0,42630649413361416;25,01150631904602;0
+V1.0 x V1.5;C;runoff_sub_mm;384;1,0;0;0,0;0,0;0
+V1.0 x V1.5;C;soil_moisture_0_5cm_m3_m3;384;0,24479166666666666;290;0,01449961519703783;0,09739527106285095;0
+V1.0 x V1.5;C;soil_moisture_0_100cm_m3_m3;384;0,2734375;279;0,015483758916350676;0,13600373268127441;0
+V1.0 x V1.5;borda;pr_mm;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.5;borda;tmax_C;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.5;borda;tmin_C;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.5;borda;RH;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.5;borda;et_potencial;1200;0,0033333333333333335;1196;0,7222714958133107;6,571321487426758;0
+V1.0 x V1.5;borda;et_real;1200;0,32083333333333336;815;0,47244074801725844;2,8081811666488647;0
+V1.0 x V1.5;borda;vpd;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.5;borda;rs;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.5;borda;u2;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.5;borda;tsolo_C;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.5;borda;tfolha_C;1200;1,0;0;0,0;0,0;0
+V1.0 x V1.5;borda;transpiracao_mm;1200;0,9216666666666666;94;0,33164703845977783;0,9710874557495117;0
+V1.0 x V1.5;borda;runoff_sup_mm;1200;0,72;336;0,39392800478665213;14,232161521911621;0
+V1.0 x V1.5;borda;runoff_sub_mm;1200;0,99;12;0,050906352194336556;0,42819541692733765;0
+V1.0 x V1.5;borda;soil_moisture_0_5cm_m3_m3;1200;0,20166666666666666;958;0,019157796071566223;0,22102946043014526;0
+V1.0 x V1.5;borda;soil_moisture_0_100cm_m3_m3;1200;0,235;918;0,021203951814773945;0,26356178522109985;0
+gravado x o que o usuário vê (correção de leitura);A;pr_mm;5600;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);A;tmax_C;5600;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);A;tmin_C;5600;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);A;RH;5600;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);A;et_potencial;5600;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);A;et_real;5600;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);A;vpd;5600;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);A;rs;5600;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);A;u2;5600;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);A;tsolo_C;5600;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);A;tfolha_C;5600;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);A;transpiracao_mm;5600;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);A;runoff_sup_mm;5600;0,8039285714285714;1098;0,35753284780156086;15,609162330627441;0
+gravado x o que o usuário vê (correção de leitura);A;runoff_sub_mm;5600;0,9898214285714285;57;0,11278326281452584;1,255275011062622;0
+gravado x o que o usuário vê (correção de leitura);A;soil_moisture_0_5cm_m3_m3;5600;0,9401785714285714;335;0,061311177798171544;0,4468204081058502;0
+gravado x o que o usuário vê (correção de leitura);A;soil_moisture_0_100cm_m3_m3;5600;0,9351785714285714;363;0,029589721753413355;0,31277957558631897;0
+gravado x o que o usuário vê (correção de leitura);B;pr_mm;2408;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);B;tmax_C;2408;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);B;tmin_C;2408;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);B;RH;2408;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);B;et_potencial;2408;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);B;et_real;2408;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);B;vpd;2408;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);B;rs;2408;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);B;u2;2408;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);B;tsolo_C;2408;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);B;tfolha_C;2408;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);B;transpiracao_mm;2408;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);B;runoff_sup_mm;2408;0,5685215946843853;1039;0,30559961420655707;12,575215339660645;0
+gravado x o que o usuário vê (correção de leitura);B;runoff_sub_mm;2408;0,997093023255814;7;0,0025464454665780067;0,006047636270523071;0
+gravado x o que o usuário vê (correção de leitura);B;soil_moisture_0_5cm_m3_m3;2408;0,9522425249169435;115;0,03638242625671884;0,11933436989784241;0
+gravado x o que o usuário vê (correção de leitura);B;soil_moisture_0_100cm_m3_m3;2408;0,8999169435215947;241;0,0437223899537597;0,2392238974571228;0
+gravado x o que o usuário vê (correção de leitura);C;pr_mm;384;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);C;tmax_C;384;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);C;tmin_C;384;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);C;RH;384;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);C;et_potencial;384;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);C;et_real;384;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);C;vpd;384;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);C;rs;384;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);C;u2;384;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);C;tsolo_C;384;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);C;tfolha_C;384;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);C;transpiracao_mm;384;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);C;runoff_sup_mm;384;0,7708333333333334;88;0,42008397394701286;22,417662143707275;0
+gravado x o que o usuário vê (correção de leitura);C;runoff_sub_mm;384;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);C;soil_moisture_0_5cm_m3_m3;384;0,9895833333333334;4;0,014274783432483673;0,03558242321014404;0
+gravado x o que o usuário vê (correção de leitura);C;soil_moisture_0_100cm_m3_m3;384;0,9895833333333334;4;0,01673651486635208;0,035148948431015015;0
+gravado x o que o usuário vê (correção de leitura);borda;pr_mm;1200;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);borda;tmax_C;1200;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);borda;tmin_C;1200;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);borda;RH;1200;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);borda;et_potencial;1200;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);borda;et_real;1200;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);borda;vpd;1200;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);borda;rs;1200;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);borda;u2;1200;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);borda;tsolo_C;1200;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);borda;tfolha_C;1200;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);borda;transpiracao_mm;1200;1,0;0;0,0;0,0;0
+gravado x o que o usuário vê (correção de leitura);borda;runoff_sup_mm;1200;0,7591666666666667;289;0,4373837386853719;14,28012466430664;0
+gravado x o que o usuário vê (correção de leitura);borda;runoff_sub_mm;1200;0,9925;9;0,06382884385271205;0,4286831021308899;0
+gravado x o que o usuário vê (correção de leitura);borda;soil_moisture_0_5cm_m3_m3;1200;0,9758333333333333;29;0,049245679172976266;0,14332613348960876;0
+gravado x o que o usuário vê (correção de leitura);borda;soil_moisture_0_100cm_m3_m3;1200;0,9541666666666667;55;0,05762591307813471;0,23394940793514252;0

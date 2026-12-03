@@ -1,0 +1,241 @@
+====================================================================================================
+K17 v4: VALIDAÇÃO FINAL DO SAB (somente leitura) | 2026-12-03 19:00 (BRT)
+   código embutido V1.0 (O0): SHA-256 49cfb5ed102cc683a39ab1af5e3ce6ef270a3c9e35b0d76883d62b8e3812f809
+   código embutido V1.3 (O1): SHA-256 7ad5798dec67f5673a26913535d719b2e57d5eef6c7e3948a8b68684276b809b
+   código embutido V1.5 (05b): SHA-256 f35d596686fd84178e98d22b7f63f2e9a3483721a7d9e08157e393487ce12586
+   código embutido SICSB_1986_2025 (O2): SHA-256 26c19e51394a4dd1e78c9b7f483ee611565ed8a2783be6a482810190168e781f
+   código embutido SICSB_SOLO_2015_2025 (O4): SHA-256 404c8bd65a48f727fbec0e7b8a9f1a6435b6c18613eaf563dea794c16cc353f8
+====================================================================================================
+🔒 Trava de somente leitura ativa (criar, apagar, renomear, exportar e cancelar bloqueados).
+
+   amostra fixa: 1199 pixels (sem classe 0, A 700, B 301, C 48, borda 150)
+   código v10: carregado (0 trecho(s) do fluxo principal ignorados)
+   código v13: carregado (0 trecho(s) do fluxo principal ignorados)
+   código v15: carregado (0 trecho(s) do fluxo principal ignorados)
+   código clima: carregado (0 trecho(s) do fluxo principal ignorados)
+   código solo: carregado (0 trecho(s) do fluxo principal ignorados)
+
+----------------------------------------------------------------------------------------------------
+P1 Inventário do SAB_V1 (todos os dias)
+----------------------------------------------------------------------------------------------------
+        periodo          versao  alg  dias         de        ate
+2026 provisório provisoria_era5 V1.7   328 2026-01-01 2026-11-24
+      histórico      definitiva V1.0 23741 1961-01-01 2025-12-31
+       previsão  provisoria_gfs V1.7    23 2026-11-25 2026-12-17
+   último ERA5-Land disponível: 2026-11-25 | último dia provisório gravado: 2026-11-24
+❌ P1 FALHA: Inventário do SAB_V1
+   24092 dias de 1961-01-01 a 2026-12-17; histórico 23741, 2026 provisório 328, previsão 23 | 328 dia(s) de 2026 até o último ERA5 (2026-11-24) que não são provisoria_era5 V1.5: {('provisoria_era5', 'V1.7'): 328} | 23 dia(s) depois do último ERA5 que não são previsão GFS V1.5: {('provisoria_gfs', 'V1.7'): 23} | bandas conferidas em 86 dias
+   (0.2 min)
+
+----------------------------------------------------------------------------------------------------
+P2 Origem do histórico (V1.0 recalculada x gravado) e P3 diferença entre versões
+----------------------------------------------------------------------------------------------------
+   1961-01-15: 1199 pixels com valor gravado, 1199 com a V1.0 recalculada
+   1972-07-15: 1199 pixels com valor gravado, 1199 com a V1.0 recalculada
+   1983-01-15: 1199 pixels com valor gravado, 1199 com a V1.0 recalculada
+   1994-07-15: 1199 pixels com valor gravado, 1199 com a V1.0 recalculada
+   2004-01-15: 1199 pixels com valor gravado, 1199 com a V1.0 recalculada
+   2013-07-15: 1199 pixels com valor gravado, 1199 com a V1.0 recalculada
+   2020-01-15: 1199 pixels com valor gravado, 1199 com a V1.0 recalculada
+   2025-12-31: 1199 pixels com valor gravado, 1199 com a V1.0 recalculada
+      data                         sab                        era5                      brdwgd
+1961-01-15 2026-09-13T14:53:39.563197Z 2026-12-03T16:16:54.434070Z 2026-05-20T11:16:38.111536Z
+1972-07-15 2026-09-21T18:27:24.162921Z 2026-12-03T16:16:54.434070Z 2026-05-20T15:28:16.090790Z
+1983-01-15 2026-09-26T17:30:04.454806Z 2026-12-03T16:16:54.434070Z 2026-05-20T19:11:17.837506Z
+1994-07-15 2026-08-24T21:56:09.487285Z 2026-12-03T16:16:54.434070Z 2026-05-20T23:31:22.299604Z
+2004-01-15 2026-08-30T00:40:49.567627Z 2026-12-03T16:16:54.434070Z 2026-05-21T03:13:38.172325Z
+2013-07-15 2026-09-02T23:50:03.619613Z 2026-12-03T16:16:54.434070Z 2026-05-21T07:50:48.828305Z
+2020-01-15 2026-09-07T11:32:58.103046Z 2026-12-03T16:16:54.434070Z 2026-05-21T11:00:39.924713Z
+2025-12-31 2026-09-13T01:50:02.396230Z 2026-12-03T16:16:54.434070Z 2026-05-21T13:22:15.509694Z
+   (datas do catálogo só como registro: elas mudam quando o catálogo é republicado, sem o dado mudar)
+   1961-01-15: diferem nos pixels A ['et_real', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm']; nos B/C/borda ['pr_mm', 'et_potencial', 'et_real', 'rs', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm'] -> só variáveis acumuladas do ERA5-Land (BR-DWGD e variáveis instantâneas iguais)
+   1972-07-15: diferem nos pixels A ['et_real', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm']; nos B/C/borda ['pr_mm', 'et_potencial', 'et_real', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm'] -> só variáveis acumuladas do ERA5-Land (BR-DWGD e variáveis instantâneas iguais)
+   1983-01-15: diferem nos pixels A ['et_real', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm']; nos B/C/borda ['pr_mm', 'et_potencial', 'et_real', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm'] -> só variáveis acumuladas do ERA5-Land (BR-DWGD e variáveis instantâneas iguais)
+   1994-07-15: diferem nos pixels A ['et_real', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm']; nos B/C/borda ['pr_mm', 'et_potencial', 'et_real', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm'] -> só variáveis acumuladas do ERA5-Land (BR-DWGD e variáveis instantâneas iguais)
+   2004-01-15: diferem nos pixels A ['et_real', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm']; nos B/C/borda ['pr_mm', 'et_potencial', 'et_real', 'rs', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm'] -> só variáveis acumuladas do ERA5-Land (BR-DWGD e variáveis instantâneas iguais)
+   2013-07-15: diferem nos pixels A ['et_real', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm']; nos B/C/borda ['pr_mm', 'et_potencial', 'et_real', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm'] -> só variáveis acumuladas do ERA5-Land (BR-DWGD e variáveis instantâneas iguais)
+   2020-01-15: diferem nos pixels A ['et_real', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm']; nos B/C/borda ['pr_mm', 'et_potencial', 'et_real', 'rs', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm'] -> só variáveis acumuladas do ERA5-Land (BR-DWGD e variáveis instantâneas iguais)
+   2025-12-31: diferem nos pixels A ['et_real', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm']; nos B/C/borda ['pr_mm', 'et_potencial', 'et_real', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm'] -> só variáveis acumuladas do ERA5-Land (BR-DWGD e variáveis instantâneas iguais)
+⚠️ P2 ATENÇÃO: Histórico gravado = V1.0 recalculada hoje
+   48 de 128 comparações abaixo de 99%: pr_mm 1961-01-15 (66.7%), et_potencial 1961-01-15 (59.8%), et_real 1961-01-15 (36.8%), transpiracao_mm 1961-01-15 (39.3%), runoff_sup_mm 1961-01-15 (57.1%), runoff_sub_mm 1961-01-15 (97.5%), pr_mm 1972-07-15 (75.6%), et_potencial 1972-07-15 (60.1%) | diagnóstico: todas as diferenças são de variáveis acumuladas do ERA5-Land (revisão da fonte depois da gravação; o código reproduz o resto) | 8 de 8 dias de 1961 a 2025 × 1199 pixels
+                                        comparacao grupo                       banda    n  frac_iguais  n_diferentes  dif_media   dif_max  so_um_ausente
+                                       V1.0 x V1.3     A               runoff_sup_mm 5600     0.804464          1095   0.356359 15.631138              0
+                                       V1.0 x V1.3     A               runoff_sub_mm 5600     0.990000            56   0.114781  1.255275              0
+                                       V1.0 x V1.3     A   soil_moisture_0_5cm_m3_m3 5600     0.940179           335   0.061311  0.446820              0
+                                       V1.0 x V1.3     A soil_moisture_0_100cm_m3_m3 5600     0.935179           363   0.029590  0.312780              0
+                                       V1.0 x V1.3     B                et_potencial 2408     0.001246          2405   0.740185  3.722864              0
+                                       V1.0 x V1.3     B                     et_real 2408     0.301495          1682   0.476091  3.237617              0
+                                       V1.0 x V1.3     B             transpiracao_mm 2408     0.953073           113   0.161340  0.552960              0
+                                       V1.0 x V1.3     B               runoff_sup_mm 2408     0.374585          1506   0.349026 26.693512              0
+                                       V1.0 x V1.3     B               runoff_sub_mm 2408     0.987126            31   0.018543  0.199912              0
+                                       V1.0 x V1.3     B   soil_moisture_0_5cm_m3_m3 2408     0.914867           205   0.019868  0.144318              0
+                                       V1.0 x V1.3     B soil_moisture_0_100cm_m3_m3 2408     0.869186           315   0.017335  0.153485              0
+                                       V1.0 x V1.3     C                et_potencial  384     0.000000           384   0.637783  3.935532              0
+                                       V1.0 x V1.3     C                     et_real  384     0.197917           308   0.472104  1.863967              0
+                                       V1.0 x V1.3     C             transpiracao_mm  384     0.843750            60   0.405946  1.691187              0
+                                       V1.0 x V1.3     C               runoff_sup_mm  384     0.747396            97   0.426306 25.011506              0
+                                       V1.0 x V1.3     C   soil_moisture_0_5cm_m3_m3  384     0.979167             8   0.009332  0.022343              0
+                                       V1.0 x V1.3     C soil_moisture_0_100cm_m3_m3  384     0.968750            12   0.017388  0.035149              0
+                                       V1.0 x V1.3 borda                et_potencial 1200     0.003333          1196   0.722271  6.571321              0
+                                       V1.0 x V1.3 borda                     et_real 1200     0.320833           815   0.472441  2.808181              0
+                                       V1.0 x V1.3 borda             transpiracao_mm 1200     0.921667            94   0.331647  0.971087              0
+                                       V1.0 x V1.3 borda               runoff_sup_mm 1200     0.720000           336   0.393928 14.232162              0
+                                       V1.0 x V1.3 borda               runoff_sub_mm 1200     0.990000            12   0.050906  0.428195              0
+                                       V1.0 x V1.3 borda   soil_moisture_0_5cm_m3_m3 1200     0.973333            32   0.033987  0.119256              0
+                                       V1.0 x V1.3 borda soil_moisture_0_100cm_m3_m3 1200     0.956667            52   0.026156  0.132111              0
+                                       V1.0 x V1.5     A               runoff_sup_mm 5600     0.804464          1095   0.356359 15.631138              0
+                                       V1.0 x V1.5     A               runoff_sub_mm 5600     0.990000            56   0.114781  1.255275              0
+                                       V1.0 x V1.5     A   soil_moisture_0_5cm_m3_m3 5600     0.196964          4497   0.016558  0.446820              0
+                                       V1.0 x V1.5     A soil_moisture_0_100cm_m3_m3 5600     0.239821          4257   0.015275  0.312780              0
+                                       V1.0 x V1.5     B                       pr_mm 2408     0.012458          2378   6.022108 65.233412              0
+                                       V1.0 x V1.5     B                      tmax_C 2408     0.910299           216   1.148893  7.244359              0
+                                       V1.0 x V1.5     B                      tmin_C 2408     0.910714           215   0.941236  4.139936              0
+                                       V1.0 x V1.5     B                          RH 2408     0.910714           215   4.205618 13.736504              0
+                                       V1.0 x V1.5     B                et_potencial 2408     0.000831          2406   0.764806  3.722864              0
+                                       V1.0 x V1.5     B                     et_real 2408     0.301080          1683   0.482154  2.585808              0
+                                       V1.0 x V1.5     B                         vpd 2408     0.910299           216   0.143069  0.662185              0
+                                       V1.0 x V1.5     B                          rs 2408     0.910714           215   2.327434  9.890958              0
+                                       V1.0 x V1.5     B                          u2 2408     0.910299           216   0.558854  2.290604              0
+                                       V1.0 x V1.5     B             transpiracao_mm 2408     0.951827           116   0.163209  0.552960              0
+                                       V1.0 x V1.5     B               runoff_sup_mm 2408     0.374585          1506   0.349026 26.693512              0
+                                       V1.0 x V1.5     B               runoff_sub_mm 2408     0.987126            31   0.018543  0.199912              0
+                                       V1.0 x V1.5     B   soil_moisture_0_5cm_m3_m3 2408     0.053156          2280   0.027146  0.173663              0
+                                       V1.0 x V1.5     B soil_moisture_0_100cm_m3_m3 2408     0.047342          2294   0.033187  0.250561              0
+                                       V1.0 x V1.5     C                et_potencial  384     0.000000           384   0.637783  3.935532              0
+                                       V1.0 x V1.5     C                     et_real  384     0.197917           308   0.472104  1.863967              0
+                                       V1.0 x V1.5     C             transpiracao_mm  384     0.843750            60   0.405946  1.691187              0
+                                       V1.0 x V1.5     C               runoff_sup_mm  384     0.747396            97   0.426306 25.011506              0
+                                       V1.0 x V1.5     C   soil_moisture_0_5cm_m3_m3  384     0.244792           290   0.014500  0.097395              0
+                                       V1.0 x V1.5     C soil_moisture_0_100cm_m3_m3  384     0.273438           279   0.015484  0.136004              0
+                                       V1.0 x V1.5 borda                et_potencial 1200     0.003333          1196   0.722271  6.571321              0
+                                       V1.0 x V1.5 borda                     et_real 1200     0.320833           815   0.472441  2.808181              0
+                                       V1.0 x V1.5 borda             transpiracao_mm 1200     0.921667            94   0.331647  0.971087              0
+                                       V1.0 x V1.5 borda               runoff_sup_mm 1200     0.720000           336   0.393928 14.232162              0
+                                       V1.0 x V1.5 borda               runoff_sub_mm 1200     0.990000            12   0.050906  0.428195              0
+                                       V1.0 x V1.5 borda   soil_moisture_0_5cm_m3_m3 1200     0.201667           958   0.019158  0.221029              0
+                                       V1.0 x V1.5 borda soil_moisture_0_100cm_m3_m3 1200     0.235000           918   0.021204  0.263562              0
+gravado x o que o usuário vê (correção de leitura)     A               runoff_sup_mm 5600     0.803929          1098   0.357533 15.609162              0
+gravado x o que o usuário vê (correção de leitura)     A               runoff_sub_mm 5600     0.989821            57   0.112783  1.255275              0
+gravado x o que o usuário vê (correção de leitura)     A   soil_moisture_0_5cm_m3_m3 5600     0.940179           335   0.061311  0.446820              0
+gravado x o que o usuário vê (correção de leitura)     A soil_moisture_0_100cm_m3_m3 5600     0.935179           363   0.029590  0.312780              0
+gravado x o que o usuário vê (correção de leitura)     B               runoff_sup_mm 2408     0.568522          1039   0.305600 12.575215              0
+gravado x o que o usuário vê (correção de leitura)     B               runoff_sub_mm 2408     0.997093             7   0.002546  0.006048              0
+gravado x o que o usuário vê (correção de leitura)     B   soil_moisture_0_5cm_m3_m3 2408     0.952243           115   0.036382  0.119334              0
+gravado x o que o usuário vê (correção de leitura)     B soil_moisture_0_100cm_m3_m3 2408     0.899917           241   0.043722  0.239224              0
+gravado x o que o usuário vê (correção de leitura)     C               runoff_sup_mm  384     0.770833            88   0.420084 22.417662              0
+gravado x o que o usuário vê (correção de leitura)     C   soil_moisture_0_5cm_m3_m3  384     0.989583             4   0.014275  0.035582              0
+gravado x o que o usuário vê (correção de leitura)     C soil_moisture_0_100cm_m3_m3  384     0.989583             4   0.016737  0.035149              0
+gravado x o que o usuário vê (correção de leitura) borda               runoff_sup_mm 1200     0.759167           289   0.437384 14.280125              0
+gravado x o que o usuário vê (correção de leitura) borda               runoff_sub_mm 1200     0.992500             9   0.063829  0.428683              0
+gravado x o que o usuário vê (correção de leitura) borda   soil_moisture_0_5cm_m3_m3 1200     0.975833            29   0.049246  0.143326              0
+gravado x o que o usuário vê (correção de leitura) borda soil_moisture_0_100cm_m3_m3 1200     0.954167            55   0.057626  0.233949              0
+ℹ️ P3 INFO: Onde a V1.0 difere da V1.3/V1.5 (rota definitiva)
+   núcleo (chuva, temperaturas, UR, VPD, ETo, radiação, vento) nos pixels A: 100.00% a 100.00% iguais | solo e escoamento (todas as classes): 4.7% a 100.0% iguais | tabela completa em P3_diferencas_entre_versoes.csv
+   (21.1 min)
+
+----------------------------------------------------------------------------------------------------
+P4 Origem das calibrações (SICSB_1986_2025 e SICSB_SOLO_2015_2025 recalculadas x gravadas)
+----------------------------------------------------------------------------------------------------
+   Matriz_Clima_01: 7 bandas de pr_m_br a ET_m_br lidas em 40 pixels
+   Matriz_Clima_01: 7 bandas de pr_s_br a ET_s_br lidas em 40 pixels
+   Matriz_Clima_01: 7 bandas de pr_m_era a RH_m_era lidas em 40 pixels
+   Matriz_Clima_01: 7 bandas de pr_s_era a RH_s_era lidas em 40 pixels
+   Matriz_Clima_01: 40 pixels (0 fora da região exportada), 28 bandas, 0.0% a 100.0% iguais
+   Matriz_Solo_07: 4 bandas de rsup_m_smap a ssur_m_smap lidas em 40 pixels
+   Matriz_Solo_07: 4 bandas de rsup_s_smap a ssur_s_smap lidas em 40 pixels
+   Matriz_Solo_07: 4 bandas de rsup_m_era5 a ssur_m_era5 lidas em 40 pixels
+   Matriz_Solo_07: 4 bandas de rsup_s_era5 a ssur_s_era5 lidas em 40 pixels
+   Matriz_Solo_07: 40 pixels (0 fora da região exportada), 16 bandas, 47.5% a 100.0% iguais
+⚠️ P4 ATENÇÃO: Matrizes de calibração gravadas = códigos originais (O2 e O4)
+   15 de 44 comparações abaixo de 99%: pr_m_era Matriz_Clima_01 (40.0%), ET_m_era Matriz_Clima_01 (72.5%), pr_s_era Matriz_Clima_01 (0.0%), ET_s_era Matriz_Clima_01 (0.0%), rsup_m_smap Matriz_Solo_07 (50.0%), rsub_m_smap Matriz_Solo_07 (72.5%), swat_m_smap Matriz_Solo_07 (87.5%), ssur_m_smap Matriz_Solo_07 (85.0%) | Matriz_Clima_01, Matriz_Solo_07, 40 pixels A
+   (3.8 min)
+
+----------------------------------------------------------------------------------------------------
+P5 2026: provisórios recalculados com a V1.5 e propriedades da previsão
+----------------------------------------------------------------------------------------------------
+⚠️ P5 ATENÇÃO: Provisórios de 2026 = V1.5 (SAB_2026_11_22, SAB_2026_11_23, SAB_2026_11_24) e previsão com propriedades
+   12 de 48 comparações abaixo de 99%: RH 2026-11-22 (0.7%), et_potencial 2026-11-22 (9.8%), et_real 2026-11-22 (82.5%), vpd 2026-11-22 (2.6%), RH 2026-11-23 (0.5%), et_potencial 2026-11-23 (7.5%), et_real 2026-11-23 (81.6%), vpd 2026-11-23 (1.7%) | previsão: 23 dias, Confianca_Prazo ['alta', 'baixa', 'media']
+   (0.4 min)
+
+----------------------------------------------------------------------------------------------------
+P6 Coerência física do acervo (um dia por ano, 2026 e toda a previsão)
+----------------------------------------------------------------------------------------------------
+   1961-07-15 a 1968-01-15: ok
+   1969-07-15 a 1976-01-15: ok
+   1977-07-15 a 1984-01-15: ok
+   1985-07-15 a 1992-01-15: ok
+   1993-07-15 a 2000-01-15: ok
+   2001-07-15 a 2008-01-15: ok
+   2009-07-15 a 2016-01-15: ok
+   2017-07-15 a 2024-01-15: ok
+   2025-07-15 a 2026-07-15: ok
+   2026-08-15 a 2026-11-28: ok
+   2026-11-29 a 2026-12-06: ok
+   2026-12-07 a 2026-12-14: ok
+   2026-12-15 a 2026-12-17: ok
+✅ P6 OK: Coerência física (fração de pixels com cada problema)
+   99 dias conferidos | bruto do acervo (corrigido na leitura): solo_acima_09_bruto até 0.986% dos pixels | nenhuma incoerência
+   (5.8 min)
+
+----------------------------------------------------------------------------------------------------
+P7 Validação independente da chuva: SAB x CHIRPS (totais mensais)
+----------------------------------------------------------------------------------------------------
+   1985-01: 749 pixels
+   1985-07: 749 pixels
+   1995-01: 749 pixels
+   1995-07: 749 pixels
+   2005-01: 749 pixels
+   2005-07: 749 pixels
+   2015-01: 749 pixels
+   2015-07: 749 pixels
+   2020-01: 749 pixels
+   2020-07: 749 pixels
+   2024-01: 749 pixels
+   2024-07: 749 pixels
+   2026-01: 749 pixels
+   2026-02: 749 pixels
+   2026-03: 749 pixels
+   2026-04: 749 pixels
+   2026-05: 749 pixels
+   2026-06: 749 pixels
+   2026-07: 749 pixels
+   2026-08: 749 pixels
+   2026-09: 749 pixels
+   2026-10: mês incompleto (SAB 31, CHIRPS 0 de 31 dias): fora
+   2026-11: mês incompleto (SAB 30, CHIRPS 0 de 30 dias): fora
+ℹ️ P7 INFO: Chuva do SAB x CHIRPS (fonte independente)
+   2026 provisório: r = 0.89, viés -0.6%, erro médio 43.6 mm/mês (6741 pixel-meses); histórico: r = 0.91, viés +0.2%, erro médio 36.1 mm/mês (8988 pixel-meses)
+   (0.7 min)
+
+----------------------------------------------------------------------------------------------------
+P8 RONI_CPC_v6 x arquivo oficial do CPC/NOAA
+----------------------------------------------------------------------------------------------------
+⚠️ P8 ATENÇÃO: RONI do asset = tabela oficial do CPC
+   922 estações no CPC; 873 iguais no asset; 1 estação(ões) do CPC ainda fora do asset (até SON 2026): rode o 02
+   (0.0 min)
+
+----------------------------------------------------------------------------------------------------
+P9 Máscara de qualidade (contagem por classe)
+----------------------------------------------------------------------------------------------------
+   propriedades do asset: dia_referencia=2001-01-15, dias_classes=2001-01-15,1961-01-15,1981-07-01,2017-07-15,2025-01-15, gerado_em=2026-10-21T02:36:20+00:00, metodo_centro=pontos, n_classe_1=70633, n_classe_2=301, n_classe_3=48, n_classe_4=1064, versao_mascara=Q1
+✅ P9 OK: Máscara de qualidade = a que o 01b gravou
+   agora: A 70.633. B 301. C 48. borda 1.064 | gravado pelo 01b: A 70.633. B 301. C 48. borda 1.064 | K1d (centro no Brasil, outra conta): A 70.524, B 241, C 48
+   (0.0 min)
+
+====================================================================================================
+RESULTADO FINAL K17
+====================================================================================================
+   P1  FALHA         Inventário do SAB_V1
+   P2  ATENÇÃO       Histórico gravado = V1.0 recalculada hoje
+   P3  INFO          Onde a V1.0 difere da V1.3/V1.5 (rota definitiva)
+   P4  ATENÇÃO       Matrizes de calibração gravadas = códigos originais (O2 e O4)
+   P5  ATENÇÃO       Provisórios de 2026 = V1.5 (SAB_2026_11_22, SAB_2026_11_23, SAB_2026_11_24) e previsão com propriedades
+   P6  OK            Coerência física (fração de pixels com cada problema)
+   P7  INFO          Chuva do SAB x CHIRPS (fonte independente)
+   P8  ATENÇÃO       RONI do asset = tabela oficial do CPC
+   P9  OK            Máscara de qualidade = a que o 01b gravou
+
+   ⚠️ VALIDAÇÃO FINAL PENDENTE: P1, P2, P4, P5, P8 não saíram ✅. Me envie o zip: o detalhe diz o motivo.
+
+Tempo: 32 min. Nada foi gravado no Earth Engine (trava de somente leitura).
+📦 /tmp/k17_a8u9ht1n/validacao_K17_20261203_190039.zip
