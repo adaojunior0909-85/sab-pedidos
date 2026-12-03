@@ -18,11 +18,34 @@ corrigidas para 02/12 às 23h10 (commit 2b785bb). Para saber a hora certa: `TZ=A
 | Cascata 2026 E0 → E5 no SAB_SIM (cadeia longa `cascata_e0_asset…cascata_e5_testes`) | E0, E1 e E2 ok; **E3 asset ok** (23h09, 138 min); **E3 testes rodando** desde 23h10; E4 e E5 pendentes (cada asset levou de 2h20 a 3h10) | `pesquisa/resultados_cascata/E3.md`, `E4.md`, `E5.md`, `VEREDITOS.md`; estado em `rotinas/conferencia/fila_estado_cascata_e0_asset_…_cascata_e5_testes.json`; LOGs em `rotinas/conferencia/logs/` | Segue sozinha até a E5 (decisão de 20h53). Nada grava no SAB_V1 |
 | Sequência automática pós-E5 (até o passo 3 do plano) | Esperando `cascata_e5_testes` ok; linha com "autorizado" no `rotinas/conferencia/encadeamento.json` | `registro/RETOMADA_POS_E5.md`, `pesquisa/resultados_cascata/DECISAO_V18.md` e `V18E_DECISAO.json`, `pesquisa/resultados_cascata/V18E.md` | O encadeamento (a cada 3 h, minuto 27 das horas UTC 1, 4, 7…) dispara `registro_pos_e5` → `pos_e5_desligar` (desliga a `rotina_encadear.yml`) → `pos_e5_decidir` (`pesquisa/cascata/decidir.py`, λ por região e clima) → `v18e_ensaio` → `v18e_asset` (SAB_SIM/V18E) → `v18e_testes` (contra a E0). Cada passo só começa se o anterior ficou ok. **Para antes do SAB_V1** |
 | Aviso pelo bot | Issue #25 aberta ("Lembrete: avisar quando a cascata 2026 terminar a E5") | Comentários do github-actions[bot] na issue #25 | `rotinas/conferencia/aviso_issue.py` comenta quando uma tarefa vigiada (`cascata_*`, `registro_pos_e5`, `pos_e5_*`, `v18e_*`) falha ou quando `cascata_e5_testes` / `v18e_testes` termina ok |
-| **Fase A dos modelos alternativos** (D35, emenda 3; cadeia própria `so=alternativas_fase_a`) | Rodando desde 23h07, execução **47017062002**; deve levar até ~3 h | `pesquisa/resultados_alternativas/FASE_A.md` (seção "Decisão" e tabelas por variável e fonte), `fase_a.csv`, `fase_a_intensidade.csv`, `fase_a.json` (escolhas por bloco); LOG `rotinas/conferencia/logs/alternativas_fase_a.txt` | Resultado é **proposta** para a fase B (levar um modelo para a grade), que só roda depois da E5 e com novo "pode". Não muda a cascata, o passo 3, o SAB_SIM nem o SAB_V1 |
+| **Fase A dos modelos alternativos** (D35, emenda 3; cadeia própria `so=alternativas_fase_a`) | **Terminou ok às 23h19** (execução 47017062002, 12 min). **Decisão: nenhum modelo alternativo cumpre a regra da emenda 3 em nenhum estrato** (resumo logo abaixo da tabela) | `pesquisa/resultados_alternativas/FASE_A.md` (seção "Decisão" e tabelas por variável e fonte), `fase_a.csv`, `fase_a_intensidade.csv`, `fase_a.json` (escolhas por bloco); LOG `rotinas/conferencia/logs/alternativas_fase_a.txt` | Resultado é **proposta** para a fase B (levar um modelo para a grade), que só roda depois da E5 e com novo "pode". Não muda a cascata, o passo 3, o SAB_SIM nem o SAB_V1 |
 | Resolução (`so=resolucao`, aberta pela outra conversa) | Rodando desde 22h38 (MODIS Terra, Aqua e MOD16 com amostra de 12 meses) | `pesquisa/resultados_resolucao/RESULTADOS.md` | — |
 | Painel e resumo | Atualizados sozinhos a cada 3 h | `registro/PAINEL_FILA.md`, `registro/RESUMO_RESULTADOS.md` | — |
 
-Se a fase A falhar: ler o LOG, achar a causa, propor a correção e **pedir o "pode"** antes de mudar código ou disparar de
+**O que a fase A mostrou** (lido em `pesquisa/resultados_alternativas/fase_a.csv` e `FASE_A.md`, 2026 até 23/11, fora
+da amostra):
+- **Nenhuma proposta.** O caso mais perto foi o RK nas automáticas do Centro-Oeste (94 estações): a mediana do |viés|
+  por estação cai de 22,3% (FR) para 18,3%, ou seja −4,1 pontos (IC −7,5 a −0,8). Mas o p de Holm foi 0,69, e o caso não
+  passa.
+- **Radiação solar (convencionais, 49 estações):** o fator regional fora da amostra piora a estação típica. No Brasil,
+  a mediana vai de 3,2% (F0) para 4,3% (FR). No Norte (9 estações), vai de 2,5% para 5,0%, enquanto o conjunto do Norte
+  melhora de 5,0% para 1,4%. É o mesmo padrão da contradição E2 × D36: o fator acerta a soma regional e erra as estações.
+  Isso reforça o padrão "sem fator" na radiação.
+- **Precipitação, frequência e dias fortes (só relatado):**
+  - Sem correção, o SAB tem dias ≥ 1 mm demais: +12,6 pp nas convencionais e +12,3 pp nas automáticas.
+  - Nos dias com ≥ 30 mm na estação, o SAB subestima de 60% a 65%.
+  - Os fatores não mexem nisso. QM e LOCI zeram o erro de frequência e reduzem a subestimativa dos dias fortes para
+    50–58%.
+  - Ponto contra pixel de 0,1° explica parte da subestimativa. É candidato natural para o D35 de extremos e o SAB_V2,
+    com emenda própria.
+- **ANA no Sul (45 estações, independente):**
+  - O fator regional treinado no INMET de 2026 piora a ANA. O |viés| do conjunto vai de 3,8% para 7,1%, e a mediana por
+    estação de 17,1% para 18,4%.
+  - Não é o fator da V1.8 (o D32 confirmou a V1.8 no Sul), mas merece conferência no passo 3.
+- **Poucas estações completas em 2026:** 60 convencionais na precipitação, 49 na radiação e 61 no vento. Por isso vários
+  estratos ficaram com menos de 10 e não decidiram.
+
+Se precisar rodar a fase A de novo (por exemplo, depois da E3): ler o LOG, achar a causa, propor a correção e **pedir o "pode"** antes de mudar código ou disparar de
 novo. Ela lê a E0 nos pontos do cache da cascata (artefato `grandes/cascata/v2/E0/<versão>`); se o cache não vier,
 lê no Earth Engine por `reduceRegions` (só leitura, nada exportado). Como referência (`CASC`), lê a E1 e a E2, e a E3 só se
 `E3.md` já existir quando ela chegar nesse ponto.
@@ -66,7 +89,7 @@ lê no Earth Engine por `reduceRegions` (só leitura, nada exportado). Como refe
 1. Em 03/12: ler os comentários da issue #25, `E3.md`/`E4.md`/`E5.md`, `FASE_A.md` e, se a sequência já tiver chegado
    lá, `DECISAO_V18.md` e `V18E.md`.
 2. **"Pode gravar"** no SAB_V1 (passo 4 do plano: simulação final, K16, D5/D6): só com autorização explícita.
-3. **Fase B** dos modelos alternativos (levar à grade o que a fase A propuser): precisa de novo "pode" depois de ler `FASE_A.md`.
+3. **Fase B** dos modelos alternativos: a fase A **não propôs nada**, então não há o que levar à grade por enquanto. Ler `FASE_A.md` e decidir se vale a fase A2 (novas fontes) ou um D35 de extremos com QM/LOCI (dias fortes e frequência).
 4. Depois da E5 o encadeamento desliga sozinho (`pos_e5_desligar`) e o painel a cada 3 h para junto. Decidir se quer
    manter só o painel.
 5. Conferir (não é decisão): "5.570 municípios" na página × 5.506 polígonos GAUL no painel.
