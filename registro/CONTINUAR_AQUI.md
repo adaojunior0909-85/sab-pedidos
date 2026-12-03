@@ -1,7 +1,7 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
-## 03/12, 17h10 (Brasília): página de pedido, visual 2026.12.03e; falta colar no Apps Script e o DOI da base
-- Metodologia no fim, autor no rodapé, portas centralizadas, textos justificados, "Média de El Niño forte" (ver `registro/AUDITORIA_PROJETO.md`, 17h10).
+## 03/12, 17h03 (Brasília): página de pedido, visual 2026.12.03e; falta colar no Apps Script e o DOI da base
+- Metodologia no fim, autor no rodapé, portas centralizadas, textos justificados, "Média de El Niño forte" (ver `registro/AUDITORIA_PROJETO.md`, 17h03).
 - Falta o responsável mandar o DOI da base (não há no repositório) para entrar no rodapé ao lado do nome dele.
 - Pontos de volta: ramo `pagina-antes-2026-12-03e` (= 2026.12.03d), `pagina-antes-2026-12-03d` (= 03c), `pagina-antes-2026-12-03c` (= 03b), `pagina-antes-2026-12-03` (= 11h40). A versão fica num comentário no rodapé do HTML.
 
