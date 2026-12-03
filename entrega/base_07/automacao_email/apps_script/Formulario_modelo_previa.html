@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- SAB: PÁGINA DE PEDIDO (App da Web do Apps Script). Versão 2026.12.01 (visual 2026.12.03d: guia de leitura em faixa própria com conta e exemplo, tabela mais larga, climatologia com as três variáveis, metodologia aberta em cartões; 2026.12.03c no ramo pagina-antes-2026-12-03d; 2026.12.03b no ramo pagina-antes-2026-12-03c; a anterior está no ramo pagina-antes-2026-12-03).
+<!-- SAB: PÁGINA DE PEDIDO (App da Web do Apps Script). Versão 2026.12.01 (visual 2026.12.03e: metodologia no fim, autor no rodapé, portas centralizadas, textos justificados; 2026.12.03d no ramo pagina-antes-2026-12-03e; visual 2026.12.03d: guia de leitura em faixa própria com conta e exemplo, tabela mais larga, climatologia com as três variáveis, metodologia aberta em cartões; 2026.12.03c no ramo pagina-antes-2026-12-03d; 2026.12.03b no ramo pagina-antes-2026-12-03c; a anterior está no ramo pagina-antes-2026-12-03).
      NÃO EDITE o Formulario.html: ele é gerado deste modelo por montar_pagina_pedido.py, que põe a lista de municípios
      do GAUL 2025 no lugar do marcador da variável MUNICIPIOS. A variável CONFIG é preenchida pelo Codigo.gs (configPagina_). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +54,7 @@ select, input, textarea { max-width: 100%; }
   /* 2026.12.03d: coluna da tabela mais larga (1,25 : 1) sem encolher o mapa; embaixo, o guia de leitura numa faixa
      própria e a metodologia aberta, em cartões */
   .hero-in { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 36px; row-gap: 16px;
-    grid-template-areas: "texto texto" "mapa ." "mapa portas" "mapa agora" "mapa ." "guia guia" "metodo metodo"; grid-template-rows: auto 1fr auto auto 1fr auto auto; }   /* portas e tabela centralizadas na altura do mapa (03/12) */
+    grid-template-areas: "texto texto" "mapa ." "mapa portas" "mapa agora" "mapa ." "guia guia"; grid-template-rows: auto 1fr auto auto 1fr auto; }   /* portas e tabela centralizadas na altura do mapa (03/12) */
   .hero-texto { grid-area: texto; justify-items: center; margin-bottom: 12px; }
   .hero-texto .numeros { width: 100%; max-width: 760px; justify-self: center; }
   .hero .hero-texto p.sub { max-width: none; white-space: nowrap; text-wrap: nowrap; }   /* computador: subtítulo numa linha só */
@@ -62,7 +62,6 @@ select, input, textarea { max-width: 100%; }
   .hero-mapa { grid-area: mapa; }
   .mapa-agora { grid-area: agora; align-self: start; }
   .guia { grid-area: guia; }
-  .metodo { grid-area: metodo; }
 }
 .hero-portas { display: grid; gap: 16px; }
 .hero-texto { display: grid; gap: 16px; justify-items: start; text-align: left; }
@@ -92,7 +91,7 @@ select, input, textarea { max-width: 100%; }
 .guia-cab .ico { width: 22px; height: 22px; color: #9fd6b6; }
 .guia-cab b { font-size: 0.95rem; color: #ffffff; }
 .guia-cab .guia-tag { margin-left: auto; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #9fd6b6; white-space: nowrap; }
-.guia-item p { margin: 0; }
+.guia-item p { margin: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .guia-item .guia-conta { font-weight: 600; color: #ffffff; }
 .guia-item .guia-ex { font-size: 0.76rem; color: #b9cfdf; border-top: 1px solid rgb(255 255 255 / 0.12); padding-top: 6px; }
 .guia-item .guia-ex:empty { display: none; }
@@ -113,7 +112,10 @@ select, input, textarea { max-width: 100%; }
 .roni-leg { display: flex; justify-content: space-between; font-size: 0.66rem; color: #b9cfdf; }
 .roni small { font-size: 0.68rem; }
 /* metodologia e fontes sempre à vista, em cartões (2026.12.03d; antes, um botão "Metodologia e fontes" que abria um texto) */
-.metodo { display: grid; gap: 10px; width: 100%; margin-top: 12px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 0.16); }
+/* 2026.12.03e: metodologia no fim da página, numa faixa escura como o topo, antes do rodapé */
+.metodo-faixa { margin-top: 40px; color: #f2f7f4; background: linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 58%, var(--hero-3) 100%);
+  padding: 28px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); }
+.metodo { display: grid; gap: 12px; width: 100%; max-width: 1180px; margin: 0 auto; }
 .metodo-tit, .guia-tit { margin: 0; text-align: center; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9fd6b6; }
 .metodo-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 @media (min-width: 640px) { .metodo-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -122,9 +124,9 @@ select, input, textarea { max-width: 100%; }
   border: 1px solid rgb(255 255 255 / 0.12); font-size: 0.8rem; line-height: 1.45; color: #c9dbe8; text-align: left; }
 .metodo-item .guia-cab b { font-size: 0.86rem; }
 .metodo-item .guia-cab .ico { width: 18px; height: 18px; }
-.metodo-item p { margin: 0; } .metodo-item a { color: #9fd6b6; } .metodo-item i { font-style: italic; }
+.metodo-item p { margin: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; } .metodo-item a { color: #9fd6b6; } .metodo-item i { font-style: italic; }
 .mapa-agora td span.pal { font-size: 0.66rem; font-weight: 600; }
-.mapa-agora .destaque { font-size: 0.86rem; line-height: 1.4; color: #ffffff; }
+.mapa-agora .destaque { font-size: 0.86rem; line-height: 1.4; color: #ffffff; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .lista-vars summary { cursor: pointer; font-size: 0.86rem; font-weight: 600; color: var(--accent); }
 .lista-vars ul { margin: 8px 0 0; padding-left: 18px; columns: 2 220px; font-size: 0.86rem; color: var(--ink); }
 .versao { font-size: 0.72rem; }
@@ -153,7 +155,7 @@ select, input, textarea { max-width: 100%; }
 .mapa-agora .rot { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #9fd6b6; }
 .mapa-agora ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
 .mapa-agora li::before { content: "● "; color: var(--cor, #ffffff); }
-.mapa-agora small { color: #a9c1d3; }
+.mapa-agora small { color: #a9c1d3; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .mapa-agora table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
 .mapa-agora th, .mapa-agora td { padding: 4px 7px; text-align: center;   /* valores centralizados nas colunas; a 1ª (regiões) fica à esquerda (03/12) */
   border-bottom: 1px solid rgb(255 255 255 / 0.1); }
@@ -192,7 +194,7 @@ select, input, textarea { max-width: 100%; }
 .numero span { font-size: 0.8rem; color: #c9dbe8; }
 /* as duas portas do SAB: pedido por e-mail (aqui) e painel interativo (mapas e gráficos) */
 .caminhos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
-.caminho { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 16px; border-radius: 14px;
+.caminho { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 12px 16px; border-radius: 14px;
   background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.25); color: #ffffff; text-decoration: none; }
 .caminho b { display: block; font-size: 0.98rem; }
 .caminho small { display: block; font-size: 0.82rem; color: #c9dbe8; margin-top: 2px; }
@@ -423,15 +425,15 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
       </div>
     </div>
     <div class="hero-portas">
-      <!-- duas portas: esta página recebe os arquivos por e-mail; o painel mostra mapas e gráficos na hora -->
+      <!-- duas portas: esta página recebe os arquivos por e-mail; o painel mostra mapas e gráficos -->
       <div class="caminhos">
         <div class="caminho atual" aria-current="page">
           <svg class="ico" aria-hidden="true"><use href="#i-envelope"/></svg>
-          <span><b>Receber os dados</b><small>Você está aqui: escolha abaixo e os arquivos chegam por e&#8209;mail.</small></span>
+          <span><b>Receber os dados</b><small>Escolha abaixo e os arquivos chegam por e&#8209;mail.</small></span>
         </div>
         <a class="caminho" href="https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab" target="_blank" rel="noopener">
           <svg class="ico" aria-hidden="true"><use href="#i-mapa"/></svg>
-          <span><b>Ver mapas e gráficos na hora</b><small>Painel interativo do SAB, em outra aba →</small></span>
+          <span><b>Ver mapas e gráficos</b><small>Painel interativo do SAB, em outra aba →</small></span>
         </a>
       </div>
     </div>
@@ -479,23 +481,6 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
         <p class="guia-ex" id="guia-anom-ex"></p>
       </div>
     </div>
-    </section>
-    <section class="metodo" aria-labelledby="metodo-tit">
-      <h2 class="metodo-tit" id="metodo-tit">Metodologia e fontes</h2>
-      <div class="metodo-grade">
-        <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-camadas"/></svg><b>Bases de dados</b></div>
-          <p>1961–2025: BR-DWGD (Xavier et al., 2022), complementado pelo ERA5-Land (Muñoz-Sabater et al., 2021), em grade de 0,1°. 2026: ERA5-Land calibrado pelo SAB. Próximos dias: previsão do GFS (NOAA/NCEP).</p></div>
-        <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><b>Climatologia</b></div>
-          <p>Média de 1961–2025 (65 anos) nos mesmos dias do ano, ponto a ponto. Não é a normal climatológica da OMM, que usa 30 anos.</p></div>
-        <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-poligono"/></svg><b>Regiões e anomalia</b></div>
-          <p>Cada região é a média de todos os pontos de 0,1° dos seus estados (regiões do IBGE). Precipitação: anomalia (%) = (total do período ÷ climatologia do mesmo período − 1) × 100. Temperaturas: média das diferenças (°C). Nos mapas, onde a climatologia da precipitação é menor que 0,5 mm/dia, a base é 0,5 mm/dia. A tabela destaca anomalias a partir de ±20% (precipitação) e ±0,5 °C (temperaturas).</p></div>
-        <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-termo"/></svg><b>El Niño / La Niña</b></div>
-          <p>Índice Oceânico Niño Relativo, RONI (CPC/NOAA; L’Heureux et al., 2024), com as classes do CPC: fraco a partir de ±0,5 °C, moderado de ±1,0, forte de ±1,5 e muito forte de ±2,0 °C. Composto de El Niño forte: média dos anos de 1961–2025 com RONI ≥ +1,5 °C no mês central do período.</p></div>
-        <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><b>Validação</b></div>
-          <p>SAB × 626 estações do INMET (1961–2026): temperatura máxima do ar com erro médio absoluto de 0,3 °C por dia; precipitação mensal com erro de 27 mm (viés de −2,9%). Essas estações entram na base de 1961–2025, então a comparação não é independente. <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d23/RESULTADOS.md" target="_blank" rel="noopener">Ver a validação</a></p></div>
-        <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg><b>Dados abertos</b></div>
-          <p>Os números da tabela são recalculados todo dia às 17h37. <a href="https://raw.githubusercontent.com/adaojunior0909-85/sab-pedidos/validacoes-2/pesquisa/dados/capa_anomalia/resumo.json" target="_blank" rel="noopener">Baixar os números (resumo.json)</a> · <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/capa_anomalia.py" target="_blank" rel="noopener">código do cálculo</a></p></div>
-      </div>
     </section>
   </div>
 </header>
@@ -656,11 +641,32 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
   </aside>
 </main>
 
+<div class="metodo-faixa">
+    <section class="metodo" aria-labelledby="metodo-tit">
+      <h2 class="metodo-tit" id="metodo-tit">Metodologia e fontes</h2>
+      <div class="metodo-grade">
+        <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-camadas"/></svg><b>Bases de dados</b></div>
+          <p>1961–2025: BR-DWGD (Xavier et al., 2022), complementado pelo ERA5-Land (Muñoz-Sabater et al., 2021), em grade de 0,1°. 2026: ERA5-Land calibrado pelo SAB. Próximos dias: previsão do GFS (NOAA/NCEP).</p></div>
+        <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><b>Climatologia</b></div>
+          <p>Média de 1961–2025 (65 anos) nos mesmos dias do ano, ponto a ponto. Não é a normal climatológica da OMM, que usa 30 anos.</p></div>
+        <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-poligono"/></svg><b>Regiões e anomalia</b></div>
+          <p>Cada região é a média de todos os pontos de 0,1° dos seus estados (regiões do IBGE). Precipitação: anomalia (%) = (total do período ÷ climatologia do mesmo período − 1) × 100. Temperaturas: média das diferenças (°C). Nos mapas, onde a climatologia da precipitação é menor que 0,5 mm/dia, a base é 0,5 mm/dia. A tabela destaca anomalias a partir de ±20% (precipitação) e ±0,5 °C (temperaturas).</p></div>
+        <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-termo"/></svg><b>El Niño / La Niña</b></div>
+          <p>Índice Oceânico Niño Relativo, RONI (CPC/NOAA; L’Heureux et al., 2024), com as classes do CPC: fraco a partir de ±0,5 °C, moderado de ±1,0, forte de ±1,5 e muito forte de ±2,0 °C. Média de El Niño forte (composto): média, nos mesmos dias do ano, dos anos de 1961–2025 com RONI ≥ +1,5 °C no mês central do período; mostra o que costuma acontecer num El Niño forte.</p></div>
+        <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><b>Validação</b></div>
+          <p>SAB × 626 estações do INMET (1961–2026): temperatura máxima do ar com erro médio absoluto de 0,3 °C por dia; precipitação mensal com erro de 27 mm (viés de −2,9%). Essas estações entram na base de 1961–2025, então a comparação não é independente. <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d23/RESULTADOS.md" target="_blank" rel="noopener">Ver a validação</a></p></div>
+        <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg><b>Dados abertos</b></div>
+          <p>Os números da tabela são recalculados todo dia às 17h37. <a href="https://raw.githubusercontent.com/adaojunior0909-85/sab-pedidos/validacoes-2/pesquisa/dados/capa_anomalia/resumo.json" target="_blank" rel="noopener">Baixar os números (resumo.json)</a> · <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/capa_anomalia.py" target="_blank" rel="noopener">código do cálculo</a></p></div>
+      </div>
+    </section>
+</div>
+
 <footer>
   <b>SAB · Sistema Agrometeorológico Brasileiro</b>
   <span>Universidade Tecnológica Federal do Paraná (UTFPR), Pato Branco</span>
   <span>Dúvidas: responda ao e-mail de entrega.</span>
-  <span class="versao">Página versão 2026.12.03d</span>
+  <span>Autor e desenvolvedor da base de dados: <strong>Adão Alves Rodrigues Junior</strong></span>
+  <!-- página versão 2026.12.03e -->
 </footer>
 
 <script>
@@ -695,8 +701,8 @@ var MUNICIPIOS = __MUNICIPIOS__;
   }
   // palavras nas pontas da legenda (03/12): o leigo lê "mais seco / mais chuvoso" sem precisar dos números
   function pontas(v, dif) {
-    if (v === 'precipitacao') return dif ? ['negativa · mais seco', '≈ climatologia', 'positiva · mais chuvoso'] : ['menos precipitação', '', 'mais precipitação'];
-    return dif ? ['negativa · mais frio', '≈ climatologia', 'positiva · mais quente'] : ['mais frio', '', 'mais quente'];
+    if (v === 'precipitacao') return dif ? ['negativa · mais seco', '', 'positiva · mais chuvoso'] : ['menos precipitação', '', 'mais precipitação'];
+    return dif ? ['negativa · mais frio', '', 'positiva · mais quente'] : ['mais frio', '', 'mais quente'];
   }
   function legenda(x, f, sinal, rot, pt) {
     document.getElementById('leg-pontas-' + x).innerHTML = (pt || []).map(function (t) { return '<span>' + t + '</span>'; }).join('');
@@ -879,7 +885,7 @@ var MUNICIPIOS = __MUNICIPIOS__;
     if (en) h += medidor(en);
     if (frase) h += '<p class="destaque"><b>Maior anomalia regional:</b> ' + frase + '</p>';
     h += '<table><thead><tr><th>' + NOME[v] + '</th><th>' + (prev ? 'Previsão' : '2026') + '</th>'
-      + (E ? '<th>Composto El Niño forte*</th>' : '') + '<th>Climatologia 1961–2025</th></tr></thead><tbody>';
+      + (E ? '<th>Média de El Niño forte*</th>' : '') + '<th>Climatologia 1961–2025</th></tr></thead><tbody>';
     Object.keys(J.regioes).forEach(function (n) {
       var g = J.regioes[n], ge = E ? E.regioes[n] : null, a = g[campo], b = ge ? ge[campo] : null;
       var fora = b !== null && a !== null && a * b < 0 && Math.abs(a) >= lim && Math.abs(b) >= lim;
@@ -891,9 +897,9 @@ var MUNICIPIOS = __MUNICIPIOS__;
     var ge_ = (R.gerado_em || '').split(' ');
     if (ge_[0]) h += '<small>Atualizado em ' + dm(ge_[0]) + (ge_[1] ? ' às ' + ge_[1].replace(':', 'h') : '') + ' (todo dia às 17h37).</small>';
     h += '<small>Em cima, o valor; embaixo, a anomalia em relação à climatologia 1961–2025 dos mesmos dias' + (pr ? ' (%).' : ' (°C).')
-      + (algumFora ? ' “fora do padrão”: em 2026 a anomalia tem sinal contrário ao do composto de El Niño forte.' : '') + '</small>';
+      + (algumFora ? ' “fora do padrão”: em 2026 a anomalia tem sinal contrário ao da média dos anos de El Niño forte.' : '') + '</small>';
     if (E) {
-      h += '<small>* Composto: média de ' + E.anos.join(', ').replace(/, (\d+)$/, ' e $1') + ', anos com RONI ≥ +1,5 °C em '
+      h += '<small>* Média de El Niño forte (composto): média de ' + E.anos.join(', ').replace(/, (\d+)$/, ' e $1') + ', anos com RONI ≥ +1,5 °C em '
         + MESX[(E.mes_central || 1) - 1] + ' (mês central do período).</small>';
     }
     h += '<small>' + (prev ? '' : 'Os dias depois de ' + dm(J.fim) + ' ainda são previsão. ')
