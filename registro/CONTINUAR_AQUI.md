@@ -1,5 +1,14 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+
+## 03/12, 18h28 (Brasília): ANÁLISES DOS DADOS (sequência da V1.8 e MODIS); só esperar, nada à mão
+- **Sequência da V1.8 (detalhe na seção de 09h58 abaixo):** `v18s_ensaio` ok (12h51–12h54), `v18s_asset` ok (12h54–17h16, SAB_SIM), `v18s_testes` ok (17h17–17h45), `metricas_completas` rodando desde 17h45. Faltam `d36_litoral`, `k17`, `k19` (só fora da janela do motor; a K19 deve começar depois de 00h30), K1–K7 (5 partes) e `fim_sequencia_v18s`. Previsão do resumo na issue #25: manhã de 04/12. Nenhuma falha até agora (as de 05h37/05h42 na issue #25 são da V18E de manhã, já resolvidas).
+- **Resolução (ficha 11):** fechada em 03/12 14h37 com o que já mediu (cartão "Fechar com o que há").
+- **MODIS Terra e MOD16 na resolução nativa (pedido "Faça o máximo de testes possíveis", 14h40):** depois do `fim_sequencia_v18s`, a fila dispara sozinha `resolucao_modis` (opção 1, exportação em lote para o Drive; opção 2, quadrados de 2°; commit 3f7685a) e, quando ela ficar ok, `resolucao_appeears` (opção 3, AppEEARS da NASA; commit d2b9c85). Achado corrigido: a média nativa de uma banda ficava vazia por nome trocado (`sensibilidade_resolucao.agregar_nativa`).
+- **Segredos Earthdata:** o responsável cadastrou `EARTHDATA_USERNAME` e `EARTHDATA_PASSWORD` no repositório (14h49); teste de login ok às 14h51 (run 47166967848; nada impresso). A conta nunca vai para arquivo ou chat.
+- **Branch `precipitacao-v18` (ficha 10):** `sab_pedido.py` 2026.12.04 em rascunho (commit 2b69f8e), sem PR; falta a mesma troca no painel. PR só com o "pode".
+- **Esperam o "pode":** gravar a V1.8 no SAB_V1, o PR do `precipitacao-v18`, as rodadas do SAB_V2.
+- Todas as ações estão em `registro/AUDITORIA_PROJETO.md` (linhas de 03/12).
 ## 03/12, 18h15 (Brasília): página de pedido 2026.12.03i (quadro de validação); falta colar no Apps Script
 - Quadro de validação na metodologia (ver `registro/AUDITORIA_PROJETO.md`, 18h15). Quando a V1.8 for gravada, trocar a parte de 2026 pelos números da versão gravada.
 - `registro/ESTATISTICAS.md` está desatualizado (30/11, 48 ⏳ de testes já concluídos: D23, D12/D13/D14 V4, D17, D21, cascata). Atualizar com o "pode" do responsável.
