@@ -135,7 +135,7 @@ console.log(JSON.stringify(out));await b.close();})();
                     if E_:
                         partes += [val(E_['regioes'][n][cv]), dif(E_['regioes'][n][campo])]
                     partes.append(val(g[cn]))
-                    padrao = re.escape(n) + r'\s*(fora do padrão)?\s*' + r'\s*'.join(re.escape(p) for p in partes)
+                    padrao = re.escape(n) + r'\s*(fora do padrão)?\s*' + r'(?:\s*mais \w+)?\s*'.join(re.escape(p) for p in partes)  # 03/12: palavra após a diferença
                     ok(re.search(padrao, x['agora']) is not None, f'{rot}: {n} = {" | ".join(partes)} (valor, diferença, El Niño forte, normal)')
                 if J.get('el_nino'):
                     ok(all(str(a) in x['agora'] for a in J['el_nino']['anos']), f'{rot}: anos de El Niño forte na caixa')

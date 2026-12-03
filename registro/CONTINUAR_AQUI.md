@@ -1,5 +1,10 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 03/12, 15h50 (Brasília): página de pedido, visual 2026.12.03b (explicações), falta colar no Apps Script
+- O responsável colou a versão das 11h40 (88466cc) e pediu explicações para leigos e cientistas (itens 1 a 14, ver `registro/AUDITORIA_PROJETO.md`).
+- **Ponto de volta:** ramo `pagina-antes-2026-12-03` = versão das 11h40. Para voltar, colar o `Formulario.html` desse ramo: https://raw.githubusercontent.com/adaojunior0909-85/sab-pedidos/pagina-antes-2026-12-03/entrega/base_07/automacao_email/apps_script/Formulario.html
+- Pendentes que ele pode decidir: contorno das 5 regiões nos mapas (mexe na rotina das 17h37), contato antes do pedido e "como citar" no rodapé (precisa do e-mail e do texto dele).
+
 ## 03/12, 11h40 (Brasília): capa da página de pedido auditada e corrigida (falta colar no Apps Script)
 - 11h14: legenda do mapa e valores da tabela centralizados. 11h40: os 12 itens da auditoria (ver `registro/AUDITORIA_PROJETO.md`): tabela segue a aba Normal (normal anual por região), cabeçalhos e notas claros, RONI oficial × estimativa, unidades nas legendas, coluna da direita centralizada.
 - A rotina da capa (17h37) passa a gravar `normal_anual` e `enso.cpc` no `resumo.json` (emenda 6, só apresentação). Conferir no primeiro dia que o resumo saiu com esses campos e que a página mostra "oficial do CPC/NOAA".
