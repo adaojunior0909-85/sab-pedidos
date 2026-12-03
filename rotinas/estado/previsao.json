@@ -1,11 +1,11 @@
 {
  "rotina": "previsao",
- "quando": "02/12/2026 12:37",
- "situacao": "ok",
+ "quando": "03/12/2026 17:11",
+ "situacao": "conferir",
  "resumo": [
-  "fotografia de 2026-12-02: 23 dias GFS (2026-11-24 a 2026-12-16) e a persistência (2026-11-23)",
-  "0 dia(s) previsto(s) conferido(s) nesta execução",
-  "ainda nenhum dia previsto virou ERA5 (o primeiro resultado sai em cerca de uma semana)"
+  "fotografia de 2026-12-03: 23 dias GFS (2026-11-25 a 2026-12-17) e a persistência (2026-11-24)",
+  "9 dia(s) previsto(s) conferido(s) nesta execução",
+  "tabelas completas em rotinas/resultados/previsao/ACERTO.md"
  ],
  "pasta": "rotinas/resultados/previsao/",
  "detalhes": {}

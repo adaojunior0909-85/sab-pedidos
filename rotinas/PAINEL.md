@@ -1,13 +1,13 @@
 # Painel de controle das rotinas automáticas do SAB
 
-Atualizado em 02/12/2026 17:09 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
+Atualizado em 03/12/2026 17:11 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
 
 | Rotina | Quando roda | Última execução | Situação | Resumo |
 |---|---|---|---|---|
 | Conferência da gravação (o motor gravou?) | toda segunda-feira, 14h29 | 01/12/2026 04:50 | ✅ | 349 dias de 2026 (327 ERA5 até 2026-11-23, 22 GFS até 2026-12-15); dia 2026-12-01 gravado há 20 h; versões {'V1.7': 349}; histórico intocado |
 | RONI do mês (02_auditoria_roni_cpc.py) | todo dia 11, 10h23 | 24/11/2026 21:14 | ✅ | asset RONI_CPC_v6 regravado e conferido (921 estações) |
 | K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 26/11/2026 20:02 | 👀 | 345 dias de 2026 (até 2026-12-11); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK |
-| Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 02/12/2026 12:37 | ✅ | fotografia de 2026-12-02: 23 dias GFS (2026-11-24 a 2026-12-16) e a persistência (2026-11-23) |
+| Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 03/12/2026 17:11 | 👀 | fotografia de 2026-12-03: 23 dias GFS (2026-11-25 a 2026-12-17) e a persistência (2026-11-24) |
 | Conferência final (validações, escoamento e K26 de 1961 até a previsão) | de 2 em 2 horas, 10h17 a 20h17, até a fila acabar (depois desliga sozinha) | 02/12/2026 17:09 | 👀 | 17 de 17 tarefas prontas; TERMINOU: leia o CONFERENCIA_FINAL.md |
 | Piloto da previsão estendida (Tmin e Tmax) | dias 3 e 17, 08h17 | 24/11/2026 20:19 | ✅ | 1 emissão(ões); a última em 2026-11-16 |
 
@@ -41,11 +41,11 @@ Atualizado em 02/12/2026 17:09 (Brasília). Cada rotina roda sozinha no GitHub A
 
 ### Acerto da previsão GFS (1 a 15 dias)
 
-✅ 02/12/2026 12:37 (Brasília)
+👀 03/12/2026 17:11 (Brasília)
 
-- fotografia de 2026-12-02: 23 dias GFS (2026-11-24 a 2026-12-16) e a persistência (2026-11-23)
-- 0 dia(s) previsto(s) conferido(s) nesta execução
-- ainda nenhum dia previsto virou ERA5 (o primeiro resultado sai em cerca de uma semana)
+- fotografia de 2026-12-03: 23 dias GFS (2026-11-25 a 2026-12-17) e a persistência (2026-11-24)
+- 9 dia(s) previsto(s) conferido(s) nesta execução
+- tabelas completas em rotinas/resultados/previsao/ACERTO.md
 - Resultados: `rotinas/resultados/previsao/`
 
 ### Conferência final (validações, escoamento e K26 de 1961 até a previsão)
