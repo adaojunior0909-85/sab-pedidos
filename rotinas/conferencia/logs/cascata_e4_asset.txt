@@ -1,0 +1,133 @@
+
+===== 02/12/2026 23:39 (Brasília), tentativa 1 =====
+código: commit 67556f0cc9921b46625d4b9c6114a418dbf6068f | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)
+   criado IMAGE_COLLECTION: projects/clima-492922/assets/SAB_SIM/E4
+   E4: 0 de 350 dias prontos; 1 tarefas ativas
+   E4: 300 exportações enviadas
+   E4: 4 de 350 dias prontos; 296 tarefas ativas
+   E4: 50 exportações enviadas
+   E4: 11 de 350 dias prontos; 339 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 15 de 350 dias prontos; 335 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 20 de 350 dias prontos; 330 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 25 de 350 dias prontos; 325 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 29 de 350 dias prontos; 321 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 34 de 350 dias prontos; 316 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 38 de 350 dias prontos; 312 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 44 de 350 dias prontos; 306 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 49 de 350 dias prontos; 301 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 54 de 350 dias prontos; 296 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 60 de 350 dias prontos; 290 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 65 de 350 dias prontos; 285 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 68 de 350 dias prontos; 282 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 71 de 350 dias prontos; 279 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 74 de 350 dias prontos; 276 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 79 de 350 dias prontos; 271 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 83 de 350 dias prontos; 267 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 89 de 350 dias prontos; 261 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 93 de 350 dias prontos; 257 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 99 de 350 dias prontos; 251 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 106 de 350 dias prontos; 244 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 112 de 350 dias prontos; 238 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 118 de 350 dias prontos; 232 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 124 de 350 dias prontos; 226 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 129 de 350 dias prontos; 221 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 133 de 350 dias prontos; 217 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 141 de 350 dias prontos; 209 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 145 de 350 dias prontos; 205 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 152 de 350 dias prontos; 198 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 157 de 350 dias prontos; 192 tarefas ativas
+   E4: 1 exportações enviadas
+   E4: 164 de 350 dias prontos; 187 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 169 de 350 dias prontos; 182 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 174 de 350 dias prontos; 177 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 179 de 350 dias prontos; 172 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 185 de 350 dias prontos; 166 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 191 de 350 dias prontos; 160 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 197 de 350 dias prontos; 154 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 203 de 350 dias prontos; 148 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 209 de 350 dias prontos; 142 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 215 de 350 dias prontos; 136 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 222 de 350 dias prontos; 129 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 228 de 350 dias prontos; 123 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 233 de 350 dias prontos; 118 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 240 de 350 dias prontos; 111 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 244 de 350 dias prontos; 107 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 251 de 350 dias prontos; 100 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 254 de 350 dias prontos; 96 tarefas ativas
+   E4: 1 exportações enviadas
+   E4: 260 de 350 dias prontos; 92 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 268 de 350 dias prontos; 84 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 273 de 350 dias prontos; 79 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 279 de 350 dias prontos; 73 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 287 de 350 dias prontos; 65 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 292 de 350 dias prontos; 59 tarefas ativas
+   E4: 1 exportações enviadas
+   E4: 300 de 350 dias prontos; 53 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 307 de 350 dias prontos; 46 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 314 de 350 dias prontos; 39 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 320 de 350 dias prontos; 33 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 328 de 350 dias prontos; 25 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 336 de 350 dias prontos; 17 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 346 de 350 dias prontos; 7 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 348 de 350 dias prontos; 5 tarefas ativas
+   E4: 0 exportações enviadas
+   E4: 350 de 350 dias prontos; 0 tarefas ativas
+✅ E4 (escoamento): 350 dias no projects/clima-492922/assets/SAB_SIM/E4
