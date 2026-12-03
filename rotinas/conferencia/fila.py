@@ -374,11 +374,41 @@ TAREFAS = [
          ('k3', 'K3a,K3b', 150, 'prazos dentro da faixa (K3a) e janela da precipitação (K3b)'),
          ('k7', 'K7', 90, 'temperatura máxima da previsão com a matriz V1 (K7)'))]
 
+# [03/12/2026 ~09h50, pedido do responsável: "Deixa tudo atualizado no GitHub, tudo automatizado lá tbm, avisar somente
+# se der erro e ou terminar"] SEQUÊNCIA AUTOMÁTICA PÓS-V18E. Quando a v18e_testes fica ok, a própria fila (gancho no fim
+# de cada tarefa, abaixo) e o encadeamento a cada 3 h disparam a cadeia SEQ_V18S (linha autorizada em
+# rotinas/conferencia/encadeamento.json). Nela cada passo só começa se o anterior ficou ok (depois_de_ok); falha para a
+# cadeia e avisa na issue #25; o último passo comenta o resumo e desliga o encadeamento de novo. Fora dela: gravar no
+# SAB_V1, o PR do sab_pedido, cancelar a resolução e o SAB_V2 (esperam o "pode" do responsável).
+# K17 e K19 rodam COMO ESTÃO (somente leitura; trava delas mesmas), fora da janela do motor (fora_motor_min).
+TAREFAS += [
+    {'id': 'd36_litoral', 'nome': 'D36 refeito com o litoral novo, só para o registro (decisão 4, 03/12 09h35; sem Earth Engine)',
+     'cmd': PY + ['pesquisa/d36_fator_clima.py'], 'min': 60, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_d36/FATOR_CLIMA.md'},
+    {'id': 'k17', 'nome': 'K17 v4 como está: validação final do SAB (somente leitura)',
+     'cmd': PY + ['rotinas/k17_k19/rodar.py', 'K17'], 'min': 90, 'fora_motor_min': 90, 'so_disparo': True,
+     'resultado': 'rotinas/resultados/k17/'},
+    {'id': 'k19', 'nome': 'K19 v4 como está: auditoria profunda do SAB (somente leitura)',
+     'cmd': PY + ['rotinas/k17_k19/rodar.py', 'K19'], 'min': 200, 'fora_motor_min': 180, 'so_disparo': True,
+     'resultado': 'rotinas/resultados/k19/'},
+    {'id': 'fim_sequencia_v18s', 'nome': 'Fim da sequência pós-V18E: resumo na issue #25 e desligar o encadeamento',
+     'cmd': PY + ['rotinas/conferencia/fim_sequencia.py'], 'min': 5, 'so_disparo': True,
+     'resultado': 'registro/FIM_SEQUENCIA_V18S.md'},
+]
+SEQ_V18S = ['v18s_ensaio', 'v18s_asset', 'v18s_testes', 'd36_litoral', 'k17', 'k19',
+            'k1k7_grade', 'k1k7_k4', 'k1k7_k2k5', 'k1k7_k3', 'k1k7_k7', 'fim_sequencia_v18s']
+# janelas do motor (Brasília), as mesmas da K19 v4: K17 e K19 não começam se a próxima cair antes do fim estimado
+JANELAS_MOTOR = [((5, 50), (8, 30)), ((14, 50), (16, 30)), ((22, 50), (24, 0)), ((0, 0), (0, 30))]
+
 # FILA_SO=id1,id2 roda só essas tarefas (ex.: num branch de teste); nesse modo a fila se chama de novo enquanto
 # faltar alguma e nunca desliga o agendamento
 SO = [x.strip() for x in (os.environ.get('FILA_SO') or '').split(',') if x.strip()]
 if SO:
     TAREFAS = [t for t in TAREFAS if t['id'] in SO]
+if SO == SEQ_V18S:
+    # na sequência pós-V18E, a ordem é a da lista e cada passo depende do anterior ter ficado ok
+    TAREFAS = sorted(TAREFAS, key=lambda t: SO.index(t['id']))
+    TAREFAS = [t if i == 0 else dict(t, depois_de=SO[i - 1], depois_de_ok=True) for i, t in enumerate(TAREFAS)]
 # cada cadeia FILA_SO tem o seu arquivo de estado (duas cadeias rodam juntas sem se atropelar); a leitura junta todos
 # (o arquivo da própria cadeia por último, com prioridade). PARA RODAR DE NOVO uma tarefa 'falhou': gravar
 # {'situacao': 'pendente', 'tentativas': 0} no arquivo DA CADEIA que vai rodá-la; apagar a entrada não basta.
@@ -506,6 +536,8 @@ def pode(t, st, agora, sobra_min):
         return False, f"{', '.join(falhou)} falhou: corrigir e liberar antes"
     if t.get('nao_antes') and agora.strftime('%Y-%m-%d') < t['nao_antes']:
         return False, f"só a partir de {t['nao_antes']}"
+    if t.get('fora_motor_min') and minutos_ate_motor(agora) < t['fora_motor_min']:
+        return False, 'fora do horário (janela do motor)'
     if t['min'] * 1.5 > sobra_min:
         return False, 'não cabe no tempo deste job'
     if t.get('k26'):
@@ -518,6 +550,18 @@ def pode(t, st, agora, sobra_min):
         if t.get('ano2026') and not motor_v17_pronto():
             return False, 'o motor V1.7 ainda não regravou 2026'
     return True, ''
+
+
+def minutos_ate_motor(agora):
+    """Minutos até o início da próxima janela do motor (0 se já está dentro de uma); a mesma conta da K19 v4."""
+    m = agora.hour * 60 + agora.minute
+    melhor = 24 * 60
+    for (h1, m1), (h2, m2) in JANELAS_MOTOR:
+        ini, fim = h1 * 60 + m1, h2 * 60 + m2
+        if ini <= m < fim:
+            return 0
+        melhor = min(melhor, (ini - m) % (24 * 60))
+    return melhor
 
 
 def minutos_ate_janela_k26(agora, ano2026):
@@ -712,6 +756,15 @@ def main():
             aviso_issue.depois_da_tarefa(t['id'], st[t['id']])
         except Exception as x:  # noqa: BLE001
             print('aviso:', x, flush=True)
+        # [03/12 ~09h50] gancho do encadeamento: a tarefa que acabou ok libera na hora as cadeias autorizadas que
+        # esperavam por ela (antes só o encadear.py a cada 3 h fazia isso)
+        if st[t['id']].get('situacao') == 'ok' and os.environ.get('GITHUB_ACTIONS') == 'true':
+            try:
+                import encadear
+                if encadear.encadear(encadear.cadeias(), so_quando=t['id']):
+                    subir(f"Encadeamento: disparado depois de {t['id']} [skip ci]")
+            except Exception as x:  # noqa: BLE001
+                print('encadear:', x, flush=True)
     for t in TAREFAS:
         print(f"   {t['id']}: {st.get(t['id'], {}).get('situacao', 'na fila')} | {pode(t, st, estado.agora(), ORCAMENTO_MIN)[1]}")
     acabou = all(st.get(x['id'], {}).get('situacao') in ('ok', 'falhou') for x in TAREFAS)
@@ -723,14 +776,15 @@ def main():
         # [01/12] disparada fora do horário da K26: em vez de parar, espera a janela abrir (até o fim do orçamento
         # deste job) e chama a fila de novo; o job seguinte começa já dentro da janela, com o orçamento inteiro
         fora = [t for t in TAREFAS if st.get(t['id'], {}).get('situacao') not in ('ok', 'falhou')
-                and pode(t, st, estado.agora(), ORCAMENTO_MIN)[1] == 'fora do horário da K26']
+                and pode(t, st, estado.agora(), ORCAMENTO_MIN)[1].startswith('fora do horário')]
         if not presas and fora:
             # [01/12] confere a cada 5 min (o motor da noite pode terminar antes das 11h)
-            print(f'{[x["id"] for x in fora]} fora do horário da K26: conferindo a cada 5 min.', flush=True)
+            print(f'{[x["id"] for x in fora]} fora do horário (K26 ou janela do motor): conferindo a cada 5 min.',
+                  flush=True)
             while ORCAMENTO_MIN - (time.time() - inicio) / 60 > 15:
                 time.sleep(300)
                 if any(pode(x, st, estado.agora(), ORCAMENTO_MIN)[0] for x in fora):
-                    print(f'{estado.agora():%H:%M}: a K26 já pode começar.', flush=True)
+                    print(f'{estado.agora():%H:%M}: já pode começar.', flush=True)
                     break
             presas = [x['id'] for x in fora]
         if presas:

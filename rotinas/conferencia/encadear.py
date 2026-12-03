@@ -96,14 +96,19 @@ def disparar(so):
     urllib.request.urlopen(req, timeout=60).read()
 
 
-def encadear(cad):
+def encadear(cad, so_quando=None):
+    """Dispara as linhas autorizadas e prontas; devolve a lista do que disparou. so_quando=<tarefa>: só as linhas que
+    esperam essa tarefa (gancho da fila no fim de cada tarefa ok, [03/12]); nesse modo o painel não é mexido."""
     regras = ler(os.path.join(AQUI, 'encadeamento.json'), [])
+    disparados = []
     arq_feito = os.path.join(AQUI, 'encadeado.json')
     feito = ler(arq_feito, {})
     seco = os.environ.get('ENCADEAR_SECO') == '1'
     aguardando = []
     for r in regras:
         alvo = r['disparar']
+        if so_quando and so_quando not in r['quando']:
+            continue
         if alvo in feito or os.path.exists(os.path.join(AQUI, f'fila_estado_{alvo.replace(",", "_")}.json')):
             continue
         est = cad.get(r['cadeia'], {})
@@ -116,12 +121,14 @@ def encadear(cad):
         if prontas and autorizado and not seco:
             disparar(alvo)
             feito[alvo] = {'disparado_em': datetime.now(BRT).strftime('%d/%m/%Y %H:%M'), 'motivo': r.get('motivo', '')}
+            disparados.append(alvo)
             print(f'   ✅ disparado: {alvo}')
-    if not seco:
+    if not seco and (disparados or not so_quando):
         json.dump(feito, open(arq_feito, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    if aguardando:                                                      # o painel mostra o que espera
+    if aguardando and not so_quando:                                    # o painel mostra o que espera
         p = os.path.join(RAIZ, 'registro', 'PAINEL_FILA.md')
         open(p, 'a', encoding='utf-8').write('**Próximos passos planejados:** ' + '; '.join(aguardando) + '.\n')
+    return disparados
 
 
 def resumo_resultados():

@@ -1,5 +1,14 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 03/12, 09h58 (Brasília): SEQUÊNCIA AUTOMÁTICA NO GITHUB depois da V18E (não disparar nada à mão)
+- Pedido do responsável (~09h50): "Deixa tudo atualizado no GitHub, tudo automatizado lá tbm, avisar somente se der erro e ou terminar".
+- Quando a `v18e_testes` ficar ok, a própria fila dispara a cadeia `SEQ_V18S` (`rotinas/conferencia/fila.py`): `v18s_ensaio` → `v18s_asset` → `v18s_testes` → `d36_litoral` → `k17` → `k19` → `k1k7_grade` → `k1k7_k4` → `k1k7_k2k5` → `k1k7_k3` → `k1k7_k7` → `fim_sequencia_v18s`.
+- Cada passo só começa se o anterior ficou ok. Falha: a cadeia para e o bot comenta na issue #25 (mencionando o responsável). Fim: resumo em `registro/FIM_SEQUENCIA_V18S.md` e na issue #25; a `rotina_encadear.yml` é desligada de novo.
+- Reserva: `rotina_encadear.yml` religada (a cada 3 h) só para esta sequência; ela também dispara a linha autorizada de `encadeamento.json` se o gancho falhar.
+- K17 e K19 rodam como estão (código de 03/11, motor V1.0–V1.5; somente leitura), fora da janela do motor (05h50–08h30, 14h50–16h30, 22h50–00h30). Partes ⚠️ por causa da V1.6/V1.7 são esperadas.
+- Para rodar de novo um passo que falhou: corrigir, gravar `{"situacao": "pendente", "tentativas": 0}` no arquivo `fila_estado_v18s_ensaio_..._fim_sequencia_v18s.json` e disparar `so=` com a lista inteira (`SEQ_V18S`), com o "pode" do responsável.
+- **Esperam o "pode" (fora da sequência):** gravar a V1.8 no SAB_V1, o PR do sab_pedido (precipitação, decisão 10), cancelar a resolução (ficha 11), as rodadas do SAB_V2.
+
 > **03/12 05:11 (automático): a cascata E5 terminou. Leia primeiro `registro/RETOMADA_POS_E5.md`** (lista obrigatória, decisões, emendas do D35 e fichas E0–E5).
 
 
@@ -84,10 +93,8 @@ novo. Ela lê a E0 nos pontos do cache da cascata (artefato `grandes/cascata/v2/
 lê no Earth Engine por `reduceRegions` (só leitura, nada exportado). Como referência (`CASC`), lê a E1 e a E2, e a E3 só se
 `E3.md` já existir quando ela chegar nesse ponto.
 
-**Atualização 03/12 ~09h55:** depois da V18E (rodando desde 05h54) e dos testes dela, o Claude dispara
-`so=v18s_ensaio,v18s_asset,v18s_testes` (V1.8 estratificada com transição suave nas divisas, D26, decisão 2 das 09h33;
-resultado em `pesquisa/resultados_cascata/V18S.md`) e `so=d36_fator_clima` (D36 com o litoral novo, só registro, decisão
-4 das 09h35). Decisões de 03/12: `registro/DECISOES_PENDENTES_2026-12-03.md`.
+**Atualização 03/12 ~09h55 (substituída às 09h58):** a V18S e o D36 não são mais disparados à mão: entram na sequência
+automática descrita no topo deste arquivo.
 
 ### 2. Decisões do responsável em 02/12 (horário de Brasília)
 
