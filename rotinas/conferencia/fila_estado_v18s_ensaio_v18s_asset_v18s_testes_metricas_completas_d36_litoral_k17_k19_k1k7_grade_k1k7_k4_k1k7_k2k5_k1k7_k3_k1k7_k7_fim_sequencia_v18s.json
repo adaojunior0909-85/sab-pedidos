@@ -1,7 +1,10 @@
 {
  "v18s_ensaio": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "03/12 12:51"
+  "situacao": "ok",
+  "inicio": "03/12 12:51",
+  "fim": "03/12 12:54",
+  "minutos": 3,
+  "codigo": 0
  }
 }

@@ -1,0 +1,20 @@
+
+===== 03/12/2026 12:51 (Brasília), tentativa 1 =====
+código: commit 8457425de91b8dbabc49d4da99ee43ba14c51f33 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   ensaio: enviada V18S_26_01_01
+   ensaio: enviada V18S_26_11_23
+   ensaio: 0 de 2 prontas; 2 exportações na fila do projeto
+   ensaio: 1 de 2 prontas; 1 exportações na fila do projeto
+   V18S 26_01_01: muda {'pr_mm': '3.95 → 4.04', 'et_potencial': '4.64 → 4.61', 'u2': '1.05 → 1', 'runoff_sup_mm': '0.749 → 0.814', 'runoff_sub_mm': '0.0702 → 0.288', 'soil_moisture_0_5cm_m3_m3': '0.257 → 0.257'}
+   V18S 26_11_23: muda {'pr_mm': '3.92 → 4.1', 'et_potencial': '4.84 → 4.81', 'u2': '1.4 → 1.35', 'runoff_sup_mm': '0.535 → 0.502', 'runoff_sub_mm': '0.0724 → 0.161', 'soil_moisture_0_5cm_m3_m3': '0.217 → 0.217'}
+✅ ensaio da cascata: V18S exportam com dados reais
