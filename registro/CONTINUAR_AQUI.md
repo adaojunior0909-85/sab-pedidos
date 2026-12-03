@@ -167,7 +167,7 @@ lê no Earth Engine por `reduceRegions` (só leitura, nada exportado). Como refe
 
 - Propostas (só leitura): `untangle/PROPOSTAS_UNTANGLE_2026-12-03.md` na pasta do projeto. Ordem: testes da fila → P3 e P2 → (depois do pós-E5) P1 fila e P6 workflows → P4 e P5 com decisão à parte → comentários.
 - Feito: PR #26 (testes/teste_fila.py), juntado pelo responsável às 05h05.
-- Esperando: PR #27 (rotina única dos artefatos grandes-*). **Juntar só depois que a sequência pós-E5 terminar.**
+- PR #27 (rotina única dos artefatos grandes-*) juntado pelo responsável às 05h07, antes da pós-E5 começar. Primeiro uso real: `pos_e5_decidir` e `v18e_testes`; se falharem na restauração dos grandes, o LOG mostra, e o caminho de volta é reverter o PR #27.
 - Nada mexe na fila, nos workflows, no Earth Engine ou nos dados sem o "pode" do responsável.
 
 ## ⚙️ SEQUÊNCIA AUTOMÁTICA PÓS-E5 (02/12 ~23h10 Brasília; pedido do responsável às 22h23)
