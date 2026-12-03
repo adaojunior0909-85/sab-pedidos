@@ -1,5 +1,10 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 03/12, 17h43 (Brasília): página de pedido 2026.12.03h; falta colar no Apps Script
+- Clique em "Receber os dados" corrigido, linha "Brasil" nas tabelas, cabeçalhos "Total/Média dos últimos 30 dias", textos justificados (ver `registro/AUDITORIA_PROJETO.md`, 17h43).
+- A linha "Brasil" é calculada na página com os pesos de `capa_normal_regioes.json` (`pixels`); se um dia a rotina das 17h37 gravar o Brasil com a máscara exata, preferir o da rotina (pede "pode": mexe na rotina).
+- Ponto de volta mais recente: ramo `pagina-antes-2026-12-03h` (= 2026.12.03g).
+
 ## 03/12, 17h24 (Brasília): página de pedido 2026.12.03g; falta colar no Apps Script
 - Larguras alinhadas, "Receber os dados" rola até a etapa 1, maiúsculas e pontos, "Guia de interpretação", "atualização diária", dados no Earth Engine (ver `registro/AUDITORIA_PROJETO.md`, 17h24).
 - Conferir com o responsável se o asset `SAB_V1` está com leitura pública; se não estiver, o link "Abrir no Earth Engine" só abre para quem tem acesso.

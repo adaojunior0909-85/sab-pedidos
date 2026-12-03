@@ -144,7 +144,7 @@ console.log(JSON.stringify(out));await b.close();})();
                     ok((res['enso'].get('cpc') or res['enso'])['classe'] in x['agora'], f'{rot}: contexto do ENSO na caixa')
                     ok(('oficial do cpc' if res['enso'].get('cpc') else 'estimativa do sab') in x['agora'].lower(),
                        f'{rot}: diz se o RONI é oficial ou estimativa')
-                ok(('Previsão' if x['per'] == 'proximos' else '2026') in x['agora'] and 'Climatologia 1961–2025' in x['agora'],
+                ok(('previst' if x['per'] == 'proximos' else 'dos últimos 30 dias') in x['agora'].lower() and 'Climatologia 1961–2025' in x['agora'],
                    f'{rot}: cabeçalhos da tabela')
             for k, pn in enumerate(x['paineis']):
                 src = pn['src']

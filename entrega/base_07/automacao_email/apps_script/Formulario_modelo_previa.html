@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- SAB: PÁGINA DE PEDIDO (App da Web do Apps Script). Versão 2026.12.01 (visual 2026.12.03g: larguras alinhadas, "Receber os dados" rola até a etapa 1, maiúsculas e pontos, guia de interpretação, dados no Earth Engine; 2026.12.03f no ramo pagina-antes-2026-12-03g; visual 2026.12.03e: metodologia no fim, autor no rodapé, portas centralizadas, textos justificados; 2026.12.03d no ramo pagina-antes-2026-12-03e; visual 2026.12.03d: guia de leitura em faixa própria com conta e exemplo, tabela mais larga, climatologia com as três variáveis, metodologia aberta em cartões; 2026.12.03c no ramo pagina-antes-2026-12-03d; 2026.12.03b no ramo pagina-antes-2026-12-03c; a anterior está no ramo pagina-antes-2026-12-03).
+<!-- SAB: PÁGINA DE PEDIDO (App da Web do Apps Script). Versão 2026.12.01 (visual 2026.12.03h: linha do Brasil, cabeçalhos do período, clique sem abrir página, textos justificados; 2026.12.03g no ramo pagina-antes-2026-12-03h; visual 2026.12.03g: larguras alinhadas, "Receber os dados" rola até a etapa 1, maiúsculas e pontos, guia de interpretação, dados no Earth Engine; 2026.12.03f no ramo pagina-antes-2026-12-03g; visual 2026.12.03e: metodologia no fim, autor no rodapé, portas centralizadas, textos justificados; 2026.12.03d no ramo pagina-antes-2026-12-03e; visual 2026.12.03d: guia de leitura em faixa própria com conta e exemplo, tabela mais larga, climatologia com as três variáveis, metodologia aberta em cartões; 2026.12.03c no ramo pagina-antes-2026-12-03d; 2026.12.03b no ramo pagina-antes-2026-12-03c; a anterior está no ramo pagina-antes-2026-12-03).
      NÃO EDITE o Formulario.html: ele é gerado deste modelo por montar_pagina_pedido.py, que põe a lista de municípios
      do GAUL 2025 no lugar do marcador da variável MUNICIPIOS. A variável CONFIG é preenchida pelo Codigo.gs (configPagina_). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -167,6 +167,7 @@ select, input, textarea { max-width: 100%; }
 .mapa-agora td:first-child { white-space: nowrap; }
 .mapa-agora .sel { background: rgb(127 200 160 / 0.13); color: #ffffff; }   /* coluna da variável do mapa (03/12d) */
 .mapa-agora th.sel { color: #ffffff; border-radius: 6px 6px 0 0; }
+.mapa-agora tr.br td { border-top: 1px solid rgb(255 255 255 / 0.35); font-weight: 700; color: #ffffff; }   /* linha do Brasil (03/12h) */
 .mapa-agora td.clim { font-size: 0.95rem; padding-top: 6px; padding-bottom: 6px; }
 .mapa-agora .cab-agora { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px; }
 .mapa-agora .enso { font-size: 0.72rem; font-weight: 700; color: #08263b; background: #ffe08a; border-radius: 999px; padding: 2px 9px; }
@@ -363,7 +364,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .resultado.falha h2 { color: var(--bad); }
 .resultado p { font-size: 0.92rem; }
 .fontes { font-size: 0.8rem; color: var(--muted); padding: 0 4px; display: grid; gap: 6px; text-align: justify; hyphens: auto; }
-.fontes ul { margin: 0; padding-left: 16px; display: grid; gap: 2px; text-align: left; }
+.fontes ul { margin: 0; padding-left: 16px; display: grid; gap: 2px; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }   /* justificado (03/12h) */
+.tipo small { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.roni-tit span { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .fontes b { color: var(--ink); }
 
 /* faixa das logos: sempre branca (as logos são escuras), também no modo escuro. Cada logo tem a sua altura (--h, posta
@@ -659,7 +662,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
         <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><b>Validação</b></div>
           <p>SAB × 626 estações do INMET (1961–2026): temperatura máxima do ar com erro médio absoluto de 0,3 °C por dia; precipitação mensal com erro de 27 mm (viés de −2,9%). Essas estações entram na base de 1961–2025, então a comparação não é independente. <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d23/RESULTADOS.md" target="_blank" rel="noopener">Ver a validação</a></p></div>
         <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg><b>Dados no Google Earth Engine</b></div>
-          <p>A grade diária completa do SAB (0,1°, de 1961 até a previsão) está no Google Earth Engine, no asset <code>projects/clima-492922/assets/SAB_V1</code>. <a href="https://code.earthengine.google.com/?asset=projects/clima-492922/assets/SAB_V1" target="_blank" rel="noopener">Abrir no Earth Engine</a>. Para citar: DOI <a href="https://doi.org/10.5281/zenodo.24022219" target="_blank" rel="noopener">10.5281/zenodo.24022219</a>.</p></div>
+          <p>A grade diária completa do SAB (0,1°, de 1961 até a previsão) está no Google Earth Engine, no asset <code>projects/clima-492922/assets/SAB_V1</code>. <a href="https://code.earthengine.google.com/?asset=projects/clima-492922/assets/SAB_V1" target="_blank" rel="noopener">Abrir no Earth Engine</a>. Abrir no Earth Engine pede uma conta Google cadastrada no Earth Engine (gratuita para uso acadêmico e não comercial); sem conta, use o <a href="https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab" target="_blank" rel="noopener">painel interativo</a>. Para citar: DOI <a href="https://doi.org/10.5281/zenodo.24022219" target="_blank" rel="noopener">10.5281/zenodo.24022219</a>.</p></div>
       </div>
     </section>
 </div>
@@ -669,7 +672,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
   <span>Universidade Tecnológica Federal do Paraná (UTFPR), Pato Branco</span>
   <span>Dúvidas: responda ao e-mail de entrega.</span>
   <span>Autor e desenvolvedor da base de dados: <strong>Adão Alves Rodrigues Junior</strong> · DOI: <a href="https://doi.org/10.5281/zenodo.24022219" target="_blank" rel="noopener">10.5281/zenodo.24022219</a></span>
-  <!-- página versão 2026.12.03g (DOI que reúne todas as versões no Zenodo; a versão SAB de 06/11/2026 é 10.5281/zenodo.24022220) -->
+  <!-- página versão 2026.12.03h (DOI que reúne todas as versões no Zenodo; a versão SAB de 06/11/2026 é 10.5281/zenodo.24022220) -->
 </footer>
 
 <script>
@@ -757,6 +760,26 @@ var MUNICIPIOS = __MUNICIPIOS__;
   }
   // guia de leitura (2026.12.03d): destaca o que está na tela, dá a conta da anomalia e um exemplo com os números da tabela
   var COR_ANOM = {precipitacao: ['#8c510a', '#f5f5f5', '#01665e'], tmax: ['#2166ac', '#f7f7f7', '#b2182b'], tmin: ['#2166ac', '#f7f7f7', '#b2182b']};
+  // linha "Brasil" (2026.12.03h): média das regiões ponderada pelo número de pixels de 0,1° de cada uma, que é a média de
+  // todos os pixels do país. Precipitação: total ÷ climatologia − 1 com os totais nacionais; temperaturas: média − climatologia.
+  function comBrasil(rg) {
+    var P = NORMAL_REG && NORMAL_REG.pixels, ks = Object.keys(rg || {}), out = {}, s = {}, W = 0;
+    ks.forEach(function (k) { out[k] = rg[k]; });
+    if (!P || !ks.length || ks.some(function (k) { return !P[k]; })) return out;
+    ks.forEach(function (k) {
+      W += P[k];
+      Object.keys(rg[k]).forEach(function (c) {
+        var x = rg[k][c];
+        if (s[c] !== null) s[c] = (x === null || x === undefined) ? null : (s[c] || 0) + P[k] * x;
+      });
+    });
+    var b = {};
+    Object.keys(s).forEach(function (c) { b[c] = s[c] === null ? null : s[c] / W; });
+    if (b.precipitacao_mm != null && b.precipitacao_normal_mm) b.precipitacao_pct = (b.precipitacao_mm / b.precipitacao_normal_mm - 1) * 100;
+    ['tmax', 'tmin'].forEach(function (t) { if (b[t + '_media_C'] != null && b[t + '_normal_C'] != null) b[t + '_C'] = b[t + '_media_C'] - b[t + '_normal_C']; });
+    out.Brasil = b;
+    return out;
+  }
   function g1(x, d) { var p = Math.pow(10, d), r = (x < 0 ? -1 : 1) * Math.round(Math.abs(x) * p + 1e-9) / p; return r; }
   function fx(x, d) { return Math.abs(g1(x, d)).toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d}); }
   function guia(v, J) {
@@ -830,14 +853,16 @@ var MUNICIPIOS = __MUNICIPIOS__;
       // 2026.12.03d: as três variáveis lado a lado; a coluna da variável do mapa fica em destaque
       var CC = [['precipitacao_mm_ano', 'Precipitação<br>(mm/ano)', 0], ['tmax_C', 'Temperatura máxima<br>do ar (°C)', 1], ['tmin_C', 'Temperatura mínima<br>do ar (°C)', 1]];
       var fmt = function (x, d) { return x === null || x === undefined ? '—' : d ? x.toFixed(1).replace('.', ',') : Math.round(x).toLocaleString('pt-BR'); };
-      h = '<div class="cab-agora"><span class="rot">Climatologia 1961–2025 · média anual por região</span></div>';
+      h = '<div class="cab-agora"><span class="rot">Climatologia 1961–2025 · média anual por região e no Brasil</span></div>';
       h += '<table><thead><tr><th>Região</th>' + CC.map(function (q, i) { return '<th' + (i === atual ? ' class="sel"' : '') + '>' + q[1] + '</th>'; }).join('') + '</tr></thead><tbody>';
-      Object.keys(NA).forEach(function (n) {
-        h += '<tr><td class="clim">' + n + '</td>' + CC.map(function (q, i) {
-          return '<td class="clim' + (i === atual ? ' sel' : '') + '">' + (i === atual ? '<b>' + fmt(NA[n][q[0]], q[2]) + '</b>' : fmt(NA[n][q[0]], q[2])) + '</td>';
+      var NB = comBrasil(NA);
+      Object.keys(NB).forEach(function (n) {
+        var NAn = NB;
+        h += '<tr' + (n === 'Brasil' ? ' class="br"' : '') + '><td class="clim">' + n + '</td>' + CC.map(function (q, i) {
+          return '<td class="clim' + (i === atual ? ' sel' : '') + '">' + (i === atual ? '<b>' + fmt(NAn[n][q[0]], q[2]) + '</b>' : fmt(NAn[n][q[0]], q[2])) + '</td>';
         }).join('') + '</tr>';
       });
-      h += '</tbody></table><small>Média de 1961 a 2025 em todos os pontos de 0,1° de cada região, a mesma do mapa. Precipitação: total médio por ano; temperaturas: média do ano.'
+      h += '</tbody></table><small>Média de 1961 a 2025 em todos os pontos de 0,1° de cada região e do Brasil, a mesma do mapa. Precipitação: total médio por ano; temperaturas: média do ano.'
         + (R ? ' Para ver as anomalias atuais, escolha “Últimos 30 dias” ou “Previsão (15 dias)”.' : '') + '</small>';
       caixa.innerHTML = h;
       caixa.hidden = false;
@@ -887,13 +912,14 @@ var MUNICIPIOS = __MUNICIPIOS__;
       + ' · ' + dm(J.inicio) + ' a ' + dm(J.fim) + '</span></div>';
     if (en) h += medidor(en);
     if (frase) h += '<p class="destaque"><b>Maior anomalia regional:</b> ' + frase + '</p>';
-    h += '<table><thead><tr><th>' + NOME[v] + '</th><th>' + (prev ? 'Previsão' : '2026') + '</th>'
+    h += '<table><thead><tr><th>' + NOME[v] + '</th><th>' + (pr ? (prev ? 'Total previsto' : 'Total dos últimos 30 dias') : (prev ? 'Média prevista' : 'Média dos últimos 30 dias')) + '</th>'
       + (E ? '<th>Média de El Niño forte*</th>' : '') + '<th>Climatologia 1961–2025</th></tr></thead><tbody>';
-    Object.keys(J.regioes).forEach(function (n) {
-      var g = J.regioes[n], ge = E ? E.regioes[n] : null, a = g[campo], b = ge ? ge[campo] : null;
+    var JB = comBrasil(J.regioes), EB = E ? comBrasil(E.regioes) : null;
+    Object.keys(JB).forEach(function (n) {
+      var g = JB[n], ge = EB ? EB[n] : null, a = g[campo], b = ge ? ge[campo] : null;
       var fora = b !== null && a !== null && a * b < 0 && Math.abs(a) >= lim && Math.abs(b) >= lim;
       if (fora) algumFora = true;
-      h += '<tr><td>' + n + (fora ? '<span class="fora">fora do padrão</span>' : '') + '</td>' + cel(g) + (E ? cel(ge) : '')
+      h += '<tr' + (n === 'Brasil' ? ' class="br"' : '') + '><td>' + n + (fora ? '<span class="fora">fora do padrão</span>' : '') + '</td>' + cel(g) + (E ? cel(ge) : '')
         + '<td class="normal">' + val(g[cn]) + '</td></tr>';
     });
     h += '</tbody></table>';
@@ -911,6 +937,13 @@ var MUNICIPIOS = __MUNICIPIOS__;
     caixa.hidden = false;
   }
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ir = document.querySelector('a.caminho.atual');
+  if (ir) ir.addEventListener('click', function (e) {   // rola dentro da página, sem navegar (03/12h)
+    var t = document.getElementById('etapa-1');
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({behavior: calmo ? 'auto' : 'smooth', block: 'start'});
+  });
   mostrar(0);
   // [03/12] sem troca automática de variável: o mapa e a tabela só mudam quando a pessoa toca (antes trocava a cada 6 s)
   void calmo;

@@ -27,5 +27,12 @@
    "tmax_C": 24.89,
    "tmin_C": 14.33
   }
+ },
+ "pixels": {
+  "Norte": 31485,
+  "Nordeste": 12796,
+  "Centro-Oeste": 14167,
+  "Sudeste": 8183,
+  "Sul": 5411
  }
 }

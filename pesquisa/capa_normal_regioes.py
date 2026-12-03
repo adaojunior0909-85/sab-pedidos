@@ -59,7 +59,10 @@ def main():
         dd = dl ** 2 + (lat[a:a + 2000, None] - pts[None, :, 1]) ** 2
         reg[ii[a:a + 2000], jj[a:a + 2000]] = regs[dd.argmin(1)]
     out = {'normal': '1961–2025', 'metodo': 'região do pixel pelo município de centro mais próximo (aproximação)',
-           'regioes': normal_por_regiao(med, reg)}
+           'regioes': normal_por_regiao(med, reg),
+           # 03/12 (2026.12.03h): número de pixels de 0,1° com dado em cada região, peso da média do Brasil na página
+           # (a média nacional de pixels = média das regiões ponderada pelo número de pixels)
+           'pixels': {n: int(((reg == k) & np.isfinite(med['pr'])).sum()) for k, n in enumerate(REGIOES, 1)}}
     arq = os.path.join(AQUI, 'dados', 'capa_normal_regioes.json')
     json.dump(out, open(arq, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for n, g in out['regioes'].items():
