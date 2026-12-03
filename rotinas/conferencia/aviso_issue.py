@@ -45,8 +45,8 @@ def comentar(texto):
 def depois_da_tarefa(tid, e):
     """Chamado pela fila depois de cada tarefa. Avisa só falha de tarefa vigiada ou o fim de uma sequência."""
     try:
-        if not tid.startswith(VIGIADAS):
-            return
+        # [03/12 ~19h55, pedido do responsável: "qualquer falha ou termino quero que me avise"] todas as tarefas avisam
+        # falha e término (não só as vigiadas), mencionando o responsável (e-mail e celular pelo GitHub)
         s = e.get('situacao')
         if s == 'falhou':
             comentar(f'❌ **{tid} falhou** ({e.get("fim", "")}, Brasília; código {e.get("codigo")}, '
@@ -54,6 +54,9 @@ def depois_da_tarefa(tid, e):
                      f'LOG: `rotinas/conferencia/logs/{tid}.txt`.')
         elif s == 'ok' and tid in FIM:
             comentar(f'✅ {FIM[tid]} ({e.get("fim", "")}, Brasília)')
+        elif s == 'ok':
+            comentar(f'✅ **{tid} terminou** ({e.get("fim", "")}, Brasília). LOG: `rotinas/conferencia/logs/{tid}.txt`; '
+                     'estado em `registro/ESTADO_AUTOMATICO.md`.')
     except Exception as x:  # noqa: BLE001   o aviso nunca derruba a fila
         print('aviso:', x, flush=True)
 

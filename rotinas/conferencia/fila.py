@@ -744,7 +744,16 @@ def main():
             vigia_agendamentos.vigiar()
     except Exception as e:
         print('vigia:', e, flush=True)
+    if SO == ['vigia']:                    # [03/12] rodada do vigia: avisa e religa cadeia parada (vigia_fila.py)
+        import vigia_fila
+        return vigia_fila.agir()
     st = ler()
+    if SO and os.environ.get('GITHUB_ACTIONS') == 'true' and '--lista' not in sys.argv:
+        try:                               # [03/12] o vigia sabe que esta cadeia está em andamento
+            import vigia_fila
+            vigia_fila.marcar(','.join(SO), True)
+        except Exception as x:  # noqa: BLE001
+            print('vigia:', x, flush=True)
     if '--lista' in sys.argv:
         for t in TAREFAS:
             print(t['id'], st.get(t['id'], {}).get('situacao', 'na fila'), pode(t, st, estado.agora(), ORCAMENTO_MIN)[1])
@@ -794,6 +803,12 @@ def main():
         print(f"   {t['id']}: {st.get(t['id'], {}).get('situacao', 'na fila')} | {pode(t, st, estado.agora(), ORCAMENTO_MIN)[1]}")
     acabou = all(st.get(x['id'], {}).get('situacao') in ('ok', 'falhou') for x in TAREFAS)
     escrever_final(st, acabou)
+    if SO and acabou and os.environ.get('GITHUB_ACTIONS') == 'true':
+        try:                               # [03/12] cadeia acabou (ok ou falhou, já avisado): sai da lista do vigia
+            import vigia_fila
+            vigia_fila.marcar(','.join(SO), False)
+        except Exception as x:  # noqa: BLE001
+            print('vigia:', x, flush=True)
     subir('Conferência: situação da fila [skip ci]')
     if SO and not acabou and os.environ.get('GITHUB_ACTIONS') == 'true':
         presas = [t['id'] for t in TAREFAS if st.get(t['id'], {}).get('situacao') not in ('ok', 'falhou')

@@ -10,6 +10,8 @@
 
 **Feito hoje (detalhe em `registro/AUDITORIA_PROJETO.md`):** resolução fechada com o que mediu (14h37); MODIS opções 1, 2 e 3 preparadas (commits 3f7685a, d2b9c85); branch `precipitacao-v18` com o `sab_pedido.py` 2026.12.04 em rascunho (commit 2b69f8e, sem PR, falta o painel); página de pedido 2026.12.03b → 03l (seção das 18h55 abaixo: versão pronta 03l, link para colar em `registro/LINKS.md`, ramos de volta `pagina-antes-2026-12-03*`, `VALIDACOES_SAB.md`, `ESTATISTICAS.md` e D23 atualizados, DOI 10.5281/zenodo.24022219 e autor no Zenodo trocado pelo responsável).
 
+**Adiantado às 20h00:** avisos de toda tarefa na issue #25 (término e falha); vigia das cadeias a cada 3 h (`vigia_fila.py`: cadeia parada ou travada → aviso e nova chamada); PR #30 em rascunho (precipitação no `sab_pedido.py` 2026.12.04 e no painel 2026.12.4); plano da gravação com cópia de segurança em `registro/PLANO_GRAVACAO_V18.md` (regravar substitui só 2026, depois de copiar; o motor sab-motor precisa ir para a V1.8 junto); arquivos da pasta do projeto em `registro/arquivos_projeto/`. Ainda não existem os scripts de gravação nem os do SAB_V2 (ver o plano).
+
 **Pendências do responsável:** (1) colar o `Formulario.html` 2026.12.03l no Apps Script e implantar; (2) deixar o asset `SAB_V1` com leitura pública no Earth Engine; (3) "pode gravar" a V1.8 no SAB_V1 (depois de ler o resumo da sequência).
 
 **Próximos passos (com o "pode"):** PR do `sab_pedido.py` com "precipitação" (branch `precipitacao-v18`, fazer o painel junto); conferência ANA/INMET dos números da V1.8 gravada; K16 na versão gravada; rodadas do SAB_V2 (decisões 5, 7, 8 e 9).

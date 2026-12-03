@@ -130,8 +130,8 @@ def main():
     corpo = ('✅ **A sequência automática terminou** (V18S → métricas completas → D36 → K17 → K19 → K1–K7). Resumo completo em '
              '`registro/FIM_SEQUENCIA_V18S.md`.\n\n' + texto.split('\n', 2)[2])
     ok = aviso_issue.comentar(corpo[:60000])
-    r = subprocess.run(['gh', 'workflow', 'disable', 'rotina_encadear.yml'], cwd=RAIZ)
-    print('encadeamento a cada 3 h desligado' if r.returncode == 0 else f'gh workflow disable: código {r.returncode}')
+    # [03/12 ~19h55] a rotina_encadear.yml fica LIGADA: ela é o vigia das cadeias (MODIS e as próximas) e o
+    # encadeamento das linhas autorizadas; antes era desligada aqui
     return 0 if ok else 1
 
 

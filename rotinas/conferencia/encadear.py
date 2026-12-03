@@ -166,6 +166,13 @@ if __name__ == '__main__':
         vigia_agendamentos.vigiar()
     except Exception as e:
         print('vigia:', e)
+    try:                                   # [03/12] vigia das cadeias: parada ou travada → rodada so=vigia avisa e religa
+        import vigia_fila
+        if vigia_fila.problemas():
+            disparar('vigia')
+            print('vigia: problema achado; rodada so=vigia disparada', flush=True)
+    except Exception as e:
+        print('vigia das cadeias:', e)
     c = cadeias()
     painel(c)
     encadear(c)

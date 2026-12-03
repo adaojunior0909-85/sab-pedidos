@@ -1,0 +1,262 @@
+From ab5c0f88e7625bacb1e530673c19cb0a69d2403d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 14:48:11 +0000
+Subject: [PATCH] Cascata: corrige o id do dia (testes, E2 e fator da E1) e
+ refaz a E1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+O id do dia no SAB_SIM é 26_01_01, não 20260101: os testes não liam
+nenhuma banda (KeyError 's'), a E2 montava data inválida e a E1 ficou
+sem o fator da precipitação. Imagens antigas da E1 em diante são
+apagadas só no SAB_SIM e refeitas. Autorizado pelo responsável em 02/12.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01DVAMfqJmVRgKeJM9dJNPqq
+---
+ pesquisa/cascata/sim.py                       | 47 +++++++++++++++++--
+ pesquisa/cascata/testes.py                    | 27 +++++++++--
+ registro/CONTINUAR_AQUI.md                    |  8 ++++
+ ...es_cascata_e5_asset_cascata_e5_testes.json | 29 ++++--------
+ 4 files changed, 82 insertions(+), 29 deletions(-)
+
+diff --git a/pesquisa/cascata/sim.py b/pesquisa/cascata/sim.py
+index b83d507..0b81453 100644
+--- a/pesquisa/cascata/sim.py
++++ b/pesquisa/cascata/sim.py
+@@ -5,6 +5,7 @@
+ import json
+ import math
+ import os
++import re
+ import sys
+ import time
+ 
+@@ -46,6 +47,19 @@ def fatores_pr_diarios():
+     return out
+ 
+ 
++def ymd(x):
++    """[02/12] Data AAAAMMDD de um dia congelado. O id é o fim do system:index do SAB ('SAB_2026_01_01' → '26_01_01'),
++    não AAAAMMDD: a 1ª versão lia d[:4] como ano, então a E1 não achava o fator do dia (ficava 1,0) e a E2 montava uma
++    data inválida (todas as exportações falhavam)."""
++    i = x['id'] if isinstance(x, dict) else x
++    dig = re.sub(r'\D', '', i)
++    if len(dig) == 6:
++        dig = '20' + dig
++    if len(dig) != 8:
++        raise ValueError(f'id de dia inesperado: {i}')
++    return dig
++
++
+ def destino_ok(asset_id):
+     if not asset_id.startswith(SIM + '/') or 'SAB_V1' in asset_id:
+         raise RuntimeError(f'destino recusado (fora do SAB_SIM): {asset_id}')
+@@ -123,7 +137,7 @@ def k3_do_mes(ee, base, mes):
+ def corrigir(ee, img, etapa, info, aux):
+     """img: imagem da etapa anterior (todas as bandas de ORDEM); devolve a da etapa."""
+     b = {n: img.select(n) for n in ORDEM}
+-    d = info['id']
++    d = ymd(info)
+     data_str = f'{d[:4]}-{d[4:6]}-{d[6:]}'
+     if etapa == 'E1':
+         b['pr_mm'] = b['pr_mm'].multiply(regiao_fator(ee, {r: aux['fpr'][r].get(d, 1.0) for r in REG}))
+@@ -173,6 +187,25 @@ def existentes(ee, col):
+             return out
+ 
+ 
++IDS_OK = 'v2'   # [02/12] imagens feitas depois da correção do id do dia (a E1 antiga ficou sem o fator da precipitação)
++
++
++def validos(ee, col):
++    return set(ee.ImageCollection(col).filter(ee.Filter.eq('ids', IDS_OK)).aggregate_array('system:index').getInfo())
++
++
++def apagar_antigos(ee, col):
++    """[02/12, autorizado pelo responsável] Apaga, só dentro do SAB_SIM e só a partir da E1, as imagens feitas antes da
++    correção do id do dia (sem a propriedade ids = v2). Com a correção, a etapa é refeita sozinha."""
++    if col.endswith('/E0'):
++        return
++    velhos = sorted(existentes(ee, col) - validos(ee, col))
++    for i in velhos:
++        ee.data.deleteAsset(destino_ok(f'{col}/{i}'))
++    if velhos:
++        print(f'   {col}: {len(velhos)} imagens antigas apagadas (feitas antes da correção do id do dia)', flush=True)
++
++
+ def garantir(ee, path, tipo):
+     try:
+         ee.data.getAsset(path)
+@@ -191,7 +224,10 @@ def exportar(etapa):
+     k = ETAPAS.index(etapa)
+     anterior = ee.ImageCollection(sp.SAB) if etapa == 'E0' else ee.ImageCollection(f'{SIM}/{ETAPAS[k - 1]}')
+     if etapa != 'E0':
++        apagar_antigos(ee, col)
+         prontos_ant = existentes(ee, f'{SIM}/{ETAPAS[k - 1]}')
++        if ETAPAS[k - 1] != 'E0':
++            prontos_ant &= validos(ee, f'{SIM}/{ETAPAS[k - 1]}')
+         if len(prontos_ant) < len(dias):
+             raise RuntimeError(f'a etapa anterior ({ETAPAS[k - 1]}) não está completa: {len(prontos_ant)} de {len(dias)}')
+     aux = {}
+@@ -205,7 +241,7 @@ def exportar(etapa):
+         import d11_extrair as d11
+         base = ee.ImageCollection(f'{SIM}/E0')
+         aux['k3'] = {m: k3_do_mes(ee, base, m) for m in range(1, 13)
+-                     if any(x['id'][4:6] == f'{m:02d}' and x['versao'] == 'provisoria_era5' for x in dias)}
++                     if any(ymd(x)[4:6] == f'{m:02d}' and x['versao'] == 'provisoria_era5' for x in dias)}
+         aux['f_rsub'] = {m: d11.fator_rsub(m) for m in range(1, 13)}
+     if etapa == 'E5':
+         aux['poro'] = porosidade(ee)
+@@ -229,7 +265,7 @@ def exportar(etapa):
+                     .set('system:time_start', img.get('system:time_start'))
+             else:
+                 img = corrigir(ee, ee.Image(f'{SIM}/{ETAPAS[k - 1]}/{x["id"]}'), etapa, x, aux)
+-            img = ee.Image(img).set({'etapa': etapa, 'etapa_nome': NOMES[etapa], 'simulacao': 'D34'})
++            img = ee.Image(img).set({'etapa': etapa, 'etapa_nome': NOMES[etapa], 'simulacao': 'D34', 'ids': IDS_OK})
+             ee.batch.Export.image.toAsset(image=img, description=desc, assetId=destino_ok(f'{col}/{x["id"]}'),
+                                           region=regiao, crs='EPSG:4326', crsTransform=TRANSFORM, maxPixels=1e13).start()
+             enviados += 1
+@@ -259,6 +295,11 @@ def sintetico():
+             alvo = 1.0 if reg in ('Norte', 'Sudeste') else B.RAZAO_C3[m][k]
+             assert abs(s[s.index.month == m].mean() / alvo - 1) < 0.01, (reg, m)
+         assert np.abs(np.diff(np.log(s.to_numpy()))).max() < 0.02, reg       # sem salto > 2% de um dia para o outro
++    assert ymd({'id': '26_01_01'}) == '20260101' and ymd('20261231') == '20261231'
++    arq = os.path.join(SAIDA, 'dias.json')
++    if os.path.exists(arq):                                                  # cada dia congelado acha o seu fator
++        dias = json.load(open(arq))
++        assert all(ymd(x) in f['Sul'] for x in dias), 'dia congelado sem fator da precipitação'
+     print('✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)',
+           flush=True)
+ 
+diff --git a/pesquisa/cascata/testes.py b/pesquisa/cascata/testes.py
+index 2f05825..e971c69 100644
+--- a/pesquisa/cascata/testes.py
++++ b/pesquisa/cascata/testes.py
+@@ -24,7 +24,7 @@ for p in (AQUI, PESQ, RAIZ, os.path.join(PESQ, 'escoamento'), os.path.join(PESQ,
+ import estratos as X  # noqa: E402
+ import sim as S  # noqa: E402
+ 
+-CACHE = os.path.join(RAIZ, 'grandes', 'cascata')
++CACHE = os.path.join(RAIZ, 'grandes', 'cascata', 'v2')   # [02/12] v2: o cache antigo pode ter tabelas vazias
+ SAIDA = S.SAIDA
+ ALVO = {'E1': ['pr'], 'E2': ['rs', 'eto'], 'E3': ['u2', 'eto'], 'E4': ['esc'], 'E5': ['solo']}
+ NOME_VAR = {'pr': 'precipitação', 'rs': 'radiação solar', 'u2': 'velocidade do vento a 2 m',
+@@ -207,6 +207,16 @@ def pontos():
+     return p.assign(clima=e['clima'], costa=e['costa'], altitude=e['altitude'])
+ 
+ 
++def banda_data(nome):
++    """[02/12] Nome da banda do toBands() → (AAAAMMDD, banda). O SAB_SIM usa ids '26_01_01' (a 1ª versão só aceitava
++    8 dígitos seguidos, não lia nenhuma banda e os testes da E0 e da E1 falhavam com KeyError 's')."""
++    m_ = re.match(r'^(\d{2})_(\d{2})_(\d{2})_(.+)$', nome)
++    if m_:
++        return '20' + m_.group(1) + m_.group(2) + m_.group(3), m_.group(4)
++    m_ = re.match(r'.*?(\d{8})_(.+)$', nome)
++    return (m_.group(1), m_.group(2)) if m_ else None
++
++
+ def extrair(ee, colecao, pasta, pts, grupos, anos_meses):
+     os.makedirs(pasta, exist_ok=True)
+     col = ee.ImageCollection(colecao) if isinstance(colecao, str) else colecao
+@@ -227,14 +237,18 @@ def extrair(ee, colecao, pasta, pts, grupos, anos_meses):
+                         for f in res:
+                             pr = f['properties']
+                             for nome, v in pr.items():
+-                                m_ = re.match(r'.*?(\d{8})_(.+)$', nome)
+-                                if nome != 'codigo' and v is not None and m_:
+-                                    L.append((pr['codigo'], m_.group(1), m_.group(2), float(v)))
++                                db = banda_data(nome)
++                                if nome != 'codigo' and v is not None and db:
++                                    L.append((pr['codigo'], db[0], db[1], float(v)))
+                     pd.DataFrame(L, columns=['codigo', 'data', 'banda', 'v']).to_csv(arq, index=False)
+                 partes.append(pd.read_csv(arq, dtype={'data': str}))
+     x = pd.concat(partes, ignore_index=True)
+     x['data'] = pd.to_datetime(x.data, format='%Y%m%d', errors='coerce')
+-    return x.dropna(subset=['data']).pivot_table(index=['codigo', 'data'], columns='banda', values='v').reset_index()
++    x = x.dropna(subset=['data']).pivot_table(index=['codigo', 'data'], columns='banda', values='v').reset_index()
++    falta = sorted({b for bs in grupos.values() for b in bs} - set(x.columns))
++    if falta:                                                    # [02/12] falha clara em vez de seguir sem o SAB
++        raise RuntimeError(f'extração sem as bandas {falta} ({colecao}): confira o nome das bandas e o cache em {pasta}')
++    return x
+ 
+ 
+ def bacias_mensal(ee, etapa, ids):
+@@ -529,6 +543,9 @@ def sintetico():
+     assert set(pc) == {'pr', 'rs', 'u2', 'eto'}, pc.keys()
+     assert list(pc['rs'][0].e) == [20.0, 21, 22] and list(pc['rs'][0].s) == [10.0, 11, 12], pc['rs'][0]
+     assert list(pc['u2'][0].e) == [1.0, 1, 1] and list(pc['u2'][0].s) == [2.0, 2, 2]
++    assert banda_data('26_01_01_pr_mm') == ('20260101', 'pr_mm')
++    assert banda_data('26_12_16_soil_moisture_0_5cm_m3_m3') == ('20261216', 'soil_moisture_0_5cm_m3_m3')
++    assert banda_data('20260101_pr_mm') == ('20260101', 'pr_mm') and banda_data('codigo') is None
+     print('✅ teste sintético dos testes da cascata: ok (estratos, intensidade, qualidade, IC, degraus, estação × SAB)', flush=True)
+ 
+ 
+diff --git a/registro/CONTINUAR_AQUI.md b/registro/CONTINUAR_AQUI.md
+index 6d3659b..95fd3ad 100644
+--- a/registro/CONTINUAR_AQUI.md
++++ b/registro/CONTINUAR_AQUI.md
+@@ -12,6 +12,14 @@
+ 
+ 
+ 
++## 02/12, ~11h50 (Brasília): cascata corrigida (id do dia) e E1 refeita (autorizado)
++- Causa única: o id do dia no SAB_SIM é `26_01_01` (fim de `SAB_2026_01_01`), não `20260101`. Os testes não liam
++  nenhuma banda (`KeyError 's'`), a E2 montava data inválida (todas as exportações falhavam, 0 de 350 por 17 h) e a
++  **E1 antiga ficou sem o fator da precipitação** (fator 1,0: cópia da E0).
++- Corrigido (`ymd()` em `sim.py`, `banda_data()` e checagem de bandas em `testes.py`, cache `grandes/cascata/v2`,
++  testes sintéticos). A partir da E1, imagens sem `ids = v2` são apagadas (só no SAB_SIM) e refeitas.
++- Cadeia redisparada desde `cascata_e0_testes` (E1 e E2 refeitas). Leva ~18 h.
++
+ ## ⭐ PASSAGEM PARA OUTRA CONTA (01/12/2026, ~12h45 Brasília) — leia primeiro
+ **Rodando sozinho no GitHub (não precisa disparar nada):**
+ - [01/12, 19h50] Os testes da E0 e da E1 falharam (a radiação solar e o vento têm o mesmo nome no SAB e na estação);
+diff --git a/rotinas/conferencia/fila_estado_cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes.json b/rotinas/conferencia/fila_estado_cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes.json
+index b23f02a..5160f44 100644
+--- a/rotinas/conferencia/fila_estado_cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes.json
++++ b/rotinas/conferencia/fila_estado_cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes.json
+@@ -608,33 +608,20 @@
+   "codigo": 0
+  },
+  "cascata_e0_testes": {
+-  "situacao": "falhou",
+-  "tentativas": 3,
+-  "inicio": "01/12 14:26",
+-  "fim": "01/12 14:28",
+-  "minutos": 2,
+-  "codigo": 1
++  "situacao": "pendente",
++  "tentativas": 0
+  },
+  "cascata_e1_asset": {
+-  "situacao": "ok",
+-  "tentativas": 1,
+-  "inicio": "01/12 14:28",
+-  "fim": "01/12 17:31",
+-  "minutos": 183,
+-  "codigo": 0
++  "situacao": "pendente",
++  "tentativas": 0
+  },
+  "cascata_e1_testes": {
+-  "situacao": "falhou",
+-  "tentativas": 3,
+-  "inicio": "01/12 17:51",
+-  "fim": "01/12 17:58",
+-  "minutos": 7,
+-  "codigo": 1
++  "situacao": "pendente",
++  "tentativas": 0
+  },
+  "cascata_e2_asset": {
+-  "situacao": "rodando",
+-  "tentativas": 1,
+-  "inicio": "02/12 08:52"
++  "situacao": "pendente",
++  "tentativas": 0
+  },
+  "cascata_e2_testes": {
+   "situacao": "pendente",
+-- 
+2.43.0
+
