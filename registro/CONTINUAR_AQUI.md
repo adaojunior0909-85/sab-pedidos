@@ -163,6 +163,13 @@ lê no Earth Engine por `reduceRegions` (só leitura, nada exportado). Como refe
   - `registro/PAINEL_FILA.md`, `registro/RESUMO_RESULTADOS.md` e `registro/AUDITORIA_PROJETO.md`;
   - `registro/LINKS.md` (todos os links).
 
+## 🧹 DESEMBARAÇAR O CÓDIGO (untangle-codebase) — 03/12/2026, ~05h10 (Brasília)
+
+- Propostas (só leitura): `untangle/PROPOSTAS_UNTANGLE_2026-12-03.md` na pasta do projeto. Ordem: testes da fila → P3 e P2 → (depois do pós-E5) P1 fila e P6 workflows → P4 e P5 com decisão à parte → comentários.
+- Feito: PR #26 (testes/teste_fila.py), juntado pelo responsável às 05h05.
+- Esperando: PR #27 (rotina única dos artefatos grandes-*). **Juntar só depois que a sequência pós-E5 terminar.**
+- Nada mexe na fila, nos workflows, no Earth Engine ou nos dados sem o "pode" do responsável.
+
 ## ⚙️ SEQUÊNCIA AUTOMÁTICA PÓS-E5 (02/12 ~23h10 Brasília; pedido do responsável às 22h23)
 Quando `cascata_e5_testes` ficar ok, o encadeamento dispara sozinho: `registro_pos_e5` → `pos_e5_desligar` (desliga a
 `rotina_encadear.yml`) → `pos_e5_decidir` (`pesquisa/cascata/decidir.py`: regra do D35 nas fichas → λ por região e clima,
