@@ -22,5 +22,10 @@
   "fim": "03/12 17:45",
   "minutos": 28,
   "codigo": 0
+ },
+ "metricas_completas": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "03/12 17:45"
  }
 }
