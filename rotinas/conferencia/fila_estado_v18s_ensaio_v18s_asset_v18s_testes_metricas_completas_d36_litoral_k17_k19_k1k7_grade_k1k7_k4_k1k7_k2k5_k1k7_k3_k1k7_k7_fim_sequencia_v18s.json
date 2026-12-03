@@ -38,5 +38,10 @@
   "fim": "03/12 19:00",
   "minutos": 18,
   "codigo": 0
+ },
+ "k17": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "03/12 19:00"
  }
 }
