@@ -97,6 +97,10 @@ auditoria do relatório final marcou isso como o maior risco de método.
 setembro e outubro. **Precisa de rodada nova** (V18E com transição), depois que a V18E atual terminar, e de "pode"
 para mudar o código e disparar.
 
+**Decidido (03/12, 09h33, cartão):** opção 1, "Transição suave antes de gravar". A mudança no código do passo 3 e a
+nova V18E no SAB_SIM ficam para **depois que a V18E atual terminar**, feitas pela conversa que cuida da fila (regra 8);
+nada foi mudado nem disparado por esta lista.
+
 ## Ficha 3. Vento do Nordeste × 0,825: o erro é do ERA5 ou da referência?
 
 **O que é.** A V1.8 multiplica a velocidade do vento a 2 m do Nordeste por 0,825. O relatório de 02/12 (item 4 da
