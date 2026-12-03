@@ -188,6 +188,8 @@ segunda chance (V4) escolheu o U0T "para o SAB_V2". A E5 da cascata testou o U0T
 
 **Recomendação:** opção 1. **Precisa de rodada** (porosidade nos pontos do SMAP e GLDAS por década).
 
+**Decidido (03/12, 09h35, cartão):** opção 1, "Fora da V1.8; SAB_V2 após conferir". A V18E não muda (λ = 0 na umidade do solo). Antes do SAB_V2: rodada que confere a porosidade nos pontos do SMAP e o GLDAS por década (emenda 1 do D13), com "pode" próprio.
+
 ## Ficha 6. D12: adotar o M2 (escoamento treinado)?
 
 **O que é.** O M2 é o escoamento treinado com a vazão de 897 bacias (CAMELS 1961–2018). O M0 é o E3 + R2. Pela régua

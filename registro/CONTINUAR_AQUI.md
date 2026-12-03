@@ -9,6 +9,7 @@
 - **Decidido 03/12 09h33:** ficha 2, transição suave nas divisas antes de gravar. **Pendente:** mudar o passo 3 e rodar a V18E de novo no SAB_SIM depois que a V18E atual terminar (precisa de quem cuida da fila; o "pode" é este cartão).
 - **Decidido 03/12 09h34:** ficha 3, vento do Nordeste × 0,825 fica na V1.8, com aviso no dicionário (era_hora/variância só depois de novo teste junto).
 - **Decidido 03/12 09h35:** ficha 4, precipitação por região na V1.8. **Pendente:** rodar `d36_fator_clima` de novo (litoral novo, só registro, sem Earth Engine) depois da V18E.
+- **Decidido 03/12 09h35:** ficha 5, U0T fora da V1.8; SAB_V2 depois da conferência da porosidade e do GLDAS por década (rodada com "pode" próprio).
 - Precisam de rodada nova (cada uma com "pode"): V18E com transição suave (ficha 2), D36 com o litoral novo (4), porosidade e GLDAS por década do U0T (5), M2 no SAB_SIM (6), D35 de extremos (8).
 
 ## 03/12, ~09h25 (Brasília): K1–K7 reconstruídas para replicação (autorizado; PR #29, não juntado)
