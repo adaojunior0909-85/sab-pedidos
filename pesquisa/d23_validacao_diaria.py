@@ -190,27 +190,54 @@ def analise():
                 linhas.append(r)
     R = pd.DataFrame(linhas)
     R.round(4).to_csv(os.path.join(SAIDA, 'medidas.csv'), index=False)
-    UN = {'tmax': '°C', 'tmin': '°C', 'ur': 'pontos', 'vpd': 'kPa', 'rs': 'MJ/m²', 'u2': 'm/s', 'eto': 'mm', 'chuva': 'mm'}
+    escrever_resultados(R, len(meta))
+
+
+# Nomes do dicionário do SAB (regra 6 do CLAUDE.md) e unidades, só para a tabela; o medidas.csv guarda os códigos.
+NOME = {'tmax': ('Temperatura máxima do ar', '°C'), 'tmin': ('Temperatura mínima do ar', '°C'),
+        'ur': ('Umidade relativa do ar', 'pontos'), 'vpd': ('Déficit de pressão de vapor', 'kPa'),
+        'rs': ('Radiação solar', 'MJ/m²'), 'u2': ('Velocidade do vento a 2 m', 'm/s'),
+        'eto': ('Evapotranspiração de referência', 'mm'), 'chuva': ('Precipitação', 'mm')}
+OUTRAS = (
+    '## As outras variáveis do SAB (fora desta tabela)', '',
+    'Amplitude térmica (derivada das temperaturas máxima e mínima: ainda não calculada à parte), precipitação efetiva, escoamento superficial e',
+    'subsuperficial, evapotranspiração real, transpiração, déficit hídrico, umidade volumétrica do solo (0–5 e 0–100 cm),',
+    'temperatura do solo e temperatura de superfície (folha) são conferidas contra outras referências (satélites SMAP,',
+    'MODIS e MOD16, vazão dos rios, balanço das bacias, GLEAM, TerraClimate): tabela completa das 19 variáveis em',
+    '`registro/ESTATISTICAS.md`.', '')
+
+
+def escrever_resultados(R, n_est):
     L = ['# D23: SAB × estações convencionais do INMET, diário e mensal (1961–2026)', '',
-         f'{len(meta)} estações. Ressalva: a estação mede um ponto e o pixel ~11 km; parte do erro diário é escala.', '']
-    for escala in ('diário', 'mensal'):
-        L += [f'## {escala.capitalize()} (Brasil, 1961–2026)', '',
-              '| Variável | Estações | Pares | Viés | Viés % | EMA | RMSE | r | r anom. |', '|---|---|---|---|---|---|---|---|---|']
-        for v in nomes:
-            x = R[(R.escala == escala) & (R.variavel == v) & (R.regiao == 'Brasil') & (R.periodo == 'todos')]
-            if x.empty:
-                continue
-            x = x.iloc[0]
-            vp = f'{x.vies_pct:+.1f}%' if 'vies_pct' in x and pd.notna(x.get('vies_pct')) else '—'
-            L.append(f'| {v} ({UN[v]}) | {x.estacoes} | {x.n:,} | {x.vies:+.2f} | {vp} | {x.ema:.2f} | {x.rmse:.2f} | {x.r:.2f} | {x.r_anom:.2f} |')
-        L.append('')
-    c = R[(R.escala == 'diário') & (R.variavel == 'chuva') & (R.regiao == 'Brasil') & (R.periodo == 'todos')]
-    if len(c):
-        c = c.iloc[0]
-        L += [f'Chuva diária: detecção de dia ≥ 1 mm {100 * c.pod1:.0f}% (alarme falso {100 * c.far1:.0f}%); ≥ 10 mm '
-              f'{100 * c.pod10:.0f}% (alarme falso {100 * c.far10:.0f}%). Correlação com a leitura da estação no mesmo dia '
-              f'{c.r:.2f} × no dia seguinte {c.r_dia_seguinte:.2f}.', '']
-    L += ['Por região e por década (diário e mensal): `medidas.csv`.']
+         f'{n_est} estações. SAB = asset SAB_V1 como está gravado: BR-DWGD em 1961–2025 e ERA5-Land calibrado (motor V1.7) em 2026.',
+         'Ressalvas: a estação mede um ponto e o pixel ~11 km (parte do erro diário é escala); em 1961–2025 o BR-DWGD foi',
+         'interpolado a partir destas estações (comparação não independente); 2026 é independente e vem à parte.',
+         'Viés = SAB − estação; EMA = erro médio absoluto; RMSE = raiz do erro quadrático médio; r = correlação;',
+         'r anom. = correlação das anomalias (sem o ciclo do ano). Radiação solar da estação pela insolação (Angström);',
+         'evapotranspiração de referência da estação pela FAO-56 com os dados da própria estação.', '']
+    for periodo, titulo in (('todos', '1961–2026'), ('2026', '2026, independente')):
+        for escala in ('diário', 'mensal'):
+            L += [f'## {escala.capitalize()} (Brasil, {titulo})', '',
+                  '| Variável | Estações | Pares | Viés | Viés % | EMA | RMSE | r | r anom. |', '|---|---|---|---|---|---|---|---|---|']
+            for v in NOME:
+                x = R[(R.escala == escala) & (R.variavel == v) & (R.regiao == 'Brasil') & (R.periodo == periodo)]
+                if x.empty:
+                    continue
+                x = x.iloc[0]
+                vp = f'{x.vies_pct:+.1f}%' if 'vies_pct' in x and pd.notna(x.get('vies_pct')) else '—'
+                nome, un = NOME[v]
+                if v == 'chuva' and escala == 'mensal':
+                    un = 'mm/mês'
+                L.append(f'| {nome} ({un}) | {x.estacoes} | {x.n:,} | {x.vies:+.2f} | {vp} | {x.ema:.2f} | {x.rmse:.2f} | {x.r:.2f} | {x.r_anom:.2f} |')
+            L.append('')
+            c = R[(R.escala == escala) & (R.variavel == 'chuva') & (R.regiao == 'Brasil') & (R.periodo == periodo)]
+            if escala == 'diário' and len(c) and pd.notna(c.iloc[0].get('pod1')):
+                c = c.iloc[0]
+                L += [f'Precipitação diária: detecção de dia ≥ 1 mm {100 * c.pod1:.0f}% (alarme falso {100 * c.far1:.0f}%); ≥ 10 mm '
+                      f'{100 * c.pod10:.0f}% (alarme falso {100 * c.far10:.0f}%). Correlação com a leitura da estação no mesmo dia '
+                      f'{c.r:.2f} × no dia seguinte {c.r_dia_seguinte:.2f}.', '']
+    L += list(OUTRAS)
+    L += ['Por região e por década (diário e mensal): `medidas.csv` (a coluna `variavel` usa os códigos: tmax, tmin, ur, vpd, rs, u2, eto = evapotranspiração de referência, chuva = precipitação).']
     with open(os.path.join(SAIDA, 'RESULTADOS.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(L) + '\n')
     print('\n'.join(L))
