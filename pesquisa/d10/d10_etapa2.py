@@ -12,12 +12,9 @@
 # os pluviômetros da ANA (S3) e as famílias F1, F3, F4, F6 e F7.
 import calendar
 import glob
-import json
 import os
-import subprocess
 import sys
 import time
-import zipfile
 
 import numpy as np
 import pandas as pd
@@ -67,40 +64,10 @@ def mensal_estacoes():
 
 # ------------------------------------------------------------------ grade (Earth Engine)
 
-def baixar_artefato(repo, art_id, z, tentativas=4):
-    """Baixa o zip de um artefato; o GitHub às vezes responde 503, então tenta de novo com espera."""
-    for k in range(tentativas):
-        with open(z, 'wb') as f:
-            r = subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts/{art_id}/zip'], stdout=f)
-        if r.returncode == 0 and zipfile.is_zipfile(z):
-            return True
-        time.sleep(15 * (k + 1))
-    if os.path.exists(z):
-        os.remove(z)
-    return False
-
-_RESTAURADO = []
-
-
 def restaurar():
-    """Junta os artefatos grandes-* anteriores (só no GitHub), como a cascata."""
-    if os.environ.get('GITHUB_ACTIONS') != 'true' or _RESTAURADO:
-        return
-    _RESTAURADO.append(1)                                       # [02/12, auditoria item 10] baixa uma vez só
-    repo = os.environ['GITHUB_REPOSITORY']
-    r = subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts?per_page=100'], capture_output=True, text=True)
-    arts = [a for a in json.loads(r.stdout or '{}').get('artifacts', []) if a['name'].startswith('grandes-') and not a['expired']]
-    for a in sorted(arts, key=lambda a: a['created_at'], reverse=True):
-        z = os.path.join(RAIZ, 'grandes', 'art.zip')
-        os.makedirs(os.path.dirname(z), exist_ok=True)
-        if not baixar_artefato(repo, a['id'], z):
-            print(f'artefato {a["id"]} não baixou depois de 4 tentativas; segue sem ele', flush=True)
-            continue
-        with zipfile.ZipFile(z) as zz:
-            for nome in zz.namelist():
-                if nome.split('/')[0] == 'd10' and not os.path.exists(os.path.join(RAIZ, 'grandes', nome)):
-                    zz.extract(nome, os.path.join(RAIZ, 'grandes'))
-        os.remove(z)
+    """Junta os artefatos grandes-* anteriores (só no GitHub), uma vez por job."""
+    import artefatos_grandes
+    artefatos_grandes.restaurar({'d10'}, marca=os.path.join(GRANDES, '.restaurado'))
 
 
 def grade():
