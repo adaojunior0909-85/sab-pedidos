@@ -12,16 +12,52 @@
 
 
 
-## 🔎 AUDITORIA INDEPENDENTE (02/12, ~20h55 Brasília) — leia junto com a lista abaixo
-Só leitura, feita pela conta principal. Detalhes em `registro/AUDITORIA_PROJETO.md`, seção "Auditoria independente de 02/12 (noite)".
-Antes de qualquer "pode gravar" da V1.8 ou do SAB_V2, o responsável precisa decidir:
-1. ~~D27 × cascata~~ **Decidido (02/12, 20h53): a cascata segue até a E5** no SAB_SIM; o D27 entra como critério na decisão final da V1.8.
-2. Se o encadeamento automático (`encadeamento.json`) continua disparando sozinho (conflita com a regra 0).
-3. ~~Fixar a regra de veto regional~~ **Fixada em 03/12 ~21h10** como emenda 1 do D35 (`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`), depois das fichas E0–E2 e antes das E3–E5.
-   **Quem executa o plano (decisão de 03/12, 21h04): a conversa da auditoria independente.** Uma conversa por vez (regra 8).
-4. Refazer o D36 com o fator da V1.8 (o da ANA) e com o litoral novo; o D36 atual usa um FR reestimado no INMET.
-5. Chave PIX (número de celular) visível no `Codigo.gs` de um repositório público: manter ou não.
-Não usar fichas da cascata anteriores a 02/12 11h58 (E1 antiga era cópia da E0).
+## 🔎 DECISÕES DE 02–03/12 (auditoria independente e plano) — LEIA PRIMEIRO (atualizado 03/12, ~21h15 Brasília)
+Feito pela conversa da auditoria independente (conta principal). Detalhes: `registro/AUDITORIA_PROJETO.md` (linhas de
+02/12 20h20 a 03/12 21h15 e seção "Auditoria independente de 02/12 (noite)"). **O trabalho volta para a conversa
+principal** (pedido do responsável, 03/12 21h11). Uma conversa por vez no repositório (regra 8).
+
+**Decidido pelo responsável**
+1. 02/12 20h53: a cascata E0 → E5 **segue até a E5** no SAB_SIM; o D27 ("para no passo 1") entra como critério na
+   decisão final da V1.8.
+2. 03/12 21h04: executar o plano "SAB: plano para fechar do histórico à previsão (03/12/2026)" (documento do Claude;
+   resumo abaixo).
+3. 03/12 ~21h10: **emenda 1 do D35** (`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`): regra de decisão por estrato. Brasil com
+   IC 95% abaixo de zero; estratos que decidem = região (5) e clima por aridez (5); estrato vetado fica sem correção ou
+   com fator encolhido λ ∈ {0; 0,25; 0,5; 0,75} por validação cruzada; estrato com < 10 estações não decide sozinho;
+   fontes independentes decidem; selo de confiança (alta, média, experimental) no dicionário. Fixada depois das fichas
+   E0–E2 e antes das E3–E5.
+4. 03/12 21h10: **emenda 2 do D35**: veto só se a piora passar da margem (3 pontos; 0,05 de KGE; 0,005 m³/m³ de
+   ubRMSE) **e** o IC 95% da piora no estrato ficar inteiro acima de zero; cada ficha mostra a sensibilidade com margens
+   de 1, 2, 4 e 5 pontos (só informação). Os 3 pontos são convenção do projeto (D32, D27, D30), não da literatura.
+
+**Veredito da auditoria (a confirmar pelo responsável no "pode gravar")**
+- Histórico 1961–2025 (SAB_V1) intocado. Precipitação 2026: V1.8 por região (D29 −4,6 pontos, IC −5,7 a −3,5; D32 no Sul).
+- Radiação do Norte: **sem fator como padrão**; no passo 3 testar o fator encolhido (λ). A E2 melhora a soma do Norte
+  (5,0% → 1,2%) e a ETo (IC −2,3 a −0,5), mas contra as mesmas estações que calibraram o fator; na radiação o IC do
+  conjunto cruza o zero (−1,9 a +1,1; 4 melhoram, 5 pioram); o D36 fora da amostra piora as estações do Norte
+  (2,5% → 6,8%); o Norte tem 9 estações (< 10).
+- Extremos: X1 com aviso. Sem fusão com pluviômetros na V1.8. D15, D19 e D20 como estão. T2 no SAB_V2. Aviso no semiárido.
+- Ainda não concluídos: vento do Nordeste × 0,825 (esperar a E3), E3 + R2 no histórico (meses com escoamento acima
+  da precipitação sobem de 4,6% para 7,8%), U0T (emenda 1 do D13, GLDAS por década).
+- Os erros E1–E20 dos documentos "Decisões pendentes", "O que falta" e "Regra científica" foram corrigidos (02/12 ~20h20).
+- Não usar fichas da cascata anteriores a 02/12 11h58 (a E1 antiga era cópia da E0).
+
+**Plano (ordem)**: 1 regra (feito: emendas 1 e 2) → 2 cascata até a E5 (rodando) → 3 rodada estratificada da V1.8 no
+SAB_SIM (precipitação FR + Sul encolhido + semiárido por clima; radiação sem fator e teste de λ; vento do NE só se a E3
+confirmar; escoamento com limite físico (superficial do dia ≤ precipitação do dia) e E3 + R2 só nos climas úmidos;
+ETo recalculada; D36 refeito com o fator da V1.8 e o litoral novo) → 4 simulação final, K16, D5/D6 e "pode gravar" →
+5 SAB_V2 (degraus do vento, X2c por região, T2, U0T, E3 + R2 por clima) → 6 previsão (D8 por região e prazo;
+estendida com novos preditores e C3S, RPSS) → 7 referências novas (CEMADEN 21/12, PML-V2/GLEAM, SMAP L4) → 8 selo.
+O passo 3 em diante muda código e dispara a fila: **cada um precisa de "pode"**.
+
+**Falta o responsável decidir**
+1. Piloto acima de 15 dias (emissão automática 03/12 08h17, 18 variáveis): o vento (60 de 60, provável artefato;
+   ERA5 só 8 de 60) sai com aviso ou fica de fora.
+2. Encadeamento automático (`encadeamento.json`): continua disparando sozinho? Conflita com a regra 0.
+3. Chave PIX (número de celular) visível no `Codigo.gs` de um repositório público: manter ou não.
+4. "pode" para o passo 3 quando a E5 terminar.
+5. Conferir (não é decisão): "5.570 municípios" na página × 5.506 polígonos GAUL no painel.
 
 ## 📋 LISTA ÚNICA DO QUE FALTA (02/12, ~15h30 Brasília) — leia primeiro
 Atualizada a cada mudança; cada alteração também vai para `registro/AUDITORIA_PROJETO.md`.
