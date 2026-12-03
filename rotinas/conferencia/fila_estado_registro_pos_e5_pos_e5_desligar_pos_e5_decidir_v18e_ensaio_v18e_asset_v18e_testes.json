@@ -25,7 +25,10 @@
  },
  "v18e_ensaio": {
   "tentativas": 3,
-  "situacao": "rodando",
-  "inicio": "03/12 05:37"
+  "situacao": "falhou",
+  "inicio": "03/12 05:37",
+  "fim": "03/12 05:37",
+  "minutos": 0,
+  "codigo": 1
  }
 }
