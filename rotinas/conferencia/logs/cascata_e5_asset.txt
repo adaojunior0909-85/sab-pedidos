@@ -1,0 +1,125 @@
+
+===== 03/12/2026 02:28 (Brasília), tentativa 1 =====
+código: commit 5f26317e6307df05abc50060b62dd294b511aeac | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)
+   criado IMAGE_COLLECTION: projects/clima-492922/assets/SAB_SIM/E5
+   E5: 0 de 350 dias prontos; 0 tarefas ativas
+   E5: 300 exportações enviadas
+   E5: 3 de 350 dias prontos; 297 tarefas ativas
+   E5: 50 exportações enviadas
+   E5: 12 de 350 dias prontos; 338 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 16 de 350 dias prontos; 334 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 24 de 350 dias prontos; 326 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 31 de 350 dias prontos; 319 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 40 de 350 dias prontos; 310 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 47 de 350 dias prontos; 303 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 53 de 350 dias prontos; 297 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 58 de 350 dias prontos; 292 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 63 de 350 dias prontos; 287 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 70 de 350 dias prontos; 280 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 75 de 350 dias prontos; 275 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 79 de 350 dias prontos; 271 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 84 de 350 dias prontos; 266 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 91 de 350 dias prontos; 259 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 97 de 350 dias prontos; 253 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 104 de 350 dias prontos; 246 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 111 de 350 dias prontos; 238 tarefas ativas
+   E5: 1 exportações enviadas
+   E5: 118 de 350 dias prontos; 233 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 122 de 350 dias prontos; 229 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 128 de 350 dias prontos; 223 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 132 de 350 dias prontos; 219 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 138 de 350 dias prontos; 212 tarefas ativas
+   E5: 1 exportações enviadas
+   E5: 145 de 350 dias prontos; 207 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 149 de 350 dias prontos; 203 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 153 de 350 dias prontos; 199 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 157 de 350 dias prontos; 194 tarefas ativas
+   E5: 1 exportações enviadas
+   E5: 165 de 350 dias prontos; 188 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 174 de 350 dias prontos; 179 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 178 de 350 dias prontos; 175 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 185 de 350 dias prontos; 168 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 193 de 350 dias prontos; 160 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 200 de 350 dias prontos; 153 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 205 de 350 dias prontos; 148 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 212 de 350 dias prontos; 141 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 217 de 350 dias prontos; 136 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 221 de 350 dias prontos; 132 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 225 de 350 dias prontos; 128 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 232 de 350 dias prontos; 121 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 238 de 350 dias prontos; 115 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 243 de 350 dias prontos; 110 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 248 de 350 dias prontos; 105 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 254 de 350 dias prontos; 99 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 259 de 350 dias prontos; 94 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 264 de 350 dias prontos; 89 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 269 de 350 dias prontos; 84 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 276 de 350 dias prontos; 77 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 284 de 350 dias prontos; 69 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 291 de 350 dias prontos; 62 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 297 de 350 dias prontos; 56 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 304 de 350 dias prontos; 49 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 311 de 350 dias prontos; 42 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 315 de 350 dias prontos; 38 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 321 de 350 dias prontos; 32 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 328 de 350 dias prontos; 25 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 336 de 350 dias prontos; 17 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 343 de 350 dias prontos; 10 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 349 de 350 dias prontos; 2 tarefas ativas
+   E5: 0 exportações enviadas
+   E5: 350 de 350 dias prontos; 0 tarefas ativas
+✅ E5 (umidade volumétrica do solo): 350 dias no projects/clima-492922/assets/SAB_SIM/E5

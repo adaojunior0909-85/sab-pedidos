@@ -80,9 +80,12 @@
   "codigo": 0
  },
  "cascata_e5_asset": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "03/12 02:28"
+  "inicio": "03/12 02:28",
+  "fim": "03/12 04:42",
+  "minutos": 134,
+  "codigo": 0
  },
  "cascata_e5_testes": {
   "situacao": "pendente",
