@@ -2,6 +2,11 @@
 
 > **03/12 05:11 (automático): a cascata E5 terminou. Leia primeiro `registro/RETOMADA_POS_E5.md`** (lista obrigatória, decisões, emendas do D35 e fichas E0–E5).
 
+
+## 03/12, ~06h10 (Brasília): lista única de decisões pendentes
+- `registro/DECISOES_PENDENTES_2026-12-03.md`: 12 fichas, em ordem do que mais bloqueia (1 emenda datada da troca das réguas pelo D35; 2 D26 transição suave; 3 vento do Nordeste; 4 D36; 5 U0T; 6 D12 M2; 7 E3 + R2 no histórico; 8 D17; 9 D21; 10 "chuva" → "precipitação"; 11 fim da resolução; 12 falhas antigas, só confirmar). As decisões vão ao responsável uma a uma; cada resposta deve ser anotada na ficha, na AUDITORIA e aqui.
+- Precisam de rodada nova (cada uma com "pode"): V18E com transição suave (ficha 2), D36 com o litoral novo (4), porosidade e GLDAS por década do U0T (5), M2 no SAB_SIM (6), D35 de extremos (8).
+
 ## 03/12, ~05h33 (Brasília): saídas das K de outubro copiadas do Drive (autorizado)
 - `registro/drive_colab_2026-12-03/`: notebooks com as saídas da K10, K11/K11b, K12, K14 e da auditoria A3 (22/10).
 - Varredura do Drive inteiro: o código da K1–K7 e os zips de resultado de outubro não estão no Drive (detalhe em
