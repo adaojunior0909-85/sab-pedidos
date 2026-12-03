@@ -1,4 +1,4 @@
-# Escoamento acima da precipitação: defasagem entre meses ou R2 inflando? (03/12/2026, ~4h40 de Brasília)
+# Escoamento acima da precipitação: defasagem entre meses ou R2 inflando? (03/12/2026, ~4h20 de Brasília)
 
 Pergunta do responsável (03/12, 4h17): "esse aumento não é decorrente dos degraus entre meses? Se chove no último dia de
 um mês, pela física essa água subsuperficial irá afetar o mês seguinte". Conferência **só de leitura**, sem Earth Engine

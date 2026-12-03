@@ -98,7 +98,7 @@ lê no Earth Engine por `reduceRegions` (só leitura, nada exportado). Como refe
 ### 5. Pendências fora desta rodada (cada uma precisa de "pode" próprio)
 - **D36 refeito** com o fator da V1.8 e o litoral novo (o D36 atual usa o litoral antigo, mudado em 02/12 15h30).
 - **Semiárido com fator próprio por clima.**
-- **E3 + R2 no histórico**: os meses com escoamento acima da precipitação sobem de 4,6% para 7,8%. Só nos climas úmidos. **Conferido em 03/12 04h40** (`pesquisa/conferencias/ESCOAMENTO_ACIMA_PRECIPITACAO.md`): é defasagem entre meses; no ano hidrológico cai para 0,01% (H0 0,18%); a vazão observada passa a precipitação do mês em 16,65% dos meses. O teste mensal não mede erro físico do subsuperficial; usar balanço de 6–12 meses.
+- **E3 + R2 no histórico**: os meses com escoamento acima da precipitação sobem de 4,6% para 7,8%. Só nos climas úmidos. **Conferido em 03/12 04h20** (`pesquisa/conferencias/ESCOAMENTO_ACIMA_PRECIPITACAO.md`): é defasagem entre meses; no ano hidrológico cai para 0,01% (H0 0,18%); a vazão observada passa a precipitação do mês em 16,65% dos meses. O teste mensal não mede erro físico do subsuperficial; usar balanço de 6–12 meses.
 - **Contradição da radiação solar no Norte (E2 × D36):**
   - Na E2, a soma do Norte cai de 5,0% para 1,2% e a ETo melhora (IC −2,3 a −0,5). Mas é dentro da amostra, nas
     mesmas estações que calibraram o fator.
