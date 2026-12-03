@@ -2,7 +2,7 @@
 
 ## 03/12, 09h58 (Brasília): SEQUÊNCIA AUTOMÁTICA NO GITHUB depois da V18E (não disparar nada à mão)
 - Pedido do responsável (~09h50): "Deixa tudo atualizado no GitHub, tudo automatizado lá tbm, avisar somente se der erro e ou terminar".
-- Quando a `v18e_testes` ficar ok, a própria fila dispara a cadeia `SEQ_V18S` (`rotinas/conferencia/fila.py`): `v18s_ensaio` → `v18s_asset` → `v18s_testes` → `d36_litoral` → `k17` → `k19` → `k1k7_grade` → `k1k7_k4` → `k1k7_k2k5` → `k1k7_k3` → `k1k7_k7` → `fim_sequencia_v18s`.
+- Quando a `v18e_testes` ficar ok, a própria fila dispara a cadeia `SEQ_V18S` (`rotinas/conferencia/fila.py`): `v18s_ensaio` → `v18s_asset` → `v18s_testes` → `metricas_completas` (todas as métricas no tempo, E0 × V18E × V18S; incluída às 10h27) → `d36_litoral` → `k17` → `k19` → `k1k7_grade` → `k1k7_k4` → `k1k7_k2k5` → `k1k7_k3` → `k1k7_k7` → `fim_sequencia_v18s`.
 - Cada passo só começa se o anterior ficou ok. Falha: a cadeia para e o bot comenta na issue #25 (mencionando o responsável). Fim: resumo em `registro/FIM_SEQUENCIA_V18S.md` e na issue #25; a `rotina_encadear.yml` é desligada de novo.
 - Reserva: `rotina_encadear.yml` religada (a cada 3 h) só para esta sequência; ela também dispara a linha autorizada de `encadeamento.json` se o gancho falhar.
 - K17 e K19 rodam como estão (código de 03/11, motor V1.0–V1.5; somente leitura), fora da janela do motor (05h50–08h30, 14h50–16h30, 22h50–00h30). Partes ⚠️ por causa da V1.6/V1.7 são esperadas.

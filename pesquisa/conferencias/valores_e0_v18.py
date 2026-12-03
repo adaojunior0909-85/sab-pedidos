@@ -10,6 +10,7 @@
 # da V18E (pesquisa/resultados_cascata/V18E.md), na sequência automática.
 import os
 import re
+import sys
 
 import pandas as pd
 
@@ -60,11 +61,13 @@ def main():
          'Gerado por `pesquisa/conferencias/valores_e0_v18.py` (só leitura dos resultados da cascata). "Hoje" = E0, o '
          'SAB_V1 de 2026 sem correção. "V1.8" = a etapa da cascata em que a correção entra, com o λ do '
          '`DECISAO_V18.md` (precipitação 1, radiação 0, vento 1, escoamento 1, umidade do solo 0).', '',
-         '**Métricas.** Viés da soma do estrato (%, com sinal; o |viés| é o valor absoluto; no escoamento, a mediana do '
-         'viés por bacia) e correlação diária mediana '
-         'por estação (r). **KGE não sai da cascata:** ela guarda só somas por estação e a correlação diária; o KGE '
-         'precisaria de uma rodada nova (fica anotado). IC 95%: o da mudança do |viés| no `DECISAO_V18.md` (bootstrap '
-         'por blocos de 5°, conv + auto juntas na precipitação), com o λ de cada região.', '',
+         '**Métricas desta primeira parte.** Viés da soma do estrato (%, com sinal; o |viés| é o valor absoluto; no '
+         'escoamento, a mediana do viés por bacia) e correlação diária mediana por estação (r). IC 95%: o da mudança do '
+         '|viés| no `DECISAO_V18.md` (bootstrap por blocos de 5°, conv + auto juntas na precipitação), com o λ de cada '
+         'região. **MAE, RMSE, ubRMSE, KGE (r, β, γ) e NSE** estão na seção "Todas as métricas" no fim: entre estações '
+         '(média do período de cada estação), com os dados já gravados. As mesmas métricas no tempo (diária e mensal) '
+         'saem do passo `metricas_completas` da sequência automática, logo depois dos testes da V18S '
+         '(`pesquisa/resultados_cascata/METRICAS_COMPLETAS.md`).', '',
          '**Aproximados (≈):** ETo e escoamento. Na cascata, a E3 e a E4 já levam a radiação corrigida, que não entra na '
          'V1.8; o efeito da radiação (E1 → E2) foi tirado somando a diferença de volta. O valor exato sai dos testes da '
          'V18E (`pesquisa/resultados_cascata/V18E.md`), na sequência automática.', '']
@@ -104,6 +107,17 @@ def main():
           f'| Bacia-meses com escoamento acima da precipitação | {ex["E0"][k_esc]:.2f}% | ≈{ex["E4"][k_esc]:.2f}% (E4) |',
           f'| ubRMSE mediano da umidade do solo × SMAP | {ex["E0"][k_ub]:.4f} m³/m³ | {ex["E0"][k_ub]:.4f} m³/m³ (não muda) |',
           f'| Dias-ponto com umidade do solo acima da porosidade | {ex["E0"][k_por]:.2f}% | {ex["E0"][k_por]:.2f}% (não muda; a E5 levaria a 2,40%, mas não entra) |', '']
+    sys.path.insert(0, os.path.join(RAIZ, 'pesquisa', 'cascata'))
+    import metricas as MT
+    DE = MT.espacial()
+    L += ['## Todas as métricas, entre estações (média do período de cada estação; dados já gravados)', '',
+          'Cada estação entra com a média do período (2026, meses completos); as métricas comparam essas médias entre '
+          'estações (desenho espacial), não a série no tempo. Viés e |viés| mediano em %; MAE, RMSE e ubRMSE na unidade '
+          'da variável (por mês na precipitação e no escoamento, por dia nas outras); r de Pearson; KGE de 2012 com r, '
+          'β (média SAB ÷ média verdade) e γ (CV SAB ÷ CV verdade); NSE. A convencional do INMET sai só no Brasil (as '
+          'coordenadas estão nos artefatos grandes). ≈: sem o passo da radiação, que não entra na V1.8. No tempo '
+          '(diária e mensal): `pesquisa/resultados_cascata/METRICAS_COMPLETAS.md`, quando a sequência automática chegar lá.', '']
+    L += MT.tabela_espacial(DE) + ['']
     L[8:8] = ['## Resumo (Brasil)', ''] + resumo + ['']
     out = os.path.join(RAIZ, 'registro', 'VALORES_ATUAIS_E_V18.md')
     open(out, 'w', encoding='utf-8').write('\n'.join(L))

@@ -1,6 +1,6 @@
 # FIM DA SEQUÊNCIA AUTOMÁTICA PÓS-V18E (pedido do responsável em 03/12/2026, ~09h50: "Deixa tudo atualizado no GitHub,
 # tudo automatizado lá tbm, avisar somente se der erro e ou terminar"). Última tarefa da cadeia SEQ_V18S da fila
-# (rotinas/conferencia/fila.py): V18S (ensaio, asset, testes) → D36 com o litoral novo → K17 → K19 → K1–K7 (5 partes).
+# (rotinas/conferencia/fila.py): V18S (ensaio, asset, testes) → métricas completas → D36 com o litoral novo → K17 → K19 → K1–K7 (5 partes).
 #   1. junta o resultado de cada passo (V18E e V18S do VEREDITOS.md; D36; quadro final da K17 e da K19; quantos números
 #      de cada K1–K7 batem) em registro/FIM_SEQUENCIA_V18S.md;
 #   2. comenta o resumo na issue #25 (github-actions[bot], mencionando o responsável);
@@ -45,6 +45,13 @@ def d36():
     cab = [l for l in linhas if l.startswith('| Estrato') or l.startswith('|---')][:2]
     sel = [l for l in linhas if l.startswith('| Brasil') or l.startswith('| costa')]
     return '\n'.join([linhas[0]] + [''] + cab + sel) if sel else '(quadro da precipitação não encontrado)'
+
+
+def metricas():
+    txt = ler('pesquisa/resultados_cascata/METRICAS_COMPLETAS.md')
+    m = re.search(r'^## Resumo \(Brasil\)\n(.*?)(?=^## |\Z)', txt, re.S | re.M)
+    return (m.group(1).strip()[:MAX_SECAO * 2] + '\n\nPor região: `pesquisa/resultados_cascata/METRICAS_COMPLETAS.md`.'
+            if m else '(sem pesquisa/resultados_cascata/METRICAS_COMPLETAS.md)')
 
 
 def ultima_pasta(qual):
@@ -100,6 +107,8 @@ def montar():
         '## V1.8 estratificada (V18E) contra a E0', '', secao_vereditos('V18E')[:MAX_SECAO], '',
         '## V1.8 estratificada com transição suave nas divisas (V18S, D26) contra a E0', '',
         secao_vereditos('V18S')[:MAX_SECAO], '',
+        '## Métricas completas, Brasil: hoje (E0) × V18E × V18S (viés, |viés|, MAE, RMSE, ubRMSE, r, KGE, NSE)', '',
+        metricas(), '',
         '## D36 refeito com o litoral novo (só registro): linhas Brasil e costa da precipitação', '', d36(), '',
         '## K17 (como está, motor V1.0–V1.5)', '', quadro_k('k17', 'LOG_K17.txt', 'RESULTADO FINAL K17'), '',
         '## K19 (como está)', '', quadro_k('k19', 'LOG_K19.txt', 'RESULTADO K19'), '',
@@ -116,7 +125,7 @@ def main():
         return 0
     sys.path.insert(0, AQUI)
     import aviso_issue
-    corpo = ('✅ **A sequência automática terminou** (V18S → D36 → K17 → K19 → K1–K7). Resumo completo em '
+    corpo = ('✅ **A sequência automática terminou** (V18S → métricas completas → D36 → K17 → K19 → K1–K7). Resumo completo em '
              '`registro/FIM_SEQUENCIA_V18S.md`.\n\n' + texto.split('\n', 2)[2])
     ok = aviso_issue.comentar(corpo[:60000])
     r = subprocess.run(['gh', 'workflow', 'disable', 'rotina_encadear.yml'], cwd=RAIZ)

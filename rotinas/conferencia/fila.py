@@ -391,11 +391,17 @@ TAREFAS += [
     {'id': 'k19', 'nome': 'K19 v4 como está: auditoria profunda do SAB (somente leitura)',
      'cmd': PY + ['rotinas/k17_k19/rodar.py', 'K19'], 'min': 200, 'fora_motor_min': 180, 'so_disparo': True,
      'resultado': 'rotinas/resultados/k19/'},
+    # [03/12 ~10h25, pedido do responsável: "todas as métricas ... com os erros, correlação e etc"] métricas completas
+    # (viés, |viés|, MAE, RMSE, ubRMSE, r, KGE com r/β/γ, NSE; diária e mensal) de E0, V18E e V18S com os pares dos
+    # testes da cascata (caches do artefato; o que faltar é lido no Earth Engine, só leitura)
+    {'id': 'metricas_completas', 'nome': 'Métricas completas E0 × V18E × V18S por variável e região (só leitura)',
+     'cmd': PY + ['pesquisa/cascata/metricas.py', 'completas'], 'min': 150, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_cascata/METRICAS_COMPLETAS.md'},
     {'id': 'fim_sequencia_v18s', 'nome': 'Fim da sequência pós-V18E: resumo na issue #25 e desligar o encadeamento',
      'cmd': PY + ['rotinas/conferencia/fim_sequencia.py'], 'min': 5, 'so_disparo': True,
      'resultado': 'registro/FIM_SEQUENCIA_V18S.md'},
 ]
-SEQ_V18S = ['v18s_ensaio', 'v18s_asset', 'v18s_testes', 'd36_litoral', 'k17', 'k19',
+SEQ_V18S = ['v18s_ensaio', 'v18s_asset', 'v18s_testes', 'metricas_completas', 'd36_litoral', 'k17', 'k19',
             'k1k7_grade', 'k1k7_k4', 'k1k7_k2k5', 'k1k7_k3', 'k1k7_k7', 'fim_sequencia_v18s']
 # janelas do motor (Brasília), as mesmas da K19 v4: K17 e K19 não começam se a próxima cair antes do fim estimado
 JANELAS_MOTOR = [((5, 50), (8, 30)), ((14, 50), (16, 30)), ((22, 50), (24, 0)), ((0, 0), (0, 30))]

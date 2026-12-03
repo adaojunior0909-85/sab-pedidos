@@ -349,7 +349,9 @@ def pixels(ee, img):
 
 
 # ---------------------------------------------------------------- etapa
-def medir_etapa(etapa):
+def medir_etapa(etapa, pares=None):
+    """[03/12] pares={}: guarda os pares estação × SAB de cada fonte e variável (os mesmos das medidas, depois do controle
+    de qualidade) para pesquisa/cascata/metricas.py e volta antes dos degraus; sem pares (padrão), nada muda."""
     ee = S._ee()
     import d13_etapaB as B13
     restaurar({'d23', 'd24', 'd32', 'd33', 'cascata', os.path.relpath(B13.GRANDES, os.path.join(RAIZ, 'grandes')).split('/')[0]},
@@ -388,8 +390,12 @@ def medir_etapa(etapa):
             mn = 8 if fonte == 'smap' else None
             T.append(medir(x, soma, mn).assign(qc='com tudo', fonte=fonte, var=var))
             EST[f'{fonte}:{var}'] = por_estacao(x, soma, mn)
+            if pares is not None:
+                pares[(fonte, var)] = (x, soma)
             return
         EST[f'{fonte}:{var}'] = por_estacao(x, soma)
+        if pares is not None:
+            pares[(fonte, var)] = (x, soma)
 
     meta, est = D.estacoes_diario()
     est = est[est.data.dt.year == 2026].assign(codigo='c:' + est.codigo.astype(str))
@@ -449,6 +455,10 @@ def medir_etapa(etapa):
     T.append(pd.DataFrame(LB).assign(qc='com tudo', fonte='bacias', var='esc'))
     EST['bacias:esc'] = por[['e', 's', 'meses']]
     extra['bacia-meses com escoamento acima da precipitação (%)'] = float(100 * (b.esc > b.pr_mm + 0.01).mean())
+    if pares is not None:                                   # [03/12] métricas completas: sem os degraus
+        ok = b.groupby('id').id.transform('size') >= 6
+        pares[('bacias', 'esc')] = (b[ok].rename(columns={'id': 'codigo', 'q26_mm': 'e', 'esc': 's'}), True)
+        return None
     # degraus: entre dias (pontos), nas divisas (grade) e na passagem 2025 → 2026 (pontos)
     deg = {}
     if ant:

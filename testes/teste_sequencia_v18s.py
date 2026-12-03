@@ -46,29 +46,32 @@ confere(f.TAREFAS[0].get('depois_de') == 'v18e_testes' and f.TAREFAS[0].get('dep
 confere(all(t['depois_de'] == SEQ[i] and t['depois_de_ok'] for i, t in enumerate(f.TAREFAS[1:])),
         'cada passo depende do anterior ter ficado ok')
 confere(all(t['min'] * 1.5 <= f.ORCAMENTO_MIN for t in f.TAREFAS), 'todo passo cabe num job inteiro (1,5 x min)')
+confere(SEQ.index('metricas_completas') == SEQ.index('v18s_testes') + 1, 'métricas completas logo depois dos testes da V18S')
 k1k7 = next(t for t in f0.TAREFAS if t['id'] == 'k1k7_k4')
 confere('depois_de' not in k1k7, 'fora da cadeia, as K1–K7 continuam sem dependência (nada muda para elas)')
 t9 = datetime(2026, 12, 3, 9, 0, tzinfo=BRT)
-st = {x: {'situacao': 'ok'} for x in SEQ[:4]}
+T_ = {t['id']: t for t in f.TAREFAS}
+ik17 = SEQ.index('k17')
+st = {x: {'situacao': 'ok'} for x in SEQ[:ik17]}
 st['v18e_testes'] = {'situacao': 'ok'}
-confere(f.pode(f.TAREFAS[4], st, t9, 320)[0], 'k17 começa depois do d36_litoral ok (9h, fora da janela)')
-st['d36_litoral'] = {'situacao': 'falhou'}
-confere(f.pode(f.TAREFAS[4], st, t9, 320)[1].endswith('corrigir e liberar antes'), 'falha no passo anterior para a cadeia')
+confere(f.pode(T_['k17'], st, t9, 320)[0], 'k17 começa depois do passo anterior ok (9h, fora da janela)')
+st[SEQ[ik17 - 1]] = {'situacao': 'falhou'}
+confere(f.pode(T_['k17'], st, t9, 320)[1].endswith('corrigir e liberar antes'), 'falha no passo anterior para a cadeia')
 
 print('[janela do motor (K17 e K19)]')
 confere(f.minutos_ate_motor(t9) == 350, '9h: faltam 350 min para as 14h50')
 confere(f.minutos_ate_motor(t9.replace(hour=15)) == 0, '15h: dentro da janela')
 confere(f.minutos_ate_motor(t9.replace(hour=23, minute=30)) == 0, '23h30: dentro da janela')
 confere(f.minutos_ate_motor(t9.replace(hour=1)) == 290, '1h: faltam 290 min para as 5h50')
-k17, k19 = f.TAREFAS[4], f.TAREFAS[5]
-st = {x: {'situacao': 'ok'} for x in SEQ[:5]}
+k17, k19 = T_['k17'], T_['k19']
+st = {x: {'situacao': 'ok'} for x in SEQ[:ik17 + 1]}
 st['v18e_testes'] = {'situacao': 'ok'}
 meio = t9.replace(hour=12, minute=30)                # 140 min até as 14h50
 confere(f.pode(k19, st, meio, 320)[1] == 'fora do horário (janela do motor)', 'K19 não começa às 12h30 (precisa de 180)')
 confere(f.pode(k19, st, t9.replace(hour=16, minute=40), 320)[0], 'K19 começa às 16h40')
 st.pop('k17')
-confere(f.pode(k17, dict(st, d36_litoral={'situacao': 'ok'}), meio, 320)[0], 'K17 começa às 12h30 (precisa de 90)')
-confere(not f.pode(k17, dict(st, d36_litoral={'situacao': 'ok'}), t9.replace(hour=13, minute=30), 320)[0],
+confere(f.pode(k17, st, meio, 320)[0], 'K17 começa às 12h30 (precisa de 90)')
+confere(not f.pode(k17, st, t9.replace(hour=13, minute=30), 320)[0],
         'K17 não começa às 13h30')
 
 print('[gancho do encadeamento: só a linha que espera a tarefa]')
