@@ -28,7 +28,8 @@ import sim as S  # noqa: E402
 ENSAIO = os.environ.get('CASCATA_ENSAIO') == '1'   # [02/12] ensaio curto: só janeiro, saída em resultados_cascata/ensaio
 CACHE = os.path.join(RAIZ, 'grandes', 'cascata', 'v2')   # [02/12] v2: o cache antigo pode ter tabelas vazias
 SAIDA = os.path.join(S.SAIDA, 'ensaio') if ENSAIO else S.SAIDA
-ALVO = {'E1': ['pr'], 'E2': ['rs', 'eto'], 'E3': ['u2', 'eto'], 'E4': ['esc'], 'E5': ['solo']}
+ALVO = {'E1': ['pr'], 'E2': ['rs', 'eto'], 'E3': ['u2', 'eto'], 'E4': ['esc'], 'E5': ['solo'],
+        'V18E': ['pr', 'rs', 'u2', 'eto', 'esc', 'solo']}   # [03/12, passo 3] comparada com a E0
 NOME_VAR = {'pr': 'precipitação', 'rs': 'radiação solar', 'u2': 'velocidade do vento a 2 m',
             'eto': 'evapotranspiração de referência', 'esc': 'escoamento (superficial + subsuperficial)',
             'solo': 'umidade volumétrica do solo (0–5 cm)'}
@@ -394,12 +395,12 @@ def medir_etapa(etapa):
     pts = pontos()
     meses = [(2026, m, 1, [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]) for m in range(1, 13)]
     grupos = {'c': ['pr_mm', 'rs', 'u2', 'et_potencial'], 'a': ['pr_mm'], 'n': ['pr_mm'], 's': ['soil_moisture_0_5cm_m3_m3']}
-    k = S.ETAPAS.index(etapa)
+    ant = S.anterior(etapa)          # [03/12] a V18E compara com a E0
     if ENSAIO:
         meses = meses[:1]
-    elif k >= 1 and not os.path.exists(os.path.join(SAIDA, S.ETAPAS[k - 1], 'medidas.csv')):
+    elif ant and not os.path.exists(os.path.join(SAIDA, ant, 'medidas.csv')):
         # [02/12, auditoria item 4] sem a etapa anterior o relatório sairia sem "antes → agora" e sem ficha
-        print(f'Falta {S.ETAPAS[k - 1]}/medidas.csv: os testes da {etapa} esperam os da etapa anterior.', flush=True)
+        print(f'Falta {ant}/medidas.csv: os testes da {etapa} esperam os da etapa anterior.', flush=True)
         raise SystemExit(3)
     ver = versao_asset(ee, f'{S.SIM}/{etapa}')
     pasta_cache = os.path.join(CACHE, etapa, ver)
@@ -487,17 +488,17 @@ def medir_etapa(etapa):
     extra['bacia-meses com escoamento acima da precipitação (%)'] = float(100 * (b.esc > b.pr_mm + 0.01).mean())
     # degraus: entre dias (pontos), nas divisas (grade) e na passagem 2025 → 2026 (pontos)
     deg = {}
-    if k >= 1:
-        ant = extrair(ee, f'{S.SIM}/{S.ETAPAS[k - 1]}', os.path.join(CACHE, S.ETAPAS[k - 1], versao_asset(ee, f'{S.SIM}/{S.ETAPAS[k - 1]}')), pts,
-                      {'c': grupos['c']}, meses)
-        j = v[v.codigo.str.startswith('c:')].merge(ant, on=['codigo', 'data'], suffixes=('', '_ant'))
+    if ant:
+        v_ant = extrair(ee, f'{S.SIM}/{ant}', os.path.join(CACHE, ant, versao_asset(ee, f'{S.SIM}/{ant}')), pts,
+                        {'c': grupos['c']}, meses)
+        j = v[v.codigo.str.startswith('c:')].merge(v_ant, on=['codigo', 'data'], suffixes=('', '_ant'))
         for banda in grupos['c']:
             for lugar, h in j.groupby('regiao'):
                 sr = h.groupby('data')[banda].mean() / h.groupby('data')[banda + '_ant'].mean()
                 deg[f'dia a dia · {banda} · {lugar}'] = maior_salto(sr)
         try:
             fim_era = (ultimo_era5() + pd.Timedelta(days=1)).strftime('%Y-%m-%d')      # só dias ERA5
-            col_a = ee.ImageCollection(f'{S.SIM}/{S.ETAPAS[k - 1]}').filterDate('2026-01-01', fim_era)
+            col_a = ee.ImageCollection(f'{S.SIM}/{ant}').filterDate('2026-01-01', fim_era)
             col_b = ee.ImageCollection(f'{S.SIM}/{etapa}').filterDate('2026-01-01', fim_era)
             bandas = ['pr_mm', 'rs', 'u2', 'et_potencial', 'runoff_sup_mm', 'runoff_sub_mm', 'soil_moisture_0_5cm_m3_m3']
             img = col_b.select(bandas).mean().divide(col_a.select(bandas).mean().max(1e-6)).addBands(grade_regiao(ee))
@@ -538,8 +539,7 @@ def relatar(etapa, T, EST, extra, deg, QC):
         e_.to_csv(os.path.join(pasta, f"estacoes_{k_.replace(':', '_')}.csv"))
     defas = {k_.split()[1]: int(v_) for k_, v_ in extra.items() if k_.startswith('defasagem ')}
     json.dump({'extra': extra, 'degraus': deg, 'qc': QC, 'defasagem': defas}, open(os.path.join(pasta, 'outros.json'), 'w'), indent=1, default=str)
-    k = S.ETAPAS.index(etapa)
-    ant = S.ETAPAS[k - 1] if k >= 1 else None
+    ant = S.anterior(etapa)
     TA = pd.read_csv(os.path.join(SAIDA, ant, 'medidas.csv')) if ant and os.path.exists(os.path.join(SAIDA, ant, 'medidas.csv')) else None
     L = [f'# D34/D35, etapa {etapa}: {S.NOMES[etapa]} (asset `{S.SIM}/{etapa}`, 2026)', '',
          'Cada célula: média da verdade e do SAB (com unidade) e o viés da soma (%); "antes" = etapa anterior. '
@@ -627,7 +627,7 @@ def escrever_vereditos():
     V = ['# D34/D35: fichas da cascata (2026; simulação, nada no SAB_V1)', '',
          'Uma ficha por etapa: em quantos estratos cada variável melhora ou piora, o pior caso, quantos pontos melhoram e '
          'pioram e a mudança do conjunto com intervalo de confiança. O detalhe está em `E<k>.md`.', '']
-    for e in S.ETAPAS[1:]:
+    for e in S.ETAPAS[1:] + ['V18E']:
         arq = os.path.join(SAIDA, f'{e}.md')
         if os.path.exists(arq):
             t = open(arq, encoding='utf-8').read()

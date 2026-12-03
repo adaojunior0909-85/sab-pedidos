@@ -12,6 +12,14 @@
 
 
 
+## ⚙️ SEQUÊNCIA AUTOMÁTICA PÓS-E5 (02/12 ~23h10 Brasília; pedido do responsável às 22h23)
+Quando `cascata_e5_testes` ficar ok, o encadeamento dispara sozinho: `registro_pos_e5` → `pos_e5_desligar` (desliga a
+`rotina_encadear.yml`) → `pos_e5_decidir` (`pesquisa/cascata/decidir.py`: regra do D35 nas fichas → λ por região e clima,
+`resultados_cascata/DECISAO_V18.md`) → `v18e_ensaio` (2 dias) → `v18e_asset` (SAB_SIM/V18E) → `v18e_testes`
+(`resultados_cascata/V18E.md`, contra a E0). Para em qualquer falha. Falha ou fim: comentário do github-actions[bot] na
+issue #25 (`rotinas/conferencia/aviso_issue.py`), que notifica o responsável. **Nada grava no SAB_V1**: o item 5 espera o
+"pode gravar". Ficaram fora: D36 refeito, semiárido com fator por clima, E3 + R2 no histórico.
+
 ## 🔎 DECISÕES DE 02–03/12 (auditoria independente e plano) — LEIA PRIMEIRO (atualizado 03/12, ~21h15 Brasília)
 Feito pela conversa da auditoria independente (conta principal). Detalhes: `registro/AUDITORIA_PROJETO.md` (linhas de
 02/12 20h20 a 03/12 21h15 e seção "Auditoria independente de 02/12 (noite)"). **O trabalho volta para a conversa

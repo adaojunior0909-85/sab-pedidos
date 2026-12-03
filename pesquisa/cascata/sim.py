@@ -20,7 +20,16 @@ SIM = 'projects/clima-492922/assets/SAB_SIM'
 SAIDA = os.path.join(PESQ, 'resultados_cascata')
 ETAPAS = ['E0', 'E1', 'E2', 'E3', 'E4', 'E5']
 NOMES = {'E0': 'base (SAB_V1 de 2026, sem correção)', 'E1': 'precipitação', 'E2': 'radiação solar',
-         'E3': 'velocidade do vento a 2 m', 'E4': 'escoamento', 'E5': 'umidade volumétrica do solo'}
+         'E3': 'velocidade do vento a 2 m', 'E4': 'escoamento', 'E5': 'umidade volumétrica do solo',
+         'V18E': 'V1.8 estratificada (passo 3: todas as correções com o λ de cada estrato, a partir da E0)'}
+ANTES = {'V18E': 'E0'}          # [03/12, passo 3] a rodada estratificada sai da E0 e é comparada com ela
+
+
+def anterior(etapa):
+    if etapa in ANTES:
+        return ANTES[etapa]
+    k = ETAPAS.index(etapa)
+    return ETAPAS[k - 1] if k >= 1 else None
 REG = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul']
 UFS = {'Norte': ['Acre', 'Amapa', 'Amazonas', 'Para', 'Rondonia', 'Roraima', 'Tocantins'],
        'Nordeste': ['Alagoas', 'Bahia', 'Ceara', 'Maranhao', 'Paraiba', 'Pernambuco', 'Piaui', 'Rio Grande Do Norte', 'Sergipe'],
@@ -175,6 +184,64 @@ def corrigir(ee, img, etapa, info, aux):
     return out.updateMask(img.select('pr_mm').mask()).copyProperties(img).set('system:time_start', img.get('system:time_start'))
 
 
+def clima_img(ee):
+    """[03/12, passo 3] Classe de clima por aridez (0 semiárido … 4 muito úmido; -1 sem classe) de cada pixel da grade
+    do SAB, a mesma de pesquisa/cascata/estratos.py, levada ao Earth Engine como uma matriz constante."""
+    import estratos as X
+    cl = X.classe_aridez(X.grade()['ai'])
+    cod = np.full(cl.shape, -1, int)
+    for k, nome in enumerate(X.CLIMAS):
+        cod[cl == nome] = k
+    n = cod.shape[0]
+    ll = ee.Image.pixelLonLat()
+    lin = ll.select('latitude').multiply(-1).add(TRANSFORM[5]).divide(-TRANSFORM[4]).floor().clamp(0, n - 1).toInt()
+    col = ll.select('longitude').subtract(TRANSFORM[2]).divide(TRANSFORM[0]).floor().clamp(0, n - 1).toInt()
+    return ee.Image(ee.Array(cod.tolist())).arrayGet(ee.Image.cat(lin, col)).rename('clima')
+
+
+def lam_img(ee, d, cli):
+    """λ do pixel = menor entre o da região e o do clima (pesquisa/cascata/decidir.py)."""
+    import estratos as X
+    reg = regiao_fator(ee, d['regiao'])
+    lc = cli.remap(list(range(len(X.CLIMAS))), [float(d['clima'].get(c, 1.0)) for c in X.CLIMAS], 1.0)
+    return reg.min(lc).toFloat()
+
+
+def decisao_v18():
+    arq = os.path.join(SAIDA, 'V18E_DECISAO.json')
+    if not os.path.exists(arq):
+        raise RuntimeError('falta resultados_cascata/V18E_DECISAO.json (rode pesquisa/cascata/decidir.py antes)')
+    return json.load(open(arq))
+
+
+def corrigir_v18e(ee, img, info, aux):
+    """[03/12, passo 3] Da E0, todas as correções da cascata com o λ de cada estrato: multiplicativas encolhidas
+    (fator 1 + λ·(f − 1)) na precipitação, radiação e vento; ETo refeita; escoamento e umidade do solo (limites
+    físicos) entram onde λ = 1."""
+    L = aux['lam']
+    b = {n: img.select(n) for n in ORDEM}
+    d = ymd(info)
+    data_str = f'{d[:4]}-{d[4:6]}-{d[6:]}'
+    f_pr = regiao_fator(ee, {r: aux['fpr'][r][d] for r in REG})
+    b['pr_mm'] = b['pr_mm'].multiply(f_pr.subtract(1).multiply(L['pr']).add(1))
+    b['rs'] = b['rs'].multiply(aux['f_rs'].subtract(1).multiply(L['rs']).add(1))
+    b['u2'] = b['u2'].multiply(aux['f_u2'].subtract(1).multiply(L['u2']).add(1))
+    b['et_potencial'] = eto_pm(ee, b['tmax_C'], b['tmin_C'], b['RH'], b['u2'], b['rs'], data_str, aux['elev'])
+    meio = ee.Image.cat([b[n].rename(n) for n in ORDEM]).toFloat().copyProperties(img) \
+        .set('system:time_start', img.get('system:time_start'))
+    e4 = corrigir(ee, meio, 'E4', info, aux)
+    for n in ('runoff_sup_mm', 'runoff_sub_mm'):
+        b[n] = b[n].multiply(ee.Image(1).subtract(L['esc'])).add(e4.select(n).multiply(L['esc']))
+    sm = 'soil_moisture_0_5cm_m3_m3'
+    b[sm] = b[sm].multiply(ee.Image(1).subtract(L['solo'])).add(b[sm].min(aux['poro']).multiply(L['solo']))
+    out = ee.Image.cat([b[n].rename(n) for n in ORDEM]).toFloat()
+    return out.updateMask(img.select('pr_mm').mask()).copyProperties(img).set('system:time_start', img.get('system:time_start'))
+
+
+def aplicar(ee, img, etapa, info, aux):
+    return corrigir_v18e(ee, img, info, aux) if etapa == 'V18E' else corrigir(ee, img, etapa, info, aux)
+
+
 def dias_congelados(ee):
     arq = os.path.join(SAIDA, 'dias.json')
     if os.path.exists(arq):
@@ -229,6 +296,13 @@ def garantir(ee, path, tipo):
 
 
 def montar_aux(ee, etapa, dias):
+    if etapa == 'V18E':                                  # [03/12, passo 3] tudo o que E1–E5 usam + o λ de cada correção
+        aux = {}
+        for e in ETAPAS[1:]:
+            aux.update(montar_aux(ee, e, dias))
+        dec, cli = decisao_v18(), clima_img(ee)
+        aux['lam'] = {v: lam_img(ee, dec[v], cli) for v in ('pr', 'rs', 'u2', 'esc', 'solo')}
+        return aux
     aux = {}
     if etapa in ('E1', 'E2', 'E3'):
         checar_ufs(ee)
@@ -250,7 +324,7 @@ def montar_aux(ee, etapa, dias):
     return aux
 
 
-def ensaio():
+def ensaio(etapas=None):
     """[02/12, pedido do responsável] Ensaio curto com dados reais antes de soltar a cadeia: cada etapa E1–E5 aplicada
     a 2 dias da E0 (1 de janeiro e um dia ERA5 de novembro), exportada em SAB_SIM/ENSAIO, esperando o fim das
     exportações. Pega em minutos o erro que antes só aparecia depois de horas de fila."""
@@ -269,7 +343,8 @@ def ensaio():
     ativos = {t['description'].rsplit('_', 1)[0] for t in tarefas
               if t.get('state') in ('READY', 'RUNNING') and t.get('description', '').startswith('ENSAIO_')}
     pedidos = []
-    for etapa in ETAPAS[1:]:
+    etapas = etapas or ETAPAS[1:]
+    for etapa in etapas:
         aux = None
         for x in teste:
             nome = f'{etapa}_{x["id"]}'
@@ -277,7 +352,7 @@ def ensaio():
             if nome in prontos or f'ENSAIO_{nome}' in ativos:
                 continue
             aux = aux or montar_aux(ee, etapa, dias)
-            img = corrigir(ee, ee.Image(f'{SIM}/E0/{x["id"]}'), etapa, x, aux)
+            img = aplicar(ee, ee.Image(f'{SIM}/E0/{x["id"]}'), etapa, x, aux)
             ee.batch.Export.image.toAsset(image=ee.Image(img).set({'ensaio': 1}), description=f'ENSAIO_{nome}_{int(time.time())}',
                                           assetId=destino_ok(f'{col}/{nome}'), region=regiao, crs='EPSG:4326',
                                           crsTransform=TRANSFORM, maxPixels=1e13).start()
@@ -307,7 +382,9 @@ def ensaio():
             raise SystemExit(3)
         time.sleep(60)
     alvo = {'E1': 'pr_mm', 'E2': 'rs', 'E3': 'u2', 'E4': 'runoff_sup_mm'}
-    for etapa in ETAPAS[1:]:
+    if 'V18E' in etapas and decisao_v18()['pr']['A']:
+        alvo['V18E'] = 'pr_mm'
+    for etapa in etapas:
         mudou = False
         for x in teste:
             img = ee.Image(f'{col}/{etapa}_{x["id"]}')
@@ -324,7 +401,7 @@ def ensaio():
             mudou |= alvo.get(etapa) in mud
         if etapa in alvo and not mudou:
             raise RuntimeError(f'ensaio {etapa}: a banda corrigida ({alvo[etapa]}) não mudou em nenhum dos 2 dias')
-    print('✅ ensaio da cascata: E1–E5 exportam com dados reais', flush=True)
+    print(f'✅ ensaio da cascata: {", ".join(etapas)} exportam com dados reais', flush=True)
 
 
 def exportar(etapa):
@@ -334,15 +411,14 @@ def exportar(etapa):
     col = f'{SIM}/{etapa}'
     garantir(ee, col, 'IMAGE_COLLECTION')
     dias = dias_congelados(ee)
-    k = ETAPAS.index(etapa)
-    anterior = ee.ImageCollection(sp.SAB) if etapa == 'E0' else ee.ImageCollection(f'{SIM}/{ETAPAS[k - 1]}')
+    ant = anterior(etapa)
     if etapa != 'E0':
         apagar_antigos(ee, col)
-        prontos_ant = existentes(ee, f'{SIM}/{ETAPAS[k - 1]}')
-        if ETAPAS[k - 1] != 'E0':
-            prontos_ant &= validos(ee, f'{SIM}/{ETAPAS[k - 1]}')
+        prontos_ant = existentes(ee, f'{SIM}/{ant}')
+        if ant != 'E0':
+            prontos_ant &= validos(ee, f'{SIM}/{ant}')
         if len(prontos_ant) < len(dias):
-            raise RuntimeError(f'a etapa anterior ({ETAPAS[k - 1]}) não está completa: {len(prontos_ant)} de {len(dias)}')
+            raise RuntimeError(f'a etapa anterior ({ant}) não está completa: {len(prontos_ant)} de {len(dias)}')
     aux = montar_aux(ee, etapa, dias)
     regiao = ee.FeatureCollection('FAO/GAUL/2015/level0').filter(ee.Filter.eq('ADM0_NAME', 'Brazil')).geometry().bounds()
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
@@ -378,7 +454,7 @@ def exportar(etapa):
                 img = ee.Image(img).select(ORDEM).toFloat().copyProperties(img) \
                     .set('system:time_start', img.get('system:time_start'))
             else:
-                img = corrigir(ee, ee.Image(f'{SIM}/{ETAPAS[k - 1]}/{x["id"]}'), etapa, x, aux)
+                img = aplicar(ee, ee.Image(f'{SIM}/{ant}/{x["id"]}'), etapa, x, aux)
             img = ee.Image(img).set({'etapa': etapa, 'etapa_nome': NOMES[etapa], 'simulacao': 'D34', 'ids': IDS_OK})
             ee.batch.Export.image.toAsset(image=img, description=desc, assetId=destino_ok(f'{col}/{x["id"]}'),
                                           region=regiao, crs='EPSG:4326', crsTransform=TRANSFORM, maxPixels=1e13).start()
@@ -421,4 +497,9 @@ def sintetico():
 if __name__ == '__main__':
     sintetico()
     if os.environ.get('CASCATA_SINTETICO') != '1':
-        ensaio() if sys.argv[1] == 'ensaio' else exportar(sys.argv[1])
+        if sys.argv[1] == 'ensaio':
+            ensaio()
+        elif sys.argv[1] == 'ensaio_v18e':
+            ensaio(['V18E'])
+        else:
+            exportar(sys.argv[1])
