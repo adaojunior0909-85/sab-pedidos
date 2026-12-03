@@ -21,8 +21,11 @@ SAIDA = os.path.join(PESQ, 'resultados_cascata')
 ETAPAS = ['E0', 'E1', 'E2', 'E3', 'E4', 'E5']
 NOMES = {'E0': 'base (SAB_V1 de 2026, sem correção)', 'E1': 'precipitação', 'E2': 'radiação solar',
          'E3': 'velocidade do vento a 2 m', 'E4': 'escoamento', 'E5': 'umidade volumétrica do solo',
-         'V18E': 'V1.8 estratificada (passo 3: todas as correções com o λ de cada estrato, a partir da E0)'}
-ANTES = {'V18E': 'E0'}          # [03/12, passo 3] a rodada estratificada sai da E0 e é comparada com ela
+         'V18E': 'V1.8 estratificada (passo 3: todas as correções com o λ de cada estrato, a partir da E0)',
+         'V18S': 'V1.8 estratificada com transição suave nas divisas (D26: fator médio num disco de 1°)'}
+ANTES = {'V18E': 'E0', 'V18S': 'E0'}   # [03/12, passo 3] as rodadas estratificadas saem da E0 e são comparadas com ela
+V18 = ('V18E', 'V18S')
+RAIO_SUAVE = 10                 # [03/12, decisão 2 do responsável, D26] pixels de 0,1° (≈ 1°), como pesquisa/d26_bordas.py
 
 
 def anterior(etapa):
@@ -90,6 +93,23 @@ def checar_ufs(ee):
     falta = sorted({u for ufs in UFS.values() for u in ufs} - nomes)
     if falta:
         raise RuntimeError(f'estados sem par no FAO/GAUL 2015: {falta} (no GAUL: {sorted(nomes)})')
+
+
+def terra_img(ee):
+    """[03/12, D26] 1 nos estados do Brasil (FAO/GAUL 2015, os mesmos do regiao_fator), 0 fora, na grade do SAB."""
+    est = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM0_NAME', 'Brazil'))
+    return ee.Image.constant(0).paint(est, 1).reproject(crs='EPSG:4326', crsTransform=TRANSFORM)
+
+
+def suavizar(ee, f, terra):
+    """[03/12, decisão 2 do responsável, D26] Transição suave: o fator de cada pixel vira a média dos fatores num
+    disco de 1° (10 pixels de 0,1°), só sobre a terra do Brasil — a mesma conta de pesquisa/d26_bordas.suavizar.
+    Longe das divisas (> 1°) o fator não muda."""
+    k = ee.Kernel.circle(radius=RAIO_SUAVE, units='pixels', normalize=False)
+    f = ee.Image(f).reproject(crs='EPSG:4326', crsTransform=TRANSFORM)
+    num = f.multiply(terra).unmask(0).convolve(k)
+    den = terra.unmask(0).convolve(k)
+    return num.divide(den.max(1e-9)).where(terra.eq(0), f)
 
 
 def regiao_fator(ee, valores):
@@ -223,6 +243,8 @@ def corrigir_v18e(ee, img, info, aux):
     d = ymd(info)
     data_str = f'{d[:4]}-{d[4:6]}-{d[6:]}'
     f_pr = regiao_fator(ee, {r: aux['fpr'][r][d] for r in REG})
+    if aux.get('terra') is not None:                     # V18S: transição suave nas divisas (D26)
+        f_pr = suavizar(ee, f_pr, aux['terra'])
     b['pr_mm'] = b['pr_mm'].multiply(f_pr.subtract(1).multiply(L['pr']).add(1))
     b['rs'] = b['rs'].multiply(aux['f_rs'].subtract(1).multiply(L['rs']).add(1))
     b['u2'] = b['u2'].multiply(aux['f_u2'].subtract(1).multiply(L['u2']).add(1))
@@ -241,7 +263,7 @@ def corrigir_v18e(ee, img, info, aux):
 
 
 def aplicar(ee, img, etapa, info, aux):
-    return corrigir_v18e(ee, img, info, aux) if etapa == 'V18E' else corrigir(ee, img, etapa, info, aux)
+    return corrigir_v18e(ee, img, info, aux) if etapa in V18 else corrigir(ee, img, etapa, info, aux)
 
 
 def dias_congelados(ee):
@@ -298,12 +320,16 @@ def garantir(ee, path, tipo):
 
 
 def montar_aux(ee, etapa, dias):
-    if etapa == 'V18E':                                  # [03/12, passo 3] tudo o que E1–E5 usam + o λ de cada correção
+    if etapa in V18:                                     # [03/12, passo 3] tudo o que E1–E5 usam + o λ de cada correção
         aux = {}
         for e in ETAPAS[1:]:
             aux.update(montar_aux(ee, e, dias))
         dec, cli = decisao_v18(), clima_img(ee)
         aux['lam'] = {v: lam_img(ee, dec[v], cli) for v in ('pr', 'rs', 'u2', 'esc', 'solo')}
+        if etapa == 'V18S':                              # [03/12, D26] fatores por região com transição suave
+            aux['terra'] = terra_img(ee)
+            aux['f_rs'] = suavizar(ee, aux['f_rs'], aux['terra'])
+            aux['f_u2'] = suavizar(ee, aux['f_u2'], aux['terra'])
         return aux
     aux = {}
     if etapa in ('E1', 'E2', 'E3'):
@@ -384,8 +410,9 @@ def ensaio(etapas=None):
             raise SystemExit(3)
         time.sleep(60)
     alvo = {'E1': 'pr_mm', 'E2': 'rs', 'E3': 'u2', 'E4': 'runoff_sup_mm'}
-    if 'V18E' in etapas and decisao_v18()['pr']['A']:
-        alvo['V18E'] = 'pr_mm'
+    for e_ in V18:
+        if e_ in etapas and decisao_v18()['pr']['A']:
+            alvo[e_] = 'pr_mm'
     for etapa in etapas:
         mudou = False
         for x in teste:
@@ -503,5 +530,7 @@ if __name__ == '__main__':
             ensaio()
         elif sys.argv[1] == 'ensaio_v18e':
             ensaio(['V18E'])
+        elif sys.argv[1] == 'ensaio_v18s':
+            ensaio(['V18S'])
         else:
             exportar(sys.argv[1])

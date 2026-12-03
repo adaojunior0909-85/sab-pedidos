@@ -77,6 +77,11 @@ novo. Ela lê a E0 nos pontos do cache da cascata (artefato `grandes/cascata/v2/
 lê no Earth Engine por `reduceRegions` (só leitura, nada exportado). Como referência (`CASC`), lê a E1 e a E2, e a E3 só se
 `E3.md` já existir quando ela chegar nesse ponto.
 
+**Atualização 03/12 ~09h55:** depois da V18E (rodando desde 05h54) e dos testes dela, o Claude dispara
+`so=v18s_ensaio,v18s_asset,v18s_testes` (V1.8 estratificada com transição suave nas divisas, D26, decisão 2 das 09h33;
+resultado em `pesquisa/resultados_cascata/V18S.md`) e `so=d36_fator_clima` (D36 com o litoral novo, só registro, decisão
+4 das 09h35). Decisões de 03/12: `registro/DECISOES_PENDENTES_2026-12-03.md`.
+
 ### 2. Decisões do responsável em 02/12 (horário de Brasília)
 
 | Hora | Decisão | Onde ficou |

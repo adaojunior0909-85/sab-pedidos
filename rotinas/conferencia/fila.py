@@ -325,6 +325,17 @@ TAREFAS = [
     {'id': 'v18e_testes', 'nome': 'Passo 3: testes da V1.8 estratificada contra a E0 (mesmo quadro do D35)',
      'cmd': PY + ['pesquisa/cascata/testes.py', 'V18E'], 'min': 150, 'so_disparo': True, 'depois_de_ok': True,
      'depois_de': 'v18e_asset', 'resultado': 'pesquisa/resultados_cascata/V18E.md'},
+    # [03/12 ~09h45, decisão 2 do responsável no cartão de 09h33] D26: V1.8 estratificada com transição suave nas
+    # divisas, depois que a V18E e os testes dela terminarem (cadeia própria, disparada à mão).
+    {'id': 'v18s_ensaio', 'nome': 'Passo 3 + D26: ensaio da V1.8 estratificada com transição suave (2 dias em SAB_SIM/ENSAIO)',
+     'cmd': PY + ['pesquisa/cascata/sim.py', 'ensaio_v18s'], 'min': 45, 'parcial': True, 'so_disparo': True,
+     'depois_de_ok': True, 'depois_de': 'v18e_testes'},
+    {'id': 'v18s_asset', 'nome': 'Passo 3 + D26: V1.8 estratificada com transição suave em SAB_SIM/V18S (todos os dias de 2026)',
+     'cmd': PY + ['pesquisa/cascata/sim.py', 'V18S'], 'min': 60, 'parcial': True, 'so_disparo': True,
+     'depois_de_ok': True, 'depois_de': 'v18s_ensaio'},
+    {'id': 'v18s_testes', 'nome': 'Passo 3 + D26: testes da V1.8 com transição suave contra a E0 (quadro do D35 e degraus nas divisas)',
+     'cmd': PY + ['pesquisa/cascata/testes.py', 'V18S'], 'min': 150, 'so_disparo': True, 'depois_de_ok': True,
+     'depois_de': 'v18s_asset', 'resultado': 'pesquisa/resultados_cascata/V18S.md'},
     # [02/12/2026 ~23h, cartão do responsável "Fixar e rodar a fase A"] D35 emenda 3: modelos alternativos nos estratos
     # que pioram, só nos pontos de estação (lê a E0 do cache da cascata; nada é exportado no Earth Engine). Cadeia própria.
     {'id': 'alternativas_fase_a', 'nome': 'D35 emenda 3, fase A: modelos alternativos por estrato nos pontos (só leitura)',

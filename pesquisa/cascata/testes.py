@@ -26,7 +26,8 @@ ENSAIO = os.environ.get('CASCATA_ENSAIO') == '1'   # [02/12] ensaio curto: só j
 CACHE = os.path.join(RAIZ, 'grandes', 'cascata', 'v2')   # [02/12] v2: o cache antigo pode ter tabelas vazias
 SAIDA = os.path.join(S.SAIDA, 'ensaio') if ENSAIO else S.SAIDA
 ALVO = {'E1': ['pr'], 'E2': ['rs', 'eto'], 'E3': ['u2', 'eto'], 'E4': ['esc'], 'E5': ['solo'],
-        'V18E': ['pr', 'rs', 'u2', 'eto', 'esc', 'solo']}   # [03/12, passo 3] comparada com a E0
+        'V18E': ['pr', 'rs', 'u2', 'eto', 'esc', 'solo'],
+        'V18S': ['pr', 'rs', 'u2', 'eto', 'esc', 'solo']}   # [03/12, D26] V18E com transição suave nas divisas   # [03/12, passo 3] comparada com a E0
 NOME_VAR = {'pr': 'precipitação', 'rs': 'radiação solar', 'u2': 'velocidade do vento a 2 m',
             'eto': 'evapotranspiração de referência', 'esc': 'escoamento (superficial + subsuperficial)',
             'solo': 'umidade volumétrica do solo (0–5 cm)'}
@@ -589,7 +590,7 @@ def escrever_vereditos():
     V = ['# D34/D35: fichas da cascata (2026; simulação, nada no SAB_V1)', '',
          'Uma ficha por etapa: em quantos estratos cada variável melhora ou piora, o pior caso, quantos pontos melhoram e '
          'pioram e a mudança do conjunto com intervalo de confiança. O detalhe está em `E<k>.md`.', '']
-    for e in S.ETAPAS[1:] + ['V18E']:
+    for e in S.ETAPAS[1:] + ['V18E', 'V18S']:
         arq = os.path.join(SAIDA, f'{e}.md')
         if os.path.exists(arq):
             t = open(arq, encoding='utf-8').read()

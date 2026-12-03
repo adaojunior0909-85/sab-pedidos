@@ -11,10 +11,13 @@ import urllib.request
 REPO = os.environ.get('GITHUB_REPOSITORY') or 'adaojunior0909-85/sab-pedidos'
 ISSUE = 25
 QUEM = 'adaojunior0909-85'
-VIGIADAS = ('cascata_', 'registro_pos_e5', 'pos_e5_', 'v18e_')      # prefixos das tarefas vigiadas
+VIGIADAS = ('cascata_', 'registro_pos_e5', 'pos_e5_', 'v18e_', 'v18s_', 'd36_')      # prefixos das tarefas vigiadas
 FIM = {'cascata_e5_testes': 'A cascata terminou a E5 (fichas em `pesquisa/resultados_cascata/`).',
        'v18e_testes': 'A sequência automática terminou o item 4 (rodada estratificada da V1.8 no SAB_SIM). '
-                      'O próximo passo (gravar no SAB_V1) espera o seu "pode gravar".'}
+                      'O próximo passo (gravar no SAB_V1) espera o seu "pode gravar".',
+       'v18s_testes': 'A V1.8 estratificada com transição suave nas divisas (D26) terminou os testes '
+                      '(`pesquisa/resultados_cascata/V18S.md`). Gravar no SAB_V1 continua esperando o seu "pode gravar".',
+       'd36_fator_clima': 'O D36 foi refeito com o litoral novo (só registro; `pesquisa/resultados_d36/`).'}
 
 
 def comentar(texto):

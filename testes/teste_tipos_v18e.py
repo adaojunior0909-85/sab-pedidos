@@ -41,6 +41,12 @@ aux = {'fpr': {r: {d: 1.1} for r in S.REG}, 'elev': Image(), 'f_rs': Image(), 'f
        'lam': {v: S.lam_img(ee, S.decisao_v18()[v], S.clima_img(ee)) for v in ('pr', 'rs', 'u2', 'esc', 'solo')}}
 out = S.aplicar(ee, Image(), 'V18E', info, aux)
 assert isinstance(out, Image), type(out)
+# [03/12] V18S: transição suave nas divisas (D26)
+aux_s = dict(aux, terra=S.terra_img(ee))
+aux_s['f_rs'], aux_s['f_u2'] = S.suavizar(ee, aux['f_rs'], aux_s['terra']), S.suavizar(ee, aux['f_u2'], aux_s['terra'])
+assert all(isinstance(aux_s[k], Image) for k in ('terra', 'f_rs', 'f_u2'))
+out = S.aplicar(ee, Image(), 'V18S', info, aux_s)
+assert isinstance(out, Image), type(out)
 for e in ('E1', 'E2', 'E3', 'E4', 'E5'):
     S.aplicar(ee, Image(), e, info, aux)
-print('teste de tipos do caminho V18E (e E1–E5): ok')
+print('teste de tipos do caminho V18E, V18S e E1–E5: ok')
