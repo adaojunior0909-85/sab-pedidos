@@ -1,8 +1,11 @@
 {
  "v18e_ensaio": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "03/12 05:51"
+  "inicio": "03/12 05:51",
+  "fim": "03/12 05:54",
+  "minutos": 3,
+  "codigo": 0
  },
  "v18e_asset": {
   "situacao": "pendente",
