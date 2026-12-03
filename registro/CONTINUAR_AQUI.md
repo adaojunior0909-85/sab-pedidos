@@ -1,5 +1,10 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 03/12, 18h15 (Brasília): página de pedido 2026.12.03i (quadro de validação); falta colar no Apps Script
+- Quadro de validação na metodologia (ver `registro/AUDITORIA_PROJETO.md`, 18h15). Quando a V1.8 for gravada, trocar a parte de 2026 pelos números da versão gravada.
+- `registro/ESTATISTICAS.md` está desatualizado (30/11, 48 ⏳ de testes já concluídos: D23, D12/D13/D14 V4, D17, D21, cascata). Atualizar com o "pode" do responsável.
+- Ponto de volta mais recente: ramo `pagina-antes-2026-12-03i` (= 2026.12.03h).
+
 ## 03/12, 17h43 (Brasília): página de pedido 2026.12.03h; falta colar no Apps Script
 - Clique em "Receber os dados" corrigido, linha "Brasil" nas tabelas, cabeçalhos "Total/Média dos últimos 30 dias", textos justificados (ver `registro/AUDITORIA_PROJETO.md`, 17h43).
 - A linha "Brasil" é calculada na página com os pesos de `capa_normal_regioes.json` (`pixels`); se um dia a rotina das 17h37 gravar o Brasil com a máscara exata, preferir o da rotina (pede "pode": mexe na rotina).
