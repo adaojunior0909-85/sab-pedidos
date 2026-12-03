@@ -8,6 +8,16 @@
 - **Decidido 03/12 06h08:** ficha 1, emenda 4 do D35 escrita (`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`).
 - Precisam de rodada nova (cada uma com "pode"): V18E com transição suave (ficha 2), D36 com o litoral novo (4), porosidade e GLDAS por década do U0T (5), M2 no SAB_SIM (6), D35 de extremos (8).
 
+## 03/12, ~09h25 (Brasília): K1–K7 reconstruídas para replicação (autorizado; PR #29, não juntado)
+- O código original da K1 à K7 se perdeu. A reconstrução está no branch `k1k7-reconstrucao` (PR #29 → validacoes-2):
+  `entrega/base_07/validacoes/K1_K7_reconstrucao.py`, `K1_K7_REPLICACAO.md` (fontes, suposições, fidelidade) e
+  `testes/teste_K1_K7_reconstrucao.py` (38 ok, sem Earth Engine). Na fila: `k1k7_grade`, `k1k7_k4`, `k1k7_k2k5`,
+  `k1k7_k3` e `k1k7_k7`, só por disparo.
+- **Ainda não rodado.** Próximo passo: com o "pode" do responsável para rodar, juntar o PR #29 (ou disparar a partir do
+  branch) **depois** que a V18E e os testes dela terminarem. Depois, ler `rotinas/resultados/k1_k7/*/K1_K7_esperado_x_obtido.csv`.
+- Fidelidade esperada: alta na K1d, na K6 e na K1a; a K4 depende de o acervo do GFS não ter sido reingerido; média na K2,
+  na K3a, na K3b, na K5 e na K7; baixa na K1c, porque as datas dela não estão descritas.
+
 ## 03/12, ~05h33 (Brasília): saídas das K de outubro copiadas do Drive (autorizado)
 - `registro/drive_colab_2026-12-03/`: notebooks com as saídas da K10, K11/K11b, K12, K14 e da auditoria A3 (22/10).
 - Varredura do Drive inteiro: o código da K1–K7 e os zips de resultado de outubro não estão no Drive (detalhe em
