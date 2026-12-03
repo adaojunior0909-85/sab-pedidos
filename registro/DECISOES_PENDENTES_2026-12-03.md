@@ -280,6 +280,8 @@ código, da série diária das telemétricas e de rodada). 3. Fica o F0 de vez.
 
 **Recomendação:** opção 1.
 
+**Decidido (03/12, 09h41, cartão):** opção 1, "Fora da V1.8; testar no SAB_V2". A V1.8 fica sem fusão (F0). O F2 é testado no SAB_V2 pelo D35, com a régua antiga ao lado (emenda 4), com "pode" próprio.
+
 ## Ficha 10. "Chuva" → "precipitação" nos arquivos entregues
 
 **O que é.** A regra 6 do `CLAUDE.md` pede os nomes do dicionário. O `Codigo.gs` 2026.12.03 já usa os nomes do

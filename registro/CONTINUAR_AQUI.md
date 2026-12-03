@@ -13,6 +13,7 @@
 - **Decidido 03/12 09h38:** ficha 6, V1.8 com E3 + R2; M2 no SAB_V2 depois de uma rodada no SAB_SIM ("pode" próprio).
 - **Decidido 03/12 09h39:** ficha 7, E3 + R2 no histórico entra no SAB_V2, com aviso no Nordeste.
 - **Decidido 03/12 09h40:** ficha 8, extremos com X1 e aviso na V1.8; D35 de extremos com QM/LOCI no SAB_V2 (emenda e rodada próprias).
+- **Decidido 03/12 09h41:** ficha 9, fusão F2 fora da V1.8; testar no SAB_V2 pelo D35.
 - Precisam de rodada nova (cada uma com "pode"): V18E com transição suave (ficha 2), D36 com o litoral novo (4), porosidade e GLDAS por década do U0T (5), M2 no SAB_SIM (6), D35 de extremos (8).
 
 ## 03/12, ~09h25 (Brasília): K1–K7 reconstruídas para replicação (autorizado; PR #29, não juntado)

@@ -6,6 +6,7 @@ Leituras não alteram nada e não entram aqui, exceto quando geram um achado que
 
 | Data e hora | Ação | Onde | Autorização do responsável | Como conferir |
 |---|---|---|---|---|
+| 03/12 09h41 BRT | Anotada a decisão 9 da lista: fusão F2 fora da V1.8; testar no SAB_V2. Nada disparado | `registro/DECISOES_PENDENTES_2026-12-03.md` (ficha 9), `registro/CONTINUAR_AQUI.md` | Cartão de decisão às 09h41: "Fora da V1.8; testar no SAB_V2" | Este commit |
 | 03/12 09h40 BRT | Anotada a decisão 8 da lista: extremos com X1 e aviso na V1.8; D35 de extremos (QM/LOCI) no SAB_V2. Nada disparado | `registro/DECISOES_PENDENTES_2026-12-03.md` (ficha 8), `registro/CONTINUAR_AQUI.md` | Cartão de decisão às 09h40: "X1 com aviso; extremos no V2" | Este commit |
 | 03/12 09h39 BRT | Anotada a decisão 7 da lista: E3 + R2 no histórico entra no SAB_V2, com aviso no Nordeste (pelo D35, aplicado depois de ver). Nada disparado | `registro/DECISOES_PENDENTES_2026-12-03.md` (ficha 7), `registro/CONTINUAR_AQUI.md` | Cartão de decisão às 09h39: "Entra no SAB_V2, aviso no NE" | Este commit |
 | 03/12 09h38 BRT | Anotada a decisão 6 da lista: V1.8 com E3 + R2; M2 vai para o SAB_V2, depois de rodar no SAB_SIM. Nada disparado | `registro/DECISOES_PENDENTES_2026-12-03.md` (ficha 6), `registro/CONTINUAR_AQUI.md` | Cartão de decisão às 09h38: "V1.8 com E3+R2; M2 no SAB_V2" | Este commit |
