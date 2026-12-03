@@ -111,3 +111,29 @@ Traceback (most recent call last):
     b[n] = b[n].multiply(ee.Image(1).subtract(L['esc'])).add(e4.select(n).multiply(L['esc']))
                                                              ^^^^^^^^^
 AttributeError: 'Element' object has no attribute 'select'
+
+===== 03/12/2026 05:42 (Brasília), tentativa 2 =====
+código: commit cde1a2c54c8f48e722009d3418190cea54d3f91f | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/sim.py", line 504, in <module>
+    ensaio(['V18E'])
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/sim.py", line 356, in ensaio
+    img = aplicar(ee, ee.Image(f'{SIM}/E0/{x["id"]}'), etapa, x, aux)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/sim.py", line 243, in aplicar
+    return corrigir_v18e(ee, img, info, aux) if etapa == 'V18E' else corrigir(ee, img, etapa, info, aux)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/sim.py", line 235, in corrigir_v18e
+    b[n] = b[n].multiply(ee.Image(1).subtract(L['esc'])).add(e4.select(n).multiply(L['esc']))
+                                                             ^^^^^^^^^
+AttributeError: 'Element' object has no attribute 'select'
