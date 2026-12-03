@@ -397,6 +397,12 @@ TAREFAS += [
     {'id': 'metricas_completas', 'nome': 'Métricas completas E0 × V18E × V18S por variável e região (só leitura)',
      'cmd': PY + ['pesquisa/cascata/metricas.py', 'completas'], 'min': 150, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_cascata/METRICAS_COMPLETAS.md'},
+    # [03/12 ~14h45, pedido do responsável: "Faça o máximo de testes possíveis"] MODIS Terra (LST) e MOD16 (ET) na
+    # resolução nativa sem esgotar o tempo: exportação em lote (CSV no Drive) e quadrados de 2°; corrige o nome da média
+    # nativa de uma banda. Disparada pelo encadeamento depois da sequência da V1.8 (não compete com ela)
+    {'id': 'resolucao_modis', 'nome': 'Resolução nativa do MODIS Terra e do MOD16 por exportação em lote e quadrados de 2°',
+     'cmd': PY + ['pesquisa/resolucao_modis.py'], 'min': 120, 'parcial': True, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_resolucao/RESULTADOS.md'},
     {'id': 'fim_sequencia_v18s', 'nome': 'Fim da sequência pós-V18E: resumo na issue #25 e desligar o encadeamento',
      'cmd': PY + ['rotinas/conferencia/fim_sequencia.py'], 'min': 5, 'so_disparo': True,
      'resultado': 'registro/FIM_SEQUENCIA_V18S.md'},

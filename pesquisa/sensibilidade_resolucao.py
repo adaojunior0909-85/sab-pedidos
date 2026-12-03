@@ -113,11 +113,18 @@ def agregar_nativa(por_uf, bandas, pulados=()):
     Região (e o Brasil) com estado pulado fica sem valor nativo: média de parte dos estados não é a mesma média."""
     out, soma = {}, {}
     sem = {UF_REGIAO.get(u[3:]) for u in pulados} | ({'Brasil'} if pulados else set())
+    # [03/12, achado] com UMA banda só, a grade sai do Earth Engine com o nome do redutor ('mean', como nos CSV do
+    # CHIRPS, do MODIS Terra e do MOD16), e a nativa era guardada com o nome da banda: as duas não se encontravam e a
+    # coluna "nativa" do MODIS Terra e do MOD16 ficava vazia mesmo quando o Earth Engine respondia. Agora, com uma
+    # banda, a nativa sai como 'mean', e a leitura aceita '<banda>_mean' ou 'mean' (o nome muda com a versão da API)
+    um = len(bandas) == 1
     for uf, p in por_uf.items():
         reg = UF_REGIAO.get(uf[3:])
         out[uf] = {'regiao': uf}
-        for b in bandas:
-            mu, n = p.get(f'{b}_mean'), p.get(f'{b}_count') or 0
+        for b0 in bandas:
+            b = 'mean' if um else b0
+            mu = p.get(f'{b0}_mean', p.get('mean') if um else None)
+            n = p.get(f'{b0}_count', p.get('count') if um else None) or 0
             if mu is None or n == 0:
                 continue
             out[uf][b] = mu
@@ -247,10 +254,14 @@ def sintetico():
     ufs = list(H.UF_REGIAO.items())
     (a, ra), (b, rb) = ufs[0], next(x for x in ufs if x[1] == ufs[0][1] and x[0] != ufs[0][0])
     o = agregar_nativa({f'UF {a}': p['UF A'], f'UF {b}': p['UF B']}, ['x'])
-    assert abs(o[ra]['x'] - 3.25) < 1e-12 and abs(o['Brasil']['x'] - 3.25) < 1e-12 and o[f'UF {a}']['x'] == 1.0, o
+    assert abs(o[ra]['mean'] - 3.25) < 1e-12 and abs(o['Brasil']['mean'] - 3.25) < 1e-12 and o[f'UF {a}']['mean'] == 1.0, o
+    o1 = agregar_nativa({f'UF {a}': {'mean': 2.0, 'count': 1}, f'UF {b}': {'mean': 6.0, 'count': 3}}, ['lst_dia_C'])
+    assert abs(o1[ra]['mean'] - 5.0) < 1e-12 and o1[f'UF {a}']['mean'] == 2.0, o1   # [03/12] uma banda: 'mean'/'count'
     pul = [f'UF {b}']
     o = agregar_nativa({f'UF {a}': p['UF A']}, ['x'], pul)
-    assert ra not in o and 'Brasil' not in o and o[f'UF {a}']['x'] == 1.0, o      # região com estado pulado: sem valor
+    assert ra not in o and 'Brasil' not in o and o[f'UF {a}']['mean'] == 1.0, o
+    o2 = agregar_nativa({f'UF {a}': {'x_mean': 1.0, 'x_count': 1, 'y_mean': 5.0, 'y_count': 1}}, ['x', 'y'])
+    assert o2[f'UF {a}'] == {'regiao': f'UF {a}', 'x': 1.0, 'y': 5.0}, o2          # duas bandas: nome da banda      # região com estado pulado: sem valor
     a_ = amostra('modis_aqua_lst', range(2016, 2022), range(1, 13))
     assert len(a_) == 12 and (2016, 1) in a_ and (2021, 12) in a_, sorted(a_)
     assert len(amostra('modis_terra_lst', range(2003, 2027), (9, 10))) == 12 and len(amostra('chirps', range(1981, 1983), range(1, 13))) == 24

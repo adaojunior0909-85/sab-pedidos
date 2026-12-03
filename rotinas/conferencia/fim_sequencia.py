@@ -19,8 +19,10 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 BRT = timezone(timedelta(hours=-3))
 MAX_SECAO = 6000                     # caracteres por passo no comentário (o GitHub aceita até 65 mil no total)
-ESPERA_PODE = ('gravar a V1.8 no SAB_V1 ("pode gravar")', 'o PR do sab_pedido (precipitação; decisão 10)',
-               'cancelar a cadeia da resolução (ficha 11)', 'as rodadas do SAB_V2')
+ESPERA_PODE = ('gravar a V1.8 no SAB_V1 ("pode gravar")',
+               'o PR do sab_pedido (precipitação; decisão 10; rascunho no branch precipitacao-v18, falta o painel)',
+               'as rodadas do SAB_V2')
+# [03/12 14h37] a resolução foi fechada (ficha 11); o MODIS Terra e o MOD16 entram depois desta sequência (resolucao_modis)
 
 
 def ler(rel):

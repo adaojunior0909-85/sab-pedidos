@@ -82,8 +82,8 @@ confere(len(linha) == 1 and linha[0]['quando'] == ['v18e_testes'] and linha[0]['
         'encadeamento.json tem a linha autorizada da sequência, esperando a v18e_testes')
 confere(linha and linha[0]['cadeia'] == 'v18e_ensaio_v18e_asset_v18e_testes', 'na cadeia que roda a v18e_testes')
 tmp = tempfile.mkdtemp(prefix='enc_')
-for a in ('encadeamento.json', 'encadeado.json'):
-    shutil.copy(os.path.join(CONF, a), os.path.join(tmp, a))
+shutil.copy(os.path.join(CONF, 'encadeamento.json'), os.path.join(tmp, 'encadeamento.json'))
+open(os.path.join(tmp, 'encadeado.json'), 'w').write('{}')        # como antes do disparo de verdade
 enc.AQUI, enc.RAIZ = tmp, tmp
 os.makedirs(os.path.join(tmp, 'registro'))
 chamadas = []

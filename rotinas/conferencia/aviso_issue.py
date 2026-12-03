@@ -12,10 +12,12 @@ REPO = os.environ.get('GITHUB_REPOSITORY') or 'adaojunior0909-85/sab-pedidos'
 ISSUE = 25
 QUEM = 'adaojunior0909-85'
 VIGIADAS = ('cascata_', 'registro_pos_e5', 'pos_e5_', 'v18e_', 'v18s_', 'd36_', 'k17', 'k19', 'k1k7_',
-            'fim_sequencia', 'metricas_')                                                          # prefixos das tarefas vigiadas
+            'fim_sequencia', 'metricas_', 'resolucao_modis')                                                          # prefixos das tarefas vigiadas
 # [03/12 ~09h50, pedido do responsável: "avisar somente se der erro e ou terminar"] os avisos de meio de caminho
 # (v18e_testes, v18s_testes, d36) saíram: a sequência pós-V18E avisa só falha ou o fim (fim_sequencia.py comenta o resumo)
-FIM = {'cascata_e5_testes': 'A cascata terminou a E5 (fichas em `pesquisa/resultados_cascata/`).'}
+FIM = {'cascata_e5_testes': 'A cascata terminou a E5 (fichas em `pesquisa/resultados_cascata/`).',
+       'resolucao_modis': 'A resolução nativa do MODIS Terra e do MOD16 terminou (exportação em lote e quadrados de 2°): '
+                          '`pesquisa/resultados_resolucao/RESULTADOS.md`, seção do fim, e `MODIS_METODO.csv`.'}
 
 
 def comentar(texto):
