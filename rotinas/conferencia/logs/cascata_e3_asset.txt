@@ -1,0 +1,140 @@
+
+===== 02/12/2026 20:50 (Brasília), tentativa 1 =====
+código: commit f2008ffc5a3b27262cf9edd9d070e97e9852a6aa | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)
+   criado IMAGE_COLLECTION: projects/clima-492922/assets/SAB_SIM/E3
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   E3: 0 de 350 dias prontos; 0 tarefas ativas
+   E3: 300 exportações enviadas
+   E3: 8 de 350 dias prontos; 292 tarefas ativas
+   E3: 50 exportações enviadas
+   E3: 15 de 350 dias prontos; 335 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 20 de 350 dias prontos; 330 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 28 de 350 dias prontos; 322 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 34 de 350 dias prontos; 316 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 39 de 350 dias prontos; 311 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 43 de 350 dias prontos; 307 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 46 de 350 dias prontos; 304 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 53 de 350 dias prontos; 297 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 59 de 350 dias prontos; 291 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 64 de 350 dias prontos; 286 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 69 de 350 dias prontos; 282 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 74 de 350 dias prontos; 277 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 79 de 350 dias prontos; 272 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 85 de 350 dias prontos; 266 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 90 de 350 dias prontos; 261 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 93 de 350 dias prontos; 258 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 97 de 350 dias prontos; 254 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 103 de 350 dias prontos; 248 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 109 de 350 dias prontos; 242 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 116 de 350 dias prontos; 235 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 119 de 350 dias prontos; 232 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 126 de 350 dias prontos; 225 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 132 de 350 dias prontos; 219 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 137 de 350 dias prontos; 214 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 144 de 350 dias prontos; 207 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 150 de 350 dias prontos; 201 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 156 de 350 dias prontos; 195 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 159 de 350 dias prontos; 192 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 165 de 350 dias prontos; 186 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 171 de 350 dias prontos; 180 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 176 de 350 dias prontos; 175 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 180 de 350 dias prontos; 171 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 186 de 350 dias prontos; 164 tarefas ativas
+   E3: 1 exportações enviadas
+   E3: 191 de 350 dias prontos; 161 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 195 de 350 dias prontos; 157 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 198 de 350 dias prontos; 154 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 206 de 350 dias prontos; 146 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 213 de 350 dias prontos; 139 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 218 de 350 dias prontos; 134 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 223 de 350 dias prontos; 129 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 227 de 350 dias prontos; 125 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 235 de 350 dias prontos; 117 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 240 de 350 dias prontos; 112 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 245 de 350 dias prontos; 107 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 251 de 350 dias prontos; 100 tarefas ativas
+   E3: 1 exportações enviadas
+   E3: 256 de 350 dias prontos; 96 tarefas ativas
+   E3: 1 exportações enviadas
+   E3: 263 de 350 dias prontos; 91 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 269 de 350 dias prontos; 85 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 274 de 350 dias prontos; 80 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 282 de 350 dias prontos; 72 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 288 de 350 dias prontos; 66 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 294 de 350 dias prontos; 60 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 300 de 350 dias prontos; 54 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 306 de 350 dias prontos; 47 tarefas ativas
+   E3: 1 exportações enviadas
+   E3: 314 de 350 dias prontos; 41 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 320 de 350 dias prontos; 35 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 327 de 350 dias prontos; 28 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 333 de 350 dias prontos; 22 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 338 de 350 dias prontos; 17 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 343 de 350 dias prontos; 12 tarefas ativas
+   E3: 0 exportações enviadas
+   E3: 350 de 350 dias prontos; 2 tarefas ativas
+✅ E3 (velocidade do vento a 2 m): 350 dias no projects/clima-492922/assets/SAB_SIM/E3
