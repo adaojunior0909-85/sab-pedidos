@@ -22,5 +22,10 @@
   "fim": "03/12 05:36",
   "minutos": 25,
   "codigo": 0
+ },
+ "v18e_ensaio": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "03/12 05:36"
  }
 }
