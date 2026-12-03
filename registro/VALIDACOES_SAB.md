@@ -1,0 +1,56 @@
+# Validações do SAB: inventário (03/12/2026)
+
+Levantamento de todas as validações com resultado no GitHub (`sab-pedidos`, branch `validacoes-2`). O `sab-motor` só tem o motor
+(05a/05b, `rodar_motor.py`, README): nenhum resultado de validação. Este arquivo e o quadro "Validação" da página de pedido
+(2026.12.03j) saem da mesma lista: `pesquisa/quadro_validacoes.py` (funções `html()` e `md()`).
+
+| Grupo | Referência | Escala | Variável | Resultado | Arquivo de origem |
+|---|---|---|---|---|---|
+| 1961–2025, estações e postos | 626 estações convencionais do INMET | Diária | Temperatura máxima do ar | Erro médio absoluto de 0,33 °C; viés de −0,11 °C; r 0,99. | `pesquisa/resultados_d23/RESULTADOS.md` |
+| 1961–2025, estações e postos | 626 estações convencionais do INMET | Diária | Temperatura mínima do ar | Erro médio absoluto de 0,38 °C; viés de 0,00 °C; r 0,98. | `pesquisa/resultados_d23/RESULTADOS.md` |
+| 1961–2025, estações e postos | 626 estações convencionais do INMET | Diária | Precipitação | r 0,78; detecta 91% dos dias com ≥ 1 mm (alarme falso de 34%) e 71% dos dias com ≥ 10 mm (alarme falso de 33%). | `pesquisa/resultados_d23/RESULTADOS.md` |
+| 1961–2025, estações e postos | 626 estações convencionais do INMET | Mensal | Precipitação | Viés de −3,6 mm/mês (−2,9%); erro médio absoluto de 27,0 mm/mês; r 0,93. | `pesquisa/resultados_d23/RESULTADOS.md` |
+| 1961–2025, estações e postos | 626 estações convencionais do INMET | Diária | Umidade relativa do ar | Erro médio absoluto de 4,5 pontos; viés de −0,5 ponto; r 0,89. | `pesquisa/resultados_d23/RESULTADOS.md` |
+| 1961–2025, estações e postos | 626 estações convencionais do INMET | Diária | Déficit de pressão de vapor | Erro médio absoluto de 0,15 kPa; viés de +0,01 kPa; r 0,93. | `pesquisa/resultados_d23/RESULTADOS.md` |
+| 1961–2025, estações e postos | 626 estações convencionais do INMET | Diária | Radiação solar | Erro médio absoluto de 1,62 MJ/m²; viés de −0,08 MJ/m² (−0,5%); r 0,91. | `pesquisa/resultados_d23/RESULTADOS.md` |
+| 1961–2025, estações e postos | 626 estações convencionais do INMET | Diária | Velocidade do vento a 2 m | Erro médio absoluto de 0,57 m/s; viés de +0,01 m/s (+0,9%); r 0,69. | `pesquisa/resultados_d23/RESULTADOS.md` |
+| 1961–2025, estações e postos | 626 estações convencionais do INMET | Diária | Evapotranspiração de referência | Erro médio absoluto de 0,38 mm; viés de +0,03 mm (+0,8%); r 0,93. | `pesquisa/resultados_d23/RESULTADOS.md` |
+| 1961–2025, estações e postos | Postos fora da interpolação (validação cruzada do BR-DWGD, 1961–2020; Xavier et al., 2022) | Diária | Precipitação | r 0,65; raiz do erro quadrático médio de 8,2 mm. | `registro/ESTATISTICAS.md` |
+| 1961–2025, estações e postos | 1.279 pluviômetros estáveis da ANA (2010–2024) | Mensal | Precipitação | Viés de −0,6% (IC 95%: −1,1% a 0,0%). | `pesquisa/resultados_decisiva/RESULTADOS_D1.md` |
+| 1961–2025, estações e postos | 7.929 postos da ANA, extremos (1961–2025) | Diária | Precipitação | Total igual ao dos postos (0%); o máximo de 1 dia fica 25% menor e o percentil 99, 35% menor: a grade de 11 km suaviza os extremos de um ponto. | `pesquisa/resultados_d17/RESULTADOS.md` |
+| 1961–2025, outras bases e satélites | CHIRPS, ERA5-Land, GLDAS, IMERG, PERSIANN e NASA POWER, nas mesmas estações do INMET | Diária | Precipitação | r do SAB de 0,72 a 0,85; das outras bases, de 0,28 a 0,53. | `pesquisa/resultados_d23/BASES.md` |
+| 1961–2025, outras bases e satélites | CHIRPS, por década (1981–2025) | Mensal | Precipitação | Viés de −0,5% a −4,3%; r das anomalias de 0,87 a 0,97. | `pesquisa/resultados_historico/RESULTADOS.md` |
+| 1961–2025, outras bases e satélites | TerraClimate, por década (1961–2025) | Mensal | Precipitação | Viés de −2,5% a +2,9% (até 2020); r das anomalias de 0,81 a 0,94. | `pesquisa/resultados_historico/RESULTADOS.md` |
+| 1961–2025, outras bases e satélites | TerraClimate, por década (1961–2025) | Mensal | Temperaturas máxima e mínima do ar | r das anomalias de 0,79 a 0,96 (máxima) e de 0,60 a 0,91 (mínima). | `pesquisa/resultados_historico/RESULTADOS.md` |
+| 1961–2025, outras bases e satélites | TerraClimate, por década (1961–2025) | Mensal | Evapotranspiração de referência | r das anomalias de 0,47 a 0,88 (mediana de 0,81). | `pesquisa/resultados_historico/RESULTADOS.md` |
+| 1961–2025, outras bases e satélites | Satélite SMAP L3 (2015–2026) | Diária | Umidade volumétrica do solo 0–5 cm | Viés de −0,038 m³/m³; r 0,63; r das anomalias de 0,37. | `pesquisa/resultados_d13/ETAPA_A.md` |
+| 1961–2025, outras bases e satélites | Satélite SMAP (2016–2021) | Mensal | Umidade volumétrica do solo 0–5 cm | Viés de −0,02 m³/m³; r das anomalias de 0,89 (Norte: 0,42). | `pesquisa/resultados_solo_folha/RESULTADOS.md` |
+| 1961–2025, outras bases e satélites | Satélite MODIS, temperatura de superfície de dia e de noite (2016–2021) | Mensal | Temperatura de superfície (folha) e do solo | r das anomalias de 0,80 nas duas; o nível difere (−7,0 °C e +6,8 °C) porque o satélite mede em outro horário. | `pesquisa/resultados_solo_folha/RESULTADOS.md` |
+| 1961–2025, outras bases e satélites | Satélite MOD16 (2016–2021) | Mensal | Evapotranspiração real | Viés de −8%; r das anomalias de 0,47 (Norte: 0,06). Usar como índice. | `pesquisa/resultados_solo_folha/RESULTADOS.md` |
+| Água | Vazão de 512 rios (CAMELS-BR; Chagas et al., 2020), 1981–2018 | Mensal | Escoamento superficial + subsuperficial | KGE de 0,31 e viés de −35% na versão entregue; com a correção E3 + R2, KGE de 0,44 e viés de −17%. | `pesquisa/resultados_escoamento/RESULTADOS.md` |
+| Água | Vazão de 439 rios da ANA, 2019–2025 (dados nunca usados) | Mensal | Escoamento superficial + subsuperficial | KGE de 0,45; |viés| mediano de 30%. | `pesquisa/resultados_d12/V4.md` |
+| Água | Balanço de 441 bacias (precipitação − vazão) | Anual | Evapotranspiração real | 939 mm/ano contra 939 mm/ano do balanço (mediana); |viés| mediano por bacia de 11,2%. | `pesquisa/resultados_d14/V4.md` |
+| Água | Balanço hídrico completo das bacias | Anual | Precipitação, evapotranspiração real, escoamento e água do solo | Resíduo mediano de 40 mm/ano (+3% da precipitação). | `pesquisa/resultados_d22/ETAPA_A.md` |
+| 2026 | Estações convencionais do INMET | Diária | Temperatura máxima do ar | Erro médio absoluto de 1,16 °C; viés de −0,23 °C; r 0,93. | `pesquisa/resultados_d23/medidas.csv` |
+| 2026 | Estações convencionais do INMET | Diária | Temperatura mínima do ar | Erro médio absoluto de 1,27 °C; viés de −0,06 °C; r 0,88. | `pesquisa/resultados_d23/medidas.csv` |
+| 2026 | Estações convencionais do INMET | Diária | Umidade relativa do ar | Erro médio absoluto de 6,8 pontos; viés de −3,4 pontos; r 0,80. | `pesquisa/resultados_d23/medidas.csv` |
+| 2026 | Estações convencionais do INMET | Diária | Déficit de pressão de vapor | Erro médio absoluto de 0,27 kPa; viés de +0,10 kPa; r 0,83. | `pesquisa/resultados_d23/medidas.csv` |
+| 2026 | Estações convencionais do INMET | Diária | Precipitação | r 0,42; detecta 80% dos dias com ≥ 1 mm (alarme falso de 43%). | `pesquisa/resultados_d23/medidas.csv` |
+| 2026 | Estações convencionais do INMET | Média do período | Radiação solar | 18,35 contra 18,13 MJ/m²/dia (+1,2%); r 0,78. | `registro/VALORES_ATUAIS_E_V18.md` |
+| 2026 | Estações convencionais do INMET | Média do período | Velocidade do vento a 2 m | 1,38 contra 1,14 m/s (+21,0%); r 0,42. | `registro/VALORES_ATUAIS_E_V18.md` |
+| 2026 | Estações convencionais do INMET | Média do período | Evapotranspiração de referência | 4,19 contra 4,01 mm/dia (+4,5%); r 0,84. | `registro/VALORES_ATUAIS_E_V18.md` |
+| 2026 | 452 estações automáticas do INMET | Mensal | Precipitação | 116,7 contra 124,4 mm/mês (−6,2%). | `registro/VALORES_ATUAIS_E_V18.md` |
+| 2026 | 45 pluviômetros telemétricos da ANA no Sul | Mensal | Precipitação | 161,3 contra 167,7 mm/mês (−3,8%). | `registro/VALORES_ATUAIS_E_V18.md` |
+| 2026 | Satélite CHIRPS (janeiro a setembro) | Total do período | Precipitação | 1.187 contra 1.260 mm (−5,8%); correlação espacial de 0,83 (em 2024, com dados observados: 0,86). | `pesquisa/resultados_2026/RESULTADOS.md` |
+| 2026 | Vazão de 240 rios da ANA | Total do período | Escoamento superficial + subsuperficial | 145,9 contra 247,6 mm (−41,1%). | `registro/VALORES_ATUAIS_E_V18.md` |
+| 2026 | Satélite SMAP L3 | Média do período | Umidade volumétrica do solo 0–5 cm | 0,252 contra 0,289 m³/m³ (−12,7%). | `registro/VALORES_ATUAIS_E_V18.md` |
+| Previsão | Dia do ERA5-Land calibrado que substitui o dia previsto | Diária, 1 a 15 dias | Todas | Em conferência desde 22/11/2026 (D8): os números entram aqui quando houver dias suficientes. | `registro/ESTATISTICAS.md` |
+
+A correção V1.8 de 2026, em avaliação, leva o viés da precipitação contra as automáticas do INMET de −6,2% para −0,7%, o do vento a 2 m de +21,0% para +11,6% e o do escoamento de −41,1% para cerca de −17%. Erro médio absoluto: média das diferenças em módulo; viés: SAB − referência; r: correlação; KGE: índice de Kling-Gupta (1 = perfeito).
+
+**Fora do quadro (estão nos arquivos):** resultados por região e por década (`pesquisa/resultados_d23/medidas.csv`), 
+previsão estendida de 16 a 90 dias (`pesquisa/resultados_rodada2/`, pesquisa, fora do produto), testes de decisão D9–D36 
+(`registro/RESUMO_RESULTADOS.md`), cascata da V1.8 (`pesquisa/resultados_cascata/`), sensibilidade à resolução 
+(`pesquisa/resultados_resolucao/RESULTADOS.md`) e checagens da capa (`pesquisa/resultados_capa/`).
+
+**Desatualizado em 03/12:** `registro/ESTATISTICAS.md` (30/11) ainda marca ⏳ em testes já concluídos (D23, D12/D13/D14 V4, D17, D21, cascata).

@@ -1,5 +1,11 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 03/12, 18h31 (Brasília): RESUMO DO DIA da página de pedido (para a auditoria na conta principal)
+- **Versão pronta: 2026.12.03j** (commit no `validacoes-2`; link raw em `registro/LINKS.md`). **Falta o responsável colar** o `Formulario.html` no Apps Script e implantar (a versão no ar é a das 11h40 ou a que ele colou depois; o rodapé não mostra mais a versão: ela está num comentário no fim do HTML).
+- Sequência do dia (cada uma com linha na `registro/AUDITORIA_PROJETO.md`). Ramos de volta, cada um com a versão anterior à seguinte: `pagina-antes-2026-12-03` = 11h40; `-03c` = 03b; `-03d` = 03c; `-03e` = 03d; `-03g` = 03f (03e + DOI); `-03h` = 03g; `-03i` = 03h; `-03j` = 03i. A 03e (1ea4f4f) não tem ramo próprio (o 03f só acrescentou o DOI).
+- **Validações:** inventário completo em `registro/VALIDACOES_SAB.md`, gerado por `pesquisa/quadro_validacoes.py` (a mesma lista da página). Ao gravar a V1.8, trocar o grupo "2026" pelos números da versão gravada e gerar de novo.
+- **Pendentes com o responsável:** (1) colar a página; (2) compartilhar o asset `SAB_V1` como "Qualquer pessoa pode ler" (senão o link do Earth Engine só abre para quem tem acesso); (3) pôr o nome completo dele como autor no registro do Zenodo (hoje aparece "adaojunior0909-85"); (4) "pode" para atualizar `registro/ESTATISTICAS.md` (parado em 30/11, 48 ⏳ de testes já concluídos); (5) RONI oficial de set–nov sai em 10/12 (CPC) e a rotina de 11/12 grava: conferir a página nesse dia.
+- **DOI da base:** 10.5281/zenodo.24022219 (todas as versões; versão "SAB" de 06/11/2026 = 10.5281/zenodo.24022220).
 
 ## 03/12, 18h28 (Brasília): ANÁLISES DOS DADOS (sequência da V1.8 e MODIS); só esperar, nada à mão
 - **Sequência da V1.8 (detalhe na seção de 09h58 abaixo):** `v18s_ensaio` ok (12h51–12h54), `v18s_asset` ok (12h54–17h16, SAB_SIM), `v18s_testes` ok (17h17–17h45), `metricas_completas` rodando desde 17h45. Faltam `d36_litoral`, `k17`, `k19` (só fora da janela do motor; a K19 deve começar depois de 00h30), K1–K7 (5 partes) e `fim_sequencia_v18s`. Previsão do resumo na issue #25: manhã de 04/12. Nenhuma falha até agora (as de 05h37/05h42 na issue #25 são da V18E de manhã, já resolvidas).
