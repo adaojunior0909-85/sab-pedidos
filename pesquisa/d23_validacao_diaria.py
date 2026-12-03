@@ -200,11 +200,53 @@ NOME = {'tmax': ('Temperatura máxima do ar', '°C'), 'tmin': ('Temperatura mín
         'eto': ('Evapotranspiração de referência', 'mm'), 'chuva': ('Precipitação', 'mm')}
 OUTRAS = (
     '## As outras variáveis do SAB (fora desta tabela)', '',
-    'Amplitude térmica (derivada das temperaturas máxima e mínima: ainda não calculada à parte), precipitação efetiva, escoamento superficial e',
-    'subsuperficial, evapotranspiração real, transpiração, déficit hídrico, umidade volumétrica do solo (0–5 e 0–100 cm),',
-    'temperatura do solo e temperatura de superfície (folha) são conferidas contra outras referências (satélites SMAP,',
-    'MODIS e MOD16, vazão dos rios, balanço das bacias, GLEAM, TerraClimate): tabela completa das 19 variáveis em',
-    '`registro/ESTATISTICAS.md`.', '')
+    'Amplitude térmica (derivada das temperaturas máxima e mínima: ainda não calculada à parte), precipitação efetiva,',
+    'escoamento superficial e subsuperficial, evapotranspiração real, transpiração, déficit hídrico, umidade volumétrica',
+    'do solo (0–5 e 0–100 cm), temperatura do solo e temperatura de superfície (folha) são conferidas contra outras',
+    'referências (satélites SMAP, MODIS e MOD16, vazão dos rios, balanço das bacias, GLEAM, TerraClimate): tabela',
+    'completa das 19 variáveis em `registro/ESTATISTICAS.md`.', '')
+
+# Resultados de outros testes já concluídos (copiados em 03/12/2026 dos arquivos indicados; não mudam com esta análise).
+ANA_AUTO = (
+    '## Outras referências para as mesmas variáveis', '',
+    '### Pluviômetros da ANA (precipitação)', '',
+    '| Referência | Período | Escala | Viés | Erro | r e acerto do dia | Arquivo |', '|---|---|---|---|---|---|---|',
+    '| 7.929 pluviômetros (≥ 120 meses completos) | 1961–2025 | Diário | −0,1% | EMA 2,7 mm | r 0,76; detecção ≥ 1 mm 93% (alarme falso 40%); ≥ 10 mm 69% (34%) | `resultados_d17/RESULTADOS.md` |',
+    '| Idem | 1961–2025 | Mensal | 0,0% | EMA 25 mm/mês | r 0,92 | idem |',
+    '| Idem, extremos | 1961–2025 | Diário | total 0%; máximo de 1 dia −25%; percentil 99 −35% (só o efeito da área do pixel já dá −11%) | — | — | idem |',
+    '| 1.279 pluviômetros estáveis | 2010–2024 | Mensal | −0,6% (IC 95%: −1,1% a 0,0%) | — | — | `resultados_decisiva/RESULTADOS_D1.md` |',
+    '| 45 pluviômetros telemétricos no Sul (V1.7) | 2026 | Mensal | 161,3 × 167,7 mm/mês (−3,8%) | — | r 0,70 | `registro/VALORES_ATUAIS_E_V18.md` |',
+    '| Pluviômetros por região (V1.7) | 2026 | Diário | — | EMA de 4,10 mm/dia (Nordeste) a 8,70 mm/dia (Norte) | — | `resultados_d21/RESULTADOS.md` |', '',
+    '### Estações automáticas do INMET', '',
+    '| Referência | Período | Escala | Resultado | Arquivo |', '|---|---|---|---|---|',
+    '| 452 estações automáticas (V1.7) | 2026 | Mensal | Precipitação 116,7 × 124,4 mm/mês (−6,2%); r 0,46 | `registro/VALORES_ATUAIS_E_V18.md` |',
+    '| Estações automáticas | 2025 | Mensal | Temperatura máxima do ar +0,01 °C; mínima +0,02 °C; umidade relativa do ar +0,2 ponto; déficit de pressão de vapor −0,01 kPa; radiação solar −1,6%; velocidade do vento a 2 m −2,7%; evapotranspiração de referência −0,6% | D6 (`registro/ESTATISTICAS.md`, versão de 30/11) |', '',
+    'As automáticas ainda não entram na tabela diária de 1961–2026 acima (só as convencionais).', '')
+
+NOME_BASE = {'chirps': 'CHIRPS', 'era5': 'ERA5-Land', 'gldas20': 'GLDAS 2.0', 'gldas21': 'GLDAS 2.1', 'imerg': 'IMERG',
+             'persiann': 'PERSIANN', 'power': 'NASA POWER'}
+
+
+def outras_bases():
+    """Resumo do D23 emenda 1 (bases_medidas.csv): faixa do r do SAB e das bases, Brasil, por variável e escala."""
+    f = os.path.join(SAIDA, 'bases_medidas.csv')
+    if not os.path.exists(f):
+        return []
+    d = pd.read_csv(f)
+    d = d[d.regiao == 'Brasil']
+    L = ['### Outras bases nas mesmas estações do INMET (D23 emenda 1, `BASES.md`)', '',
+         'Faixa da correlação (r) do SAB e das outras bases, cada par na mesma amostra. Em 2026 o SAB é a V1.7.', '',
+         '| Variável | Período | Escala | Bases | r do SAB | r das bases |', '|---|---|---|---|---|---|']
+    fx = lambda x: f'{x.min():.2f}' if abs(x.max() - x.min()) < 0.005 else f'{x.min():.2f} a {x.max():.2f}'
+    for v in [v for v in NOME if v in set(d.variavel)]:
+        for per, rot in (('hist', '1961–2025'), ('2026', '2026')):
+            for esc in ('diário', 'mensal'):
+                x = d[(d.variavel == v) & (d.escala == esc) & ((d.periodo == '2026') if per == '2026' else (d.periodo != '2026'))]
+                if x.empty:
+                    continue
+                bases = ', '.join(NOME_BASE.get(b, b) for b in sorted(set(x.base)))
+                L.append(f'| {NOME[v][0]} | {rot} | {esc.capitalize()} | {bases} | {fx(x.sab_r)} | {fx(x.base_r)} |')
+    return L + ['']
 
 
 def escrever_resultados(R, n_est):
@@ -236,7 +278,7 @@ def escrever_resultados(R, n_est):
                 L += [f'Precipitação diária: detecção de dia ≥ 1 mm {100 * c.pod1:.0f}% (alarme falso {100 * c.far1:.0f}%); ≥ 10 mm '
                       f'{100 * c.pod10:.0f}% (alarme falso {100 * c.far10:.0f}%). Correlação com a leitura da estação no mesmo dia '
                       f'{c.r:.2f} × no dia seguinte {c.r_dia_seguinte:.2f}.', '']
-    L += list(OUTRAS)
+    L += list(ANA_AUTO) + outras_bases() + list(OUTRAS)
     L += ['Por região e por década (diário e mensal): `medidas.csv` (a coluna `variavel` usa os códigos: tmax, tmin, ur, vpd, rs, u2, eto = evapotranspiração de referência, chuva = precipitação).']
     with open(os.path.join(SAIDA, 'RESULTADOS.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(L) + '\n')

@@ -63,12 +63,57 @@ Precipitação diária: detecção de dia ≥ 1 mm 80% (alarme falso 43%); ≥ 1
 | Evapotranspiração de referência (mm) | 29 | 166 | +0.18 | +4.5% | 0.30 | 0.40 | 0.93 | 0.50 |
 | Precipitação (mm/mês) | 50 | 295 | -16.49 | -13.4% | 44.44 | 73.83 | 0.81 | 0.60 |
 
+## Outras referências para as mesmas variáveis
+
+### Pluviômetros da ANA (precipitação)
+
+| Referência | Período | Escala | Viés | Erro | r e acerto do dia | Arquivo |
+|---|---|---|---|---|---|---|
+| 7.929 pluviômetros (≥ 120 meses completos) | 1961–2025 | Diário | −0,1% | EMA 2,7 mm | r 0,76; detecção ≥ 1 mm 93% (alarme falso 40%); ≥ 10 mm 69% (34%) | `resultados_d17/RESULTADOS.md` |
+| Idem | 1961–2025 | Mensal | 0,0% | EMA 25 mm/mês | r 0,92 | idem |
+| Idem, extremos | 1961–2025 | Diário | total 0%; máximo de 1 dia −25%; percentil 99 −35% (só o efeito da área do pixel já dá −11%) | — | — | idem |
+| 1.279 pluviômetros estáveis | 2010–2024 | Mensal | −0,6% (IC 95%: −1,1% a 0,0%) | — | — | `resultados_decisiva/RESULTADOS_D1.md` |
+| 45 pluviômetros telemétricos no Sul (V1.7) | 2026 | Mensal | 161,3 × 167,7 mm/mês (−3,8%) | — | r 0,70 | `registro/VALORES_ATUAIS_E_V18.md` |
+| Pluviômetros por região (V1.7) | 2026 | Diário | — | EMA de 4,10 mm/dia (Nordeste) a 8,70 mm/dia (Norte) | — | `resultados_d21/RESULTADOS.md` |
+
+### Estações automáticas do INMET
+
+| Referência | Período | Escala | Resultado | Arquivo |
+|---|---|---|---|---|
+| 452 estações automáticas (V1.7) | 2026 | Mensal | Precipitação 116,7 × 124,4 mm/mês (−6,2%); r 0,46 | `registro/VALORES_ATUAIS_E_V18.md` |
+| Estações automáticas | 2025 | Mensal | Temperatura máxima do ar +0,01 °C; mínima +0,02 °C; umidade relativa do ar +0,2 ponto; déficit de pressão de vapor −0,01 kPa; radiação solar −1,6%; velocidade do vento a 2 m −2,7%; evapotranspiração de referência −0,6% | D6 (`registro/ESTATISTICAS.md`, versão de 30/11) |
+
+As automáticas ainda não entram na tabela diária de 1961–2026 acima (só as convencionais).
+
+### Outras bases nas mesmas estações do INMET (D23 emenda 1, `BASES.md`)
+
+Faixa da correlação (r) do SAB e das outras bases, cada par na mesma amostra. Em 2026 o SAB é a V1.7.
+
+| Variável | Período | Escala | Bases | r do SAB | r das bases |
+|---|---|---|---|---|---|
+| Temperatura máxima do ar | 1961–2025 | Diário | ERA5-Land, GLDAS 2.0, GLDAS 2.1, NASA POWER | 0.98 a 0.99 | 0.78 a 0.93 |
+| Temperatura máxima do ar | 1961–2025 | Mensal | ERA5-Land, GLDAS 2.0, GLDAS 2.1, NASA POWER | 0.98 a 0.99 | 0.84 a 0.96 |
+| Temperatura máxima do ar | 2026 | Diário | ERA5-Land, GLDAS 2.1, NASA POWER | 0.93 | 0.81 a 0.90 |
+| Temperatura máxima do ar | 2026 | Mensal | ERA5-Land, GLDAS 2.1, NASA POWER | 0.98 | 0.87 a 0.94 |
+| Temperatura mínima do ar | 1961–2025 | Diário | ERA5-Land, GLDAS 2.0, GLDAS 2.1, NASA POWER | 0.98 a 0.99 | 0.84 a 0.91 |
+| Temperatura mínima do ar | 1961–2025 | Mensal | ERA5-Land, GLDAS 2.0, GLDAS 2.1, NASA POWER | 0.98 a 0.99 | 0.92 a 0.94 |
+| Temperatura mínima do ar | 2026 | Diário | ERA5-Land, GLDAS 2.1, NASA POWER | 0.88 a 0.92 | 0.83 a 0.87 |
+| Temperatura mínima do ar | 2026 | Mensal | ERA5-Land, GLDAS 2.1, NASA POWER | 0.92 a 0.96 | 0.85 a 0.88 |
+| Radiação solar | 1961–2025 | Diário | ERA5-Land, GLDAS 2.0, GLDAS 2.1, NASA POWER | 0.91 a 0.94 | 0.58 a 0.89 |
+| Radiação solar | 1961–2025 | Mensal | ERA5-Land, GLDAS 2.0, GLDAS 2.1, NASA POWER | 0.95 a 0.97 | 0.86 a 0.94 |
+| Radiação solar | 2026 | Diário | ERA5-Land, GLDAS 2.1, NASA POWER | 0.78 a 0.83 | 0.77 a 0.83 |
+| Radiação solar | 2026 | Mensal | ERA5-Land, GLDAS 2.1, NASA POWER | 0.92 a 0.95 | 0.87 a 0.95 |
+| Precipitação | 1961–2025 | Diário | CHIRPS, ERA5-Land, GLDAS 2.0, GLDAS 2.1, IMERG, PERSIANN, NASA POWER | 0.72 a 0.85 | 0.28 a 0.53 |
+| Precipitação | 1961–2025 | Mensal | CHIRPS, ERA5-Land, GLDAS 2.0, GLDAS 2.1, IMERG, PERSIANN, NASA POWER | 0.91 a 0.95 | 0.76 a 0.93 |
+| Precipitação | 2026 | Diário | CHIRPS, ERA5-Land, GLDAS 2.1, PERSIANN, NASA POWER | 0.40 a 0.45 | 0.40 a 0.46 |
+| Precipitação | 2026 | Mensal | CHIRPS, ERA5-Land, GLDAS 2.1, PERSIANN, NASA POWER | 0.80 a 0.83 | 0.83 a 0.93 |
+
 ## As outras variáveis do SAB (fora desta tabela)
 
-Amplitude térmica (derivada das temperaturas máxima e mínima: ainda não calculada à parte), precipitação efetiva, escoamento superficial e
-subsuperficial, evapotranspiração real, transpiração, déficit hídrico, umidade volumétrica do solo (0–5 e 0–100 cm),
-temperatura do solo e temperatura de superfície (folha) são conferidas contra outras referências (satélites SMAP,
-MODIS e MOD16, vazão dos rios, balanço das bacias, GLEAM, TerraClimate): tabela completa das 19 variáveis em
-`registro/ESTATISTICAS.md`.
+Amplitude térmica (derivada das temperaturas máxima e mínima: ainda não calculada à parte), precipitação efetiva,
+escoamento superficial e subsuperficial, evapotranspiração real, transpiração, déficit hídrico, umidade volumétrica
+do solo (0–5 e 0–100 cm), temperatura do solo e temperatura de superfície (folha) são conferidas contra outras
+referências (satélites SMAP, MODIS e MOD16, vazão dos rios, balanço das bacias, GLEAM, TerraClimate): tabela
+completa das 19 variáveis em `registro/ESTATISTICAS.md`.
 
 Por região e por década (diário e mensal): `medidas.csv` (a coluna `variavel` usa os códigos: tmax, tmin, ur, vpd, rs, u2, eto = evapotranspiração de referência, chuva = precipitação).
