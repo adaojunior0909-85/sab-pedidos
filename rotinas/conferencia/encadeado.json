@@ -2,5 +2,9 @@
  "registro_pos_e5,pos_e5_desligar,pos_e5_decidir,v18e_ensaio,v18e_asset,v18e_testes": {
   "disparado_em": "03/12/2026 05:10",
   "motivo": "Pedido do responsável (03/12 21h17): depois da E5, salvar tudo de forma detalhada para retomar em outra conversa sem repetir erros (registro/RETOMADA_POS_E5.md; só leitura). [02/12 ~22h40] Sequência automática até o item 4 (pedido do responsável às 22h23): registro, desligar o encadeamento, regra do D35 nas fichas, ensaio e rodada estratificada da V1.8 no SAB_SIM; para antes de gravar no SAB_V1"
+ },
+ "v18s_ensaio,v18s_asset,v18s_testes,metricas_completas,d36_litoral,k17,k19,k1k7_grade,k1k7_k4,k1k7_k2k5,k1k7_k3,k1k7_k7,fim_sequencia_v18s": {
+  "disparado_em": "03/12/2026 12:50",
+  "motivo": "Pedido do responsável (03/12 ~09h50): tudo automatizado no GitHub, avisar só em erro ou no fim. Depois dos testes da V18E: V18S com transição suave nas divisas (decisão 2, 09h33: ensaio, asset no SAB_SIM, testes) → D36 com o litoral novo só para o registro (decisão 4, 09h35) → K17 e K19 como estão (só leitura) → K1–K7 reconstruídas, 5 partes (só leitura) → resumo na issue #25. Cada passo só se o anterior ficou ok. Nada no SAB_V1. [03/12 ~10h25] + métricas completas (E0 × V18E × V18S) logo depois dos testes da V18S, pedido do responsável: \"Quando falei com todas as métricas era com os erros, correlação e etc\""
  }
 }
