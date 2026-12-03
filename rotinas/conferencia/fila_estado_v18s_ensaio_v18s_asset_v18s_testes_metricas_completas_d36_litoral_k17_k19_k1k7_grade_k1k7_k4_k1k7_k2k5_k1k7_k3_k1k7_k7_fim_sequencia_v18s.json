@@ -17,7 +17,10 @@
  },
  "v18s_testes": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "03/12 17:17"
+  "situacao": "ok",
+  "inicio": "03/12 17:17",
+  "fim": "03/12 17:45",
+  "minutos": 28,
+  "codigo": 0
  }
 }
