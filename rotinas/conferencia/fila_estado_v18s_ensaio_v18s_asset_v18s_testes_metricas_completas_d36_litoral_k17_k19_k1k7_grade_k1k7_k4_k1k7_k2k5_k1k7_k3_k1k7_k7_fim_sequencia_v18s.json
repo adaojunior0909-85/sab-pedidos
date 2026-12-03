@@ -33,7 +33,10 @@
  },
  "d36_litoral": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "03/12 18:42"
+  "situacao": "ok",
+  "inicio": "03/12 18:42",
+  "fim": "03/12 19:00",
+  "minutos": 18,
+  "codigo": 0
  }
 }
