@@ -1587,3 +1587,68 @@ Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL
    modis_mod16_et 2018-09 UF mato grosso: 148 s
    modis_mod16_et 2018-09 UF mato grosso do sul: 154 s
    modis_mod16_et 2018-09 UF para: 275 s
+
+===== 03/12/2026 09:10 (Brasília), tentativa 1 =====
+código: commit 197c2eadae14c49a5b95ef522172b139413b2451 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da resolução: ok (média ponderada pelos pixels dos estados; estado pulado tira a região)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   modis_mod16_et 2018-09 UF amazonas: 225 s
+   modis_mod16_et 2018 pronto em 1580 s
+   modis_mod16_et 2019-04 UF acre: 132 s
+   modis_mod16_et 2019-04 UF amazonas: 226 s
+   modis_mod16_et 2019-04 UF bahia: 179 s
+   modis_mod16_et 2019-04 UF maranhao: 170 s
+   ⚠️ modis_mod16_et 2019-04 UF mato grosso: Computation timed out.
+   modis_mod16_et 2019-04 UF mato grosso: 285 s
+   modis_mod16_et 2019-04 UF mato grosso do sul: 128 s
+   modis_mod16_et 2019-04 UF para: 196 s
+   modis_mod16_et 2019-04 UF rio grande do sul: 134 s
+   modis_mod16_et 2019-04 UF rondonia: 160 s
+   modis_mod16_et 2019-04 UF roraima: 189 s
+   modis_mod16_et 2019-04 UF sao paulo: 165 s
+   ⚠️ modis_mod16_et 2019-10 UF amazonas: Computation timed out.
+   modis_mod16_et 2019-10 UF amazonas: 225 s
+   modis_mod16_et 2019-10 UF bahia: 248 s
+   modis_mod16_et 2019-10 UF goias: 194 s
+   modis_mod16_et 2019-10 UF maranhao: 254 s
+   ⚠️ modis_mod16_et 2019-10 UF mato grosso: Computation timed out.
+   modis_mod16_et 2019-10 UF mato grosso: 180 s
+   ⚠️ modis_mod16_et 2019-10 UF minas gerais: Computation timed out.
+   modis_mod16_et 2019-10 UF para: 201 s
+   modis_mod16_et 2019-10 UF parana: 130 s
+   modis_mod16_et 2019-10 UF sao paulo: 241 s
+   modis_mod16_et 2019 pronto em 7133 s
+   ⚠️ modis_mod16_et 2020-05 UF amazonas: Computation timed out.
+   modis_mod16_et 2020-05 UF amazonas: 214 s
+   modis_mod16_et 2020-05 UF bahia: 248 s
+   modis_mod16_et 2020-05 UF mato grosso: 152 s
+   ⚠️ modis_mod16_et 2020-05 UF para: Computation timed out.
+   ⚠️ modis_mod16_et 2020-05 UF para: Computation timed out.
+   ⚠️ modis_mod16_et 2020-05 UF para: Computation timed out.
+   modis_mod16_et 2020-05 UF para: 167 s
+   modis_mod16_et 2020-05 UF piaui: 135 s
+   modis_mod16_et 2020-11 UF amapa: 126 s
+   ⚠️ modis_mod16_et 2020-11 UF amazonas: Computation timed out.
+   modis_mod16_et 2020-11 UF amazonas: 233 s
+   modis_mod16_et 2020-11 UF goias: 146 s
+   modis_mod16_et 2020-11 UF maranhao: 170 s
+   ⚠️ modis_mod16_et 2020-11 UF mato grosso: Computation timed out.
+   modis_mod16_et 2020-11 UF mato grosso: 138 s
+   ⚠️ modis_mod16_et 2020-11 UF para: Computation timed out.
+   modis_mod16_et 2020-11 UF para: 197 s
+   modis_mod16_et 2020-11 UF piaui: 133 s
+   modis_mod16_et 2020 pronto em 7077 s
+   modis_mod16_et 2021-06 UF amazonas: 223 s
+   modis_mod16_et 2021-06 UF mato grosso: 134 s
+   modis_mod16_et 2021-06 UF minas gerais: 235 s
+   ⚠️ modis_mod16_et 2021-06 UF para: Computation timed out.
+   modis_mod16_et 2021-06 UF para: 195 s
+   modis_mod16_et 2021-12 UF amapa: 133 s

@@ -1,8 +1,10 @@
 {
  "resolucao": {
-  "situacao": "rodando",
-  "tentativas": 1,
+  "situacao": "pendente",
+  "tentativas": 0,
   "inicio": "03/12 09:10",
-  "parciais": 3
+  "parciais": 4,
+  "fim": "03/12 14:25",
+  "codigo": "tempo"
  }
 }
