@@ -1,0 +1,88 @@
+{
+ "info": {
+  "último dia ERA5": "23/11/2026",
+  "defasagem auto": 0,
+  "defasagem ana": 0
+ },
+ "escolhas": {
+  "conv:pr": {
+   "regiao": {
+    "Centro-Oeste": "FR",
+    "Nordeste": "FS",
+    "Norte": "FK",
+    "Sudeste": "RK",
+    "Sul": "FR"
+   },
+   "clima": {
+    "úmido": "FS",
+    "semiárido": "FR",
+    "muito úmido": "FR",
+    "subúmido úmido": "RK",
+    "subúmido seco": "FR"
+   }
+  },
+  "conv:rs": {
+   "regiao": {
+    "Centro-Oeste": "FR",
+    "Nordeste": "F0",
+    "Norte": "FR",
+    "Sudeste": "RK",
+    "Sul": "FR"
+   },
+   "clima": {
+    "semiárido": "F0",
+    "úmido": "F0",
+    "subúmido úmido": "FK",
+    "subúmido seco": "FR"
+   }
+  },
+  "conv:u2": {
+   "regiao": {
+    "Centro-Oeste": "FR",
+    "Nordeste": "RK",
+    "Norte": "FK",
+    "Sudeste": "FK",
+    "Sul": "FR"
+   },
+   "clima": {
+    "úmido": "FR",
+    "semiárido": "RK",
+    "muito úmido": "FR",
+    "subúmido úmido": "RK",
+    "subúmido seco": "FR"
+   }
+  },
+  "auto:pr": {
+   "regiao": {
+    "Centro-Oeste": "RK",
+    "Nordeste": "F0",
+    "Norte": "FK",
+    "Sudeste": "RK",
+    "Sul": "FK"
+   },
+   "clima": {
+    "úmido": "FR",
+    "semiárido": "FR",
+    "muito úmido": "F0",
+    "subúmido úmido": "RK",
+    "subúmido seco": "LOCI"
+   }
+  },
+  "inmet:pr (escolha usada na ANA)": {
+   "regiao": {
+    "Centro-Oeste": "RK",
+    "Nordeste": "F0",
+    "Norte": "FRK",
+    "Sudeste": "RK",
+    "Sul": "F0"
+   },
+   "clima": {
+    "úmido": "FR",
+    "semiárido": "FR",
+    "muito úmido": "F0",
+    "subúmido úmido": "RK",
+    "subúmido seco": "LOCI"
+   }
+  }
+ }
+}

@@ -1,7 +1,10 @@
 {
  "alternativas_fase_a": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "02/12 23:07"
+  "situacao": "ok",
+  "inicio": "02/12 23:07",
+  "fim": "02/12 23:19",
+  "minutos": 12,
+  "codigo": 0
  }
 }

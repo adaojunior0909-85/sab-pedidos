@@ -1,0 +1,50 @@
+
+===== 02/12/2026 23:07 (Brasília), tentativa 1 =====
+código: commit cfa400dfe68be4a7e710bfdb9654786531e2fc8d | earthengine-api 1.7.51 | Python 3.12.16
+   fonte     valor  cand  freq ≥ 1 mm (pp)  viés dias ≥ 30 mm (%)
+16  conv  Nordeste    FR         23.223684             -36.901118
+17  conv  Nordeste    F0         23.223684             -42.592730
+18  conv  Nordeste    FK         23.223684             -46.604274
+19  conv  Nordeste   FRK         23.223684             -36.901118
+20  conv  Nordeste    FS         23.223684             -36.968371
+21  conv  Nordeste    QM          0.000000              -0.600073
+22  conv  Nordeste  LOCI          0.000000               0.000281
+23  conv  Nordeste    RK         23.223684             -37.083470
+   estrato           valor    n     med F0     med FR    med RK escolhido  med SEL−FR  med SEL−FR hi  conj SEL−FR proposta
+0   Brasil          Brasil  200  13.521669   3.884148  4.823408         —   -1.396807      -0.579891     0.270263        —
+1   regiao    Centro-Oeste   40  16.079687   2.544674  4.993123      LOCI    0.334161       0.554842     0.143572      não
+2   regiao        Nordeste   40   8.540206   3.862184  5.083311        QM   -3.772524      -2.281409     0.129820  sim: QM
+3   regiao           Norte   40   5.802709   3.086377  3.195413        QM    0.138800       0.558426     0.160280      não
+4   regiao         Sudeste   40  17.251580  22.789382  5.985920        RK  -16.803462     -12.033961     1.482602  sim: RK
+5   regiao             Sul   40  23.605716   3.239611  4.653247        QM   -0.351093       0.428437     0.166334      não
+6    clima     muito úmido   40  12.562953   4.679847  4.657276        QM   -1.737571      -0.203387    -0.084390      não
+7    clima       semiárido   40  13.927994   4.627126  6.601866        QM   -0.619279       0.319607    -0.109988      não
+8    clima   subúmido seco   40  14.260111   3.614423  4.231056      LOCI   -1.020643       0.141521     0.694772      não
+9    clima  subúmido úmido   40  12.991994   3.994813  4.475088        QM   -0.947503       0.530589    -0.119921      não
+10   clima           úmido   40  10.657510   2.645199  4.735268      LOCI   -0.590824       0.569221    -0.147225      não
+sintético ok
+   626 estações; 8,856,823 dias
+   E0: versão 20261201171533; dias ERA5 até 23/11
+   conv precipitação: 63 estação-meses marcados pelo controle de qualidade (fora)
+   auto precipitação: 239 estação-meses marcados pelo controle de qualidade (fora)
+   ana precipitação: 10 estação-meses marcados pelo controle de qualidade (fora)
+   E1: versão 20261202194113; dias ERA5 até 23/11
+   E2: versão 20261202233954; dias ERA5 até 23/11
+   CASC u2: E3 ainda sem testes; sem referência da cascata
+   conv · precipitação: 60 estações, 24 blocos de 5°
+      pr: bloco 10/24
+      pr: bloco 20/24
+   conv · radiação solar: 49 estações, 19 blocos de 5°
+      rs: bloco 10/19
+   conv · velocidade do vento a 2 m: 61 estações, 23 blocos de 5°
+      u2: bloco 10/23
+      u2: bloco 20/23
+   auto · precipitação: 452 estações, 35 blocos de 5°
+      pr: bloco 10/35
+      pr: bloco 20/35
+      pr: bloco 30/35
+   ANA (externa): 45 estações; escolha por estrato pela CV do INMET junto
+      pr: bloco 10/37
+      pr: bloco 20/37
+      pr: bloco 30/37
+fase A ok: pesquisa/resultados_alternativas/FASE_A.md
