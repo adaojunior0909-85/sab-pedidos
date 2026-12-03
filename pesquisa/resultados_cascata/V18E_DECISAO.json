@@ -1,0 +1,92 @@
+{
+ "pr": {
+  "regiao": {
+   "Norte": 1.0,
+   "Nordeste": 1.0,
+   "Centro-Oeste": 1.0,
+   "Sudeste": 1.0,
+   "Sul": 1.0
+  },
+  "clima": {
+   "semiárido": 1.0,
+   "subúmido seco": 1.0,
+   "subúmido úmido": 1.0,
+   "úmido": 1.0,
+   "muito úmido": 1.0
+  },
+  "A": true,
+  "selo": "média"
+ },
+ "rs": {
+  "regiao": {
+   "Norte": 0.0,
+   "Nordeste": 0.0,
+   "Centro-Oeste": 0.0,
+   "Sudeste": 0.0,
+   "Sul": 0.0
+  },
+  "clima": {
+   "semiárido": 0.0,
+   "subúmido seco": 0.0,
+   "subúmido úmido": 0.0,
+   "úmido": 0.0,
+   "muito úmido": 0.0
+  },
+  "A": false,
+  "selo": "experimental"
+ },
+ "u2": {
+  "regiao": {
+   "Norte": 1.0,
+   "Nordeste": 1.0,
+   "Centro-Oeste": 1.0,
+   "Sudeste": 1.0,
+   "Sul": 1.0
+  },
+  "clima": {
+   "semiárido": 1.0,
+   "subúmido seco": 1.0,
+   "subúmido úmido": 1.0,
+   "úmido": 1.0,
+   "muito úmido": 1.0
+  },
+  "A": true,
+  "selo": "média"
+ },
+ "esc": {
+  "regiao": {
+   "Norte": 1.0,
+   "Nordeste": 1.0,
+   "Centro-Oeste": 1.0,
+   "Sudeste": 1.0,
+   "Sul": 1.0
+  },
+  "clima": {
+   "semiárido": 1.0,
+   "subúmido seco": 1.0,
+   "subúmido úmido": 1.0,
+   "úmido": 1.0,
+   "muito úmido": 1.0
+  },
+  "A": true,
+  "selo": "média"
+ },
+ "solo": {
+  "regiao": {
+   "Norte": 0.0,
+   "Nordeste": 0.0,
+   "Centro-Oeste": 0.0,
+   "Sudeste": 0.0,
+   "Sul": 0.0
+  },
+  "clima": {
+   "semiárido": 0.0,
+   "subúmido seco": 0.0,
+   "subúmido úmido": 0.0,
+   "úmido": 0.0,
+   "muito úmido": 0.0
+  },
+  "A": false,
+  "selo": "experimental"
+ }
+}

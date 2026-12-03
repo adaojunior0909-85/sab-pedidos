@@ -17,7 +17,10 @@
  },
  "pos_e5_decidir": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "03/12 05:11"
+  "situacao": "ok",
+  "inicio": "03/12 05:11",
+  "fim": "03/12 05:36",
+  "minutos": 25,
+  "codigo": 0
  }
 }
