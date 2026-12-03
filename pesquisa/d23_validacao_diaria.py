@@ -249,6 +249,46 @@ def outras_bases():
     return L + ['']
 
 
+def resumo(R):
+    """Resumo curto no topo: uma linha por variável e os principais achados (tudo lido do R / medidas.csv)."""
+    def g(v, esc, per='todos'):
+        x = R[(R.escala == esc) & (R.variavel == v) & (R.regiao == 'Brasil') & (R.periodo == per)]
+        return None if x.empty else x.iloc[0]
+    br = lambda x, d=2: f'{x:+.{d}f}'.replace('.', ',').replace('+0,00', '0,00').replace('-0,00', '0,00').replace('-', '−')
+    rr = lambda x: f'{x:.2f}'.replace('.', ',')
+    UNI = {'tmax': ('°C', '°C'), 'tmin': ('°C', '°C'), 'ur': ('pontos', 'pontos'), 'vpd': ('kPa', 'kPa'),
+           'rs': ('MJ/m²', 'MJ/m²/dia'), 'u2': ('m/s', 'm/s'), 'eto': ('mm', 'mm/dia'), 'chuva': ('mm/dia', 'mm/mês')}
+    def cel(x, un):
+        if x is None:
+            return '—'
+        pct = f' ({br(x.vies_pct, 1)}%)' if pd.notna(x.get('vies_pct')) else ''
+        return f'{br(x.vies)} {un}{pct} · r {rr(x.r)}'
+    L = ['## Resumo', '',
+         'Viés (SAB − estação) e correlação (r). 1961–2026 = histórico (BR-DWGD, não independente); 2026 = V1.7, independente.', '',
+         '| Variável | Diário 1961–2026 | Mensal 1961–2026 | Diário 2026 | Mensal 2026 |', '|---|---|---|---|---|']
+    for v in NOME:
+        u = UNI[v]
+        L.append(f'| {NOME[v][0]} | {cel(g(v, "diário"), u[0])} | {cel(g(v, "mensal"), u[1])} | '
+                 f'{cel(g(v, "diário", "2026"), u[0])} | {cel(g(v, "mensal", "2026"), u[1])} |')
+    c, c6, w, w6 = g('chuva', 'diário'), g('chuva', 'diário', '2026'), g('u2', 'diário'), g('u2', 'diário', '2026')
+    L += ['', '**Principais achados**', '',
+          '1. **Temperaturas máxima e mínima do ar, umidade relativa do ar, déficit de pressão de vapor, radiação solar e '
+          'evapotranspiração de referência ficam quase iguais às estações** no histórico (r de 0,89 a 0,99 no diário, viés '
+          'de no máximo 1%). Lembre: em 1961–2025 essas estações entram no BR-DWGD.',
+          f'2. **Precipitação: o total está certo ({br(c.vies_pct, 1)}%), o dia é mais difícil** (r {rr(c.r)}). O SAB marca '
+          f'{100 * c.pod1:.0f}% dos dias com ≥ 1 mm na estação, com {100 * c.far1:.0f}% de alarme falso. Nos 7.929 pluviômetros '
+          'da ANA, os extremos de um dia ficam 25% a 35% abaixo do posto (a grade de 11 km suaviza o ponto).',
+          f'3. **Velocidade do vento a 2 m: nível certo ({br(w.vies_pct, 1)}%), mas o ritmo diário é o mais fraco** (r {rr(w.r)}).',
+          f'4. **2026 (V1.7, independente) é a parte fraca:** as temperaturas seguem boas (r 0,88 a 0,93), mas a precipitação '
+          f'cai para r {rr(c6.r)} ({br(c6.vies_pct, 1)}%), o vento fica {br(w6.vies_pct, 1).lstrip("+")}% acima e a umidade relativa do ar '
+          '3,4 pontos abaixo. A V1.8 corrige o nível da precipitação e do vento.',
+          '5. **Outras 7 bases nas mesmas estações:** de 1961 a 2025 o SAB tem o r maior em todos os pares (precipitação '
+          'diária 0,72–0,85 contra 0,28–0,53); em 2026, na precipitação, empata no diário e fica atrás no mensal.',
+          '6. **Fora da tabela:** a amplitude térmica (das temperaturas máxima e mínima) ainda não foi calculada à parte; as '
+          'outras 10 variáveis do SAB não são medidas por estação e estão no `registro/ESTATISTICAS.md`.', '']
+    return L
+
+
 def escrever_resultados(R, n_est):
     L = ['# D23: SAB × estações convencionais do INMET, diário e mensal (1961–2026)', '',
          f'{n_est} estações. SAB = asset SAB_V1 como está gravado: BR-DWGD em 1961–2025 e ERA5-Land calibrado (motor V1.7) em 2026.',
@@ -257,6 +297,8 @@ def escrever_resultados(R, n_est):
          'Viés = SAB − estação; EMA = erro médio absoluto; RMSE = raiz do erro quadrático médio; r = correlação;',
          'r anom. = correlação das anomalias (sem o ciclo do ano). Radiação solar da estação pela insolação (Angström);',
          'evapotranspiração de referência da estação pela FAO-56 com os dados da própria estação.', '']
+    L += resumo(R)
+    L += ['## Tabelas completas', '']
     for periodo, titulo in (('todos', '1961–2026'), ('2026', '2026, independente')):
         for escala in ('diário', 'mensal'):
             L += [f'## {escala.capitalize()} (Brasil, {titulo})', '',

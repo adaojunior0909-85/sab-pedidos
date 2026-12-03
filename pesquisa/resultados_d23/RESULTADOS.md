@@ -7,6 +7,32 @@ Viés = SAB − estação; EMA = erro médio absoluto; RMSE = raiz do erro quadr
 r anom. = correlação das anomalias (sem o ciclo do ano). Radiação solar da estação pela insolação (Angström);
 evapotranspiração de referência da estação pela FAO-56 com os dados da própria estação.
 
+## Resumo
+
+Viés (SAB − estação) e correlação (r). 1961–2026 = histórico (BR-DWGD, não independente); 2026 = V1.7, independente.
+
+| Variável | Diário 1961–2026 | Mensal 1961–2026 | Diário 2026 | Mensal 2026 |
+|---|---|---|---|---|
+| Temperatura máxima do ar | −0,11 °C · r 0,99 | −0,12 °C · r 0,99 | −0,23 °C · r 0,93 | −0,20 °C · r 0,98 |
+| Temperatura mínima do ar | 0,00 °C · r 0,98 | 0,00 °C · r 0,98 | −0,06 °C · r 0,88 | −0,17 °C · r 0,92 |
+| Umidade relativa do ar | −0,52 pontos · r 0,89 | −0,51 pontos · r 0,91 | −3,44 pontos · r 0,80 | −3,07 pontos · r 0,86 |
+| Déficit de pressão de vapor | +0,01 kPa · r 0,93 | 0,00 kPa · r 0,94 | +0,10 kPa · r 0,83 | +0,07 kPa · r 0,89 |
+| Radiação solar | −0,08 MJ/m² (−0,5%) · r 0,91 | −0,09 MJ/m²/dia (−0,5%) · r 0,96 | +0,20 MJ/m² (+1,1%) · r 0,78 | +0,21 MJ/m²/dia (+1,2%) · r 0,92 |
+| Velocidade do vento a 2 m | +0,01 m/s (+0,9%) · r 0,69 | +0,01 m/s (+0,8%) · r 0,75 | +0,26 m/s (+22,7%) · r 0,52 | +0,24 m/s (+20,9%) · r 0,64 |
+| Evapotranspiração de referência | +0,03 mm (+0,8%) · r 0,93 | +0,03 mm/dia (+0,7%) · r 0,96 | +0,22 mm (+5,5%) · r 0,84 | +0,18 mm/dia (+4,5%) · r 0,93 |
+| Precipitação | −0,12 mm/dia (−2,9%) · r 0,78 | −3,59 mm/mês (−2,9%) · r 0,93 | −0,70 mm/dia (−15,5%) · r 0,42 | −16,49 mm/mês (−13,4%) · r 0,81 |
+
+**Principais achados**
+
+1. **Temperaturas máxima e mínima do ar, umidade relativa do ar, déficit de pressão de vapor, radiação solar e evapotranspiração de referência ficam quase iguais às estações** no histórico (r de 0,89 a 0,99 no diário, viés de no máximo 1%). Lembre: em 1961–2025 essas estações entram no BR-DWGD.
+2. **Precipitação: o total está certo (−2,9%), o dia é mais difícil** (r 0,78). O SAB marca 91% dos dias com ≥ 1 mm na estação, com 34% de alarme falso. Nos 7.929 pluviômetros da ANA, os extremos de um dia ficam 25% a 35% abaixo do posto (a grade de 11 km suaviza o ponto).
+3. **Velocidade do vento a 2 m: nível certo (+0,9%), mas o ritmo diário é o mais fraco** (r 0,69).
+4. **2026 (V1.7, independente) é a parte fraca:** as temperaturas seguem boas (r 0,88 a 0,93), mas a precipitação cai para r 0,42 (−15,5%), o vento fica 22,7% acima e a umidade relativa do ar 3,4 pontos abaixo. A V1.8 corrige o nível da precipitação e do vento.
+5. **Outras 7 bases nas mesmas estações:** de 1961 a 2025 o SAB tem o r maior em todos os pares (precipitação diária 0,72–0,85 contra 0,28–0,53); em 2026, na precipitação, empata no diário e fica atrás no mensal.
+6. **Fora da tabela:** a amplitude térmica (das temperaturas máxima e mínima) ainda não foi calculada à parte; as outras 10 variáveis do SAB não são medidas por estação e estão no `registro/ESTATISTICAS.md`.
+
+## Tabelas completas
+
 ## Diário (Brasil, 1961–2026)
 
 | Variável | Estações | Pares | Viés | Viés % | EMA | RMSE | r | r anom. |
