@@ -1,0 +1,407 @@
+
+===== 02/12/2026 23:10 (Brasília), tentativa 1 =====
+código: commit 2794e144cd0f04e462d681fc2381354dc6211011 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético dos testes da cascata: ok (estratos, intensidade, qualidade, IC, degraus, estação × SAB)
+   626 estações; 8,856,823 dias
+   E3: versão do asset 20261203020852; dias ERA5 até 23/11 (previsão GFS fora)
+   automáticas: estação D ↔ SAB D+0 (correlação mediana {0: 0.4584153499924781})
+   ANA: estação D ↔ SAB D+0 (correlação mediana {0: 0.6912982094023711})
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+# D34/D35, etapa E3: velocidade do vento a 2 m (asset `projects/clima-492922/assets/SAB_SIM/E3`, 2026)
+
+Cada célula: média da verdade e do SAB (com unidade) e o viés da soma (%); "antes" = etapa anterior. Sem régua de passar ou não passar: o quadro é para a decisão do responsável.
+
+## Precipitação × INMET convencionais (entraram na calibração da V1.8)
+
+| Estrato | Valor | Pontos | Verdade | SAB agora | |viés| antes → agora | Correlação antes → agora |
+|---|---|---|---|---|---|---|
+| Brasil | Brasil | 60 | 133.82 mm/mês | 124.58 mm/mês (-6.9%) | 6.9% → 6.9% | 0.424 → 0.424 |
+| regiao | Centro-Oeste | 11 | 143.96 mm/mês | 119.34 mm/mês (-17.1%) | 17.1% → 17.1% | 0.377 → 0.377 |
+| regiao | Nordeste | 17 | 97.44 mm/mês | 95.96 mm/mês (-1.5%) | 1.5% → 1.5% | 0.401 → 0.401 |
+| regiao | Norte | 12 | 161.94 mm/mês | 152.27 mm/mês (-6.0%) | 6.0% → 6.0% | 0.368 → 0.368 |
+| regiao | Sudeste | 16 | 146.38 mm/mês | 134.73 mm/mês (-8.0%) | 8.0% → 8.0% | 0.485 → 0.485 |
+| regiao | Sul | 4 | 147.26 mm/mês | 160.00 mm/mês (+8.7%) | 8.7% → 8.7% | 0.526 → 0.526 |
+| clima | muito úmido | 3 | 186.80 mm/mês | 279.32 mm/mês (+49.5%) | 49.5% → 49.5% | 0.391 → 0.391 |
+| clima | semiárido | 8 | 94.72 mm/mês | 73.37 mm/mês (-22.5%) | 22.5% → 22.5% | 0.388 → 0.388 |
+| clima | subúmido seco | 7 | 80.02 mm/mês | 90.02 mm/mês (+12.5%) | 12.5% → 12.5% | 0.471 → 0.471 |
+| clima | subúmido úmido | 26 | 132.76 mm/mês | 119.56 mm/mês (-9.9%) | 9.9% → 9.9% | 0.391 → 0.391 |
+| clima | úmido | 16 | 170.09 mm/mês | 154.06 mm/mês (-9.4%) | 9.4% → 9.4% | 0.484 → 0.484 |
+| altitude | 200–500 m | 16 | 132.74 mm/mês | 100.49 mm/mês (-24.3%) | 24.3% → 24.3% | 0.406 → 0.406 |
+| altitude | 500–800 m | 12 | 144.34 mm/mês | 131.79 mm/mês (-8.7%) | 8.7% → 8.7% | 0.496 → 0.496 |
+| altitude | < 200 m | 18 | 124.53 mm/mês | 138.21 mm/mês (+11.0%) | 11.0% → 11.0% | 0.391 → 0.391 |
+| altitude | ≥ 800 m | 14 | 134.37 mm/mês | 129.60 mm/mês (-3.5%) | 3.5% → 3.5% | 0.448 → 0.448 |
+| costa | interior | 51 | 136.53 mm/mês | 126.33 mm/mês (-7.5%) | 7.5% → 7.5% | 0.403 → 0.403 |
+| costa | litoral | 9 | 123.15 mm/mês | 117.70 mm/mês (-4.4%) | 4.4% → 4.4% | 0.487 → 0.487 |
+| estacao | DJF | 54 | 216.18 mm/mês | 214.06 mm/mês (-1.0%) | 1.0% → 1.0% | — |
+| estacao | JJA | 35 | 43.95 mm/mês | 42.81 mm/mês (-2.6%) | 2.6% → 2.6% | — |
+| estacao | MAM | 41 | 151.24 mm/mês | 134.61 mm/mês (-11.0%) | 11.0% → 11.0% | — |
+| estacao | SON | 34 | 100.63 mm/mês | 84.77 mm/mês (-15.8%) | 15.8% → 15.8% | — |
+| mes | 1 | 46 | 186.14 mm/mês | 186.56 mm/mês (+0.2%) | 0.2% → 0.2% | — |
+| mes | 2 | 32 | 259.37 mm/mês | 253.60 mm/mês (-2.2%) | 2.2% → 2.2% | — |
+| mes | 3 | 39 | 214.30 mm/mês | 175.55 mm/mês (-18.1%) | 18.1% → 18.1% | — |
+| mes | 4 | 38 | 128.63 mm/mês | 115.85 mm/mês (-9.9%) | 9.9% → 9.9% | — |
+| mes | 5 | 24 | 84.55 mm/mês | 97.81 mm/mês (+15.7%) | 15.7% → 15.7% | — |
+| mes | 6 | 28 | 53.63 mm/mês | 45.45 mm/mês (-15.3%) | 15.3% → 15.3% | — |
+| mes | 7 | 19 | 40.54 mm/mês | 42.98 mm/mês (+6.0%) | 6.0% → 6.0% | — |
+| mes | 8 | 23 | 34.98 mm/mês | 39.48 mm/mês (+12.8%) | 12.8% → 12.8% | — |
+| mes | 9 | 32 | 81.61 mm/mês | 65.66 mm/mês (-19.5%) | 19.5% → 19.5% | — |
+| mes | 10 | 25 | 124.98 mm/mês | 109.22 mm/mês (-12.6%) | 12.6% → 12.6% | — |
+| intensidade | < 1 mm | 14150 | 0.04 mm/dia | 1.95 mm/dia (+5320.3%) | 5320.3% → 5320.3% | — |
+| intensidade | 1–10 mm | 3716 | 4.28 mm/dia | 6.67 mm/dia (+55.8%) | 55.8% → 55.8% | — |
+| intensidade | 10–30 mm | 2060 | 17.71 mm/dia | 10.54 mm/dia (-40.5%) | 40.5% → 40.5% | — |
+| intensidade | 30–50 mm | 616 | 38.03 mm/dia | 14.22 mm/dia (-62.6%) | 62.6% → 62.6% | — |
+| intensidade | ≥ 50 mm | 365 | 70.11 mm/dia | 20.62 mm/dia (-70.6%) | 70.6% → 70.6% | — |
+| dias ≥ 1 mm | detecção (%) | 6757 | — | 81.3 | 81.3% → 81.3% | — |
+| dias ≥ 1 mm | alarme falso (%) | 9761 | — | 43.7 | 43.7% → 43.7% | — |
+| Brasil (com os meses marcados) | Brasil | 60 | 117.33 mm/mês | 109.33 mm/mês (-6.8%) | 6.8% → 6.8% | 0.445 → 0.445 |
+
+Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 60. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% -0.0 a +0.0).
+
+## Radiação solar × INMET convencionais (entraram na calibração da V1.8)
+
+| Estrato | Valor | Pontos | Verdade | SAB agora | |viés| antes → agora | Correlação antes → agora |
+|---|---|---|---|---|---|---|
+| Brasil | Brasil | 49 | 18.13 MJ/m²/dia | 18.13 MJ/m²/dia (-0.0%) | 0.0% → 0.0% | 0.781 → 0.781 |
+| regiao | Centro-Oeste | 5 | 18.13 MJ/m²/dia | 18.22 MJ/m²/dia (+0.5%) | 0.5% → 0.5% | 0.736 → 0.736 |
+| regiao | Nordeste | 22 | 19.47 MJ/m²/dia | 19.52 MJ/m²/dia (+0.2%) | 0.2% → 0.2% | 0.792 → 0.792 |
+| regiao | Norte | 9 | 17.64 MJ/m²/dia | 17.43 MJ/m²/dia (-1.2%) | 1.2% → 1.2% | 0.647 → 0.647 |
+| regiao | Sudeste | 10 | 16.66 MJ/m²/dia | 16.75 MJ/m²/dia (+0.5%) | 0.5% → 0.5% | 0.820 → 0.820 |
+| regiao | Sul | 3 | 16.08 MJ/m²/dia | 15.93 MJ/m²/dia (-0.9%) | 0.9% → 0.9% | 0.899 → 0.899 |
+| clima | semiárido | 12 | 20.83 MJ/m²/dia | 20.57 MJ/m²/dia (-1.2%) | 1.2% → 1.2% | 0.790 → 0.790 |
+| clima | subúmido seco | 4 | 18.16 MJ/m²/dia | 18.65 MJ/m²/dia (+2.7%) | 2.7% → 2.7% | 0.816 → 0.816 |
+| clima | subúmido úmido | 19 | 18.24 MJ/m²/dia | 18.16 MJ/m²/dia (-0.5%) | 0.5% → 0.5% | 0.725 → 0.725 |
+| clima | úmido | 14 | 15.92 MJ/m²/dia | 16.07 MJ/m²/dia (+0.9%) | 0.9% → 0.9% | 0.791 → 0.791 |
+| altitude | 200–500 m | 14 | 19.54 MJ/m²/dia | 19.16 MJ/m²/dia (-1.9%) | 1.9% → 1.9% | 0.739 → 0.739 |
+| altitude | 500–800 m | 10 | 17.62 MJ/m²/dia | 17.92 MJ/m²/dia (+1.7%) | 1.7% → 1.7% | 0.780 → 0.780 |
+| altitude | < 200 m | 15 | 17.97 MJ/m²/dia | 18.02 MJ/m²/dia (+0.3%) | 0.3% → 0.3% | 0.762 → 0.762 |
+| altitude | ≥ 800 m | 10 | 17.12 MJ/m²/dia | 17.24 MJ/m²/dia (+0.7%) | 0.7% → 0.7% | 0.811 → 0.811 |
+| costa | interior | 43 | 18.20 MJ/m²/dia | 18.20 MJ/m²/dia (+0.0%) | 0.0% → 0.0% | 0.781 → 0.781 |
+| costa | litoral | 6 | 17.65 MJ/m²/dia | 17.59 MJ/m²/dia (-0.3%) | 0.3% → 0.3% | 0.779 → 0.779 |
+| estacao | DJF | 39 | 19.22 MJ/m²/dia | 19.32 MJ/m²/dia (+0.5%) | 0.5% → 0.5% | — |
+| estacao | JJA | 35 | 17.09 MJ/m²/dia | 16.99 MJ/m²/dia (-0.6%) | 0.6% → 0.6% | — |
+| estacao | MAM | 40 | 17.21 MJ/m²/dia | 17.40 MJ/m²/dia (+1.1%) | 1.1% → 1.1% | — |
+| estacao | SON | 29 | 20.49 MJ/m²/dia | 20.14 MJ/m²/dia (-1.7%) | 1.7% → 1.7% | — |
+| mes | 1 | 38 | 19.76 MJ/m²/dia | 20.15 MJ/m²/dia (+2.0%) | 2.0% → 2.0% | — |
+| mes | 2 | 25 | 18.40 MJ/m²/dia | 18.07 MJ/m²/dia (-1.8%) | 1.8% → 1.8% | — |
+| mes | 3 | 34 | 18.53 MJ/m²/dia | 18.74 MJ/m²/dia (+1.1%) | 1.1% → 1.1% | — |
+| mes | 4 | 37 | 17.49 MJ/m²/dia | 17.67 MJ/m²/dia (+1.0%) | 1.0% → 1.0% | — |
+| mes | 5 | 33 | 15.55 MJ/m²/dia | 15.73 MJ/m²/dia (+1.1%) | 1.1% → 1.1% | — |
+| mes | 6 | 29 | 14.99 MJ/m²/dia | 15.35 MJ/m²/dia (+2.4%) | 2.4% → 2.4% | — |
+| mes | 7 | 28 | 16.63 MJ/m²/dia | 16.54 MJ/m²/dia (-0.5%) | 0.5% → 0.5% | — |
+| mes | 8 | 33 | 19.32 MJ/m²/dia | 18.81 MJ/m²/dia (-2.6%) | 2.6% → 2.6% | — |
+| mes | 9 | 29 | 20.19 MJ/m²/dia | 19.62 MJ/m²/dia (-2.8%) | 2.8% → 2.8% | — |
+| mes | 10 | 22 | 20.88 MJ/m²/dia | 20.82 MJ/m²/dia (-0.3%) | 0.3% → 0.3% | — |
+
+Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 49. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+
+## Velocidade do vento a 2 m × INMET convencionais (entraram na calibração da V1.8)
+
+| Estrato | Valor | Pontos | Verdade | SAB agora | |viés| antes → agora | Correlação antes → agora |
+|---|---|---|---|---|---|---|
+| Brasil | Brasil | 61 | 1.14 m/s | 1.27 m/s (+11.6%) | 21.0% → 11.6% | 0.417 → 0.417 |
+| regiao | Centro-Oeste | 8 | 0.83 m/s | 1.15 m/s (+38.0%) | 38.0% → 38.0% | 0.437 → 0.437 |
+| regiao | Nordeste | 20 | 1.62 m/s | 1.66 m/s (+2.7%) | 22.6% → 2.7% | 0.560 → 0.560 |
+| regiao | Norte | 17 | 0.76 m/s | 0.98 m/s (+28.3%) | 28.3% → 28.3% | 0.213 → 0.213 |
+| regiao | Sudeste | 13 | 1.04 m/s | 1.11 m/s (+7.0%) | 7.0% → 7.0% | 0.447 → 0.447 |
+| regiao | Sul | 3 | 1.37 m/s | 1.25 m/s (-8.5%) | 8.5% → 8.5% | 0.534 → 0.534 |
+| clima | muito úmido | 2 | 0.42 m/s | 0.89 m/s (+111.1%) | 111.1% → 111.1% | 0.226 → 0.226 |
+| clima | semiárido | 13 | 1.50 m/s | 1.62 m/s (+8.4%) | 28.7% → 8.4% | 0.517 → 0.517 |
+| clima | subúmido seco | 7 | 0.82 m/s | 1.24 m/s (+52.1%) | 70.1% → 52.1% | 0.431 → 0.431 |
+| clima | subúmido úmido | 23 | 1.07 m/s | 1.21 m/s (+12.9%) | 18.4% → 12.9% | 0.423 → 0.423 |
+| clima | úmido | 16 | 1.13 m/s | 1.09 m/s (-4.0%) | 4.0% → 4.0% | 0.297 → 0.297 |
+| altitude | 200–500 m | 14 | 0.96 m/s | 1.27 m/s (+31.8%) | 47.2% → 31.8% | 0.401 → 0.401 |
+| altitude | 500–800 m | 13 | 1.12 m/s | 1.29 m/s (+15.4%) | 22.8% → 15.4% | 0.441 → 0.441 |
+| altitude | < 200 m | 24 | 1.21 m/s | 1.31 m/s (+8.0%) | 19.6% → 8.0% | 0.284 → 0.284 |
+| altitude | ≥ 800 m | 10 | 1.24 m/s | 1.15 m/s (-6.8%) | 5.3% → 6.8% | 0.450 → 0.450 |
+| costa | interior | 55 | 1.08 m/s | 1.23 m/s (+13.9%) | 23.1% → 13.9% | 0.412 → 0.412 |
+| costa | litoral | 6 | 1.73 m/s | 1.64 m/s (-5.0%) | 5.7% → 5.0% | 0.523 → 0.523 |
+| estacao | DJF | 52 | 1.06 m/s | 1.28 m/s (+20.2%) | 27.7% → 20.2% | — |
+| estacao | JJA | 48 | 1.18 m/s | 1.29 m/s (+9.8%) | 19.4% → 9.8% | — |
+| estacao | MAM | 52 | 1.04 m/s | 1.13 m/s (+9.3%) | 18.5% → 9.3% | — |
+| estacao | SON | 44 | 1.34 m/s | 1.46 m/s (+9.6%) | 20.5% → 9.6% | — |
+| mes | 1 | 49 | 1.16 m/s | 1.37 m/s (+17.4%) | 26.0% → 17.4% | — |
+| mes | 2 | 40 | 0.93 m/s | 1.16 m/s (+24.5%) | 30.2% → 24.5% | — |
+| mes | 3 | 47 | 0.99 m/s | 1.08 m/s (+9.2%) | 17.4% → 9.2% | — |
+| mes | 4 | 48 | 1.03 m/s | 1.08 m/s (+4.6%) | 14.0% → 4.6% | — |
+| mes | 5 | 48 | 1.09 m/s | 1.24 m/s (+13.9%) | 23.9% → 13.9% | — |
+| mes | 6 | 45 | 1.07 m/s | 1.14 m/s (+6.3%) | 15.4% → 6.3% | — |
+| mes | 7 | 39 | 1.15 m/s | 1.28 m/s (+11.3%) | 20.2% → 11.3% | — |
+| mes | 8 | 43 | 1.31 m/s | 1.46 m/s (+11.6%) | 22.2% → 11.6% | — |
+| mes | 9 | 41 | 1.39 m/s | 1.43 m/s (+2.9%) | 12.0% → 2.9% | — |
+| mes | 10 | 36 | 1.27 m/s | 1.50 m/s (+17.8%) | 31.1% → 17.8% | — |
+
+Pontos: 11 melhoram, 7 pioram (> 0,5 ponto), de 61. Mudança no |viés| do conjunto: -9.4 pontos (IC 95% -12.4 a -5.4). Os que mais pioram: c:83192 (+17.4), c:82882 (+17.0), c:82696 (+16.9), c:82586 (+15.9), c:82598 (+15.7), c:82296 (+13.1), c:83184 (+11.8).
+
+## Evapotranspiração de referência × INMET convencionais (entraram na calibração da V1.8)
+
+| Estrato | Valor | Pontos | Verdade | SAB agora | |viés| antes → agora | Correlação antes → agora |
+|---|---|---|---|---|---|---|
+| Brasil | Brasil | 29 | 4.01 mm/dia | 4.10 mm/dia (+2.1%) | 3.3% → 2.1% | 0.836 → 0.836 |
+| regiao | Centro-Oeste | 4 | 3.88 mm/dia | 3.90 mm/dia (+0.6%) | 0.6% → 0.6% | 0.799 → 0.799 |
+| regiao | Nordeste | 10 | 4.50 mm/dia | 4.75 mm/dia (+5.5%) | 8.8% → 5.5% | 0.868 → 0.866 |
+| regiao | Norte | 8 | 4.11 mm/dia | 4.12 mm/dia (+0.1%) | 0.1% → 0.1% | 0.715 → 0.715 |
+| regiao | Sudeste | 5 | 3.32 mm/dia | 3.40 mm/dia (+2.4%) | 2.4% → 2.4% | 0.897 → 0.897 |
+| regiao | Sul | 2 | 3.39 mm/dia | 3.21 mm/dia (-5.2%) | 5.2% → 5.2% | 0.923 → 0.923 |
+| clima | semiárido | 7 | 4.87 mm/dia | 5.07 mm/dia (+4.1%) | 7.8% → 4.1% | 0.838 → 0.841 |
+| clima | subúmido seco | 3 | 3.77 mm/dia | 4.08 mm/dia (+8.3%) | 9.3% → 8.3% | 0.872 → 0.873 |
+| clima | subúmido úmido | 12 | 3.93 mm/dia | 3.97 mm/dia (+1.1%) | 1.3% → 1.1% | 0.791 → 0.791 |
+| clima | úmido | 7 | 3.30 mm/dia | 3.24 mm/dia (-2.0%) | 2.0% → 2.0% | 0.912 → 0.912 |
+| altitude | 200–500 m | 11 | 4.31 mm/dia | 4.44 mm/dia (+3.0%) | 4.5% → 3.0% | 0.792 → 0.791 |
+| altitude | 500–800 m | 6 | 3.54 mm/dia | 3.63 mm/dia (+2.5%) | 2.8% → 2.5% | 0.868 → 0.866 |
+| altitude | < 200 m | 8 | 4.52 mm/dia | 4.57 mm/dia (+0.9%) | 3.1% → 0.9% | 0.810 → 0.806 |
+| altitude | ≥ 800 m | 4 | 3.57 mm/dia | 3.59 mm/dia (+0.7%) | 0.7% → 0.7% | 0.855 → 0.855 |
+| costa | interior | 27 | 4.08 mm/dia | 4.18 mm/dia (+2.4%) | 3.5% → 2.4% | 0.836 → 0.832 |
+| costa | litoral | 2 | 3.12 mm/dia | 3.08 mm/dia (-1.4%) | 1.0% → 1.4% | 0.914 → 0.914 |
+| estacao | DJF | 24 | 4.11 mm/dia | 4.22 mm/dia (+2.8%) | 3.9% → 2.8% | — |
+| estacao | JJA | 20 | 3.78 mm/dia | 3.89 mm/dia (+2.9%) | 4.2% → 2.9% | — |
+| estacao | MAM | 22 | 3.71 mm/dia | 3.81 mm/dia (+2.7%) | 3.5% → 2.7% | — |
+| estacao | SON | 14 | 4.89 mm/dia | 4.85 mm/dia (-0.8%) | 0.8% → 0.8% | — |
+| mes | 1 | 23 | 4.23 mm/dia | 4.47 mm/dia (+5.7%) | 7.0% → 5.7% | — |
+| mes | 2 | 17 | 3.93 mm/dia | 3.88 mm/dia (-1.3%) | 0.6% → 1.3% | — |
+| mes | 3 | 19 | 4.01 mm/dia | 4.06 mm/dia (+1.3%) | 2.0% → 1.3% | — |
+| mes | 4 | 20 | 3.70 mm/dia | 3.82 mm/dia (+3.1%) | 3.7% → 3.1% | — |
+| mes | 5 | 18 | 3.41 mm/dia | 3.55 mm/dia (+4.1%) | 5.1% → 4.1% | — |
+| mes | 6 | 14 | 3.23 mm/dia | 3.34 mm/dia (+3.4%) | 4.7% → 3.4% | — |
+| mes | 7 | 10 | 3.35 mm/dia | 3.47 mm/dia (+3.5%) | 3.5% → 3.5% | — |
+| mes | 8 | 19 | 4.42 mm/dia | 4.53 mm/dia (+2.5%) | 4.1% → 2.5% | — |
+| mes | 9 | 14 | 4.93 mm/dia | 4.81 mm/dia (-2.3%) | 0.6% → 2.3% | — |
+| mes | 10 | 12 | 4.85 mm/dia | 4.90 mm/dia (+1.1%) | 2.5% → 1.1% | — |
+
+Pontos: 9 melhoram, 1 pioram (> 0,5 ponto), de 29. Mudança no |viés| do conjunto: -1.1 pontos (IC 95% -1.9 a +0.0). Os que mais pioram: c:82690 (+3.3).
+
+## Precipitação × INMET automáticas (entraram na calibração da V1.8)
+
+| Estrato | Valor | Pontos | Verdade | SAB agora | |viés| antes → agora | Correlação antes → agora |
+|---|---|---|---|---|---|---|
+| Brasil | Brasil | 452 | 124.38 mm/mês | 123.50 mm/mês (-0.7%) | 0.7% → 0.7% | 0.459 → 0.459 |
+| regiao | Centro-Oeste | 94 | 105.54 mm/mês | 101.10 mm/mês (-4.2%) | 4.2% → 4.2% | 0.361 → 0.361 |
+| regiao | Nordeste | 70 | 88.78 mm/mês | 87.89 mm/mês (-1.0%) | 1.0% → 1.0% | 0.341 → 0.341 |
+| regiao | Norte | 46 | 172.45 mm/mês | 164.53 mm/mês (-4.6%) | 4.6% → 4.6% | 0.360 → 0.360 |
+| regiao | Sudeste | 131 | 126.96 mm/mês | 119.39 mm/mês (-6.0%) | 6.0% → 6.0% | 0.504 → 0.504 |
+| regiao | Sul | 111 | 133.63 mm/mês | 150.64 mm/mês (+12.7%) | 12.7% → 12.7% | 0.566 → 0.566 |
+| clima | muito úmido | 14 | 231.72 mm/mês | 220.50 mm/mês (-4.8%) | 4.8% → 4.8% | 0.473 → 0.473 |
+| clima | semiárido | 35 | 63.60 mm/mês | 58.95 mm/mês (-7.3%) | 7.3% → 7.3% | 0.306 → 0.306 |
+| clima | subúmido seco | 24 | 73.43 mm/mês | 74.97 mm/mês (+2.1%) | 2.1% → 2.1% | 0.451 → 0.451 |
+| clima | subúmido úmido | 202 | 114.60 mm/mês | 105.90 mm/mês (-7.6%) | 7.6% → 7.6% | 0.435 → 0.435 |
+| clima | úmido | 177 | 141.70 mm/mês | 150.94 mm/mês (+6.5%) | 6.5% → 6.5% | 0.509 → 0.509 |
+| altitude | 200–500 m | 128 | 109.90 mm/mês | 110.14 mm/mês (+0.2%) | 0.2% → 0.2% | 0.396 → 0.396 |
+| altitude | 500–800 m | 95 | 120.61 mm/mês | 113.86 mm/mês (-5.6%) | 5.6% → 5.6% | 0.467 → 0.467 |
+| altitude | < 200 m | 160 | 134.65 mm/mês | 137.32 mm/mês (+2.0%) | 2.0% → 2.0% | 0.478 → 0.478 |
+| altitude | ≥ 800 m | 69 | 130.40 mm/mês | 127.63 mm/mês (-2.1%) | 2.1% → 2.1% | 0.500 → 0.500 |
+| costa | interior | 360 | 117.37 mm/mês | 116.70 mm/mês (-0.6%) | 0.6% → 0.6% | 0.438 → 0.438 |
+| costa | litoral | 92 | 146.75 mm/mês | 145.20 mm/mês (-1.1%) | 1.1% → 1.1% | 0.506 → 0.506 |
+| estacao | DJF | 308 | 203.64 mm/mês | 201.70 mm/mês (-1.0%) | 1.0% → 1.0% | — |
+| estacao | JJA | 357 | 65.88 mm/mês | 63.53 mm/mês (-3.6%) | 3.6% → 3.6% | — |
+| estacao | MAM | 361 | 124.54 mm/mês | 125.48 mm/mês (+0.8%) | 0.8% → 0.8% | — |
+| estacao | SON | 366 | 131.31 mm/mês | 130.68 mm/mês (-0.5%) | 0.5% → 0.5% | — |
+| mes | 1 | 296 | 186.70 mm/mês | 184.78 mm/mês (-1.0%) | 1.0% → 1.0% | — |
+| mes | 2 | 255 | 223.31 mm/mês | 221.35 mm/mês (-0.9%) | 0.9% → 0.9% | — |
+| mes | 3 | 300 | 176.09 mm/mês | 169.87 mm/mês (-3.5%) | 3.5% → 3.5% | — |
+| mes | 4 | 308 | 108.88 mm/mês | 112.64 mm/mês (+3.4%) | 3.4% → 3.4% | — |
+| mes | 5 | 283 | 86.94 mm/mês | 92.40 mm/mês (+6.3%) | 6.3% → 6.3% | — |
+| mes | 6 | 292 | 69.55 mm/mês | 67.03 mm/mês (-3.6%) | 3.6% → 3.6% | — |
+| mes | 7 | 257 | 54.67 mm/mês | 50.98 mm/mês (-6.7%) | 6.7% → 6.7% | — |
+| mes | 8 | 278 | 72.39 mm/mês | 71.46 mm/mês (-1.3%) | 1.3% → 1.3% | — |
+| mes | 9 | 333 | 116.84 mm/mês | 115.55 mm/mês (-1.1%) | 1.1% → 1.1% | — |
+| mes | 10 | 325 | 146.14 mm/mês | 146.18 mm/mês (+0.0%) | 0.0% → 0.0% | — |
+| intensidade | < 1 mm | 72152 | 0.06 mm/dia | 1.64 mm/dia (+2526.2%) | 2526.2% → 2526.2% | — |
+| intensidade | 1–10 mm | 17035 | 4.13 mm/dia | 7.54 mm/dia (+82.7%) | 82.7% → 82.7% | — |
+| intensidade | 10–30 mm | 9250 | 17.60 mm/dia | 12.20 mm/dia (-30.7%) | 30.7% → 30.7% | — |
+| intensidade | 30–50 mm | 2652 | 38.08 mm/dia | 16.72 mm/dia (-56.1%) | 56.1% → 56.1% | — |
+| intensidade | ≥ 50 mm | 1279 | 69.06 mm/dia | 20.85 mm/dia (-69.8%) | 69.8% → 69.8% | — |
+| dias ≥ 1 mm | detecção (%) | 30216 | — | 83.0 | 83.0% → 83.0% | — |
+| dias ≥ 1 mm | alarme falso (%) | 43884 | — | 42.8 | 42.8% → 42.8% | — |
+| Brasil (com os meses marcados) | Brasil | 462 | 115.37 mm/mês | 115.40 mm/mês (+0.0%) | 0.0% → 0.0% | 0.458 → 0.458 |
+
+Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 452. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+
+## Precipitação × telemétricas da ANA no Sul (independentes)
+
+| Estrato | Valor | Pontos | Verdade | SAB agora | |viés| antes → agora | Correlação antes → agora |
+|---|---|---|---|---|---|---|
+| Brasil | Brasil | 45 | 167.65 mm/mês | 177.31 mm/mês (+5.8%) | 5.8% → 5.8% | 0.707 → 0.707 |
+| regiao | Sul | 45 | 167.65 mm/mês | 177.31 mm/mês (+5.8%) | 5.8% → 5.8% | 0.707 → 0.707 |
+| clima | muito úmido | 2 | 388.50 mm/mês | 209.60 mm/mês (-46.0%) | 46.0% → 46.0% | 0.600 → 0.600 |
+| clima | subúmido úmido | 2 | 131.18 mm/mês | 147.10 mm/mês (+12.1%) | 12.1% → 12.1% | 0.588 → 0.588 |
+| clima | úmido | 41 | 155.36 mm/mês | 176.88 mm/mês (+13.9%) | 13.9% → 13.9% | 0.740 → 0.740 |
+| costa | interior | 41 | 157.24 mm/mês | 176.89 mm/mês (+12.5%) | 12.5% → 12.5% | 0.740 → 0.740 |
+| costa | litoral | 4 | 252.01 mm/mês | 180.69 mm/mês (-28.3%) | 28.3% → 28.3% | 0.600 → 0.600 |
+| estacao | DJF | 33 | 134.91 mm/mês | 116.25 mm/mês (-13.8%) | 13.8% → 13.8% | — |
+| estacao | JJA | 41 | 178.08 mm/mês | 198.10 mm/mês (+11.2%) | 11.2% → 11.2% | — |
+| estacao | MAM | 43 | 133.02 mm/mês | 131.54 mm/mês (-1.1%) | 1.1% → 1.1% | — |
+| estacao | SON | 41 | 225.36 mm/mês | 255.95 mm/mês (+13.6%) | 13.6% → 13.6% | — |
+| mes | 1 | 32 | 122.72 mm/mês | 115.91 mm/mês (-5.5%) | 5.5% → 5.5% | — |
+| mes | 2 | 22 | 152.64 mm/mês | 116.75 mm/mês (-23.5%) | 23.5% → 23.5% | — |
+| mes | 3 | 32 | 116.32 mm/mês | 121.45 mm/mês (+4.4%) | 4.4% → 4.4% | — |
+| mes | 4 | 35 | 122.99 mm/mês | 122.93 mm/mês (-0.0%) | 0.0% → 0.0% | — |
+| mes | 5 | 39 | 155.73 mm/mês | 147.54 mm/mês (-5.3%) | 5.3% → 5.3% | — |
+| mes | 6 | 37 | 135.79 mm/mês | 150.09 mm/mês (+10.5%) | 10.5% → 10.5% | — |
+| mes | 7 | 36 | 233.86 mm/mês | 229.24 mm/mês (-2.0%) | 2.0% → 2.0% | — |
+| mes | 8 | 39 | 166.71 mm/mês | 214.92 mm/mês (+28.9%) | 28.9% → 28.9% | — |
+| mes | 9 | 41 | 239.48 mm/mês | 260.04 mm/mês (+8.6%) | 8.6% → 8.6% | — |
+| mes | 10 | 33 | 207.82 mm/mês | 250.87 mm/mês (+20.7%) | 20.7% → 20.7% | — |
+| intensidade | < 1 mm | 8456 | 0.08 mm/dia | 1.86 mm/dia (+2142.7%) | 2142.7% → 2142.7% | — |
+| intensidade | 1–10 mm | 1789 | 4.06 mm/dia | 7.72 mm/dia (+90.1%) | 90.1% → 90.1% | — |
+| intensidade | 10–30 mm | 1197 | 18.11 mm/dia | 16.41 mm/dia (-9.4%) | 9.4% → 9.4% | — |
+| intensidade | 30–50 mm | 344 | 38.20 mm/dia | 25.04 mm/dia (-34.4%) | 34.4% → 34.4% | — |
+| intensidade | ≥ 50 mm | 288 | 77.91 mm/dia | 41.01 mm/dia (-47.4%) | 47.4% → 47.4% | — |
+| dias ≥ 1 mm | detecção (%) | 3618 | — | 89.1 | 89.1% → 89.1% | — |
+| dias ≥ 1 mm | alarme falso (%) | 5442 | — | 40.8 | 40.8% → 40.8% | — |
+| Brasil (com os meses marcados) | Brasil | 45 | 163.33 mm/mês | 175.44 mm/mês (+7.4%) | 7.4% → 7.4% | 0.691 → 0.691 |
+
+Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 45. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+
+## Umidade volumétrica do solo (0–5 cm) × SMAP L3 (independente)
+
+| Estrato | Valor | Pontos | Verdade | SAB agora | |viés| antes → agora | Correlação antes → agora |
+|---|---|---|---|---|---|---|
+| Brasil | Brasil | 1989 | 0.29 m³/m³ | 0.25 m³/m³ (-12.7%) | 12.7% → 12.7% | — |
+| regiao | Centro-Oeste | 388 | 0.22 m³/m³ | 0.21 m³/m³ (-6.7%) | 6.7% → 6.7% | — |
+| regiao | Nordeste | 341 | 0.15 m³/m³ | 0.14 m³/m³ (-9.1%) | 9.1% → 9.1% | — |
+| regiao | Norte | 911 | 0.39 m³/m³ | 0.32 m³/m³ (-18.6%) | 18.6% → 18.6% | — |
+| regiao | Sudeste | 225 | 0.22 m³/m³ | 0.21 m³/m³ (-2.5%) | 2.5% → 2.5% | — |
+| regiao | Sul | 124 | 0.33 m³/m³ | 0.34 m³/m³ (+5.2%) | 5.2% → 5.2% | — |
+| clima | muito úmido | 174 | 0.45 m³/m³ | 0.37 m³/m³ (-18.3%) | 18.3% → 18.3% | — |
+| clima | semiárido | 176 | 0.13 m³/m³ | 0.12 m³/m³ (-7.1%) | 7.1% → 7.1% | — |
+| clima | subúmido seco | 129 | 0.17 m³/m³ | 0.15 m³/m³ (-15.2%) | 15.2% → 15.2% | — |
+| clima | subúmido úmido | 638 | 0.20 m³/m³ | 0.20 m³/m³ (+0.6%) | 0.6% → 0.6% | — |
+| clima | úmido | 872 | 0.38 m³/m³ | 0.32 m³/m³ (-17.1%) | 17.1% → 17.1% | — |
+| costa | interior | 1876 | 0.29 m³/m³ | 0.26 m³/m³ (-12.5%) | 12.5% → 12.5% | — |
+| costa | litoral | 113 | 0.25 m³/m³ | 0.20 m³/m³ (-17.7%) | 17.7% → 17.7% | — |
+| estacao | DJF | 1983 | 0.31 m³/m³ | 0.28 m³/m³ (-7.4%) | 7.4% → 7.4% | — |
+| estacao | JJA | 1986 | 0.28 m³/m³ | 0.24 m³/m³ (-13.0%) | 13.0% → 13.0% | — |
+| estacao | MAM | 1986 | 0.31 m³/m³ | 0.30 m³/m³ (-4.5%) | 4.5% → 4.5% | — |
+| estacao | SON | 1977 | 0.26 m³/m³ | 0.19 m³/m³ (-27.2%) | 27.2% → 27.2% | — |
+| mes | 1 | 1955 | 0.29 m³/m³ | 0.27 m³/m³ (-7.7%) | 7.7% → 7.7% | — |
+| mes | 2 | 1929 | 0.32 m³/m³ | 0.30 m³/m³ (-7.1%) | 7.1% → 7.1% | — |
+| mes | 3 | 1964 | 0.32 m³/m³ | 0.31 m³/m³ (-3.8%) | 3.8% → 3.8% | — |
+| mes | 4 | 1955 | 0.32 m³/m³ | 0.31 m³/m³ (-3.7%) | 3.7% → 3.7% | — |
+| mes | 5 | 1959 | 0.30 m³/m³ | 0.28 m³/m³ (-6.2%) | 6.2% → 6.2% | — |
+| mes | 6 | 1950 | 0.29 m³/m³ | 0.27 m³/m³ (-7.6%) | 7.6% → 7.6% | — |
+| mes | 7 | 1940 | 0.28 m³/m³ | 0.25 m³/m³ (-9.9%) | 9.9% → 9.9% | — |
+| mes | 8 | 1947 | 0.26 m³/m³ | 0.20 m³/m³ (-22.6%) | 22.6% → 22.6% | — |
+| mes | 9 | 1930 | 0.26 m³/m³ | 0.18 m³/m³ (-28.7%) | 28.7% → 28.7% | — |
+| mes | 10 | 1884 | 0.27 m³/m³ | 0.19 m³/m³ (-29.6%) | 29.6% → 29.6% | — |
+| mes | 11 | 1676 | 0.26 m³/m³ | 0.20 m³/m³ (-22.7%) | 22.7% → 22.7% | — |
+
+Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 1989. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+
+## Escoamento (superficial + subsuperficial) × vazão da ANA de 2026 (independente)
+
+| Estrato | Valor | Pontos | Verdade | SAB agora | |viés| antes → agora | Correlação antes → agora |
+|---|---|---|---|---|---|---|
+| Brasil | Brasil | 240 | 247.63 mm/mês | 154.70 mm/mês (-41.1%) | 41.1% → 41.1% | — |
+| regiao | Centro-Oeste | 32 | 224.40 mm/mês | 90.93 mm/mês (-61.6%) | 61.6% → 61.6% | — |
+| regiao | Nordeste | 61 | 141.69 mm/mês | 82.63 mm/mês (-47.5%) | 47.5% → 47.5% | — |
+| regiao | Norte | 20 | 466.03 mm/mês | 260.79 mm/mês (-50.5%) | 50.5% → 50.5% | — |
+| regiao | Sudeste | 87 | 258.94 mm/mês | 211.43 mm/mês (-20.7%) | 20.7% → 20.7% | — |
+| regiao | Sul | 40 | 293.99 mm/mês | 139.18 mm/mês (-50.0%) | 50.0% → 50.0% | — |
+| clima | muito úmido | 1 | 568.17 mm/mês | 120.54 mm/mês (-78.8%) | 78.8% → 78.8% | — |
+| clima | semiárido | 10 | 79.08 mm/mês | 47.16 mm/mês (-30.5%) | 30.5% → 30.5% | — |
+| clima | subúmido seco | 35 | 114.40 mm/mês | 118.67 mm/mês (-18.8%) | 18.8% → 18.8% | — |
+| clima | subúmido úmido | 128 | 248.62 mm/mês | 154.83 mm/mês (-43.3%) | 43.3% → 43.3% | — |
+| clima | úmido | 66 | 337.05 mm/mês | 190.35 mm/mês (-41.1%) | 41.1% → 41.1% | — |
+| costa | interior | 206 | 247.74 mm/mês | 159.75 mm/mês (-41.0%) | 41.0% → 41.0% | — |
+| costa | litoral | 34 | 246.98 mm/mês | 124.07 mm/mês (-41.6%) | 41.6% → 41.6% | — |
+| bacia | amazon | 10 | 550.55 mm/mês | 316.84 mm/mês (-47.2%) | 47.2% → 47.2% | — |
+| bacia | e_atlantic | 27 | 111.33 mm/mês | 105.24 mm/mês (-16.1%) | 16.1% → 16.1% | — |
+| bacia | eastern_ne_atlantic | 6 | 249.79 mm/mês | 62.53 mm/mês (-72.0%) | 72.0% → 72.0% | — |
+| bacia | parana | 32 | 248.44 mm/mês | 130.62 mm/mês (-52.7%) | 52.7% → 52.7% | — |
+| bacia | parnaiba | 9 | 147.51 mm/mês | 64.33 mm/mês (-57.2%) | 57.2% → 57.2% | — |
+| bacia | s_atlantic | 15 | 255.32 mm/mês | 132.02 mm/mês (-30.3%) | 30.3% → 30.3% | — |
+| bacia | sao_francisco | 28 | 171.67 mm/mês | 142.02 mm/mês (-58.8%) | 58.8% → 58.8% | — |
+| bacia | se_atlantic | 47 | 310.18 mm/mês | 224.62 mm/mês (-23.0%) | 23.0% → 23.0% | — |
+| bacia | tocantins-araguaia | 17 | 322.92 mm/mês | 142.44 mm/mês (-55.3%) | 55.3% → 55.3% | — |
+| bacia | uruguay | 26 | 309.25 mm/mês | 144.93 mm/mês (-59.6%) | 59.6% → 59.6% | — |
+| bacia | western_ne_atlantic | 23 | 147.80 mm/mês | 142.60 mm/mês (-14.2%) | 14.2% → 14.2% | — |
+
+Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 240. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+
+## Outras medidas
+
+- defasagem auto (dias somados à data da estação): 0.000
+- defasagem ana (dias somados à data da estação): 0.000
+- ubRMSE mediano da umidade do solo contra o SMAP L3 (m³/m³): 0.062
+- dias-ponto com umidade do solo acima da porosidade (%): 5.516
+- bacia-meses com escoamento acima da precipitação (%): 2.236
+
+Controle de qualidade (só pela estação e seus vizinhos): meses marcados — conv 63, auto 239, ana 10.
+
+## Degraus
+
+| Onde | Medida |
+|---|---|
+| dia a dia · pr_mm · Centro-Oeste | 0.00% |
+| dia a dia · pr_mm · Nordeste | 0.00% |
+| dia a dia · pr_mm · Norte | 0.00% |
+| dia a dia · pr_mm · Sudeste | 0.00% |
+| dia a dia · pr_mm · Sul | 0.00% |
+| dia a dia · rs · Centro-Oeste | 0.00% |
+| dia a dia · rs · Nordeste | 0.00% |
+| dia a dia · rs · Norte | 0.00% |
+| dia a dia · rs · Sudeste | 0.00% |
+| dia a dia · rs · Sul | 0.00% |
+| dia a dia · u2 · Centro-Oeste | 0.00% |
+| dia a dia · u2 · Nordeste | 0.37% |
+| dia a dia · u2 · Norte | 0.00% |
+| dia a dia · u2 · Sudeste | 0.11% |
+| dia a dia · u2 · Sul | 0.00% |
+| dia a dia · et_potencial · Centro-Oeste | 0.00% |
+| dia a dia · et_potencial · Nordeste | 1.17% |
+| dia a dia · et_potencial · Norte | 0.00% |
+| dia a dia · et_potencial · Sudeste | 0.06% |
+| dia a dia · et_potencial · Sul | 0.00% |
+| divisas · pr_mm | borda 0.00% × dentro 0.00% (mediana do salto entre vizinhos) |
+| divisas · rs | borda 0.00% × dentro 0.00% (mediana do salto entre vizinhos) |
+| divisas · u2 | borda 0.00% × dentro 0.00% (mediana do salto entre vizinhos) |
+| divisas · et_potencial | borda 0.00% × dentro 0.00% (mediana do salto entre vizinhos) |
+| divisas · runoff_sup_mm | borda 0.00% × dentro 0.00% (mediana do salto entre vizinhos) |
+| divisas · runoff_sub_mm | borda 0.00% × dentro 0.00% (mediana do salto entre vizinhos) |
+| divisas · soil_moisture_0_5cm_m3_m3 | borda 0.00% × dentro 0.00% (mediana do salto entre vizinhos) |
+| 2025 → 2026 · pr_mm · Brasil | +11.47% |
+| 2025 → 2026 · pr_mm · Norte | +1.14% |
+| 2025 → 2026 · pr_mm · Nordeste | -4.96% |
+| 2025 → 2026 · pr_mm · Centro-Oeste | -0.92% |
+| 2025 → 2026 · pr_mm · Sudeste | +7.61% |
+| 2025 → 2026 · pr_mm · Sul | +57.25% |
+| 2025 → 2026 · rs · Brasil | -0.43% |
+| 2025 → 2026 · rs · Norte | +8.39% |
+| 2025 → 2026 · rs · Nordeste | +6.02% |
+| 2025 → 2026 · rs · Centro-Oeste | +6.26% |
+| 2025 → 2026 · rs · Sudeste | -4.10% |
+| 2025 → 2026 · rs · Sul | -8.37% |
+| 2025 → 2026 · u2 · Brasil | -2.87% |
+| 2025 → 2026 · u2 · Norte | -2.11% |
+| 2025 → 2026 · u2 · Nordeste | -0.94% |
+| 2025 → 2026 · u2 · Centro-Oeste | -7.77% |
+| 2025 → 2026 · u2 · Sudeste | -2.02% |
+| 2025 → 2026 · u2 · Sul | -24.96% |
+| 2025 → 2026 · et_potencial · Brasil | +0.87% |
+| 2025 → 2026 · et_potencial · Norte | +11.93% |
+| 2025 → 2026 · et_potencial · Nordeste | +5.66% |
+| 2025 → 2026 · et_potencial · Centro-Oeste | +6.97% |
+| 2025 → 2026 · et_potencial · Sudeste | -0.23% |
+| 2025 → 2026 · et_potencial · Sul | -33.26% |
+
+Nota: esta etapa refaz a evapotranspiração de referência (ETo), mas **não** refaz a evapotranspiração real nem o VPD, que seguem os da etapa anterior.
+
+Dias medidos: só os de ERA5 (até 23/11/2026); os dias de previsão GFS ficam fora. Bacias: só os meses inteiros de ERA5.
+
+## Ficha da etapa (para a decisão)
+
+- **precipitação × conv**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 60. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% -0.0 a +0.0).
+- **radiação solar × conv**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 49. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+- **velocidade do vento a 2 m × conv** (corrigida nesta etapa): estratos que melhoram 23, que pioram 1; o pior: altitude ≥ 800 m (+1.5 pontos). Pontos: 11 melhoram, 7 pioram (> 0,5 ponto), de 61. Mudança no |viés| do conjunto: -9.4 pontos (IC 95% -12.4 a -5.4). Os que mais pioram: c:83192 (+17.4), c:82882 (+17.0), c:82696 (+16.9), c:82586 (+15.9), c:82598 (+15.7), c:82296 (+13.1), c:83184 (+11.8).
+- **evapotranspiração de referência × conv** (corrigida nesta etapa): estratos que melhoram 16, que pioram 2; o pior: mes 9 (+1.7 pontos). Pontos: 9 melhoram, 1 pioram (> 0,5 ponto), de 29. Mudança no |viés| do conjunto: -1.1 pontos (IC 95% -1.9 a +0.0). Os que mais pioram: c:82690 (+3.3).
+- **precipitação × auto**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 452. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+- **precipitação × ana**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 45. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+- **umidade volumétrica do solo (0–5 cm) × smap**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 1989. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+- **escoamento (superficial + subsuperficial) × bacias**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 240. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).

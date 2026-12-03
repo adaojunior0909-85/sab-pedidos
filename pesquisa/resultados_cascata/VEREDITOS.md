@@ -24,3 +24,14 @@ Uma ficha por etapa: em quantos estratos cada variável melhora ou piora, o pior
 - **umidade volumétrica do solo (0–5 cm) × smap**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 1989. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
 - **escoamento (superficial + subsuperficial) × bacias**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 240. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
 
+## E3: velocidade do vento a 2 m
+
+- **precipitação × conv**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 60. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% -0.0 a +0.0).
+- **radiação solar × conv**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 49. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+- **velocidade do vento a 2 m × conv** (corrigida nesta etapa): estratos que melhoram 23, que pioram 1; o pior: altitude ≥ 800 m (+1.5 pontos). Pontos: 11 melhoram, 7 pioram (> 0,5 ponto), de 61. Mudança no |viés| do conjunto: -9.4 pontos (IC 95% -12.4 a -5.4). Os que mais pioram: c:83192 (+17.4), c:82882 (+17.0), c:82696 (+16.9), c:82586 (+15.9), c:82598 (+15.7), c:82296 (+13.1), c:83184 (+11.8).
+- **evapotranspiração de referência × conv** (corrigida nesta etapa): estratos que melhoram 16, que pioram 2; o pior: mes 9 (+1.7 pontos). Pontos: 9 melhoram, 1 pioram (> 0,5 ponto), de 29. Mudança no |viés| do conjunto: -1.1 pontos (IC 95% -1.9 a +0.0). Os que mais pioram: c:82690 (+3.3).
+- **precipitação × auto**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 452. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+- **precipitação × ana**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 45. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+- **umidade volumétrica do solo (0–5 cm) × smap**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 1989. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+- **escoamento (superficial + subsuperficial) × bacias**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), de 240. Mudança no |viés| do conjunto: +0.0 pontos (IC 95% +0.0 a +0.0).
+
