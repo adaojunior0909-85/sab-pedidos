@@ -1,0 +1,4 @@
+
+===== 03/12/2026 14:51 (Brasília), tentativa 1 =====
+código: commit f232edf4c0d48c93deb679585b5e4a46c0f9b4aa | earthengine-api 1.7.51 | Python 3.12.16
+LOGIN APPEEARS: ok (token recebido; validade 2026-12-04T17:52:20Z)

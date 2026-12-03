@@ -1,7 +1,10 @@
 {
  "appeears_login": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "03/12 14:51"
+  "situacao": "ok",
+  "inicio": "03/12 14:51",
+  "fim": "03/12 14:51",
+  "minutos": 0,
+  "codigo": 0
  }
 }
