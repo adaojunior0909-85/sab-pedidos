@@ -251,6 +251,8 @@ regravado).
 
 **Recomendação:** opção 1. Não precisa de rodada para decidir; a montagem do SAB_V2 é outro passo, com "pode" próprio.
 
+**Decidido (03/12, 09h39, cartão):** opção 1, "Entra no SAB_V2, aviso no NE". O E3 + R2 vale para 1961–2025 no SAB_V2 (o SAB_V1 não é regravado), com aviso no Nordeste. A montagem do SAB_V2 é outro passo, com "pode" próprio.
+
 ## Ficha 8. D17: extremos de precipitação, X1 ou X2c
 
 **O que os números mostram** (`pesquisa/resultados_d24/V4.md`, 687 automáticas do INMET, 2000–2026): erro mediano do
