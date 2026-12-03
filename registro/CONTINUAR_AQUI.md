@@ -52,11 +52,14 @@ estendida com novos preditores e C3S, RPSS) → 7 referências novas (CEMADEN 21
 O passo 3 em diante muda código e dispara a fila: **cada um precisa de "pode"**.
 
 **Falta o responsável decidir**
-1. Piloto acima de 15 dias (emissão automática 03/12 08h17, 18 variáveis): o vento (60 de 60, provável artefato;
-   ERA5 só 8 de 60) sai com aviso ou fica de fora.
-2. Encadeamento automático (`encadeamento.json`): continua disparando sozinho? Conflita com a regra 0.
-3. Chave PIX (número de celular) visível no `Codigo.gs` de um repositório público: manter ou não.
-4. "pode" para o passo 3 quando a E5 terminar.
+1. ~~Encadeamento~~ **Decidido (03/12 21h14): fica como está.** Correção da auditoria: o `encadear.py` já respeita a
+   regra 0 (só dispara linha com "autorizado" preenchido; a única linha, D13, está vazia), então ele não dispara nada
+   sozinho. A cadeia da cascata termina sozinha na E5 (é a própria fila, autorizada em 02/12 20h53).
+2. ~~Chave PIX~~ **Decidido (03/12 21h14): fica como está** no `Codigo.gs`.
+3. ~~"pode" para o passo 3~~ **Autorizado (03/12 21h14): rodada estratificada da V1.8 no SAB_SIM depois que a E5
+   terminar**, executada pela conversa principal, com ensaio curto antes da cadeia longa e cada mudança anotada na
+   AUDITORIA. Não inclui gravar no SAB_V1 (isso segue precisando do "pode gravar").
+4. Piloto acima de 15 dias: o vento sai na emissão de 03/12 08h17 com aviso, como o D16 decidiu (sem mudança).
 5. Conferir (não é decisão): "5.570 municípios" na página × 5.506 polígonos GAUL no painel.
 
 ## 📋 LISTA ÚNICA DO QUE FALTA (02/12, ~15h30 Brasília) — leia primeiro
