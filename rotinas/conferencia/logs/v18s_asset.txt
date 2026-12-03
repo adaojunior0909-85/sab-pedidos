@@ -1,0 +1,246 @@
+
+===== 03/12/2026 12:54 (Brasília), tentativa 1 =====
+código: commit 7d753c901689685946647af4c4713c2959369576 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)
+   criado IMAGE_COLLECTION: projects/clima-492922/assets/SAB_SIM/V18S
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   V18S: 0 de 350 dias prontos; 0 tarefas ativas
+   V18S: 300 exportações enviadas
+   V18S: 4 de 350 dias prontos; 296 tarefas ativas
+   V18S: 50 exportações enviadas
+   V18S: 6 de 350 dias prontos; 344 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 8 de 350 dias prontos; 342 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 10 de 350 dias prontos; 340 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 12 de 350 dias prontos; 338 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 14 de 350 dias prontos; 336 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 16 de 350 dias prontos; 334 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 18 de 350 dias prontos; 332 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 18 de 350 dias prontos; 332 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 20 de 350 dias prontos; 330 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 23 de 350 dias prontos; 327 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 24 de 350 dias prontos; 326 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 26 de 350 dias prontos; 324 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 26 de 350 dias prontos; 324 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 28 de 350 dias prontos; 322 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 29 de 350 dias prontos; 321 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 32 de 350 dias prontos; 318 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 33 de 350 dias prontos; 317 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 36 de 350 dias prontos; 314 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 37 de 350 dias prontos; 313 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 39 de 350 dias prontos; 311 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 40 de 350 dias prontos; 310 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 42 de 350 dias prontos; 308 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 44 de 350 dias prontos; 306 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 46 de 350 dias prontos; 304 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 50 de 350 dias prontos; 300 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 52 de 350 dias prontos; 298 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 54 de 350 dias prontos; 296 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 57 de 350 dias prontos; 293 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 57 de 350 dias prontos; 293 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 57 de 350 dias prontos; 293 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 59 de 350 dias prontos; 291 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 62 de 350 dias prontos; 288 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 63 de 350 dias prontos; 287 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 65 de 350 dias prontos; 285 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 67 de 350 dias prontos; 283 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 70 de 350 dias prontos; 280 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 72 de 350 dias prontos; 278 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 72 de 350 dias prontos; 278 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 72 de 350 dias prontos; 278 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 74 de 350 dias prontos; 276 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 76 de 350 dias prontos; 274 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 78 de 350 dias prontos; 272 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 81 de 350 dias prontos; 269 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 84 de 350 dias prontos; 266 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 86 de 350 dias prontos; 264 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 88 de 350 dias prontos; 262 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 91 de 350 dias prontos; 259 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 93 de 350 dias prontos; 257 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 95 de 350 dias prontos; 255 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 98 de 350 dias prontos; 252 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 99 de 350 dias prontos; 251 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 102 de 350 dias prontos; 248 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 104 de 350 dias prontos; 246 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 106 de 350 dias prontos; 244 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 107 de 350 dias prontos; 243 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 110 de 350 dias prontos; 240 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 113 de 350 dias prontos; 237 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 116 de 350 dias prontos; 234 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 120 de 350 dias prontos; 230 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 122 de 350 dias prontos; 228 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 127 de 350 dias prontos; 223 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 129 de 350 dias prontos; 221 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 135 de 350 dias prontos; 215 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 139 de 350 dias prontos; 210 tarefas ativas
+   V18S: 1 exportações enviadas
+   V18S: 144 de 350 dias prontos; 207 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 146 de 350 dias prontos; 205 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 150 de 350 dias prontos; 201 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 155 de 350 dias prontos; 196 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 159 de 350 dias prontos; 192 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 164 de 350 dias prontos; 186 tarefas ativas
+   V18S: 1 exportações enviadas
+   V18S: 170 de 350 dias prontos; 182 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 174 de 350 dias prontos; 178 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 178 de 350 dias prontos; 173 tarefas ativas
+   V18S: 1 exportações enviadas
+   V18S: 183 de 350 dias prontos; 170 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 188 de 350 dias prontos; 165 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 192 de 350 dias prontos; 161 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 195 de 350 dias prontos; 157 tarefas ativas
+   V18S: 1 exportações enviadas
+   V18S: 201 de 350 dias prontos; 153 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 203 de 350 dias prontos; 151 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 208 de 350 dias prontos; 146 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 212 de 350 dias prontos; 142 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 217 de 350 dias prontos; 137 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 219 de 350 dias prontos; 135 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 225 de 350 dias prontos; 129 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 229 de 350 dias prontos; 125 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 234 de 350 dias prontos; 120 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 237 de 350 dias prontos; 117 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 242 de 350 dias prontos; 112 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 246 de 350 dias prontos; 108 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 252 de 350 dias prontos; 102 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 257 de 350 dias prontos; 97 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 259 de 350 dias prontos; 94 tarefas ativas
+   V18S: 1 exportações enviadas
+   V18S: 265 de 350 dias prontos; 90 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 270 de 350 dias prontos; 85 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 273 de 350 dias prontos; 82 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 277 de 350 dias prontos; 78 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 280 de 350 dias prontos; 75 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 285 de 350 dias prontos; 70 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 288 de 350 dias prontos; 67 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 294 de 350 dias prontos; 61 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 299 de 350 dias prontos; 56 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 303 de 350 dias prontos; 52 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 307 de 350 dias prontos; 48 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 310 de 350 dias prontos; 45 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 313 de 350 dias prontos; 42 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 318 de 350 dias prontos; 37 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 322 de 350 dias prontos; 33 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 327 de 350 dias prontos; 28 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 331 de 350 dias prontos; 24 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 334 de 350 dias prontos; 21 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 338 de 350 dias prontos; 17 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 343 de 350 dias prontos; 12 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 348 de 350 dias prontos; 7 tarefas ativas
+   V18S: 0 exportações enviadas
+   V18S: 350 de 350 dias prontos; 0 tarefas ativas
+✅ V18S (V1.8 estratificada com transição suave nas divisas (D26: fator médio num disco de 1°)): 350 dias no projects/clima-492922/assets/SAB_SIM/V18S
