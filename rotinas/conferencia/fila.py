@@ -658,6 +658,11 @@ def main():
         acabou = all(st.get(x['id'], {}).get('situacao') in ('ok', 'falhou') for x in TAREFAS)
         escrever_final(st, acabou)
         subir(f"Conferência: {t['id']} ({st[t['id']]['situacao']}) [skip ci]")
+        try:                               # [03/12] aviso na issue #25 (falha ou fim; github-actions[bot])
+            import aviso_issue
+            aviso_issue.depois_da_tarefa(t['id'], st[t['id']])
+        except Exception as x:  # noqa: BLE001
+            print('aviso:', x, flush=True)
     for t in TAREFAS:
         print(f"   {t['id']}: {st.get(t['id'], {}).get('situacao', 'na fila')} | {pode(t, st, estado.agora(), ORCAMENTO_MIN)[1]}")
     acabou = all(st.get(x['id'], {}).get('situacao') in ('ok', 'falhou') for x in TAREFAS)

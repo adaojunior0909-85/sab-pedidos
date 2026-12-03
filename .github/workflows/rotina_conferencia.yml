@@ -9,6 +9,10 @@ on:
     - cron: '17 13,15,17,19,21,23 * * *'
   workflow_dispatch:
     inputs:
+      teste_aviso:
+        description: 'Só enviar o comentário de teste do aviso na issue #25 (sim/vazio)'
+        required: false
+        default: ''
       so:
         description: 'Só estas tarefas (ids separados por vírgula; vazio = a fila toda)'
         required: false
@@ -17,13 +21,26 @@ on:
 permissions:
   contents: write     # subir resultados e o painel
   actions: write      # desligar o próprio agendamento quando a fila acabar
+  issues: write       # [03/12] aviso de falha ou fim na issue #25 (rotinas/conferencia/aviso_issue.py)
 
 concurrency:
   group: rotina-conferencia-${{ github.ref_name }}-${{ inputs.so }}
   cancel-in-progress: false
 
 jobs:
+  teste_aviso:                 # [03/12] só o comentário de teste na issue #25 (nada mais roda)
+    if: inputs.teste_aviso == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Comentário de teste
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 rotinas/conferencia/aviso_issue.py teste
+
   fila:
+    if: inputs.teste_aviso != 'sim'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
