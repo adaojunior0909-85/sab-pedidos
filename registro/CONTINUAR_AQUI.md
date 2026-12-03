@@ -62,6 +62,11 @@ O passo 3 em diante muda código e dispara a fila: **cada um precisa de "pode"**
    AUDITORIA. Não inclui gravar no SAB_V1 (isso segue precisando do "pode gravar").
 4. Piloto acima de 15 dias: o vento sai na emissão de 03/12 08h17 com aviso, como o D16 decidiu (sem mudança).
 5. Conferir (não é decisão): "5.570 municípios" na página × 5.506 polígonos GAUL no painel.
+6. **Agendado (03/12 21h20, pedido do responsável às 21h17):** quando `cascata_e5_testes` ficar ok, o encadeamento
+   (a cada 3 h) dispara a tarefa `registro_pos_e5` (`registro/registro_pos_e5.py`, só leitura), que gera
+   `registro/RETOMADA_POS_E5.md`: lista obrigatória contra os erros do passado, decisões, emendas do D35, fichas E0–E5,
+   estado de todas as tarefas, resumo dos resultados e últimas linhas da auditoria. Depois disso, desligar o
+   encadeamento (decisão de 21h14), com o "pode" do responsável.
 
 ## 📋 LISTA ÚNICA DO QUE FALTA (02/12, ~15h30 Brasília) — leia primeiro
 Atualizada a cada mudança; cada alteração também vai para `registro/AUDITORIA_PROJETO.md`.

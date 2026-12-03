@@ -1,7 +1,8 @@
 # SAB (Sistema Agrometeorológico Brasileiro): instruções para qualquer conversa do Claude
 
 Este arquivo é lido sozinho pelo Claude Code ao abrir o repositório. **Leia-o inteiro antes de agir.** Depois leia,
-nesta ordem (branch `validacoes-2`): `registro/ANDAMENTO.md` (o que está feito, rodando, esperando),
+nesta ordem (branch `validacoes-2`): **`registro/RETOMADA_POS_E5.md` primeiro, se existir** (gerado sozinho depois da
+cascata E5, com a lista obrigatória contra os erros do passado), `registro/ANDAMENTO.md` (o que está feito, rodando, esperando),
 `registro/CONTINUAR_AQUI.md` (seções do topo = o mais recente), `registro/ESTATISTICAS.md`, `registro/LINKS.md`,
 `pesquisa/PLANO_SAB_V2.md`.
 

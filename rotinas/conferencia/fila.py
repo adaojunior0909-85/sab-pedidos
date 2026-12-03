@@ -303,6 +303,11 @@ TAREFAS = [
      'cmd': PY + ['pesquisa/cascata/testes.py', 'E5'], 'min': 150, 'so_disparo': True, 'depois_de_ok': True,
      'depois_de': ['cascata_e5_asset', 'cascata_e4_testes'],
      'resultado': 'pesquisa/resultados_cascata/VEREDITOS.md'},
+    # [03/12/2026 21h17, pedido do responsável] registro minucioso para retomar em outra conversa depois da E5
+    # (só lê o repositório; disparado pelo encadeamento quando cascata_e5_testes fica ok)
+    {'id': 'registro_pos_e5', 'nome': 'Registro pós-E5: tudo o que uma conversa nova precisa para retomar (só leitura)',
+     'cmd': PY + ['registro/registro_pos_e5.py'], 'min': 5, 'so_disparo': True,
+     'resultado': 'registro/RETOMADA_POS_E5.md'},
     {'id': 'd10_etapa2', 'nome': 'D10 etapa 2: degraus no histórico (8 variáveis das estações; SAB, TerraClimate e ERA5-Land no ponto, 1961–2026)',
      'cmd': PY + ['pesquisa/d10/d10_etapa2.py'], 'min': 60, 'parcial': True, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_d10/ETAPA2.md'},

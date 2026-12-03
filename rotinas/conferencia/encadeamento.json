@@ -7,5 +7,14 @@
   "disparar": "d13_etapaB",
   "motivo": "D13: com os dias de 2015-2023 baixados, a etapa B escolhe o método de correção da umidade do solo (regra fixada no protocolo)",
   "autorizado": ""
+ },
+ {
+  "cadeia": "cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes",
+  "quando": [
+   "cascata_e5_testes"
+  ],
+  "disparar": "registro_pos_e5",
+  "motivo": "Pedido do responsável (03/12 21h17): depois da E5, salvar tudo de forma detalhada para retomar em outra conversa sem repetir erros (registro/RETOMADA_POS_E5.md; só leitura)",
+  "autorizado": "03/12/2026 21h17 (responsável, no chat do projeto)"
  }
 ]
