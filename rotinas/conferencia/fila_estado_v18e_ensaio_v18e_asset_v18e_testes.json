@@ -16,7 +16,8 @@
   "codigo": 0
  },
  "v18e_testes": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "03/12 11:41"
  }
 }
