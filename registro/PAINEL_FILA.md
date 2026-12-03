@@ -1,10 +1,11 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 02/12/2026 20:43, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 03/12/2026 02:03, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
 | Tarefa | Cadeia | Situação | Fim | Última linha do LOG |
 |---|---|---|---|---|
 | agua | `agua` | ✅ ok | 01/12 03:31 | / Brasil / 0.0092 → 0.0124 / 0.0095 → 0.0112 / neutra / |
+| alternativas_fase_a | `alternativas_fase_a` | ✅ ok | 02/12 23:19 | fase A ok: pesquisa/resultados_alternativas/FASE_A.md |
 | auditoria_geral | `auditoria_geral` | ✅ ok | 30/11 04:45 | Leitura: na seção 1, um núcleo que não é ~100% igual ao BR-DWGD nos dias até 2025 é defeito de gravação; uma calibração com faixa 5–95% muit |
 | brdwgd | `brdwgd` | ✅ ok | 26/11 09:38 | / 2012 / 366 / u2 Tmin pr Tmax RH ET Rs / BAND_ET_ADD BAND_ET_MULT BAND_ET_UNIT BAND_RH_ADD BAND_RH_MULT BAND_RH_UNIT BAND_Rs_ADD BAND_Rs_MU |
 | capa_anomalia | `capa_anomalia` | ✅ ok | 30/11 17:18 | ✅ /home/runner/work/sab-pedidos/sab-pedidos/pesquisa/dados/capa_anomalia |
@@ -16,11 +17,11 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | cascata_e1_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ✅ ok | 02/12 17:31 | ✅ E1 (precipitação): 350 dias no projects/clima-492922/assets/SAB_SIM/E1 |
 | cascata_e1_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ✅ ok | 02/12 17:58 | - **escoamento (superficial + subsuperficial) × bacias**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), |
 | cascata_e2_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ✅ ok | 02/12 20:41 | ✅ E2 (radiação solar): 350 dias no projects/clima-492922/assets/SAB_SIM/E2 |
-| cascata_e2_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⏳ rodando | — |  |
-| cascata_e3_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
-| cascata_e3_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
-| cascata_e4_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
-| cascata_e4_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
+| cascata_e2_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ✅ ok | 02/12 20:50 | - **escoamento (superficial + subsuperficial) × bacias**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), |
+| cascata_e3_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ✅ ok | 02/12 23:09 | ✅ E3 (velocidade do vento a 2 m): 350 dias no projects/clima-492922/assets/SAB_SIM/E3 |
+| cascata_e3_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ✅ ok | 02/12 23:39 | - **escoamento (superficial + subsuperficial) × bacias**: estratos que melhoram 0, que pioram 0. Pontos: 0 melhoram, 0 pioram (> 0,5 ponto), |
+| cascata_e4_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ✅ ok | 03/12 02:01 | ✅ E4 (escoamento): 350 dias no projects/clima-492922/assets/SAB_SIM/E4 |
+| cascata_e4_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⏳ rodando | — |  |
 | cascata_e5_asset | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
 | cascata_e5_testes | `cascata_e0_asset_cascata_e0_testes_cascata_e1_asset_cascata_e1_testes_cascata_e2_asset_cascata_e2_testes_cascata_e3_asset_cascata_e3_testes_cascata_e4_asset_cascata_e4_testes_cascata_e5_asset_cascata_e5_testes` | ⌛ pendente | — |  |
 | cascata_ensaio | `cascata_ensaio` | ✅ ok | 02/12 17:21 | - E0 é a base. |
@@ -95,7 +96,8 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | multifonte_gldas21 | `multifonte_gldas21` | ✅ ok | 26/11 02:50 | / 1961-1970 / Norte / - / - / - / - / +6.0 / 0.70 / |
 | multifonte_mod16 | `multifonte_mod16` | ✅ ok | 26/11 02:14 | / 1971-1980 / Nordeste / - / -6.9 / 0.92 / -6.3 / 1.00 / - / - / - / -4.4 / 1.00 / |
 | power | `power` | ✅ ok | 26/11 09:31 | pares: 124740 linhas, 1981–2025 |
-| resolucao | `resolucao` | ⏳ rodando | — | ⚠️ modis_terra_lst 2009-10: Computation timed out. |
+| resolucao | `resolucao` | ⏳ rodando | — | Tempo desta vez acabou; a próxima retoma daqui. |
 | resolucao_ensaio | `resolucao_ensaio` | ✅ ok | 02/12 17:06 | **gldas: ainda sem nenhum mês medido** (não entra como irrelevante). |
 
-**Em aberto:** cascata_e2_testes (rodando), cascata_e3_asset (pendente), cascata_e3_testes (pendente), cascata_e4_asset (pendente), cascata_e4_testes (pendente), cascata_e5_asset (pendente), cascata_e5_testes (pendente), resolucao (rodando).
+**Em aberto:** cascata_e4_testes (rodando), cascata_e5_asset (pendente), cascata_e5_testes (pendente), resolucao (rodando).
+**Próximos passos planejados:** registro_pos_e5,pos_e5_desligar,pos_e5_decidir,v18e_ensaio,v18e_asset,v18e_testes: esperando cascata_e5_testes.
