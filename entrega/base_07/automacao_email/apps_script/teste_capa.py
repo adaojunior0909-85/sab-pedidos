@@ -91,7 +91,20 @@ console.log(JSON.stringify(out));await b.close();})();
             t = x['titulo']
             ok('SAB' not in t and 'resolução' not in t, f'{rot}: título direto ("{t}")')
             if x['per'] == 'normal':
-                ok(t.endswith('(mm)' if x['v'] == 0 else '(°C)'), f'{rot}: unidade no título')
+                ok(t.endswith('(mm/ano)' if x['v'] == 0 else '(°C)'), f'{rot}: unidade no título')
+                ok(x['paineis'][0]['rot'].endswith('(mm/ano)' if x['v'] == 0 else '(°C)'),
+                   f'{rot}: legenda com a unidade ("{x["paineis"][0]["rot"]}")')
+                # tabela da aba Normal = normal anual por região (resumo, se trouxer; senão a da página)
+                na = res.get('normal_anual') or json.load(open(os.path.join(RAIZ, 'pesquisa', 'dados', 'capa_normal_regioes.json'),
+                                                               encoding='utf-8'))['regioes']
+                ok('normal 1961–2025 · média anual' in x['agora'].lower().split('\n')[0] and '30 dias' not in x['agora'].lower().split('\n')[0],
+                   f'{rot}: tabela segue a aba Normal (título: {x["agora"].splitlines()[0] if x["agora"] else ""})')
+                for n, g in na.items():
+                    if x['v'] == 0:
+                        alvo = f"{round(g['precipitacao_mm_ano']):,}".replace(',', '.') + ' mm/ano'
+                    else:
+                        alvo = f"{g[('tmax_C', 'tmin_C')[x['v'] - 1]]:.1f}".replace('.', ',') + ' °C'
+                    ok(re.search(re.escape(n) + r'\s*' + re.escape(alvo), x['agora']) is not None, f'{rot}: {n} = {alvo}')
             else:
                 J = res['janelas'][x['per']]
                 d = lambda s: s[8:10] + '/' + s[5:7]  # noqa: E731
@@ -127,7 +140,11 @@ console.log(JSON.stringify(out));await b.close();})();
                 if J.get('el_nino'):
                     ok(all(str(a) in x['agora'] for a in J['el_nino']['anos']), f'{rot}: anos de El Niño forte na caixa')
                 if res.get('enso'):
-                    ok(res['enso']['classe'] in x['agora'], f'{rot}: contexto do ENSO na caixa')
+                    ok((res['enso'].get('cpc') or res['enso'])['classe'] in x['agora'], f'{rot}: contexto do ENSO na caixa')
+                    ok(('oficial do CPC' if res['enso'].get('cpc') else 'estimativa do SAB') in x['agora'],
+                       f'{rot}: diz se o RONI é oficial ou estimativa')
+                ok(('Previsão' if x['per'] == 'proximos' else '2026') in x['agora'] and 'Normal 1961–2025' in x['agora'],
+                   f'{rot}: cabeçalhos da tabela')
             for k, pn in enumerate(x['paineis']):
                 src = pn['src']
                 dados = (base64.b64decode(src.split(',', 1)[1]) if src.startswith('data:')

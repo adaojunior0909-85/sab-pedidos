@@ -56,6 +56,10 @@ def com_mapa(html):
         fx = os.path.join(AQUI, '..', '..', '..', '..', 'pesquisa', 'dados', 'capa_mapa_faixas.json')
         html = html.replace('__FAIXAS_NORMAL__', json.dumps(json.load(open(fx, encoding='utf-8')), ensure_ascii=False,
                                                              separators=(',', ':')))
+    if '__NORMAL_REGIOES__' in html:              # normal anual por região, tabela da aba Normal (pesquisa/capa_normal_regioes.py)
+        nr = os.path.join(AQUI, '..', '..', '..', '..', 'pesquisa', 'dados', 'capa_normal_regioes.json')
+        html = html.replace('__NORMAL_REGIOES__', json.dumps(json.load(open(nr, encoding='utf-8')), ensure_ascii=False,
+                                                              separators=(',', ':')))
     if '__MAPA__' not in html:
         return html
     arq = next(c for c in [os.path.join(AQUI, '..', '..', '..', '..', 'pesquisa', 'dados', 'capa_mapa.csv'),

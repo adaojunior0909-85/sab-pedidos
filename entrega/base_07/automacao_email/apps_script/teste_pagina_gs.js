@@ -131,7 +131,9 @@ const semAlturas = semLogos.replace(/--h: \d+px/g, () => '--h: ' + nomesAlt[kAlt
 confere(kAlt === 4, 'cada logo com a sua altura (mesma área visual)');
 confere(kLogo === nomesImg.length && nomesLogo.length === 4, `as 4 logos (e ${nomesImg.length - 4} imagem(ns) de mapa) embutidas como PNG`);
 // [capa] as faixas de cor dos mapas do normal entram no lugar de __FAIXAS_NORMAL__ (pesquisa/dados/capa_mapa_faixas.json)
-const semFaixas = semAlturas.replace(/var FN = \{"normal_precipitacao".*?\}\};/, 'var FN = __FAIXAS_NORMAL__;');
+const semFaixas0 = semAlturas.replace(/var FN = \{"normal_precipitacao".*?\}\};/, 'var FN = __FAIXAS_NORMAL__;');
+// [capa, 03/12] a normal anual por região entra no lugar de __NORMAL_REGIOES__ (pesquisa/dados/capa_normal_regioes.json)
+const semFaixas = semFaixas0.replace(/var NORMAL_REG = \{"normal".*?\}\}\};/, 'var NORMAL_REG = __NORMAL_REGIOES__;');
 confere(semFaixas.replace(m[0], 'var MUNICIPIOS = __MUNICIPIOS__;\n') === modelo, 'Formulario.html = o modelo + a lista + as logos (nada mais)');
 confere((pagina.match(/<\?!= config \?>/g) || []).length === 1, 'um único ponto de entrada do CONFIG (<?!= config ?>)');
 const js = pagina.slice(pagina.indexOf('<script>') + 8, pagina.lastIndexOf('</script>')).replace('<?!= config ?>', JSON.stringify(cfg));

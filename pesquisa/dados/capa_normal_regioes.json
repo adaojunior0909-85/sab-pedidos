@@ -1,0 +1,31 @@
+{
+ "normal": "1961–2025",
+ "metodo": "região do pixel pelo município de centro mais próximo (aproximação)",
+ "regioes": {
+  "Norte": {
+   "precipitacao_mm_ano": 2261.2,
+   "tmax_C": 31.62,
+   "tmin_C": 21.77
+  },
+  "Nordeste": {
+   "precipitacao_mm_ano": 989.0,
+   "tmax_C": 31.29,
+   "tmin_C": 20.46
+  },
+  "Centro-Oeste": {
+   "precipitacao_mm_ano": 1590.7,
+   "tmax_C": 31.5,
+   "tmin_C": 19.38
+  },
+  "Sudeste": {
+   "precipitacao_mm_ano": 1280.2,
+   "tmax_C": 28.56,
+   "tmin_C": 16.83
+  },
+  "Sul": {
+   "precipitacao_mm_ano": 1644.0,
+   "tmax_C": 24.89,
+   "tmin_C": 14.33
+  }
+ }
+}

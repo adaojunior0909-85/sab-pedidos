@@ -35,6 +35,10 @@
 #   Emenda 5b (30/11/2026, 23h20, antes da primeira rodada diária com a emenda 5): o RONI vem de sp.serie_roni() (o
 #            mesmo do painel e dos pedidos: CPC no Earth Engine, atualizado todo mês, + estimativa OISST nos meses sem
 #            CPC); a tabela do D19 fica só de reserva e para o teste sintético.
+#   Emenda 6 (03/12/2026, 11h40, auditoria da capa pedida pelo responsável; só a apresentação, os números não mudam):
+#            o resumo.json leva também o último RONI oficial do CPC (enso.cpc) e se o último da série é do CPC ou
+#            estimativa (enso.fonte), e a normal anual 1961–2025 por região (normal_anual, das médias do mapa da aba
+#            Normal, com a mesma máscara de regiões).
 #   Aviso fixo: 2026 ainda sem a correção V1.8 da precipitação por região (D5/D6); previsão GFS tem erro maior.
 #
 # Saídas: pesquisa/dados/capa_anomalia/<ultimos30|proximos>_<precipitacao|tmax|tmin>.png e resumo.json
@@ -221,9 +225,12 @@ def main():
     try:                       # emenda 5b: a série do painel e dos pedidos (CPC no Earth Engine + estimativa OISST)
         serie, parciais = sp.serie_roni()
         RONI = {(x['ano'], x['mes']): x['RONI'] for x in list(serie) + list(parciais)}
+        FONTE_RONI = {(x['ano'], x['mes']): ('CPC' if x.get('Fonte') == 'CPC' else 'estimativa')
+                      for x in list(serie) + list(parciais)}
     except Exception as e:  # noqa: BLE001
         print(f'   ⚠️ RONI do Earth Engine: {str(e)[:120]}; uso a tabela do D19', flush=True)
         RONI = roni_tabela()
+        FONTE_RONI = {}
     col26 = ee.ImageCollection(sp.SAB).filterDate('2026-01-01', '2027-06-01')
     hoje = datetime.now(sp.BRT).date()
     ult = ee.Date(col26.filter(ee.Filter.neq('fonte', FONTE_GFS)).aggregate_max('system:time_start')).format(
@@ -251,9 +258,23 @@ def main():
     resumo = {'gerado_em': datetime.now(sp.BRT).strftime('%Y-%m-%d %H:%M'), 'normal': '1961–2025',
               'faixas': CF.para_json([f'{m}_{v}' for m in ('valor', 'dif') for v in ('precipitacao', 'tmax', 'tmin')]),
               'enso': {'roni': RONI[max(RONI)], 'ano': max(RONI)[0], 'mes': max(RONI)[1],
-                       'classe': classe_enso(RONI[max(RONI)])},
+                       'classe': classe_enso(RONI[max(RONI)]), 'fonte': FONTE_RONI.get(max(RONI), 'estimativa')},
               'aviso': 'Os dias de 2026 vêm do ERA5-Land calibrado e ainda não têm as correções V1.8; a previsão '
                        '(GFS) erra mais que o histórico.', 'janelas': {}}
+    # [03/12/2026, auditoria da capa, pedido do responsável; só a apresentação] (a) o último RONI oficial do CPC, além do
+    # último da série (que pode ser a estimativa OISST); (b) a normal anual 1961–2025 por região (mapa da aba Normal,
+    # capa_mapa_medias.npz) com a máscara exata dos estados, para a tabela da aba Normal. Falha aqui não para a rotina.
+    cpc = [k for k, f in FONTE_RONI.items() if f == 'CPC']
+    if cpc:
+        resumo['enso']['cpc'] = {'roni': RONI[max(cpc)], 'ano': max(cpc)[0], 'mes': max(cpc)[1],
+                                 'classe': classe_enso(RONI[max(cpc)])}
+    try:
+        import capa_normal_regioes as CNR
+        mm = np.load(os.path.join(AQUI, 'dados', 'capa_mapa_medias.npz'))
+        if mm['pr'].shape == reg.shape:
+            resumo['normal_anual'] = CNR.normal_por_regiao({k: mm[k].astype(float) for k in ('pr', 'tmax', 'tmin')}, reg)
+    except Exception as e:  # noqa: BLE001
+        print(f'   ⚠️ normal anual por região: {str(e)[:120]}', flush=True)
     janelas = [('ultimos30', ini_obs, fim_obs, col26.filter(ee.Filter.neq('fonte', FONTE_GFS)))]
     if datas_gfs:
         d0 = datetime.strptime(datas_gfs[0], '%Y-%m-%d').date()

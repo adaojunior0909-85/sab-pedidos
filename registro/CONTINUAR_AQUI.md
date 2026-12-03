@@ -1,7 +1,8 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
-## 03/12, 11h14 (Brasília): página de pedido com a capa centralizada (falta colar no Apps Script)
-- O responsável já vê a capa nova (mapa à esquerda; portas e tabela "Agora" à direita). Pediu: centralizar o mapa (era a legenda de cores encostada à esquerda) e os valores da tabela "Agora" (regiões ficam à esquerda). Feito só no CSS, testes ok.
+## 03/12, 11h40 (Brasília): capa da página de pedido auditada e corrigida (falta colar no Apps Script)
+- 11h14: legenda do mapa e valores da tabela centralizados. 11h40: os 12 itens da auditoria (ver `registro/AUDITORIA_PROJETO.md`): tabela segue a aba Normal (normal anual por região), cabeçalhos e notas claros, RONI oficial × estimativa, unidades nas legendas, coluna da direita centralizada.
+- A rotina da capa (17h37) passa a gravar `normal_anual` e `enso.cpc` no `resumo.json` (emenda 6, só apresentação). Conferir no primeiro dia que o resumo saiu com esses campos e que a página mostra "oficial do CPC/NOAA".
 - **Falta o responsável:** colar o `Formulario.html` novo (link em `registro/LINKS.md`) no arquivo "Formulario" do Apps Script e implantar nova versão.
 
 ## 03/12, 09h58 (Brasília): SEQUÊNCIA AUTOMÁTICA NO GITHUB depois da V18E (não disparar nada à mão)
