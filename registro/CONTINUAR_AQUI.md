@@ -52,9 +52,10 @@ estendida com novos preditores e C3S, RPSS) → 7 referências novas (CEMADEN 21
 O passo 3 em diante muda código e dispara a fila: **cada um precisa de "pode"**.
 
 **Falta o responsável decidir**
-1. ~~Encadeamento~~ **Decidido (03/12 21h14): fica como está.** Correção da auditoria: o `encadear.py` já respeita a
+1. ~~Encadeamento~~ **Decidido (03/12 21h14): ligado até a E5, desligar depois** (recomendação aceita). Correção da auditoria: o `encadear.py` já respeita a
    regra 0 (só dispara linha com "autorizado" preenchido; a única linha, D13, está vazia), então ele não dispara nada
-   sozinho. A cadeia da cascata termina sozinha na E5 (é a própria fila, autorizada em 02/12 20h53).
+   sozinho. A cadeia da cascata termina sozinha na E5 (é a própria fila, autorizada em 02/12 20h53). Ao desligar
+   depois da E5, o painel da fila (a cada 3 h) para junto; avaliar se vale manter só o painel.
 2. ~~Chave PIX~~ **Decidido (03/12 21h14): fica como está** no `Codigo.gs`.
 3. ~~"pode" para o passo 3~~ **Autorizado (03/12 21h14): rodada estratificada da V1.8 no SAB_SIM depois que a E5
    terminar**, executada pela conversa principal, com ensaio curto antes da cadeia longa e cada mudança anotada na

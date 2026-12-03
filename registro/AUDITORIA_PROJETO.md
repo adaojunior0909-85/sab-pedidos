@@ -6,7 +6,7 @@ Leituras não alteram nada e não entram aqui, exceto quando geram um achado que
 
 | Data e hora | Ação | Onde | Autorização do responsável | Como conferir |
 |---|---|---|---|---|
-| 03/12 ~21h16 BRT | Decisões registradas: encadeamento fica como está (já respeita a regra 0; corrigido o achado 3 da auditoria); chave PIX fica no `Codigo.gs`; "pode" para o passo 3 do plano (rodada estratificada da V1.8 no SAB_SIM, depois da E5, pela conversa principal). Nada de código, fila ou dados mudou | `registro/CONTINUAR_AQUI.md`, este arquivo | Mensagem do responsável às 21h14: "sobre a decisão 1 e 3 ok a 2 deixa como esta" | este commit |
+| 03/12 ~21h16 BRT | Decisões registradas: encadeamento ligado até a E5 e desligado depois (já respeita a regra 0; corrigido o achado 3 da auditoria); chave PIX fica no `Codigo.gs`; "pode" para o passo 3 do plano (rodada estratificada da V1.8 no SAB_SIM, depois da E5, pela conversa principal). Nada de código, fila ou dados mudou | `registro/CONTINUAR_AQUI.md`, este arquivo | Mensagem do responsável às 21h14: "sobre a decisão 1 e 3 ok a 2 deixa como esta" | este commit |
 | 03/12 ~21h15 BRT | Consolidação das decisões de 02–03/12 no topo do `CONTINUAR_AQUI.md` para continuar na conversa principal (o trabalho volta para ela). Nada de código, fila ou dados mudou | `registro/CONTINUAR_AQUI.md` (bloco "DECISÕES DE 02–03/12") | Pedido do responsável às 21h11 ("salve todas essas decisões para podermos continuar na conversa principal") | este commit |
 | 03/12 ~21h12 BRT | Emenda 2 do protocolo D35: veto por estrato só com piora acima da margem E IC 95% da piora acima de zero; sensibilidade com margens de 1, 2, 4 e 5 pontos em cada ficha (só informação). Antes das fichas E3–E5. Nada de código, fila ou dados mudou | `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md` (seção "Emenda 2") | Cartão de decisão: "3 pontos + piora significativa" (responsável, 21h10) | este commit |
 | 03/12 ~21h10 BRT | Emenda 1 do protocolo D35: regra de decisão por estrato (Brasil com IC; veto de 3 pontos por região e clima; fator encolhido no estrato vetado; mínimo de 10 estações; selo de confiança). Fixada depois das fichas E0–E2 e antes das E3–E5. Nada de código, fila ou dados mudou | `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md` (seção "Emenda 1") | Cartão de decisão: "Esta conversa, começando já" (responsável, 21h04), que inclui registrar a regra comum | este commit |
@@ -68,7 +68,7 @@ juntados; o D13 etapa B já rodou e o V4 escolheu o U0T.
    decidido pelo Claude; PR #17 aberto por iniciativa própria; tentativa de envio forçado (bloqueada).
 3. **Encadeamento automático** (`rotina_encadear.yml`, ativo desde o PR #20). **Correção (03/12 21h15):** desde 30/11
    o `encadear.py` só dispara linha com "autorizado" preenchido (regra 0), e a única linha (D13) está vazia; não há
-   conflito. O responsável decidiu deixar como está.
+   conflito. O responsável aceitou deixar ligado até a E5 e desligar depois.
 4. **Repositório público:** o `Codigo.gs` publicado traz a chave PIX (número de celular) no texto de apoio do e-mail.
    É intencional, mas fica visível para qualquer pessoa. Decidir se mantém.
 5. **Validação circular:** D23 contra o INMET em 1961–2025 usa as mesmas estações do BR-DWGD; só 2026 conta.
