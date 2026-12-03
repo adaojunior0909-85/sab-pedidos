@@ -1,5 +1,7 @@
 # Sensibilidade à resolução: cada referência na grade do SAB (0,1°) × na resolução nativa
 
+> **Fechado em 03/12/2026, 14h37 (Brasília), com o que já foi medido** (decisão do responsável no cartão "Fechar com o que há", 14h35). A cadeia foi cancelada no GitHub (run 47162147914) e este quadro foi refeito com o `resumo()` do próprio script, só com os CSV já gravados (sem Earth Engine). Entram CHIRPS (1981–2026), TerraClimate (1961–2025) e MODIS Aqua (LST de dia e de noite, 12 meses). **MODIS Terra (LST) e MOD16 (ET) ficaram sem nenhum mês medido na resolução nativa: tempo esgotado no Earth Engine** em todas as tentativas; SMAP e GLDAS não chegaram a rodar. Essas fontes não entram como "irrelevante".
+
 Diferença = nativa − grade do SAB, na média mensal de cada região (a mesma máscara de pixels entregues). Somas em % do valor; o resto na unidade da variável. Regra fixada antes de rodar: irrelevante se o percentil 95 de |diferença| ≤ 1/5 da tolerância das comparações (cabeçalho do script).
 
 | Fonte | Variável | Região | Meses | Mediana da diferença | P95 de \|diferença\| | Limite | Resultado |
@@ -10,6 +12,18 @@ Diferença = nativa − grade do SAB, na média mensal de cada região (a mesma 
 | chirps | mean | Norte | 549 | +0.004 | 0.011 | - | só correlação (unidade diferente) |
 | chirps | mean | Sudeste | 549 | +0.006 | 0.022 | - | só correlação (unidade diferente) |
 | chirps | mean | Sul | 549 | +0.001 | 0.025 | - | só correlação (unidade diferente) |
+| modis_aqua_lst | lst_dia_C | Brasil | 12 | +0.188 | 0.434 | 0.1 | ⚠️ relevante |
+| modis_aqua_lst | lst_dia_C | Centro-Oeste | 12 | +0.127 | 0.583 | 0.1 | ⚠️ relevante |
+| modis_aqua_lst | lst_dia_C | Nordeste | 12 | +0.163 | 0.482 | 0.1 | ⚠️ relevante |
+| modis_aqua_lst | lst_dia_C | Norte | 12 | +0.194 | 0.383 | 0.1 | ⚠️ relevante |
+| modis_aqua_lst | lst_dia_C | Sudeste | 12 | +0.111 | 0.451 | 0.1 | ⚠️ relevante |
+| modis_aqua_lst | lst_dia_C | Sul | 12 | +0.124 | 0.290 | 0.1 | ⚠️ relevante |
+| modis_aqua_lst | lst_noite_C | Brasil | 12 | +0.108 | 0.143 | 0.1 | ⚠️ relevante |
+| modis_aqua_lst | lst_noite_C | Centro-Oeste | 12 | +0.053 | 0.205 | 0.1 | ⚠️ relevante |
+| modis_aqua_lst | lst_noite_C | Nordeste | 12 | +0.049 | 0.253 | 0.1 | ⚠️ relevante |
+| modis_aqua_lst | lst_noite_C | Norte | 12 | +0.144 | 0.222 | 0.1 | ⚠️ relevante |
+| modis_aqua_lst | lst_noite_C | Sudeste | 12 | +0.024 | 0.139 | 0.1 | ⚠️ relevante |
+| modis_aqua_lst | lst_noite_C | Sul | 12 | +0.021 | 0.073 | 0.1 | ✅ irrelevante |
 | terraclimate | agua_solo | Brasil | 768 | -0.052 | 0.087 | - | só correlação (unidade diferente) |
 | terraclimate | agua_solo | Centro-Oeste | 768 | -0.227 | 0.289 | - | só correlação (unidade diferente) |
 | terraclimate | agua_solo | Nordeste | 768 | -0.202 | 0.341 | - | só correlação (unidade diferente) |
@@ -71,9 +85,11 @@ Diferença = nativa − grade do SAB, na média mensal de cada região (a mesma 
 | terraclimate | vpd | Sudeste | 768 | -0.002 | 0.003 | 0.02 | ✅ irrelevante |
 | terraclimate | vpd | Sul | 768 | -0.002 | 0.002 | 0.02 | ✅ irrelevante |
 
-**Nos 27 estados** (fora da tabela; todos no CSV): 198 de 297 combinações irrelevantes.
+MODIS Terra, Aqua e MOD16: amostra de 12 meses espalhados no período (decisão do responsável em 02/12; o mês custa 22–64 min no Earth Engine).
 
-**Onde a resolução pesa:** terraclimate/escoamento/Centro-Oeste; terraclimate/escoamento/Nordeste; terraclimate/escoamento/Sudeste; terraclimate/escoamento/UF acre; terraclimate/escoamento/UF amapa; terraclimate/escoamento/UF maranhao; terraclimate/escoamento/UF minas gerais; terraclimate/escoamento/UF parana; terraclimate/escoamento/UF pernambuco; terraclimate/escoamento/UF roraima; terraclimate/escoamento/UF santa catarina; terraclimate/escoamento/UF sao paulo; terraclimate/escoamento/UF sergipe; terraclimate/et_real/UF alagoas; terraclimate/et_real/UF ceara; terraclimate/et_real/UF distrito federal; terraclimate/et_real/UF paraiba; terraclimate/et_real/UF pernambuco; terraclimate/et_real/UF rio grande do norte; terraclimate/et_real/UF sergipe; terraclimate/pr_mm/UF alagoas; terraclimate/pr_mm/UF maranhao; terraclimate/pr_mm/UF mato grosso; terraclimate/pr_mm/UF paraiba; terraclimate/pr_mm/UF pernambuco; terraclimate/pr_mm/UF rondonia; terraclimate/pr_mm/UF sergipe
+**Nos 27 estados** (fora da tabela; todos no CSV): 204 de 351 combinações irrelevantes.
+
+**Onde a resolução pesa:** modis_aqua_lst/lst_dia_C/Brasil; modis_aqua_lst/lst_dia_C/Centro-Oeste; modis_aqua_lst/lst_dia_C/Nordeste; modis_aqua_lst/lst_dia_C/Norte; modis_aqua_lst/lst_dia_C/Sudeste; modis_aqua_lst/lst_dia_C/Sul; modis_aqua_lst/lst_dia_C/UF acre; modis_aqua_lst/lst_dia_C/UF alagoas; modis_aqua_lst/lst_dia_C/UF amapa; modis_aqua_lst/lst_dia_C/UF amazonas; modis_aqua_lst/lst_dia_C/UF bahia; modis_aqua_lst/lst_dia_C/UF ceara; modis_aqua_lst/lst_dia_C/UF distrito federal; modis_aqua_lst/lst_dia_C/UF espirito santo; modis_aqua_lst/lst_dia_C/UF goias; modis_aqua_lst/lst_dia_C/UF maranhao; modis_aqua_lst/lst_dia_C/UF mato grosso; modis_aqua_lst/lst_dia_C/UF mato grosso do sul; modis_aqua_lst/lst_dia_C/UF minas gerais; modis_aqua_lst/lst_dia_C/UF para; modis_aqua_lst/lst_dia_C/UF paraiba; modis_aqua_lst/lst_dia_C/UF parana; modis_aqua_lst/lst_dia_C/UF pernambuco; modis_aqua_lst/lst_dia_C/UF piaui; modis_aqua_lst/lst_dia_C/UF rio de janeiro; modis_aqua_lst/lst_dia_C/UF rio grande do norte; modis_aqua_lst/lst_dia_C/UF rio grande do sul; modis_aqua_lst/lst_dia_C/UF rondonia; modis_aqua_lst/lst_dia_C/UF roraima; modis_aqua_lst/lst_dia_C/UF santa catarina; modis_aqua_lst/lst_dia_C/UF sao paulo; modis_aqua_lst/lst_dia_C/UF sergipe; modis_aqua_lst/lst_dia_C/UF tocantins; modis_aqua_lst/lst_noite_C/Brasil; modis_aqua_lst/lst_noite_C/Centro-Oeste; modis_aqua_lst/lst_noite_C/Nordeste; modis_aqua_lst/lst_noite_C/Norte; modis_aqua_lst/lst_noite_C/Sudeste; modis_aqua_lst/lst_noite_C/UF acre; modis_aqua_lst/lst_noite_C/UF amapa; modis_aqua_lst/lst_noite_C/UF amazonas; modis_aqua_lst/lst_noite_C/UF bahia; modis_aqua_lst/lst_noite_C/UF ceara; modis_aqua_lst/lst_noite_C/UF distrito federal; modis_aqua_lst/lst_noite_C/UF goias; modis_aqua_lst/lst_noite_C/UF maranhao; modis_aqua_lst/lst_noite_C/UF mato grosso; modis_aqua_lst/lst_noite_C/UF minas gerais; modis_aqua_lst/lst_noite_C/UF para; modis_aqua_lst/lst_noite_C/UF paraiba; modis_aqua_lst/lst_noite_C/UF pernambuco; modis_aqua_lst/lst_noite_C/UF piaui; modis_aqua_lst/lst_noite_C/UF rio de janeiro; modis_aqua_lst/lst_noite_C/UF rio grande do norte; modis_aqua_lst/lst_noite_C/UF rondonia; modis_aqua_lst/lst_noite_C/UF roraima; modis_aqua_lst/lst_noite_C/UF santa catarina; modis_aqua_lst/lst_noite_C/UF sao paulo; modis_aqua_lst/lst_noite_C/UF tocantins; terraclimate/escoamento/Centro-Oeste; terraclimate/escoamento/Nordeste; terraclimate/escoamento/Sudeste; terraclimate/escoamento/UF acre; terraclimate/escoamento/UF amapa; terraclimate/escoamento/UF maranhao; terraclimate/escoamento/UF minas gerais; terraclimate/escoamento/UF parana; terraclimate/escoamento/UF pernambuco; terraclimate/escoamento/UF roraima; terraclimate/escoamento/UF santa catarina; terraclimate/escoamento/UF sao paulo; terraclimate/escoamento/UF sergipe; terraclimate/et_real/UF alagoas; terraclimate/et_real/UF ceara; terraclimate/et_real/UF distrito federal; terraclimate/et_real/UF paraiba; terraclimate/et_real/UF pernambuco; terraclimate/et_real/UF rio grande do norte; terraclimate/et_real/UF sergipe; terraclimate/pr_mm/UF alagoas; terraclimate/pr_mm/UF maranhao; terraclimate/pr_mm/UF mato grosso; terraclimate/pr_mm/UF paraiba; terraclimate/pr_mm/UF pernambuco; terraclimate/pr_mm/UF rondonia; terraclimate/pr_mm/UF sergipe
 
 **Meses ou estados que o Earth Engine não fechou** (13; a fonte fica "incompleta" onde faltam):
 
@@ -92,8 +108,6 @@ Diferença = nativa − grade do SAB, na média mensal de cada região (a mesma 
 - modis_terra_lst 2009-09: tempo esgotado no Earth Engine (4 tentativas)
 
 **modis_terra_lst: ainda sem nenhum mês medido** (não entra como irrelevante).
-
-**modis_aqua_lst: ainda sem nenhum mês medido** (não entra como irrelevante).
 
 **modis_mod16_et: ainda sem nenhum mês medido** (não entra como irrelevante).
 

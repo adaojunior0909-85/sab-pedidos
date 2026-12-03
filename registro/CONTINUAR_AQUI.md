@@ -12,7 +12,8 @@
 - Reserva: `rotina_encadear.yml` religada (a cada 3 h) só para esta sequência; ela também dispara a linha autorizada de `encadeamento.json` se o gancho falhar.
 - K17 e K19 rodam como estão (código de 03/11, motor V1.0–V1.5; somente leitura), fora da janela do motor (05h50–08h30, 14h50–16h30, 22h50–00h30). Partes ⚠️ por causa da V1.6/V1.7 são esperadas.
 - Para rodar de novo um passo que falhou: corrigir, gravar `{"situacao": "pendente", "tentativas": 0}` no arquivo `fila_estado_v18s_ensaio_..._fim_sequencia_v18s.json` e disparar `so=` com a lista inteira (`SEQ_V18S`), com o "pode" do responsável.
-- **Esperam o "pode" (fora da sequência):** gravar a V1.8 no SAB_V1, o PR do sab_pedido (precipitação, decisão 10), cancelar a resolução (ficha 11), as rodadas do SAB_V2.
+- **Esperam o "pode" (fora da sequência):** gravar a V1.8 no SAB_V1, o PR do sab_pedido (precipitação, decisão 10; rascunho pronto no branch `precipitacao-v18`, falta o painel), as rodadas do SAB_V2.
+- **Resolução (ficha 11): FECHADA em 03/12 14h37** com o que já mediu (cartão das 14h35): cadeia cancelada, `pesquisa/resultados_resolucao/RESULTADOS.md` refeito; MODIS Terra e MOD16 sem mês medido.
 
 > **03/12 05:11 (automático): a cascata E5 terminou. Leia primeiro `registro/RETOMADA_POS_E5.md`** (lista obrigatória, decisões, emendas do D35 e fichas E0–E5).
 

@@ -1,8 +1,10 @@
 {
  "resolucao": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
   "inicio": "03/12 14:26",
-  "parciais": 4
+  "fim": "03/12 14:37",
+  "codigo": "fechada",
+  "nota": "fechada com o que já mediu (decisão do responsável, cartão 03/12 14h35); run 47162147914 cancelado"
  }
 }
