@@ -70,3 +70,21 @@ Uma correção entra num estrato só se cumprir A e B. Os itens C a F dizem o qu
 
 Esta emenda não muda código nem dados. A aplicação (rodada estratificada da V1.8 no SAB_SIM) é o passo 3 do plano e
 grava só no SAB_SIM. O SAB_V1 só muda com o "pode gravar" do responsável.
+
+## Emenda 2 (03/12/2026, ~21h12 de Brasília): veto só com piora significativa, e sensibilidade da margem
+
+Escolha do responsável em 03/12/2026, 21h10 (cartão "3 pontos + piora significativa"), antes das fichas E3, E4 e E5.
+Os 3 pontos são convenção do projeto (D32; D27 com +3 por região; D30 com 2), não um número da literatura. A literatura
+pede que o limiar seja fixado antes e que se mostre se a decisão depende dele (comparação de desempenho: DelSole e
+Tippett 2014; Wilks). Por isso o item B da emenda 1 passa a ser:
+
+- **B (novo). Veto por estrato:** um estrato que decide só é vetado se as **duas** condições valerem:
+  1. a piora estimada passa da margem da emenda 1 (3 pontos de |viés|; 0,05 no KGE mediano das bacias; 0,005 m³/m³ no
+     ubRMSE do SMAP); **e**
+  2. o IC 95% da piora no estrato fica **inteiro acima de zero** (bootstrap das estações, bacias ou pontos do próprio
+     estrato, 1.000 sorteios, semente 20261201).
+  Piora acima da margem com IC que cruza o zero não veta: o estrato entra com aviso.
+- **Sensibilidade (só informação, não decide):** cada ficha mostra também a decisão de cada estrato com margens de
+  1, 2, 4 e 5 pontos (no KGE: 0,02, 0,03, 0,07 e 0,08; no ubRMSE: 0,002, 0,003, 0,007 e 0,008 m³/m³). Se a decisão
+  mudar com a margem, o caso é marcado na ficha e no dicionário.
+- O resto da emenda 1 (A, C, D, E, F) continua igual.
