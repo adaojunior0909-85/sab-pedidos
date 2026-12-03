@@ -34,5 +34,14 @@
   "disparar": "resolucao_modis",
   "motivo": "Pedido do responsável (03/12 ~14h40, depois das opções para o MODIS Terra e o MOD16): \"Faça o máximo de testes possíveis\". Exportação em lote (CSV no Drive) e quadrados de 2°, depois da sequência da V1.8, sem competir com ela. Só lê o Earth Engine; no Drive, só os CSV da exportação",
   "autorizado": "03/12/2026 ~14h40 (responsável, no projeto: \"Faça o máximo de testes possíveis\", resposta às opções 1 e 2)"
+ },
+ {
+  "cadeia": "resolucao_modis",
+  "quando": [
+   "resolucao_modis"
+  ],
+  "disparar": "resolucao_appeears",
+  "motivo": "3ª forma de medir o MODIS Terra e o MOD16 na resolução nativa, depois das opções 1 e 2 (resolucao_modis): o AppEEARS da NASA calcula a média por estado. A conta entra só pelos segredos EARTHDATA_USERNAME e EARTHDATA_PASSWORD do repositório; sem eles o passo pula com aviso. Só lê o Earth Engine (os polígonos dos estados)",
+  "autorizado": "03/12/2026 (responsável, no projeto: \"Faça o máximo de testes possíveis\" e \"Eu tenho já cadastro nesse site da nasa\")"
  }
 ]

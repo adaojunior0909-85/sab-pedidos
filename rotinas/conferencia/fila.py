@@ -403,6 +403,14 @@ TAREFAS += [
     {'id': 'resolucao_modis', 'nome': 'Resolução nativa do MODIS Terra e do MOD16 por exportação em lote e quadrados de 2°',
      'cmd': PY + ['pesquisa/resolucao_modis.py'], 'min': 120, 'parcial': True, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_resolucao/RESULTADOS.md'},
+    # [03/12, pedido do responsável: "Faça o máximo de testes possíveis" e "Eu tenho já cadastro nesse site da nasa"]
+    # 3ª forma: o AppEEARS da NASA calcula a média nativa por estado (conta só pelos segredos EARTHDATA_USERNAME e
+    # EARTHDATA_PASSWORD; sem eles, pula com aviso e sai com 0). Disparada pelo encadeamento depois de resolucao_modis
+    {'id': 'resolucao_appeears', 'nome': 'Resolução nativa do MODIS Terra e do MOD16 pelo AppEEARS da NASA (3ª forma)',
+     'cmd': PY + ['pesquisa/resolucao_appeears.py'], 'min': 60, 'parcial': True, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_resolucao/APPEEARS.md'},
+    {'id': 'appeears_login', 'nome': 'Teste rápido do login no AppEEARS com os segredos do repositório (só entra e sai)',
+     'cmd': PY + ['pesquisa/resolucao_appeears.py', '--login'], 'min': 2, 'so_disparo': True},
     {'id': 'fim_sequencia_v18s', 'nome': 'Fim da sequência pós-V18E: resumo na issue #25 e desligar o encadeamento',
      'cmd': PY + ['rotinas/conferencia/fim_sequencia.py'], 'min': 5, 'so_disparo': True,
      'resultado': 'registro/FIM_SEQUENCIA_V18S.md'},
