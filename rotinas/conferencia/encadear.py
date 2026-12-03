@@ -89,6 +89,13 @@ def painel(cad):
 
 def disparar(so):
     tok = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
+    # [03/12 19h50] a rodada da fila toda pode ter desligado o workflow; religa antes (idempotente; 204 se já ligado)
+    try:
+        urllib.request.urlopen(urllib.request.Request(
+            f'https://api.github.com/repos/{REPO}/actions/workflows/rotina_conferencia.yml/enable', method='PUT',
+            headers={'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json'}), timeout=60).read()
+    except Exception as x:  # noqa: BLE001
+        print('religar o workflow:', str(x)[:150], flush=True)
     req = urllib.request.Request(
         f'https://api.github.com/repos/{REPO}/actions/workflows/rotina_conferencia.yml/dispatches',
         data=json.dumps({'ref': 'validacoes-2', 'inputs': {'so': so}}).encode(), method='POST',

@@ -770,6 +770,11 @@ def main():
             gravar(st)
         acabou = all(st.get(x['id'], {}).get('situacao') in ('ok', 'falhou') for x in TAREFAS)
         escrever_final(st, acabou)
+        try:                               # [03/12 ~19h55] linha automática na AUDITORIA e no CONTINUAR_AQUI (sem IA)
+            import registro_auto
+            registro_auto.registrar(t['id'], st[t['id']], t.get('resultado') or '')
+        except Exception as x:  # noqa: BLE001
+            print('registro automático:', x, flush=True)
         subir(f"Conferência: {t['id']} ({st[t['id']]['situacao']}) [skip ci]")
         try:                               # [03/12] aviso na issue #25 (falha ou fim; github-actions[bot])
             import aviso_issue
@@ -809,6 +814,10 @@ def main():
             presas = [x['id'] for x in fora]
         if presas:
             print(f'Ainda faltam {presas}: chamando a fila de novo neste branch.')
+            # [03/12 19h50, achado] a rodada agendada da fila toda (sem so=) desliga o workflow quando a fila geral
+            # acaba; a cadeia em andamento (sequência da V1.8) não conseguia mais se chamar ("disabled workflow", 422)
+            # e parou sem aviso. Agora religa antes de chamar (idempotente) e, se ainda falhar, avisa na issue #25
+            subprocess.run(['gh', 'workflow', 'enable', 'rotina_conferencia.yml'], cwd=RAIZ)
             for i in range(4):          # [25/11] o GitHub às vezes responde 500/502: sem repetir, a cadeia parava
                 r = subprocess.run(['gh', 'workflow', 'run', 'rotina_conferencia.yml', '--ref',
                                     os.environ.get('GITHUB_REF_NAME', 'main'), '-f', f'so={",".join(SO)}'], cwd=RAIZ)
@@ -816,6 +825,13 @@ def main():
                     break
                 print(f'   a chamada falhou (código {r.returncode}); de novo em {60 * (i + 1)} s', flush=True)
                 time.sleep(60 * (i + 1))
+            else:
+                try:
+                    import aviso_issue
+                    aviso_issue.comentar(f'❌ A fila não conseguiu se chamar de novo para {presas} (4 tentativas). '
+                                         'A cadeia está parada; precisa de um disparo à mão com o mesmo so=.')
+                except Exception as x:  # noqa: BLE001
+                    print('aviso:', x, flush=True)
         return
     if acabou and not SO and os.environ.get('GITHUB_ACTIONS') == 'true':
         print('Fila vazia: desligando o agendamento da conferência.')
