@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 03/12/2026 05:10, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 03/12/2026 10:57, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -95,9 +95,15 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | multifonte_gldas20 | `multifonte_gldas20` | ✅ ok | 26/11 09:53 | / Escoamento total / Nordeste / 1991-2000 / GLDAS, TerraClimate / |
 | multifonte_gldas21 | `multifonte_gldas21` | ✅ ok | 26/11 02:50 | / 1961-1970 / Norte / - / - / - / - / +6.0 / 0.70 / |
 | multifonte_mod16 | `multifonte_mod16` | ✅ ok | 26/11 02:14 | / 1971-1980 / Nordeste / - / -6.9 / 0.92 / -6.3 / 1.00 / - / - / - / -4.4 / 1.00 / |
+| pos_e5_decidir | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:36 | / clima / muito úmido / 174 / — / A não cumprido no Brasil: sem correção / 0 / — / |
+| pos_e5_desligar | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:11 | código: commit cf033e99e432a2f0dac1c5bc93393a55549fe5e7 / earthengine-api 1.7.51 / Python 3.12.16 |
 | power | `power` | ✅ ok | 26/11 09:31 | pares: 124740 linhas, 1981–2025 |
-| resolucao | `resolucao` | ⏳ rodando | — | modis_mod16_et 2016-01 UF minas gerais: 226 s |
+| registro_pos_e5 | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:11 | ✅ AUDITORIA_PROJETO.md e CONTINUAR_AQUI.md atualizados |
+| resolucao | `resolucao` | ⏳ rodando | — | modis_mod16_et 2018-09 UF para: 275 s |
 | resolucao_ensaio | `resolucao_ensaio` | ✅ ok | 02/12 17:06 | **gldas: ainda sem nenhum mês medido** (não entra como irrelevante). |
+| v18e_asset | `v18e_ensaio_v18e_asset_v18e_testes` | ⏳ rodando | — | Tempo desta vez acabou; a próxima retoma daqui. |
+| v18e_ensaio | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:54 | ✅ ensaio da cascata: V18E exportam com dados reais |
+| v18e_testes | `v18e_ensaio_v18e_asset_v18e_testes` | ⌛ pendente | — |  |
 
-**Em aberto:** resolucao (rodando).
-**Próximos passos planejados:** registro_pos_e5,pos_e5_desligar,pos_e5_decidir,v18e_ensaio,v18e_asset,v18e_testes: pronto para disparar.
+**Em aberto:** resolucao (rodando), v18e_asset (rodando), v18e_testes (pendente).
+**Próximos passos planejados:** v18s_ensaio,v18s_asset,v18s_testes,metricas_completas,d36_litoral,k17,k19,k1k7_grade,k1k7_k4,k1k7_k2k5,k1k7_k3,k1k7_k7,fim_sequencia_v18s: esperando v18e_testes.
