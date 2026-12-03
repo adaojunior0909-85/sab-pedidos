@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<!-- SAB: PÁGINA DE PEDIDO (App da Web do Apps Script). Versão 2026.12.01 (visual 2026.12.03b: explicações para leigos e para cientistas; a anterior está no ramo pagina-antes-2026-12-03).
+<!-- SAB: PÁGINA DE PEDIDO (App da Web do Apps Script). Versão 2026.12.01 (visual 2026.12.03c: guia visual, medidor do RONI e termos técnicos (climatologia, anomalia, composto); 2026.12.03b no ramo pagina-antes-2026-12-03c; a anterior está no ramo pagina-antes-2026-12-03).
      NÃO EDITE o Formulario.html: ele é gerado deste modelo por montar_pagina_pedido.py, que põe a lista de municípios
      do GAUL 2025 no lugar do marcador da variável MUNICIPIOS. A variável CONFIG é preenchida pelo Codigo.gs (configPagina_). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,10 +72,33 @@ select, input, textarea { max-width: 100%; }
 .painel { display: grid; gap: 6px; align-content: start; }
 .painel img { display: block; width: 100%; height: auto; max-height: 430px; aspect-ratio: 1 / 1; object-fit: contain; }
 .mapas.duplo .painel img { max-height: none; }
-.painel-tit { font-size: 0.86rem; font-weight: 700; color: #ffffff; text-align: center; justify-self: center; }   /* o que é cada mapa (03/12) */
+.painel-tit { display: grid; font-size: 0.86rem; font-weight: 700; color: #ffffff; text-align: center; justify-self: center; }
+.painel-tit small { font-size: 0.72rem; font-weight: 400; color: #b9cfdf; }   /* o que é cada mapa (03/12) */
 .leg-pontas { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; margin-top: 3px; font-size: 0.68rem; font-weight: 600; color: #b9cfdf; }
 .leg-pontas span:first-child { text-align: left; } .leg-pontas span:last-child { text-align: right; } .leg-pontas span:nth-child(2) { text-align: center; }
 .hero-explica { display: grid; gap: 8px; justify-items: center; }
+/* guia de interpretação sempre visível (03/12, 2026.12.03c): termo técnico em cima, explicação curta embaixo */
+.guia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+@media (max-width: 560px) { .guia { grid-template-columns: 1fr; gap: 6px; } }
+.guia-item { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: start; align-content: start; text-align: left; padding: 8px 10px; border-radius: 10px;
+  background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.16); font-size: 0.74rem; line-height: 1.3; color: #c9dbe8; }
+.guia-item.ativo { border-color: #7fc8a0; background: rgb(127 200 160 / 0.12); }
+.guia-item .ico { grid-row: span 2; width: 22px; height: 22px; color: #9fd6b6; margin-top: 1px; }
+.guia-item b { font-size: 0.8rem; color: #ffffff; }
+.guia-barra { grid-column: 1 / -1; display: grid; gap: 2px; margin-top: 3px; }
+.guia-barra i { display: block; height: 8px; border-radius: 4px; }
+.guia-barra span { display: flex; justify-content: space-between; font-size: 0.66rem; color: #b9cfdf; }
+/* medidor do El Niño / La Niña (RONI) */
+.roni { display: grid; gap: 3px; padding: 8px 10px; border-radius: 10px; background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.14); }
+.roni-tit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; font-size: 0.74rem; color: #c9dbe8; }
+.roni-tit b { color: #ffffff; }
+.roni-regua { position: relative; display: flex; height: 12px; border-radius: 6px; overflow: visible; margin: 10px 0 2px; }
+.roni-regua i { display: block; height: 100%; }
+.roni-regua i:first-child { border-radius: 6px 0 0 6px; } .roni-regua i:last-of-type { border-radius: 0 6px 6px 0; }
+.roni-marca { position: absolute; top: -7px; width: 0; height: 19px; border-left: 2px solid #ffffff; transform: translateX(-1px); }
+.roni-marca::before { content: ""; position: absolute; top: -2px; left: -6px; border: 5px solid transparent; border-top-color: #ffffff; }
+.roni-leg { display: flex; justify-content: space-between; font-size: 0.66rem; color: #b9cfdf; }
+.roni small { font-size: 0.68rem; }
 .explica { width: 100%; max-width: 640px; justify-self: center; font-size: 0.82rem; line-height: 1.45; color: #dbe8f1; text-align: left; }
 .explica summary { cursor: pointer; font-weight: 700; color: #ffffff; padding: 6px 12px; border: 1px solid rgb(255 255 255 / 0.25); border-radius: 999px; width: fit-content; margin: 0 auto; list-style: none; }
 .explica summary::-webkit-details-marker { display: none; }
@@ -106,7 +129,7 @@ select, input, textarea { max-width: 100%; }
 .mapa-periodo:focus-visible { outline: 2px solid #ffffff; outline-offset: 1px; }
 .mapa-periodos { justify-content: center; }
 @media (max-width: 420px) {   /* celular: os três períodos numa linha só, centralizados (03/12) */
-  .mapa-periodo { font-size: 0.76rem; padding: 5px 9px; } }
+  .mapa-periodo { font-size: 0.76rem; padding: 5px 9px; } .mapa-periodo .lg { display: none; } }
 .mapa-agora { display: grid; gap: 4px; margin: 0; width: 100%; padding: 10px 12px; border-radius: 10px; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.16); font-size: 0.84rem; line-height: 1.4; color: #e6f0f7; }
 .mapa-agora b { color: #ffffff; }
 .mapa-agora .rot { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #9fd6b6; }
@@ -389,9 +412,9 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
     <figure class="hero-mapa">
       <div class="mapa-controles">
       <div class="mapa-periodos" id="mapa-periodos" hidden>
-        <button type="button" class="mapa-periodo" data-p="normal" aria-pressed="true">Normal 1961–2025</button>
+        <button type="button" class="mapa-periodo" data-p="normal" aria-pressed="true">Climatologia<span class="lg"> 1961–2025</span></button>
         <button type="button" class="mapa-periodo" data-p="ultimos30" aria-pressed="false">Últimos 30 dias</button>
-        <button type="button" class="mapa-periodo" data-p="proximos" aria-pressed="false">Próximos dias</button>
+        <button type="button" class="mapa-periodo" data-p="proximos" aria-pressed="false">Previsão<span class="lg"> (15 dias)</span></button>
       </div>
       <div class="mapa-abas" role="tablist" aria-label="Variável do mapa">
         <button type="button" role="tab" class="mapa-aba" data-m="0" aria-selected="true">Precipitação</button>
@@ -400,29 +423,27 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
       </div>
       </div>
       <figcaption class="mapa-titulo"><span id="mapa-titulo">Precipitação média anual, 1961–2025 (mm/ano)</span>
-        <small class="mapa-ajuda" id="mapa-ajuda">Média de 65 anos, em cada ponto de 0,1° (cerca de 11 km).</small></figcaption>
+        <small class="mapa-ajuda" id="mapa-ajuda">Climatologia: média de 65 anos, em cada ponto de 0,1° (cerca de 11 km).</small></figcaption>
+      <div class="guia" id="guia" aria-label="Guia de interpretação">
+        <div class="guia-item" id="guia-clim"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><b>Climatologia 1961–2025</b><span>o esperado para a época (média de 65 anos)</span></div>
+        <div class="guia-item" id="guia-obs"><svg class="ico" aria-hidden="true"><use href="#i-mapa"/></svg><b id="guia-obs-t">Valor observado</b><span id="guia-obs-s">o que aconteceu no período</span></div>
+        <div class="guia-item" id="guia-anom"><svg class="ico" aria-hidden="true"><use href="#i-alvo"/></svg><b>Anomalia</b><span>diferença em relação à climatologia</span>
+          <span class="guia-barra" aria-hidden="true"><i id="guia-cores"></i><span id="guia-pontas"></span></span></div>
+      </div>
       <div class="mapas" id="mapas">
         <div class="painel"><span class="painel-tit" id="tit-a" hidden></span><img id="mapa-capa" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Mapa do Brasil: precipitação média anual, 1961–2025">
           <span class="painel-rot" id="rot-a"></span><span class="sr" id="leg-sr-a"></span><span class="leg-faixas" aria-hidden="true"><span class="leg-cores" id="leg-cores-a"></span><span class="leg-marcas" id="leg-marcas-a"></span><span class="leg-pontas" id="leg-pontas-a"></span></span></div>
-        <div class="painel" id="painel-b" hidden><span class="painel-tit" id="tit-b">Comparado com o normal</span><img id="mapa-dif" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+        <div class="painel" id="painel-b" hidden><span class="painel-tit" id="tit-b">Anomalia em relação à climatologia<small>diferença para o esperado</small></span><img id="mapa-dif" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
           <span class="painel-rot" id="rot-b"></span><span class="sr" id="leg-sr-b"></span><span class="leg-faixas" aria-hidden="true"><span class="leg-cores" id="leg-cores-b"></span><span class="leg-marcas" id="leg-marcas-b"></span><span class="leg-pontas" id="leg-pontas-b"></span></span></div>
       </div>
     </figure>
       <div class="mapa-agora" id="mapa-agora" hidden aria-live="polite"></div>
     <div class="hero-explica">
-      <details class="explica"><summary>Como ler os mapas e a tabela</summary><div>
-        <p><b>Normal:</b> a média de 1961 a 2025 (65 anos) nos mesmos dias do ano. É o que se espera para a época.</p>
-        <p><b>Como foi / Previsão:</b> o que aconteceu (ou deve acontecer) no período: precipitação total em mm ou temperatura média em °C.</p>
-        <p><b>Comparado com o normal:</b> a diferença. Na precipitação, em %: −50% é metade do normal e +50%, uma vez e meia. Nas temperaturas, em °C: +2 °C é dois graus acima do normal. Branco é perto do normal.</p>
-        <p><b>El Niño:</b> aquecimento das águas do Oceano Pacífico perto do equador que muda a chuva e a temperatura no Brasil (em geral, mais seco no Norte e no Nordeste e mais chuvoso no Sul). A coluna “Anos de El Niño forte” mostra como foram esses mesmos dias nos El Niño fortes do passado, para comparar com 2026.</p>
-        <p><b>RONI:</b> o índice oficial do CPC/NOAA que mede o El Niño: acima de +0,5 °C é El Niño; de +1,5 °C, forte; de +2,0 °C, muito forte.</p>
-        <p><b>2026 e previsão:</b> os dados de 2026 são preliminares, e a previsão erra mais quanto mais distante.</p>
-      </div></details>
-      <details class="explica"><summary>Método e fontes (para quem quer os detalhes)</summary><div>
+      <details class="explica"><summary>Metodologia e fontes</summary><div>
         <p><b>Bases:</b> 1961–2025, BR-DWGD (Xavier et al., 2022), complementado pelo ERA5-Land (Muñoz-Sabater et al., 2021), em grade de 0,1°; 2026, ERA5-Land calibrado pelo SAB; próximos dias, previsão GFS (NOAA/NCEP). El Niño / La Niña: RONI (CPC/NOAA; L’Heureux et al., 2024).</p>
-        <p><b>Regiões:</b> média de todos os pontos de 0,1° dos estados de cada região do IBGE. Precipitação: total do período ÷ normal do mesmo período − 1. Temperaturas: média das diferenças.</p>
-        <p><b>Mapas da diferença:</b> na precipitação, onde a normal é menor que 0,5 mm/dia, a conta usa 0,5 mm/dia como base, para a % não explodir onde quase não chove.</p>
-        <p><b>Cores da tabela:</b> acima ou abaixo do normal a partir de ±20% (precipitação) e ±0,5 °C (temperaturas). <b>Anos de El Niño forte:</b> anos de 1961–2025 com RONI ≥ +1,5 °C no mês do meio do período.</p>
+        <p><b>Regiões:</b> média de todos os pontos de 0,1° dos estados de cada região do IBGE. Precipitação: anomalia = total do período ÷ climatologia do mesmo período − 1. Temperaturas: média das diferenças.</p>
+        <p><b>Mapas de anomalia:</b> na precipitação, onde a climatologia é menor que 0,5 mm/dia, a conta usa 0,5 mm/dia como base, para a % não explodir onde quase não chove.</p>
+        <p><b>Climatologia:</b> média de 1961–2025 (65 anos) nos mesmos dias do ano; não é a normal climatológica da OMM (30 anos). <b>Cores da tabela:</b> anomalia a partir de ±20% (precipitação) e ±0,5 °C (temperaturas). <b>Composto de El Niño forte:</b> média dos anos de 1961–2025 com RONI ≥ +1,5 °C no mês central do período.</p>
         <p><b>Validação:</b> SAB × 626 estações do INMET (1961–2026): temperatura máxima do ar com erro médio absoluto de 0,3 °C por dia; precipitação mensal com 27 mm (viés de −2,9%). Essas estações entram na base de 1961–2025, então a comparação não é independente. <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d23/RESULTADOS.md" target="_blank" rel="noopener">Ver a validação</a></p>
         <p><b>Dados abertos:</b> <a href="https://raw.githubusercontent.com/adaojunior0909-85/sab-pedidos/validacoes-2/pesquisa/dados/capa_anomalia/resumo.json" target="_blank" rel="noopener">baixar os números desta tabela (resumo.json)</a>, atualizados todo dia às 17h37; <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/capa_anomalia.py" target="_blank" rel="noopener">código do cálculo</a>.</p>
       </div></details>
@@ -590,7 +611,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
   <b>SAB · Sistema Agrometeorológico Brasileiro</b>
   <span>Universidade Tecnológica Federal do Paraná (UTFPR), Pato Branco</span>
   <span>Dúvidas: responda ao e-mail de entrega.</span>
-  <span class="versao">Página versão 2026.12.03b</span>
+  <span class="versao">Página versão 2026.12.03c</span>
 </footer>
 
 <script>
@@ -625,8 +646,8 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
   }
   // palavras nas pontas da legenda (03/12): o leigo lê "mais seco / mais chuvoso" sem precisar dos números
   function pontas(v, dif) {
-    if (v === 'precipitacao') return dif ? ['mais seco', 'normal', 'mais chuvoso'] : ['menos chuva', '', 'mais chuva'];
-    return dif ? ['mais frio', 'normal', 'mais quente'] : ['mais frio', '', 'mais quente'];
+    if (v === 'precipitacao') return dif ? ['negativa · mais seco', '≈ climatologia', 'positiva · mais chuvoso'] : ['menos precipitação', '', 'mais precipitação'];
+    return dif ? ['negativa · mais frio', '≈ climatologia', 'positiva · mais quente'] : ['mais frio', '', 'mais quente'];
   }
   function legenda(x, f, sinal, rot, pt) {
     document.getElementById('leg-pontas-' + x).innerHTML = (pt || []).map(function (t) { return '<span>' + t + '</span>'; }).join('');
@@ -657,23 +678,38 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
       img.alt = 'Mapa do Brasil: ' + titulo + ', ' + ra.textContent.toLowerCase();
       legenda('a', R.faixas['valor_' + v], false, ra.textContent, pontas(v, false));
       var ta = document.getElementById('tit-a');
-      ta.textContent = (prev ? 'Previsão: ' : 'Como foi: ') + (pr ? 'precipitação total' : NOME[v].toLowerCase() + ' média');
+      ta.innerHTML = (prev ? 'Valor previsto (GFS)' : 'Valor observado') + '<small>' + (pr ? 'precipitação total no período' : NOME[v].toLowerCase() + ', média do período') + '</small>';
       ta.hidden = false;
       var d = document.getElementById('mapa-dif');
       d.src = ANOM + periodo + '_' + v + '.png' + q;
-      document.getElementById('rot-b').textContent = 'Diferença do normal 1961–2025 (' + (pr ? '%' : '°C') + ')';
-      d.alt = 'Mapa do Brasil: ' + titulo + ', diferença para o normal';
+      document.getElementById('rot-b').textContent = 'Anomalia (' + (pr ? '%' : '°C') + ')';
+      d.alt = 'Mapa do Brasil: ' + titulo + ', anomalia em relação à climatologia 1961–2025';
       legenda('b', R.faixas['dif_' + v], true, document.getElementById('rot-b').textContent, pontas(v, true));
       ra.hidden = false; b.hidden = false;
       document.getElementById('mapas').classList.add('duplo');
     }
     document.getElementById('mapa-titulo').textContent = titulo;
     var pr0 = V[k] === 'precipitacao';
-    document.getElementById('mapa-ajuda').textContent = !J ? 'Média de 65 anos, em cada ponto de 0,1° (cerca de 11 km).'
-      : (pr0 ? 'Total em mm e comparação com 1961–2025 (0% = normal)'      // sem "esquerda/direita": no celular um fica embaixo do outro
-             : 'Média em °C e comparação com 1961–2025 (0 = normal)');
+    document.getElementById('mapa-ajuda').textContent = !J ? 'Climatologia: média de 65 anos, em cada ponto de 0,1° (cerca de 11 km).'
+      : (pr0 ? (periodo === 'proximos' ? 'Valor previsto' : 'Valor observado') + ' (mm) e anomalia em relação à climatologia 1961–2025 (0% = climatologia)'
+             : (periodo === 'proximos' ? 'Valor previsto' : 'Valor observado') + ' (°C) e anomalia em relação à climatologia 1961–2025 (0 = climatologia)');
+    guia(V[k], J);
     agora();
     for (var i = 0; i < abas.length; i++) abas[i].setAttribute('aria-selected', String(i === k));
+  }
+  // guia de interpretação (03/12): destaca o que está na tela e mostra a barra de cores da anomalia da variável
+  var COR_ANOM = {precipitacao: ['#8c510a', '#f5f5f5', '#01665e'], tmax: ['#2166ac', '#f7f7f7', '#b2182b'], tmin: ['#2166ac', '#f7f7f7', '#b2182b']};
+  function guia(v, J) {
+    var f = R && R.faixas && R.faixas['dif_' + v], c = f ? [f.cor[0], f.cor[Math.floor(f.cor.length / 2)], f.cor[f.cor.length - 1]] : COR_ANOM[v];
+    document.getElementById('guia-cores').style.background = 'linear-gradient(90deg, ' + c.join(', ') + ')';
+    var p = v === 'precipitacao' ? ['mais seco', 'mais chuvoso'] : ['mais frio', 'mais quente'];
+    document.getElementById('guia-pontas').innerHTML = '<span>− ' + p[0] + '</span><span>0</span><span>+ ' + p[1] + '</span>';
+    var prev = periodo === 'proximos';
+    document.getElementById('guia-obs-t').textContent = prev ? 'Valor previsto (GFS)' : 'Valor observado';
+    document.getElementById('guia-obs-s').textContent = prev ? 'o que deve acontecer nos próximos dias' : 'o que aconteceu no período';
+    document.getElementById('guia-clim').classList.toggle('ativo', !J);
+    document.getElementById('guia-obs').classList.toggle('ativo', !!J);
+    document.getElementById('guia-anom').classList.toggle('ativo', !!J);
   }
   function parar() { if (timer) clearInterval(timer); timer = null; }
   for (var i = 0; i < abas.length; i++) {
@@ -682,6 +718,21 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
   function sinal1(x) { return (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1).replace('.', ','); }
   function trimestre(e) {   // RONI do mês central: o trimestre do mês anterior ao seguinte (ex.: mês 9 = ago–out)
     return MES[(e.mes + 10) % 12] + '–' + MES[e.mes % 12] + '/' + e.ano;
+  }
+  // medidor do El Niño / La Niña (03/12): régua do RONI de −3 a +3 °C com as classes do CPC e um marcador no valor atual
+  var RONI_FX = [[-3, -2, '#2b5c9e'], [-2, -1.5, '#4a7fc0'], [-1.5, -1, '#79a6d6'], [-1, -0.5, '#a9c7e6'], [-0.5, 0.5, '#c9cfcc'],
+                 [0.5, 1, '#f0b8a4'], [1, 1.5, '#e58a6c'], [1.5, 2, '#cf5a3c'], [2, 3, '#a8321d']];
+  function medidor(en) {
+    var oficial = R.enso && R.enso.cpc, x = Math.max(-3, Math.min(3, en.roni));
+    var fonte = oficial ? 'oficial do CPC/NOAA, ' + trimestre(R.enso.cpc) : 'estimativa do SAB, ' + trimestre(R.enso) + '; o oficial do CPC/NOAA sai depois';
+    var est = oficial && R.enso.fonte !== 'CPC' && (R.enso.ano !== R.enso.cpc.ano || R.enso.mes !== R.enso.cpc.mes);
+    var h = '<div class="roni"><div class="roni-tit"><span><b>Índice ENSO (RONI): ' + sinal1(en.roni) + ' °C · ' + en.classe + '</b></span><span>' + fonte + '</span></div>';
+    h += '<div class="roni-regua" role="img" aria-label="RONI ' + sinal1(en.roni) + ' °C, ' + en.classe + '">'
+      + RONI_FX.map(function (f) { return '<i style="width:' + ((f[1] - f[0]) / 6 * 100).toFixed(2) + '%;background:' + f[2] + '"></i>'; }).join('')
+      + '<span class="roni-marca" style="left:' + ((x + 3) / 6 * 100).toFixed(2) + '%"></span></div>';
+    h += '<div class="roni-leg"><span>La Niña</span><span>neutro</span><span>El Niño</span></div>';
+    if (est) h += '<small>Estimativa do SAB para ' + trimestre(R.enso) + ': ' + sinal1(R.enso.roni) + ' °C.</small>';
+    return h + '</div>';
   }
   function agora() {
     var caixa = document.getElementById('mapa-agora');
@@ -693,11 +744,11 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
       var fmt = function (x) {
         return x === null || x === undefined ? '—' : pr ? Math.round(x).toLocaleString('pt-BR') + ' mm/ano' : x.toFixed(1).replace('.', ',') + ' °C';
       };
-      h = '<div class="cab-agora"><span class="rot">Normal 1961–2025 · média anual por região</span></div>';
+      h = '<div class="cab-agora"><span class="rot">Climatologia 1961–2025 · média anual por região</span></div>';
       h += '<table><thead><tr><th>' + NOME[v] + '</th><th>' + (pr ? 'Total médio por ano' : 'Média do ano') + '</th></tr></thead><tbody>';
       Object.keys(NA).forEach(function (n) { h += '<tr><td>' + n + '</td><td><b>' + fmt(NA[n][c]) + '</b></td></tr>'; });
       h += '</tbody></table><small>Média de 1961 a 2025 em todos os pontos de 0,1° de cada região, a mesma do mapa.'
-        + (R ? ' Para ver como está agora, escolha “Últimos 30 dias” ou “Próximos dias”.' : '') + '</small>';
+        + (R ? ' Para ver as anomalias atuais, escolha “Últimos 30 dias” ou “Previsão (15 dias)”.' : '') + '</small>';
       caixa.innerHTML = h;
       caixa.hidden = false;
       return;
@@ -720,7 +771,7 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
     };
     var val = function (x) { return x === null || x === undefined ? '—' : (x < 0 && arred(x, pr ? 0 : 1) ? '−' : '') + num(x, pr ? 0 : 1) + (pr ? ' mm' : ' °C'); };
     var cv = pr ? 'precipitacao_mm' : v + '_media_C', cn = pr ? 'precipitacao_normal_mm' : v + '_normal_C';
-    var PAL = {seco: 'mais seco', umido: 'mais chuvoso', frio: 'mais frio', quente: 'mais quente'};
+    var PAL = {seco: '☀️ mais seco', umido: '💧 mais chuvoso', frio: '🔻 mais frio', quente: '🔺 mais quente'};
     var cel = function (g) {
       if (!g) return '<td>—</td>';
       var k = cor(g[campo]);
@@ -735,19 +786,19 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
     var frase = '';
     if (maior !== null) {
       var gm = J.regioes[maior], xm = gm[campo];
-      if (Math.abs(xm) < lim) frase = 'Em todas as regiões, a ' + NOME[v].toLowerCase() + (prev ? ' deve ficar' : ' ficou') + ' perto do normal.';
-      else if (pr) frase = (prev ? 'Deve chover ' : 'Choveu ') + num(xm, 0) + '% ' + (xm < 0 ? 'menos' : 'mais') + ' que o normal no ' + maior
-        + ' (' + val(gm[cv]) + '; normal de ' + val(gm[cn]) + ').';
+      if (Math.abs(xm) < lim) frase = 'Em todas as regiões, a ' + NOME[v].toLowerCase() + (prev ? ' deve ficar' : ' ficou') + ' próxima da climatologia.';
+      else if (pr) frase = (prev ? 'Deve chover ' : 'Choveu ') + num(xm, 0) + '% ' + (xm < 0 ? 'menos' : 'mais') + ' que a climatologia no ' + maior
+        + ' (' + val(gm[cv]) + '; climatologia de ' + val(gm[cn]) + ').';
       else frase = 'A ' + NOME[v].toLowerCase() + (prev ? ' deve ficar ' : ' ficou ') + num(xm, 1) + ' °C ' + (xm < 0 ? 'abaixo' : 'acima')
-        + ' do normal no ' + maior + ' (' + val(gm[cv]) + '; normal de ' + val(gm[cn]) + ').';
+        + ' da climatologia no ' + maior + ' (' + val(gm[cv]) + '; climatologia de ' + val(gm[cn]) + ').';
     }
     var en = R.enso ? (R.enso.cpc || R.enso) : null, algumFora = false;
-    h = '<div class="cab-agora"><span class="rot">' + (prev ? 'Próximos dias (previsão)' : '30 dias mais recentes já observados')
-      + ' · ' + dm(J.inicio) + ' a ' + dm(J.fim) + '</span>'
-      + (en && en.classe !== 'neutro' ? '<span class="enso">' + en.classe + '</span>' : '') + '</div>';
-    if (frase) h += '<p class="destaque"><b>Destaque:</b> ' + frase + '</p>';
+    h = '<div class="cab-agora"><span class="rot">' + (prev ? 'Previsão (GFS)' : '30 dias mais recentes já observados')
+      + ' · ' + dm(J.inicio) + ' a ' + dm(J.fim) + '</span></div>';
+    if (en) h += medidor(en);
+    if (frase) h += '<p class="destaque"><b>Maior anomalia regional:</b> ' + frase + '</p>';
     h += '<table><thead><tr><th>' + NOME[v] + '</th><th>' + (prev ? 'Previsão' : '2026') + '</th>'
-      + (E ? '<th>Anos de El Niño forte*</th>' : '') + '<th>Normal 1961–2025</th></tr></thead><tbody>';
+      + (E ? '<th>Composto El Niño forte*</th>' : '') + '<th>Climatologia 1961–2025</th></tr></thead><tbody>';
     Object.keys(J.regioes).forEach(function (n) {
       var g = J.regioes[n], ge = E ? E.regioes[n] : null, a = g[campo], b = ge ? ge[campo] : null;
       var fora = b !== null && a !== null && a * b < 0 && Math.abs(a) >= lim && Math.abs(b) >= lim;
@@ -758,19 +809,11 @@ var MUNICIPIOS = {"Acre":["Acrelândia","Assis Brasil","Brasiléia","Bujari","Ca
     h += '</tbody></table>';
     var ge_ = (R.gerado_em || '').split(' ');
     if (ge_[0]) h += '<small>Atualizado em ' + dm(ge_[0]) + (ge_[1] ? ' às ' + ge_[1].replace(':', 'h') : '') + ' (todo dia às 17h37).</small>';
-    h += '<small>Em cima, o valor; embaixo, a diferença para a normal 1961–2025 dos mesmos dias' + (pr ? ' (%).' : ' (°C).')
-      + (algumFora ? ' “fora do padrão”: 2026 vai no sentido contrário ao dos anos de El Niño forte.' : '') + '</small>';
+    h += '<small>Em cima, o valor; embaixo, a anomalia em relação à climatologia 1961–2025 dos mesmos dias' + (pr ? ' (%).' : ' (°C).')
+      + (algumFora ? ' “fora do padrão”: em 2026 a anomalia tem sinal contrário ao do composto de El Niño forte.' : '') + '</small>';
     if (E) {
-      h += '<small>* Média de ' + E.anos.join(', ').replace(/, (\d+)$/, ' e $1') + ', anos com RONI ≥ +1,5 °C em '
-        + MESX[(E.mes_central || 1) - 1] + ' (mês do meio do período).';
-      if (R.enso && R.enso.cpc) {
-        var est = R.enso.fonte !== 'CPC' && (R.enso.ano !== R.enso.cpc.ano || R.enso.mes !== R.enso.cpc.mes);
-        h += ' Agora: RONI ' + sinal1(R.enso.cpc.roni) + ' °C (' + trimestre(R.enso.cpc) + ', oficial do CPC/NOAA'
-          + (est ? '; estimativa do SAB para ' + trimestre(R.enso) + ': ' + sinal1(R.enso.roni) + ' °C' : '') + ').';
-      } else if (R.enso) {
-        h += ' Agora: RONI ' + sinal1(R.enso.roni) + ' °C (' + trimestre(R.enso) + ', estimativa do SAB; o oficial do CPC/NOAA sai depois).';
-      }
-      h += '</small>';
+      h += '<small>* Composto: média de ' + E.anos.join(', ').replace(/, (\d+)$/, ' e $1') + ', anos com RONI ≥ +1,5 °C em '
+        + MESX[(E.mes_central || 1) - 1] + ' (mês central do período).</small>';
     }
     h += '<small>' + (prev ? '' : 'Os dias depois de ' + dm(J.fim) + ' ainda são previsão. ')
       + 'Dados de 2026 preliminares: a precipitação ainda não tem a correção por região' + (prev ? '; a previsão erra mais.' : '.') + '</small>';

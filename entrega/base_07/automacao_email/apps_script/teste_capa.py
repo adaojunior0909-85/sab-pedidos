@@ -97,7 +97,7 @@ console.log(JSON.stringify(out));await b.close();})();
                 # tabela da aba Normal = normal anual por região (resumo, se trouxer; senão a da página)
                 na = res.get('normal_anual') or json.load(open(os.path.join(RAIZ, 'pesquisa', 'dados', 'capa_normal_regioes.json'),
                                                                encoding='utf-8'))['regioes']
-                ok('normal 1961–2025 · média anual' in x['agora'].lower().split('\n')[0] and '30 dias' not in x['agora'].lower().split('\n')[0],
+                ok('climatologia 1961–2025 · média anual' in x['agora'].lower().split('\n')[0] and '30 dias' not in x['agora'].lower().split('\n')[0],
                    f'{rot}: tabela segue a aba Normal (título: {x["agora"].splitlines()[0] if x["agora"] else ""})')
                 for n, g in na.items():
                     if x['v'] == 0:
@@ -135,7 +135,7 @@ console.log(JSON.stringify(out));await b.close();})();
                     if E_:
                         partes += [val(E_['regioes'][n][cv]), dif(E_['regioes'][n][campo])]
                     partes.append(val(g[cn]))
-                    padrao = re.escape(n) + r'\s*(fora do padrão)?\s*' + r'(?:\s*mais \w+)?\s*'.join(re.escape(p) for p in partes)  # 03/12: palavra após a diferença
+                    padrao = re.escape(n) + r'\s*(fora do padrão)?\s*' + r'(?:\s*\S*\s*mais \w+)?\s*'.join(re.escape(p) for p in partes)  # 03/12: palavra após a diferença
                     ok(re.search(padrao, x['agora']) is not None, f'{rot}: {n} = {" | ".join(partes)} (valor, diferença, El Niño forte, normal)')
                 if J.get('el_nino'):
                     ok(all(str(a) in x['agora'] for a in J['el_nino']['anos']), f'{rot}: anos de El Niño forte na caixa')
@@ -143,7 +143,7 @@ console.log(JSON.stringify(out));await b.close();})();
                     ok((res['enso'].get('cpc') or res['enso'])['classe'] in x['agora'], f'{rot}: contexto do ENSO na caixa')
                     ok(('oficial do CPC' if res['enso'].get('cpc') else 'estimativa do SAB') in x['agora'],
                        f'{rot}: diz se o RONI é oficial ou estimativa')
-                ok(('Previsão' if x['per'] == 'proximos' else '2026') in x['agora'] and 'Normal 1961–2025' in x['agora'],
+                ok(('Previsão' if x['per'] == 'proximos' else '2026') in x['agora'] and 'Climatologia 1961–2025' in x['agora'],
                    f'{rot}: cabeçalhos da tabela')
             for k, pn in enumerate(x['paineis']):
                 src = pn['src']
