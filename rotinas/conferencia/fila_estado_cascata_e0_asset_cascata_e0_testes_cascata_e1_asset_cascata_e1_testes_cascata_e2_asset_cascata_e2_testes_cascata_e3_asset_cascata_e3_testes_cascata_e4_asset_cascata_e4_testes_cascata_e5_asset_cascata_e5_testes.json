@@ -64,8 +64,9 @@
   "codigo": 0
  },
  "cascata_e4_asset": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "02/12 23:39"
  },
  "cascata_e4_testes": {
   "situacao": "pendente",
