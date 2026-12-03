@@ -1,7 +1,8 @@
 {
  "v18e_ensaio": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "03/12 05:51"
  },
  "v18e_asset": {
   "situacao": "pendente",
