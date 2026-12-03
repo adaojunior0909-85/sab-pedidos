@@ -99,12 +99,13 @@ console.log(JSON.stringify(out));await b.close();})();
                                                                encoding='utf-8'))['regioes']
                 ok('climatologia 1961–2025 · média anual' in x['agora'].lower().split('\n')[0] and '30 dias' not in x['agora'].lower().split('\n')[0],
                    f'{rot}: tabela segue a aba Normal (título: {x["agora"].splitlines()[0] if x["agora"] else ""})')
+                # 2026.12.03d: as três variáveis na mesma linha (precipitação mm/ano, temperaturas °C), unidades no cabeçalho
+                ok('(mm/ano)' in x['agora'] and '(°C)' in x['agora'], f'{rot}: unidades no cabeçalho da tabela')
                 for n, g in na.items():
-                    if x['v'] == 0:
-                        alvo = f"{round(g['precipitacao_mm_ano']):,}".replace(',', '.') + ' mm/ano'
-                    else:
-                        alvo = f"{g[('tmax_C', 'tmin_C')[x['v'] - 1]]:.1f}".replace('.', ',') + ' °C'
-                    ok(re.search(re.escape(n) + r'\s*' + re.escape(alvo), x['agora']) is not None, f'{rot}: {n} = {alvo}')
+                    alvo = [f"{round(g['precipitacao_mm_ano']):,}".replace(',', '.'),
+                            f"{g['tmax_C']:.1f}".replace('.', ','), f"{g['tmin_C']:.1f}".replace('.', ',')]
+                    ok(re.search(re.escape(n) + r'\s+' + r'\s+'.join(re.escape(z) for z in alvo) + r'(\s|$)', x['agora']) is not None,
+                       f'{rot}: {n} = {" | ".join(alvo)}')
             else:
                 J = res['janelas'][x['per']]
                 d = lambda s: s[8:10] + '/' + s[5:7]  # noqa: E731

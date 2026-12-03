@@ -1,5 +1,9 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 03/12, 16h49 (Brasília): página de pedido, visual 2026.12.03d (capa redesenhada); falta colar no Apps Script
+- Título sobre o mapa, tabela mais larga, climatologia com as três variáveis, "Como ler" com conta e exemplo embaixo do mapa, "Metodologia e fontes" aberta em cartões (ver `registro/AUDITORIA_PROJETO.md`, 16h49).
+- Pontos de volta: ramo `pagina-antes-2026-12-03d` (= 2026.12.03c), `pagina-antes-2026-12-03c` (= 2026.12.03b) e `pagina-antes-2026-12-03` (= versão das 11h40). O rodapé da página mostra a versão no ar.
+
 ## 03/12, 16h29 (Brasília): página de pedido, visual 2026.12.03c (guia visual, medidor do RONI, termos técnicos); falta colar no Apps Script
 - Pontos de volta: ramo `pagina-antes-2026-12-03c` (= 2026.12.03b, com fontes científicas) e ramo `pagina-antes-2026-12-03` (= versão das 11h40). O rodapé da página mostra a versão no ar.
 - Termos da capa: "climatologia 1961–2025" (não "normal"), "anomalia", "valor observado/previsto", "composto de El Niño forte".
