@@ -7,6 +7,15 @@
 | Painel (mapas e download) | https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab |
 | Google Forms (reserva) | https://docs.google.com/forms/d/e/1FAIpQLSc8hJszkC52uXCeDFZMgnkS90eJziTWbFfFlu54Mlhg3USuzQ/viewform |
 
+## Documentos do Claude (privados; abrir logado na conta do responsável) — 02/12/2026
+| O quê | Link |
+|---|---|
+| Plano "SAB: plano para fechar do histórico à previsão" | https://claude.ai/artifact/9KkXAbGtT8aGj875dni29p |
+| Decisões pendentes | https://claude.ai/artifact/UybWtCmeM7EfveSG8HrF3q |
+| O que falta | https://claude.ai/artifact/9Y5Fsi5KBXzuHBQHqKMfUo |
+| Regra científica | https://claude.ai/artifact/VyNiTKepoXuy1RS8vp8J6G |
+| Leitura sequencial das 3 conversas da outra conta e auditorias de 02/12 | arquivos do projeto do Claude, pasta `auditoria/` (`leitura_sequencial.md`, `AUDITORIA_INDEPENDENTE_2026-12-02.md`, `AUDITORIA_PONTA_A_PONTA_2026-12-02.md`) |
+
 ## Onde se edita
 | O quê | Link |
 |---|---|

@@ -3,6 +3,11 @@
 Atualizado em **02/12/2026, ~15h30 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
+**02/12, noite (~23h20):** estado completo para a conversa nova no bloco "🧭 COMECE AQUI" do topo de
+`registro/CONTINUAR_AQUI.md`. Rodando: cascata (E3 asset ok, E3 testes, depois E4 e E5), fase A dos modelos
+alternativos (D35 emenda 3, execução 47017062002, `pesquisa/resultados_alternativas/FASE_A.md`) e resolução. Depois da
+E5, a sequência automática segue até a V1.8 estratificada no SAB_SIM (para antes do SAB_V1); aviso na issue #25.
+
 **02/12, tarde:** pacote da auditoria ponta a ponta aplicado (cascata, fila, D10, resolução; detalhe na auditoria).
 D10 etapa 2 concluída (5 degraus de DADOS, todos no vento a 2 m). K26 rodadas 9–11 disparadas no main. Ensaios curtos
 com dados reais antes de soltar a cascata E1 → E5 e a resolução.

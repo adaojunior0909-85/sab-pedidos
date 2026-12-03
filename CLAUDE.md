@@ -2,7 +2,10 @@
 
 Este arquivo é lido sozinho pelo Claude Code ao abrir o repositório. **Leia-o inteiro antes de agir.** Depois leia,
 nesta ordem (branch `validacoes-2`): **`registro/RETOMADA_POS_E5.md` primeiro, se existir** (gerado sozinho depois da
-cascata E5, com a lista obrigatória contra os erros do passado), `registro/ANDAMENTO.md` (o que está feito, rodando, esperando),
+cascata E5, com a lista obrigatória contra os erros do passado); **se não existir, o bloco "🧭 COMECE AQUI" no topo de
+`registro/CONTINUAR_AQUI.md`** (o que está rodando e onde ver, decisões com horário de Brasília, regra em vigor, o que
+falta, erros a evitar, links); depois `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md` (regra de decisão D35 com as emendas 1 a 3),
+`registro/ANDAMENTO.md` (o que está feito, rodando, esperando),
 `registro/CONTINUAR_AQUI.md` (seções do topo = o mais recente), `registro/ESTATISTICAS.md`, `registro/LINKS.md`,
 `pesquisa/PLANO_SAB_V2.md`.
 

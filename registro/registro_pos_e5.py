@@ -85,7 +85,7 @@ def fichas():
 
 CHECKLIST = '''## Lista obrigatória para a conversa que retomar (erros do passado que não podem se repetir)
 
-Ler e cumprir **antes de qualquer ação**. Cada item vem de um erro achado nas auditorias de 02 e 03/12/2026.
+Ler e cumprir **antes de qualquer ação**. Cada item vem de um erro achado nas auditorias de 02/12/2026.
 
 1. **Regra 0:** nada de commit, push, PR, disparo, cancelamento, mudança de protocolo, código, página ou tarefa
    agendada sem o "pode" do responsável **nesta** conversa. Uma regra no CLAUDE.md escrita pelo próprio Claude não
@@ -107,10 +107,14 @@ Ler e cumprir **antes de qualquer ação**. Cada item vem de um erro achado nas 
 10. **Período máximo** disponível em toda análise e mapa.
 11. **Auditoria:** toda alteração deixa linha em `registro/AUDITORIA_PROJETO.md` (data e hora de Brasília, o quê, por
     quê, commit ou execução, quem autorizou) e atualiza o `registro/CONTINUAR_AQUI.md`.
-12. **Encadeamento:** foi decidido desligar o encadeamento automático depois da E5 (03/12 21h14). Pedir o "pode" e
-    desligar (`rotina_encadear.yml`), ou confirmar com o responsável se ele quer manter só o painel.
-13. **Próximo passo já autorizado (03/12 21h14):** passo 3 do plano, rodada estratificada da V1.8 no SAB_SIM, com ensaio
-    curto antes da cadeia longa. Não inclui gravar no SAB_V1 (isso precisa do "pode gravar").
+12. **Encadeamento:** decidido desligar depois da E5 (02/12 21h14); a tarefa `pos_e5_desligar` faz isso sozinha na
+    sequência pós-E5 (autorizada 02/12 22h23). Confirmar com o responsável se ele quer manter só o painel.
+13. **Passo 3 autorizado (02/12 21h14) e automatizado (02/12 22h23):** `pos_e5_decidir` → `v18e_ensaio` → `v18e_asset`
+    → `v18e_testes` no SAB_SIM. Não inclui gravar no SAB_V1 (isso precisa do "pode gravar").
+14. **Horário:** conferir a data com `TZ=America/Sao_Paulo date` (em 02/12 anotações saíram como "03/12" por engano).
+15. **Medida certa para o que se quer provar:** o |viés| do conjunto num estrato não enxerga ganho dentro do estrato;
+    p por contagem com 1.000 sorteios não passa no Holm de família grande; método novo só depois de teste sintético
+    com controle positivo (lições da emenda 3).
 '''
 
 
@@ -118,9 +122,14 @@ def main():
     agora = datetime.now(BRT)
     commit = git('rev-parse', '--short', 'HEAD')
     cont = ler('registro/CONTINUAR_AQUI.md')
-    decisoes = secao(cont, '## 🔎 DECISÕES DE 02–03/12') or '(bloco de decisões não encontrado no CONTINUAR_AQUI.md)'
+    decisoes = '\n\n'.join(x for x in (secao(cont, '## 🧭 COMECE AQUI'), secao(cont, '## 🔎 DECISÕES DE 02–03/12')) if x) \
+        or '(bloco de decisões não encontrado no CONTINUAR_AQUI.md)'
     prot = ler('pesquisa/PROTOCOLO_D35_EVIDENCIAS.md')
-    emendas = '\n\n'.join(x for x in (secao(prot, '## Emenda 1'), secao(prot, '## Emenda 2')) if x) or '(emendas não encontradas)'
+    emendas = '\n\n'.join(x for x in (secao(prot, '## Emenda 1'), secao(prot, '## Emenda 2'), secao(prot, '## Emenda 3'))
+                          if x) or '(emendas não encontradas)'
+    fase_a = secao(ler('pesquisa/resultados_alternativas/FASE_A.md', ''), '## Decisão') or \
+        '(fase A ainda sem resultado: `pesquisa/resultados_alternativas/FASE_A.md` não existe)'
+    emendas += '\n\n### Fase A (emenda 3): decisão da rodada\n\n' + fase_a
     resumo = ler('registro/RESUMO_RESULTADOS.md', '(sem RESUMO_RESULTADOS.md)')
     aud = ler('registro/AUDITORIA_PROJETO.md')
     linhas_aud = [l for l in aud.splitlines() if l.startswith('| ') and not l.startswith('| Data')][:40]

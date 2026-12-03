@@ -1,16 +1,144 @@
-# Para continuar numa conversa nova (estado em 30/11/2026, ~09h de Brasília)
+# Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 🧭 COMECE AQUI — estado em 02/12/2026, ~23h20 (Brasília) — leia este bloco inteiro antes de agir
 
+O responsável conferirá tudo em 03/12 e abrirá uma **conversa nova**. Este bloco junta o que está rodando, onde sai cada
+resultado, as decisões de 02/12 com o horário certo, a regra em vigor, o que falta e os erros a evitar. Os detalhes
+estão nos dois blocos logo abaixo ("Sequência automática pós-E5" e "Decisões de 02–03/12") e em
+`registro/AUDITORIA_PROJETO.md` (uma linha por alteração, a mais nova no topo). Se `registro/RETOMADA_POS_E5.md` já
+existir, ele é mais novo que este bloco: leia-o primeiro.
 
+**Horários:** tudo em Brasília (UTC−3). Em 02/12 algumas anotações saíram com a data "03/12 ~21h" por engano; foram
+corrigidas para 02/12 às 23h10 (commit 2b785bb). Para saber a hora certa: `TZ=America/Sao_Paulo date`.
 
+### 1. O que está rodando no GitHub (branch `validacoes-2`, aba Actions) e onde ver
 
+| Item | Estado às 23h18 de 02/12 | Onde ver o resultado | O que acontece depois |
+|---|---|---|---|
+| Cascata 2026 E0 → E5 no SAB_SIM (cadeia longa `cascata_e0_asset…cascata_e5_testes`) | E0, E1 e E2 ok; **E3 asset ok** (23h09, 138 min); **E3 testes rodando** desde 23h10; E4 e E5 pendentes (cada asset levou de 2h20 a 3h10) | `pesquisa/resultados_cascata/E3.md`, `E4.md`, `E5.md`, `VEREDITOS.md`; estado em `rotinas/conferencia/fila_estado_cascata_e0_asset_…_cascata_e5_testes.json`; LOGs em `rotinas/conferencia/logs/` | Segue sozinha até a E5 (decisão de 20h53). Nada grava no SAB_V1 |
+| Sequência automática pós-E5 (até o passo 3 do plano) | Esperando `cascata_e5_testes` ok; linha com "autorizado" no `rotinas/conferencia/encadeamento.json` | `registro/RETOMADA_POS_E5.md`, `pesquisa/resultados_cascata/DECISAO_V18.md` e `V18E_DECISAO.json`, `pesquisa/resultados_cascata/V18E.md` | O encadeamento (a cada 3 h, minuto 27 das horas UTC 1, 4, 7…) dispara `registro_pos_e5` → `pos_e5_desligar` (desliga a `rotina_encadear.yml`) → `pos_e5_decidir` (`pesquisa/cascata/decidir.py`, λ por região e clima) → `v18e_ensaio` → `v18e_asset` (SAB_SIM/V18E) → `v18e_testes` (contra a E0). Cada passo só começa se o anterior ficou ok. **Para antes do SAB_V1** |
+| Aviso pelo bot | Issue #25 aberta ("Lembrete: avisar quando a cascata 2026 terminar a E5") | Comentários do github-actions[bot] na issue #25 | `rotinas/conferencia/aviso_issue.py` comenta quando uma tarefa vigiada (`cascata_*`, `registro_pos_e5`, `pos_e5_*`, `v18e_*`) falha ou quando `cascata_e5_testes` / `v18e_testes` termina ok |
+| **Fase A dos modelos alternativos** (D35, emenda 3; cadeia própria `so=alternativas_fase_a`) | Rodando desde 23h07, execução **47017062002**; deve levar até ~3 h | `pesquisa/resultados_alternativas/FASE_A.md` (seção "Decisão" e tabelas por variável e fonte), `fase_a.csv`, `fase_a_intensidade.csv`, `fase_a.json` (escolhas por bloco); LOG `rotinas/conferencia/logs/alternativas_fase_a.txt` | Resultado é **proposta** para a fase B (levar um modelo para a grade), que só roda depois da E5 e com novo "pode". Não muda a cascata, o passo 3, o SAB_SIM nem o SAB_V1 |
+| Resolução (`so=resolucao`, aberta pela outra conversa) | Rodando desde 22h38 (MODIS Terra, Aqua e MOD16 com amostra de 12 meses) | `pesquisa/resultados_resolucao/RESULTADOS.md` | — |
+| Painel e resumo | Atualizados sozinhos a cada 3 h | `registro/PAINEL_FILA.md`, `registro/RESUMO_RESULTADOS.md` | — |
 
+Se a fase A falhar: ler o LOG, achar a causa, propor a correção e **pedir o "pode"** antes de mudar código ou disparar de
+novo. Ela lê a E0 nos pontos do cache da cascata (artefato `grandes/cascata/v2/E0/<versão>`); se o cache não vier,
+lê no Earth Engine por `reduceRegions` (só leitura, nada exportado). Como referência (`CASC`), lê a E1 e a E2, e a E3 só se
+`E3.md` já existir quando ela chegar nesse ponto.
 
+### 2. Decisões do responsável em 02/12 (horário de Brasília)
 
+| Hora | Decisão | Onde ficou |
+|---|---|---|
+| ~20h20 | Corrigir os erros E1–E20 nos 3 documentos do Claude ("Decisões pendentes", "O que falta", "Regra científica") | Documentos (links no item 7) |
+| 20h50 | "Pode" para anotar a auditoria independente no GitHub | AUDITORIA, seção "Auditoria independente de 02/12 (noite)" |
+| 20h53 | Cascata E0 → E5 **segue até a E5**; o D27 ("para no passo 1") vira critério da decisão final da V1.8 | Bloco "Decisões de 02–03/12", item 1 |
+| 21h04 | Executar o plano "SAB: plano para fechar do histórico à previsão", começando nesta conversa | Plano (item 7) |
+| ~21h10 | **Emenda 1 do D35** (regra por estrato) e, no cartão "3 pontos + piora significativa", **emenda 2** (veto só com piora > margem **e** IC inteiro acima de zero; sensibilidade 1, 2, 4, 5 pontos) | `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md` |
+| 21h11 | Salvar todas as decisões para continuar na conversa principal | Bloco "Decisões de 02–03/12" |
+| 21h14 | "Sobre a decisão 1 e 3 ok, a 2 deixa como está": encadeamento **ligado até a E5 e desligado depois**; chave PIX **fica como está** no `Codigo.gs`; **"pode" para o passo 3** (rodada estratificada da V1.8 no SAB_SIM depois da E5) | Bloco "Decisões", lista "Falta decidir" itens 1 a 3 |
+| 21h17 | Agendar no GitHub o registro detalhado pós-E5 | `registro/registro_pos_e5.py`, tarefa `registro_pos_e5` |
+| 22h22–22h24 | Aviso pelo bot na issue #25 e **sequência automática pós-E5 até o item 4** (para antes de gravar no SAB_V1) | Bloco "Sequência automática pós-E5"; `pesquisa/cascata/decidir.py` |
+| ~22h45 | Cartão "Fixar e rodar a fase A": **emenda 3 do D35** e comparação de modelos alternativos nos pontos, sem exportar no Earth Engine | Emenda 3; `pesquisa/cascata/alternativas.py`; tarefa `alternativas_fase_a` |
+| 23h11 | Pergunta "posso desligar que ele continua?": sim, tudo roda no GitHub sem depender da conversa | — |
+| 23h16 | Atualizar todo o GitHub de forma detalhada para retomar em conversa nova (este bloco) | Este bloco |
 
+### 3. Regra de decisão em vigor (`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`)
+- **D35** (quadro de evidências), com estratos de região, clima pela aridez, altitude, litoral, estação do ano e mês.
+  Bootstrap de 1.000 sorteios, semente 20261201.
+- **Emenda 1:**
+  - Brasil com IC 95% abaixo de zero.
+  - Decidem a região e o clima. Estrato com menos de 10 estações não decide sozinho.
+  - Estrato vetado: sem correção ou com fator encolhido λ ∈ {0; 0,25; 0,5; 0,75}, escolhido por CV em blocos de 5°.
+  - Decidem as fontes independentes (ANA, vazão, SMAP). O INMET entrou na V1.8, então decide só onde não há outra fonte.
+  - Selo alta, média ou experimental.
+- **Emenda 2:**
+  - Veto só quando a piora passa de 3 pontos (KGE 0,05; ubRMSE 0,005 m³/m³) **e** o IC fica inteiro acima de zero.
+  - Os 3 pontos são convenção do projeto, não da literatura.
+- **Emenda 3 (fase A):**
+  - Candidatos: F0, FR (referência), FK, FRK, FS, QM, LOCI e RK. CV espacial aninhada, com escolha por região e por clima.
+  - **Melhora** pela mediana do |viés| por estação; **veto** pelo |viés| do conjunto. Holm com p pela aproximação normal do bootstrap.
+  - A ANA confere de forma independente no Sul.
+  - Dois ajustes vieram do teste sintético, antes de qualquer dado real, e estão escritos na emenda.
 
+### 4. O que o responsável precisa decidir ou fazer (nada bloqueia esta noite)
+1. Em 03/12: ler os comentários da issue #25, `E3.md`/`E4.md`/`E5.md`, `FASE_A.md` e, se a sequência já tiver chegado
+   lá, `DECISAO_V18.md` e `V18E.md`.
+2. **"Pode gravar"** no SAB_V1 (passo 4 do plano: simulação final, K16, D5/D6): só com autorização explícita.
+3. **Fase B** dos modelos alternativos (levar à grade o que a fase A propuser): precisa de novo "pode" depois de ler `FASE_A.md`.
+4. Depois da E5 o encadeamento desliga sozinho (`pos_e5_desligar`) e o painel a cada 3 h para junto. Decidir se quer
+   manter só o painel.
+5. Conferir (não é decisão): "5.570 municípios" na página × 5.506 polígonos GAUL no painel.
+6. Piloto acima de 15 dias: emissão de 03/12 08h17 com o vento sob aviso, como o D16 decidiu (sem mudança).
 
+### 5. Pendências fora desta rodada (cada uma precisa de "pode" próprio)
+- **D36 refeito** com o fator da V1.8 e o litoral novo (o D36 atual usa o litoral antigo, mudado em 02/12 15h30).
+- **Semiárido com fator próprio por clima.**
+- **E3 + R2 no histórico**: os meses com escoamento acima da precipitação sobem de 4,6% para 7,8%. Só nos climas úmidos.
+- **Contradição da radiação solar no Norte (E2 × D36):**
+  - Na E2, a soma do Norte cai de 5,0% para 1,2% e a ETo melhora (IC −2,3 a −0,5). Mas é dentro da amostra, nas
+    mesmas estações que calibraram o fator.
+  - No conjunto, a mudança é −1,2 com IC de −1,9 a +1,1: 4 estações melhoram e 5 pioram.
+  - O D36, fora da amostra, piora as estações do Norte de 2,5% para 6,8%.
+  - O Norte tem só 9 estações (menos de 10).
+  - Padrão: sem fator. O λ é testado no passo 3, e a fase A compara as alternativas.
+- **Vento do Nordeste × 0,825:** esperar a ficha da E3 (`E3.md`).
+- **U0T** (emenda 1 do D13; GLDAS por década).
+- **Fase A2**, com emenda própria antes de rodar:
+  - MERGE ou CHIRPS como covariável da precipitação;
+  - CERES ou nuvens do MODIS na radiação;
+  - rugosidade pelo MapBiomas no vento (FAO-56);
+  - mapeamento de CDF contra o SMAP (falta o SMAP diário por ponto);
+  - balanço no escoamento.
+- **Referências citadas de memória, a conferir antes de qualquer texto final:** Gudmundsson et al. 2012 (QM), Schmidli et
+  al. 2006 (LOCI), Hengl et al. 2007 (regressão-krigagem), Rozante et al. 2010 (MERGE), Reichle e Koster 2004 (CDF),
+  Beck et al. 2016, Ringard et al. 2017, Habib et al. 2014, Roberts et al. 2017 (CV espacial), DelSole e Tippett 2014,
+  Wilks, Middleton e Thomas 1997 (aridez).
+- **Passos 4 a 8 do plano:** simulação final e "pode gravar"; SAB_V2; previsão (D8 por região e prazo, estendida com
+  C3S e RPSS); referências novas (CEMADEN 21/12, PML-V2/GLEAM, SMAP L4); selo.
 
+### 6. Erros a evitar (lista completa de 13 itens em `registro/registro_pos_e5.py`, copiada no `RETOMADA_POS_E5.md`)
+1. **Regra 0:** nada muda sem o "pode" do responsável **nesta** conversa. Uma regra escrita pelo próprio Claude não é
+   autorização.
+2. **Uma conversa por vez** no repositório (regra 8). Antes de mexer, confirmar que nenhuma outra está mexendo.
+3. **Número só com fonte lida nesta conversa** (caminho e linha). Os erros E1–E20 vieram de números de memória.
+4. **Fixar a regra antes de olhar.** Mudança depois de ver resultado entra como emenda datada.
+5. **Dentro × fora da amostra:** o INMET entrou na V1.8. A validação BR-DWGD × INMET em 1961–2025 é circular.
+6. **Fichas da cascata anteriores a 02/12 11h58 não valem.** O D36 e a cascata do histórico usam o litoral antigo.
+7. **Só marcar "ok" depois de ler o LOG e o resultado.**
+8. **Nomenclatura do dicionário:** "precipitação", "temperatura máxima do ar", "velocidade do vento a 2 m". Valor sempre
+   junto com a diferença. Usar o período máximo disponível.
+9. **Toda alteração vai para a AUDITORIA** (com data e hora de Brasília) e atualiza este arquivo.
+10. **Novo (02/12):** conferir a data com `TZ=America/Sao_Paulo date`. O relógio do contêiner está em UTC e em 02/12
+    deu "03/12".
+11. **Novo (02/12):** antes de apontar conflito, ler o código. O `encadear.py` já exigia "autorizado" desde 30/11, e o
+    achado 3 da auditoria estava errado.
+12. **Novo (02/12):**
+    - O |viés| do conjunto num estrato não enxerga ganho dentro do estrato, porque os erros das estações se cancelam.
+    - Com 1.000 sorteios, o p por contagem nunca passa no Holm de uma família grande.
+    - Em métodos novos, rodar um teste sintético com controle positivo antes dos dados reais.
+13. **Acesso (contêiner do Claude):**
+    - A API de conteúdo do GitHub (PUT) é bloqueada pelo proxy. Grave com `git clone` e `git push` no `validacoes-2`.
+    - `gh api` com POST em `actions/workflows/rotina_conferencia.yml/dispatches` funcionou (23h06).
+    - Os artefatos `grandes/` não descem para o contêiner da conversa.
+
+### 7. Documentos e arquivos de referência
+- **Documentos do Claude** (privados; abrir logado na conta do responsável):
+  - Plano "SAB: plano para fechar do histórico à previsão": https://claude.ai/artifact/9KkXAbGtT8aGj875dni29p
+  - "Decisões pendentes": https://claude.ai/artifact/UybWtCmeM7EfveSG8HrF3q
+  - "O que falta": https://claude.ai/artifact/9Y5Fsi5KBXzuHBQHqKMfUo
+  - "Regra científica": https://claude.ai/artifact/VyNiTKepoXuy1RS8vp8J6G
+- **Arquivos do projeto do Claude** (fora do GitHub, pasta `auditoria/` dos arquivos do projeto):
+  - `leitura_sequencial.md` (leitura completa das 3 conversas da outra conta);
+  - `AUDITORIA_INDEPENDENTE_2026-12-02.md`;
+  - `AUDITORIA_PONTA_A_PONTA_2026-12-02.md`.
+- **No repositório:**
+  - `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md` (regra e emendas 1 a 3);
+  - `pesquisa/resultados_cascata/` (fichas E0–E5, VEREDITOS, DECISAO_V18, V18E);
+  - `pesquisa/resultados_alternativas/` (fase A);
+  - `registro/PAINEL_FILA.md`, `registro/RESUMO_RESULTADOS.md` e `registro/AUDITORIA_PROJETO.md`;
+  - `registro/LINKS.md` (todos os links).
 
 ## ⚙️ SEQUÊNCIA AUTOMÁTICA PÓS-E5 (02/12 ~23h10 Brasília; pedido do responsável às 22h23)
 Quando `cascata_e5_testes` ficar ok, o encadeamento dispara sozinho: `registro_pos_e5` → `pos_e5_desligar` (desliga a
