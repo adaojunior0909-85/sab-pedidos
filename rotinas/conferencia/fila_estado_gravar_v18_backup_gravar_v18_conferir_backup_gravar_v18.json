@@ -1,10 +1,7 @@
 {
  "gravar_v18_conferir_backup": {
-  "tentativas": 2,
-  "situacao": "pendente",
-  "inicio": "04/12 13:58",
-  "fim": "04/12 13:58",
-  "minutos": 0,
-  "codigo": 1
+  "tentativas": 3,
+  "situacao": "rodando",
+  "inicio": "04/12 13:58"
  }
 }
