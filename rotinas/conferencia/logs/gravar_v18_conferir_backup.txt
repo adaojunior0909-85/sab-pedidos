@@ -1,0 +1,33 @@
+
+===== 04/12/2026 13:58 (Brasília), tentativa 1 =====
+código: commit e6d855c6e1a26bb257bad21ead35ec86ab1e31a3 | earthengine-api 1.7.51 | Python 3.12.16
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py", line 361, in _execute_cloud_call
+    return call.execute(num_retries=num_retries)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/http.py", line 1018, in execute
+    raise HttpError(resp, content, uri=self.uri)
+googleapiclient.errors.HttpError: <HttpError 404 when requesting https://earthengine.googleapis.com/v1/projects/clima-492922/assets/SAB_BACKUP_2026_V17:listAssets?pageSize=1000&alt=json returned "Asset "projects/clima-492922/assets/SAB_BACKUP_2026_V17" not found.". Details: "Asset "projects/clima-492922/assets/SAB_BACKUP_2026_V17" not found.">
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/rotinas/gravacao/gravar_v18.py", line 412, in <module>
+    sys.exit({'ensaio': ensaio, 'backup': backup, 'conferir_backup': conferir_backup, 'trocar': trocar,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/rotinas/gravacao/gravar_v18.py", line 193, in conferir_backup
+    bk = listar(ee, BACKUP)
+         ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/rotinas/gravacao/gravar_v18.py", line 84, in listar
+    r = ee.data.listAssets({'parent': pasta, 'pageSize': 1000, **({'pageToken': tok} if tok else {})})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py", line 603, in listAssets
+    response = _execute_cloud_call(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py", line 363, in _execute_cloud_call
+    raise _translate_cloud_exception(e)  # pylint: disable=raise-missing-from
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ee.ee_exception.EEException: Asset "projects/clima-492922/assets/SAB_BACKUP_2026_V17" not found.
