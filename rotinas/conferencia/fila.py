@@ -465,9 +465,11 @@ TAREFAS += [
      'fora_motor_min': 120, 'resultado': 'rotinas/gravacao/GRAVAR_V18.md'},
     {'id': 'gravar_v18_conferir_backup', 'nome': 'Gravação da V1.8: conferência da cópia de segurança',
      'cmd': PY + ['rotinas/gravacao/gravar_v18.py', 'conferir_backup'], 'min': 60, 'so_disparo': True,
+     'depois_de': 'gravar_v18_backup', 'depois_de_ok': True,      # [04/12 14h00] não conferir antes de haver cópia
      'resultado': 'rotinas/gravacao/GRAVAR_V18.md'},
     {'id': 'gravar_v18', 'nome': 'Gravação da V1.8: troca dos dias provisórios ERA5 de 2026 no SAB_V1 (de SAB_SIM/V18S)',
      'cmd': PY + ['rotinas/gravacao/gravar_v18.py', 'trocar'], 'min': 180, 'parcial': True, 'so_disparo': True,
+     'depois_de': 'gravar_v18_conferir_backup', 'depois_de_ok': True,
      'fora_motor_min': 180, 'resultado': 'rotinas/gravacao/GRAVAR_V18.md'},
     {'id': 'm2_pixels', 'nome': 'SAB_V2: M2 nos pixels da grade (922 pixels, 1991–2026), antes do asset no SAB_SIM',
      'cmd': PY + ['pesquisa/sab_v2/m2_pixels.py'], 'min': 120, 'parcial': True, 'so_disparo': True,
