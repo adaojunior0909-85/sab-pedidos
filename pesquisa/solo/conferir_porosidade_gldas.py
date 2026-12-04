@@ -63,20 +63,32 @@ def fc_pontos(ee, p):
 
 def porosidade_grade(ee, p):
     """Porosidade da grade do SAB lida no ponto, de dois jeitos: 'por_grade' = exatamente como a E5 a aplicou (a conta
-    feita direto na grade de 0,1° na exportação, sem reduceResolution) e 'por_grade_media' = média dos pixels de 250 m
-    do pixel de 0,1° (até 4.096 pixels; um pixel de 0,1° tem ~2.304)."""
+    feita direto na grade de 0,1° na exportação) e 'por_grade_media' = média dos pixels de 250 m dentro do pixel de 0,1°
+    do ponto (em lotes de 200 pontos; o pedido único estourava a memória do Earth Engine)."""
     arq = os.path.join(R13, 'porosidade_grade_pontos.csv')
     if os.path.exists(arq):
         return pd.read_csv(arq)
     import sim as S
     import sab_pedido as sp
     por = S.porosidade(ee)
-    media = por.reduceResolution(ee.Reducer.mean(), maxPixels=4096).reproject(crs=sp.CRS, crsTransform=sp.TRANSFORM)
-    img = ee.Image.cat([por.rename('por_grade'), media.rename('por_grade_media')])
-    fs = img.reduceRegions(collection=fc_pontos(ee, p), reducer=ee.Reducer.first(), crs=sp.CRS,
-                           crsTransform=sp.TRANSFORM).getInfo()['features']
-    d = pd.DataFrame([{'ponto': f['properties']['ponto'], 'por_grade': f['properties'].get('por_grade'),
-                       'por_grade_media': f['properties'].get('por_grade_media')} for f in fs])
+    dx, x0, y0 = sp.TRANSFORM[0], sp.TRANSFORM[2], sp.TRANSFORM[5]
+    L = []
+    for i in range(0, len(p), 200):
+        q = p.iloc[i:i + 200]
+        fs = por.rename('por_grade').reduceRegions(collection=fc_pontos(ee, q), reducer=ee.Reducer.first(), crs=sp.CRS,
+                                                   crsTransform=sp.TRANSFORM).getInfo()['features']
+        a = {f['properties']['ponto']: f['properties'].get('por_grade') for f in fs}
+        cel = []
+        for r in q.itertuples():
+            c, l = int((r.lon - x0) // dx), int((y0 - r.lat) // dx)
+            cel.append(ee.Feature(ee.Geometry.Rectangle([x0 + c * dx, y0 - (l + 1) * dx, x0 + (c + 1) * dx, y0 - l * dx]),
+                                  {'ponto': int(r.ponto)}))
+        fs = por.rename('m').reduceRegions(collection=ee.FeatureCollection(cel), reducer=ee.Reducer.mean(), scale=250,
+                                           tileScale=4).getInfo()['features']
+        b = {f['properties']['ponto']: f['properties'].get('mean') for f in fs}
+        L += [{'ponto': k, 'por_grade': a.get(k), 'por_grade_media': b.get(k)} for k in q.ponto]
+        print(f'   porosidade da grade: {min(i + 200, len(p))} de {len(p)} pontos', flush=True)
+    d = pd.DataFrame(L)
     d.to_csv(arq, index=False)
     return d
 
