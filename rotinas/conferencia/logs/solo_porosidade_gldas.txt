@@ -331,3 +331,15 @@ Traceback (most recent call last):
     result = getattr(ufunc, method)(*inputs, **kwargs)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: '<=' not supported between instances of 'float' and 'NoneType'
+
+===== 04/12/2026 01:15 (Brasília), tentativa 2 =====
+código: commit 951c26af259c7bee08b30c9ef86ae2bb821847e8 | earthengine-api 1.7.51 | Python 3.12.16
+sintético da conferência da porosidade e do GLDAS: ok
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/conferir_porosidade_gldas.py", line 230, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/conferir_porosidade_gldas.py", line 198, in main
+    f'{r.r_anom_U0:.2f} | {r.r_anom_U0T_grade:.2f} | {getattr(r, "_10"):.1f}% | {getattr(r, "_11"):.1f}% |')
+                                                                                 ^^^^^^^^^^^^^^^^^
+AttributeError: 'Pandas' object has no attribute '_11'. Did you mean: '_10'?
