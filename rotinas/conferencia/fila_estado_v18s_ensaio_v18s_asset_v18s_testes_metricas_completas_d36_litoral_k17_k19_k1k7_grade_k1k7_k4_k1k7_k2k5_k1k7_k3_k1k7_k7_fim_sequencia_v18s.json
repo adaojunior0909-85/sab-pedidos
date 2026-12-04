@@ -81,7 +81,10 @@
  },
  "k1k7_k3": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "04/12 00:33"
+  "situacao": "ok",
+  "inicio": "04/12 00:33",
+  "fim": "04/12 00:43",
+  "minutos": 10,
+  "codigo": 0
  }
 }

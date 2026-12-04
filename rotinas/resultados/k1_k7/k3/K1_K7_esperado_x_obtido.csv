@@ -1,0 +1,12 @@
+﻿K;numero;esperado;obtido;tolerancia;tipo;bate;fonte
+K3a;n_dias;95;92;0,0;abs;NÃO;R-A3
+K3a;friedman_pr_2a5;60.8;33.82;0,15;rel;NÃO;R-A3 (χ²(3) = 60,8)
+K3a;friedman_rs_2a5;41.7;1.97;0,15;rel;NÃO;R-A3 (χ²(3) = 41,7)
+K3a;wilcoxon_L1_L2_p;1e-07;0.9163;0,0;max;NÃO;R-A3 (p < 1e-7)
+K3b;n_pares;9.39e+04;1.095e+05;0,05;rel;NÃO;R-N10
+K3b;spearman_0024;0.675;0.6806;0,02;abs;sim;R-N10
+K3b;spearman_1212;0.711;0.7159;0,02;abs;sim;R-N10
+K3b;dif_spearman;0.035;0.03522;0,01;abs;sim;R-N10 (IC +0,027 a +0,045)
+K3b;ETS1_0024;0.37;0.3755;0,02;abs;sim;R-N10
+K3b;ETS1_1212;0.415;0.411;0,02;abs;sim;R-N10
+K3b;dif_ETS1;0.045;0.03552;0,01;abs;sim;R-N10 (IC +0,035 a +0,056)

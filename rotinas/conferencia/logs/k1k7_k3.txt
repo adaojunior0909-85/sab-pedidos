@@ -1,0 +1,126 @@
+
+===== 04/12/2026 00:33 (Brasília), tentativa 1 =====
+código: commit 6f40b039356b49f16a763e38b521a53f7b073bd0 | earthengine-api 1.7.51 | Python 3.12.16
+====================================================================================================
+K1-K7 reconstrução r1 (03/12/2026): RECONSTRUÇÃO das auditorias K de 20/10/2026 (somente leitura) | 2026-12-04 00:33 (BRT)
+⚠️ NÃO é o código original (perdido). Veja o cabeçalho e validacoes/K1_K7_REPLICACAO.md.
+   partes: ['K3a', 'K3b']
+====================================================================================================
+🔒 Trava de somente leitura ativa.
+
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+
+====================================================================================================
+K3a: erro por prazo dentro de cada faixa (95 dias pareados)  [SUPOSIÇÃO nos dias]
+   300 pontos fixos (semente 23, os mesmos da K8/K9A)
+   K1K7_K3a: 1425 itens em 238 lotes (cache em grandes/cache_K1_K7)
+   … lote 1/238 | 0.0 min | faltam ~6 min
+   … lote 3/238 | 0.1 min | faltam ~6 min
+   … lote 25/238 | 0.6 min | faltam ~5 min
+   … lote 50/238 | 1.4 min | faltam ~5 min
+   … lote 75/238 | 2.1 min | faltam ~5 min
+   … lote 100/238 | 2.7 min | faltam ~4 min
+   … lote 125/238 | 3.5 min | faltam ~3 min
+   … lote 150/238 | 4.1 min | faltam ~2 min
+   … lote 175/238 | 4.9 min | faltam ~2 min
+   … lote 200/238 | 5.5 min | faltam ~1 min
+   … lote 225/238 | 6.2 min | faltam ~0 min
+   … lote 238/238 | 6.6 min | faltam ~0 min
+
+   K3a:
+        var  faixa                                 teste  estatistica  gl        p  n_dias  MAE_media_faixa  MAE_dia_representativo
+   0     pr    2-5                              Friedman     33.82174   3  0.00000      92              NaN                     NaN
+   1     pr   6-10                              Friedman     41.53913   4  0.00000      92              NaN                     NaN
+   2     pr  11-15                              Friedman     14.20000   4  0.00668      92              NaN                     NaN
+   3     pr    1x2                              Wilcoxon          NaN   0  0.49806      92              NaN                     NaN
+   4     pr    2-5  MAE media_faixa x dia_representativo     -0.07759   0      NaN      92          4.47584                 4.55343
+   5     pr   6-10  MAE media_faixa x dia_representativo     -0.01399   0      NaN      92          4.84224                 4.85623
+   6     pr  11-15  MAE media_faixa x dia_representativo     -0.19164   0      NaN      92          5.10180                 5.29344
+   7     rs    2-5                              Friedman      1.96957   3  0.57875      92              NaN                     NaN
+   8     rs   6-10                              Friedman     20.73913   4  0.00036      92              NaN                     NaN
+   9     rs  11-15                              Friedman     10.26957   4  0.03612      92              NaN                     NaN
+   10    rs    1x2                              Wilcoxon          NaN   0  0.91627      92              NaN                     NaN
+   11    rs    2-5  MAE media_faixa x dia_representativo     -0.01370   0      NaN      92          3.08524                 3.09893
+   12    rs   6-10  MAE media_faixa x dia_representativo     -0.03355   0      NaN      92          3.55022                 3.58377
+   13    rs  11-15  MAE media_faixa x dia_representativo     -0.04299   0      NaN      92          4.05344                 4.09642
+   14  tmax    2-5                              Friedman     54.54783   3  0.00000      92              NaN                     NaN
+   15  tmax   6-10                              Friedman     31.06087   4  0.00000      92              NaN                     NaN
+   16  tmax  11-15                              Friedman      3.08696   4  0.54338      92              NaN                     NaN
+   17  tmax    1x2                              Wilcoxon          NaN   0  0.00000      92              NaN                     NaN
+   18  tmax    2-5  MAE media_faixa x dia_representativo      0.00232   0      NaN      92          2.16759                 2.16527
+   19  tmax   6-10  MAE media_faixa x dia_representativo     -0.00972   0      NaN      92          2.58974                 2.59946
+   20  tmax  11-15  MAE media_faixa x dia_representativo     -0.01280   0      NaN      92          2.91561                 2.92841
+   21  tmin    2-5                              Friedman    101.75217   3  0.00000      92              NaN                     NaN
+   22  tmin   6-10                              Friedman     47.98261   4  0.00000      92              NaN                     NaN
+   23  tmin  11-15                              Friedman      6.95652   4  0.13820      92              NaN                     NaN
+   24  tmin    1x2                              Wilcoxon          NaN   0  0.00000      92              NaN                     NaN
+   25  tmin    2-5  MAE media_faixa x dia_representativo     -0.00262   0      NaN      92          1.16712                 1.16974
+   26  tmin   6-10  MAE media_faixa x dia_representativo      0.00296   0      NaN      92          1.40025                 1.39728
+   27  tmin  11-15  MAE media_faixa x dia_representativo     -0.00192   0      NaN      92          1.58990                 1.59182
+   28    rh    2-5                              Friedman     10.59130   3  0.01415      92              NaN                     NaN
+   29    rh   6-10                              Friedman      2.05217   4  0.72616      92              NaN                     NaN
+   30    rh  11-15                              Friedman      7.79130   4  0.09953      92              NaN                     NaN
+   31    rh    1x2                              Wilcoxon          NaN   0  0.00000      92              NaN                     NaN
+   32    rh    2-5  MAE media_faixa x dia_representativo     -0.03990   0      NaN      92          8.41269                 8.45260
+   33    rh   6-10  MAE media_faixa x dia_representativo     -0.00964   0      NaN      92          8.97271                 8.98234
+   34    rh  11-15  MAE media_faixa x dia_representativo     -0.01184   0      NaN      92          9.58824                 9.60008
+   35    u2    2-5                              Friedman     29.89565   3  0.00000      92              NaN                     NaN
+   36    u2   6-10                              Friedman     10.47826   4  0.03310      92              NaN                     NaN
+   37    u2  11-15                              Friedman     10.60000   4  0.03145      92              NaN                     NaN
+   38    u2    1x2                              Wilcoxon          NaN   0  0.00000      92              NaN                     NaN
+   39    u2    2-5  MAE media_faixa x dia_representativo     -0.00040   0      NaN      92          0.25760                 0.25800
+   40    u2   6-10  MAE media_faixa x dia_representativo     -0.00169   0      NaN      92          0.30450                 0.30620
+   41    u2  11-15  MAE media_faixa x dia_representativo     -0.00271   0      NaN      92          0.33829                 0.34100
+   ✅ K3a em 6.6 min
+
+====================================================================================================
+K3b: janela da precipitação do GFS, 00-24 UTC x 12-12 UTC, mesma rodada
+   K1K7_K3b_0024: 365 itens em 61 lotes (cache em grandes/cache_K1_K7)
+   … lote 1/61 | 0.0 min | faltam ~1 min
+   … lote 3/61 | 0.0 min | faltam ~1 min
+   … lote 25/61 | 0.4 min | faltam ~1 min
+   … lote 50/61 | 0.9 min | faltam ~0 min
+   … lote 61/61 | 1.1 min | faltam ~0 min
+   K1K7_K3b_1212: 365 itens em 61 lotes (cache em grandes/cache_K1_K7)
+   … lote 1/61 | 0.0 min | faltam ~1 min
+   … lote 3/61 | 0.1 min | faltam ~1 min
+   … lote 25/61 | 0.5 min | faltam ~1 min
+   … lote 50/61 | 0.9 min | faltam ~0 min
+   … lote 61/61 | 1.1 min | faltam ~0 min
+
+   K3b (109,500 pares):
+               0024    1212     dif  IC95_lo  IC95_hi
+   spearman  0.6806  0.7159  0.0352   0.0305   0.0401
+   ETS1      0.3755  0.4110  0.0355   0.0297   0.0420
+   ETS10     0.1915  0.2181  0.0266   0.0190   0.0342
+   ✅ K3b em 3.4 min
+
+   ESPERADO (roteiro de 20/10/2026) x OBTIDO (reconstrução):
+         K            numero  esperado     obtido  tolerancia tipo bate                       fonte
+   0   K3a            n_dias        95         92        0.00  abs  NÃO                        R-A3
+   1   K3a   friedman_pr_2a5      60.8      33.82        0.15  rel  NÃO         R-A3 (χ²(3) = 60,8)
+   2   K3a   friedman_rs_2a5      41.7       1.97        0.15  rel  NÃO         R-A3 (χ²(3) = 41,7)
+   3   K3a  wilcoxon_L1_L2_p     1e-07     0.9163        0.00  max  NÃO             R-A3 (p < 1e-7)
+   4   K3b           n_pares  9.39e+04  1.095e+05        0.05  rel  NÃO                       R-N10
+   5   K3b     spearman_0024     0.675     0.6806        0.02  abs  sim                       R-N10
+   6   K3b     spearman_1212     0.711     0.7159        0.02  abs  sim                       R-N10
+   7   K3b      dif_spearman     0.035    0.03522        0.01  abs  sim  R-N10 (IC +0,027 a +0,045)
+   8   K3b         ETS1_0024      0.37     0.3755        0.02  abs  sim                       R-N10
+   9   K3b         ETS1_1212     0.415      0.411        0.02  abs  sim                       R-N10
+   10  K3b          dif_ETS1     0.045    0.03552        0.01  abs  sim  R-N10 (IC +0,035 a +0,056)
+
+   Quantos números de cada K reproduzem:
+   bate  NÃO  sim
+   K             
+   K3a     4    0
+   K3b     1    6
+
+Tempo: 10 min. Nada foi gravado no Earth Engine (trava de somente leitura).
