@@ -9,7 +9,10 @@
  },
  "sab_v2_d35": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "04/12 01:17"
+  "situacao": "ok",
+  "inicio": "04/12 01:17",
+  "fim": "04/12 01:17",
+  "minutos": 0,
+  "codigo": 0
  }
 }
