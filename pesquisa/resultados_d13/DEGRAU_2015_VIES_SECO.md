@@ -1,4 +1,4 @@
-# Umidade do solo: degrau de 2015 e viés seco contra o GLDAS, ponto a ponto (04/12/2026 01:34, Brasília)
+# Umidade do solo: degrau de 2015 e viés seco contra o GLDAS, ponto a ponto (04/12/2026 01:41, Brasília)
 
 Emenda 5 do D35 (item U). Sem Earth Engine: cache da conferência de 04/12 01h18. SAB 0–5 cm × GLDAS Noah 0–10 cm, dia 15 de cada mês, 1961–2025, 2.000 pontos do SMAP. Mediana dos pontos, IC 95% por bootstrap.
 
@@ -45,7 +45,7 @@ Emenda 5 do D35 (item U). Sem Earth Engine: cache da conferência de 04/12 01h18
 
 - |viés| > 0.05 m³/m³: 1293 pontos; |degrau 2015| > 0.02 m³/m³: 600 pontos; os dois: 386.
 - Os 15 mais secos: 984 (Norte, -0.263), 813 (Sudeste, -0.233), 1503 (Centro-Oeste, -0.232), 1426 (Norte, -0.228), 442 (Centro-Oeste, -0.227), 1041 (Centro-Oeste, -0.226), 911 (Norte, -0.224), 513 (Centro-Oeste, -0.224), 1096 (Centro-Oeste, -0.224), 969 (Nordeste, -0.222), 633 (Centro-Oeste, -0.221), 572 (Sudeste, -0.221), 138 (Centro-Oeste, -0.221), 271 (Norte, -0.219), 921 (Centro-Oeste, -0.219).
-- Os 15 maiores degraus: 1258 (Sudeste, +0.112), 491 (Sudeste, +0.107), 84 (Centro-Oeste, +0.087), 340 (Centro-Oeste, +0.087), 1132 (Sudeste, -0.083), 1605 (Sudeste, -0.071), 296 (Sudeste, -0.069), 584 (Nordeste, -0.069), 1836 (Nordeste, -0.067), 1130 (Centro-Oeste, +0.066), 921 (Centro-Oeste, +0.066), 970 (Centro-Oeste, +0.066), 1622 (Sudeste, +0.066), 390 (Centro-Oeste, +0.065), 981 (Sul, +0.065).
+- Os 15 maiores degraus: 1258 (Sudeste, +0.112), 491 (Sudeste, +0.107), 84 (Centro-Oeste, +0.087), 340 (Centro-Oeste, +0.087), 1132 (Sudeste, -0.083), 1605 (Sudeste, -0.071), 296 (Sudeste, -0.069), 584 (Nordeste, -0.069), 1836 (Nordeste, -0.067), 921 (Centro-Oeste, +0.066), 1130 (Centro-Oeste, +0.066), 970 (Centro-Oeste, +0.066), 1622 (Sudeste, +0.066), 390 (Centro-Oeste, +0.065), 981 (Sul, +0.065).
 
 ## Como ler (fixado antes, emenda 5)
 
