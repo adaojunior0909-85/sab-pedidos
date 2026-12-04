@@ -1,7 +1,10 @@
 {
  "sab_v2_f2_escolha": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "04/12 06:52"
+  "situacao": "ok",
+  "inicio": "04/12 06:52",
+  "fim": "04/12 07:03",
+  "minutos": 11,
+  "codigo": 0
  }
 }
