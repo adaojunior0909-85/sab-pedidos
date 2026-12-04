@@ -1,12 +1,12 @@
 ﻿K;numero;esperado;obtido;tolerancia;tipo;bate;fonte
-K2;chi2_versao_pr;169.8;None;0,1;rel;não medido;R-A3 (χ²(2) = 169,8)
-K2;gl_chi2;2;None;0,0;abs;não medido;R-A3
-K2;p_versao_pr;1.4e-37;None;0,0;max_log;não medido;"R-A3 (p = 1,4e-37; confere a ordem de grandeza)"
-K2;pr_antigas_pct_maior;25 a 30;None;3,0;faixa;não medido;R-A3 (25% a 30% maior)
-K2;rh_antigas_pontos;2.9;None;0,5;abs;não medido;R-A3 (+2,9 pontos)
-K2;rs_antigas_MJ;1.1;None;0,3;abs;não medido;R-A3 (+1,1 MJ)
-K2;tmin_antigas_C;0.39;None;0,1;abs;não medido;R-A3 (+0,39 °C)
-K2;tmax_antigas_C;0.1;None;0,1;abs;não medido;R-A3 (+0,1 °C, sem efeito prático)
+K2;chi2_versao_pr;169.8;450.1;0,1;rel;NÃO;R-A3 (χ²(2) = 169,8)
+K2;gl_chi2;2;2;0,0;abs;sim;R-A3
+K2;p_versao_pr;1.4e-37;1.828e-98;0,0;max_log;NÃO;"R-A3 (p = 1,4e-37; confere a ordem de grandeza)"
+K2;pr_antigas_pct_maior;25 a 30;25.68 a 25.99;3,0;faixa;sim;R-A3 (25% a 30% maior)
+K2;rh_antigas_pontos;2.9;2.997;0,5;abs;sim;R-A3 (+2,9 pontos)
+K2;rs_antigas_MJ;1.1;1.116;0,3;abs;sim;R-A3 (+1,1 MJ)
+K2;tmin_antigas_C;0.39;0.2881;0,1;abs;NÃO;R-A3 (+0,39 °C)
+K2;tmax_antigas_C;0.1;0.009453;0,1;abs;sim;R-A3 (+0,1 °C, sem efeito prático)
 K5;n_pares;7.938e+04;1.821e+05;0,05;rel;NÃO;R-A3
 K5;volume_antes;0.64;0.6754;0,03;abs;NÃO;R-A3 (0,64)
 K5;volume_V15;0.78;0.823;0,03;abs;NÃO;R-A3 (0,78)

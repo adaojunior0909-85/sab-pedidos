@@ -72,8 +72,11 @@
   "codigo": 0
  },
  "k1k7_k2k5": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "04/12 00:21"
+  "inicio": "04/12 00:21",
+  "fim": "04/12 00:33",
+  "minutos": 12,
+  "codigo": 0
  }
 }
