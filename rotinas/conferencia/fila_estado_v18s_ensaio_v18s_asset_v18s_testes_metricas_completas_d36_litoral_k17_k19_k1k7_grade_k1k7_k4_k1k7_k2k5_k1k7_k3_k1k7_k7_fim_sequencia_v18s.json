@@ -97,7 +97,10 @@
  },
  "fim_sequencia_v18s": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "04/12 01:41"
+  "situacao": "ok",
+  "inicio": "04/12 01:41",
+  "fim": "04/12 01:41",
+  "minutos": 0,
+  "codigo": 0
  }
 }

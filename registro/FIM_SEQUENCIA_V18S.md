@@ -1,4 +1,4 @@
-# Fim da sequência automática pós-V18E (03/12/2026 19:55, Brasília)
+# Fim da sequência automática pós-V18E (04/12/2026 01:41, Brasília)
 
 Pedido do responsável em 03/12/2026 (~09h50): tudo automatizado no GitHub, aviso só em erro ou no fim. Nada foi gravado no SAB_V1; K17, K19 e K1–K7 só leram o Earth Engine.
 
@@ -10,12 +10,12 @@ Pedido do responsável em 03/12/2026 (~09h50): tudo automatizado no GitHub, avis
 - metricas_completas: ok (fim 03/12 18:42)
 - d36_litoral: ok (fim 03/12 19:00)
 - k17: ok (fim 03/12 19:32)
-- k19: rodando (fim —)
-- k1k7_grade: ? (fim —)
-- k1k7_k4: ? (fim —)
-- k1k7_k2k5: ? (fim —)
-- k1k7_k3: ? (fim —)
-- k1k7_k7: ? (fim —)
+- k19: ok (fim 03/12 21:35)
+- k1k7_grade: ok (fim 03/12 22:57)
+- k1k7_k4: ok (fim 03/12 22:57)
+- k1k7_k2k5: ok (fim 04/12 00:33)
+- k1k7_k3: ok (fim 04/12 00:43)
+- k1k7_k7: ok (fim 04/12 01:41)
 
 ## V1.8 estratificada (V18E) contra a E0
 
@@ -130,17 +130,70 @@ Tempo: 32 min. Nada foi gravado no Earth Engine (trava de somente leitura).
 
 ## K19 (como está)
 
-(sem rotinas/resultados/k19/)
+`rotinas/resultados/k19/2026-12-03/LOG_K19.txt`
+
+```
+RESULTADO K19 (auditoria profunda; nada é aprovado ou reprovado aqui)
+====================================================================================================
+   D2  ATENÇÃO       Controle de qualidade físico (todos os dias; classes A, B e C)
+   D3  ATENÇÃO       Consistência espacial dos extremos anuais
+   D4  OK            ETo e VPD coerentes com as outras variáveis
+   D5  INFO          Emenda 2025/2026 (chuva, Tmax, Tmin, UR, radiação, vento): correção só na média x mapeamento de quantis
+   D6  ATENÇÃO       Homogeneidade das séries e costura de 2026
+   D1  FALHA         Reprodução das 16 bandas pelo código (pixels sorteados de todas as classes)
+
+CANDIDATAS A CORREÇÃO (decidir juntos; nada foi corrigido):
+   1. [D2] radiação > 1,1 x céu claro (FAO-56) nos pixels A: 51 pixel-dias (1987-1987 (1 anos))
+      correção permitida: conferir o local e decidir (pode ser real) | tamanho: 0.0000% dos pixel-dias | referência: WMO-No. 1269; FAO-56
+   2. [D2] radiação > 1,1 x céu claro (FAO-56) nos pixels B: 14592 pixel-dias (1961-2025 (65 anos))
+      correção permitida: conferir o local e decidir (pode ser real) | tamanho: 0.7969% dos pixel-dias | referência: WMO-No. 1269; FAO-56
+   3. [D2] radiação > 1,1 x céu claro (FAO-56) nos pixels C: 4242 pixel-dias (1961-2025 (65 anos))
+      correção permitida: conferir o local e decidir (pode ser real) | tamanho: 17.6075% dos pixel-dias | referência: WMO-No. 1269; FAO-56
+   4. [D2] Tmax > 45 °C nos pixels C: 2 pixel-dias (1961-1961 (1 anos))
+      correção permitida: conferir o local e decidir (pode ser real) | tamanho: 0.0083% dos pixel-dias | referência: WMO-No. 1269; ETCCDI
+   5. [D2] Tmin < -10 °C nos pixels A: 4 pixel-dias (1991-1991 (1 anos))
+      correção permitida: conferir o local e decidir (pode ser real) | tamanho: 0.0000% dos pixel-dias | referência: WMO-No. 1269; ETCCDI
+   6. [D2] chuva > 400 mm/dia nos pixels A: 4 pixel-dias (2026-2026 (1 anos))
+      correção permitida: conferir o local e decidir (pode ser real) | tamanho: 0.0000% dos pixel-dias | referência: WMO-No. 1269; ETCCDI
+   7. [D2] chuva > 400 mm/dia nos pixels B: 5 pixel-dias (1963-2021 (4 anos))
+      correção permitida: conferir o local e decidir (pode ser real) | tamanho: 0.0003% dos pixel-dias | referência: WMO-No. 1269; ETCCDI
+   8. [D3] máximos anuais isolados nos pixels A (Tmax 4, Tmin 393, chuva 4, ETo 0); maior Tmax isolada em 1961 (-70.25, -11.05)
+      correção permitida: conferir caso a caso (pode ser real); se erro, na leitura | tamanho: ver D3_*.csv | referência: teste espacial (Hubbard & You 2005); WMO-No. 1269
+   9. [D5] UR de 2026: a amplitude das anomalias diárias é 1.24x a do BR-DWGD (a correção só na média não ajusta a variância)
+      correção permitida: no motor, só 2026 em diante (escala de variância, como na previsão GFS desde a K8, ou EQM) | tamanho: razão dos desvios 1.24 (EQM: 1.03) | referência: Teutschbein & Seibert 2012; K8
+   10. [D5] vento de 2026: a amplitude das anomalias diárias é 1.71x a do BR-DWGD (a correção só na média não ajusta a variância)
+      correção permitida: no motor, só 2026 em diante (escala de variância, como na previsão GFS desde a K8, ou EQM) | tamanho: razão dos desvios 1.71 (EQM: 1.19) | referência: Teutschbein & Seibert 2012; K8
+   11. [D6] quebra em RH (SAB x ERA5) por volta de 1971 em 7 estados (salto médio -5.453)
+      correção permitida: só documentar se vier da referência (ERA5 antes de 1979, por exemplo) ou da rede de estações do BR-DWGD; homogeneizar só com referência independente concordando | tamanho: ver D6_*.csv | referência: Pettitt 1979; Alexandersson 1986; Peterson et al. 1998
+   12. [D6] quebra em tmin_C (SAB x ERA5) por volta de 1971 em 11 estados (salto médio +0.897)
+      correção permitida: só documentar se vier da referência (ERA5 antes de 1979, por exemplo) ou da rede de estações do BR-DWGD; homogeneizar só com referência independente concordando | tamanho: ver D6_*.csv | referência: Pettitt 1979; Alexandersson 1986; Peterson et al. 1998
+   13. [D6] quebra em u2 (SAB x ERA5) por volta de 1972 em 6 estados (salto médio +0.317)
+      correção permitida: só documentar se vier da referência (ERA5 antes de 1979, por exemplo) ou da rede de estações do BR-DWGD; homogeneizar só com referência independente concordando | tamanho: ver D6_*.csv | referência: Pettitt 1979; Alexandersson 1986; Peterson et al. 1998
+   14. [D6] et_real (SAB x ERA5): 2026 fora do intervalo de 1996-2025 (|z| > 3) em 2 estados
+      correção permitida: no motor (2026+): é a emenda entre o BR-DWGD e o ERA5 calibrado | tamanho: ver D6_homogeneidade | referência: Peterson et al. 1998
+   15. [D6] pr_mm (SAB / CHIRPS): 2026 fora do intervalo de 1996-2025 (|z| > 3) em 3 estados
+      correção permitida: no motor (2026+): é a emenda entre o BR-DWGD e o ERA5 calibrado | tamanho: ver D6_homogeneidade | referência: Peterson et al. 1998
+   16. [D1] diferença fora das variáveis acumuladas do ERA5 em 10 dia(s): ['2026-01-15', '2026-02-15', '2026-03-15', '2026-04-15', '2026-05-15', '2026-06-15', '2026-07-15', '2026-08-15']
+      correção permitida: investigar antes de qualquer correção (D1_*.csv mostra banda e classe) | tamanho: ver D1_*.csv | referência: -
+
+Tempo: 107 min. Nada foi gravado no Earth Engine (trava de somente leitura).
+📦 ./validacao_K19_20261203_194831.zip  <- me envie este zip
+```
 
 ## K1–K7 reconstruídas: quantos números do roteiro batem
 
 | Parte | K | Batem | Não batem | Outros |
 |---|---|---|---|---|
-| grade | — | — | — | sem resultado |
-| k4 | — | — | — | sem resultado |
-| k2k5 | — | — | — | sem resultado |
-| k3 | — | — | — | sem resultado |
-| k7 | — | — | — | sem resultado |
+| grade | K1a | 4 | 0 | 0 |
+| grade | K1c | 0 | 3 | 0 |
+| grade | K1d | 14 | 2 | 0 |
+| grade | K6 | 1 | 4 | 0 |
+| k4 | K4 | 2 | 1 | 0 |
+| k2k5 | K2 | 5 | 3 | 0 |
+| k2k5 | K5 | 1 | 4 | 0 |
+| k3 | K3a | 0 | 4 | 0 |
+| k3 | K3b | 6 | 1 | 0 |
+| k7 | K7 | 4 | 3 | 0 |
 
 ## Continua esperando o "pode" do responsável
 
