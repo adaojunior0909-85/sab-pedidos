@@ -34,7 +34,9 @@
 **04/12 ~07h05: m2_pixels não passa; relatório completo; MODIS com falhas.**
 - Tudo da madrugada em tabelas: `registro/RESULTADOS_DETALHADOS_2026-12-04.md`.
 - `m2_pixels` ok 06h41 e **não passa** (12,0% cortados pela física, 7,0% no limite; NE na direção oposta): sem asset do M2.
-- MODIS: 12 das 24 exportações nativas com "out of memory" no Earth Engine; precisa dividir em pedaços menores.
+- MODIS: as 12 exportações nativas do MODIS Terra deram "out of memory"; desde ~07h20 cada uma é dividida em grupos de 4 estados
+  (depois estados sozinhos) e a tarefa foi religada.
+- QM: o |viés| de 50% é defeito de construção (não corrige a frequência de dias chuvosos); QMc continua; "QMf" fica como sugestão.
 - Rodando: `sab_v2_f2_escolha` (quadros da escolha do F2 por região e clima, só saída) e a parcial 2 do MODIS.
 
 **04/12 ~05h15: resultado do F2 e dos extremos; `m2_pixels` religado.**

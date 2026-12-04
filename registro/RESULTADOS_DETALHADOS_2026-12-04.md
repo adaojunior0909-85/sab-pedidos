@@ -231,7 +231,26 @@ Ajuste na metade de escolha, 2000–2012; medida na metade de conferência, 2013
 | muito úmido | 15 | erro do p99 % | 34.76 | 19.29 | -15.47 (-22.68 a +16.00) | neutro |
 | muito úmido | 15 | \|viés\| % | 16.40 | 56.76 | +40.36 (+28.40 a +71.32) | veto |
 
-Observação minha: um \|viés\| mensal de 50% com o QM é grande demais para ser só o método; pode ser efeito de mapear só os dias ≥ 1 mm sem acertar a frequência de dias chuvosos (o QM aumenta a intensidade sem tirar os dias de garoa). O QMc corrige isso conservando o total do mês. Não muda a decisão, mas vale conferir antes de descartar o QM de vez.
+**Conferência da suspeita (04/12 ~07h20, só leitura): é defeito de construção do QM, não do método.** O QM como foi montado
+troca a intensidade dos dias ≥ 1 mm da grade pela das estações, mas não corrige quantos dias chuvosos a grade tem. Pelo
+D24 (`pesquisa/resultados_d24/V4.md`), a grade (X1/F0) tem bem mais dias ≥ 1 mm que as estações: dias da grade ÷ dias
+da estação = detecção ÷ (1 − alarme falso). Esse excesso explica o \|viés\| do QM quase sozinho:
+
+| Lugar | Detecção ≥ 1 mm | Alarme falso | Dias chuvosos grade ÷ estação | \|viés\| mensal com o QM |
+|---|---|---|---|---|
+| Brasil | 81,9% | 47,4% | 1,56 | 50,0% |
+| Norte | 87,1% | 45,7% | 1,60 | 51,5% |
+| Nordeste | 81,7% | 51,8% | 1,70 | 76,9% |
+| Centro-Oeste | 84,1% | 48,9% | 1,65 | 46,3% |
+| Sudeste | 81,5% | 45,1% | 1,48 | 49,5% |
+| Sul | 76,7% | 45,2% | 1,40 | 42,4% |
+
+Com ~1,5 vez mais dias chuvosos e cada um levado à intensidade da estação, o total do mês sobe ~40–70%, que é o que se
+mediu (o Nordeste, com mais excesso, tem o maior \|viés\|; o Sul, com menos, o menor). O QMc não sofre disso porque
+conserva o total do mês, e o LOCI corrige a frequência (limiar), por isso o viés dele é pequeno. O QM correto teria de
+corrigir a frequência antes (zerar os dias da grade abaixo do limiar que dá a frequência da estação, e depois mapear
+as intensidades). Isso seria um candidato novo ("QMf") e, pela emenda 5, precisaria de regra fixada antes de rodar:
+fica como sugestão para o responsável. **A decisão de hoje (entra o QMc) não muda.**
 
 ### 4c. LOCI
 
@@ -364,12 +383,12 @@ Arquivos: `pesquisa/resultados_resolucao/modis_lote.json`, log `rotinas/conferen
 | Na grade do SAB (0,1°) | 13 | 11 | 0 | 0 |
 | Na resolução nativa (1 km) | 0 | 11 | 1 | **12 ("out of memory")** |
 
-Leitura: as exportações na resolução nativa estouram a memória do Earth Engine (ex.: `RES_modis_terra_lst_2003_09_nativa`). Sem elas não há comparação nativa × grade para o MODIS; precisa dividir cada mês em pedaços menores. A rodada segue (parcial 2, desde 06h21) com as que ainda estão na fila do Earth Engine.
+Leitura: as 12 exportações nativas do MODIS Terra (LST) estouraram a memória do Earth Engine (ex.: `RES_modis_terra_lst_2003_09_nativa`); as do MOD16 ainda estavam na fila. **Corrigido às ~07h20:** cada exportação que falha por memória vira 7 exportações de até 4 estados; um grupo que falhar de novo vira estados sozinhos; um estado sozinho que ainda falhar vai para os quadrados de 2° (o caminho que já existia). Os pedaços são juntados antes da conta. Tarefa religada no GitHub.
 
 ## 9. O que muda nas decisões
 
 - **F2:** pela regra, fica o F0 com aviso (a decisão de 01h29 foi com a amostra inteira). Decisão final do responsável.
 - **M2:** o M2r vale nas bacias, mas o M2 na grade não passa; o SAB_V2 de escoamento fica no M0 na grade até um M2 que respeite a física (corte ≤ 5%).
-- **Extremos:** entra o QMc.
+- **Extremos:** entra o QMc. O QM foi descartado por defeito de construção (não corrige a frequência de dias chuvosos); um QM com correção de frequência fica como candidato novo, com regra a fixar.
 - **Umidade:** sem tratamento próprio para 2015; o viés seco precisa ser testado contra o SMAP antes de qualquer correção.
-- **MODIS:** corrigir as exportações nativas (fora de memória).
+- **MODIS:** exportações nativas divididas em pedaços menores e tarefa religada (04/12 ~07h20).
