@@ -1,6 +1,6 @@
 # Comparativo dos tratamentos individuais onde as correções pioram (emenda 7 do D35)
 
-Montado em 04/12/2026, ~11h10 (Brasília), a pedido do responsável (10h27): "Vamos manter a regra e tratar onde piora de
+Montado em 04/12/2026, ~10h40 (Brasília), a pedido do responsável (10h27): "Vamos manter a regra e tratar onde piora de
 forma individual da melhor forma possível com o maior número de tratamentos possíveis e verificar o que fica melhor".
 **Regras do D35 mantidas** (emendas 1, 2, 5, 6). Regras de cada tratamento **fixadas antes de rodar** na emenda 7
 (`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`, commit 67fec45). Cada tratamento foi **escolhido numa metade dos dados e

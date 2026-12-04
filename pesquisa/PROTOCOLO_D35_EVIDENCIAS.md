@@ -291,7 +291,7 @@ cada um é **escolhido numa metade e conferido na outra**, e só conta o que pas
   (V1.7), o que mudou (V1.8 e cada correção), como está cada teste por ponto e região, e a recomendação.
 - **O que esta emenda não faz:** não grava nada, não muda a V1.8, não reabre as decisões da emenda 5 fora dos itens acima.
 
-## Emenda 7 (04/12/2026, ~10h45 de Brasília): o maior número de tratamentos individuais onde ainda piora, regras fixadas antes
+## Emenda 7 (04/12/2026, ~10h32 de Brasília; antes dizia ~10h45 por erro meu): o maior número de tratamentos individuais onde ainda piora, regras fixadas antes
 
 Pedido do responsável (04/12, 10h27): "Vamos manter a regra e tratar onde piora de forma individual da melhor forma
 possível com o maior número de tratamentos possíveis e verificar o que fica melhor [...] fazer todos os testes

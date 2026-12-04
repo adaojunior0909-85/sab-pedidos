@@ -20,7 +20,7 @@
 <!-- AUTO-FIM -->
 
 
-## 04/12, ~11h15 (Brasília): EMENDA 7, tratamentos individuais onde ainda piora (pedido das 10h27, regra do D35 mantida)
+## 04/12, ~10h40 (Brasília): EMENDA 7, tratamentos individuais onde ainda piora (pedido das 10h27, regra do D35 mantida)
 - Regras fixadas antes: `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`, emenda 7 (commit 67fec45). Comparativo para a noite:
   `registro/COMPARATIVO_TRATAMENTOS_2026-12-04.md` (cópia em `/mnt/project-files/resultados/`).
 - Rodado aqui (sem Earth Engine): **M7reg passa** (escoamento na grade: Norte e Sul M2g, CO e SE M2s, NE M0); **Sul: λ = 0

@@ -12,7 +12,7 @@ no SAB_V1 nem no SAB_V2. Situação: ✅ decidido, 🔄 na fila do GitHub, ⏳ p
 
 Atualizar esta tabela a cada resultado novo (e anotar na `AUDITORIA_PROJETO.md`).
 
-## 0. Emenda 7 (04/12, ~11h): o maior número de tratamentos onde ainda piora
+## 0. Emenda 7 (04/12, ~10h40): o maior número de tratamentos onde ainda piora
 
 Regras fixadas antes (commit 67fec45); comparativo: `registro/COMPARATIVO_TRATAMENTOS_2026-12-04.md`; detalhe:
 `pesquisa/resultados_sab_v2/E7_LOCAL.md` (e `E7_F_X.md` quando a fila rodar).
