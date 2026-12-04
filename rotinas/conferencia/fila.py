@@ -12,7 +12,7 @@ import os
 import subprocess
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
@@ -739,6 +739,28 @@ def rodar(t, st, sobra_min):
     return dur
 
 
+def chamar_encadear(intervalo_min=60):
+    """[04/12] O agendamento de 3 em 3 h da rotina_encadear.yml (vigia + encadeamento) quase não roda: o GitHub pula
+    horários de cron (só 2 rodadas agendadas em 3 dias; as outras foram disparadas à mão). Cada fim de rodada da fila
+    chama o encadear, se a última rodada dele tiver mais de intervalo_min minutos. O cron continua como reserva."""
+    try:
+        repo = os.environ.get('GITHUB_REPOSITORY', 'adaojunior0909-85/sab-pedidos')
+        r = subprocess.run(['gh', 'api', f'repos/{repo}/actions/workflows/rotina_encadear.yml/runs?per_page=1',
+                            '--jq', '.workflow_runs[0].created_at // ""'], capture_output=True, text=True, timeout=60)
+        ultima = r.stdout.strip()
+        if ultima:
+            t = datetime.strptime(ultima, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
+            if (datetime.now(timezone.utc) - t).total_seconds() < intervalo_min * 60:
+                return False
+        p = subprocess.run(['gh', 'api', '-X', 'POST', f'repos/{repo}/actions/workflows/rotina_encadear.yml/dispatches',
+                            '-f', 'ref=main'], capture_output=True, text=True, timeout=60)
+        print(f'encadear: {"chamado" if p.returncode == 0 else "não consegui chamar: " + p.stderr[:150]}', flush=True)
+        return p.returncode == 0
+    except Exception as x:  # noqa: BLE001
+        print('encadear:', x, flush=True)
+        return False
+
+
 def numeros_k26(t):
     try:
         sys.path.insert(0, os.path.join(RAIZ, 'rotinas', 'k26'))
@@ -860,6 +882,8 @@ def main():
         except Exception as x:  # noqa: BLE001
             print('vigia:', x, flush=True)
     subir('Conferência: situação da fila [skip ci]')
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        chamar_encadear()
     if SO and not acabou and os.environ.get('GITHUB_ACTIONS') == 'true':
         presas = [t['id'] for t in TAREFAS if st.get(t['id'], {}).get('situacao') not in ('ok', 'falhou')
                   and pode(t, st, estado.agora(), ORCAMENTO_MIN)[0]]

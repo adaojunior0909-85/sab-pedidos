@@ -108,6 +108,26 @@ Atualizar esta tabela a cada resultado novo (e anotar na `AUDITORIA_PROJETO.md`)
 | Previsão | vazias | `PLANO_SAB_V2.md` | D15: P2 vai à fase 2 (≥ 30 dias de fotografias do GFS) | ⏳ |
 | Norte e Centro-Oeste (2026) | abaixo do GLDAS | `PLANO_SAB_V2.md` | D10 / D8-c | ⏳ |
 
+## 10. Auditorias K17, K19 (resumo) e K1–K7 reconstruídas (todas as variáveis)
+
+| Item | O que piora ou o defeito | Origem | Tratamento / recuo | Situação |
+|---|---|---|---|---|
+| K17 P1 | "FALHA" esperada: o roteiro de 03/11 procura dias V1.5; o banco tem 328 provisórios e 23 de previsão V1.7 | `rotinas/resultados/k17/2026-12-03/K17_RESUMO.csv` | nenhum (a K17 é de antes da V1.6/V1.7) | ℹ️ |
+| K17 P2 | 48 de 128 comparações < 99%: histórico gravado × V1.0 recalculada hoje, só nas variáveis acumuladas do ERA5-Land (pr, ETo, ET real, transpiração, escoamento; ex.: 1961-01-15 ET real 36,8%) | idem | revisão da fonte depois da gravação; documentar, não regravar o histórico | ℹ️ aviso |
+| K17 P4 | 15 de 44 comparações < 99% nas matrizes de calibração (Matriz_Clima_01, Matriz_Solo_07) | idem | conferir as matrizes contra os códigos originais | ⏳ |
+| K17 P5 | provisórios × V1.5: UR 0,5–0,7%, ETo 7,5–9,8% iguais (esperado: V1.6/V1.7 mudaram UR e radiação) | idem | nenhum (mudança aprovada) | ℹ️ |
+| K17 P8 | 1 estação do CPC fora do asset do RONI | idem | rodar o 02 (RONI) | ⏳ |
+| K19 D3 | máximos anuais isolados nos pixels A: Tmax 4, Tmin 393, chuva 4 | `registro/FIM_SEQUENCIA_V18S.md` (K19) | conferir caso a caso; se erro, na leitura | ⏳ |
+| K19 D5 | UR de 2026: amplitude das anomalias 1,24× a do BR-DWGD; vento 1,71× | idem | no motor (2026+): escala de variância ou EQM | ⏳ |
+| K19 D6 | quebras ~1971: UR (7 UFs, −5,5), Tmin (11 UFs, +0,9 °C), vento (6 UFs, +0,32); ET real e precipitação/CHIRPS de 2026 fora do intervalo em 2 e 3 UFs | idem e `D6_homogeneidade_por_estado.csv` | documentar; homogeneizar só com referência independente (D10) | ⏳ |
+| K19 D1 | diferença fora das variáveis acumuladas em 10 dias de 2026 | idem | investigar (D1_*.csv) antes de corrigir | ⏳ |
+| K1c (grade) | 0 de 3 números batem (datas não descritas no roteiro) | `FIM_SEQUENCIA_V18S.md`, `rotinas/resultados/k1_k7/` | fidelidade baixa esperada da reconstrução | ℹ️ |
+| K1d / K6 | K1d 14 de 16; K6 1 de 5 | idem | conferir as 4 do K6 contra o roteiro | ⏳ |
+| K2 / K5 | K2 5 de 8; K5 1 de 5 | idem | idem | ⏳ |
+| K3a / K3b | K3a 0 de 4; K3b 6 de 7 | idem | idem | ⏳ |
+| K4 | 2 de 3 | idem | depende do acervo do GFS não ter sido reingerido | ℹ️ |
+| K7 | 4 de 7; não bate a diferença máxima nacional (roteiro +2,9 / +2,6 °C × reconstrução +2,3 / +2,0 °C) nem o p (5e-7 × < 1e-9) | `rotinas/resultados/k1_k7/k7/K1_K7_esperado_x_obtido.csv` | mesma direção, tamanho menor: registrar na replicação | ℹ️ |
+
 ## Na fila do GitHub (04/12 ~01h55, cadeia `solo_degrau_2015,sab_v2_tratamento_m2,sab_v2_tratamentos_fx,m2_pixels`)
 
 Cada etapa avisa na issue #25 ao terminar ou falhar. Depois de cada resultado, esta tabela é atualizada.
