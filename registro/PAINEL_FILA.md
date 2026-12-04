@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 03/12/2026 23:51, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 04/12/2026 05:13, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -62,6 +62,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d24_analise | `d24_dados_d24_pixels_d24_analise` | ✅ ok | 01/12 09:54 | - **B (D21): fica o F0 (sem fusão):** F1: Norte: detecção 87.1 → 84.5%, alarme falso 45.7 → 42.9%; Nordeste: detecção 81.7 → 77.2%, alarme f |
 | d24_dados | `d24_dados_d24_pixels_d24_analise` | ✅ ok | 01/12 09:36 | ✅ D24: estações prontas |
 | d24_pixels | `d24_dados_d24_pixels_d24_analise` | ✅ ok | 01/12 09:46 | ✅ D24: grade pronta (680 pixels de 687 estações) |
+| d24_por_estacao | `d24_por_estacao_sab_v2_d35` | ✅ ok | 04/12 01:17 | - **B (D21): fica o F0 (sem fusão):** F1: Norte: detecção 87.1 → 84.5%, alarme falso 45.7 → 42.9%; Nordeste: detecção 81.7 → 77.2%, alarme f |
 | d25_estacoes | `d25_estacoes_d29_incerteza_d30_continuo` | ✅ ok | 01/12 06:33 | **A transição suave não passa:** precipitação, Centro-Oeste: suave 18.0% × com salto 16.6% |
 | d26_bordas | `d26_bordas` | ✅ ok | 01/12 03:44 | **Degrau em 18 variável-mês, e a transição suave não resolve tudo** (ou muda a média da região mais de 1%): vai ao responsável. |
 | d27_cascata | `d27_cascata` | ✅ ok | 02/12 12:38 | **A cascata para no passo 1**: a correção desse passo piora outra variável além da tolerância (ver a tabela). |
@@ -84,6 +85,8 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | decisiva_d6 | `decisiva_d6` | ✅ ok | 29/11 16:54 | Estações com algum mês de 2026 por estado: AC 6; AL 7; AM 19; AP 4; BA 43; CE 14; DF 5; ES 11; GO 26; MA 14; MG 68; MS 27; MT 60; PA 32; PB  |
 | decisiva_d6c | `decisiva_d6c` | ✅ ok | 29/11 19:15 | Estações com algum mês de 2026 por estado: AC 1; AL 6; AM 7; AP 2; BA 11; CE 5; DF 2; GO 8; MA 5; MG 22; MS 1; MT 6; PA 10; PB 8; PE 7; PI 4 |
 | decisiva_d6h | `decisiva_d6h` | ✅ ok | 29/11 18:06 | - ETo (%): Brasil inconclusivo (< 30 estações) (BR +1.72; 20 estações) |
+| fim_sequencia_v18s | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 04/12 01:41 | aviso: comentário enviado na issue 25 |
+| gravar_v18_ensaio | `gravar_v18_ensaio` | ✅ ok | 04/12 01:53 | ENSAIO (só leitura): 352 dias de 2026 no SAB_V1; 327 dias seriam trocados pela V1.8 (SAB_2026_01_01 a SAB_2026_11_23); 23 ficam como estão ( |
 | hist_d11 | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:54 | Anos prontos: 57 |
 | hist_d9 | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:51 | Anos prontos: 57 |
 | hist_escoamento | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:54 | ⚠️ **Piora em 1961–1979 em: parnaiba, sao_francisco, western_ne_atlantic**. O caso vai ao responsável antes do SAB_V2. |
@@ -91,8 +94,10 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | k17 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 19:32 | } |
 | k19 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 21:35 | } |
 | k1k7_grade | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 22:57 | Tempo: 80 min. Nada foi gravado no Earth Engine (trava de somente leitura). |
-| k1k7_k2k5 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ⏳ rodando | — | Tempo: 27 min. Nada foi gravado no Earth Engine (trava de somente leitura). |
+| k1k7_k2k5 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 04/12 00:33 | Tempo: 12 min. Nada foi gravado no Earth Engine (trava de somente leitura). |
+| k1k7_k3 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 04/12 00:43 | Tempo: 10 min. Nada foi gravado no Earth Engine (trava de somente leitura). |
 | k1k7_k4 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 22:57 | Tempo: 0 min. Nada foi gravado no Earth Engine (trava de somente leitura). |
+| k1k7_k7 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 04/12 01:41 | Tempo: 57 min. Nada foi gravado no Earth Engine (trava de somente leitura). |
 | k26_rodada1 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 09:48 | } |
 | k26_rodada2 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:01 | } |
 | k26_rodada3 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:05 | } |
@@ -109,6 +114,12 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | registro_pos_e5 | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:11 | ✅ AUDITORIA_PROJETO.md e CONTINUAR_AQUI.md atualizados |
 | resolucao | `resolucao` | ✅ ok | 03/12 14:37 | modis_mod16_et 2021-12 UF amapa: 133 s |
 | resolucao_ensaio | `resolucao_ensaio` | ✅ ok | 02/12 17:06 | **gldas: ainda sem nenhum mês medido** (não entra como irrelevante). |
+| resolucao_modis | `resolucao_modis` | ⏳ rodando | — |  |
+| sab_v2_d35 | `d24_por_estacao_sab_v2_d35` | ✅ ok | 04/12 01:17 | - **U0T:** porosidade nos pontos do SMAP e GLDAS por década (ficha 5). |
+| sab_v2_tratamento_m2 | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 01:41 | Ressalva: o D33 de 2026 já tinha sido lido no agregado; o recuo foi escolhido só no V4. |
+| sab_v2_tratamentos_fx | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 02:36 | Quadros completos por estrato: `TRATAMENTO_X_<candidato>.csv` e `TRATAMENTO_F2_conferencia.csv`. |
+| solo_degrau_2015 | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 01:41 | - Se 2015 NÃO é especial, o "degrau de 2015" é variação comum entre períodos e não pede tratamento próprio; o U0T volta a depender só do vié |
+| solo_porosidade_gldas | `solo_porosidade_gldas` | ✅ ok | 04/12 01:18 | Detalhe: `conferencia_porosidade_pontos.csv`, `conferencia_gldas_decadas.csv`, cache do GLDAS em `gldas_dia15/`. |
 | v18e_asset | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 11:41 | ✅ V18E (V1.8 estratificada (passo 3: todas as correções com o λ de cada estrato, a partir da E0)): 350 dias no projects/clima-492922/assets/ |
 | v18e_ensaio | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:54 | ✅ ensaio da cascata: V18E exportam com dados reais |
 | v18e_testes | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 12:50 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 1; o pior: bacia west |
@@ -116,5 +127,5 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** k1k7_k2k5 (rodando).
-**Próximos passos planejados:** resolucao_modis: esperando fim_sequencia_v18s; resolucao_appeears: esperando resolucao_modis.
+**Em aberto:** resolucao_modis (rodando).
+**Próximos passos planejados:** resolucao_appeears: esperando resolucao_modis; conferencia_v18_gravada,k16: esperando gravar_v18.

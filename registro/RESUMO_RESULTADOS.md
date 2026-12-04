@@ -1,6 +1,6 @@
 # Resumo de todos os resultados (gerado sozinho a cada 3 h; só leitura)
 
-Atualizado em 03/12/2026 23:51 (Brasília). Cada linha é a seção "Decisão" de um arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.
+Atualizado em 04/12/2026 05:13 (Brasília). Cada linha é a seção "Decisão" de um arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.
 
 | Teste | Arquivo | Decisão |
 |---|---|---|
@@ -32,3 +32,4 @@ Atualizado em 03/12/2026 23:51 (Brasília). Cada linha é a seção "Decisão" d
 | D9B | `pesquisa/resultados_d9b/RESULTADOS_A.md` | Entre as duas faixas da regra (72% encharcado, 11% seco/normal): **o E3 fica**, e o caso vai ao responsável com estes números. |
 | DECISIVA | `pesquisa/resultados_decisiva/DECISAO_FINAL.md` | / O quê / Decisão / /---/---/ / Histórico 2020–2025 (chuva) / **manter o BR-DWGD**; o ajuste do M5 na chuva 2021–25 NÃO deve ser aplicado / / 2026 (dias ERA5) / **a V1.8 (C3) está na direção certa**: ela leva o ERA5-Land ao nível do BR-DWGD, que concorda com os pluviômetros; o C3G (que passou na leva 1) é a versão melhorada / / Previsão (matriz do GFS 2021–2025) / **manter**: a calibração foi feit |
 | ESCOAMENTO | `pesquisa/resultados_escoamento/RESULTADOS.md` | Nenhum candidato passou nas quatro condições: **o M0 fica**. O dicionário ganha o aviso quantitativo (KGE e viés do M0 por região, tabela acima). |
+| SAB_V2 | `pesquisa/resultados_sab_v2/TRATAMENTO_M2.md` | **Entra o M2r** (M2 com recuo para o M0 em: parnaiba). |
