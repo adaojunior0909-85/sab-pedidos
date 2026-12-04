@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 04/12/2026 11:40, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 04/12/2026 12:42, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -115,9 +115,10 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | registro_pos_e5 | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:11 | ✅ AUDITORIA_PROJETO.md e CONTINUAR_AQUI.md atualizados |
 | resolucao | `resolucao` | ✅ ok | 03/12 14:37 | modis_mod16_et 2021-12 UF amapa: 133 s |
 | resolucao_ensaio | `resolucao_ensaio` | ✅ ok | 02/12 17:06 | **gldas: ainda sem nenhum mês medido** (não entra como irrelevante). |
-| resolucao_modis | `resolucao_modis` | ⌛ pendente | 04/12 11:39 | Tempo desta vez acabou com tarefas em lote abertas; a próxima rodada retoma. |
+| resolucao_modis | `resolucao_modis` | ⏳ rodando | — | Tempo desta vez acabou com tarefas em lote abertas; a próxima rodada retoma. |
 | sab_v2_d35 | `d24_por_estacao_sab_v2_d35` | ✅ ok | 04/12 01:17 | - **U0T:** porosidade nos pontos do SMAP e GLDAS por década (ficha 5). |
 | sab_v2_e6 | `sab_v2_e6` | ✅ ok | 04/12 07:32 | / clima / muito úmido / 15 / /viés/ % / 16.397 / 16.194 / -0.204 (-0.253 a +0.116) / neutro / |
+| sab_v2_e7 | `sab_v2_e7` | ✅ ok | 04/12 12:42 | / X7reg / 37.2% → 21.7% / 41.6% / 9.8% → 9.9% / 0.432 → 0.420 / 46.9% → 46.5% / entra / sim / |
 | sab_v2_f2_escolha | `sab_v2_f2_escolha` | ✅ ok | 04/12 07:03 | / clima / muito úmido / 9 / detecção % / 87.755 / 87.565 / -0.190 (-3.882 a +7.062) / pequeno / |
 | sab_v2_tratamento_m2 | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 01:41 | Ressalva: o D33 de 2026 já tinha sido lido no agregado; o recuo foi escolhido só no V4. |
 | sab_v2_tratamentos_fx | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 02:36 | Quadros completos por estrato: `TRATAMENTO_X_<candidato>.csv` e `TRATAMENTO_F2_conferencia.csv`. |
@@ -130,5 +131,5 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** resolucao_modis (pendente).
+**Em aberto:** resolucao_modis (rodando).
 **Próximos passos planejados:** resolucao_appeears: esperando resolucao_modis; conferencia_v18_gravada,k16: esperando gravar_v18.

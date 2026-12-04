@@ -1,6 +1,6 @@
 # Resumo de todos os resultados (gerado sozinho a cada 3 h; só leitura)
 
-Atualizado em 04/12/2026 11:40 (Brasília). Cada linha é a seção "Decisão" de um arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.
+Atualizado em 04/12/2026 12:42 (Brasília). Cada linha é a seção "Decisão" de um arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.
 
 | Teste | Arquivo | Decisão |
 |---|---|---|
@@ -32,6 +32,7 @@ Atualizado em 04/12/2026 11:40 (Brasília). Cada linha é a seção "Decisão" d
 | D9B | `pesquisa/resultados_d9b/RESULTADOS_A.md` | Entre as duas faixas da regra (72% encharcado, 11% seco/normal): **o E3 fica**, e o caso vai ao responsável com estes números. |
 | DECISIVA | `pesquisa/resultados_decisiva/DECISAO_FINAL.md` | / O quê / Decisão / /---/---/ / Histórico 2020–2025 (chuva) / **manter o BR-DWGD**; o ajuste do M5 na chuva 2021–25 NÃO deve ser aplicado / / 2026 (dias ERA5) / **a V1.8 (C3) está na direção certa**: ela leva o ERA5-Land ao nível do BR-DWGD, que concorda com os pluviômetros; o C3G (que passou na leva 1) é a versão melhorada / / Previsão (matriz do GFS 2021–2025) / **manter**: a calibração foi feit |
 | ESCOAMENTO | `pesquisa/resultados_escoamento/RESULTADOS.md` | Nenhum candidato passou nas quatro condições: **o M0 fica**. O dicionário ganha o aviso quantitativo (KGE e viés do M0 por região, tabela acima). |
+| SAB_V2 | `pesquisa/resultados_sab_v2/E7_F_X.md` | - **F7:** **Entra o F2w**. Na sensibilidade (semente 20261205) o vencedor seria: F2oc. - **X7:** **Entra o X7reg**. Na sensibilidade o vencedor seria: QMc95. |
 | SAB_V2 | `pesquisa/resultados_sab_v2/E7_LOCAL.md` | - **M7:** **Passa: M7reg** (Norte: M2g, Nordeste: M0, Centro-Oeste: M2s, Sudeste: M2s, Sul: M2g). Pode ir ao SAB_SIM numa rodada própria. - **U7:** **Entra o U0b.** - **S7:** **Entra λ = 0.00 no Sul** (o fator da V1.8 no Sul com o efeito encolhido). - **W7:** **Nenhum candidato passa: fica a V1.8 (W0).** - **Q7:** **28 estações marcadas saem das medidas (não da grade).** Nenhum recuo de pixel fica |
 | SAB_V2 | `pesquisa/resultados_sab_v2/E8_LOCAL.md` | - **P8:** **Entra o Plam** (para a V1.9). - **B8:** **Nenhum candidato passa: fica a V1.8.** |
 | SAB_V2 | `pesquisa/resultados_sab_v2/M2_PIXELS.md` | **Não passa em alguma conferência: vai ao responsável com esta tabela.** |
