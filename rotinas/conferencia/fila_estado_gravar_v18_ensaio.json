@@ -1,7 +1,10 @@
 {
  "gravar_v18_ensaio": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "04/12 01:53"
+  "situacao": "ok",
+  "inicio": "04/12 01:53",
+  "fim": "04/12 01:53",
+  "minutos": 0,
+  "codigo": 0
  }
 }
