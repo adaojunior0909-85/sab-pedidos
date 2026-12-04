@@ -62,16 +62,21 @@ def fc_pontos(ee, p):
 
 
 def porosidade_grade(ee, p):
-    """Média do pixel de 0,1° do SAB (a conta da E5), lida no ponto."""
+    """Porosidade da grade do SAB lida no ponto, de dois jeitos: 'por_grade' = exatamente como a E5 a aplicou (a conta
+    feita direto na grade de 0,1° na exportação, sem reduceResolution) e 'por_grade_media' = média dos pixels de 250 m
+    do pixel de 0,1° (até 4.096 pixels; um pixel de 0,1° tem ~2.304)."""
     arq = os.path.join(R13, 'porosidade_grade_pontos.csv')
     if os.path.exists(arq):
         return pd.read_csv(arq)
     import sim as S
     import sab_pedido as sp
-    img = S.porosidade(ee).reduceResolution(ee.Reducer.mean(), maxPixels=2048).reproject(crs=sp.CRS, crsTransform=sp.TRANSFORM)
+    por = S.porosidade(ee)
+    media = por.reduceResolution(ee.Reducer.mean(), maxPixels=4096).reproject(crs=sp.CRS, crsTransform=sp.TRANSFORM)
+    img = ee.Image.cat([por.rename('por_grade'), media.rename('por_grade_media')])
     fs = img.reduceRegions(collection=fc_pontos(ee, p), reducer=ee.Reducer.first(), crs=sp.CRS,
                            crsTransform=sp.TRANSFORM).getInfo()['features']
-    d = pd.DataFrame([{'ponto': f['properties']['ponto'], 'por_grade': f['properties'].get('first')} for f in fs])
+    d = pd.DataFrame([{'ponto': f['properties']['ponto'], 'por_grade': f['properties'].get('por_grade'),
+                       'por_grade_media': f['properties'].get('por_grade_media')} for f in fs])
     d.to_csv(arq, index=False)
     return d
 
@@ -149,6 +154,7 @@ def main():
     p = pontos()
     p = p.merge(porosidade_grade(ee, p), on='ponto', how='left')
     p['dif_por'] = p.por_grade - p.por_ponto
+    p['dif_por_media'] = p.por_grade_media - p.por_ponto
     s = sab_dia15().merge(p[['ponto', 'regiao', 'por_ponto', 'por_grade']], on='ponto', how='left')
     g = pd.concat([gldas_ano(ee, p, a) for a in range(1961, 2026)], ignore_index=True)
     d = s.merge(g, on=['ponto', 'data'], how='left').rename(columns={'sm5': 'U0'})
@@ -163,14 +169,15 @@ def main():
          'Ficha 5 e emenda 1 do D13. Só leitura do Earth Engine. Pontos: os 2.000 do SMAP (`resultados_d9b/pontos.json`); '
          'SAB 0–5 cm entregue no dia 15 de cada mês de 1961–2025; GLDAS Noah 0–10 cm (2.0 até 1999, 2.1 de 2000 em diante).', '',
          '## 1. Porosidade do ponto (250 m) × da grade do SAB (pixel de 0,1°, a da E5)', '',
-         '| Lugar | Pontos | Ponto (mediana) | Grade (mediana) | Grade − ponto (mediana) | |Grade − ponto| > 0,05 |',
-         '|---|---|---|---|---|---|']
+         '"Grade" = como a E5 aplicou (conta direto na grade de 0,1°); "média" = média dos pixels de 250 m do pixel.', '',
+         '| Lugar | Pontos | Ponto (mediana) | Grade (mediana) | Grade − ponto (mediana) | |Grade − ponto| > 0,05 | Média − ponto (mediana) |',
+         '|---|---|---|---|---|---|---|']
     for lugar in ['Brasil'] + REG:
         h = p if lugar == 'Brasil' else p[p.regiao == lugar]
         h = h.dropna(subset=['por_ponto', 'por_grade'])
         if len(h):
             L.append(f'| {lugar} | {len(h)} | {h.por_ponto.median():.3f} | {h.por_grade.median():.3f} | '
-                     f'{h.dif_por.median():+.3f} | {100 * (h.dif_por.abs() > 0.05).mean():.1f}% |')
+                     f'{h.dif_por.median():+.3f} | {100 * (h.dif_por.abs() > 0.05).mean():.1f}% | {h.dif_por_media.median():+.3f} |')
     L += ['', '## 2. Por década: SAB (U0 e U0T) × GLDAS', '',
           '| Década | Pontos-dia | Viés U0 | Viés U0T (ponto) | Viés U0T (grade) | r anom. U0 | r anom. U0T (grade) | Acima da porosidade: ponto | grade |',
           '|---|---|---|---|---|---|---|---|---|']
