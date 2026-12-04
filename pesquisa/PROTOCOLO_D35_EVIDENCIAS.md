@@ -231,3 +231,62 @@ se for escolhido numa parte dos dados e confirmado em outra (estações, bacias 
   própria climatologia. U3: viés por ponto, região e clima; pontos com |viés| > 0,05 m³/m³ ou |degrau 2015| > 0,02 vão ao
   inventário. O GLDAS é modelo, não verdade: nenhum tratamento é calibrado nele.
 - **O que esta emenda não faz:** não grava nada, não muda a V1.8 nem as decisões das fichas 1–12, e não reabre o U0T.
+
+## Emenda 6 (04/12/2026, ~07h40 de Brasília): ajustar o que piorou ou não melhorou, com regras fixadas antes
+
+Pedido do responsável (04/12, 07h11 e 07h13): "Daria para aceitar as correções e tentar ajustar os pontos que pioraram ou
+não melhoraram?" e "Faça todos os testes possíveis e vamos analisar os resultados". **Este texto é fixado e enviado ao
+GitHub antes de qualquer rodada dos itens abaixo** (o commit desta emenda vem antes do de cada resultado). Valem o
+bootstrap, as margens e as situações das emendas 1 e 2 (1.000 sorteios, semente 20261201; |viés| 3 pontos, KGE 0,05,
+detecção 3 pontos, erro do p99 3 pontos, ubRMSE 0,005 m³/m³) e as metades da emenda 5 (semente 20261204). **Nada é
+gravado no SAB_V1 nem no SAB_V2.** Os candidatos abaixo foram pensados depois de ver os resultados da emenda 5; por isso
+cada um é **escolhido numa metade e conferido na outra**, e só conta o que passar na conferência.
+
+- **Item F6 (precipitação, fusão com a ANA):** candidatos novos, contra o F0, nas mesmas metades das 687 automáticas:
+  - **F2h** = ocorrência do F0 e quantidade do F2: nos dias em que F0 e F2 têm ≥ 1 mm, vale o F2; em todos os outros
+    dias, vale o F0 (a detecção fica a do F0, por construção).
+  - **F2reg** = F2 só nas regiões em que, na metade de escolha, o |viés| mensal melhora (mudança < 0) e a detecção não
+    tem veto; F0 nas outras.
+  Regra (a mesma do item F): na escolha, A no |viés| mensal do Brasil e sem veto (região e clima) no |viés| nem na
+  detecção; entre os que passam, o de maior correlação diária; na conferência, o escolhido precisa das mesmas condições.
+  Nenhum passa ou o escolhido não se confirma → fica o F0 com aviso. Os quadros por estrato das duas metades são gravados.
+- **Item X6 (extremos):** ajuste na metade de escolha, 2000–2012; medida na metade de conferência, 2013–2026; contra o X1:
+  - **QMf** = QM com correção da frequência: por região × estação do ano, limiar t da grade com a mesma frequência de dias
+    ≥ 1 mm das estações (se a grade tiver menos dias chuvosos, t = 1 mm); dias da grade abaixo de t viram 0; os dias ≥ t
+    são mapeados pelos quantis (0,5 a 99,9%) dos dias ≥ 1 mm das estações; acima do último quantil, razão constante.
+  - **QMfc** = QMf com o total do mês do X1 conservado (como o QMc).
+  - **LOCI95c** = escala do LOCI (região × mês) aplicada só aos dias acima do p95 dos dias ≥ 1 mm da grade (p95 da
+    metade de escolha, região × mês), os outros dias sem mudança, e o total do mês do X1 conservado.
+  Regra (a mesma do item X): erro do p99 do Brasil caindo ≥ 10% com IC inteiro do lado bom; sem veto no erro do p99 nem
+  no |viés| mensal (região e clima); correlação diária do Brasil sem queda > 0,02. **Entre todos os que passam, o QMc da
+  emenda 5 incluído (medido de novo na mesma rodada), entra o de menor erro do p99.**
+- **Item M6 (escoamento na grade):** com os 922 pixels de 2026 já extraídos (`m2_pixels/pixel_mes_2026.csv`; sem Earth
+  Engine). **M2g** = M2 limitado à precipitação do mês (escoamento ≤ precipitação) e **recuo para o M0 no pixel inteiro**
+  quando o M2 precisou do limite ou ficou no limite do modelo (|ln fator| = ln 4) em mais de 20% dos meses desse pixel.
+  Conferências, em cada metade dos pixels (sorteio por região, semente 20261204), as duas precisam passar:
+  (a) volume cortado pelo limite ≤ 5% do volume do M2 nos pixels que ficaram com o M2, em cada região;
+  (b) pixel-meses no limite do modelo ≤ 5% nos pixels que ficaram com o M2;
+  (c) em cada região, a direção da mudança M2g − M0 (mediana) é a mesma das bacias de 2026 (ou as duas ≈ 0: |mediana|
+  < 0,5 mm/mês e |viés| < 1 ponto);
+  (d) pixels recuados ≤ 30% em cada região; acima disso a região inteira fica no M0 (e a conferência é refeita sem ela).
+  Passa → o M2g pode ir ao SAB_SIM (área de teste) numa rodada própria; não passa → na grade fica o M0.
+- **Item U6 (umidade do solo, contra o SMAP L3):** sem Earth Engine; dias de 2024–2025 (escolha) e de 2026 (conferência,
+  só `provisoria_era5`), pontos divididos em metades por região (semente 20261204); a conferência usa a outra metade dos
+  pontos **e** o ano de 2026. Candidatos contra o U0:
+  - **U0Tn** = U0T (teto na porosidade) só no Norte; U0 nas outras regiões;
+  - **U0b** = U0 menos o viés médio SAB − SMAP L3 por região × mês, estimado na metade de escolha em 2024–2025, limitado
+    a [0,02; porosidade];
+  - **U0Tnb** = U0Tn e depois U0b.
+  Métricas por ponto (≥ 30 dias): |viés|, ubRMSE e r das anomalias contra o SMAP L3. Regra: A no |viés| (U0b, U0Tnb) ou
+  no ubRMSE (U0Tn) do Brasil; sem veto em região e clima no |viés| (margem 0,01 m³/m³) nem no ubRMSE (0,005); r das
+  anomalias do Brasil sem queda > 0,02. Na escolha (metade de escolha, 2025 medido com o viés de 2024) e na conferência
+  (outra metade, 2026). Entre os que passam nas duas, o de menor ubRMSE; empate (≤ 0,002) → o mais simples (U0Tn, U0b,
+  U0Tnb). Também é medido, só para leitura, o viés SAB − SMAP por região (comparar com o viés contra o GLDAS da emenda 5).
+- **Item K6 (pontos da K19, UR e vento de 2026):** a K19 já mediu, num teste separado (2024–2025, 150 pixels A, nunca
+  usados no ajuste), a correção só na média (atual) × mapeamento de quantis (EQM) para chuva, Tmax, Tmin, UR, radiação e
+  vento. Leitura com regra fixada aqui (sem nova rodada): para cada variável o EQM é recomendado ao motor (2026+) se o
+  erro diário cair, a razão dos desvios ficar mais perto de 1 e a correlação não cair mais de 0,02; senão fica a correção
+  atual. É mudança do motor: só com "pode" próprio do responsável, depois da V1.8 gravada.
+- **Relatório único:** `registro/RELATORIO_UNICO_2026-12-04.md` (e cópia em `/mnt/project-files/resultados/`): como era
+  (V1.7), o que mudou (V1.8 e cada correção), como está cada teste por ponto e região, e a recomendação.
+- **O que esta emenda não faz:** não grava nada, não muda a V1.8, não reabre as decisões da emenda 5 fora dos itens acima.
