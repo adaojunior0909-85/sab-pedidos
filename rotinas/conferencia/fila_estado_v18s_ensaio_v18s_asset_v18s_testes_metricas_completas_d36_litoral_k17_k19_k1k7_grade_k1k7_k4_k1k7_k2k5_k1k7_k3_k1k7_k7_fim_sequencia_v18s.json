@@ -72,11 +72,7 @@
   "codigo": 0
  },
  "k1k7_k2k5": {
-  "tentativas": 3,
-  "situacao": "falhou",
-  "inicio": "03/12 23:51",
-  "fim": "04/12 00:02",
-  "minutos": 11,
-  "codigo": 1
+  "situacao": "pendente",
+  "tentativas": 0
  }
 }

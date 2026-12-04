@@ -803,8 +803,10 @@ def main():
         print(f"   {t['id']}: {st.get(t['id'], {}).get('situacao', 'na fila')} | {pode(t, st, estado.agora(), ORCAMENTO_MIN)[1]}")
     acabou = all(st.get(x['id'], {}).get('situacao') in ('ok', 'falhou') for x in TAREFAS)
     escrever_final(st, acabou)
-    if SO and acabou and os.environ.get('GITHUB_ACTIONS') == 'true':
-        try:                               # [03/12] cadeia acabou (ok ou falhou, já avisado): sai da lista do vigia
+    parou_em_falha = any(st.get(x['id'], {}).get('situacao') == 'falhou' for x in TAREFAS)
+    if SO and (acabou or parou_em_falha) and os.environ.get('GITHUB_ACTIONS') == 'true':
+        # [03/12] cadeia acabou ou parou numa falha (já avisada na issue #25): sai da lista do vigia, que senão a
+        # chamaria de novo à toa; para retomar, marcar a tarefa como pendente e disparar (o vigia volta a olhar)
             import vigia_fila
             vigia_fila.marcar(','.join(SO), False)
         except Exception as x:  # noqa: BLE001
