@@ -17,7 +17,10 @@
  },
  "sab_v2_tratamentos_fx": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "04/12 01:41"
+  "situacao": "ok",
+  "inicio": "04/12 01:41",
+  "fim": "04/12 02:36",
+  "minutos": 55,
+  "codigo": 0
  }
 }

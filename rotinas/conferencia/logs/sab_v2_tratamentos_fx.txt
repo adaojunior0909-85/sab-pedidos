@@ -1,0 +1,142 @@
+
+===== 04/12/2026 01:41 (Brasília), tentativa 1 =====
+código: commit 385c992a06cd1f69a78b2e1a924e842f527495b2 | earthengine-api 1.7.51 | Python 3.12.16
+sintético dos tratamentos (F2o, QM, QMc, LOCI, recuo do M2): ok
+   artefato grandes-47258501099: 0 arquivos novos de d24
+   artefato grandes-47263376873: 81 arquivos novos de d24
+   artefato grandes-47254660349: 0 arquivos novos de d24
+   artefato grandes-47250999514: 0 arquivos novos de d24
+   artefato grandes-47247836458: 0 arquivos novos de d24
+   artefato grandes-47194176957: 0 arquivos novos de d24
+   artefato grandes-47120981491: 0 arquivos novos de d24
+   artefato grandes-47064181005: 0 arquivos novos de d24
+   artefato grandes-47060156492: 0 arquivos novos de d24
+   artefato grandes-47039569486: 0 arquivos novos de d24
+   artefato grandes-47017427013: 0 arquivos novos de d24
+   artefato grandes-47017062002: 0 arquivos novos de d24
+   artefato grandes-46996944498: 0 arquivos novos de d24
+   artefato grandes-46963911137: 0 arquivos novos de d24
+   artefato grandes-46934836916: 0 arquivos novos de d24
+   artefato grandes-46952080150: 0 arquivos novos de d24
+   artefato grandes-46934839282: 0 arquivos novos de d24
+   artefato grandes-46909302396: 0 arquivos novos de d24
+   artefato grandes-46932867491: 0 arquivos novos de d24
+   artefato grandes-46919024381: 0 arquivos novos de d24
+   artefato grandes-46926087862: 0 arquivos novos de d24
+   artefato grandes-46915655741: 0 arquivos novos de d24
+   artefato grandes-46809018214: 0 arquivos novos de d24
+   artefato grandes-46738778658: 0 arquivos novos de d24
+   artefato grandes-46701328561: 0 arquivos novos de d24
+   artefato grandes-46666505484: 0 arquivos novos de d24
+   artefato grandes-46647841799: 0 arquivos novos de d24
+   artefato grandes-46646711299: 0 arquivos novos de d24
+   artefato grandes-46647845479: 0 arquivos novos de d24
+   artefato grandes-46640300931: 0 arquivos novos de d24
+   artefato grandes-46639297980: 0 arquivos novos de d24
+   artefato grandes-46621737645: 0 arquivos novos de d24
+   artefato grandes-46592067349: 0 arquivos novos de d24
+   artefato grandes-46616528362: 0 arquivos novos de d24
+   artefato grandes-46594786778: 0 arquivos novos de d24
+   artefato grandes-46594789652: 0 arquivos novos de d24
+   artefato grandes-46592789812: 0 arquivos novos de d24
+   artefato grandes-46593009055: 0 arquivos novos de d24
+   artefato grandes-46587541549: 0 arquivos novos de d24
+   artefato grandes-46538005322: 0 arquivos novos de d24
+   artefato grandes-46535806132: 0 arquivos novos de d24
+   artefato grandes-46506712210: 0 arquivos novos de d24
+   artefato grandes-46447868124: 0 arquivos novos de d24
+   artefato grandes-46495962814: 0 arquivos novos de d24
+   artefato grandes-46442197142: 0 arquivos novos de d24
+   artefato grandes-46486093270: 0 arquivos novos de d24
+   artefato grandes-46474535517: 0 arquivos novos de d24
+   artefato grandes-46473108252: 0 arquivos novos de d24
+   artefato grandes-46453477454: 0 arquivos novos de d24
+   artefato grandes-46454040377: 0 arquivos novos de d24
+   artefato grandes-46449342743: 0 arquivos novos de d24
+   artefato grandes-46441911468: 0 arquivos novos de d24
+   artefato grandes-46416456893: 0 arquivos novos de d24
+   artefato grandes-46414619043: 0 arquivos novos de d24
+   artefato grandes-47258501099: 0 arquivos novos de d17
+   artefato grandes-47263376873: 12650 arquivos novos de d17
+   artefato grandes-47254660349: 0 arquivos novos de d17
+   artefato grandes-47250999514: 0 arquivos novos de d17
+   artefato grandes-47247836458: 0 arquivos novos de d17
+   artefato grandes-47194176957: 0 arquivos novos de d17
+   artefato grandes-47120981491: 0 arquivos novos de d17
+   artefato grandes-47064181005: 0 arquivos novos de d17
+   artefato grandes-47060156492: 0 arquivos novos de d17
+   artefato grandes-47039569486: 0 arquivos novos de d17
+   artefato grandes-47017427013: 0 arquivos novos de d17
+   artefato grandes-47017062002: 0 arquivos novos de d17
+   artefato grandes-46996944498: 0 arquivos novos de d17
+   artefato grandes-46963911137: 0 arquivos novos de d17
+   artefato grandes-46934836916: 0 arquivos novos de d17
+   artefato grandes-46952080150: 0 arquivos novos de d17
+   artefato grandes-46934839282: 0 arquivos novos de d17
+   artefato grandes-46909302396: 0 arquivos novos de d17
+   artefato grandes-46932867491: 0 arquivos novos de d17
+   artefato grandes-46919024381: 0 arquivos novos de d17
+   artefato grandes-46926087862: 0 arquivos novos de d17
+   artefato grandes-46915655741: 0 arquivos novos de d17
+   artefato grandes-46809018214: 0 arquivos novos de d17
+   artefato grandes-46738778658: 0 arquivos novos de d17
+   artefato grandes-46701328561: 0 arquivos novos de d17
+   artefato grandes-46666505484: 0 arquivos novos de d17
+   artefato grandes-46647841799: 0 arquivos novos de d17
+   artefato grandes-46646711299: 0 arquivos novos de d17
+   artefato grandes-46647845479: 0 arquivos novos de d17
+   artefato grandes-46640300931: 0 arquivos novos de d17
+   artefato grandes-46639297980: 0 arquivos novos de d17
+   artefato grandes-46621737645: 0 arquivos novos de d17
+   artefato grandes-46592067349: 0 arquivos novos de d17
+   artefato grandes-46616528362: 0 arquivos novos de d17
+   artefato grandes-46594786778: 0 arquivos novos de d17
+   artefato grandes-46594789652: 0 arquivos novos de d17
+   artefato grandes-46592789812: 0 arquivos novos de d17
+   artefato grandes-46593009055: 0 arquivos novos de d17
+   artefato grandes-46587541549: 0 arquivos novos de d17
+   artefato grandes-46538005322: 0 arquivos novos de d17
+   artefato grandes-46535806132: 0 arquivos novos de d17
+   artefato grandes-46506712210: 0 arquivos novos de d17
+   artefato grandes-46447868124: 0 arquivos novos de d17
+   artefato grandes-46495962814: 0 arquivos novos de d17
+   artefato grandes-46442197142: 0 arquivos novos de d17
+   artefato grandes-46486093270: 0 arquivos novos de d17
+   artefato grandes-46474535517: 0 arquivos novos de d17
+   artefato grandes-46473108252: 0 arquivos novos de d17
+   artefato grandes-46453477454: 0 arquivos novos de d17
+   artefato grandes-46454040377: 0 arquivos novos de d17
+   artefato grandes-46449342743: 0 arquivos novos de d17
+   artefato grandes-46441911468: 0 arquivos novos de d17
+   artefato grandes-46416456893: 0 arquivos novos de d17
+   artefato grandes-46414619043: 0 arquivos novos de d17
+# Tratamento individual do F2 e dos extremos (D35, emenda 5, itens F e X) (04/12/2026 02:36, Brasília)
+
+687 automáticas do INMET; metade de escolha 342, de conferência 345 (sorteio por região, semente 20261204). **D35 adotado depois de ver os resultados** (emenda 4): pela régua antiga (D24) ficariam o F0 e o X1. Nada foi gravado no Earth Engine.
+
+## F. Fusão com a ANA
+
+F2r: recuo para o F0 em nenhuma região (veto na detecção, metade de escolha).
+
+### Escolha
+
+| Candidato | Passa? | Veredito | Correlação mediana |
+|---|---|---|---|
+| F2 | não | não entra (A não cumprido: o Brasil não melhora com IC 95% inteiro do lado bom) | 0.593 |
+| F2o | não | não entra (A não cumprido: o Brasil não melhora com IC 95% inteiro do lado bom) | 0.582 |
+| F2r | não | não entra (A não cumprido: o Brasil não melhora com IC 95% inteiro do lado bom) | 0.593 |
+
+**Decisão F (regra fixada antes):** **Nenhum candidato passa na escolha: fica o F0 com aviso.**
+
+## X. Extremos (ajuste: metade de escolha, 2000–2012; medida: metade de conferência, 2013–2026)
+
+| Candidato | Erro do p99: X1 → candidato | Queda relativa | Correlação: X1 → candidato | Veredito D35 | Passa? |
+|---|---|---|---|---|---|
+| QM | 37.2% → 11.2% | 70.0% | 0.432 → 0.430 | entra fora dos estratos vetados (C: λ por validação cruzada) — vetos: Norte (|viés| %), Nordeste (|viés| %), Centro-Oeste (|viés| %), Sudeste (|viés| %), Sul (|viés| %), semiárido (|viés| %), subúmido seco (|viés| %), subúmido úmido (|viés| %), úmido (|viés| %), muito úmido (|viés| %) | não |
+| QMc | 37.2% → 31.6% | 15.2% | 0.432 → 0.432 | entra | sim |
+| LOCI | 37.2% → 16.4% | 56.0% | 0.432 → 0.402 | entra fora dos estratos vetados (C: λ por validação cruzada) — vetos: Norte (|viés| %), Centro-Oeste (|viés| %), subúmido úmido (|viés| %) | não |
+
+**Decisão X (regra fixada antes):** **Entra o QMc.**
+
+Quadros completos por estrato: `TRATAMENTO_X_<candidato>.csv` e `TRATAMENTO_F2_conferencia.csv`.
+
