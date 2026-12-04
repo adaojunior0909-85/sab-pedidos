@@ -1,0 +1,34 @@
+====================================================================================================
+K1-K7 reconstrução r1 (03/12/2026): RECONSTRUÇÃO das auditorias K de 20/10/2026 (somente leitura) | 2026-12-04 00:43 (BRT)
+⚠️ NÃO é o código original (perdido). Veja o cabeçalho e validacoes/K1_K7_REPLICACAO.md.
+   partes: ['K7']
+====================================================================================================
+🔒 Trava de somente leitura ativa.
+
+
+====================================================================================================
+K7: temperatura máxima do GFS corrigida pela matriz V1 x BR-DWGD (set-nov/2025)
+
+   K7:
+       n_dias  vies_medio_C  p_vies  dif_max_nacional_C  gl  p_max  razao_area_40C
+   L                                                                              
+   8       31       -0.0968  0.5170              2.3142  30    0.0          5.5420
+   13      31       -0.1404  0.5362              1.9528  30    0.0          5.4059
+   ✅ K7 em 57.3 min
+
+   ESPERADO (roteiro de 20/10/2026) x OBTIDO (reconstrução):
+       K                  numero esperado     obtido  tolerancia   tipo bate                      fonte
+   0  K7                  n_dias       31         31         0.0    abs  sim             R-N6 (gl = 30)
+   1  K7         p_vies_medio_L8     0.92      0.517         0.0  min_p  sim  R-N6 (p = 0,92: sem viés)
+   2  K7        p_vies_medio_L13      0.8     0.5362         0.0  min_p  sim  R-N6 (p = 0,80: sem viés)
+   3  K7   dif_max_nacional_L8_C      2.9      2.314         0.3    abs  NÃO             R-N6 (+2,9 °C)
+   4  K7  dif_max_nacional_L13_C      2.6      1.953         0.3    abs  NÃO             R-N6 (+2,6 °C)
+   5  K7          p_max_nacional    1e-09  5.434e-07         0.0    max  NÃO            R-N6 (p < 1e-9)
+   6  K7          razao_area_40C        6      5.474         1.0    abs  sim             R-N6 (6 vezes)
+
+   Quantos números de cada K reproduzem:
+   bate  NÃO  sim
+   K             
+   K7      3    4
+
+Tempo: 57 min. Nada foi gravado no Earth Engine (trava de somente leitura).

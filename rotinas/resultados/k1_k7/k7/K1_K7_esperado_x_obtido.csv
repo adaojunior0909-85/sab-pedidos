@@ -1,0 +1,8 @@
+﻿K;numero;esperado;obtido;tolerancia;tipo;bate;fonte
+K7;n_dias;31;31;0,0;abs;sim;R-N6 (gl = 30)
+K7;p_vies_medio_L8;0.92;0.517;0,0;min_p;sim;R-N6 (p = 0,92: sem viés)
+K7;p_vies_medio_L13;0.8;0.5362;0,0;min_p;sim;R-N6 (p = 0,80: sem viés)
+K7;dif_max_nacional_L8_C;2.9;2.314;0,3;abs;NÃO;R-N6 (+2,9 °C)
+K7;dif_max_nacional_L13_C;2.6;1.953;0,3;abs;NÃO;R-N6 (+2,6 °C)
+K7;p_max_nacional;1e-09;5.434e-07;0,0;max;NÃO;R-N6 (p < 1e-9)
+K7;razao_area_40C;6;5.474;1,0;abs;sim;R-N6 (6 vezes)
