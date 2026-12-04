@@ -14,5 +14,10 @@
   "fim": "04/12 16:36",
   "minutos": 2,
   "codigo": 0
+ },
+ "gravar_v18": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "04/12 16:36"
  }
 }
