@@ -43,5 +43,14 @@
   "disparar": "resolucao_appeears",
   "motivo": "3ª forma de medir o MODIS Terra e o MOD16 na resolução nativa, depois das opções 1 e 2 (resolucao_modis): o AppEEARS da NASA calcula a média por estado. A conta entra só pelos segredos EARTHDATA_USERNAME e EARTHDATA_PASSWORD do repositório; sem eles o passo pula com aviso. Só lê o Earth Engine (os polígonos dos estados)",
   "autorizado": "03/12/2026 (responsável, no projeto: \"Faça o máximo de testes possíveis\" e \"Eu tenho já cadastro nesse site da nasa\")"
+ },
+ {
+  "cadeia": "gravar_v18",
+  "quando": [
+   "gravar_v18"
+  ],
+  "disparar": "conferencia_v18_gravada,k16",
+  "motivo": "Depois da gravação da V1.8 no SAB_V1: conferir que os dias de 2026 ficaram iguais ao SAB_SIM/V18S (assim as métricas contra ANA, INMET e SMAP do V18S valem para a versão gravada) e rodar a K16 com o painel 2026.12.4 e o e-mail 2026.12.04. Só leitura. A tarefa gravar_v18 ainda não existe: só com o \"pode gravar\"",
+  "autorizado": "04/12/2026 ~00h56 (responsável, no projeto: \"pode seguir entao\", resposta à sugestão de montar a conferência ANA/INMET + K16 da V1.8)"
  }
 ]

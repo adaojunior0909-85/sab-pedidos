@@ -411,6 +411,19 @@ TAREFAS += [
      'resultado': 'pesquisa/resultados_resolucao/APPEEARS.md'},
     {'id': 'appeears_login', 'nome': 'Teste rápido do login no AppEEARS com os segredos do repositório (só entra e sai)',
      'cmd': PY + ['pesquisa/resolucao_appeears.py', '--login'], 'min': 2, 'so_disparo': True},
+    # [04/12 ~01h, "pode seguir" do responsável] SAB_V2 pelo D35 (sem gravar nada): a análise do D24 refeita guardando a
+    # tabela por estação (F2 e extremos), depois o quadro do D35 de M2, U0T, F2 e X2c (pesquisa/sab_v2/d35_sab_v2.py)
+    {'id': 'd24_por_estacao', 'nome': 'D24 refeito guardando a tabela por estação (F2 e extremos para o D35 do SAB_V2)',
+     'cmd': PY + ['pesquisa/chuva/d24_automaticas.py', 'analise'], 'min': 90, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_d24/por_estacao.csv'},
+    {'id': 'sab_v2_d35', 'nome': 'D35 do SAB_V2 com os dados que já existem: M2, U0T, F2 e extremos (sem Earth Engine)',
+     'cmd': PY + ['pesquisa/sab_v2/d35_sab_v2.py'], 'min': 15, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_sab_v2/D35_SAB_V2.md'},
+    # [04/12] conferência da V1.8 GRAVADA (SAB_V1 de 2026 igual ao SAB_SIM/V18S, pixel a pixel); disparada pelo
+    # encadeamento depois da tarefa de gravação (gravar_v18, que só existe depois do "pode gravar"), junto com a K16
+    {'id': 'conferencia_v18_gravada', 'nome': 'Conferência da V1.8 gravada: SAB_V1 de 2026 igual ao SAB_SIM/V18S (só leitura)',
+     'cmd': PY + ['pesquisa/conferencias/conferir_gravacao_v18.py'], 'min': 90, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_gravacao_v18/CONFERENCIA.md'},
     {'id': 'fim_sequencia_v18s', 'nome': 'Fim da sequência pós-V18E: resumo na issue #25 e desligar o encadeamento',
      'cmd': PY + ['rotinas/conferencia/fim_sequencia.py'], 'min': 5, 'so_disparo': True,
      'resultado': 'registro/FIM_SEQUENCIA_V18S.md'},

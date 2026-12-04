@@ -24,7 +24,7 @@ A V1.8 entra com **aviso para a precipitação do Sul**: contra os pluviômetros
 3. PR #30 (precipitação no lugar de chuva: `sab_pedido.py` 2026.12.04 e painel 2026.12.4) juntado junto, e o painel
    `_PRONTO` colado no Code Editor.
 
-## 3. Depois da gravação (encadear na fila quando o script existir)
+## 3. Depois da gravação (já encadeado em 04/12: quando a tarefa `gravar_v18` ficar ok, a fila dispara `conferencia_v18_gravada,k16`)
 - Conferência contra ANA e INMET da versão gravada (as mesmas métricas do `METRICAS_COMPLETAS.md`, agora no SAB_V1).
 - K16 no GitHub (`so=k16`) com o painel 2026.12.4 e o e-mail 2026.12.04.
 - Página de pedido: trocar o grupo "2026" do quadro de validação pelos números da versão gravada.

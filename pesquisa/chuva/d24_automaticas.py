@@ -391,6 +391,24 @@ def analise():
           (f"- **B (D21): entra o {max(okB, key=lambda f: resB['Brasil'][0][f])}.**" if okB else
            '- **B (D21): fica o F0 (sem fusão):** ' + ' | '.join(f'{f}: ' + '; '.join(motB[f][:4]) for f in ('F1', 'F2')) + '.'), '']
     open(os.path.join(SAIDA, 'V4.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    # [04/12, pedido do responsável "pode seguir": D35 do SAB_V2] tabela POR ESTAÇÃO, que não era guardada, para o
+    # quadro do D35 (pesquisa/sab_v2/d35_sab_v2.py) poder estratificar o F2 e os extremos por região e clima
+    def vies_estacao(X):
+        ok = ~np.isnan(E) & ~np.isnan(X)
+        se, sx = np.where(ok, E, 0).sum(1), np.where(ok, X, 0).sum(1)
+        return np.where(se > 0, 100 * np.abs(sx / np.where(se > 0, se, 1) - 1), np.nan)
+
+    def pod_estacao(X):
+        ok = ~np.isnan(E) & ~np.isnan(X)
+        eo, xo = (E >= 1) & ok, (X >= 1) & ok
+        return 100 * (eo & xo).sum(1) / np.maximum(eo.sum(1), 1)
+    pd.DataFrame({'codigo': m.codigo, 'regiao': m.regiao, 'lat': m.lat, 'lon': m.lon,
+                  'p99_X1': 100 * erro_p99(E, X1), 'p99_X2c': 100 * erro_p99(E, X2c),
+                  'r_X1': r_por_estacao(E, X1), 'r_X2c': r_por_estacao(E, X2c),
+                  'r_F0': r_por_estacao(E, X1), 'r_F2': r_por_estacao(E, F2),
+                  'vies_F0': vies_estacao(X1), 'vies_F2': vies_estacao(F2),
+                  'pod_F0': pod_estacao(X1), 'pod_F2': pod_estacao(F2),
+                  'com_posto': com_posto}).to_csv(os.path.join(SAIDA, 'por_estacao.csv'), index=False)
     print('\n'.join(L), flush=True)
 
 

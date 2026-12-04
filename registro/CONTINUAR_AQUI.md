@@ -27,6 +27,8 @@
 
 **04/12 ~00h56 (responsável):** página nova já colada no Apps Script e nome no Zenodo feito. **Decidido: a V1.8 entra com aviso para a precipitação do Sul** (contra os pluviômetros independentes da ANA, viés mensal −3,8% → +5,7%; |viés| mediano por estação 17,1% → 15,5%; KGE 0,50 igual); "pode seguir" também para montar a conferência ANA/INMET + K16 da V1.8 gravada e começar os testes do D35 do SAB_V2 (M2, F2, extremos, umidade do solo), sem gravar no SAB_V1/V2.
 
+**SAB_V2 e conferência (04/12 01h15):** quadro do D35 em `pesquisa/resultados_sab_v2/D35_SAB_V2.md` (M2 entra com aviso; U0T entra no V4 mas piora na E5: decide a conferência da porosidade); cadeia `d24_por_estacao,sab_v2_d35` disparada para pôr o F2 e os extremos no mesmo quadro; `conferencia_v18_gravada` + K16 encadeadas para depois de `gravar_v18`. Falta: script `gravar_v18` (só com "pode gravar"), emenda de extremos (QM/LOCI), M2 na grade no SAB_SIM, porosidade/GLDAS por década (ficha 5).
+
 **Pendências do responsável:** (1) ~~colar o `Formulario.html` 2026.12.03l~~ feito; (2) deixar o asset `SAB_V1` com leitura pública no Earth Engine; (3) "pode gravar" a V1.8 no SAB_V1 (depois de ler o resumo da sequência).
 
 **Próximos passos (com o "pode"):** PR do `sab_pedido.py` com "precipitação" (branch `precipitacao-v18`, fazer o painel junto); conferência ANA/INMET dos números da V1.8 gravada; K16 na versão gravada; rodadas do SAB_V2 (decisões 5, 7, 8 e 9).
