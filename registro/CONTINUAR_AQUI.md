@@ -56,6 +56,7 @@
 juntados às 13h54–13h55. Cadeia `gravar_v18_backup,gravar_v18_conferir_backup,gravar_v18` disparada; o backup espera o fim
 da janela do motor (16h30); depois vêm `conferencia_v18_gravada` e `k16` sozinhas. Painel `_PRONTO` só no Code Editor depois
 da conferência ok. Se falhar: `gravar_v18.py voltar`. Avisos na issue #25.
+**14h05:** a conferência da cópia rodou antes do backup e falhou (asset de backup ainda não existia; nada gravado). Corrigido: conferência só depois do backup ok e troca só depois da conferência ok; estado zerado e cadeia disparada de novo (execução 47382383624, esperando 16h30).
 
 **04/12 ~13h50: decisão do relatório único superada.** As duas opções que o `RELATORIO_UNICO_2026-12-04.md` deixava para
 o responsável (M2g só no Norte e no Sul; QMfc) foram resolvidas pelas emendas 7 e 8 do D35 (thread "Testar tratamentos por
