@@ -183,3 +183,51 @@ regra, só registra a troca e diz como tratar o que já tinha sido decidido.
   bootstrap das emendas 1 e 2 (1.000 sorteios, semente 20261201) e ficam descritas na ficha.
 - **O que não muda:** as emendas 1, 2 e 3, as decisões do passo 3 (`pesquisa/resultados_cascata/DECISAO_V18.md`), o
   SAB_SIM e o SAB_V1. Esta emenda só muda texto.
+
+## Emenda 5 (04/12/2026, ~01h45 de Brasília): tratamento por ponto, região ou estrato do que piora (SAB_V2)
+
+Pedido do responsável em 04/12/2026, 01h27 ("Vamos aplicar a correção, os pontos onde pioraram vamos tratar de forma
+individual [...] cuidando dos degraus [...] sobre a umidade a mesma coisa e o que está pendente tbm") e 01h29 ("Pode,
+salve tudo, colocar rodar tudo no GitHub"); 01h30: vale para todas as variáveis (inventário único em
+`registro/TRATAMENTOS_POR_PONTO.md`). **Decisão registrada:** M2 e F2 entram no SAB_V2 pelo D35, **adotado depois de ver
+os resultados** (emenda 4); pelas réguas antigas ficariam o M0 (D12, emenda 7) e o F0 (D24, item B). O U0T fica fora até
+tratar o degrau de 2015 e o viés seco. Os extremos esperam o item X abaixo. **Nada é gravado no SAB_V1 nem no SAB_V2.**
+
+Regras desta emenda, **fixadas antes de rodar os itens abaixo** (commit desta emenda vem antes do de cada resultado).
+Bootstrap, margens e situações das emendas 1 e 2 (1.000 sorteios, semente 20261201; |viés| 3 pontos, KGE 0,05, ubRMSE
+0,005 m³/m³; detecção 3 pontos; erro do p99 3 pontos), salvo onde dito.
+
+**Princípio do tratamento individual.** Onde uma correção piora, o tratamento padrão é o **recuo** (volta ao valor sem a
+correção naquele lugar), porque não cria método novo ajustado nos mesmos dados. Um tratamento diferente do recuo só entra
+se for escolhido numa parte dos dados e confirmado em outra (estações, bacias ou anos que não serviram à escolha).
+
+- **Item M (M2, escoamento):** candidato **M2r** = M2 com recuo para o M0 nas regiões hidrográficas (≥ 5 bacias) onde, no
+  teste V4 (2019–2025), a mediana do |viés| piora > 3 pontos ou a do KGE cai > 0,05. Conferência em 2026 (D33 parte D,
+  240 bacias; ressalva: o D33 já foi lido no agregado): o M2r entra se o |viés| do Brasil melhorar com IC inteiro do lado
+  bom e nenhum estrato (região, clima, região hidrográfica com ≥ 5 bacias) tiver veto. Se o M2r falhar e o M2 passar, fica
+  o M2; se os dois falharem, vai ao responsável. Script: `pesquisa/sab_v2/d35_tratamentos.py` (parte M; sem Earth Engine).
+- **Item M-grade (M2 nos pixels):** amostra de 1.000 pixels de 0,1° (200 por região, semente 20261204), entradas do D12
+  (núcleo) extraídas no pixel como nas bacias, 1991–2026 (a memória e os percentis precisam da série). Conferências: (a)
+  meses cortados pela física (escoamento ≤ precipitação) ≤ 5%; (b) fator M2/M0 no limite do modelo (|ln| = ln 4) ≤ 5% dos
+  pixel-meses; (c) em cada região, a direção da mudança M2 − M0 (mediana) é a mesma das bacias de 2026. Passa → próxima
+  rodada é o asset no SAB_SIM ("pode" próprio já dado: área de teste); não passa → vai ao responsável. Script:
+  `pesquisa/sab_v2/m2_pixels.py` (só leitura do Earth Engine).
+- **Item F (F2, fusão com a ANA):** as 687 automáticas do INMET são divididas em duas metades por região (semente
+  20261204): **escolha** e **conferência**. Candidatos: **F2**; **F2o** = ocorrência do F0 (onde F0 ≥ 1 mm e F2 < 1 mm,
+  fica o F0); **F2r** = recuo para o F0 nas regiões onde, na metade de escolha, a detecção ≥ 1 mm piora > 3 pontos com IC
+  inteiro do lado ruim. Na escolha, ficam os candidatos com A no |viés| mensal do Brasil e sem veto (região e clima) no
+  |viés| nem na detecção; entre eles, o de maior correlação diária. Na conferência, o escolhido precisa das mesmas
+  condições; se falhar, fica o F0 com aviso. A régua antiga (D24, B) aparece ao lado. Script: `d35_tratamentos.py` (parte F).
+- **Item X (extremos, QM/LOCI):** candidatos ajustados na metade de **escolha**, 2000–2012, e medidos na metade de
+  **conferência**, 2013–2026: **QM** (mapeamento de quantis dos dias ≥ 1 mm, região × estação do ano, 0,5 a 99,9%, acima
+  do último quantil razão constante), **QMc** (QM com o total do mês do X1 conservado, como o X2c), **LOCI** (limiar de dia
+  chuvoso e escala da intensidade por região × mês). Entra o candidato com: erro do p99 do Brasil caindo ≥ 10% (régua do
+  D24, mantida) com IC inteiro do lado bom; sem veto no erro do p99 nem no |viés| mensal (região e clima); correlação
+  diária do Brasil sem queda > 0,02. Entre os que passam, o de menor erro do p99. Nenhum passa → fica o X1 com aviso.
+  Script: `d35_tratamentos.py` (parte X).
+- **Item U (umidade do solo):** `pesquisa/solo/degrau_2015_vies_seco.py` (sem Earth Engine). U1: 2015 só é mudança de
+  série especial se o IC do degrau ficar fora de zero E o |degrau| de 2015 for o maior dos anos-placebo 2005–2020 ou ≥ 2×
+  a mediana deles. U2: o lado do degrau (SAB ou GLDAS) é o de |degrau| maior com IC fora de zero, cada série contra a
+  própria climatologia. U3: viés por ponto, região e clima; pontos com |viés| > 0,05 m³/m³ ou |degrau 2015| > 0,02 vão ao
+  inventário. O GLDAS é modelo, não verdade: nenhum tratamento é calibrado nele.
+- **O que esta emenda não faz:** não grava nada, não muda a V1.8 nem as decisões das fichas 1–12, e não reabre o U0T.
