@@ -1,7 +1,10 @@
 {
  "sab_v2_e7": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "04/12 12:16"
+  "situacao": "ok",
+  "inicio": "04/12 12:16",
+  "fim": "04/12 12:42",
+  "minutos": 25,
+  "codigo": 0
  }
 }
