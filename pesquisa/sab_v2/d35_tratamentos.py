@@ -241,7 +241,7 @@ def carregar():
     return m, E, X1, F2
 
 
-def parte_fx():
+def parte_fx(so_f=False):
     import d24_automaticas as A24
     m, E, X1, F2 = carregar()
     regs = m.regiao.to_numpy()
@@ -265,13 +265,17 @@ def parte_fx():
              'F2r': np.where(np.isin(regs, recuo)[:, None], X1, F2)}
     L += ['## F. Fusão com a ANA', '', f'F2r: recuo para o F0 em {", ".join(recuo) or "nenhuma região"} (veto na detecção, '
           'metade de escolha).', '', '### Escolha', '', '| Candidato | Passa? | Veredito | Correlação mediana |', '|---|---|---|---|']
-    escolhidos = []
+    escolhidos, detalhe = [], []
+    qdet.assign(teste='F2_deteccao').to_csv(os.path.join(SAIDA, 'TRATAMENTO_F2_escolha_deteccao.csv'), index=False)
     for k, Xc in cands.items():
         pe = por_estacao(E[esc], Xc[esc])
         q = tabela_cand(b_esc, pe, 'F0', met_f)
         ok, txt = passa(q, '|viés| %')
         rmed = float(np.nanmedian(pe.r))
         L.append(f'| {k} | {"sim" if ok else "não"} | {txt} | {rmed:.3f} |')
+        # [04/12 ~07h00] guarda o quadro da escolha por estrato (só saída; as regras não mudam)
+        q.assign(teste=k).to_csv(os.path.join(SAIDA, f'TRATAMENTO_F2_escolha_{k}.csv'), index=False)
+        detalhe.append((k, txt, q))
         if ok:
             escolhidos.append((rmed, k))
     if escolhidos:
@@ -286,6 +290,13 @@ def parte_fx():
     else:
         decf = '**Nenhum candidato passa na escolha: fica o F0 com aviso.**'
     L += ['', f'**Decisão F (regra fixada antes):** {decf}', '']
+    if so_f:
+        L += ['## Quadros da escolha por estrato (metade de escolha, contra o F0)', '']
+        for k, txt, q in detalhe:
+            L += [f'### {k}', '', f'Veredito: {txt}.', ''] + D.tabela_md(q) + ['']
+        open(os.path.join(SAIDA, 'TRATAMENTO_F2_ESCOLHA.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+        print('\n'.join(L), flush=True)
+        return 0
     # ---------------- X
     tr_d = DIAS.year <= 2012
     te_d = DIAS.year >= 2013
@@ -357,4 +368,4 @@ if __name__ == '__main__':
     sintetico()
     if os.environ.get('TRAT_SINTETICO') != '1':
         parte = (sys.argv[1] if len(sys.argv) > 1 else 'M').upper()
-        sys.exit(parte_m() if parte == 'M' else parte_fx())
+        sys.exit(parte_m() if parte == 'M' else parte_fx(so_f=(parte == 'F')))

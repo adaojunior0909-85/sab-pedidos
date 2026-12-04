@@ -440,6 +440,11 @@ TAREFAS += [
     {'id': 'sab_v2_tratamentos_fx', 'nome': 'SAB_V2: F2 tratado (F2o/F2r) e extremos QM/QMc/LOCI, escolha e conferência separadas',
      'cmd': PY + ['pesquisa/sab_v2/d35_tratamentos.py', 'FX'], 'min': 120, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_sab_v2/TRATAMENTO_F2_EXTREMOS.md'},
+    # [04/12 ~07h00] pedido do responsável ("todos os resultados detalhados"): o FX das 02h36 não guardou os quadros da
+    # escolha do F2 por estrato. Só leitura; mesma conta, mesmas metades; só escreve os quadros (regras não mudam).
+    {'id': 'sab_v2_f2_escolha', 'nome': 'SAB_V2: quadros da escolha do F2/F2o/F2r por região e clima (só saída)',
+     'cmd': PY + ['pesquisa/sab_v2/d35_tratamentos.py', 'F'], 'min': 90, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_sab_v2/TRATAMENTO_F2_ESCOLHA.md'},
     # [04/12 ~02h20] gravação da V1.8 no SAB_V1 (rotinas/gravacao/gravar_v18.py), PREPARADA: o ensaio só lê; backup,
     # conferência do backup e troca param sozinhos sem o "pode gravar" (rotinas/gravacao/AUTORIZACAO_GRAVAR_V18.txt),
     # sem o backup conferido e sem o motor diário aceitando a V1.8 (sab-motor V1.7b). Fora da janela do motor.
