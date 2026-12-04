@@ -52,6 +52,25 @@ def quadrados(oeste, sul, leste, norte, lado=QUADRADO):
     return out
 
 
+GRUPO_UF = 4                           # [04/12] exportação nativa que estoura a memória vira grupos de 4 estados
+
+
+def grupos(nomes, k=GRUPO_UF):
+    """Divide a lista de estados: em grupos de k; um grupo que já tinha até k estados vira estados sozinhos."""
+    nomes = list(nomes)
+    k = k if len(nomes) > k else 1
+    return [nomes[i:i + k] for i in range(0, len(nomes), k)]
+
+
+def falhou_memoria(e):
+    return e.get('situacao') == 'FAILED' and 'memory' in (e.get('erro') or '').lower() and not e.get('dividida')
+
+
+def pedacos_nativa(estado, desc):
+    """Exportações-folha que substituem 'desc' (dividida por falta de memória), na ordem."""
+    return sorted(d for d in estado if d.startswith(desc + '_p') and not estado[d].get('dividida'))
+
+
 def juntar_pedacos(pedacos):
     """[(média, n)] -> (média ponderada, n total); (None, 0) sem pixel."""
     n = sum(c for _, c in pedacos if c)
@@ -154,6 +173,43 @@ def main():
                 estado[desc] = {'id': t.id, 'inicio': datetime.now(BRT).strftime('%d/%m %H:%M')}
                 print(f'   lote: {desc} disparada ({t.id})', flush=True)
     json.dump(estado, open(arq_estado, 'w'), indent=1)
+    nomes_ufs = sorted(ufs.aggregate_array('regiao').getInfo())
+
+    def dividir_falhas():
+        # [04/12 ~07h10] a exportação nativa do MODIS Terra estourou a memória do Earth Engine nos 12 meses
+        # ("Execution failed; out of memory"): cada falha vira exportações menores (grupos de 4 estados; um grupo
+        # que falhar de novo vira estados sozinhos; um estado sozinho que falhar fica para os quadrados de 2°).
+        novos = 0
+        for nome in FONTES:
+            _, nativa, _, _, f = fontes[nome]
+            for ano, mes in meses[nome]:
+                raiz = f'RES_{nome}_{ano}_{mes:02d}_nativa'
+                for desc in [d for d in list(estado) if d == raiz or d.startswith(raiz + '_p')]:
+                    e = estado[desc]
+                    if not falhou_memoria(e):
+                        continue
+                    ufs_desc = e.get('ufs') or nomes_ufs
+                    if len(ufs_desc) <= 1:
+                        continue
+                    m = f(ano, mes).updateMask(v.ENTREGUE)
+                    for j, g in enumerate(grupos(ufs_desc)):
+                        d2 = f'{desc}_p{j + 1:02d}'
+                        if d2 in estado:
+                            continue
+                        fc = m.reduceRegions(collection=ufs.filter(ee.Filter.inList('regiao', g)), reducer=red,
+                                             crs=nativa, tileScale=16)
+                        t = ee.batch.Export.table.toDrive(collection=fc.map(lambda x: x.setGeometry(None)),
+                                                          description=d2, folder=PASTA_DRIVE, fileNamePrefix=d2,
+                                                          fileFormat='CSV')
+                        t.start()
+                        estado[d2] = {'id': t.id, 'inicio': datetime.now(BRT).strftime('%d/%m %H:%M'), 'ufs': g,
+                                      'situacao': 'SUBMITTED'}
+                        novos += 1
+                        print(f'   lote: {d2} disparada ({len(g)} estados, {t.id})', flush=True)
+                    e['dividida'] = True
+        if novos:
+            json.dump(estado, open(arq_estado, 'w'), indent=1)
+        return novos
 
     # espera as tarefas (até sobrar ~25 min para os quadrados e o relatório)
     while True:
@@ -165,7 +221,10 @@ def main():
             if lista.get(d, {}).get('error_message'):
                 estado[d]['erro'] = lista[d]['error_message'][:200]
         json.dump(estado, open(arq_estado, 'w'), indent=1)
-        print(f'{datetime.now(BRT):%H:%M} lote: {len(abertas)} abertas de {len(tarefas)}', flush=True)
+        novos = dividir_falhas()
+        abertas += [d for d in estado if d.startswith('RES_') and estado[d].get('situacao') == 'SUBMITTED'
+                    and d not in abertas]
+        print(f'{datetime.now(BRT):%H:%M} lote: {len(abertas)} abertas de {len(tarefas) + novos}', flush=True)
         if not abertas:
             break
         if time.time() > limite - 25 * 60:
@@ -183,6 +242,11 @@ def main():
             txt_n = baixar_drive(base + '_nativa.csv') if estado.get(base + '_nativa', {}).get('situacao') == 'COMPLETED' else None
             txt_g = baixar_drive(base + '_grade.csv') if estado.get(base + '_grade', {}).get('situacao') == 'COMPLETED' else None
             por_uf = {u: p for u, p in (ler_csv_lote(txt_n) if txt_n else {}).items() if u.startswith('UF ')}
+            for d in pedacos_nativa(estado, base + '_nativa'):     # [04/12] pedaços da exportação dividida
+                if estado[d].get('situacao') == 'COMPLETED':
+                    txt_p = baixar_drive(d + '.csv')
+                    if txt_p:
+                        por_uf.update({u: p for u, p in ler_csv_lote(txt_p).items() if u.startswith('UF ')})
             grade = ler_csv_lote(txt_g) if txt_g else None
             if grade is None:                       # a grade na hora sempre fechou no script principal
                 g = R.tentar(f'{base} grade', lambda: f(ano, mes).updateMask(v.ENTREGUE).reduceRegions(

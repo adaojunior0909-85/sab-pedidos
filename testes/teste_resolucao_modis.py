@@ -32,5 +32,19 @@ confere(M.valor_grade({'regiao': 'Norte', 'mean': 3.0}) == 3.0 and M.valor_grade
 confere(M.confere(100.4, 100.0, '%') and not M.confere(101.0, 100.0, '%'), 'conferência em % (0,5%)')
 confere(M.confere(30.04, 30.0, 'unid') and not M.confere(30.2, 30.0, 'unid'), 'conferência em °C (0,05)')
 confere(not M.confere(None, 1.0, '%'), 'sem valor não confere')
+# [04/12] exportação nativa dividida por falta de memória
+g = M.grupos([f'UF {i:02d}' for i in range(27)])
+confere(len(g) == 7 and sum(map(len, g)) == 27 and len(g[0]) == 4, '27 estados viram 7 grupos de até 4')
+confere(M.grupos(['a', 'b', 'c', 'd']) == [['a'], ['b'], ['c'], ['d']], 'grupo de 4 que falha vira estados sozinhos')
+e = {'X_nativa': {'situacao': 'FAILED', 'erro': 'Execution failed; out of memory.', 'dividida': True},
+     'X_nativa_p01': {'situacao': 'COMPLETED'},
+     'X_nativa_p02': {'situacao': 'FAILED', 'erro': 'out of memory', 'dividida': True},
+     'X_nativa_p02_p01': {'situacao': 'COMPLETED'}, 'X_nativa_p02_p02': {'situacao': 'READY'}, 'Y_nativa_p01': {}}
+confere(M.pedacos_nativa(e, 'X_nativa') == ['X_nativa_p01', 'X_nativa_p02_p01', 'X_nativa_p02_p02'],
+        'pedaços-folha da exportação dividida (sem os já divididos nem os de outro mês)')
+confere(M.falhou_memoria({'situacao': 'FAILED', 'erro': 'Execution failed; out of memory.'})
+        and not M.falhou_memoria({'situacao': 'FAILED', 'erro': 'outro erro'})
+        and not M.falhou_memoria({'situacao': 'FAILED', 'erro': 'out of memory', 'dividida': True}),
+        'só divide falha de memória ainda não dividida')
 print(f'\n{"TUDO OK" if not falhas else f"{falhas} FALHA(S)"}')
 sys.exit(1 if falhas else 0)
