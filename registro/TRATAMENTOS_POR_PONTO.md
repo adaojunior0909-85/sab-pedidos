@@ -24,8 +24,8 @@ Regras fixadas antes (commit 67fec45); comparativo: `registro/COMPARATIVO_TRATAM
 | Vento a 2 m (KGE do conjunto 0,47 → 0,41) | Wa, Wr, Wra | nenhum passa; a queda do KGE é efeito de juntar regiões (por estação 0,23 → 0,24) | ✅ fica a V1.8 |
 | Umidade do solo | U0b, U0b50, U0bc | os três passam; entra o **U0b** (empate no ubRMSE); U0bc tem o menor \|viés\| (0,047) | ✅ U0b (U0bc alternativa) |
 | Estações que mais pioram (precipitação) | QC pelas vizinhas da mesma rede | **28 marcadas** (21 automáticas, 7 ANA), incluindo A819, A837, A901, A908, A871, A027, A387 e ANA 3055019, 2651084, 2950118, 2852079, 3054030; recuo no pixel indicado só em ANA 2551063 e 2551070 (+14,5 e +12,3 pontos) | ⏳ tirar das medidas (pede "pode": muda as tabelas) |
-| Fusão F2 (detecção no NE e CO) | F2hc, F2oc, F2w, F2t, F7reg | na fila | 🔄 run 47346430222 |
-| Extremos | QMfc90, QMfc95, QMc95, LOCI90c, X7reg | na fila | 🔄 idem |
+| Fusão F2 (detecção no NE e CO) | F2hc, F2oc, F2w, F2t, F2h, F7reg | **F2w entra** (\|viés\| 10,1% → 8,6%; detecção 80,8% → 87,5%; correlação 0,433 → 0,593; sem veto) | ✅ SAB_V2 (04/12 12h41) |
+| Extremos | QMfc90, QMfc95, QMc95, LOCI90c, X7reg | **X7reg entra** (erro do p99 37,2% → 21,7%; correlação −0,012) | ✅ SAB_V2 (04/12 12h41) |
 | Precipitação diária NE, CO, Sul (emenda 8) | Pλ, Pa, Pt | **Pλ passa** (MAE 3,48 → 3,32 mm/dia; \|viés\| mensal igual); 21 convencionais, não independentes | ⏳ V1.9 |
 | Escoamento V1.8, bacias que pioram (emenda 8) | Br, Bλ | nenhuma região hidrográfica piora na mediana: fica a V1.8; NSE do NE pede a fila | ✅ / ⏳ NSE |
 | K19 (chuva) | — | EQM só nas 5 variáveis; conciliar o vento com a K21 (08/11) antes de levar ao motor | ℹ️ |

@@ -6,7 +6,7 @@ forma individual da melhor forma possível com o maior número de tratamentos po
 (`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`, commit 67fec45). Cada tratamento foi **escolhido numa metade dos dados e
 conferido na outra** (ou num conjunto independente). **Nada foi gravado no SAB_V1 nem no SAB_V2**; o motor, a
 configuração e os dados de produção não mudaram. Resultados completos: `pesquisa/resultados_sab_v2/E7_LOCAL.md` (itens
-locais) e `E7_F_X.md` (fusão e extremos, quando a fila rodar).
+locais), `E7_F_X.md` (fusão e extremos, fila do GitHub, 04/12 12h41) e `E8_LOCAL.md` (outras pioras).
 
 ## 1. Resumo e recomendação
 
@@ -17,8 +17,8 @@ locais) e `E7_F_X.md` (fusão e extremos, quando a fila rodar).
 | Velocidade do vento a 2 m: KGE do conjunto 0,47 → 0,41 | Wa (aditivo no NE), Wr (fator nas outras regiões), Wra (aditivo) | **nenhum**: os fatores tirados numa metade erram feio na outra e no tempo (CO: +12% → −51%) | fica a V1.8. A queda do KGE é **efeito de juntar regiões**: o KGE mediano por estação não piora (0,23 → 0,24) e no Nordeste sobe. O vento fora do NE vai pela K19 (EQM, 2026+) |
 | Umidade do solo (viés contra o SMAP) | U0b (de novo), U0b50, U0bc (por região × clima × mês) | os três passam; pela regra entra o **U0b** (empate no ubRMSE 0,054 e o mais simples ganha) | manter o U0b. O U0bc reduz mais o \|viés\| (0,062 → 0,047 contra 0,054), sem veto; se quiser priorizar o \|viés\|, é a alternativa |
 | Estações que mais pioram (A819 +6.918 pontos, ANA 3055019 +1.235...) | QC pelas vizinhas da mesma rede | **28 estações marcadas** (21 automáticas, 7 ANA): todas as que mais pioram têm total muito abaixo das vizinhas (defeito ou falha de dados) | tirar as 28 das medidas. Só 2 postos (ANA 2551063 e 2551070, Paraná) indicam recuo no pixel, e a piora é pequena (+14,5 e +12,3 pontos) |
-| Fusão F2 (detecção cai no NE e CO) | F2hc, F2oc, F2w, F2t, F7reg | ⏳ na fila do GitHub (esperando o ok para religar o workflow) | — |
-| Extremos (QMfc quase passou, correlação −0,035) | QMfc90, QMfc95, QMc95, LOCI90c, X7reg | ⏳ na fila | hoje fica o LOCI95c (aprovado na emenda 6) |
+| Fusão F2 (detecção cai no NE e CO) | F2hc, F2oc, F2w, F2t, F2h, F7reg | **F2w** (metade F0, metade F2) passa na escolha e na conferência: \|viés\| mensal 10,1% → 8,6% (−1,4 ponto, IC −2,2 a −0,8), detecção 80,8% → 87,5%, correlação diária 0,433 → 0,593, alarme falso 47,4% → 44,4%; **sem veto em nenhuma região** (NE detecção +2,3, CO +3,5). Na outra divisão (sensibilidade) também passa | **entra o F2w no SAB_V2** (substitui o "F0 com aviso") |
+| Extremos (QMfc quase passou, correlação −0,035) | QMfc90, QMfc95, QMc95, LOCI90c, X7reg | **X7reg** (melhor por região: Norte QMfc90, NE QMfc95, CO QMc95, SE QMfc95, Sul QMc95): erro do p99 37,2% → 21,7% (−15,5 pontos, IC −17,3 a −13,8), \|viés\| mensal 9,8% → 9,9% (neutro), correlação 0,432 → 0,420 (−0,012). Melhora o p99 em todas as regiões. Passa também na sensibilidade | **entra o X7reg** (substitui o LOCI95c, 27,2%) |
 | K19 (EQM piora a chuva) | sem rodada nova | — | o EQM vai ao motor só nas 5 variáveis, a chuva fica; antes, conciliar o vento com a K21 de 08/11 (lá o EQM subiu o viés do vento de +0,085 para +0,107 m/s) |
 
 ## 2. Escoamento na grade (M7; 922 pixels de 2026, metades de pixels)
@@ -100,7 +100,7 @@ EQM melhorando as cinco variáveis), umidade do solo (a V1.8 não muda). **Piora
 
 ## 7. O que falta e o que pede o "pode" do responsável
 
-1. Religar o workflow da fila e disparar o `sab_v2_e7` (fusão F7 e extremos X7; só leitura): cartão no projeto.
+1. ~~Fusão e extremos na fila~~ feito (12h41): entram o F2w e o X7reg no SAB_V2.
 2. Sul: escolher entre gravar a V1.8 como está (com aviso) ou refazê-la com λ = 0 no Sul antes de gravar.
 3. M7reg: conferir o M2s nas bacias e, se mantiver a melhora, rodada no SAB_SIM ("pode" próprio).
 4. Tirar as 28 estações marcadas das medidas (muda só as tabelas de validação, não a grade).

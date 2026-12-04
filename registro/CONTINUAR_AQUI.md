@@ -21,6 +21,12 @@
 <!-- AUTO-FIM -->
 
 
+## 04/12, ~12h50 (Brasília): sab_v2_e7 concluído (fusão e extremos)
+- **F2w entra no SAB_V2** (fusão 50% F0 + 50% F2, sem veto em nenhuma região) e **X7reg entra nos extremos** (p99 37,2% →
+  21,7%). Somados às decisões locais: M7reg na grade (pede "pode" para o SAB_SIM), U0b, V1.8 sem mudança no vento; Sul
+  sem fator e Pλ (precipitação diária, emenda 8) ficam para a V1.9. Comparativo: `registro/COMPARATIVO_TRATAMENTOS_2026-12-04.md`.
+- O run 47346430222 ficou preso "queued" no GitHub (sem job); se começar, encontra a tarefa ok.
+
 ## 04/12, ~10h40 (Brasília): EMENDA 7, tratamentos individuais onde ainda piora (pedido das 10h27, regra do D35 mantida)
 - Regras fixadas antes: `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`, emenda 7 (commit 67fec45). Comparativo para a noite:
   `registro/COMPARATIVO_TRATAMENTOS_2026-12-04.md` (cópia em `/mnt/project-files/resultados/`).
