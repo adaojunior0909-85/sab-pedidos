@@ -193,7 +193,8 @@ def por_estacao(E, X, minimo_r=365):
     eo, xo = (E >= 1) & ok, (X >= 1) & ok
     return pd.DataFrame({'vies': np.where(se > 0, 100 * np.abs(sx / np.where(se > 0, se, 1) - 1), np.nan),
                          'pod': np.where(eo.sum(1) > 0, 100 * (eo & xo).sum(1) / np.maximum(eo.sum(1), 1), np.nan),
-                         'r': A24.r_por_estacao(E, X, minimo_r), 'p99': 100 * A24.erro_p99(E, X)})
+                         'r': A24.r_por_estacao(E, X, minimo_r), 'p99': 100 * A24.erro_p99(E, X),
+                         'far': np.where(xo.sum(1) > 0, 100 * (xo & ~eo).sum(1) / np.maximum(xo.sum(1), 1), np.nan)})
 
 
 def tabela_cand(base, cand, nome_base, met):
@@ -334,6 +335,163 @@ def parte_fx(so_f=False):
     return 0
 
 
+# ================================================================ emenda 6 (04/12, regras fixadas antes no protocolo)
+def f2h(F0, F2):
+    """Ocorrência do F0, quantidade do F2: F2 só nos dias em que os dois têm ≥ 1 mm; F0 no resto."""
+    return np.where((F0 >= 1) & (F2 >= 1), F2, F0)
+
+
+def ajustar_qmf(E, X, chaves):
+    """QM com correção da frequência: limiar t da grade com a frequência de dias ≥ 1 mm das estações."""
+    out = {}
+    for ch, (ie, idias) in chaves.items():
+        e = E[np.ix_(ie, idias)].ravel()
+        x = X[np.ix_(ie, idias)].ravel()
+        ok = ~np.isnan(e) & ~np.isnan(x)
+        e, x = e[ok], x[ok]
+        if (e >= 1).sum() < 200 or (x >= 1).sum() < 200:
+            continue
+        fe, fx = (e >= 1).mean(), (x >= 1).mean()
+        t = max(float(np.quantile(x, 1 - fe)), 1.0) if fx > fe else 1.0
+        if (x >= t).sum() < 200:
+            continue
+        out[ch] = (t, np.percentile(x[x >= t], NIV_QM), np.percentile(e[e >= 1], NIV_QM))
+    return out
+
+
+def aplicar_qmf(X, regs, est_d, mapa):
+    Y = X.copy()
+    for (rg, es), (t, qx, qe) in mapa.items():
+        li, co = np.flatnonzero(regs == rg), np.flatnonzero(est_d == es)
+        b = X[np.ix_(li, co)]
+        y = np.where(np.isnan(b), np.nan, np.where(b >= t, b, 0.0))
+        sel = b >= t
+        v = b[sel]
+        yy = np.interp(v, qx, qe)
+        acima = v > qx[-1]
+        yy[acima] = v[acima] * qe[-1] / max(qx[-1], 1e-6)
+        y[sel] = yy
+        Y[np.ix_(li, co)] = y
+    return Y
+
+
+def ajustar_p95(X, chaves):
+    """p95 dos dias ≥ 1 mm da grade por chave (região, mês), na metade de escolha."""
+    out = {}
+    for ch, (ie, idias) in chaves.items():
+        x = X[np.ix_(ie, idias)].ravel()
+        x = x[~np.isnan(x) & (x >= 1)]
+        if len(x) >= 100:
+            out[ch] = float(np.percentile(x, 95))
+    return out
+
+
+def aplicar_loci95(X, regs, mes_d, par, p95):
+    """Escala do LOCI só nos dias acima do p95 (região × mês); os outros dias sem mudança."""
+    Y = X.copy()
+    for (rg, ms), (t, s) in par.items():
+        if (rg, ms) not in p95:
+            continue
+        li, co = np.flatnonzero(regs == rg), np.flatnonzero(mes_d == ms)
+        b = X[np.ix_(li, co)]
+        Y[np.ix_(li, co)] = np.where(b >= p95[(rg, ms)], np.maximum(1.0 + s * (b - t), b * 0), b)
+    return Y
+
+
+def parte_e6():
+    import d24_automaticas as A24
+    m, E, X1, F2 = carregar()
+    regs = m.regiao.to_numpy()
+    clim = m.clima.to_numpy()
+    esc = dividir(regs)
+    conf = ~esc
+    DIAS = A24.DIAS
+    est_d = np.array([A24.ESTACAO_DO_MES.get(k, 'SON') for k in DIAS.month])
+    mes_d = DIAS.month.to_numpy()
+    mes_idx = ((DIAS.year - 2000) * 12 + DIAS.month - 1).to_numpy()
+    L = [f'# Emenda 6 do D35: F2h, F2reg, QMf, QMfc, LOCI95c ({agora()}, Brasília)', '',
+         f'{len(m)} automáticas do INMET; metade de escolha {int(esc.sum())}, de conferência {int(conf.sum())} '
+         f'(semente {SEMENTE_DIV}). Regras fixadas antes de rodar (emenda 6, `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`). '
+         'Nada foi gravado no Earth Engine.', '']
+    # ---------------- F6
+    met_f = [('|viés| %', 'vies', 3.0, True), ('detecção %', 'pod', 3.0, False)]
+
+    def base_de(idx):
+        return por_estacao(E[idx], X1[idx]).assign(regiao=regs[idx], clima=clim[idx])
+    b_esc, b_conf = base_de(esc), base_de(conf)
+    q2 = tabela_cand(b_esc, por_estacao(E[esc], F2[esc]), 'F0', met_f)
+    rv = q2[(q2.estrato == 'regiao') & (q2.metrica == '|viés| %') & (q2.mudanca < 0)].valor
+    rd = q2[(q2.estrato == 'regiao') & (q2.metrica == 'detecção %') & (q2.situacao == 'veto')].valor
+    regs_f2 = sorted(set(rv) - set(rd))
+    cands = {'F2h': f2h(X1, F2), 'F2reg': np.where(np.isin(regs, regs_f2)[:, None], F2, X1)}
+    L += ['## F6. Precipitação: F2h e F2reg', '', f'F2reg: F2 em {", ".join(regs_f2) or "nenhuma região"}; F0 nas outras.', '',
+          '| Candidato | Metade | Passa? | Veredito | Correlação mediana | Alarme falso mediano |', '|---|---|---|---|---|---|']
+    escolhidos = []
+    quadros = []
+    for k, Xc in cands.items():
+        for nome_m, idx, b in (('escolha', esc, b_esc), ('conferência', conf, b_conf)):
+            pe = por_estacao(E[idx], Xc[idx])
+            q = tabela_cand(b, pe, 'F0', met_f)
+            ok, txt = passa(q, '|viés| %')
+            q.assign(teste=k, metade=nome_m).to_csv(os.path.join(SAIDA, f'E6_{k}_{nome_m[:4]}.csv'), index=False)
+            quadros.append((k, nome_m, txt, q))
+            L.append(f'| {k} | {nome_m} | {"sim" if ok else "não"} | {txt} | {np.nanmedian(pe.r):.3f} | '
+                     f'{np.nanmedian(pe.far):.1f}% |')
+            if ok and nome_m == 'escolha':
+                escolhidos.append((float(np.nanmedian(pe.r)), k))
+    far0 = np.nanmedian(b_conf.far)
+    L.append(f'| F0 (base) | conferência | - | - | {np.nanmedian(b_conf.r):.3f} | {far0:.1f}% |')
+    if escolhidos:
+        kf = max(escolhidos)[1]
+        okc = next(passa(q, '|viés| %')[0] for k, nm, _, q in quadros if k == kf and nm == 'conferência')
+        decf = f'**Entra o {kf}.**' if okc else f'**O {kf} não se confirma na conferência: fica o F0 com aviso.**'
+    else:
+        decf = '**Nenhum candidato passa na escolha: fica o F0 com aviso.**'
+    L += ['', f'**Decisão F6 (regra fixada antes):** {decf}', '']
+    for k, nm, txt, q in quadros:
+        L += [f'### {k}, metade de {nm}', '', f'Veredito: {txt}.', ''] + D.tabela_md(q) + ['']
+    # ---------------- X6
+    tr_d = DIAS.year <= 2012
+    te_d = DIAS.year >= 2013
+    ch_es = {(r, s_): (np.flatnonzero(esc & (regs == r)), np.flatnonzero(tr_d & (est_d == s_)))
+             for r in A24.REGIOES for s_ in ('DJF', 'MAM', 'JJA', 'SON')}
+    ch_ms = {(r, k): (np.flatnonzero(esc & (regs == r)), np.flatnonzero(tr_d & (mes_d == k)))
+             for r in A24.REGIOES for k in range(1, 13)}
+    QM = aplicar_qm(X1, regs, est_d, ajustar_qm(E, X1, None, None, ch_es))
+    QMf = aplicar_qmf(X1, regs, est_d, ajustar_qmf(E, X1, ch_es))
+    L95 = aplicar_loci95(X1, regs, mes_d, ajustar_loci(E, X1, ch_ms), ajustar_p95(X1, ch_ms))
+    cx = {'QMc': conservar_mes(X1, QM, mes_idx), 'QMf': QMf, 'QMfc': conservar_mes(X1, QMf, mes_idx),
+          'LOCI95c': conservar_mes(X1, L95, mes_idx)}
+    Ec, X1c = E[conf][:, te_d], X1[conf][:, te_d]
+    base = por_estacao(Ec, X1c).assign(regiao=regs[conf], clima=clim[conf])
+    met_x = [('erro do p99 %', 'p99', 3.0, True), ('|viés| %', 'vies', 3.0, True)]
+    L += ['## X6. Extremos (ajuste: escolha, 2000–2012; medida: conferência, 2013–2026)', '',
+          '| Candidato | Erro do p99: X1 → candidato | Queda relativa | \\|viés\\| mensal | Correlação | Alarme falso | Veredito D35 | Passa? |',
+          '|---|---|---|---|---|---|---|---|']
+    passam, qx = [], []
+    for k, Xc in cx.items():
+        pc = por_estacao(Ec, Xc[conf][:, te_d])
+        q = tabela_cand(base, pc, 'X1', met_x)
+        ok, txt = passa(q, 'erro do p99 %')
+        p0, p1 = float(np.nanmedian(base.p99)), float(np.nanmedian(pc.p99))
+        r0, r1 = float(np.nanmedian(base.r)), float(np.nanmedian(pc.r))
+        v0, v1 = float(np.nanmedian(base.vies)), float(np.nanmedian(pc.vies))
+        ok = ok and p1 <= 0.9 * p0 and r1 >= r0 - 0.02
+        L.append(f'| {k} | {p0:.1f}% → {p1:.1f}% | {100 * (1 - p1 / p0):.1f}% | {v0:.1f}% → {v1:.1f}% | {r0:.3f} → {r1:.3f} | '
+                 f'{np.nanmedian(base.far):.1f}% → {np.nanmedian(pc.far):.1f}% | {txt} | {"sim" if ok else "não"} |')
+        q.assign(teste=k).to_csv(os.path.join(SAIDA, f'E6_X_{k}.csv'), index=False)
+        qx.append((k, txt, q))
+        if ok:
+            passam.append((p1, k))
+    decx = f'**Entra o {min(passam)[1]}.**' if passam else '**Nenhum candidato passa: fica o X1 com aviso.**'
+    L += ['', f'**Decisão X6 (regra fixada antes; o QMc conta):** {decx}', '']
+    for k, txt, q in qx:
+        L += [f'### {k}', '', f'Veredito: {txt}.', ''] + D.tabela_md(q) + ['']
+    open(os.path.join(SAIDA, 'E6_F_X.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    print('\n'.join(L), flush=True)
+    return 0
+
+
 # ================================================================ testes sintéticos
 def sintetico():
     regs = np.array(['Norte'] * 10 + ['Sul'] * 10)
@@ -361,11 +519,24 @@ def sintetico():
     b = pd.DataFrame({'gauge_region': ['a'] * 6 + ['b'] * 6, 'vies_M0': [10] * 12, 'vies_M2': [20] * 6 + [5] * 6,
                       'kge_M0': [0.5] * 12, 'kge_M2': [0.6] * 12})
     assert [r for r, *_ in recuo_regioes(b)] == ['a']
-    print('sintético dos tratamentos (F2o, QM, QMc, LOCI, recuo do M2): ok', flush=True)
+    # emenda 6
+    assert np.allclose(f2h(np.array([[0.0, 2.0, 5.0, 3.0]]), np.array([[4.0, 0.5, 6.0, 2.0]])), [[0.0, 2.0, 6.0, 2.0]])
+    Xg = X + 0.8 * (rng.random((n, nd)) < 0.5)                      # grade com dias chuvosos demais
+    mf = aplicar_qmf(Xg, rg, es, ajustar_qmf(E, Xg, {('Sul', 'DJF'): (np.arange(20), np.arange(nd))}))
+    fe, ff, fg = (E[20:] >= 1).mean(), (mf[20:] >= 1).mean(), (Xg[20:] >= 1).mean()
+    assert abs(ff - fe) < abs(fg - fe) and abs(ff - fe) < 0.05, ('QMf acerta a frequência', fe, ff, fg)
+    vq = abs(np.nansum(Y[20:]) / np.nansum(E[20:]) - 1)
+    Yg = aplicar_qm(Xg, rg, es, ajustar_qm(E, Xg, None, None, {('Sul', 'DJF'): (np.arange(20), np.arange(nd))}))
+    assert abs(np.nansum(mf[20:]) / np.nansum(E[20:]) - 1) < abs(np.nansum(Yg[20:]) / np.nansum(E[20:]) - 1), 'QMf tem menos viés que o QM'
+    p95 = ajustar_p95(X, {('Sul', 1): (np.arange(20), np.arange(nd))})
+    Z95 = aplicar_loci95(X, rg, np.ones(nd, int), par, p95)
+    baixo = X < p95[('Sul', 1)]
+    assert np.allclose(Z95[baixo], X[baixo], equal_nan=True), 'LOCI95 não mexe abaixo do p95'
+    print('sintético dos tratamentos (F2o, QM, QMc, LOCI, recuo do M2, F2h, QMf, LOCI95): ok', flush=True)
 
 
 if __name__ == '__main__':
     sintetico()
     if os.environ.get('TRAT_SINTETICO') != '1':
         parte = (sys.argv[1] if len(sys.argv) > 1 else 'M').upper()
-        sys.exit(parte_m() if parte == 'M' else parte_fx(so_f=(parte == 'F')))
+        sys.exit(parte_m() if parte == 'M' else parte_e6() if parte == 'E6' else parte_fx(so_f=(parte == 'F')))

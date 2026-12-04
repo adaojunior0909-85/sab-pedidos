@@ -445,6 +445,10 @@ TAREFAS += [
     {'id': 'sab_v2_f2_escolha', 'nome': 'SAB_V2: quadros da escolha do F2/F2o/F2r por região e clima (só saída)',
      'cmd': PY + ['pesquisa/sab_v2/d35_tratamentos.py', 'F'], 'min': 90, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_sab_v2/TRATAMENTO_F2_ESCOLHA.md'},
+    # [04/12 ~07h45] emenda 6 do D35 (regras fixadas antes): F2h, F2reg, QMf, QMfc, LOCI95c. Só leitura.
+    {'id': 'sab_v2_e6', 'nome': 'SAB_V2: emenda 6 (F2h, F2reg, QMf, QMfc, LOCI95c), escolha e conferência separadas',
+     'cmd': PY + ['pesquisa/sab_v2/d35_tratamentos.py', 'E6'], 'min': 120, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_sab_v2/E6_F_X.md'},
     # [04/12 ~02h20] gravação da V1.8 no SAB_V1 (rotinas/gravacao/gravar_v18.py), PREPARADA: o ensaio só lê; backup,
     # conferência do backup e troca param sozinhos sem o "pode gravar" (rotinas/gravacao/AUTORIZACAO_GRAVAR_V18.txt),
     # sem o backup conferido e sem o motor diário aceitando a V1.8 (sab-motor V1.7b). Fora da janela do motor.
