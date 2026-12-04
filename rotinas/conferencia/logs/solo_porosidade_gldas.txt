@@ -238,3 +238,96 @@ Traceback (most recent call last):
     raise _translate_cloud_exception(e)  # pylint: disable=raise-missing-from
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ee.ee_exception.EEException: User memory limit exceeded.
+
+===== 04/12/2026 01:12 (Brasília), tentativa 1 =====
+código: commit 278fa5c4b45f6960d74e10338575023d0f294ed3 | earthengine-api 1.7.51 | Python 3.12.16
+sintético da conferência da porosidade e do GLDAS: ok
+   porosidade da grade: 200 de 2000 pontos
+   porosidade da grade: 400 de 2000 pontos
+   porosidade da grade: 600 de 2000 pontos
+   porosidade da grade: 800 de 2000 pontos
+   porosidade da grade: 1000 de 2000 pontos
+   porosidade da grade: 1200 de 2000 pontos
+   porosidade da grade: 1400 de 2000 pontos
+   porosidade da grade: 1600 de 2000 pontos
+   porosidade da grade: 1800 de 2000 pontos
+   porosidade da grade: 2000 de 2000 pontos
+   GLDAS 1961: 23940 valores
+   GLDAS 1962: 23940 valores
+   GLDAS 1963: 23940 valores
+   GLDAS 1964: 23940 valores
+   GLDAS 1965: 23940 valores
+   GLDAS 1966: 23940 valores
+   GLDAS 1967: 23940 valores
+   GLDAS 1968: 23940 valores
+   GLDAS 1969: 23940 valores
+   GLDAS 1970: 23940 valores
+   GLDAS 1971: 23940 valores
+   GLDAS 1972: 23940 valores
+   GLDAS 1973: 23940 valores
+   GLDAS 1974: 23940 valores
+   GLDAS 1975: 23940 valores
+   GLDAS 1976: 23940 valores
+   GLDAS 1977: 23940 valores
+   GLDAS 1978: 23940 valores
+   GLDAS 1979: 23940 valores
+   GLDAS 1980: 23940 valores
+   GLDAS 1981: 23940 valores
+   GLDAS 1982: 23940 valores
+   GLDAS 1983: 23940 valores
+   GLDAS 1984: 23940 valores
+   GLDAS 1985: 23940 valores
+   GLDAS 1986: 23940 valores
+   GLDAS 1987: 23940 valores
+   GLDAS 1988: 23940 valores
+   GLDAS 1989: 23940 valores
+   GLDAS 1990: 23940 valores
+   GLDAS 1991: 23940 valores
+   GLDAS 1992: 23940 valores
+   GLDAS 1993: 23940 valores
+   GLDAS 1994: 23940 valores
+   GLDAS 1995: 23940 valores
+   GLDAS 1996: 23940 valores
+   GLDAS 1997: 23940 valores
+   GLDAS 1998: 23940 valores
+   GLDAS 1999: 23940 valores
+   GLDAS 2000: 23940 valores
+   GLDAS 2001: 23940 valores
+   GLDAS 2002: 23940 valores
+   GLDAS 2003: 23940 valores
+   GLDAS 2004: 23940 valores
+   GLDAS 2005: 23940 valores
+   GLDAS 2006: 23940 valores
+   GLDAS 2007: 23940 valores
+   GLDAS 2008: 23940 valores
+   GLDAS 2009: 23940 valores
+   GLDAS 2010: 23940 valores
+   GLDAS 2011: 23940 valores
+   GLDAS 2012: 23940 valores
+   GLDAS 2013: 23940 valores
+   GLDAS 2014: 23940 valores
+   GLDAS 2015: 23940 valores
+   GLDAS 2016: 23940 valores
+   GLDAS 2017: 23940 valores
+   GLDAS 2018: 23940 valores
+   GLDAS 2019: 23940 valores
+   GLDAS 2020: 23964 valores
+   GLDAS 2021: 23940 valores
+   GLDAS 2022: 23940 valores
+   GLDAS 2023: 23940 valores
+   GLDAS 2024: 23940 valores
+   GLDAS 2025: 23940 valores
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/conferir_porosidade_gldas.py", line 230, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/conferir_porosidade_gldas.py", line 174, in main
+    d['U0T_grade'] = np.minimum(d.U0, d.por_grade)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/generic.py", line 2006, in __array_ufunc__
+    return arraylike.array_ufunc(self, ufunc, method, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/arraylike.py", line 438, in array_ufunc
+    result = getattr(ufunc, method)(*inputs, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '<=' not supported between instances of 'float' and 'NoneType'
