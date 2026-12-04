@@ -382,3 +382,34 @@ metades de conferência dos itens F e X já foram lidas para os candidatos das e
 - **Saídas:** `pesquisa/resultados_sab_v2/E7_*.md` e `.csv`; comparativo único em `registro/COMPARATIVO_TRATAMENTOS_2026-12-04.md`
   (cópia em `/mnt/project-files/resultados/`); inventário `registro/TRATAMENTOS_POR_PONTO.md` atualizado.
 - **O que esta emenda não faz:** não grava nada, não muda a V1.8, nem o motor, nem decisões anteriores fora dos itens.
+
+## Emenda 8 (04/12/2026, ~10h55 de Brasília): as outras pioras (todas as variáveis e métricas), regras fixadas antes
+
+Pedido do responsável (04/12, 10h43): "Preciso que análise todos as outras variações que pioraram também". Varredura
+feita antes desta emenda (só leitura): comparei E0 × V18S em `resultados_cascata/METRICAS_COMPLETAS.csv` (todas as
+variáveis, fontes, escalas e regiões; piora = |viés| ou viés +1 ponto, r/KGE/NSE −0,02, RMSE/MAE +2%) e as fichas da
+`V18S.md`. Pioras que ainda não tinham tratamento: (1) precipitação **diária** no Nordeste, Centro-Oeste e Sul (MAE,
+RMSE e NSE pioram com o fator da V1.8, embora o total do mês melhore no NE e CO); (2) escoamento: 57 de 240 bacias
+pioram na V1.8 (as piores no Parnaíba, códigos 33…) e o NSE mensal do Nordeste cai −0,30 → −0,60. Sem piora a tratar:
+radiação (igual), ETo (melhora; c:82690 +3,3 e mês 9 +0,8 abaixo da margem), temperaturas e umidade relativa (a V1.8 não
+muda; a K19 mostra o EQM melhorando as cinco variáveis). Valem as emendas 1, 2, 5, 6 e 7. **Nada é gravado.**
+
+- **Item P8 (precipitação diária na V1.8; convencionais do D25, 2026, diário; metades por região, semente 20261204;
+  regiões em que a V1.8 muda: Nordeste, Centro-Oeste, Sul):** candidatos contra a V18S, todos com o mesmo total de
+  cada estação-mês da V18S exceto o Pλ:
+  - **Pλ** = efeito do fator pela metade (V1.7 × (V18S ÷ V1.7)^0,5, dia a dia);
+  - **Pa** = a mudança do mês da V18S somada em partes iguais aos dias com V1.7 ≥ 1 mm (se o mês não tiver dia
+    chuvoso, fica a V18S; nunca abaixo de 0);
+  - **Pt** = a mudança do mês aplicada só aos dias com V1.7 ≥ 10 mm, por fator que conserva o total do mês da V18S (sem
+    dia ≥ 10 mm, fica a V18S).
+  Métricas por estação: MAE diário (margem 0,1 mm/dia), NSE diário (margem 0,05), |viés| mensal (margem 3 pontos).
+  Regra: em cada metade, A no MAE diário do conjunto das três regiões e sem veto (região) no MAE, NSE ou |viés|; entra o
+  que passa nas duas metades com o menor MAE na conferência; empate (≤ 0,02 mm/dia) → o mais simples (Pλ, Pa, Pt).
+  Ressalva: as convencionais entraram na calibração da V1.8 (não independentes); o resultado é para a V1.9.
+- **Item B8 (escoamento da V1.8; 240 bacias de 2026, total do período):** metades de bacias por região (semente
+  20261204). Candidato **Br** = recuo para a V1.7 nas regiões hidrográficas (≥ 3 bacias na metade de escolha) em que a
+  mediana do |viés| piora > 3 pontos na metade de escolha; **Bλ** = efeito da V1.8 pela metade nessas mesmas regiões.
+  Regra: na conferência, as regiões tratadas (juntas) melhoram o |viés| com IC inteiro do lado bom contra a V18S e o
+  Brasil não tem veto; entre os dois, o de menor |viés| nas regiões tratadas. O NSE mensal do Nordeste pede a série
+  mensal das bacias (cache da fila): fica registrado, sem rodada aqui.
+- **O que esta emenda não faz:** não grava nada, não muda a V1.8 que será gravada hoje (decisão das 10h42) nem o motor.
