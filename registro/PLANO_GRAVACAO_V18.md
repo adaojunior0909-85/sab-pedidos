@@ -42,3 +42,38 @@ Os scripts que rodam no período inteiro ainda não existem; os estudos de orige
 Toda tarefa da fila comenta na issue #25 ao terminar ou falhar (mencionando o responsável). O vigia das cadeias
 (`rotinas/conferencia/vigia_fila.py`, a cada 3 h pela `rotina_encadear.yml`) avisa cadeia parada ou rodada travada e
 chama de novo a cadeia parada (até 3 vezes em 24 h).
+
+## 6. PRONTO PARA A NOITE (04/12/2026, ~02h30; preparado, NADA executado)
+
+**Descoberta importante:** o motor diário V1.7 refaz sozinho todo dia provisório com versão diferente da dele
+(`status_dia` do 05b: "provisórios acompanham sempre a versão atual"). Se a troca fosse feita com o motor V1.7, na noite
+seguinte (23h07) ele regravaria todos os dias V1.8 como V1.7. Por isso a troca só roda com o motor **V1.7b** no ar.
+
+**O que foi preparado:**
+- `rotinas/gravacao/gravar_v18.py` (sab-pedidos): `ensaio` (só lê) → `backup` → `conferir_backup` → `trocar`, e `voltar`
+  para desfazer. Travas: "pode gravar" (arquivo `rotinas/gravacao/AUTORIZACAO_GRAVAR_V18.txt`, 1ª linha `pode gravar`),
+  backup conferido, motor aceitando a V1.8 (lê o `rodar_motor.py` do sab-motor), só ids `SAB_2026_*` (histórico nunca),
+  só os dias que ainda estão como foram congelados (provisória ERA5, V1.7). Testes: `testes/teste_gravar_v18.py`.
+- Tarefas na fila: `gravar_v18_ensaio` (só lê; rodada de conferência já disparada), `gravar_v18_backup`,
+  `gravar_v18_conferir_backup`, `gravar_v18` (fora da janela do motor). Depois do `gravar_v18` ok, o encadeamento
+  dispara `conferencia_v18_gravada,k16` (agora só nos dias trocados).
+- **sab-motor, PR em rascunho "Motor V1.7b"**: as mesmas contas da V1.7, mas mantém os dias provisórios V1.8
+  (`ALGORITMOS_PROVISORIOS_ACEITOS`). SHA-256 novo, lançador 2026.12.04, testes ok. Juntar não muda nada enquanto não
+  houver dia V1.8 no SAB_V1.
+
+**O que a V1.8 cobre e o que não cobre:** troca os ~327 dias provisórios ERA5 de 2026 congelados em 23/11 (os do
+SAB_SIM/V18S, já medidos contra ANA, INMET e SMAP). Os dias novos depois do congelamento e a previsão continuam saindo
+na V1.7 até o motor V1.8 (as correções da V18S portadas para dentro do motor: fator da precipitação por região com
+interpolação diária e transição suave, vento do Nordeste, ETo refeita, escoamento E3 + R2). O motor V1.8 é trabalho
+próprio (com simulação e prévia antes, como manda o README do sab-motor). A coluna `Versao_Algoritmo` mostra a versão de
+cada dia.
+
+**Passo a passo da noite (na ordem; cada passo é seu):**
+1. Ler `rotinas/gravacao/GRAVAR_V18.md` (resultado do ensaio: quantos dias, amostra igual à E0, motor).
+2. Juntar o PR do sab-motor (V1.7b) na `main` do sab-motor.
+3. Dar o "pode gravar": criar `rotinas/gravacao/AUTORIZACAO_GRAVAR_V18.txt` no branch validacoes-2 com a 1ª linha
+   `pode gravar` (ou pedir ao Claude, que cria com o seu nome, data e a mensagem).
+4. Disparar a cadeia `so=gravar_v18_backup,gravar_v18_conferir_backup,gravar_v18` (Actions → Rotina - Conferência
+   final (fila) → Run workflow) ou pedir ao Claude. Ela avisa na issue #25 a cada passo; a conferência e a K16 vêm sozinhas.
+5. Com a conferência ok: juntar o PR #30 (precipitação no lugar de chuva) e colar o painel `_PRONTO` no Code Editor.
+6. Se algo der errado: `gravar_v18.py voltar` (copia de volta da cópia de segurança; precisa do mesmo "pode gravar").

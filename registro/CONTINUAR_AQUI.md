@@ -29,6 +29,13 @@
 
 **04/12 ~00h56 (responsável):** página nova já colada no Apps Script e nome no Zenodo feito. **Decidido: a V1.8 entra com aviso para a precipitação do Sul** (contra os pluviômetros independentes da ANA, viés mensal −3,8% → +5,7%; |viés| mediano por estação 17,1% → 15,5%; KGE 0,50 igual); "pode seguir" também para montar a conferência ANA/INMET + K16 da V1.8 gravada e começar os testes do D35 do SAB_V2 (M2, F2, extremos, umidade do solo), sem gravar no SAB_V1/V2.
 
+**04/12 ~02h30: gravação da V1.8 pronta para a decisão da noite (nada executado).** Passo a passo em
+`registro/PLANO_GRAVACAO_V18.md` §6: ler o ensaio (`rotinas/gravacao/GRAVAR_V18.md`) → juntar o PR #5 do sab-motor
+(motor V1.7b, que não desfaz os dias V1.8) → "pode gravar" (`rotinas/gravacao/AUTORIZACAO_GRAVAR_V18.txt`) → cadeia
+`gravar_v18_backup,gravar_v18_conferir_backup,gravar_v18` → conferência + K16 sozinhas → PR #30. A V1.8 troca os ~327
+dias ERA5 congelados em 23/11; os dias seguintes e a previsão seguem V1.7 até o motor V1.8 (trabalho próprio, ainda não
+feito).
+
 **04/12 ~01h58: decisões do SAB_V2 e fila do dia (o responsável só volta à noite):**
 - **Decidido (01h29):** M2 e F2 entram no SAB_V2 pelo D35 (adotado depois de ver os resultados; pelas réguas antigas
   ficariam M0 e F0), com tratamento individual do que piora; U0T fora; extremos esperam QM/LOCI. Regras fixadas antes na

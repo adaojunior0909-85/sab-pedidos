@@ -28,6 +28,13 @@ def main():
     n_pts = int(os.environ.get('CONF_PONTOS', '300'))
     v18 = ee.ImageCollection(f'{S.SIM}/V18S')
     ids = sorted(v18.aggregate_array('system:index').getInfo())
+    # [04/12] só os dias que a gravação trocou (rotinas/gravacao/estado_gravar_v18.json): os dias de previsão do V18S
+    # (congelados em 23/11) já foram refeitos pelo motor e não são comparáveis
+    arq_est = os.path.join(RAIZ, 'rotinas', 'gravacao', 'estado_gravar_v18.json')
+    if os.path.exists(arq_est):
+        trocados = {o[-8:] for o in json.load(open(arq_est)).get('trocados', [])}
+        if trocados:
+            ids = [i for i in ids if i[-8:] in trocados]
     v1 = ee.ImageCollection(sp.SAB).filterDate('2026-01-01', '2027-01-01')
     v1_ids = {i[-8:]: i for i in v1.aggregate_array('system:index').getInfo()}
     os.makedirs(SAIDA, exist_ok=True)
