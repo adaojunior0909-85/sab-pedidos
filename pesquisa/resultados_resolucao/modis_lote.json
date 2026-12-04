@@ -3,7 +3,8 @@
   "id": "726MXIHAKDEGKW67PKXBV63W",
   "inicio": "04/12 01:42",
   "situacao": "FAILED",
-  "erro": "Execution failed; out of memory."
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_terra_lst_2003_09_grade": {
   "id": "NN52COUDC7VKZU4LOBYWGIGD",
@@ -14,7 +15,8 @@
   "id": "27KJHZDGPF66XCX237P2SM2T",
   "inicio": "04/12 01:42",
   "situacao": "FAILED",
-  "erro": "Execution failed; out of memory."
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_terra_lst_2005_09_grade": {
   "id": "7VKDWSBD6KCHWGH2CQS32SCB",
@@ -25,7 +27,8 @@
   "id": "CRIV4HHUVPT3HXZ7ZWRL5S7Y",
   "inicio": "04/12 01:42",
   "situacao": "FAILED",
-  "erro": "Execution failed; out of memory."
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_terra_lst_2007_10_grade": {
   "id": "MNE7HIPKX6GAYH3ASXUR47K5",
@@ -36,7 +39,8 @@
   "id": "W74NECWCTDGPKDLKM44TPPUK",
   "inicio": "04/12 01:42",
   "situacao": "FAILED",
-  "erro": "Execution failed; out of memory."
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_terra_lst_2009_10_grade": {
   "id": "WAOTEVQVA23IKB76IY7LCVSA",
@@ -47,7 +51,8 @@
   "id": "YQWIPQJUPC2E7MFTSOK4BTGZ",
   "inicio": "04/12 01:42",
   "situacao": "FAILED",
-  "erro": "Execution failed; out of memory."
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_terra_lst_2011_10_grade": {
   "id": "VQCCHPFBNLSJQ5E4U56NNM5H",
@@ -58,7 +63,8 @@
   "id": "O6SE4O5EKEHXQ53GGR2BAAUP",
   "inicio": "04/12 01:42",
   "situacao": "FAILED",
-  "erro": "Execution failed; out of memory."
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_terra_lst_2013_10_grade": {
   "id": "FTAZUMYQZKYSWSK5ETS2TDFT",
@@ -69,7 +75,8 @@
   "id": "Y6XTTBEKZXFKCPKXEF6DIK7N",
   "inicio": "04/12 01:42",
   "situacao": "FAILED",
-  "erro": "Execution failed; out of memory."
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_terra_lst_2016_09_grade": {
   "id": "MM2BSQVM3NQZI3QK47R2N5KH",
@@ -80,7 +87,8 @@
   "id": "V5G3ZJCCPTCVJSAMNUEXTJTC",
   "inicio": "04/12 01:42",
   "situacao": "FAILED",
-  "erro": "Execution failed; out of memory."
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_terra_lst_2018_09_grade": {
   "id": "OPPH6IDM5WNR3SHJYQXXZSV3",
@@ -91,7 +99,8 @@
   "id": "3DBRAY7ZHNP552U6LPBKZVKK",
   "inicio": "04/12 01:42",
   "situacao": "FAILED",
-  "erro": "Execution failed; out of memory."
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_terra_lst_2020_09_grade": {
   "id": "CG3UCBEVOIPH47TMORYVYJCN",
@@ -102,7 +111,8 @@
   "id": "PKBICS3JNCOVEJCX5N2K4VXI",
   "inicio": "04/12 01:42",
   "situacao": "FAILED",
-  "erro": "Execution failed; out of memory."
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_terra_lst_2022_09_grade": {
   "id": "H3TAW23AAMXDEV5KODBZETRI",
@@ -113,7 +123,8 @@
   "id": "RJ3VYNMRSUAOCCLTDIOOSIPB",
   "inicio": "04/12 01:42",
   "situacao": "FAILED",
-  "erro": "Execution failed; out of memory."
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_terra_lst_2024_10_grade": {
   "id": "AVIPISZURI5DABTFFE7R25BM",
@@ -124,7 +135,8 @@
   "id": "R7WA63PGNHP4AK4NIOLSNC76",
   "inicio": "04/12 01:42",
   "situacao": "FAILED",
-  "erro": "Execution failed; out of memory."
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_terra_lst_2026_10_grade": {
   "id": "NUHPNUUJJQUBI2W7Z4ZDNW4P",
@@ -134,7 +146,9 @@
  "RES_modis_mod16_et_2016_01_nativa": {
   "id": "2ZARYT6R4LEFMSDDQA4HSLZT",
   "inicio": "04/12 01:42",
-  "situacao": "RUNNING"
+  "situacao": "FAILED",
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_mod16_et_2016_01_grade": {
   "id": "YDAVFBNABM74DCGS3D3WPAJW",
@@ -144,111 +158,2049 @@
  "RES_modis_mod16_et_2016_07_nativa": {
   "id": "3HJK32VHGPUHOAK6BYYABBGY",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "FAILED",
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_mod16_et_2016_07_grade": {
   "id": "7FP2FBD2AYQ5SU2V6B5LMMVS",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "COMPLETED"
  },
  "RES_modis_mod16_et_2017_02_nativa": {
   "id": "IXIXAQVKK7UGWWAXGQV44RUJ",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "FAILED",
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_mod16_et_2017_02_grade": {
   "id": "N66BV3G5UYJKBICKEI2QRZZT",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "COMPLETED"
  },
  "RES_modis_mod16_et_2017_08_nativa": {
   "id": "NRL3RFS6UGYVBK6SFYOONYDY",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "FAILED",
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_mod16_et_2017_08_grade": {
   "id": "RZFE5MDJWLZ5BYRUMICVR6TT",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "COMPLETED"
  },
  "RES_modis_mod16_et_2018_03_nativa": {
   "id": "NEDUSF2UVX3PMITG275YX7TN",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "FAILED",
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_mod16_et_2018_03_grade": {
   "id": "24JUPIQPF3M5IVGAPRHTQKKE",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "COMPLETED"
  },
  "RES_modis_mod16_et_2018_09_nativa": {
   "id": "JDCEDGXW7AVNQL5X6G7IJMIC",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "FAILED",
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_mod16_et_2018_09_grade": {
   "id": "IF4I3IGB5OX3S3MMNL6G4IE7",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "COMPLETED"
  },
  "RES_modis_mod16_et_2019_04_nativa": {
   "id": "HGWJVAANMUH46HOBCGUSNEFI",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "FAILED",
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_mod16_et_2019_04_grade": {
   "id": "4UUHEOMUX76ZGH3UBX6RDSKU",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "COMPLETED"
  },
  "RES_modis_mod16_et_2019_10_nativa": {
   "id": "ID4Z2VWXJMI2YS6IF6LK4OVZ",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "FAILED",
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_mod16_et_2019_10_grade": {
   "id": "SJJHEEWE5VGWQAQMQAJ6VYN6",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "COMPLETED"
  },
  "RES_modis_mod16_et_2020_05_nativa": {
   "id": "Y5DB4WOANNBX3ZT5NRGR7X3E",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "FAILED",
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_mod16_et_2020_05_grade": {
   "id": "5SDAC4G2RGZVKNXKCHHSVSVV",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "COMPLETED"
  },
  "RES_modis_mod16_et_2020_11_nativa": {
   "id": "OVA75M34PZLE3PTPCZY5OLBV",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "FAILED",
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_mod16_et_2020_11_grade": {
   "id": "IPTIUWJFYTKE2HCO5LW5TP46",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "COMPLETED"
  },
  "RES_modis_mod16_et_2021_06_nativa": {
   "id": "AXBMSPFTTXXX76ISSUHN7DD4",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "FAILED",
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_mod16_et_2021_06_grade": {
   "id": "OG5ZLZM2YDBJWFI4N24KL3ZN",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "COMPLETED"
  },
  "RES_modis_mod16_et_2021_12_nativa": {
   "id": "VVGXX6VBEHSVT4533VN5SSA3",
   "inicio": "04/12 01:42",
-  "situacao": "READY"
+  "situacao": "FAILED",
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
  },
  "RES_modis_mod16_et_2021_12_grade": {
   "id": "I5HOPDZZ3RVD6OKO4VIHR7RH",
   "inicio": "04/12 01:42",
+  "situacao": "COMPLETED"
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p01": {
+  "id": "KLQYGPWGOGFWKLKYK2NM2X43",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "FAILED",
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p02": {
+  "id": "MWLDJ7WFGZCBMJZWYHNK3URK",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "FAILED",
+  "erro": "Execution failed; out of memory.",
+  "dividida": true
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p03": {
+  "id": "4NNTWKC66N6YWGYM227QLCOU",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "RUNNING"
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p04": {
+  "id": "EQP2AC3UUBSBRIKQAKSDNYTL",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "RUNNING"
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p05": {
+  "id": "S6XBF6CFYUW5GQJ5QABHY737",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p06": {
+  "id": "QCWUA6H5ZS6OXMS5ZTABCJ2L",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p07": {
+  "id": "H4MJQDHARRAGWEJLECRO64QN",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2005_09_nativa_p01": {
+  "id": "PQJ4L6CCVGWIOLFBV2WY7UQF",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2005_09_nativa_p02": {
+  "id": "HRCYXFFSHY5IJEM4EUMVBOBH",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2005_09_nativa_p03": {
+  "id": "JRHV67B2XAZNJTUVKHR2ACGR",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2005_09_nativa_p04": {
+  "id": "5B55JQCDELXMCB54FVBUOESD",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2005_09_nativa_p05": {
+  "id": "2KH52JWGO2OEYYKPII3KHQ7U",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2005_09_nativa_p06": {
+  "id": "SCRUVC6UU2QQUVWTUO4NZ5GQ",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2005_09_nativa_p07": {
+  "id": "L3OGQNCUS6MBETHHFT74UPMZ",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2007_10_nativa_p01": {
+  "id": "MQ5JK4PBCOS7BRVEOV425DPR",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2007_10_nativa_p02": {
+  "id": "MKDDFOVKDEHBZ3BYIWBBETSG",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2007_10_nativa_p03": {
+  "id": "C33GEJJKOTZO6U7S5QKESVB2",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2007_10_nativa_p04": {
+  "id": "2AAFQKSPPI2I2TZ575FLPMRX",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2007_10_nativa_p05": {
+  "id": "4KR7FKO4TUL57PDBLL325NDT",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2007_10_nativa_p06": {
+  "id": "CKRERNOLQYYMBXY4TLWEZYZJ",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2007_10_nativa_p07": {
+  "id": "P2YKBMNRBFDRJMJFLGHQ3JRF",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2009_10_nativa_p01": {
+  "id": "ZZYHD4KJTVB2KFD27QIQ6QOK",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2009_10_nativa_p02": {
+  "id": "YP3Y4EEJHZI4NO7UV5HM4PEY",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2009_10_nativa_p03": {
+  "id": "FCXCQBGFVECYWQS3ZFDH43AJ",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2009_10_nativa_p04": {
+  "id": "TOYRAAHPIFSX7NYV4K2FET4L",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2009_10_nativa_p05": {
+  "id": "AY7WZVLET75DGYXKYE4ENOH5",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2009_10_nativa_p06": {
+  "id": "FRJTMURTRYRA5AJGDH2BMYFD",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2009_10_nativa_p07": {
+  "id": "FF2CWUSXKQSMZ5ES4MVPTJLP",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2011_10_nativa_p01": {
+  "id": "3PF3IPVZ64LDGX3WYJBGWPZ6",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2011_10_nativa_p02": {
+  "id": "VQMBJGJY2R3UA5CP4XE67ZIB",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2011_10_nativa_p03": {
+  "id": "RO4R23Z4BARY4642ANOJZD6X",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2011_10_nativa_p04": {
+  "id": "OOASGAX5P22OLZGWFBQNJBY7",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2011_10_nativa_p05": {
+  "id": "DZIZD4JJZJADOV6ZXR6LOQCD",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2011_10_nativa_p06": {
+  "id": "HY3RM7776MYPXV3E4WNIDPZN",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2011_10_nativa_p07": {
+  "id": "BBCYQFRWWR7NLQBA3SVB56RH",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2013_10_nativa_p01": {
+  "id": "CPUOOMPLAFMCTPZC3KVYCZIJ",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2013_10_nativa_p02": {
+  "id": "MDVS2M62CURBYTCO2MQEJC3D",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2013_10_nativa_p03": {
+  "id": "PHCA3LZYTMYXYQVIXKBH6FO7",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2013_10_nativa_p04": {
+  "id": "AAKU7BSYZPTPWLQG6FBYAPSQ",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2013_10_nativa_p05": {
+  "id": "JQGFZHE4CZIK6RDFDE4KJJGD",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2013_10_nativa_p06": {
+  "id": "UBV2SOPDKFIMD47GEPTQQ5FF",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2013_10_nativa_p07": {
+  "id": "ZKXPP4HCTC3CFYR7SBN3CHEL",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2016_09_nativa_p01": {
+  "id": "IF5EMBHTPAXWGLI3FYYAWWCG",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2016_09_nativa_p02": {
+  "id": "CTFAME6X65PMTWYSDYK5MVFN",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2016_09_nativa_p03": {
+  "id": "65CBRFXVFTDKTZZBS5E567CX",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2016_09_nativa_p04": {
+  "id": "N2DIPGJKBYTFQORLTDLZ53DX",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2016_09_nativa_p05": {
+  "id": "L7VLUTULFCZIXIYQVSI42FHB",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2016_09_nativa_p06": {
+  "id": "SKOCKUTBBMZCEN7EJZGGWWCL",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2016_09_nativa_p07": {
+  "id": "67HGKNZNQHS5MYDNPVSIFRDJ",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2018_09_nativa_p01": {
+  "id": "Z5W4B2AVAOO2TLJCFO5PLMCC",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2018_09_nativa_p02": {
+  "id": "S7DMWJZIIZ43UKLOOGDS3MF3",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2018_09_nativa_p03": {
+  "id": "FFM4KEGWK7AVSEIIUBA2SJDB",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2018_09_nativa_p04": {
+  "id": "PHKTD43TSDP3QNP4RANW7VM5",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2018_09_nativa_p05": {
+  "id": "BWKWFK36X5BKCXBEI6LWDRXH",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2018_09_nativa_p06": {
+  "id": "M6ARZI6ICJ6U37MA5R2C6THN",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2018_09_nativa_p07": {
+  "id": "2ZGV7UF4VZF72BADEOCYD5W4",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2020_09_nativa_p01": {
+  "id": "AYH7K2RZ4R35X767TABQNLUY",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2020_09_nativa_p02": {
+  "id": "GST3VZ2PBL3ZCQPXOGOADLAS",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2020_09_nativa_p03": {
+  "id": "YT5ZP7YOFEY3MJBOX7XT4PYP",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2020_09_nativa_p04": {
+  "id": "3QK67YMLG7ROIUPQJ2XJRCMI",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2020_09_nativa_p05": {
+  "id": "ZD6IFUHQVQSIDLBC5RS7RG5V",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2020_09_nativa_p06": {
+  "id": "VCFUGVMSCVKKTOLLVGIDBYVZ",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2020_09_nativa_p07": {
+  "id": "UZDYZOV4GGZEFSTXLFQ7TWMY",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2022_09_nativa_p01": {
+  "id": "T6YNT3TZQB263XAYC4R2BBCK",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2022_09_nativa_p02": {
+  "id": "QCHGFUY35U3WTC3TBGGPDI4J",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2022_09_nativa_p03": {
+  "id": "2Z6VUGQRMTX3G64CYSSNFAX6",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2022_09_nativa_p04": {
+  "id": "VCCR6TVH2G73KHTIVBXS4OQR",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2022_09_nativa_p05": {
+  "id": "A6G2RY5KFAHRN56P7KQ4INKY",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2022_09_nativa_p06": {
+  "id": "5H54YA7GD2T6LFBI7TMLKSP2",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2022_09_nativa_p07": {
+  "id": "GT2GJX3U4DZTFC57ZOWL2M5G",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2024_10_nativa_p01": {
+  "id": "I7IBXMJT6PJRKJBJH2RSTI66",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2024_10_nativa_p02": {
+  "id": "3SK7E3J75KG63WLEVOAVSYRZ",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2024_10_nativa_p03": {
+  "id": "K5LNCPKKE5YVCRQ3KSRO2WNY",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2024_10_nativa_p04": {
+  "id": "GMXOAE3SKBL53ABXEDP6XTTW",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2024_10_nativa_p05": {
+  "id": "POLO4KB54WZ76Q57BK3TFZB4",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2024_10_nativa_p06": {
+  "id": "GBNFTQF2OGN25JPDOMJATDD4",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2024_10_nativa_p07": {
+  "id": "AKZZYHC5BTGQWBME5YDZUDJX",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2026_10_nativa_p01": {
+  "id": "VZFGXDUU77PXGGIDLBRDAM3Z",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2026_10_nativa_p02": {
+  "id": "XL5BQLMVZC62GMLTRHOOCSXC",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2026_10_nativa_p03": {
+  "id": "7VT2DKEVR7KYEJ5RGGCMBG5L",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2026_10_nativa_p04": {
+  "id": "UWWYTKE3QBXIGFKELPTEJOHG",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2026_10_nativa_p05": {
+  "id": "MNN57RLY73FJ4SJYI45CRWB4",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2026_10_nativa_p06": {
+  "id": "DHG4KXA6MEMXRIP42SY2TNZJ",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2026_10_nativa_p07": {
+  "id": "3EVH55CJEDIPGLJFUFNTJAGE",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2016_01_nativa_p01": {
+  "id": "RM4WT4FVCX5RMKRAK2MWWSGA",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2016_01_nativa_p02": {
+  "id": "TK2CRSGKOVPTFYOE6RKCVOPA",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2016_01_nativa_p03": {
+  "id": "VNPH3QEPV7QXYYERV6DCYUAM",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2016_01_nativa_p04": {
+  "id": "4D6XTMEJG2VJY3PF4GM2TMCQ",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2016_01_nativa_p05": {
+  "id": "GXBCJMBNXXFYUITFZZ2PX3LS",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2016_01_nativa_p06": {
+  "id": "WPCGPIONZJ4LBRBW47ZIUIXG",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2016_01_nativa_p07": {
+  "id": "KHTWVP52ZEXIEHHBPTEAUSDW",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2016_07_nativa_p01": {
+  "id": "BHV2GJJIAYHENVTOYZCNZS6R",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2016_07_nativa_p02": {
+  "id": "FQHXFPVNEWER3VGNBS77O57S",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2016_07_nativa_p03": {
+  "id": "JK2EQZIZXWQXRYW7O63VIJVD",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2016_07_nativa_p04": {
+  "id": "UHUQNLIUT7PTNXFWMJNQJKOB",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2016_07_nativa_p05": {
+  "id": "77K6DX625MMBSJL2P6H57X4Q",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2016_07_nativa_p06": {
+  "id": "QUKLMD3TVEOVSJNLG4IGZKGJ",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2016_07_nativa_p07": {
+  "id": "CKLYXHAXYZ266OVPNWQPP55E",
+  "inicio": "04/12 06:59",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2017_02_nativa_p01": {
+  "id": "TYPXGOPLJZAA3GQN6ROIQLDX",
+  "inicio": "04/12 07:17",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2017_02_nativa_p02": {
+  "id": "GFKUBNQC3OEDIBNBODAHWD4P",
+  "inicio": "04/12 07:17",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2017_02_nativa_p03": {
+  "id": "AF5FZUV2R4HIKV5OQUVDANFF",
+  "inicio": "04/12 07:17",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2017_02_nativa_p04": {
+  "id": "NGJ4MVXJEWMRU4XUUY3NTPJ7",
+  "inicio": "04/12 07:17",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2017_02_nativa_p05": {
+  "id": "OD33EGIHGPTJPRRF7ILNVHKG",
+  "inicio": "04/12 07:17",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2017_02_nativa_p06": {
+  "id": "RDNGWVXVQG5GC3ZJ6GEVS3A6",
+  "inicio": "04/12 07:17",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2017_02_nativa_p07": {
+  "id": "PWGVELEUSUQ27J2AMCK5KNQH",
+  "inicio": "04/12 07:17",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2017_08_nativa_p01": {
+  "id": "GJ5BOGSDPDKQCKAJHV7AFPVC",
+  "inicio": "04/12 07:37",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2017_08_nativa_p02": {
+  "id": "5TOY3C3AROAYCAKFABQW5J7Q",
+  "inicio": "04/12 07:37",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2017_08_nativa_p03": {
+  "id": "HI3RM7LY5AVKKPCQ2L4Y4UKZ",
+  "inicio": "04/12 07:37",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2017_08_nativa_p04": {
+  "id": "AQZC4NAZPJK4YK4FVIDJR642",
+  "inicio": "04/12 07:37",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2017_08_nativa_p05": {
+  "id": "H6RUIKCVCTEURQMNTA2MG7QJ",
+  "inicio": "04/12 07:37",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2017_08_nativa_p06": {
+  "id": "SJSWQCBUR4Z2AK7UGRKCMNEC",
+  "inicio": "04/12 07:37",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2017_08_nativa_p07": {
+  "id": "FOEZQOPPDJPLCODA6EKWJHED",
+  "inicio": "04/12 07:37",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2018_03_nativa_p01": {
+  "id": "FN7AWZ73IE2XDGFUAFYCEVWE",
+  "inicio": "04/12 08:17",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2018_03_nativa_p02": {
+  "id": "L3M2RJ4GBUMGULKV7IUH2N7E",
+  "inicio": "04/12 08:17",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2018_03_nativa_p03": {
+  "id": "6PSGVQB7DB6I6B5BDEWQUSWO",
+  "inicio": "04/12 08:17",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2018_03_nativa_p04": {
+  "id": "WNLZ4L34CHZC5E4LTG5GVUNQ",
+  "inicio": "04/12 08:17",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2018_03_nativa_p05": {
+  "id": "K2PD3MDOSADKRGZ7LEMSXJIO",
+  "inicio": "04/12 08:17",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2018_03_nativa_p06": {
+  "id": "GUTYB7WT53RUIDR2BCJ4OXP5",
+  "inicio": "04/12 08:17",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2018_03_nativa_p07": {
+  "id": "GWIPHDFVIBTETGOS5HTVYJM7",
+  "inicio": "04/12 08:17",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2018_09_nativa_p01": {
+  "id": "ZKZANZW4NI5N4U3D2YD3DW6X",
+  "inicio": "04/12 08:17",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2018_09_nativa_p02": {
+  "id": "3OPQMXUSEAHMAHQYH2NMQZXM",
+  "inicio": "04/12 08:17",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2018_09_nativa_p03": {
+  "id": "3DCM3RIAIYWT5NH6CVVWX263",
+  "inicio": "04/12 08:17",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2018_09_nativa_p04": {
+  "id": "QESNXHTUO7KR2S67YJHHNIQ7",
+  "inicio": "04/12 08:18",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2018_09_nativa_p05": {
+  "id": "THBKJIITILIZDI7Y4NOGAOQC",
+  "inicio": "04/12 08:18",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2018_09_nativa_p06": {
+  "id": "R4LTGXRQUL5U7CVFQOM2XRTV",
+  "inicio": "04/12 08:18",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2018_09_nativa_p07": {
+  "id": "POVJJ7CUTIGITIAYYGLOIKHE",
+  "inicio": "04/12 08:18",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2019_10_nativa_p01": {
+  "id": "WOMXGQ6QEFDZCXXROUOAW6JU",
+  "inicio": "04/12 08:58",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2019_10_nativa_p02": {
+  "id": "P7HQ2OIEFWEQGKFBTQCWQSZD",
+  "inicio": "04/12 08:58",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2019_10_nativa_p03": {
+  "id": "4VU3PNKKGMH36CJIRZ7SWKQY",
+  "inicio": "04/12 08:58",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2019_10_nativa_p04": {
+  "id": "3J3TALNFEDUO247KWIVLC5EB",
+  "inicio": "04/12 08:58",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2019_10_nativa_p05": {
+  "id": "7RYTOCYGT5OANSUTXHVPJ3IS",
+  "inicio": "04/12 08:58",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2019_10_nativa_p06": {
+  "id": "ISYIOZSAFUTNTC3V3XNLEH5A",
+  "inicio": "04/12 08:58",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2019_10_nativa_p07": {
+  "id": "S2UHBSBUJY5FSEKCZXOVCUFO",
+  "inicio": "04/12 08:58",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2019_04_nativa_p01": {
+  "id": "MCCLHGUHICC6PD6MVGQRCBCA",
+  "inicio": "04/12 09:09",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2019_04_nativa_p02": {
+  "id": "MJY3GNRTQURNGTXEUOJGE5X7",
+  "inicio": "04/12 09:09",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2019_04_nativa_p03": {
+  "id": "U3H5KSSJBIKUVHS6SMTTQTLX",
+  "inicio": "04/12 09:09",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2019_04_nativa_p04": {
+  "id": "WHJTPEE5UAGILIXLUPHWWK6O",
+  "inicio": "04/12 09:09",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2019_04_nativa_p05": {
+  "id": "QTHME7FYMPAMUYNDXL76FEML",
+  "inicio": "04/12 09:09",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2019_04_nativa_p06": {
+  "id": "2CR4IK2RSEVPE37AMCIRRXEO",
+  "inicio": "04/12 09:09",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2019_04_nativa_p07": {
+  "id": "BDQI62R3ZVYHQG6TDYABN7T3",
+  "inicio": "04/12 09:09",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2020_05_nativa_p01": {
+  "id": "ZPVHOM4GVHUWTIGTGDOTU7UI",
+  "inicio": "04/12 09:40",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2020_05_nativa_p02": {
+  "id": "PM6HMVJQUJP62HOE4JDTYMGL",
+  "inicio": "04/12 09:40",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2020_05_nativa_p03": {
+  "id": "R74LZDM4Q3YSXLL2TDKH6GJ4",
+  "inicio": "04/12 09:40",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2020_05_nativa_p04": {
+  "id": "IHVAYMOXMAJG46FRRMLJYC3P",
+  "inicio": "04/12 09:40",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2020_05_nativa_p05": {
+  "id": "UVW6MIYY7VX6A3TMF2P3ZUZ2",
+  "inicio": "04/12 09:40",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2020_05_nativa_p06": {
+  "id": "NT7ACZ3O37VUUAGI62DB2QSO",
+  "inicio": "04/12 09:40",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2020_05_nativa_p07": {
+  "id": "V42SBLA7VDFOWY6DSJBVFB3E",
+  "inicio": "04/12 09:40",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2020_11_nativa_p01": {
+  "id": "3LBKTWY32ZUW6FYEHVDFU3X7",
+  "inicio": "04/12 09:52",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2020_11_nativa_p02": {
+  "id": "W5DRBLYY3BOVN4SUPTSNK33R",
+  "inicio": "04/12 09:52",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2020_11_nativa_p03": {
+  "id": "KF57QQOJOYKQZFHEU2KKNOMK",
+  "inicio": "04/12 09:52",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2020_11_nativa_p04": {
+  "id": "P6XG5BNFEBNA3OB43V4TL3SK",
+  "inicio": "04/12 09:52",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2020_11_nativa_p05": {
+  "id": "FBZIFM6LMIXYXYJCZSRMPGLI",
+  "inicio": "04/12 09:52",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2020_11_nativa_p06": {
+  "id": "6G2YNBLYLY5WGWKWRYSVP7US",
+  "inicio": "04/12 09:52",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2020_11_nativa_p07": {
+  "id": "5E2NU4Z4CN7B6AM66NLIOBSG",
+  "inicio": "04/12 09:52",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2021_06_nativa_p01": {
+  "id": "BWI3EA26EXDKN56ASCYCSEBG",
+  "inicio": "04/12 10:16",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2021_06_nativa_p02": {
+  "id": "LDGQXJ42FDRL4WELIHRWMBR4",
+  "inicio": "04/12 10:16",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2021_06_nativa_p03": {
+  "id": "ARM4YGKBTYR5FRWDSGTYM77H",
+  "inicio": "04/12 10:16",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2021_06_nativa_p04": {
+  "id": "3AXQYRQR2OQGFCU6R4E7NNO3",
+  "inicio": "04/12 10:16",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2021_06_nativa_p05": {
+  "id": "ODODOJWTE6UBJONXCUPY2WKQ",
+  "inicio": "04/12 10:16",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2021_06_nativa_p06": {
+  "id": "FWZZYGULYTPTIIDZCORUDFAN",
+  "inicio": "04/12 10:16",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2021_06_nativa_p07": {
+  "id": "4EPGAIPHXH6TE3GNX7ODISN2",
+  "inicio": "04/12 10:16",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2021_12_nativa_p01": {
+  "id": "TCF2XN5WUYHJOCQNDGOW5EEQ",
+  "inicio": "04/12 10:34",
+  "ufs": [
+   "UF acre",
+   "UF alagoas",
+   "UF amapa",
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2021_12_nativa_p02": {
+  "id": "FOTMW24VPMH5M5ISF6DIDQ2V",
+  "inicio": "04/12 10:34",
+  "ufs": [
+   "UF bahia",
+   "UF ceara",
+   "UF distrito federal",
+   "UF espirito santo"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2021_12_nativa_p03": {
+  "id": "NSWFSDZUFAXO42ANO2IKOPSG",
+  "inicio": "04/12 10:34",
+  "ufs": [
+   "UF goias",
+   "UF maranhao",
+   "UF mato grosso",
+   "UF mato grosso do sul"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2021_12_nativa_p04": {
+  "id": "LAJF2JKCJCRREFYDYTH764XS",
+  "inicio": "04/12 10:34",
+  "ufs": [
+   "UF minas gerais",
+   "UF name unknown",
+   "UF para",
+   "UF paraiba"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2021_12_nativa_p05": {
+  "id": "TQPTB6TE5NM4LNFYF2AD6AFT",
+  "inicio": "04/12 10:34",
+  "ufs": [
+   "UF parana",
+   "UF pernambuco",
+   "UF piaui",
+   "UF rio de janeiro"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2021_12_nativa_p06": {
+  "id": "A22IXC5FCCBMNKMTRPURB7PK",
+  "inicio": "04/12 10:35",
+  "ufs": [
+   "UF rio grande do norte",
+   "UF rio grande do sul",
+   "UF rondonia",
+   "UF roraima"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_mod16_et_2021_12_nativa_p07": {
+  "id": "4KJQP3KOSFG2QEPGEVSES3JQ",
+  "inicio": "04/12 10:35",
+  "ufs": [
+   "UF santa catarina",
+   "UF sao paulo",
+   "UF sergipe",
+   "UF tocantins"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p01_p01": {
+  "id": "3S5HMVC6MF5F7JLHV2XSEJDG",
+  "inicio": "04/12 11:04",
+  "ufs": [
+   "UF acre"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p01_p02": {
+  "id": "EIIV2HFKELW3LAIDXXW6U4U4",
+  "inicio": "04/12 11:04",
+  "ufs": [
+   "UF alagoas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p01_p03": {
+  "id": "7H5XVT6IFZFZGXLNWH2WZANW",
+  "inicio": "04/12 11:04",
+  "ufs": [
+   "UF amapa"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p01_p04": {
+  "id": "JSRKKMHCGRYBFBQKQV6YE623",
+  "inicio": "04/12 11:04",
+  "ufs": [
+   "UF amazonas"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p02_p01": {
+  "id": "I2ULDR3UO4W6XVE6U7JYNAWI",
+  "inicio": "04/12 11:20",
+  "ufs": [
+   "UF bahia"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p02_p02": {
+  "id": "DN4XNMM3PFSUM34LDLXHK2T2",
+  "inicio": "04/12 11:20",
+  "ufs": [
+   "UF ceara"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p02_p03": {
+  "id": "RYQMPZTUFPH7Y25DESD3DIR7",
+  "inicio": "04/12 11:20",
+  "ufs": [
+   "UF distrito federal"
+  ],
+  "situacao": "READY"
+ },
+ "RES_modis_terra_lst_2003_09_nativa_p02_p04": {
+  "id": "DUHED3TP6P7HCSGWSYHVEEZH",
+  "inicio": "04/12 11:20",
+  "ufs": [
+   "UF espirito santo"
+  ],
   "situacao": "READY"
  }
 }
