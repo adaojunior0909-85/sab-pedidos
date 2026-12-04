@@ -46,6 +46,9 @@ A V1.8 entra com **aviso para a precipitação do Sul**: contra os pluviômetros
   física (M2 > precipitação; limite 5%), 7,0% no limite do modelo (limite 5%), Nordeste em direção oposta às bacias. O
   asset do M2 no SAB_SIM não sai; o M2r vale nas bacias, mas na grade o escoamento fica no M0 até um M2 que respeite a física.
 - **Relatório completo:** `registro/RESULTADOS_DETALHADOS_2026-12-04.md`.
+- **Emenda 6 (04/12 07h18–07h32; regras fixadas antes):** extremos com o **LOCI95c** (substitui o QMc); umidade com o
+  **U0b** (viés contra o SMAP tirado); F2h, F2reg, M2g e U0Tn não passam; K19: EQM recomendado ao motor para Tmax, Tmin,
+  UR, radiação e vento. Tudo junto, com recomendação: `registro/RELATORIO_UNICO_2026-12-04.md`.
 - **Depois (não está na fila, de propósito):** o asset do M2 no SAB_SIM só se o `m2_pixels` passar nas três
   conferências da emenda 5; o viés seco da umidade contra o SMAP; o D36 refeito; o QC das estações que mais pioram.
   Cada um com regra fixada antes. O SAB_V2 é gravado uma vez, com o pacote fechado e o "pode gravar".

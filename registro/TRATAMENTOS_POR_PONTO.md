@@ -16,6 +16,8 @@ Atualizar esta tabela a cada resultado novo (e anotar na `AUDITORIA_PROJETO.md`)
 
 | Lugar | O que piora ou o defeito (número) | Origem | Tratamento / recuo | Situação |
 |---|---|---|---|---|
+| Extremos, emenda 6 | QMf 12,0% (vetos no \|viés\| N, CO), QMfc 12,2% (correlação −0,035), LOCI95c 27,2% (passa), QMc 31,6% | `resultados_sab_v2/E6_F_X.md` | **entra o LOCI95c** (substitui o QMc pela regra: menor erro do p99 entre os que passam) | ✅ (04/12 07h32) |
+| Fusão F2, emenda 6 | F2h: \|viés\| +3,1 (escolha) e +1,8 (conferência), veto no NE e Sul; F2reg: conferência −1,0 (IC −2,1 a −0,1) mas veto na detecção no NE e CO e A não cumprido na escolha | `resultados_sab_v2/E6_F_X.md` | fica o F0 com aviso | ❌ |
 | Sul (V1.8, fator por região) | automáticas do INMET: \|viés\| 0,8% → 8,8% | `pesquisa/resultados_d25/ESTACOES.md` | V1.8 com aviso no Sul; contraprova da ANA (45 estações) confirma: viés mensal −3,8% → +5,7%, \|viés\| mediano por estação 17,1% → 15,5%, KGE 0,50 igual | ✅ decidido 04/12 00h56 (V1.8 com aviso). SAB_V2: ⏳ D36 refeito (fator por clima/pixel × por região) |
 | Centro-Oeste | transição suave pior que o salto: 18,0% × 16,6% | `resultados_d25/ESTACOES.md` | recuo para o salto no Centro-Oeste, se o D36 refeito confirmar | ⏳ |
 | Divisas do Centro-Oeste (meses 1–5, 9, 10) | degrau nas divisas (ex.: set CO/Norte 0,073 → 0,355) | `resultados_d26/BORDAS.md` | transição suave (V18S, disco de 1°) resolve a maioria (set CO/Norte → 0,076) | ✅ V18S |
