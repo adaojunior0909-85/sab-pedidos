@@ -51,6 +51,12 @@
 
 **04/12 ~00h56 (responsável):** página nova já colada no Apps Script e nome no Zenodo feito. **Decidido: a V1.8 entra com aviso para a precipitação do Sul** (contra os pluviômetros independentes da ANA, viés mensal −3,8% → +5,7%; |viés| mediano por estação 17,1% → 15,5%; KGE 0,50 igual); "pode seguir" também para montar a conferência ANA/INMET + K16 da V1.8 gravada e começar os testes do D35 do SAB_V2 (M2, F2, extremos, umidade do solo), sem gravar no SAB_V1/V2.
 
+**04/12 ~13h50: decisão do relatório único superada.** As duas opções que o `RELATORIO_UNICO_2026-12-04.md` deixava para
+o responsável (M2g só no Norte e no Sul; QMfc) foram resolvidas pelas emendas 7 e 8 do D35 (thread "Testar tratamentos por
+ponto onde as correções pioram"): escoamento na grade com o **M7reg** (Norte e Sul: M2 limitado à precipitação; Centro-Oeste e
+Sudeste: metade do fator; Nordeste: M0) e extremos com o **X7reg** (p99 37,2% → 21,7%), que substitui o LOCI95c. Não há
+decisão pendente nesta parte.
+
 **04/12 ~08h00: emenda 6 concluída; relatório único para a noite.** `registro/RELATORIO_UNICO_2026-12-04.md`: V1.7 → V1.8 →
 SAB_V2, por região e ponto, com recomendação. Entram: M2r (bacias), LOCI95c (extremos), U0b (umidade). Ficam fora: F2 em
 todas as formas (F0 com aviso), M2 na grade, U0T/U0Tn, QM/QMf/QMfc. Motor: EQM da K19 (pede "pode"). MODIS ainda rodando.

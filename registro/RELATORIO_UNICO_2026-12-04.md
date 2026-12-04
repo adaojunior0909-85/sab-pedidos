@@ -1,5 +1,10 @@
 # SAB: relatório único dos resultados (V1.7 → V1.8 → correções do SAB_V2)
 
+> **Atualização (04/12, ~13h50):** as emendas 7 e 8 do D35 vieram depois deste relatório e mudam duas linhas: na grade, o
+> escoamento passa com o **M7reg** (Norte e Sul: M2 limitado à precipitação; Centro-Oeste e Sudeste: metade do fator;
+> Nordeste: M0), e nos extremos entra o **X7reg** (erro do p99 37,2% → 21,7%) no lugar do LOCI95c. A decisão sobre o M2g e o
+> QMfc da seção 1 ficou superada. Detalhe em `pesquisa/resultados_sab_v2/E7_F_X.md`, `E7_LOCAL.md` e `E8_LOCAL.md`.
+
 Montado em 04/12/2026, ~08h00 (Brasília), a pedido do responsável ("De tudo desde o início como era os resultados, como ficou os que mudaram e como está atualmente os testes de correções dos demais pontos e o que mais você achar melhor para analisar os dados"). Só leitura: **nada foi gravado no SAB_V1 nem no SAB_V2**. Caminhos no branch `validacoes-2` de `adaojunior0909-85/sab-pedidos`. Detalhe dos testes da madrugada em `registro/RESULTADOS_DETALHADOS_2026-12-04.md`; tratamentos por ponto em `registro/TRATAMENTOS_POR_PONTO.md`.
 
 **Como ler.** "V1.7" (ou E0) é o SAB_V1 de 2026 como está gravado hoje. "V1.8" é a versão estratificada com transição suave (V18S), já calculada no SAB_SIM e pronta para gravar à noite. "SAB_V2" é o pacote de correções novas (escoamento treinado, fusão com a ANA, extremos, umidade). Mudança = depois − antes, mediana por estação/bacia/ponto, IC 95% por bootstrap. Situações do D35: melhora (IC inteiro do lado bom), neutro, aviso, veto (piora além da margem com IC inteiro do lado ruim), pequeno (n < 10). Nos testes do SAB_V2, cada correção nova foi **escolhida numa metade dos dados e conferida na outra** (emendas 5 e 6, regras fixadas antes de rodar).
