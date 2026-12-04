@@ -29,7 +29,7 @@ A V1.8 entra com **aviso para a precipitação do Sul**: contra os pluviômetros
 - K16 no GitHub (`so=k16`) com o painel 2026.12.4 e o e-mail 2026.12.04.
 - Página de pedido: trocar o grupo "2026" do quadro de validação pelos números da versão gravada.
 
-## 4. SAB_V2 (atualizado 04/12 ~05h15; decisões do responsável de 01h27–01h30)
+## 4. SAB_V2 (atualizado 04/12 ~07h05; decisões do responsável de 01h27–01h30)
 - **Decidido:** M2 e F2 entram pelo D35 (adotado depois de ver os resultados; pelas réguas antigas ficariam M0 e F0), com
   tratamento individual do que piora (D35, emenda 5). U0T fora. Extremos esperam o QM/QMc/LOCI. Inventário de tudo:
   `registro/TRATAMENTOS_POR_PONTO.md`.
@@ -42,7 +42,10 @@ A V1.8 entra com **aviso para a precipitação do Sul**: contra os pluviômetros
     é o que está registrado, ou rever a emenda com justificativa escrita).
   - **Extremos: entra o QMc** (erro do p99 do Brasil 37,2% → 31,6%, −5,7 pontos, IC −7,2 a −4,2; |viés| mensal neutro;
     correlação igual). QM e LOCI caem mais no p99, mas têm veto no |viés| mensal.
-- **Na fila:** `m2_pixels` (922 pixels, 1991–2026, só leitura), redisparado 04/12 05h11.
+- **`m2_pixels` (ok 06h41, `pesquisa/resultados_sab_v2/M2_PIXELS.md`): NÃO passa.** 12,0% dos pixel-meses cortados pela
+  física (M2 > precipitação; limite 5%), 7,0% no limite do modelo (limite 5%), Nordeste em direção oposta às bacias. O
+  asset do M2 no SAB_SIM não sai; o M2r vale nas bacias, mas na grade o escoamento fica no M0 até um M2 que respeite a física.
+- **Relatório completo:** `registro/RESULTADOS_DETALHADOS_2026-12-04.md`.
 - **Depois (não está na fila, de propósito):** o asset do M2 no SAB_SIM só se o `m2_pixels` passar nas três
   conferências da emenda 5; o viés seco da umidade contra o SMAP; o D36 refeito; o QC das estações que mais pioram.
   Cada um com regra fixada antes. O SAB_V2 é gravado uma vez, com o pacote fechado e o "pode gravar".

@@ -31,6 +31,12 @@
 
 **04/12 ~00h56 (responsável):** página nova já colada no Apps Script e nome no Zenodo feito. **Decidido: a V1.8 entra com aviso para a precipitação do Sul** (contra os pluviômetros independentes da ANA, viés mensal −3,8% → +5,7%; |viés| mediano por estação 17,1% → 15,5%; KGE 0,50 igual); "pode seguir" também para montar a conferência ANA/INMET + K16 da V1.8 gravada e começar os testes do D35 do SAB_V2 (M2, F2, extremos, umidade do solo), sem gravar no SAB_V1/V2.
 
+**04/12 ~07h05: m2_pixels não passa; relatório completo; MODIS com falhas.**
+- Tudo da madrugada em tabelas: `registro/RESULTADOS_DETALHADOS_2026-12-04.md`.
+- `m2_pixels` ok 06h41 e **não passa** (12,0% cortados pela física, 7,0% no limite; NE na direção oposta): sem asset do M2.
+- MODIS: 12 das 24 exportações nativas com "out of memory" no Earth Engine; precisa dividir em pedaços menores.
+- Rodando: `sab_v2_f2_escolha` (quadros da escolha do F2 por região e clima, só saída) e a parcial 2 do MODIS.
+
 **04/12 ~05h15: resultado do F2 e dos extremos; `m2_pixels` religado.**
 - `sab_v2_tratamentos_fx` ok às 02h36 (`pesquisa/resultados_sab_v2/TRATAMENTO_F2_EXTREMOS.md`). **F2 não passa** na metade
   de escolha (nenhum de F2, F2o, F2r): pela emenda 5, **fica o F0 com aviso**, o que muda a decisão de 01h29; decidir à

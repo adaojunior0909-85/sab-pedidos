@@ -88,7 +88,7 @@ Atualizar esta tabela a cada resultado novo (e anotar na `AUDITORIA_PROJETO.md`)
 | R2 no Nordeste ocidental e Parnaíba | viés +95% e +33% | `resultados_d11/RESULTADOS.md` | entra com ressalva; M2r cobre o Parnaíba | ⏳ auditoria do V2 |
 | Bacias que mais pioram na V18S (E3 + R2) | 33330000 +117,9; 17090000 +77,8; 18200000 +74,5; 33760000 +62,5; 33170000 +59,3; 13470000 +55,0; 33730000 +54,3; 41685000 +51,0 | `resultados_cascata/V18S.md` | comparar com o M2 nos pixels (item M-grade) | 🔄 `m2_pixels` |
 | Escoamento > precipitação | 8,8% (1961–70) → 5,1% (2021–25) → 0,5% (2026) dos pixel-dias | `auditoria_v2/AUDITORIA_GERAL.md` | E3 (≤ precipitação) | ✅ |
-| M2 na grade | ainda não rodado no pixel | ficha 6 | `m2_pixels` (922 pixels, 1991–2026), depois asset no SAB_SIM | 🔄 |
+| Grade de 0,1° (922 pixels, 2026) | M2 corta 12,0% dos pixel-meses pela física (CO 19,1%, Norte 15,8%, SE 14,1%); 7,0% no limite do modelo; Nordeste em direção oposta às bacias | `resultados_sab_v2/M2_PIXELS.md` | não passa: na grade fica o M0; precisa de M2 que respeite a física (corte ≤ 5%) antes do asset | ❌ (04/12 06h41) |
 
 ## 8. Umidade do solo (0–5 e 0–100 cm)
 
