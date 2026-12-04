@@ -1,0 +1,55 @@
+﻿teste;descricao;tipo;classe;pixel_dias;ocorrencias;fracao;anos
+tmax_lt_tmin;Tmax < Tmin;duro;A;1673791700;0;0,0;-
+tmax_lt_tmin;Tmax < Tmin;duro;B;1830992;0;0,0;-
+tmax_lt_tmin;Tmax < Tmin;duro;C;24092;0;0,0;-
+pr_neg;chuva < 0;duro;A;1673791700;0;0,0;-
+pr_neg;chuva < 0;duro;B;1830992;0;0,0;-
+pr_neg;chuva < 0;duro;C;24092;0;0,0;-
+rh_fora;UR fora de 0-100%;duro;A;1673791700;0;0,0;-
+rh_fora;UR fora de 0-100%;duro;B;1830992;0;0,0;-
+rh_fora;UR fora de 0-100%;duro;C;24092;0;0,0;-
+etr_gt_eto;ET real > ETo;duro;A;1673791700;0;0,0;-
+etr_gt_eto;ET real > ETo;duro;B;1830992;0;0,0;-
+etr_gt_eto;ET real > ETo;duro;C;24092;0;0,0;-
+tr_gt_etr;transpiração > ET real;duro;A;1673791700;0;0,0;-
+tr_gt_etr;transpiração > ET real;duro;B;1830992;0;0,0;-
+tr_gt_etr;transpiração > ET real;duro;C;24092;0;0,0;-
+etr_neg;ET real < 0;duro;A;1673791700;0;0,0;-
+etr_neg;ET real < 0;duro;B;1830992;0;0,0;-
+etr_neg;ET real < 0;duro;C;24092;0;0,0;-
+runoff_neg;escoamento < 0;duro;A;1673791700;0;0,0;-
+runoff_neg;escoamento < 0;duro;B;1830992;0;0,0;-
+runoff_neg;escoamento < 0;duro;C;24092;0;0,0;-
+vpd_neg;VPD < 0;duro;A;1673791700;0;0,0;-
+vpd_neg;VPD < 0;duro;B;1830992;0;0,0;-
+vpd_neg;VPD < 0;duro;C;24092;0;0,0;-
+u2_neg;vento < 0;duro;A;1673791700;0;0,0;-
+u2_neg;vento < 0;duro;B;1830992;0;0,0;-
+u2_neg;vento < 0;duro;C;24092;0;0,0;-
+rs_neg;radiação < 0;duro;A;1673791700;0;0,0;-
+rs_neg;radiação < 0;duro;B;1830992;0;0,0;-
+rs_neg;radiação < 0;duro;C;24092;0;0,0;-
+rs_gt_rso;radiação > 1,1 x céu claro (FAO-56);suspeito;A;1673791700;51;3,046974124677521e-08;1987-1987 (1 anos)
+rs_gt_rso;radiação > 1,1 x céu claro (FAO-56);suspeito;B;1830992;14592;0,007969450439980076;1961-2025 (65 anos)
+rs_gt_rso;radiação > 1,1 x céu claro (FAO-56);suspeito;C;24092;4242;0,1760750456583098;1961-2025 (65 anos)
+tmax_gt_45;Tmax > 45 °C;suspeito;A;1673791700;0;0,0;-
+tmax_gt_45;Tmax > 45 °C;suspeito;B;1830992;0;0,0;-
+tmax_gt_45;Tmax > 45 °C;suspeito;C;24092;2;8,301510874979246e-05;1961-1961 (1 anos)
+tmin_lt_m10;Tmin < -10 °C;suspeito;A;1673791700;4;2,3897836271980558e-09;1991-1991 (1 anos)
+tmin_lt_m10;Tmin < -10 °C;suspeito;B;1830992;0;0,0;-
+tmin_lt_m10;Tmin < -10 °C;suspeito;C;24092;0;0,0;-
+pr_gt_400;chuva > 400 mm/dia;suspeito;A;1673791700;4;2,3897836271980558e-09;2026-2026 (1 anos)
+pr_gt_400;chuva > 400 mm/dia;suspeito;B;1830992;5;2,730760156243173e-06;1963-2021 (4 anos)
+pr_gt_400;chuva > 400 mm/dia;suspeito;C;24092;0;0,0;-
+u2_gt_15;vento > 15 m/s;suspeito;A;1673791700;0;0,0;-
+u2_gt_15;vento > 15 m/s;suspeito;B;1830992;0;0,0;-
+u2_gt_15;vento > 15 m/s;suspeito;C;24092;0;0,0;-
+tsolo_fora;T solo fora de -10 a 60 °C;suspeito;A;1673791700;0;0,0;-
+tsolo_fora;T solo fora de -10 a 60 °C;suspeito;B;1830992;0;0,0;-
+tsolo_fora;T solo fora de -10 a 60 °C;suspeito;C;24092;0;0,0;-
+tfolha_fora;T folha fora de -20 a 70 °C;suspeito;A;1673791700;0;0,0;-
+tfolha_fora;T folha fora de -20 a 70 °C;suspeito;B;1830992;0;0,0;-
+tfolha_fora;T folha fora de -20 a 70 °C;suspeito;C;24092;0;0,0;-
+solo_gt_09;"umidade do solo bruta > 0,9 (V1.0; corrigida na leitura)";conhecido;A;1673791700;3302231;0,0019729043942564657;1961-2025 (65 anos)
+solo_gt_09;"umidade do solo bruta > 0,9 (V1.0; corrigida na leitura)";conhecido;B;1830992;143;7,809974046855476e-05;1970-2025 (13 anos)
+solo_gt_09;"umidade do solo bruta > 0,9 (V1.0; corrigida na leitura)";conhecido;C;24092;0;0,0;-

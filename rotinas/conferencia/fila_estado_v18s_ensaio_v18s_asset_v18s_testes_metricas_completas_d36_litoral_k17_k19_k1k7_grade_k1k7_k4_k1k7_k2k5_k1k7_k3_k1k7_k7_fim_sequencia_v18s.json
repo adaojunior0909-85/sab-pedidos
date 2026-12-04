@@ -49,7 +49,10 @@
  },
  "k19": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "03/12 19:48"
+  "situacao": "ok",
+  "inicio": "03/12 19:48",
+  "fim": "03/12 21:35",
+  "minutos": 107,
+  "codigo": 0
  }
 }

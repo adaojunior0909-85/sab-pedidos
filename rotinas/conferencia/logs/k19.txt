@@ -1,0 +1,532 @@
+
+===== 03/12/2026 19:48 (Brasília), tentativa 1 =====
+código: commit ffe89cc01b24e54e7a7c74e8165766599151f286 | earthengine-api 1.7.51 | Python 3.12.16
+====================================================================================================
+K19 v4: AUDITORIA PROFUNDA DO SAB (somente leitura), partes D2, D4, D5, D6, D1 | 2026-12-03 19:48 (BRT)
+   código embutido V1.0 (O0): SHA-256 49cfb5ed102cc683a39ab1af5e3ce6ef270a3c9e35b0d76883d62b8e3812f809
+   código embutido V1.5 (05b): SHA-256 f35d596686fd84178e98d22b7f63f2e9a3483721a7d9e08157e393487ce12586
+====================================================================================================
+🔒 Trava de somente leitura ativa (criar, apagar, renomear, exportar e cancelar bloqueados).
+
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   código v10: carregado (0 trecho(s) do fluxo principal ignorados)
+   código v15: carregado (0 trecho(s) do fluxo principal ignorados)
+
+----------------------------------------------------------------------------------------------------
+D2 Controle de qualidade físico em todos os dias (por ano e classe) e D3 consistência espacial dos extremos
+----------------------------------------------------------------------------------------------------
+   D2: 1961 a 1961 ok
+   D2: 1962 a 1962 ok
+   D2: 1963 a 1963 ok
+   D2: 1964 a 1964 ok
+   D2: 1965 a 1965 ok
+   D2: 1966 a 1966 ok
+   D2: 1967 a 1967 ok
+   D2: 1968 a 1968 ok
+   D2: 1969 a 1969 ok
+   D2: 1970 a 1970 ok
+   D2: 1971 a 1971 ok
+   D2: 1972 a 1972 ok
+   D2: 1973 a 1973 ok
+   D2: 1974 a 1974 ok
+   D2: 1975 a 1975 ok
+   D2: 1976 a 1976 ok
+   D2: 1977 a 1977 ok
+   D2: 1978 a 1978 ok
+   D2: 1979 a 1979 ok
+   D2: 1980 a 1980 ok
+   D2: 1981 a 1981 ok
+   D2: 1982 a 1982 ok
+   D2: 1983 a 1983 ok
+   D2: 1984 a 1984 ok
+   D2: 1985 a 1985 ok
+   D2: 1986 a 1986 ok
+   D2: 1987 a 1987 ok
+   D2: 1988 a 1988 ok
+   D2: 1989 a 1989 ok
+   D2: 1990 a 1990 ok
+   D2: 1991 a 1991 ok
+   D2: 1992 a 1992 ok
+   D2: 1993 a 1993 ok
+   D2: 1994 a 1994 ok
+   D2: 1995 a 1995 ok
+   D2: 1996 a 1996 ok
+   D2: 1997 a 1997 ok
+   D2: 1998 a 1998 ok
+   D2: 1999 a 1999 ok
+   D2: 2000 a 2000 ok
+   D2: 2001 a 2001 ok
+   D2: 2002 a 2002 ok
+   D2: 2003 a 2003 ok
+   D2: 2004 a 2004 ok
+   D2: 2005 a 2005 ok
+   D2: 2006 a 2006 ok
+   D2: 2007 a 2007 ok
+   D2: 2008 a 2008 ok
+   D2: 2009 a 2009 ok
+   D2: 2010 a 2010 ok
+   D2: 2011 a 2011 ok
+   D2: 2012 a 2012 ok
+   D2: 2013 a 2013 ok
+   D2: 2014 a 2014 ok
+   D2: 2015 a 2015 ok
+   D2: 2016 a 2016 ok
+   D2: 2017 a 2017 ok
+   D2: 2018 a 2018 ok
+   D2: 2019 a 2019 ok
+   D2: 2020 a 2020 ok
+   D2: 2021 a 2021 ok
+   D2: 2022 a 2022 ok
+   D2: 2023 a 2023 ok
+   D2: 2024 a 2024 ok
+   D2: 2025 a 2025 ok
+   D2: 2026 a 2026 ok
+      teste                                                descricao      tipo classe  pixel_dias  ocorrencias       fracao                anos
+  rs_gt_rso                      radiação > 1,1 x céu claro (FAO-56)  suspeito      A  1673791700           51 3.046974e-08  1987-1987 (1 anos)
+  rs_gt_rso                      radiação > 1,1 x céu claro (FAO-56)  suspeito      B     1830992        14592 7.969450e-03 1961-2025 (65 anos)
+  rs_gt_rso                      radiação > 1,1 x céu claro (FAO-56)  suspeito      C       24092         4242 1.760750e-01 1961-2025 (65 anos)
+ tmax_gt_45                                             Tmax > 45 °C  suspeito      C       24092            2 8.301511e-05  1961-1961 (1 anos)
+tmin_lt_m10                                            Tmin < -10 °C  suspeito      A  1673791700            4 2.389784e-09  1991-1991 (1 anos)
+  pr_gt_400                                       chuva > 400 mm/dia  suspeito      A  1673791700            4 2.389784e-09  2026-2026 (1 anos)
+  pr_gt_400                                       chuva > 400 mm/dia  suspeito      B     1830992            5 2.730760e-06  1963-2021 (4 anos)
+ solo_gt_09 umidade do solo bruta > 0,9 (V1.0; corrigida na leitura) conhecido      A  1673791700      3302231 1.972904e-03 1961-2025 (65 anos)
+ solo_gt_09 umidade do solo bruta > 0,9 (V1.0; corrigida na leitura) conhecido      B     1830992          143 7.809974e-05 1970-2025 (13 anos)
+⚠️ D2 ATENÇÃO: Controle de qualidade físico (todos os dias; classes A, B e C)
+   66 anos; 1.675.646.784 pixel-dias conferidos | suspeitos: radiação > 1,1 x céu claro (FAO-56) (A): 51; radiação > 1,1 x céu claro (FAO-56) (B): 14592; radiação > 1,1 x céu claro (FAO-56) (C): 4242; Tmax > 45 °C (C): 2; Tmin < -10 °C (A): 4; chuva > 400 mm/dia (A): 4; chuva > 400 mm/dia (B): 5
+ ano  tmax_max   tmin_min     pr_max   eto_max  tmax_dif_max  pr_dif_max
+1961 45.193523  -8.451233 311.433563 14.876643      6.033604  244.716942
+1962 44.122040  -7.662939 249.823349 13.182689      4.022640  182.797729
+1963 44.140034  -9.970142 456.702759 13.237960      5.492435  358.802120
+1964 41.043945  -8.042131 207.242249 11.986879      4.970032  130.337189
+1965 40.220768  -8.881698 201.358093 13.115018      5.794689   98.431145
+1966 40.256405  -8.363645 241.411316 17.600164      5.275581  116.810711
+1967 40.603451  -8.822949 290.813416 11.535438      3.708622  183.840855
+1968 40.530922  -7.227133 230.214111 11.579340      4.474297   87.914810
+1969 42.145966  -7.764413 201.424911 10.686419      3.855236  153.072739
+1970 40.011799  -6.928051 228.419540 14.122229      3.616108  177.012138
+1971 40.436924  -7.347834 310.675323 11.749312      4.932125  174.323227
+1972 40.561184  -8.158560 204.765747 12.665509      3.548355  144.510433
+1973 41.038292  -5.912241 265.263031 11.253819      4.217548  202.432941
+1974 40.486057  -5.052380 409.555237 10.738993      4.367298  300.201866
+1975 39.801376  -7.430082 473.712891 11.842635      2.603996  144.666748
+1976 40.885548  -7.821025 294.140411 12.970195      3.169102  143.378147
+1977 40.538399  -5.475368 251.284607 12.203199      3.492691  190.876549
+1978 41.023338  -7.626621 225.384537 11.330215      3.654804  171.765091
+1979 40.744553  -8.615728 272.939697 12.631737      3.233372  224.028328
+1980 41.119473  -6.899211 306.520996 11.870245      4.175949  149.401321
+1981 40.752029  -7.808207 252.775635 15.020494      3.453728  119.362774
+1982 40.660168  -4.020547 166.159515 14.596282      3.891380  100.369896
+1983 40.602486  -4.943429 256.435577 11.601129      2.750286   85.649544
+1984 43.023983  -6.826577 307.235840 11.636747      5.089256  222.489227
+1985 41.668503  -5.779790 307.028564 11.301196      4.785198  172.982132
+1986 42.623428  -4.041910 221.057144 12.545909      3.716095   78.461075
+1987 41.555279  -6.496519 257.315979 12.990377      3.104698  127.399242
+1988 41.623638  -7.160908 248.733078 11.841306      3.206360  154.703896
+1989 40.607826  -6.464474 276.284424 11.872365      3.436493  141.254028
+1990 40.602486  -7.133136 261.357666 12.525724      3.438873   95.257736
+1991 41.338444 -10.431583 186.155304 10.479394      3.118008  113.799511
+1992 40.275635  -5.998761 231.681259 12.255338      4.218731  126.353409
+1993 41.523232  -6.498655 215.833008 12.633814      3.988472   88.293243
+1994 41.622570  -6.525359 278.477539 11.865593      3.276741   99.481964
+1995 42.623428  -4.275835 234.544662 13.786726      3.660587   93.527092
+1996 40.823593  -6.235890 278.148987 10.855229      3.076981  179.674065
+1997 42.638382  -4.720185 227.139923 11.327760      4.345032  136.612606
+1998 41.938744  -3.968208 211.273544 12.275944      5.882336   84.556023
+1999 40.684734  -6.288229 230.143173 12.666626      3.422104  104.791912
+2000 42.300846  -9.838760 209.035019 11.847781      3.430714   91.596024
+2001 41.001976  -5.457209 282.451843 13.455068      3.012604  222.001053
+2002 41.620434  -4.376241 296.303406 13.800865      3.118649  183.030838
+2003 41.089565  -5.064130 210.615952 13.043895      4.593815  162.075378
+2004 41.811634  -6.621492 264.055725 13.511966      3.463070  191.822777
+2005 41.750748  -4.706299 207.655945 12.147559      3.529594  165.027569
+2006 41.475166  -5.701815 254.869965 12.065634      3.439556  179.436340
+2007 41.922722  -6.021192 245.239563 12.308713      2.836895  184.117722
+2008 42.323277  -6.591584 339.577087 11.770247      3.287048  204.257652
+2009 42.393776  -6.142961 314.186401 11.702950      3.183090  146.030273
+2010 42.564678  -6.809487 200.156418 13.804822      3.153877  126.801060
+2011 43.280338  -6.916302 274.353760 13.199217      3.078407  158.692482
+2012 43.085938  -6.455929 247.580688 13.744500      5.016918  135.241310
+2013 42.002831  -6.392908 312.517914 12.944932      2.865826  257.663448
+2014 43.076324  -5.012858 277.169373 13.751307      3.121136  226.891537
+2015 42.913963  -4.072886 187.692810 12.361468      5.798916  138.422131
+2016 43.913754  -7.732368 269.839203 11.926939      3.270676  186.841728
+2017 44.116699  -6.230549 260.826416 14.101889      4.002934  119.147697
+2018 41.541389  -5.707156 238.521576 11.951688      3.699226  183.090309
+2019 43.313454  -7.905408 254.859604 12.699929      3.319031  159.608143
+2020 44.726616  -7.155567 376.385559 13.481377      3.386848  309.802841
+2021 44.037659  -8.574071 408.745758 11.608006      4.825504  351.450195
+2022 42.994076  -5.149581 267.899231 14.796834      3.865154  183.176842
+2023 44.774681  -2.682155 222.419861 17.925800      3.024597  116.376545
+2024 44.871883  -6.169665 301.007050 12.823915      3.335503  174.782234
+2025 43.694782  -9.274776 283.424377 14.170385      2.925278  213.899292
+2026 43.457119  -4.359611 440.563843  9.977355      2.793694   60.722687
+⚠️ D3 ATENÇÃO: Consistência espacial dos extremos anuais
+   Tmax máxima do acervo 45.2 °C, Tmin mínima -10.4 °C, chuva máxima 474 mm/dia, ETo máxima 17.9 mm/dia | máximos anuais isolados nos pixels A (foge da mediana dos vizinhos): Tmax 4, Tmin 393, chuva 4, ETo 0 pixel-anos
+   (31.6 min)
+
+----------------------------------------------------------------------------------------------------
+D4 Coerência: ETo gravada x FAO-56 Penman-Monteith do motor; VPD gravado x recalculado
+----------------------------------------------------------------------------------------------------
+   D4: 1961-06-15 a 1968-01-15 ok
+   D4: 1969-02-15 a 1976-09-15 ok
+   D4: 1977-10-15 a 1984-05-15 ok
+   D4: 1985-06-15 a 1992-01-15 ok
+   D4: 1993-02-15 a 2000-09-15 ok
+   D4: 2001-10-15 a 2008-05-15 ok
+   D4: 2009-06-15 a 2016-01-15 ok
+   D4: 2017-02-15 a 2024-09-15 ok
+   D4: 2025-10-15 a 2026-07-15 ok
+   D4: 2026-08-15 a 2026-10-15 ok
+                   periodo  dias  eto_sab   eto_pm     dif_media       dif_pct    abs_media      vpd_abs
+       2026 (ETo do motor)    10 3.964266 3.964266  3.839132e-11  5.745847e-10 1.200854e-07 7.526316e-08
+histórico (ETo do BR-DWGD)    65 3.710995 3.680487 -3.050818e-02 -8.091945e-01 3.966596e-02 6.887786e-08
+decada   dif_pct  abs_media
+ 1960s -1.003611   0.043808
+ 1970s -0.920472   0.043891
+ 1980s -0.767030   0.037969
+ 1990s -0.803864   0.038917
+ 2000s -0.660322   0.034748
+ 2010s -0.723113   0.037534
+ 2020s -0.802857   0.042239
+✅ D4 OK: ETo e VPD coerentes com as outras variáveis
+   histórico (pixels A): ETo BR-DWGD 3.71 x FAO-56 do motor 3.68 mm/dia (-0.8%, erro médio 0.04 mm/dia); VPD recalculado difere 0.0000 kPa | 2026: diferença 0.0000 mm/dia (o motor grava esta mesma conta)
+   (0.3 min)
+
+----------------------------------------------------------------------------------------------------
+D5 Emenda 2025 -> 2026: ERA5 bruto x método atual x mapeamento de quantis, com o BR-DWGD como verdade
+----------------------------------------------------------------------------------------------------
+   D5 2014: 54750 pixel-dias
+   D5 2015: 54750 pixel-dias
+   D5 2016: 54900 pixel-dias
+   D5 2017: 54750 pixel-dias
+   D5 2018: 54750 pixel-dias
+   D5 2019: 54750 pixel-dias
+   D5 2020: 54900 pixel-dias
+   D5 2021: 54750 pixel-dias
+   D5 2022: 54750 pixel-dias
+   D5 2023: 54750 pixel-dias
+   D5 2024: 54900 pixel-dias
+   D5 2025: 54750 pixel-dias
+variavel              metodo  vies_pct  freq_chuva_sim  freq_chuva_obs  erro_freq_pp  razao_p95  razao_p99  erro_diario_mm  correlacao  erro_mensal_mm      vies  razao_desvio   dif_p99   dif_p01  erro_diario
+   chuva          ERA5 bruto -6.998931       45.377109       45.323301      0.053808   0.894982   0.942325        4.088791    0.484388       40.263759       NaN           NaN       NaN       NaN          NaN
+    tmax          ERA5 bruto       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.929124             NaN -1.561548      0.940452 -0.913880 -0.858688     1.834416
+    tmin          ERA5 bruto       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.932040             NaN  0.820364      0.941108  1.043575  1.042399     1.176472
+      rh          ERA5 bruto       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.918798             NaN -2.319587      1.238440  4.330470 -8.058224     5.920517
+      rs          ERA5 bruto       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.787196             NaN  1.230093      1.105731  0.718231 -0.178705     2.622367
+      u2          ERA5 bruto       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.687048             NaN  0.017958      1.641493  1.151324 -0.189305     0.425231
+   chuva atual (média, V1.5) -9.755676       45.066119       45.323301     -0.257182   0.869408   0.918752        4.010094    0.491279       37.859341       NaN           NaN       NaN       NaN          NaN
+    tmax atual (média, V1.5)       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.932963             NaN  0.324752      0.940452  0.600434  0.754665     1.100521
+    tmin atual (média, V1.5)       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.964091             NaN -0.026370      0.941108  0.302388  0.115800     0.788643
+      rh atual (média, V1.5)       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.918174             NaN -1.691348      1.238054  1.996922 -2.075677     4.396184
+      rs atual (média, V1.5)       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.792555             NaN  0.596102      1.069771 -0.463410 -0.295275     2.344187
+      u2 atual (média, V1.5)       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.717648             NaN  0.081954      1.713333  0.477731 -0.155727     0.363019
+   chuva       quantis (EQM) -4.712028       42.066575       45.323301     -3.256726   0.987983   1.049790        4.243631    0.482143       40.215430       NaN           NaN       NaN       NaN          NaN
+    tmax       quantis (EQM)       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.939334             NaN  0.175830      0.985167  0.224643  0.008951     1.025741
+    tmin       quantis (EQM)       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.964322             NaN  0.020243      1.020996  0.240634 -0.293200     0.779042
+      rh       quantis (EQM)       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.942930             NaN -0.840102      1.027536  0.044699 -1.488068     3.421839
+      rs       quantis (EQM)       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.811449             NaN  0.442575      1.048180  0.000000  0.264299     2.187234
+      u2       quantis (EQM)       NaN             NaN             NaN           NaN        NaN        NaN             NaN    0.822213             NaN  0.021491      1.186406  0.257529  0.000000     0.238512
+ℹ️ D5 INFO: Emenda 2025/2026 (chuva, Tmax, Tmin, UR, radiação, vento): correção só na média x mapeamento de quantis
+   chuva no teste 2024-2025 (150 pixels A): dias com chuva BR-DWGD 45.3% | atual 45.1% (P99 x0.92, viés -9.8%, erro mensal 37.9 mm) | EQM 42.1% (P99 x1.05, viés -4.7%, erro mensal 40.2 mm)
+   Tmax: atual viés +0.32, desvios x0.94, erro diário 1.10 | EQM viés +0.18, desvios x0.99, erro diário 1.03
+   Tmin: atual viés -0.03, desvios x0.94, erro diário 0.79 | EQM viés +0.02, desvios x1.02, erro diário 0.78
+   UR: atual viés -1.69, desvios x1.24, erro diário 4.40 | EQM viés -0.84, desvios x1.03, erro diário 3.42
+   radiação: atual viés +0.60, desvios x1.07, erro diário 2.34 | EQM viés +0.44, desvios x1.05, erro diário 2.19
+   vento: atual viés +0.08, desvios x1.71, erro diário 0.36 | EQM viés +0.02, desvios x1.19, erro diário 0.24
+   (5.8 min)
+
+----------------------------------------------------------------------------------------------------
+D6 Homogeneidade relativa (SAB x ERA5-Land e x CHIRPS, por estado, jan-set de 1961 a 2026) e costura de 2026
+----------------------------------------------------------------------------------------------------
+   D6: 1961 a 1961 ok
+   D6: 1962 a 1962 ok
+   D6: 1963 a 1963 ok
+   D6: 1964 a 1964 ok
+   D6: 1965 a 1965 ok
+   D6: 1966 a 1966 ok
+   D6: 1967 a 1967 ok
+   D6: 1968 a 1968 ok
+   D6: 1969 a 1969 ok
+   D6: 1970 a 1970 ok
+   D6: 1971 a 1971 ok
+   D6: 1972 a 1972 ok
+   D6: 1973 a 1973 ok
+   D6: 1974 a 1974 ok
+   D6: 1975 a 1975 ok
+   D6: 1976 a 1976 ok
+   D6: 1977 a 1977 ok
+   D6: 1978 a 1978 ok
+   D6: 1979 a 1979 ok
+   D6: 1980 a 1980 ok
+   D6: 1981 a 1981 ok
+   D6: 1982 a 1982 ok
+   D6: 1983 a 1983 ok
+   D6: 1984 a 1984 ok
+   D6: 1985 a 1985 ok
+   D6: 1986 a 1986 ok
+   D6: 1987 a 1987 ok
+   D6: 1988 a 1988 ok
+   D6: 1989 a 1989 ok
+   D6: 1990 a 1990 ok
+   D6: 1991 a 1991 ok
+   D6: 1992 a 1992 ok
+   D6: 1993 a 1993 ok
+   D6: 1994 a 1994 ok
+   D6: 1995 a 1995 ok
+   D6: 1996 a 1996 ok
+   D6: 1997 a 1997 ok
+   D6: 1998 a 1998 ok
+   D6: 1999 a 1999 ok
+   D6: 2000 a 2000 ok
+   D6: 2001 a 2001 ok
+   D6: 2002 a 2002 ok
+   D6: 2003 a 2003 ok
+   D6: 2004 a 2004 ok
+   D6: 2005 a 2005 ok
+   D6: 2006 a 2006 ok
+   D6: 2007 a 2007 ok
+   D6: 2008 a 2008 ok
+   D6: 2009 a 2009 ok
+   D6: 2010 a 2010 ok
+   D6: 2011 a 2011 ok
+   D6: 2012 a 2012 ok
+   D6: 2013 a 2013 ok
+   D6: 2014 a 2014 ok
+   D6: 2015 a 2015 ok
+   D6: 2016 a 2016 ok
+   D6: 2017 a 2017 ok
+   D6: 2018 a 2018 ok
+   D6: 2019 a 2019 ok
+   D6: 2020 a 2020 ok
+   D6: 2021 a 2021 ok
+   D6: 2022 a 2022 ok
+   D6: 2023 a 2023 ok
+   D6: 2024 a 2024 ok
+   D6: 2025 a 2025 ok
+   D6: 2026 a 2026 ok
+           variavel  ano_central  estados  salto_medio
+    RH (SAB x ERA5)         1971        7    -5.453478
+tmin_C (SAB x ERA5)         1971       11     0.897069
+    u2 (SAB x ERA5)         1972        6     0.317083
+⚠️ D6 ATENÇÃO: Homogeneidade das séries e costura de 2026
+   216 séries (estado x variável); 106 com quebra (Pettitt e SNHT, p < 0.01) | quebras repetidas: RH (SAB x ERA5) ~1971 em 7 estados (salto -5.453); tmin_C (SAB x ERA5) ~1971 em 11 estados (salto +0.897); u2 (SAB x ERA5) ~1972 em 6 estados (salto +0.317) | costura 2026 (|z| > 3): et_real (SAB x ERA5): 2 estados, pr_mm (SAB / CHIRPS): 3 estados
+   (18.9 min)
+
+----------------------------------------------------------------------------------------------------
+D1 Reprodução das 16 bandas pelo código: 1 dia por ano (1961-2025, V1.0) e 2026 (V1.5), pixels sorteados
+----------------------------------------------------------------------------------------------------
+   D1: 398 pixels (A 200, B 100, C 48, borda 50)
+   D1 1961-06-15 (v10): ok
+   D1 1962-07-15 (v10): ok
+   D1 1963-08-15 (v10): ok
+   D1 1964-09-15 (v10): ok
+   D1 1965-10-15 (v10): ok
+   D1 1966-11-15 (v10): ok
+   D1 1967-12-15 (v10): ok
+   D1 1968-01-15 (v10): ok
+   D1 1969-02-15 (v10): ok
+   D1 1970-03-15 (v10): ok
+   D1 1971-04-15 (v10): ok
+   D1 1972-05-15 (v10): ok
+   D1 1973-06-15 (v10): ok
+   D1 1974-07-15 (v10): ok
+   D1 1975-08-15 (v10): ok
+   D1 1976-09-15 (v10): ok
+   D1 1977-10-15 (v10): ok
+   D1 1978-11-15 (v10): ok
+   D1 1979-12-15 (v10): ok
+   D1 1980-01-15 (v10): ok
+   D1 1981-02-15 (v10): ok
+   D1 1982-03-15 (v10): ok
+   D1 1983-04-15 (v10): ok
+   D1 1984-05-15 (v10): ok
+   D1 1985-06-15 (v10): ok
+   D1 1986-07-15 (v10): ok
+   D1 1987-08-15 (v10): ok
+   D1 1988-09-15 (v10): ok
+   D1 1989-10-15 (v10): ok
+   D1 1990-11-15 (v10): ok
+   D1 1991-12-15 (v10): ok
+   D1 1992-01-15 (v10): ok
+   D1 1993-02-15 (v10): ok
+   D1 1994-03-15 (v10): ok
+   D1 1995-04-15 (v10): ok
+   D1 1996-05-15 (v10): ok
+   D1 1997-06-15 (v10): ok
+   D1 1998-07-15 (v10): ok
+   D1 1999-08-15 (v10): ok
+   D1 2000-09-15 (v10): ok
+   D1 2001-10-15 (v10): ok
+   D1 2002-11-15 (v10): ok
+   D1 2003-12-15 (v10): ok
+   D1 2004-01-15 (v10): ok
+   D1 2005-02-15 (v10): ok
+   D1 2006-03-15 (v10): ok
+   D1 2007-04-15 (v10): ok
+   D1 2008-05-15 (v10): ok
+   D1 2009-06-15 (v10): ok
+   D1 2010-07-15 (v10): ok
+   D1 2011-08-15 (v10): ok
+   D1 2012-09-15 (v10): ok
+   D1 2013-10-15 (v10): ok
+   D1 2014-11-15 (v10): ok
+   D1 2015-12-15 (v10): ok
+   D1 2016-01-15 (v10): ok
+   D1 2017-02-15 (v10): ok
+   D1 2018-03-15 (v10): ok
+   D1 2019-04-15 (v10): ok
+   D1 2020-05-15 (v10): ok
+   D1 2021-06-15 (v10): ok
+   D1 2022-07-15 (v10): ok
+   D1 2023-08-15 (v10): ok
+   D1 2024-09-15 (v10): ok
+   D1 2025-10-15 (v10): ok
+   D1 2026-01-15 (v15): ok
+   D1 2026-02-15 (v15): ok
+   D1 2026-03-15 (v15): ok
+   D1 2026-04-15 (v15): ok
+   D1 2026-05-15 (v15): ok
+   D1 2026-06-15 (v15): ok
+   D1 2026-07-15 (v15): ok
+   D1 2026-08-15 (v15): ok
+   D1 2026-09-15 (v15): ok
+   D1 2026-10-15 (v15): ok
+      data              tipo                                                                                                                                                                                                                                                                                 bandas_diferentes
+1961-06-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1962-07-15 só ERA5 acumulado                     A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1963-08-15 só ERA5 acumulado                                   A: et_real,transpiracao_mm,runoff_sup_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1964-09-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1965-10-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1966-11-15 só ERA5 acumulado                                   A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1967-12-15 só ERA5 acumulado                     A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1968-01-15 só ERA5 acumulado               A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1969-02-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1970-03-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1971-04-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1972-05-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1973-06-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1974-07-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1975-08-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1976-09-15 só ERA5 acumulado                                                 A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm
+1977-10-15 só ERA5 acumulado                     A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1978-11-15 só ERA5 acumulado                                                               A: et_real,transpiracao_mm,runoff_sup_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm
+1979-12-15 só ERA5 acumulado                     A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1980-01-15 só ERA5 acumulado    A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1981-02-15 só ERA5 acumulado A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1982-03-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1983-04-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1984-05-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1985-06-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1986-07-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1987-08-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1988-09-15 só ERA5 acumulado                     A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1989-10-15 só ERA5 acumulado                     A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1990-11-15 só ERA5 acumulado                     A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1991-12-15 só ERA5 acumulado                                   A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1992-01-15 só ERA5 acumulado                             A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm; borda: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1993-02-15 só ERA5 acumulado               A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1994-03-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1995-04-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1996-05-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1997-06-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1998-07-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+1999-08-15 só ERA5 acumulado                     A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2000-09-15 só ERA5 acumulado                     A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2001-10-15 só ERA5 acumulado                                   A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2002-11-15 só ERA5 acumulado                                   A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2003-12-15 só ERA5 acumulado                                   A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2004-01-15 só ERA5 acumulado               A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2005-02-15 só ERA5 acumulado    A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2006-03-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2007-04-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2008-05-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2009-06-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2010-07-15 só ERA5 acumulado                     A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2011-08-15 só ERA5 acumulado                                   A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm
+2012-09-15 só ERA5 acumulado                                   A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm
+2013-10-15 só ERA5 acumulado                                   A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm
+2014-11-15 só ERA5 acumulado                     A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2015-12-15 só ERA5 acumulado                                   A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2016-01-15 só ERA5 acumulado               A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2017-02-15 só ERA5 acumulado A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,rs,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2018-03-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2019-04-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2020-05-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2021-06-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2022-07-15 só ERA5 acumulado       A: et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm
+2023-08-15 só ERA5 acumulado                                                 A: et_real,transpiracao_mm,runoff_sup_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm
+2024-09-15 só ERA5 acumulado                                                 A: et_real,transpiracao_mm,runoff_sup_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm,runoff_sub_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm
+2025-10-15 só ERA5 acumulado                                                               A: et_real,transpiracao_mm,runoff_sup_mm; B: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; C: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm; borda: pr_mm,et_potencial,et_real,transpiracao_mm,runoff_sup_mm
+2026-01-15   outra diferença                                                                                                                                                A: RH,et_potencial,et_real,vpd; B: RH,et_potencial,et_real,vpd; C: RH,et_potencial,et_real,vpd,transpiracao_mm; borda: RH,et_potencial,et_real,vpd
+2026-02-15   outra diferença                                                                                                                                                                A: RH,et_potencial,et_real,vpd; B: RH,et_potencial,et_real,vpd; C: RH,et_potencial,et_real,vpd; borda: RH,et_potencial,et_real,vpd
+2026-03-15   outra diferença                                                                                                       A: RH,et_potencial,et_real,vpd; B: RH,et_potencial,et_real,vpd,rs,transpiracao_mm; C: RH,et_potencial,et_real,vpd,rs,transpiracao_mm; borda: RH,et_potencial,et_real,vpd,rs,transpiracao_mm
+2026-04-15   outra diferença                                                                                                                                                                A: RH,et_potencial,et_real,vpd; B: RH,et_potencial,et_real,vpd; C: RH,et_potencial,et_real,vpd; borda: RH,et_potencial,et_real,vpd
+2026-05-15   outra diferença                                                                                                                A: RH,et_potencial,et_real,vpd,transpiracao_mm; B: RH,et_potencial,et_real,vpd; C: RH,et_potencial,et_real,vpd,transpiracao_mm; borda: RH,et_potencial,et_real,vpd,transpiracao_mm
+2026-06-15   outra diferença                                                                                                                A: RH,et_potencial,et_real,vpd,transpiracao_mm; B: RH,et_potencial,et_real,vpd; C: RH,et_potencial,et_real,vpd,transpiracao_mm; borda: RH,et_potencial,et_real,vpd,transpiracao_mm
+2026-07-15   outra diferença                                                                                                                                A: RH,et_potencial,et_real,vpd,transpiracao_mm; B: RH,et_potencial,et_real,vpd; C: RH,et_potencial,et_real,vpd,transpiracao_mm; borda: RH,et_potencial,et_real,vpd
+2026-08-15   outra diferença                                                                                                             A: RH,et_potencial,et_real,vpd,rs,transpiracao_mm; B: RH,et_potencial,et_real,vpd; C: RH,et_potencial,et_real,vpd,transpiracao_mm; borda: RH,et_potencial,et_real,vpd,transpiracao_mm
+2026-09-15   outra diferença                                                                                                    A: RH,et_potencial,et_real,vpd,rs,transpiracao_mm; B: RH,et_potencial,et_real,vpd,rs; C: RH,et_potencial,et_real,vpd,rs,transpiracao_mm; borda: RH,et_potencial,et_real,vpd,rs,transpiracao_mm
+2026-10-15   outra diferença                                                                                                                                                               A: RH,et_potencial,et_real,vpd; B: RH,et_potencial,vpd,rs; C: RH,et_potencial,et_real,vpd,rs; borda: RH,et_potencial,et_real,vpd,rs
+❌ D1 FALHA: Reprodução das 16 bandas pelo código (pixels sorteados de todas as classes)
+   75 dias: idênticos 0, só ERA5 acumulado 65, outra diferença 10 (dias: ['2026-01-15', '2026-02-15', '2026-03-15', '2026-04-15', '2026-05-15', '2026-06-15', '2026-07-15', '2026-08-15']) | primeiro dia do histórico com diferença: 1961-06-15
+   (50.7 min)
+
+====================================================================================================
+RESULTADO K19 (auditoria profunda; nada é aprovado ou reprovado aqui)
+====================================================================================================
+   D2  ATENÇÃO       Controle de qualidade físico (todos os dias; classes A, B e C)
+   D3  ATENÇÃO       Consistência espacial dos extremos anuais
+   D4  OK            ETo e VPD coerentes com as outras variáveis
+   D5  INFO          Emenda 2025/2026 (chuva, Tmax, Tmin, UR, radiação, vento): correção só na média x mapeamento de quantis
+   D6  ATENÇÃO       Homogeneidade das séries e costura de 2026
+   D1  FALHA         Reprodução das 16 bandas pelo código (pixels sorteados de todas as classes)
+
+CANDIDATAS A CORREÇÃO (decidir juntos; nada foi corrigido):
+   1. [D2] radiação > 1,1 x céu claro (FAO-56) nos pixels A: 51 pixel-dias (1987-1987 (1 anos))
+      correção permitida: conferir o local e decidir (pode ser real) | tamanho: 0.0000% dos pixel-dias | referência: WMO-No. 1269; FAO-56
+   2. [D2] radiação > 1,1 x céu claro (FAO-56) nos pixels B: 14592 pixel-dias (1961-2025 (65 anos))
+      correção permitida: conferir o local e decidir (pode ser real) | tamanho: 0.7969% dos pixel-dias | referência: WMO-No. 1269; FAO-56
+   3. [D2] radiação > 1,1 x céu claro (FAO-56) nos pixels C: 4242 pixel-dias (1961-2025 (65 anos))
+      correção permitida: conferir o local e decidir (pode ser real) | tamanho: 17.6075% dos pixel-dias | referência: WMO-No. 1269; FAO-56
+   4. [D2] Tmax > 45 °C nos pixels C: 2 pixel-dias (1961-1961 (1 anos))
+      correção permitida: conferir o local e decidir (pode ser real) | tamanho: 0.0083% dos pixel-dias | referência: WMO-No. 1269; ETCCDI
+   5. [D2] Tmin < -10 °C nos pixels A: 4 pixel-dias (1991-1991 (1 anos))
+      correção permitida: conferir o local e decidir (pode ser real) | tamanho: 0.0000% dos pixel-dias | referência: WMO-No. 1269; ETCCDI
+   6. [D2] chuva > 400 mm/dia nos pixels A: 4 pixel-dias (2026-2026 (1 anos))
+      correção permitida: conferir o local e decidir (pode ser real) | tamanho: 0.0000% dos pixel-dias | referência: WMO-No. 1269; ETCCDI
+   7. [D2] chuva > 400 mm/dia nos pixels B: 5 pixel-dias (1963-2021 (4 anos))
+      correção permitida: conferir o local e decidir (pode ser real) | tamanho: 0.0003% dos pixel-dias | referência: WMO-No. 1269; ETCCDI
+   8. [D3] máximos anuais isolados nos pixels A (Tmax 4, Tmin 393, chuva 4, ETo 0); maior Tmax isolada em 1961 (-70.25, -11.05)
+      correção permitida: conferir caso a caso (pode ser real); se erro, na leitura | tamanho: ver D3_*.csv | referência: teste espacial (Hubbard & You 2005); WMO-No. 1269
+   9. [D5] UR de 2026: a amplitude das anomalias diárias é 1.24x a do BR-DWGD (a correção só na média não ajusta a variância)
+      correção permitida: no motor, só 2026 em diante (escala de variância, como na previsão GFS desde a K8, ou EQM) | tamanho: razão dos desvios 1.24 (EQM: 1.03) | referência: Teutschbein & Seibert 2012; K8
+   10. [D5] vento de 2026: a amplitude das anomalias diárias é 1.71x a do BR-DWGD (a correção só na média não ajusta a variância)
+      correção permitida: no motor, só 2026 em diante (escala de variância, como na previsão GFS desde a K8, ou EQM) | tamanho: razão dos desvios 1.71 (EQM: 1.19) | referência: Teutschbein & Seibert 2012; K8
+   11. [D6] quebra em RH (SAB x ERA5) por volta de 1971 em 7 estados (salto médio -5.453)
+      correção permitida: só documentar se vier da referência (ERA5 antes de 1979, por exemplo) ou da rede de estações do BR-DWGD; homogeneizar só com referência independente concordando | tamanho: ver D6_*.csv | referência: Pettitt 1979; Alexandersson 1986; Peterson et al. 1998
+   12. [D6] quebra em tmin_C (SAB x ERA5) por volta de 1971 em 11 estados (salto médio +0.897)
+      correção permitida: só documentar se vier da referência (ERA5 antes de 1979, por exemplo) ou da rede de estações do BR-DWGD; homogeneizar só com referência independente concordando | tamanho: ver D6_*.csv | referência: Pettitt 1979; Alexandersson 1986; Peterson et al. 1998
+   13. [D6] quebra em u2 (SAB x ERA5) por volta de 1972 em 6 estados (salto médio +0.317)
+      correção permitida: só documentar se vier da referência (ERA5 antes de 1979, por exemplo) ou da rede de estações do BR-DWGD; homogeneizar só com referência independente concordando | tamanho: ver D6_*.csv | referência: Pettitt 1979; Alexandersson 1986; Peterson et al. 1998
+   14. [D6] et_real (SAB x ERA5): 2026 fora do intervalo de 1996-2025 (|z| > 3) em 2 estados
+      correção permitida: no motor (2026+): é a emenda entre o BR-DWGD e o ERA5 calibrado | tamanho: ver D6_homogeneidade | referência: Peterson et al. 1998
+   15. [D6] pr_mm (SAB / CHIRPS): 2026 fora do intervalo de 1996-2025 (|z| > 3) em 3 estados
+      correção permitida: no motor (2026+): é a emenda entre o BR-DWGD e o ERA5 calibrado | tamanho: ver D6_homogeneidade | referência: Peterson et al. 1998
+   16. [D1] diferença fora das variáveis acumuladas do ERA5 em 10 dia(s): ['2026-01-15', '2026-02-15', '2026-03-15', '2026-04-15', '2026-05-15', '2026-06-15', '2026-07-15', '2026-08-15']
+      correção permitida: investigar antes de qualquer correção (D1_*.csv mostra banda e classe) | tamanho: ver D1_*.csv | referência: -
+
+Tempo: 107 min. Nada foi gravado no Earth Engine (trava de somente leitura).
+📦 ./validacao_K19_20261203_194831.zip  <- me envie este zip
+{
+ "resultado": "rotinas/resultados/k19/2026-12-03",
+ "arquivos": 18,
+ "erro": null
+}
