@@ -807,6 +807,7 @@ def main():
     if SO and (acabou or parou_em_falha) and os.environ.get('GITHUB_ACTIONS') == 'true':
         # [03/12] cadeia acabou ou parou numa falha (já avisada na issue #25): sai da lista do vigia, que senão a
         # chamaria de novo à toa; para retomar, marcar a tarefa como pendente e disparar (o vigia volta a olhar)
+        try:
             import vigia_fila
             vigia_fila.marcar(','.join(SO), False)
         except Exception as x:  # noqa: BLE001
