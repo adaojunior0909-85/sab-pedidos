@@ -1,8 +1,11 @@
 {
  "resolucao_modis": {
-  "tentativas": 1,
-  "situacao": "rodando",
+  "tentativas": 0,
+  "situacao": "pendente",
   "inicio": "04/12 11:41",
-  "parciais": 2
+  "parciais": 3,
+  "fim": "04/12 16:20",
+  "minutos": 280,
+  "codigo": 3
  }
 }

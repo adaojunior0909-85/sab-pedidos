@@ -497,3 +497,191 @@ Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL
 11:37 lote: 174 abertas de 224
 11:39 lote: 174 abertas de 224
 Tempo desta vez acabou com tarefas em lote abertas; a próxima rodada retoma.
+
+===== 04/12/2026 11:41 (Brasília), tentativa 1 =====
+código: commit d1dbfe1154b73064bc6296441dbc816ba8846856 | earthengine-api 1.7.51 | Python 3.12.16
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+11:41 lote: 174 abertas de 224
+11:44 lote: 174 abertas de 224
+11:46 lote: 174 abertas de 224
+11:48 lote: 174 abertas de 224
+11:51 lote: 174 abertas de 224
+11:53 lote: 174 abertas de 224
+   lote: RES_modis_terra_lst_2003_09_nativa_p03_p01 disparada (1 estados, JKMUK4GRY2VW2QMJNRHU623M)
+   lote: RES_modis_terra_lst_2003_09_nativa_p03_p02 disparada (1 estados, XY3NEK62WJ33KT5OIIZTMTVQ)
+   lote: RES_modis_terra_lst_2003_09_nativa_p03_p03 disparada (1 estados, YFQYW34LE5JF3NINGC7F627F)
+   lote: RES_modis_terra_lst_2003_09_nativa_p03_p04 disparada (1 estados, 3MGYEKDDJF6WWGLADAZJKMV6)
+11:55 lote: 177 abertas de 228
+11:57 lote: 177 abertas de 228
+12:00 lote: 177 abertas de 228
+12:02 lote: 177 abertas de 228
+   lote: RES_modis_terra_lst_2003_09_nativa_p04_p01 disparada (1 estados, NT6ISNWGCZP3VEDJB2S7JUHD)
+   lote: RES_modis_terra_lst_2003_09_nativa_p04_p02 disparada (1 estados, TZDA7EZ7OSD7YU3EZZDPQXEL)
+   lote: RES_modis_terra_lst_2003_09_nativa_p04_p03 disparada (1 estados, AJUDORXSKAJB6Z5RQXLGFJI7)
+   lote: RES_modis_terra_lst_2003_09_nativa_p04_p04 disparada (1 estados, 7TELBEUXPTB7WHYTZWVZXKPZ)
+12:04 lote: 180 abertas de 232
+12:06 lote: 180 abertas de 232
+12:09 lote: 180 abertas de 232
+12:11 lote: 180 abertas de 232
+12:13 lote: 180 abertas de 232
+12:15 lote: 180 abertas de 232
+12:17 lote: 180 abertas de 232
+12:20 lote: 180 abertas de 232
+12:22 lote: 180 abertas de 232
+12:24 lote: 180 abertas de 232
+12:26 lote: 180 abertas de 232
+12:28 lote: 180 abertas de 232
+12:31 lote: 180 abertas de 232
+12:33 lote: 180 abertas de 232
+12:35 lote: 180 abertas de 232
+12:37 lote: 180 abertas de 232
+12:40 lote: 180 abertas de 232
+12:42 lote: 180 abertas de 232
+12:44 lote: 180 abertas de 232
+   lote: RES_modis_terra_lst_2003_09_nativa_p06_p01 disparada (1 estados, V33CNIRAZIBBNICA6NY66Z75)
+   lote: RES_modis_terra_lst_2003_09_nativa_p06_p02 disparada (1 estados, H5SF7XOJG4MBMNNB47KNTWNY)
+   lote: RES_modis_terra_lst_2003_09_nativa_p06_p03 disparada (1 estados, EU5SSBSX6YT27KBK3KXVTLLR)
+   lote: RES_modis_terra_lst_2003_09_nativa_p06_p04 disparada (1 estados, 5JNWJJLAJYGFUNFJBQAHWI6O)
+12:46 lote: 183 abertas de 236
+12:49 lote: 183 abertas de 236
+   lote: RES_modis_terra_lst_2003_09_nativa_p05_p01 disparada (1 estados, CILWL4KP4RCFHONKTRUNZIMI)
+   lote: RES_modis_terra_lst_2003_09_nativa_p05_p02 disparada (1 estados, MLQSGTZUIKS2B5KKYOJCKTPS)
+   lote: RES_modis_terra_lst_2003_09_nativa_p05_p03 disparada (1 estados, JRXGAHCBHSUV4QGEE6IFKRSK)
+   lote: RES_modis_terra_lst_2003_09_nativa_p05_p04 disparada (1 estados, ORH7ZSA4UJVWQBEDA7TF77TH)
+12:51 lote: 186 abertas de 240
+12:53 lote: 186 abertas de 240
+12:55 lote: 186 abertas de 240
+12:57 lote: 186 abertas de 240
+13:00 lote: 186 abertas de 240
+13:02 lote: 186 abertas de 240
+13:04 lote: 186 abertas de 240
+13:07 lote: 186 abertas de 240
+13:09 lote: 186 abertas de 240
+13:11 lote: 186 abertas de 240
+13:13 lote: 186 abertas de 240
+13:16 lote: 186 abertas de 240
+13:18 lote: 186 abertas de 240
+13:20 lote: 186 abertas de 240
+13:22 lote: 186 abertas de 240
+13:25 lote: 186 abertas de 240
+13:27 lote: 186 abertas de 240
+13:29 lote: 186 abertas de 240
+13:31 lote: 186 abertas de 240
+13:34 lote: 186 abertas de 240
+13:36 lote: 186 abertas de 240
+13:38 lote: 186 abertas de 240
+   lote: RES_modis_terra_lst_2003_09_nativa_p07_p01 disparada (1 estados, KBADDSXPTSXVQGLUGOVOR7RQ)
+   lote: RES_modis_terra_lst_2003_09_nativa_p07_p02 disparada (1 estados, POK6B4FVDCKS3XEK2WHUPUE6)
+   lote: RES_modis_terra_lst_2003_09_nativa_p07_p03 disparada (1 estados, 4LYJ5LQMH5PEWBX5JLKF6B7V)
+   lote: RES_modis_terra_lst_2003_09_nativa_p07_p04 disparada (1 estados, RWHEASOV7ILTHGRDN6NCDQYZ)
+   lote: RES_modis_terra_lst_2005_09_nativa_p01_p01 disparada (1 estados, PFLXTJV64R7GMQZTZWRZ7W3Y)
+   lote: RES_modis_terra_lst_2005_09_nativa_p01_p02 disparada (1 estados, MCQQKCB6Z2MXNB7MIHSPM5AT)
+   lote: RES_modis_terra_lst_2005_09_nativa_p01_p03 disparada (1 estados, 3QGUH54YKCWQKSB7XH3DJEII)
+   lote: RES_modis_terra_lst_2005_09_nativa_p01_p04 disparada (1 estados, VWYW2JSTG6BRXVCUJWIKAFZ6)
+13:40 lote: 192 abertas de 248
+13:42 lote: 192 abertas de 248
+13:45 lote: 192 abertas de 248
+13:47 lote: 192 abertas de 248
+13:49 lote: 192 abertas de 248
+13:51 lote: 192 abertas de 248
+13:54 lote: 192 abertas de 248
+13:56 lote: 192 abertas de 248
+13:58 lote: 192 abertas de 248
+14:00 lote: 192 abertas de 248
+14:02 lote: 192 abertas de 248
+14:04 lote: 192 abertas de 248
+14:07 lote: 192 abertas de 248
+14:09 lote: 192 abertas de 248
+14:11 lote: 192 abertas de 248
+14:13 lote: 192 abertas de 248
+14:15 lote: 192 abertas de 248
+14:18 lote: 192 abertas de 248
+14:20 lote: 192 abertas de 248
+   lote: RES_modis_terra_lst_2005_09_nativa_p03_p01 disparada (1 estados, 3PAYSI3XMGGYRP6HLT5H4JIK)
+   lote: RES_modis_terra_lst_2005_09_nativa_p03_p02 disparada (1 estados, CJZVQ5LA6VDIBXVDE3GKUISU)
+   lote: RES_modis_terra_lst_2005_09_nativa_p03_p03 disparada (1 estados, 27LUSVIHW6X5DSG3Z7VDIZFN)
+   lote: RES_modis_terra_lst_2005_09_nativa_p03_p04 disparada (1 estados, 5S4NN7XFVOX2XL3BCCHDI5AU)
+14:22 lote: 195 abertas de 252
+   lote: RES_modis_terra_lst_2005_09_nativa_p02_p01 disparada (1 estados, W6WETBYMPXUGKGEUPM7WV4R5)
+   lote: RES_modis_terra_lst_2005_09_nativa_p02_p02 disparada (1 estados, 6ESZNPV7Q7USX366DPZJ4JSE)
+   lote: RES_modis_terra_lst_2005_09_nativa_p02_p03 disparada (1 estados, NVYLOXRNID5EC5ZRE5E6YW6K)
+   lote: RES_modis_terra_lst_2005_09_nativa_p02_p04 disparada (1 estados, T4S67U5OMKSRR355OBAOTOIY)
+14:24 lote: 198 abertas de 256
+14:27 lote: 198 abertas de 256
+14:29 lote: 198 abertas de 256
+14:31 lote: 198 abertas de 256
+14:33 lote: 198 abertas de 256
+14:35 lote: 198 abertas de 256
+14:38 lote: 198 abertas de 256
+14:40 lote: 198 abertas de 256
+14:42 lote: 198 abertas de 256
+14:44 lote: 198 abertas de 256
+14:46 lote: 198 abertas de 256
+14:49 lote: 198 abertas de 256
+14:51 lote: 198 abertas de 256
+14:53 lote: 198 abertas de 256
+14:55 lote: 198 abertas de 256
+14:57 lote: 198 abertas de 256
+14:59 lote: 198 abertas de 256
+15:02 lote: 198 abertas de 256
+   lote: RES_modis_terra_lst_2005_09_nativa_p05_p01 disparada (1 estados, UYQBF5JMZMBYY7BGXMGK3M6U)
+   lote: RES_modis_terra_lst_2005_09_nativa_p05_p02 disparada (1 estados, KTBNDWOGLZ4CFWP5LALICNGX)
+   lote: RES_modis_terra_lst_2005_09_nativa_p05_p03 disparada (1 estados, J4QLTEX55V4HP3YBKJVGRVSP)
+   lote: RES_modis_terra_lst_2005_09_nativa_p05_p04 disparada (1 estados, SU46KFUT7JYTWLHSNUDAC5VE)
+15:04 lote: 201 abertas de 260
+   lote: RES_modis_terra_lst_2005_09_nativa_p04_p01 disparada (1 estados, VV5B6Z5FUB7D2GFRRBP7HIOL)
+   lote: RES_modis_terra_lst_2005_09_nativa_p04_p02 disparada (1 estados, XMN5ROMLQBCQFDY6OGD6ACC4)
+   lote: RES_modis_terra_lst_2005_09_nativa_p04_p03 disparada (1 estados, PU33M3DU2ZPMYDEWMD3VM5DA)
+   lote: RES_modis_terra_lst_2005_09_nativa_p04_p04 disparada (1 estados, ICQMVDJKALMOCRWXY6WEHMDG)
+15:06 lote: 204 abertas de 264
+15:08 lote: 204 abertas de 264
+15:10 lote: 204 abertas de 264
+15:13 lote: 204 abertas de 264
+15:15 lote: 204 abertas de 264
+15:17 lote: 204 abertas de 264
+15:19 lote: 204 abertas de 264
+15:21 lote: 204 abertas de 264
+15:24 lote: 204 abertas de 264
+15:26 lote: 204 abertas de 264
+15:28 lote: 204 abertas de 264
+15:30 lote: 204 abertas de 264
+15:32 lote: 204 abertas de 264
+15:35 lote: 204 abertas de 264
+15:37 lote: 204 abertas de 264
+15:39 lote: 204 abertas de 264
+   lote: RES_modis_terra_lst_2005_09_nativa_p07_p01 disparada (1 estados, 4HYYXH5ZNUM76UKVQ6DM3U6J)
+   lote: RES_modis_terra_lst_2005_09_nativa_p07_p02 disparada (1 estados, QSY76NQLZESOYD2HY2ZWFPW2)
+   lote: RES_modis_terra_lst_2005_09_nativa_p07_p03 disparada (1 estados, HCUD4LFRMGM5ZEGMWIWSHOBZ)
+   lote: RES_modis_terra_lst_2005_09_nativa_p07_p04 disparada (1 estados, FRHT666R24BM2LBUYYUVLKHR)
+15:41 lote: 207 abertas de 268
+15:43 lote: 207 abertas de 268
+15:46 lote: 207 abertas de 268
+15:48 lote: 207 abertas de 268
+   lote: RES_modis_terra_lst_2005_09_nativa_p06_p01 disparada (1 estados, CK5HK3PGZP3OX3PUEPZQF65P)
+   lote: RES_modis_terra_lst_2005_09_nativa_p06_p02 disparada (1 estados, T3DFXXWHMSBRG7WXYZDDX4DV)
+   lote: RES_modis_terra_lst_2005_09_nativa_p06_p03 disparada (1 estados, TFFDBMDBWFV4RNIWUEGIEDGD)
+   lote: RES_modis_terra_lst_2005_09_nativa_p06_p04 disparada (1 estados, 2RTJWW67IPUNBSUEPMU4GO2B)
+15:50 lote: 210 abertas de 272
+15:52 lote: 210 abertas de 272
+15:54 lote: 210 abertas de 272
+15:56 lote: 210 abertas de 272
+15:59 lote: 210 abertas de 272
+16:01 lote: 210 abertas de 272
+16:03 lote: 210 abertas de 272
+16:05 lote: 210 abertas de 272
+16:07 lote: 210 abertas de 272
+16:10 lote: 210 abertas de 272
+16:12 lote: 210 abertas de 272
+16:14 lote: 210 abertas de 272
+16:16 lote: 210 abertas de 272
+16:18 lote: 210 abertas de 272
+16:20 lote: 210 abertas de 272
+Tempo desta vez acabou com tarefas em lote abertas; a próxima rodada retoma.
