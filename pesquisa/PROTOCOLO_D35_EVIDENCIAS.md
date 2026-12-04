@@ -290,3 +290,95 @@ cada um é **escolhido numa metade e conferido na outra**, e só conta o que pas
 - **Relatório único:** `registro/RELATORIO_UNICO_2026-12-04.md` (e cópia em `/mnt/project-files/resultados/`): como era
   (V1.7), o que mudou (V1.8 e cada correção), como está cada teste por ponto e região, e a recomendação.
 - **O que esta emenda não faz:** não grava nada, não muda a V1.8, não reabre as decisões da emenda 5 fora dos itens acima.
+
+## Emenda 7 (04/12/2026, ~10h45 de Brasília): o maior número de tratamentos individuais onde ainda piora, regras fixadas antes
+
+Pedido do responsável (04/12, 10h27): "Vamos manter a regra e tratar onde piora de forma individual da melhor forma
+possível com o maior número de tratamentos possíveis e verificar o que fica melhor [...] fazer todos os testes
+possíveis". **As regras das emendas 1, 2, 5 e 6 (incluindo o D35) ficam como estão.** Este texto é enviado ao GitHub
+**antes** de qualquer rodada dos itens abaixo (o commit desta emenda vem antes do de cada resultado). Valem o bootstrap,
+as margens e as situações das emendas 1 e 2 (1.000 sorteios, semente 20261201) e as metades da emenda 5 (semente
+20261204). **Nada é gravado no SAB_V1 nem no SAB_V2; o motor, a configuração e os dados de produção não mudam.**
+
+Princípios (contra o ajuste sob medida): (i) cada candidato tem forma fixada aqui, com no máximo um parâmetro por região
+(ou região × mês/estação), estimado só na metade de **escolha**; (ii) só conta o que passar na **conferência** (outra
+metade de estações, pontos, pixels ou outro conjunto independente); (iii) além dos candidatos únicos para o Brasil, há
+um **composto por região** ("o melhor em cada lugar"): em cada região, entre os candidatos do item, fica o que, **na
+metade de escolha**, não tem veto naquela região e tem a melhor métrica principal (empate dentro de 0,5 ponto ou 0,002
+m³/m³ → o mais simples, na ordem listada); o composto é então conferido na outra metade como qualquer candidato;
+(iv) **sensibilidade:** as rodadas dos itens F7 e X7 repetem a escolha e a conferência com outra divisão das estações
+(semente 20261205), só para leitura; se o vencedor tiver veto nessa divisão, entra **com aviso**; (v) ressalva: as
+metades de conferência dos itens F e X já foram lidas para os candidatos das emendas 5 e 6 (não para os desta emenda).
+
+- **Item F7 (precipitação, fusão com a ANA; fila do GitHub, dados grandes do D24):** contra o F0, nas metades da emenda 5:
+  - **F2hc** = F2h (emenda 6) com o total de cada estação-mês do F2 conservado (multiplica os dias do F2h pelo
+    Σ F2 ÷ Σ F2h do mês);
+  - **F2oc** = F2o (emenda 5) com o total do mês do F2 conservado;
+  - **F2w** = 0,5 × F0 + 0,5 × F2 (mistura ponderada fixa);
+  - **F2t** = F2 com limiar de ocorrência por região × estação do ano: t = quantil da grade F2 (metade de escolha,
+    2000–2026) com a mesma frequência de dias ≥ 1 mm das estações (t ≤ 1 mm; se a F2 já tiver dias chuvosos
+    suficientes, t = 1); dias com t ≤ F2 < 1 mm passam a 1 mm; depois, o total do mês do F2 conservado;
+  - **F7reg** = composto por região (princípio iii) entre F0, F2, F2hc, F2oc, F2w, F2t, F2h; métrica principal |viés|
+    mensal, veto em |viés| ou detecção da região exclui.
+  Regra (a do item F): na escolha, A no |viés| mensal do Brasil e sem veto (região e clima) no |viés| nem na detecção;
+  todos os que passam na escolha são medidos na conferência; **entra, entre os que passam também na conferência, o de
+  maior correlação diária na escolha**. Nenhum → fica o F0 com aviso.
+- **Item X7 (extremos; fila do GitHub):** ajuste na metade de escolha (2000–2012), medida na conferência (2013–2026),
+  contra o X1:
+  - **QMfc90** e **QMfc95** = QMf (emenda 6) aplicado só aos dias acima do p90 / p95 dos dias ≥ 1 mm da grade (região ×
+    estação, metade de escolha, 2000–2012), outros dias sem mudança, total do mês do X1 conservado;
+  - **QMc95** = QM (emenda 5) só acima do p95, total do mês conservado;
+  - **LOCI90c** = como o LOCI95c, com o p90;
+  - **X7reg** = composto por região entre LOCI95c, QMfc, QMfc90, QMfc95, QMc95, LOCI90c: em cada região, na metade de
+    escolha medida em 2013–2026, o de menor erro do p99 sem veto (p99 e |viés|) e com queda da correlação ≤ 0,02 na
+    região; nenhuma → X1 na região.
+  Regra (a do item X): erro do p99 do Brasil caindo ≥ 10% com IC inteiro do lado bom; sem veto no erro do p99 nem no
+  |viés| mensal (região e clima); correlação diária do Brasil sem queda > 0,02. **Entre os que passam (o LOCI95c medido
+  de novo na mesma rodada), entra o de menor erro do p99.**
+- **Item M7 (escoamento na grade, 922 pixels de 2026, sem Earth Engine):** metades de pixels da emenda 6:
+  - **M2gNS** = M2g (emenda 6) só no Norte e no Sul; M0 nas outras regiões;
+  - **M2pm** = recuo por pixel-mês: M2 onde o M2 ≤ precipitação do mês e fora do limite do modelo; M0 nos outros meses;
+  - **M2s** = fator do M2 pela metade (ln fator × 0,5), limitado à precipitação do mês;
+  - **M7reg** = composto por região, na ordem M2g, M2s, M2pm, M0: o primeiro que passa nas conferências da região na
+    metade de escolha.
+  Conferências por região (as da emenda 6): (a) volume cortado ≤ 5% do volume do candidato; (b) pixel-meses no limite do
+  modelo ≤ 5%; (c) direção da mudança candidato − M0 (mediana) igual à das bacias de 2026 (M2 − M0), ou as duas ≈ 0;
+  (d) pixels recuados (M2g) ou **pixel-meses recuados (M2pm)** ≤ 30%. Passa na escolha **e** na conferência → pode ir ao
+  SAB_SIM numa rodada própria. Entre os que passam, o que mantém o M2 em mais regiões; empate → o de menor volume cortado.
+  Ressalva: a grade só confere a física; a melhora contra a vazão vem das bacias (M2r).
+- **Item U7 (umidade do solo, contra o SMAP L3, sem Earth Engine):** mesmas metades e anos da emenda 6:
+  - **U0bc** = U0 menos o viés SAB − SMAP por região × clima × mês (célula com < 30 pares ponto-dia → região × mês);
+  - **U0b50** = U0 menos metade do viés do U0b (encolhimento fixo, menos dependente do SMAP sob floresta);
+  - U0b (emenda 6) medido de novo. Regra da emenda 6 (A no |viés|, sem veto, r das anomalias sem queda > 0,02; entre os
+    que passam nas duas metades, o de menor ubRMSE; empate ≤ 0,002 → o mais simples: U0b, U0b50, U0bc).
+- **Item S7 (precipitação do Sul na V1.8, sem Earth Engine):** a V1.8 sobe o total no Sul (automáticas +3,7% → +12,7%).
+  Candidatos: V1.8 com o efeito do fator do Sul encolhido, s_λ = s_V1.7 × (s_V1.8 ÷ s_V1.7)^λ por estação, λ ∈ {0; 0,25;
+  0,5; 0,75; 1} (λ = 1 é a V1.8, λ = 0 é a V1.7; aproximação pelo total do período). **Escolha:** metade de escolha das
+  automáticas do Sul (sorteio da emenda 5), λ de menor |viés| mediano. **Conferência:** (1) a outra metade das
+  automáticas do Sul e (2) os 45 postos da ANA no Sul (independentes). Entra o λ escolhido se, contra a V1.8, nas duas
+  conferências o |viés| não tem veto e em pelo menos uma melhora com IC inteiro do lado bom; senão fica a V1.8 com aviso.
+  Leitura ao lado: convencionais do Sul (diário, D25; não independentes).
+- **Item W7 (velocidade do vento a 2 m na V1.8, sem Earth Engine):** convencionais do INMET de 2026 (D25, diário), metades
+  por região (semente 20261204). Achado a conferir (só leitura, antes): o KGE do conjunto do Brasil cai 0,47 → 0,41 com a
+  V1.8 embora o KGE do Nordeste suba; hipótese: efeito de juntar regiões (o Norte e o Centro-Oeste seguem +28% e +38%).
+  Candidatos contra a V18S (W0):
+  - **Wa** = no Nordeste, correção aditiva com a mesma mudança média da V1.8 por mês (preserva a variabilidade da V1.7);
+  - **Wr** = V18S mais fator por região (Σ estação ÷ Σ SAB, metade de escolha, 2026) nas regiões fora do Nordeste em que
+    o viés da metade de escolha passa de 10%;
+  - **Wra** = Wr com correção aditiva nessas regiões.
+  Métricas por estação (mensal): |viés| (margem 3 pontos) e KGE (margem 0,05). Regra: A no |viés| do Brasil contra a W0
+  e sem veto (região) no |viés| nem no KGE, na conferência; entre os que passam, o de maior KGE mediano. Ao lado: KGE do
+  conjunto do Brasil e sensibilidade temporal (fator de jan–jun aplicado a jul–nov). Ressalva: as convencionais entraram
+  na calibração da V1.8 no Nordeste; mudança do vento fora do Nordeste em 2026+ é mudança do motor ("pode" próprio).
+- **Item Q7 (controle de qualidade das estações que mais pioram, sem Earth Engine):** para cada estação com total de 2026
+  (automáticas, convencionais, ANA), r_i = ln(SAB ÷ estação) na V1.7; a estação é **marcada** se |r_i − mediana dos r
+  das 5 vizinhas mais próximas da mesma rede a ≤ 150 km| > ln 2 (discorda do SAB duas vezes mais que as vizinhas);
+  com < 3 vizinhas, não julgada. Estação marcada sai das medidas (não da grade). Recuo no pixel só se ≥ 2 estações não
+  marcadas a ≤ 50 km pioram mais que a margem com a V1.8. Ao lado: os quadros da V1.7 → V1.8 por região sem as marcadas.
+- **Item K7 (K19, chuva fora do EQM):** sem rodada nova: a K19 já exclui a chuva do EQM; a chuva no motor segue a correção
+  atual. O EQM com correção de frequência da chuva é o mesmo princípio do QMf/QMfc (item X7) e só seria levado ao motor
+  se um QMf passar aqui. Também se registra (leitura) que a K21 de 08/11 tinha tirado o vento do EQM (viés +0,085 →
+  +0,107 m/s), o que a K19 D5 de 2024–2025 contradiz: a decisão do vento no motor pede essa conciliação antes.
+- **Saídas:** `pesquisa/resultados_sab_v2/E7_*.md` e `.csv`; comparativo único em `registro/COMPARATIVO_TRATAMENTOS_2026-12-04.md`
+  (cópia em `/mnt/project-files/resultados/`); inventário `registro/TRATAMENTOS_POR_PONTO.md` atualizado.
+- **O que esta emenda não faz:** não grava nada, não muda a V1.8, nem o motor, nem decisões anteriores fora dos itens.
