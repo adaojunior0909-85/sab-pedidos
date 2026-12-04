@@ -67,7 +67,9 @@ def porosidade_grade(ee, p):
     do ponto (em lotes de 200 pontos; o pedido único estourava a memória do Earth Engine)."""
     arq = os.path.join(R13, 'porosidade_grade_pontos.csv')
     if os.path.exists(arq):
-        return pd.read_csv(arq)
+        c = pd.read_csv(arq)
+        if c.por_grade.notna().any() and c.por_grade_media.notna().any():
+            return c
     import sim as S
     import sab_pedido as sp
     por = S.porosidade(ee)
@@ -77,7 +79,8 @@ def porosidade_grade(ee, p):
         q = p.iloc[i:i + 200]
         fs = por.rename('por_grade').reduceRegions(collection=fc_pontos(ee, q), reducer=ee.Reducer.first(), crs=sp.CRS,
                                                    crsTransform=sp.TRANSFORM).getInfo()['features']
-        a = {f['properties']['ponto']: f['properties'].get('por_grade') for f in fs}
+        # imagem de uma banda: o reduceRegions grava o valor com o nome do redutor ('first'), não o da banda
+        a = {f['properties']['ponto']: f['properties'].get('first', f['properties'].get('por_grade')) for f in fs}
         cel = []
         for r in q.itertuples():
             c, l = int((r.lon - x0) // dx), int((y0 - r.lat) // dx)
@@ -165,6 +168,8 @@ def main():
     import ee
     p = pontos()
     p = p.merge(porosidade_grade(ee, p), on='ponto', how='left')
+    for c in ('por_grade', 'por_grade_media'):
+        p[c] = pd.to_numeric(p[c], errors='coerce')
     p['dif_por'] = p.por_grade - p.por_ponto
     p['dif_por_media'] = p.por_grade_media - p.por_ponto
     s = sab_dia15().merge(p[['ponto', 'regiao', 'por_ponto', 'por_grade']], on='ponto', how='left')
@@ -193,9 +198,9 @@ def main():
     L += ['', '## 2. Por década: SAB (U0 e U0T) × GLDAS', '',
           '| Década | Pontos-dia | Viés U0 | Viés U0T (ponto) | Viés U0T (grade) | r anom. U0 | r anom. U0T (grade) | Acima da porosidade: ponto | grade |',
           '|---|---|---|---|---|---|---|---|---|']
-    for r in dec.itertuples():
+    for _, r in dec.iterrows():
         L.append(f'| {r.decada} | {r.pontos_dia} | {r.vies_U0:+.3f} | {r.vies_U0T_ponto:+.3f} | {r.vies_U0T_grade:+.3f} | '
-                 f'{r.r_anom_U0:.2f} | {r.r_anom_U0T_grade:.2f} | {getattr(r, "_10"):.1f}% | {getattr(r, "_11"):.1f}% |')
+                 f'{r.r_anom_U0:.2f} | {r.r_anom_U0T_grade:.2f} | {r["acima_por_ponto_%"]:.1f}% | {r["acima_por_grade_%"]:.1f}% |')
     L += ['', '## 3. Degrau de 2015 (SAB − GLDAS, 2015–2019 menos 2010–2014; m³/m³)', '']
     for c, (m, lo, hi, n) in dg.items():
         L.append(f'- {c}: {m:+.4f} (IC 95% {lo:+.4f} a {hi:+.4f}; {n} pontos)')
