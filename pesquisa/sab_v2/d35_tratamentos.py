@@ -1,0 +1,360 @@
+# D35, EMENDA 5 (pesquisa/PROTOCOLO_D35_EVIDENCIAS.md): TRATAMENTO INDIVIDUAL DO QUE PIORA, COM ESCOLHA E CONFERÊNCIA
+# SEPARADAS. Pedido do responsável (04/12/2026 01h27/01h29): "os pontos onde pioraram vamos tratar de forma individual"
+# e "Pode, salve tudo, colocar rodar tudo no GitHub". Só leitura: nada é gravado no Earth Engine.
+#   parte M  (sem Earth Engine, segundos): M2r = M2 com recuo para o M0 nas regiões hidrográficas que pioram no V4
+#            (2019–2025), conferido em 2026 (D33 parte D).
+#   parte FX (dados grandes do D24/D17 nos artefatos do GitHub, ~30 min): F2 / F2o / F2r e extremos QM / QMc / LOCI,
+#            escolhidos numa metade das automáticas do INMET e conferidos na outra (extremos: escolha 2000–2012,
+#            conferência 2013–2026).
+# Saídas em pesquisa/resultados_sab_v2/: TRATAMENTO_M2.md (+ .csv) e TRATAMENTO_F2_EXTREMOS.md (+ .csv).
+#     python pesquisa/sab_v2/d35_tratamentos.py M | FX        (TRAT_SINTETICO=1: só os testes sintéticos)
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+
+import numpy as np
+import pandas as pd
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+PESQ = os.path.dirname(AQUI)
+RAIZ = os.path.dirname(PESQ)
+for p in (AQUI, PESQ, RAIZ, os.path.join(PESQ, 'cascata'), os.path.join(PESQ, 'chuva'), os.path.join(PESQ, 'escoamento')):
+    sys.path.insert(0, p)
+import d35_sab_v2 as D  # noqa: E402  (ic_dif_medianas, julgar, quadro, veredito, tabela_md, dados_m2)
+
+SAIDA = os.path.join(PESQ, 'resultados_sab_v2')
+BRT = timezone(timedelta(hours=-3))
+SEMENTE_DIV = 20261204
+NIV_QM = np.r_[0.5, np.arange(1, 100), 99.5, 99.9]
+
+
+def agora():
+    return datetime.now(BRT).strftime('%d/%m/%Y %H:%M')
+
+
+# ================================================================ parte M
+def recuo_regioes(b):
+    """Regiões hidrográficas (≥ 5 bacias) onde o M2 piora no V4: mediana do |viés| + 3 pontos ou KGE − 0,05."""
+    out = []
+    for r, g in b.groupby('gauge_region'):
+        if len(g) < 5:
+            continue
+        dv = g.vies_M2.abs().median() - g.vies_M0.abs().median()
+        dk = g.kge_M2.median() - g.kge_M0.median()
+        if dv > 3 or dk < -0.05:
+            out.append((r, len(g), dv, dk))
+    return out
+
+
+def parte_m():
+    import estratos as X
+    v4 = D.dados_m2()
+    rec = recuo_regioes(v4)
+    nomes = {r for r, *_ in rec}
+    b = pd.read_csv(os.path.join(PESQ, 'resultados_d12', 'd33_bacias_2026.csv'))
+    c = pd.read_csv(os.path.join(PESQ, 'dados', 'camels', 'bacias.csv')).rename(columns={'gauge_id': 'id'})
+    b = b.merge(c[['id', 'gauge_lat', 'gauge_lon']], on='id', how='left')
+    b['clima'] = X.estratos(b.gauge_lat.values, b.gauge_lon.values)['clima']
+    b['regiao'] = b.regiao_ibge
+    b['avies_M0'], b['avies_M2'] = b.vies_M0.abs(), b.vies_M2.abs()
+    b['avies_M2r'] = np.where(b.gauge_region.isin(nomes), b.avies_M0, b.avies_M2)
+    res = {}
+    for k in ('M2', 'M2r'):
+        q = D.quadro(b, [('|viés| %', 'avies_M0', f'avies_{k}', 3.0, True)], ['regiao', 'clima'])
+        L = []
+        for r, g in b.groupby('gauge_region'):
+            if len(g) >= 5:
+                mud, lo, hi = D.ic_dif_medianas(g.avies_M0, g[f'avies_{k}'])
+                L.append({'estrato': 'regiao_hidro', 'valor': r, 'n': len(g), 'metrica': '|viés| %',
+                          'antes': g.avies_M0.median(), 'depois': g[f'avies_{k}'].median(), 'mudanca': mud,
+                          'ic_lo': lo, 'ic_hi': hi, 'situacao': D.julgar(mud, lo, hi, 3.0, True, len(g))})
+        q = pd.concat([q, pd.DataFrame(L)], ignore_index=True)
+        res[k] = (q, D.veredito(q, '|viés| %'))
+    ok = {k: res[k][1][0] and not len(res[k][1][1]) for k in res}
+    if ok['M2r']:
+        dec = '**Entra o M2r** (M2 com recuo para o M0 em: ' + (', '.join(sorted(nomes)) or 'nenhuma região') + ').'
+    elif ok['M2']:
+        dec = '**O M2r não passa; fica o M2** (sem recuo).'
+    else:
+        dec = '**Nem o M2 nem o M2r passam na conferência de 2026: vai ao responsável.**'
+    L = [f'# Tratamento individual do M2 (D35, emenda 5, item M) ({agora()}, Brasília)', '',
+         '**D35 adotado depois de ver os resultados** (emenda 4): pela régua antiga (D12, emenda 7) ficaria o M0.', '',
+         '## Escolha do recuo no teste V4 (vazão da ANA 2019–2025)', '',
+         '| Região hidrográfica | Bacias | Mudança do |viés| (pontos) | Mudança do KGE | Recuo |', '|---|---|---|---|---|']
+    for r, g in v4.groupby('gauge_region'):
+        dv = g.vies_M2.abs().median() - g.vies_M0.abs().median()
+        dk = g.kge_M2.median() - g.kge_M0.median()
+        L.append(f'| {r} | {len(g)} | {dv:+.1f} | {dk:+.3f} | {"sim" if r in nomes else ("< 5 bacias" if len(g) < 5 else "não")} |')
+    for k in ('M2', 'M2r'):
+        q, (a, vetos, avisos, txt) = res[k]
+        L += ['', f'## Conferência em 2026 (D33 parte D, {len(b)} bacias): {k} × M0', '', f'Veredito: {txt}.', '']
+        L += D.tabela_md(q)
+        q.assign(teste=k).to_csv(os.path.join(SAIDA, f'TRATAMENTO_{k}.csv'), index=False)
+    L += ['', '## Decisão (regra fixada antes, emenda 5)', '', dec, '',
+          'Ressalva: o D33 de 2026 já tinha sido lido no agregado; o recuo foi escolhido só no V4.', '']
+    os.makedirs(SAIDA, exist_ok=True)
+    open(os.path.join(SAIDA, 'TRATAMENTO_M2.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    print('\n'.join(L), flush=True)
+    return 0
+
+
+# ================================================================ parte FX: métodos
+def dividir(regs, semente=SEMENTE_DIV):
+    """True = metade de escolha; sorteio dentro de cada região."""
+    rng = np.random.default_rng(semente)
+    esc = np.zeros(len(regs), bool)
+    for r in np.unique(regs):
+        i = np.flatnonzero(regs == r)
+        rng.shuffle(i)
+        esc[i[:len(i) // 2]] = True
+    return esc
+
+
+def f2o(F0, F2):
+    return np.where((F0 >= 1) & (F2 < 1), F0, F2)
+
+
+def ajustar_qm(E, X, grupos_est, dias_sel, chaves):
+    """Quantis dos dias ≥ 1 mm (grade e estação) por chave (região, estação do ano)."""
+    out = {}
+    for ch, (ie, idias) in chaves.items():
+        e = E[np.ix_(ie, idias)].ravel()
+        x = X[np.ix_(ie, idias)].ravel()
+        ok = ~np.isnan(e) & ~np.isnan(x)
+        e, x = e[ok], x[ok]
+        if (e >= 1).sum() < 200 or (x >= 1).sum() < 200:
+            continue
+        out[ch] = (np.percentile(x[x >= 1], NIV_QM), np.percentile(e[e >= 1], NIV_QM))
+    return out
+
+
+def aplicar_qm(X, regs, est_d, mapa):
+    Y = X.copy()
+    for (rg, es), (qx, qe) in mapa.items():
+        li, co = np.flatnonzero(regs == rg), np.flatnonzero(est_d == es)
+        bloco = X[np.ix_(li, co)]
+        y = bloco.copy()
+        sel = bloco >= 1
+        v = bloco[sel]
+        yy = np.interp(v, qx, qe)
+        acima = v > qx[-1]
+        yy[acima] = v[acima] * qe[-1] / max(qx[-1], 1e-6)
+        y[sel] = yy
+        Y[np.ix_(li, co)] = y
+    return Y
+
+
+def conservar_mes(X1, Y, mes_idx):
+    """Em cada estação-mês, Y × (Σ X1 ÷ Σ Y) (como o X2c)."""
+    Z = Y.copy()
+    for m in np.unique(mes_idx):
+        c = mes_idx == m
+        s1 = np.nansum(X1[:, c], 1)
+        s2 = np.nansum(Y[:, c], 1)
+        f = np.where(s2 > 0, s1 / np.where(s2 > 0, s2, 1), 1.0)
+        Z[:, c] = Y[:, c] * f[:, None]
+    return Z
+
+
+def ajustar_loci(E, X, chaves):
+    """Por (região, mês): limiar t da grade com a mesma frequência de dias ≥ 1 mm da estação e escala s."""
+    out = {}
+    for ch, (ie, idias) in chaves.items():
+        e = E[np.ix_(ie, idias)].ravel()
+        x = X[np.ix_(ie, idias)].ravel()
+        ok = ~np.isnan(e) & ~np.isnan(x)
+        e, x = e[ok], x[ok]
+        if len(e) < 500 or (e >= 1).sum() < 50:
+            continue
+        fe = (e >= 1).mean()
+        t = float(np.quantile(x, 1 - fe))
+        t = max(t, 0.1)
+        xw = x[x >= t]
+        if len(xw) < 50 or xw.mean() - t <= 0:
+            continue
+        s = (e[e >= 1].mean() - 1.0) / (xw.mean() - t)
+        out[ch] = (t, s)
+    return out
+
+
+def aplicar_loci(X, regs, mes_d, par):
+    Y = X.copy()
+    for (rg, ms), (t, s) in par.items():
+        li, co = np.flatnonzero(regs == rg), np.flatnonzero(mes_d == ms)
+        b = X[np.ix_(li, co)]
+        Y[np.ix_(li, co)] = np.where(np.isnan(b), np.nan, np.where(b >= t, 1.0 + s * (b - t), 0.0))
+    return Y
+
+
+def por_estacao(E, X, minimo_r=365):
+    import d24_automaticas as A24
+    ok = ~np.isnan(E) & ~np.isnan(X)
+    se, sx = np.where(ok, E, 0).sum(1), np.where(ok, X, 0).sum(1)
+    eo, xo = (E >= 1) & ok, (X >= 1) & ok
+    return pd.DataFrame({'vies': np.where(se > 0, 100 * np.abs(sx / np.where(se > 0, se, 1) - 1), np.nan),
+                         'pod': np.where(eo.sum(1) > 0, 100 * (eo & xo).sum(1) / np.maximum(eo.sum(1), 1), np.nan),
+                         'r': A24.r_por_estacao(E, X, minimo_r), 'p99': 100 * A24.erro_p99(E, X)})
+
+
+def tabela_cand(base, cand, nome_base, met):
+    """met: [(nome, coluna, margem, menor_é_melhor)] -> quadro do D35 do candidato contra a base."""
+    df = base[['regiao', 'clima']].copy()
+    ms = []
+    for nome, col, margem, menor in met:
+        df[f'{col}_a'], df[f'{col}_d'] = base[col].to_numpy(), cand[col].to_numpy()
+        ms.append((nome, f'{col}_a', f'{col}_d', margem, menor))
+    return D.quadro(df, ms, ['regiao', 'clima'])
+
+
+def passa(q, principal):
+    a, vetos, avisos, txt = D.veredito(q, principal)
+    return bool(a and not len(vetos)), txt
+
+
+# ================================================================ parte FX: dados e rodada
+def carregar():
+    import d17_analise as A
+    import d17_pixels as P17
+    import d21_fusao as F
+    import d24_automaticas as A24
+    import estratos as X
+    P17.GRANDES = A24.GRANDES
+    P17.restaurar()
+    m, px = A24.pixels_das_estacoes()
+    m = m[m.regiao.isin(A24.REGIOES)].reset_index(drop=True)
+    E0 = A24.matriz_estacoes(m)
+    X1 = A24.carregar_grade(m, px)
+    cal = (A24.DIAS.year <= 2010)
+    cor = {lag: float(np.nanmedian(A24.r_por_estacao(A24.alinhar(E0, X1, lag)[:, cal], X1[:, cal]))) for lag in (-1, 0, 1)}
+    E = A24.alinhar(E0, X1, max(cor, key=cor.get))
+    P17.GRANDES = os.path.join(RAIZ, 'grandes', 'd17')
+    A.restaurar()
+    inv, P, Gp = F.montar()
+    lagF, _ = F.lag_escolhido(P, Gp)
+    if lagF == -1:
+        P = np.c_[P[:, 1:], np.full((len(P), 1), np.nan, np.float32)]
+    i0 = int(np.flatnonzero(A.ANO[F.D81:] == 2000)[0])
+    P, Gp = P[:, i0:i0 + len(A24.DIAS)], Gp[:, i0:i0 + len(A24.DIAS)]
+    W, Bm = A24.pesos(m, inv)
+    _, F2 = A24.fundir_no_ponto(X1, P, Gp, W, Bm)
+    m['clima'] = X.estratos(m.lat.values, m.lon.values)['clima']
+    return m, E, X1, F2
+
+
+def parte_fx():
+    import d24_automaticas as A24
+    m, E, X1, F2 = carregar()
+    regs = m.regiao.to_numpy()
+    esc = dividir(regs)
+    conf = ~esc
+    DIAS = A24.DIAS
+    est_d = np.array([A24.ESTACAO_DO_MES.get(k, 'SON') for k in DIAS.month])
+    mes_d = DIAS.month.to_numpy()
+    mes_idx = ((DIAS.year - 2000) * 12 + DIAS.month - 1).to_numpy()
+    L = [f'# Tratamento individual do F2 e dos extremos (D35, emenda 5, itens F e X) ({agora()}, Brasília)', '',
+         f'{len(m)} automáticas do INMET; metade de escolha {int(esc.sum())}, de conferência {int(conf.sum())} '
+         f'(sorteio por região, semente {SEMENTE_DIV}). **D35 adotado depois de ver os resultados** (emenda 4): pela '
+         'régua antiga (D24) ficariam o F0 e o X1. Nada foi gravado no Earth Engine.', '']
+    # ---------------- F
+    met_f = [('|viés| %', 'vies', 3.0, True), ('detecção %', 'pod', 3.0, False)]
+    b_esc = por_estacao(E[esc], X1[esc]).assign(regiao=regs[esc], clima=m.clima.to_numpy()[esc])
+    c2 = por_estacao(E[esc], F2[esc])
+    qdet = tabela_cand(b_esc, c2, 'F0', [('detecção %', 'pod', 3.0, False)])
+    recuo = sorted(qdet[(qdet.estrato == 'regiao') & (qdet.situacao == 'veto')].valor)
+    cands = {'F2': F2, 'F2o': f2o(X1, F2),
+             'F2r': np.where(np.isin(regs, recuo)[:, None], X1, F2)}
+    L += ['## F. Fusão com a ANA', '', f'F2r: recuo para o F0 em {", ".join(recuo) or "nenhuma região"} (veto na detecção, '
+          'metade de escolha).', '', '### Escolha', '', '| Candidato | Passa? | Veredito | Correlação mediana |', '|---|---|---|---|']
+    escolhidos = []
+    for k, Xc in cands.items():
+        pe = por_estacao(E[esc], Xc[esc])
+        q = tabela_cand(b_esc, pe, 'F0', met_f)
+        ok, txt = passa(q, '|viés| %')
+        rmed = float(np.nanmedian(pe.r))
+        L.append(f'| {k} | {"sim" if ok else "não"} | {txt} | {rmed:.3f} |')
+        if ok:
+            escolhidos.append((rmed, k))
+    if escolhidos:
+        kf = max(escolhidos)[1]
+        b_c = por_estacao(E[conf], X1[conf]).assign(regiao=regs[conf], clima=m.clima.to_numpy()[conf])
+        pc = por_estacao(E[conf], cands[kf][conf])
+        qc = tabela_cand(b_c, pc, 'F0', met_f)
+        okc, txtc = passa(qc, '|viés| %')
+        qc.assign(teste=kf).to_csv(os.path.join(SAIDA, 'TRATAMENTO_F2_conferencia.csv'), index=False)
+        L += ['', f'### Conferência ({kf}, metade que não serviu à escolha)', '', f'Veredito: {txtc}.', ''] + D.tabela_md(qc)
+        decf = f'**Entra o {kf}.**' if okc else f'**O {kf} não se confirma na conferência: fica o F0 com aviso.**'
+    else:
+        decf = '**Nenhum candidato passa na escolha: fica o F0 com aviso.**'
+    L += ['', f'**Decisão F (regra fixada antes):** {decf}', '']
+    # ---------------- X
+    tr_d = DIAS.year <= 2012
+    te_d = DIAS.year >= 2013
+    ch_qm = {(r, s): (np.flatnonzero(esc & (regs == r)), np.flatnonzero(tr_d & (est_d == s)))
+             for r in A24.REGIOES for s in ('DJF', 'MAM', 'JJA', 'SON')}
+    ch_lo = {(r, k): (np.flatnonzero(esc & (regs == r)), np.flatnonzero(tr_d & (mes_d == k)))
+             for r in A24.REGIOES for k in range(1, 13)}
+    mapa = ajustar_qm(E, X1, None, None, ch_qm)
+    par = ajustar_loci(E, X1, ch_lo)
+    QM = aplicar_qm(X1, regs, est_d, mapa)
+    cx = {'QM': QM, 'QMc': conservar_mes(X1, QM, mes_idx), 'LOCI': aplicar_loci(X1, regs, mes_d, par)}
+    Ec, X1c = E[conf][:, te_d], X1[conf][:, te_d]
+    base = por_estacao(Ec, X1c).assign(regiao=regs[conf], clima=m.clima.to_numpy()[conf])
+    met_x = [('erro do p99 %', 'p99', 3.0, True), ('|viés| %', 'vies', 3.0, True)]
+    L += ['## X. Extremos (ajuste: metade de escolha, 2000–2012; medida: metade de conferência, 2013–2026)', '',
+          '| Candidato | Erro do p99: X1 → candidato | Queda relativa | Correlação: X1 → candidato | Veredito D35 | Passa? |',
+          '|---|---|---|---|---|---|']
+    passam = []
+    for k, Xc in cx.items():
+        pc = por_estacao(Ec, Xc[conf][:, te_d])
+        q = tabela_cand(base, pc, 'X1', met_x)
+        ok, txt = passa(q, 'erro do p99 %')
+        p0, p1 = float(np.nanmedian(base.p99)), float(np.nanmedian(pc.p99))
+        r0, r1 = float(np.nanmedian(base.r)), float(np.nanmedian(pc.r))
+        ok = ok and p1 <= 0.9 * p0 and r1 >= r0 - 0.02
+        L.append(f'| {k} | {p0:.1f}% → {p1:.1f}% | {100 * (1 - p1 / p0):.1f}% | {r0:.3f} → {r1:.3f} | {txt} | {"sim" if ok else "não"} |')
+        q.assign(teste=k).to_csv(os.path.join(SAIDA, f'TRATAMENTO_X_{k}.csv'), index=False)
+        if ok:
+            passam.append((p1, k))
+    decx = f'**Entra o {min(passam)[1]}.**' if passam else '**Nenhum candidato passa: fica o X1 com aviso.**'
+    L += ['', f'**Decisão X (regra fixada antes):** {decx}', '',
+          'Quadros completos por estrato: `TRATAMENTO_X_<candidato>.csv` e `TRATAMENTO_F2_conferencia.csv`.', '']
+    open(os.path.join(SAIDA, 'TRATAMENTO_F2_EXTREMOS.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    print('\n'.join(L), flush=True)
+    return 0
+
+
+# ================================================================ testes sintéticos
+def sintetico():
+    regs = np.array(['Norte'] * 10 + ['Sul'] * 10)
+    e = dividir(regs)
+    assert e.sum() == 10 and e[:10].sum() == 5
+    F0 = np.array([[0.0, 2.0, 5.0]])
+    F2 = np.array([[0.5, 0.4, 6.0]])
+    assert np.allclose(f2o(F0, F2), [[0.5, 2.0, 6.0]])
+    rng = np.random.default_rng(1)
+    n, nd = 40, 4000
+    E = rng.gamma(0.5, 12, (n, nd)) * (rng.random((n, nd)) < 0.4)
+    X = 0.6 * E + 0.3 * (rng.random((n, nd)) < 0.3)
+    rg = np.array(['Sul'] * n)
+    es = np.array(['DJF'] * nd)
+    mapa = ajustar_qm(E, X, None, None, {('Sul', 'DJF'): (np.arange(20), np.arange(nd))})
+    Y = aplicar_qm(X, rg, es, mapa)
+    import d24_automaticas as A24
+    assert np.nanmedian(A24.erro_p99(E[20:], Y[20:])) < np.nanmedian(A24.erro_p99(E[20:], X[20:])), 'QM tem de reduzir o erro'
+    par = ajustar_loci(E, X, {('Sul', 1): (np.arange(20), np.arange(nd))})
+    Z = aplicar_loci(X, rg, np.ones(nd, int), par)
+    assert abs((Z[20:] >= 1).mean() - (E[20:] >= 1).mean()) < 0.05, 'LOCI acerta a frequência de dias chuvosos'
+    mi = np.repeat(np.arange(nd // 30 + 1), 30)[:nd]
+    C = conservar_mes(X, Y, mi)
+    assert np.allclose(np.nansum(C[:, mi == 0], 1), np.nansum(X[:, mi == 0], 1), atol=1e-3)
+    b = pd.DataFrame({'gauge_region': ['a'] * 6 + ['b'] * 6, 'vies_M0': [10] * 12, 'vies_M2': [20] * 6 + [5] * 6,
+                      'kge_M0': [0.5] * 12, 'kge_M2': [0.6] * 12})
+    assert [r for r, *_ in recuo_regioes(b)] == ['a']
+    print('sintético dos tratamentos (F2o, QM, QMc, LOCI, recuo do M2): ok', flush=True)
+
+
+if __name__ == '__main__':
+    sintetico()
+    if os.environ.get('TRAT_SINTETICO') != '1':
+        parte = (sys.argv[1] if len(sys.argv) > 1 else 'M').upper()
+        sys.exit(parte_m() if parte == 'M' else parte_fx())

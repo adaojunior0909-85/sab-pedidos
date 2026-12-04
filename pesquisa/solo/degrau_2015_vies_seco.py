@@ -57,7 +57,14 @@ def degrau_por_ponto(d, col, ano):
 
 def montar():
     p = pd.DataFrame(json.load(open(os.path.join(PESQ, 'resultados_d9b', 'pontos.json'))))
-    p['regiao'] = p.uf.str.upper().map(UF_REG)
+    import unicodedata
+    nome = {'ACRE': 'AC', 'AMAPA': 'AP', 'AMAZONAS': 'AM', 'PARA': 'PA', 'RONDONIA': 'RO', 'RORAIMA': 'RR', 'TOCANTINS': 'TO',
+            'ALAGOAS': 'AL', 'BAHIA': 'BA', 'CEARA': 'CE', 'MARANHAO': 'MA', 'PARAIBA': 'PB', 'PERNAMBUCO': 'PE',
+            'PIAUI': 'PI', 'RIO GRANDE DO NORTE': 'RN', 'SERGIPE': 'SE', 'DISTRITO FEDERAL': 'DF', 'GOIAS': 'GO',
+            'MATO GROSSO': 'MT', 'MATO GROSSO DO SUL': 'MS', 'ESPIRITO SANTO': 'ES', 'MINAS GERAIS': 'MG',
+            'RIO DE JANEIRO': 'RJ', 'SAO PAULO': 'SP', 'PARANA': 'PR', 'RIO GRANDE DO SUL': 'RS', 'SANTA CATARINA': 'SC'}
+    sem = p.uf.map(lambda u: unicodedata.normalize('NFKD', str(u)).encode('ascii', 'ignore').decode().upper().strip())
+    p['regiao'] = sem.map(nome).fillna(sem).map(UF_REG)
     try:
         import estratos as X
         p['clima'] = X.estratos(p.lat.values, p.lon.values)['clima']

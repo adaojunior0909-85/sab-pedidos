@@ -212,6 +212,8 @@ segunda chance (V4) escolheu o U0T "para o SAB_V2". A E5 da cascata testou o U0T
 
 **Decidido (03/12, 09h35, cartão):** opção 1, "Fora da V1.8; SAB_V2 após conferir". A V18E não muda (λ = 0 na umidade do solo). Antes do SAB_V2: rodada que confere a porosidade nos pontos do SMAP e o GLDAS por década (emenda 1 do D13), com "pode" próprio.
 
+**Decidido (04/12, 01h29, responsável, depois da conferência de 01h18):** o U0T fica fora; primeiro se trata o degrau de 2015 e o viés seco contra o GLDAS, ponto a ponto (D35, emenda 5, item U). Rodada local de 01h50: 2015 não é degrau especial e o lado é o GLDAS; o viés seco vai ao teste contra o SMAP. Inventário: `registro/TRATAMENTOS_POR_PONTO.md`.
+
 ## Ficha 6. D12: adotar o M2 (escoamento treinado)?
 
 **O que é.** O M2 é o escoamento treinado com a vazão de 897 bacias (CAMELS 1961–2018). O M0 é o E3 + R2. Pela régua
@@ -251,6 +253,8 @@ antiga ficou o M0.
 
 **Decidido (03/12, 09h38, cartão):** opção 1, "V1.8 com E3+R2; M2 no SAB_V2". A V18E não muda. Antes do SAB_V2: rodada do M2 no SAB_SIM, com o D35 e a régua antiga lado a lado (emenda 4), com "pode" próprio.
 
+**Decidido (04/12, 01h29, responsável):** o M2 entra no SAB_V2 pelo D35 (**adotado depois de ver os resultados**; pela régua antiga do D12 ficaria o M0), com tratamento individual do que piora (emenda 5, item M): M2r = recuo para o M0 no Parnaíba (escolhido no V4, conferido em 2026, sem veto; western_ne_atlantic e muito úmido com aviso). Falta o M2 nos pixels (`m2_pixels`, na fila) e depois o asset no SAB_SIM.
+
 ## Ficha 7. E3 + R2 no histórico (SAB_V2)
 
 **O que é.** Levar o escoamento E3 + R2 para 1961–2025, que só pode ir para o SAB_V2 (o SAB_V1 histórico nunca é
@@ -289,6 +293,8 @@ p99 X1 38,1%, X2 30,6%, X2c 34,6% (a régua pedia queda de 10%, ou seja, até 34
 
 **Decidido (03/12, 09h40, cartão):** opção 1, "X1 com aviso; extremos no V2". A V1.8 fica com o X1 e aviso no dicionário. No SAB_V2: D35 de extremos com QM/LOCI, com emenda e rodada próprias ("pode" próprio).
 
+**Decidido (04/12, 01h29, responsável):** os extremos esperam o teste QM/QMc/LOCI da emenda 5 (item X), escolha 2000–2012 numa metade das automáticas e conferência 2013–2026 na outra. Na fila: `sab_v2_tratamentos_fx`.
+
 ## Ficha 9. D21: fusão F2 com pluviômetros da ANA
 
 **O que os números mostram** (`pesquisa/resultados_d24/V4.md`, 687 automáticas, 2000–2026): correlação diária no Brasil
@@ -303,6 +309,8 @@ código, da série diária das telemétricas e de rodada). 3. Fica o F0 de vez.
 **Recomendação:** opção 1.
 
 **Decidido (03/12, 09h41, cartão):** opção 1, "Fora da V1.8; testar no SAB_V2". A V1.8 fica sem fusão (F0). O F2 é testado no SAB_V2 pelo D35, com a régua antiga ao lado (emenda 4), com "pode" próprio.
+
+**Decidido (04/12, 01h29, responsável):** o F2 entra no SAB_V2 pelo D35 (**adotado depois de ver os resultados**; pela régua antiga ficaria o F0), com tratamento individual da piora da detecção no Nordeste: candidatos F2o e F2r (emenda 5, item F). Na fila: `sab_v2_tratamentos_fx`.
 
 ## Ficha 10. "Chuva" → "precipitação" nos arquivos entregues
 

@@ -1,0 +1,113 @@
+# Inventário dos tratamentos por ponto, região ou estrato (todas as variáveis)
+
+Criado em 04/12/2026, ~01h55 (Brasília), a pedido do responsável: "os pontos onde pioraram vamos tratar de forma
+individual [...] cuidando dos degraus" (01h27) e "quando falo isso é de todas as variáveis" (01h30). Regras do
+tratamento: `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`, **emenda 5** (fixada antes de rodar, commit 475a1c3).
+
+**Como ler.** Cada linha é um lugar onde uma correção piora, ou onde já se viu um defeito. "Origem" é o arquivo de onde
+sai o número. "Tratamento" segue o princípio da emenda 5: o padrão é o **recuo** (volta ao valor sem a correção naquele
+lugar); outro tratamento só entra se for escolhido numa parte dos dados e confirmado em outra. **Nada aqui foi gravado**
+no SAB_V1 nem no SAB_V2. Situação: ✅ decidido, 🔄 na fila do GitHub, ⏳ pendente (precisa de rodada ou decisão),
+ℹ️ só registro.
+
+Atualizar esta tabela a cada resultado novo (e anotar na `AUDITORIA_PROJETO.md`).
+
+## 1. Precipitação
+
+| Lugar | O que piora ou o defeito (número) | Origem | Tratamento / recuo | Situação |
+|---|---|---|---|---|
+| Sul (V1.8, fator por região) | automáticas do INMET: \|viés\| 0,8% → 8,8% | `pesquisa/resultados_d25/ESTACOES.md` | V1.8 com aviso no Sul; contraprova da ANA (45 estações) confirma: viés mensal −3,8% → +5,7%, \|viés\| mediano por estação 17,1% → 15,5%, KGE 0,50 igual | ✅ decidido 04/12 00h56 (V1.8 com aviso). SAB_V2: ⏳ D36 refeito (fator por clima/pixel × por região) |
+| Centro-Oeste | transição suave pior que o salto: 18,0% × 16,6% | `resultados_d25/ESTACOES.md` | recuo para o salto no Centro-Oeste, se o D36 refeito confirmar | ⏳ |
+| Divisas do Centro-Oeste (meses 1–5, 9, 10) | degrau nas divisas (ex.: set CO/Norte 0,073 → 0,355) | `resultados_d26/BORDAS.md` | transição suave (V18S, disco de 1°) resolve a maioria (set CO/Norte → 0,076) | ✅ V18S |
+| Estrato intensidade < 1 mm | pior estrato da V18S: +276 pontos (convencionais), +175 (automáticas), +180 (ANA) | `resultados_cascata/V18S.md`, `VEREDITOS.md` | garoa: \|viés\| relativo explode com totais pequenos; tratar como limiar (≥ 1 mm) nas medidas, não na grade | ℹ️ medida, não correção |
+| Convencionais que mais pioram (V18S) | c:82890 +53,9; c:82296 +27,5; c:83097 +15,3; c:82690 +13,6; c:83361 +12,7; c:83309 +11,8; c:83377 +11,7; c:83446 +10,2 (pontos de \|viés\|) | `resultados_cascata/V18S.md` | 1º conferir a estação (QC); se a estação estiver boa, recuo no pixel | ⏳ |
+| Automáticas que mais pioram (V18S) | a:A819 +6.917,9 (defeito provável da estação); A837 +117,1; A901 +80,3; A908 +66,1; A871 +52,0; A723 +51,4; A027 +45,6; A387 +42,8 | `resultados_cascata/V18S.md` | idem: QC da estação antes; A819 sai da medida se o defeito se confirmar | ⏳ |
+| Postos da ANA que mais pioram (V18S) | n:3055019 +1.235,2; 2956017 +242,9; 2651084 +132,4; 2950118 +84,5; 2852079 +42,7; 3054030 +23,2; 2851093 +15,4; 2551063 +14,5 | `resultados_cascata/V18S.md` | idem | ⏳ |
+| F2, Nordeste (detecção ≥ 1 mm) | 79,7% → 75,4% (−4,3; IC −6,2 a −1,7: veto) | `resultados_sab_v2/D35_SAB_V2.md` | candidatos F2o (ocorrência do F0) e F2r (recuo para o F0 na região), escolha e conferência em metades separadas | 🔄 `sab_v2_tratamentos_fx` |
+| F2, Norte e Centro-Oeste (régua antiga) | detecção 87,1 → 84,4% e 84,1 → 80,7% | `resultados_d24/V4.md` | mesmos candidatos | 🔄 |
+| Extremos (p99 dos dias ≥ 1 mm) | erro 38,1% (X1); X2c 34,6% não passa (precisava 34,3%); Nordeste, Sul, úmido e muito úmido sem melhora | `resultados_d24/V4.md`, `D35_SAB_V2.md` | QM, QMc, LOCI (escolha 2000–2012, conferência 2013–2026) | 🔄 `sab_v2_tratamentos_fx` |
+| Homogeneidade por UF (SAB × ERA5) | quebras em Acre, Piauí, Rio Grande do Sul, Roraima, Tocantins (anos 1969–2021) | `rotinas/resultados/k19/2026-12-03/D6_homogeneidade_por_estado.csv` | D10/D28: homogeneização na data só se a quebra for de DADOS (2 famílias de referência) | ⏳ |
+| Homogeneidade por UF (SAB / CHIRPS) | Amapá, Goiás, Mato Grosso (2013–2014) | idem | idem | ⏳ |
+| Valores extremos | > 400 mm/dia: 4 pixel-dias (classe A, 2026) e 5 (classe B, 1963–2021) | `k19/.../D2_qc_resumo.csv` | conferir dia a dia contra estações; recuo só no pixel-dia | ⏳ |
+| 2020–2025 | ajuste do M5 não aplicar | `resultados_decisiva/DECISAO_FINAL.md` | mantém BR-DWGD | ✅ |
+
+## 2. Radiação solar
+
+| Lugar | O que piora ou o defeito | Origem | Tratamento / recuo | Situação |
+|---|---|---|---|---|
+| Norte | fator ×0,941 acerta a soma regional, mas fora da amostra piora as estações do Norte 2,5% → 6,8% | `resultados_d36/FATOR_CLIMA.md` (D36) × E2 | D30: fator contínuo substitui o por região na radiação; D36 refeito decide | ⏳ D36 refeito |
+| Divisa Centro-Oeste/Norte (todos os meses) | degrau ~0,06 (antes 0,002) | `resultados_d26/BORDAS.md` | transição suave (V18S): volta a 0,003–0,005 | ✅ V18S |
+| Estações (E2) | c:82184 +5,9; c:83033 +5,9; pior estrato mês 8 (+1,3) | `resultados_cascata/VEREDITOS.md` | QC da estação; recuo no pixel se confirmado | ⏳ |
+| Valores acima do céu claro | rs > 1,1 × Rso: classe B 0,8% e classe C 17,6% dos pixel-dias (1961–2025) | `k19/.../D2_qc_resumo.csv` | limite físico na gravação do SAB_V2 (rs ≤ 1,1 Rso), com teste | ⏳ |
+| Homogeneidade por UF | 8 UFs (Acre, Amazonas, Bahia, Maranhão, Rio Grande do Sul…; 1974–2021) | `k19/.../D6_homogeneidade_por_estado.csv` | D10 | ⏳ |
+| Norte (D10, etapa 2) | +6,1% (IC +3,6 a +9,6) "inconclusivo" | `resultados_d10/ETAPA2.md` | só registro (não é DADOS) | ℹ️ |
+
+## 3. Velocidade do vento a 2 m
+
+| Lugar | O que piora ou o defeito | Origem | Tratamento / recuo | Situação |
+|---|---|---|---|---|
+| Nordeste (2026) | +23%; fator ×0,825 (D6) | `PLANO_SAB_V2.md`, ficha 3 | fator regional aprovado | ✅ |
+| Degraus de DADOS (D10) | Nordeste +20,5%; Norte 1994-05 −15,0%; Centro-Oeste 2000-10 +15,5%; Sul 1969-10 +17,8%; Sul 1986-02 −14,1%; Sul 2006-01 +10,6% | `resultados_d10/ETAPA2.md` | correção na data (seção 7 do D10), proposta ao responsável (K16) | ⏳ decisão |
+| Altitude ≥ 800 m | pior estrato da E3/V18S: +1,5 a +1,8 pontos | `resultados_cascata/V18S.md` | recuo do fator acima de 800 m se o D35 vetar (hoje aviso) | ⏳ |
+| Estações (V18S) | c:83192 +17,4; c:82882 +17,0; c:82696 +16,9; c:82586 +15,9; c:82598 +15,7; c:82296 +13,1; c:83184 +11,8 | `resultados_cascata/V18S.md` | QC da estação; recuo no pixel | ⏳ |
+| Centro-Oeste e Norte (fator contínuo) | 61,4% → 65,0% e 38,2% → 42,6% | `resultados_d30/CONTINUO.md` | fica o fator por região | ✅ |
+| Homogeneidade por UF | 19 UFs (1970–2012) | `k19/.../D6_homogeneidade_por_estado.csv` | D10 | ⏳ |
+
+## 4. Evapotranspiração de referência (ETo)
+
+| Lugar | O que piora | Origem | Tratamento / recuo | Situação |
+|---|---|---|---|---|
+| Estação c:82690 | +3,3 pontos | `resultados_cascata/V18S.md` | QC; recuo no pixel | ⏳ |
+| Clima úmido / mês 9 | pior estrato: +1,1 / +0,8 a +1,7 | `VEREDITOS.md`, `V18S.md` | aviso (abaixo da margem) | ℹ️ |
+
+## 5. Temperatura máxima e mínima, umidade relativa e VPD
+
+| Lugar | O que piora ou o defeito | Origem | Tratamento / recuo | Situação |
+|---|---|---|---|---|
+| Tmin 1961–1970 | degrau contra 2 referências | `PLANO_SAB_V2.md` | D10 | ⏳ |
+| Emenda com o GFS | +2,3 °C na máxima nacional | `PLANO_SAB_V2.md` | D8 | ⏳ |
+| Homogeneidade por UF | Tmax 16 UFs, Tmin 24 UFs, UR 17 UFs | `k19/.../D6_homogeneidade_por_estado.csv` | D10 | ⏳ |
+| Valores extremos | Tmax > 45 °C: 2 pixel-dias (classe C, 1961); Tmin < −10 °C: 4 pixel-dias (1991) | `k19/.../D2_qc_resumo.csv` | conferir dia a dia | ⏳ |
+| VPD Nordeste | +0,07 kPa (inconclusivo) | `resultados_d10/ETAPA2.md` | só registro | ℹ️ |
+
+## 6. Evapotranspiração real e transpiração
+
+| Lugar | O que piora | Origem | Tratamento / recuo | Situação |
+|---|---|---|---|---|
+| Norte | r = 0,06 com o MOD16 (Brasil 0,47) | `PLANO_SAB_V2.md` | T2 adotado no SAB_V2 (D14 V4) | ✅ T2 |
+| Homogeneidade por UF | 14 UFs (1973–2021) | `k19/.../D6_homogeneidade_por_estado.csv` | D10 | ⏳ |
+
+## 7. Escoamento (superficial e subsuperficial)
+
+| Lugar | O que piora | Origem | Tratamento / recuo | Situação |
+|---|---|---|---|---|
+| Parnaíba (9 bacias) | M2 no V4: \|viés\| 16,0% → 29,9% | `resultados_d12/V4.md` | **M2r: recuo para o M0 no Parnaíba** (escolhido no V4, conferido em 2026: Brasil −10,1 pontos, IC −16,1 a −5,5, sem veto) | ✅ pela emenda 5 (rodada local 04/12 ~01h50; GitHub repete) |
+| western_ne_atlantic (23 bacias, 2026) | M2: \|viés\| 21,3% → 27,4% (+6,1; IC −33,4 a +22,8: aviso) | `resultados_sab_v2/TRATAMENTO_M2.md` | aviso; recuo só se uma rodada nova der veto | ℹ️ aviso |
+| Clima muito úmido | 8 bacias no V4 (KGE +0,14), 1 em 2026: "pequeno" | `D35_SAB_V2.md` | aviso (amostra pequena) | ℹ️ aviso |
+| Semiárido | neutro (11 bacias; KGE +0,42, IC −0,31 a +1,32) | `D35_SAB_V2.md` | aviso | ℹ️ |
+| R2 no Nordeste ocidental e Parnaíba | viés +95% e +33% | `resultados_d11/RESULTADOS.md` | entra com ressalva; M2r cobre o Parnaíba | ⏳ auditoria do V2 |
+| Bacias que mais pioram na V18S (E3 + R2) | 33330000 +117,9; 17090000 +77,8; 18200000 +74,5; 33760000 +62,5; 33170000 +59,3; 13470000 +55,0; 33730000 +54,3; 41685000 +51,0 | `resultados_cascata/V18S.md` | comparar com o M2 nos pixels (item M-grade) | 🔄 `m2_pixels` |
+| Escoamento > precipitação | 8,8% (1961–70) → 5,1% (2021–25) → 0,5% (2026) dos pixel-dias | `auditoria_v2/AUDITORIA_GERAL.md` | E3 (≤ precipitação) | ✅ |
+| M2 na grade | ainda não rodado no pixel | ficha 6 | `m2_pixels` (922 pixels, 1991–2026), depois asset no SAB_SIM | 🔄 |
+
+## 8. Umidade do solo (0–5 e 0–100 cm)
+
+| Lugar | O que piora ou o defeito | Origem | Tratamento / recuo | Situação |
+|---|---|---|---|---|
+| U0T (teto na porosidade) | E5: ubRMSE +0,0033 (IC +0,0026 a +0,0040); contra o GLDAS o teto aumenta o viés seco em ~0,005 | `resultados_cascata/E5.md`, `resultados_d13/CONFERENCIA_POROSIDADE_GLDAS.md` | fica fora (recuo total) | ✅ decidido 04/12 01h29 |
+| Degrau de 2015 | +0,0043 m³/m³, mas **não é especial**: anos-placebo chegam a 0,0072; o lado é o **GLDAS** (anomalia do GLDAS cai até 2014 e sobe em 2017–2018) | `resultados_d13/DEGRAU_2015_VIES_SECO.md` | nenhum tratamento no SAB pela regra da emenda 5 | ✅ pela regra (rodada local; GitHub repete) |
+| Viés seco (SAB − GLDAS) | Nordeste −0,071, Centro-Oeste −0,070, Sudeste −0,073; semiárido −0,070, subúmido seco −0,079, subúmido úmido −0,071; Norte +0,008, Sul +0,002; muito úmido +0,026 | `DEGRAU_2015_VIES_SECO.md` | GLDAS é modelo: tratamento só se o SMAP (2015–2025, pontos fora do ajuste) também mostrar | ⏳ teste contra o SMAP |
+| Pontos marcados | 1.293 com \|viés\| > 0,05; 600 com \|degrau 2015\| > 0,02 (386 nos dois). Mais secos: 984 (Norte −0,263), 813 (Sudeste −0,233), 1503 (CO −0,232), 1426 (Norte −0,228), 442 (CO −0,227)… | `resultados_d13/degrau_vies_por_ponto.csv` | lista ponto a ponto no CSV | ⏳ |
+| Previsão GFS | 0–5 cm no teto em ~50% dos dias; 0–100 cm não responde | `PLANO_SAB_V2.md` (D13) | balde da previsão sem travar | ⏳ |
+| Bruto > 0,9 (V1.0) | 0,2% dos pixel-dias (classe A) | `k19/.../D2_qc_resumo.csv` | já corrigido na leitura | ✅ |
+
+## 9. Temperatura do solo e da folha
+
+| Lugar | O que piora | Origem | Tratamento / recuo | Situação |
+|---|---|---|---|---|
+| Previsão | vazias | `PLANO_SAB_V2.md` | D15: P2 vai à fase 2 (≥ 30 dias de fotografias do GFS) | ⏳ |
+| Norte e Centro-Oeste (2026) | abaixo do GLDAS | `PLANO_SAB_V2.md` | D10 / D8-c | ⏳ |
+
+## Na fila do GitHub (04/12 ~01h55, cadeia `solo_degrau_2015,sab_v2_tratamento_m2,sab_v2_tratamentos_fx,m2_pixels`)
+
+Cada etapa avisa na issue #25 ao terminar ou falhar. Depois de cada resultado, esta tabela é atualizada.

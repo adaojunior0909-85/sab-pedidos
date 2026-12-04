@@ -12,7 +12,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 REG = os.path.join(RAIZ, 'registro')
 VIGIADAS = ('v18s_', 'metricas_', 'd36_', 'k17', 'k19', 'k1k7_', 'fim_sequencia', 'resolucao_modis',
-            'resolucao_appeears', 'appeears_')
+            'resolucao_appeears', 'appeears_', 'solo_', 'sab_v2_', 'm2_pixels', 'd24_')
 INI, FIM = '<!-- AUTO-INICIO -->', '<!-- AUTO-FIM -->'
 
 

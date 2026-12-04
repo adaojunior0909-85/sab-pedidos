@@ -27,6 +27,23 @@
 
 **04/12 ~00h56 (responsável):** página nova já colada no Apps Script e nome no Zenodo feito. **Decidido: a V1.8 entra com aviso para a precipitação do Sul** (contra os pluviômetros independentes da ANA, viés mensal −3,8% → +5,7%; |viés| mediano por estação 17,1% → 15,5%; KGE 0,50 igual); "pode seguir" também para montar a conferência ANA/INMET + K16 da V1.8 gravada e começar os testes do D35 do SAB_V2 (M2, F2, extremos, umidade do solo), sem gravar no SAB_V1/V2.
 
+**04/12 ~01h58: decisões do SAB_V2 e fila do dia (o responsável só volta à noite):**
+- **Decidido (01h29):** M2 e F2 entram no SAB_V2 pelo D35 (adotado depois de ver os resultados; pelas réguas antigas
+  ficariam M0 e F0), com tratamento individual do que piora; U0T fora; extremos esperam QM/LOCI. Regras fixadas antes na
+  **emenda 5 do D35** (`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`, commit 475a1c3).
+- **Inventário de tudo que piora, todas as variáveis:** `registro/TRATAMENTOS_POR_PONTO.md` (atualizar a cada resultado).
+- **Já rodado aqui (sem Earth Engine, determinístico; o GitHub repete):** degrau de 2015 NÃO é especial (+0,0043; anos-
+  placebo até 0,0072) e o lado é o GLDAS; viés seco −0,07 m³/m³ no NE, CO, SE (Norte e Sul ~0); M2r = recuo para o M0 no
+  Parnaíba passa na conferência de 2026 (Brasil |viés| −10,1 pontos, IC −16,1 a −5,5, sem veto).
+- **Na fila (cadeia disparada ~01h58, avisa na issue #25 a cada fim ou falha):** `solo_degrau_2015` → `sab_v2_tratamento_m2`
+  → `sab_v2_tratamentos_fx` (F2o/F2r e QM/QMc/LOCI, ~1 h) → `m2_pixels` (922 pixels, 1991–2026, várias rodadas
+  parciais de ~5 h; o vigia redispara se parar). Em paralelo segue a sequência da V1.8 (`k1k7_k7` → `fim_sequencia_v18s`
+  → MODIS → AppEEARS).
+- **Ao voltar:** ler `TRATAMENTO_F2_EXTREMOS.md`, `TRATAMENTO_M2.md`, `M2_PIXELS.md` (em `pesquisa/resultados_sab_v2/`) e
+  `pesquisa/resultados_d13/DEGRAU_2015_VIES_SECO.md`; atualizar o inventário. Próximos passos depois disso: viés seco
+  contra o SMAP (rodada nova), asset do M2 no SAB_SIM se o `m2_pixels` passar, D36 refeito, QC das estações que mais
+  pioram (lista no inventário). Nada é gravado no SAB_V1/V2 sem "pode gravar".
+
 **SAB_V2, resultados de 04/12 01h18 (análise 01h25):**
 - **M2 (escoamento treinado):** pelo D35 entra com aviso (Brasil KGE 0,449 → 0,675, +0,225, IC +0,196 a +0,261; melhora em todas as regiões; muito úmido só 8 bacias; semiárido neutro). Pela régua antiga do D12 ficaria o M0 (Parnaíba). Antes do SAB_V2 falta rodar o M2 na grade no SAB_SIM (ficha 6).
 - **F2 (fusão com a ANA):** pelo D35 entra (|viés| 10,0% → 8,4%, −1,7 pt, IC −2,4 a −0,8; correlação 0,43 → 0,60), com aviso: detecção ≥ 1 mm no Nordeste cai 79,7% → 75,4% (IC todo do lado ruim). Pela régua antiga do D24 ficaria o F0. Ressalva: o BR-DWGD já usa parte desses postos.
