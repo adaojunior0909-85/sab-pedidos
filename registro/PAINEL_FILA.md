@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 04/12/2026 13:58, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 04/12/2026 16:18, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -86,7 +86,6 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | decisiva_d6c | `decisiva_d6c` | ✅ ok | 29/11 19:15 | Estações com algum mês de 2026 por estado: AC 1; AL 6; AM 7; AP 2; BA 11; CE 5; DF 2; GO 8; MA 5; MG 22; MS 1; MT 6; PA 10; PB 8; PE 7; PI 4 |
 | decisiva_d6h | `decisiva_d6h` | ✅ ok | 29/11 18:06 | - ETo (%): Brasil inconclusivo (< 30 estações) (BR +1.72; 20 estações) |
 | fim_sequencia_v18s | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 04/12 01:41 | aviso: comentário enviado na issue 25 |
-| gravar_v18_conferir_backup | `gravar_v18_backup_gravar_v18_conferir_backup_gravar_v18` | ❌ falhou | 04/12 13:58 | ee.ee_exception.EEException: Asset "projects/clima-492922/assets/SAB_BACKUP_2026_V17" not found. |
 | gravar_v18_ensaio | `gravar_v18_ensaio` | ✅ ok | 04/12 01:53 | ENSAIO (só leitura): 352 dias de 2026 no SAB_V1; 327 dias seriam trocados pela V1.8 (SAB_2026_01_01 a SAB_2026_11_23); 23 ficam como estão ( |
 | hist_d11 | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:54 | Anos prontos: 57 |
 | hist_d9 | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:51 | Anos prontos: 57 |
@@ -132,5 +131,5 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** gravar_v18_conferir_backup (falhou), resolucao_modis (rodando).
+**Em aberto:** resolucao_modis (rodando).
 **Próximos passos planejados:** resolucao_appeears: esperando resolucao_modis; conferencia_v18_gravada,k16: esperando gravar_v18.
