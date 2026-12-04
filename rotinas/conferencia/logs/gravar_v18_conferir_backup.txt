@@ -97,3 +97,7 @@ Traceback (most recent call last):
     raise _translate_cloud_exception(e)  # pylint: disable=raise-missing-from
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ee.ee_exception.EEException: Asset "projects/clima-492922/assets/SAB_BACKUP_2026_V17" not found.
+
+===== 04/12/2026 16:34 (Brasília), tentativa 1 =====
+código: commit 5e3ee85bbb7bf358ac4a2283f3af845fc2fd30c0 | earthengine-api 1.7.51 | Python 3.12.16
+CONFERÊNCIA DO BACKUP: OK (352 imagens; faltam 0; diferenças 0).

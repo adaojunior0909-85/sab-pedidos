@@ -21,5 +21,11 @@
   "quando": "04/12/2026 16:34",
   "imagens": 352,
   "copiadas_agora": 352
+ },
+ "backup_ok": true,
+ "conferencia_backup": {
+  "quando": "04/12/2026 16:36",
+  "faltam": [],
+  "diferencas": []
  }
 }
