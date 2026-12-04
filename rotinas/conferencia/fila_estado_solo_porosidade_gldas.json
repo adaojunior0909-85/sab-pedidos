@@ -1,1 +1,7 @@
-{"solo_porosidade_gldas": {"situacao": "pendente", "tentativas": 0}}
+{
+ "solo_porosidade_gldas": {
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "04/12 01:18"
+ }
+}
