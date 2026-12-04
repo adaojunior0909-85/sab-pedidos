@@ -94,5 +94,10 @@
   "fim": "04/12 01:41",
   "minutos": 57,
   "codigo": 0
+ },
+ "fim_sequencia_v18s": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "04/12 01:41"
  }
 }
