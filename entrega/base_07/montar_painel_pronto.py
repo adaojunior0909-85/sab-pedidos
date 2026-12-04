@@ -3,7 +3,7 @@
 # vazio, porque a K16 e os testes rodam o painel sem o envio por e-mail.
 import os
 AQUI = os.path.dirname(os.path.abspath(__file__))
-BASE = '06_painel_sab_2026_12_3.js'
+BASE = '06_painel_sab_2026_12_4.js'
 URL_PEDIDO = 'https://script.google.com/macros/s/AKfycbzNDVBp7HJgZo1xzi6BlhNUNJuTG9EwW_eYfhxSpTBu7XaB__MF-btlSTytz2mphPVC/exec'
 src = open(os.path.join(AQUI, BASE), encoding='utf-8').read()
 assert src.count("  urlPedidoEmail: '',") == 1

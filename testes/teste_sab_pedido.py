@@ -176,9 +176,10 @@ confere(sp.estimar_linhas(p)[1] <= 12, 'polígono de 0,1° x 0,1°: poucos pixel
 confere(sp.e_pedido_grande(RuntimeError('User memory limit exceeded.')) and
         not sp.e_pedido_grande(RuntimeError('Too many concurrent aggregations')), 'erro de memória vira recusa explicada')
 
-print('[colunas, como o painel 2026.10.4]')
+print('[colunas, como o painel 2026.10.4; 2026.12.04: Precipitacao_Efetiva_mm e o nome antigo junto, só nesta versão]')
 PAINEL_BASE = ['Tipo_Dado', 'Versao_Algoritmo', 'Data_Completa', 'Ano', 'Mes', 'Dia', 'N_Ponto', 'Latitude',
-               'Longitude', 'Estado', 'Municipio', 'Precipitacao_mm', 'Chuva_Efetiva_mm', 'Runoff_Superficial_mm',
+               'Longitude', 'Estado', 'Municipio', 'Precipitacao_mm', 'Precipitacao_Efetiva_mm', 'Chuva_Efetiva_mm',
+               'Runoff_Superficial_mm',
                'Runoff_Subsuperficial_mm', 'Temperatura_Maxima_C', 'Temperatura_Minima_C', 'Amplitude_Termica_C',
                'Temperatura_Solo_C', 'Temperatura_Folha_C', 'Umidade_Relativa_Porc', 'Vento_ms',
                'Radiacao_Solar_MJ_m2', 'Evapotranspiracao_Potencial_mm', 'Evapotranspiracao_Real_mm',
@@ -195,9 +196,15 @@ confere(sp.colunas_do_pedido('D', ['pr', 'tmax'], enso=False) == PAINEL_BASE[:11
                                                                           'Confianca_Prazo'], 'subconjunto')
 confere(sp.bandas_do_pedido(['amp', 'def']) == ['amplitude_diaria', 'deficit_diario'], 'bandas derivadas')
 confere(set(sp.BANDAS_SOMA) | set(sp.BANDAS_MEDIA) == {v[2] for v in sp.VARIAVEIS}, 'soma + média = 19 bandas')
-confere(len(sp.DICIONARIO) == 37 and sp.DICIONARIO[0][0] == 'Tipo_Dado' and
+confere(sp.colunas_do_pedido('D', ['ce'], enso=False)[11:13] == ['Precipitacao_Efetiva_mm', 'Chuva_Efetiva_mm'],
+        '2026.12.04: coluna nova e a antiga juntas quando a precipitação efetiva é pedida')
+confere(not any('chuva' in d.lower().replace('janela_chuva_utc', '').replace('chuva_efetiva_mm', '')
+                for _, d, _ in sp.DICIONARIO), '2026.12.04: o dicionário não diz mais "chuva" (só nos nomes de coluna antigos)')
+confere(any(v == 'Precipitacao_Efetiva_mm' for v, _, _ in sp.DICIONARIO) and
+        any(v == 'Chuva_Efetiva_mm' and 'NOME ANTIGO' in d for v, d, _ in sp.DICIONARIO), '2026.12.04: aviso do nome antigo')
+confere(len(sp.DICIONARIO) == 38 and sp.DICIONARIO[0][0] == 'Tipo_Dado' and
         any(v == 'Fonte_ENSO' for v, _, _ in sp.DICIONARIO) and any(v == 'Estado e Municipio' for v, _, _ in sp.DICIONARIO),
-        'dicionário: 36 do painel 2026.12.1 + Fonte_ENSO')
+        'dicionário: 36 do painel 2026.12.1 + Fonte_ENSO + nome antigo da precipitação efetiva')
 confere(all(',' not in u for _, _, u in sp.DICIONARIO) and 'UTF-8' in dict((v, d) for v, d, _ in sp.DICIONARIO)[
     '(formato dos numeros)'], 'dicionário explica a importação no Excel (UTF-8, não detectar tipos)')
 

@@ -8,7 +8,7 @@ const path = require('path');
 const os = require('os');
 const DIR = path.resolve(__dirname, '..');
 const H = require(path.join(DIR, 'automacao_email', 'k16_painel_node.js'));
-const painelSrc = fs.readFileSync(path.join(DIR, '06_painel_sab_2026_12_3.js'), 'utf8');
+const painelSrc = fs.readFileSync(path.join(DIR, '06_painel_sab_2026_12_4.js'), 'utf8');
 
 let falhas = 0;
 const confere = (c, m) => { console.log((c ? '  ok   ' : '  FALHA ') + m); if (!c) falhas++; };
