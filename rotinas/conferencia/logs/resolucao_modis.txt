@@ -1,0 +1,187 @@
+
+===== 04/12/2026 01:42 (Brasília), tentativa 1 =====
+código: commit a7a959280070917bb85823fc1d7463097c083fd0 | earthengine-api 1.7.51 | Python 3.12.16
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   lote: RES_modis_terra_lst_2003_09_nativa disparada (726MXIHAKDEGKW67PKXBV63W)
+   lote: RES_modis_terra_lst_2003_09_grade disparada (NN52COUDC7VKZU4LOBYWGIGD)
+   lote: RES_modis_terra_lst_2005_09_nativa disparada (27KJHZDGPF66XCX237P2SM2T)
+   lote: RES_modis_terra_lst_2005_09_grade disparada (7VKDWSBD6KCHWGH2CQS32SCB)
+   lote: RES_modis_terra_lst_2007_10_nativa disparada (CRIV4HHUVPT3HXZ7ZWRL5S7Y)
+   lote: RES_modis_terra_lst_2007_10_grade disparada (MNE7HIPKX6GAYH3ASXUR47K5)
+   lote: RES_modis_terra_lst_2009_10_nativa disparada (W74NECWCTDGPKDLKM44TPPUK)
+   lote: RES_modis_terra_lst_2009_10_grade disparada (WAOTEVQVA23IKB76IY7LCVSA)
+   lote: RES_modis_terra_lst_2011_10_nativa disparada (YQWIPQJUPC2E7MFTSOK4BTGZ)
+   lote: RES_modis_terra_lst_2011_10_grade disparada (VQCCHPFBNLSJQ5E4U56NNM5H)
+   lote: RES_modis_terra_lst_2013_10_nativa disparada (O6SE4O5EKEHXQ53GGR2BAAUP)
+   lote: RES_modis_terra_lst_2013_10_grade disparada (FTAZUMYQZKYSWSK5ETS2TDFT)
+   lote: RES_modis_terra_lst_2016_09_nativa disparada (Y6XTTBEKZXFKCPKXEF6DIK7N)
+   lote: RES_modis_terra_lst_2016_09_grade disparada (MM2BSQVM3NQZI3QK47R2N5KH)
+   lote: RES_modis_terra_lst_2018_09_nativa disparada (V5G3ZJCCPTCVJSAMNUEXTJTC)
+   lote: RES_modis_terra_lst_2018_09_grade disparada (OPPH6IDM5WNR3SHJYQXXZSV3)
+   lote: RES_modis_terra_lst_2020_09_nativa disparada (3DBRAY7ZHNP552U6LPBKZVKK)
+   lote: RES_modis_terra_lst_2020_09_grade disparada (CG3UCBEVOIPH47TMORYVYJCN)
+   lote: RES_modis_terra_lst_2022_09_nativa disparada (PKBICS3JNCOVEJCX5N2K4VXI)
+   lote: RES_modis_terra_lst_2022_09_grade disparada (H3TAW23AAMXDEV5KODBZETRI)
+   lote: RES_modis_terra_lst_2024_10_nativa disparada (RJ3VYNMRSUAOCCLTDIOOSIPB)
+   lote: RES_modis_terra_lst_2024_10_grade disparada (AVIPISZURI5DABTFFE7R25BM)
+   lote: RES_modis_terra_lst_2026_10_nativa disparada (R7WA63PGNHP4AK4NIOLSNC76)
+   lote: RES_modis_terra_lst_2026_10_grade disparada (NUHPNUUJJQUBI2W7Z4ZDNW4P)
+   lote: RES_modis_mod16_et_2016_01_nativa disparada (2ZARYT6R4LEFMSDDQA4HSLZT)
+   lote: RES_modis_mod16_et_2016_01_grade disparada (YDAVFBNABM74DCGS3D3WPAJW)
+   lote: RES_modis_mod16_et_2016_07_nativa disparada (3HJK32VHGPUHOAK6BYYABBGY)
+   lote: RES_modis_mod16_et_2016_07_grade disparada (7FP2FBD2AYQ5SU2V6B5LMMVS)
+   lote: RES_modis_mod16_et_2017_02_nativa disparada (IXIXAQVKK7UGWWAXGQV44RUJ)
+   lote: RES_modis_mod16_et_2017_02_grade disparada (N66BV3G5UYJKBICKEI2QRZZT)
+   lote: RES_modis_mod16_et_2017_08_nativa disparada (NRL3RFS6UGYVBK6SFYOONYDY)
+   lote: RES_modis_mod16_et_2017_08_grade disparada (RZFE5MDJWLZ5BYRUMICVR6TT)
+   lote: RES_modis_mod16_et_2018_03_nativa disparada (NEDUSF2UVX3PMITG275YX7TN)
+   lote: RES_modis_mod16_et_2018_03_grade disparada (24JUPIQPF3M5IVGAPRHTQKKE)
+   lote: RES_modis_mod16_et_2018_09_nativa disparada (JDCEDGXW7AVNQL5X6G7IJMIC)
+   lote: RES_modis_mod16_et_2018_09_grade disparada (IF4I3IGB5OX3S3MMNL6G4IE7)
+   lote: RES_modis_mod16_et_2019_04_nativa disparada (HGWJVAANMUH46HOBCGUSNEFI)
+   lote: RES_modis_mod16_et_2019_04_grade disparada (4UUHEOMUX76ZGH3UBX6RDSKU)
+   lote: RES_modis_mod16_et_2019_10_nativa disparada (ID4Z2VWXJMI2YS6IF6LK4OVZ)
+   lote: RES_modis_mod16_et_2019_10_grade disparada (SJJHEEWE5VGWQAQMQAJ6VYN6)
+   lote: RES_modis_mod16_et_2020_05_nativa disparada (Y5DB4WOANNBX3ZT5NRGR7X3E)
+   lote: RES_modis_mod16_et_2020_05_grade disparada (5SDAC4G2RGZVKNXKCHHSVSVV)
+   lote: RES_modis_mod16_et_2020_11_nativa disparada (OVA75M34PZLE3PTPCZY5OLBV)
+   lote: RES_modis_mod16_et_2020_11_grade disparada (IPTIUWJFYTKE2HCO5LW5TP46)
+   lote: RES_modis_mod16_et_2021_06_nativa disparada (AXBMSPFTTXXX76ISSUHN7DD4)
+   lote: RES_modis_mod16_et_2021_06_grade disparada (OG5ZLZM2YDBJWFI4N24KL3ZN)
+   lote: RES_modis_mod16_et_2021_12_nativa disparada (VVGXX6VBEHSVT4533VN5SSA3)
+   lote: RES_modis_mod16_et_2021_12_grade disparada (I5HOPDZZ3RVD6OKO4VIHR7RH)
+01:43 lote: 48 abertas de 48
+01:45 lote: 48 abertas de 48
+01:47 lote: 48 abertas de 48
+01:49 lote: 47 abertas de 48
+01:51 lote: 47 abertas de 48
+01:54 lote: 47 abertas de 48
+01:56 lote: 47 abertas de 48
+01:58 lote: 47 abertas de 48
+02:00 lote: 47 abertas de 48
+02:03 lote: 47 abertas de 48
+02:05 lote: 47 abertas de 48
+02:07 lote: 47 abertas de 48
+02:09 lote: 47 abertas de 48
+02:11 lote: 47 abertas de 48
+02:14 lote: 47 abertas de 48
+02:16 lote: 47 abertas de 48
+02:18 lote: 47 abertas de 48
+02:20 lote: 47 abertas de 48
+02:23 lote: 45 abertas de 48
+02:25 lote: 45 abertas de 48
+02:27 lote: 45 abertas de 48
+02:29 lote: 45 abertas de 48
+02:31 lote: 44 abertas de 48
+02:34 lote: 43 abertas de 48
+02:36 lote: 43 abertas de 48
+02:38 lote: 43 abertas de 48
+02:40 lote: 43 abertas de 48
+02:42 lote: 43 abertas de 48
+02:45 lote: 43 abertas de 48
+02:47 lote: 43 abertas de 48
+02:49 lote: 43 abertas de 48
+02:51 lote: 43 abertas de 48
+02:54 lote: 43 abertas de 48
+02:56 lote: 43 abertas de 48
+02:58 lote: 43 abertas de 48
+03:00 lote: 43 abertas de 48
+03:03 lote: 43 abertas de 48
+03:05 lote: 43 abertas de 48
+03:07 lote: 41 abertas de 48
+03:09 lote: 41 abertas de 48
+03:11 lote: 41 abertas de 48
+03:14 lote: 39 abertas de 48
+03:16 lote: 39 abertas de 48
+03:18 lote: 39 abertas de 48
+03:20 lote: 39 abertas de 48
+03:23 lote: 39 abertas de 48
+03:25 lote: 39 abertas de 48
+03:27 lote: 39 abertas de 48
+03:29 lote: 39 abertas de 48
+03:31 lote: 39 abertas de 48
+03:34 lote: 39 abertas de 48
+03:36 lote: 39 abertas de 48
+03:38 lote: 39 abertas de 48
+03:40 lote: 39 abertas de 48
+03:43 lote: 39 abertas de 48
+03:45 lote: 39 abertas de 48
+03:47 lote: 37 abertas de 48
+03:50 lote: 36 abertas de 48
+03:52 lote: 35 abertas de 48
+03:54 lote: 35 abertas de 48
+03:56 lote: 35 abertas de 48
+03:59 lote: 35 abertas de 48
+04:01 lote: 35 abertas de 48
+04:03 lote: 35 abertas de 48
+04:05 lote: 35 abertas de 48
+04:07 lote: 35 abertas de 48
+04:10 lote: 35 abertas de 48
+04:12 lote: 35 abertas de 48
+04:14 lote: 35 abertas de 48
+04:16 lote: 35 abertas de 48
+04:19 lote: 35 abertas de 48
+04:21 lote: 35 abertas de 48
+04:23 lote: 35 abertas de 48
+04:25 lote: 35 abertas de 48
+04:28 lote: 35 abertas de 48
+04:30 lote: 35 abertas de 48
+04:32 lote: 35 abertas de 48
+04:34 lote: 33 abertas de 48
+04:37 lote: 33 abertas de 48
+04:39 lote: 31 abertas de 48
+04:41 lote: 31 abertas de 48
+04:43 lote: 31 abertas de 48
+04:46 lote: 31 abertas de 48
+04:48 lote: 31 abertas de 48
+04:50 lote: 31 abertas de 48
+04:52 lote: 31 abertas de 48
+04:54 lote: 31 abertas de 48
+04:57 lote: 31 abertas de 48
+04:59 lote: 31 abertas de 48
+05:01 lote: 31 abertas de 48
+05:03 lote: 31 abertas de 48
+05:06 lote: 31 abertas de 48
+05:08 lote: 31 abertas de 48
+05:10 lote: 30 abertas de 48
+05:12 lote: 29 abertas de 48
+05:15 lote: 27 abertas de 48
+05:17 lote: 27 abertas de 48
+05:19 lote: 27 abertas de 48
+05:21 lote: 27 abertas de 48
+05:23 lote: 27 abertas de 48
+05:26 lote: 27 abertas de 48
+05:28 lote: 27 abertas de 48
+05:30 lote: 27 abertas de 48
+05:32 lote: 27 abertas de 48
+05:35 lote: 27 abertas de 48
+05:37 lote: 27 abertas de 48
+05:39 lote: 27 abertas de 48
+05:41 lote: 27 abertas de 48
+05:43 lote: 27 abertas de 48
+05:46 lote: 27 abertas de 48
+05:48 lote: 27 abertas de 48
+05:50 lote: 27 abertas de 48
+05:52 lote: 27 abertas de 48
+05:55 lote: 27 abertas de 48
+05:57 lote: 27 abertas de 48
+05:59 lote: 25 abertas de 48
+06:01 lote: 24 abertas de 48
+06:03 lote: 23 abertas de 48
+06:06 lote: 23 abertas de 48
+06:08 lote: 23 abertas de 48
+06:10 lote: 23 abertas de 48
+06:12 lote: 23 abertas de 48
+06:15 lote: 23 abertas de 48
+06:17 lote: 23 abertas de 48
+06:19 lote: 23 abertas de 48
+06:21 lote: 23 abertas de 48
+Tempo desta vez acabou com tarefas em lote abertas; a próxima rodada retoma.
