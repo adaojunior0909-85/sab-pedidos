@@ -30,6 +30,14 @@
 
 **04/12 ~00h56 (responsável):** página nova já colada no Apps Script e nome no Zenodo feito. **Decidido: a V1.8 entra com aviso para a precipitação do Sul** (contra os pluviômetros independentes da ANA, viés mensal −3,8% → +5,7%; |viés| mediano por estação 17,1% → 15,5%; KGE 0,50 igual); "pode seguir" também para montar a conferência ANA/INMET + K16 da V1.8 gravada e começar os testes do D35 do SAB_V2 (M2, F2, extremos, umidade do solo), sem gravar no SAB_V1/V2.
 
+**04/12 ~05h15: resultado do F2 e dos extremos; `m2_pixels` religado.**
+- `sab_v2_tratamentos_fx` ok às 02h36 (`pesquisa/resultados_sab_v2/TRATAMENTO_F2_EXTREMOS.md`). **F2 não passa** na metade
+  de escolha (nenhum de F2, F2o, F2r): pela emenda 5, **fica o F0 com aviso**, o que muda a decisão de 01h29; decidir à
+  noite. **Extremos: entra o QMc** (erro do p99 37,2% → 31,6%, IC −7,2 a −4,2 pontos; |viés| mensal neutro).
+- O `m2_pixels` não coube no mesmo job (55 min do FX + 330 min > 350) e ninguém religou: o cron da `rotina_encadear.yml`
+  pulou 04:27 e 07:27 UTC, e o gatilho novo do `fila.py` (bfe03d6) só vale para rodadas iniciadas depois dele. Redisparei a
+  mesma cadeia às 05h11 (run 47295416331); as três primeiras já estão ok e serão puladas.
+
 **04/12 ~01h52: gravação da V1.8 pronta para a decisão da noite (nada executado).** Passo a passo em
 `registro/PLANO_GRAVACAO_V18.md` §6: ler o ensaio (`rotinas/gravacao/GRAVAR_V18.md`) → juntar o PR #5 do sab-motor
 (motor V1.7b, que não desfaz os dias V1.8) → "pode gravar" (`rotinas/gravacao/AUTORIZACAO_GRAVAR_V18.txt`) → cadeia

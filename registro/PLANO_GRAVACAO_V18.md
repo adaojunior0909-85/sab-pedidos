@@ -29,13 +29,20 @@ A V1.8 entra com **aviso para a precipitação do Sul**: contra os pluviômetros
 - K16 no GitHub (`so=k16`) com o painel 2026.12.4 e o e-mail 2026.12.04.
 - Página de pedido: trocar o grupo "2026" do quadro de validação pelos números da versão gravada.
 
-## 4. SAB_V2 (atualizado 04/12 ~02h40; decisões do responsável de 01h27–01h30)
+## 4. SAB_V2 (atualizado 04/12 ~05h15; decisões do responsável de 01h27–01h30)
 - **Decidido:** M2 e F2 entram pelo D35 (adotado depois de ver os resultados; pelas réguas antigas ficariam M0 e F0), com
   tratamento individual do que piora (D35, emenda 5). U0T fora. Extremos esperam o QM/QMc/LOCI. Inventário de tudo:
   `registro/TRATAMENTOS_POR_PONTO.md`.
 - **Feito:** M2r (recuo para o M0 no Parnaíba) passa na conferência de 2026 (`pesquisa/resultados_sab_v2/TRATAMENTO_M2.md`);
   degrau de 2015 não é especial, o lado é o GLDAS (`pesquisa/resultados_d13/DEGRAU_2015_VIES_SECO.md`).
-- **Na fila:** `sab_v2_tratamentos_fx` (F2o/F2r e QM/QMc/LOCI) e `m2_pixels` (922 pixels, 1991–2026, só leitura).
+- **Resultado do `sab_v2_tratamentos_fx` (02h36, `pesquisa/resultados_sab_v2/TRATAMENTO_F2_EXTREMOS.md`):**
+  - **F2: nenhum candidato (F2, F2o, F2r) passa na metade de escolha** (342 automáticas): o |viés| mensal do Brasil não
+    melhora com IC inteiro do lado bom. Pela regra fixada antes (emenda 5, item F), **fica o F0 com aviso**. Isso muda a
+    decisão de 01h29, que valia para a amostra inteira; **a decisão final é do responsável à noite** (seguir a regra, que
+    é o que está registrado, ou rever a emenda com justificativa escrita).
+  - **Extremos: entra o QMc** (erro do p99 do Brasil 37,2% → 31,6%, −5,7 pontos, IC −7,2 a −4,2; |viés| mensal neutro;
+    correlação igual). QM e LOCI caem mais no p99, mas têm veto no |viés| mensal.
+- **Na fila:** `m2_pixels` (922 pixels, 1991–2026, só leitura), redisparado 04/12 05h11.
 - **Depois (não está na fila, de propósito):** o asset do M2 no SAB_SIM só se o `m2_pixels` passar nas três
   conferências da emenda 5; o viés seco da umidade contra o SMAP; o D36 refeito; o QC das estações que mais pioram.
   Cada um com regra fixada antes. O SAB_V2 é gravado uma vez, com o pacote fechado e o "pode gravar".
