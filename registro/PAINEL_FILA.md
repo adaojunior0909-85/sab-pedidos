@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 03/12/2026 19:48, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 03/12/2026 23:51, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -89,7 +89,10 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | hist_escoamento | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:54 | ⚠️ **Piora em 1961–1979 em: parnaiba, sao_francisco, western_ne_atlantic**. O caso vai ao responsável antes do SAB_V2. |
 | historico | `historico` | ✅ ok | 25/11 19:52 | Chuva (TerraClimate), Norte, 2021-2025; Chuva (TerraClimate), Nordeste, 2021-2025; Chuva (TerraClimate), Centro-Oeste, 2021-2025; Chuva (Ter |
 | k17 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 19:32 | } |
-| k19 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ⏳ rodando | — |  |
+| k19 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 21:35 | } |
+| k1k7_grade | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 22:57 | Tempo: 80 min. Nada foi gravado no Earth Engine (trava de somente leitura). |
+| k1k7_k2k5 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ⏳ rodando | — | Tempo: 27 min. Nada foi gravado no Earth Engine (trava de somente leitura). |
+| k1k7_k4 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 22:57 | Tempo: 0 min. Nada foi gravado no Earth Engine (trava de somente leitura). |
 | k26_rodada1 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 09:48 | } |
 | k26_rodada2 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:01 | } |
 | k26_rodada3 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:05 | } |
@@ -113,5 +116,5 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** k19 (rodando).
+**Em aberto:** k1k7_k2k5 (rodando).
 **Próximos passos planejados:** resolucao_modis: esperando fim_sequencia_v18s; resolucao_appeears: esperando resolucao_modis.
