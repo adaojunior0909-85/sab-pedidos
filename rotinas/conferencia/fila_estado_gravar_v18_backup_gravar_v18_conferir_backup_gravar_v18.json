@@ -17,7 +17,10 @@
  },
  "gravar_v18": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "04/12 16:36"
+  "situacao": "ok",
+  "inicio": "04/12 16:36",
+  "fim": "04/12 16:40",
+  "minutos": 4,
+  "codigo": 0
  }
 }

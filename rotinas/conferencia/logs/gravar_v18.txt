@@ -1,0 +1,4 @@
+
+===== 04/12/2026 16:36 (Brasília), tentativa 1 =====
+código: commit 36144459a76ca2aff86257c1e94cd8ea4f3a95e0 | earthengine-api 1.7.51 | Python 3.12.16
+TROCA: 327 dias de 2026 do SAB_V1 agora na V1.8 (de SAB_SIM/V18S); 23 ficaram como estavam.
