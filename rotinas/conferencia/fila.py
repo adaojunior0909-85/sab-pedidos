@@ -424,6 +424,11 @@ TAREFAS += [
     {'id': 'conferencia_v18_gravada', 'nome': 'Conferência da V1.8 gravada: SAB_V1 de 2026 igual ao SAB_SIM/V18S (só leitura)',
      'cmd': PY + ['pesquisa/conferencias/conferir_gravacao_v18.py'], 'min': 90, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_gravacao_v18/CONFERENCIA.md'},
+    # [04/12 ~01h04, pedido do responsável: "pode por na fila a umidade"] ficha 5 / emenda 1 do D13: porosidade do
+    # ponto × da grade (desempate do U0T: V4 melhora, E5 piora), GLDAS por década 1961–2025 e degrau de 2015. Só leitura
+    {'id': 'solo_porosidade_gldas', 'nome': 'Umidade do solo antes do SAB_V2: porosidade ponto × grade, GLDAS por década e degrau de 2015',
+     'cmd': PY + ['pesquisa/solo/conferir_porosidade_gldas.py'], 'min': 120, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_d13/CONFERENCIA_POROSIDADE_GLDAS.md'},
     {'id': 'fim_sequencia_v18s', 'nome': 'Fim da sequência pós-V18E: resumo na issue #25 e desligar o encadeamento',
      'cmd': PY + ['rotinas/conferencia/fim_sequencia.py'], 'min': 5, 'so_disparo': True,
      'resultado': 'registro/FIM_SEQUENCIA_V18S.md'},
