@@ -1,0 +1,4 @@
+﻿K;numero;esperado;obtido;tolerancia;tipo;bate;fonte
+K4;pct_rodadas_completas;100;100;0,0;abs;sim;R-A3
+K4;atraso_mediano_h;5.7;5.678;0,1;abs;sim;R-A3 (02h42 de Brasília)
+K4;atraso_max_h;12.3;11.19;0,1;abs;NÃO;R-A3 (09h18 de Brasília)

@@ -1,0 +1,63 @@
+
+===== 03/12/2026 22:57 (Brasília), tentativa 1 =====
+código: commit 5faa0429a2c1912f7b0e737e10f11e494ae7ca35 | earthengine-api 1.7.51 | Python 3.12.16
+====================================================================================================
+K1-K7 reconstrução r1 (03/12/2026): RECONSTRUÇÃO das auditorias K de 20/10/2026 (somente leitura) | 2026-12-03 22:57 (BRT)
+⚠️ NÃO é o código original (perdido). Veja o cabeçalho e validacoes/K1_K7_REPLICACAO.md.
+   partes: ['K4']
+====================================================================================================
+🔒 Trava de somente leitura ativa.
+
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+
+====================================================================================================
+K4: completude e atraso das rodadas 00Z do GFS (hora de ingestão no Earth Engine)
+
+   K4 por rodada:
+         janela          rodada  n_imagens  completa   atraso_h pronta_brasilia
+   0   08-19/10  2026-10-08 00Z        209      True   5.996398           02h59
+   1   08-19/10  2026-10-09 00Z        209      True   5.642317           02h38
+   2   08-19/10  2026-10-10 00Z        209      True   5.713306           02h42
+   3   08-19/10  2026-10-11 00Z        209      True  11.190567           08h11
+   4   08-19/10  2026-10-12 00Z        209      True   5.508758           02h30
+   5   08-19/10  2026-10-13 00Z        209      True   5.447427           02h26
+   6   08-19/10  2026-10-14 00Z        209      True   5.624027           02h37
+   7   08-19/10  2026-10-15 00Z        209      True   5.469933           02h28
+   8   08-19/10  2026-10-16 00Z        209      True   5.883192           02h52
+   9   08-19/10  2026-10-17 00Z        209      True   5.615441           02h36
+   10  08-19/10  2026-10-18 00Z        209      True   6.093745           03h05
+   11  08-19/10  2026-10-19 00Z        209      True   6.272032           03h16
+   12  09-20/10  2026-10-09 00Z        209      True   5.642317           02h38
+   13  09-20/10  2026-10-10 00Z        209      True   5.713306           02h42
+   14  09-20/10  2026-10-11 00Z        209      True  11.190567           08h11
+   15  09-20/10  2026-10-12 00Z        209      True   5.508758           02h30
+   16  09-20/10  2026-10-13 00Z        209      True   5.447427           02h26
+   17  09-20/10  2026-10-14 00Z        209      True   5.624027           02h37
+   18  09-20/10  2026-10-15 00Z        209      True   5.469933           02h28
+   19  09-20/10  2026-10-16 00Z        209      True   5.883192           02h52
+   20  09-20/10  2026-10-17 00Z        209      True   5.615441           02h36
+   21  09-20/10  2026-10-18 00Z        209      True   6.093745           03h05
+   22  09-20/10  2026-10-19 00Z        209      True   6.272032           03h16
+   23  09-20/10  2026-10-20 00Z        209      True  12.308843           09h18
+   ✅ K4 em 0.1 min
+
+   ESPERADO (roteiro de 20/10/2026) x OBTIDO (reconstrução):
+       K                 numero esperado obtido  tolerancia tipo bate                     fonte
+   0  K4  pct_rodadas_completas      100    100         0.0  abs  sim                      R-A3
+   1  K4       atraso_mediano_h      5.7  5.678         0.1  abs  sim  R-A3 (02h42 de Brasília)
+   2  K4           atraso_max_h     12.3  11.19         0.1  abs  NÃO  R-A3 (09h18 de Brasília)
+
+   Quantos números de cada K reproduzem:
+   bate  NÃO  sim
+   K             
+   K4      1    2
+
+Tempo: 0 min. Nada foi gravado no Earth Engine (trava de somente leitura).
