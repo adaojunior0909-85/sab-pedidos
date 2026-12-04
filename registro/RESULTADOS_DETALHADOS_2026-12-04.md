@@ -125,7 +125,45 @@ Arquivos: `pesquisa/resultados_sab_v2/TRATAMENTO_F2_EXTREMOS.md` (escolha), `D35
 | F2o (ocorrência do F0) | não | idem | 0,582 |
 | F2r (recuo do F0 por região) | não | idem; nenhuma região teve veto na detecção nesta metade, então F2r = F2 | 0,593 |
 
-**Decisão (emenda 5, item F):** fica o **F0 com aviso**. Os quadros por região e clima da metade de escolha não tinham sido guardados; estão sendo gerados agora no GitHub (tarefa `sab_v2_f2_escolha`, ~1 h) e vão para `pesquisa/resultados_sab_v2/TRATAMENTO_F2_ESCOLHA.md` e `TRATAMENTO_F2_escolha_<candidato>.csv`.
+**Decisão (emenda 5, item F):** fica o **F0 com aviso**.
+
+Quadros por região da metade de escolha (gerados às 07h03 pela tarefa `sab_v2_f2_escolha`; `TRATAMENTO_F2_ESCOLHA.md` e `TRATAMENTO_F2_escolha_<candidato>.csv`). O F2r é igual ao F2 nesta metade (nenhuma região teve veto na detecção).
+
+**F2** (metade de escolha, 342 automáticas)
+
+| Região | n | Métrica | F0 | F2 | Mudança (IC 95%) | Situação |
+|---|---|---|---|---|---|---|
+| Brasil | 337 | \|viés\| % | 9.98 | 9.07 | -0.91 (-2.30 a +0.01) | neutro |
+| Brasil | 337 | detecção % | 80.95 | 82.88 | +1.93 (+0.49 a +2.90) | melhora |
+| Norte | 44 | \|viés\| % | 6.18 | 5.91 | -0.27 (-1.62 a +1.03) | neutro |
+| Norte | 44 | detecção % | 86.39 | 84.83 | -1.56 (-3.07 a +0.36) | neutro |
+| Nordeste | 73 | \|viés\| % | 12.85 | 9.99 | -2.86 (-6.93 a +0.00) | neutro |
+| Nordeste | 73 | detecção % | 78.34 | 75.27 | -3.07 (-6.81 a +0.00) | aviso |
+| Centro-Oeste | 70 | \|viés\| % | 13.98 | 12.02 | -1.96 (-5.63 a -0.10) | melhora |
+| Centro-Oeste | 70 | detecção % | 81.58 | 79.82 | -1.76 (-4.55 a +0.01) | neutro |
+| Sudeste | 76 | \|viés\| % | 7.86 | 8.14 | +0.29 (-2.45 a +1.55) | neutro |
+| Sudeste | 76 | detecção % | 81.42 | 85.65 | +4.23 (+2.22 a +5.49) | melhora |
+| Sul | 74 | \|viés\| % | 9.45 | 8.45 | -1.00 (-2.90 a +2.46) | neutro |
+| Sul | 74 | detecção % | 76.77 | 85.49 | +8.71 (+4.91 a +10.65) | melhora |
+
+**F2o** (metade de escolha, 342 automáticas)
+
+| Região | n | Métrica | F0 | F2o | Mudança (IC 95%) | Situação |
+|---|---|---|---|---|---|---|
+| Brasil | 337 | \|viés\| % | 9.98 | 16.65 | +6.67 (+4.84 a +8.99) | veto |
+| Brasil | 337 | detecção % | 80.95 | 89.34 | +8.39 (+7.32 a +9.29) | melhora |
+| Norte | 44 | \|viés\| % | 6.18 | 6.51 | +0.33 (-1.22 a +3.64) | neutro |
+| Norte | 44 | detecção % | 86.39 | 87.79 | +1.40 (+0.34 a +3.62) | melhora |
+| Nordeste | 73 | \|viés\| % | 12.85 | 18.21 | +5.36 (+0.81 a +10.54) | veto |
+| Nordeste | 73 | detecção % | 78.34 | 85.37 | +7.02 (+3.42 a +10.20) | melhora |
+| Centro-Oeste | 70 | \|viés\| % | 13.98 | 23.96 | +9.98 (+5.39 a +14.05) | veto |
+| Centro-Oeste | 70 | detecção % | 81.58 | 87.35 | +5.77 (+2.80 a +8.17) | melhora |
+| Sudeste | 76 | \|viés\| % | 7.86 | 10.36 | +2.50 (-1.08 a +6.94) | neutro |
+| Sudeste | 76 | detecção % | 81.42 | 92.82 | +11.40 (+10.23 a +12.44) | melhora |
+| Sul | 74 | \|viés\| % | 9.45 | 23.33 | +13.87 (+10.66 a +17.59) | veto |
+| Sul | 74 | detecção % | 76.77 | 90.53 | +13.75 (+10.80 a +15.87) | melhora |
+
+Leitura: o F2 erra por pouco o A (|viés| do Brasil −0,9 ponto, IC −2,3 a +0,01: o limite de cima passa do zero por 0,01). O F2o acerta mais dias de chuva (detecção +8,4 pontos), mas, por somar os dias que o F0 tinha e o F2 não, aumenta o |viés| (+6,7 pontos, veto no Nordeste, no Centro-Oeste e no Sul).
 
 ### 3b. F2 × F0 na amostra inteira (687 automáticas; é a base da decisão de 01h29)
 
