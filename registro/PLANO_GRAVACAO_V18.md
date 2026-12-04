@@ -14,6 +14,9 @@ automatizado no github", 03/12 19h50) e da pergunta "para regravar não precisa 
   a atualização do motor faz parte do mesmo "pode gravar".
 - O SAB_V2 vai para um asset novo; nada do SAB_V1 é apagado por ele.
 
+## Decisão de 04/12 (~00h56): aviso do Sul
+A V1.8 entra com **aviso para a precipitação do Sul**: contra os pluviômetros independentes da ANA, o viés mensal passa de −3,8% para +5,7% (|viés| mediano por estação 17,1% → 15,5%; KGE 0,50 igual). O aviso vai no dicionário (`Precipitacao_mm`) e na página. Resposta do responsável: "pode seguir".
+
 ## 2. Passo a passo da gravação (a escrever e testar antes do "pode gravar")
 1. Script `gravar_v18.py` (ainda não existe): modo ensaio (só lista o que faria), cópia de segurança, conferência da
    cópia, substituição dia a dia a partir do `SAB_SIM/V18S` (propriedade `Versao_Algoritmo` = V1.8), conferência final.
