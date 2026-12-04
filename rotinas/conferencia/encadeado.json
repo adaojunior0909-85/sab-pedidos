@@ -10,5 +10,9 @@
  "resolucao_modis": {
   "disparado_em": "04/12/2026 01:41",
   "motivo": "Pedido do responsável (03/12 ~14h40, depois das opções para o MODIS Terra e o MOD16): \"Faça o máximo de testes possíveis\". Exportação em lote (CSV no Drive) e quadrados de 2°, depois da sequência da V1.8, sem competir com ela. Só lê o Earth Engine; no Drive, só os CSV da exportação"
+ },
+ "conferencia_v18_gravada,k16": {
+  "disparado_em": "04/12/2026 16:55",
+  "motivo": "Disparo à mão pelo Claude: o encadeamento não disparou sozinho depois de gravar_v18 ok (a regra apontava para a cadeia \"gravar_v18\", mas o estado da cadeia se chama gravar_v18_backup_gravar_v18_conferir_backup_gravar_v18). Conferência dos números gravados, parte do §6 do PLANO_GRAVACAO_V18 (\"Pode gravar\", 04/12 13h56). Só leitura."
  }
 }
