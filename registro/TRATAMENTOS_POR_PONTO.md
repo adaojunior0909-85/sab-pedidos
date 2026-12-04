@@ -81,6 +81,8 @@ Atualizar esta tabela a cada resultado novo (e anotar na `AUDITORIA_PROJETO.md`)
 
 | Lugar | O que piora | Origem | Tratamento / recuo | Situação |
 |---|---|---|---|---|
+| Grade, M2g (emenda 6: limite na precipitação + recuo por pixel) | recuo em 55% dos pixels do Centro-Oeste e 46% do Sudeste (> 30%: região no M0); Nordeste: M2g − M0 ≈ 0 contra −7,0 nas bacias; Norte e Sul passam nas duas metades | `resultados_sab_v2/E6_M2G.md` | não passa pela regra: na grade fica o M0. Leitura: um M2g só no Norte e no Sul passaria, mas isso pede regra nova | ❌ (04/12 07h18) |
+| M0 atual > precipitação do mês | 6,4% dos pixel-meses de 2026 | `resultados_sab_v2/E6_M2G.md` | é do M0 (o mês pode receber água do anterior); registrar | ℹ️ |
 | Parnaíba (9 bacias) | M2 no V4: \|viés\| 16,0% → 29,9% | `resultados_d12/V4.md` | **M2r: recuo para o M0 no Parnaíba** (escolhido no V4, conferido em 2026: Brasil −10,1 pontos, IC −16,1 a −5,5, sem veto) | ✅ pela emenda 5 (rodada local 04/12 ~01h50; GitHub repete) |
 | western_ne_atlantic (23 bacias, 2026) | M2: \|viés\| 21,3% → 27,4% (+6,1; IC −33,4 a +22,8: aviso) | `resultados_sab_v2/TRATAMENTO_M2.md` | aviso; recuo só se uma rodada nova der veto | ℹ️ aviso |
 | Clima muito úmido | 8 bacias no V4 (KGE +0,14), 1 em 2026: "pequeno" | `D35_SAB_V2.md` | aviso (amostra pequena) | ℹ️ aviso |
@@ -94,6 +96,8 @@ Atualizar esta tabela a cada resultado novo (e anotar na `AUDITORIA_PROJETO.md`)
 
 | Lugar | O que piora ou o defeito | Origem | Tratamento / recuo | Situação |
 |---|---|---|---|---|
+| Viés contra o SMAP L3 (emenda 6) | Norte −0,080 m³/m³ (contra o GLDAS só +0,008); NE −0,012, CO −0,013, SE −0,007, Sul +0,020 | `resultados_sab_v2/E6_U.md` | **U0b** (viés SAB − SMAP por região × mês tirado): passa na escolha e na conferência (2026, outra metade): Brasil \|viés\| 0,062 → 0,054 (IC −0,014 a −0,002), ubRMSE 0,061 → 0,054; Norte \|viés\| 0,088 → 0,070; nenhum veto. Ressalva: o SMAP sob floresta densa (Norte) é menos confiável | ✅ U0b entra pela regra (04/12 07h18) |
+| U0T só no Norte (U0Tn, emenda 6) | conferência: ubRMSE −0,0004 (melhora pequena), \|viés\| do Norte +0,006 | `resultados_sab_v2/E6_U.md` | não passa na metade de escolha (A) | ❌ |
 | U0T (teto na porosidade) | E5: ubRMSE +0,0033 (IC +0,0026 a +0,0040); contra o GLDAS o teto aumenta o viés seco em ~0,005 | `resultados_cascata/E5.md`, `resultados_d13/CONFERENCIA_POROSIDADE_GLDAS.md` | fica fora (recuo total) | ✅ decidido 04/12 01h29 |
 | Degrau de 2015 | +0,0043 m³/m³, mas **não é especial**: anos-placebo chegam a 0,0072; o lado é o **GLDAS** (anomalia do GLDAS cai até 2014 e sobe em 2017–2018) | `resultados_d13/DEGRAU_2015_VIES_SECO.md` | nenhum tratamento no SAB pela regra da emenda 5 | ✅ pela regra (rodada local; GitHub repete) |
 | Viés seco (SAB − GLDAS) | Nordeste −0,071, Centro-Oeste −0,070, Sudeste −0,073; semiárido −0,070, subúmido seco −0,079, subúmido úmido −0,071; Norte +0,008, Sul +0,002; muito úmido +0,026 | `DEGRAU_2015_VIES_SECO.md` | GLDAS é modelo: tratamento só se o SMAP (2015–2025, pontos fora do ajuste) também mostrar | ⏳ teste contra o SMAP |
@@ -112,6 +116,7 @@ Atualizar esta tabela a cada resultado novo (e anotar na `AUDITORIA_PROJETO.md`)
 
 | Item | O que piora ou o defeito | Origem | Tratamento / recuo | Situação |
 |---|---|---|---|---|
+| K19 D5 com regra (emenda 6, item K6) | teste 2024–2025, 150 pixels A, EQM × atual: Tmax erro 1,10 → 1,03 °C; Tmin 0,79 → 0,78; UR 4,40 → 3,42 (razão dos desvios 1,24 → 1,03); radiação 2,34 → 2,19; vento 0,363 → 0,239 m/s (razão 1,71 → 1,19); chuva 4,01 → 4,24 mm (piora) | `rotinas/resultados/k19/2026-12-03/D5_metricas_teste_2024_2025.csv` | **EQM no motor (2026+) para Tmax, Tmin, UR, radiação e vento; chuva fica com a correção atual**. Mudança do motor: só com "pode" próprio, depois da V1.8 gravada | ✅ recomendado (pede "pode") |
 | K17 P1 | "FALHA" esperada: o roteiro de 03/11 procura dias V1.5; o banco tem 328 provisórios e 23 de previsão V1.7 | `rotinas/resultados/k17/2026-12-03/K17_RESUMO.csv` | nenhum (a K17 é de antes da V1.6/V1.7) | ℹ️ |
 | K17 P2 | 48 de 128 comparações < 99%: histórico gravado × V1.0 recalculada hoje, só nas variáveis acumuladas do ERA5-Land (pr, ETo, ET real, transpiração, escoamento; ex.: 1961-01-15 ET real 36,8%) | idem | revisão da fonte depois da gravação; documentar, não regravar o histórico | ℹ️ aviso |
 | K17 P4 | 15 de 44 comparações < 99% nas matrizes de calibração (Matriz_Clima_01, Matriz_Solo_07) | idem | conferir as matrizes contra os códigos originais | ⏳ |
