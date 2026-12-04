@@ -347,7 +347,7 @@ TAREFAS = [
     # [03/12] K16 no GitHub (autorizado em 03/12, 05h27): identidade do envio por e-mail com o painel 2026.12.3. Só lê o
     # Earth Engine; exporta CSV de teste para o Drive, como a rotina do e-mail. Só roda disparada pelo nome (so=k16).
     {'id': 'k16', 'nome': 'K16: o envio por e-mail entrega o mesmo arquivo do painel 2026.12.3? (casos A1-A8, B1, B2, E1, R7)',
-     'cmd': PY + ['rotinas/k16/rodar_k16.py'], 'min': 240, 'so_disparo': True, 'resultado': 'rotinas/resultados/k16/'},
+     'cmd': PY + ['rotinas/k16/rodar_k16.py'], 'min': 210, 'so_disparo': True, 'resultado': 'rotinas/resultados/k16/'},
     {'id': 'd36_fator_clima', 'nome': 'D36: fator da precipitação e da radiação por clima, clima × região e pixel × por região (2026)',
      'cmd': PY + ['pesquisa/d36_fator_clima.py'], 'min': 60, 'so_disparo': True, 'resultado': 'pesquisa/resultados_d36/FATOR_CLIMA.md'},
     {'id': 'cascata_historico', 'nome': 'D34/D35: cascata do histórico 1961–2025 (escoamento, ET real, umidade do solo) nas bacias e pontos',
@@ -456,7 +456,7 @@ TAREFAS += [
      'cmd': PY + ['rotinas/gravacao/gravar_v18.py', 'trocar'], 'min': 180, 'parcial': True, 'so_disparo': True,
      'fora_motor_min': 180, 'resultado': 'rotinas/gravacao/GRAVAR_V18.md'},
     {'id': 'm2_pixels', 'nome': 'SAB_V2: M2 nos pixels da grade (922 pixels, 1991–2026), antes do asset no SAB_SIM',
-     'cmd': PY + ['pesquisa/sab_v2/m2_pixels.py'], 'min': 330, 'parcial': True, 'so_disparo': True,
+     'cmd': PY + ['pesquisa/sab_v2/m2_pixels.py'], 'min': 120, 'parcial': True, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_sab_v2/M2_PIXELS.md'},
     {'id': 'fim_sequencia_v18s', 'nome': 'Fim da sequência pós-V18E: resumo na issue #25 e desligar o encadeamento',
      'cmd': PY + ['rotinas/conferencia/fim_sequencia.py'], 'min': 5, 'so_disparo': True,

@@ -36,7 +36,8 @@
   noite. **Extremos: entra o QMc** (erro do p99 37,2% → 31,6%, IC −7,2 a −4,2 pontos; |viés| mensal neutro).
 - O `m2_pixels` não coube no mesmo job (55 min do FX + 330 min > 350) e ninguém religou: o cron da `rotina_encadear.yml`
   pulou 04:27 e 07:27 UTC, e o gatilho novo do `fila.py` (bfe03d6) só vale para rodadas iniciadas depois dele. Redisparei a
-  mesma cadeia às 05h11 (run 47295416331); as três primeiras já estão ok e serão puladas.
+  mesma cadeia às 05h11 (run 47295416331), mas ela parou de novo por erro meu na estimativa (330 min não cabe na regra 1,5 × estimativa ≤ 320);
+  corrigido para 120 min (e a K16 da noite, 240 → 210 min, que tinha o mesmo problema) e redisparado às ~05h20.
 
 **04/12 ~01h52: gravação da V1.8 pronta para a decisão da noite (nada executado).** Passo a passo em
 `registro/PLANO_GRAVACAO_V18.md` §6: ler o ensaio (`rotinas/gravacao/GRAVAR_V18.md`) → juntar o PR #5 do sab-motor
