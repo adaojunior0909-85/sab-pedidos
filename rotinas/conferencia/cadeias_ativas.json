@@ -6,5 +6,9 @@
  "resolucao_modis": {
   "atualizado": "2026-12-04T14:41:06+00:00",
   "run": "47356367834"
+ },
+ "gravar_v18_backup,gravar_v18_conferir_backup,gravar_v18": {
+  "atualizado": "2026-12-04T17:02:03+00:00",
+  "run": "47382383624"
  }
 }
