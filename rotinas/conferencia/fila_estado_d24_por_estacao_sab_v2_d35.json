@@ -1,7 +1,10 @@
 {
  "d24_por_estacao": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "04/12 01:01"
+  "situacao": "ok",
+  "inicio": "04/12 01:01",
+  "fim": "04/12 01:17",
+  "minutos": 16,
+  "codigo": 0
  }
 }
