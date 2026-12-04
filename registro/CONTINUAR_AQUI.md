@@ -20,6 +20,17 @@
 <!-- AUTO-FIM -->
 
 
+## 04/12, ~11h15 (Brasília): EMENDA 7, tratamentos individuais onde ainda piora (pedido das 10h27, regra do D35 mantida)
+- Regras fixadas antes: `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md`, emenda 7 (commit 67fec45). Comparativo para a noite:
+  `registro/COMPARATIVO_TRATAMENTOS_2026-12-04.md` (cópia em `/mnt/project-files/resultados/`).
+- Rodado aqui (sem Earth Engine): **M7reg passa** (escoamento na grade: Norte e Sul M2g, CO e SE M2s, NE M0); **Sul: λ = 0
+  passa pela regra** mas as redes discordam (ANA sem defeitos prefere a V1.8): decisão do responsável; vento: nada passa,
+  fica a V1.8 (a queda do KGE é efeito de juntar regiões); umidade: fica o U0b (U0bc alternativa); QC: 28 estações
+  marcadas (as que mais pioram são defeito da estação).
+- **Falta:** `sab_v2_e7` (fusão F7 e extremos X7) não rodou porque o workflow `rotina_conferencia.yml` está desligado;
+  religar pede o ok do responsável (cartão no projeto). Depois: ler `pesquisa/resultados_sab_v2/E7_F_X.md` e completar o
+  comparativo e o inventário.
+
 ## 03/12, ~19h55 (Brasília): CONSOLIDAÇÃO FINAL DO DIA (o responsável desligou a conversa; daqui em diante só a Action escreve)
 **O que continua sozinho, sem IA e sem gastar tokens (GitHub Actions):**
 - Sequência da V1.8 (`SEQ_V18S`): ok até a K17. Feitos: `v18s_ensaio` 12h51–12h54, `v18s_asset` 12h54–17h16 (SAB_SIM), `v18s_testes` 17h17–17h45 (`pesquisa/resultados_cascata/V18S.md`), `metricas_completas` 17h45–18h42 (`pesquisa/resultados_cascata/METRICAS_COMPLETAS.md`), `d36_litoral` 18h42–19h00, `k17` 19h00–19h32 (`rotinas/resultados/k17/`; P1 "FALHA" esperada: a K17 de 03/11 procura a V1.5 e o banco tem a V1.7; P2, P4 e P5 em atenção). Faltam `k19` (só fora da janela do motor, deve rodar depois de 00h30), K1–K7 (5 partes) e `fim_sequencia_v18s` (resumo em `registro/FIM_SEQUENCIA_V18S.md` e na issue #25, previsto para a manhã de 04/12).

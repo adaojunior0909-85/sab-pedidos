@@ -12,6 +12,22 @@ no SAB_V1 nem no SAB_V2. Situação: ✅ decidido, 🔄 na fila do GitHub, ⏳ p
 
 Atualizar esta tabela a cada resultado novo (e anotar na `AUDITORIA_PROJETO.md`).
 
+## 0. Emenda 7 (04/12, ~11h): o maior número de tratamentos onde ainda piora
+
+Regras fixadas antes (commit 67fec45); comparativo: `registro/COMPARATIVO_TRATAMENTOS_2026-12-04.md`; detalhe:
+`pesquisa/resultados_sab_v2/E7_LOCAL.md` (e `E7_F_X.md` quando a fila rodar).
+
+| Variável / lugar | Tratamentos testados | Resultado pela regra | Situação |
+|---|---|---|---|
+| Escoamento na grade (CO 19% cortado, NE na direção oposta) | M2gNS, M2pm, M2s, M7reg | **M7reg passa**: Norte e Sul M2g, CO e SE M2s (fator pela metade), NE M0; corte ≤ 3,0%, limite ≤ 0,3% | ⏳ conferir M2s nas bacias (leitura aproximada: CO 51,0% → 40,1%) e SAB_SIM com "pode" |
+| Precipitação do Sul (V1.8) | λ = 0; 0,25; 0,5; 0,75; 1 | **λ = 0 passa** (automáticas 16,6% → 8,0%, melhora; ANA neutro); ANA sem defeitos: viés do total −1,2% (V1.8) → −10,1% (λ = 0) | ⏳ decisão do responsável |
+| Vento a 2 m (KGE do conjunto 0,47 → 0,41) | Wa, Wr, Wra | nenhum passa; a queda do KGE é efeito de juntar regiões (por estação 0,23 → 0,24) | ✅ fica a V1.8 |
+| Umidade do solo | U0b, U0b50, U0bc | os três passam; entra o **U0b** (empate no ubRMSE); U0bc tem o menor \|viés\| (0,047) | ✅ U0b (U0bc alternativa) |
+| Estações que mais pioram (precipitação) | QC pelas vizinhas da mesma rede | **28 marcadas** (21 automáticas, 7 ANA), incluindo A819, A837, A901, A908, A871, A027, A387 e ANA 3055019, 2651084, 2950118, 2852079, 3054030; recuo no pixel indicado só em ANA 2551063 e 2551070 (+14,5 e +12,3 pontos) | ⏳ tirar das medidas (pede "pode": muda as tabelas) |
+| Fusão F2 (detecção no NE e CO) | F2hc, F2oc, F2w, F2t, F7reg | na fila | 🔄 esperando religar o workflow |
+| Extremos | QMfc90, QMfc95, QMc95, LOCI90c, X7reg | na fila | 🔄 idem |
+| K19 (chuva) | — | EQM só nas 5 variáveis; conciliar o vento com a K21 (08/11) antes de levar ao motor | ℹ️ |
+
 ## 1. Precipitação
 
 | Lugar | O que piora ou o defeito (número) | Origem | Tratamento / recuo | Situação |
