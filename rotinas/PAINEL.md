@@ -1,6 +1,6 @@
 # Painel de controle das rotinas automáticas do SAB
 
-Atualizado em 03/12/2026 18:00 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
+Atualizado em 04/12/2026 05:34 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
 
 | Rotina | Quando roda | Última execução | Situação | Resumo |
 |---|---|---|---|---|
@@ -9,7 +9,7 @@ Atualizado em 03/12/2026 18:00 (Brasília). Cada rotina roda sozinha no GitHub A
 | K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 26/11/2026 20:02 | 👀 | 345 dias de 2026 (até 2026-12-11); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK |
 | Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 03/12/2026 17:11 | 👀 | fotografia de 2026-12-03: 23 dias GFS (2026-11-25 a 2026-12-17) e a persistência (2026-11-24) |
 | Conferência final (validações, escoamento e K26 de 1961 até a previsão) | de 2 em 2 horas, 10h17 a 20h17, até a fila acabar (depois desliga sozinha) | 03/12/2026 18:00 | 👀 | 17 de 17 tarefas prontas; TERMINOU: leia o CONFERENCIA_FINAL.md |
-| Piloto da previsão estendida (Tmin e Tmax) | dias 3 e 17, 08h17 | 24/11/2026 20:19 | ✅ | 1 emissão(ões); a última em 2026-11-16 |
+| Piloto da previsão estendida (Tmin e Tmax) | dias 3 e 17, 08h17 | 04/12/2026 05:34 | ✅ | 2 emissão(ões); a última em 2026-12-01 |
 
 ## Detalhes da última execução de cada rotina
 
@@ -57,9 +57,9 @@ Atualizado em 03/12/2026 18:00 (Brasília). Cada rotina roda sozinha no GitHub A
 
 ### Piloto da previsão estendida (Tmin e Tmax)
 
-✅ 24/11/2026 20:19 (Brasília)
+✅ 04/12/2026 05:34 (Brasília)
 
-- 1 emissão(ões); a última em 2026-11-16
+- 2 emissão(ões); a última em 2026-12-01
 - conferência: ainda nenhuma (os períodos previstos ainda não terminaram ou o ERA5 não chegou)
 - Resultados: `pesquisa/piloto/`
 
