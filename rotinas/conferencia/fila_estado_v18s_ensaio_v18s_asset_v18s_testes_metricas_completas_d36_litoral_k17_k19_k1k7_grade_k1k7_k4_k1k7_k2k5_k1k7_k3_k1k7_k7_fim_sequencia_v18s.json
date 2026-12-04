@@ -73,7 +73,10 @@
  },
  "k1k7_k2k5": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "03/12 22:58"
+  "situacao": "pendente",
+  "inicio": "03/12 22:58",
+  "fim": "03/12 23:21",
+  "minutos": 23,
+  "codigo": 1
  }
 }

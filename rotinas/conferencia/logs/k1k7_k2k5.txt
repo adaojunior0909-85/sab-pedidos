@@ -1,0 +1,99 @@
+
+===== 03/12/2026 22:58 (Brasília), tentativa 1 =====
+código: commit 060546163f71eca5db6c5f8780b845d24ab8aa6a | earthengine-api 1.7.51 | Python 3.12.16
+====================================================================================================
+K1-K7 reconstrução r1 (03/12/2026): RECONSTRUÇÃO das auditorias K de 20/10/2026 (somente leitura) | 2026-12-03 22:58 (BRT)
+⚠️ NÃO é o código original (perdido). Veja o cabeçalho e validacoes/K1_K7_REPLICACAO.md.
+   partes: ['K2', 'K5']
+====================================================================================================
+🔒 Trava de somente leitura ativa.
+
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   300 pontos fixos (semente 23, os mesmos da K8/K9A)
+   K1K7_prazo1: 3834 itens em 639 lotes (cache em grandes/cache_K1_K7)
+   … lote 1/639 | 0.0 min | faltam ~15 min
+   … lote 3/639 | 0.1 min | faltam ~11 min
+   … lote 25/639 | 0.4 min | faltam ~11 min
+   … lote 50/639 | 0.8 min | faltam ~10 min
+   … lote 75/639 | 1.4 min | faltam ~11 min
+   … lote 100/639 | 2.3 min | faltam ~12 min
+   … lote 125/639 | 3.2 min | faltam ~13 min
+   … lote 150/639 | 4.2 min | faltam ~14 min
+   … lote 175/639 | 5.1 min | faltam ~14 min
+   … lote 200/639 | 6.1 min | faltam ~13 min
+   … lote 225/639 | 7.0 min | faltam ~13 min
+   … lote 250/639 | 7.9 min | faltam ~12 min
+   … lote 275/639 | 8.7 min | faltam ~12 min
+   … lote 300/639 | 9.7 min | faltam ~11 min
+   … lote 325/639 | 10.5 min | faltam ~10 min
+   … lote 350/639 | 11.4 min | faltam ~9 min
+   … lote 375/639 | 12.2 min | faltam ~9 min
+   … lote 400/639 | 13.2 min | faltam ~8 min
+   … lote 425/639 | 14.0 min | faltam ~7 min
+   … lote 450/639 | 14.9 min | faltam ~6 min
+   … lote 475/639 | 15.9 min | faltam ~5 min
+   … lote 500/639 | 16.7 min | faltam ~5 min
+   … lote 525/639 | 17.6 min | faltam ~4 min
+   … lote 550/639 | 18.4 min | faltam ~3 min
+   … lote 575/639 | 19.4 min | faltam ~2 min
+   … lote 600/639 | 20.4 min | faltam ~1 min
+   … lote 625/639 | 21.6 min | faltam ~0 min
+   … lote 639/639 | 22.3 min | faltam ~0 min
+
+====================================================================================================
+K2: erro do GFS por versão (prazo 1, Brasil, controlando o mês, HAC)
+   ❌ K2 quebrou: ModuleNotFoundError: No module named 'statsmodels'
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/entrega/base_07/validacoes/K1_K7_reconstrucao.py", line 1210, in principal
+    (k2 if parte == 'K2' else k5)(E, obt, dados_p1)
+  File "/home/runner/work/sab-pedidos/sab-pedidos/entrega/base_07/validacoes/K1_K7_reconstrucao.py", line 983, in k2
+    w = wald_versao(diario)
+        ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/entrega/base_07/validacoes/K1_K7_reconstrucao.py", line 300, in wald_versao
+    import statsmodels.formula.api as smf
+ModuleNotFoundError: No module named 'statsmodels'
+
+
+====================================================================================================
+K5: correção da precipitação da previsão na seca  [SUPOSIÇÃO: jun-set, prazo 1, v16]
+
+   K5 (182,100 pares):
+              volume    ETS1   ETS10     MAE  freq_forte_prev_pct  freq_forte_obs_pct
+   regra                                                                             
+   bruto      0.6754  0.3579  0.1984  1.7870               0.9297              1.8116
+   V1.0-V1.4  0.8362  0.3805  0.2159  1.8924               1.3926              1.8116
+   V1.5       0.8230  0.3793  0.2161  1.8787               1.3558              1.8116
+   V1.5 - bruto: ETS +0.021 (IC +0.019 a +0.024)
+   ✅ K5 em 1.0 min
+
+   ESPERADO (roteiro de 20/10/2026) x OBTIDO (reconstrução):
+        K                numero   esperado     obtido  tolerancia     tipo        bate                                            fonte
+   0   K2        chi2_versao_pr      169.8       None       0.100      rel  não medido                             R-A3 (χ²(2) = 169,8)
+   1   K2               gl_chi2          2       None       0.000      abs  não medido                                             R-A3
+   2   K2           p_versao_pr    1.4e-37       None       0.000  max_log  não medido  R-A3 (p = 1,4e-37; confere a ordem de grandeza)
+   3   K2  pr_antigas_pct_maior    25 a 30       None       3.000    faixa  não medido                           R-A3 (25% a 30% maior)
+   4   K2     rh_antigas_pontos        2.9       None       0.500      abs  não medido                               R-A3 (+2,9 pontos)
+   5   K2         rs_antigas_MJ        1.1       None       0.300      abs  não medido                                   R-A3 (+1,1 MJ)
+   6   K2        tmin_antigas_C       0.39       None       0.100      abs  não medido                                  R-A3 (+0,39 °C)
+   7   K2        tmax_antigas_C        0.1       None       0.100      abs  não medido               R-A3 (+0,1 °C, sem efeito prático)
+   8   K5               n_pares  7.938e+04  1.821e+05       0.050      rel         NÃO                                             R-A3
+   9   K5          volume_antes       0.64     0.6754       0.030      abs         NÃO                                      R-A3 (0,64)
+   10  K5            volume_V15       0.78      0.823       0.030      abs         NÃO                                      R-A3 (0,78)
+   11  K5           dif_ETS_V15      0.019    0.02143       0.005      abs         sim                R-A3 (+0,019; IC +0,013 a +0,025)
+   12  K5        dif_MAE_V15_mm       0.06    0.09165       0.020      abs         NÃO                                  R-A3 (+0,06 mm)
+
+   Quantos números de cada K reproduzem:
+   bate  NÃO  não medido  sim
+   K                         
+   K2      0           8    0
+   K5      4           0    1
+
+Tempo: 23 min. Nada foi gravado no Earth Engine (trava de somente leitura).
