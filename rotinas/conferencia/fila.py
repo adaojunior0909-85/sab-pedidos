@@ -449,6 +449,11 @@ TAREFAS += [
     {'id': 'sab_v2_e6', 'nome': 'SAB_V2: emenda 6 (F2h, F2reg, QMf, QMfc, LOCI95c), escolha e conferência separadas',
      'cmd': PY + ['pesquisa/sab_v2/d35_tratamentos.py', 'E6'], 'min': 120, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_sab_v2/E6_F_X.md'},
+    # [04/12 ~10h50] emenda 7 do D35 (regras fixadas antes, commit 67fec45): F2hc, F2oc, F2w, F2t, F7reg; QMfc90, QMfc95,
+    # QMc95, LOCI90c, X7reg; divisão principal (semente 20261204) e sensibilidade (20261205). Só leitura.
+    {'id': 'sab_v2_e7', 'nome': 'SAB_V2: emenda 7 (F7 e X7, tratamentos individuais por região), escolha e conferência',
+     'cmd': PY + ['pesquisa/sab_v2/d35_tratamentos.py', 'E7'], 'min': 180, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_sab_v2/E7_F_X.md'},
     # [04/12 ~02h20] gravação da V1.8 no SAB_V1 (rotinas/gravacao/gravar_v18.py), PREPARADA: o ensaio só lê; backup,
     # conferência do backup e troca param sozinhos sem o "pode gravar" (rotinas/gravacao/AUTORIZACAO_GRAVAR_V18.txt),
     # sem o backup conferido e sem o motor diário aceitando a V1.8 (sab-motor V1.7b). Fora da janela do motor.
