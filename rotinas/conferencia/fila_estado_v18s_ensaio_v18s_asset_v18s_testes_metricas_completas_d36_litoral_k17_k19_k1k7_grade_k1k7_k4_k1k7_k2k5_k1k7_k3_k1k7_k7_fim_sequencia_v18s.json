@@ -54,5 +54,10 @@
   "fim": "03/12 21:35",
   "minutos": 107,
   "codigo": 0
+ },
+ "k1k7_grade": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "03/12 21:37"
  }
 }
