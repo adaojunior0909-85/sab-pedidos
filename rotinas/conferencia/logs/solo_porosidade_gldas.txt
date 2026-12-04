@@ -343,3 +343,15 @@ Traceback (most recent call last):
     f'{r.r_anom_U0:.2f} | {r.r_anom_U0T_grade:.2f} | {getattr(r, "_10"):.1f}% | {getattr(r, "_11"):.1f}% |')
                                                                                  ^^^^^^^^^^^^^^^^^
 AttributeError: 'Pandas' object has no attribute '_11'. Did you mean: '_10'?
+
+===== 04/12/2026 01:15 (Brasília), tentativa 3 =====
+código: commit 9b21ab353e226677446e9a856815d61b9ee992b2 | earthengine-api 1.7.51 | Python 3.12.16
+sintético da conferência da porosidade e do GLDAS: ok
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/conferir_porosidade_gldas.py", line 230, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/solo/conferir_porosidade_gldas.py", line 198, in main
+    f'{r.r_anom_U0:.2f} | {r.r_anom_U0T_grade:.2f} | {getattr(r, "_10"):.1f}% | {getattr(r, "_11"):.1f}% |')
+                                                                                 ^^^^^^^^^^^^^^^^^
+AttributeError: 'Pandas' object has no attribute '_11'. Did you mean: '_10'?
