@@ -1,0 +1,16 @@
+﻿leitura_numero;valor
+sup:pct_pixels_1981;0.4363605552652762
+sup:pct_pixels_outros_anos;(0.0, 7.940632369762614)
+sup:pct_pixels_ERA5_max;0.0
+sup:razao_escoamento_pr_SAB_pct;(12.418769479607224, 37.173137326064264)
+sup:razao_escoamento_pr_ERA5_pct;(8.724530889883072, 12.417366152932322)
+sub:pct_pixels_1981;0.4165901741205711
+sub:pct_pixels_outros_anos;(0.0, 0.8684846002852583)
+sub:pct_pixels_ERA5_max;0.0
+sub:razao_escoamento_pr_SAB_pct;(2.202250911408015, 9.216287524242572)
+sub:razao_escoamento_pr_ERA5_pct;(15.29709319785376, 33.746230394780504)
+total:pct_pixels_1981;1.2158784403993617
+total:pct_pixels_outros_anos;(0.004236510245293943, 10.349794529253103)
+total:pct_pixels_ERA5_max;0.0
+total:razao_escoamento_pr_SAB_pct;(14.661552070402609, 43.655198369346635)
+total:razao_escoamento_pr_ERA5_pct;(24.961394961623565, 44.106672548021805)

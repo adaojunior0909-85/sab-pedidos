@@ -1,0 +1,29 @@
+﻿K;numero;esperado;obtido;tolerancia;tipo;bate;fonte
+K1d;pixels_A_centro_BR;7.052e+04;7.052e+04;0,0;abs;sim;R-N5 / 01a
+K1d;pixels_B_centro_BR;241;241;0,0;abs;sim;R-N5 / 01a
+K1d;pixels_C_centro_BR;48;48;0,0;abs;sim;R-N5 / 01a
+K1d;pixels_C_centro_fora;1060;1064;0,05;rel;sim;SPEC / 01a (~1.060)
+K1d;max_dif_temperaturas_C;0.1;0.07427;0,0;max;sim;R-N5 (< 0,1 °C)
+K1d;max_dif_UR_pontos;0.2;0.1839;0,0;max;sim;R-N5 (< 0,2 ponto)
+K1d;max_dif_UR_pct;0.31;0.3009;0,02;abs;sim;R-A3 (no máximo 0,31% na UR)
+K1d;max_dif_ETo_pct;0.3;0.2809;0,0;max;sim;R-N5 (< 0,3%)
+K1d;max_dif_pr_pct_anual_estado;2.2;1.777;0,1;abs;NÃO;R-N5 (até 2,2%, MA)
+K1d;max_dif_pr_pct_anual_BR;0.7;0.08802;0,1;max;sim;R-N5 (Brasil, no máximo 0,7%)
+K1d;area_BC_RJ_pct;4.5;4.441;0,1;abs;sim;R-N5
+K1d;area_BC_RN_pct;3.3;3.333;0,1;abs;sim;R-N5
+K1d;area_BC_RS_pct;3.3;3.201;0,1;abs;sim;R-N5
+K1d;area_BC_MG_pct;0;0;0,05;abs;sim;R-N5
+K1d;conta_errada_max_pct;239;10.29;0,1;rel;NÃO;R-A3 (K1d original: até 239%)
+K1d;conta_errada_UR_pct;9.2;9.856;0,1;rel;sim;R-A3 (K1d original: 9,2% na UR)
+K1a;n_datas;65;65;0,0;abs;sim;R-N5 / CH41
+K1a;datas_estrutura_diferente;0;0;0,0;abs;sim;R-N5 (conjunto igual de 1961 a 2025)
+K1a;datas_com_B_igual;17;17;0,0;abs;sim;R-N5 / CH41 (17 de 65)
+K1a;max_B_iguais_ponderado;7.5;7.475;0,5;abs;sim;R-N5 (até 7,5 pixels)
+K1c;B_dif_pr_p5_mm;-24;-11.07;2,0;abs;NÃO;R-N5
+K1c;B_dif_pr_p95_mm;21;12.1;2,0;abs;NÃO;R-N5
+K1c;C_ETo_max_mm;14.6;16.61;0,5;abs;NÃO;R-N5
+K6;pct_pixels_1981;1.16;1.216;0,05;abs;NÃO;R-N2
+K6;pct_pixels_outros_anos;0.05 a 0.3;0.004237 a 10.35;0,02;faixa;NÃO;R-N2
+K6;pct_pixels_ERA5_max;0;0;0,005;abs;sim;R-N2
+K6;razao_escoamento_pr_SAB_pct;26 a 32;14.66 a 43.66;1,0;faixa;NÃO;R-N2
+K6;razao_escoamento_pr_ERA5_pct;33 a 43;24.96 a 44.11;1,0;faixa;NÃO;R-N2
