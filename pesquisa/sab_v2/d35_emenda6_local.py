@@ -122,10 +122,7 @@ def parte_m():
         L += [f'## Metade de {nome}: {"passa" if ok else "não passa"}', '',
               '| Região | Pixels | Recuados | Volume cortado | No limite | M0 (mediana) | M2g (mediana) | M2g − M0 | Bacias 2026 (M2 − M0, viés %) | Mesma direção? | Decisão |',
               '|---|---|---|---|---|---|---|---|---|---|---|']
-        for r in q.itertuples():
-            if 'corte_volume_%' in q.columns and pd.notna(getattr(r, '_4', np.nan)):
-                pass
-            g = r._asdict()
+        for _, g in q.iterrows():
             if g.get('corte_volume_%') is None or pd.isna(g.get('corte_volume_%')):
                 L.append(f"| {g['regiao']} | {g['pixels']} | {g['recuados_%']:.0f}% | - | - | - | - | - | - | - | {g['decisao']} |")
             else:
