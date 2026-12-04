@@ -1,10 +1,7 @@
 {
  "solo_porosidade_gldas": {
-  "situacao": "pendente",
-  "tentativas": 2,
-  "inicio": "04/12 01:15",
-  "fim": "04/12 01:15",
-  "minutos": 0,
-  "codigo": 1
+  "situacao": "rodando",
+  "tentativas": 3,
+  "inicio": "04/12 01:15"
  }
 }
