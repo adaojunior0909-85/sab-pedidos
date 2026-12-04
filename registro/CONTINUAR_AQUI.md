@@ -27,8 +27,8 @@
   passa pela regra** mas as redes discordam (ANA sem defeitos prefere a V1.8): decisão do responsável; vento: nada passa,
   fica a V1.8 (a queda do KGE é efeito de juntar regiões); umidade: fica o U0b (U0bc alternativa); QC: 28 estações
   marcadas (as que mais pioram são defeito da estação).
-- **Falta:** `sab_v2_e7` (fusão F7 e extremos X7) não rodou porque o workflow `rotina_conferencia.yml` está desligado;
-  religar pede o ok do responsável (cartão no projeto). Depois: ler `pesquisa/resultados_sab_v2/E7_F_X.md` e completar o
+- **10h42, decisões do responsável:** (1) V1.8 gravada hoje como planejada; o Sul sem fator (λ = 0) vai para a V1.9;
+  (2) workflow religado e `sab_v2_e7` disparado (run 47346430222). Depois: ler `pesquisa/resultados_sab_v2/E7_F_X.md` e completar o
   comparativo e o inventário.
 
 ## 03/12, ~19h55 (Brasília): CONSOLIDAÇÃO FINAL DO DIA (o responsável desligou a conversa; daqui em diante só a Action escreve)
