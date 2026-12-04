@@ -28,3 +28,15 @@ esta conferência: as faltas foram avisadas ao thread de auditoria, que corrigiu
 - Deixar o horário da `rotina_encadear.yml` mais frequente mexe na `main` e precisa do seu "pode".
 - "Pode gravar" a V1.8 no SAB_V1 (passo a passo em `registro/PLANO_GRAVACAO_V18.md`).
 - Detalhe menor: o título do §4 do `PLANO_GRAVACAO_V18.md` diz "atualizado ~02h40", mas o commit é das 02h08.
+
+## Checagens das 05h11 e 05h45 (Brasília)
+- **Achado às 05h11:** o `m2_pixels` estava parado desde 02h36 (log do run 47268252711: "não cabe no tempo deste job"),
+  sem novo disparo, e o vigia (`rotina_encadear.yml`) não rodava desde 23h51 de 03/12 (o GitHub pulou 01h27 e 04h27).
+  Avisado ao thread de auditoria; não corrigido aqui.
+- **Desfecho:** o thread de auditoria redisparou a cadeia às 05h11 (commit `493bc7e`, run 47295416331) e ajustou o tempo
+  previsto do `m2_pixels` (`f05710b`). O `m2_pixels` começou às 05h15 (run 47295778329) e o vigia voltou a rodar
+  (05h12 e 05h20). Fila andando.
+- **Resultado novo que muda o item 3:** pela regra fixada antes (emenda 5), **o F2 não passa** na metade de escolha
+  (nem F2, F2o ou F2r): fica o **F0 com aviso**. **Extremos: entra o QMc** (erro do p99 37,2% → 31,6%, IC −7,2 a −4,2
+  pontos). Detalhe em `pesquisa/resultados_sab_v2/TRATAMENTO_F2_EXTREMOS.md`; registrado no `CONTINUAR_AQUI.md`
+  (04/12 ~05h15) e no `PLANO_GRAVACAO_V18.md`. Para você confirmar à noite.
