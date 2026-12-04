@@ -26,6 +26,8 @@ Regras fixadas antes (commit 67fec45); comparativo: `registro/COMPARATIVO_TRATAM
 | Estações que mais pioram (precipitação) | QC pelas vizinhas da mesma rede | **28 marcadas** (21 automáticas, 7 ANA), incluindo A819, A837, A901, A908, A871, A027, A387 e ANA 3055019, 2651084, 2950118, 2852079, 3054030; recuo no pixel indicado só em ANA 2551063 e 2551070 (+14,5 e +12,3 pontos) | ⏳ tirar das medidas (pede "pode": muda as tabelas) |
 | Fusão F2 (detecção no NE e CO) | F2hc, F2oc, F2w, F2t, F7reg | na fila | 🔄 run 47346430222 |
 | Extremos | QMfc90, QMfc95, QMc95, LOCI90c, X7reg | na fila | 🔄 idem |
+| Precipitação diária NE, CO, Sul (emenda 8) | Pλ, Pa, Pt | **Pλ passa** (MAE 3,48 → 3,32 mm/dia; \|viés\| mensal igual); 21 convencionais, não independentes | ⏳ V1.9 |
+| Escoamento V1.8, bacias que pioram (emenda 8) | Br, Bλ | nenhuma região hidrográfica piora na mediana: fica a V1.8; NSE do NE pede a fila | ✅ / ⏳ NSE |
 | K19 (chuva) | — | EQM só nas 5 variáveis; conciliar o vento com a K21 (08/11) antes de levar ao motor | ℹ️ |
 
 ## 1. Precipitação

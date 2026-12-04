@@ -86,9 +86,23 @@ dados (ex.: A819 com 0 mm no ano contra 282 mm do SAB e vizinhas normais; ANA 30
 marcadas, a V1.7 → V1.8 fica: automáticas do Brasil 18,3% → 18,2%; CO 28,4% → 21,2%; Sul 7,6% → 15,1%; ANA no Sul
 15,5% → 13,6%. Lista completa: `pesquisa/resultados_sab_v2/E7_Q_estacoes.csv`.
 
+## 6b. As outras pioras (emenda 8, pedido das 10h43; `pesquisa/resultados_sab_v2/E8_LOCAL.md`)
+
+Varredura de todas as variáveis, fontes, escalas e regiões (E0 × V18S em `METRICAS_COMPLETAS.csv`) e das fichas da
+V18S. **Sem piora a tratar:** radiação solar (igual: |viés| 3,2%), ETo (melhora: |viés| mensal 6,1% → 5,6%; c:82690
++3,3 e mês 9 +0,8 ficam abaixo da margem), temperaturas e umidade relativa (a V1.8 não muda 2026; no motor, a K19 mostra o
+EQM melhorando as cinco variáveis), umidade do solo (a V1.8 não muda). **Pioras novas tratadas:**
+
+| Onde piora (V1.7 → V1.8) | Tratamentos | Resultado pela regra |
+|---|---|---|
+| Precipitação **diária** no NE, CO e Sul (ex.: automáticas do NE, MAE 3,22 → 3,37 mm/dia; NSE −0,03 → −0,12) | Pλ (fator pela metade), Pa (mudança do mês somada nos dias chuvosos), Pt (só nos dias ≥ 10 mm) | **Pλ passa nas duas metades**: conferência MAE 3,48 → 3,32 mm/dia (−0,16, IC −0,16 a −0,05), NSE 0,04 → 0,08, \|viés\| mensal igual (22,4%). Pa e Pt não passam. Só 21 convencionais na conferência (CO e Sul com < 10, "pequeno") e elas entraram na calibração: vai para a V1.9 junto com o Sul |
+| Escoamento: 57 de 240 bacias pioram; NSE mensal do NE −0,30 → −0,60 | Br (recuo por região hidrográfica), Bλ | **nenhuma região hidrográfica piora na mediana** (Parnaíba 57,2% → 48,1%; NE atlântico leste 72,0% → 59,7%): fica a V1.8. As bacias que pioram são casos isolados. O NSE do NE pede a série mensal das bacias (só na fila) |
+
 ## 7. O que falta e o que pede o "pode" do responsável
 
 1. Religar o workflow da fila e disparar o `sab_v2_e7` (fusão F7 e extremos X7; só leitura): cartão no projeto.
 2. Sul: escolher entre gravar a V1.8 como está (com aviso) ou refazê-la com λ = 0 no Sul antes de gravar.
 3. M7reg: conferir o M2s nas bacias e, se mantiver a melhora, rodada no SAB_SIM ("pode" próprio).
 4. Tirar as 28 estações marcadas das medidas (muda só as tabelas de validação, não a grade).
+5. V1.9: Sul sem fator (λ = 0, decisão das 10h42) e, no NE e CO, o fator pela metade (Pλ), com nova conferência antes.
+6. NSE mensal do escoamento no Nordeste: rodada na fila com a série mensal das bacias.
