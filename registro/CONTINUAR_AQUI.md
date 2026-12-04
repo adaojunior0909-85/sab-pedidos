@@ -59,6 +59,7 @@ da janela do motor (16h30); depois vêm `conferencia_v18_gravada` e `k16` sozinh
 da conferência ok. Se falhar: `gravar_v18.py voltar`. Avisos na issue #25.
 **14h05:** a conferência da cópia rodou antes do backup e falhou (asset de backup ainda não existia; nada gravado). Corrigido: conferência só depois do backup ok e troca só depois da conferência ok; estado zerado e cadeia disparada de novo (execução 47382383624, esperando 16h30).
 **16h40: V1.8 GRAVADA no SAB_V1** (backup SAB_BACKUP_2026_V17 com 352 imagens conferido; 327 dias trocados, 23 de previsão intactos). **16h55:** `conferencia_v18_gravada,k16` disparada à mão (o encadeamento não pegou por nome de cadeia errado; corrigido). Painel `_PRONTO` só no Code Editor depois que `pesquisa/resultados_gravacao_v18/CONFERENCIA.md` der ok. Desfazer, se preciso: `gravar_v18.py voltar`.
+**16h58: CONFERÊNCIA OK.** SAB_V1 de 2026 igual ao SAB_SIM/V18S (327 dias, 0 faltando, 0 com diferença). Gravação da V1.8 encerrada. Falta o responsável colar `entrega/base_07/06_painel_sab_2026_12_4_PRONTO.js` no Code Editor; K16 rodando. Backup SAB_BACKUP_2026_V17 fica guardado.
 
 **04/12 ~13h50: decisão do relatório único superada.** As duas opções que o `RELATORIO_UNICO_2026-12-04.md` deixava para
 o responsável (M2g só no Norte e no Sul; QMfc) foram resolvidas pelas emendas 7 e 8 do D35 (thread "Testar tratamentos por
