@@ -1,4 +1,4 @@
-# Tratamento individual do M2 (D35, emenda 5, item M) (04/12/2026 01:36, Brasília)
+# Tratamento individual do M2 (D35, emenda 5, item M) (04/12/2026 01:41, Brasília)
 
 **D35 adotado depois de ver os resultados** (emenda 4): pela régua antiga (D12, emenda 7) ficaria o M0.
 
