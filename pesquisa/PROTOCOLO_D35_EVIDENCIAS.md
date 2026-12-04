@@ -383,7 +383,7 @@ metades de conferência dos itens F e X já foram lidas para os candidatos das e
   (cópia em `/mnt/project-files/resultados/`); inventário `registro/TRATAMENTOS_POR_PONTO.md` atualizado.
 - **O que esta emenda não faz:** não grava nada, não muda a V1.8, nem o motor, nem decisões anteriores fora dos itens.
 
-## Emenda 8 (04/12/2026, ~10h55 de Brasília): as outras pioras (todas as variáveis e métricas), regras fixadas antes
+## Emenda 8 (04/12/2026, ~10h44 de Brasília): as outras pioras (todas as variáveis e métricas), regras fixadas antes
 
 Pedido do responsável (04/12, 10h43): "Preciso que análise todos as outras variações que pioraram também". Varredura
 feita antes desta emenda (só leitura): comparei E0 × V18S em `resultados_cascata/METRICAS_COMPLETAS.csv` (todas as
