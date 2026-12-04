@@ -25,7 +25,10 @@
  },
  "m2_pixels": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "04/12 05:15"
+  "situacao": "ok",
+  "inicio": "04/12 05:15",
+  "fim": "04/12 06:41",
+  "minutos": 86,
+  "codigo": 0
  }
 }

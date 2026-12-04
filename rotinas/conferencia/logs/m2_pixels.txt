@@ -1,0 +1,103 @@
+
+===== 04/12/2026 05:15 (Brasília), tentativa 1 =====
+código: commit 4c2ab609ce9389829ab2d08ee245eed56baf4b50 | earthengine-api 1.7.51 | Python 3.12.16
+sintético do M2 nos pixels: ok (922 pixels na amostra)
+   ✅ SRTM (relevo)
+   ✅ MERIT Hydro (índice topográfico de umidade, altura acima da drenagem)
+   ✅ OpenLandMap (argila e areia)
+   uso da terra 1985
+   uso da terra 1986
+   uso da terra 1987
+   uso da terra 1988
+   uso da terra 1989
+   uso da terra 1990
+   uso da terra 1991
+   uso da terra 1992
+   uso da terra 1993
+   uso da terra 1994
+   uso da terra 1995
+   uso da terra 1996
+   uso da terra 1997
+   uso da terra 1998
+   uso da terra 1999
+   uso da terra 2000
+   uso da terra 2001
+   uso da terra 2002
+   uso da terra 2003
+   uso da terra 2004
+   uso da terra 2005
+   uso da terra 2006
+   uso da terra 2007
+   uso da terra 2008
+   uso da terra 2009
+   uso da terra 2010
+   uso da terra 2011
+   uso da terra 2012
+   uso da terra 2013
+   uso da terra 2014
+   uso da terra 2015
+   uso da terra 2016
+   uso da terra 2017
+   uso da terra 2018
+   uso da terra 2019
+   uso da terra 2020
+   uso da terra 2021
+   uso da terra 2022
+   uso da terra 2023
+   MapBiomas (projects/mapbiomas-public/assets/brazil/lulc/collection9/mapbiomas_collection90_integration_v1), 1985–2023
+   1991: 922 pixels em 116 s
+   1992: 922 pixels em 119 s
+   1993: 922 pixels em 150 s
+   1994: 922 pixels em 140 s
+   1995: 922 pixels em 122 s
+   1996: 922 pixels em 115 s
+   1997: 922 pixels em 105 s
+   1998: 922 pixels em 137 s
+   1999: 922 pixels em 130 s
+   2000: 922 pixels em 152 s
+   2001: 922 pixels em 146 s
+   2002: 922 pixels em 166 s
+   2003: 922 pixels em 159 s
+   2004: 922 pixels em 163 s
+   2005: 922 pixels em 132 s
+   2006: 922 pixels em 117 s
+   2007: 922 pixels em 121 s
+   2008: 922 pixels em 113 s
+   2009: 922 pixels em 116 s
+   2010: 922 pixels em 137 s
+   2011: 922 pixels em 167 s
+   2012: 922 pixels em 145 s
+   2013: 922 pixels em 149 s
+   2014: 922 pixels em 166 s
+   2015: 922 pixels em 155 s
+   2016: 922 pixels em 154 s
+   2017: 922 pixels em 168 s
+   2018: 922 pixels em 169 s
+   2019: 922 pixels em 149 s
+   2020: 922 pixels em 153 s
+   2021: 922 pixels em 165 s
+   2022: 922 pixels em 131 s
+   2023: 922 pixels em 122 s
+   2024: 922 pixels em 88 s
+   2025: 922 pixels em 93 s
+   2026: 922 pixels em 85 s
+# M2 nos pixels da grade, 2026 (D35, emenda 5, item M-grade) (04/12/2026 06:41, Brasília)
+
+922 pixels de 0,1° (até 200 por região), meses de 2026: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11. Entradas do núcleo do D12 (26) com a mesma conta das bacias; M2 treinado com o CAMELS 1961–2018. Só leitura do Earth Engine; nada gravado.
+
+| Região | Pixels | Pixel-meses | M0 (mm/mês, mediana) | M2 | Mudança M2 − M0 | Bacias 2026: M2 − M0 (viés %) | Mesma direção? | Cortados | No limite |
+|---|---|---|---|---|---|---|---|---|---|
+| Norte | 199 | 1990 | 37.2 | 50.6 | +4.1 | +3.5 | sim | 15.8% | 2.4% |
+| Nordeste | 200 | 1999 | 0.8 | 0.9 | +0.0 | -7.0 | não | 6.2% | 10.0% |
+| Centro-Oeste | 200 | 2000 | 3.8 | 8.1 | +1.5 | +18.6 | sim | 19.1% | 9.8% |
+| Sudeste | 200 | 2000 | 8.3 | 17.8 | +3.8 | +2.8 | sim | 14.1% | 10.0% |
+| Sul | 122 | 1220 | 39.1 | 40.7 | +4.5 | +9.3 | sim | 0.6% | 0.3% |
+
+- (a) Pixel-meses cortados pela física (M2 > precipitação): 12.0% (limite 5%).
+- (b) Fator no limite do modelo (|ln| = ln 4): 7.0% (limite 5%).
+- (c) Direção da mudança por região igual à das bacias de 2026: ver a tabela.
+
+## Decisão (regra fixada antes, emenda 5)
+
+**Não passa em alguma conferência: vai ao responsável com esta tabela.**
+
