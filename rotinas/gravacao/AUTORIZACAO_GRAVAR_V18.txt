@@ -1,0 +1,6 @@
+pode gravar
+Quem autorizou: o responsável pelo projeto SAB, na conversa do projeto.
+Quando: 04/12/2026, 13h56 (Brasília).
+Mensagem do responsável: "Pode gravar"
+Escopo: gravação da V1.8 no SAB_V1 conforme registro/PLANO_GRAVACAO_V18.md §6 (backup SAB_BACKUP_2026_V17, conferência da
+cópia, troca dos dias provisórios ERA5 de 2026 pelos do SAB_SIM/V18S, conferência e K16). Arquivo criado pelo Claude a pedido.
