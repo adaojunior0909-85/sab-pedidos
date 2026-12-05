@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 04/12/2026 22:57, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 05/12/2026 02:28, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -9,6 +9,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | appeears_login | `appeears_login` | ✅ ok | 03/12 14:51 | LOGIN APPEEARS: ok (token recebido; validade 2026-12-04T17:52:20Z) |
 | auditoria_geral | `auditoria_geral` | ✅ ok | 30/11 04:45 | Leitura: na seção 1, um núcleo que não é ~100% igual ao BR-DWGD nos dias até 2025 é defeito de gravação; uma calibração com faixa 5–95% muit |
 | brdwgd | `brdwgd` | ✅ ok | 26/11 09:38 | / 2012 / 366 / u2 Tmin pr Tmax RH ET Rs / BAND_ET_ADD BAND_ET_MULT BAND_ET_UNIT BAND_RH_ADD BAND_RH_MULT BAND_RH_UNIT BAND_Rs_ADD BAND_Rs_MU |
+| cancelar_ee | `cancelar_ee` | ✅ ok | 04/12 23:10 | - Outras tarefas ativas na conta (não mexidas): 38 (SABPED_SAB-0007_037, SABPED_SAB-0007_036, SABPED_SAB-0007_035, SABPED_SAB-0007_034, SABP |
 | capa_anomalia | `capa_anomalia` | ✅ ok | 30/11 17:18 | ✅ /home/runner/work/sab-pedidos/sab-pedidos/pesquisa/dados/capa_anomalia |
 | capa_checar_grade | `capa_checar_grade` | ✅ ok | 30/11 18:35 | / Oeste de SC e PR / +110% / +95% / +32% / +173% / +51% / |
 | capa_checar_sul | `capa_checar_sul` | ✅ ok | 30/11 18:02 | / Oeste SC / 262 mm / 270 mm / 206 mm / nan mm (0) / |
@@ -60,6 +61,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d23_extrair | `d23_extrair_d23_analise` | ✅ ok | 30/11 15:48 | ✅ D23: extração pronta |
 | d23b_analise | `d23b_extrair_d23b_analise` | ✅ ok | 01/12 08:55 | - radiação solar, mensal, 2026: o SAB fica à frente de 2 de 3 bases (gldas21, power). |
 | d23b_extrair | `d23b_extrair_d23b_analise` | ✅ ok | 01/12 08:51 | ✅ D23 emenda 1: extração pronta |
+| d23b_refazer | `d23b_refazer_d23b_analise_refeita` | ⌛ pendente | — |  |
 | d24_analise | `d24_dados_d24_pixels_d24_analise` | ✅ ok | 01/12 09:54 | - **B (D21): fica o F0 (sem fusão):** F1: Norte: detecção 87.1 → 84.5%, alarme falso 45.7 → 42.9%; Nordeste: detecção 81.7 → 77.2%, alarme f |
 | d24_dados | `d24_dados_d24_pixels_d24_analise` | ✅ ok | 01/12 09:36 | ✅ D24: estações prontas |
 | d24_pixels | `d24_dados_d24_pixels_d24_analise` | ✅ ok | 01/12 09:46 | ✅ D24: grade pronta (680 pixels de 687 estações) |
@@ -95,7 +97,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | hist_d9 | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:51 | Anos prontos: 57 |
 | hist_escoamento | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:54 | ⚠️ **Piora em 1961–1979 em: parnaiba, sao_francisco, western_ne_atlantic**. O caso vai ao responsável antes do SAB_V2. |
 | historico | `historico` | ✅ ok | 25/11 19:52 | Chuva (TerraClimate), Norte, 2021-2025; Chuva (TerraClimate), Nordeste, 2021-2025; Chuva (TerraClimate), Centro-Oeste, 2021-2025; Chuva (Ter |
-| k16 | `conferencia_v18_gravada_k16` | ⏳ rodando | — | ❌ A5 Diaria_Pato_Branco_2016_El_Nino_Forte: arquivo da rotina não apareceu |
+| k16 | `conferencia_v18_gravada_k16` | ⌛ pendente | — | ❌ A5 Diaria_Pato_Branco_2016_El_Nino_Forte: arquivo da rotina não apareceu |
 | k17 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 19:32 | } |
 | k19 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 21:35 | } |
 | k1k7_grade | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 22:57 | Tempo: 80 min. Nada foi gravado no Earth Engine (trava de somente leitura). |
@@ -121,9 +123,9 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | power | `power` | ✅ ok | 26/11 09:31 | pares: 124740 linhas, 1981–2025 |
 | registro_pos_e5 | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:11 | ✅ AUDITORIA_PROJETO.md e CONTINUAR_AQUI.md atualizados |
 | resolucao | `resolucao` | ✅ ok | 03/12 14:37 | modis_mod16_et 2021-12 UF amapa: 133 s |
-| resolucao_appeears | `resolucao_appeears` | ⏳ rodando | — | RuntimeError: AppEEARS POST /task: HTTP 400 {"message": "'GeometryCollection' is not one of ['Polygon', 'MultiPolygon']"} |
+| resolucao_appeears | `resolucao_appeears` | ✅ ok | 05/12 02:28 | - AppEEARS − grade do SAB: mediana -0.12 %, mediana do /dif/ 0.21 %, maior /dif/ 3.37 % (270 estado-mês) |
 | resolucao_ensaio | `resolucao_ensaio` | ✅ ok | 02/12 17:06 | **gldas: ainda sem nenhum mês medido** (não entra como irrelevante). |
-| resolucao_modis | `resolucao_modis` | ⌛ pendente | 04/12 21:02 | Tempo desta vez acabou com tarefas em lote abertas; a próxima rodada retoma. |
+| resolucao_modis | `resolucao_modis` | ⌛ pendente | — | Tempo desta vez acabou com tarefas em lote abertas; a próxima rodada retoma. |
 | sab_v2_d35 | `d24_por_estacao_sab_v2_d35` | ✅ ok | 04/12 01:17 | - **U0T:** porosidade nos pontos do SMAP e GLDAS por década (ficha 5). |
 | sab_v2_e6 | `sab_v2_e6` | ✅ ok | 04/12 07:32 | / clima / muito úmido / 15 / /viés/ % / 16.397 / 16.194 / -0.204 (-0.253 a +0.116) / neutro / |
 | sab_v2_e7 | `sab_v2_e7` | ✅ ok | 04/12 12:42 | / X7reg / 37.2% → 21.7% / 41.6% / 9.8% → 9.9% / 0.432 → 0.420 / 46.9% → 46.5% / entra / sim / |
@@ -139,4 +141,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** k16 (rodando), m7reg_conferir (rodando), resolucao_appeears (rodando), resolucao_modis (pendente).
+**Em aberto:** d23b_refazer (pendente), k16 (pendente), m7reg_conferir (rodando), resolucao_modis (pendente).
