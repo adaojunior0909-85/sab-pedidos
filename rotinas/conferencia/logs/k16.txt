@@ -1,0 +1,93 @@
+
+===== 04/12/2026 16:52 (Brasília), tentativa 1 =====
+código: commit 09dd9f39ea9eddaebd133bcd68afcfd9ce63417c | earthengine-api 1.7.51 | Python 3.12.16
+🔎 K16: identidade do envio por e-mail com o painel | 2026-12-04 16:52 (BRT)
+   rotina sab_pedido.py 2026.12.01 | SHA-256 91df7e63ce56b89152c1a256bb8273a02832e76fec640cb29fb003962d6d015a
+   painel de referência: 2026.10.4 (revisao 18h30 de 22/10/2026)
+   [v3] painel que gera os CSV de comparação: 2026.12.3 | SHA-256 475c4bac419a50a9691603db2172b6cf7d48cdbfb70b99c1e13a58db420f8369
+
+A/B) Pedidos montados pela rotina do e-mail e exportados para a pasta K16_teste_2026.12.01
+   A1: Município(s): Pato Branco (Paraná) | Pato Branco: 15 pontos | 1 arquivo(s): Diaria_Pato_Branco_2025
+      🚀 Diaria_Pato_Branco_2025: tarefa AJBR445DBXJMEN2TQ5LZXHCY
+      🚀 00_Dicionario_Variaveis_SAB: tarefa KRZWIXILF6MS43HRF2OMVVCD
+   A2: Município(s): Pato Branco, Clevelândia (Paraná) | Clevelândia: 16 pontos, Pato Branco: 15 pontos | 2 arquivo(s): Diaria_Clevelandia_2025, Diaria_Pato_Branco_2025
+      🚀 Diaria_Clevelandia_2025: tarefa Q7TJDFLRVK7LHQQGTI2QX42P
+      🚀 Diaria_Pato_Branco_2025: tarefa 4SPILDKZJATEJ7CDYQDND34F
+   A3: Município(s): Pato Branco (Paraná) | Pato Branco: 15 pontos | 1 arquivo(s): Mensal_Pato_Branco_2025
+      🚀 Mensal_Pato_Branco_2025: tarefa 6UWEDH4R2OT7BHYSUABD3KCG
+   A4: 1 polígono(s) desenhado(s) | Poligono_1: 6 pontos | 1 arquivo(s): Diaria_Poligono_1_2025
+      🚀 Diaria_Poligono_1_2025: tarefa W7BTD4RP2RMG4PPP4O7HGLMB
+   A5: Município(s): Pato Branco (Paraná) | Pato Branco: 15 pontos | 2 arquivo(s): Diaria_Pato_Branco_2015_El_Nino_Forte, Diaria_Pato_Branco_2016_El_Nino_Forte | Filtro ENSO El Nino forte: 3 mês(es) do passado no período (a previsão entra sempre).
+      🚀 Diaria_Pato_Branco_2015_El_Nino_Forte: tarefa QDR5ORK6DIUFEY66KLD6F4HT
+      🚀 Diaria_Pato_Branco_2016_El_Nino_Forte: tarefa DCTLH5HMV32NPYECDW25JCQB
+   A6: 1 polígono(s) desenhado(s) | Poligono_1: 20 pontos | 1 arquivo(s): Diaria_Poligono_1_2024
+      🚀 Diaria_Poligono_1_2024: tarefa EYWKRNOTDF75EK4776KPHGZH
+   B1: Município(s): Pato Branco (Paraná) | Pato Branco: 15 pontos | 1 arquivo(s): Diaria_Pato_Branco_2025
+      🚀 Diaria_Pato_Branco_2025: tarefa WBVGKMNABIICUHMEAXRTQIJ5
+   B2: Município(s): Pato Branco (Paraná) | Pato Branco: 15 pontos | 1 arquivo(s): Diaria_Pato_Branco_2025
+      🚀 Diaria_Pato_Branco_2025: tarefa JR4ZSZF5TNTGM6FHZY5JTG2A
+   A7: 1 polígono(s) desenhado(s) | Poligono_1: 20 pontos | 1 arquivo(s): Diaria_Poligono_1_2026
+      🚀 Diaria_Poligono_1_2026: tarefa 7CPJBYE352SH5MW7FB5RBA3E
+   A8: Município(s): Pinto Bandeira (Rio Grande do Sul) | Pinto Bandeira: 4 pontos | 1 arquivo(s): Diaria_Pinto_Bandeira_2025
+      🚀 Diaria_Pinto_Bandeira_2025: tarefa USUEM7J4XG4P72PRBEJKFZYT
+
+E1) Pato Branco, 01/09/2026 a 2026-12-19: 1 arquivo(s), 1635 linhas
+      🚀 Diaria_Pato_Branco_2026: tarefa HMIOSV3A6STMO5KO4LC5REBF
+
+P) CSV do painel, gerados pelo próprio painel (Node.js + Earth Engine), em MeuDrive/K16_painel/<caso>/
+   instalando a biblioteca JavaScript do Earth Engine (@google/earthengine, a do Code Editor)...
+   rodando o painel 2026.12.3 para A1, A2, A3, A4, A5, A6, A7, A8 (de 2 a 20 min por caso)...
+   Earth Engine iniciado (biblioteca JavaScript v1)
+   A1: preenchendo a tela
+   A1: processando (esperando 2 link(s))
+   ✅ painel A1: 2 arquivo(s) em 29 s
+   A2: preenchendo a tela
+   A2: processando (esperando 2 link(s))
+   ✅ painel A2: 3 arquivo(s) em 45 s
+   A3: preenchendo a tela
+   A3: processando (esperando 1 link(s))
+   ✅ painel A3: 2 arquivo(s) em 16 s
+   A4: preenchendo a tela
+   A4: processando (esperando 1 link(s))
+   ✅ painel A4: 2 arquivo(s) em 9 s
+   A5: preenchendo a tela
+   A5: processando (esperando 2 link(s))
+   ✅ painel A5: 3 arquivo(s) em 47 s
+   A6: preenchendo a tela
+   A6: processando (esperando 1 link(s))
+   ✅ painel A6: 2 arquivo(s) em 14 s
+   A7: preenchendo a tela
+   A7: processando (esperando 1 link(s))
+   ✅ painel A7: 2 arquivo(s) em 6 s
+   A8: preenchendo a tela
+   A8: processando (esperando 1 link(s))
+   ✅ painel A8: 2 arquivo(s) em 13 s
+
+C) Link na hora do Paraná, 01/01 a 31/03/2025: 19 variáveis x 3 (pr, tmax, tmin), alternados
+   RODAR_PARTE_C = False: não medido nesta versão (a regra da radiação não muda o tempo do link; v6: o limite é o mesmo para qualquer escolha)
+
+   Acompanhando as exportações a cada 30 s (até 3 h)
+   ❌ A1__Diaria_Pato_Branco_2025: READY 
+   ❌ A1__00_Dicionario_Variaveis_SAB: READY 
+   ❌ A2__Diaria_Clevelandia_2025: READY 
+   ❌ A2__Diaria_Pato_Branco_2025: READY 
+   ❌ A3__Mensal_Pato_Branco_2025: READY 
+   ❌ A4__Diaria_Poligono_1_2025: READY 
+   ❌ A5__Diaria_Pato_Branco_2015_El_Nino_Forte: READY 
+   ❌ A5__Diaria_Pato_Branco_2016_El_Nino_Forte: READY 
+   ❌ A6__Diaria_Poligono_1_2024: READY 
+   ❌ B1__Diaria_Pato_Branco_2025: READY 
+   ❌ B2__Diaria_Pato_Branco_2025: READY 
+   ❌ A7__Diaria_Poligono_1_2026: READY 
+   ❌ A8__Diaria_Pinto_Bandeira_2025: READY 
+   ❌ E1__Diaria_Pato_Branco_2026: READY 
+
+Comparação com os CSV do painel (MeuDrive/K16_painel/<caso>/)
+   ❌ A1 Diaria_Pato_Branco_2025: arquivo da rotina não apareceu
+   ❌ A1 dicionário: dicionário da rotina não apareceu no Drive
+   ❌ A2 Diaria_Clevelandia_2025: arquivo da rotina não apareceu
+   ❌ A2 Diaria_Pato_Branco_2025: arquivo da rotina não apareceu
+   ❌ A3 Mensal_Pato_Branco_2025: arquivo da rotina não apareceu
+   ❌ A4 Diaria_Poligono_1_2025: arquivo da rotina não apareceu
+   ❌ A5 Diaria_Pato_Branco_2015_El_Nino_Forte: arquivo da rotina não apareceu
+   ❌ A5 Diaria_Pato_Branco_2016_El_Nino_Forte: arquivo da rotina não apareceu
