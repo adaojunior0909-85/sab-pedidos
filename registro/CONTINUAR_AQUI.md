@@ -55,7 +55,9 @@
 
 ## PRÓXIMAS AÇÕES, EM ORDEM (atualizado 04/12 22h15, Brasília)
 
-Rodando sozinho no GitHub (avisos na issue #25; conferências agendadas pelo Claude às 22h45 de 04/12 e 07h30 de 05/12):
+**REGRA DO RESPONSÁVEL (04/12 22h14): não agendar conferências automáticas do Claude; avisar só quando algo parar por falha ou conclusão (para economizar tokens).** As conferências agendadas de 22h45 e 07h30 foram canceladas.
+
+Rodando sozinho no GitHub (o aviso de falha ou fim sai na issue #25):
 1. **Escoamento por região (M7reg) no SAB_SIM**: `m7reg_conferir` (M2 do Earth Engine × conta local nos 922 pixels,
    2025) → se passar, `m7reg_asset` grava `SAB_SIM/M7REG_2026` (jan a nov; fora da janela do motor) → `m7reg_relatorio`
    (`pesquisa/resultados_sab_v2/M7REG_SIM.md`). Se a conferência não passar, nada é gravado e o Claude corrige.
