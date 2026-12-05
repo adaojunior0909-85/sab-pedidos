@@ -1,0 +1,4 @@
+
+===== 04/12/2026 21:36 (Brasília), tentativa 1 =====
+código: commit 163b40f5ddf22aede975292b23205f88dd29da7c | earthengine-api 1.7.51 | Python 3.12.16
+sonda: o conjunto devolve 1 -> outro (1)
