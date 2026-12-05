@@ -77,6 +77,11 @@ def extrair():
     pulados = os.path.join(D.GRANDES, 'PULADOS.txt')
     feito = set(open(pulados).read().split()) if os.path.exists(pulados) else set()
     feito = {c for c in feito if not c.startswith('gldas')} | {c[:-3] for c in feito if c.endswith('_v3')}
+    if os.environ.get('D23_REFAZER_PULADOS') == '1':
+        # [05/12, "todo os outros que estouraram nao daria para refazer?"] os lotes pulados por memória ou tempo voltam,
+        # agora um ponto por pedido (UM_POR_VEZ na fila); o que já tem arquivo .npz não é pedido de novo
+        print(f'   refazendo {len(feito)} lotes pulados antes, um ponto por pedido', flush=True)
+        feito = set()
     tarefas = [(b, a, k) for b, (a0, a1) in BASES.items() if b != 'power' for a in range(a0, a1 + 1)
                for k in range(0, len(p), X.LOTE)]
     for b in BASES:

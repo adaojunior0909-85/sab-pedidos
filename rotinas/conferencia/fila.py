@@ -119,6 +119,14 @@ TAREFAS = [
     {'id': 'd23b_analise', 'nome': 'D23 emenda 1: SAB × outras bases, mesma amostra, diário e mensal, por período e região',
      'cmd': PY + ['pesquisa/d23_bases.py', 'analise'], 'min': 60, 'so_disparo': True, 'depois_de': 'd23b_extrair',
      'resultado': 'pesquisa/resultados_d23/BASES.md'},
+    # [05/12, "todo os outros que estouraram nao daria para refazer?"] os 366 lotes do D23 pulados por memória ou tempo
+    # (ERA5-Land 66, GLDAS 2.0 291, GLDAS 2.1 6, IMERG 3) refeitos um ponto por pedido; depois a análise de novo
+    {'id': 'd23b_refazer', 'nome': 'D23 emenda 1: lotes pulados por memória refeitos, um ponto por pedido',
+     'cmd': PY + ['pesquisa/d23_bases.py', 'extrair'], 'env': {'D23_REFAZER_PULADOS': '1'}, 'min': 60, 'parcial': True,
+     'so_disparo': True, 'max_parciais': 60},
+    {'id': 'd23b_analise_refeita', 'nome': 'D23 emenda 1: análise de novo com os lotes refeitos',
+     'cmd': PY + ['pesquisa/d23_bases.py', 'analise'], 'min': 60, 'so_disparo': True, 'depois_de': 'd23b_refazer',
+     'depois_de_ok': True, 'resultado': 'pesquisa/resultados_d23/BASES.md'},
     {'id': 'd22_etapaB', 'nome': 'D22 etapa B: fechar o balanço hídrico (B1/B2) com as correções aprovadas (T2, E3 + R2)',
      'cmd': PY + ['pesquisa/escoamento/d22_etapaB.py'], 'min': 90, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_d22/ETAPA_B.md'},
@@ -401,16 +409,16 @@ TAREFAS += [
     # resolução nativa sem esgotar o tempo: exportação em lote (CSV no Drive) e quadrados de 2°; corrige o nome da média
     # nativa de uma banda. Disparada pelo encadeamento depois da sequência da V1.8 (não compete com ela)
     {'id': 'resolucao_modis', 'nome': 'Resolução nativa do MODIS Terra e do MOD16 por exportação em lote e quadrados de 2°',
-     'cmd': PY + ['pesquisa/resolucao_modis.py'], 'min': 120, 'parcial': True, 'so_disparo': True,
+     'cmd': PY + ['pesquisa/resolucao_modis.py'], 'min': 120, 'parcial': True, 'so_disparo': True, 'max_parciais': 40,
      'resultado': 'pesquisa/resultados_resolucao/RESULTADOS.md'},
     # [03/12, pedido do responsável: "Faça o máximo de testes possíveis" e "Eu tenho já cadastro nesse site da nasa"]
     # 3ª forma: o AppEEARS da NASA calcula a média nativa por estado (conta só pelos segredos EARTHDATA_USERNAME e
     # EARTHDATA_PASSWORD; sem eles, pula com aviso e sai com 0). Disparada pelo encadeamento depois de resolucao_modis
     {'id': 'resolucao_appeears', 'nome': 'Resolução nativa do MODIS Terra e do MOD16 pelo AppEEARS da NASA (3ª forma)',
-     'cmd': PY + ['pesquisa/resolucao_appeears.py'], 'min': 60, 'parcial': True, 'so_disparo': True,
+     'cmd': PY + ['pesquisa/resolucao_appeears.py'], 'min': 60, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
      'resultado': 'pesquisa/resultados_resolucao/APPEEARS.md'},
     {'id': 'appeears_login', 'nome': 'Teste rápido do login no AppEEARS com os segredos do repositório (só entra e sai)',
-     'cmd': PY + ['pesquisa/resolucao_appeears.py', '--login'], 'min': 2, 'so_disparo': True},
+     'cmd': PY + ['pesquisa/resolucao_appeears.py', '--login'], 'min': 2, 'so_disparo': True, 'sem_vez': True},
     # [04/12 ~01h, "pode seguir" do responsável] SAB_V2 pelo D35 (sem gravar nada): a análise do D24 refeita guardando a
     # tabela por estação (F2 e extremos), depois o quadro do D35 de M2, U0T, F2 e X2c (pesquisa/sab_v2/d35_sab_v2.py)
     {'id': 'd24_por_estacao', 'nome': 'D24 refeito guardando a tabela por estação (F2 e extremos para o D35 do SAB_V2)',
@@ -471,6 +479,11 @@ TAREFAS += [
      'cmd': PY + ['rotinas/gravacao/gravar_v18.py', 'trocar'], 'min': 180, 'parcial': True, 'so_disparo': True,
      'depois_de': 'gravar_v18_conferir_backup', 'depois_de_ok': True,
      'fora_motor_min': 180, 'resultado': 'rotinas/gravacao/GRAVAR_V18.md'},
+    # [05/12 02h05 UTC, "cancele todos esses" do responsável] cancela as tarefas K16_* e RES_modis_* do Earth Engine
+    # (não espera a vez: é o cancelamento que libera a fila)
+    {'id': 'cancelar_ee', 'nome': 'Cancelar no Earth Engine as tarefas K16_* e RES_modis_* (pedido do responsável)',
+     'cmd': PY + ['rotinas/conferencia/cancelar_ee.py', 'K16_', 'RES_modis_'], 'min': 5, 'so_disparo': True,
+     'sem_vez': True, 'resultado': 'rotinas/conferencia/CANCELAMENTO_EE.md'},
     # [05/12 ~00h30 UTC, "pode usar o escoamento por regiao" do responsável] M7reg (emenda 7) na grade inteira no
     # SAB_SIM/M7REG_2026 (pesquisa/sab_v2/m7reg_sim.py): sonda e conferência só leem; o asset só grava no SAB_SIM e
     # só se a conferência nos 922 pixels passar (trava no próprio script)
@@ -497,6 +510,7 @@ TAREFAS += [
 SEQ_V18S = ['v18s_ensaio', 'v18s_asset', 'v18s_testes', 'metricas_completas', 'd36_litoral', 'k17', 'k19',
             'k1k7_grade', 'k1k7_k4', 'k1k7_k2k5', 'k1k7_k3', 'k1k7_k7', 'fim_sequencia_v18s']
 # janelas do motor (Brasília), as mesmas da K19 v4: K17 e K19 não começam se a próxima cair antes do fim estimado
+SEM_VEZ_IDS = {t['id'] for t in TAREFAS if t.get('sem_vez')}
 JANELAS_MOTOR = [((5, 50), (8, 30)), ((14, 50), (16, 30)), ((22, 50), (24, 0)), ((0, 0), (0, 30))]
 
 # FILA_SO=id1,id2 roda só essas tarefas (ex.: num branch de teste); nesse modo a fila se chama de novo enquanto
@@ -651,6 +665,57 @@ def pode(t, st, agora, sobra_min):
     return True, ''
 
 
+# [05/12 ~23h, pedido do responsável: "tudo esta sendo pedido em forma cascata e ao mesmo tempo, atualize tudo para que
+# faça 1 busca por vez"] UMA TAREFA POR VEZ em todas as cadeias: antes de começar uma tarefa, a fila olha os arquivos
+# de estado de TODAS as cadeias (depois de um git pull); se outra tarefa estiver 'rodando', espera (5 em 5 min). Estado
+# 'rodando' com mais de VELHO_H horas é de um job que morreu e não segura a vez.
+VELHO_H = 6
+
+
+def rodando_em_outra(proprias, agora=None, base=None):
+    """[(tarefa, início)] de tarefas 'rodando' em outras cadeias (estado de menos de VELHO_H horas)."""
+    agora = agora or estado.agora()
+    base = base or AQUI
+    out = []
+    for arq in glob.glob(os.path.join(base, 'fila_estado*.json')):
+        try:
+            d = json.load(open(arq))
+        except (OSError, ValueError):
+            continue
+        for k, e in d.items():
+            if k in proprias or not isinstance(e, dict) or e.get('situacao') != 'rodando' or k in SEM_VEZ_IDS:
+                continue
+            try:
+                ini = datetime.strptime(f"{agora.year}/{e.get('inicio', '')}", '%Y/%d/%m %H:%M').replace(tzinfo=agora.tzinfo)
+                if ini > agora:                             # virada do ano
+                    ini = ini.replace(year=agora.year - 1)
+            except ValueError:
+                continue
+            if (agora - ini).total_seconds() < VELHO_H * 3600:
+                out.append((k, e.get('inicio')))
+    return sorted(set(out))
+
+
+def esperar_vez(inicio):
+    """Espera a vez (uma tarefa por vez no projeto). Devolve False se o orçamento deste job acabou esperando."""
+    if os.environ.get('GITHUB_ACTIONS') != 'true':
+        return True
+    proprias = {t['id'] for t in TAREFAS if not SO or t['id'] in SO}
+    ramo = os.environ.get('GITHUB_REF_NAME', 'main')
+    avisou = False
+    while True:
+        git('pull', '-q', '--rebase', '-X', 'theirs', 'origin', ramo, ok=True)
+        outras = rodando_em_outra(proprias)
+        if not outras:
+            return True
+        if not avisou:
+            print(f"{estado.agora():%H:%M}: uma tarefa por vez; esperando {', '.join(k for k, _ in outras)}", flush=True)
+            avisou = True
+        if ORCAMENTO_MIN - (time.time() - inicio) / 60 < 30:
+            return False
+        time.sleep(300)
+
+
 def minutos_ate_motor(agora):
     """Minutos até o início da próxima janela do motor (0 se já está dentro de uma); a mesma conta da K19 v4."""
     m = agora.hour * 60 + agora.minute
@@ -736,6 +801,9 @@ def rodar(t, st, sobra_min):
     gravar(st)
     subir(f"Conferência: começou {t['id']} [skip ci]")
     env = dict(os.environ, PYTHONUNBUFFERED='1', **t.get('env', {}))
+    # [05/12] uma exportação por vez no Earth Engine para todo script (rotinas/conferencia/um_por_vez_ee/sitecustomize.py)
+    env['UM_POR_VEZ'] = '1'
+    env['PYTHONPATH'] = os.pathsep.join(x for x in (os.path.join(AQUI, 'um_por_vez_ee'), env.get('PYTHONPATH', '')) if x)
     if t.get('parcial'):
         env['TEMPO_MAX_MIN'] = str(int(sobra_min - 15))
     os.makedirs(LOGS, exist_ok=True)
@@ -760,7 +828,7 @@ def rodar(t, st, sobra_min):
         e['situacao'], e['tentativas'] = 'pendente', 0       # adiantou: não conta como tentativa
         # [02/12, auditoria item 12] mas não para sempre: depois de MAX_PARCIAIS rodadas seguidas sem terminar, 'falhou'
         e['parciais'] = e.get('parciais', 0) + 1
-        if e['parciais'] >= MAX_PARCIAIS:
+        if e['parciais'] >= t.get('max_parciais', MAX_PARCIAIS):
             e['situacao'] = 'falhou'
             print(f"   {t['id']}: {e['parciais']} rodadas seguidas sem terminar -> falhou (conferir o LOG)", flush=True)
     else:
@@ -867,6 +935,12 @@ def main():
         if not prontas:
             break
         t = prontas[0]
+        if not t.get('sem_vez') and not esperar_vez(inicio):            # [05/12] uma tarefa por vez no projeto
+            print('O tempo deste job acabou esperando a vez; a fila se chama de novo.', flush=True)
+            break
+        sobra = ORCAMENTO_MIN - (time.time() - inicio) / 60
+        if not pode(t, st, estado.agora(), sobra)[0]:
+            continue
         print(f"{agora:%d/%m %H:%M} -> {t['nome']}", flush=True)
         try:
             rodar(t, st, sobra)
@@ -875,7 +949,7 @@ def main():
             e_ = st[t['id']]
             e_.update(situacao='pendente', tentativas=0, fim=estado.agora().strftime('%d/%m %H:%M'), codigo='tempo',
                       parciais=e_.get('parciais', 0) + 1)
-            if e_['parciais'] >= MAX_PARCIAIS:              # [02/12, auditoria item 12]
+            if e_['parciais'] >= t.get('max_parciais', MAX_PARCIAIS):              # [02/12, auditoria item 12]
                 e_['situacao'] = 'falhou'
             gravar(st)
         acabou = all(st.get(x['id'], {}).get('situacao') in ('ok', 'falhou') for x in TAREFAS)

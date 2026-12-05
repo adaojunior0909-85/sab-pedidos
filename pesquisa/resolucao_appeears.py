@@ -266,31 +266,33 @@ def main():
 
     token = pedir('POST', '/login', basico=cred, dados=None)['token']
     try:
-        # 1. dispara as tarefas que faltam (uma vez cada)
-        if any(n not in estado for n in CAMADAS):
-            geo = estados_geojson()
-            estado['_estados'] = [f['properties']['regiao'] for f in geo['features']]
-            for n in CAMADAS:
-                if n in estado:
-                    continue
-                r = pedir('POST', '/task', token, corpo_tarefa(n, meses[n], geo))
-                estado[n] = {'task_id': r['task_id'], 'inicio': datetime.now(BRT).strftime('%d/%m %H:%M'),
-                             'meses': meses[n]}
-                print(f'   AppEEARS: {n} pedida ({r["task_id"]})', flush=True)
-                json.dump(estado, open(arq, 'w'), indent=1)
-
-        # 2. espera (o AppEEARS pode levar horas; a fila redispara com código 3)
+        # 1 e 2. [05/12, "1 busca por vez"] uma tarefa do AppEEARS por vez: a 2ª só é pedida quando a 1ª terminou;
+        # espera (o AppEEARS pode levar horas; a fila redispara com código 3)
+        geo = None
         while True:
             for n in CAMADAS:
-                s = pedir('GET', f'/task/{estado[n]["task_id"]}', token)
-                estado[n]['situacao'] = s.get('status')
-                if s.get('error'):
-                    estado[n]['erro'] = str(s['error'])[:200]
+                if n in estado:
+                    s = pedir('GET', f'/task/{estado[n]["task_id"]}', token)
+                    estado[n]['situacao'] = s.get('status')
+                    if s.get('error'):
+                        estado[n]['erro'] = str(s['error'])[:200]
+            abertas = [n for n in CAMADAS if n in estado and estado[n].get('situacao') not in ('done', 'error')]
+            falta = [n for n in CAMADAS if n not in estado]
+            if not abertas and falta:
+                n = falta[0]
+                if geo is None:
+                    geo = estados_geojson()
+                    estado['_estados'] = [f['properties']['regiao'] for f in geo['features']]
+                r = pedir('POST', '/task', token, corpo_tarefa(n, meses[n], geo))
+                estado[n] = {'task_id': r['task_id'], 'inicio': datetime.now(BRT).strftime('%d/%m %H:%M'),
+                             'meses': meses[n], 'situacao': 'pedida'}
+                print(f'   AppEEARS: {n} pedida ({r["task_id"]})', flush=True)
+                abertas, falta = [n], falta[1:]
             json.dump(estado, open(arq, 'w'), indent=1)
-            abertas = [n for n in CAMADAS if estado[n]['situacao'] not in ('done', 'error')]
             print(f'{datetime.now(BRT):%H:%M} AppEEARS: ' +
-                  ', '.join(f'{n} {estado[n]["situacao"]}' for n in CAMADAS), flush=True)
-            if not abertas:
+                  ', '.join(f'{n} {estado[n].get("situacao")}' if n in estado else f'{n} na espera' for n in CAMADAS),
+                  flush=True)
+            if not abertas and not falta:
                 break
             if time.time() > limite - 10 * 60:
                 print('Tempo desta vez acabou com tarefas do AppEEARS abertas; a próxima rodada retoma.', flush=True)

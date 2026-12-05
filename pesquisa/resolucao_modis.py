@@ -77,6 +77,9 @@ def pedacos_nativa(estado, desc):
 # resolução nativa deles fica para o AppEEARS da NASA, resolucao_appeears.py)
 MESES_TESTE = {('modis_terra_lst', 2003, 9), ('modis_terra_lst', 2005, 9)}
 ABERTAS = ('READY', 'RUNNING', 'PENDING', 'SUBMITTED')
+# [05/12 ~23h] o responsável cancelou todas as exportações RES_modis_* ("cancele todos esses"): nenhuma exportação em
+# lote é enviada de novo; os estados saem pelos quadrados, um pedido por vez
+SEM_LOTE = True
 
 
 def mes_do_desc(desc):
@@ -98,6 +101,21 @@ def a_cancelar(estado):
         if k and '_nativa_p' in d and not no_teste(*k) and e.get('situacao') in ABERTAS:
             out.append(d)
     return sorted(out)
+
+
+def serializar(estado):
+    """[05/12, "1 busca por vez"] Pedaços abertos que passam de 1: devolve os que devem ser cancelados agora e voltar
+    para a ESPERA (um RUNNING fica; senão fica o 1º READY em ordem de nome)."""
+    abertos = sorted(d for d, e in estado.items() if d.startswith('RES_') and not e.get('cancelada')
+                     and e.get('situacao') in ABERTAS)
+    rodando = [d for d in abertos if estado[d].get('situacao') == 'RUNNING']
+    fica = rodando[:1] or abertos[:1]
+    return [d for d in abertos if d not in fica and estado[d].get('situacao') != 'RUNNING']
+
+
+def proxima_espera(estado):
+    esp = sorted(d for d, e in estado.items() if d.startswith('RES_') and e.get('situacao') == 'ESPERA')
+    return esp[0] if esp else None
 
 
 def juntar_pedacos(pedacos):
@@ -210,6 +228,14 @@ def main():
         except Exception as x:  # noqa: BLE001
             print(f'   lote: não consegui cancelar {d}:', str(x)[:150], flush=True)
     json.dump(estado, open(arq_estado, 'w'), indent=1)
+    for d in serializar(estado):                    # [05/12] uma exportação por vez: o resto volta para a espera
+        try:
+            ee.data.cancelTask(estado[d]['id'])
+        except Exception as x:  # noqa: BLE001
+            print(f'   lote: não consegui cancelar {d}:', str(x)[:150], flush=True)
+        estado[d].update(situacao='ESPERA', id=None)
+        print(f'   lote: {d} volta para a espera (uma por vez)', flush=True)
+    json.dump(estado, open(arq_estado, 'w'), indent=1)
     nomes_ufs = sorted(ufs.aggregate_array('regiao').getInfo())
 
     def dividir_falhas():
@@ -230,43 +256,57 @@ def main():
                     ufs_desc = e.get('ufs') or nomes_ufs
                     if len(ufs_desc) <= 1:
                         continue
-                    m = f(ano, mes).updateMask(v.ENTREGUE)
                     for j, g in enumerate(grupos(ufs_desc)):
                         d2 = f'{desc}_p{j + 1:02d}'
                         if d2 in estado:
                             continue
-                        fc = m.reduceRegions(collection=ufs.filter(ee.Filter.inList('regiao', g)), reducer=red,
-                                             crs=nativa, tileScale=16)
-                        t = ee.batch.Export.table.toDrive(collection=fc.map(lambda x: x.setGeometry(None)),
-                                                          description=d2, folder=PASTA_DRIVE, fileNamePrefix=d2,
-                                                          fileFormat='CSV')
-                        t.start()
-                        estado[d2] = {'id': t.id, 'inicio': datetime.now(BRT).strftime('%d/%m %H:%M'), 'ufs': g,
-                                      'situacao': 'SUBMITTED'}
+                        estado[d2] = {'id': None, 'ufs': g, 'situacao': 'ESPERA'}     # [05/12] sai uma por vez
                         novos += 1
-                        print(f'   lote: {d2} disparada ({len(g)} estados, {t.id})', flush=True)
+                        print(f'   lote: {d2} na espera ({len(g)} estados)', flush=True)
                     e['dividida'] = True
         if novos:
             json.dump(estado, open(arq_estado, 'w'), indent=1)
         return novos
 
+    def enviar(d):
+        nome, ano, mes_ = mes_do_desc(d)
+        _, nativa, _, _, f = fontes[nome]
+        m = f(ano, mes_).updateMask(v.ENTREGUE)
+        fc = m.reduceRegions(collection=ufs.filter(ee.Filter.inList('regiao', estado[d]['ufs'])), reducer=red,
+                             crs=nativa, tileScale=16)
+        t = ee.batch.Export.table.toDrive(collection=fc.map(lambda x: x.setGeometry(None)), description=d,
+                                          folder=PASTA_DRIVE, fileNamePrefix=d, fileFormat='CSV')
+        t.start()
+        estado[d].update(id=t.id, inicio=datetime.now(BRT).strftime('%d/%m %H:%M'), situacao='SUBMITTED')
+        json.dump(estado, open(arq_estado, 'w'), indent=1)
+        print(f"   lote: {d} disparada ({len(estado[d]['ufs'])} estado(s), {t.id})", flush=True)
+
     # espera as tarefas (até sobrar ~25 min para os quadrados e o relatório)
     while True:
         lista = tarefas_por_descricao(ee)
         tarefas = [d for d in estado if d.startswith('RES_')]
-        abertas = [d for d in tarefas if lista.get(d, {}).get('state') in ABERTAS and not estado[d].get('cancelada')]
+        abertas = [] if SEM_LOTE else [d for d in tarefas if lista.get(d, {}).get('state') in ABERTAS
+                                       and not estado[d].get('cancelada')]
         for d in tarefas:
             if estado[d].get('cancelada'):
                 estado[d]['situacao'] = 'CANCELLED'
+                continue
+            if estado[d].get('situacao') == 'ESPERA':     # [05/12] ainda não enviada (uma por vez)
                 continue
             estado[d]['situacao'] = lista.get(d, {}).get('state', estado[d].get('situacao', '?'))
             if lista.get(d, {}).get('error_message'):
                 estado[d]['erro'] = lista[d]['error_message'][:200]
         json.dump(estado, open(arq_estado, 'w'), indent=1)
-        novos = dividir_falhas()
+        novos = 0 if SEM_LOTE else dividir_falhas()
         abertas += [d for d in estado if d.startswith('RES_') and estado[d].get('situacao') == 'SUBMITTED'
                     and d not in abertas]
-        print(f'{datetime.now(BRT):%H:%M} lote: {len(abertas)} abertas de {len(tarefas) + novos}', flush=True)
+        prox = proxima_espera(estado)
+        if not abertas and prox and not SEM_LOTE:                    # [05/12] uma por vez: só envia a próxima quando nada está aberto
+            enviar(prox)
+            abertas = [prox]
+        n_esp = sum(1 for e in estado.values() if isinstance(e, dict) and e.get('situacao') == 'ESPERA')
+        print(f'{datetime.now(BRT):%H:%M} lote: {len(abertas)} aberta(s), {n_esp} na espera, '
+              f'{len(tarefas) + novos} no total', flush=True)
         if not abertas:
             break
         if time.time() > limite - 25 * 60:
@@ -298,9 +338,9 @@ def main():
             nomes_uf = sorted(r for r in grade if r.startswith('UF '))
             faltam = [u for u in nomes_uf if (por_uf.get(u) or {}).get('count') in (None, 0)]
             conferir = nomes_uf and k == 0          # 1º mês de cada fonte: 3 estados pelos dois métodos
-            teste = no_teste(nome, ano, mes)        # [05/12] fora do teste: sem quadrados (vai pelo AppEEARS)
-            conferir = conferir and teste
-            alvo_q = (faltam if teste else []) + ([u for u in ('UF sergipe', 'UF alagoas', 'UF distrito federal') if u in nomes_uf and u not in faltam]
+            # [05/12 ~23h, "refaça ... 1 por vez"] as exportações em lote foram canceladas a pedido do responsável;
+            # todo estado sem média do lote sai pelos quadrados, UM PEDIDO POR VEZ, em todos os meses
+            alvo_q = faltam + ([u for u in ('UF sergipe', 'UF alagoas', 'UF distrito federal') if u in nomes_uf and u not in faltam]
                                if conferir else [])
             m = f(ano, mes).updateMask(v.ENTREGUE)
             for u in alvo_q:
@@ -321,9 +361,22 @@ def main():
                         reg = ee.Geometry.Rectangle(q, None, False).intersection(geo, ee.ErrorMargin(1))
                         r = R.tentar(f'{base} {u} {q}', lambda: m.reduceRegion(reducer=red, geometry=reg, crs=nativa,
                                                                              tileScale=16, maxPixels=1e10).getInfo())
-                        if r is None:
-                            ok = False
-                            break
+                        if r is None:                       # [05/12] quadrado de 2° que não deu: 4 de 1°, um por vez
+                            sub = []
+                            for q1 in quadrados(*q, lado=1.0):
+                                reg1 = ee.Geometry.Rectangle(q1, None, False).intersection(geo, ee.ErrorMargin(1))
+                                r1 = R.tentar(f'{base} {u} {q1}', lambda: m.reduceRegion(
+                                    reducer=red, geometry=reg1, crs=nativa, tileScale=16, maxPixels=1e10).getInfo())
+                                if r1 is None:
+                                    sub = None
+                                    break
+                                r1 = normalizar(r1)
+                                sub.append((r1.get('mean'), r1.get('count') or 0))
+                            if sub is None:
+                                ok = False
+                                break
+                            ped += sub
+                            continue
                         r = normalizar(r)
                         ped.append((r.get('mean'), r.get('count') or 0))
                     media, n = juntar_pedacos(ped) if ok else (None, 0)
@@ -338,15 +391,13 @@ def main():
                 else:
                     a = (por_uf.get(u) or {}).get('mean')
                     bate = confere(media, a, tipo_tol)
-                    regras.setdefault(nome, []).append(bate)
+                    if a is not None:                       # [05/12] sem lote não há com o que conferir
+                        regras.setdefault(nome, []).append(bate)
                     metodo.append({'fonte': nome, 'ano': ano, 'mes': mes, 'estado': u, 'metodo': 'conferência',
                                    'lote': a, 'quadrados': media, 'bate': bate})
             for u in nomes_uf:
                 if u not in faltam:
                     metodo.append({'fonte': nome, 'ano': ano, 'mes': mes, 'estado': u, 'metodo': 'lote'})
-            if not teste:
-                metodo += [{'fonte': nome, 'ano': ano, 'mes': mes, 'estado': u,
-                            'metodo': 'cancelado (05/12; vai pelo AppEEARS)'} for u in faltam]
             if regras.get(nome) and not all(regras[nome]):          # quadrados não conferem: não usa nesta fonte
                 for u in faltam:
                     por_uf.pop(u, None)

@@ -58,5 +58,14 @@ e = {'RES_modis_terra_lst_2003_09_nativa_p01_p01': {'situacao': 'READY'},
 confere(M.a_cancelar(e) == ['RES_modis_mod16_et_2016_01_nativa_p01', 'RES_modis_terra_lst_2007_10_nativa_p01_p01',
                             'RES_modis_terra_lst_2007_10_nativa_p02'],
         'cancela só pedaços nativos abertos fora dos 2 meses do teste (05/12)')
+e = {'RES_x_2003_09_nativa_p01_p01': {'situacao': 'READY'}, 'RES_x_2003_09_nativa_p01_p02': {'situacao': 'READY'},
+     'RES_x_2003_09_nativa_p01_p03': {'situacao': 'RUNNING'}, 'RES_x_2007_10_nativa_p01': {'situacao': 'READY', 'cancelada': '05/12'},
+     'RES_x_2003_09_grade': {'situacao': 'COMPLETED'}}
+confere(M.serializar(e) == ['RES_x_2003_09_nativa_p01_p01', 'RES_x_2003_09_nativa_p01_p02'],
+        'uma por vez: fica a que está rodando; as outras voltam para a espera (as canceladas não contam)')
+e2 = {'RES_a_p02': {'situacao': 'READY'}, 'RES_a_p01': {'situacao': 'READY'}}
+confere(M.serializar(e2) == ['RES_a_p02'], 'sem nenhuma rodando, fica a 1ª em ordem de nome')
+confere(M.proxima_espera({'RES_b': {'situacao': 'ESPERA'}, 'RES_a': {'situacao': 'ESPERA'}, 'RES_c': {'situacao': 'READY'}}) == 'RES_a',
+        'a próxima da espera sai em ordem de nome')
 print(f'\n{"TUDO OK" if not falhas else f"{falhas} FALHA(S)"}')
 sys.exit(1 if falhas else 0)

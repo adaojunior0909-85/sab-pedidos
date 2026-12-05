@@ -13,7 +13,8 @@
 #            (|diferença| ≤ 1e-6). Saída: m7reg/arvores.json.
 #   sonda    (Earth Engine, só leitura) o conjunto de árvores devolve a média ou a soma das árvores? Duas árvores de
 #            folha 1 e 3 numa imagem constante: 2 = média, 4 = soma. Guarda em m7reg/sonda.json.
-#   conferir (Earth Engine, só leitura) entradas e ln do fator montados no Earth Engine nos 922 pixels, meses de 2025
+#   conferir (Earth Engine, só leitura) entradas e ln do fator montados no Earth Engine nos 922 pixels, 2025 (jan, abr,
+#            jul e out; um pedido por pixel-mês)
 #            (dias que a gravação da V1.8 não mudou), contra a conta local (`m2_pixels` + sklearn). Passa se a mediana
 #            de |Δ ln fator| ≤ 0,02 e o p95 ≤ 0,10 (o Earth Engine lê em float32 e as entradas fixas do lugar são
 #            médias em grade um pouco diferente). Saída: m7reg/CONFERENCIA_PIXELS.md.
@@ -49,6 +50,8 @@ REGRA = {'Norte': 'M2g', 'Sul': 'M2g', 'Centro-Oeste': 'M2s', 'Sudeste': 'M2s', 
 REG = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul']
 MESES_2026 = list(range(1, 12))
 ANO_CONF = 2025
+# [05/12] um pedido por pixel-mês: 4 meses (um por estação do ano) × 922 pixels = 3.688 pedidos, fixado antes de rodar
+MESES_CONF = [1, 4, 7, 10]
 TOL_MED, TOL_P95 = 0.02, 0.10
 
 
@@ -340,34 +343,30 @@ def parte_conferir():
     loc = pd.read_csv(os.path.join(PASTA, f'local_{ANO_CONF}.csv'))
     a = pd.read_csv(os.path.join(PIX, 'amostra.csv'))
     dx = sp.TRANSFORM[0]
-    pts = [ee.Feature(ee.Geometry.Point([r.x0 + dx / 2, r.y1 - dx / 2]), {'id': int(r.id)}) for r in a.itertuples()]
     fixos = estaticos(ee, sp).addBands(aridez(ee, sp))
     anos = list(range(1991, 2027))
-    out = []
-    limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
+    # [05/12, "1 busca por vez"] um pedido por pixel-mês (pede, baixa, guarda, só então o próximo)
+    from um_por_vez import baixar
     arq = os.path.join(PASTA, f'ee_{ANO_CONF}.csv')
-    feito = pd.read_csv(arq) if os.path.exists(arq) else pd.DataFrame(columns=['mes'])
-    for m in range(1, 13):
-        if m in set(feito.mes):
-            continue
-        if time.time() > limite - 5 * 60:
-            raise SystemExit(3)
-        img = entradas_ee(ee, sp, ANO_CONF, m, fixos, anos)
-        img = img.addBands(ln_fator(ee, img, arv, esc, X))
-        for i in range(0, len(pts), 200):
-            r = img.reduceRegions(collection=ee.FeatureCollection(pts[i:i + 200]), reducer=ee.Reducer.first(),
-                                  crs=sp.CRS, crsTransform=sp.TRANSFORM, tileScale=8).getInfo()
-            out += [{'mes': m, **f['properties']} for f in r['features']]
-        pd.concat([feito, pd.DataFrame([x for x in out if x['mes'] == m])], ignore_index=True).to_csv(arq, index=False)
-        feito = pd.read_csv(arq)
-        print(f'   {ANO_CONF}-{m:02d}: ok', flush=True)
+    cache = {}
+
+    def img_mes(m):
+        if m not in cache:
+            img = entradas_ee(ee, sp, ANO_CONF, m, fixos, anos)
+            cache[m] = img.addBands(ln_fator(ee, img, arv, esc, X))
+        return cache[m]
+    pts_d = {int(r.id): (r.x0 + dx / 2, r.y1 - dx / 2) for r in a.itertuples()}
+    itens = [{'id': i, 'mes': m} for m in MESES_CONF for i in sorted(pts_d)]
+    baixar(itens, lambda it: img_mes(it['mes']).reduceRegion(
+        ee.Reducer.first(), ee.Geometry.Point(list(pts_d[it['id']])), crs=sp.CRS, crsTransform=sp.TRANSFORM,
+        tileScale=4).getInfo(), arq, chave=lambda it: {'id': it['id'], 'mes': it['mes']})
     e = pd.read_csv(arq)
     j = loc.merge(e, on=['id', 'mes'], suffixes=('_loc', '_ee')).dropna(subset=['ln'])
     j['dif'] = (j.ln - j.ln_local).abs()
     med, p95 = float(j.dif.median()), float(j.dif.quantile(0.95))
     ok = med <= TOL_MED and p95 <= TOL_P95
     L = [f'# M7reg no SAB_SIM: conferência nos 922 pixels ({agora()}, Brasília)', '',
-         f'{len(j)} pixel-meses de {ANO_CONF} (dias que a gravação da V1.8 não mudou): ln do fator do M2 montado no '
+         f'{len(j)} pixel-meses de {ANO_CONF} (meses {MESES_CONF}, um pedido por pixel-mês; dias que a gravação da V1.8 não mudou): ln do fator do M2 montado no '
          f'Earth Engine × conta local (`m2_pixels` + sklearn). Regra fixada antes: mediana de |Δ| ≤ {TOL_MED} e '
          f'p95 ≤ {TOL_P95}.', '',
          f'- Mediana de |Δ ln fator|: {med:.4f}; p95: {p95:.4f}; máximo: {float(j.dif.max()):.4f}.', '',
@@ -424,7 +423,6 @@ def parte_asset():
     except Exception as x:  # noqa: BLE001
         if 'already exists' not in str(x).lower():
             raise
-    existentes = {a['id'].split('/')[-1] for a in ee.data.listAssets({'parent': DESTINO}).get('assets', [])}
     fixos = estaticos(ee, sp).addBands(aridez(ee, sp))
     anos = list(range(1991, 2027))
     reg = regioes_img(ee).reproject(crs=sp.CRS, crsTransform=sp.TRANSFORM)
@@ -435,32 +433,34 @@ def parte_asset():
               .Or(lns[m].abs().gte(LIM - 1e-6)) for m in MESES_2026]
     recuo = ee.ImageCollection(marcas).mean().gt(0.20).rename('recuo')
     caixa = ee.Geometry.Rectangle([-74, -34, -34, 5.4], 'EPSG:4326', False)
-    enviados = 0
-    for m in MESES_2026:
+
+    def enviar(m):
         nome = f'M7REG_2026_{m:02d}'
-        if nome in existentes:
-            continue
         m7, fator, regra = m7reg_mes(ee, sp, imgs[m], lns[m], recuo, reg)
         img = ee.Image.cat([imgs[m].select('m0_total'), lns[m].rename('m2_ln_fator'), m7, fator, regra]).updateMask(
             reg.gt(0)).set({'ano': 2026, 'mes': m, 'system:time_start': ee.Date.fromYMD(2026, m, 1).millis(),
                             'regra': json.dumps(REGRA), 'origem': 'D35 emenda 7 (M7reg)', 'teste': 'SAB_SIM'})
         ee.batch.Export.image.toAsset(image=img, description=nome, assetId=destino_ok(f'{DESTINO}/{nome}'),
                                       region=caixa, crs=sp.CRS, crsTransform=sp.TRANSFORM, maxPixels=1e13).start()
-        enviados += 1
         print(f'   enviado {nome}', flush=True)
+
+    # [05/12, "1 busca por vez"] um mês por vez: o próximo só sai quando o anterior terminou
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
     while True:
         prontos = {a['id'].split('/')[-1] for a in ee.data.listAssets({'parent': DESTINO}).get('assets', [])}
         falta = [m for m in MESES_2026 if f'M7REG_2026_{m:02d}' not in prontos]
-        tarefas = {t.get('description'): t for t in ee.data.getTaskList() if str(t.get('description', '')).startswith('M7REG_2026_')}
-        falhas = [d for d, t in tarefas.items() if t.get('state') == 'FAILED' and d.split('_')[-1].isdigit()
-                  and int(d.split('_')[-1]) in falta]
+        tarefas = {t.get('description'): t for t in sorted(ee.data.getTaskList(), key=lambda t: t.get('creation_timestamp_ms', 0))
+                   if str(t.get('description', '')).startswith('M7REG_2026_')}
+        abertas = [d for d, t in tarefas.items() if t.get('state') in ('READY', 'RUNNING', 'PENDING', 'SUBMITTED')]
+        falhou = [d for d, t in tarefas.items() if t.get('state') == 'FAILED' and int(d.split('_')[-1]) in falta]
         print(f'{agora()}: {len(MESES_2026) - len(falta)} de {len(MESES_2026)} meses prontos', flush=True)
         if not falta:
             return 0
-        if falhas and len(falhas) == len(falta):
-            print('Falharam:', {d: tarefas[d].get('error_message', '')[:150] for d in falhas}, flush=True)
+        if falhou and not abertas:
+            print('Falhou:', {d: tarefas[d].get('error_message', '')[:150] for d in falhou}, flush=True)
             return 1
+        if not abertas:
+            enviar(falta[0])
         if time.time() > limite - 5 * 60:
             raise SystemExit(3)
         time.sleep(120)

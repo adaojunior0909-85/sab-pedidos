@@ -53,6 +53,8 @@
 
 **04/12 ~00h56 (responsável):** página nova já colada no Apps Script e nome no Zenodo feito. **Decidido: a V1.8 entra com aviso para a precipitação do Sul** (contra os pluviômetros independentes da ANA, viés mensal −3,8% → +5,7%; |viés| mediano por estação 17,1% → 15,5%; KGE 0,50 igual); "pode seguir" também para montar a conferência ANA/INMET + K16 da V1.8 gravada e começar os testes do D35 do SAB_V2 (M2, F2, extremos, umidade do solo), sem gravar no SAB_V1/V2.
 
+**REGRA DO RESPONSÁVEL (04/12 23h00): UM PEDIDO POR VEZ.** Uma tarefa por vez na fila (todas as cadeias), uma exportação do Earth Engine por vez na conta (`rotinas/conferencia/um_por_vez_ee/sitecustomize.py`), um item por pedido nos downloads (`pesquisa/um_por_vez.py`), sem fios em paralelo. Código novo segue a mesma regra. 23h20: canceladas no Earth Engine as tarefas K16_* e RES_modis_*; redisparados, um por vez: M7reg (conferência → asset → relatório), MODIS pelos quadrados (todos os meses), K16, D23 (366 lotes pulados por memória, um ponto por pedido, e a análise de novo). AppEEARS segue.
+
 ## PRÓXIMAS AÇÕES, EM ORDEM (atualizado 04/12 22h15, Brasília)
 
 **REGRA DO RESPONSÁVEL (04/12 22h14): não agendar conferências automáticas do Claude; avisar só quando algo parar por falha ou conclusão (para economizar tokens).** As conferências agendadas de 22h45 e 07h30 foram canceladas.

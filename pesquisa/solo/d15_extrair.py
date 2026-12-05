@@ -88,15 +88,30 @@ def um_lote(fonte, ano, k, p):
         kw = dict(reducer=red, scale=1000, tileScale=4)
     else:
         kw = dict(reducer=ee.Reducer.first(), crs=sp.CRS, crsTransform=sp.TRANSFORM, tileScale=4)
-    for tentativa in range(4):
-        try:
-            r = img.reduceRegions(collection=fc(p, modis), **kw).getInfo()['features']
-            break
-        except Exception as e:  # noqa: BLE001
-            print(f'   ⚠️ {fonte} {ano} lote {k}: {str(e)[:150]}', flush=True)
-            time.sleep(20 * (tentativa + 1))
+    if os.environ.get('UM_POR_VEZ') == '1':
+        # [05/12, regra do responsável: "1 por vez fazendo o download"] um pedido por ponto do lote (pede, baixa, só
+        # então o próximo); o arquivo do lote é o mesmo e as contas não mudam
+        r = []
+        for x in p:
+            for tentativa in range(4):
+                try:
+                    r += img.reduceRegions(collection=fc([x], modis), **kw).getInfo()['features']
+                    break
+                except Exception as e:  # noqa: BLE001
+                    print(f'   ⚠️ {fonte} {ano} lote {k} ponto {x["ponto"]}: {str(e)[:120]}', flush=True)
+                    time.sleep(20 * (tentativa + 1))
+            else:
+                raise RuntimeError(f'{fonte} {ano} lote {k} ponto {x["ponto"]}: não deu')
     else:
-        raise RuntimeError(f'{fonte} {ano} lote {k}: não deu')
+        for tentativa in range(4):
+            try:
+                r = img.reduceRegions(collection=fc(p, modis), **kw).getInfo()['features']
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f'   ⚠️ {fonte} {ano} lote {k}: {str(e)[:150]}', flush=True)
+                time.sleep(20 * (tentativa + 1))
+        else:
+            raise RuntimeError(f'{fonte} {ano} lote {k}: não deu')
     linhas = {f['properties']['ponto']: f['properties'] for f in r}
     pts = [x['ponto'] for x in p]
     chaves = sorted({b for v in linhas.values() for b in v if b != 'ponto'})
