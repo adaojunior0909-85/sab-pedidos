@@ -1,10 +1,16 @@
 {
+ "conferencia_v18_gravada": {
+  "tentativas": 1,
+  "situacao": "ok",
+  "inicio": "04/12 16:55",
+  "fim": "04/12 16:58",
+  "minutos": 3,
+  "codigo": 0
+ },
  "k16": {
-  "tentativas": 0,
-  "situacao": "pendente",
-  "inicio": "04/12 16:52",
-  "fim": "04/12 22:07",
-  "codigo": "tempo",
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "04/12 22:09",
   "parciais": 1
  }
 }
