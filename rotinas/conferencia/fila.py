@@ -716,6 +716,38 @@ def esperar_vez(inicio):
         time.sleep(300)
 
 
+def reservar_vez(t, st, inicio):
+    """[05/12] Fecha a brecha de duas cadeias que olham ao mesmo tempo e veem a vez livre: marca 'rodando', sobe,
+    puxa de novo e, se outra também marcou, fica a de (início, nome) menor; a outra volta para a espera.
+    Devolve False se o orçamento acabou esperando."""
+    if os.environ.get('GITHUB_ACTIONS') != 'true' or t.get('sem_vez'):
+        return True
+    proprias = {x['id'] for x in TAREFAS if not SO or x['id'] in SO}
+    ramo = os.environ.get('GITHUB_REF_NAME', 'main')
+    while True:
+        if not esperar_vez(inicio):
+            return False
+        e = st.setdefault(t['id'], {'tentativas': 0})
+        antes = dict(e)
+        e.update(situacao='rodando', inicio=estado.agora().strftime('%d/%m %H:%M'))
+        gravar(st)
+        subir(f"Conferência: vez reservada para {t['id']} [skip ci]")
+        time.sleep(20)
+        git('pull', '-q', '--rebase', '-X', 'theirs', 'origin', ramo, ok=True)
+        def chave(i):                                   # 'dd/mm HH:MM' -> 'mmdd HH:MM' (ordem do tempo)
+            i = i or ''
+            return i[3:5] + i[0:2] + i[5:] if len(i) >= 11 else i
+        meu = (chave(e['inicio']), t['id'])
+        outras = [(chave(i), k) for k, i in rodando_em_outra(proprias)]
+        if not [o for o in outras if o < meu]:
+            return True
+        print(f"{estado.agora():%H:%M}: {', '.join(k for _, k in outras)} pegou a vez antes; esperando", flush=True)
+        st[t['id']] = antes
+        gravar(st)
+        subir(f"Conferência: {t['id']} volta a esperar a vez [skip ci]")
+        time.sleep(60)
+
+
 def minutos_ate_motor(agora):
     """Minutos até o início da próxima janela do motor (0 se já está dentro de uma); a mesma conta da K19 v4."""
     m = agora.hour * 60 + agora.minute
@@ -935,7 +967,7 @@ def main():
         if not prontas:
             break
         t = prontas[0]
-        if not t.get('sem_vez') and not esperar_vez(inicio):            # [05/12] uma tarefa por vez no projeto
+        if not t.get('sem_vez') and not reservar_vez(t, st, inicio):            # [05/12] uma tarefa por vez no projeto
             print('O tempo deste job acabou esperando a vez; a fila se chama de novo.', flush=True)
             break
         sobra = ORCAMENTO_MIN - (time.time() - inicio) / 60

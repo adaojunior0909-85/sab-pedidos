@@ -8,8 +8,8 @@
   "codigo": 0
  },
  "k16": {
-  "tentativas": 1,
-  "situacao": "rodando",
+  "tentativas": 0,
+  "situacao": "pendente",
   "inicio": "04/12 23:13"
  }
 }
