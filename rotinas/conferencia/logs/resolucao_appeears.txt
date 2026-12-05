@@ -1,0 +1,23 @@
+
+===== 04/12/2026 21:28 (Brasília), tentativa 1 =====
+código: commit 6c908a5573f725b36b607f970f691098b1ebf7ec | earthengine-api 1.7.51 | Python 3.12.16
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/resolucao_appeears.py", line 344, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/resolucao_appeears.py", line 261, in main
+    r = pedir('POST', '/task', token, corpo_tarefa(n, meses[n], geo))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/resolucao_appeears.py", line 173, in pedir
+    raise RuntimeError(f'AppEEARS {metodo} {caminho.split("?")[0][-60:]}: HTTP {e.code} {msg}') from None
+RuntimeError: AppEEARS POST /task: HTTP 400 {"message": "'GeometryCollection' is not one of ['Polygon', 'MultiPolygon']"}
+
