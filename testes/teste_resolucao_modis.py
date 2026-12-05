@@ -46,5 +46,17 @@ confere(M.falhou_memoria({'situacao': 'FAILED', 'erro': 'Execution failed; out o
         and not M.falhou_memoria({'situacao': 'FAILED', 'erro': 'outro erro'})
         and not M.falhou_memoria({'situacao': 'FAILED', 'erro': 'out of memory', 'dividida': True}),
         'só divide falha de memória ainda não dividida')
+confere(M.mes_do_desc('RES_modis_terra_lst_2003_09_nativa_p01_p02') == ('modis_terra_lst', 2003, 9)
+        and M.mes_do_desc('RES_modis_mod16_et_2016_01_grade') == ('modis_mod16_et', 2016, 1)
+        and M.mes_do_desc('_quadrados') is None, 'fonte, ano e mês saem do nome da tarefa')
+e = {'RES_modis_terra_lst_2003_09_nativa_p01_p01': {'situacao': 'READY'},
+     'RES_modis_terra_lst_2007_10_nativa_p01_p01': {'situacao': 'READY'},
+     'RES_modis_terra_lst_2007_10_nativa_p02': {'situacao': 'RUNNING'},
+     'RES_modis_terra_lst_2007_10_nativa_p03': {'situacao': 'FAILED'},
+     'RES_modis_terra_lst_2007_10_grade': {'situacao': 'READY'},
+     'RES_modis_mod16_et_2016_01_nativa_p01': {'situacao': 'READY'}, '_quadrados': {}}
+confere(M.a_cancelar(e) == ['RES_modis_mod16_et_2016_01_nativa_p01', 'RES_modis_terra_lst_2007_10_nativa_p01_p01',
+                            'RES_modis_terra_lst_2007_10_nativa_p02'],
+        'cancela só pedaços nativos abertos fora dos 2 meses do teste (05/12)')
 print(f'\n{"TUDO OK" if not falhas else f"{falhas} FALHA(S)"}')
 sys.exit(1 if falhas else 0)

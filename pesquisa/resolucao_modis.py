@@ -71,6 +71,35 @@ def pedacos_nativa(estado, desc):
     return sorted(d for d in estado if d.startswith(desc + '_p') and not estado[d].get('dividida'))
 
 
+# [05/12, decisão do responsável no cartão: "Testar 2 meses e ir ao AppEEARS"] até os grupos de 4 estados estouraram a
+# memória e a fila do Earth Engine anda 2 tarefas por vez: só os estados sozinhos destes 2 meses continuam (teste de
+# se 1 estado cabe na memória); os outros pedaços são cancelados e esses meses não vão para os quadrados de 2° (a
+# resolução nativa deles fica para o AppEEARS da NASA, resolucao_appeears.py)
+MESES_TESTE = {('modis_terra_lst', 2003, 9), ('modis_terra_lst', 2005, 9)}
+ABERTAS = ('READY', 'RUNNING', 'PENDING', 'SUBMITTED')
+
+
+def mes_do_desc(desc):
+    """'RES_modis_terra_lst_2003_09_nativa_p01' -> ('modis_terra_lst', 2003, 9); None se não for desse formato."""
+    import re
+    m = re.match(r'RES_(.+?)_(\d{4})_(\d{2})_(nativa|grade)', desc)
+    return (m.group(1), int(m.group(2)), int(m.group(3))) if m else None
+
+
+def no_teste(fonte, ano, mes):
+    return (fonte, ano, mes) in MESES_TESTE
+
+
+def a_cancelar(estado):
+    """Pedaços da exportação nativa ainda abertos fora dos meses do teste (decisão de 05/12)."""
+    out = []
+    for d, e in estado.items():
+        k = mes_do_desc(d) if d.startswith('RES_') else None
+        if k and '_nativa_p' in d and not no_teste(*k) and e.get('situacao') in ABERTAS:
+            out.append(d)
+    return sorted(out)
+
+
 def juntar_pedacos(pedacos):
     """[(média, n)] -> (média ponderada, n total); (None, 0) sem pixel."""
     n = sum(c for _, c in pedacos if c)
@@ -173,6 +202,14 @@ def main():
                 estado[desc] = {'id': t.id, 'inicio': datetime.now(BRT).strftime('%d/%m %H:%M')}
                 print(f'   lote: {desc} disparada ({t.id})', flush=True)
     json.dump(estado, open(arq_estado, 'w'), indent=1)
+    for d in a_cancelar(estado):                    # [05/12] decisão do responsável: cancela fora do teste
+        try:
+            ee.data.cancelTask(estado[d]['id'])
+            estado[d].update(situacao='CANCELLED', cancelada='05/12: decisão do responsável (testar 2 meses e ir ao AppEEARS)')
+            print(f'   lote: {d} cancelada', flush=True)
+        except Exception as x:  # noqa: BLE001
+            print(f'   lote: não consegui cancelar {d}:', str(x)[:150], flush=True)
+    json.dump(estado, open(arq_estado, 'w'), indent=1)
     nomes_ufs = sorted(ufs.aggregate_array('regiao').getInfo())
 
     def dividir_falhas():
@@ -183,6 +220,8 @@ def main():
         for nome in FONTES:
             _, nativa, _, _, f = fontes[nome]
             for ano, mes in meses[nome]:
+                if not no_teste(nome, ano, mes):        # [05/12] só os meses do teste
+                    continue
                 raiz = f'RES_{nome}_{ano}_{mes:02d}_nativa'
                 for desc in [d for d in list(estado) if d == raiz or d.startswith(raiz + '_p')]:
                     e = estado[desc]
@@ -215,8 +254,11 @@ def main():
     while True:
         lista = tarefas_por_descricao(ee)
         tarefas = [d for d in estado if d.startswith('RES_')]
-        abertas = [d for d in tarefas if lista.get(d, {}).get('state') in ('READY', 'RUNNING', 'PENDING', 'SUBMITTED')]
+        abertas = [d for d in tarefas if lista.get(d, {}).get('state') in ABERTAS and not estado[d].get('cancelada')]
         for d in tarefas:
+            if estado[d].get('cancelada'):
+                estado[d]['situacao'] = 'CANCELLED'
+                continue
             estado[d]['situacao'] = lista.get(d, {}).get('state', estado[d].get('situacao', '?'))
             if lista.get(d, {}).get('error_message'):
                 estado[d]['erro'] = lista[d]['error_message'][:200]
@@ -256,7 +298,9 @@ def main():
             nomes_uf = sorted(r for r in grade if r.startswith('UF '))
             faltam = [u for u in nomes_uf if (por_uf.get(u) or {}).get('count') in (None, 0)]
             conferir = nomes_uf and k == 0          # 1º mês de cada fonte: 3 estados pelos dois métodos
-            alvo_q = faltam + ([u for u in ('UF sergipe', 'UF alagoas', 'UF distrito federal') if u in nomes_uf and u not in faltam]
+            teste = no_teste(nome, ano, mes)        # [05/12] fora do teste: sem quadrados (vai pelo AppEEARS)
+            conferir = conferir and teste
+            alvo_q = (faltam if teste else []) + ([u for u in ('UF sergipe', 'UF alagoas', 'UF distrito federal') if u in nomes_uf and u not in faltam]
                                if conferir else [])
             m = f(ano, mes).updateMask(v.ENTREGUE)
             for u in alvo_q:
@@ -300,6 +344,9 @@ def main():
             for u in nomes_uf:
                 if u not in faltam:
                     metodo.append({'fonte': nome, 'ano': ano, 'mes': mes, 'estado': u, 'metodo': 'lote'})
+            if not teste:
+                metodo += [{'fonte': nome, 'ano': ano, 'mes': mes, 'estado': u,
+                            'metodo': 'cancelado (05/12; vai pelo AppEEARS)'} for u in faltam]
             if regras.get(nome) and not all(regras[nome]):          # quadrados não conferem: não usa nesta fonte
                 for u in faltam:
                     por_uf.pop(u, None)
