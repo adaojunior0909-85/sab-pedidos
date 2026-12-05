@@ -53,6 +53,27 @@
 
 **04/12 ~00h56 (responsável):** página nova já colada no Apps Script e nome no Zenodo feito. **Decidido: a V1.8 entra com aviso para a precipitação do Sul** (contra os pluviômetros independentes da ANA, viés mensal −3,8% → +5,7%; |viés| mediano por estação 17,1% → 15,5%; KGE 0,50 igual); "pode seguir" também para montar a conferência ANA/INMET + K16 da V1.8 gravada e começar os testes do D35 do SAB_V2 (M2, F2, extremos, umidade do solo), sem gravar no SAB_V1/V2.
 
+## PRÓXIMAS AÇÕES, EM ORDEM (atualizado 04/12 22h15, Brasília)
+
+Rodando sozinho no GitHub (avisos na issue #25; conferências agendadas pelo Claude às 22h45 de 04/12 e 07h30 de 05/12):
+1. **Escoamento por região (M7reg) no SAB_SIM**: `m7reg_conferir` (M2 do Earth Engine × conta local nos 922 pixels,
+   2025) → se passar, `m7reg_asset` grava `SAB_SIM/M7REG_2026` (jan a nov; fora da janela do motor) → `m7reg_relatorio`
+   (`pesquisa/resultados_sab_v2/M7REG_SIM.md`). Se a conferência não passar, nada é gravado e o Claude corrige.
+2. **MODIS nativo**: a próxima rodada de `resolucao_modis` cancela os pedaços fora de 2003-09 e 2005-09 (a chamada dela
+   está parada na fila do GitHub desde 21h02; conferir) e espera os estados sozinhos desses 2 meses; **AppEEARS**
+   (`resolucao_appeears`) corrigido e rodando (a NASA processa em horas). Resultado: `pesquisa/resultados_resolucao/`.
+3. **K16** (painel 2026.12.4 × e-mail 2026.12.04): rodando desde 16h52; resultado em `rotinas/resultados/k16/`.
+
+Dependem do responsável:
+4. Colar `entrega/base_07/06_painel_sab_2026_12_4_PRONTO.js` no Code Editor (liberado: conferência da V1.8 ok).
+5. Depois do relatório do M7reg: decidir se o escoamento por região entra no SAB_V2 (o asset é só teste).
+6. **V1.9** (próxima versão do SAB_V1, pede "pode" e o mesmo caminho da V1.8: SAB_SIM → testes → backup → troca):
+   Sul sem fator (λ = 0), Pλ no NE e CO, tirar as 28 estações suspeitas das medidas.
+7. **Motor com EQM da K19** (Tmax, Tmin, UR, radiação, vento; não a precipitação): pede "pode" no sab-motor e conciliar
+   com a K21.
+8. **SAB_V2** (asset novo, pede "pode gravar"): F2w (precipitação com pluviômetros), X7reg (extremos), M2r/M7reg
+   (escoamento), U0b (umidade do solo), T2 (ET real); D10 (degraus no histórico) ainda a fazer.
+
 **04/12 21h55: ESCOAMENTO POR REGIÃO (M7reg) NO SAB_SIM em andamento** ("pode usar o escoamento por regiao", 21h26). `pesquisa/sab_v2/m7reg_sim.py`: árvores do M2 no Earth Engine (conversão conferida localmente), cadeia `m7reg_sonda,m7reg_conferir,m7reg_asset,m7reg_relatorio`; o asset `SAB_SIM/M7REG_2026` só é gravado se a conferência nos 922 pixels passar. Nota: as entradas de 2026 agora são da V1.8 gravada (a emenda 7 usou as da V1.7). **MODIS (21h24):** escolha "Testar 2 meses e ir ao AppEEARS": só 2003-09 e 2005-09 em estados sozinhos; o resto cancelado; `resolucao_appeears` disparada.
 
 **04/12 14h00: GRAVAÇÃO DA V1.8 EM ANDAMENTO ("pode gravar" do responsável às 13h56).** PR #5 do sab-motor (V1.7b) e PR #30
