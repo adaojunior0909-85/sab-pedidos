@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 04/12/2026 21:02, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 04/12/2026 22:07, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -95,7 +95,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | hist_d9 | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:51 | Anos prontos: 57 |
 | hist_escoamento | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:54 | ⚠️ **Piora em 1961–1979 em: parnaiba, sao_francisco, western_ne_atlantic**. O caso vai ao responsável antes do SAB_V2. |
 | historico | `historico` | ✅ ok | 25/11 19:52 | Chuva (TerraClimate), Norte, 2021-2025; Chuva (TerraClimate), Nordeste, 2021-2025; Chuva (TerraClimate), Centro-Oeste, 2021-2025; Chuva (Ter |
-| k16 | `conferencia_v18_gravada_k16` | ⏳ rodando | — |  |
+| k16 | `conferencia_v18_gravada_k16` | ⌛ pendente | 04/12 22:07 | ❌ A5 Diaria_Pato_Branco_2016_El_Nino_Forte: arquivo da rotina não apareceu |
 | k17 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 19:32 | } |
 | k19 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 21:35 | } |
 | k1k7_grade | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 22:57 | Tempo: 80 min. Nada foi gravado no Earth Engine (trava de somente leitura). |
@@ -108,6 +108,8 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | k26_rodada3 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:05 | } |
 | k26_rodada4 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:16 | } |
 | m2_pixels | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 06:41 | **Não passa em alguma conferência: vai ao responsável com esta tabela.** |
+| m7reg_conferir | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ⏳ rodando | — |  |
+| m7reg_sonda | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ✅ ok | 04/12 21:40 | sonda: árvore 0,37 -> 0.37; conjunto [1; 3; 3,5] -> 2.5; [0,37; 0,5] -> 0.435: modo media |
 | metricas_completas | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 18:42 | / Precipitação (ANA telemétricas no Sul (independente); mm) / mensal / Brasil / V18E / 45 / 346 / +5.8% / 15.5% / 70.08 / 101.45 / 100.99 /  |
 | multifonte_chuva | `multifonte_chuva` | ✅ ok | 26/11 05:53 | / 1981-1990 / Norte / -1.0 / 0.96 / - / -2.8 / 0.93 / +3.7 / 0.87 / |
 | multifonte_era5 | `multifonte_era5` | ✅ ok | 26/11 11:22 | / Tmin / Centro-Oeste / 1961-1970 / ERA5-Land, TerraClimate / |
@@ -119,6 +121,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | power | `power` | ✅ ok | 26/11 09:31 | pares: 124740 linhas, 1981–2025 |
 | registro_pos_e5 | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:11 | ✅ AUDITORIA_PROJETO.md e CONTINUAR_AQUI.md atualizados |
 | resolucao | `resolucao` | ✅ ok | 03/12 14:37 | modis_mod16_et 2021-12 UF amapa: 133 s |
+| resolucao_appeears | `resolucao_appeears` | ⏳ rodando | — | RuntimeError: AppEEARS POST /task: HTTP 400 {"message": "'GeometryCollection' is not one of ['Polygon', 'MultiPolygon']"} |
 | resolucao_ensaio | `resolucao_ensaio` | ✅ ok | 02/12 17:06 | **gldas: ainda sem nenhum mês medido** (não entra como irrelevante). |
 | resolucao_modis | `resolucao_modis` | ⌛ pendente | 04/12 21:02 | Tempo desta vez acabou com tarefas em lote abertas; a próxima rodada retoma. |
 | sab_v2_d35 | `d24_por_estacao_sab_v2_d35` | ✅ ok | 04/12 01:17 | - **U0T:** porosidade nos pontos do SMAP e GLDAS por década (ficha 5). |
@@ -136,5 +139,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** k16 (rodando), resolucao_modis (pendente).
-**Próximos passos planejados:** resolucao_appeears: esperando resolucao_modis.
+**Em aberto:** k16 (pendente), m7reg_conferir (rodando), resolucao_appeears (rodando), resolucao_modis (pendente).
