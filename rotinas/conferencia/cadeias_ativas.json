@@ -11,8 +11,8 @@
   "atualizado": "2026-12-04T19:52:18+00:00",
   "run": "47412603082"
  },
- "resolucao_appeears": {
-  "atualizado": "2026-12-05T00:36:18+00:00",
-  "run": "47455467659"
+ "m7reg_sonda,m7reg_conferir,m7reg_asset,m7reg_relatorio": {
+  "atualizado": "2026-12-05T00:36:53+00:00",
+  "run": "47455410026"
  }
 }
