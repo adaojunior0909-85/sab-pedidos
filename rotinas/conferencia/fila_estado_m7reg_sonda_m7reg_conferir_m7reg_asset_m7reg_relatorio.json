@@ -1,1 +1,7 @@
-{}
+{
+ "m7reg_sonda": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "04/12 21:40"
+ }
+}

@@ -10,5 +10,9 @@
  "conferencia_v18_gravada,k16": {
   "atualizado": "2026-12-04T19:52:18+00:00",
   "run": "47412603082"
+ },
+ "m7reg_sonda,m7reg_conferir,m7reg_asset,m7reg_relatorio": {
+  "atualizado": "2026-12-05T00:40:53+00:00",
+  "run": "47456013311"
  }
 }
