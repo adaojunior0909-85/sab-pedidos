@@ -203,23 +203,44 @@ def arvores_escaladas(arv, escala):
 
 
 def parte_sonda():
+    """[05/12] 1ª sonda: o conjunto [folha 1, folha 3] devolveu 1 (nem média nem soma: votação?). Agora três provas:
+    uma árvore só com folha fracionária (0,37), o conjunto [1; 3; 3,5] e o conjunto [0,37; 0,5]. Modo escolhido:
+    'media' ou 'soma' se o conjunto fizer a conta; senão 'individual' (soma de uma classificação por árvore), se a
+    árvore só devolver a folha exata."""
     ee, _ = iniciar()
-    a = '1) root 0 0 0\n  2) x<=0.5 0 0 1 *\n  3) x>0.5 0 0 1 *'
-    b = '1) root 0 0 0\n  2) x<=0.5 0 0 3 *\n  3) x>0.5 0 0 3 *'
-    c = ee.Classifier.decisionTreeEnsemble([a, b]).setOutputMode('REGRESSION')
-    img = ee.Image.constant(0).rename('x').classify(c)
-    v = img.reduceRegion(ee.Reducer.first(), ee.Geometry.Point([-50, -15]), 1000).getInfo()
-    val = list(v.values())[0]
-    modo = 'media' if abs(val - 2) < 1e-6 else 'soma' if abs(val - 4) < 1e-6 else f'outro ({val})'
+
+    def arv(v):
+        return f'1) root 0 0 0\n  2) x<=0.5 0 0 {v} *\n  3) x>0.5 0 0 {v} *'
+
+    def valor(c):
+        img = ee.Image.constant(0).rename('x').toFloat().classify(c)
+        v = img.reduceRegion(ee.Reducer.first(), ee.Geometry.Point([-50, -15]), 1000).getInfo()
+        return list(v.values())[0]
+    um = valor(ee.Classifier.decisionTree(arv(0.37)).setOutputMode('REGRESSION'))
+    tres = valor(ee.Classifier.decisionTreeEnsemble([arv(1), arv(3), arv(3.5)]).setOutputMode('REGRESSION'))
+    frac = valor(ee.Classifier.decisionTreeEnsemble([arv(0.37), arv(0.5)]).setOutputMode('REGRESSION'))
+    perto = lambda a, b: a is not None and abs(a - b) < 1e-5  # noqa: E731
+    if perto(tres, 2.5) and perto(frac, 0.435):
+        modo = 'media'
+    elif perto(tres, 7.5) and perto(frac, 0.87):
+        modo = 'soma'
+    elif perto(um, 0.37):
+        modo = 'individual'
+    else:
+        modo = f'outro (árvore {um}, conjunto {tres}, {frac})'
     os.makedirs(PASTA, exist_ok=True)
-    json.dump({'valor': val, 'modo': modo, 'quando': agora()}, open(os.path.join(PASTA, 'sonda.json'), 'w'))
-    print(f'sonda: o conjunto devolve {val} -> {modo}', flush=True)
-    return 0 if modo in ('media', 'soma') else 1
+    json.dump({'arvore_0_37': um, 'conjunto_1_3_3_5': tres, 'conjunto_0_37_0_5': frac, 'modo': modo, 'quando': agora()},
+              open(os.path.join(PASTA, 'sonda.json'), 'w'))
+    print(f'sonda: árvore 0,37 -> {um}; conjunto [1; 3; 3,5] -> {tres}; [0,37; 0,5] -> {frac}: modo {modo}', flush=True)
+    return 0 if modo in ('media', 'soma', 'individual') else 1
+
+
+def modo_da_sonda():
+    return json.load(open(os.path.join(PASTA, 'sonda.json')))['modo']
 
 
 def escala_da_sonda(n):
-    s = json.load(open(os.path.join(PASTA, 'sonda.json')))
-    return float(n) if s['modo'] == 'media' else 1.0
+    return float(n) if modo_da_sonda() == 'media' else 1.0
 
 
 def grade(ee, sp, img, red=None, passo=None):
@@ -304,6 +325,11 @@ def entradas_ee(ee, sp, ano, m, fixos, anos_serie):
 
 
 def ln_fator(ee, img, arv, escala, X):
+    if modo_da_sonda() == 'individual':     # uma classificação por árvore, somadas
+        ent = img.select(X)
+        soma = ee.ImageCollection([ent.classify(ee.Classifier.decisionTree(t).setOutputMode('REGRESSION')).rename('v')
+                                   for t in arv['arvores']]).sum()
+        return soma.add(arv['base']).clamp(-LIM, LIM).rename('ln')
     return img.select(X).classify(classificador(ee, arv, escala)).add(arv['base']).clamp(-LIM, LIM).rename('ln')
 
 
