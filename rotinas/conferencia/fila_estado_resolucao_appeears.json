@@ -1,7 +1,10 @@
 {
  "resolucao_appeears": {
   "tentativas": 2,
-  "situacao": "rodando",
-  "inicio": "04/12 21:28"
+  "situacao": "pendente",
+  "inicio": "04/12 21:28",
+  "fim": "04/12 21:29",
+  "minutos": 0,
+  "codigo": 1
  }
 }
