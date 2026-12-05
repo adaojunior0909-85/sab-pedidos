@@ -82,5 +82,11 @@ cmp = A.comparar('modis_terra_lst', t, ee_csv.assign(nativa=27.0, grade_sab=28.0
 a = cmp[cmp.estado == 'UF acre'].iloc[0]
 confere(abs(a.dif_nativa - (v - 27.0)) < 1e-9 and a.unid_dif == '°C', 'diferença em °C na LST')
 
+gc = {'type': 'GeometryCollection', 'geometries': [
+    {'type': 'Polygon', 'coordinates': [[[0, 0], [1, 0], [1, 1], [0, 0]]]},
+    {'type': 'LineString', 'coordinates': [[0, 0], [2, 2]]},
+    {'type': 'MultiPolygon', 'coordinates': [[[[5, 5], [6, 5], [6, 6], [5, 5]]]]}]}
+r = A.so_poligonos(gc)
+confere(r['type'] == 'MultiPolygon' and len(r['coordinates']) == 2, 'GeometryCollection vira MultiPolygon (sem a linha)')
 print(f'\n{"TUDO OK" if not falhas else f"{falhas} FALHA(S)"}')
 sys.exit(1 if falhas else 0)

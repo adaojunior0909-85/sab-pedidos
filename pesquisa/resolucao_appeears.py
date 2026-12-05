@@ -178,6 +178,21 @@ def pedir(metodo, caminho, token=None, dados=None, basico=None, bruto=False, ten
     raise RuntimeError(f'AppEEARS {metodo} {caminho[-60:]}: sem resposta depois de {tentativas} tentativas')
 
 
+def so_poligonos(geo):
+    """[05/12] O AppEEARS só aceita Polygon e MultiPolygon; a simplificação do Earth Engine às vezes devolve
+    GeometryCollection (polígonos + linhas/pontos soltos). Fica só a parte de área, como MultiPolygon."""
+    if geo['type'] in ('Polygon', 'MultiPolygon'):
+        return geo
+    pol = []
+    for g in geo.get('geometries', []):
+        g = so_poligonos(g) if g['type'] == 'GeometryCollection' else g
+        if g['type'] == 'Polygon':
+            pol.append(g['coordinates'])
+        elif g['type'] == 'MultiPolygon':
+            pol += g['coordinates']
+    return {'type': 'MultiPolygon', 'coordinates': pol}
+
+
 def estados_geojson():
     """Os 27 estados (mesmos nomes 'UF <GAUL sem acento>' do script principal), simplificados, como GeoJSON."""
     import validar_2026_independente as v
@@ -185,7 +200,7 @@ def estados_geojson():
     fc = v.regioes(com_ufs=True).filter(ee.Filter.stringStartsWith('regiao', 'UF '))
     fc = fc.map(lambda f: ee.Feature(f.geometry().simplify(2000), {'regiao': f.get('regiao')}))
     g = fc.getInfo()
-    feats = [{'type': 'Feature', 'geometry': f['geometry'], 'properties': {'regiao': f['properties']['regiao']}}
+    feats = [{'type': 'Feature', 'geometry': so_poligonos(f['geometry']), 'properties': {'regiao': f['properties']['regiao']}}
              for f in sorted(g['features'], key=lambda f: f['properties']['regiao'])]
     return {'type': 'FeatureCollection', 'features': feats}
 
