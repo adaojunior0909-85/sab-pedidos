@@ -1,7 +1,10 @@
 {
  "cancelar_ee": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "04/12 23:08"
+  "situacao": "ok",
+  "inicio": "04/12 23:08",
+  "fim": "04/12 23:10",
+  "minutos": 2,
+  "codigo": 0
  }
 }
