@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 04/12/2026 22:07, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 04/12/2026 22:57, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -95,7 +95,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | hist_d9 | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:51 | Anos prontos: 57 |
 | hist_escoamento | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:54 | ⚠️ **Piora em 1961–1979 em: parnaiba, sao_francisco, western_ne_atlantic**. O caso vai ao responsável antes do SAB_V2. |
 | historico | `historico` | ✅ ok | 25/11 19:52 | Chuva (TerraClimate), Norte, 2021-2025; Chuva (TerraClimate), Nordeste, 2021-2025; Chuva (TerraClimate), Centro-Oeste, 2021-2025; Chuva (Ter |
-| k16 | `conferencia_v18_gravada_k16` | ⌛ pendente | 04/12 22:07 | ❌ A5 Diaria_Pato_Branco_2016_El_Nino_Forte: arquivo da rotina não apareceu |
+| k16 | `conferencia_v18_gravada_k16` | ⏳ rodando | — | ❌ A5 Diaria_Pato_Branco_2016_El_Nino_Forte: arquivo da rotina não apareceu |
 | k17 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 19:32 | } |
 | k19 | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 21:35 | } |
 | k1k7_grade | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 22:57 | Tempo: 80 min. Nada foi gravado no Earth Engine (trava de somente leitura). |
@@ -139,4 +139,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** k16 (pendente), m7reg_conferir (rodando), resolucao_appeears (rodando), resolucao_modis (pendente).
+**Em aberto:** k16 (rodando), m7reg_conferir (rodando), resolucao_appeears (rodando), resolucao_modis (pendente).
