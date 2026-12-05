@@ -1,7 +1,10 @@
 {
  "m7reg_sonda": {
   "tentativas": 3,
-  "situacao": "rodando",
-  "inicio": "04/12 21:37"
+  "situacao": "falhou",
+  "inicio": "04/12 21:37",
+  "fim": "04/12 21:37",
+  "minutos": 0,
+  "codigo": 1
  }
 }

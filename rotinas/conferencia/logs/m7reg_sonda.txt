@@ -6,3 +6,7 @@ sonda: o conjunto devolve 1 -> outro (1)
 ===== 04/12/2026 21:37 (Brasília), tentativa 2 =====
 código: commit bc03333e67be9b2b6e6c3fcca87a116901358b9e | earthengine-api 1.7.51 | Python 3.12.16
 sonda: o conjunto devolve 1 -> outro (1)
+
+===== 04/12/2026 21:37 (Brasília), tentativa 3 =====
+código: commit e59d2768815c0ab991f4fababb058d2d763119ad | earthengine-api 1.7.51 | Python 3.12.16
+sonda: o conjunto devolve 1 -> outro (1)
