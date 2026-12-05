@@ -1,0 +1,43 @@
+# Teste sintético da conversão das árvores do M2 para o texto do ee.Classifier.decisionTree (sem Earth Engine).
+import os
+import sys
+
+import numpy as np
+from sklearn.ensemble import HistGradientBoostingRegressor
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(RAIZ, 'pesquisa', 'sab_v2'))
+import m7reg_sim as M  # noqa: E402
+
+falhas = 0
+
+
+def confere(cond, msg):
+    global falhas
+    print(('  ok   ' if cond else '  FALHA ') + msg)
+    falhas += 0 if cond else 1
+
+
+rng = np.random.default_rng(1)
+X = ['a', 'b_m1', 'c']
+x = np.round(rng.normal(size=(3000, 3)), 2)              # valores repetidos: cortes iguais a valores dos dados
+y = x[:, 0] * 2 + np.sin(x[:, 1]) + 0.1 * rng.normal(size=3000)
+mod = HistGradientBoostingRegressor(max_iter=40, max_depth=6, learning_rate=0.1, random_state=1).fit(x, y)
+txt = M.arvores(mod, X)
+fs = [M.ler_texto(t) for t in txt]
+meu = np.array([M.base(mod) + sum(f(dict(zip(X, r))) for f in fs) for r in x[:500]])
+confere(np.abs(meu - mod.predict(x[:500])).max() < 1e-9, 'texto das árvores dá a mesma previsão do sklearn')
+confere(all(t.startswith('1) root') for t in txt) and all('e-' not in t for t in txt), 'formato do Earth Engine, sem notação 1e-05')
+esc = M.arvores_escaladas({'arvores': txt}, len(txt))
+fs2 = [M.ler_texto(t) for t in esc]
+r = dict(zip(X, x[0]))
+confere(abs(np.mean([f(r) for f in fs2]) - sum(f(r) for f in fs)) < 1e-9, 'folhas × n: a média das árvores vira a soma')
+confere(M.anterior(2026, 1, 1) == (2025, 12) and M.anterior(2026, 3, 6) == (2025, 9), 'mês anterior atravessa o ano')
+confere(M.destino_ok(M.DESTINO + '/M7REG_2026_01').endswith('_01'), 'destino dentro do SAB_SIM/M7REG_2026')
+try:
+    M.destino_ok('projects/clima-492922/assets/SAB_V1/x')
+    confere(False, 'destino fora do SAB_SIM é recusado')
+except RuntimeError:
+    confere(True, 'destino fora do SAB_SIM é recusado')
+print(f'\n{"TUDO OK" if not falhas else f"{falhas} FALHA(S)"}')
+sys.exit(1 if falhas else 0)

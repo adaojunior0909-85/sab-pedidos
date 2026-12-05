@@ -471,6 +471,22 @@ TAREFAS += [
      'cmd': PY + ['rotinas/gravacao/gravar_v18.py', 'trocar'], 'min': 180, 'parcial': True, 'so_disparo': True,
      'depois_de': 'gravar_v18_conferir_backup', 'depois_de_ok': True,
      'fora_motor_min': 180, 'resultado': 'rotinas/gravacao/GRAVAR_V18.md'},
+    # [05/12 ~00h30 UTC, "pode usar o escoamento por regiao" do responsável] M7reg (emenda 7) na grade inteira no
+    # SAB_SIM/M7REG_2026 (pesquisa/sab_v2/m7reg_sim.py): sonda e conferência só leem; o asset só grava no SAB_SIM e
+    # só se a conferência nos 922 pixels passar (trava no próprio script)
+    {'id': 'm7reg_sonda', 'nome': 'M7reg: o conjunto de árvores do Earth Engine soma ou tira a média? (só leitura)',
+     'cmd': PY + ['pesquisa/sab_v2/m7reg_sim.py', 'sonda'], 'min': 5, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_sab_v2/m7reg/sonda.json'},
+    {'id': 'm7reg_conferir', 'nome': 'M7reg: M2 montado no Earth Engine × conta local nos 922 pixels, 2025 (só leitura)',
+     'cmd': PY + ['pesquisa/sab_v2/m7reg_sim.py', 'conferir'], 'min': 120, 'parcial': True, 'so_disparo': True,
+     'depois_de': 'm7reg_sonda', 'depois_de_ok': True,
+     'resultado': 'pesquisa/resultados_sab_v2/m7reg/CONFERENCIA_PIXELS.md'},
+    {'id': 'm7reg_asset', 'nome': 'M7reg: asset SAB_SIM/M7REG_2026 (jan a nov de 2026; só no SAB_SIM)',
+     'cmd': PY + ['pesquisa/sab_v2/m7reg_sim.py', 'asset'], 'min': 120, 'parcial': True, 'so_disparo': True,
+     'depois_de': 'm7reg_conferir', 'depois_de_ok': True, 'fora_motor_min': 120},
+    {'id': 'm7reg_relatorio', 'nome': 'M7reg: médias por região do M0 e do M7reg em 2026 no asset (só leitura)',
+     'cmd': PY + ['pesquisa/sab_v2/m7reg_sim.py', 'relatorio'], 'min': 30, 'so_disparo': True,
+     'depois_de': 'm7reg_asset', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_sab_v2/M7REG_SIM.md'},
     {'id': 'm2_pixels', 'nome': 'SAB_V2: M2 nos pixels da grade (922 pixels, 1991–2026), antes do asset no SAB_SIM',
      'cmd': PY + ['pesquisa/sab_v2/m2_pixels.py'], 'min': 120, 'parcial': True, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_sab_v2/M2_PIXELS.md'},

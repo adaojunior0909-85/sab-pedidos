@@ -53,6 +53,8 @@
 
 **04/12 ~00h56 (responsável):** página nova já colada no Apps Script e nome no Zenodo feito. **Decidido: a V1.8 entra com aviso para a precipitação do Sul** (contra os pluviômetros independentes da ANA, viés mensal −3,8% → +5,7%; |viés| mediano por estação 17,1% → 15,5%; KGE 0,50 igual); "pode seguir" também para montar a conferência ANA/INMET + K16 da V1.8 gravada e começar os testes do D35 do SAB_V2 (M2, F2, extremos, umidade do solo), sem gravar no SAB_V1/V2.
 
+**04/12 21h55: ESCOAMENTO POR REGIÃO (M7reg) NO SAB_SIM em andamento** ("pode usar o escoamento por regiao", 21h26). `pesquisa/sab_v2/m7reg_sim.py`: árvores do M2 no Earth Engine (conversão conferida localmente), cadeia `m7reg_sonda,m7reg_conferir,m7reg_asset,m7reg_relatorio`; o asset `SAB_SIM/M7REG_2026` só é gravado se a conferência nos 922 pixels passar. Nota: as entradas de 2026 agora são da V1.8 gravada (a emenda 7 usou as da V1.7). **MODIS (21h24):** escolha "Testar 2 meses e ir ao AppEEARS": só 2003-09 e 2005-09 em estados sozinhos; o resto cancelado; `resolucao_appeears` disparada.
+
 **04/12 14h00: GRAVAÇÃO DA V1.8 EM ANDAMENTO ("pode gravar" do responsável às 13h56).** PR #5 do sab-motor (V1.7b) e PR #30
 juntados às 13h54–13h55. Cadeia `gravar_v18_backup,gravar_v18_conferir_backup,gravar_v18` disparada; o backup espera o fim
 da janela do motor (16h30); depois vêm `conferencia_v18_gravada` e `k16` sozinhas. Painel `_PRONTO` só no Code Editor depois
