@@ -12,7 +12,11 @@
   "run": "47459234632"
  },
  "m7reg_sonda,m7reg_conferir,m7reg_asset,m7reg_relatorio": {
-  "atualizado": "2026-12-05T02:13:02+00:00",
-  "run": "47466099800"
+  "atualizado": "2026-12-05T00:40:53+00:00",
+  "run": "47456013311"
+ },
+ "d23b_refazer,d23b_analise_refeita": {
+  "atualizado": "2026-12-05T02:13:27+00:00",
+  "run": "47466122600"
  }
 }
