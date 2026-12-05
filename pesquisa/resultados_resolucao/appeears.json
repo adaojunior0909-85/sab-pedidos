@@ -1,0 +1,142 @@
+{
+ "_estados": [
+  "UF acre",
+  "UF alagoas",
+  "UF amapa",
+  "UF amazonas",
+  "UF bahia",
+  "UF ceara",
+  "UF distrito federal",
+  "UF espirito santo",
+  "UF goias",
+  "UF maranhao",
+  "UF mato grosso",
+  "UF mato grosso do sul",
+  "UF minas gerais",
+  "UF name unknown",
+  "UF para",
+  "UF paraiba",
+  "UF parana",
+  "UF pernambuco",
+  "UF piaui",
+  "UF rio de janeiro",
+  "UF rio grande do norte",
+  "UF rio grande do sul",
+  "UF rondonia",
+  "UF roraima",
+  "UF santa catarina",
+  "UF sao paulo",
+  "UF sergipe",
+  "UF tocantins"
+ ],
+ "modis_terra_lst": {
+  "task_id": "85d903c1-6279-49b3-9189-24562661d344",
+  "inicio": "04/12 21:37",
+  "meses": [
+   [
+    2003,
+    9
+   ],
+   [
+    2005,
+    9
+   ],
+   [
+    2007,
+    10
+   ],
+   [
+    2009,
+    10
+   ],
+   [
+    2011,
+    10
+   ],
+   [
+    2013,
+    10
+   ],
+   [
+    2016,
+    9
+   ],
+   [
+    2018,
+    9
+   ],
+   [
+    2020,
+    9
+   ],
+   [
+    2022,
+    9
+   ],
+   [
+    2024,
+    10
+   ],
+   [
+    2026,
+    10
+   ]
+  ],
+  "situacao": "done"
+ },
+ "modis_mod16_et": {
+  "task_id": "89947d18-361b-4d08-baae-dbe67c7c620b",
+  "inicio": "04/12 21:37",
+  "meses": [
+   [
+    2016,
+    1
+   ],
+   [
+    2016,
+    7
+   ],
+   [
+    2017,
+    2
+   ],
+   [
+    2017,
+    8
+   ],
+   [
+    2018,
+    3
+   ],
+   [
+    2018,
+    9
+   ],
+   [
+    2019,
+    4
+   ],
+   [
+    2019,
+    10
+   ],
+   [
+    2020,
+    5
+   ],
+   [
+    2020,
+    11
+   ],
+   [
+    2021,
+    6
+   ],
+   [
+    2021,
+    12
+   ]
+  ],
+  "situacao": "done"
+ }
+}

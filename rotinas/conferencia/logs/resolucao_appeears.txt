@@ -67,3 +67,86 @@ Traceback (most recent call last):
     raise RuntimeError(f'AppEEARS {metodo} {caminho.split("?")[0][-60:]}: HTTP {e.code} {msg}') from None
 RuntimeError: AppEEARS POST /task: HTTP 400 {"message": "'GeometryCollection' is not one of ['Polygon', 'MultiPolygon']"}
 
+
+===== 04/12/2026 21:36 (Brasília), tentativa 1 =====
+código: commit f8b9e18fe67b05574da2fd20d7765939b834fc0b | earthengine-api 1.7.51 | Python 3.12.16
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   AppEEARS: modis_terra_lst pedida (85d903c1-6279-49b3-9189-24562661d344)
+   AppEEARS: modis_mod16_et pedida (89947d18-361b-4d08-baae-dbe67c7c620b)
+21:37 AppEEARS: modis_terra_lst pending, modis_mod16_et pending
+21:42 AppEEARS: modis_terra_lst pending, modis_mod16_et pending
+21:47 AppEEARS: modis_terra_lst processing, modis_mod16_et pending
+21:52 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+21:57 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+22:02 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+22:07 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+22:12 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+22:17 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+22:22 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+22:27 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+22:32 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+22:37 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+22:42 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+22:47 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+22:52 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+22:57 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+23:02 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+23:07 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+23:12 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+23:17 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+23:22 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+23:27 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+23:32 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+23:37 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+23:42 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+23:47 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+23:52 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+23:57 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+00:02 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+00:07 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+00:12 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+00:17 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+00:22 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+00:27 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+00:32 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+00:37 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+00:42 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+00:47 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+00:52 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+00:57 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+01:02 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+01:07 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+01:12 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+01:17 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+01:22 AppEEARS: modis_terra_lst processing, modis_mod16_et processing
+01:27 AppEEARS: modis_terra_lst done, modis_mod16_et processing
+01:32 AppEEARS: modis_terra_lst done, modis_mod16_et processing
+01:37 AppEEARS: modis_terra_lst done, modis_mod16_et processing
+01:42 AppEEARS: modis_terra_lst done, modis_mod16_et processing
+01:47 AppEEARS: modis_terra_lst done, modis_mod16_et processing
+01:52 AppEEARS: modis_terra_lst done, modis_mod16_et processing
+01:57 AppEEARS: modis_terra_lst done, modis_mod16_et processing
+02:02 AppEEARS: modis_terra_lst done, modis_mod16_et processing
+02:07 AppEEARS: modis_terra_lst done, modis_mod16_et processing
+02:12 AppEEARS: modis_terra_lst done, modis_mod16_et processing
+02:17 AppEEARS: modis_terra_lst done, modis_mod16_et processing
+02:22 AppEEARS: modis_terra_lst done, modis_mod16_et processing
+02:27 AppEEARS: modis_terra_lst done, modis_mod16_et done
+## 05/12/2026 02:28 (Brasília): MODIS Terra e MOD16 pelo AppEEARS da NASA (3ª forma)
+
+Pedido do responsável (03/12): "Faça o máximo de testes possíveis" e "Eu tenho já cadastro nesse site da nasa". Média por estado na projeção sinusoidal do MODIS (nativa), calculada pelo AppEEARS; os 12 meses da amostra de cada fonte. Diferença conhecida: o AppEEARS usa o estado inteiro, o Earth Engine só os pixels entregues pelo SAB. Detalhe por estado e mês: `APPEEARS.csv`.
+
+- modis_terra_lst: 336 de 336 estado-mês com valor do AppEEARS
+  - Earth Engine nativa: sem valor para comparar nesses meses
+  - AppEEARS − grade do SAB: mediana +0.10 °C, mediana do |dif| 0.11 °C, maior |dif| 0.97 °C (324 estado-mês)
+- modis_mod16_et: 336 de 336 estado-mês com valor do AppEEARS
+  - Earth Engine nativa: sem valor para comparar nesses meses
+  - AppEEARS − grade do SAB: mediana -0.12 %, mediana do |dif| 0.21 %, maior |dif| 3.37 % (270 estado-mês)
