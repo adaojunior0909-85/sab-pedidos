@@ -1,7 +1,10 @@
 {
  "m7reg_sonda": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "04/12 21:40"
+  "situacao": "ok",
+  "inicio": "04/12 21:40",
+  "fim": "04/12 21:40",
+  "minutos": 0,
+  "codigo": 0
  }
 }
