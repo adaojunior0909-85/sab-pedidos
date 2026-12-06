@@ -692,7 +692,7 @@ def parte_p2():
         s = sab[pid_idx[r.pid], :fim]
         P.append(np.where(ok, z['val'][:fim] / 10.0, np.nan).astype(np.float32))
         S.append(np.where(s >= 0, s / 10.0, np.nan).astype(np.float32))
-        linhas.append({'codigo': r.codigo, 'regiao': r.regiao, 'lat': r.lat, 'lon': r.lon})
+        linhas.append({'codigo': r.codigo, 'regiao': r.regiao, 'lat': r.lat, 'lon': r.lon, 'pid': r.pid})
     del sab
     inv = pd.DataFrame(linhas)
     P, S = np.vstack(P), np.vstack(S)
@@ -710,6 +710,30 @@ def parte_p2():
     if lag == -1:
         P = np.c_[P[:, 1:], np.full((len(P), 1), np.nan, np.float32)]
     print(f'   deslocamento do posto: {lag} (r mediana {cor})', flush=True)
+    # emenda 2, regra 7: 2026 é ERA5-Land (0–24 UTC), não BR-DWGD: o deslocamento de 2026 é escolhido à parte
+    i26 = np.flatnonzero(A.ANO[:fim] == 2026)
+    lag26, cor26 = 0, {}
+    if len(i26):
+        P26 = P[:, i26]
+        boas = np.flatnonzero(np.isfinite(P26).sum(1) >= 150)
+        am26 = boas[:800]
+
+        def desloca(M, k):
+            out = np.full_like(M, np.nan)
+            if k == 0:
+                return M.copy()
+            if k > 0:
+                out[:, k:] = M[:, :-k]
+            else:
+                out[:, :k] = M[:, -k:]
+            return out
+        r26 = lambda k: r_linhas(desloca(P26[am26], k), S[am26][:, i26], minimo=150)  # noqa: E731
+        cor26 = {k: float(np.nanmedian(r26(k))) for k in (-1, 0, 1)} if len(am26) else {}
+        if cor26:
+            lag26 = max(cor26, key=cor26.get)
+            P[:, i26] = desloca(P26, lag26)
+        del P26
+    print(f'   deslocamento em 2026 (à parte): {lag26} (r mediana {cor26})', flush=True)
     inv['clima'] = X.estratos(inv.lat.values, inv.lon.values)['clima']
     regs = inv.regiao.to_numpy()
     esc = np.zeros(len(inv), bool)
@@ -726,6 +750,24 @@ def parte_p2():
     est_d = np.array([ESTACAO_DO_MES[k] for k in mes])
     mes_idx = ((ano - 1961) * 12 + mes - 1).astype(int)
     V2 = x7reg(P, F2w, regs, est_d, mes_idx, esc, ano <= 1990).astype(np.float32)
+    # emenda 2, regra 3: P2-área = média dos postos do mesmo pixel (≥ 3 postos no dia) × o pixel
+    pix = {p: i for p, i in inv.groupby('pid').indices.items() if len(i) >= 3}
+    if pix:
+        nd = P.shape[1]
+        Aa, Sa, Fa, Va = (np.full((len(pix), nd), np.nan, np.float32) for _ in range(4))
+        lin = []
+        for k, (p_, idx) in enumerate(pix.items()):
+            n_ok = np.isfinite(P[idx]).sum(0)
+            with np.errstate(all='ignore'):
+                Aa[k] = np.where(n_ok >= 3, np.nanmean(P[idx], 0), np.nan)
+                Fa[k], Va[k] = np.nanmean(F2w[idx], 0), np.nanmean(V2[idx], 0)
+            Sa[k] = S[idx[0]]
+            lin.append(inv.iloc[idx[0]][['regiao', 'clima', 'lat', 'lon']].to_dict() | {'pid': p_, 'postos': len(idx)})
+        print(f'   P2-área: {len(pix)} pixels com ≥ 3 postos', flush=True)
+        per_a = {'1961–2025': ano <= 2025, '2026': ano == 2026}
+        avaliar_chuva('P2A', pd.DataFrame(lin), Aa, {'atual (BR-DWGD)': Sa, 'só F2w': Fa, 'SAB_V2 (F2w + X7reg)': Va},
+                      per_a, mes_idx, 'média dos postos da ANA no mesmo pixel (≥ 3 no dia) × o pixel (regra 3 da emenda 2)')
+        del Aa, Sa, Fa, Va
     conf = ~esc
     periodos = {'1961–1980': ano <= 1980, '1981–2000': (ano >= 1981) & (ano <= 2000), '2001–2025': (ano >= 2001) & (ano <= 2025),
                 '2026': ano == 2026, '1961–2025': ano <= 2025}
@@ -733,17 +775,17 @@ def parte_p2():
     del P, S, F2w, V2
     return avaliar_chuva('P2', inv[conf].reset_index(drop=True), Pc,
                          {'atual (BR-DWGD)': Sc, 'só F2w': Fc, 'SAB_V2 (F2w + X7reg)': Vc},
-                         periodos, mes_idx, f'pluviômetros da ANA 1961–2026, base BR-DWGD no histórico e o SAB_V1 de 2026 (deslocamento {lag})')
+                         periodos, mes_idx, f'pluviômetros da ANA 1961–2026, base BR-DWGD no histórico e o SAB_V1 de 2026 (deslocamento {lag}; em 2026, {lag26})')
 
 
-def r_linhas(E, X):
+def r_linhas(E, X, minimo=365):
     ok = np.isfinite(E) & np.isfinite(X)
     n = ok.sum(1)
     em = np.where(ok, E, 0).sum(1) / np.maximum(n, 1)
     xm = np.where(ok, X, 0).sum(1) / np.maximum(n, 1)
     de, dx = np.where(ok, E - em[:, None], 0), np.where(ok, X - xm[:, None], 0)
     r = (de * dx).sum(1) / np.sqrt((de ** 2).sum(1) * (dx ** 2).sum(1) + 1e-12)
-    return np.where(n >= 365, r, np.nan)
+    return np.where(n >= minimo, r, np.nan)
 
 
 # ================================================================ resumo final (emenda 1: matriz variável × período)
@@ -759,6 +801,8 @@ CELULAS = [  # (variável, período da matriz, arquivo, teste, período no arqui
     ('precipitação (cauda)', '1981–2000', 'P2', 'P2', '1981–2000', 'erro do p99 %', 'ANA'),
     ('precipitação (cauda)', '2001–2025', 'P2', 'P2', '2001–2025', 'erro do p99 %', 'ANA'),
     ('precipitação (cauda)', '2001–2025', 'P1', 'P1', '2013–2025', 'erro do p99 %', 'automáticas'),
+    ('precipitação (cauda, área)', '2001–2025', 'P2A', 'P2A', '1961–2025', 'erro do p99 %', 'média dos postos no pixel 1961–2025'),
+    ('precipitação (cauda, área)', '2026', 'P2A', 'P2A', '2026', 'erro do p99 %', 'média dos postos no pixel'),
     ('precipitação (cauda)', '2026', 'P1', 'P1', '2026', 'erro do p99 %', 'automáticas'),
     ('escoamento total', '1961–1980', 'LOCAL', 'B2', None, 'KGE', 'vazão 1961–1979'),
     ('escoamento total', '1981–2000', 'HIST', 'B3', '1981–2000', 'KGE', 'bacias novas'),

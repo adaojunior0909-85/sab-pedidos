@@ -494,6 +494,9 @@ TAREFAS += [
     # [06/12 ~16h20, "faça todos os testes antes para aprovar a versão 2 do sab" do responsável] D37: teste de aprovação
     # do SAB_V2 (pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md, fixado antes, commit 3e44e39). Só leitura: usa os artefatos
     # do D24/D17, nada no Earth Engine. A parte local (escoamento, ET real, solo) já rodou no contêiner.
+    {'id': 'd37_a0', 'nome': 'D37 A0: alinhamento das conferências (pixel, litoral preenchido, altitude SRTM) — só lê',
+     'cmd': PY + ['pesquisa/sab_v2/d37_a0.py'], 'min': 30, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_d37/A0_ALINHAMENTO.md'},
     {'id': 'd37_p1', 'nome': 'D37: precipitação atual × SAB_V2 nas automáticas do INMET 2000–2026 (todas as métricas)',
      'cmd': PY + ['pesquisa/sab_v2/d37_aprovacao.py', 'P1'], 'min': 120, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_d37/P1.md'},
