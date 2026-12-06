@@ -491,6 +491,15 @@ TAREFAS += [
     {'id': 'v18d_rodar', 'nome': 'V1.8 diária: troca dos dias novos no SAB_V1 (só com o "pode gravar")',
      'cmd': PY + ['rotinas/gravacao/v18_diario.py', 'rodar'], 'min': 120, 'parcial': True, 'so_disparo': True,
      'fora_motor_min': 120, 'resultado': 'rotinas/gravacao/GRAVAR_V18.md'},
+    # [06/12 ~16h20, "faça todos os testes antes para aprovar a versão 2 do sab" do responsável] D37: teste de aprovação
+    # do SAB_V2 (pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md, fixado antes, commit 3e44e39). Só leitura: usa os artefatos
+    # do D24/D17, nada no Earth Engine. A parte local (escoamento, ET real, solo) já rodou no contêiner.
+    {'id': 'd37_p1', 'nome': 'D37: precipitação atual × SAB_V2 nas automáticas do INMET 2000–2026 (todas as métricas)',
+     'cmd': PY + ['pesquisa/sab_v2/d37_aprovacao.py', 'P1'], 'min': 120, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_d37/P1.md'},
+    {'id': 'd37_p2', 'nome': 'D37: precipitação histórica (BR-DWGD) × SAB_V2 nos pluviômetros da ANA 1961–2025',
+     'cmd': PY + ['pesquisa/sab_v2/d37_aprovacao.py', 'P2'], 'min': 180, 'so_disparo': True, 'depois_de': 'd37_p1',
+     'resultado': 'pesquisa/resultados_d37/P2.md'},
     # [05/12 02h05 UTC, "cancele todos esses" do responsável] cancela as tarefas K16_* e RES_modis_* do Earth Engine
     # (não espera a vez: é o cancelamento que libera a fila)
     {'id': 'cancelar_ee', 'nome': 'Cancelar no Earth Engine as tarefas K16_* e RES_modis_* (pedido do responsável)',

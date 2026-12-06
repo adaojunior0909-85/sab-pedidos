@@ -38,6 +38,14 @@ suspeitas); motor com EQM da K19; SAB_V2 com "pode gravar".
   2026 (a partir de 2027 precisa do motor V1.8); a previsão GFS segue V1.7 (como na gravação de 04/12).
 - Vigia diária desta conta: ainda não apagada (sem resposta do responsável).
 
+**06/12 16h50: teste de aprovação do SAB_V2 (D37)**, pedido do responsável ("faça todos os testes antes para aprovar
+a versão 2 ... com todas as métricas"). Protocolo `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (fixado 16h25, commit
+3e44e39, antes de rodar); script `pesquisa/sab_v2/d37_aprovacao.py` (sintético ok). **Parte local pronta**
+(`pesquisa/resultados_d37/LOCAL.md`): escoamento (B1, B2), evapotranspiração real (T1) e umidade do solo (U1). **Na fila:**
+`so=d37_p1,d37_p2` (precipitação × automáticas 2000–2026 e × pluviômetros da ANA 1961–2025). O resumo final se refaz
+sozinho em `registro/RESUMO_SAB_V2.md`. Achado da auditoria: o F2w e o X7reg foram escolhidos sobre a grade ERA5-Land
+calibrada (a de 2026), nunca sobre o BR-DWGD do histórico; o P2 é o primeiro teste deles no histórico.
+
 **06/12 16h10: PR #32 juntado** (rotina de pedidos 2026.12.06 na main: só `Precipitacao_Efetiva_mm`, sem a coluna
 antiga; a janela do dia saiu do CSV e ficou em `entrega/JANELA_DA_PRECIPITACAO.md`). Falta o responsável colar o painel
 `entrega/base_07/06_painel_sab_2026_12_6_PRONTO.js` no Code Editor. **O que falta para o SAB_V2:** `registro/FALTA_SAB_V2.md`.

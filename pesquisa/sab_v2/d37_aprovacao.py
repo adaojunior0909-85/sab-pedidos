@@ -1,0 +1,730 @@
+# D37: TESTE DE APROVAÇÃO DO SAB_V2 (versão atual × SAB_V2), com todas as métricas.
+# Regras fixadas antes de rodar em pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md (06/12/2026 16h25, commit 3e44e39).
+# Pedido do responsável (06/12/2026 ~16h20): "faça todos os testes antes para aprovar a versão 2 do sab ... o resumo
+# final de como está a última versão e como ficará a versão 2, com todas as métricas". SÓ LEITURA: nada é gravado no
+# Earth Engine.
+#     python pesquisa/sab_v2/d37_aprovacao.py local     B1, B2, T1, U1, O1 (dados do repositório; minutos)
+#     python pesquisa/sab_v2/d37_aprovacao.py P1        precipitação × automáticas do INMET 2000–2026 (artefatos D24/D17)
+#     python pesquisa/sab_v2/d37_aprovacao.py P2        precipitação (BR-DWGD) × pluviômetros da ANA 1961–2025 (D17)
+#     python pesquisa/sab_v2/d37_aprovacao.py resumo    RESUMO_SAB_V2.md com o que já existe
+#     D37_SINTETICO=1 ...                               só o teste sintético
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+
+import numpy as np
+import pandas as pd
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+PESQ = os.path.dirname(AQUI)
+RAIZ = os.path.dirname(PESQ)
+for p in (AQUI, PESQ, RAIZ, os.path.join(PESQ, 'cascata'), os.path.join(PESQ, 'chuva'), os.path.join(PESQ, 'escoamento'),
+          os.path.join(PESQ, 'solo')):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+SAIDA = os.path.join(PESQ, 'resultados_d37')
+BRT = timezone(timedelta(hours=-3))
+SEMENTE = 20261206
+N_BOOT = 1000
+REG = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul']
+CLIMAS = ['semiárido', 'subúmido seco', 'subúmido úmido', 'úmido', 'muito úmido']
+ESTACAO_DO_MES = {12: 'DJF', 1: 'DJF', 2: 'DJF', 3: 'MAM', 4: 'MAM', 5: 'MAM', 6: 'JJA', 7: 'JJA', 8: 'JJA',
+                  9: 'SON', 10: 'SON', 11: 'SON'}
+X7REG = {'Norte': 'QMfc90', 'Nordeste': 'QMfc95', 'Centro-Oeste': 'QMc95', 'Sudeste': 'QMfc95', 'Sul': 'QMc95'}
+# métricas por unidade que entram no quadro do D35: (nome, coluna, margem, menor é melhor, margem relativa?)
+QUADRO = {'abs_vies_pct': ('|viés| %', 3.0, True, False), 'kge': ('KGE', 0.05, False, False),
+          'nse': ('NSE', 0.05, False, False), 'r': ('r', 0.02, False, False), 'mae': ('MAE', 0.05, True, True),
+          'rmse': ('RMSE', 0.05, True, True), 'abs_vies': ('|viés| (unidade)', 0.005, True, False),
+          'ubrmse': ('ubRMSE', 0.005, True, False), 'p99': ('erro do p99 %', 3.0, True, False),
+          'pod': ('detecção ≥ 1 mm %', 3.0, False, False), 'far': ('alarme falso ≥ 1 mm %', 3.0, True, False)}
+COLS = ['n', 'media_obs', 'media_sab', 'vies', 'vies_pct', 'mae', 'rmse', 'ubrmse', 'r', 'r2', 'beta', 'gama', 'kge', 'nse']
+
+
+def agora():
+    return datetime.now(BRT).strftime('%d/%m/%Y %H:%M')
+
+
+# ================================================================ métricas a partir de somas (exatas, sem guardar pares)
+SOMAS = ['n', 'se', 'sx', 'see', 'sxx', 'sex', 'sad', 'eo', 'xo', 'ex']
+
+
+def somas(E, X, lote=400):
+    """Somas por linha (unidade × tempo): n, Σo, Σs, Σo², Σs², Σo·s, Σ|s−o| e contagens de dias ≥ 1 mm."""
+    out = {k: np.zeros(len(E)) for k in SOMAS}
+    for i in range(0, len(E), lote):
+        e = np.asarray(E[i:i + lote], float)
+        x = np.asarray(X[i:i + lote], float)
+        ok = np.isfinite(e) & np.isfinite(x)
+        e, x = np.where(ok, e, 0.0), np.where(ok, x, 0.0)
+        s = slice(i, i + lote)
+        out['n'][s] = ok.sum(1)
+        out['se'][s], out['sx'][s] = e.sum(1), x.sum(1)
+        out['see'][s], out['sxx'][s], out['sex'][s] = (e * e).sum(1), (x * x).sum(1), (e * x).sum(1)
+        out['sad'][s] = np.abs(x - e).sum(1)
+        eo, xo = ok & (e >= 1), ok & (x >= 1)
+        out['eo'][s], out['xo'][s], out['ex'][s] = eo.sum(1), xo.sum(1), (eo & xo).sum(1)
+    return pd.DataFrame(out)
+
+
+def metricas_de_somas(S, minimo=1):
+    """Métricas de um conjunto de somas (DataFrame com uma linha por unidade, ou uma Series somada)."""
+    S = S.to_frame().T if isinstance(S, pd.Series) else S
+    n = S.n.to_numpy(float)
+    with np.errstate(all='ignore'):
+        mo, ms = S.se / n, S.sx / n
+        vo = S.see / n - mo ** 2
+        vs = S.sxx / n - ms ** 2
+        cov = S.sex / n - mo * ms
+        mse = (S.see + S.sxx - 2 * S.sex) / n
+        r = cov / np.sqrt(vo * vs)
+        beta = ms / mo
+        gama = (np.sqrt(vs) / ms) / (np.sqrt(vo) / mo)
+        out = pd.DataFrame({
+            'n': n, 'media_obs': mo, 'media_sab': ms, 'vies': ms - mo, 'vies_pct': 100 * (S.sx / S.se - 1),
+            'mae': S.sad / n, 'rmse': np.sqrt(np.maximum(mse, 0)),
+            'ubrmse': np.sqrt(np.maximum(mse - (ms - mo) ** 2, 0)), 'r': r, 'r2': r ** 2, 'beta': beta, 'gama': gama,
+            'kge': 1 - np.sqrt((r - 1) ** 2 + (beta - 1) ** 2 + (gama - 1) ** 2),
+            'nse': 1 - mse / vo,
+            'pod': 100 * S.ex / S.eo, 'far': 100 * (S.xo - S.ex) / S.xo})
+    out['abs_vies_pct'] = out.vies_pct.abs()
+    out['abs_vies'] = out.vies.abs()
+    out = out.replace([np.inf, -np.inf], np.nan)
+    out.loc[n < minimo, [c for c in out.columns if c != 'n']] = np.nan
+    return out.reset_index(drop=True)
+
+
+def metricas_pares(o, s):
+    """As mesmas métricas direto dos pares (para tabelas longas)."""
+    o, s = np.asarray(o, float)[None, :], np.asarray(s, float)[None, :]
+    return metricas_de_somas(somas(o, s)).iloc[0]
+
+
+def por_unidade(df, unidade, col_o, col_s, minimo=3):
+    linhas = []
+    for u, g in df.groupby(unidade):
+        m = metricas_pares(g[col_o], g[col_s])
+        if m.n >= minimo:
+            linhas.append({unidade: u, **m.to_dict()})
+    return pd.DataFrame(linhas)
+
+
+def mensal_matriz(M, mes_idx):
+    """Total mensal por linha, só nos meses completos (NaN no resto)."""
+    ok = np.isfinite(M)
+    ini = np.r_[0, np.flatnonzero(np.diff(mes_idx)) + 1]
+    tot = np.add.reduceat(np.where(ok, M, 0.0), ini, axis=1)
+    cnt = np.add.reduceat(ok.astype(np.int32), ini, axis=1)
+    dias = np.diff(np.r_[ini, M.shape[1]])
+    return np.where(cnt == dias[None, :], tot, np.nan).astype(np.float32)
+
+
+def erro_p99(E, X, minimo=100):
+    out = np.full(len(E), np.nan)
+    for k in range(len(E)):
+        ok = np.isfinite(E[k]) & np.isfinite(X[k])
+        e, x = E[k][ok], X[k][ok]
+        if (e >= 1).sum() < minimo or (x >= 1).sum() < minimo:
+            continue
+        out[k] = 100 * abs(np.percentile(x[x >= 1], 99) / np.percentile(e[e >= 1], 99) - 1)
+    return out
+
+
+# ================================================================ quadro do D35 (emendas 1 e 2) com a semente do D37
+def ic_dif_medianas(a, b, semente=SEMENTE):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    ok = np.isfinite(a) & np.isfinite(b)
+    a, b = a[ok], b[ok]
+    if len(a) == 0:
+        return np.nan, np.nan, np.nan, 0
+    idx = np.random.default_rng(semente).integers(0, len(a), (N_BOOT, len(a)))
+    bs = np.median(b[idx], axis=1) - np.median(a[idx], axis=1)
+    return float(np.median(b) - np.median(a)), float(np.quantile(bs, 0.025)), float(np.quantile(bs, 0.975)), len(a)
+
+
+def julgar(mud, lo, hi, margem, menor, n):
+    if n < 10:
+        return 'pequeno'
+    if not np.isfinite(mud):
+        return 'sem dados'
+    piora = mud if menor else -mud
+    ic_ruim = (lo > 0) if menor else (hi < 0)
+    ic_bom = (hi < 0) if menor else (lo > 0)
+    if piora > margem and ic_ruim:
+        return 'veto'
+    if piora > margem:
+        return 'aviso'
+    return 'melhora' if ic_bom else 'neutro'
+
+
+def estratos_de(U):
+    g = [('Brasil', 'Brasil', np.ones(len(U), bool))]
+    if 'regiao' in U:
+        g += [('região', r, (U.regiao == r).to_numpy()) for r in REG if (U.regiao == r).any()]
+    if 'clima' in U:
+        g += [('clima', c, (U.clima == c).to_numpy()) for c in CLIMAS if (U.clima == c).any()]
+    return g
+
+
+def quadro(A, B, metricas):
+    """A, B: métricas por unidade (mesma ordem; colunas regiao/clima em A) da versão atual e do SAB_V2."""
+    L = []
+    for tipo, valor, sel in estratos_de(A):
+        for col in metricas:
+            nome, margem, menor, rel = QUADRO[col]
+            a, b = A[col].to_numpy(float)[sel], B[col].to_numpy(float)[sel]
+            mud, lo, hi, n = ic_dif_medianas(a, b)
+            mg = margem * abs(np.nanmedian(a)) if rel and np.isfinite(a).any() else margem
+            L.append({'estrato': tipo, 'valor': valor, 'n': n, 'metrica': nome, 'atual': float(np.nanmedian(a)) if n else np.nan,
+                      'v2': float(np.nanmedian(b)) if n else np.nan, 'mudanca': mud, 'ic_lo': lo, 'ic_hi': hi,
+                      'situacao': julgar(mud, lo, hi, mg, menor, n)})
+    return pd.DataFrame(L)
+
+
+def recomendar(q, principal):
+    br = q[(q.estrato == 'Brasil') & (q.metrica == principal)]
+    if not len(br):
+        return 'sem dados'
+    br = br.iloc[0]
+    resto = q[(q.estrato != 'Brasil') & (q.metrica == principal)]
+    vetos = q[(q.estrato != 'Brasil') & (q.situacao == 'veto')]
+    avisos = resto[resto.situacao.isin(['aviso', 'pequeno'])]
+    if br.situacao != 'melhora':
+        return f'não aprovada (o Brasil não melhora no {principal}: {br.situacao})'
+    if len(vetos):
+        return 'volta ao atual onde há veto: ' + ', '.join(sorted({f'{r.valor} ({r.metrica})' for r in vetos.itertuples()}))
+    if len(avisos):
+        return 'pronta com aviso em ' + ', '.join(sorted({str(r.valor) for r in avisos.itertuples()}))
+    return 'pronta'
+
+
+# ================================================================ tabelas de saída
+def conjunto(U_som, info, teste, escala, periodo, versao, minimo):
+    """Linhas do conjunto (somas juntas) e das medianas por unidade, por estrato."""
+    L = []
+    pu = metricas_de_somas(U_som, minimo)
+    for tipo, valor, sel in estratos_de(info):
+        if not sel.any():
+            continue
+        tot = metricas_de_somas(U_som[sel].sum(), 1).iloc[0].to_dict()
+        med = pu[sel]
+        L.append({'teste': teste, 'escala': escala, 'periodo': periodo, 'versao': versao, 'estrato': tipo, 'valor': valor,
+                  'unidades': int(med.n.notna().sum() and (med.r.notna() | med.mae.notna()).sum()), **tot,
+                  **{f'{k}_med': float(med[k].median()) for k in ('abs_vies_pct', 'mae', 'rmse', 'r', 'kge', 'nse')}})
+    return L
+
+
+def conjunto_longo(df, unidade, col_o, cols_s, teste, escala, periodo, minimo=3):
+    """Para tabelas longas (bacias, pontos): devolve (linhas do conjunto, métricas por unidade de cada versão)."""
+    info = df.drop_duplicates(unidade).set_index(unidade)[[c for c in ('regiao', 'clima') if c in df]]
+    us = sorted(df[unidade].unique())
+    info = info.reindex(us).reset_index()
+    L, PU = [], {}
+    for versao, cs in cols_s.items():
+        S = pd.concat([somas(g[col_o].to_numpy()[None, :], g[cs].to_numpy()[None, :])
+                       for _, g in df.groupby(unidade)], ignore_index=True)
+        L += conjunto(S, info, teste, escala, periodo, versao, minimo)
+        PU[versao] = metricas_de_somas(S, minimo).assign(regiao=info.get('regiao'), clima=info.get('clima'))
+    return L, PU
+
+
+def f(x, nd=2):
+    return '—' if x is None or not np.isfinite(x) else f'{x:.{nd}f}'
+
+
+def tabela_conjunto(C, unidade_txt, nd=2):
+    """Atual × SAB_V2 lado a lado: valor e diferença."""
+    L = [f'| Estrato | Versão | Unidades | n pares | Média obs. ({unidade_txt}) | Média SAB | Viés ({unidade_txt}) | Viés % | MAE | '
+         'RMSE | ubRMSE | r | r² | KGE | NSE | \\|viés\\| % mediano | r mediano | KGE mediano |',
+         '|' + '---|' * 18]
+    for (_, valor), g in C.groupby(['estrato', 'valor'], sort=False):
+        for r in g.itertuples():
+            L.append(f'| {valor} | {r.versao} | {r.unidades} | {int(r.n)} | {f(r.media_obs, nd)} | {f(r.media_sab, nd)} | '
+                     f'{f(r.vies, nd)} | {f(r.vies_pct, 1)} | {f(r.mae, nd)} | {f(r.rmse, nd)} | {f(r.ubrmse, nd)} | '
+                     f'{f(r.r, 3)} | {f(r.r2, 3)} | {f(r.kge, 3)} | {f(r.nse, 3)} | {f(r.abs_vies_pct_med, 1)} | '
+                     f'{f(r.r_med, 3)} | {f(r.kge_med, 3)} |')
+    return L
+
+
+def tabela_quadro(q, nd=3):
+    L = ['| Estrato | Valor | n | Métrica | Atual | SAB_V2 | Diferença (IC 95%) | Situação |', '|---|---|---|---|---|---|---|---|']
+    for r in q.itertuples():
+        L.append(f'| {r.estrato} | {r.valor} | {r.n} | {r.metrica} | {f(r.atual, nd)} | {f(r.v2, nd)} | '
+                 f'{r.mudanca:+.{nd}f} ({r.ic_lo:+.{nd}f} a {r.ic_hi:+.{nd}f}) | {r.situacao} |')
+    return L
+
+
+def salvar(nome, C, Q, L):
+    os.makedirs(SAIDA, exist_ok=True)
+    pd.DataFrame(C).to_csv(os.path.join(SAIDA, f'{nome}_conjunto.csv'), index=False)
+    if Q is not None and len(Q):
+        Q.to_csv(os.path.join(SAIDA, f'{nome}_quadro.csv'), index=False)
+    open(os.path.join(SAIDA, f'{nome}.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    print('\n'.join(L[:30]), flush=True)
+
+
+# ================================================================ B1, B2: escoamento × vazão
+def parte_b():
+    import d12_tabela as T
+    import d12_treino as TR
+    import estratos as X
+    b = pd.read_csv(os.path.join(T.CAM, 'bacias.csv')).rename(columns={'gauge_id': 'id'})
+    v4 = pd.read_csv(os.path.join(T.CAM, 'vazao_ana_2019_2025.csv.gz'))
+    d = T.montar()
+    Xc = T.entradas(d, 'nucleo')
+    d = d.merge(v4[['id', 'ano', 'mes', 'q_v4_mm']], on=['id', 'ano', 'mes'], how='left')
+    d = d.merge(b[['id', 'gauge_lat', 'gauge_lon']], on='id', how='left')
+    d['clima'] = X.estratos(d.gauge_lat.values, d.gauge_lon.values)['clima']
+    d['regiao'] = d.regiao_ibge
+    d['atual'] = d.esc_sup + d.esc_sub                       # o que o SAB_V1 entrega hoje
+    saidas, CC, QQ = [], [], []
+    for nome, treino, teste, obs, txt in (
+            ('B1', d.alvo.notna() & (d.ano <= 2018), d.ano.between(2019, 2025), 'q_v4_mm',
+             'vazão da ANA 2019–2025 (nunca vista; M2 treinado em 1961–2018)'),
+            ('B2', d.alvo.notna() & d.ano.between(1981, 2018), d.ano.between(1961, 1979), 'q_obs_mm',
+             'vazão do CAMELS-BR 1961–1979 (nunca vista; M2 treinado em 1981–2018)')):
+        tr = d[treino]
+        m = TR.m2().fit(tr[Xc].to_numpy(float), tr.alvo.to_numpy())
+        te = d[teste & (d.avaliacao == 1) & d[obs].notna() & (d.m0_total > 0)].copy()
+        te['obs'] = te[obs]
+        te['M0'] = te.m0_total
+        te['M2'] = np.minimum(te.m0_total * np.exp(np.clip(m.predict(te[Xc].to_numpy(float)), -T.LIM, T.LIM)),
+                              te.chuva.clip(lower=0))
+        te['v2'] = np.where(te.gauge_region == 'parnaiba', te.M0, te.M2)       # M2r (recuo no Parnaíba)
+        n_mes = te.groupby('id').size()
+        te = te[te.id.isin(n_mes[n_mes >= 36].index)]
+        C, PU = conjunto_longo(te, 'id', 'obs', {'atual (SAB_V1)': 'atual', 'M0 (E3+R2, V1.8)': 'M0', 'SAB_V2 (M2r)': 'v2'},
+                               nome, 'mensal', txt, minimo=36)
+        q = quadro(PU['atual (SAB_V1)'], PU['SAB_V2 (M2r)'], ['kge', 'abs_vies_pct', 'nse', 'r', 'rmse'])
+        q.insert(0, 'teste', nome)
+        CC += C
+        QQ.append(q)
+        rec = recomendar(q, 'KGE')
+        saidas.append((nome, txt, pd.DataFrame(C), q, rec, te.id.nunique()))
+    return saidas, CC, pd.concat(QQ, ignore_index=True)
+
+
+# ================================================================ T1: evapotranspiração real × balanço
+def parte_t():
+    import d12_tabela as T
+    import d12_treino as TR
+    import d14_d22 as D14
+    import estratos as X
+    b = pd.read_csv(os.path.join(T.CAM, 'bacias.csv')).rename(columns={'gauge_id': 'id'})
+    v4 = pd.read_csv(os.path.join(T.CAM, 'vazao_ana_2019_2025.csv.gz'))
+    d = T.montar().merge(v4[['id', 'ano', 'mes', 'q_v4_mm']], on=['id', 'ano', 'mes'], how='left')
+    novo = d.ano.between(2019, 2025)
+    d.loc[novo, 'q_obs_mm'] = d.loc[novo, 'q_v4_mm']
+    a, Xa = D14.anual(d)
+    tr = a[a.ano_h <= 2018]
+    tt = a[a.ano_h.between(2020, 2025) & (a.avaliacao == 1)].copy()
+    mt = TR.m2().fit(tr[Xa].to_numpy(float), tr.alvo.to_numpy())
+    tt['T2'] = np.minimum(tt.et * np.exp(mt.predict(tt[Xa].to_numpy(float))), tt.eto)
+    tt = tt.merge(b[['id', 'gauge_lat', 'gauge_lon']], on='id', how='left')
+    tt['clima'] = X.estratos(tt.gauge_lat.values, tt.gauge_lon.values)['clima']
+    tt['regiao'] = tt.regiao_ibge
+    C, PU = conjunto_longo(tt, 'id', 'et_bal', {'atual (SAB_V1)': 'et', 'SAB_V2 (T2)': 'T2'}, 'T1', 'anual',
+                           'anos hidrológicos 2019/20–2024/25', minimo=1)
+    q = quadro(PU['atual (SAB_V1)'], PU['SAB_V2 (T2)'], ['abs_vies_pct', 'mae'])
+    q.insert(0, 'teste', 'T1')
+    return C, q, recomendar(q, '|viés| %'), tt.id.nunique()
+
+
+# ================================================================ U1: umidade do solo × SMAP
+def parte_u():
+    import d35_emenda6_local as E6
+    t = E6.carregar_u()
+    p = t.drop_duplicates('ponto')[['ponto', 'regiao', 'clima', 'porosidade']]
+    esc_p = dict(zip(p.ponto, E6.dividir(p.regiao.to_numpy())))
+    t['esc'] = t.ponto.map(esc_p)
+    t['U0'] = t.sm5
+    cal = t[t.esc & t.ano.isin([2024, 2025])]
+    tt = t[~t.esc & (t.ano == 2026) & t.smap3.notna() & t.U0.notna()].copy()
+    tt['U0b'] = E6.aplicar_vies(tt, 'U0', E6.vies_regiao_mes(cal, 'U0'))
+    n = tt.groupby('ponto').size()
+    tt = tt[tt.ponto.isin(n[n >= 30].index)]
+    C, PU = conjunto_longo(tt, 'ponto', 'smap3', {'atual (SAB_V1)': 'U0', 'SAB_V2 (U0b)': 'U0b'}, 'U1', 'diária',
+                           '2026 (viés ajustado em 2024–2025 na outra metade dos pontos)', minimo=30)
+    q = quadro(PU['atual (SAB_V1)'], PU['SAB_V2 (U0b)'], ['abs_vies', 'ubrmse', 'r', 'rmse'])
+    q.insert(0, 'teste', 'U1')
+    return C, q, recomendar(q, '|viés| (unidade)'), tt.ponto.nunique()
+
+
+# ================================================================ O1: as variáveis que não mudam
+NOMES_D23 = {'chuva': 'precipitação', 'tmax': 'temperatura máxima do ar', 'tmin': 'temperatura mínima do ar',
+             'ur': 'umidade relativa do ar', 'rs': 'radiação solar', 'u2': 'velocidade do vento a 2 m',
+             'eto': 'evapotranspiração de referência', 'vpd': 'déficit de pressão de vapor'}
+NOMES_CASC = {'pr': 'precipitação', 'rs': 'radiação solar', 'u2': 'velocidade do vento a 2 m',
+              'eto': 'evapotranspiração de referência', 'esc': 'escoamento', 'solo': 'umidade do solo 0–5 cm'}
+
+
+def parte_o():
+    L = ['## O1. Como estão as variáveis (SAB_V1 atual; no SAB_V2 as sem correção ficam iguais)', '',
+         '### 1961–2026 × 626 estações convencionais do INMET (D23; 1961–2025 não é independente: o BR-DWGD usa essas '
+         'estações; 2026 é independente)', '',
+         '| Variável | Escala | Período | Estações | n | Viés (unidade) | Viés % | MAE | RMSE | r | r anomalias | POD ≥ 1 mm | FAR ≥ 1 mm |',
+         '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+    m = pd.read_csv(os.path.join(PESQ, 'resultados_d23', 'medidas.csv'))
+    m = m[(m.regiao == 'Brasil') & m.periodo.isin(['todos', '2026'])]
+    for r in m.sort_values(['variavel', 'escala', 'periodo']).itertuples():
+        L.append(f'| {NOMES_D23.get(r.variavel, r.variavel)} | {r.escala} | {"1961–2026" if r.periodo == "todos" else r.periodo} | '
+                 f'{r.estacoes} | {r.n} | {f(r.vies, 3)} | {f(r.vies_pct, 1)} | {f(r.ema, 3)} | {f(r.rmse, 3)} | '
+                 f'{f(r.r, 3)} | {f(r.r_anom, 3)} | {f(r.pod1, 3)} | {f(r.far1, 3)} |')
+    c = pd.read_csv(os.path.join(PESQ, 'resultados_cascata', 'METRICAS_COMPLETAS.csv'))
+    c = c[(c.lugar == 'Brasil') & c.versao.isin(['E0', 'V18S'])]
+    L += ['', '### 2026: V1.7 (E0) × V1.8 gravada (V18S), contra as estações e referências independentes (cascata)', '',
+          '| Variável | Fonte | Escala | Versão | n pares | Viés % | MAE | RMSE | ubRMSE | r | KGE | NSE | \\|viés\\| % mediano |',
+          '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+    for r in c.itertuples():
+        L.append(f'| {NOMES_CASC.get(r.var, r.var)} | {r.fonte} | {r.escala} | {"V1.7" if r.versao == "E0" else "V1.8"} | '
+                 f'{r.n_pares} | {f(r.vies_pct, 1)} | {f(r.mae, 3)} | {f(r.rmse, 3)} | {f(r.ubrmse, 3)} | {f(r.r, 3)} | '
+                 f'{f(r.kge, 3)} | {f(r.nse, 3)} | {f(r.abs_vies_med, 1)} |')
+    return L
+
+
+def parte_local():
+    L = [f'# D37: teste de aprovação do SAB_V2, parte local ({agora()}, Brasília)', '',
+         'Regras fixadas antes em `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md`. Só leitura (dados do repositório). '
+         '"Atual" = o que o SAB_V1 entrega hoje; "SAB_V2" = com a correção do pacote. Bootstrap das unidades, 1.000 '
+         'sorteios, semente 20261206.', '']
+    CC, QQ, REC = [], [], {}
+    saidas, Cb, Qb = parte_b()
+    CC += Cb
+    QQ.append(Qb)
+    for nome, txt, C, q, rec, nb in saidas:
+        REC[nome] = rec
+        L += [f'## {nome}. Escoamento total (superficial + subsuperficial) × {txt}', '', f'{nb} bacias de avaliação com ≥ 36 meses. '
+              'Atual = escoamento gravado no SAB_V1; M0 = E3 + R2 (o da V1.8); SAB_V2 = M2r (M2 com recuo para o M0 no '
+              'Parnaíba). Escala mensal (mm/mês).', '', f'**Recomendação (regra fixada): {rec}.**', '',
+              '### Conjunto e medianas por bacia', ''] + tabela_conjunto(C, 'mm/mês', 1) + \
+             ['', '### Quadro do D35 (atual → SAB_V2)', ''] + tabela_quadro(q) + ['']
+    C, q, rec, nb = parte_t()
+    CC += C
+    QQ.append(q)
+    REC['T1'] = rec
+    L += ['## T1. Evapotranspiração real × balanço das bacias (precipitação − vazão)', '',
+          f'{nb} bacias de avaliação, anos hidrológicos 2019/20–2024/25 (vazão da ANA nunca vista). Atual = evapotranspiração '
+          'real do SAB_V1; SAB_V2 = T2. Escala anual (mm/ano).', '', f'**Recomendação (regra fixada): {rec}.**', '',
+          '### Conjunto e medianas por bacia', ''] + tabela_conjunto(pd.DataFrame(C), 'mm/ano', 0) + \
+         ['', '### Quadro do D35', ''] + tabela_quadro(q) + ['']
+    C, q, rec, npt = parte_u()
+    CC += C
+    QQ.append(q)
+    REC['U1'] = rec
+    L += ['## U1. Umidade volumétrica do solo 0–5 cm × SMAP L3', '',
+          f'{npt} pontos da metade de conferência, dias de 2026 (o viés do U0b foi ajustado em 2024–2025 na outra metade). '
+          'Escala diária (m³/m³).', '', f'**Recomendação (regra fixada): {rec}.**', '',
+          '### Conjunto e medianas por ponto', ''] + tabela_conjunto(pd.DataFrame(C), 'm³/m³', 3) + \
+         ['', '### Quadro do D35', ''] + tabela_quadro(q, 4) + ['']
+    L += parte_o()
+    pd.DataFrame([{'teste': k, 'recomendacao': v} for k, v in REC.items()]).to_csv(
+        os.path.join(SAIDA, 'LOCAL_recomendacoes.csv'), index=False) if os.makedirs(SAIDA, exist_ok=True) is None else None
+    salvar('LOCAL', CC, pd.concat(QQ, ignore_index=True), L)
+    return 0
+
+
+# ================================================================ precipitação: X7reg sobre uma base qualquer
+def x7reg(E, B, regs, est_d, mes_idx, esc, tr_d):
+    """X7reg (mesmo método por região da emenda 7) ajustado de novo sobre a base B, na metade de escolha e nos dias tr_d.
+    Feito região por região (só o método daquela região), o que dá o mesmo resultado do composto da emenda 7 com menos
+    memória."""
+    import d35_tratamentos as TR
+    Y = B.copy()
+    for r, k in X7REG.items():
+        li = np.flatnonzero(regs == r)
+        if not len(li):
+            continue
+        Er, Br, rr = E[li], B[li], regs[li]
+        ch = {(r, s): (np.flatnonzero(esc[li]), np.flatnonzero(tr_d & (est_d == s))) for s in ('DJF', 'MAM', 'JJA', 'SON')}
+        lim = TR.limiar_umido(Br, ch, 90 if k.endswith('90') else 95)
+        if k.startswith('QMf'):
+            Z = TR.aplicar_cauda(Br, rr, est_d, TR.ajustar_qmf(Er, Br, ch), lim, True)
+        else:
+            Z = TR.aplicar_cauda(Br, rr, est_d, TR.ajustar_qm(Er, Br, None, None, ch), lim, False)
+        Y[li] = TR.conservar_mes(Br, Z, mes_idx)
+        del Z
+    return Y
+
+
+def fundir_f2(P, G, W, B):
+    """F2 do D21 (diferença, dia a dia, vizinhos de outros blocos), só o F2 e em float32 (menos memória)."""
+    F2 = np.empty_like(G)
+    for t in range(P.shape[1]):
+        p, g = P[:, t].astype(float), G[:, t].astype(float)
+        a = ~np.isnan(p) & ~np.isnan(g)
+        pa, ga = np.where(a, p, 0), np.where(a, g, 0)
+        cnt = B @ a.astype(float)
+        den = W @ a.astype(float)
+        dd = W @ np.where(a, pa - ga, 0) / np.maximum(den, 1e-12)
+        molhados = B @ (a & (pa >= 1)).astype(float)
+        usa = cnt >= 3
+        f2 = np.where(usa, np.maximum(g + dd, 0), g)
+        F2[:, t] = np.where(usa & (g < 0.1) & (molhados < 2), 0, f2)
+    return F2
+
+
+def avaliar_chuva(nome, info, E, versoes, periodos, mes_idx, txt):
+    """info: regiao/clima por linha (só as linhas de conferência). versoes: {nome: matriz}. periodos: {nome: máscara}."""
+    C, QQ, recs = [], [], {}
+    nomes = list(versoes)
+    for per, sel in periodos.items():
+        mi = mes_idx[sel]
+        Em = mensal_matriz(E[:, sel], mi)
+        PU = {}
+        for v, Xv in versoes.items():
+            Sd = somas(E[:, sel], Xv[:, sel])
+            pu = metricas_de_somas(Sd, 365 if per != '2026' else 150)
+            pu['p99'] = erro_p99(E[:, sel], Xv[:, sel])
+            PU[v] = pu.assign(regiao=info.regiao.to_numpy(), clima=info.clima.to_numpy())
+            C += conjunto(Sd, info, nome, 'diária', per, v, 365 if per != '2026' else 150)
+            Sm = somas(Em, mensal_matriz(Xv[:, sel], mi))
+            C += conjunto(Sm, info, nome, 'mensal', per, v, 12 if per != '2026' else 5)
+        q = quadro(PU[nomes[0]], PU[nomes[-1]], ['abs_vies_pct', 'p99', 'r', 'kge', 'nse', 'mae', 'pod', 'far'])
+        q.insert(0, 'periodo', per)
+        q.insert(0, 'teste', nome)
+        QQ.append(q)
+        recs[per] = recomendar(q, '|viés| %')
+    Q = pd.concat(QQ, ignore_index=True)
+    C = pd.DataFrame(C)
+    L = [f'# D37 {nome}: precipitação, {txt} ({agora()}, Brasília)', '',
+         'Regras fixadas antes em `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md`. Só leitura. Métricas por estação ou posto '
+         '(metade de conferência) e no conjunto, diárias e mensais (meses completos).', '']
+    for per in periodos:
+        L += [f'## {per}', '', f'**Recomendação (regra fixada; principal |viés| %): {recs[per]}.**', '']
+        for esc in ('diária', 'mensal'):
+            L += [f'### Conjunto, escala {esc} (mm/{"dia" if esc == "diária" else "mês"})', '']
+            L += tabela_conjunto(C[(C.periodo == per) & (C.escala == esc)], 'mm', 2) + ['']
+        L += ['### Quadro do D35 (por estação; atual → SAB_V2)', ''] + tabela_quadro(Q[Q.periodo == per]) + ['']
+    pd.DataFrame([{'teste': nome, 'periodo': k, 'recomendacao': v} for k, v in recs.items()]).to_csv(
+        os.path.join(SAIDA, f'{nome}_recomendacoes.csv'), index=False) if os.makedirs(SAIDA, exist_ok=True) is None else None
+    salvar(nome, C, Q, L)
+    return 0
+
+
+def parte_p1():
+    """Automáticas do INMET 2000–2026: base = grade ERA5-Land calibrada (X1 do D24; a de 2026 e da previsão)."""
+    import d24_automaticas as A24
+    import d35_tratamentos as TR
+    m, E, X1, F2 = TR.carregar()
+    regs = m.regiao.to_numpy()
+    esc = TR.dividir(regs, TR.SEMENTE_DIV)
+    DIAS = A24.DIAS
+    est_d = np.array([ESTACAO_DO_MES[k] for k in DIAS.month])
+    mes_idx = ((DIAS.year - 2000) * 12 + DIAS.month - 1).to_numpy()
+    F2w = (0.5 * X1 + 0.5 * F2).astype(np.float32)
+    V2 = x7reg(E, F2w, regs, est_d, mes_idx, esc, np.asarray(DIAS.year <= 2012)).astype(np.float32)
+    conf = ~esc
+    info = m[conf].reset_index(drop=True)
+    anos = DIAS.year.to_numpy()
+    periodos = {'2000–2012': anos <= 2012, '2013–2025': (anos >= 2013) & (anos <= 2025), '2026': anos == 2026,
+                '2000–2026': np.ones(len(anos), bool)}
+    return avaliar_chuva('P1', info, E[conf], {'atual (X1)': X1[conf], 'só F2w': F2w[conf], 'SAB_V2 (F2w + X7reg)': V2[conf]},
+                         periodos, mes_idx, 'automáticas do INMET 2000–2026, base ERA5-Land calibrada (a de 2026)')
+
+
+def parte_p2():
+    """Pluviômetros da ANA 1961–2025: base = SAB_V1 histórico (BR-DWGD) no pixel do posto."""
+    import d17_analise as A
+    import d21_fusao as F
+    import estratos as X
+    A.restaurar()
+    inv = pd.read_csv(os.path.join(A.DADOS, 'inventario.csv'))
+    inv = inv[inv.candidato].copy()
+    inv['pid'] = inv.lin.astype(str) + '_' + inv.col.astype(str)
+    px = pd.read_csv(os.path.join(A.DADOS, 'pixels.csv'))
+    pid_idx = {p: i for i, p in enumerate(px.pid)}
+    sab = A.carregar_pixels('sab', pid_idx)
+    fim = int(np.flatnonzero(A.ANO == 2025)[-1]) + 1
+    P, S, linhas = [], [], []
+    for r in inv.itertuples():
+        arq = os.path.join(A.LOCAL, 'postos', f'{r.codigo}.npz')
+        if not os.path.exists(arq) or r.pid not in pid_idx:
+            continue
+        z = np.load(arq)
+        ok = (z['st'][:fim] == 1) & (z['val'][:fim] >= 0)
+        if ok.sum() < 3 * 365:
+            continue
+        s = sab[pid_idx[r.pid], :fim]
+        P.append(np.where(ok, z['val'][:fim] / 10.0, np.nan).astype(np.float32))
+        S.append(np.where(s >= 0, s / 10.0, np.nan).astype(np.float32))
+        linhas.append({'codigo': r.codigo, 'regiao': r.regiao, 'lat': r.lat, 'lon': r.lon})
+    del sab
+    inv = pd.DataFrame(linhas)
+    P, S = np.vstack(P), np.vstack(S)
+    print(f'   {len(inv)} postos da ANA com ≥ 3 anos em 1961–2025', flush=True)
+    # dia do posto (leitura às 7h/9h) × dia do BR-DWGD: o deslocamento com maior correlação mediana em 1961–1990
+    ate90 = int(np.flatnonzero(A.ANO == 1990)[-1]) + 1
+    amostra = np.random.default_rng(SEMENTE).choice(len(P), min(800, len(P)), replace=False)
+
+    def r_med(lag):
+        p = P[amostra, 1:ate90] if lag == -1 else P[amostra, :ate90 - 1]
+        g = S[amostra, :ate90 - 1]
+        return float(np.nanmedian(r_linhas(p, g)))
+    cor = {lag: r_med(lag) for lag in (0, -1)}
+    lag = max(cor, key=cor.get)
+    if lag == -1:
+        P = np.c_[P[:, 1:], np.full((len(P), 1), np.nan, np.float32)]
+    print(f'   deslocamento do posto: {lag} (r mediana {cor})', flush=True)
+    inv['clima'] = X.estratos(inv.lat.values, inv.lon.values)['clima']
+    regs = inv.regiao.to_numpy()
+    esc = np.zeros(len(inv), bool)
+    rng = np.random.default_rng(SEMENTE)
+    for rg in np.unique(regs):
+        i = np.flatnonzero(regs == rg)
+        rng.shuffle(i)
+        esc[i[:len(i) // 2]] = True
+    W, B, _ = F.vizinhos(inv)                          # vizinhos até 50 km, de outro bloco de 1° (D21)
+    F2w = fundir_f2(P, S, W, B)
+    F2w *= 0.5
+    F2w += 0.5 * S
+    ano, mes = A.ANO[:fim], A.MES[:fim]
+    est_d = np.array([ESTACAO_DO_MES[k] for k in mes])
+    mes_idx = ((ano - 1961) * 12 + mes - 1).astype(int)
+    V2 = x7reg(P, F2w, regs, est_d, mes_idx, esc, ano <= 1990).astype(np.float32)
+    conf = ~esc
+    periodos = {'1961–1990': ano <= 1990, '1991–2025': ano >= 1991, '1961–2025': np.ones(len(ano), bool)}
+    Pc, Sc, Fc, Vc = P[conf], S[conf], F2w[conf], V2[conf]
+    del P, S, F2w, V2
+    return avaliar_chuva('P2', inv[conf].reset_index(drop=True), Pc,
+                         {'atual (BR-DWGD)': Sc, 'só F2w': Fc, 'SAB_V2 (F2w + X7reg)': Vc},
+                         periodos, mes_idx, f'pluviômetros da ANA 1961–2025, base BR-DWGD (o histórico; deslocamento {lag})')
+
+
+def r_linhas(E, X):
+    ok = np.isfinite(E) & np.isfinite(X)
+    n = ok.sum(1)
+    em = np.where(ok, E, 0).sum(1) / np.maximum(n, 1)
+    xm = np.where(ok, X, 0).sum(1) / np.maximum(n, 1)
+    de, dx = np.where(ok, E - em[:, None], 0), np.where(ok, X - xm[:, None], 0)
+    r = (de * dx).sum(1) / np.sqrt((de ** 2).sum(1) * (dx ** 2).sum(1) + 1e-12)
+    return np.where(n >= 365, r, np.nan)
+
+
+# ================================================================ resumo final
+def resumo():
+    L = [f'# Resumo do teste de aprovação do SAB_V2 (D37) ({agora()}, Brasília)', '',
+         'Protocolo: `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (regras fixadas antes de rodar). "Atual" = SAB_V1 como '
+         'é entregue hoje; "SAB_V2" = com o pacote de correções. Valores na unidade e a diferença; detalhe completo em '
+         '`pesquisa/resultados_d37/`. Só leitura: nada foi gravado no Earth Engine.', '',
+         '## Quadro final (métrica principal de cada variável, Brasil, mediana por unidade)', '',
+         '| Variável | Teste | Verdade e período | Métrica | Atual | SAB_V2 | Diferença (IC 95%) | Situação | Recomendação |',
+         '|---|---|---|---|---|---|---|---|---|']
+    itens = [('precipitação (base de 2026 e da previsão)', 'P1', 'automáticas do INMET', '|viés| %'),
+             ('precipitação (base de 2026, cauda)', 'P1', 'automáticas do INMET', 'erro do p99 %'),
+             ('precipitação (histórico BR-DWGD)', 'P2', 'pluviômetros da ANA', '|viés| %'),
+             ('precipitação (histórico, cauda)', 'P2', 'pluviômetros da ANA', 'erro do p99 %'),
+             ('escoamento total', 'B1', 'vazão da ANA 2019–2025', 'KGE'),
+             ('escoamento total', 'B2', 'vazão do CAMELS 1961–1979', 'KGE'),
+             ('evapotranspiração real', 'T1', 'balanço das bacias 2020–2025', '|viés| %'),
+             ('umidade do solo 0–5 cm', 'U1', 'SMAP L3 2026', '|viés| (unidade)')]
+    faltam = []
+    for var, t, verdade, met in itens:
+        arq = os.path.join(SAIDA, f'{"LOCAL" if t in ("B1", "B2", "T1", "U1") else t}_quadro.csv')
+        if not os.path.exists(arq):
+            faltam.append(t)
+            L.append(f'| {var} | {t} | {verdade} | {met} | ⏳ | ⏳ | rodando na fila | — | — |')
+            continue
+        q = pd.read_csv(arq)
+        q = q[q.teste == t]
+        if 'periodo' in q:
+            per = sorted(q.periodo.dropna().unique(), key=len)[-1] if q.periodo.notna().any() else None
+            q = q[q.periodo == per] if per else q
+            verdade = f'{verdade} {per}'
+        br = q[(q.estrato == 'Brasil') & (q.metrica == met)]
+        if not len(br):
+            continue
+        r = br.iloc[0]
+        nd = 4 if 'unidade' in met else 3
+        L.append(f'| {var} | {t} | {verdade} | {met} | {f(r.atual, nd)} | {f(r.v2, nd)} | {r.mudanca:+.{nd}f} '
+                 f'({r.ic_lo:+.{nd}f} a {r.ic_hi:+.{nd}f}) | {r.situacao} | {recomendar(q, met)} |')
+    L += ['', '- Demais variáveis (temperaturas máxima e mínima do ar, umidade relativa do ar, déficit de pressão de vapor, '
+          'radiação solar, velocidade do vento a 2 m, evapotranspiração de referência): **sem mudança no SAB_V2** até o D10; '
+          'as métricas atuais estão na seção O1 de `pesquisa/resultados_d37/LOCAL.md`.',
+          '- **Não coberto por este teste** (depende da grade montada): integridade (K17, K19, K26), degraus nas divisas e '
+          'no tempo no histórico (D26, D28), D10 e a passagem 2025 → 2026 (`registro/FALTA_SAB_V2.md`).']
+    if faltam:
+        L += ['', f'Ainda rodando na fila: {", ".join(sorted(set(faltam)))}. Este resumo se refaz quando terminarem.']
+    for nome in ('LOCAL', 'P1', 'P2'):
+        arq = os.path.join(SAIDA, f'{nome}.md')
+        if os.path.exists(arq):
+            L += ['', f'---', '', f'(Detalhe: `pesquisa/resultados_d37/{nome}.md`)']
+    txt = '\n'.join(L) + '\n'
+    os.makedirs(SAIDA, exist_ok=True)
+    open(os.path.join(SAIDA, 'RESUMO_SAB_V2.md'), 'w', encoding='utf-8').write(txt)
+    open(os.path.join(RAIZ, 'registro', 'RESUMO_SAB_V2.md'), 'w', encoding='utf-8').write(txt)
+    print(txt, flush=True)
+    return 0
+
+
+# ================================================================ teste sintético
+def sintetico():
+    rng = np.random.default_rng(1)
+    # 1. métricas por somas = métricas dos pares (contra a função da cascata, já testada)
+    import metricas as MC
+    o = rng.gamma(0.6, 8, 3000)
+    s = 1.2 * o + rng.normal(0, 2, 3000)
+    a = metricas_pares(o, s)
+    b = MC.metricas(o, s)
+    for k in ('vies_pct', 'mae', 'rmse', 'ubrmse', 'r', 'beta', 'gama', 'kge', 'nse'):
+        assert abs(a[k] - b[k]) < 1e-6 * max(1, abs(b[k])), (k, a[k], b[k])
+    assert abs(a.vies - (s.mean() - o.mean())) < 1e-9 and abs(a.r2 - b['r'] ** 2) < 1e-9
+    # 2. somas de várias linhas juntas = métricas do conjunto; NaN fica de fora
+    E = rng.gamma(0.5, 10, (6, 400))
+    Xs = E * 0.9 + rng.normal(0, 1, E.shape)
+    E[0, :50] = np.nan
+    S = somas(E, Xs)
+    ok = np.isfinite(E)
+    c = MC.metricas(E[ok], Xs[ok])
+    t = metricas_de_somas(S.sum()).iloc[0]
+    assert abs(t.rmse - c['rmse']) < 1e-9 and abs(t.kge - c['kge']) < 1e-9 and int(t.n) == ok.sum()
+    # 3. total mensal só nos meses completos
+    mi = np.repeat([0, 1], [3, 4])
+    M = np.array([[1, 2, 3, 1, 1, np.nan, 1.0]])
+    assert np.allclose(mensal_matriz(M, mi)[0, 0], 6) and np.isnan(mensal_matriz(M, mi)[0, 1])
+    # 4. quadro: versão mais perto da verdade = melhora; mais longe e com IC inteiro do lado ruim = veto
+    n = 60
+    info = pd.DataFrame({'regiao': np.repeat(REG, 12), 'clima': 'úmido'})
+    A = pd.DataFrame({'abs_vies_pct': rng.uniform(10, 20, n), 'kge': rng.uniform(0.3, 0.5, n)}).join(info)
+    Bm = A.assign(abs_vies_pct=A.abs_vies_pct - 5, kge=A.kge + 0.1)
+    q = quadro(A, Bm, ['abs_vies_pct', 'kge'])
+    assert (q[q.estrato == 'Brasil'].situacao == 'melhora').all(), q
+    assert recomendar(q, '|viés| %') == 'pronta'
+    Bp = A.assign(abs_vies_pct=A.abs_vies_pct + 8)
+    qp = quadro(A, Bp, ['abs_vies_pct'])
+    assert (qp.situacao.isin(['veto'])).all() and recomendar(qp, '|viés| %').startswith('não aprovada')
+    Bs = Bm.copy()
+    Bs.loc[Bs.regiao == 'Sul', 'abs_vies_pct'] += 20
+    assert 'Sul' in recomendar(quadro(A, Bs, ['abs_vies_pct']), '|viés| %')
+    # 5. composição F2w → X7reg: conserva o total do mês da base e só mexe na cauda
+    import d35_tratamentos as TR  # noqa: F401  (as funções de quantis usadas pelo x7reg)
+    dias = pd.date_range('2000-01-01', '2003-12-31')
+    regs = np.repeat(REG, 8)
+    Eh = rng.gamma(0.4, 12, (40, len(dias))).astype(np.float32)
+    Eh[rng.random(Eh.shape) < 0.4] = 0
+    Bb = (Eh * rng.uniform(0.6, 0.9, Eh.shape)).astype(np.float32)
+    est_d = np.array([ESTACAO_DO_MES[k] for k in dias.month])
+    mi = ((dias.year - 2000) * 12 + dias.month - 1).to_numpy()
+    esc = np.tile([True, False], 20)
+    V = x7reg(Eh, Bb, regs, est_d, mi, esc, np.asarray(dias.year <= 2001))
+    assert np.allclose(mensal_matriz(V, mi), mensal_matriz(Bb, mi), rtol=1e-4, atol=1e-3)
+    p99b = np.nanmedian(erro_p99(Eh[~esc], Bb[~esc], 20))
+    p99v = np.nanmedian(erro_p99(Eh[~esc], V[~esc], 20))
+    assert p99v < p99b, (p99b, p99v)
+    import d21_fusao as F21
+    from scipy.sparse import csr_matrix
+    Pq = rng.gamma(0.5, 8, (6, 50)); Pq[rng.random(Pq.shape) < 0.1] = np.nan
+    Gq = (Pq * 0.8 + 0.5).astype(np.float32)
+    Wq = csr_matrix(np.ones((6, 6)) - np.eye(6)); Bq = Wq.copy()
+    assert np.allclose(fundir_f2(Pq, Gq, Wq, Bq), F21.fundir(Pq, Gq, Wq, Bq)[1], equal_nan=True)
+    print(f'D37 sintético: ok (erro do p99 {p99b:.1f}% → {p99v:.1f}% com o X7reg; total do mês conservado)', flush=True)
+
+
+if __name__ == '__main__':
+    sintetico()
+    if os.environ.get('D37_SINTETICO') == '1':
+        sys.exit(0)
+    modo = sys.argv[1] if len(sys.argv) > 1 else 'local'
+    r = {'local': parte_local, 'P1': parte_p1, 'P2': parte_p2, 'resumo': resumo}[modo]()
+    if modo != 'resumo':
+        resumo()
+    sys.exit(r or 0)

@@ -6,6 +6,9 @@ as correções aprovadas. Fontes: `registro/COMPARATIVO_TRATAMENTOS_2026-12-04.m
 `registro/VISAO_GERAL_VERSOES_2026-12-04.md`, `pesquisa/PLANO_SAB_V2.md`, `registro/PLANO_GRAVACAO_V18.md` e o topo de
 `registro/CONTINUAR_AQUI.md`.
 
+**Atualização 06/12 16h50:** o teste de aprovação (D37) mede a versão atual × o SAB_V2 com todas as métricas;
+resultado em `registro/RESUMO_SAB_V2.md` (parte local pronta; precipitação na fila). Os itens 2.1 e 2.2 abaixo são o P2.
+
 ## 1. Decisões que já têm teste (só falta o responsável)
 | Item | Situação | Fonte |
 |---|---|---|
