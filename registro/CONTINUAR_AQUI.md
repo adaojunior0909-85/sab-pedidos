@@ -1,5 +1,14 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## ⏳ 06/12 19h05: TUDO DO D37 RODANDO NO GITHUB — esperar o aviso (pedido do responsável: "tudo roda lá... quando tudo acabar você me avisa")
+Emenda 6 fixada (T4, S1/S2, B5, D1; `pesquisa/sab_v2/d37_resto.py`). Cadeias na fila (uma tarefa por vez): `d37_a0`,
+`d37_p1,d37_p2`, `d37_m1_*`, `d37_u_*`, `d37_mod16,d37_t4`, `d37_u_celulas,d37_s_extrair,d37_s`, `d37_b5`, `d37_d1`.
+Quando as 9 finais (lista `D37_FINAIS` em `rotinas/conferencia/aviso_issue.py`) terminarem, a fila comenta **uma vez**
+na issue #25 "Todos os testes do D37 terminaram". **Não acompanhar por conversa** (economia de tokens). Depois do aviso:
+ler `pesquisa/resultados_d37/` (A0, P1, P2, P2A, M1, U, T4, S, B5, D1), refazer o `registro/RESUMO_SAB_V2.md` com tudo
+(estender `CELULAS` do `resumo()` para M1, U, T4, S, B5, D1) e levar ao responsável o resultado final. Se alguma tarefa
+falhar, a issue #25 avisa e o LOG fica em `rotinas/conferencia/logs/<id>.txt`. T5 (transpiração): sem fonte acessível.
+
 ## 🧪 06/12 18h35: M1 e U1–U4 escritos, testados e na fila (só leitura)
 - **M1** (`pesquisa/sab_v2/d37_m1.py`; fila `so=d37_m1_dados,d37_m1_extrair,d37_m1_analise`): automáticas do INMET
   2000–2026, as 8 variáveis (temperaturas, umidade relativa do ar, déficit de pressão de vapor, radiação solar, vento a 2 m,

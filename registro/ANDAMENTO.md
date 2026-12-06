@@ -3,6 +3,8 @@
 Atualizado em **02/12/2026, ~15h30 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
+**06/12, 19h05:** todo o D37 rodando no GitHub (A0, P1, P2, M1, U, T4, S, B5, D1); aviso único na issue #25 quando terminar.
+
 **06/12, 18h35:** M1 (automáticas, todas as variáveis) e U1–U4 (umidade do solo em todas as células, 1961–2026, colocação tripla) escritos, testados e na fila. Faltam T4/T5, S1/S2, B5, D1.
 
 **06/12, 18h05:** D37 emendas 3 (troca das fontes), 4 (estatística: blocos, Holm, ETS, ETCCDI...) e 5 (máximo de dados), autorizadas ("tudo bem rigoroso"); B, T, U refeitos: umidade do solo 2026 passa a "não aprovada". Detalhe no topo do `CONTINUAR_AQUI.md`.
