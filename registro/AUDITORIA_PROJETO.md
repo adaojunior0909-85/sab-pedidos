@@ -6,6 +6,7 @@ Leituras não alteram nada e não entram aqui, exceto quando geram um achado que
 
 | Data e hora | Ação | Onde | Autorização do responsável | Como conferir |
 |---|---|---|---|---|
+| 06/12 ~21h BRT | Tarefa agendada "SAB – vigia diária (só leitura)" (trig_01DHSBCqo5WjuN2TgMZKRpE5) apagada; a do CEMADEN (21/12) continua | tarefas agendadas do Claude | "Pode cancelar os vigias?" | lista de tarefas agendadas |
 | 06/12 19h05 BRT | Emenda 6 do D37 fixada; `d37_resto.py` (T4, S1/S2, B5, D1); tarefas na `fila.py`; aviso único do D37 no `aviso_issue.py`; 4 cadeias disparadas (só leitura) | validacoes-2; fila | "Preciso que todos os testes sejam feitos no GitHub ... quando tudo acabar você me avisa" | commit 5300fb3; issue #25 |
 | 06/12 18h35 BRT | `d37_m1.py` e `d37_u.py` novos (sintético e ensaio ok); tarefas d37_m1_* e d37_u_* na `fila.py`; duas cadeias disparadas (só leitura no Earth Engine; Drive só leitura pelo link) | validacoes-2; fila | mesma autorização ("faça o que for preciso") | LOG em `rotinas/conferencia/logs/d37_m1_*.txt` e `d37_u_*.txt` |
 | 06/12 18h05 BRT | D37 emendas 3, 4 e 5 fixadas antes de rodar (c40e040); código da emenda 4 no `d37_aprovacao.py` com teste sintético; partes local e hist refeitas no contêiner (só leitura); B4 refeito por bacia (antes vinha do TRATAMENTO_M2r.csv) | validacoes-2 | "Preciso que tudo seja bem rigoroso, então faça o que for preciso para que a confiabilidade dos dados seja o maior possível para todas as variáveis" | diff do commit; `pesquisa/resultados_d37/LOCAL.md` e `HIST.md` |
