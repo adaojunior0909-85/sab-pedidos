@@ -1,5 +1,21 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 🧪 06/12 18h35: M1 e U1–U4 escritos, testados e na fila (só leitura)
+- **M1** (`pesquisa/sab_v2/d37_m1.py`; fila `so=d37_m1_dados,d37_m1_extrair,d37_m1_analise`): automáticas do INMET
+  2000–2026, as 8 variáveis (temperaturas, umidade relativa do ar, déficit de pressão de vapor, radiação solar, vento a 2 m,
+  evapotranspiração de referência FAO-56 com os dados da estação, precipitação 12–12 UTC); controle de qualidade, dia
+  escolhido por base (BR-DWGD × ERA5-Land), r das anomalias, KGE, região, clima, altitude (do A0), litoral, estação do
+  ano, viés com IC por blocos e Holm; com e sem as 21 automáticas marcadas (E7_Q_estacoes.csv). Ensaio com o ZIP real de
+  2026 ok (633 estações). Saída: `pesquisa/resultados_d37/M1.md`.
+- **U1–U4** (`pesquisa/sab_v2/d37_u.py`; fila `so=d37_u_celulas,d37_u_dia,d37_u_hist,d37_u_analise`): todas as células de
+  ~33 km (3×3 pixels) com dado; diário 31/03/2015–2026 (SAB 0–5 e 0–100 cm como entregue, SMAP L3, SMAP L4, GLDAS 2.1) e
+  mensal 1961–2026 (SAB, GLDAS 2.0 e 2.1); U0b com o viés ajustado nos pontos de 2024–2025, medido em 2015–2023 e 2026;
+  colocação tripla (sintético recupera 0,03/0,02/0,01); U3 r das anomalias mensais por período; degrau de 2015 contra o
+  p95 natural. Saída: `pesquisa/resultados_d37/U.md`. Extração longa (um pedido por vez): pode levar dias na fila.
+- **Falta escrever:** T4/T5 (GLEAM, MOD16), S1/S2 (MODIS, GLDAS), B5 (escoamento de base do CAMELS diário e a divisão
+  superficial × subsuperficial do M2r), D1 (regras físicas), P2 com todos os 20.847 postos (hoje os 16.652 candidatos),
+  CEMADEN (ver acesso), F1–F3 (≥ 30 emissões, depois do PR #33), T-troca (quando o BR-DWGD publicar 2026).
+
 ## 🔬 06/12 18h05: D37 emendas 3, 4 e 5 (autorizado: "Preciso que tudo seja bem rigoroso, então faça o que for preciso")
 Fixadas antes de rodar (commit c40e040): **3** troca das fontes (GFS → ERA5-Land → BR-DWGD só depois do teste T-troca:
 correções medidas no BR-DWGD e degrau na emenda das fontes contra o p95 natural de 1991–2020; backup antes de trocar);
