@@ -26,6 +26,18 @@ suspeitas); motor com EQM da K19; SAB_V2 com "pode gravar".
 **Tarefas agendadas desta conta:** a vigia diária (22h43 UTC) ainda existe e gasta limite; a regra de 04/12 22h14 diz
 "sem conferências automáticas do Claude". Apagar só com o "pode" do responsável.
 
+**06/12 ~16h (autorizado: "pode tirar a coluna antiga já e seguir com 1 e 2"):**
+- Item 2: rotina de pedidos **2026.12.06** (sai `Chuva_Efetiva_mm`; `Janela_Chuva_UTC` → `Janela_Precipitacao_UTC`;
+  textos com precipitação) e painel `entrega/base_07/06_painel_sab_2026_12_6_PRONTO.js`. Testes ok. **PR #32 para a main**
+  (os pedidos por e-mail rodam pela main, que estava na 2026.12.01). Depois de juntar: colar o painel 2026.12.6.
+- Item 1: o motor V1.7b grava os dias novos como V1.7 (desde 23/11). Em vez de mexer no motor agora,
+  `rotinas/gravacao/v18_diario.py` leva cada dia provisório ERA5 novo V1.7 de 2026 para a V1.8 com a MESMA conta da
+  gravação (sim.corrigir_v18e + transição suave) e as travas do gravar_v18 (backup, motor, autorização). Rodando:
+  `so=v18d_ensaio,v18d_prova` (prova = refaz 10/11 e 20/11 e compara com a V18S; grava só no SAB_SIM/V18D_PROVA).
+  A troca no SAB_V1 (`v18d_rodar`) só com "pode gravar" em `rotinas/gravacao/AUTORIZACAO_V18_DIARIO.txt`. Limites: só
+  2026 (a partir de 2027 precisa do motor V1.8); a previsão GFS segue V1.7 (como na gravação de 04/12).
+- Vigia diária desta conta: ainda não apagada (sem resposta do responsável).
+
 **Para retomar numa conversa nova desta conta:** ler `registro/RETOMADA_POS_E5.md` (lista obrigatória de erros a
 evitar), este bloco e a seção "PRÓXIMAS AÇÕES, EM ORDEM" abaixo.
 
