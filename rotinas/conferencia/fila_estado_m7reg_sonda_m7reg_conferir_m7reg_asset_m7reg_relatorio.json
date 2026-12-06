@@ -8,12 +8,9 @@
   "codigo": 0
  },
  "m7reg_conferir": {
-  "tentativas": 0,
+  "tentativas": 1,
   "situacao": "rodando",
   "inicio": "06/12 05:17",
-  "parciais": 6,
-  "fim": "06/12 05:16",
-  "minutos": 300,
-  "codigo": 3
+  "parciais": 6
  }
 }
