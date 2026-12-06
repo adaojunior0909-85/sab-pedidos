@@ -1,5 +1,7 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 📌 06/12 20h55: emenda 7 do D37 (cobertura por variável e regra rigorosa para correções novas). Responsável com 98% do limite: retomar daqui. Vigia das 22h43 UTC: 2 falhas antigas no painel (k16, A5), nada novo.
+
 ## ⏳ 06/12 19h05: TUDO DO D37 RODANDO NO GITHUB — esperar o aviso (pedido do responsável: "tudo roda lá... quando tudo acabar você me avisa")
 Emenda 6 fixada (T4, S1/S2, B5, D1; `pesquisa/sab_v2/d37_resto.py`). Cadeias na fila (uma tarefa por vez): `d37_a0`,
 `d37_p1,d37_p2`, `d37_m1_*`, `d37_u_*`, `d37_mod16,d37_t4`, `d37_u_celulas,d37_s_extrair,d37_s`, `d37_b5`, `d37_d1`.

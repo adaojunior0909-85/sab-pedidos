@@ -270,3 +270,37 @@ tokens, então tudo roda lá, e quando tudo acabar você me avisa". Código: `pe
    transpiração > ET real. As fórmulas do SAB_V2 (mínimos e cortes no código) são conferidas nos testes sintéticos.
 5. **Aviso:** quando todas as tarefas do D37 terminarem, a fila comenta na issue #25 mencionando o responsável (e-mail e
    celular pelo GitHub), sem conversa do Claude.
+
+## Emenda 7 (06/12/2026, 20h55, Brasília): cobertura por variável e regra para qualquer correção nova
+Pedido do responsável (06/12, ~20h50): "Caso necessite de correções como será realizado, a regra precisa ser a mais
+rigorosa possível de acordo com a literatura e estatística". Fixada antes de qualquer resultado do M1, U, T4, S, B5, D1.
+
+### A. Cobertura (variável × período × verdade × unidades)
+| Variável | 1961–2000 | 2001–2025 | 2026 | Previsão | Unidades |
+|---|---|---|---|---|---|
+| precipitação | ANA (P2) | ANA (P2), automáticas (P1, M1) | idem | ANA telemétricas (F) | 16.652 postos (meta 20.847), 686 automáticas |
+| temperatura máx./mín. do ar, umidade relativa, DPV, radiação solar, vento a 2 m, ETo | convencionais (D23, não independentes) | automáticas (M1) | automáticas (M1) | automáticas (F) | 686 automáticas, 626 convencionais |
+| escoamento total | vazão (B2, B3) | vazão (B3, B1) | vazão (B4) | ANA telemétricas (F) | 512 bacias (240 em 2026) |
+| escoamento superficial × subsuperficial | — | escoamento de base (B5) | — | — | bacias dos grupos 5–9 |
+| evapotranspiração real | balanço (T2, T3), GLEAM (T4) | balanço, GLEAM, MOD16 (T1, T3, T4) | sem verdade até set/2027 | sem verdade | 512 bacias |
+| transpiração | sem fonte | sem fonte | sem fonte | — | — |
+| umidade do solo 0–5 e 0–100 cm | GLDAS 2.0 (U3, só o ritmo) | SMAP L3/L4, GLDAS (U1–U4) | SMAP (U1) | SMAP (F) | ~7.800 células de ~33 km |
+| temperatura do solo e da folha | — | GLDAS, MODIS (S1/S2) | idem | — | ~7.800 células |
+| precipitação efetiva, déficit hídrico, amplitude térmica | regras físicas (D1) | D1 | D1 | — | todos os pixels e dias |
+
+### B. Regra para qualquer correção nova que os resultados pedirem (a mais rigorosa)
+1. **Protocolo antes:** cada correção nova ganha protocolo próprio, datado e publicado antes de ver o dado de teste.
+2. **Três conjuntos separados:** ajuste (metade das unidades, sorteio por região), escolha (outra parte) e teste final
+   em unidades **e** anos nunca usados (validação cruzada por blocos no espaço de 2° e no tempo por ano inteiro;
+   Roberts et al. 2017). Nada do teste entra no ajuste.
+3. **Modelo mais simples primeiro:** viés constante → por região e mês → quantis; só sobe de complexidade se o mais
+   simples falhar no teste (parcimônia; Maraun e Widmann 2018 para correção de viés).
+4. **Aceite:** o quadro do D35 com IC por blocos e Holm (emenda 4) no **Brasil e em todos os estratos** (região, clima,
+   estação do ano), em **todos os períodos com verdade** (emenda 1); nenhum veto; efeito acima da margem.
+5. **Robustez:** a mesma conclusão em pelo menos duas verdades independentes quando existirem (ex.: ANA e automáticas;
+   SMAP e colocação tripla) e com e sem as estações suspeitas.
+6. **Física:** a correção não pode quebrar nenhuma regra do D1, nem o balanço (precipitação = ET real + escoamento +
+   variação do armazenamento, dentro do erro do D22), nem conservar mal o total do mês.
+7. **Sem degraus:** conferência no tempo (D28) e nas divisas (D26) antes de aprovar.
+8. **Incerteza publicada:** cada valor corrigido sai com o selo de confiança por variável, região e período.
+9. **Decisão do responsável** pelo quadro de evidências; gravar só com o "pode gravar"; o SAB_V1 nunca é regravado.
