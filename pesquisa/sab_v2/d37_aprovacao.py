@@ -4,6 +4,7 @@
 # final de como está a última versão e como ficará a versão 2, com todas as métricas". SÓ LEITURA: nada é gravado no
 # Earth Engine.
 #     python pesquisa/sab_v2/d37_aprovacao.py local     B1, B2, T1, U1, O1 (dados do repositório; minutos)
+#     python pesquisa/sab_v2/d37_aprovacao.py hist      emenda 1: B3, B4, T2, T3, U2 (dados do repositório)
 #     python pesquisa/sab_v2/d37_aprovacao.py P1        precipitação × automáticas do INMET 2000–2026 (artefatos D24/D17)
 #     python pesquisa/sab_v2/d37_aprovacao.py P2        precipitação (BR-DWGD) × pluviômetros da ANA 1961–2025 (D17)
 #     python pesquisa/sab_v2/d37_aprovacao.py resumo    RESUMO_SAB_V2.md com o que já existe
@@ -423,6 +424,150 @@ def parte_local():
     return 0
 
 
+# ================================================================ emenda 1: os outros períodos (B3, B4, T2, T3, U2)
+def grupos_d12(d):
+    """Os 10 grupos de bacias do V1 do D12 (mesmo sorteio: semente 20261130, por região do IBGE)."""
+    import d12_treino as TR
+    rng = np.random.default_rng(TR.SEMENTE)
+    ids = d[['id', 'regiao_ibge']].drop_duplicates('id')
+    g = {}
+    for _, h in ids.groupby('regiao_ibge'):
+        v = h.id.to_numpy().copy()
+        rng.shuffle(v)
+        g.update({x: k % 10 for k, x in enumerate(v)})
+    return g
+
+
+def com_estratos(t):
+    import estratos as X
+    b = pd.read_csv(os.path.join(PESQ, 'dados', 'camels_d12', 'bacias.csv')).rename(columns={'gauge_id': 'id'})
+    t = t.merge(b[['id', 'gauge_lat', 'gauge_lon']], on='id', how='left')
+    t['clima'] = X.estratos(t.gauge_lat.values, t.gauge_lon.values)['clima']
+    t['regiao'] = t.regiao_ibge
+    return t
+
+
+def bloco_esc(te, nome, periodo, minimo):
+    n_mes = te.groupby('id').size()
+    te = te[te.id.isin(n_mes[n_mes >= minimo].index)]
+    C, PU = conjunto_longo(te, 'id', 'obs', {'atual (SAB_V1)': 'atual', 'SAB_V2 (M2r)': 'v2'}, nome, 'mensal', periodo,
+                           minimo=minimo)
+    q = quadro(PU['atual (SAB_V1)'], PU['SAB_V2 (M2r)'], ['kge', 'abs_vies_pct', 'nse', 'r', 'rmse'])
+    q.insert(0, 'periodo', periodo)
+    q.insert(0, 'teste', nome)
+    return C, q, te.id.nunique()
+
+
+def parte_hist():
+    import d12_tabela as T
+    import d12_treino as TR
+    import d14_d22 as D14
+    L = [f'# D37 emenda 1: os outros períodos, parte local ({agora()}, Brasília)', '',
+         'Regras fixadas antes (emenda 1 de `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md`, commit 8a30339). Só leitura.', '']
+    CC, QQ, REC = [], [], {}
+    d = com_estratos(T.montar())
+    Xc = T.entradas(d, 'nucleo')
+    d['atual'] = d.esc_sup + d.esc_sub
+    d['grupo'] = d.id.map(grupos_d12(d))
+    # ---- B3: bacias novas 1981–2018
+    partes = []
+    for k in range(10):
+        tr = d[(d.grupo != k) & d.ano.between(1981, 2018) & d.alvo.notna()]
+        te = d[(d.grupo == k) & d.ano.between(1981, 2018) & (d.avaliacao == 1) & d.q_obs_mm.notna() & (d.m0_total > 0)].copy()
+        if te.empty:
+            continue
+        m = TR.m2().fit(tr[Xc].to_numpy(float), tr.alvo.to_numpy())
+        m2 = np.minimum(te.m0_total * np.exp(np.clip(m.predict(te[Xc].to_numpy(float)), -T.LIM, T.LIM)), te.chuva.clip(lower=0))
+        te['v2'] = np.where(te.gauge_region == 'parnaiba', te.m0_total, m2)
+        te['obs'] = te.q_obs_mm
+        partes.append(te)
+        print(f'   B3: grupo {k} pronto', flush=True)
+    b3 = pd.concat(partes, ignore_index=True)
+    for per, sel in (('1981–2000', b3.ano <= 2000), ('2001–2018', b3.ano >= 2001)):
+        C, q, nb = bloco_esc(b3[sel], 'B3', per, 36)
+        CC += C
+        QQ.append(q)
+        REC[f'B3 {per}'] = recomendar(q, 'KGE')
+        L += [f'## B3. Escoamento total × vazão, bacias novas, {per} ({nb} bacias)', '',
+              f'**Recomendação: {REC[f"B3 {per}"]}.**', ''] + tabela_conjunto(pd.DataFrame(C), 'mm/mês', 1) + [''] + tabela_quadro(q) + ['']
+    # ---- B4: 2026 (D33; o SAB_V1 de 2026 já é a V1.8 = M0)
+    q4 = pd.read_csv(os.path.join(PESQ, 'resultados_sab_v2', 'TRATAMENTO_M2r.csv')).rename(columns={'antes': 'atual', 'depois': 'v2'})
+    q4['estrato'] = q4.estrato.replace({'regiao': 'região'})
+    q4 = q4[['estrato', 'valor', 'n', 'metrica', 'atual', 'v2', 'mudanca', 'ic_lo', 'ic_hi', 'situacao']]
+    q4.insert(0, 'periodo', '2026')
+    q4.insert(0, 'teste', 'B4')
+    QQ.append(q4)
+    REC['B4 2026'] = recomendar(q4, '|viés| %')
+    L += ['## B4. Escoamento total em 2026 (240 bacias, total do período; D33/TRATAMENTO_M2r)', '',
+          'Em 2026 o SAB_V1 já é a V1.8 (E3 + R2 = M0). Só há o |viés| do total (sem série mensal completa).', '',
+          f'**Recomendação: {REC["B4 2026"]}.**', ''] + tabela_quadro(q4) + ['']
+    # ---- T2 (1961–1979) e T3 (bacias novas 1981–2018)
+    a, Xa = D14.anual(d)
+    a['grupo'] = a.id.map(grupos_d12(d))
+    cortes = [('T2', '1961–1979', a.ano_h.between(1981, 2018), a.ano_h.between(1961, 1979))]
+    cortes += [('T3', None, (a.grupo != k) & a.ano_h.between(1981, 2018), (a.grupo == k) & a.ano_h.between(1981, 2018))
+               for k in range(10)]
+    res = {'T2': [], 'T3': []}
+    for nome, _, i_tr, i_te in cortes:
+        tr, tt = a[i_tr], a[i_te & (a.avaliacao == 1)].copy()
+        if tt.empty:
+            continue
+        mt = TR.m2().fit(tr[Xa].to_numpy(float), tr.alvo.to_numpy())
+        tt['T2'] = np.minimum(tt.et * np.exp(mt.predict(tt[Xa].to_numpy(float))), tt.eto)
+        res[nome].append(tt)
+    tt_all = {'T2': {'1961–1979': pd.concat(res['T2'])}}
+    t3 = pd.concat(res['T3'])
+    tt_all['T3'] = {'1981–2000': t3[t3.ano_h <= 2000], '2001–2018': t3[t3.ano_h >= 2001]}
+    for nome, pers in tt_all.items():
+        for per, tt in pers.items():
+            tt = com_estratos(tt)
+            C, PU = conjunto_longo(tt, 'id', 'et_bal', {'atual (SAB_V1)': 'et', 'SAB_V2 (T2)': 'T2'}, nome, 'anual', per, minimo=3)
+            q = quadro(PU['atual (SAB_V1)'], PU['SAB_V2 (T2)'], ['abs_vies_pct', 'mae', 'r', 'kge'])
+            q.insert(0, 'periodo', per)
+            q.insert(0, 'teste', nome)
+            CC += C
+            QQ.append(q)
+            REC[f'{nome} {per}'] = recomendar(q, '|viés| %')
+            L += [f'## {nome}. Evapotranspiração real × balanço das bacias, {per} ({tt.id.nunique()} bacias)', '',
+                  f'**Recomendação: {REC[f"{nome} {per}"]}.**', ''] + tabela_conjunto(pd.DataFrame(C), 'mm/ano', 0) + \
+                 [''] + tabela_quadro(q) + ['']
+    # ---- U2: SMAP 2015–2023
+    import d35_emenda6_local as E6
+    arqs = [os.path.join(PESQ, 'resultados_d13', 'dias', f'{y}.csv.gz') for y in range(2015, 2026)]
+    t = pd.concat([pd.read_csv(x, usecols=['data', 'versao', 'ponto', 'sm5', 'smap3']) for x in arqs], ignore_index=True)
+    t['data'] = pd.to_datetime(t.data)
+    t['ano'], t['mes'] = t.data.dt.year, t.data.dt.month
+    t = t.merge(E6.pontos(), on='ponto', how='left')
+    p = t.drop_duplicates('ponto')[['ponto', 'regiao']]
+    t['esc'] = t.ponto.map(dict(zip(p.ponto, E6.dividir(p.regiao.to_numpy()))))
+    t['U0'] = t.sm5
+    b2 = E6.vies_regiao_mes(t[t.esc & t.ano.isin([2024, 2025])], 'U0')
+    tt = t[~t.esc & t.ano.between(2015, 2023) & t.smap3.notna() & t.U0.notna()].copy()
+    tt['U0b'] = E6.aplicar_vies(tt, 'U0', b2)
+    # antes de 2024 o arquivo guarda só o dia 15 de cada mês (~4 dias com SMAP por ponto e ano): um período só, ≥ 20 dias
+    for per, sel in (('2015–2023', tt.ano <= 2023),):
+        x = tt[sel]
+        n = x.groupby('ponto').size()
+        x = x[x.ponto.isin(n[n >= 20].index)]
+        C, PU = conjunto_longo(x, 'ponto', 'smap3', {'atual (SAB_V1)': 'U0', 'SAB_V2 (U0b)': 'U0b'}, 'U2', 'diária', per, minimo=20)
+        q = quadro(PU['atual (SAB_V1)'], PU['SAB_V2 (U0b)'], ['abs_vies', 'ubrmse', 'r', 'rmse'])
+        q.insert(0, 'periodo', per)
+        q.insert(0, 'teste', 'U2')
+        CC += C
+        QQ.append(q)
+        REC[f'U2 {per}'] = recomendar(q, '|viés| (unidade)')
+        L += [f'## U2. Umidade do solo 0–5 cm × SMAP L3, {per} ({x.ponto.nunique()} pontos)', '',
+              'Amostra: dia 15 de cada mês (o que o D13 guardou antes de 2024); pontos com ≥ 20 dias. Um período só, '
+              'porque ano a ano seriam ~4 dias por ponto.', '',
+              f'**Recomendação: {REC[f"U2 {per}"]}.**', ''] + tabela_conjunto(pd.DataFrame(C), 'm³/m³', 3) + \
+             [''] + tabela_quadro(q, 4) + ['']
+    os.makedirs(SAIDA, exist_ok=True)
+    pd.DataFrame([{'teste': k, 'recomendacao': v} for k, v in REC.items()]).to_csv(
+        os.path.join(SAIDA, 'HIST_recomendacoes.csv'), index=False)
+    salvar('HIST', CC, pd.concat(QQ, ignore_index=True), L)
+    return 0
+
+
 # ================================================================ precipitação: X7reg sobre uma base qualquer
 def x7reg(E, B, regs, est_d, mes_idx, esc, tr_d):
     """X7reg (mesmo método por região da emenda 7) ajustado de novo sobre a base B, na metade de escolha e nos dias tr_d.
@@ -534,7 +679,7 @@ def parte_p2():
     px = pd.read_csv(os.path.join(A.DADOS, 'pixels.csv'))
     pid_idx = {p: i for i, p in enumerate(px.pid)}
     sab = A.carregar_pixels('sab', pid_idx)
-    fim = int(np.flatnonzero(A.ANO == 2025)[-1]) + 1
+    fim = A.NDIAS                                       # emenda 1: até 2026
     P, S, linhas = [], [], []
     for r in inv.itertuples():
         arq = os.path.join(A.LOCAL, 'postos', f'{r.codigo}.npz')
@@ -551,7 +696,7 @@ def parte_p2():
     del sab
     inv = pd.DataFrame(linhas)
     P, S = np.vstack(P), np.vstack(S)
-    print(f'   {len(inv)} postos da ANA com ≥ 3 anos em 1961–2025', flush=True)
+    print(f'   {len(inv)} postos da ANA com ≥ 3 anos em 1961–2026', flush=True)
     # dia do posto (leitura às 7h/9h) × dia do BR-DWGD: o deslocamento com maior correlação mediana em 1961–1990
     ate90 = int(np.flatnonzero(A.ANO == 1990)[-1]) + 1
     amostra = np.random.default_rng(SEMENTE).choice(len(P), min(800, len(P)), replace=False)
@@ -582,12 +727,13 @@ def parte_p2():
     mes_idx = ((ano - 1961) * 12 + mes - 1).astype(int)
     V2 = x7reg(P, F2w, regs, est_d, mes_idx, esc, ano <= 1990).astype(np.float32)
     conf = ~esc
-    periodos = {'1961–1990': ano <= 1990, '1991–2025': ano >= 1991, '1961–2025': np.ones(len(ano), bool)}
+    periodos = {'1961–1980': ano <= 1980, '1981–2000': (ano >= 1981) & (ano <= 2000), '2001–2025': (ano >= 2001) & (ano <= 2025),
+                '2026': ano == 2026, '1961–2025': ano <= 2025}
     Pc, Sc, Fc, Vc = P[conf], S[conf], F2w[conf], V2[conf]
     del P, S, F2w, V2
     return avaliar_chuva('P2', inv[conf].reset_index(drop=True), Pc,
                          {'atual (BR-DWGD)': Sc, 'só F2w': Fc, 'SAB_V2 (F2w + X7reg)': Vc},
-                         periodos, mes_idx, f'pluviômetros da ANA 1961–2025, base BR-DWGD (o histórico; deslocamento {lag})')
+                         periodos, mes_idx, f'pluviômetros da ANA 1961–2026, base BR-DWGD no histórico e o SAB_V1 de 2026 (deslocamento {lag})')
 
 
 def r_linhas(E, X):
@@ -600,54 +746,101 @@ def r_linhas(E, X):
     return np.where(n >= 365, r, np.nan)
 
 
-# ================================================================ resumo final
+# ================================================================ resumo final (emenda 1: matriz variável × período)
+PERIODOS_RESUMO = ['1961–1980', '1981–2000', '2001–2025', '2026', 'previsão']
+CELULAS = [  # (variável, período da matriz, arquivo, teste, período no arquivo ou None, métrica principal, verdade)
+    ('precipitação', '1961–1980', 'P2', 'P2', '1961–1980', '|viés| %', 'ANA'),
+    ('precipitação', '1981–2000', 'P2', 'P2', '1981–2000', '|viés| %', 'ANA'),
+    ('precipitação', '2001–2025', 'P2', 'P2', '2001–2025', '|viés| %', 'ANA'),
+    ('precipitação', '2001–2025', 'P1', 'P1', '2013–2025', '|viés| %', 'automáticas'),
+    ('precipitação', '2026', 'P2', 'P2', '2026', '|viés| %', 'ANA'),
+    ('precipitação', '2026', 'P1', 'P1', '2026', '|viés| %', 'automáticas'),
+    ('precipitação (cauda)', '1961–1980', 'P2', 'P2', '1961–1980', 'erro do p99 %', 'ANA'),
+    ('precipitação (cauda)', '1981–2000', 'P2', 'P2', '1981–2000', 'erro do p99 %', 'ANA'),
+    ('precipitação (cauda)', '2001–2025', 'P2', 'P2', '2001–2025', 'erro do p99 %', 'ANA'),
+    ('precipitação (cauda)', '2001–2025', 'P1', 'P1', '2013–2025', 'erro do p99 %', 'automáticas'),
+    ('precipitação (cauda)', '2026', 'P1', 'P1', '2026', 'erro do p99 %', 'automáticas'),
+    ('escoamento total', '1961–1980', 'LOCAL', 'B2', None, 'KGE', 'vazão 1961–1979'),
+    ('escoamento total', '1981–2000', 'HIST', 'B3', '1981–2000', 'KGE', 'bacias novas'),
+    ('escoamento total', '2001–2025', 'HIST', 'B3', '2001–2018', 'KGE', 'bacias novas'),
+    ('escoamento total', '2001–2025', 'LOCAL', 'B1', None, 'KGE', 'ANA 2019–2025'),
+    ('escoamento total', '2026', 'HIST', 'B4', '2026', '|viés| %', '240 bacias'),
+    ('evapotranspiração real', '1961–1980', 'HIST', 'T2', '1961–1979', '|viés| %', 'balanço 1961–1979'),
+    ('evapotranspiração real', '1981–2000', 'HIST', 'T3', '1981–2000', '|viés| %', 'bacias novas'),
+    ('evapotranspiração real', '2001–2025', 'HIST', 'T3', '2001–2018', '|viés| %', 'bacias novas'),
+    ('evapotranspiração real', '2001–2025', 'LOCAL', 'T1', None, '|viés| %', 'balanço 2020–2025'),
+    ('umidade do solo 0–5 cm', '2001–2025', 'HIST', 'U2', '2015–2023', '|viés| (unidade)', 'SMAP 2015–2023'),
+    ('umidade do solo 0–5 cm', '2026', 'LOCAL', 'U1', None, '|viés| (unidade)', 'SMAP 2026')]
+SEM_VERDADE = {('evapotranspiração real', '2026'): 'sem verdade até set/2027',
+               ('evapotranspiração real', 'previsão'): 'sem verdade',
+               ('umidade do solo 0–5 cm', '1961–1980'): 'U3 (GLDAS) a fazer',
+               ('umidade do solo 0–5 cm', '1981–2000'): 'U3 (GLDAS) a fazer'}
+
+
+def esc(x):
+    return x.replace('|viés|', '\\|viés\\|')
+
+
+def celula(arq, teste, per, met):
+    caminho = os.path.join(SAIDA, f'{arq}_quadro.csv')
+    if not os.path.exists(caminho):
+        return None, None
+    q = pd.read_csv(caminho)
+    q = q[q.teste == teste]
+    if per is not None and 'periodo' in q:
+        q = q[q.periodo.astype(str) == per]
+    br = q[(q.estrato == 'Brasil') & (q.metrica == met)]
+    if not len(br):
+        return None, None
+    r = br.iloc[0]
+    nd = 3 if 'unidade' in met else (2 if met == 'KGE' else 1)
+    txt = f'{f(r.atual, nd)} → {f(r.v2, nd)} ({r.mudanca:+.{nd}f}; {r.situacao})'
+    return txt, recomendar(q, met)
+
+
 def resumo():
     L = [f'# Resumo do teste de aprovação do SAB_V2 (D37) ({agora()}, Brasília)', '',
-         'Protocolo: `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (regras fixadas antes de rodar). "Atual" = SAB_V1 como '
-         'é entregue hoje; "SAB_V2" = com o pacote de correções. Valores na unidade e a diferença; detalhe completo em '
-         '`pesquisa/resultados_d37/`. Só leitura: nada foi gravado no Earth Engine.', '',
-         '## Quadro final (métrica principal de cada variável, Brasil, mediana por unidade)', '',
-         '| Variável | Teste | Verdade e período | Métrica | Atual | SAB_V2 | Diferença (IC 95%) | Situação | Recomendação |',
-         '|---|---|---|---|---|---|---|---|---|']
-    itens = [('precipitação (base de 2026 e da previsão)', 'P1', 'automáticas do INMET', '|viés| %'),
-             ('precipitação (base de 2026, cauda)', 'P1', 'automáticas do INMET', 'erro do p99 %'),
-             ('precipitação (histórico BR-DWGD)', 'P2', 'pluviômetros da ANA', '|viés| %'),
-             ('precipitação (histórico, cauda)', 'P2', 'pluviômetros da ANA', 'erro do p99 %'),
-             ('escoamento total', 'B1', 'vazão da ANA 2019–2025', 'KGE'),
-             ('escoamento total', 'B2', 'vazão do CAMELS 1961–1979', 'KGE'),
-             ('evapotranspiração real', 'T1', 'balanço das bacias 2020–2025', '|viés| %'),
-             ('umidade do solo 0–5 cm', 'U1', 'SMAP L3 2026', '|viés| (unidade)')]
-    faltam = []
-    for var, t, verdade, met in itens:
-        arq = os.path.join(SAIDA, f'{"LOCAL" if t in ("B1", "B2", "T1", "U1") else t}_quadro.csv')
-        if not os.path.exists(arq):
-            faltam.append(t)
-            L.append(f'| {var} | {t} | {verdade} | {met} | ⏳ | ⏳ | rodando na fila | — | — |')
-            continue
-        q = pd.read_csv(arq)
-        q = q[q.teste == t]
-        if 'periodo' in q:
-            per = sorted(q.periodo.dropna().unique(), key=len)[-1] if q.periodo.notna().any() else None
-            q = q[q.periodo == per] if per else q
-            verdade = f'{verdade} {per}'
-        br = q[(q.estrato == 'Brasil') & (q.metrica == met)]
-        if not len(br):
-            continue
-        r = br.iloc[0]
-        nd = 4 if 'unidade' in met else 3
-        L.append(f'| {var} | {t} | {verdade} | {met} | {f(r.atual, nd)} | {f(r.v2, nd)} | {r.mudanca:+.{nd}f} '
-                 f'({r.ic_lo:+.{nd}f} a {r.ic_hi:+.{nd}f}) | {r.situacao} | {recomendar(q, met)} |')
-    L += ['', '- Demais variáveis (temperaturas máxima e mínima do ar, umidade relativa do ar, déficit de pressão de vapor, '
-          'radiação solar, velocidade do vento a 2 m, evapotranspiração de referência): **sem mudança no SAB_V2** até o D10; '
-          'as métricas atuais estão na seção O1 de `pesquisa/resultados_d37/LOCAL.md`.',
-          '- **Não coberto por este teste** (depende da grade montada): integridade (K17, K19, K26), degraus nas divisas e '
-          'no tempo no histórico (D26, D28), D10 e a passagem 2025 → 2026 (`registro/FALTA_SAB_V2.md`).']
+         'Protocolo: `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (regras e emenda 1 fixadas antes de rodar). "Atual" = '
+         'SAB_V1 como é entregue hoje; "SAB_V2" = com o pacote de correções. Em cada célula: atual → SAB_V2 (diferença; '
+         'situação no Brasil pelo quadro do D35), mediana por estação, posto, bacia ou ponto, sempre fora da amostra de '
+         'ajuste. Só leitura: nada foi gravado no Earth Engine. Todas as métricas (viés na unidade e %, MAE, RMSE, ubRMSE, '
+         'r, r², KGE, NSE, detecção, alarme falso, erro do p99), por região e clima: `pesquisa/resultados_d37/`.', '',
+         '## Matriz: métrica principal de cada variável, do histórico até a previsão', '',
+         '| Variável | Métrica | ' + ' | '.join(PERIODOS_RESUMO) + ' |', '|---|---|' + '---|' * len(PERIODOS_RESUMO)]
+    recs, faltam = [], set()
+    variaveis = list(dict.fromkeys(c[0] for c in CELULAS))
+    for var in variaveis:
+        cs = [c for c in CELULAS if c[0] == var]
+        met = cs[0][5]
+        linha = []
+        for per in PERIODOS_RESUMO:
+            partes = []
+            for _, p, arq, teste, pa, m, verdade in [c for c in cs if c[1] == per]:
+                txt, rec = celula(arq, teste, pa, m)
+                if txt is None:
+                    partes.append(f'⏳ {teste} ({verdade})')
+                    faltam.add(teste)
+                else:
+                    partes.append(f'{teste} {verdade}{" [" + m + "]" if m != met else ""}: {txt}')
+                    recs.append((var, per, teste, verdade, rec))
+            if not partes:
+                partes = [SEM_VERDADE.get((var, per), 'coleta da previsão a fazer (F1–F3)' if per == 'previsão' else '—')]
+            linha.append('<br>'.join(partes))
+        L.append(esc(f'| {var} | {met} | ') + esc(' | '.join(linha)) + ' |')
+    L += ['', '## Recomendação por teste e período (regra fixada; o responsável decide)', '',
+          '| Variável | Período | Teste | Verdade | Recomendação |', '|---|---|---|---|---|']
+    L += [esc(f'| {v} | {p} | {t} | {ver} | {r} |') for v, p, t, ver, r in recs]
+    L += ['', '## Leitura pela regra da emenda 1 (item 6)', '',
+          'Uma correção é "pronta" no SAB_V2 só se for "pronta" (ou "com aviso") em **todos** os períodos que têm verdade; '
+          'onde há veto, ela fica sem efeito naquele estrato e período e o motivo fica escrito.', '',
+          '- **Demais variáveis** (temperaturas máxima e mínima do ar, umidade relativa do ar, déficit de pressão de vapor, '
+          'radiação solar, velocidade do vento a 2 m, evapotranspiração de referência): sem mudança no SAB_V2 até o D10; '
+          'como estão hoje, por período: seção O1 de `pesquisa/resultados_d37/LOCAL.md`.',
+          '- **Previsão (F1–F3):** precisa da coleta diária da previsão nos pontos de verdade (≥ 30 emissões).',
+          '- **Não coberto** (depende da grade montada): integridade (K17, K19, K26), degraus nas divisas e no tempo '
+          '(D26, D28), D10 e as passagens 2025 → 2026 → previsão (`registro/FALTA_SAB_V2.md`).']
     if faltam:
-        L += ['', f'Ainda rodando na fila: {", ".join(sorted(set(faltam)))}. Este resumo se refaz quando terminarem.']
-    for nome in ('LOCAL', 'P1', 'P2'):
-        arq = os.path.join(SAIDA, f'{nome}.md')
-        if os.path.exists(arq):
-            L += ['', f'---', '', f'(Detalhe: `pesquisa/resultados_d37/{nome}.md`)']
+        L += ['', f'Ainda rodando na fila: {", ".join(sorted(faltam))}. Este resumo se refaz sozinho quando terminarem.']
     txt = '\n'.join(L) + '\n'
     os.makedirs(SAIDA, exist_ok=True)
     open(os.path.join(SAIDA, 'RESUMO_SAB_V2.md'), 'w', encoding='utf-8').write(txt)
@@ -724,7 +917,7 @@ if __name__ == '__main__':
     if os.environ.get('D37_SINTETICO') == '1':
         sys.exit(0)
     modo = sys.argv[1] if len(sys.argv) > 1 else 'local'
-    r = {'local': parte_local, 'P1': parte_p1, 'P2': parte_p2, 'resumo': resumo}[modo]()
+    r = {'local': parte_local, 'hist': parte_hist, 'P1': parte_p1, 'P2': parte_p2, 'resumo': resumo}[modo]()
     if modo != 'resumo':
         resumo()
     sys.exit(r or 0)

@@ -3,7 +3,9 @@
 Atualizado em **02/12/2026, ~15h30 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
-**06/12, 16h50:** D37, teste de aprovação do SAB_V2 (atual × SAB_V2, todas as métricas). Parte local pronta; precipitação
+**06/12, 16h45:** D37 emenda 1: do histórico até a previsão (matriz em `registro/RESUMO_SAB_V2.md`); faltam U3 (GLDAS) e a coleta da previsão.
+
+**06/12, 16h35:** D37, teste de aprovação do SAB_V2 (atual × SAB_V2, todas as métricas). Parte local pronta; precipitação
 na fila (`d37_p1`, `d37_p2`). Resumo: `registro/RESUMO_SAB_V2.md`.
 
 **06/12, 16h20:** rotina de pedidos 2026.12.06 na main (PR #32): só "Precipitacao_Efetiva_mm", sem a janela no CSV. V1.8

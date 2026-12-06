@@ -38,7 +38,13 @@ suspeitas); motor com EQM da K19; SAB_V2 com "pode gravar".
   2026 (a partir de 2027 precisa do motor V1.8); a previsão GFS segue V1.7 (como na gravação de 04/12).
 - Vigia diária desta conta: ainda não apagada (sem resposta do responsável).
 
-**06/12 16h50: teste de aprovação do SAB_V2 (D37)**, pedido do responsável ("faça todos os testes antes para aprovar
+**06/12 16h45: D37 emenda 1** (pedido: "tudo seja verificado com o histórico até a previsão"): cada variável em
+1961–1980, 1981–2000, 2001–2025, 2026 e previsão. Rodado no contêiner (`pesquisa/resultados_d37/HIST.md`): escoamento
+em bacias novas 1981–2018 e 2026; evapotranspiração real 1961–1979 e 1981–2018; umidade do solo 2015–2023 (o r diário
+piora no Brasil: veto). P2 passa a incluir 2026 e sai por período. Faltam: U3 (GLDAS antes de 2015, fila) e a coleta
+diária da previsão (F1–F3, rotina nova na main por PR, ≥ 30 emissões). Matriz em `registro/RESUMO_SAB_V2.md`.
+
+**06/12 16h35 (corrigido; antes escrito 16h50): teste de aprovação do SAB_V2 (D37)**, pedido do responsável ("faça todos os testes antes para aprovar
 a versão 2 ... com todas as métricas"). Protocolo `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (fixado 16h25, commit
 3e44e39, antes de rodar); script `pesquisa/sab_v2/d37_aprovacao.py` (sintético ok). **Parte local pronta**
 (`pesquisa/resultados_d37/LOCAL.md`): escoamento (B1, B2), evapotranspiração real (T1) e umidade do solo (U1). **Na fila:**
