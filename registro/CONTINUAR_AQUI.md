@@ -38,6 +38,10 @@ suspeitas); motor com EQM da K19; SAB_V2 com "pode gravar".
   2026 (a partir de 2027 precisa do motor V1.8); a previsão GFS segue V1.7 (como na gravação de 04/12).
 - Vigia diária desta conta: ainda não apagada (sem resposta do responsável).
 
+**06/12 16h10: PR #32 juntado** (rotina de pedidos 2026.12.06 na main: só `Precipitacao_Efetiva_mm`, sem a coluna
+antiga; a janela do dia saiu do CSV e ficou em `entrega/JANELA_DA_PRECIPITACAO.md`). Falta o responsável colar o painel
+`entrega/base_07/06_painel_sab_2026_12_6_PRONTO.js` no Code Editor. **O que falta para o SAB_V2:** `registro/FALTA_SAB_V2.md`.
+
 **Para retomar numa conversa nova desta conta:** ler `registro/RETOMADA_POS_E5.md` (lista obrigatória de erros a
 evitar), este bloco e a seção "PRÓXIMAS AÇÕES, EM ORDEM" abaixo.
 

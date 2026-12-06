@@ -1,0 +1,53 @@
+# O que falta para o SAB_V2 ficar redondo (06/12/2026, ~16h20 Brasília)
+
+Levantamento só de leitura, a pedido do responsável ("quais coisas faltam fazer para que o v2 fique tudo redondo?").
+O SAB_V2 é o histórico corrigido (1961–2025) montado num asset novo, em paralelo ao SAB_V1 (regra 3), mais 2026 com
+as correções aprovadas. Fontes: `registro/COMPARATIVO_TRATAMENTOS_2026-12-04.md` §7, `registro/RELATORIO_UNICO_2026-12-04.md`,
+`registro/VISAO_GERAL_VERSOES_2026-12-04.md`, `pesquisa/PLANO_SAB_V2.md`, `registro/PLANO_GRAVACAO_V18.md` e o topo de
+`registro/CONTINUAR_AQUI.md`.
+
+## 1. Decisões que já têm teste (só falta o responsável)
+| Item | Situação | Fonte |
+|---|---|---|
+| Escoamento por região na grade (M7reg) | conferência nos 922 pixels rodando (falta ~1 rodada); depois asset de teste e relatório | `pesquisa/resultados_sab_v2/M7REG_SIM.md` (quando sair) |
+| Sul sem fator (λ = 0) e precipitação diária pela metade no NE e CO (Pλ) | testado (Sul: \|viés\| 16,6% → 8,0%); vai na V1.9 | `E7_LOCAL.md`, `E8_LOCAL.md` |
+| Tirar as 28 estações marcadas das medidas | só muda as tabelas de validação | COMPARATIVO §6 e §7 |
+| Degraus de dados no histórico (D10): 5 achados | proposta de correção na leitura esperando decisão | `pesquisa/resultados_d10/` ("## Decisão") |
+| Umidade do solo: o "degrau de 2015" | resultado pronto, falta ler e decidir | `pesquisa/resultados_d13/DEGRAU_2015_VIES_SECO.md` |
+
+## 2. Lacunas de método (correção aprovada, mas não validada para todo o histórico)
+1. **Fusão com pluviômetros (F2w) em 1961–2025:** o BR-DWGD já é interpolado dos pluviômetros; juntar de novo os
+   mesmos postos da ANA no histórico pode contar o mesmo dado duas vezes. Validada só em 2000–2026 contra as automáticas
+   do INMET. Decidir se a F2w vale só para 2026 e a previsão (ERA5-Land) ou se pede teste próprio no histórico.
+2. **Extremos (X7reg) antes de 2000:** ajustados em 2000–2012 e medidos em 2013–2026. Falta conferir 1961–1999 contra os
+   pluviômetros da ANA (dados do D17, 1961–2026).
+3. **Evapotranspiração real (T2) na grade:** decidida por bacia e ano (\|viés\| 11,2% → 5,5%), mas não existe a versão
+   pixel a pixel (como o M7reg fez para o escoamento).
+4. **Umidade do solo (U0b) antes de 2015:** calibrada com o SMAP (2015 em diante); em 1961–2014 seria extrapolação.
+   Conferir contra o GLDAS por década (o item do degrau de 2015 acima ajuda).
+5. **Variáveis sem tratamento no histórico:** temperaturas máxima e mínima do ar, umidade relativa do ar e déficit de
+   pressão de vapor dependem do D10; velocidade do vento a 2 m (nenhum tratamento passou, W7); radiação solar (λ = 0);
+   transpiração; temperaturas do solo e da folha (o AppEEARS mostrou o SAB colado no MODIS: mediana +0,10 °C).
+   Amplitude térmica, déficit hídrico e precipitação efetiva saem das corrigidas.
+
+## 3. Construção (ainda não existe)
+1. **Script que monta o SAB_V2 na grade**, 1961–2026, com todas as correções aprovadas e o mesmo dicionário de bandas.
+2. **Armazenamento:** cada dia com 16 bandas na grade de 394 × 394 pixels dá ~10 MB sem compressão; ~24 mil dias dão
+   algo da ordem de 240 GB sem compressão (estimativa). Antes de gravar: decidir o formato (só as bandas que mudam, ou
+   um arquivo por ano) e conferir a cota do Earth Engine do projeto `clima-492922`.
+3. **Ensaio em poucos anos** (um por década) no SAB_SIM, com a regra de um pedido por vez, e o tempo estimado de tudo.
+
+## 4. Conferência do SAB_V2 montado
+1. Auditorias de integridade como as do SAB_V1 (K17, K19, K26: dias, máscara, limites físicos).
+2. Degraus no tempo e nas divisas no histórico (D26 e D28 aplicados ao V2) e na passagem 2025 → 2026.
+3. Quadro do D35 V1 × V2 por variável, região, clima e década, sempre com o valor e a diferença.
+
+## 5. Entrega
+1. Rotina de pedidos e painel lendo o V2 (escolher se o usuário pode pedir V1 ou V2).
+2. Selo de confiança por variável e período no dicionário (D35, emenda 1, item F).
+3. Nova versão no Zenodo (DOI) e documentação.
+4. **"Pode gravar"** do responsável para o asset do SAB_V2.
+
+## Ordem sugerida
+1 (decisões) → 2.1 e 2.2 (decidir e testar F2w e X7reg no histórico) → 2.3 e 2.4 (T2 na grade, U0b antes de 2015) →
+D10 → 3 (script, formato, ensaio) → 4 (conferência) → "pode gravar" → 5 (entrega).

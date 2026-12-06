@@ -106,19 +106,9 @@ falta, erros a evitar, links); depois `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md` (re
     (D17 X2c a 1 ponto; D21 F2 barrado pela detecção, melhora muito no Sul/Sudeste), D36 (fator por clima/pixel) e a
     cascata do histórico: resultados e decisões pendentes no topo do `registro/CONTINUAR_AQUI.md`.
   - **Desde 01/12 o responsável decide pelo quadro de evidências (D35), não por réguas de passar ou não passar.**
-- **Pendentes (próximos passos, nesta ordem):**
-  1. Ler os V4 (D12, D14, D13) quando saírem e relatar ao responsável; escrever os scripts do D24 que faltam (D17 X2c,
-     D21 F1/F2, D23 emenda 1). Depois, D22 B1/B2 (com as decisões finais do D12 e do D14).
-  2. Levar D12, D14, D17, D21, D22 e D23 (com 2026 à parte) ao `registro/ESTATISTICAS.md`, trocando os ⏳, diário e mensal.
-  3. D23 emenda 1 (antes de rodar): ERA5-Land, GLDAS 2.0/2.1, NASA POWER (se acessível), CHIRPS, IMERG e PERSIANN
-     contra as mesmas estações, diário e mensal; seção "SAB × outras bases" no ESTATISTICAS.
-  4. D15: tabela diária contra o MODIS; fase 2 com as fotografias da previsão (≥ 30 dias).
-  5. D10 (degraus no histórico), D18 (UR/DPV da previsão × INMET, dados de janeiro).
-  6. Pacote V1.8 (todas as correções de 2026 numa gravação, com o "pode gravar") e SAB_V2 (histórico corrigido,
-     auditado, montado à parte). A correção V1.8 da precipitação deve olhar a Campanha do RS: em 25/10–23/11/2026 o
-     SAB deu 27 mm e as estações da ANA, 38 mm (`pesquisa/resultados_capa/`).
-  7. Decidir com o responsável: trocar "chuva" por "precipitação" no dicionário dos arquivos entregues e na coluna
-     `Chuva_Efetiva_mm` (`sab_pedido.py`, via PR). Trocar o nome da coluna afeta quem já usa os arquivos.
+- **Pendentes (atualizado em 06/12/2026):** a lista antiga de 30/11 foi cumprida ou superada (V1.8 gravada em 04/12;
+  D23 emenda 1, D24, D22 B e "chuva" → "precipitação" feitos). O que falta está em `registro/FALTA_SAB_V2.md` (SAB_V2) e
+  no topo de `registro/CONTINUAR_AQUI.md` (V1.8 diária, V1.9, motor, painel 2026.12.6, D8, D15, D18).
 
 ## Página de pedido: capa com mapas (aprovada pelo responsável em 30/11/2026)
 - Modelo: `entrega/base_07/automacao_email/apps_script/Formulario_modelo.html`. A `_previa` é uma cópia igual.

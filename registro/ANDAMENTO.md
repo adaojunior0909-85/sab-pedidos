@@ -3,6 +3,9 @@
 Atualizado em **02/12/2026, ~15h30 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
+**06/12, 16h20:** rotina de pedidos 2026.12.06 na main (PR #32): só "Precipitacao_Efetiva_mm", sem a janela no CSV. V1.8
+diária em prova (só SAB_SIM). O que falta para o SAB_V2: `registro/FALTA_SAB_V2.md`.
+
 **06/12, 15h30 (retomada na conta principal):** V1.8 gravada em 04/12 (conferida); AppEEARS concluído (05/12); na fila,
 uma por vez: M7reg (falta ~1 rodada), depois D23 refeito, MODIS e K16. Detalhe no topo do `registro/CONTINUAR_AQUI.md`.
 
