@@ -38,6 +38,18 @@ suspeitas); motor com EQM da K19; SAB_V2 com "pode gravar".
   2026 (a partir de 2027 precisa do motor V1.8); a previsão GFS segue V1.7 (como na gravação de 04/12).
 - Vigia diária desta conta: ainda não apagada (sem resposta do responsável).
 
+**06/12 17h50: D37 emenda 2** ("Pode" do responsável às ~17h; commit ab9e2a3, fixada antes): as 20 variáveis do
+dicionário, todas as fontes, e regras de alinhamento (pixel que contém o ponto, média da área para outras resoluções,
+P2-área contra a média dos postos do pixel, altitude SRTM, litoral preenchido, janela do dia por base e período).
+Auditoria do código: todas as extrações usam a grade do SAB (CRS e TRANSFORM) e o mesmo pixel dos pedidos; ANA 100% e
+SMAP 100% no pixel certo; achado: a automática **C891 "CRIOSFERA" está na Antártida** (cadastrada como SP) e sai dos
+testes. Feito: `pesquisa/sab_v2/d37_a0.py` (fila `so=d37_a0`, disparada), P2 com o deslocamento de 2026 à parte e
+P2-área, coleta diária da previsão (`rotinas/previsao/fotografia_v2.py`) com o fluxo no **PR #33** (falta o responsável
+juntar). **Lacuna achada:** o SAB_V2 não diz como dividir o escoamento corrigido (M2r, total) entre superficial e
+subsuperficial; a regra vai ser proposta com o B5 (escoamento de base do CAMELS diário). **A escrever (ordem da emenda
+2, seção C):** M1 (automáticas, todas as variáveis), U1–U4 (SMAP diário, L4, GLDAS), T4/T5 (GLEAM, MOD16), S1/S2 (MODIS,
+GLDAS), B5, D1; F1–F3 depois de 30 emissões.
+
 **06/12 16h45: D37 emenda 1** (pedido: "tudo seja verificado com o histórico até a previsão"): cada variável em
 1961–1980, 1981–2000, 2001–2025, 2026 e previsão. Rodado no contêiner (`pesquisa/resultados_d37/HIST.md`): escoamento
 em bacias novas 1981–2018 e 2026; evapotranspiração real 1961–1979 e 1981–2018; umidade do solo 2015–2023 (o r diário
