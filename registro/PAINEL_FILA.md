@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 06/12/2026 09:23, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 06/12/2026 14:16, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -110,7 +110,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | k26_rodada3 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:05 | } |
 | k26_rodada4 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:16 | } |
 | m2_pixels | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 06:41 | **Não passa em alguma conferência: vai ao responsável com esta tabela.** |
-| m7reg_conferir | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ⏳ rodando | — | Tempo desta vez acabou (383 itens baixados agora); a próxima rodada retoma. |
+| m7reg_conferir | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ⏳ rodando | — | Tempo desta vez acabou (424 itens baixados agora); a próxima rodada retoma. |
 | m7reg_sonda | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ✅ ok | 04/12 21:40 | sonda: árvore 0,37 -> 0.37; conjunto [1; 3; 3,5] -> 2.5; [0,37; 0,5] -> 0.435: modo media |
 | metricas_completas | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 18:42 | / Precipitação (ANA telemétricas no Sul (independente); mm) / mensal / Brasil / V18E / 45 / 346 / +5.8% / 15.5% / 70.08 / 101.45 / 100.99 /  |
 | multifonte_chuva | `multifonte_chuva` | ✅ ok | 26/11 05:53 | / 1981-1990 / Norte / -1.0 / 0.96 / - / -2.8 / 0.93 / +3.7 / 0.87 / |
