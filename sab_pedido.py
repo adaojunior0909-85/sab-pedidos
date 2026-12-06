@@ -1,4 +1,7 @@
-# >>> SAB: ATENDIMENTO AUTOMÁTICO DOS PEDIDOS POR E-MAIL (rotina do GitHub Actions). Versão 2026.12.04 <<<
+# >>> SAB: ATENDIMENTO AUTOMÁTICO DOS PEDIDOS POR E-MAIL (rotina do GitHub Actions). Versão 2026.12.06 <<<
+# [2026.12.06] (decisão do responsável, 06/12/2026 ~15h50) sai a coluna antiga Chuva_Efetiva_mm (fica só
+#   Precipitacao_Efetiva_mm) e Janela_Chuva_UTC passa a se chamar Janela_Precipitacao_UTC; o dicionário avisa os nomes
+#   antigos. Nenhuma conta muda. O painel 2026.12.6 tem a mesma troca (a K16 compara as colunas).
 # [2026.12.04] (RASCUNHO para a versão coordenada da V1.8; decisão 10 do responsável, 03/12/2026 09h42) "chuva" →
 #   "precipitação" nos textos do dicionário e nos grupos; coluna nova Precipitacao_Efetiva_mm e a antiga
 #   Chuva_Efetiva_mm junto, com os mesmos valores, só nesta versão (aviso no dicionário). Janela_Chuva_UTC não muda
@@ -82,7 +85,7 @@ import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 
-VERSAO_ROTINA = '2026.12.04'
+VERSAO_ROTINA = '2026.12.06'
 VERSAO_PAINEL = '2026.10.4 (revisao 18h30 de 22/10/2026)'
 
 # ------------------------------------------------------------------ parâmetros
@@ -218,10 +221,10 @@ VARIAVEIS = [
 CODIGOS = [v[0] for v in VARIAVEIS]
 # [2026.12.04, decisão 10 do responsável, 03/12/2026] "chuva" → "precipitação": a coluna Chuva_Efetiva_mm passa a se
 # chamar Precipitacao_Efetiva_mm; o nome antigo sai junto, com os mesmos valores, só nesta versão (aviso no dicionário)
-COLUNAS_ANTIGAS = {'Precipitacao_Efetiva_mm': 'Chuva_Efetiva_mm'}
+COLUNAS_ANTIGAS = {}                                # [2026.12.06] a coluna antiga Chuva_Efetiva_mm saiu
 COLUNAS_ID = ['Tipo_Dado', 'Versao_Algoritmo', 'Data_Completa', 'Ano', 'Mes', 'Dia', 'N_Ponto', 'Latitude',
               'Longitude', 'Estado', 'Municipio']
-EXTRAS_DIARIA = ['Qualidade_Pixel', 'Janela_Chuva_UTC', 'Confianca_Prazo']
+EXTRAS_DIARIA = ['Qualidade_Pixel', 'Janela_Precipitacao_UTC', 'Confianca_Prazo']
 EXTRAS_MENSAL = ['N_Dias', 'Dias_no_Mes', 'Mes_Completo']
 BANDAS_SAB = ['pr_mm', 'tmax_C', 'tmin_C', 'RH', 'et_potencial', 'et_real', 'vpd', 'rs', 'u2', 'tsolo_C',
               'tfolha_C', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm',
@@ -265,8 +268,8 @@ DICIONARIO = [
     ('Versao_Algoritmo',
      'Versao do motor que gravou o dia. V1.0: historico (umidade do solo e escoamento corrigidos pelo painel na leitura). V1.3: ETo por Penman-Monteith nos dias provisorios e na previsao. V1.4: umidade do solo do ERA5 com reamostragem bilinear e previsao GFS calibrada por faixa de prazo. V1.5: so rodadas GFS 00Z completas, matriz GFS V2.1, mascara de 2025-12-31 e Confianca_Prazo nos dias GFS. No arquivo mensal, as versoes presentes no mes.',
      '-'),
-    ('Janela_Chuva_UTC',
-     'CSV diario. Janela de acumulo da precipitacao do dia, em UTC. 12-12 UTC (D-1 a D): BR-DWGD (historico), de 12 UTC do dia anterior a 12 UTC do dia (9 h a 9 h de Brasilia). 00-24 UTC: ERA5 e GFS, dia civil em UTC (21 h do dia anterior a 21 h do dia em Brasilia). Os valores nao sao ajustados entre as janelas.',
+    ('Janela_Precipitacao_UTC',
+     'CSV diario. Janela de acumulo da precipitacao do dia, em UTC. 12-12 UTC (D-1 a D): BR-DWGD (historico), de 12 UTC do dia anterior a 12 UTC do dia (9 h a 9 h de Brasilia). 00-24 UTC: ERA5 e GFS, dia civil em UTC (21 h do dia anterior a 21 h do dia em Brasilia). Os valores nao sao ajustados entre as janelas. Ate a versao 2026.12.04 esta coluna se chamava Janela_Chuva_UTC.',
      '-'),
     ('Filtro_ENSO',
      'Fenomeno escolhido no filtro ENSO do pedido, ou Sem filtro. Com filtro, o arquivo traz so os meses do passado em que ele ocorreu (meses com Fonte_ENSO CPC ou Estimativa_OISST); os dias de previsao entram sempre. As colunas ENSO vem em todo pedido por e-mail.',
@@ -311,16 +314,13 @@ DICIONARIO = [
      'CSV diario. Classe do pixel na mascara de qualidade: A = SAB igual ao BR-DWGD; B = lagoas e estuarios onde o motor V1.0 descartou o BR-DWGD (desde o painel 2026.11.1 os dias de 1961 a 2025 saem com o BR-DWGD em precipitacao, temperaturas, UR, VPD, ETo, radiacao e vento, corrigidos na leitura); C = sem BR-DWGD, preenchido com ERA5, centro do pixel no Brasil (desde 2026.11.1 a radiacao dos dias de 1961 a 2025 e limitada a de ceu claro, FAO-56). Com a mascara, os pixels sem BR-DWGD com centro fora do Brasil (borda) ficam fora do CSV. Vazia se o pixel nao tem classe ou se a mascara ainda nao existe.',
      '-'),
     ('Precipitacao_mm',
-     'Volume total de precipitacao no periodo. A janela de acumulo de cada dia esta na coluna Janela_Chuva_UTC. VALIDACAO COM PLUVIOMETROS (29/11/2026): de 1961 a 2025 a precipitacao e a do BR-DWGD, interpolada de pluviometros; 1.279 pluviometros da ANA com serie estavel confirmam o BR-DWGD tambem em 2020-2024 (diferenca de -0,6%). Desde 2020, produtos de satelite e reanalise (CHIRPS, IMERG, PERSIANN, ERA5-Land, TerraClimate) ficam de 7% a 11% abaixo desses pluviometros: em comparacoes com essas bases a partir de 2020 o SAB sai mais chuvoso por esse motivo, nao por erro do SAB. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: precipitacao abaixo dos pluviometros da ANA (cerca de -5% no Brasil, -16% no Nordeste e -12% no Centro-Oeste; 1.964 pluviometros, jan-ago/2026); a correcao esta em teste e, quando gravada, aparece em Versao_Algoritmo.',
+     'Volume total de precipitacao no periodo. A janela de acumulo de cada dia esta na coluna Janela_Precipitacao_UTC. VALIDACAO COM PLUVIOMETROS (29/11/2026): de 1961 a 2025 a precipitacao e a do BR-DWGD, interpolada de pluviometros; 1.279 pluviometros da ANA com serie estavel confirmam o BR-DWGD tambem em 2020-2024 (diferenca de -0,6%). Desde 2020, produtos de satelite e reanalise (CHIRPS, IMERG, PERSIANN, ERA5-Land, TerraClimate) ficam de 7% a 11% abaixo desses pluviometros: em comparacoes com essas bases a partir de 2020 o SAB sai mais chuvoso por esse motivo, nao por erro do SAB. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: precipitacao abaixo dos pluviometros da ANA (cerca de -5% no Brasil, -16% no Nordeste e -12% no Centro-Oeste; 1.964 pluviometros, jan-ago/2026); a correcao esta em teste e, quando gravada, aparece em Versao_Algoritmo.',
      'mm'),
     ('(formato dos numeros)',
      'CSV em UTF-8, separado por virgula, com PONTO decimal (ex.: 18.40); celula vazia = sem dado. No Excel em portugues, NAO abra com duplo clique: Dados > Obter Dados > De Texto/CSV; Origem do arquivo 65001: Unicode (UTF-8); Delimitador Virgula; Deteccao de tipo de dados: Nao detectar tipos de dados; Transformar Dados; selecione as colunas numericas > botao direito > Alterar Tipo > Usando a Localidade > Numero Decimal, Ingles (Estados Unidos); Fechar e Carregar. Ou peca o formato Excel (.xlsx), que ja vem com os numeros prontos.',
      '-'),
     ('Precipitacao_Efetiva_mm',
-     'INDICE NAO VALIDADO: precipitacao menos o escoamento superficial (minimo zero). Herda a incerteza do escoamento (auditoria E3: fator do SMAP acima de 5 em ate 60% dos pixels na seca). Nao e medida da precipitacao que infiltrou. ATENCAO nos dias de 1961 a 2025: a precipitacao e a observada (BR-DWGD) e o escoamento e do modelo ERA5-Land, que responde a precipitacao do proprio modelo; por isso, dia a dia, o escoamento pode passar da precipitacao e a precipitacao efetiva sair 0 mesmo em dia com precipitacao (auditoria K26: 1,1% dos dias com precipitacao de 5 mm ou mais, em 1981-1990). Use em somas mensais ou maiores, nao dia a dia.',
-     'mm'),
-    ('Chuva_Efetiva_mm',
-     'NOME ANTIGO da coluna Precipitacao_Efetiva_mm (mesmos valores), mantido so nesta versao (2026.12.04) para quem ja usa os arquivos. Na proxima versao sai: troque para Precipitacao_Efetiva_mm.',
+     'INDICE NAO VALIDADO: precipitacao menos o escoamento superficial (minimo zero). Herda a incerteza do escoamento (auditoria E3: fator do SMAP acima de 5 em ate 60% dos pixels na seca). Nao e medida da precipitacao que infiltrou. ATENCAO nos dias de 1961 a 2025: a precipitacao e a observada (BR-DWGD) e o escoamento e do modelo ERA5-Land, que responde a precipitacao do proprio modelo; por isso, dia a dia, o escoamento pode passar da precipitacao e a precipitacao efetiva sair 0 mesmo em dia com precipitacao (auditoria K26: 1,1% dos dias com precipitacao de 5 mm ou mais, em 1981-1990). Use em somas mensais ou maiores, nao dia a dia. Ate a versao 2026.12.04 esta coluna se chamava Chuva_Efetiva_mm.',
      'mm'),
     ('Runoff_Superficial_mm',
      'INDICE NAO VALIDADO de escoamento superficial (enxurrada). Auditoria E3: fator do SMAP acima de 5 em ate 60% dos pixels na seca. ATENCAO nos dias de 1961 a 2025: o escoamento vem do modelo ERA5-Land (que responde a precipitacao do proprio modelo) e a precipitacao e a observada (BR-DWGD); dia a dia eles nao batem: o escoamento passa da precipitacao do dia em cerca de 29% dos pixel-dias (auditoria K26, 1981-1990), mas no total e cerca de 21% da precipitacao. Use em somas mensais ou maiores, nao dia a dia. De 2026 em diante, precipitacao e escoamento vem da mesma fonte (0,5% dos pixel-dias).',
@@ -1194,7 +1194,7 @@ def linhas_diarias(ic, grade, bandas, escala, enso=None):
         extra = props_enso(img, enso) if enso else {}
         return img.select(bandas).reduceRegions(collection=grade, reducer=_redutor_media(bandas), scale=escala).map(
             lambda f: f.set({'Data': data, 'Tipo_Dado': tipo, 'Versao_Algoritmo': alg,
-                             'Janela_Chuva_UTC': janela, 'Confianca_Prazo': conf}).set(extra))
+                             'Janela_Precipitacao_UTC': janela, 'Confianca_Prazo': conf}).set(extra))
     return ic.map(por_dia).flatten()
 
 
