@@ -105,3 +105,62 @@ Regras das partes novas (as mesmas da seção 4):
    resultado sai como "coleta em andamento". A coleta é uma rotina diária nova (na `main`, por PR).
 6. **Decisão final:** uma correção é "pronta" no SAB_V2 só se for "pronta" (ou "pronta com aviso") **em todos os
    períodos que têm verdade**; se piorar em um período, ela vale só nos outros e o motivo fica escrito.
+
+## Emenda 2 (06/12/2026, 17h05, Brasília): as 20 variáveis, todas as fontes e o alinhamento de pixel e de dia
+Pedido do responsável (06/12, ~17h): "Pode" (emenda 2 e PR da coleta da previsão) e "quero saber se as conferências
+estão seguindo as regras de ajuste do tamanho do pixel, alinhamento dos pixels e etc, tudo que fique o mais auditado
+possível, corrigido e pronto para o v2". Fixada antes de rodar as partes novas (o P1 e o P2 ainda não começaram).
+
+### A. Regras de alinhamento (valem para todas as conferências, velhas e novas)
+Auditoria do código feita antes desta emenda: todas as extrações leem o SAB na grade dele (`sp.CRS`, `sp.TRANSFORM`,
+0,1°, origem 73,9° O / 5,4° N), o ponto cai no pixel que o contém (o mesmo do painel e dos pedidos), os pixels do
+litoral sem dado são preenchidos pela média dos vizinhos 3 × 3 (igual à rotina de pedidos) e as bacias usam a média
+ponderada pela área do pixel dentro do polígono. Ficam como regra:
+1. **Pixel:** o valor do SAB é sempre o do pixel de 0,1° que contém o ponto (`lin = ⌊(5,4 − lat) ÷ Δ⌋`,
+   `col = ⌊(lon + 73,9) ÷ Δ⌋`, Δ = 0,0999985°). Bacia: média ponderada pela área. Nenhuma interpolação.
+2. **Outra resolução (verdade em grade):** a verdade é levada à grade do SAB pela **média da área do pixel** (MODIS 1 km,
+   SMAP 9 km com a média dos pixels que tocam o pixel do SAB) ou o SAB é levado à grade da verdade pela média (GLDAS
+   0,25°, GLEAM 0,1°/0,25°); nunca um pixel de 1 km contra um de 11 km.
+3. **Representatividade (ponto × área):** um pluviômetro vê um ponto; o pixel, 120 km². Por isso a cauda (erro do
+   p99) também é medida contra a **média dos postos do mesmo pixel** onde há ≥ 3 postos da ANA no pixel (o "P2-área");
+   uma correção da cauda que só melhora contra o ponto e piora contra a área fica com aviso.
+4. **Altitude:** em temperaturas, umidade relativa do ar, déficit de pressão de vapor e evapotranspiração de referência,
+   cada estação recebe a diferença entre a altitude dela e a altitude média do pixel (SRTM); os resultados saem também
+   por faixa de diferença (< 100 m, 100–300 m, > 300 m). Não se corrige o observado (a correção pelo gradiente de
+   −6,5 °C/km só aparece como sensibilidade).
+5. **Litoral e pixel preenchido:** estação cujo pixel não tem dado próprio (preenchido pela média dos vizinhos) sai
+   marcada e as medidas saem com e sem ela.
+6. **Mais de uma estação no pixel:** entra cada uma (unidade = estação), e o número por pixel fica registrado.
+7. **Dia:** cada fonte com a janela dela (BR-DWGD e postos: dia de 12 a 12 UTC, ~9h a 9h de Brasília; ERA5-Land e GFS:
+   0 a 24 UTC; automáticas: horas somadas de 12 a 12 UTC, máxima e mínima no mesmo dia; SMAP: passagem da manhã). O
+   deslocamento (−1, 0, +1 dia) é escolhido pela maior correlação mediana **em cada base e período separados**
+   (histórico BR-DWGD e 2026 ERA5-Land têm janelas diferentes) e fica escrito.
+8. **Unidades e fatores de escala** conferidos contra o dicionário do SAB em cada fonte (teste sintético).
+9. **A0, auditoria do alinhamento (fila, só leitura):** para cada conjunto de estações, postos, pontos e bacias: pixel
+   recalculado = pixel usado, distância ao centro do pixel, pixel preenchido ou não, estações por pixel, diferença de
+   altitude. Sai em `pesquisa/resultados_d37/A0_ALINHAMENTO.md`; achado que muda um resultado manda refazer aquele teste.
+
+### B. As 20 variáveis do dicionário, cada uma com todas as fontes que existem
+| Variável | Verdade (independente em negrito) | Teste |
+|---|---|---|
+| precipitação | **pluviômetros da ANA** 1961–2026, **automáticas do INMET** 2000–2026, convencionais (D23) | P1, P2, P2-área |
+| precipitação efetiva, déficit hídrico, amplitude térmica | calculadas das corrigidas: regras físicas (efetiva ≤ precipitação, déficit = ETo − ET real ≥ 0, amplitude = máx − mín ≥ 0) em 100% dos pares, e as métricas herdadas | D1 |
+| escoamento total | **vazão de 512 bacias** 1961–2026 | B1–B4 |
+| escoamento superficial × subsuperficial | **escoamento de base da vazão diária do CAMELS-BR** (filtro de Lyne-Hollick, α = 0,925, 3 passagens) | B5 |
+| evapotranspiração real | **balanço das bacias**; GLEAM v3/v4 (mensal) e MOD16 (8 dias) como referências | T1–T4 |
+| transpiração | GLEAM (transpiração) | T5 |
+| umidade do solo 0–5 cm | **SMAP L3 diário 2015–2026** (todos os dias, não só o dia 15); GLDAS 1961–2014 (anomalias) | U1–U3 |
+| umidade do solo 0–100 cm | SMAP L4 zona das raízes 2015–2026; GLDAS 1961–2014 (anomalias) | U4 |
+| temperatura máxima e mínima do ar, umidade relativa do ar, déficit de pressão de vapor, radiação solar, velocidade do vento a 2 m, evapotranspiração de referência | **automáticas do INMET 2000–2026** (todas as variáveis horárias dos ZIPs do Drive), convencionais 1961–2026 (D23; independentes só em 2026), as 6 bases do D23 | M1 |
+| temperatura do solo | GLDAS (camada 0–10 cm), MODIS (superfície, sensibilidade) | S1 |
+| temperatura da folha | **MODIS LST** (AppEEARS, levado à média do pixel), GLDAS (temperatura média da superfície) | S2 |
+| previsão (as 20) | **pluviômetros e vazão telemétricos da ANA**, SMAP L3, automáticas do INMET (quando o Drive tiver o mês), e o dia que depois vira ERA5 | F1–F3 (coleta diária, ≥ 30 emissões) |
+
+Para as variáveis sem correção no SAB_V2 a régua é a mesma, mas o resultado é **como estão** (o atual) e entra no selo
+de confiança do dicionário; se alguma piorar no tempo (degrau) ou passar dos limites físicos, vira achado com protocolo
+próprio (como o D10). Nenhuma variável fica sem linha na matriz: sem verdade, a célula diz "sem verdade" e por quê.
+
+### C. Ordem (um pedido por vez na fila)
+A0 → P1 → P2 (com P2-área e o deslocamento por período) → M1 (automáticas, todas as variáveis) → U1–U4 (SMAP diário,
+L4, GLDAS) → T4/T5 (GLEAM, MOD16) → S1/S2 → B5 (CAMELS diário) → D1 → coleta da previsão (PR) → F1–F3 depois de 30
+emissões. O resumo final é refeito a cada parte.
