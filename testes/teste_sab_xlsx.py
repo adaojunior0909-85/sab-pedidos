@@ -20,7 +20,7 @@ def confere(cond, msg):
 
 
 CSV = ('Tipo_Dado,Versao_Algoritmo,Data_Completa,Ano,Mes,Dia,N_Ponto,Latitude,Longitude,Estado,Municipio,'
-       'Precipitacao_mm,Umidade_Volumetrica_Solo_0_5cm_m3_m3,Qualidade_Pixel,Janela_Chuva_UTC,Confianca_Prazo,'
+       'Precipitacao_mm,Umidade_Volumetrica_Solo_0_5cm_m3_m3,Qualidade_Pixel,Janela_Precipitacao_UTC,Confianca_Prazo,'
        'Fase_ENSO,RONI_Trimestre_C,Trimestre_CPC,Fonte_ENSO\n'
        'Historico_Observado,V1.0,2023-01-01,2023,01,01,Ponto_00001,-26.74951,-51.45034,Parana,Estado_Completo,'
        '18.40,0.405,A,12-12 UTC (D-1 a D),,La Nina,-0.6,DJF,CPC\n'
@@ -30,7 +30,7 @@ CSV = ('Tipo_Dado,Versao_Algoritmo,Data_Completa,Ano,Mes,Dia,N_Ponto,Latitude,Lo
 print('[tipos das colunas]')
 confere(sx.tipo_da_coluna('Precipitacao_mm') == 'numero' and sx.tipo_da_coluna('Latitude') == 'numero', 'números')
 confere(sx.tipo_da_coluna('Ano') == 'inteiro' and sx.tipo_da_coluna('Data_Completa') == 'data', 'inteiros e datas')
-confere(sx.tipo_da_coluna('Trimestre_CPC') == 'texto' and sx.tipo_da_coluna('Janela_Chuva_UTC') == 'texto' and
+confere(sx.tipo_da_coluna('Trimestre_CPC') == 'texto' and sx.tipo_da_coluna('Janela_Precipitacao_UTC') == 'texto' and
         sx.tipo_da_coluna('N_Ponto') == 'texto', 'textos continuam texto')
 confere(sx.tipo_da_coluna('RONI_Trimestre_C') == 'numero' and sx.CASAS['RONI_Trimestre_C'] == 1, 'RONI com 1 casa')
 
@@ -51,7 +51,7 @@ try:
     confere(v['Umidade_Volumetrica_Solo_0_5cm_m3_m3'].number_format == '0.000', 'umidade com 3 casas')
     confere(v['Latitude'].value == -26.74951 and v['Ano'].value == 2023 and v['Mes'].value == 1, 'coordenadas e inteiros')
     confere(v['Data_Completa'].value.year == 2023 and v['Data_Completa'].number_format == 'dd/mm/yyyy', 'data como data')
-    confere(v['Janela_Chuva_UTC'].value == '12-12 UTC (D-1 a D)' and v['RONI_Trimestre_C'].value == -0.6, 'texto e RONI')
+    confere(v['Janela_Precipitacao_UTC'].value == '12-12 UTC (D-1 a D)' and v['RONI_Trimestre_C'].value == -0.6, 'texto e RONI')
     v2 = {cab[j - 1]: ws.cell(3, j).value for j in range(1, len(cab) + 1)}
     confere(v2['Precipitacao_mm'] is None and v2['RONI_Trimestre_C'] == '-' and v2['Estado'] == 'São José',
             'vazio fica vazio, "-" fica texto, acentos preservados (UTF-8)')

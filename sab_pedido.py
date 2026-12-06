@@ -1,4 +1,12 @@
-# >>> SAB: ATENDIMENTO AUTOMÁTICO DOS PEDIDOS POR E-MAIL (rotina do GitHub Actions). Versão 2026.12.01 <<<
+# >>> SAB: ATENDIMENTO AUTOMÁTICO DOS PEDIDOS POR E-MAIL (rotina do GitHub Actions). Versão 2026.12.06 <<<
+# [2026.12.06] (decisão do responsável, 06/12/2026 ~15h50) sai a coluna antiga Chuva_Efetiva_mm (fica só
+#   Precipitacao_Efetiva_mm, e o dicionário avisa o nome antigo) e sai a coluna Janela_Chuva_UTC do CSV diário (a janela de
+#   acumulo de cada dia fica só documentada no GitHub: entrega/JANELA_DA_PRECIPITACAO.md). Nenhuma conta muda. O painel
+#   2026.12.6 tem a mesma troca (a K16 compara as colunas).
+# [2026.12.04] (RASCUNHO para a versão coordenada da V1.8; decisão 10 do responsável, 03/12/2026 09h42) "chuva" →
+#   "precipitação" nos textos do dicionário e nos grupos; coluna nova Precipitacao_Efetiva_mm e a antiga
+#   Chuva_Efetiva_mm junto, com os mesmos valores, só nesta versão (aviso no dicionário). Janela_Chuva_UTC não muda
+#   de nome. O painel precisa da mesma troca na versão coordenada (a K16 compara as colunas com as do painel).
 # =========================================================================================
 # O QUE FAZ
 #   Recebe UM pedido (painel SAB ou formulário -> Apps Script -> GitHub) e manda o Earth Engine exportar os
@@ -78,7 +86,7 @@ import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 
-VERSAO_ROTINA = '2026.12.01'
+VERSAO_ROTINA = '2026.12.06'
 VERSAO_PAINEL = '2026.10.4 (revisao 18h30 de 22/10/2026)'
 
 # ------------------------------------------------------------------ parâmetros
@@ -192,10 +200,10 @@ FORMATOS = {'csv': 'CSV', 'xlsx': 'Excel (.xlsx)', 'ambos': 'CSV e Excel (.xlsx)
 
 # código -> (coluna do CSV, banda, casas decimais, grupo), na ORDEM das colunas do painel
 VARIAVEIS = [
-    ('pr', 'Precipitacao_mm', 'pr_mm', 2, 'Chuva e escoamento'),
-    ('ce', 'Chuva_Efetiva_mm', 'chuva_efetiva', 2, 'Chuva e escoamento'),
-    ('rsup', 'Runoff_Superficial_mm', 'runoff_sup_mm', 2, 'Chuva e escoamento'),
-    ('rsub', 'Runoff_Subsuperficial_mm', 'runoff_sub_mm', 2, 'Chuva e escoamento'),
+    ('pr', 'Precipitacao_mm', 'pr_mm', 2, 'Precipitação e escoamento'),
+    ('ce', 'Precipitacao_Efetiva_mm', 'chuva_efetiva', 2, 'Precipitação e escoamento'),
+    ('rsup', 'Runoff_Superficial_mm', 'runoff_sup_mm', 2, 'Precipitação e escoamento'),
+    ('rsub', 'Runoff_Subsuperficial_mm', 'runoff_sub_mm', 2, 'Precipitação e escoamento'),
     ('tmax', 'Temperatura_Maxima_C', 'tmax_C', 2, 'Temperatura'),
     ('tmin', 'Temperatura_Minima_C', 'tmin_C', 2, 'Temperatura'),
     ('amp', 'Amplitude_Termica_C', 'amplitude_diaria', 2, 'Temperatura'),
@@ -212,9 +220,12 @@ VARIAVEIS = [
     ('us5', 'Umidade_Volumetrica_Solo_0_5cm_m3_m3', 'soil_moisture_0_5cm_m3_m3', 3, 'Umidade do solo'),
     ('us100', 'Umidade_Volumetrica_Solo_0_100cm_m3_m3', 'soil_moisture_0_100cm_m3_m3', 3, 'Umidade do solo')]
 CODIGOS = [v[0] for v in VARIAVEIS]
+# [2026.12.04, decisão 10 do responsável, 03/12/2026] "chuva" → "precipitação": a coluna Chuva_Efetiva_mm passa a se
+# chamar Precipitacao_Efetiva_mm; o nome antigo sai junto, com os mesmos valores, só nesta versão (aviso no dicionário)
+COLUNAS_ANTIGAS = {}                                # [2026.12.06] a coluna antiga Chuva_Efetiva_mm saiu
 COLUNAS_ID = ['Tipo_Dado', 'Versao_Algoritmo', 'Data_Completa', 'Ano', 'Mes', 'Dia', 'N_Ponto', 'Latitude',
               'Longitude', 'Estado', 'Municipio']
-EXTRAS_DIARIA = ['Qualidade_Pixel', 'Janela_Chuva_UTC', 'Confianca_Prazo']
+EXTRAS_DIARIA = ['Qualidade_Pixel', 'Confianca_Prazo']   # [2026.12.06] a janela saiu do CSV (entrega/JANELA_DA_PRECIPITACAO.md)
 EXTRAS_MENSAL = ['N_Dias', 'Dias_no_Mes', 'Mes_Completo']
 BANDAS_SAB = ['pr_mm', 'tmax_C', 'tmin_C', 'RH', 'et_potencial', 'et_real', 'vpd', 'rs', 'u2', 'tsolo_C',
               'tfolha_C', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm',
@@ -253,13 +264,10 @@ COLUNAS_MANIFESTO = ['Pedido', 'Status', 'Motivo', 'Arquivo', 'Linhas_Esperadas'
 # (formato dos numeros); entrou Fonte_ENSO.
 DICIONARIO = [
     ('Tipo_Dado',
-     'Origem do dia: Historico_Observado (BR-DWGD), Provisorio_ERA5 (reanalise calibrada), Previsao_GFS (previsao calibrada), Previsao_GFS_Parcial (dia com rodada GFS incompleta: chuva, radiacao solar, ETo e as colunas que dependem delas ficam vazias), Sem_Dado, Desconhecido (valor de versao que o painel nao reconhece).',
+     'Origem do dia: Historico_Observado (BR-DWGD), Provisorio_ERA5 (reanalise calibrada), Previsao_GFS (previsao calibrada), Previsao_GFS_Parcial (dia com rodada GFS incompleta: precipitacao, radiacao solar, ETo e as colunas que dependem delas ficam vazias), Sem_Dado, Desconhecido (valor de versao que o painel nao reconhece).',
      '-'),
     ('Versao_Algoritmo',
      'Versao do motor que gravou o dia. V1.0: historico (umidade do solo e escoamento corrigidos pelo painel na leitura). V1.3: ETo por Penman-Monteith nos dias provisorios e na previsao. V1.4: umidade do solo do ERA5 com reamostragem bilinear e previsao GFS calibrada por faixa de prazo. V1.5: so rodadas GFS 00Z completas, matriz GFS V2.1, mascara de 2025-12-31 e Confianca_Prazo nos dias GFS. No arquivo mensal, as versoes presentes no mes.',
-     '-'),
-    ('Janela_Chuva_UTC',
-     'CSV diario. Janela de acumulo da chuva do dia, em UTC. 12-12 UTC (D-1 a D): BR-DWGD (historico), de 12 UTC do dia anterior a 12 UTC do dia (9 h a 9 h de Brasilia). 00-24 UTC: ERA5 e GFS, dia civil em UTC (21 h do dia anterior a 21 h do dia em Brasilia). Os valores nao sao ajustados entre as janelas.',
      '-'),
     ('Filtro_ENSO',
      'Fenomeno escolhido no filtro ENSO do pedido, ou Sem filtro. Com filtro, o arquivo traz so os meses do passado em que ele ocorreu (meses com Fonte_ENSO CPC ou Estimativa_OISST); os dias de previsao entram sempre. As colunas ENSO vem em todo pedido por e-mail.',
@@ -301,19 +309,19 @@ DICIONARIO = [
      'Nomes do mapa de limites FAO GAUL 2025 (5.570 municipios, os do IBGE), desde a rotina 2026.12.01 e o painel 2026.12.1; antes, o GAUL 2015 (sem acentos, sem os 65 municipios mais novos e com 53 nomes antigos, ex.: Embu, hoje Embu das Artes). Um pixel entra no municipio pelo contorno desse mapa. Pedidos com o nome antigo continuam valendo.',
      '-'),
     ('Qualidade_Pixel',
-     'CSV diario. Classe do pixel na mascara de qualidade: A = SAB igual ao BR-DWGD; B = lagoas e estuarios onde o motor V1.0 descartou o BR-DWGD (desde o painel 2026.11.1 os dias de 1961 a 2025 saem com o BR-DWGD em chuva, temperaturas, UR, VPD, ETo, radiacao e vento, corrigidos na leitura); C = sem BR-DWGD, preenchido com ERA5, centro do pixel no Brasil (desde 2026.11.1 a radiacao dos dias de 1961 a 2025 e limitada a de ceu claro, FAO-56). Com a mascara, os pixels sem BR-DWGD com centro fora do Brasil (borda) ficam fora do CSV. Vazia se o pixel nao tem classe ou se a mascara ainda nao existe.',
+     'CSV diario. Classe do pixel na mascara de qualidade: A = SAB igual ao BR-DWGD; B = lagoas e estuarios onde o motor V1.0 descartou o BR-DWGD (desde o painel 2026.11.1 os dias de 1961 a 2025 saem com o BR-DWGD em precipitacao, temperaturas, UR, VPD, ETo, radiacao e vento, corrigidos na leitura); C = sem BR-DWGD, preenchido com ERA5, centro do pixel no Brasil (desde 2026.11.1 a radiacao dos dias de 1961 a 2025 e limitada a de ceu claro, FAO-56). Com a mascara, os pixels sem BR-DWGD com centro fora do Brasil (borda) ficam fora do CSV. Vazia se o pixel nao tem classe ou se a mascara ainda nao existe.',
      '-'),
     ('Precipitacao_mm',
-     'Volume total de chuva no periodo. A janela de acumulo de cada dia esta na coluna Janela_Chuva_UTC. VALIDACAO COM PLUVIOMETROS (29/11/2026): de 1961 a 2025 a chuva e a do BR-DWGD, interpolada de pluviometros; 1.279 pluviometros da ANA com serie estavel confirmam o BR-DWGD tambem em 2020-2024 (diferenca de -0,6%). Desde 2020, produtos de satelite e reanalise (CHIRPS, IMERG, PERSIANN, ERA5-Land, TerraClimate) ficam de 7% a 11% abaixo desses pluviometros: em comparacoes com essas bases a partir de 2020 o SAB sai mais chuvoso por esse motivo, nao por erro do SAB. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: chuva abaixo dos pluviometros da ANA (cerca de -5% no Brasil, -16% no Nordeste e -12% no Centro-Oeste; 1.964 pluviometros, jan-ago/2026); a correcao esta em teste e, quando gravada, aparece em Versao_Algoritmo.',
+     'Volume total de precipitacao no periodo. VALIDACAO COM PLUVIOMETROS (29/11/2026): de 1961 a 2025 a precipitacao e a do BR-DWGD, interpolada de pluviometros; 1.279 pluviometros da ANA com serie estavel confirmam o BR-DWGD tambem em 2020-2024 (diferenca de -0,6%). Desde 2020, produtos de satelite e reanalise (CHIRPS, IMERG, PERSIANN, ERA5-Land, TerraClimate) ficam de 7% a 11% abaixo desses pluviometros: em comparacoes com essas bases a partir de 2020 o SAB sai mais chuvoso por esse motivo, nao por erro do SAB. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: precipitacao abaixo dos pluviometros da ANA (cerca de -5% no Brasil, -16% no Nordeste e -12% no Centro-Oeste; 1.964 pluviometros, jan-ago/2026); a correcao esta em teste e, quando gravada, aparece em Versao_Algoritmo.',
      'mm'),
     ('(formato dos numeros)',
      'CSV em UTF-8, separado por virgula, com PONTO decimal (ex.: 18.40); celula vazia = sem dado. No Excel em portugues, NAO abra com duplo clique: Dados > Obter Dados > De Texto/CSV; Origem do arquivo 65001: Unicode (UTF-8); Delimitador Virgula; Deteccao de tipo de dados: Nao detectar tipos de dados; Transformar Dados; selecione as colunas numericas > botao direito > Alterar Tipo > Usando a Localidade > Numero Decimal, Ingles (Estados Unidos); Fechar e Carregar. Ou peca o formato Excel (.xlsx), que ja vem com os numeros prontos.',
      '-'),
-    ('Chuva_Efetiva_mm',
-     'INDICE NAO VALIDADO: chuva menos o escoamento superficial (minimo zero). Herda a incerteza do escoamento (auditoria E3: fator do SMAP acima de 5 em ate 60% dos pixels na seca). Nao e medida da chuva que infiltrou. ATENCAO nos dias de 1961 a 2025: a chuva e a observada (BR-DWGD) e o escoamento e do modelo ERA5-Land, que responde a chuva do proprio modelo; por isso, dia a dia, o escoamento pode passar da chuva e a chuva efetiva sair 0 mesmo em dia chuvoso (auditoria K26: 1,1% dos dias com chuva de 5 mm ou mais, em 1981-1990). Use em somas mensais ou maiores, nao dia a dia.',
+    ('Precipitacao_Efetiva_mm',
+     'INDICE NAO VALIDADO: precipitacao menos o escoamento superficial (minimo zero). Herda a incerteza do escoamento (auditoria E3: fator do SMAP acima de 5 em ate 60% dos pixels na seca). Nao e medida da precipitacao que infiltrou. ATENCAO nos dias de 1961 a 2025: a precipitacao e a observada (BR-DWGD) e o escoamento e do modelo ERA5-Land, que responde a precipitacao do proprio modelo; por isso, dia a dia, o escoamento pode passar da precipitacao e a precipitacao efetiva sair 0 mesmo em dia com precipitacao (auditoria K26: 1,1% dos dias com precipitacao de 5 mm ou mais, em 1981-1990). Use em somas mensais ou maiores, nao dia a dia. Ate a versao 2026.12.04 esta coluna se chamava Chuva_Efetiva_mm.',
      'mm'),
     ('Runoff_Superficial_mm',
-     'INDICE NAO VALIDADO de escoamento superficial (enxurrada). Auditoria E3: fator do SMAP acima de 5 em ate 60% dos pixels na seca. ATENCAO nos dias de 1961 a 2025: o escoamento vem do modelo ERA5-Land (que responde a chuva do proprio modelo) e a chuva e a observada (BR-DWGD); dia a dia eles nao batem: o escoamento passa da chuva do dia em cerca de 29% dos pixel-dias (auditoria K26, 1981-1990), mas no total e cerca de 21% da chuva. Use em somas mensais ou maiores, nao dia a dia. De 2026 em diante, chuva e escoamento vem da mesma fonte (0,5% dos pixel-dias).',
+     'INDICE NAO VALIDADO de escoamento superficial (enxurrada). Auditoria E3: fator do SMAP acima de 5 em ate 60% dos pixels na seca. ATENCAO nos dias de 1961 a 2025: o escoamento vem do modelo ERA5-Land (que responde a precipitacao do proprio modelo) e a precipitacao e a observada (BR-DWGD); dia a dia eles nao batem: o escoamento passa da precipitacao do dia em cerca de 29% dos pixel-dias (auditoria K26, 1981-1990), mas no total e cerca de 21% da precipitacao. Use em somas mensais ou maiores, nao dia a dia. De 2026 em diante, precipitacao e escoamento vem da mesma fonte (0,5% dos pixel-dias).',
      'mm'),
     ('Runoff_Subsuperficial_mm',
      'INDICE NAO VALIDADO de escoamento por dentro do solo (fluxo subsuperficial). Mesma ressalva do escoamento superficial (auditoria E3).',
@@ -732,7 +740,7 @@ def colunas_do_pedido(res, cods, enso=True):
     """Selectors do CSV: identificação + variáveis pedidas (ordem do painel) + colunas de qualidade + as 6 colunas
     ENSO no fim. [2026.11.01] enso=True é o padrão do e-mail (sempre); enso=False dá as colunas do painel sem filtro
     (usado pela K16 para comparar)."""
-    numericas = [col for c, col, _, _, _ in VARIAVEIS if c in cods]
+    numericas = [x for c, col, _, _, _ in VARIAVEIS if c in cods for x in [col] + ([COLUNAS_ANTIGAS[col]] if col in COLUNAS_ANTIGAS else [])]
     return COLUNAS_ID + numericas + (EXTRAS_DIARIA if res == 'D' else EXTRAS_MENSAL) + (COLUNAS_ENSO if enso else [])
 
 
@@ -1178,13 +1186,12 @@ def linhas_diarias(ic, grade, bandas, escala, enso=None):
                               'provisoria_gfs': 'Previsao_GFS', 'provisoria_gfs_incompleta': 'Previsao_GFS_Parcial',
                               'falha_latencia_gfs': 'Sem_Dado'}).get(versao, 'Desconhecido')
         alg = ee.Algorithms.If(img.propertyNames().contains('versao_algoritmo'), img.get('versao_algoritmo'), 'V1.0')
-        janela = ee.Algorithms.If(versao.equals('definitiva'), '12-12 UTC (D-1 a D)', '00-24 UTC')
         conf = ee.Algorithms.If(img.propertyNames().contains('Confianca_Prazo'), img.get('Confianca_Prazo'), '')
         data = ee.Date(img.get('system:time_start')).format('YYYY-MM-dd')
         extra = props_enso(img, enso) if enso else {}
         return img.select(bandas).reduceRegions(collection=grade, reducer=_redutor_media(bandas), scale=escala).map(
             lambda f: f.set({'Data': data, 'Tipo_Dado': tipo, 'Versao_Algoritmo': alg,
-                             'Janela_Chuva_UTC': janela, 'Confianca_Prazo': conf}).set(extra))
+                             'Confianca_Prazo': conf}).set(extra))
     return ic.map(por_dia).flatten()
 
 
@@ -1244,6 +1251,8 @@ def formatar(fc, cods, extras):
                  'N_Ponto': f.get('ID_Ponto'), 'Estado': f.get('Estado'), 'Municipio': f.get('Municipio')}
         for col, banda, casas in numericas:
             props[col] = valor(banda, casas)
+            if col in COLUNAS_ANTIGAS:                      # [2026.12.04] nome antigo, mesmos valores
+                props[COLUNAS_ANTIGAS[col]] = props[col]
         for col in extras:
             props[col] = d.get(col, '')
         return ee.Feature(None, props)
