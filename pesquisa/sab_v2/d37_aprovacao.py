@@ -27,7 +27,9 @@ for p in (AQUI, PESQ, RAIZ, os.path.join(PESQ, 'cascata'), os.path.join(PESQ, 'c
 SAIDA = os.path.join(PESQ, 'resultados_d37')
 BRT = timezone(timedelta(hours=-3))
 SEMENTE = 20261206
-N_BOOT = 1000
+N_BOOT = 2000                     # emenda 4: 2.000 sorteios por blocos de 2° × 2°
+BLOCO_GRAUS = 2.0
+LIMIARES = (1, 10, 20, 50)        # emenda 4, item 4 (mm/dia)
 REG = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul']
 CLIMAS = ['semiárido', 'subúmido seco', 'subúmido úmido', 'úmido', 'muito úmido']
 ESTACAO_DO_MES = {12: 'DJF', 1: 'DJF', 2: 'DJF', 3: 'MAM', 4: 'MAM', 5: 'MAM', 6: 'JJA', 7: 'JJA', 8: 'JJA',
@@ -38,7 +40,10 @@ QUADRO = {'abs_vies_pct': ('|viés| %', 3.0, True, False), 'kge': ('KGE', 0.05, 
           'nse': ('NSE', 0.05, False, False), 'r': ('r', 0.02, False, False), 'mae': ('MAE', 0.05, True, True),
           'rmse': ('RMSE', 0.05, True, True), 'abs_vies': ('|viés| (unidade)', 0.005, True, False),
           'ubrmse': ('ubRMSE', 0.005, True, False), 'p99': ('erro do p99 %', 3.0, True, False),
-          'pod': ('detecção ≥ 1 mm %', 3.0, False, False), 'far': ('alarme falso ≥ 1 mm %', 3.0, True, False)}
+          'pod': ('detecção ≥ 1 mm %', 3.0, False, False), 'far': ('alarme falso ≥ 1 mm %', 3.0, True, False),
+          'ets': ('ETS ≥ 1 mm', 0.02, False, False), 'ets10': ('ETS ≥ 10 mm', 0.02, False, False),
+          'ets20': ('ETS ≥ 20 mm', 0.02, False, False), 'ets50': ('ETS ≥ 50 mm', 0.02, False, False),
+          'rx1day': ('erro do Rx1day %', 3.0, True, False), 'r95p': ('erro do R95p %', 3.0, True, False)}
 COLS = ['n', 'media_obs', 'media_sab', 'vies', 'vies_pct', 'mae', 'rmse', 'ubrmse', 'r', 'r2', 'beta', 'gama', 'kge', 'nse']
 
 
@@ -47,7 +52,7 @@ def agora():
 
 
 # ================================================================ métricas a partir de somas (exatas, sem guardar pares)
-SOMAS = ['n', 'se', 'sx', 'see', 'sxx', 'sex', 'sad', 'eo', 'xo', 'ex']
+SOMAS = ['n', 'se', 'sx', 'see', 'sxx', 'sex', 'sad', 'eo', 'xo', 'ex'] + [f'{k}{t}' for t in LIMIARES[1:] for k in ('eo', 'xo', 'ex')]
 
 
 def somas(E, X, lote=400):
@@ -63,8 +68,10 @@ def somas(E, X, lote=400):
         out['se'][s], out['sx'][s] = e.sum(1), x.sum(1)
         out['see'][s], out['sxx'][s], out['sex'][s] = (e * e).sum(1), (x * x).sum(1), (e * x).sum(1)
         out['sad'][s] = np.abs(x - e).sum(1)
-        eo, xo = ok & (e >= 1), ok & (x >= 1)
-        out['eo'][s], out['xo'][s], out['ex'][s] = eo.sum(1), xo.sum(1), (eo & xo).sum(1)
+        for t in LIMIARES:
+            eo, xo = ok & (e >= t), ok & (x >= t)
+            k = '' if t == 1 else str(t)
+            out['eo' + k][s], out['xo' + k][s], out['ex' + k][s] = eo.sum(1), xo.sum(1), (eo & xo).sum(1)
     return pd.DataFrame(out)
 
 
@@ -88,6 +95,13 @@ def metricas_de_somas(S, minimo=1):
             'kge': 1 - np.sqrt((r - 1) ** 2 + (beta - 1) ** 2 + (gama - 1) ** 2),
             'nse': 1 - mse / vo,
             'pod': 100 * S.ex / S.eo, 'far': 100 * (S.xo - S.ex) / S.xo})
+        for t in LIMIARES:                      # ETS (Gilbert): acerto descontado o acaso, Wilks (2011)
+            k = '' if t == 1 else str(t)
+            if 'eo' + k not in S:
+                continue
+            h, m_, fa = S['ex' + k], S['eo' + k] - S['ex' + k], S['xo' + k] - S['ex' + k]
+            hr = S['eo' + k] * S['xo' + k] / n
+            out['ets' + k] = ((h - hr) / (h + m_ + fa - hr)).to_numpy(float)
     out['abs_vies_pct'] = out.vies_pct.abs()
     out['abs_vies'] = out.vies.abs()
     out = out.replace([np.inf, -np.inf], np.nan)
@@ -131,26 +145,135 @@ def erro_p99(E, X, minimo=100):
     return out
 
 
+def qc_precipitacao(E):
+    """Emenda 4, item 9: tira valores < 0 ou > 500 mm/dia e o mesmo valor ≠ 0 repetido ≥ 10 dias seguidos.
+    Muda a matriz no lugar quando ela já é float32 (as do P2 são grandes)."""
+    E = np.asarray(E, dtype=np.float32)
+    n_fora = n_rep = 0
+    for k in range(len(E)):
+        v = E[k]
+        fora = np.isfinite(v) & ((v < 0) | (v > 500))
+        if fora.any():
+            n_fora += int(fora.sum())
+            v[fora] = np.nan
+        ok = np.isfinite(v) & (v != 0)
+        if ok.sum() < 10:
+            continue
+        mud = np.r_[True, (v[1:] != v[:-1]) | ~ok[1:] | ~ok[:-1]]
+        ini = np.flatnonzero(mud)
+        tam = np.diff(np.r_[ini, len(v)])
+        for a, t in zip(ini[(tam >= 10) & ok[ini]], tam[(tam >= 10) & ok[ini]]):
+            v[a:a + t] = np.nan
+            n_rep += int(t)
+    return E, f'{n_fora} valores fora de 0–500 mm/dia e {n_rep} em sequências de ≥ 10 dias iguais e ≠ 0 retirados'
+
+
+def extremos_etccdi(E, X, anos, min_dias=300, lote=400):
+    """Emenda 4, item 4: erro % do Rx1day (média das máximas anuais) e do R95p (total anual acima do p95 dos dias
+    ≥ 1 mm de cada série no período, como no ETCCDI), por linha. Só anos com ≥ min_dias pares válidos."""
+    anos = np.asarray(anos)
+    ini = np.r_[0, np.flatnonzero(np.diff(anos)) + 1]          # dias em ordem: um segmento por ano
+    rx, r95 = np.full(len(E), np.nan), np.full(len(E), np.nan)
+    for i in range(0, len(E), lote):
+        e = np.asarray(E[i:i + lote], float)
+        x = np.asarray(X[i:i + lote], float)
+        ok = np.isfinite(e) & np.isfinite(x)
+        e, x = np.where(ok, e, np.nan), np.where(ok, x, np.nan)
+        cnt = np.add.reduceat(ok.astype(np.int32), ini, axis=1)
+        ano_ok = cnt >= min_dias
+        with np.errstate(all='ignore'):
+            p95e = np.nanpercentile(np.where(e >= 1, e, np.nan), 95, axis=1)
+            p95x = np.nanpercentile(np.where(x >= 1, x, np.nan), 95, axis=1)
+            mo = np.maximum.reduceat(np.where(ok, e, -np.inf), ini, axis=1)
+            ms = np.maximum.reduceat(np.where(ok, x, -np.inf), ini, axis=1)
+            to = np.add.reduceat(np.where(ok & (e > p95e[:, None]), e, 0.0), ini, axis=1)
+            ts = np.add.reduceat(np.where(ok & (x > p95x[:, None]), x, 0.0), ini, axis=1)
+            na = ano_ok.sum(1)
+            m_o = np.where(ano_ok, mo, 0).sum(1) / na
+            m_s = np.where(ano_ok, ms, 0).sum(1) / na
+            t_o = np.where(ano_ok, to, 0).sum(1) / na
+            t_s = np.where(ano_ok, ts, 0).sum(1) / na
+            molhado = ((e >= 1).sum(1) >= 50) & ((x >= 1).sum(1) >= 50) & (na > 0)
+            rx[i:i + lote] = np.where(molhado & (m_o > 0), 100 * np.abs(m_s / m_o - 1), np.nan)
+            r95[i:i + lote] = np.where(molhado & (t_o > 0), 100 * np.abs(t_s / t_o - 1), np.nan)
+    return rx, r95
+
+
 # ================================================================ quadro do D35 (emendas 1 e 2) com a semente do D37
-def ic_dif_medianas(a, b, semente=SEMENTE):
+def blocos_de(U):
+    """Bloco de 2° × 2° de cada unidade (emenda 4, item 1); None quando não há coordenada."""
+    for la, lo in (('lat', 'lon'), ('gauge_lat', 'gauge_lon')):
+        if la in U and lo in U and np.isfinite(U[la].to_numpy(float)).all():
+            return (np.floor(U[la].to_numpy(float) / BLOCO_GRAUS) * 1000 + np.floor(U[lo].to_numpy(float) / BLOCO_GRAUS)).astype(int)
+    return None
+
+
+def mediana_ponderada(v, W):
+    """Mediana de v com pesos inteiros W (sorteios × unidades), vetorizada."""
+    o = np.argsort(v)
+    vs, Ws = v[o], W[:, o].astype(np.float64)
+    c = np.cumsum(Ws, axis=1)
+    tot = c[:, -1:]
+    lo = (c >= tot / 2).argmax(axis=1)
+    hi = (c > tot / 2).argmax(axis=1)
+    return 0.5 * (vs[lo] + vs[hi])
+
+
+def ic_dif_medianas(a, b, semente=SEMENTE, blocos=None):
+    """Mudança da mediana (b − a), IC 95% e p bicaudal do bootstrap. Com blocos: sorteia blocos inteiros (2.000
+    sorteios), e cada unidade pesa quantas vezes o bloco dela saiu (emenda 4, itens 1 e 3)."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     ok = np.isfinite(a) & np.isfinite(b)
     a, b = a[ok], b[ok]
     if len(a) == 0:
-        return np.nan, np.nan, np.nan, 0
-    idx = np.random.default_rng(semente).integers(0, len(a), (N_BOOT, len(a)))
-    bs = np.median(b[idx], axis=1) - np.median(a[idx], axis=1)
-    return float(np.median(b) - np.median(a)), float(np.quantile(bs, 0.025)), float(np.quantile(bs, 0.975)), len(a)
+        return np.nan, np.nan, np.nan, 0, np.nan, 0
+    rng = np.random.default_rng(semente)
+    if blocos is not None:
+        bl = np.asarray(blocos)[ok]
+        ub, inv = np.unique(bl, return_inverse=True)
+        nb = len(ub)
+        bs = []
+        for i in range(0, N_BOOT, 250):
+            k = min(250, N_BOOT - i)
+            cont = np.zeros((k, nb), np.int32)
+            sorteio = rng.integers(0, nb, (k, nb))
+            np.add.at(cont, (np.repeat(np.arange(k), nb), sorteio.ravel()), 1)
+            W = cont[:, inv]
+            bs.append(mediana_ponderada(b, W) - mediana_ponderada(a, W))
+        bs = np.concatenate(bs)
+    else:
+        nb = 0
+        idx = rng.integers(0, len(a), (N_BOOT, len(a)))
+        bs = np.median(b[idx], axis=1) - np.median(a[idx], axis=1)
+    p = min(1.0, 2 * (min((bs <= 0).sum(), (bs >= 0).sum()) + 1) / (N_BOOT + 1))
+    return (float(np.median(b) - np.median(a)), float(np.quantile(bs, 0.025)), float(np.quantile(bs, 0.975)), len(a),
+            p, nb)
 
 
-def julgar(mud, lo, hi, margem, menor, n):
+def holm(p):
+    """p ajustado por Holm (1979)."""
+    p = np.asarray(p, float)
+    out = np.full(len(p), np.nan)
+    ok = np.flatnonzero(np.isfinite(p))
+    if not len(ok):
+        return out
+    o = ok[np.argsort(p[ok])]
+    m = len(o)
+    adj = np.maximum.accumulate([(m - i) * p[j] for i, j in enumerate(o)])
+    out[o] = np.minimum(adj, 1.0)
+    return out
+
+
+def julgar(mud, lo, hi, margem, menor, n, p_holm=0.0):
+    """Emenda 4, item 3: "melhora" e "veto" exigem também o p ajustado por Holm < 0,05."""
     if n < 10:
         return 'pequeno'
     if not np.isfinite(mud):
         return 'sem dados'
     piora = mud if menor else -mud
-    ic_ruim = (lo > 0) if menor else (hi < 0)
-    ic_bom = (hi < 0) if menor else (lo > 0)
+    sig = np.isfinite(p_holm) and p_holm < 0.05
+    ic_ruim = ((lo > 0) if menor else (hi < 0)) and sig
+    ic_bom = ((hi < 0) if menor else (lo > 0)) and sig
     if piora > margem and ic_ruim:
         return 'veto'
     if piora > margem:
@@ -170,16 +293,27 @@ def estratos_de(U):
 def quadro(A, B, metricas):
     """A, B: métricas por unidade (mesma ordem; colunas regiao/clima em A) da versão atual e do SAB_V2."""
     L = []
+    bl_all = blocos_de(A)
     for tipo, valor, sel in estratos_de(A):
         for col in metricas:
+            if col not in A or col not in B:
+                continue
             nome, margem, menor, rel = QUADRO[col]
             a, b = A[col].to_numpy(float)[sel], B[col].to_numpy(float)[sel]
-            mud, lo, hi, n = ic_dif_medianas(a, b)
+            mud, lo, hi, n, p, nb = ic_dif_medianas(a, b, blocos=None if bl_all is None else bl_all[sel])
             mg = margem * abs(np.nanmedian(a)) if rel and np.isfinite(a).any() else margem
-            L.append({'estrato': tipo, 'valor': valor, 'n': n, 'metrica': nome, 'atual': float(np.nanmedian(a)) if n else np.nan,
-                      'v2': float(np.nanmedian(b)) if n else np.nan, 'mudanca': mud, 'ic_lo': lo, 'ic_hi': hi,
-                      'situacao': julgar(mud, lo, hi, mg, menor, n)})
-    return pd.DataFrame(L)
+            L.append({'estrato': tipo, 'valor': valor, 'n': n, 'blocos': nb if bl_all is not None else 'sem coordenada',
+                      'metrica': nome, 'col': col, 'atual': float(np.nanmedian(a)) if n else np.nan,
+                      'v2': float(np.nanmedian(b)) if n else np.nan, 'mudanca': mud, 'ic_lo': lo, 'ic_hi': hi, 'p': p,
+                      'margem': mg, 'menor': menor})
+    q = pd.DataFrame(L)
+    if not len(q):
+        return q
+    q['p_holm'] = np.nan
+    for col, g in q.groupby('col'):            # família de Holm: os estratos de uma métrica (emenda 4, item 3)
+        q.loc[g.index, 'p_holm'] = holm(g.p.to_numpy())
+    q['situacao'] = [julgar(r.mudanca, r.ic_lo, r.ic_hi, r.margem, r.menor, r.n, r.p_holm) for r in q.itertuples()]
+    return q.drop(columns=['col', 'margem', 'menor'])
 
 
 def recomendar(q, principal):
@@ -217,7 +351,8 @@ def conjunto(U_som, info, teste, escala, periodo, versao, minimo):
 
 def conjunto_longo(df, unidade, col_o, cols_s, teste, escala, periodo, minimo=3):
     """Para tabelas longas (bacias, pontos): devolve (linhas do conjunto, métricas por unidade de cada versão)."""
-    info = df.drop_duplicates(unidade).set_index(unidade)[[c for c in ('regiao', 'clima') if c in df]]
+    info = df.drop_duplicates(unidade).set_index(unidade)[[c for c in ('regiao', 'clima', 'lat', 'lon', 'gauge_lat', 'gauge_lon')
+                                                           if c in df]]
     us = sorted(df[unidade].unique())
     info = info.reindex(us).reset_index()
     L, PU = [], {}
@@ -225,7 +360,7 @@ def conjunto_longo(df, unidade, col_o, cols_s, teste, escala, periodo, minimo=3)
         S = pd.concat([somas(g[col_o].to_numpy()[None, :], g[cs].to_numpy()[None, :])
                        for _, g in df.groupby(unidade)], ignore_index=True)
         L += conjunto(S, info, teste, escala, periodo, versao, minimo)
-        PU[versao] = metricas_de_somas(S, minimo).assign(regiao=info.get('regiao'), clima=info.get('clima'))
+        PU[versao] = metricas_de_somas(S, minimo).assign(**{c: info[c].to_numpy() for c in info.columns if c != unidade})
     return L, PU
 
 
@@ -248,10 +383,11 @@ def tabela_conjunto(C, unidade_txt, nd=2):
 
 
 def tabela_quadro(q, nd=3):
-    L = ['| Estrato | Valor | n | Métrica | Atual | SAB_V2 | Diferença (IC 95%) | Situação |', '|---|---|---|---|---|---|---|---|']
+    L = ['| Estrato | Valor | n (blocos de 2°) | Métrica | Atual | SAB_V2 | Diferença (IC 95% por blocos) | p (Holm) | Situação |',
+         '|---|---|---|---|---|---|---|---|---|']
     for r in q.itertuples():
-        L.append(f'| {r.estrato} | {r.valor} | {r.n} | {r.metrica} | {f(r.atual, nd)} | {f(r.v2, nd)} | '
-                 f'{r.mudanca:+.{nd}f} ({r.ic_lo:+.{nd}f} a {r.ic_hi:+.{nd}f}) | {r.situacao} |')
+        L.append(f'| {r.estrato} | {r.valor} | {r.n} ({r.blocos}) | {r.metrica} | {f(r.atual, nd)} | {f(r.v2, nd)} | '
+                 f'{r.mudanca:+.{nd}f} ({r.ic_lo:+.{nd}f} a {r.ic_hi:+.{nd}f}) | {r.p_holm:.3f} | {r.situacao} |')
     return L
 
 
@@ -491,9 +627,16 @@ def parte_hist():
         L += [f'## B3. Escoamento total × vazão, bacias novas, {per} ({nb} bacias)', '',
               f'**Recomendação: {REC[f"B3 {per}"]}.**', ''] + tabela_conjunto(pd.DataFrame(C), 'mm/mês', 1) + [''] + tabela_quadro(q) + ['']
     # ---- B4: 2026 (D33; o SAB_V1 de 2026 já é a V1.8 = M0)
-    q4 = pd.read_csv(os.path.join(PESQ, 'resultados_sab_v2', 'TRATAMENTO_M2r.csv')).rename(columns={'antes': 'atual', 'depois': 'v2'})
-    q4['estrato'] = q4.estrato.replace({'regiao': 'região'})
-    q4 = q4[['estrato', 'valor', 'n', 'metrica', 'atual', 'v2', 'mudanca', 'ic_lo', 'ic_hi', 'situacao']]
+    # emenda 4: refeito por bacia com blocos de 2° e Holm (antes vinha pronto do TRATAMENTO_M2r.csv)
+    b4 = pd.read_csv(os.path.join(PESQ, 'resultados_d12', 'd33_bacias_2026.csv'))
+    cb = pd.read_csv(os.path.join(PESQ, 'dados', 'camels', 'bacias.csv')).rename(columns={'gauge_id': 'id'})
+    b4 = com_estratos(b4.drop(columns=[c for c in ('gauge_lat', 'gauge_lon') if c in b4]))
+    if b4.gauge_lat.isna().any():
+        b4 = b4.drop(columns=['gauge_lat', 'gauge_lon']).merge(cb[['id', 'gauge_lat', 'gauge_lon']], on='id', how='left')
+    A4 = pd.DataFrame({'abs_vies_pct': b4.vies_M0.abs(), 'regiao': b4.regiao, 'clima': b4.clima,
+                       'gauge_lat': b4.gauge_lat, 'gauge_lon': b4.gauge_lon})
+    B4 = A4.assign(abs_vies_pct=np.where(b4.gauge_region == 'parnaiba', b4.vies_M0.abs(), b4.vies_M2.abs()))
+    q4 = quadro(A4, B4, ['abs_vies_pct'])
     q4.insert(0, 'periodo', '2026')
     q4.insert(0, 'teste', 'B4')
     QQ.append(q4)
@@ -612,6 +755,9 @@ def avaliar_chuva(nome, info, E, versoes, periodos, mes_idx, txt):
     """info: regiao/clima por linha (só as linhas de conferência). versoes: {nome: matriz}. periodos: {nome: máscara}."""
     C, QQ, recs = [], [], {}
     nomes = list(versoes)
+    E, qc = qc_precipitacao(E)
+    anos = np.asarray(mes_idx) // 12
+    coords = {c: info[c].to_numpy() for c in ('lat', 'lon') if c in info}
     for per, sel in periodos.items():
         mi = mes_idx[sel]
         Em = mensal_matriz(E[:, sel], mi)
@@ -620,26 +766,48 @@ def avaliar_chuva(nome, info, E, versoes, periodos, mes_idx, txt):
             Sd = somas(E[:, sel], Xv[:, sel])
             pu = metricas_de_somas(Sd, 365 if per != '2026' else 150)
             pu['p99'] = erro_p99(E[:, sel], Xv[:, sel])
-            PU[v] = pu.assign(regiao=info.regiao.to_numpy(), clima=info.clima.to_numpy())
+            if v in (nomes[0], nomes[-1]):
+                pu['rx1day'], pu['r95p'] = extremos_etccdi(E[:, sel], Xv[:, sel], anos[sel])
+            PU[v] = pu.assign(regiao=info.regiao.to_numpy(), clima=info.clima.to_numpy(), **coords)
             C += conjunto(Sd, info, nome, 'diária', per, v, 365 if per != '2026' else 150)
             Sm = somas(Em, mensal_matriz(Xv[:, sel], mi))
             C += conjunto(Sm, info, nome, 'mensal', per, v, 12 if per != '2026' else 5)
-        q = quadro(PU[nomes[0]], PU[nomes[-1]], ['abs_vies_pct', 'p99', 'r', 'kge', 'nse', 'mae', 'pod', 'far'])
+        q = quadro(PU[nomes[0]], PU[nomes[-1]], ['abs_vies_pct', 'p99', 'rx1day', 'r95p', 'r', 'kge', 'nse', 'mae', 'pod',
+                                                 'far', 'ets', 'ets10', 'ets20', 'ets50'])
         q.insert(0, 'periodo', per)
+        # emenda 4, item 5: estações do ano (só leitura; um veto numa estação do ano vira aviso)
+        est_d = np.array([ESTACAO_DO_MES[(int(k) % 12) + 1] for k in mes_idx])
+        for est in ('DJF', 'MAM', 'JJA', 'SON'):
+            se = sel & (est_d == est)
+            if se.sum() < 60:
+                continue
+            Pe = {v: metricas_de_somas(somas(E[:, se], versoes[v][:, se]), 90 if per != '2026' else 30).assign(
+                regiao=info.regiao.to_numpy(), clima=info.clima.to_numpy(), **coords) for v in (nomes[0], nomes[-1])}
+            qe = quadro(Pe[nomes[0]], Pe[nomes[-1]], ['abs_vies_pct', 'r', 'ets'])
+            qe['situacao'] = qe.situacao.replace({'veto': 'aviso (estação do ano)'})
+            qe['estrato'] = qe.estrato + ' · ' + est
+            qe.insert(0, 'periodo', per + ' · ' + est)
+            qe.insert(0, 'teste', nome)
+            QQ.append(qe)
         q.insert(0, 'teste', nome)
         QQ.append(q)
         recs[per] = recomendar(q, '|viés| %')
     Q = pd.concat(QQ, ignore_index=True)
     C = pd.DataFrame(C)
     L = [f'# D37 {nome}: precipitação, {txt} ({agora()}, Brasília)', '',
-         'Regras fixadas antes em `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md`. Só leitura. Métricas por estação ou posto '
-         '(metade de conferência) e no conjunto, diárias e mensais (meses completos).', '']
+         'Regras fixadas antes em `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (emendas 1 a 5). Só leitura. Métricas por '
+         'estação ou posto (metade de conferência) e no conjunto, diárias e mensais (meses completos). IC 95% por blocos de '
+         '2° × 2°, p ajustado por Holm entre os estratos; ETS = acerto descontado o acaso; Rx1day e R95p como no ETCCDI.', '',
+         f'Controle de qualidade da verdade (emenda 4, item 9): {qc}.', '']
     for per in periodos:
         L += [f'## {per}', '', f'**Recomendação (regra fixada; principal |viés| %): {recs[per]}.**', '']
         for esc in ('diária', 'mensal'):
             L += [f'### Conjunto, escala {esc} (mm/{"dia" if esc == "diária" else "mês"})', '']
             L += tabela_conjunto(C[(C.periodo == per) & (C.escala == esc)], 'mm', 2) + ['']
         L += ['### Quadro do D35 (por estação; atual → SAB_V2)', ''] + tabela_quadro(Q[Q.periodo == per]) + ['']
+        Qe = Q[Q.periodo.str.startswith(per + ' · ')]
+        if len(Qe):
+            L += ['### Por estação do ano (só leitura; não muda a recomendação)', ''] + tabela_quadro(Qe) + ['']
     pd.DataFrame([{'teste': nome, 'periodo': k, 'recomendacao': v} for k, v in recs.items()]).to_csv(
         os.path.join(SAIDA, f'{nome}_recomendacoes.csv'), index=False) if os.makedirs(SAIDA, exist_ok=True) is None else None
     salvar(nome, C, Q, L)
@@ -953,7 +1121,28 @@ def sintetico():
     Gq = (Pq * 0.8 + 0.5).astype(np.float32)
     Wq = csr_matrix(np.ones((6, 6)) - np.eye(6)); Bq = Wq.copy()
     assert np.allclose(fundir_f2(Pq, Gq, Wq, Bq), F21.fundir(Pq, Gq, Wq, Bq)[1], equal_nan=True)
-    print(f'D37 sintético: ok (erro do p99 {p99b:.1f}% → {p99v:.1f}% com o X7reg; total do mês conservado)', flush=True)
+    # 6. emenda 4: Holm, ETS, Rx1day/R95p, controle de qualidade e bootstrap por blocos
+    assert np.allclose(holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06])
+    Ep = rng.gamma(0.4, 12, (3, 2000)); Ep[Ep < 2] = 0
+    perf = metricas_de_somas(somas(Ep, Ep)).iloc[0]
+    assert abs(perf.ets - 1) < 1e-9 and abs(perf.ets10 - 1) < 1e-9
+    aleat = metricas_de_somas(somas(Ep, rng.permutation(Ep.T).T).sum()).iloc[0]
+    assert abs(aleat.ets) < 0.05, aleat.ets
+    anos_s = np.repeat(np.arange(5), 400)
+    rx, r95 = extremos_etccdi(Ep, 1.1 * Ep, anos_s, min_dias=300)
+    assert np.allclose(rx, 10, atol=1e-6) and np.allclose(r95, 10, atol=1e-6), (rx, r95)
+    Eq = np.ones((1, 40), np.float32); Eq[0, :12] = 5.0; Eq[0, 20] = 600; Eq[0, 13::2] = 0
+    Eq, txt = qc_precipitacao(Eq)
+    assert np.isnan(Eq[0, :12]).all() and np.isnan(Eq[0, 20]) and np.isfinite(Eq[0, 12]), (Eq, txt)
+    nb, por = 20, 10                      # 20 blocos, 10 unidades iguais em cada: os blocos alargam o IC
+    base = np.repeat(rng.normal(10, 3, nb), por)
+    mud_b = np.repeat(rng.normal(-0.5, 2, nb), por)
+    U = pd.DataFrame({'lat': np.repeat(np.arange(nb) * 2.5 - 30, por), 'lon': -50.0})
+    _, lo_b, hi_b, _, _, nbl = ic_dif_medianas(base, base + mud_b, blocos=blocos_de(U))
+    _, lo_u, hi_u, _, _, _ = ic_dif_medianas(base, base + mud_b)
+    assert nbl == nb and (hi_b - lo_b) > 1.5 * (hi_u - lo_u), (hi_b - lo_b, hi_u - lo_u)
+    print(f'D37 sintético: ok (erro do p99 {p99b:.1f}% → {p99v:.1f}% com o X7reg; total do mês conservado; Holm, ETS, '
+          f'Rx1day/R95p, controle de qualidade; IC por blocos {hi_b - lo_b:.2f} × por unidade {hi_u - lo_u:.2f})', flush=True)
 
 
 if __name__ == '__main__':

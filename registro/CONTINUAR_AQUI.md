@@ -1,5 +1,18 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 🔬 06/12 18h05: D37 emendas 3, 4 e 5 (autorizado: "Preciso que tudo seja bem rigoroso, então faça o que for preciso")
+Fixadas antes de rodar (commit c40e040): **3** troca das fontes (GFS → ERA5-Land → BR-DWGD só depois do teste T-troca:
+correções medidas no BR-DWGD e degrau na emenda das fontes contra o p95 natural de 1991–2020; backup antes de trocar);
+**4** estatística da literatura (IC por **blocos de 2° × 2°**, 2.000 sorteios; **Holm** entre os estratos; ETS em 1, 10,
+20 e 50 mm; Rx1day e R95p do ETCCDI; estações do ano; colocação tripla e r das anomalias na umidade do solo; ganho sobre
+climatologia e persistência na previsão; controle de qualidade da verdade; piso de representatividade); **5** máximo de
+dados e período de cada fonte (tabela na emenda). Código: `pesquisa/sab_v2/d37_aprovacao.py` (sintético ok: IC por blocos
+3,54 × 0,72 por unidade). B, T, U e O refeitos com a regra nova; **mudou:** U1 umidade do solo 2026 0,063 → 0,054 m³/m³
+(−0,008) passa de "volta ao atual onde há veto" para **"não aprovada"** (IC −0,016 a −0,001, mas p de Holm 0,26); B3
+1981–2000 perde o veto do semiárido (KGE −1,34 → −0,58, melhora; |viés| 20,4% → 31,8%, só aviso, p 0,09); U2 perde o veto
+do subúmido úmido e do úmido. P1 e P2 (fila) já vão rodar com a regra nova. **Próximo:** M1, U1–U4 (SMAP em todas as
+células e todos os dias, GLDAS, colocação tripla), T4/T5, S1/S2, B5, D1.
+
 ## 🔁 PASSAGEM PARA A OUTRA CONTA (06/12/2026, 17h50 Brasília) — leia primeiro
 Estado completo em **`registro/PASSAGEM_2026-12-06.md`**: fila (M7reg rodando; depois D23 refeito, MODIS, K16, V1.8
 diária, D37 A0, P1 e P2), PR #33 aberto, resultados do D37 até agora e **três propostas esperando o "pode"**: (1)

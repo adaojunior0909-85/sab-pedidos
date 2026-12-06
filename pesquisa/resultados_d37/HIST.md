@@ -1,10 +1,10 @@
-# D37 emenda 1: os outros períodos, parte local (06/12/2026 16:40, Brasília)
+# D37 emenda 1: os outros períodos, parte local (06/12/2026 18:01, Brasília)
 
 Regras fixadas antes (emenda 1 de `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md`, commit 8a30339). Só leitura.
 
 ## B3. Escoamento total × vazão, bacias novas, 1981–2000 (512 bacias)
 
-**Recomendação: volta ao atual onde há veto: semiárido (|viés| %).**
+**Recomendação: pronta com aviso em muito úmido.**
 
 | Estrato | Versão | Unidades | n pares | Média obs. (mm/mês) | Média SAB | Viés (mm/mês) | Viés % | MAE | RMSE | ubRMSE | r | r² | KGE | NSE | \|viés\| % mediano | r mediano | KGE mediano |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -31,63 +31,63 @@ Regras fixadas antes (emenda 1 de `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md`, 
 | muito úmido | atual (SAB_V1) | 8 | 1880 | 148.7 | 108.6 | -40.1 | -27.0 | 58.0 | 74.9 | 63.3 | 0.730 | 0.533 | 0.487 | 0.258 | 25.2 | 0.654 | 0.464 |
 | muito úmido | SAB_V2 (M2r) | 8 | 1880 | 148.7 | 141.0 | -7.7 | -5.2 | 31.7 | 41.8 | 41.1 | 0.884 | 0.781 | 0.873 | 0.769 | 12.8 | 0.872 | 0.765 |
 
-| Estrato | Valor | n | Métrica | Atual | SAB_V2 | Diferença (IC 95%) | Situação |
-|---|---|---|---|---|---|---|---|
-| Brasil | Brasil | 512 | KGE | 0.035 | 0.692 | +0.656 (+0.614 a +0.693) | melhora |
-| Brasil | Brasil | 512 | |viés| % | 35.950 | 13.501 | -22.450 (-24.808 a -19.719) | melhora |
-| Brasil | Brasil | 512 | NSE | -0.179 | 0.668 | +0.847 (+0.766 a +0.935) | melhora |
-| Brasil | Brasil | 512 | r | 0.723 | 0.888 | +0.165 (+0.158 a +0.173) | melhora |
-| Brasil | Brasil | 512 | RMSE | 38.336 | 19.544 | -18.792 (-20.539 a -17.500) | melhora |
-| região | Norte | 38 | KGE | 0.282 | 0.700 | +0.418 (+0.275 a +0.649) | melhora |
-| região | Norte | 38 | |viés| % | 39.962 | 13.299 | -26.663 (-38.545 a -14.037) | melhora |
-| região | Norte | 38 | NSE | 0.002 | 0.704 | +0.702 (+0.495 a +0.969) | melhora |
-| região | Norte | 38 | r | 0.758 | 0.883 | +0.125 (+0.090 a +0.162) | melhora |
-| região | Norte | 38 | RMSE | 50.675 | 26.462 | -24.213 (-32.777 a -16.271) | melhora |
-| região | Nordeste | 84 | KGE | -0.554 | 0.275 | +0.828 (+0.524 a +1.134) | melhora |
-| região | Nordeste | 84 | |viés| % | 56.880 | 40.815 | -16.065 (-23.379 a -3.459) | melhora |
-| região | Nordeste | 84 | NSE | -0.789 | 0.175 | +0.964 (+0.694 a +2.125) | melhora |
-| região | Nordeste | 84 | r | 0.651 | 0.834 | +0.182 (+0.134 a +0.241) | melhora |
-| região | Nordeste | 84 | RMSE | 25.980 | 14.089 | -11.891 (-15.510 a -6.144) | melhora |
-| região | Centro-Oeste | 59 | KGE | -0.256 | 0.562 | +0.819 (+0.653 a +0.902) | melhora |
-| região | Centro-Oeste | 59 | |viés| % | 54.319 | 15.564 | -38.755 (-46.590 a -26.886) | melhora |
-| região | Centro-Oeste | 59 | NSE | -0.844 | 0.467 | +1.311 (+1.042 a +1.892) | melhora |
-| região | Centro-Oeste | 59 | r | 0.651 | 0.849 | +0.198 (+0.157 a +0.248) | melhora |
-| região | Centro-Oeste | 59 | RMSE | 30.853 | 17.798 | -13.055 (-19.232 a -9.213) | melhora |
-| região | Sudeste | 193 | KGE | -0.126 | 0.690 | +0.816 (+0.757 a +0.863) | melhora |
-| região | Sudeste | 193 | |viés| % | 39.856 | 15.247 | -24.609 (-27.926 a -19.463) | melhora |
-| região | Sudeste | 193 | NSE | -0.380 | 0.680 | +1.060 (+0.933 a +1.287) | melhora |
-| região | Sudeste | 193 | r | 0.762 | 0.898 | +0.136 (+0.130 a +0.151) | melhora |
-| região | Sudeste | 193 | RMSE | 35.939 | 16.076 | -19.863 (-22.556 a -18.472) | melhora |
-| região | Sul | 138 | KGE | 0.566 | 0.819 | +0.254 (+0.216 a +0.288) | melhora |
-| região | Sul | 138 | |viés| % | 24.664 | 7.007 | -17.657 (-21.795 a -14.563) | melhora |
-| região | Sul | 138 | NSE | 0.328 | 0.773 | +0.445 (+0.398 a +0.499) | melhora |
-| região | Sul | 138 | r | 0.707 | 0.904 | +0.197 (+0.184 a +0.206) | melhora |
-| região | Sul | 138 | RMSE | 48.338 | 26.116 | -22.222 (-24.320 a -20.031) | melhora |
-| clima | semiárido | 15 | KGE | -1.342 | -0.580 | +0.762 (+0.467 a +5.253) | melhora |
-| clima | semiárido | 15 | |viés| % | 20.391 | 31.787 | +11.396 (+1.491 a +24.561) | veto |
-| clima | semiárido | 15 | NSE | -24.297 | -0.138 | +24.159 (+2.661 a +46.290) | melhora |
-| clima | semiárido | 15 | r | 0.645 | 0.835 | +0.190 (+0.093 a +0.206) | melhora |
-| clima | semiárido | 15 | RMSE | 33.292 | 9.110 | -24.182 (-35.964 a -8.148) | melhora |
-| clima | subúmido seco | 50 | KGE | -0.413 | 0.448 | +0.861 (+0.568 a +1.460) | melhora |
-| clima | subúmido seco | 50 | |viés| % | 49.568 | 26.490 | -23.077 (-36.709 a -12.803) | melhora |
-| clima | subúmido seco | 50 | NSE | -2.675 | 0.420 | +3.095 (+0.866 a +7.277) | melhora |
-| clima | subúmido seco | 50 | r | 0.728 | 0.859 | +0.131 (+0.095 a +0.156) | melhora |
-| clima | subúmido seco | 50 | RMSE | 22.386 | 11.834 | -10.552 (-18.706 a -8.831) | melhora |
-| clima | subúmido úmido | 273 | KGE | -0.125 | 0.643 | +0.768 (+0.721 a +0.814) | melhora |
-| clima | subúmido úmido | 273 | |viés| % | 40.736 | 15.712 | -25.024 (-29.346 a -20.899) | melhora |
-| clima | subúmido úmido | 273 | NSE | -0.448 | 0.632 | +1.081 (+0.934 a +1.237) | melhora |
-| clima | subúmido úmido | 273 | r | 0.726 | 0.885 | +0.159 (+0.149 a +0.171) | melhora |
-| clima | subúmido úmido | 273 | RMSE | 34.599 | 17.278 | -17.321 (-18.182 a -16.177) | melhora |
-| clima | úmido | 166 | KGE | 0.528 | 0.790 | +0.263 (+0.222 a +0.329) | melhora |
-| clima | úmido | 166 | |viés| % | 28.982 | 9.656 | -19.325 (-22.917 a -14.985) | melhora |
-| clima | úmido | 166 | NSE | 0.268 | 0.765 | +0.497 (+0.430 a +0.568) | melhora |
-| clima | úmido | 166 | r | 0.725 | 0.902 | +0.178 (+0.164 a +0.194) | melhora |
-| clima | úmido | 166 | RMSE | 48.474 | 26.879 | -21.595 (-23.798 a -19.590) | melhora |
-| clima | muito úmido | 8 | KGE | 0.464 | 0.765 | +0.302 (+0.093 a +0.423) | pequeno |
-| clima | muito úmido | 8 | |viés| % | 25.188 | 12.804 | -12.385 (-38.818 a +0.689) | pequeno |
-| clima | muito úmido | 8 | NSE | 0.091 | 0.684 | +0.593 (+0.408 a +0.975) | pequeno |
-| clima | muito úmido | 8 | r | 0.654 | 0.872 | +0.219 (+0.161 a +0.243) | pequeno |
-| clima | muito úmido | 8 | RMSE | 77.398 | 42.669 | -34.729 (-43.630 a -24.634) | pequeno |
+| Estrato | Valor | n (blocos de 2°) | Métrica | Atual | SAB_V2 | Diferença (IC 95% por blocos) | p (Holm) | Situação |
+|---|---|---|---|---|---|---|---|---|
+| Brasil | Brasil | 512 (97) | KGE | 0.035 | 0.692 | +0.656 (+0.487 a +0.759) | 0.011 | melhora |
+| Brasil | Brasil | 512 (97) | |viés| % | 35.950 | 13.501 | -22.450 (-27.459 a -18.240) | 0.011 | melhora |
+| Brasil | Brasil | 512 (97) | NSE | -0.179 | 0.668 | +0.847 (+0.692 a +1.076) | 0.011 | melhora |
+| Brasil | Brasil | 512 (97) | r | 0.723 | 0.888 | +0.165 (+0.150 a +0.178) | 0.011 | melhora |
+| Brasil | Brasil | 512 (97) | RMSE | 38.336 | 19.544 | -18.792 (-21.521 a -16.138) | 0.011 | melhora |
+| região | Norte | 38 (23) | KGE | 0.282 | 0.700 | +0.418 (+0.265 a +0.793) | 0.011 | melhora |
+| região | Norte | 38 (23) | |viés| % | 39.962 | 13.299 | -26.663 (-42.393 a -9.760) | 0.011 | melhora |
+| região | Norte | 38 (23) | NSE | 0.002 | 0.704 | +0.702 (+0.442 a +1.019) | 0.011 | melhora |
+| região | Norte | 38 (23) | r | 0.758 | 0.883 | +0.125 (+0.087 a +0.169) | 0.011 | melhora |
+| região | Norte | 38 (23) | RMSE | 50.675 | 26.462 | -24.213 (-35.640 a -12.404) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | KGE | -0.554 | 0.275 | +0.828 (+0.335 a +1.222) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | |viés| % | 56.880 | 40.815 | -16.065 (-26.657 a -1.773) | 0.078 | neutro |
+| região | Nordeste | 84 (26) | NSE | -0.789 | 0.175 | +0.964 (+0.572 a +2.819) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | r | 0.651 | 0.834 | +0.182 (+0.117 a +0.305) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | RMSE | 25.980 | 14.089 | -11.891 (-16.314 a -6.766) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | KGE | -0.256 | 0.562 | +0.819 (+0.637 a +0.960) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | |viés| % | 54.319 | 15.564 | -38.755 (-48.242 a -21.082) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | NSE | -0.844 | 0.467 | +1.311 (+0.939 a +2.153) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | r | 0.651 | 0.849 | +0.198 (+0.127 a +0.266) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | RMSE | 30.853 | 17.798 | -13.055 (-21.702 a -8.662) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | KGE | -0.126 | 0.690 | +0.816 (+0.690 a +0.900) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | |viés| % | 39.856 | 15.247 | -24.609 (-32.499 a -16.438) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | NSE | -0.380 | 0.680 | +1.060 (+0.873 a +1.568) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | r | 0.762 | 0.898 | +0.136 (+0.124 a +0.161) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | RMSE | 35.939 | 16.076 | -19.863 (-25.072 a -17.474) | 0.011 | melhora |
+| região | Sul | 138 (16) | KGE | 0.566 | 0.819 | +0.254 (+0.193 a +0.331) | 0.011 | melhora |
+| região | Sul | 138 (16) | |viés| % | 24.664 | 7.007 | -17.657 (-23.903 a -12.587) | 0.011 | melhora |
+| região | Sul | 138 (16) | NSE | 0.328 | 0.773 | +0.445 (+0.384 a +0.549) | 0.011 | melhora |
+| região | Sul | 138 (16) | r | 0.707 | 0.904 | +0.197 (+0.178 a +0.217) | 0.011 | melhora |
+| região | Sul | 138 (16) | RMSE | 48.338 | 26.116 | -22.222 (-25.906 a -18.212) | 0.011 | melhora |
+| clima | semiárido | 15 (7) | KGE | -1.342 | -0.580 | +0.762 (+0.401 a +4.638) | 0.011 | melhora |
+| clima | semiárido | 15 (7) | |viés| % | 20.391 | 31.787 | +11.396 (-2.895 a +28.552) | 0.086 | aviso |
+| clima | semiárido | 15 (7) | NSE | -24.297 | -0.138 | +24.159 (+1.826 a +60.505) | 0.011 | melhora |
+| clima | semiárido | 15 (7) | r | 0.645 | 0.835 | +0.190 (+0.084 a +0.206) | 0.011 | melhora |
+| clima | semiárido | 15 (7) | RMSE | 33.292 | 9.110 | -24.182 (-58.847 a -7.109) | 0.011 | melhora |
+| clima | subúmido seco | 50 (15) | KGE | -0.413 | 0.448 | +0.861 (+0.463 a +1.585) | 0.011 | melhora |
+| clima | subúmido seco | 50 (15) | |viés| % | 49.568 | 26.490 | -23.077 (-42.518 a -8.242) | 0.020 | melhora |
+| clima | subúmido seco | 50 (15) | NSE | -2.675 | 0.420 | +3.095 (+0.764 a +11.533) | 0.011 | melhora |
+| clima | subúmido seco | 50 (15) | r | 0.728 | 0.859 | +0.131 (+0.088 a +0.164) | 0.011 | melhora |
+| clima | subúmido seco | 50 (15) | RMSE | 22.386 | 11.834 | -10.552 (-21.328 a -9.082) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | KGE | -0.125 | 0.643 | +0.768 (+0.689 a +0.853) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | |viés| % | 40.736 | 15.712 | -25.024 (-32.397 a -19.187) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | NSE | -0.448 | 0.632 | +1.081 (+0.879 a +1.364) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | r | 0.726 | 0.885 | +0.159 (+0.139 a +0.179) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | RMSE | 34.599 | 17.278 | -17.321 (-19.897 a -14.095) | 0.011 | melhora |
+| clima | úmido | 166 (39) | KGE | 0.528 | 0.790 | +0.263 (+0.202 a +0.395) | 0.011 | melhora |
+| clima | úmido | 166 (39) | |viés| % | 28.982 | 9.656 | -19.325 (-24.338 a -14.040) | 0.011 | melhora |
+| clima | úmido | 166 (39) | NSE | 0.268 | 0.765 | +0.497 (+0.413 a +0.649) | 0.011 | melhora |
+| clima | úmido | 166 (39) | r | 0.725 | 0.902 | +0.178 (+0.156 a +0.201) | 0.011 | melhora |
+| clima | úmido | 166 (39) | RMSE | 48.474 | 26.879 | -21.595 (-25.521 a -18.297) | 0.011 | melhora |
+| clima | muito úmido | 8 (6) | KGE | 0.464 | 0.765 | +0.302 (+0.120 a +0.666) | 0.011 | pequeno |
+| clima | muito úmido | 8 (6) | |viés| % | 25.188 | 12.804 | -12.385 (-41.812 a -1.097) | 0.054 | pequeno |
+| clima | muito úmido | 8 (6) | NSE | 0.091 | 0.684 | +0.593 (+0.408 a +1.982) | 0.011 | pequeno |
+| clima | muito úmido | 8 (6) | r | 0.654 | 0.872 | +0.219 (+0.131 a +0.248) | 0.011 | pequeno |
+| clima | muito úmido | 8 (6) | RMSE | 77.398 | 42.669 | -34.729 (-47.646 a -24.634) | 0.011 | pequeno |
 
 ## B3. Escoamento total × vazão, bacias novas, 2001–2018 (512 bacias)
 
@@ -118,94 +118,83 @@ Regras fixadas antes (emenda 1 de `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md`, 
 | muito úmido | atual (SAB_V1) | 8 | 1619 | 148.5 | 107.1 | -41.5 | -27.9 | 56.6 | 73.3 | 60.4 | 0.758 | 0.574 | 0.491 | 0.305 | 25.7 | 0.641 | 0.485 |
 | muito úmido | SAB_V2 (M2r) | 8 | 1619 | 148.5 | 140.1 | -8.5 | -5.7 | 31.0 | 42.4 | 41.6 | 0.882 | 0.778 | 0.865 | 0.767 | 9.3 | 0.854 | 0.762 |
 
-| Estrato | Valor | n | Métrica | Atual | SAB_V2 | Diferença (IC 95%) | Situação |
-|---|---|---|---|---|---|---|---|
-| Brasil | Brasil | 512 | KGE | 0.141 | 0.696 | +0.555 (+0.507 a +0.594) | melhora |
-| Brasil | Brasil | 512 | |viés| % | 42.344 | 15.003 | -27.341 (-29.193 a -25.348) | melhora |
-| Brasil | Brasil | 512 | NSE | -0.020 | 0.703 | +0.723 (+0.672 a +0.786) | melhora |
-| Brasil | Brasil | 512 | r | 0.749 | 0.894 | +0.145 (+0.138 a +0.158) | melhora |
-| Brasil | Brasil | 512 | RMSE | 33.248 | 18.010 | -15.239 (-17.005 a -14.215) | melhora |
-| região | Norte | 38 | KGE | 0.246 | 0.665 | +0.419 (+0.272 a +0.525) | melhora |
-| região | Norte | 38 | |viés| % | 46.898 | 11.789 | -35.108 (-41.138 a -19.079) | melhora |
-| região | Norte | 38 | NSE | 0.037 | 0.652 | +0.614 (+0.407 a +0.792) | melhora |
-| região | Norte | 38 | r | 0.796 | 0.879 | +0.082 (+0.055 a +0.117) | melhora |
-| região | Norte | 38 | RMSE | 50.758 | 27.370 | -23.388 (-32.830 a -13.423) | melhora |
-| região | Nordeste | 84 | KGE | -0.319 | 0.261 | +0.580 (+0.445 a +0.923) | melhora |
-| região | Nordeste | 84 | |viés| % | 57.945 | 32.643 | -25.302 (-30.222 a -15.765) | melhora |
-| região | Nordeste | 84 | NSE | -1.061 | 0.131 | +1.192 (+0.612 a +2.077) | melhora |
-| região | Nordeste | 84 | r | 0.618 | 0.823 | +0.205 (+0.115 a +0.253) | melhora |
-| região | Nordeste | 84 | RMSE | 17.721 | 11.004 | -6.717 (-9.630 a -3.483) | melhora |
-| região | Centro-Oeste | 59 | KGE | -0.276 | 0.548 | +0.824 (+0.653 a +0.912) | melhora |
-| região | Centro-Oeste | 59 | |viés| % | 58.135 | 20.982 | -37.153 (-44.191 a -32.300) | melhora |
-| região | Centro-Oeste | 59 | NSE | -0.673 | 0.478 | +1.152 (+0.975 a +1.629) | melhora |
-| região | Centro-Oeste | 59 | r | 0.753 | 0.881 | +0.129 (+0.109 a +0.167) | melhora |
-| região | Centro-Oeste | 59 | RMSE | 29.348 | 16.197 | -13.151 (-15.116 a -9.972) | melhora |
-| região | Sudeste | 193 | KGE | 0.079 | 0.727 | +0.647 (+0.604 a +0.691) | melhora |
-| região | Sudeste | 193 | |viés| % | 42.116 | 14.282 | -27.834 (-31.217 a -23.459) | melhora |
-| região | Sudeste | 193 | NSE | -0.042 | 0.750 | +0.791 (+0.665 a +0.896) | melhora |
-| região | Sudeste | 193 | r | 0.806 | 0.908 | +0.102 (+0.092 a +0.122) | melhora |
-| região | Sudeste | 193 | RMSE | 30.678 | 14.477 | -16.201 (-17.907 a -14.297) | melhora |
-| região | Sul | 138 | KGE | 0.499 | 0.796 | +0.296 (+0.269 a +0.332) | melhora |
-| região | Sul | 138 | |viés| % | 36.027 | 9.400 | -26.627 (-29.114 a -23.754) | melhora |
-| região | Sul | 138 | NSE | 0.272 | 0.770 | +0.498 (+0.474 a +0.557) | melhora |
-| região | Sul | 138 | r | 0.701 | 0.904 | +0.203 (+0.185 a +0.214) | melhora |
-| região | Sul | 138 | RMSE | 45.756 | 23.849 | -21.907 (-23.946 a -19.911) | melhora |
-| clima | semiárido | 15 | KGE | -1.587 | -0.547 | +1.041 (+0.143 a +1.822) | melhora |
-| clima | semiárido | 15 | |viés| % | 35.396 | 36.618 | +1.221 (-16.128 a +22.041) | neutro |
-| clima | semiárido | 15 | NSE | -3.643 | -0.965 | +2.678 (+0.525 a +5.095) | melhora |
-| clima | semiárido | 15 | r | 0.689 | 0.791 | +0.102 (+0.056 a +0.189) | melhora |
-| clima | semiárido | 15 | RMSE | 12.151 | 7.436 | -4.715 (-9.864 a -2.632) | melhora |
-| clima | subúmido seco | 50 | KGE | -0.032 | 0.432 | +0.464 (+0.245 a +0.817) | melhora |
-| clima | subúmido seco | 50 | |viés| % | 50.591 | 28.675 | -21.916 (-32.111 a -13.421) | melhora |
-| clima | subúmido seco | 50 | NSE | -0.644 | 0.295 | +0.940 (+0.378 a +4.009) | melhora |
-| clima | subúmido seco | 50 | r | 0.738 | 0.851 | +0.113 (+0.089 a +0.171) | melhora |
-| clima | subúmido seco | 50 | RMSE | 16.766 | 9.635 | -7.131 (-10.092 a -5.095) | melhora |
-| clima | subúmido úmido | 273 | KGE | 0.011 | 0.671 | +0.660 (+0.614 a +0.722) | melhora |
-| clima | subúmido úmido | 273 | |viés| % | 46.562 | 16.537 | -30.026 (-32.910 a -26.694) | melhora |
-| clima | subúmido úmido | 273 | NSE | -0.166 | 0.683 | +0.850 (+0.740 a +0.985) | melhora |
-| clima | subúmido úmido | 273 | r | 0.779 | 0.896 | +0.118 (+0.105 a +0.127) | melhora |
-| clima | subúmido úmido | 273 | RMSE | 29.785 | 15.362 | -14.423 (-15.763 a -13.188) | melhora |
-| clima | úmido | 166 | KGE | 0.467 | 0.781 | +0.314 (+0.277 a +0.348) | melhora |
-| clima | úmido | 166 | |viés| % | 36.594 | 9.894 | -26.700 (-29.577 a -24.042) | melhora |
-| clima | úmido | 166 | NSE | 0.230 | 0.766 | +0.537 (+0.484 a +0.572) | melhora |
-| clima | úmido | 166 | r | 0.721 | 0.904 | +0.183 (+0.167 a +0.202) | melhora |
-| clima | úmido | 166 | RMSE | 46.554 | 24.934 | -21.620 (-23.717 a -19.737) | melhora |
-| clima | muito úmido | 8 | KGE | 0.485 | 0.762 | +0.278 (+0.169 a +0.386) | pequeno |
-| clima | muito úmido | 8 | |viés| % | 25.709 | 9.260 | -16.449 (-40.613 a -7.744) | pequeno |
-| clima | muito úmido | 8 | NSE | 0.071 | 0.698 | +0.627 (+0.468 a +0.894) | pequeno |
-| clima | muito úmido | 8 | r | 0.641 | 0.854 | +0.213 (+0.135 a +0.254) | pequeno |
-| clima | muito úmido | 8 | RMSE | 72.674 | 41.965 | -30.709 (-44.298 a -24.284) | pequeno |
+| Estrato | Valor | n (blocos de 2°) | Métrica | Atual | SAB_V2 | Diferença (IC 95% por blocos) | p (Holm) | Situação |
+|---|---|---|---|---|---|---|---|---|
+| Brasil | Brasil | 512 (97) | KGE | 0.141 | 0.696 | +0.555 (+0.460 a +0.624) | 0.011 | melhora |
+| Brasil | Brasil | 512 (97) | |viés| % | 42.344 | 15.003 | -27.341 (-30.531 a -23.978) | 0.011 | melhora |
+| Brasil | Brasil | 512 (97) | NSE | -0.020 | 0.703 | +0.723 (+0.614 a +0.865) | 0.011 | melhora |
+| Brasil | Brasil | 512 (97) | r | 0.749 | 0.894 | +0.145 (+0.126 a +0.171) | 0.011 | melhora |
+| Brasil | Brasil | 512 (97) | RMSE | 33.248 | 18.010 | -15.239 (-18.065 a -13.349) | 0.011 | melhora |
+| região | Norte | 38 (23) | KGE | 0.246 | 0.665 | +0.419 (+0.233 a +0.531) | 0.011 | melhora |
+| região | Norte | 38 (23) | |viés| % | 46.898 | 11.789 | -35.108 (-42.472 a -16.137) | 0.011 | melhora |
+| região | Norte | 38 (23) | NSE | 0.037 | 0.652 | +0.614 (+0.387 a +0.846) | 0.011 | melhora |
+| região | Norte | 38 (23) | r | 0.796 | 0.879 | +0.082 (+0.052 a +0.138) | 0.011 | melhora |
+| região | Norte | 38 (23) | RMSE | 50.758 | 27.370 | -23.388 (-34.414 a -10.206) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | KGE | -0.319 | 0.261 | +0.580 (+0.395 a +1.008) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | |viés| % | 57.945 | 32.643 | -25.302 (-31.702 a -10.401) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | NSE | -1.061 | 0.131 | +1.192 (+0.600 a +2.419) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | r | 0.618 | 0.823 | +0.205 (+0.084 a +0.271) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | RMSE | 17.721 | 11.004 | -6.717 (-10.750 a -3.521) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | KGE | -0.276 | 0.548 | +0.824 (+0.632 a +0.940) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | |viés| % | 58.135 | 20.982 | -37.153 (-46.128 a -29.548) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | NSE | -0.673 | 0.478 | +1.152 (+0.904 a +2.188) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | r | 0.753 | 0.881 | +0.129 (+0.104 a +0.176) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | RMSE | 29.348 | 16.197 | -13.151 (-17.640 a -9.664) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | KGE | 0.079 | 0.727 | +0.647 (+0.578 a +0.705) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | |viés| % | 42.116 | 14.282 | -27.834 (-33.771 a -20.126) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | NSE | -0.042 | 0.750 | +0.791 (+0.609 a +1.025) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | r | 0.806 | 0.908 | +0.102 (+0.083 a +0.146) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | RMSE | 30.678 | 14.477 | -16.201 (-19.047 a -11.626) | 0.011 | melhora |
+| região | Sul | 138 (16) | KGE | 0.499 | 0.796 | +0.296 (+0.248 a +0.366) | 0.011 | melhora |
+| região | Sul | 138 (16) | |viés| % | 36.027 | 9.400 | -26.627 (-29.999 a -21.109) | 0.011 | melhora |
+| região | Sul | 138 (16) | NSE | 0.272 | 0.770 | +0.498 (+0.453 a +0.608) | 0.011 | melhora |
+| região | Sul | 138 (16) | r | 0.701 | 0.904 | +0.203 (+0.180 a +0.244) | 0.011 | melhora |
+| região | Sul | 138 (16) | RMSE | 45.756 | 23.849 | -21.907 (-24.946 a -18.076) | 0.011 | melhora |
+| clima | semiárido | 15 (7) | KGE | -1.587 | -0.547 | +1.041 (-0.206 a +1.778) | 0.081 | neutro |
+| clima | semiárido | 15 (7) | |viés| % | 35.396 | 36.618 | +1.221 (-11.496 a +25.818) | 0.715 | neutro |
+| clima | semiárido | 15 (7) | NSE | -3.643 | -0.965 | +2.678 (+0.342 a +4.418) | 0.011 | melhora |
+| clima | semiárido | 15 (7) | r | 0.689 | 0.791 | +0.102 (+0.058 a +0.205) | 0.011 | melhora |
+| clima | semiárido | 15 (7) | RMSE | 12.151 | 7.436 | -4.715 (-9.012 a -2.726) | 0.011 | melhora |
+| clima | subúmido seco | 50 (15) | KGE | -0.032 | 0.432 | +0.464 (+0.142 a +1.039) | 0.018 | melhora |
+| clima | subúmido seco | 50 (15) | |viés| % | 50.591 | 28.675 | -21.916 (-33.323 a -11.827) | 0.011 | melhora |
+| clima | subúmido seco | 50 (15) | NSE | -0.644 | 0.295 | +0.940 (+0.376 a +5.221) | 0.011 | melhora |
+| clima | subúmido seco | 50 (15) | r | 0.738 | 0.851 | +0.113 (+0.060 a +0.176) | 0.011 | melhora |
+| clima | subúmido seco | 50 (15) | RMSE | 16.766 | 9.635 | -7.131 (-11.771 a -4.560) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | KGE | 0.011 | 0.671 | +0.660 (+0.589 a +0.724) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | |viés| % | 46.562 | 16.537 | -30.026 (-36.228 a -25.190) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | NSE | -0.166 | 0.683 | +0.850 (+0.696 a +1.091) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | r | 0.779 | 0.896 | +0.118 (+0.097 a +0.142) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | RMSE | 29.785 | 15.362 | -14.423 (-16.472 a -12.076) | 0.011 | melhora |
+| clima | úmido | 166 (39) | KGE | 0.467 | 0.781 | +0.314 (+0.259 a +0.437) | 0.011 | melhora |
+| clima | úmido | 166 (39) | |viés| % | 36.594 | 9.894 | -26.700 (-30.467 a -22.951) | 0.011 | melhora |
+| clima | úmido | 166 (39) | NSE | 0.230 | 0.766 | +0.537 (+0.466 a +0.705) | 0.011 | melhora |
+| clima | úmido | 166 (39) | r | 0.721 | 0.904 | +0.183 (+0.161 a +0.214) | 0.011 | melhora |
+| clima | úmido | 166 (39) | RMSE | 46.554 | 24.934 | -21.620 (-24.674 a -18.830) | 0.011 | melhora |
+| clima | muito úmido | 8 (6) | KGE | 0.485 | 0.762 | +0.278 (+0.169 a +0.678) | 0.011 | pequeno |
+| clima | muito úmido | 8 (6) | |viés| % | 25.709 | 9.260 | -16.449 (-47.349 a -7.112) | 0.011 | pequeno |
+| clima | muito úmido | 8 (6) | NSE | 0.071 | 0.698 | +0.627 (+0.405 a +1.753) | 0.011 | pequeno |
+| clima | muito úmido | 8 (6) | r | 0.641 | 0.854 | +0.213 (+0.113 a +0.254) | 0.011 | pequeno |
+| clima | muito úmido | 8 (6) | RMSE | 72.674 | 41.965 | -30.709 (-47.838 a -24.284) | 0.011 | pequeno |
 
 ## B4. Escoamento total em 2026 (240 bacias, total do período; D33/TRATAMENTO_M2r)
 
 Em 2026 o SAB_V1 já é a V1.8 (E3 + R2 = M0). Só há o |viés| do total (sem série mensal completa).
 
-**Recomendação: pronta com aviso em eastern_ne_atlantic, muito úmido, parnaiba, western_ne_atlantic.**
+**Recomendação: pronta com aviso em muito úmido.**
 
-| Estrato | Valor | n | Métrica | Atual | SAB_V2 | Diferença (IC 95%) | Situação |
-|---|---|---|---|---|---|---|---|
-| Brasil | Brasil | 240 | |viés| % | 35.855 | 25.805 | -10.050 (-16.135 a -5.505) | melhora |
-| região | Norte | 20 | |viés| % | 29.420 | 25.488 | -3.932 (-13.478 a +3.797) | neutro |
-| região | Nordeste | 61 | |viés| % | 46.118 | 34.646 | -11.472 (-24.880 a +3.545) | neutro |
-| região | Centro-Oeste | 32 | |viés| % | 50.960 | 28.109 | -22.851 (-31.568 a -15.778) | melhora |
-| região | Sudeste | 87 | |viés| % | 24.174 | 17.616 | -6.558 (-15.417 a -0.173) | melhora |
-| região | Sul | 40 | |viés| % | 41.456 | 36.607 | -4.849 (-11.155 a +9.910) | neutro |
-| clima | semiárido | 10 | |viés| % | 55.544 | 43.312 | -12.232 (-41.252 a +9.376) | neutro |
-| clima | subúmido seco | 35 | |viés| % | 59.526 | 35.743 | -23.783 (-34.267 a -1.331) | melhora |
-| clima | subúmido úmido | 128 | |viés| % | 32.721 | 21.755 | -10.967 (-17.860 a -3.364) | melhora |
-| clima | úmido | 66 | |viés| % | 29.789 | 26.983 | -2.806 (-11.807 a +7.769) | neutro |
-| clima | muito úmido | 1 | |viés| % | 54.229 | 12.559 | -41.670 (-41.670 a -41.670) | pequeno |
-| regiao_hidro | amazon | 10 | |viés| % | 27.416 | 23.763 | -3.654 (-35.637 a +0.503) | neutro |
-| regiao_hidro | e_atlantic | 27 | |viés| % | 37.117 | 29.665 | -7.452 (-29.267 a +6.714) | neutro |
-| regiao_hidro | eastern_ne_atlantic | 6 | |viés| % | 57.995 | 37.130 | -20.866 (-33.892 a +3.337) | pequeno |
-| regiao_hidro | parana | 32 | |viés| % | 44.780 | 24.555 | -20.225 (-31.717 a -5.701) | melhora |
-| regiao_hidro | parnaiba | 9 | |viés| % | 50.681 | 50.681 | +0.000 (+0.000 a +0.000) | pequeno |
-| regiao_hidro | s_atlantic | 15 | |viés| % | 25.083 | 22.476 | -2.607 (-7.880 a +17.660) | neutro |
-| regiao_hidro | sao_francisco | 28 | |viés| % | 68.746 | 31.954 | -36.792 (-49.066 a -20.758) | melhora |
-| regiao_hidro | se_atlantic | 47 | |viés| % | 19.244 | 12.559 | -6.685 (-12.058 a +4.082) | neutro |
-| regiao_hidro | tocantins-araguaia | 17 | |viés| % | 43.723 | 31.220 | -12.503 (-25.094 a -2.975) | melhora |
-| regiao_hidro | uruguay | 26 | |viés| % | 52.657 | 39.614 | -13.043 (-19.487 a -8.211) | melhora |
-| regiao_hidro | western_ne_atlantic | 23 | |viés| % | 21.261 | 27.361 | +6.100 (-33.383 a +22.769) | aviso |
+| Estrato | Valor | n (blocos de 2°) | Métrica | Atual | SAB_V2 | Diferença (IC 95% por blocos) | p (Holm) | Situação |
+|---|---|---|---|---|---|---|---|---|
+| Brasil | Brasil | 240 (76) | |viés| % | 35.855 | 25.806 | -10.050 (-18.937 a -3.715) | 0.024 | melhora |
+| região | Norte | 20 (16) | |viés| % | 29.420 | 25.489 | -3.931 (-22.026 a +3.263) | 0.636 | neutro |
+| região | Nordeste | 61 (24) | |viés| % | 46.118 | 34.646 | -11.472 (-28.565 a +3.879) | 1.000 | neutro |
+| região | Centro-Oeste | 32 (13) | |viés| % | 50.960 | 28.109 | -22.851 (-31.909 a -16.351) | 0.011 | melhora |
+| região | Sudeste | 87 (18) | |viés| % | 24.174 | 17.616 | -6.558 (-24.375 a -1.137) | 0.056 | neutro |
+| região | Sul | 40 (10) | |viés| % | 41.456 | 36.607 | -4.849 (-11.863 a +10.291) | 1.000 | neutro |
+| clima | semiárido | 10 (7) | |viés| % | 55.544 | 43.312 | -12.232 (-36.843 a +14.088) | 1.000 | neutro |
+| clima | subúmido seco | 35 (12) | |viés| % | 59.526 | 35.743 | -23.783 (-37.836 a +1.307) | 0.636 | neutro |
+| clima | subúmido úmido | 128 (47) | |viés| % | 32.721 | 21.755 | -10.967 (-21.398 a -2.969) | 0.011 | melhora |
+| clima | úmido | 66 (26) | |viés| % | 29.789 | 26.983 | -2.806 (-13.667 a +5.105) | 1.000 | neutro |
+| clima | muito úmido | 1 (1) | |viés| % | 54.229 | 12.559 | -41.670 (-41.670 a -41.670) | 0.011 | pequeno |
 
 ## T2. Evapotranspiração real × balanço das bacias, 1961–1979 (428 bacias)
 
@@ -236,52 +225,52 @@ Em 2026 o SAB_V1 já é a V1.8 (E3 + R2 = M0). Só há o |viés| do total (sem s
 | muito úmido | atual (SAB_V1) | 3 | 30 | 711 | 962 | 251 | 35.3 | 302 | 342 | 233 | 0.572 | 0.327 | -0.014 | -0.747 | 76.7 | -0.002 | -0.435 |
 | muito úmido | SAB_V2 (T2) | 3 | 30 | 711 | 774 | 63 | 8.8 | 126 | 167 | 155 | 0.875 | 0.765 | 0.457 | 0.582 | 20.9 | 0.502 | 0.116 |
 
-| Estrato | Valor | n | Métrica | Atual | SAB_V2 | Diferença (IC 95%) | Situação |
-|---|---|---|---|---|---|---|---|
-| Brasil | Brasil | 397 | |viés| % | 10.696 | 4.663 | -6.034 (-7.347 a -4.608) | melhora |
-| Brasil | Brasil | 397 | MAE | 143.227 | 74.305 | -68.922 (-75.602 a -61.633) | melhora |
-| Brasil | Brasil | 397 | r | 0.171 | 0.831 | +0.661 (+0.595 a +0.701) | melhora |
-| Brasil | Brasil | 397 | KGE | -0.087 | 0.616 | +0.703 (+0.665 a +0.758) | melhora |
-| região | Norte | 19 | |viés| % | 25.589 | 17.471 | -8.118 (-14.034 a -2.783) | melhora |
-| região | Norte | 19 | MAE | 259.709 | 201.278 | -58.430 (-199.926 a -36.244) | melhora |
-| região | Norte | 19 | r | 0.000 | 0.388 | +0.388 (+0.051 a +0.754) | melhora |
-| região | Norte | 19 | KGE | -0.328 | 0.075 | +0.403 (+0.052 a +0.756) | melhora |
-| região | Nordeste | 66 | |viés| % | 14.517 | 3.897 | -10.619 (-15.139 a -7.922) | melhora |
-| região | Nordeste | 66 | MAE | 183.438 | 63.151 | -120.287 (-150.512 a -93.255) | melhora |
-| região | Nordeste | 66 | r | 0.190 | 0.941 | +0.751 (+0.555 a +0.830) | melhora |
-| região | Nordeste | 66 | KGE | -0.003 | 0.793 | +0.795 (+0.717 a +0.951) | melhora |
-| região | Centro-Oeste | 41 | |viés| % | 8.143 | 6.612 | -1.531 (-5.816 a -0.212) | melhora |
-| região | Centro-Oeste | 41 | MAE | 142.449 | 96.586 | -45.864 (-66.449 a -26.174) | melhora |
-| região | Centro-Oeste | 41 | r | 0.082 | 0.699 | +0.616 (+0.445 a +0.787) | melhora |
-| região | Centro-Oeste | 41 | KGE | -0.115 | 0.508 | +0.623 (+0.441 a +0.731) | melhora |
-| região | Sudeste | 172 | |viés| % | 8.425 | 4.155 | -4.270 (-5.883 a -2.284) | melhora |
-| região | Sudeste | 172 | MAE | 132.056 | 66.187 | -65.869 (-75.647 a -57.277) | melhora |
-| região | Sudeste | 172 | r | 0.287 | 0.891 | +0.603 (+0.565 a +0.650) | melhora |
-| região | Sudeste | 172 | KGE | -0.014 | 0.695 | +0.709 (+0.664 a +0.756) | melhora |
-| região | Sul | 99 | |viés| % | 12.192 | 4.521 | -7.671 (-10.952 a -4.109) | melhora |
-| região | Sul | 99 | MAE | 135.451 | 76.657 | -58.795 (-76.644 a -39.860) | melhora |
-| região | Sul | 99 | r | 0.016 | 0.635 | +0.619 (+0.512 a +0.671) | melhora |
-| região | Sul | 99 | KGE | -0.227 | 0.446 | +0.673 (+0.603 a +0.739) | melhora |
-| clima | semiárido | 12 | |viés| % | 11.272 | 4.725 | -6.547 (-13.354 a -1.676) | melhora |
-| clima | semiárido | 12 | MAE | 130.067 | 48.880 | -81.187 (-114.146 a -50.598) | melhora |
-| clima | semiárido | 12 | r | 0.550 | 0.978 | +0.428 (+0.193 a +0.625) | melhora |
-| clima | semiárido | 12 | KGE | 0.121 | 0.789 | +0.668 (+0.555 a +0.721) | melhora |
-| clima | subúmido seco | 36 | |viés| % | 10.747 | 3.192 | -7.555 (-11.365 a -4.293) | melhora |
-| clima | subúmido seco | 36 | MAE | 152.066 | 47.132 | -104.933 (-140.620 a -87.631) | melhora |
-| clima | subúmido seco | 36 | r | 0.285 | 0.967 | +0.683 (+0.531 a +0.821) | melhora |
-| clima | subúmido seco | 36 | KGE | 0.028 | 0.821 | +0.793 (+0.727 a +0.927) | melhora |
-| clima | subúmido úmido | 227 | |viés| % | 9.093 | 4.609 | -4.485 (-6.056 a -3.009) | melhora |
-| clima | subúmido úmido | 227 | MAE | 138.927 | 75.601 | -63.326 (-71.711 a -54.560) | melhora |
-| clima | subúmido úmido | 227 | r | 0.228 | 0.862 | +0.635 (+0.572 a +0.708) | melhora |
-| clima | subúmido úmido | 227 | KGE | -0.046 | 0.664 | +0.710 (+0.650 a +0.760) | melhora |
-| clima | úmido | 119 | |viés| % | 14.541 | 5.344 | -9.196 (-12.416 a -5.105) | melhora |
-| clima | úmido | 119 | MAE | 153.492 | 80.891 | -72.601 (-87.218 a -52.233) | melhora |
-| clima | úmido | 119 | r | 0.056 | 0.636 | +0.580 (+0.515 a +0.648) | melhora |
-| clima | úmido | 119 | KGE | -0.200 | 0.451 | +0.651 (+0.601 a +0.721) | melhora |
-| clima | muito úmido | 3 | |viés| % | 76.682 | 20.879 | -55.803 (-64.074 a -23.908) | pequeno |
-| clima | muito úmido | 3 | MAE | 402.313 | 175.028 | -227.285 (-274.940 a -160.347) | pequeno |
-| clima | muito úmido | 3 | r | -0.002 | 0.502 | +0.503 (+0.503 a +0.705) | pequeno |
-| clima | muito úmido | 3 | KGE | -0.435 | 0.116 | +0.552 (+0.552 a +0.692) | pequeno |
+| Estrato | Valor | n (blocos de 2°) | Métrica | Atual | SAB_V2 | Diferença (IC 95% por blocos) | p (Holm) | Situação |
+|---|---|---|---|---|---|---|---|---|
+| Brasil | Brasil | 397 (81) | |viés| % | 10.696 | 4.663 | -6.034 (-8.123 a -4.147) | 0.011 | melhora |
+| Brasil | Brasil | 397 (81) | MAE | 143.227 | 74.305 | -68.922 (-80.015 a -58.258) | 0.011 | melhora |
+| Brasil | Brasil | 397 (81) | r | 0.171 | 0.831 | +0.661 (+0.562 a +0.726) | 0.011 | melhora |
+| Brasil | Brasil | 397 (81) | KGE | -0.087 | 0.616 | +0.703 (+0.641 a +0.776) | 0.011 | melhora |
+| região | Norte | 19 (14) | |viés| % | 25.589 | 17.471 | -8.118 (-14.034 a -2.970) | 0.011 | melhora |
+| região | Norte | 19 (14) | MAE | 259.709 | 201.278 | -58.430 (-216.550 a -37.412) | 0.011 | melhora |
+| região | Norte | 19 (14) | r | 0.000 | 0.388 | +0.388 (+0.056 a +0.680) | 0.021 | melhora |
+| região | Norte | 19 (14) | KGE | -0.328 | 0.075 | +0.403 (+0.027 a +0.716) | 0.042 | melhora |
+| região | Nordeste | 66 (22) | |viés| % | 14.517 | 3.897 | -10.619 (-16.452 a -6.372) | 0.011 | melhora |
+| região | Nordeste | 66 (22) | MAE | 183.438 | 63.151 | -120.287 (-159.211 a -90.771) | 0.011 | melhora |
+| região | Nordeste | 66 (22) | r | 0.190 | 0.941 | +0.751 (+0.513 a +0.894) | 0.011 | melhora |
+| região | Nordeste | 66 (22) | KGE | -0.003 | 0.793 | +0.795 (+0.664 a +1.020) | 0.011 | melhora |
+| região | Centro-Oeste | 41 (18) | |viés| % | 8.143 | 6.612 | -1.531 (-6.225 a +0.166) | 0.073 | neutro |
+| região | Centro-Oeste | 41 (18) | MAE | 142.449 | 96.586 | -45.864 (-69.954 a -26.194) | 0.011 | melhora |
+| região | Centro-Oeste | 41 (18) | r | 0.082 | 0.699 | +0.616 (+0.410 a +0.805) | 0.011 | melhora |
+| região | Centro-Oeste | 41 (18) | KGE | -0.115 | 0.508 | +0.623 (+0.464 a +0.745) | 0.011 | melhora |
+| região | Sudeste | 172 (23) | |viés| % | 8.425 | 4.155 | -4.270 (-6.168 a -1.688) | 0.011 | melhora |
+| região | Sudeste | 172 (23) | MAE | 132.056 | 66.187 | -65.869 (-79.936 a -53.321) | 0.011 | melhora |
+| região | Sudeste | 172 (23) | r | 0.287 | 0.891 | +0.603 (+0.496 a +0.702) | 0.011 | melhora |
+| região | Sudeste | 172 (23) | KGE | -0.014 | 0.695 | +0.709 (+0.621 a +0.783) | 0.011 | melhora |
+| região | Sul | 99 (16) | |viés| % | 12.192 | 4.521 | -7.671 (-13.862 a -2.591) | 0.011 | melhora |
+| região | Sul | 99 (16) | MAE | 135.451 | 76.657 | -58.795 (-92.787 a -33.777) | 0.011 | melhora |
+| região | Sul | 99 (16) | r | 0.016 | 0.635 | +0.619 (+0.488 a +0.703) | 0.011 | melhora |
+| região | Sul | 99 (16) | KGE | -0.227 | 0.446 | +0.673 (+0.600 a +0.764) | 0.011 | melhora |
+| clima | semiárido | 12 (5) | |viés| % | 11.272 | 4.725 | -6.547 (-15.313 a -1.919) | 0.011 | melhora |
+| clima | semiárido | 12 (5) | MAE | 130.067 | 48.880 | -81.187 (-114.146 a -41.590) | 0.011 | melhora |
+| clima | semiárido | 12 (5) | r | 0.550 | 0.978 | +0.428 (+0.213 a +0.591) | 0.011 | melhora |
+| clima | semiárido | 12 (5) | KGE | 0.121 | 0.789 | +0.668 (+0.586 a +0.726) | 0.011 | melhora |
+| clima | subúmido seco | 36 (13) | |viés| % | 10.747 | 3.192 | -7.555 (-11.500 a -4.444) | 0.011 | melhora |
+| clima | subúmido seco | 36 (13) | MAE | 152.066 | 47.132 | -104.933 (-141.116 a -86.159) | 0.011 | melhora |
+| clima | subúmido seco | 36 (13) | r | 0.285 | 0.967 | +0.683 (+0.494 a +0.956) | 0.011 | melhora |
+| clima | subúmido seco | 36 (13) | KGE | 0.028 | 0.821 | +0.793 (+0.708 a +1.013) | 0.011 | melhora |
+| clima | subúmido úmido | 227 (51) | |viés| % | 9.093 | 4.609 | -4.485 (-6.471 a -2.547) | 0.011 | melhora |
+| clima | subúmido úmido | 227 (51) | MAE | 138.927 | 75.601 | -63.326 (-74.366 a -51.967) | 0.011 | melhora |
+| clima | subúmido úmido | 227 (51) | r | 0.228 | 0.862 | +0.635 (+0.544 a +0.745) | 0.011 | melhora |
+| clima | subúmido úmido | 227 (51) | KGE | -0.046 | 0.664 | +0.710 (+0.611 a +0.795) | 0.011 | melhora |
+| clima | úmido | 119 (32) | |viés| % | 14.541 | 5.344 | -9.196 (-14.754 a -3.537) | 0.011 | melhora |
+| clima | úmido | 119 (32) | MAE | 153.492 | 80.891 | -72.601 (-100.398 a -43.218) | 0.011 | melhora |
+| clima | úmido | 119 (32) | r | 0.056 | 0.636 | +0.580 (+0.495 a +0.671) | 0.011 | melhora |
+| clima | úmido | 119 (32) | KGE | -0.200 | 0.451 | +0.651 (+0.604 a +0.739) | 0.011 | melhora |
+| clima | muito úmido | 3 (3) | |viés| % | 76.682 | 20.879 | -55.803 (-64.074 a -23.908) | 0.011 | pequeno |
+| clima | muito úmido | 3 (3) | MAE | 402.313 | 175.028 | -227.285 (-274.940 a -160.347) | 0.011 | pequeno |
+| clima | muito úmido | 3 (3) | r | -0.002 | 0.502 | +0.503 (+0.503 a +0.705) | 0.011 | pequeno |
+| clima | muito úmido | 3 (3) | KGE | -0.435 | 0.116 | +0.552 (+0.552 a +0.692) | 0.011 | pequeno |
 
 ## T3. Evapotranspiração real × balanço das bacias, 1981–2000 (512 bacias)
 
@@ -312,52 +301,52 @@ Em 2026 o SAB_V1 já é a V1.8 (E3 + R2 = M0). Só há o |viés| do total (sem s
 | muito úmido | atual (SAB_V1) | 8 | 154 | 907 | 1046 | 139 | 15.3 | 277 | 315 | 283 | 0.584 | 0.341 | 0.132 | 0.078 | 26.3 | 0.114 | -0.272 |
 | muito úmido | SAB_V2 (T2) | 8 | 154 | 907 | 926 | 18 | 2.0 | 183 | 225 | 224 | 0.779 | 0.607 | 0.452 | 0.531 | 15.1 | 0.634 | 0.209 |
 
-| Estrato | Valor | n | Métrica | Atual | SAB_V2 | Diferença (IC 95%) | Situação |
-|---|---|---|---|---|---|---|---|
-| Brasil | Brasil | 512 | |viés| % | 9.921 | 5.032 | -4.889 (-5.594 a -3.863) | melhora |
-| Brasil | Brasil | 512 | MAE | 147.655 | 76.394 | -71.261 (-76.526 a -64.795) | melhora |
-| Brasil | Brasil | 512 | r | -0.023 | 0.820 | +0.842 (+0.795 a +0.889) | melhora |
-| Brasil | Brasil | 512 | KGE | -0.281 | 0.630 | +0.911 (+0.861 a +0.951) | melhora |
-| região | Norte | 38 | |viés| % | 14.017 | 8.891 | -5.126 (-10.311 a -2.354) | melhora |
-| região | Norte | 38 | MAE | 228.185 | 156.908 | -71.276 (-115.948 a -41.213) | melhora |
-| região | Norte | 38 | r | 0.193 | 0.679 | +0.485 (+0.404 a +0.660) | melhora |
-| região | Norte | 38 | KGE | -0.139 | 0.358 | +0.497 (+0.376 a +0.655) | melhora |
-| região | Nordeste | 84 | |viés| % | 12.580 | 5.048 | -7.532 (-11.501 a -4.744) | melhora |
-| região | Nordeste | 84 | MAE | 176.112 | 58.466 | -117.646 (-151.700 a -94.948) | melhora |
-| região | Nordeste | 84 | r | 0.378 | 0.961 | +0.583 (+0.453 a +0.665) | melhora |
-| região | Nordeste | 84 | KGE | 0.004 | 0.848 | +0.844 (+0.700 a +0.899) | melhora |
-| região | Centro-Oeste | 59 | |viés| % | 7.547 | 3.862 | -3.685 (-5.872 a -1.560) | melhora |
-| região | Centro-Oeste | 59 | MAE | 136.683 | 72.697 | -63.986 (-79.837 a -55.241) | melhora |
-| região | Centro-Oeste | 59 | r | 0.104 | 0.834 | +0.730 (+0.669 a +0.834) | melhora |
-| região | Centro-Oeste | 59 | KGE | -0.175 | 0.643 | +0.818 (+0.733 a +0.889) | melhora |
-| região | Sudeste | 193 | |viés| % | 7.844 | 4.145 | -3.699 (-4.653 a -1.679) | melhora |
-| região | Sudeste | 193 | MAE | 133.872 | 71.939 | -61.933 (-67.894 a -53.923) | melhora |
-| região | Sudeste | 193 | r | -0.143 | 0.824 | +0.967 (+0.924 a +1.006) | melhora |
-| região | Sudeste | 193 | KGE | -0.393 | 0.664 | +1.056 (+0.996 a +1.092) | melhora |
-| região | Sul | 138 | |viés| % | 11.711 | 6.035 | -5.676 (-8.456 a -3.348) | melhora |
-| região | Sul | 138 | MAE | 151.397 | 90.970 | -60.427 (-81.553 a -49.322) | melhora |
-| região | Sul | 138 | r | -0.224 | 0.649 | +0.874 (+0.693 a +0.951) | melhora |
-| região | Sul | 138 | KGE | -0.428 | 0.429 | +0.857 (+0.744 a +0.949) | melhora |
-| clima | semiárido | 15 | |viés| % | 9.602 | 5.920 | -3.682 (-9.188 a +1.799) | neutro |
-| clima | semiárido | 15 | MAE | 143.081 | 56.633 | -86.447 (-109.909 a -69.519) | melhora |
-| clima | semiárido | 15 | r | 0.369 | 0.966 | +0.596 (+0.171 a +0.894) | melhora |
-| clima | semiárido | 15 | KGE | 0.129 | 0.887 | +0.758 (+0.473 a +1.008) | melhora |
-| clima | subúmido seco | 50 | |viés| % | 6.101 | 2.772 | -3.329 (-7.514 a -1.471) | melhora |
-| clima | subúmido seco | 50 | MAE | 132.057 | 51.090 | -80.968 (-97.429 a -65.728) | melhora |
-| clima | subúmido seco | 50 | r | 0.214 | 0.958 | +0.744 (+0.655 a +0.880) | melhora |
-| clima | subúmido seco | 50 | KGE | -0.131 | 0.813 | +0.944 (+0.873 a +0.995) | melhora |
-| clima | subúmido úmido | 273 | |viés| % | 8.313 | 4.328 | -3.985 (-5.074 a -2.654) | melhora |
-| clima | subúmido úmido | 273 | MAE | 139.620 | 72.911 | -66.709 (-72.780 a -61.645) | melhora |
-| clima | subúmido úmido | 273 | r | -0.065 | 0.841 | +0.905 (+0.856 a +0.961) | melhora |
-| clima | subúmido úmido | 273 | KGE | -0.314 | 0.674 | +0.987 (+0.924 a +1.038) | melhora |
-| clima | úmido | 166 | |viés| % | 13.355 | 6.565 | -6.790 (-9.920 a -4.312) | melhora |
-| clima | úmido | 166 | MAE | 175.216 | 101.668 | -73.548 (-87.035 a -55.398) | melhora |
-| clima | úmido | 166 | r | -0.086 | 0.646 | +0.732 (+0.594 a +0.845) | melhora |
-| clima | úmido | 166 | KGE | -0.360 | 0.396 | +0.757 (+0.621 a +0.839) | melhora |
-| clima | muito úmido | 8 | |viés| % | 26.303 | 15.147 | -11.156 (-28.265 a -1.920) | pequeno |
-| clima | muito úmido | 8 | MAE | 276.971 | 162.312 | -114.658 (-144.980 a -16.764) | pequeno |
-| clima | muito úmido | 8 | r | 0.114 | 0.634 | +0.520 (+0.117 a +0.797) | pequeno |
-| clima | muito úmido | 8 | KGE | -0.272 | 0.209 | +0.481 (+0.370 a +0.747) | pequeno |
+| Estrato | Valor | n (blocos de 2°) | Métrica | Atual | SAB_V2 | Diferença (IC 95% por blocos) | p (Holm) | Situação |
+|---|---|---|---|---|---|---|---|---|
+| Brasil | Brasil | 512 (97) | |viés| % | 9.921 | 5.032 | -4.889 (-5.813 a -3.647) | 0.011 | melhora |
+| Brasil | Brasil | 512 (97) | MAE | 147.655 | 76.394 | -71.261 (-81.019 a -63.006) | 0.011 | melhora |
+| Brasil | Brasil | 512 (97) | r | -0.023 | 0.820 | +0.842 (+0.736 a +0.936) | 0.011 | melhora |
+| Brasil | Brasil | 512 (97) | KGE | -0.281 | 0.630 | +0.911 (+0.803 a +1.000) | 0.011 | melhora |
+| região | Norte | 38 (23) | |viés| % | 14.017 | 8.891 | -5.126 (-11.083 a -1.848) | 0.016 | melhora |
+| região | Norte | 38 (23) | MAE | 228.185 | 156.908 | -71.276 (-113.930 a -30.602) | 0.011 | melhora |
+| região | Norte | 38 (23) | r | 0.193 | 0.679 | +0.485 (+0.362 a +0.680) | 0.011 | melhora |
+| região | Norte | 38 (23) | KGE | -0.139 | 0.358 | +0.497 (+0.343 a +0.691) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | |viés| % | 12.580 | 5.048 | -7.532 (-12.573 a -4.406) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | MAE | 176.112 | 58.466 | -117.646 (-159.038 a -91.037) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | r | 0.378 | 0.961 | +0.583 (+0.414 a +0.684) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | KGE | 0.004 | 0.848 | +0.844 (+0.665 a +0.922) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | |viés| % | 7.547 | 3.862 | -3.685 (-6.332 a -0.507) | 0.060 | neutro |
+| região | Centro-Oeste | 59 (20) | MAE | 136.683 | 72.697 | -63.986 (-95.249 a -53.602) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | r | 0.104 | 0.834 | +0.730 (+0.643 a +0.882) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | KGE | -0.175 | 0.643 | +0.818 (+0.717 a +0.919) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | |viés| % | 7.844 | 4.145 | -3.699 (-5.136 a -0.900) | 0.015 | melhora |
+| região | Sudeste | 193 (25) | MAE | 133.872 | 71.939 | -61.933 (-70.434 a -51.036) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | r | -0.143 | 0.824 | +0.967 (+0.861 a +1.039) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | KGE | -0.393 | 0.664 | +1.056 (+0.954 a +1.107) | 0.011 | melhora |
+| região | Sul | 138 (16) | |viés| % | 11.711 | 6.035 | -5.676 (-10.705 a -3.317) | 0.011 | melhora |
+| região | Sul | 138 (16) | MAE | 151.397 | 90.970 | -60.427 (-84.894 a -50.753) | 0.011 | melhora |
+| região | Sul | 138 (16) | r | -0.224 | 0.649 | +0.874 (+0.513 a +1.074) | 0.011 | melhora |
+| região | Sul | 138 (16) | KGE | -0.428 | 0.429 | +0.857 (+0.623 a +1.093) | 0.011 | melhora |
+| clima | semiárido | 15 (7) | |viés| % | 9.602 | 5.920 | -3.682 (-8.908 a +2.064) | 0.170 | neutro |
+| clima | semiárido | 15 (7) | MAE | 143.081 | 56.633 | -86.447 (-109.372 a -69.539) | 0.011 | melhora |
+| clima | semiárido | 15 (7) | r | 0.369 | 0.966 | +0.596 (+0.139 a +0.884) | 0.011 | melhora |
+| clima | semiárido | 15 (7) | KGE | 0.129 | 0.887 | +0.758 (+0.471 a +1.008) | 0.011 | melhora |
+| clima | subúmido seco | 50 (15) | |viés| % | 6.101 | 2.772 | -3.329 (-7.910 a -1.273) | 0.016 | melhora |
+| clima | subúmido seco | 50 (15) | MAE | 132.057 | 51.090 | -80.968 (-109.845 a -63.841) | 0.011 | melhora |
+| clima | subúmido seco | 50 (15) | r | 0.214 | 0.958 | +0.744 (+0.527 a +0.989) | 0.011 | melhora |
+| clima | subúmido seco | 50 (15) | KGE | -0.131 | 0.813 | +0.944 (+0.694 a +1.057) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | |viés| % | 8.313 | 4.328 | -3.985 (-5.392 a -1.790) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | MAE | 139.620 | 72.911 | -66.709 (-77.816 a -59.108) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | r | -0.065 | 0.841 | +0.905 (+0.788 a +1.006) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | KGE | -0.314 | 0.674 | +0.987 (+0.869 a +1.073) | 0.011 | melhora |
+| clima | úmido | 166 (39) | |viés| % | 13.355 | 6.565 | -6.790 (-11.148 a -4.182) | 0.011 | melhora |
+| clima | úmido | 166 (39) | MAE | 175.216 | 101.668 | -73.548 (-94.740 a -54.619) | 0.011 | melhora |
+| clima | úmido | 166 (39) | r | -0.086 | 0.646 | +0.732 (+0.459 a +0.923) | 0.011 | melhora |
+| clima | úmido | 166 (39) | KGE | -0.360 | 0.396 | +0.757 (+0.465 a +0.900) | 0.011 | melhora |
+| clima | muito úmido | 8 (6) | |viés| % | 26.303 | 15.147 | -11.156 (-30.318 a -5.996) | 0.011 | pequeno |
+| clima | muito úmido | 8 (6) | MAE | 276.971 | 162.312 | -114.658 (-173.545 a -35.720) | 0.011 | pequeno |
+| clima | muito úmido | 8 (6) | r | 0.114 | 0.634 | +0.520 (+0.006 a +0.808) | 0.011 | pequeno |
+| clima | muito úmido | 8 (6) | KGE | -0.272 | 0.209 | +0.481 (+0.317 a +0.753) | 0.011 | pequeno |
 
 ## T3. Evapotranspiração real × balanço das bacias, 2001–2018 (512 bacias)
 
@@ -388,58 +377,58 @@ Em 2026 o SAB_V1 já é a V1.8 (E3 + R2 = M0). Só há o |viés| do total (sem s
 | muito úmido | atual (SAB_V1) | 8 | 123 | 956 | 1103 | 147 | 15.3 | 274 | 338 | 305 | 0.225 | 0.051 | -0.044 | -0.195 | 19.8 | -0.297 | -0.588 |
 | muito úmido | SAB_V2 (T2) | 8 | 123 | 956 | 961 | 5 | 0.5 | 181 | 236 | 236 | 0.666 | 0.443 | 0.399 | 0.416 | 7.1 | 0.603 | 0.264 |
 
-| Estrato | Valor | n | Métrica | Atual | SAB_V2 | Diferença (IC 95%) | Situação |
-|---|---|---|---|---|---|---|---|
-| Brasil | Brasil | 512 | |viés| % | 8.118 | 4.141 | -3.977 (-4.773 a -3.046) | melhora |
-| Brasil | Brasil | 512 | MAE | 122.511 | 65.892 | -56.619 (-61.539 a -51.170) | melhora |
-| Brasil | Brasil | 512 | r | 0.091 | 0.830 | +0.739 (+0.703 a +0.765) | melhora |
-| Brasil | Brasil | 512 | KGE | -0.171 | 0.661 | +0.832 (+0.796 a +0.869) | melhora |
-| região | Norte | 38 | |viés| % | 13.104 | 5.219 | -7.885 (-12.345 a -2.452) | melhora |
-| região | Norte | 38 | MAE | 222.640 | 133.797 | -88.843 (-141.242 a -26.873) | melhora |
-| região | Norte | 38 | r | 0.045 | 0.621 | +0.576 (+0.439 a +0.776) | melhora |
-| região | Norte | 38 | KGE | -0.209 | 0.311 | +0.520 (+0.436 a +0.706) | melhora |
-| região | Nordeste | 84 | |viés| % | 10.169 | 3.768 | -6.401 (-8.894 a -4.221) | melhora |
-| região | Nordeste | 84 | MAE | 134.494 | 52.007 | -82.488 (-108.021 a -68.184) | melhora |
-| região | Nordeste | 84 | r | 0.153 | 0.957 | +0.804 (+0.565 a +0.952) | melhora |
-| região | Nordeste | 84 | KGE | -0.073 | 0.853 | +0.926 (+0.708 a +1.047) | melhora |
-| região | Centro-Oeste | 59 | |viés| % | 6.155 | 2.493 | -3.663 (-5.763 a -1.530) | melhora |
-| região | Centro-Oeste | 59 | MAE | 111.289 | 58.161 | -53.128 (-59.860 a -41.344) | melhora |
-| região | Centro-Oeste | 59 | r | 0.143 | 0.824 | +0.681 (+0.599 a +0.758) | melhora |
-| região | Centro-Oeste | 59 | KGE | -0.054 | 0.647 | +0.701 (+0.612 a +0.784) | melhora |
-| região | Sudeste | 193 | |viés| % | 5.601 | 3.999 | -1.602 (-2.427 a -0.640) | melhora |
-| região | Sudeste | 193 | MAE | 113.969 | 62.764 | -51.204 (-57.450 a -46.442) | melhora |
-| região | Sudeste | 193 | r | 0.069 | 0.871 | +0.801 (+0.741 a +0.877) | melhora |
-| região | Sudeste | 193 | KGE | -0.176 | 0.753 | +0.929 (+0.880 a +0.964) | melhora |
-| região | Sul | 138 | |viés| % | 11.379 | 4.341 | -7.037 (-8.880 a -5.034) | melhora |
-| região | Sul | 138 | MAE | 131.168 | 82.687 | -48.480 (-61.539 a -39.058) | melhora |
-| região | Sul | 138 | r | 0.086 | 0.662 | +0.576 (+0.504 a +0.655) | melhora |
-| região | Sul | 138 | KGE | -0.245 | 0.445 | +0.690 (+0.586 a +0.771) | melhora |
-| clima | semiárido | 15 | |viés| % | 8.049 | 4.426 | -3.623 (-7.796 a +1.220) | neutro |
-| clima | semiárido | 15 | MAE | 89.302 | 38.167 | -51.135 (-62.418 a -30.331) | melhora |
-| clima | semiárido | 15 | r | 0.521 | 0.956 | +0.435 (+0.280 a +0.523) | melhora |
-| clima | semiárido | 15 | KGE | 0.298 | 0.848 | +0.550 (+0.377 a +0.700) | melhora |
-| clima | subúmido seco | 50 | |viés| % | 5.009 | 3.482 | -1.527 (-3.472 a +0.124) | neutro |
-| clima | subúmido seco | 50 | MAE | 105.421 | 42.004 | -63.417 (-77.511 a -51.781) | melhora |
-| clima | subúmido seco | 50 | r | 0.448 | 0.948 | +0.500 (+0.429 a +0.667) | melhora |
-| clima | subúmido seco | 50 | KGE | 0.179 | 0.830 | +0.651 (+0.584 a +0.798) | melhora |
-| clima | subúmido úmido | 273 | |viés| % | 6.862 | 3.862 | -2.999 (-4.237 a -2.069) | melhora |
-| clima | subúmido úmido | 273 | MAE | 117.164 | 60.250 | -56.914 (-61.647 a -51.696) | melhora |
-| clima | subúmido úmido | 273 | r | 0.062 | 0.854 | +0.792 (+0.758 a +0.834) | melhora |
-| clima | subúmido úmido | 273 | KGE | -0.177 | 0.719 | +0.896 (+0.863 a +0.941) | melhora |
-| clima | úmido | 166 | |viés| % | 11.622 | 4.810 | -6.812 (-9.061 a -4.193) | melhora |
-| clima | úmido | 166 | MAE | 141.916 | 92.380 | -49.536 (-65.831 a -38.285) | melhora |
-| clima | úmido | 166 | r | 0.078 | 0.659 | +0.582 (+0.515 a +0.703) | melhora |
-| clima | úmido | 166 | KGE | -0.249 | 0.436 | +0.684 (+0.588 a +0.775) | melhora |
-| clima | muito úmido | 8 | |viés| % | 19.751 | 7.056 | -12.695 (-22.547 a +3.698) | pequeno |
-| clima | muito úmido | 8 | MAE | 251.373 | 178.461 | -72.912 (-152.087 a -31.434) | pequeno |
-| clima | muito úmido | 8 | r | -0.297 | 0.603 | +0.900 (+0.558 a +1.207) | pequeno |
-| clima | muito úmido | 8 | KGE | -0.588 | 0.264 | +0.852 (+0.621 a +0.976) | pequeno |
+| Estrato | Valor | n (blocos de 2°) | Métrica | Atual | SAB_V2 | Diferença (IC 95% por blocos) | p (Holm) | Situação |
+|---|---|---|---|---|---|---|---|---|
+| Brasil | Brasil | 512 (97) | |viés| % | 8.118 | 4.141 | -3.977 (-5.381 a -2.798) | 0.011 | melhora |
+| Brasil | Brasil | 512 (97) | MAE | 122.511 | 65.892 | -56.619 (-63.076 a -49.751) | 0.011 | melhora |
+| Brasil | Brasil | 512 (97) | r | 0.091 | 0.830 | +0.739 (+0.665 a +0.802) | 0.011 | melhora |
+| Brasil | Brasil | 512 (97) | KGE | -0.171 | 0.661 | +0.832 (+0.755 a +0.902) | 0.011 | melhora |
+| região | Norte | 38 (23) | |viés| % | 13.104 | 5.219 | -7.885 (-12.455 a -2.808) | 0.024 | melhora |
+| região | Norte | 38 (23) | MAE | 222.640 | 133.797 | -88.843 (-138.027 a -34.253) | 0.011 | melhora |
+| região | Norte | 38 (23) | r | 0.045 | 0.621 | +0.576 (+0.420 a +0.878) | 0.011 | melhora |
+| região | Norte | 38 (23) | KGE | -0.209 | 0.311 | +0.520 (+0.410 a +0.731) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | |viés| % | 10.169 | 3.768 | -6.401 (-9.848 a -3.085) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | MAE | 134.494 | 52.007 | -82.488 (-126.619 a -57.237) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | r | 0.153 | 0.957 | +0.804 (+0.478 a +1.089) | 0.011 | melhora |
+| região | Nordeste | 84 (26) | KGE | -0.073 | 0.853 | +0.926 (+0.661 a +1.226) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | |viés| % | 6.155 | 2.493 | -3.663 (-5.776 a -1.150) | 0.025 | melhora |
+| região | Centro-Oeste | 59 (20) | MAE | 111.289 | 58.161 | -53.128 (-58.483 a -36.655) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | r | 0.143 | 0.824 | +0.681 (+0.555 a +0.764) | 0.011 | melhora |
+| região | Centro-Oeste | 59 (20) | KGE | -0.054 | 0.647 | +0.701 (+0.572 a +0.787) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | |viés| % | 5.601 | 3.999 | -1.602 (-2.474 a -0.395) | 0.052 | neutro |
+| região | Sudeste | 193 (25) | MAE | 113.969 | 62.764 | -51.204 (-59.509 a -41.615) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | r | 0.069 | 0.871 | +0.801 (+0.662 a +0.942) | 0.011 | melhora |
+| região | Sudeste | 193 (25) | KGE | -0.176 | 0.753 | +0.929 (+0.803 a +1.058) | 0.011 | melhora |
+| região | Sul | 138 (16) | |viés| % | 11.379 | 4.341 | -7.037 (-9.837 a -4.495) | 0.011 | melhora |
+| região | Sul | 138 (16) | MAE | 131.168 | 82.687 | -48.480 (-69.202 a -38.153) | 0.011 | melhora |
+| região | Sul | 138 (16) | r | 0.086 | 0.662 | +0.576 (+0.386 a +0.757) | 0.011 | melhora |
+| região | Sul | 138 (16) | KGE | -0.245 | 0.445 | +0.690 (+0.489 a +0.834) | 0.011 | melhora |
+| clima | semiárido | 15 (7) | |viés| % | 8.049 | 4.426 | -3.623 (-9.037 a +0.527) | 0.183 | neutro |
+| clima | semiárido | 15 (7) | MAE | 89.302 | 38.167 | -51.135 (-62.470 a -32.622) | 0.011 | melhora |
+| clima | semiárido | 15 (7) | r | 0.521 | 0.956 | +0.435 (+0.225 a +0.525) | 0.011 | melhora |
+| clima | semiárido | 15 (7) | KGE | 0.298 | 0.848 | +0.550 (+0.384 a +0.730) | 0.011 | melhora |
+| clima | subúmido seco | 50 (15) | |viés| % | 5.009 | 3.482 | -1.527 (-3.466 a +0.243) | 0.183 | neutro |
+| clima | subúmido seco | 50 (15) | MAE | 105.421 | 42.004 | -63.417 (-84.155 a -42.350) | 0.011 | melhora |
+| clima | subúmido seco | 50 (15) | r | 0.448 | 0.948 | +0.500 (+0.407 a +0.784) | 0.011 | melhora |
+| clima | subúmido seco | 50 (15) | KGE | 0.179 | 0.830 | +0.651 (+0.526 a +0.877) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | |viés| % | 6.862 | 3.862 | -2.999 (-4.667 a -1.882) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | MAE | 117.164 | 60.250 | -56.914 (-63.494 a -50.672) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | r | 0.062 | 0.854 | +0.792 (+0.724 a +0.892) | 0.011 | melhora |
+| clima | subúmido úmido | 273 (59) | KGE | -0.177 | 0.719 | +0.896 (+0.828 a +0.969) | 0.011 | melhora |
+| clima | úmido | 166 (39) | |viés| % | 11.622 | 4.810 | -6.812 (-9.357 a -3.969) | 0.011 | melhora |
+| clima | úmido | 166 (39) | MAE | 141.916 | 92.380 | -49.536 (-74.703 a -36.705) | 0.011 | melhora |
+| clima | úmido | 166 (39) | r | 0.078 | 0.659 | +0.582 (+0.466 a +0.789) | 0.011 | melhora |
+| clima | úmido | 166 (39) | KGE | -0.249 | 0.436 | +0.684 (+0.519 a +0.840) | 0.011 | melhora |
+| clima | muito úmido | 8 (6) | |viés| % | 19.751 | 7.056 | -12.695 (-23.713 a +6.013) | 0.222 | pequeno |
+| clima | muito úmido | 8 (6) | MAE | 251.373 | 178.461 | -72.912 (-152.087 a -31.434) | 0.011 | pequeno |
+| clima | muito úmido | 8 (6) | r | -0.297 | 0.603 | +0.900 (+0.417 a +1.143) | 0.011 | pequeno |
+| clima | muito úmido | 8 (6) | KGE | -0.588 | 0.264 | +0.852 (+0.502 a +0.951) | 0.011 | pequeno |
 
 ## U2. Umidade do solo 0–5 cm × SMAP L3, 2015–2023 (993 pontos)
 
 Amostra: dia 15 de cada mês (o que o D13 guardou antes de 2024); pontos com ≥ 20 dias. Um período só, porque ano a ano seriam ~4 dias por ponto.
 
-**Recomendação: volta ao atual onde há veto: Norte (r), muito úmido (r), subúmido úmido (|viés| (unidade)), úmido (r).**
+**Recomendação: volta ao atual onde há veto: Norte (r), muito úmido (r).**
 
 | Estrato | Versão | Unidades | n pares | Média obs. (m³/m³) | Média SAB | Viés (m³/m³) | Viés % | MAE | RMSE | ubRMSE | r | r² | KGE | NSE | \|viés\| % mediano | r mediano | KGE mediano |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -466,50 +455,50 @@ Amostra: dia 15 de cada mês (o que o D13 guardou antes de 2024); pontos com ≥
 | muito úmido | atual (SAB_V1) | 91 | 3118 | 0.484 | 0.376 | -0.109 | -22.4 | 0.136 | 0.163 | 0.122 | 0.407 | 0.165 | 0.334 | -0.993 | 22.2 | 0.495 | 0.197 |
 | muito úmido | SAB_V2 (U0b) | 88 | 3004 | 0.483 | 0.413 | -0.070 | -14.5 | 0.108 | 0.128 | 0.108 | 0.391 | 0.153 | 0.273 | -0.239 | 14.8 | 0.369 | 0.095 |
 
-| Estrato | Valor | n | Métrica | Atual | SAB_V2 | Diferença (IC 95%) | Situação |
-|---|---|---|---|---|---|---|---|
-| Brasil | Brasil | 979 | |viés| (unidade) | 0.0696 | 0.0578 | -0.0118 (-0.0163 a -0.0064) | melhora |
-| Brasil | Brasil | 979 | ubRMSE | 0.0632 | 0.0580 | -0.0047 (-0.0068 a -0.0030) | melhora |
-| Brasil | Brasil | 972 | r | 0.6327 | 0.6145 | -0.0222 (-0.0379 a -0.0100) | veto |
-| Brasil | Brasil | 979 | RMSE | 0.1058 | 0.0965 | -0.0091 (-0.0130 a -0.0043) | melhora |
-| região | Norte | 442 | |viés| (unidade) | 0.1011 | 0.0763 | -0.0257 (-0.0355 a -0.0173) | melhora |
-| região | Norte | 442 | ubRMSE | 0.0831 | 0.0801 | -0.0031 (-0.0061 a -0.0011) | melhora |
-| região | Norte | 435 | r | 0.4463 | 0.3787 | -0.0658 (-0.0949 a -0.0345) | veto |
-| região | Norte | 442 | RMSE | 0.1408 | 0.1156 | -0.0262 (-0.0317 a -0.0199) | melhora |
-| região | Nordeste | 172 | |viés| (unidade) | 0.0305 | 0.0325 | +0.0020 (-0.0050 a +0.0051) | neutro |
-| região | Nordeste | 172 | ubRMSE | 0.0417 | 0.0415 | -0.0002 (-0.0019 a +0.0009) | neutro |
-| região | Nordeste | 172 | r | 0.7631 | 0.7700 | +0.0068 (-0.0068 a +0.0324) | neutro |
-| região | Nordeste | 172 | RMSE | 0.0583 | 0.0577 | -0.0006 (-0.0030 a +0.0033) | neutro |
-| região | Centro-Oeste | 192 | |viés| (unidade) | 0.0536 | 0.0551 | +0.0022 (-0.0092 a +0.0068) | neutro |
-| região | Centro-Oeste | 192 | ubRMSE | 0.0538 | 0.0509 | -0.0026 (-0.0067 a -0.0004) | melhora |
-| região | Centro-Oeste | 192 | r | 0.6716 | 0.6776 | +0.0015 (-0.0424 a +0.0374) | neutro |
-| região | Centro-Oeste | 192 | RMSE | 0.0840 | 0.0830 | -0.0001 (-0.0070 a +0.0086) | neutro |
-| região | Sudeste | 112 | |viés| (unidade) | 0.0512 | 0.0517 | +0.0005 (-0.0071 a +0.0081) | neutro |
-| região | Sudeste | 112 | ubRMSE | 0.0455 | 0.0403 | -0.0053 (-0.0081 a -0.0038) | melhora |
-| região | Sudeste | 112 | r | 0.7047 | 0.7365 | +0.0319 (+0.0090 a +0.0586) | melhora |
-| região | Sudeste | 112 | RMSE | 0.0724 | 0.0668 | -0.0055 (-0.0087 a +0.0001) | neutro |
-| região | Sul | 61 | |viés| (unidade) | 0.0740 | 0.0721 | -0.0019 (-0.0181 a +0.0079) | neutro |
-| região | Sul | 61 | ubRMSE | 0.0585 | 0.0549 | -0.0036 (-0.0065 a +0.0019) | neutro |
-| região | Sul | 61 | r | 0.7262 | 0.7342 | +0.0080 (-0.0648 a +0.0347) | neutro |
-| região | Sul | 61 | RMSE | 0.1024 | 0.0955 | -0.0069 (-0.0139 a +0.0038) | neutro |
-| clima | semiárido | 90 | |viés| (unidade) | 0.0284 | 0.0314 | +0.0031 (-0.0057 a +0.0072) | neutro |
-| clima | semiárido | 90 | ubRMSE | 0.0388 | 0.0399 | +0.0010 (-0.0000 a +0.0025) | neutro |
-| clima | semiárido | 90 | r | 0.7211 | 0.7073 | -0.0138 (-0.0355 a +0.0212) | neutro |
-| clima | semiárido | 90 | RMSE | 0.0540 | 0.0544 | +0.0004 (-0.0025 a +0.0054) | neutro |
-| clima | subúmido seco | 66 | |viés| (unidade) | 0.0465 | 0.0474 | +0.0010 (-0.0086 a +0.0076) | neutro |
-| clima | subúmido seco | 66 | ubRMSE | 0.0429 | 0.0440 | +0.0011 (-0.0025 a +0.0035) | neutro |
-| clima | subúmido seco | 66 | r | 0.7862 | 0.7848 | -0.0014 (-0.0434 a +0.0271) | neutro |
-| clima | subúmido seco | 66 | RMSE | 0.0652 | 0.0647 | -0.0003 (-0.0067 a +0.0073) | neutro |
-| clima | subúmido úmido | 314 | |viés| (unidade) | 0.0447 | 0.0516 | +0.0069 (+0.0023 a +0.0129) | veto |
-| clima | subúmido úmido | 314 | ubRMSE | 0.0484 | 0.0438 | -0.0046 (-0.0063 a -0.0027) | melhora |
-| clima | subúmido úmido | 314 | r | 0.7130 | 0.7372 | +0.0242 (+0.0041 a +0.0389) | melhora |
-| clima | subúmido úmido | 314 | RMSE | 0.0698 | 0.0716 | +0.0018 (-0.0019 a +0.0068) | neutro |
-| clima | úmido | 421 | |viés| (unidade) | 0.1004 | 0.0744 | -0.0271 (-0.0355 a -0.0190) | melhora |
-| clima | úmido | 421 | ubRMSE | 0.0842 | 0.0790 | -0.0053 (-0.0085 a -0.0028) | melhora |
-| clima | úmido | 420 | r | 0.4476 | 0.4163 | -0.0300 (-0.0568 a -0.0025) | veto |
-| clima | úmido | 421 | RMSE | 0.1406 | 0.1156 | -0.0254 (-0.0310 a -0.0204) | melhora |
-| clima | muito úmido | 88 | |viés| (unidade) | 0.1034 | 0.0719 | -0.0398 (-0.0483 a -0.0199) | melhora |
-| clima | muito úmido | 88 | ubRMSE | 0.0785 | 0.0777 | -0.0011 (-0.0033 a +0.0031) | neutro |
-| clima | muito úmido | 82 | r | 0.4954 | 0.3693 | -0.1306 (-0.1683 a -0.0655) | veto |
-| clima | muito úmido | 88 | RMSE | 0.1377 | 0.1107 | -0.0285 (-0.0360 a -0.0177) | melhora |
+| Estrato | Valor | n (blocos de 2°) | Métrica | Atual | SAB_V2 | Diferença (IC 95% por blocos) | p (Holm) | Situação |
+|---|---|---|---|---|---|---|---|---|
+| Brasil | Brasil | 979 (195) | |viés| (unidade) | 0.0696 | 0.0578 | -0.0118 (-0.0182 a -0.0044) | 0.027 | melhora |
+| Brasil | Brasil | 979 (195) | ubRMSE | 0.0632 | 0.0580 | -0.0047 (-0.0071 a -0.0030) | 0.011 | melhora |
+| Brasil | Brasil | 972 (195) | r | 0.6327 | 0.6145 | -0.0222 (-0.0445 a -0.0016) | 0.333 | aviso |
+| Brasil | Brasil | 979 (195) | RMSE | 0.1058 | 0.0965 | -0.0091 (-0.0153 a -0.0015) | 0.168 | neutro |
+| região | Norte | 442 (91) | |viés| (unidade) | 0.1011 | 0.0763 | -0.0257 (-0.0377 a -0.0146) | 0.011 | melhora |
+| região | Norte | 442 (91) | ubRMSE | 0.0831 | 0.0801 | -0.0031 (-0.0069 a -0.0005) | 0.210 | neutro |
+| região | Norte | 435 (91) | r | 0.4463 | 0.3787 | -0.0658 (-0.1023 a -0.0299) | 0.011 | veto |
+| região | Norte | 442 (91) | RMSE | 0.1408 | 0.1156 | -0.0262 (-0.0332 a -0.0177) | 0.011 | melhora |
+| região | Nordeste | 172 (42) | |viés| (unidade) | 0.0305 | 0.0325 | +0.0020 (-0.0052 a +0.0059) | 1.000 | neutro |
+| região | Nordeste | 172 (42) | ubRMSE | 0.0417 | 0.0415 | -0.0002 (-0.0025 a +0.0013) | 1.000 | neutro |
+| região | Nordeste | 172 (42) | r | 0.7631 | 0.7700 | +0.0068 (-0.0173 a +0.0392) | 1.000 | neutro |
+| região | Nordeste | 172 (42) | RMSE | 0.0583 | 0.0577 | -0.0006 (-0.0028 a +0.0031) | 1.000 | neutro |
+| região | Centro-Oeste | 192 (40) | |viés| (unidade) | 0.0536 | 0.0551 | +0.0022 (-0.0124 a +0.0072) | 1.000 | neutro |
+| região | Centro-Oeste | 192 (40) | ubRMSE | 0.0538 | 0.0509 | -0.0026 (-0.0078 a +0.0010) | 0.715 | neutro |
+| região | Centro-Oeste | 192 (40) | r | 0.6716 | 0.6776 | +0.0015 (-0.0560 a +0.0505) | 1.000 | neutro |
+| região | Centro-Oeste | 192 (40) | RMSE | 0.0840 | 0.0830 | -0.0001 (-0.0097 a +0.0085) | 1.000 | neutro |
+| região | Sudeste | 112 (25) | |viés| (unidade) | 0.0512 | 0.0517 | +0.0005 (-0.0068 a +0.0090) | 1.000 | neutro |
+| região | Sudeste | 112 (25) | ubRMSE | 0.0455 | 0.0403 | -0.0053 (-0.0098 a -0.0024) | 0.011 | melhora |
+| região | Sudeste | 112 (25) | r | 0.7047 | 0.7365 | +0.0319 (-0.0064 a +0.0875) | 0.800 | neutro |
+| região | Sudeste | 112 (25) | RMSE | 0.0724 | 0.0668 | -0.0055 (-0.0087 a +0.0016) | 1.000 | neutro |
+| região | Sul | 61 (18) | |viés| (unidade) | 0.0740 | 0.0721 | -0.0019 (-0.0181 a +0.0068) | 1.000 | neutro |
+| região | Sul | 61 (18) | ubRMSE | 0.0585 | 0.0549 | -0.0036 (-0.0068 a +0.0027) | 1.000 | neutro |
+| região | Sul | 61 (18) | r | 0.7262 | 0.7342 | +0.0080 (-0.0908 a +0.0399) | 1.000 | neutro |
+| região | Sul | 61 (18) | RMSE | 0.1024 | 0.0955 | -0.0069 (-0.0149 a +0.0046) | 1.000 | neutro |
+| clima | semiárido | 90 (23) | |viés| (unidade) | 0.0284 | 0.0314 | +0.0031 (-0.0063 a +0.0088) | 1.000 | neutro |
+| clima | semiárido | 90 (23) | ubRMSE | 0.0388 | 0.0399 | +0.0010 (-0.0002 a +0.0027) | 0.618 | neutro |
+| clima | semiárido | 90 (23) | r | 0.7211 | 0.7073 | -0.0138 (-0.0385 a +0.0340) | 1.000 | neutro |
+| clima | semiárido | 90 (23) | RMSE | 0.0540 | 0.0544 | +0.0004 (-0.0023 a +0.0051) | 1.000 | neutro |
+| clima | subúmido seco | 66 (30) | |viés| (unidade) | 0.0465 | 0.0474 | +0.0010 (-0.0090 a +0.0080) | 1.000 | neutro |
+| clima | subúmido seco | 66 (30) | ubRMSE | 0.0429 | 0.0440 | +0.0011 (-0.0029 a +0.0042) | 1.000 | neutro |
+| clima | subúmido seco | 66 (30) | r | 0.7862 | 0.7848 | -0.0014 (-0.0434 a +0.0309) | 1.000 | neutro |
+| clima | subúmido seco | 66 (30) | RMSE | 0.0652 | 0.0647 | -0.0003 (-0.0078 a +0.0075) | 1.000 | neutro |
+| clima | subúmido úmido | 314 (74) | |viés| (unidade) | 0.0447 | 0.0516 | +0.0069 (+0.0003 a +0.0156) | 0.301 | aviso |
+| clima | subúmido úmido | 314 (74) | ubRMSE | 0.0484 | 0.0438 | -0.0046 (-0.0073 a -0.0017) | 0.011 | melhora |
+| clima | subúmido úmido | 314 (74) | r | 0.7130 | 0.7372 | +0.0242 (-0.0074 a +0.0473) | 0.804 | neutro |
+| clima | subúmido úmido | 314 (74) | RMSE | 0.0698 | 0.0716 | +0.0018 (-0.0032 a +0.0095) | 1.000 | neutro |
+| clima | úmido | 421 (95) | |viés| (unidade) | 0.1004 | 0.0744 | -0.0271 (-0.0370 a -0.0185) | 0.011 | melhora |
+| clima | úmido | 421 (95) | ubRMSE | 0.0842 | 0.0790 | -0.0053 (-0.0096 a -0.0021) | 0.032 | melhora |
+| clima | úmido | 420 (95) | r | 0.4476 | 0.4163 | -0.0300 (-0.0783 a +0.0071) | 0.800 | aviso |
+| clima | úmido | 421 (95) | RMSE | 0.1406 | 0.1156 | -0.0254 (-0.0325 a -0.0177) | 0.011 | melhora |
+| clima | muito úmido | 88 (27) | |viés| (unidade) | 0.1034 | 0.0719 | -0.0398 (-0.0507 a -0.0146) | 0.040 | melhora |
+| clima | muito úmido | 88 (27) | ubRMSE | 0.0785 | 0.0777 | -0.0011 (-0.0041 a +0.0034) | 1.000 | neutro |
+| clima | muito úmido | 82 (27) | r | 0.4954 | 0.3693 | -0.1306 (-0.1727 a -0.0372) | 0.030 | veto |
+| clima | muito úmido | 88 (27) | RMSE | 0.1377 | 0.1107 | -0.0285 (-0.0370 a -0.0156) | 0.011 | melhora |
 

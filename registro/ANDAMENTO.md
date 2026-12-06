@@ -3,6 +3,8 @@
 Atualizado em **02/12/2026, ~15h30 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
+**06/12, 18h05:** D37 emendas 3 (troca das fontes), 4 (estatística: blocos, Holm, ETS, ETCCDI...) e 5 (máximo de dados), autorizadas ("tudo bem rigoroso"); B, T, U refeitos: umidade do solo 2026 passa a "não aprovada". Detalhe no topo do `CONTINUAR_AQUI.md`.
+
 **06/12, 17h50 (passagem entre contas):** tudo para a outra conta continuar e auditar em `registro/PASSAGEM_2026-12-06.md`; três propostas esperando o "pode" (troca das fontes GFS → ERA5-Land → BR-DWGD como regra do SAB_V2, conferência com o máximo de dados, testes M1 a D1).
 
 **06/12, ~17h40 (antes escrito 17h50):** D37 emenda 2 (20 variáveis, alinhamento de pixel e dia); A0 na fila; PR #33 (coleta diária da previsão) para o responsável juntar; faltam M1, U1–U4, T4/T5, S1/S2, B5, D1.
