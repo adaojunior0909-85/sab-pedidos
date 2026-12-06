@@ -1,7 +1,8 @@
 # >>> SAB: ATENDIMENTO AUTOMÁTICO DOS PEDIDOS POR E-MAIL (rotina do GitHub Actions). Versão 2026.12.06 <<<
 # [2026.12.06] (decisão do responsável, 06/12/2026 ~15h50) sai a coluna antiga Chuva_Efetiva_mm (fica só
-#   Precipitacao_Efetiva_mm) e Janela_Chuva_UTC passa a se chamar Janela_Precipitacao_UTC; o dicionário avisa os nomes
-#   antigos. Nenhuma conta muda. O painel 2026.12.6 tem a mesma troca (a K16 compara as colunas).
+#   Precipitacao_Efetiva_mm, e o dicionário avisa o nome antigo) e sai a coluna Janela_Chuva_UTC do CSV diário (a janela de
+#   acumulo de cada dia fica só documentada no GitHub: entrega/JANELA_DA_PRECIPITACAO.md). Nenhuma conta muda. O painel
+#   2026.12.6 tem a mesma troca (a K16 compara as colunas).
 # [2026.12.04] (RASCUNHO para a versão coordenada da V1.8; decisão 10 do responsável, 03/12/2026 09h42) "chuva" →
 #   "precipitação" nos textos do dicionário e nos grupos; coluna nova Precipitacao_Efetiva_mm e a antiga
 #   Chuva_Efetiva_mm junto, com os mesmos valores, só nesta versão (aviso no dicionário). Janela_Chuva_UTC não muda
@@ -224,7 +225,7 @@ CODIGOS = [v[0] for v in VARIAVEIS]
 COLUNAS_ANTIGAS = {}                                # [2026.12.06] a coluna antiga Chuva_Efetiva_mm saiu
 COLUNAS_ID = ['Tipo_Dado', 'Versao_Algoritmo', 'Data_Completa', 'Ano', 'Mes', 'Dia', 'N_Ponto', 'Latitude',
               'Longitude', 'Estado', 'Municipio']
-EXTRAS_DIARIA = ['Qualidade_Pixel', 'Janela_Precipitacao_UTC', 'Confianca_Prazo']
+EXTRAS_DIARIA = ['Qualidade_Pixel', 'Confianca_Prazo']   # [2026.12.06] a janela saiu do CSV (entrega/JANELA_DA_PRECIPITACAO.md)
 EXTRAS_MENSAL = ['N_Dias', 'Dias_no_Mes', 'Mes_Completo']
 BANDAS_SAB = ['pr_mm', 'tmax_C', 'tmin_C', 'RH', 'et_potencial', 'et_real', 'vpd', 'rs', 'u2', 'tsolo_C',
               'tfolha_C', 'transpiracao_mm', 'runoff_sup_mm', 'runoff_sub_mm',
@@ -267,9 +268,6 @@ DICIONARIO = [
      '-'),
     ('Versao_Algoritmo',
      'Versao do motor que gravou o dia. V1.0: historico (umidade do solo e escoamento corrigidos pelo painel na leitura). V1.3: ETo por Penman-Monteith nos dias provisorios e na previsao. V1.4: umidade do solo do ERA5 com reamostragem bilinear e previsao GFS calibrada por faixa de prazo. V1.5: so rodadas GFS 00Z completas, matriz GFS V2.1, mascara de 2025-12-31 e Confianca_Prazo nos dias GFS. No arquivo mensal, as versoes presentes no mes.',
-     '-'),
-    ('Janela_Precipitacao_UTC',
-     'CSV diario. Janela de acumulo da precipitacao do dia, em UTC. 12-12 UTC (D-1 a D): BR-DWGD (historico), de 12 UTC do dia anterior a 12 UTC do dia (9 h a 9 h de Brasilia). 00-24 UTC: ERA5 e GFS, dia civil em UTC (21 h do dia anterior a 21 h do dia em Brasilia). Os valores nao sao ajustados entre as janelas. Ate a versao 2026.12.04 esta coluna se chamava Janela_Chuva_UTC.',
      '-'),
     ('Filtro_ENSO',
      'Fenomeno escolhido no filtro ENSO do pedido, ou Sem filtro. Com filtro, o arquivo traz so os meses do passado em que ele ocorreu (meses com Fonte_ENSO CPC ou Estimativa_OISST); os dias de previsao entram sempre. As colunas ENSO vem em todo pedido por e-mail.',
@@ -314,7 +312,7 @@ DICIONARIO = [
      'CSV diario. Classe do pixel na mascara de qualidade: A = SAB igual ao BR-DWGD; B = lagoas e estuarios onde o motor V1.0 descartou o BR-DWGD (desde o painel 2026.11.1 os dias de 1961 a 2025 saem com o BR-DWGD em precipitacao, temperaturas, UR, VPD, ETo, radiacao e vento, corrigidos na leitura); C = sem BR-DWGD, preenchido com ERA5, centro do pixel no Brasil (desde 2026.11.1 a radiacao dos dias de 1961 a 2025 e limitada a de ceu claro, FAO-56). Com a mascara, os pixels sem BR-DWGD com centro fora do Brasil (borda) ficam fora do CSV. Vazia se o pixel nao tem classe ou se a mascara ainda nao existe.',
      '-'),
     ('Precipitacao_mm',
-     'Volume total de precipitacao no periodo. A janela de acumulo de cada dia esta na coluna Janela_Precipitacao_UTC. VALIDACAO COM PLUVIOMETROS (29/11/2026): de 1961 a 2025 a precipitacao e a do BR-DWGD, interpolada de pluviometros; 1.279 pluviometros da ANA com serie estavel confirmam o BR-DWGD tambem em 2020-2024 (diferenca de -0,6%). Desde 2020, produtos de satelite e reanalise (CHIRPS, IMERG, PERSIANN, ERA5-Land, TerraClimate) ficam de 7% a 11% abaixo desses pluviometros: em comparacoes com essas bases a partir de 2020 o SAB sai mais chuvoso por esse motivo, nao por erro do SAB. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: precipitacao abaixo dos pluviometros da ANA (cerca de -5% no Brasil, -16% no Nordeste e -12% no Centro-Oeste; 1.964 pluviometros, jan-ago/2026); a correcao esta em teste e, quando gravada, aparece em Versao_Algoritmo.',
+     'Volume total de precipitacao no periodo. VALIDACAO COM PLUVIOMETROS (29/11/2026): de 1961 a 2025 a precipitacao e a do BR-DWGD, interpolada de pluviometros; 1.279 pluviometros da ANA com serie estavel confirmam o BR-DWGD tambem em 2020-2024 (diferenca de -0,6%). Desde 2020, produtos de satelite e reanalise (CHIRPS, IMERG, PERSIANN, ERA5-Land, TerraClimate) ficam de 7% a 11% abaixo desses pluviometros: em comparacoes com essas bases a partir de 2020 o SAB sai mais chuvoso por esse motivo, nao por erro do SAB. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: precipitacao abaixo dos pluviometros da ANA (cerca de -5% no Brasil, -16% no Nordeste e -12% no Centro-Oeste; 1.964 pluviometros, jan-ago/2026); a correcao esta em teste e, quando gravada, aparece em Versao_Algoritmo.',
      'mm'),
     ('(formato dos numeros)',
      'CSV em UTF-8, separado por virgula, com PONTO decimal (ex.: 18.40); celula vazia = sem dado. No Excel em portugues, NAO abra com duplo clique: Dados > Obter Dados > De Texto/CSV; Origem do arquivo 65001: Unicode (UTF-8); Delimitador Virgula; Deteccao de tipo de dados: Nao detectar tipos de dados; Transformar Dados; selecione as colunas numericas > botao direito > Alterar Tipo > Usando a Localidade > Numero Decimal, Ingles (Estados Unidos); Fechar e Carregar. Ou peca o formato Excel (.xlsx), que ja vem com os numeros prontos.',
@@ -1188,13 +1186,12 @@ def linhas_diarias(ic, grade, bandas, escala, enso=None):
                               'provisoria_gfs': 'Previsao_GFS', 'provisoria_gfs_incompleta': 'Previsao_GFS_Parcial',
                               'falha_latencia_gfs': 'Sem_Dado'}).get(versao, 'Desconhecido')
         alg = ee.Algorithms.If(img.propertyNames().contains('versao_algoritmo'), img.get('versao_algoritmo'), 'V1.0')
-        janela = ee.Algorithms.If(versao.equals('definitiva'), '12-12 UTC (D-1 a D)', '00-24 UTC')
         conf = ee.Algorithms.If(img.propertyNames().contains('Confianca_Prazo'), img.get('Confianca_Prazo'), '')
         data = ee.Date(img.get('system:time_start')).format('YYYY-MM-dd')
         extra = props_enso(img, enso) if enso else {}
         return img.select(bandas).reduceRegions(collection=grade, reducer=_redutor_media(bandas), scale=escala).map(
             lambda f: f.set({'Data': data, 'Tipo_Dado': tipo, 'Versao_Algoritmo': alg,
-                             'Janela_Precipitacao_UTC': janela, 'Confianca_Prazo': conf}).set(extra))
+                             'Confianca_Prazo': conf}).set(extra))
     return ic.map(por_dia).flatten()
 
 
