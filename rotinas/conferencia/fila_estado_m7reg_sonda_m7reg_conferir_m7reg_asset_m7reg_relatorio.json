@@ -9,8 +9,8 @@
  },
  "m7reg_conferir": {
   "tentativas": 0,
-  "situacao": "pendente",
-  "inicio": "05/12 19:15",
+  "situacao": "rodando",
+  "inicio": "06/12 00:16",
   "parciais": 5,
   "fim": "06/12 00:15",
   "minutos": 300,
