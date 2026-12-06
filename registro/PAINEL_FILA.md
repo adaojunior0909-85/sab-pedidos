@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 06/12/2026 15:48, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 06/12/2026 17:43, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -77,6 +77,9 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d33_parnaiba | `d33_parnaiba` | ✅ ok | 01/12 09:50 | E (mais bacias no Parnaíba fora do CAMELS-BR) fica para depois: precisa do contorno e dos atributos de cada bacia nova. |
 | d36_fator_clima | `d36_fator_clima_cascata_historico` | ✅ ok | 01/12 11:39 | Menor mediana do /viés/ por estação no Brasil: **F0** (3.2%; F0 3.2%, FR 4.4%). Régua do D30, só como referência: o FK cairia ≥ 10% sobre o  |
 | d36_litoral | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 19:00 | Menor mediana do /viés/ por estação no Brasil: **F0** (3.2%; F0 3.2%, FR 4.4%). Régua do D30, só como referência: o FK cairia ≥ 10% sobre o  |
+| d37_a0 | `d37_a0` | ⌛ pendente | — |  |
+| d37_p1 | `d37_p1_d37_p2` | ⌛ pendente | — |  |
+| d37_p2 | `d37_p1_d37_p2` | ⌛ pendente | — |  |
 | d9_auditoria | `d9_auditoria` | ✅ ok | 30/11 03:49 | Não. No ERA5-Land, o escoamento de cada pixel nasce só da chuva que cai **nele mesmo** (o que não infiltra ou transborda do solo). O modelo  |
 | d9_extrair | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | Anos prontos: 38 |
 | d9_metricas | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | **E3 coef. do SAB × chuva**: elegível e com a maior mediana do KGE em 1981-2018 (0.35; E0 0.31). Entra na V1.8 (2026 e previsão) e no SAB_V2 |
@@ -143,4 +146,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** d23b_refazer (pendente), k16 (pendente), m7reg_conferir (rodando), resolucao_modis (pendente), v18d_ensaio (pendente), v18d_prova (pendente).
+**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_p1 (pendente), d37_p2 (pendente), k16 (pendente), m7reg_conferir (rodando), resolucao_modis (pendente), v18d_ensaio (pendente), v18d_prova (pendente).
