@@ -1,7 +1,8 @@
 # SAB (Sistema Agrometeorológico Brasileiro): instruções para qualquer conversa do Claude
 
 Este arquivo é lido sozinho pelo Claude Code ao abrir o repositório. **Leia-o inteiro antes de agir.** Depois leia,
-nesta ordem (branch `validacoes-2`): **`registro/RETOMADA_POS_E5.md` primeiro, se existir** (gerado sozinho depois da
+nesta ordem (branch `validacoes-2`): **`registro/PASSAGEM_2026-12-06.md` primeiro** (passagem entre contas de 06/12: fila,
+PRs, D37, propostas esperando o "pode"); depois **`registro/RETOMADA_POS_E5.md`, se existir** (gerado sozinho depois da
 cascata E5, com a lista obrigatória contra os erros do passado); **se não existir, o bloco "🧭 COMECE AQUI" no topo de
 `registro/CONTINUAR_AQUI.md`** (o que está rodando e onde ver, decisões com horário de Brasília, regra em vigor, o que
 falta, erros a evitar, links); depois `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md` (regra de decisão D35 com as emendas 1 a 3),

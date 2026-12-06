@@ -1,6 +1,14 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
-## ⭐ RETOMADA NA CONTA PRINCIPAL (06/12/2026, 15h30 Brasília) — leia primeiro
+## 🔁 PASSAGEM PARA A OUTRA CONTA (06/12/2026, 17h50 Brasília) — leia primeiro
+Estado completo em **`registro/PASSAGEM_2026-12-06.md`**: fila (M7reg rodando; depois D23 refeito, MODIS, K16, V1.8
+diária, D37 A0, P1 e P2), PR #33 aberto, resultados do D37 até agora e **três propostas esperando o "pode"**: (1)
+emenda 3 do D37, troca das fontes (GFS → ERA5-Land automática; ERA5-Land → BR-DWGD **desligada** no motor V1.7:
+`CONVERTER_EM_DEFINITIVO = False`, limite 31/12/2025); (2) ampliar a conferência ao máximo (todos os postos da ANA,
+SMAP diário em todo o Brasil, automáticas com todas as variáveis, CEMADEN); (3) seguir com M1 → U1–U4 → T4/T5 → S1/S2
+→ B5 → D1.
+
+## ⭐ RETOMADA NA CONTA PRINCIPAL (06/12/2026, 15h30 Brasília)
 A outra conta parou em 05/12 ~02h15 por falta de limite. **Nada se perdeu:** tudo dela está no `validacoes-2` (último
 commit dela: "Fila: reserva da vez sem brecha", 05/12 02h15), e a fila continuou sozinha no GitHub, **uma tarefa por
 vez** (regra do responsável de 04/12 23h00).
@@ -38,7 +46,7 @@ suspeitas); motor com EQM da K19; SAB_V2 com "pode gravar".
   2026 (a partir de 2027 precisa do motor V1.8); a previsão GFS segue V1.7 (como na gravação de 04/12).
 - Vigia diária desta conta: ainda não apagada (sem resposta do responsável).
 
-**06/12 17h50: D37 emenda 2** ("Pode" do responsável às ~17h; commit ab9e2a3, fixada antes): as 20 variáveis do
+**06/12 ~17h40 (antes escrito 17h50): D37 emenda 2** ("Pode" do responsável às ~17h; commit ab9e2a3, fixada antes): as 20 variáveis do
 dicionário, todas as fontes, e regras de alinhamento (pixel que contém o ponto, média da área para outras resoluções,
 P2-área contra a média dos postos do pixel, altitude SRTM, litoral preenchido, janela do dia por base e período).
 Auditoria do código: todas as extrações usam a grade do SAB (CRS e TRANSFORM) e o mesmo pixel dos pedidos; ANA 100% e

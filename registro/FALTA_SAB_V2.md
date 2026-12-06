@@ -33,6 +33,14 @@ resultado em `registro/RESUMO_SAB_V2.md` (parte local pronta; precipitação na 
    transpiração; temperaturas do solo e da folha (o AppEEARS mostrou o SAB colado no MODIS: mediana +0,10 °C).
    Amplitude térmica, déficit hídrico e precipitação efetiva saem das corrigidas.
 
+6. **Troca das fontes não está escrita como regra (achado de 06/12 17h40).** GFS → ERA5-Land é automática no motor;
+   ERA5-Land → BR-DWGD existe no motor mas está desligada (`05b_motor_sab_v1_7_GRAVACAO.py`: `DATA_LIMITE_PROTECAO =
+   '2025-12-31'`, `CONVERTER_EM_DEFINITIVO = False`). As correções da V2 (F2w, X7reg) foram ajustadas no ERA5-Land: ao
+   trocar para o BR-DWGD, refazer o teste nele e conferir o degrau entre as fontes. Proposta: emenda 3 do D37 (espera o "pode").
+7. **Conferência ainda não usa o máximo de dados** (quadro em `registro/PASSAGEM_2026-12-06.md`, seção 5): ANA 16.652 de
+   20.847 postos; SMAP 2.000 pontos (antes de 2024, só o dia 15); automáticas só com precipitação; CEMADEN, redes
+   estaduais e torres de fluxo fora. Proposta de ampliar espera o "pode".
+
 ## 3. Construção (ainda não existe)
 1. **Script que monta o SAB_V2 na grade**, 1961–2026, com todas as correções aprovadas e o mesmo dicionário de bandas.
 2. **Armazenamento:** cada dia com 16 bandas na grade de 394 × 394 pixels dá ~10 MB sem compressão; ~24 mil dias dão

@@ -1,5 +1,8 @@
 # Retomada depois da cascata E5 (gerado sozinho em 03/12/2026 05:11, Brasília; commit e4ac7d4)
 
+> **Mais recente (06/12/2026, 17h50):** leia antes `registro/PASSAGEM_2026-12-06.md`. Este arquivo é de 03/12; a lista
+> obrigatória abaixo continua valendo.
+
 Pedido do responsável (03/12/2026, 21h17): "após terminar o E5 salvar tudo de forma detalhada e minuciosa para a
 hora que começar em outra conversa não faltar nada e causar os mesmos erros que no passado". Este arquivo é só leitura
 e foi gerado por `registro/registro_pos_e5.py`. **Leia a lista obrigatória primeiro**, depois as decisões, as emendas
