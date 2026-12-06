@@ -14,5 +14,10 @@
   "fim": "06/12 19:53",
   "minutos": 274,
   "codigo": 0
+ },
+ "m7reg_asset": {
+  "tentativas": 0,
+  "situacao": "rodando",
+  "inicio": "06/12 19:54"
  }
 }
