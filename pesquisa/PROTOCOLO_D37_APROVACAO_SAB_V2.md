@@ -74,3 +74,34 @@ não melhora no P2 fica só para 2026 e a previsão, não para o histórico.
 ## 6. O que este teste NÃO cobre (fica listado no resumo)
 A grade inteira do SAB_V2 não existe ainda: integridade (K17, K19, K26), degraus nas divisas e no tempo (D26, D28)
 no histórico, e o D10 (degraus de dados) ficam para depois da montagem, como em `registro/FALTA_SAB_V2.md`.
+
+## Emenda 1 (06/12/2026, 16h40, Brasília): do histórico até a previsão, em todas as variáveis
+Pedido do responsável (06/12, ~16h38): "Preciso que tudo seja verificado com o histórico até a previsão, já que a v2 é
+todos os dados". Fixada antes de rodar as partes novas (o P1 e o P2 ainda não tinham começado; a parte local já tinha
+rodado e não muda). Cada variável é medida em **cinco períodos**: 1961–1980, 1981–2000, 2001–2025, 2026 e a previsão
+(prazos de 1 a 15 dias). Período sem verdade independente fica escrito como "sem verdade", nunca omitido.
+
+| Variável | 1961–1980 | 1981–2000 | 2001–2025 | 2026 | Previsão |
+|---|---|---|---|---|---|
+| Precipitação | P2 (ANA) | P2 (ANA) | P2 (ANA) e P1 (automáticas) | P2 e P1 | F1: X7reg sobre a previsão GFS × pluviômetros telemétricos da ANA |
+| Escoamento total | B2 (1961–1979) | B3: bacias novas, 1981–2018 (10 grupos, como o V1 do D12) | B3 e B1 (2019–2025) | B4: 240 bacias de 2026 (D33) | F2: × vazão telemétrica da ANA |
+| Evapotranspiração real | T2: 1961–1979 (como o V5 do D14) | T3: bacias novas, 1981–2018 | T3 e T1 (2020–2025) | sem verdade (o balanço pede o ano hidrológico inteiro: set/2027) | sem verdade |
+| Umidade do solo 0–5 cm | U3: GLDAS por década (anomalias: r e ubRMSE; o nível do GLDAS é outro) | U3 | U3 e U2: SMAP L3 2015–2023 (metade de conferência) | U1 (SMAP 2026) | F3: × SMAP L3 |
+| Demais variáveis (sem correção) | O1 por década (D23) | O1 | O1 | O1 (independente) e cascata | ACERTO da previsão (× ERA5) e D18 (× INMET) |
+
+Regras das partes novas (as mesmas da seção 4):
+1. **P2:** os resultados saem por período 1961–1980, 1981–2000, 2001–2025 e 2026 (o X7reg continua ajustado em
+   1961–1990 na metade de escolha). Em 2026 a base é o que estava gravado no SAB_V1 quando o D17 extraiu os dados.
+2. **B3 e T3 (bacias novas):** M2 e T2 treinados sem as bacias do grupo testado (10 grupos por região, semente
+   20261130 do D12), anos 1981–2018; o recuo do Parnaíba vale igual. **T2 (1961–1979):** treino em 1981–2018.
+3. **B4 (2026):** a tabela do D33 já existente (|viés| do total de 2026 por bacia; não há série mensal completa).
+4. **U2:** viés do U0b ajustado em 2024–2025 na metade de escolha, medido na metade de conferência em cada ano de
+   2015 a 2023. **U3:** fila, só leitura do GLDAS no Earth Engine, mesmos pontos do SMAP.
+5. **Previsão (F1, F2, F3):** a correção que depende de observação do próprio dia (a fusão F2w) **não existe na
+   previsão**; no SAB_V2 a previsão da precipitação = X7reg sobre a grade GFS, e o escoamento, a evapotranspiração real
+   e a umidade do solo = as mesmas fórmulas (M2r, T2, U0b) aplicadas aos dias previstos. Para medir é preciso guardar,
+   todo dia, a previsão em vigor nos pontos de verdade (postos telemétricos da ANA, pontos do SMAP, bacias), porque o
+   SAB_V1 sobrescreve a previsão quando o ERA5 chega. A medida só vale com **≥ 30 emissões** guardadas; antes disso o
+   resultado sai como "coleta em andamento". A coleta é uma rotina diária nova (na `main`, por PR).
+6. **Decisão final:** uma correção é "pronta" no SAB_V2 só se for "pronta" (ou "pronta com aviso") **em todos os
+   períodos que têm verdade**; se piorar em um período, ela vale só nos outros e o motivo fica escrito.
