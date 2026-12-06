@@ -100,3 +100,22 @@ código: commit 9bfee952f1203e7524eaf0673c8a9fb93730fe61 | earthengine-api 1.7.5
    375 itens baixados nesta rodada
    400 itens baixados nesta rodada
 Tempo desta vez acabou (410 itens baixados agora); a próxima rodada retoma.
+
+===== 06/12/2026 00:16 (Brasília), tentativa 1 =====
+código: commit 26baa81a9be16ec5cca9120d4e2e5d71ad1d5e6f | earthengine-api 1.7.51 | Python 3.12.16
+   25 itens baixados nesta rodada
+   50 itens baixados nesta rodada
+   75 itens baixados nesta rodada
+   100 itens baixados nesta rodada
+   125 itens baixados nesta rodada
+   150 itens baixados nesta rodada
+   175 itens baixados nesta rodada
+   200 itens baixados nesta rodada
+   225 itens baixados nesta rodada
+   250 itens baixados nesta rodada
+   275 itens baixados nesta rodada
+   300 itens baixados nesta rodada
+   325 itens baixados nesta rodada
+   350 itens baixados nesta rodada
+   375 itens baixados nesta rodada
+Tempo desta vez acabou (383 itens baixados agora); a próxima rodada retoma.
