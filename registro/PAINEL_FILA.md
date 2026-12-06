@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 06/12/2026 15:18, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 06/12/2026 15:48, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -110,7 +110,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | k26_rodada3 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:05 | } |
 | k26_rodada4 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:16 | } |
 | m2_pixels | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 06:41 | **Não passa em alguma conferência: vai ao responsável com esta tabela.** |
-| m7reg_conferir | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ⌛ pendente | 06/12 15:18 | Tempo desta vez acabou (380 itens baixados agora); a próxima rodada retoma. |
+| m7reg_conferir | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ⏳ rodando | — | Tempo desta vez acabou (380 itens baixados agora); a próxima rodada retoma. |
 | m7reg_sonda | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ✅ ok | 04/12 21:40 | sonda: árvore 0,37 -> 0.37; conjunto [1; 3; 3,5] -> 2.5; [0,37; 0,5] -> 0.435: modo media |
 | metricas_completas | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 18:42 | / Precipitação (ANA telemétricas no Sul (independente); mm) / mensal / Brasil / V18E / 45 / 346 / +5.8% / 15.5% / 70.08 / 101.45 / 100.99 /  |
 | multifonte_chuva | `multifonte_chuva` | ✅ ok | 26/11 05:53 | / 1981-1990 / Norte / -1.0 / 0.96 / - / -2.8 / 0.93 / +3.7 / 0.87 / |
@@ -134,6 +134,8 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | sab_v2_tratamentos_fx | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 02:36 | Quadros completos por estrato: `TRATAMENTO_X_<candidato>.csv` e `TRATAMENTO_F2_conferencia.csv`. |
 | solo_degrau_2015 | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 01:41 | - Se 2015 NÃO é especial, o "degrau de 2015" é variação comum entre períodos e não pede tratamento próprio; o U0T volta a depender só do vié |
 | solo_porosidade_gldas | `solo_porosidade_gldas` | ✅ ok | 04/12 01:18 | Detalhe: `conferencia_porosidade_pontos.csv`, `conferencia_gldas_decadas.csv`, cache do GLDAS em `gldas_dia15/`. |
+| v18d_ensaio | `v18d_ensaio_v18d_prova` | ⌛ pendente | — |  |
+| v18d_prova | `v18d_ensaio_v18d_prova` | ⌛ pendente | — |  |
 | v18e_asset | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 11:41 | ✅ V18E (V1.8 estratificada (passo 3: todas as correções com o λ de cada estrato, a partir da E0)): 350 dias no projects/clima-492922/assets/ |
 | v18e_ensaio | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:54 | ✅ ensaio da cascata: V18E exportam com dados reais |
 | v18e_testes | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 12:50 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 1; o pior: bacia west |
@@ -141,4 +143,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** d23b_refazer (pendente), k16 (pendente), m7reg_conferir (pendente), resolucao_modis (pendente).
+**Em aberto:** d23b_refazer (pendente), k16 (pendente), m7reg_conferir (rodando), resolucao_modis (pendente), v18d_ensaio (pendente), v18d_prova (pendente).
