@@ -512,6 +512,16 @@ TAREFAS += [
     {'id': 'd37_m1_analise', 'nome': 'D37 M1: medidas por variável, região, clima, altitude, estação do ano (emenda 4)',
      'cmd': PY + ['pesquisa/sab_v2/d37_m1.py', 'analise'], 'min': 60, 'so_disparo': True, 'depois_de': 'd37_m1_extrair',
      'resultado': 'pesquisa/resultados_d37/M1.md'},
+    # [06/12 18h30, D37 emendas 4 e 5] U1–U4: umidade do solo em todas as células de ~33 km, todos os dias, e 1961–2026
+    {'id': 'd37_u_celulas', 'nome': 'D37 U: células de 3×3 pixels com dado, porosidade e região — só lê',
+     'cmd': PY + ['pesquisa/sab_v2/d37_u.py', 'celulas'], 'min': 30, 'so_disparo': True},
+    {'id': 'd37_u_dia', 'nome': 'D37 U: SAB, SMAP L3, SMAP L4 e GLDAS 2.1 por dia em todas as células, 2015–2026 (um pedido por vez) — só lê',
+     'cmd': PY + ['pesquisa/sab_v2/d37_u.py', 'dia'], 'min': 60, 'parcial': True, 'so_disparo': True, 'depois_de': 'd37_u_celulas'},
+    {'id': 'd37_u_hist', 'nome': 'D37 U: médias do mês do SAB e do GLDAS 2.0/2.1 em todas as células, 1961–2026 — só lê',
+     'cmd': PY + ['pesquisa/sab_v2/d37_u.py', 'hist'], 'min': 60, 'parcial': True, 'so_disparo': True, 'depois_de': 'd37_u_dia'},
+    {'id': 'd37_u_analise', 'nome': 'D37 U1–U4: atual × SAB_V2, colocação tripla, 0–100 cm, histórico e degrau de 2015',
+     'cmd': PY + ['pesquisa/sab_v2/d37_u.py', 'analise'], 'min': 60, 'so_disparo': True, 'depois_de': 'd37_u_hist',
+     'resultado': 'pesquisa/resultados_d37/U.md'},
     # [05/12 02h05 UTC, "cancele todos esses" do responsável] cancela as tarefas K16_* e RES_modis_* do Earth Engine
     # (não espera a vez: é o cancelamento que libera a fila)
     {'id': 'cancelar_ee', 'nome': 'Cancelar no Earth Engine as tarefas K16_* e RES_modis_* (pedido do responsável)',
