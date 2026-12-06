@@ -119,3 +119,24 @@ código: commit 26baa81a9be16ec5cca9120d4e2e5d71ad1d5e6f | earthengine-api 1.7.5
    350 itens baixados nesta rodada
    375 itens baixados nesta rodada
 Tempo desta vez acabou (383 itens baixados agora); a próxima rodada retoma.
+
+===== 06/12/2026 05:17 (Brasília), tentativa 1 =====
+código: commit fcc819db029e276ffad11ccab5bff21c683b1b6e | earthengine-api 1.7.51 | Python 3.12.16
+   25 itens baixados nesta rodada
+   {'id': 2540185, 'mes': 7}: tentativa 1 falhou (Computation timed out.)
+   50 itens baixados nesta rodada
+   75 itens baixados nesta rodada
+   100 itens baixados nesta rodada
+   125 itens baixados nesta rodada
+   150 itens baixados nesta rodada
+   175 itens baixados nesta rodada
+   200 itens baixados nesta rodada
+   225 itens baixados nesta rodada
+   250 itens baixados nesta rodada
+   275 itens baixados nesta rodada
+   300 itens baixados nesta rodada
+   325 itens baixados nesta rodada
+   350 itens baixados nesta rodada
+   375 itens baixados nesta rodada
+   400 itens baixados nesta rodada
+Tempo desta vez acabou (424 itens baixados agora); a próxima rodada retoma.
