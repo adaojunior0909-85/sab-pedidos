@@ -479,6 +479,18 @@ TAREFAS += [
      'cmd': PY + ['rotinas/gravacao/gravar_v18.py', 'trocar'], 'min': 180, 'parcial': True, 'so_disparo': True,
      'depois_de': 'gravar_v18_conferir_backup', 'depois_de_ok': True,
      'fora_motor_min': 180, 'resultado': 'rotinas/gravacao/GRAVAR_V18.md'},
+    # [06/12 ~16h, "seguir com 1" do responsável] V1.8 diária: leva os dias provisórios ERA5 novos (V1.7, do motor V1.7b)
+    # para a V1.8 com a mesma conta da gravação de 04/12. ensaio e prova só leem / gravam no SAB_SIM; 'rodar' (SAB_V1)
+    # só com o "pode gravar" em rotinas/gravacao/AUTORIZACAO_V18_DIARIO.txt.
+    {'id': 'v18d_ensaio', 'nome': 'V1.8 diária: ensaio (lista os dias novos V1.7 de 2026; só lê)',
+     'cmd': PY + ['rotinas/gravacao/v18_diario.py', 'ensaio'], 'min': 10, 'so_disparo': True,
+     'resultado': 'rotinas/gravacao/GRAVAR_V18.md'},
+    {'id': 'v18d_prova', 'nome': 'V1.8 diária: prova (refaz 2 dias já gravados e compara com a V18S; grava só no SAB_SIM)',
+     'cmd': PY + ['rotinas/gravacao/v18_diario.py', 'prova'], 'min': 60, 'parcial': True, 'so_disparo': True,
+     'depois_de': 'v18d_ensaio', 'resultado': 'rotinas/gravacao/GRAVAR_V18.md'},
+    {'id': 'v18d_rodar', 'nome': 'V1.8 diária: troca dos dias novos no SAB_V1 (só com o "pode gravar")',
+     'cmd': PY + ['rotinas/gravacao/v18_diario.py', 'rodar'], 'min': 120, 'parcial': True, 'so_disparo': True,
+     'fora_motor_min': 120, 'resultado': 'rotinas/gravacao/GRAVAR_V18.md'},
     # [05/12 02h05 UTC, "cancele todos esses" do responsável] cancela as tarefas K16_* e RES_modis_* do Earth Engine
     # (não espera a vez: é o cancelamento que libera a fila)
     {'id': 'cancelar_ee', 'nome': 'Cancelar no Earth Engine as tarefas K16_* e RES_modis_* (pedido do responsável)',

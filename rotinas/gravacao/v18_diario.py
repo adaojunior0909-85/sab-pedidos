@@ -1,0 +1,217 @@
+# V1.8 DIÁRIA (pedido do responsável em 06/12/2026 ~15h50: "seguir com 1"). O motor no ar (sab-motor V1.7b) grava os
+# dias novos de 2026 com as contas da V1.7 e MANTÉM os dias V1.8 (ALGORITMOS_PROVISORIOS_ACEITOS). Este script leva
+# cada dia provisório ERA5 novo (versao_algoritmo = 'V1.7') para a V1.8, com a MESMA conta da gravação de 04/12
+# (pesquisa/cascata/sim.py, corrigir_v18e + transição suave = SAB_SIM/V18S; λ de resultados_cascata/V18E_DECISAO.json)
+# e as mesmas travas do rotinas/gravacao/gravar_v18.py. Os dias de previsão GFS ficam na V1.7, como na gravação de 04/12
+# (a previsão na V1.8 é trabalho do motor V1.8). Só dias de 2026 (o fator da precipitação e o k3 são de 2026).
+#   ensaio  (padrão; SÓ LÊ): lista os dias novos e confere autorização, motor e dias.
+#   prova   (grava SÓ no SAB_SIM/V18D_PROVA): refaz por este caminho 2 dias que já estão no SAB_SIM/V18S, a partir da
+#           cópia V1.7 (SAB_BACKUP_2026_V17), e mede a maior diferença banda a banda. Tem de dar ~0.
+#   rodar   (GRAVA no SAB_V1, só com "pode gravar" em AUTORIZACAO_V18_DIARIO.txt): backup do dia V1.7 →
+#           SAB_SIM/V18S/<id> → troca no SAB_V1 (versao_algoritmo 'V1.8') → conferência SAB_V1 = V18S no dia.
+# k3 do escoamento (E3): Σ escoamento superficial V1.7 ÷ Σ precipitação do ERA5-Land do mês, até o último dia novo (a
+# gravação de 04/12 usou os meses até 23/11; nos meses novos o k3 é o do mês até o dia).
+#     python rotinas/gravacao/v18_diario.py [ensaio|prova|rodar]        (V18D_SINTETICO=1: só o teste sintético)
+import json
+import os
+import sys
+import time
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(os.path.dirname(AQUI))
+for p in (AQUI, RAIZ, os.path.join(RAIZ, 'pesquisa'), os.path.join(RAIZ, 'pesquisa', 'cascata'),
+          os.path.join(RAIZ, 'pesquisa', 'escoamento')):
+    sys.path.insert(0, p)
+import re  # noqa: E402
+
+import gravar_v18 as G  # noqa: E402
+
+ID_DIA = re.compile(r'^SAB_\d{4}_\d{2}_\d{2}$')
+
+AUTORIZACAO = os.path.join(AQUI, 'AUTORIZACAO_V18_DIARIO.txt')
+PROVA = f'projects/{G.PROJETO}/assets/SAB_SIM/V18D_PROVA'
+DIAS_PROVA = ('SAB_2026_11_10', 'SAB_2026_11_20')
+BANDAS_CONFERIR = ['pr_mm', 'u2', 'rs', 'et_potencial', 'runoff_sup_mm', 'runoff_sub_mm', 'soil_moisture_0_5cm_m3_m3']
+TOL = 1e-3
+
+
+def autorizado():
+    try:
+        return open(AUTORIZACAO, encoding='utf-8').readline().strip().lower() == G.FRASE
+    except OSError:
+        return False
+
+
+def id_curto(origem):
+    """'SAB_2026_11_24' → '26_11_24' (o id do dia no SAB_SIM, como o dias.json da cascata)."""
+    return origem[-8:]
+
+
+def escolher(registros):
+    """Dias novos a levar para a V1.8: provisórios ERA5, V1.7, de 2026. registros: [(origem, versao, algoritmo)]."""
+    out, fora = [], []
+    for origem, versao, alg in registros:
+        if versao != 'provisoria_era5' or alg != G.ALG_ANTES or not ID_DIA.match(origem or ''):
+            continue
+        (out if G.ID_OK.match(origem) else fora).append(origem)
+    return sorted(out), sorted(fora)
+
+
+def novos(ee):
+    col = ee.ImageCollection(G.SAB).filterDate('2026-01-01', '2100-01-01')
+    reg = list(zip(col.aggregate_array('system:index').getInfo(), col.aggregate_array('versao').getInfo(),
+                   col.aggregate_array('versao_algoritmo').getInfo()))
+    return escolher(reg)
+
+
+def montar_aux(ee, origens, base):
+    """O mesmo aux da V18S (sim.montar_aux('V18S')), com o k3 tirado da cópia V1.7 ('base') até o último dia novo."""
+    import sim as S
+    dias = [{'id': id_curto(o), 'origem': o, 'versao': 'provisoria_era5'} for o in origens]
+    aux = {}
+    for e in ('E1', 'E2', 'E3', 'E5'):
+        aux.update(S.montar_aux(ee, e, dias))
+    import d11_extrair as d11
+    ultimo = max(S.ymd(x) for x in dias)
+    meses = sorted({int(S.ymd(x)[4:6]) for x in dias})
+    aux['k3'] = {m: S.k3_do_mes(ee, base, m, ultimo) for m in meses}
+    aux['f_rsub'] = {m: d11.fator_rsub(m) for m in range(1, 13)}
+    dec, cli = S.decisao_v18(), S.clima_img(ee)
+    aux['lam'] = {v: S.lam_img(ee, dec[v], cli) for v in ('pr', 'rs', 'u2', 'esc', 'solo')}
+    aux['terra'] = S.terra_img(ee)
+    aux['f_rs'] = S.suavizar(ee, aux['f_rs'], aux['terra'])
+    aux['f_u2'] = S.suavizar(ee, aux['f_u2'], aux['terra'])
+    return aux, dias
+
+
+def exportar(ee, img, destino, desc):
+    import sim as S
+    regiao = ee.FeatureCollection('FAO/GAUL/2015/level0').filter(ee.Filter.eq('ADM0_NAME', 'Brazil')).geometry().bounds()
+    ee.batch.Export.image.toAsset(image=img, description=desc, assetId=S.destino_ok(destino), region=regiao,
+                                  crs='EPSG:4326', crsTransform=S.TRANSFORM, maxPixels=1e13).start()
+
+
+def esperar(ee, col, ids, limite):
+    while True:
+        prontos = set(G.listar(ee, col))
+        falta = [i for i in ids if i not in prontos]
+        if not falta:
+            return
+        if time.time() > limite:
+            G.anotar(f'V1.8 diária: {len(ids) - len(falta)} de {len(ids)} exportações prontas em {col}; a próxima rodada continua.')
+            raise SystemExit(3)
+        time.sleep(60)
+
+
+def maior_dif(ee, a, b):
+    """Maior |a − b| de cada banda no Brasil (escala de 0,1°)."""
+    import sim as S
+    regiao = ee.FeatureCollection('FAO/GAUL/2015/level0').filter(ee.Filter.eq('ADM0_NAME', 'Brazil')).geometry()
+    d = ee.Image(a).select(BANDAS_CONFERIR).subtract(ee.Image(b).select(BANDAS_CONFERIR)).abs()
+    r = d.reduceRegion(reducer=ee.Reducer.max(), geometry=regiao, crs='EPSG:4326', crsTransform=S.TRANSFORM,
+                       maxPixels=1e10, tileScale=4).getInfo()
+    return {k: (v if v is not None else 0.0) for k, v in r.items()}
+
+
+def ensaio(ee):
+    novos_, fora = novos(ee)
+    ok_m, motivo = G.motor_aceita_v18()
+    txt = (f'ENSAIO V1.8 diária: {len(novos_)} dia(s) novo(s) V1.7 de 2026 para levar à V1.8'
+           + (f' ({novos_[0]} a {novos_[-1]})' if novos_ else '') + f'; {len(fora)} fora de 2026 (não tratados); '
+           f'motor: {motivo}; autorização: {"sim" if autorizado() else "NÃO (AUTORIZACAO_V18_DIARIO.txt)"}.')
+    G.anotar(txt)
+    return 0
+
+
+def prova(ee):
+    """Refaz 2 dias conhecidos pelo caminho diário e compara com o SAB_SIM/V18S (só grava no SAB_SIM/V18D_PROVA)."""
+    import sim as S
+    S.garantir(ee, PROVA, 'IMAGE_COLLECTION')
+    base = ee.ImageCollection(G.BACKUP)
+    dias_json = {x['origem']: x for x in json.load(open(G.DIAS_JSON))}
+    ultimo_v18s = max(S.ymd(x) for x in dias_json.values() if x['versao'] == 'provisoria_era5')
+    aux, dias = montar_aux(ee, list(DIAS_PROVA), base)
+    aux['k3'] = {m: S.k3_do_mes(ee, base, m, ultimo_v18s) for m in sorted({int(S.ymd(x)[4:6]) for x in dias})}
+    prontos = set(G.listar(ee, PROVA))
+    for x in dias:
+        if x['id'] not in prontos:
+            img = S.corrigir_v18e(ee, ee.Image(f'{G.BACKUP}/{x["origem"]}'), x, aux)
+            exportar(ee, ee.Image(img).set({'prova': 'v18_diario'}), f'{PROVA}/{x["id"]}', f'V18D_PROVA_{x["id"]}_{int(time.time())}')
+    esperar(ee, PROVA, [x['id'] for x in dias], time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 120))
+    pior, linhas = 0.0, []
+    for x in dias:
+        d = maior_dif(ee, f'{PROVA}/{x["id"]}', f'{G.V18S}/{x["id"]}')
+        pior = max(pior, max(d.values()))
+        linhas.append(f'{x["origem"]}: ' + ', '.join(f'{k} {v:.2e}' for k, v in d.items()))
+    ok = pior <= TOL
+    G.anotar(f'PROVA V1.8 diária: {"OK" if ok else "FALHOU"} (maior diferença {pior:.2e}; tolerância {TOL}). ' + ' | '.join(linhas))
+    return 0 if ok else 1
+
+
+def rodar(ee):
+    if not autorizado():
+        raise SystemExit('Parado: falta o "pode gravar" do responsável (rotinas/gravacao/AUTORIZACAO_V18_DIARIO.txt).')
+    ok_m, motivo = G.motor_aceita_v18()
+    if not ok_m:
+        raise SystemExit(f'Parado: o motor não aceita a V1.8 ({motivo}).')
+    novos_, fora = novos(ee)
+    if not novos_:
+        G.anotar(f'V1.8 diária: nenhum dia novo V1.7 de 2026 ({len(fora)} fora de 2026).')
+        return 0
+    limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
+    # 1. backup do dia V1.7 (nunca sobrescreve um backup que já existe)
+    feitos = set(G.listar(ee, G.BACKUP))
+    for o in novos_:
+        if o not in feitos:
+            ee.data.copyAsset(f'{G.SAB}/{o}', f'{G.BACKUP}/{o}')
+    # 2. a V1.8 do dia no SAB_SIM/V18S, a partir da cópia V1.7
+    aux, dias = montar_aux(ee, novos_, ee.ImageCollection(G.BACKUP))
+    prontos = set(G.listar(ee, G.V18S))
+    ativos = {t['description'] for t in ee.data.getTaskList() if t.get('state') in ('READY', 'RUNNING')}
+    for x in dias:
+        desc = f'V18D_{x["id"]}'
+        if x['id'] in prontos or desc in ativos:
+            continue
+        import sim as S
+        img = ee.Image(S.corrigir_v18e(ee, ee.Image(f'{G.BACKUP}/{x["origem"]}'), x, aux))
+        exportar(ee, img.set({'etapa': 'V18S', 'simulacao': 'v18_diario', 'ids': S.IDS_OK}), f'{G.V18S}/{x["id"]}', desc)
+    esperar(ee, G.V18S, [x['id'] for x in dias], limite)
+    # 3. troca no SAB_V1 (só se o dia ainda for o mesmo V1.7) e 4. conferência
+    trocados, pior = [], 0.0
+    for x in dias:
+        p = G.props(ee, G.destino_sab(x['origem']))
+        if p.get('versao_algoritmo') != G.ALG_ANTES or p.get('versao') != 'provisoria_era5':
+            continue
+        ee.data.copyAsset(f'{G.V18S}/{x["id"]}', G.destino_sab(x['origem']), True)
+        novos_p = {'versao_algoritmo': G.ALG_NOVO, 'gravado_por': 'v18_diario', 'origem_v18': f'SAB_SIM/V18S/{x["id"]}'}
+        ee.data.updateAsset(G.destino_sab(x['origem']), {'properties': novos_p},
+                            [f'properties.{k}' for k in list(novos_p) + list(G.MARCAS_SIM)])
+        pior = max(pior, max(maior_dif(ee, G.destino_sab(x['origem']), f'{G.V18S}/{x["id"]}').values()))
+        trocados.append(x['origem'])
+    G.anotar(f'V1.8 diária: {len(trocados)} dia(s) trocado(s) no SAB_V1 ({", ".join(trocados)}); conferência SAB_V1 = V18S: '
+             f'{"OK" if pior <= TOL else "FALHOU"} (maior diferença {pior:.2e}); {len(fora)} fora de 2026.')
+    return 0 if pior <= TOL else 1
+
+
+def sintetico():
+    reg = [('SAB_2026_11_24', 'provisoria_era5', 'V1.7'), ('SAB_2026_11_20', 'provisoria_era5', 'V1.8'),
+           ('SAB_2026_12_01', 'provisoria_gfs', 'V1.7'), ('SAB_2027_01_02', 'provisoria_era5', 'V1.7'),
+           ('SAB_2026_11_25', 'provisoria_era5', 'V1.7'), ('lixo', 'provisoria_era5', 'V1.7'),
+           ('SAB_2025_12_31', 'definitiva', 'V1.0')]
+    out, fora = escolher(reg)
+    assert out == ['SAB_2026_11_24', 'SAB_2026_11_25'] and fora == ['SAB_2027_01_02'], (out, fora)
+    assert id_curto('SAB_2026_11_24') == '26_11_24'
+    import sim as S
+    assert S.ymd(id_curto('SAB_2026_11_24')) == '20261124'
+    assert not autorizado() or open(AUTORIZACAO).readline().strip().lower() == 'pode gravar'
+    print('✅ teste sintético da V1.8 diária: ok (escolhe só os provisórios ERA5 V1.7 de 2026; nomes dos dias)', flush=True)
+
+
+if __name__ == '__main__':
+    sintetico()
+    if os.environ.get('V18D_SINTETICO') == '1':
+        sys.exit(0)
+    passo = sys.argv[1] if len(sys.argv) > 1 else 'ensaio'
+    import sim as S
+    ee = S._ee()
+    sys.exit({'ensaio': ensaio, 'prova': prova, 'rodar': rodar}[passo](ee))
