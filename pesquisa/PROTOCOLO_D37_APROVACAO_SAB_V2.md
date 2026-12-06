@@ -1,0 +1,76 @@
+# D37: teste de aprovação do SAB_V2 (versão atual × SAB_V2), com todas as métricas
+
+**Fixado em 06/12/2026, 16h25 (Brasília), antes de rodar qualquer parte.** Pedido do responsável (06/12, ~16h20):
+"registre tudo, faça todos os testes antes para aprovar a versão 2 do sab. Nesses testes eu quero o resumo final de
+como está a última versão e como ficará a versão 2, com todas as métricas estatísticas de erro, viés, R e etc.
+salve todo o registro no GitHub". Só leitura: nada é gravado no Earth Engine (nem no SAB_V1, nem no SAB_SIM, nem no
+SAB_V2). Script: `pesquisa/sab_v2/d37_aprovacao.py`; saídas em `pesquisa/resultados_d37/`.
+
+## 1. As duas versões comparadas
+**Atual** = o que o SAB entrega hoje (`SAB_V1`):
+- 1961–2025: o BR-DWGD (precipitação, temperaturas máxima e mínima do ar, umidade relativa do ar, radiação solar,
+  velocidade do vento a 2 m, evapotranspiração de referência) e o ERA5-Land com o fator SMAP (escoamento, umidade do
+  solo, evapotranspiração real);
+- 2026: a V1.8 gravada em 04/12 (até 23/11) e a V1.7 nos dias seguintes.
+
+**SAB_V2 (candidato)** = a versão atual com o pacote de correções já escolhido pelo quadro D35 (emendas 5 a 8):
+
+| Variável | Correção no SAB_V2 | Onde foi escolhida |
+|---|---|---|
+| Precipitação | F2w (metade da grade + metade da fusão com os pluviômetros da ANA a até 50 km) e, por cima, o X7reg (cauda corrigida por região: Norte QMfc90, Nordeste QMfc95, Centro-Oeste QMc95, Sudeste QMfc95, Sul QMc95); em 2026, também o Sul sem fator (λ = 0) | `resultados_sab_v2/E7_F_X.md`, `E7_LOCAL.md` |
+| Escoamento (superficial + subsuperficial) | M2r (escoamento treinado com a vazão, com recuo para o M0 no Parnaíba). O M7reg (versão na grade) entra no lugar quando a conferência dele terminar | `TRATAMENTO_M2.md`, `E7_LOCAL.md` |
+| Evapotranspiração real | T2 (treinada com o balanço das bacias, ≤ evapotranspiração de referência) | `resultados_d14/V4.md` |
+| Umidade volumétrica do solo 0–5 cm | U0b (viés SAB − SMAP por região × mês tirado, entre 0,02 e a porosidade) | `E7_LOCAL.md` |
+| Demais variáveis | sem mudança (SAB_V2 = atual) até a decisão do D10 | — |
+
+**Regra de composição (fixada aqui):** na precipitação, o X7reg é ajustado de novo **sobre o F2w** (a entrada que ele
+terá no SAB_V2), com o mesmo método por região listado acima, na metade de escolha das estações e nos anos de ajuste;
+nada é escolhido de novo.
+
+## 2. Os testes (sempre em dados fora da amostra de ajuste)
+| Teste | Variável | Verdade | Período | Fora da amostra |
+|---|---|---|---|---|
+| P1 | precipitação (base ERA5-Land calibrada, a de 2026 e da previsão) | automáticas do INMET (D24) | 2000–2026 | metade de conferência das estações (semente 20261204); X7reg ajustado em 2000–2012 |
+| P2 | precipitação (base BR-DWGD, o histórico) | pluviômetros da ANA (D17) | 1961–2025 | metade de conferência dos postos (semente 20261206); a fusão usa só vizinhos de outros blocos de 1° (D21); X7reg ajustado em 1961–1990 na metade de escolha |
+| B1 | escoamento total | vazão da ANA 2019–2025 (V4) | 2019–2025 | anos nunca vistos (M2 treinado em 1961–2018) |
+| B2 | escoamento total | vazão do CAMELS-BR | 1961–1979 | anos nunca vistos (M2 treinado em 1981–2018) |
+| T1 | evapotranspiração real | balanço das bacias (precipitação − vazão) | 2019/20–2024/25 | anos nunca vistos (T2 treinado até 2018) |
+| U1 | umidade do solo 0–5 cm | SMAP L3 | 2026 | metade de conferência dos pontos; viés ajustado em 2024–2025 na outra metade |
+| O1 | as demais variáveis | estações convencionais do INMET (D23, D25) e as tabelas da cascata | 1961–2026 | 1961–2025 **não é independente** (o BR-DWGD usa essas estações); 2026 é independente |
+
+**Ressalvas fixadas antes:** (a) no P2 o BR-DWGD foi interpolado também desses postos, então a versão atual sai
+favorecida (a medida dela é otimista); (b) no B1/B2 o recuo do M2r foi escolhido no V4, então o B1 é dentro da amostra
+para o recuo, e o B2 não; (c) o O1 não testa correção nenhuma, só mostra como as variáveis sem mudança estão.
+
+## 3. Métricas (todas, nas duas versões, com o valor na unidade e a diferença)
+- **No conjunto** (todos os pares do estrato juntos): n de pares, média observada, média do SAB, viés (unidade e %),
+  MAE, RMSE, ubRMSE, r de Pearson, r², KGE (Kling 2012: r, β = μs/μo, γ = CVs/CVo) e NSE.
+- **Por unidade** (estação, posto, bacia ou ponto) e mediana no estrato: |viés| %, MAE, RMSE, r, KGE, NSE.
+- **Precipitação, também:** detecção de dia com precipitação ≥ 1 mm (POD), alarme falso (FAR) e erro do percentil 99.
+- Escalas: diária e mensal (precipitação e umidade do solo); mensal (escoamento); anual (evapotranspiração real).
+- Estratos: Brasil, as 5 regiões, os 5 climas (aridez) e o período (P1: 2000–2012, 2013–2025, 2026; P2: 1961–1990,
+  1991–2025).
+
+## 4. Regra de leitura (a do D35, emendas 1 e 2)
+Para cada estrato, a mudança da mediana por unidade (SAB_V2 − atual), com IC 95% por bootstrap das unidades (1.000
+sorteios, semente 20261206). Situação: **melhora** (IC inteiro do lado bom), **neutro**, **aviso** (piora acima da
+margem com IC cruzando o zero), **veto** (piora acima da margem e IC inteiro do lado ruim), **pequeno** (< 10 unidades).
+Margens: 3 pontos de |viés| %, 0,05 de KGE ou NSE, 0,02 de r, 5% do MAE/RMSE do atual, 0,005 m³/m³ na umidade do solo.
+Métrica principal de cada variável: precipitação |viés| % (e erro do p99 para a cauda); escoamento KGE; evapotranspiração
+real |viés| %; umidade do solo |viés| m³/m³.
+
+**Recomendação por variável (o responsável decide):** "pronta" se o Brasil melhora na principal e nenhum estrato tem
+veto; "pronta com aviso" se só há aviso ou estrato pequeno; "volta ao atual onde há veto" (região ou clima vetado fica
+sem a correção); "não aprovada" se o Brasil não melhora. Uma correção que só foi medida sobre a base ERA5-Land (P1) e
+não melhora no P2 fica só para 2026 e a previsão, não para o histórico.
+
+## 5. Ordem
+1. Teste sintético (dados inventados com resposta conhecida) das métricas, do bootstrap e da composição F2w → X7reg.
+2. Parte local (sem dados grandes): B1, B2, T1, U1, O1.
+3. Fila (dados grandes nos artefatos, um pedido por vez): P1 e depois P2.
+4. Resumo: `pesquisa/resultados_d37/RESUMO_SAB_V2.md` (quadro final atual × SAB_V2, variável por variável) e cópia
+   do resumo em `registro/RESUMO_SAB_V2.md`.
+
+## 6. O que este teste NÃO cobre (fica listado no resumo)
+A grade inteira do SAB_V2 não existe ainda: integridade (K17, K19, K26), degraus nas divisas e no tempo (D26, D28)
+no histórico, e o D10 (degraus de dados) ficam para depois da montagem, como em `registro/FALTA_SAB_V2.md`.
