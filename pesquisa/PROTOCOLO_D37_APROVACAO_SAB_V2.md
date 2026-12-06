@@ -164,3 +164,87 @@ próprio (como o D10). Nenhuma variável fica sem linha na matriz: sem verdade, 
 A0 → P1 → P2 (com P2-área e o deslocamento por período) → M1 (automáticas, todas as variáveis) → U1–U4 (SMAP diário,
 L4, GLDAS) → T4/T5 (GLEAM, MOD16) → S1/S2 → B5 (CAMELS diário) → D1 → coleta da previsão (PR) → F1–F3 depois de 30
 emissões. O resumo final é refeito a cada parte.
+
+## Emenda 3 (06/12/2026, 18h00, Brasília): troca das fontes (previsão GFS → ERA5-Land → BR-DWGD)
+Pedido do responsável (06/12, ~17h40): "está também registrado a substituição dos dados conforme saírem as fontes
+principais... excluir dados do GFS e substituir pelo ERA5, quando sair os dados do BR-DWGD apagar os dados do ERA5-Land";
+autorização às ~18h: "Preciso que tudo seja bem rigoroso, então faça o que for preciso". Achado antes desta emenda (só
+leitura no `sab-motor`): GFS → ERA5-Land é automática no motor; ERA5-Land → BR-DWGD existe mas está **desligada**
+(`05b_motor_sab_v1_7_GRAVACAO.py`: `DATA_LIMITE_PROTECAO = '2025-12-31'`, `CONVERTER_EM_DEFINITIVO = False`).
+1. **Prioridade de cada dia no SAB_V2:** BR-DWGD ('definitiva') > ERA5-Land calibrado ('provisoria_era5') > GFS
+   ('provisoria_gfs'). Cada imagem guarda a fonte e a versão nas propriedades.
+2. **GFS → ERA5-Land:** automática, como hoje. Antes de ser sobrescrita, a previsão fica guardada nos pontos de
+   conferência (coleta diária, PR #33), para que a previsão possa ser medida (F1–F3).
+3. **ERA5-Land → BR-DWGD:** quando o BR-DWGD publicar um ano novo, os dias desse ano só trocam no SAB_V2 depois do
+   **teste T-troca**, fixado aqui:
+   - (a) cada correção do SAB_V2 (F2w, X7reg, M2r, T2, U0b) é medida no ano novo **sobre a base BR-DWGD**, com a mesma
+     régua (P2, B, T, U), porque foi ajustada no ERA5-Land; a que não melhorar no BR-DWGD não é aplicada a ele;
+   - (b) **degrau na emenda das fontes:** por região e variável, a diferença entre a média dos 30 dias antes e a dos
+     30 dias depois do último dia BR-DWGD, comparada com a mesma diferença nos anos de 1991–2020 (variabilidade
+     natural); degrau acima do p95 natural é aviso e vai ao responsável (mesma ideia do D28);
+   - (c) os dias ERA5-Land substituídos **não são apagados sem cópia**: ficam num asset de backup (como o
+     `SAB_BACKUP_2026_V17`) até o responsável liberar.
+4. **SAB_V1:** o motor continua com `CONVERTER_EM_DEFINITIVO = False` até o responsável decidir; mudar o motor é PR no
+   `sab-motor` e gravar é só com o "pode gravar".
+
+## Emenda 4 (06/12/2026, 18h00, Brasília): estatística rigorosa, de acordo com a literatura
+Mesma autorização ("tudo bem rigoroso... para que a confiabilidade dos dados seja a maior possível em todas as
+variáveis"). Fixada antes de rodar: o P1, o P2 e o A0 ainda estão esperando a vez na fila. Vale para **todas** as
+partes do D37, inclusive as já rodadas (B, T, U, O são refeitas com estas regras).
+1. **Dependência espacial (bootstrap por blocos).** Estações vizinhas não são independentes (a correlação da
+   precipitação diária cai em ~100–300 km). O IC 95% da mudança da mediana passa a sortear **blocos de 2° × 2°**
+   (pela coordenada da unidade), não unidades soltas: 2.000 sorteios, semente 20261206, mediana ponderada pelo número
+   de vezes que o bloco saiu. Unidade sem coordenada: bootstrap por unidade, marcado na tabela.
+2. **Dependência no tempo.** As métricas de cada unidade são calculadas na série inteira do período, e a unidade (ou o
+   bloco) é a amostra; nenhuma conta trata dias como independentes. Estrato com < 10 unidades continua "pequeno".
+3. **Muitas comparações (Holm 1979).** Para cada métrica, em cada teste e período, a família são os estratos (Brasil,
+   regiões, climas). Do bootstrap sai o p bicaudal (p = 2 × menor fração de sorteios de um lado do zero, com +1 no
+   numerador e no denominador) e o p ajustado por Holm. **"melhora" e "veto" exigem p ajustado < 0,05**; sem isso,
+   "neutro" ou "aviso". A tabela mostra o p ajustado.
+4. **Precipitação diária, categorias (OMM, Wilks 2011):** POD, FAR e **ETS** (Gilbert, acerto descontado o acaso) nos
+   limiares de 1, 10, 20 e 50 mm/dia; **extremos (índices ETCCDI):** Rx1day (máxima anual, média dos anos, erro %) e
+   R95p (total anual acima do p95 da própria estação em 1961–1990 ou no período, erro %), além do erro do p99.
+5. **Estações do ano:** as métricas principais saem também por DJF, MAM, JJA e SON (só leitura; não mudam a
+   recomendação, mas um veto numa estação do ano vira aviso).
+6. **Umidade do solo (Stoffelen 1998; Gruber et al. 2016; meta do SMAP de ubRMSE ≤ 0,04 m³/m³):** além das métricas,
+   **colocação tripla** SMAP × GLDAS × SAB (erro de cada um sem supor que alguma é a verdade) e **r das anomalias**
+   (tirado o ciclo do ano, média móvel de 31 dias do dia do ano); a meta de 0,04 m³/m³ é informada ao lado do ubRMSE.
+7. **Temperaturas e demais variáveis contínuas:** também o r das anomalias (sem o ciclo do ano), que mede se o SAB
+   acompanha a variação do dia a dia e não só a estação.
+8. **Previsão (Wilks 2011; Jolliffe e Stephenson 2012):** por prazo (1 a 15 dias): viés, MAE, RMSE, r e ETS, e o
+   **ganho sobre referências**: 1 − EQM_previsão ÷ EQM_referência, com referência = climatologia do SAB 1991–2020 no
+   mesmo dia do ano e = persistência (o último dia ERA5). Previsão sem ganho sobre a climatologia num prazo fica
+   marcada como "sem ganho" naquele prazo.
+9. **Controle de qualidade das verdades antes de qualquer medida** (OMM, guia 8 e 100): fora da grade; fora das faixas
+   físicas (precipitação < 0 ou > 500 mm/dia; temperatura do ar < −15 ou > 50 °C; umidade relativa do ar fora de 0–100%;
+   umidade do solo fora de 0–0,6 m³/m³); mesmo valor ≠ 0 repetido ≥ 10 dias seguidos; as 28 estações marcadas e a C891
+   saem; o número de valores retirados por regra fica escrito. As medidas saem com e sem as estações suspeitas.
+10. **Representatividade:** onde há ≥ 2 postos no mesmo pixel, a diferença entre eles (RMSE entre postos) é informada
+    como o piso do erro que nenhuma grade de 0,1° consegue baixar.
+11. Tudo isto passa no **teste sintético** antes dos dados reais (bloco, Holm, ETS, Rx1day, colocação tripla, ganho
+    sobre a climatologia).
+
+## Emenda 5 (06/12/2026, 18h00, Brasília): o máximo de dados e o período mais longo de cada fonte
+Mesma autorização. Cada conferência usa **todo o período em que a fonte existe** dentro de 1961–2026 e **todas as
+unidades** que passam no controle de qualidade (item 9 da emenda 4):
+| Fonte | Período | Unidades |
+|---|---|---|
+| Pluviômetros da ANA | 1961–2026 | todos os 20.847 do inventário com ≥ 1 ano completo depois do controle (hoje 16.652 com ≥ 3 anos) |
+| Automáticas do INMET | 2000–2026 | as 686 válidas, **todas as variáveis** |
+| Convencionais do INMET | 1961–2026 | 626 (independentes só em 2026) |
+| Vazão (CAMELS-BR e ANA) | 1961–2026 | as 897 bacias, mensal e diário (B5) |
+| SMAP L3 (0–5 cm) | 31/03/2015–2026, **todos os dias** | **todas as células de 36 km do Brasil**, com o SAB levado à média da célula (regra 2) |
+| SMAP L4 (0–100 cm) | 2015–2026 | as mesmas células |
+| GLDAS 2.0 e 2.1 | 1961–2014 e 2000–2026 | as mesmas células (0,25°) |
+| GLEAM, MOD16 | 1980–2026, 2001–2026 | todas as bacias e células |
+| MODIS LST | 2000–2026 | as estações e os pontos (média do pixel) |
+| CEMADEN | ~2014–2026 | se o acesso público permitir sem contornar bloqueio (regra 4); senão, fica escrito |
+| Torres de fluxo (LBA e outras abertas) | o que houver | se públicas |
+| Previsão | do PR #33 em diante | mínimo 30 emissões para o primeiro resultado; refeito com 90 e a cada 90 |
+Quando o período da fonte não cobre um trecho do SAB (umidade do solo antes de 2015, evapotranspiração real antes de
+1980), a célula do resumo diz qual verdade foi usada (modelo ou balanço) e que ela é mais fraca.
+
+### Ordem (substitui a seção C da emenda 2)
+Estatística (emenda 4) no código e teste sintético → refazer B, T, U e O com ela → A0 → P1 → P2 → M1 → U1–U4 (SMAP
+diário em todas as células, L4, GLDAS, colocação tripla) → T4/T5 → S1/S2 → B5 → D1 → F1–F3 (≥ 30 emissões) →
+T-troca quando o BR-DWGD publicar 2026.
