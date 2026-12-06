@@ -248,3 +248,25 @@ Quando o período da fonte não cobre um trecho do SAB (umidade do solo antes de
 Estatística (emenda 4) no código e teste sintético → refazer B, T, U e O com ela → A0 → P1 → P2 → M1 → U1–U4 (SMAP
 diário em todas as células, L4, GLDAS, colocação tripla) → T4/T5 → S1/S2 → B5 → D1 → F1–F3 (≥ 30 emissões) →
 T-troca quando o BR-DWGD publicar 2026.
+
+## Emenda 6 (06/12/2026, 19h00, Brasília): T4, S1/S2, B5 e D1 fixados antes de rodar; tudo roda no GitHub
+Pedido do responsável (06/12, ~18h50): "Preciso que todos os testes sejam feitos no GitHub pois quero economizar
+tokens, então tudo roda lá, e quando tudo acabar você me avisa". Código: `pesquisa/sab_v2/d37_resto.py`.
+1. **T4:** evapotranspiração real anual (ano hidrológico out–set) × GLEAM (arquivo 08 do CAMELS-BR, 1981–2018) e ×
+   MOD16A2GF (2002–2018, média na bacia na grade do SAB), atual × SAB_V2 (T2 previsto fora da amostra, os mesmos 10
+   grupos do T3). São modelos: a leitura diz se o SAB_V2 se aproxima deles; a verdade principal continua o balanço.
+   **Transpiração (T5): sem fonte acessível** (o GLEAM com transpiração exige cadastro no servidor deles; fica escrito).
+2. **S1/S2:** médias do mês 2001–2026 nas células do U: temperatura do solo × GLDAS 2.1 (0–10 cm); temperatura da
+   folha × MODIS MOD11A2 (média da área a 1 km: dia, noite e a média dos dois) e × GLDAS 2.1 (superfície). Como estão.
+3. **B5 (regra de escolha fixada aqui):** escoamento de base observado = vazão diária do CAMELS-BR (Zenodo 3964745) com
+   o filtro de Lyne-Hollick (α = 0,925, 3 passagens, só trechos contínuos ≥ 30 dias; mês com ≥ 25 dias). Divisão do
+   M2r (total) em superficial e subsuperficial: **S0** = mantém a proporção do M0 (E3 + R2); **S1** = fração de base
+   observada mediana por região e mês, ajustada nos grupos 0–4 em 1981–2000. Teste nos grupos 5–9 em 2001–2018
+   (bacias e anos nunca vistos). Principal: KGE do escoamento de base mensal por bacia. **Fica a S1 só se o quadro
+   S0 → S1 der "pronta" ou "pronta com aviso"; senão fica a S0.** Também sai o atual → S0.
+4. **D1:** em todos os pixels e dias de cada ano de 1961 a 2026 (SAB_V1 gravado, sem os dias de previsão), número e
+   fração de pixel-dias que quebram: ET real > ET de referência; máxima < mínima do ar; escoamento superficial >
+   precipitação; umidade relativa do ar fora de 0–100%; umidade do solo fora de 0–0,6 m³/m³; valores negativos;
+   transpiração > ET real. As fórmulas do SAB_V2 (mínimos e cortes no código) são conferidas nos testes sintéticos.
+5. **Aviso:** quando todas as tarefas do D37 terminarem, a fila comenta na issue #25 mencionando o responsável (e-mail e
+   celular pelo GitHub), sem conversa do Claude.

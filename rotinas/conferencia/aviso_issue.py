@@ -42,6 +42,23 @@ def comentar(texto):
     return False
 
 
+# [06/12 19h00, D37 emenda 6] quando TODAS estas terminarem bem, um aviso só de "tudo pronto" (uma vez)
+D37_FINAIS = ['d37_a0', 'd37_p1', 'd37_p2', 'd37_m1_analise', 'd37_u_analise', 'd37_t4', 'd37_s', 'd37_b5', 'd37_d1']
+
+
+def d37_completo():
+    import glob
+    est = {}
+    for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fila_estado_*.json')):
+        try:
+            for k, v in json.load(open(f)).items():
+                if k in D37_FINAIS and (est.get(k, {}).get('situacao') != 'ok'):
+                    est[k] = v
+        except Exception:  # noqa: BLE001
+            pass
+    return all(est.get(k, {}).get('situacao') == 'ok' for k in D37_FINAIS)
+
+
 def depois_da_tarefa(tid, e):
     """Chamado pela fila depois de cada tarefa. Avisa só falha de tarefa vigiada ou o fim de uma sequência."""
     try:
@@ -57,6 +74,12 @@ def depois_da_tarefa(tid, e):
         elif s == 'ok':
             comentar(f'✅ **{tid} terminou** ({e.get("fim", "")}, Brasília). LOG: `rotinas/conferencia/logs/{tid}.txt`; '
                      'estado em `registro/ESTADO_AUTOMATICO.md`.')
+        marca = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'aviso_d37_completo.txt')
+        if e.get('situacao') == 'ok' and tid in D37_FINAIS and not os.path.exists(marca) and d37_completo():
+            if comentar('🎉 **Todos os testes do D37 (aprovação do SAB_V2) terminaram.** Resultados em '
+                        '`pesquisa/resultados_d37/` (A0, P1, P2, M1, U, T4, S, B5, D1). Abra uma conversa com o Claude e '
+                        'peça: "verificar o resultado final do D37".'):
+                open(marca, 'w').write(e.get('fim', '') + '\n')
     except Exception as x:  # noqa: BLE001   o aviso nunca derruba a fila
         print('aviso:', x, flush=True)
 
