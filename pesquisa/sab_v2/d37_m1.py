@@ -1,0 +1,355 @@
+# D37 M1 (pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md, emendas 2, 4 e 5): SAB × estações AUTOMÁTICAS do INMET,
+# 2000–2026, TODAS as variáveis que elas medem: temperatura máxima e mínima do ar, umidade relativa do ar, déficit de
+# pressão de vapor, radiação solar, velocidade do vento a 2 m, evapotranspiração de referência (FAO-56 com os dados da
+# estação) e precipitação. As variáveis (fora a precipitação, que é o P1) não mudam no SAB_V2: o M1 diz **como estão**
+# (selo de confiança) e serve de base para o D10. Só leitura.
+#   dados:   ZIPs anuais do INMET (Drive do responsável, pelo link) → diário por estação (regras do D6; precipitação de 12
+#            a 12 UTC como no D24) → grandes/d37_m1/estacoes/<ano>.csv.gz (artefato; retomável, código 3)
+#   extrair: SAB nas 8 variáveis no pixel de cada estação (centro do pixel, grade do SAB), um pedido por vez
+#            → grandes/d37_m1/sab/<ano>_<lote>.npz
+#   analise: medidas (emenda 4: controle de qualidade, deslocamento do dia por base e período, r das anomalias, KGE,
+#            estações do ano, altitude, litoral, IC por blocos) → pesquisa/resultados_d37/M1.md, M1_medidas.csv
+#     python pesquisa/sab_v2/d37_m1.py dados | extrair | analise        (D37M1_SINTETICO=1: só o teste sintético)
+import glob
+import os
+import shutil
+import subprocess
+import sys
+import time
+import zipfile
+
+import numpy as np
+import pandas as pd
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+PESQ = os.path.dirname(AQUI)
+RAIZ = os.path.dirname(PESQ)
+for p in (RAIZ, PESQ, AQUI, os.path.join(PESQ, 'chuva'), os.path.join(PESQ, 'solo')):
+    sys.path.insert(0, p)
+import d37_aprovacao as D37  # noqa: E402
+
+GRANDES = os.path.join(RAIZ, 'grandes', 'd37_m1')
+SAIDA = os.path.join(PESQ, 'resultados_d37')
+VARS = {'tmax_C': 'tmax', 'tmin_C': 'tmin', 'RH': 'ur', 'vpd': 'vpd', 'rs': 'rs', 'u2': 'u2', 'et_potencial': 'eto',
+        'pr_mm': 'chuva'}
+NOME = {'tmax': ('temperatura máxima do ar', '°C'), 'tmin': ('temperatura mínima do ar', '°C'),
+        'ur': ('umidade relativa do ar', '%'), 'vpd': ('déficit de pressão de vapor', 'kPa'),
+        'rs': ('radiação solar', 'MJ/m²/dia'), 'u2': ('velocidade do vento a 2 m', 'm/s'),
+        'eto': ('evapotranspiração de referência', 'mm/dia'), 'chuva': ('precipitação', 'mm/dia')}
+REL = ('chuva', 'eto', 'rs', 'u2')                           # viés também em %
+# controle de qualidade (emenda 4, item 9): faixas físicas
+FAIXA = {'tmax': (-15, 50), 'tmin': (-15, 50), 'ur': (0.01, 100), 'vpd': (0, 10), 'rs': (0, 45), 'u2': (0, 30),
+         'eto': (0, 15), 'chuva': (0, 500)}
+PERIODOS = {'2000–2012': (2000, 2012), '2013–2025': (2013, 2025), '2026': (2026, 2026), '2000–2026': (2000, 2026)}
+
+
+def limite():
+    return time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
+
+
+def meta_estacoes():
+    m = pd.read_csv(os.path.join(PESQ, 'dados', 'd24', 'estacoes.csv'), dtype={'codigo': str})
+    import sab_pedido as sp
+    return m[(m.lat <= sp.TRANSFORM[5]) & (m.lat >= -34) & (m.lon >= sp.TRANSFORM[2]) & (m.lon <= -28.5)].reset_index(drop=True)
+
+
+# ---------------------------------------------------------------- 1. estações (ZIPs anuais do INMET)
+def diario_estacao(est, d):
+    import decisiva_d6 as D6
+    import d24_automaticas as A24
+    dia = D6.diario(d)                                          # dia UTC 00–23: tmax, tmin, ur, u2 (×0,748), rs, vpd
+    ch = A24.dia_12_12(d)                                       # precipitação de 12 a 12 UTC (como o BR-DWGD e o D24)
+    dia['chuva'] = ch.reindex(dia.index)
+    doy = pd.DatetimeIndex(dia.index).dayofyear
+    dia['eto'] = D6.eto_fao56(dia.tmax, dia.tmin, dia.ur, dia.u2, dia.rs, est['lat'], est['alt'], doy)
+    dia = dia[['tmax', 'tmin', 'ur', 'vpd', 'rs', 'u2', 'eto', 'chuva']].astype('float32')
+    dia.index.name = 'data'
+    out = dia.reset_index()
+    out.insert(0, 'codigo', est['codigo'])
+    return out
+
+
+def dados():
+    import decisiva_d6 as D6
+    import decisiva_d6h_dados as D6H
+    import d24_automaticas as A24
+    ids = {**D6H.IDS, **A24.IDS}
+    if os.environ.get('GITHUB_ACTIONS') == 'true':          # anos já lidos nas rodadas anteriores (artefato)
+        import d17_pixels
+        d17_pixels.GRANDES = GRANDES
+        d17_pixels.restaurar()
+    os.makedirs(os.path.join(GRANDES, 'estacoes'), exist_ok=True)
+    fim, tmp = limite(), os.path.join(RAIZ, 'grandes', 'tmp_d37_m1')
+    for a in sorted(ids):
+        saida = os.path.join(GRANDES, 'estacoes', f'{a}.csv.gz')
+        if os.path.exists(saida):
+            continue
+        if time.time() > fim:
+            print('Tempo desta vez acabou; a próxima retoma daqui.', flush=True)
+            raise SystemExit(3)
+        os.makedirs(tmp, exist_ok=True)
+        z = os.path.join(tmp, f'{a}.zip')
+        subprocess.run(['curl', '-sL', '--retry', '4', '--max-time', '900', '-o', z,
+                        f'https://drive.usercontent.google.com/download?id={ids[a]}&export=download&confirm=t'], check=True)
+        pasta = os.path.join(tmp, str(a))
+        with zipfile.ZipFile(z) as f:
+            f.extractall(pasta)
+        partes = []
+        for c in sorted(glob.glob(os.path.join(pasta, '**', '*.[Cc][Ss][Vv]'), recursive=True)):
+            try:
+                est, d = D6.ler_estacao(c)
+            except Exception as e:  # noqa: BLE001
+                print(f'   ⚠️ {os.path.basename(c)}: {str(e)[:80]}', flush=True)
+                continue
+            if est['uf'] not in D6.REG_UF or not est['codigo'] or not (-34 <= est['lat'] <= 5.4):
+                continue
+            partes.append(diario_estacao(est, d))
+        x = pd.concat(partes, ignore_index=True) if partes else pd.DataFrame()
+        x.to_csv(saida, index=False)
+        shutil.rmtree(pasta)
+        os.remove(z)
+        print(f'   {a}: {x.codigo.nunique() if len(x) else 0} estações, {len(x)} dias', flush=True)
+    print('✅ M1: estações prontas', flush=True)
+
+
+# ---------------------------------------------------------------- 2. SAB no pixel de cada estação
+def extrair():
+    import d15_extrair as X
+    ee, sp, ec = X.ee, X.sp, X.ec
+    X.GRANDES = GRANDES
+    X.P17.GRANDES = GRANDES
+    X.P17.restaurar()
+    meta = meta_estacoes()
+    DX, T = sp.TRANSFORM[0], sp.TRANSFORM
+    lin, col = np.floor((T[5] - meta.lat) / DX).astype(int), np.floor((meta.lon - T[2]) / DX).astype(int)
+    p = [{'ponto': c, 'lon0': T[2] + j * DX, 'lat0': T[5] - i * DX} for c, i, j in zip(meta.codigo, lin, col)]
+
+    def colecao(fonte, ano):
+        c = ee.ImageCollection(sp.SAB).filterDate(f'{ano}-01-01', f'{ano + 1}-01-01') \
+            .filter(ee.Filter.stringStartsWith('versao', 'provisoria_gfs').Not())
+        return c.map(lambda i: ec.padronizar(i).select(list(VARS), list(VARS.values())).toFloat())
+    X.colecao = colecao
+    os.makedirs(os.path.join(GRANDES, 'sab'), exist_ok=True)
+    fim = limite()
+    tarefas = [('sab', a, k) for a in range(2000, 2027) for k in range(0, len(p), X.LOTE)]
+    falta = [t for t in tarefas if not os.path.exists(os.path.join(GRANDES, 'sab', f'{t[1]}_{t[2] // X.LOTE:02d}.npz'))]
+    print(f'   {len(tarefas) - len(falta)} de {len(tarefas)} lotes prontos ({len(p)} estações)', flush=True)
+    for i, t in enumerate(falta):                       # um pedido por vez (regra do responsável, 04/12)
+        if time.time() > fim:
+            print('Tempo desta vez acabou; a próxima retoma daqui (do artefato).', flush=True)
+            raise SystemExit(3)
+        X.um_lote(t[0], t[1], t[2] // X.LOTE, p[t[2]:t[2] + X.LOTE])
+        print(f'   lotes: {i + 1} de {len(falta)}', flush=True)
+    print('✅ M1: extração pronta', flush=True)
+
+
+# ---------------------------------------------------------------- 3. análise
+def qc(d):
+    """Emenda 4, item 9. d: estação longa (codigo, data, variáveis). Devolve d limpo e a contagem por regra."""
+    cont = {}
+    for v, (lo, hi) in FAIXA.items():
+        fora = d[v].notna() & ~d[v].between(lo, hi)
+        cont[f'{v}: fora de {lo}–{hi}'] = int(fora.sum())
+        d.loc[fora, v] = np.nan
+    inv = d.tmax.notna() & d.tmin.notna() & (d.tmax < d.tmin)
+    cont['máxima < mínima'] = int(inv.sum())
+    d.loc[inv, ['tmax', 'tmin']] = np.nan
+    d = d.sort_values(['codigo', 'data'])
+    for v in FAIXA:
+        x = d[v]
+        bloco = ((x != x.shift()) | (d.codigo != d.codigo.shift()) | (d.data - d.data.shift() != pd.Timedelta(days=1))).cumsum()
+        tam = x.groupby(bloco).transform('size')
+        rep = x.notna() & (x != 0) & (tam >= 10)
+        cont[f'{v}: ≥ 10 dias iguais'] = int(rep.sum())
+        d.loc[rep, v] = np.nan
+    return d, cont
+
+
+def anomalia(t, col):
+    """Tira o ciclo do ano (média móvel de 31 dias do dia do ano, por estação)."""
+    doy = t.data.dt.dayofyear.clip(upper=365)
+    cl = t.groupby(['codigo', doy])[col].transform('mean')
+    tab = pd.DataFrame({'codigo': t.codigo, 'doy': doy, 'cl': cl}).drop_duplicates(['codigo', 'doy'])
+    suave = []
+    for c, g in tab.groupby('codigo'):
+        s = g.set_index('doy').cl.reindex(range(1, 366))
+        s = pd.concat([s.iloc[-15:], s, s.iloc[:15]]).rolling(31, center=True, min_periods=10).mean().iloc[15:-15]
+        suave.append(pd.DataFrame({'codigo': c, 'doy': s.index, 'cl31': s.to_numpy()}))
+    sv = pd.concat(suave)
+    m = pd.DataFrame({'codigo': t.codigo.to_numpy(), 'doy': doy.to_numpy()}).merge(sv, on=['codigo', 'doy'], how='left')
+    return t[col].to_numpy(float) - m.cl31.to_numpy(float)
+
+
+def melhor_desloc(t, v):
+    """Emenda 2, item 7: deslocamento (−1, 0, +1 dia) do SAB com a maior correlação mediana por estação."""
+    best, rb = 0, -9
+    for lag in (-1, 0, 1):
+        s = t.groupby('codigo')[f'{v}_s'].shift(-lag)
+        ok = t[f'{v}_e'].notna() & s.notna()
+        rr = pd.DataFrame({'c': t.codigo[ok], 'e': t[f'{v}_e'][ok], 's': s[ok]}).groupby('c').apply(
+            lambda g: g.e.corr(g.s) if len(g) > 60 else np.nan, include_groups=False)
+        r = float(np.nanmedian(rr)) if len(rr) else np.nan
+        if np.isfinite(r) and r > rb:
+            best, rb = lag, r
+    return best, rb
+
+
+def por_estacao(t, v):
+    linhas = []
+    for c, g in t.groupby('codigo'):
+        e, s = g[f'{v}_e'].to_numpy(float), g[f'{v}_s'].to_numpy(float)
+        ok = np.isfinite(e) & np.isfinite(s)
+        if ok.sum() < (150 if g.data.dt.year.min() == 2026 else 365):
+            continue
+        m = D37.metricas_pares(e[ok], s[ok])
+        ae, as_ = g.ae.to_numpy(float)[ok], g['as'].to_numpy(float)[ok]
+        k = np.isfinite(ae) & np.isfinite(as_)
+        linhas.append({'codigo': c, **m.to_dict(),
+                       'r_anom': float(np.corrcoef(ae[k], as_[k])[0, 1]) if k.sum() > 60 else np.nan})
+    return pd.DataFrame(linhas)
+
+
+def analise():
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        import d17_pixels
+        d17_pixels.GRANDES = GRANDES
+        d17_pixels.restaurar()
+    import d15_analise as A
+    import estratos as X
+    A.GRANDES = GRANDES
+    meta = meta_estacoes()
+    meta['clima'] = X.estratos(meta.lat.values, meta.lon.values)['clima']
+    a0 = os.path.join(SAIDA, 'A0_pontos.csv')
+    if os.path.exists(a0):
+        a = pd.read_csv(a0, dtype={'codigo': str})
+        a = a[a.conjunto.str.startswith('INMET automáticas')]
+        cols = [c for c in ('codigo', 'proprio', 'alt_pixel') if c in a]
+        meta = meta.merge(a[cols], on='codigo', how='left')
+    est = pd.concat([pd.read_csv(f, dtype={'codigo': str}, parse_dates=['data'])
+                     for f in sorted(glob.glob(os.path.join(GRANDES, 'estacoes', '*.csv.gz')))], ignore_index=True)
+    est = est[est.codigo.isin(meta.codigo)]
+    est, cont = qc(est)
+    sab = A.ler('sab')
+    sab['codigo'] = sab.ponto.astype(str)
+    d = est.merge(sab.drop(columns='ponto'), on=['codigo', 'data'], suffixes=('_e', '_s'), how='inner')
+    d = d.merge(meta, on='codigo', how='left').sort_values(['codigo', 'data']).reset_index(drop=True)
+    q7 = pd.read_csv(os.path.join(PESQ, 'resultados_sab_v2', 'E7_Q_estacoes.csv'))   # D35 emenda 7 (precipitação 2026)
+    q7 = q7[(q7.marcada == True) & q7.codigo.astype(str).str.startswith('a:')]  # noqa: E712
+    marcadas = set(q7.codigo.astype(str).str[2:])
+    R, Q, L = [], [], [f'# D37 M1: SAB × estações automáticas do INMET, todas as variáveis, 2000–2026 ({D37.agora()}, Brasília)', '',
+                       'Regras: `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (emendas 2, 4 e 5). Só leitura. Pixel de 0,1° que '
+                       'contém a estação (centro do pixel). Estas variáveis não mudam no SAB_V2: as medidas dizem **como estão**. '
+                       'Base do SAB: BR-DWGD em 2000–2025 e ERA5-Land calibrado (V1.8) em 2026; o deslocamento do dia é '
+                       'escolhido em cada base separada.', '',
+                       f'{d.codigo.nunique()} estações com par SAB × estação. Controle de qualidade (valores retirados): ' +
+                       '; '.join(f'{k} {v}' for k, v in cont.items() if v) + '.', '']
+    for v in VARS.values():
+        nome, un = NOME[v]
+        L += [f'## {nome} ({un})', '']
+        partes = []
+        for base, anos in (('BR-DWGD', (2000, 2025)), ('ERA5-Land', (2026, 2026))):
+            t = d[d.data.dt.year.between(*anos)][['codigo', 'data', f'{v}_e', f'{v}_s']].copy()
+            if t.empty:
+                continue
+            lag, rl = melhor_desloc(t, v)
+            if lag:
+                t[f'{v}_s'] = t.groupby('codigo')[f'{v}_s'].shift(-lag)
+            L.append(f'- Deslocamento do dia ({base}): {lag:+d} (r mediano {rl:.3f}).')
+            partes.append(t)
+        t = pd.concat(partes, ignore_index=True)
+        t['ae'], t['as'] = anomalia(t, f'{v}_e'), anomalia(t, f'{v}_s')
+        L += ['', f'| Período | Estrato | Estações | Pares | Média da estação | Média do SAB | Viés{" (%)" if v in REL else ""} | MAE | RMSE | r | r das anomalias | KGE | Mediana por estação: viés / r / KGE |',
+              '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+        for per, (a0_, a1) in PERIODOS.items():
+            tp = t[t.data.dt.year.between(a0_, a1)]
+            if tp.empty:
+                continue
+            pe = por_estacao(tp, v).merge(meta, on='codigo', how='left')
+            grupos = [('Brasil', tp, pe)] + [(r, tp[tp.codigo.isin(meta.codigo[meta.regiao == r])], pe[pe.regiao == r])
+                                             for r in D37.REG] + \
+                     [(c, tp[tp.codigo.isin(meta.codigo[meta.clima == c])], pe[pe.clima == c]) for c in D37.CLIMAS]
+            if 'alt_pixel' in meta:
+                dalt = (meta.alt - meta.alt_pixel).abs()
+                for nm, sel in (('|Δ altitude| < 100 m', dalt < 100), ('100–300 m', dalt.between(100, 300)), ('> 300 m', dalt > 300)):
+                    cs = meta.codigo[sel]
+                    grupos.append((nm, tp[tp.codigo.isin(cs)], pe[pe.codigo.isin(cs)]))
+            if 'proprio' in meta:
+                cs = meta.codigo[meta.proprio == 0]
+                grupos.append(('pixel preenchido (litoral)', tp[tp.codigo.isin(cs)], pe[pe.codigo.isin(cs)]))
+            if v == 'chuva':
+                grupos.append((f'sem as {len(marcadas)} marcadas (D35 em. 7)', tp[~tp.codigo.isin(marcadas)], pe[~pe.codigo.isin(marcadas)]))
+            for gnome, x, px in grupos:
+                ok = x[f'{v}_e'].notna() & x[f'{v}_s'].notna()
+                if ok.sum() < 30 or px.empty:
+                    continue
+                m = D37.metricas_pares(x.loc[ok, f'{v}_e'], x.loc[ok, f'{v}_s'])
+                k = ok & x.ae.notna() & x['as'].notna()
+                ra = float(np.corrcoef(x.ae[k], x['as'][k])[0, 1]) if k.sum() > 60 else np.nan
+                vies = f'{m.vies:+.2f} ({m.vies_pct:+.1f}%)' if v in REL else f'{m.vies:+.2f}'
+                L.append(f'| {per} | {gnome} | {len(px)} | {int(m.n):,} | {m.media_obs:.2f} | {m.media_sab:.2f} | {vies} | '
+                         f'{m.mae:.2f} | {m.rmse:.2f} | {m.r:.3f} | {ra:.3f} | {m.kge:.3f} | '
+                         f'{px.vies.median():+.2f} / {px.r.median():.3f} / {px.kge.median():.3f} |')
+                R.append({'variavel': v, 'periodo': per, 'estrato': gnome, 'estacoes': len(px), **m.to_dict(), 'r_anom': ra,
+                          'vies_med': px.vies.median(), 'r_med': px.r.median(), 'kge_med': px.kge.median()})
+            # estações do ano (Brasil)
+            for est_, meses in (('DJF', (12, 1, 2)), ('MAM', (3, 4, 5)), ('JJA', (6, 7, 8)), ('SON', (9, 10, 11))):
+                x = tp[tp.data.dt.month.isin(meses)]
+                ok = x[f'{v}_e'].notna() & x[f'{v}_s'].notna()
+                if ok.sum() < 30:
+                    continue
+                m = D37.metricas_pares(x.loc[ok, f'{v}_e'], x.loc[ok, f'{v}_s'])
+                vies = f'{m.vies:+.2f} ({m.vies_pct:+.1f}%)' if v in REL else f'{m.vies:+.2f}'
+                L.append(f'| {per} | Brasil · {est_} | — | {int(m.n):,} | {m.media_obs:.2f} | {m.media_sab:.2f} | {vies} | '
+                         f'{m.mae:.2f} | {m.rmse:.2f} | {m.r:.3f} | — | {m.kge:.3f} | — |')
+            # IC por blocos do viés mediano por estação (Brasil): o SAB tem viés diferente de zero?
+            if len(pe) >= 10:
+                pe2 = pe.dropna(subset=['vies'])
+                mud, lo, hi, n, pv, nb = D37.ic_dif_medianas(np.zeros(len(pe2)), pe2.vies.to_numpy(),
+                                                              blocos=D37.blocos_de(pe2))
+                Q.append({'variavel': v, 'periodo': per, 'vies_mediano': mud, 'ic_lo': lo, 'ic_hi': hi, 'p': pv,
+                          'estacoes': n, 'blocos': nb})
+        L.append('')
+    Q = pd.DataFrame(Q)
+    if len(Q):
+        Q['p_holm'] = D37.holm(Q.p.to_numpy())
+        L += ['## Viés mediano por estação com IC 95% por blocos de 2° (Holm entre variáveis e períodos)', '',
+              '| Variável | Período | Estações (blocos) | Viés mediano | IC 95% | p (Holm) |', '|---|---|---|---|---|---|']
+        for r in Q.itertuples():
+            L.append(f'| {NOME[r.variavel][0]} | {r.periodo} | {r.estacoes} ({r.blocos}) | {r.vies_mediano:+.3f} '
+                     f'{NOME[r.variavel][1]} | {r.ic_lo:+.3f} a {r.ic_hi:+.3f} | {r.p_holm:.3f} |')
+    os.makedirs(SAIDA, exist_ok=True)
+    pd.DataFrame(R).round(5).to_csv(os.path.join(SAIDA, 'M1_medidas.csv'), index=False)
+    Q.round(5).to_csv(os.path.join(SAIDA, 'M1_vies_blocos.csv'), index=False)
+    open(os.path.join(SAIDA, 'M1.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    print('\n'.join(L[:40]), flush=True)
+    print('✅ M1: análise pronta', flush=True)
+
+
+def sintetico():
+    rng = np.random.default_rng(3)
+    dias = pd.date_range('2001-01-01', '2003-12-31')
+    n = len(dias)
+    tmax = 28 + 4 * np.sin(2 * np.pi * dias.dayofyear / 365) + rng.normal(0, 1.5, n)
+    d = pd.DataFrame({'codigo': 'X', 'data': dias, 'tmax': tmax, 'tmin': tmax - 10, 'ur': 70.0, 'vpd': 1.0, 'rs': 20.0,
+                      'u2': 2.0, 'eto': 4.0, 'chuva': 0.0})
+    d.loc[5, 'tmax'] = 70                                   # fora da faixa
+    d.loc[100:111, 'rs'] = 17.3                             # 12 dias iguais
+    d['ur'] = rng.uniform(40, 90, n)
+    d['vpd'], d['u2'], d['eto'] = rng.uniform(0.5, 2, n), rng.uniform(1, 3, n), rng.uniform(3, 5, n)
+    d.loc[[1, 2], 'tmin'] = 40                              # mínima > máxima
+    lim, cont = qc(d.copy())
+    assert np.isnan(lim.tmax[5]) and lim.rs[100:111].isna().all() and lim.tmin[[1, 2]].isna().all(), cont
+    # anomalia: série = ciclo + ruído → r das anomalias do SAB deslocado 1 dia ≈ baixo; sem deslocar = alto
+    t = pd.DataFrame({'codigo': 'X', 'data': dias, 'tmax_e': tmax, 'tmax_s': np.r_[tmax[1:], tmax[-1]] + 0.5})
+    lag, r = melhor_desloc(t, 'tmax')
+    assert lag == -1 and r > 0.99, (lag, r)     # SAB adiantado 1 dia: compara com o dia anterior
+    ae = anomalia(t, 'tmax_e')
+    assert abs(np.nanmean(ae)) < 0.2 and np.nanstd(ae) < 2.0, (np.nanmean(ae), np.nanstd(ae))
+    print('D37 M1 sintético: ok (controle de qualidade, deslocamento do dia, anomalias)', flush=True)
+
+
+if __name__ == '__main__':
+    sintetico()
+    if os.environ.get('D37M1_SINTETICO') == '1':
+        sys.exit(0)
+    sys.exit({'dados': dados, 'extrair': extrair, 'analise': analise}[sys.argv[1]]() or 0)

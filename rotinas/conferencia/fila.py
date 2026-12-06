@@ -503,6 +503,15 @@ TAREFAS += [
     {'id': 'd37_p2', 'nome': 'D37: precipitação histórica (BR-DWGD) × SAB_V2 nos pluviômetros da ANA 1961–2025',
      'cmd': PY + ['pesquisa/sab_v2/d37_aprovacao.py', 'P2'], 'min': 180, 'so_disparo': True, 'depois_de': 'd37_p1',
      'resultado': 'pesquisa/resultados_d37/P2.md'},
+    # [06/12 18h10, D37 emendas 4 e 5, "faça o que for preciso"] M1: automáticas do INMET, todas as variáveis, 2000–2026
+    {'id': 'd37_m1_dados', 'nome': 'D37 M1: automáticas do INMET 2000–2026, todas as variáveis (ZIPs do Drive, diário por estação)',
+     'cmd': PY + ['pesquisa/sab_v2/d37_m1.py', 'dados'], 'min': 60, 'parcial': True, 'so_disparo': True},
+    {'id': 'd37_m1_extrair', 'nome': 'D37 M1: SAB nas 8 variáveis no pixel das automáticas, 2000–2026 (um pedido por vez) — só lê',
+     'cmd': PY + ['pesquisa/sab_v2/d37_m1.py', 'extrair'], 'min': 60, 'parcial': True, 'so_disparo': True,
+     'depois_de': 'd37_m1_dados'},
+    {'id': 'd37_m1_analise', 'nome': 'D37 M1: medidas por variável, região, clima, altitude, estação do ano (emenda 4)',
+     'cmd': PY + ['pesquisa/sab_v2/d37_m1.py', 'analise'], 'min': 60, 'so_disparo': True, 'depois_de': 'd37_m1_extrair',
+     'resultado': 'pesquisa/resultados_d37/M1.md'},
     # [05/12 02h05 UTC, "cancele todos esses" do responsável] cancela as tarefas K16_* e RES_modis_* do Earth Engine
     # (não espera a vez: é o cancelamento que libera a fila)
     {'id': 'cancelar_ee', 'nome': 'Cancelar no Earth Engine as tarefas K16_* e RES_modis_* (pedido do responsável)',
