@@ -3,6 +3,9 @@
 Atualizado em **02/12/2026, ~15h30 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
+**06/12, 15h30 (retomada na conta principal):** V1.8 gravada em 04/12 (conferida); AppEEARS concluído (05/12); na fila,
+uma por vez: M7reg (falta ~1 rodada), depois D23 refeito, MODIS e K16. Detalhe no topo do `registro/CONTINUAR_AQUI.md`.
+
 **02/12, noite (~23h20):** estado completo para a conversa nova no bloco "🧭 COMECE AQUI" do topo de
 `registro/CONTINUAR_AQUI.md`. Rodando: cascata (E3 asset ok, E3 testes, depois E4 e E5), fase A dos modelos
 alternativos (D35 emenda 3, execução 47017062002, `pesquisa/resultados_alternativas/FASE_A.md`) e resolução. Depois da

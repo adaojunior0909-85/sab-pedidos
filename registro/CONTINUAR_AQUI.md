@@ -1,5 +1,34 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## ⭐ RETOMADA NA CONTA PRINCIPAL (06/12/2026, 15h30 Brasília) — leia primeiro
+A outra conta parou em 05/12 ~02h15 por falta de limite. **Nada se perdeu:** tudo dela está no `validacoes-2` (último
+commit dela: "Fila: reserva da vez sem brecha", 05/12 02h15), e a fila continuou sozinha no GitHub, **uma tarefa por
+vez** (regra do responsável de 04/12 23h00).
+
+**Feito pela outra conta (03–05/12), detalhe em `registro/AUDITORIA_PROJETO.md`:** V1.8 **gravada** no SAB_V1 em 04/12
+16h40 (backup `SAB_BACKUP_2026_V17`, 352 imagens; conferência ok às 16h58: igual ao SAB_SIM/V18S); emendas 1 a 8 do D35;
+decisões do SAB_V2 (F2w, X7reg, M7reg, U0b, T2); página 2026.12.03l colada; DOI no Zenodo.
+
+**AppEEARS: concluído** (`resolucao_appeears` ok em 05/12 02h28; `pesquisa/resultados_resolucao/APPEEARS.md`): 336
+estado-mês de cada produto; temperatura de superfície AppEEARS − SAB: mediana +0,10 °C (maior 0,97 °C); MOD16 ET:
+mediana −0,12% (maior 3,37%). O e-mail da NASA era esse pedido.
+
+**Fila agora (06/12 15h30), na ordem em que roda:**
+1. `m7reg_conferir` (cadeia `m7reg_sonda,m7reg_conferir,m7reg_asset,m7reg_relatorio`): ~3.300 de 3.688 pedidos baixados
+   em 8 rodadas de 5 h; falta ~1 rodada. Se passar, grava só no `SAB_SIM/M7REG_2026` e sai `pesquisa/resultados_sab_v2/M7REG_SIM.md`.
+2. Esperando a vez: `d23b_refazer` (+ `d23b_analise_refeita`), `resolucao_modis` (255 de 332 lotes abertos) e `k16`
+   (a última tentativa falhou com "arquivo da rotina não apareceu" em A3–A5: conferir quando rodar de novo).
+
+**Dependem do responsável** (lista da outra conta, 04/12 22h15): colar o painel `entrega/base_07/06_painel_sab_2026_12_4_PRONTO.js`
+no Code Editor; decidir o M7reg no SAB_V2 depois do relatório; V1.9 (Sul sem fator, Pλ no NE e CO, tirar as 28 estações
+suspeitas); motor com EQM da K19; SAB_V2 com "pode gravar".
+
+**Tarefas agendadas desta conta:** a vigia diária (22h43 UTC) ainda existe e gasta limite; a regra de 04/12 22h14 diz
+"sem conferências automáticas do Claude". Apagar só com o "pode" do responsável.
+
+**Para retomar numa conversa nova desta conta:** ler `registro/RETOMADA_POS_E5.md` (lista obrigatória de erros a
+evitar), este bloco e a seção "PRÓXIMAS AÇÕES, EM ORDEM" abaixo.
+
 <!-- AUTO-INICIO -->
 ## Estado automático (atualizado pela Action, sem IA; histórico em `registro/ESTADO_AUTOMATICO.md`)
 
