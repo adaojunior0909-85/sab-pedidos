@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 06/12/2026 21:52, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 06/12/2026 22:22, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -132,6 +132,8 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | pos_e5_decidir | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:36 | / clima / muito úmido / 174 / — / A não cumprido no Brasil: sem correção / 0 / — / |
 | pos_e5_desligar | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:11 | código: commit cf033e99e432a2f0dac1c5bc93393a55549fe5e7 / earthengine-api 1.7.51 / Python 3.12.16 |
 | power | `power` | ✅ ok | 26/11 09:31 | pares: 124740 linhas, 1981–2025 |
+| rastro_drive | `rastro_drive` | ✅ ok | 06/12 22:12 | ✅ ZIPs do INMET no manifesto e na Release bruto-inmet |
+| rastro_pacotes | `rastro_pacotes` | ⏳ rodando | — |  |
 | registro_pos_e5 | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:11 | ✅ AUDITORIA_PROJETO.md e CONTINUAR_AQUI.md atualizados |
 | resolucao | `resolucao` | ✅ ok | 03/12 14:37 | modis_mod16_et 2021-12 UF amapa: 133 s |
 | resolucao_appeears | `resolucao_appeears` | ✅ ok | 05/12 02:28 | - AppEEARS − grade do SAB: mediana -0.12 %, mediana do /dif/ 0.21 %, maior /dif/ 3.37 % (270 estado-mês) |
@@ -154,4 +156,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_b5 (?), d37_d1 (?), d37_m1_dados (?), d37_mod16 (?), d37_p1 (pendente), d37_p2 (pendente), d37_u_celulas (?), k16 (pendente), m7reg_asset (rodando), resolucao_modis (pendente), v18d_ensaio (pendente), v18d_prova (pendente).
+**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_b5 (?), d37_d1 (?), d37_m1_dados (?), d37_mod16 (?), d37_p1 (pendente), d37_p2 (pendente), d37_u_celulas (?), k16 (pendente), m7reg_asset (rodando), rastro_pacotes (rodando), resolucao_modis (pendente), v18d_ensaio (pendente), v18d_prova (pendente).
