@@ -1,0 +1,75 @@
+
+===== 06/12/2026 22:09 (Brasília), tentativa 1 =====
+código: commit 6a41afebd5323ccbbf1a6340ddf6c7a8c1688a58 | earthengine-api 1.7.51 | Python 3.12.16
+   disco livre: 110.5 GB
+   grandes-47466122600: 1545 arquivos novos; livre 109.4 GB
+   grandes-47362870330: 12731 arquivos novos; livre 108.6 GB
+   grandes-47314417840: 0 arquivos novos; livre 108.6 GB
+   grandes-47310399162: 0 arquivos novos; livre 108.6 GB
+   grandes-47268252711: 0 arquivos novos; livre 108.6 GB
+   grandes-47258501099: 1000 arquivos novos; livre 108.4 GB
+   grandes-47263376873: 0 arquivos novos; livre 108.4 GB
+   grandes-47254660349: 0 arquivos novos; livre 108.4 GB
+   grandes-47250999514: 0 arquivos novos; livre 108.4 GB
+   grandes-47247836458: 0 arquivos novos; livre 108.4 GB
+   grandes-47194176957: 3827 arquivos novos; livre 108.0 GB
+   grandes-47120981491: 0 arquivos novos; livre 108.0 GB
+   grandes-47064181005: 0 arquivos novos; livre 108.0 GB
+   grandes-47060156492: 0 arquivos novos; livre 108.0 GB
+   grandes-47039569486: 0 arquivos novos; livre 108.0 GB
+   grandes-47017427013: 0 arquivos novos; livre 108.0 GB
+   grandes-47017062002: 0 arquivos novos; livre 108.0 GB
+   grandes-46996944498: 0 arquivos novos; livre 108.0 GB
+   grandes-46963911137: 0 arquivos novos; livre 108.0 GB
+   grandes-46934836916: 0 arquivos novos; livre 108.0 GB
+   grandes-46952080150: 0 arquivos novos; livre 108.0 GB
+   grandes-46934839282: 66 arquivos novos; livre 107.9 GB
+   grandes-46909302396: 0 arquivos novos; livre 107.9 GB
+   grandes-46932867491: 0 arquivos novos; livre 107.9 GB
+   grandes-46919024381: 0 arquivos novos; livre 107.9 GB
+   grandes-46926087862: 0 arquivos novos; livre 107.9 GB
+   grandes-46915655741: 0 arquivos novos; livre 107.9 GB
+   grandes-46809018214: 0 arquivos novos; livre 107.9 GB
+   grandes-46738778658: 0 arquivos novos; livre 107.9 GB
+   grandes-46701328561: 0 arquivos novos; livre 107.9 GB
+   grandes-46666505484: 0 arquivos novos; livre 107.9 GB
+   grandes-46647841799: 0 arquivos novos; livre 107.9 GB
+   grandes-46646711299: 0 arquivos novos; livre 107.9 GB
+   grandes-46647845479: 0 arquivos novos; livre 107.9 GB
+   grandes-46640300931: 0 arquivos novos; livre 107.9 GB
+   grandes-46639297980: 0 arquivos novos; livre 107.9 GB
+   grandes-46621737645: 0 arquivos novos; livre 107.9 GB
+   grandes-46592067349: 0 arquivos novos; livre 107.9 GB
+   grandes-46616528362: 0 arquivos novos; livre 107.9 GB
+   grandes-46594786778: 0 arquivos novos; livre 107.9 GB
+   grandes-46594789652: 0 arquivos novos; livre 107.9 GB
+   grandes-46592789812: 0 arquivos novos; livre 107.9 GB
+   grandes-46593009055: 0 arquivos novos; livre 107.9 GB
+   grandes-46587541549: 0 arquivos novos; livre 107.9 GB
+   grandes-46538005322: 0 arquivos novos; livre 107.9 GB
+   grandes-46535806132: 0 arquivos novos; livre 107.9 GB
+   grandes-46506712210: 0 arquivos novos; livre 107.9 GB
+   grandes-46447868124: 0 arquivos novos; livre 107.9 GB
+   grandes-46495962814: 0 arquivos novos; livre 107.9 GB
+   grandes-46442197142: 0 arquivos novos; livre 107.9 GB
+   grandes-46486093270: 0 arquivos novos; livre 107.9 GB
+   grandes-46474535517: 832 arquivos novos; livre 107.1 GB
+   grandes-46473108252: 2112 arquivos novos; livre 106.1 GB
+   grandes-46453477454: 0 arquivos novos; livre 106.1 GB
+   grandes-46454040377: 0 arquivos novos; livre 106.1 GB
+   grandes-46449342743: 0 arquivos novos; livre 106.1 GB
+   grandes-46441911468: 0 arquivos novos; livre 106.1 GB
+   grandes-46416456893: 0 arquivos novos; livre 106.1 GB
+   grandes-46414619043: 0 arquivos novos; livre 106.1 GB
+| cache_K1_K7 | 1000 | 0.24 | 1000 | cache_K1_K7_2026-12-07.tar.gz | 061784367513c33f… |
+| cascata | 1334 | 0.20 | 1334 | cascata_2026-12-07.tar.gz | a62cba35fd3f6ed6… |
+| d10 | 66 | 0.12 | 66 | d10_2026-12-07.tar.gz | 8914e32fc3bd2bfc… |
+| d13 | 9 | 0.16 | 9 | d13_2026-12-07.tar.gz | 078ebc93e61e16af… |
+| d15 | 832 | 0.75 | 832 | d15_2026-12-07.tar.gz | 4f1fb3f8bd9eb0da… |
+| d17 | 12650 | 0.78 | 12650 | d17_2026-12-07.tar.gz | 05c55ebdcaa0e43a… |
+| d20 | 2112 | 1.06 | 2112 | d20_2026-12-07.tar.gz | 7592149b48875b28… |
+| d23 | 1545 | 1.03 | 1545 | d23_2026-12-07.tar.gz | ea82cd545eca8fdd… |
+| d24 | 81 | 0.02 | 81 | d24_2026-12-07.tar.gz | 19967cd737a52392… |
+| d32 | 2482 | 0.00 | 2482 | d32_2026-12-07.tar.gz | 6e68142b40fcaa1c… |
+| d33 | 2 | 0.00 | 2 | d33_2026-12-07.tar.gz | 7e72712c7490565b… |
+✅ retrato guardado
