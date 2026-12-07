@@ -327,3 +327,27 @@ as pastas). Código: `pesquisa/sab_v2/d37_t5.py`; fila `so=d37_gleam,d37_t5`.
    do U (emenda 7, B5), sem decisão sozinha.
 6. **Cobertura (emenda 7, A):** transpiração passa a ter verdade de referência 1980–2025 (GLEAM, T5); 2026 e previsão
    continuam sem fonte. `d37_t5` entra na lista de tarefas finais do aviso da issue #25.
+
+## Emenda 9 (06/12/2026, 21h55, Brasília): as outras variáveis do GLEAM (evaporação potencial, suas partes, estresse e divisão)
+Autorização do responsável (06/12, ~21h50): "Pode emenda 9". Base: README e Log do GLEAM 4.3 lidos do servidor
+(`pesquisa/resultados_d37/GLEAM_DOCS.md`): E = Et + Eb + Ew + Ei + Es + Ec; S = E/Ep; Ep pela equação de Penman (saldo de
+radiação, temperatura do ar, vento, altura da vegetação, DPV), com as partes radiativa (Ep_rad) e aerodinâmica (Ep_aero);
+camadas do solo de 5 cm e 95 cm desde a 4.3; forçantes da 4.3a: MSWX (radiação, temperatura, DPV), ERA5 (vento), MSWEP
+(precipitação), ESA CCI (umidade do solo assimilada). Fixada antes de baixar estas variáveis. Código: T5d em
+`pesquisa/sab_v2/d37_t5.py` (a tarefa `d37_t5` baixa o que faltar antes de analisar).
+1. **Dados novos:** Ep, Ep_rad, Ep_aero, S, Ei, Ew, Es, Ec mensais 1980–2025 (~20 GB, um arquivo por vez), média na bacia
+   como na emenda 8.
+2. **Comparações (mensais, 1980–2000 e 2001–2025, só o atual; no histórico o SAB_V2 tem a mesma meteorologia):**
+   Ep × evapotranspiração de referência; Ep_rad × termo da radiação e Ep_aero × termo aerodinâmico da FAO-56, calculados
+   com as médias do mês do SAB (temperaturas máxima e mínima do ar, DPV, radiação solar, vento a 2 m, altitude, latitude;
+   G = 0; ensaio: a soma reproduz a ETo gravada com r 0,999 e viés −0,7%; Exemplo 17 da FAO-56 no teste sintético);
+   S × ET real ÷ ETo; divisão da ET real: (ET real − transpiração) do SAB × (E − Et) e × (E − Eb) do GLEAM.
+   Fechamento do GLEAM (E × soma das partes) informado.
+3. **Regra:** aviso na variável quando, no Brasil, o r mediano das anomalias mensais < 0,5 ou (Ep e S) o |viés| %
+   mediano > 25%; regiões com r mediano das anomalias < 0,5 listadas. Ep_rad aponta a radiação solar; Ep_aero, o vento a
+   2 m e o DPV; Ep, a evapotranspiração de referência; S, o déficit hídrico. A divisão da ET real conta como segunda
+   evidência do T5b. O GLEAM é referência (reanálise e satélite), não verdade: as estações (M1, D23) continuam o
+   principal da meteorologia. Nenhuma correção sai do T5 (emenda 7, seção B).
+4. **H (calor sensível): fora** (o SAB não tem saldo de radiação da superfície; não dá comparação confiável).
+5. Texto da emenda 8, item 5, corrigido pela documentação: a zona das raízes do GLEAM 4.3 vai a 100 cm (5 + 95 cm); o
+   principal continua o r das anomalias; o viés passa a ser comparável.

@@ -34,6 +34,9 @@ SAIDA = os.path.join(PESQ, 'resultados_d37')
 HOST, PORTA = os.environ.get('GLEAM_HOST', 'aether.ugent.be'), int(os.environ.get('GLEAM_PORTA', '2225'))
 VERSAO = 'v4.3a'
 VARS = ['E', 'Et', 'Eb', 'SMs', 'SMrz']
+VARS_B = ['Ep', 'Ep_rad', 'Ep_aero', 'S', 'Ei', 'Ew', 'Es', 'Ec']      # emenda 9 → <ano>_b.csv
+FLUXOS = {'E', 'Et', 'Eb', 'Ep', 'Ep_rad', 'Ep_aero', 'Ei', 'Ew', 'Es', 'Ec'}
+PARTES = (('', VARS), ('_b', VARS_B))
 ANOS = range(1980, 2026)
 CAIXA = (-34.5, 6.0, -74.5, -28.0)          # lat min, lat max, lon min, lon max (Brasil com folga)
 D37.QUADRO['r_anom'] = ('r das anomalias', 0.02, False, False)
@@ -119,8 +122,8 @@ def _baixar():
         print('❌ Faltam os segredos GLEAM_USUARIO/GLEAM_SENHA', flush=True)
         return 1
     os.makedirs(PASTA, exist_ok=True)
-    falta = [a for a in ANOS if not os.path.exists(os.path.join(PASTA, f'{a}.csv'))]
-    print(f'   {len(ANOS) - len(falta)} de {len(ANOS)} anos prontos', flush=True)
+    falta = [(a, suf, vs) for a in ANOS for suf, vs in PARTES if not os.path.exists(os.path.join(PASTA, f'{a}{suf}.csv'))]
+    print(f'   {2 * len(ANOS) - len(falta)} de {2 * len(ANOS)} partes (ano × grupo de variáveis) prontas', flush=True)
     if not falta:
         print('✅ GLEAM por bacia pronto', flush=True)
         return 0
@@ -132,13 +135,13 @@ def _baixar():
     sftp = paramiko.SFTPClient.from_transport(tr)
     P, unidades = None, {}
     tmp = tempfile.mkdtemp(prefix='gleam_')
-    for ano in falta:
+    for ano, suf, vs in falta:
         if time.time() > fim:
             print('Tempo desta vez acabou; a próxima retoma daqui.', flush=True)
             sftp.close(), tr.close()
             raise SystemExit(3)
         tab = None
-        for var in VARS:
+        for var in vs:
             remoto = f'data/{VERSAO}/monthly/{var}/{var}_{ano}_GLEAM_{VERSAO}_MO.nc'
             local = os.path.join(tmp, f'{var}_{ano}.nc')
             t0 = time.time()
@@ -155,7 +158,7 @@ def _baixar():
             lat, lon, v, un = ler_nc(local, var)
             os.remove(local)
             unidades[var] = un
-            if var in ('E', 'Et', 'Eb'):
+            if var in FLUXOS:
                 v = para_mm_mes(v, un, ano)
             if P is None:
                 P = pesos_bacias(lat, lon, feats)
@@ -166,7 +169,7 @@ def _baixar():
                              columns=['id', 'ano', 'mes', f'gleam_{var}'])
             tab = d if tab is None else tab.merge(d, on=['id', 'ano', 'mes'], how='outer')
             print(f'   {var} {ano}: {mb:.0f} MB em {time.time() - t0:.0f} s; unidade "{un}"', flush=True)
-        tab.to_csv(os.path.join(PASTA, f'{ano}.csv'), index=False)
+        tab.to_csv(os.path.join(PASTA, f'{ano}{suf}.csv'), index=False)
     json.dump(unidades, open(os.path.join(PASTA, 'unidades.json'), 'w'))
     sftp.close()
     tr.close()
@@ -176,10 +179,13 @@ def _baixar():
 
 # ================================================================ análise
 def ler_gleam():
-    arqs = sorted(glob.glob(os.path.join(PASTA, '[0-9]*.csv')))
+    arqs = sorted(glob.glob(os.path.join(PASTA, '[0-9][0-9][0-9][0-9].csv')))
     if not arqs:
         return None
     g = pd.concat([pd.read_csv(a) for a in arqs], ignore_index=True)
+    b = sorted(glob.glob(os.path.join(PASTA, '[0-9][0-9][0-9][0-9]_b.csv')))
+    if b:
+        g = g.merge(pd.concat([pd.read_csv(a) for a in b], ignore_index=True), on=['id', 'ano', 'mes'], how='left')
     g['id'] = g.id.astype(int)
     return g
 
@@ -215,7 +221,8 @@ def t5(d=None, g=None, tt=None):
         escrever(L + ['GLEAM ainda não baixado (`baixar`).'])
         return
     d = T.montar(com_vazao=False) if d is None else d
-    d = d[['id', 'ano', 'mes', 'et_real', 'transpiracao', 'solo_0_5', 'solo_0_100', 'regiao_ibge']].copy()
+    d = d[[c for c in ['id', 'ano', 'mes', 'et_real', 'transpiracao', 'solo_0_5', 'solo_0_100', 'regiao_ibge', 'eto',
+                       'radiacao', 'vento', 'vpd', 'tmax', 'tmin', 'altitude_m'] if c in d.columns]].copy()
     d['id'] = d.id.astype(int)
     x = D37.com_estratos(d.merge(g, on=['id', 'ano', 'mes'], how='inner'))
     L += [f'Bacias com GLEAM: {x.id.nunique()}; meses {x.ano.min()}–{x.ano.max()}.', '']
@@ -279,8 +286,8 @@ def t5(d=None, g=None, tt=None):
 
     # ---- T5c umidade do solo mensal (segunda verdade independente do U, só o atual)
     L += ['## T5c. Umidade volumétrica do solo mensal × GLEAM (SMs ↔ 0–5 cm; SMrz ↔ 0–100 cm), atual', '',
-          'A profundidade da zona das raízes do GLEAM não é 0–100 cm: vale o r das anomalias (o ritmo); o viés é só '
-          'informativo.', '']
+          'Principal: r das anomalias (emenda 8). A documentação do GLEAM 4.3 (Log de 18/05/2026) diz camadas de 5 cm e '
+          '95 cm: o viés também é comparável (emenda 9).', '']
     for sab, gl, nome in (('solo_0_5', 'gleam_SMs', '0–5 cm × SMs'), ('solo_0_100', 'gleam_SMrz', '0–100 cm × SMrz')):
         for per, sel in (('1980–2000', x.ano <= 2000), ('2001–2025', x.ano >= 2001)):
             xs = x[sel].dropna(subset=[sab, gl]).copy()
@@ -293,10 +300,12 @@ def t5(d=None, g=None, tt=None):
             L += [f'### {nome}, {per} ({xs.id.nunique()} bacias)', ''] + D37.tabela_conjunto(C, 'm³/m³', 3) + \
                 ['', '| Estrato | Unidades | r das anomalias | r mediano das anomalias |', '|---|---|---|---|'] + \
                 [f'| {r.valor} | {r.unidades} | {D37.f(r.r, 3)} | {D37.f(r.r_med, 3)} |' for r in CA.itertuples()] + ['']
+    avisos = t5d(x, L) if 'gleam_Ep' in x else ['emenda 9: GLEAM Ep/S/Ei/Ew/Es/Ec ainda não baixados']
     if QQ:
         pd.concat(QQ, ignore_index=True).to_csv(os.path.join(SAIDA, 'T5_quadro.csv'), index=False)
     L.insert(4, f'**Resumo:** T5b (a banda de transpiração é evaporação do solo?): '
-             + '; '.join(f'{k}: {"sim" if v else "não confirmado"}' for k, v in veredito.items()) + '.')
+             + '; '.join(f'{k}: {"sim" if v else "não confirmado"}' for k, v in veredito.items()) + '. T5d (emenda 9): '
+             + ('; '.join(avisos) if avisos else 'nenhum aviso') + '.')
     L.insert(5, '')
     escrever(L)
 
@@ -305,6 +314,99 @@ def escrever(L):
     os.makedirs(SAIDA, exist_ok=True)
     open(os.path.join(SAIDA, 'T5.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     print('\n'.join(L[:40]), flush=True)
+
+
+# ================================================================ T5d (emenda 9)
+SIGMA = 4.903e-9
+
+
+def es_(t):
+    return 0.6108 * np.exp(17.27 * t / (t + 237.3))
+
+
+def ra_mes(lat, ano, mes):
+    """Radiação no topo da atmosfera (MJ m-2 dia-1) no dia 15 do mês, FAO-56 eq. 21."""
+    J = pd.to_datetime(dict(year=ano, month=mes, day=15)).dt.dayofyear.to_numpy(float)
+    fi = np.radians(lat)
+    dr = 1 + 0.033 * np.cos(2 * np.pi * J / 365)
+    de = 0.409 * np.sin(2 * np.pi * J / 365 - 1.39)
+    ws = np.arccos(np.clip(-np.tan(fi) * np.tan(de), -1, 1))
+    return 24 * 60 / np.pi * 0.0820 * dr * (ws * np.sin(fi) * np.sin(de) + np.cos(fi) * np.cos(de) * np.sin(ws))
+
+
+def termos_fao(tmax, tmin, vpd, rs, u2, z, lat, ano, mes):
+    """FAO-56 Penman-Monteith com as médias do mês (G = 0): (termo da radiação, termo aerodinâmico) em mm/dia."""
+    t = (tmax + tmin) / 2
+    es = (es_(tmax) + es_(tmin)) / 2
+    ea = np.maximum(es - vpd, 0.01)
+    D = 4098 * es_(t) / (t + 237.3) ** 2
+    g = 0.665e-3 * 101.3 * ((293 - 0.0065 * z) / 293) ** 5.26
+    rso = (0.75 + 2e-5 * z) * ra_mes(lat, ano, mes)
+    rnl = SIGMA * ((tmax + 273.16) ** 4 + (tmin + 273.16) ** 4) / 2 * (0.34 - 0.14 * np.sqrt(ea)) * \
+        (1.35 * np.clip(rs / rso, 0.25, 1.0) - 0.35)
+    rn = 0.77 * rs - rnl
+    den = D + g * (1 + 0.34 * u2)
+    return 0.408 * D * rn / den, g * 900 / (t + 273) * u2 * vpd / den
+
+
+def t5d(x, L):
+    """Emenda 9: Ep × ETo; Ep_rad × termo da radiação e Ep_aero × termo aerodinâmico (calculados com o SAB); S × ET
+    real/ETo; divisão da ET real. Só o atual (no histórico o SAB_V2 tem a mesma meteorologia). Devolve os avisos."""
+    x = x.copy()
+    dias = pd.to_datetime(dict(year=x.ano, month=x.mes, day=1)).dt.days_in_month.to_numpy(float)
+    z = x.altitude_m.fillna(0).to_numpy(float) if 'altitude_m' in x else np.zeros(len(x))
+    rad, aero = termos_fao(x.tmax.to_numpy(float), x.tmin.to_numpy(float), x.vpd.to_numpy(float),
+                           x.radiacao.to_numpy(float), x.vento.to_numpy(float), z, x.gauge_lat.to_numpy(float),
+                           x.ano, x.mes)
+    x['sab_rad'], x['sab_aero'] = rad * dias, aero * dias
+    x['sab_S'] = (x.et_real / x.eto.where(x.eto > 1)).clip(0, 1.5)
+    x['sab_resto'] = x.et_real - x.transpiracao
+    x['gl_resto_t'] = x.gleam_E - x.gleam_Et           # Eb + Ei + Ew + Es + Ec
+    x['gl_resto_b'] = x.gleam_E - x.gleam_Eb           # Et + Ei + Ew + Es + Ec
+    soma = x[['gleam_Et', 'gleam_Eb', 'gleam_Ei', 'gleam_Ew', 'gleam_Es', 'gleam_Ec']].fillna(0).sum(1)
+    fecha = (x.gleam_E - soma).abs() / x.gleam_E.abs().clip(lower=1)
+    L += ['## T5d. Emenda 9: evaporação potencial, suas duas partes, estresse e divisão da ET real (atual)', '',
+          f'Fechamento do GLEAM (E = Et + Eb + Ew + Ei + Es + Ec): diferença mediana {100 * np.nanmedian(fecha):.1f}% '
+          f'(p95 {100 * np.nanpercentile(fecha, 95):.1f}%). Soma dos termos do SAB (radiação + aerodinâmico, médias do '
+          f'mês) × ETo gravada: viés mediano {np.nanmedian(x.sab_rad + x.sab_aero - x.eto):+.1f} mm/mês '
+          f'({100 * np.nanmedian((x.sab_rad + x.sab_aero) / x.eto.where(x.eto > 1) - 1):+.1f}%).', '',
+          'Regra fixada: aviso na variável quando, no Brasil, o r mediano das anomalias < 0,5 ou (Ep e S) o |viés| % '
+          'mediano > 25%; regiões com r mediano das anomalias < 0,5 vão listadas. Nenhuma correção sai do T5.', '']
+    pares = [('Ep × evapotranspiração de referência', 'gleam_Ep', 'eto', 'mm/mês', 1, 'evapotranspiração de referência', True),
+             ('Ep_rad × termo da radiação (radiação solar)', 'gleam_Ep_rad', 'sab_rad', 'mm/mês', 1, 'radiação solar', False),
+             ('Ep_aero × termo aerodinâmico (vento a 2 m e DPV)', 'gleam_Ep_aero', 'sab_aero', 'mm/mês', 1,
+              'velocidade do vento a 2 m e déficit de pressão de vapor', False),
+             ('S × ET real ÷ evapotranspiração de referência (déficit hídrico)', 'gleam_S', 'sab_S', '—', 3, 'déficit hídrico', True),
+             ('(ET real − transpiração) do SAB × (E − Et) do GLEAM', 'gl_resto_t', 'sab_resto', 'mm/mês', 1, None, False),
+             ('(ET real − transpiração) do SAB × (E − Eb) do GLEAM', 'gl_resto_b', 'sab_resto', 'mm/mês', 1, None, False)]
+    avisos, divisao = [], {}
+    for nome, o, sab, un, nd, var, usa_vies in pares:
+        for per, sel in (('1980–2000', x.ano <= 2000), ('2001–2025', x.ano >= 2001)):
+            xs = x[sel].dropna(subset=[o, sab]).copy()
+            if xs.id.nunique() < 10:
+                continue
+            xs['ao'], xs['as_'] = anomalia_mensal(xs, o), anomalia_mensal(xs, sab)
+            C, _ = bloco(xs, o, {'atual (SAB_V1)': sab}, 'T5d', per, 'mensal', 24)
+            CA, _ = bloco(xs, 'ao', {'atual, anomalias': 'as_'}, 'T5d', per, 'mensal', 24)
+            br = CA[CA.valor == 'Brasil'].iloc[0]
+            vb = C[C.valor == 'Brasil'].iloc[0]
+            fracas = sorted(CA[(CA.estrato == 'região') & (CA.r_med < 0.5)].valor)
+            if var and (br.r_med < 0.5 or (usa_vies and vb.abs_vies_pct_med > 25)):
+                avisos.append(f'{var} ({per}: r anomalias {br.r_med:.2f}, |viés| {vb.abs_vies_pct_med:.0f}%)')
+            elif var and fracas:
+                avisos.append(f'{var} em {", ".join(fracas)} ({per})')
+            if o.startswith('gl_resto'):
+                divisao[(o, per)] = vb.abs_vies_pct_med
+            L += [f'### {nome}, {per} ({xs.id.nunique()} bacias)', ''] + D37.tabela_conjunto(C, un, nd) + \
+                ['', '| Estrato | Unidades | r das anomalias | r mediano das anomalias |', '|---|---|---|---|'] + \
+                [f'| {r.valor} | {r.unidades} | {D37.f(r.r, 3)} | {D37.f(r.r_med, 3)} |' for r in CA.itertuples()] + ['']
+    for per in ('1980–2000', '2001–2025'):
+        a, b = divisao.get(('gl_resto_t', per)), divisao.get(('gl_resto_b', per))
+        if a is not None and b is not None:
+            L += [f'Divisão da ET real, {per}: (ET real − transpiração) do SAB fica mais perto de '
+                  f'{"E − Eb (a banda seria evaporação do solo)" if b < a else "E − Et (a banda seria transpiração)"} '
+                  f'(|viés| mediano {b:.0f}% × {a:.0f}%).', '']
+    return avisos
 
 
 # ================================================================ teste sintético
@@ -326,6 +428,12 @@ def sintetico():
     # 2) unidade: mm/dia → mm/mês
     v = np.ones((12, 1, 1))
     assert para_mm_mes(v, 'mm/day', 2024)[1, 0, 0] == 29 and para_mm_mes(v, 'mm/month', 2024)[1, 0, 0] == 1
+    # 2b) FAO-56 Exemplo 17 (Bangkok, abril): Ra 38,06; ETo 5,72 mm/dia (com G = 0,14; aqui G = 0 → um pouco acima)
+    ra = ra_mes(np.array([13.733]), pd.Series([2026]), pd.Series([4]))[0]
+    assert abs(ra - 38.06) < 0.3, ra
+    r_, a_ = termos_fao(np.array([34.8]), np.array([25.6]), np.array([1.57]), np.array([22.65]), np.array([2.0]),
+                        np.array([2.0]), np.array([13.733]), pd.Series([2026]), pd.Series([4]))
+    assert abs(r_[0] + a_[0] - 5.72) < 0.15, (r_, a_)
     # 3) análise: transpiração do SAB = Eb + ruído → o veredito tem de dar "evaporação do solo"
     rng = np.random.default_rng(1)
     b = pd.read_csv(os.path.join(PESQ, 'dados', 'camels_d12', 'bacias.csv')).rename(columns={'gauge_id': 'id'})
@@ -337,12 +445,21 @@ def sintetico():
             for mes in range(1, 13):
                 Eb, Et = rng.gamma(4, 5), rng.gamma(9, 8)
                 E = Eb + Et + 10
+                tx, tn, vp, rs, u2 = 30 + rng.normal(0, 2), 20 + rng.normal(0, 2), 1.2 + rng.normal(0, .2), 18 + rng.normal(0, 2), 2.0
+                rr, aa = termos_fao(np.array([tx]), np.array([tn]), np.array([vp]), np.array([rs]), np.array([u2]),
+                                    np.array([500.]), np.array([-15.]), pd.Series([ano]), pd.Series([mes]))
+                eto = 30 * (rr[0] + aa[0])
                 linhas.append((i, ano, mes, E, Et, Eb, 0.3 + rng.normal(0, .03), 0.35 + rng.normal(0, .03), regs[k],
-                               E * 1.05, Eb * 1.1 + rng.normal(0, 2), 0.28 + rng.normal(0, .03), 0.33 + rng.normal(0, .03)))
+                               E * 1.05, Eb * 1.1 + rng.normal(0, 2), 0.28 + rng.normal(0, .03), 0.33 + rng.normal(0, .03),
+                               eto, rs, u2, vp, tx, tn, 500., 1.1 * eto, 30 * rr[0], 33 * aa[0], E / (1.1 * eto),
+                               E - Et - Eb - 10 + 10, 0., 0., 0.))
     S = pd.DataFrame(linhas, columns=['id', 'ano', 'mes', 'gleam_E', 'gleam_Et', 'gleam_Eb', 'gleam_SMs', 'gleam_SMrz',
-                                      'regiao_ibge', 'et_real', 'transpiracao', 'solo_0_5', 'solo_0_100'])
-    g = S[['id', 'ano', 'mes', 'gleam_E', 'gleam_Et', 'gleam_Eb', 'gleam_SMs', 'gleam_SMrz']]
-    d = S[['id', 'ano', 'mes', 'et_real', 'transpiracao', 'solo_0_5', 'solo_0_100', 'regiao_ibge']]
+                                      'regiao_ibge', 'et_real', 'transpiracao', 'solo_0_5', 'solo_0_100', 'eto', 'radiacao',
+                                      'vento', 'vpd', 'tmax', 'tmin', 'altitude_m', 'gleam_Ep', 'gleam_Ep_rad',
+                                      'gleam_Ep_aero', 'gleam_S', 'gleam_Ei', 'gleam_Ew', 'gleam_Es', 'gleam_Ec'])
+    g = S[['id', 'ano', 'mes'] + [c for c in S.columns if c.startswith('gleam_')]]
+    d = S[['id', 'ano', 'mes', 'et_real', 'transpiracao', 'solo_0_5', 'solo_0_100', 'regiao_ibge', 'eto', 'radiacao',
+           'vento', 'vpd', 'tmax', 'tmin', 'altitude_m']]
     ga = R.ano_hidrologico(g.rename(columns={'gleam_E': 'gE'})[['id', 'ano', 'mes', 'gE']], 'gE')
     tt = ga.rename(columns={'gE': 'x'}).assign(et=lambda z: z.x * 1.1, T2=lambda z: z.x * 1.01, avaliacao=1)
     tt = tt.merge(d.drop_duplicates('id')[['id', 'regiao_ibge']], on='id').drop(columns='x')
@@ -353,6 +470,8 @@ def sintetico():
     SAIDA = antes
     assert 'a banda se comporta como EVAPORAÇÃO DO SOLO' in txt, txt[:3000]
     assert '2001–2018' in txt or '1981–2000' in txt
+    assert '## T5d' in txt and 'Fechamento do GLEAM' in txt
+    assert 'E − Eb (a banda seria evaporação do solo)' in txt, [l for l in txt.splitlines() if 'Divisão' in l]
     print('✅ teste sintético do T5 ok', flush=True)
 
 
@@ -362,4 +481,7 @@ if __name__ == '__main__':
         sys.exit(0)
     modo = sys.argv[1] if len(sys.argv) > 1 else 't5'
     sintetico()
-    sys.exit(_baixar() if modo == 'baixar' else (t5() or 0))
+    if modo == 'baixar':
+        sys.exit(_baixar())
+    rc = _baixar()                  # [emenda 9] termina de baixar o que faltar (as partes _b) antes da análise
+    sys.exit(rc if rc else (t5() or 0))

@@ -535,8 +535,8 @@ TAREFAS += [
     # [06/12 21h25, "Pode t5" do responsável] D37 T5, emenda 8: GLEAM 4.3a por bacia (SFTP, só leitura) e análise
     {'id': 'd37_gleam', 'nome': 'D37 T5: GLEAM 4.3a mensal 1980–2025 (E, Et, Eb, SMs, SMrz) por bacia — só lê',
      'cmd': PY + ['pesquisa/sab_v2/d37_t5.py', 'baixar'], 'min': 300, 'parcial': True, 'so_disparo': True, 'sem_vez': True},
-    {'id': 'd37_t5', 'nome': 'D37 T5: transpiração, evapotranspiração real e umidade do solo × GLEAM',
-     'cmd': PY + ['pesquisa/sab_v2/d37_t5.py', 't5'], 'min': 60, 'so_disparo': True, 'sem_vez': True,
+    {'id': 'd37_t5', 'nome': 'D37 T5: transpiração, ET real, umidade do solo, Ep, S e divisão da ET × GLEAM (emendas 8 e 9)',
+     'cmd': PY + ['pesquisa/sab_v2/d37_t5.py', 't5'], 'min': 300, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
      'depois_de': 'd37_gleam', 'resultado': 'pesquisa/resultados_d37/T5.md'},
     {'id': 'd37_t4', 'nome': 'D37 T4: evapotranspiração real × GLEAM e × MOD16, atual × SAB_V2',
      'cmd': PY + ['pesquisa/sab_v2/d37_resto.py', 't4'], 'min': 30, 'so_disparo': True, 'depois_de': 'd37_mod16',
