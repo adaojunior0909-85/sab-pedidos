@@ -525,6 +525,10 @@ TAREFAS += [
     # [06/12 19h00, D37 emenda 6] T4, S1/S2, B5, D1 (tudo no GitHub, pedido do responsável)
     {'id': 'd37_mod16', 'nome': 'D37 T4: MOD16 por bacia e mês, 2001–2025 (um pedido por vez) — só lê',
      'cmd': PY + ['pesquisa/sab_v2/d37_resto.py', 'mod16'], 'min': 60, 'parcial': True, 'so_disparo': True},
+    # [07/12, segredos GLEAM_USUARIO/GLEAM_SENHA postos pelo responsável] sonda do SFTP do GLEAM para o T5 (só lista)
+    {'id': 'gleam_sonda', 'nome': 'GLEAM: entrar no SFTP e listar as pastas (só lista, nada baixa)',
+     'cmd': PY + ['pesquisa/sab_v2/gleam_sonda.py'], 'min': 10, 'so_disparo': True, 'sem_vez': True,
+     'resultado': 'pesquisa/resultados_d37/GLEAM_SONDA.md'},
     {'id': 'd37_t4', 'nome': 'D37 T4: evapotranspiração real × GLEAM e × MOD16, atual × SAB_V2',
      'cmd': PY + ['pesquisa/sab_v2/d37_resto.py', 't4'], 'min': 30, 'so_disparo': True, 'depois_de': 'd37_mod16',
      'resultado': 'pesquisa/resultados_d37/T4.md'},

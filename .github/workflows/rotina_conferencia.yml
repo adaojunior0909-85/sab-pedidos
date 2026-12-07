@@ -70,6 +70,8 @@ jobs:
           FILA_SO: ${{ inputs.so }}
           EARTHDATA_USERNAME: ${{ secrets.EARTHDATA_USERNAME }}
           EARTHDATA_PASSWORD: ${{ secrets.EARTHDATA_PASSWORD }}
+          GLEAM_USUARIO: ${{ secrets.GLEAM_USUARIO }}
+          GLEAM_SENHA: ${{ secrets.GLEAM_SENHA }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
