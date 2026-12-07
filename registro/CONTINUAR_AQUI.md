@@ -1,5 +1,10 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 🧱 07/12: D39 registrado (grade própria do SAB a partir das estações) — `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`
+Pedido do responsável: "quero igual para melhor e não depender dos dados dele e que sirva para validação para os próximos anos".
+É só uma proposta: nada roda até a rodada única. Regra do D38; onde piorar, tratamento individual; se ainda piorar, fica o BR-DWGD com aviso (B14).
+Comparação SAB × autor, etapa por etapa e com métricas: `registro/SAB_x_XAVIER_METODOS_2026-12-07.md`.
+
 ## 📚 07/12 ~11h: como o BR-DWGD foi feito + B13 (comparar com outras bases) — `registro/BRDWGD_COMO_FOI_FEITO_2026-12-07.md`
 Lidos os artigos de 2016 e 2022, o suplementar e o relatório v_3.2.4. Nada vem de modelo: tudo é medido em estação e interpolado;
 a radiação solar das convencionais vem de Angström (0,25 + 0,50·n/N), o vento a 2 m de u2 = 0,75 × u10 e a ETo é calculada na grade (FAO-56).
