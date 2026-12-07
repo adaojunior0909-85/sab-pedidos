@@ -500,6 +500,10 @@ TAREFAS += [
     {'id': 'd37_p1', 'nome': 'D37: precipitação atual × SAB_V2 nas automáticas do INMET 2000–2026 (todas as métricas)',
      'cmd': PY + ['pesquisa/sab_v2/d37_aprovacao.py', 'P1'], 'min': 120, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_d37/P1.md'},
+    # [07/12, D37 emenda 11, "Sim pode aplicar"] sensibilidade da escala mensal do P1 à regra do mês (feita depois do resultado)
+    {'id': 'd37_p1_mensal', 'nome': 'D37 P1: sensibilidade da escala mensal à regra do mês (≥ 90%, 100%, ≥ 80%)',
+     'cmd': PY + ['pesquisa/sab_v2/d37_aprovacao.py', 'P1m'], 'min': 120, 'so_disparo': True, 'sem_vez': True,
+     'resultado': 'pesquisa/resultados_d37/P1_MENSAL_SENSIBILIDADE.md'},
     {'id': 'd37_p2', 'nome': 'D37: precipitação histórica (BR-DWGD) × SAB_V2 nos pluviômetros da ANA 1961–2025',
      'cmd': PY + ['pesquisa/sab_v2/d37_aprovacao.py', 'P2'], 'min': 180, 'so_disparo': True, 'depois_de': 'd37_p1',
      'resultado': 'pesquisa/resultados_d37/P2.md'},

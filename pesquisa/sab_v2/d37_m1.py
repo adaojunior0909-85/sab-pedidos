@@ -213,24 +213,68 @@ def por_estacao(t, v, minimo=(365, 150), min_anom=60):
 SOMA = ('chuva', 'eto')                                       # na escala mensal: total do mês; as demais: média do mês
 
 
-def mensal_tab(t, v):
-    """Emenda 10: escala mensal por estação, só nos meses completos (todos os dias do mês com estação e SAB, depois
-    do controle de qualidade e do deslocamento do dia). Precipitação e ETo: total do mês; demais: média do mês.
+# Emenda 11 (07/12/2026): regra do mês válido (a mesma do P1/P2: D37.REGRAS_MES). Principal ≥ 90% dos dias pareados e
+# nenhuma falha de 5 ou mais dias seguidos (mais exigente que a OMM, WMO-No. 1203, 2017); sensibilidade 100% e ≥ 80%.
+REGRAS_MES = {'mensal': (0.9, 5), 'mensal (100%)': (1.0, 1), 'mensal (≥ 80%)': (0.8, 5)}
+
+
+def mensal_tab(t, v, fmin=0.9, gmax=5):
+    """Emendas 10 e 11: escala mensal por estação. O mês vale com fração de dias pareados (estação e SAB, depois do
+    controle de qualidade e do deslocamento do dia) ≥ fmin e maior falha de dias seguidos dentro do mês < gmax.
+    Precipitação e ETo: total somado só nos dias pareados; demais: média dos dias pareados.
     Anomalia mensal = valor − média do mesmo mês do ano na própria estação (ciclo do ano retirado)."""
     x = t[['codigo', 'data', f'{v}_e', f'{v}_s']].dropna().copy()
     if x.empty:
         return x.assign(ae=np.nan, **{'as': np.nan})
+    x = x.sort_values(['codigo', 'data'])
     x['mes'] = x.data.dt.to_period('M')
+    dia = x.data.dt.day
+    ant = dia.groupby([x.codigo, x.mes]).shift()
+    x['falha'] = (dia - ant - 1).fillna(dia - 1)            # dias seguidos sem par antes de cada dia (no mês)
     g = x.groupby(['codigo', 'mes'])
     m = g[[f'{v}_e', f'{v}_s']].agg('sum' if v in SOMA else 'mean')
     m['dias'] = g.size()
+    m['falha'] = g.falha.max()
+    m['ult'] = g.data.max().dt.day
     m = m.reset_index()
-    m = m[m.dias.to_numpy() == m.mes.dt.days_in_month.to_numpy()].copy()
+    dim = m.mes.dt.days_in_month.to_numpy()
+    falha = np.maximum(m.falha.to_numpy(), dim - m.ult.to_numpy())
+    m = m[(m.dias.to_numpy() / dim >= fmin - 1e-9) & (falha < gmax)].copy()
+    m = m.drop(columns=['falha', 'ult'])
     m['data'] = m.mes.dt.to_timestamp()
     mm = m.data.dt.month
     m['ae'] = m[f'{v}_e'] - m.groupby(['codigo', mm])[f'{v}_e'].transform('mean')
     m['as'] = m[f'{v}_s'] - m.groupby(['codigo', mm])[f'{v}_s'].transform('mean')
     return m.drop(columns=['mes', 'dias']).reset_index(drop=True)
+
+
+def sensibilidade(t, v, meta):
+    """Emenda 11: as medidas mensais mudam com a regra do mês? Compara cada regra com a principal (≥ 90%) pelas
+    margens do D38 §1: r 0,02; KGE 0,05; MAE 5%; |viés| 3 pontos (só nas variáveis com viés em %)."""
+    L = ['| Período | Estrato | Regra do mês | Meses | Viés | MAE | r | KGE | Muda em relação à principal? |',
+         '|---|---|---|---|---|---|---|---|---|']
+    tabs = {k: mensal_tab(t, v, *fg) for k, fg in REGRAS_MES.items()}
+    for per, (a0_, a1) in PERIODOS.items():
+        for gnome, cods in [('Brasil', None)] + [(r, set(meta.codigo[meta.regiao == r])) for r in D37.REG]:
+            base = None
+            for k, tm in tabs.items():
+                x = tm[tm.data.dt.year.between(a0_, a1)]
+                if cods is not None:
+                    x = x[x.codigo.isin(cods)]
+                if len(x) < 12:
+                    continue
+                m = D37.metricas_pares(x[f'{v}_e'], x[f'{v}_s'])
+                muda = '—'
+                if k == 'mensal':
+                    base = m
+                elif base is not None:
+                    ruins = [n for n, ok in (('r', abs(m.r - base.r) > 0.02), ('KGE', abs(m.kge - base.kge) > 0.05),
+                                             ('MAE', base.mae > 0 and abs(m.mae / base.mae - 1) > 0.05),
+                                             ('viés %', v in REL and abs(abs(m.vies_pct) - abs(base.vies_pct)) > 3)) if ok]
+                    muda = ('sim: ' + ', '.join(ruins)) if ruins else 'não'
+                vies = f'{m.vies:+.2f} ({m.vies_pct:+.1f}%)' if v in REL else f'{m.vies:+.2f}'
+                L.append(f'| {per} | {gnome} | {k} | {int(m.n):,} | {vies} | {m.mae:.2f} | {m.r:.3f} | {m.kge:.3f} | {muda} |')
+    return L
 
 
 def grupos_de(tp, pe, meta, v, marcadas, extras=True):
@@ -352,7 +396,8 @@ def analise():
                 continue
             pe = por_estacao(tp, v, minimo=(12, 6), min_anom=12).merge(meta, on='codigo', how='left')
             linhas_grupos(per, grupos_de(tp, pe, meta, v, marcadas), v, 'mensal', L, R, min_par=12, min_anom=12)
-        L.append('')
+        L += ['', f'### {nome}: sensibilidade da escala mensal à regra do mês (emenda 11; Brasil e regiões)', '']
+        L += sensibilidade(t, v, meta) + ['']
     Q = pd.DataFrame(Q)
     if len(Q):
         Q['p_holm'] = D37.holm(Q.p.to_numpy())
@@ -393,14 +438,25 @@ def sintetico():
     dd = pd.date_range('2001-01-01', '2002-12-31')
     tt = pd.DataFrame({'codigo': 'X', 'data': dd, 'chuva_e': 1.0, 'chuva_s': 2.0, 'tmax_e': 30.0, 'tmax_s': 31.0})
     tt.loc[40, 'chuva_s'] = np.nan                          # fevereiro de 2001 incompleto
-    mc = mensal_tab(tt, 'chuva')
+    mc = mensal_tab(tt, 'chuva', 1.0, 1)                   # regra antiga (100%): fevereiro sai
+    m9 = mensal_tab(tt, 'chuva')                            # emenda 11 (≥ 90%): fevereiro fica, total dos 27 dias pareados
+    assert len(m9) == 24 and np.allclose(m9.chuva_e[m9.data == '2001-02-01'], 27), m9.head()
     assert len(mc) == 23 and np.allclose(mc.chuva_e[mc.data == '2001-01-01'], 31) and \
         np.allclose(mc.chuva_s[mc.data == '2001-03-01'], 62) and not (mc.data == '2001-02-01').any(), mc.head()
     mt = mensal_tab(tt, 'tmax')
     assert len(mt) == 24 and np.allclose(mt.tmax_e, 30) and np.allclose(mt.tmax_s, 31) and np.allclose(mt.ae, 0)
     pe = por_estacao(mc.assign(chuva_s=mc.chuva_s * 1.1), 'chuva', minimo=(12, 6), min_anom=12)
     assert len(pe) == 1 and abs(pe.vies.iloc[0] - (2.2 * 31 - 31)) < 3, pe
-    print('D37 M1 sintético: ok (controle de qualidade, deslocamento do dia, anomalias, escala mensal)', flush=True)
+    # emenda 11: mês com 90% dos dias e falhas curtas vale; com falha de 5 dias seguidos (no meio ou no fim) não
+    t3 = pd.DataFrame({'codigo': 'X', 'data': pd.date_range('2005-04-01', '2005-06-30'), 'tmax_e': 30.0, 'tmax_s': 31.0})
+    fora = pd.to_datetime(['2005-04-05', '2005-04-15', '2005-04-25'] + [f'2005-05-{d:02d}' for d in range(10, 15)] +
+                          [f'2005-06-{d:02d}' for d in range(26, 31)])
+    t3.loc[t3.data.isin(fora), 'tmax_s'] = np.nan
+    m90 = mensal_tab(t3, 'tmax')
+    assert list(m90.data.dt.month) == [4], m90                 # maio (falha de 5 no meio) e junho (5 no fim) saem
+    assert mensal_tab(t3, 'tmax', 1.0, 1).empty
+    assert list(mensal_tab(t3, 'tmax', 0.8, 6).data.dt.month) == [4, 5, 6]
+    print('D37 M1 sintético: ok (controle de qualidade, deslocamento do dia, anomalias, escala mensal, regra do mês)', flush=True)
 
 
 if __name__ == '__main__':

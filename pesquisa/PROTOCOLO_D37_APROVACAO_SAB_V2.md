@@ -362,7 +362,7 @@ pode fazer". O M1 ainda não rodou (`d37_m1_dados`, `d37_m1_extrair` e `d37_m1_a
    temperaturas máxima e mínima do ar, a umidade relativa do ar, o déficit de pressão de vapor, a radiação solar, a
    velocidade do vento a 2 m, a evapotranspiração de referência e a precipitação.
 2. **Só meses completos:** todos os dias do mês com a estação e o SAB, depois do controle de qualidade e do
-   deslocamento do dia.
+   deslocamento do dia. **(Substituído pela emenda 11: ≥ 90% dos dias e sem falha de 5 seguidos; 100% vira sensibilidade.)**
    - Precipitação e ETo: total do mês.
    - Demais variáveis: média do mês.
 3. **Métricas:** as mesmas da diária. A r das anomalias é calculada sem o ciclo do ano (média do mesmo mês na própria
@@ -373,3 +373,45 @@ pode fazer". O M1 ainda não rodou (`d37_m1_dados`, `d37_m1_extrair` e `d37_m1_a
 6. **Teste sintético antes:** mês completo entra, mês com um dia faltando sai, total e média corretos, anomalia sem o
    ciclo (`D37M1_SINTETICO=1`).
 7. Nada mais muda no M1. A escala diária fica igual, porque o código só foi reorganizado.
+
+## Emenda 11 (07/12/2026, ~10h40, Brasília): regra do mês válido (≥ 90% dos dias) e sensibilidade
+Pedido do responsável (07/12): "Sobre os meses completos não pode ocorrer de alguns meses ter 85 90% dos dados [...]
+e prejudicar em um conjunto final dos dados?" e "Sim pode aplicar, mas sempre seguindo com rigor análises estatísticas
+e conforme a literatura".
+
+**1. Regra principal do mês válido** (escala mensal do M1, do P2 e de toda chamada de `avaliar_chuva` daqui em diante;
+substitui o "só meses completos" da emenda 10):
+- o mês vale com **≥ 90% dos dias** com estação e SAB, depois do controle de qualidade e do deslocamento do dia;
+- e **nenhuma falha de 5 ou mais dias seguidos dentro do mês**, contando o começo e o fim do mês.
+
+**2. Literatura**
+- A OMM (WMO-No. 1203, 2017, *Guidelines on the Calculation of Climate Normals*) aceita valor mensal com até 10 dias
+  faltando e menos de 5 seguidos.
+- A regra mais antiga, "3/5" (WMO-No. 341, 1989), aceita até 5 faltando e até 3 seguidos.
+- A nossa regra fica entre as duas: no máximo 3 dias faltando num mês de 30 dias e nenhuma falha de 5 seguidos.
+
+**3. Comparação pareada**
+- Estação e SAB são somados ou médios **nos mesmos dias**. Assim, o dia que falta não cria viés na comparação.
+- Precipitação e ETo usam o total dos dias pareados, sem completar os que faltam.
+- As demais variáveis usam a média dos dias pareados.
+
+**4. Sensibilidade obrigatória**
+- Na mesma saída: regra de 100% (a antiga) e regra de ≥ 80% (com a mesma falha máxima).
+- A conclusão "muda" quando a diferença passa das margens do D38 §1: r 0,02; KGE 0,05; MAE 5%; |viés| 3 pontos.
+  - No P1 e no P2, compara-se a diferença SAB_V2 − atual em cada regra.
+  - No M1, compara-se cada medida entre as regras.
+- Onde muda, o caso é marcado no quadro único.
+
+**5. P1** (já tinha saído em 07/12, 07h59, com a regra de 100%)
+- A sensibilidade é **feita depois do resultado**, em arquivo à parte: `pesquisa/resultados_d37/P1_MENSAL_SENSIBILIDADE.md`,
+  na tarefa `d37_p1_mensal`.
+- Não muda a recomendação do P1, que usa as métricas diárias por estação, e não substitui o `P1.md`.
+
+**6. Recomendações do D37:** continuam saindo das métricas diárias por estação. A escala mensal é evidência para o quadro do D35.
+
+**7. Teste sintético antes**
+- Mês de 30 dias com 27 pareados e falhas curtas: vale na regra principal e não na de 100%.
+- Falha de 5 dias seguidos, no meio ou no fim do mês: o mês sai.
+- ≥ 80% aceita 24 dias.
+- O total é somado só nos dias pareados.
+- Variáveis `D37_SINTETICO=1` e `D37M1_SINTETICO=1`.

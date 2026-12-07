@@ -134,6 +134,79 @@ def mensal_matriz(M, mes_idx):
     return np.where(cnt == dias[None, :], tot, np.nan).astype(np.float32)
 
 
+# Emenda 11 (07/12/2026): regra do mês válido. Principal: ≥ 90% dos dias com estação e SAB e nenhuma falha de 5 ou mais
+# dias seguidos (mais exigente que a OMM, WMO-No. 1203, 2017: até 10 dias faltando e menos de 5 seguidos).
+# Sensibilidade: 100% (a regra antiga) e ≥ 80% (mesma falha máxima). Total do mês somado só nos dias pareados.
+REGRAS_MES = {'mensal': (0.9, 5), 'mensal (100%)': (1.0, 1), 'mensal (≥ 80%)': (0.8, 5)}
+# margens do D38 §1 para dizer se a conclusão muda com a regra do mês
+MARGEM_SENS = {'r': 0.02, 'kge': 0.05, 'abs_vies_pct': 3.0, 'mae_rel': 0.05}
+
+
+def mensal_pares(E, X, mes_idx, regras=REGRAS_MES, lote=1000):
+    """Totais mensais por linha, somando estação e SAB só nos dias em que os dois existem. O mês vale com fração de
+    dias pareados ≥ f e maior falha (dias seguidos sem par, dentro do mês) < g. Devolve {regra: (Em, Xm)} (NaN = não vale)."""
+    mes_idx = np.asarray(mes_idx)
+    ini = np.r_[0, np.flatnonzero(np.diff(mes_idx)) + 1]
+    dias = np.diff(np.r_[ini, len(mes_idx)])
+    nm = len(ini)
+    mes_do_dia = np.repeat(np.arange(nm), dias)
+    comeco = np.zeros(len(mes_idx), bool)
+    comeco[ini] = True
+    out = {k: (np.full((len(E), nm), np.nan, np.float32), np.full((len(E), nm), np.nan, np.float32)) for k in regras}
+    for i in range(0, len(E), lote):
+        e = np.asarray(E[i:i + lote], np.float32)
+        x = np.asarray(X[i:i + lote], np.float32)
+        ok = np.isfinite(e) & np.isfinite(x)
+        te = np.add.reduceat(np.where(ok, e, 0), ini, axis=1, dtype=np.float64)
+        tx = np.add.reduceat(np.where(ok, x, 0), ini, axis=1, dtype=np.float64)
+        cnt = np.add.reduceat(ok.astype(np.int32), ini, axis=1)
+        gap = np.zeros((len(e), nm), np.int32)
+        run = np.zeros(len(e), np.int32)
+        for j in range(len(mes_idx)):
+            if comeco[j]:
+                run[:] = 0
+            run = np.where(ok[:, j], 0, run + 1)
+            np.maximum(gap[:, mes_do_dia[j]], run, out=gap[:, mes_do_dia[j]])
+        frac = cnt / dias[None, :]
+        for k, (fmin, gmax) in regras.items():
+            vale = (frac >= fmin - 1e-9) & (gap < gmax) & (cnt > 0)
+            out[k][0][i:i + lote] = np.where(vale, te, np.nan)
+            out[k][1][i:i + lote] = np.where(vale, tx, np.nan)
+    return out
+
+
+def sensibilidade_mensal(C, per, versoes):
+    """Emenda 11: a conclusão (SAB_V2 − atual) muda com a regra do mês? Brasil e regiões; margens do D38 §1."""
+    v0, v1 = versoes[0], versoes[-1]
+    L = ['| Estrato | Regra do mês | Meses (pares) | Viés % atual → SAB_V2 | MAE atual → SAB_V2 | r atual → SAB_V2 | '
+         'KGE atual → SAB_V2 | A conclusão muda? |', '|---|---|---|---|---|---|---|---|']
+    c = C[(C.periodo == per) & C.escala.str.startswith('mensal') & C.estrato.isin(['Brasil', 'região'])]
+    for valor, g in c.groupby('valor', sort=False):
+        def dif(regra):
+            a = g[(g.escala == regra) & (g.versao == v0)]
+            b = g[(g.escala == regra) & (g.versao == v1)]
+            if a.empty or b.empty:
+                return None
+            a, b = a.iloc[0], b.iloc[0]
+            return a, b, {'abs_vies_pct': abs(b.vies_pct) - abs(a.vies_pct), 'r': b.r - a.r, 'kge': b.kge - a.kge,
+                          'mae_rel': (b.mae - a.mae) / a.mae if a.mae else np.nan}
+        base = dif('mensal')
+        for regra in REGRAS_MES:
+            d = dif(regra)
+            if d is None:
+                continue
+            a, b, dd = d
+            muda = '—'
+            if base is not None and regra != 'mensal':
+                ruins = [k for k, m in MARGEM_SENS.items() if np.isfinite(dd[k]) and np.isfinite(base[2][k]) and
+                         (abs(dd[k] - base[2][k]) > m or (np.sign(dd[k]) != np.sign(base[2][k]) and
+                                                           max(abs(dd[k]), abs(base[2][k])) > m))]
+                muda = ('sim: ' + ', '.join(ruins)) if ruins else 'não'
+            L.append(f'| {valor} | {regra} | {int(a.n)} | {f(a.vies_pct, 1)} → {f(b.vies_pct, 1)} | {f(a.mae)} → {f(b.mae)} | '
+                     f'{f(a.r, 3)} → {f(b.r, 3)} | {f(a.kge, 3)} → {f(b.kge, 3)} | {muda} |')
+    return L
+
+
 def erro_p99(E, X, minimo=100):
     out = np.full(len(E), np.nan)
     for k in range(len(E)):
@@ -760,7 +833,6 @@ def avaliar_chuva(nome, info, E, versoes, periodos, mes_idx, txt):
     coords = {c: info[c].to_numpy() for c in ('lat', 'lon') if c in info}
     for per, sel in periodos.items():
         mi = mes_idx[sel]
-        Em = mensal_matriz(E[:, sel], mi)
         PU = {}
         for v, Xv in versoes.items():
             Sd = somas(E[:, sel], Xv[:, sel])
@@ -770,8 +842,8 @@ def avaliar_chuva(nome, info, E, versoes, periodos, mes_idx, txt):
                 pu['rx1day'], pu['r95p'] = extremos_etccdi(E[:, sel], Xv[:, sel], anos[sel])
             PU[v] = pu.assign(regiao=info.regiao.to_numpy(), clima=info.clima.to_numpy(), **coords)
             C += conjunto(Sd, info, nome, 'diária', per, v, 365 if per != '2026' else 150)
-            Sm = somas(Em, mensal_matriz(Xv[:, sel], mi))
-            C += conjunto(Sm, info, nome, 'mensal', per, v, 12 if per != '2026' else 5)
+            for regra, (Em, Xm) in mensal_pares(E[:, sel], Xv[:, sel], mi).items():   # emenda 11
+                C += conjunto(somas(Em, Xm), info, nome, regra, per, v, 12 if per != '2026' else 5)
         q = quadro(PU[nomes[0]], PU[nomes[-1]], ['abs_vies_pct', 'p99', 'rx1day', 'r95p', 'r', 'kge', 'nse', 'mae', 'pod',
                                                  'far', 'ets', 'ets10', 'ets20', 'ets50'])
         q.insert(0, 'periodo', per)
@@ -796,7 +868,9 @@ def avaliar_chuva(nome, info, E, versoes, periodos, mes_idx, txt):
     C = pd.DataFrame(C)
     L = [f'# D37 {nome}: precipitação, {txt} ({agora()}, Brasília)', '',
          'Regras fixadas antes em `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (emendas 1 a 5). Só leitura. Métricas por '
-         'estação ou posto (metade de conferência) e no conjunto, diárias e mensais (meses completos). IC 95% por blocos de '
+         'estação ou posto (metade de conferência) e no conjunto, diárias e mensais (emenda 11: mês com ≥ 90% dos dias '
+         'pareados e sem falha de 5 ou mais dias seguidos, total somado nos dias pareados; sensibilidade com 100% e ≥ 80%). '
+         'A recomendação usa as métricas diárias por estação. IC 95% por blocos de '
          '2° × 2°, p ajustado por Holm entre os estratos; ETS = acerto descontado o acaso; Rx1day e R95p como no ETCCDI.', '',
          f'Controle de qualidade da verdade (emenda 4, item 9): {qc}.', '']
     for per in periodos:
@@ -804,6 +878,8 @@ def avaliar_chuva(nome, info, E, versoes, periodos, mes_idx, txt):
         for esc in ('diária', 'mensal'):
             L += [f'### Conjunto, escala {esc} (mm/{"dia" if esc == "diária" else "mês"})', '']
             L += tabela_conjunto(C[(C.periodo == per) & (C.escala == esc)], 'mm', 2) + ['']
+        L += ['### Sensibilidade da escala mensal à regra do mês (emenda 11; Brasil e regiões)', '']
+        L += sensibilidade_mensal(C, per, nomes) + ['']
         L += ['### Quadro do D35 (por estação; atual → SAB_V2)', ''] + tabela_quadro(Q[Q.periodo == per]) + ['']
         Qe = Q[Q.periodo.str.startswith(per + ' · ')]
         if len(Qe):
@@ -814,7 +890,7 @@ def avaliar_chuva(nome, info, E, versoes, periodos, mes_idx, txt):
     return 0
 
 
-def parte_p1():
+def parte_p1(so_mensal=False):
     """Automáticas do INMET 2000–2026: base = grade ERA5-Land calibrada (X1 do D24; a de 2026 e da previsão)."""
     import d24_automaticas as A24
     import d35_tratamentos as TR
@@ -831,8 +907,41 @@ def parte_p1():
     anos = DIAS.year.to_numpy()
     periodos = {'2000–2012': anos <= 2012, '2013–2025': (anos >= 2013) & (anos <= 2025), '2026': anos == 2026,
                 '2000–2026': np.ones(len(anos), bool)}
-    return avaliar_chuva('P1', info, E[conf], {'atual (X1)': X1[conf], 'só F2w': F2w[conf], 'SAB_V2 (F2w + X7reg)': V2[conf]},
-                         periodos, mes_idx, 'automáticas do INMET 2000–2026, base ERA5-Land calibrada (a de 2026)')
+    versoes = {'atual (X1)': X1[conf], 'só F2w': F2w[conf], 'SAB_V2 (F2w + X7reg)': V2[conf]}
+    if so_mensal:
+        return p1_mensal(info, E[conf], versoes, periodos, mes_idx)
+    return avaliar_chuva('P1', info, E[conf], versoes, periodos, mes_idx,
+                         'automáticas do INMET 2000–2026, base ERA5-Land calibrada (a de 2026)')
+
+
+def p1_mensal(info, E, versoes, periodos, mes_idx):
+    """Emenda 11: sensibilidade da escala mensal do P1, FEITA DEPOIS DO RESULTADO (P1 saiu em 07/12 07h59). Não muda a
+    recomendação do P1 (que usa as métricas diárias por estação) e não substitui o P1.md."""
+    E, qc = qc_precipitacao(E)
+    C = []
+    for per, sel in periodos.items():
+        mi = mes_idx[sel]
+        for v, Xv in versoes.items():
+            for regra, (Em, Xm) in mensal_pares(E[:, sel], Xv[:, sel], mi).items():
+                C += conjunto(somas(Em, Xm), info, 'P1', regra, per, v, 12 if per != '2026' else 5)
+    C = pd.DataFrame(C)
+    nomes = list(versoes)
+    L = [f'# D37 P1: sensibilidade da escala mensal à regra do mês ({agora()}, Brasília)', '',
+         '**Feita depois do resultado do P1 (07/12, 07h59), a pedido do responsável (emenda 11).** Não muda a recomendação '
+         'do P1, que usa as métricas diárias por estação, e não substitui o `P1.md` (que usou só meses 100% completos).',
+         'Regras: principal = mês com ≥ 90% dos dias pareados e sem falha de 5 ou mais dias seguidos; sensibilidade = 100% '
+         '(a do P1.md) e ≥ 80%. Total somado só nos dias com estação e SAB. "A conclusão muda?" compara a diferença '
+         'SAB_V2 − atual de cada regra com a da principal, pelas margens do D38 §1 (r 0,02; KGE 0,05; |viés| 3 pontos; '
+         'MAE 5%).', '', f'Controle de qualidade da verdade: {qc}.', '']
+    for per in periodos:
+        L += [f'## {per}', ''] + sensibilidade_mensal(C, per, nomes) + ['']
+        for regra in REGRAS_MES:
+            L += [f'### Conjunto, {regra} (mm/mês)', ''] + tabela_conjunto(C[(C.periodo == per) & (C.escala == regra)], 'mm', 2) + ['']
+    os.makedirs(SAIDA, exist_ok=True)
+    C.to_csv(os.path.join(SAIDA, 'P1_mensal_sensibilidade.csv'), index=False)
+    open(os.path.join(SAIDA, 'P1_MENSAL_SENSIBILIDADE.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    print('\n'.join(L[:40]), flush=True)
+    return 0
 
 
 def parte_p2():
@@ -1086,6 +1195,19 @@ def sintetico():
     mi = np.repeat([0, 1], [3, 4])
     M = np.array([[1, 2, 3, 1, 1, np.nan, 1.0]])
     assert np.allclose(mensal_matriz(M, mi)[0, 0], 6) and np.isnan(mensal_matriz(M, mi)[0, 1])
+    # 3b. emenda 11: mês de 30 dias com 27 pareados (90%) e falhas curtas vale na principal, não na 100%; com falha de 5
+    # dias seguidos não vale; ≥ 80% aceita 24 dias; total somado só nos dias pareados
+    mi3 = np.repeat([0, 1, 2], 30)
+    Ee = np.ones((1, 90), np.float32)
+    Xx = np.full((1, 90), 2.0, np.float32)
+    Ee[0, [3, 10, 20]] = np.nan                              # mês 0: 27 dias, falhas de 1 dia
+    Ee[0, 35:40] = np.nan                                    # mês 1: 25 dias, falha de 5 seguidos
+    Xx[0, [61, 63, 65, 67, 69, 71]] = np.nan                 # mês 2: 24 dias (80%), falhas de 1 dia
+    mp = mensal_pares(Ee, Xx, mi3)
+    assert np.allclose(mp['mensal'][0][0], [27, np.nan, np.nan], equal_nan=True), mp['mensal']
+    assert np.allclose(mp['mensal'][1][0, 0], 54)
+    assert np.isnan(mp['mensal (100%)'][0][0]).all()
+    assert np.allclose(mp['mensal (≥ 80%)'][0][0], [27, np.nan, 24], equal_nan=True), mp['mensal (≥ 80%)']
     # 4. quadro: versão mais perto da verdade = melhora; mais longe e com IC inteiro do lado ruim = veto
     n = 60
     info = pd.DataFrame({'regiao': np.repeat(REG, 12), 'clima': 'úmido'})
@@ -1150,7 +1272,8 @@ if __name__ == '__main__':
     if os.environ.get('D37_SINTETICO') == '1':
         sys.exit(0)
     modo = sys.argv[1] if len(sys.argv) > 1 else 'local'
-    r = {'local': parte_local, 'hist': parte_hist, 'P1': parte_p1, 'P2': parte_p2, 'resumo': resumo}[modo]()
-    if modo != 'resumo':
+    r = {'local': parte_local, 'hist': parte_hist, 'P1': parte_p1, 'P1m': lambda: parte_p1(True), 'P2': parte_p2,
+         'resumo': resumo}[modo]()
+    if modo not in ('resumo', 'P1m'):
         resumo()
     sys.exit(r or 0)
