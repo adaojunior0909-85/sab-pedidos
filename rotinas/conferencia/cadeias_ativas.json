@@ -23,16 +23,12 @@
   "atualizado": "2026-12-07T06:55:51+00:00",
   "run": "47767575414"
  },
- "d37_b5": {
-  "atualizado": "2026-12-07T05:29:15+00:00",
-  "run": "47756526030"
+ "d37_u_celulas,d37_s_extrair,d37_s": {
+  "atualizado": "2026-12-07T06:45:23+00:00",
+  "run": "47766173506"
  },
- "m7reg_sonda,m7reg_conferir,m7reg_asset,m7reg_relatorio": {
-  "atualizado": "2026-12-07T10:32:31+00:00",
-  "run": "47800975870"
- },
- "d37_p1,d37_p2": {
-  "atualizado": "2026-12-07T11:01:09+00:00",
-  "run": "47805627523"
+ "d37_u_celulas,d37_u_dia,d37_u_hist,d37_u_analise": {
+  "atualizado": "2026-12-07T06:59:13+00:00",
+  "run": "47768035925"
  }
 }
