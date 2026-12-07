@@ -7,3 +7,21 @@ código: commit f634ba42dc7b5f81b1603450ceb90607adcdc22c | earthengine-api 1.7.5
 
 ===== 06/12/2026 21:09 (Brasília), tentativa 3 =====
 código: commit 2f9adf6a2129d356c02cb8944aca6a71edcf8a10 | earthengine-api 1.7.51 | Python 3.12.16
+
+===== 06/12/2026 21:13 (Brasília), tentativa 1 =====
+código: commit 15b3cee357059c018ec22afec0791be42994e607 | earthengine-api 1.7.51 | Python 3.12.16
+| `./data/v4.3b/yearly` | 14 | 0 | 0.00 |  |
+| `./data/v4.3b/yearly/E` | 0 | 23 | 0.14 | E_2003_GLEAM_v4.3b_YR.nc, E_2004_GLEAM_v4.3b_YR.nc, E_2005_GLEAM_v4.3b_YR.nc, E_2006_GLEAM_v4.3b_YR.nc |
+| `./data/v4.3b/yearly/Eb` | 0 | 23 | 0.10 | Eb_2003_GLEAM_v4.3b_YR.nc, Eb_2004_GLEAM_v4.3b_YR.nc, Eb_2005_GLEAM_v4.3b_YR.nc, Eb_2006_GLEAM_v4.3b_YR.nc |
+| `./data/v4.3b/yearly/Ec` | 0 | 23 | 0.08 | Ec_2003_GLEAM_v4.3b_YR.nc, Ec_2004_GLEAM_v4.3b_YR.nc, Ec_2005_GLEAM_v4.3b_YR.nc, Ec_2006_GLEAM_v4.3b_YR.nc |
+| `./data/v4.3b/yearly/Ei` | 0 | 23 | 0.10 | Ei_2003_GLEAM_v4.3b_YR.nc, Ei_2004_GLEAM_v4.3b_YR.nc, Ei_2005_GLEAM_v4.3b_YR.nc, Ei_2006_GLEAM_v4.3b_YR.nc |
+| `./data/v4.3b/yearly/Ep` | 0 | 23 | 0.14 | Ep_2003_GLEAM_v4.3b_YR.nc, Ep_2004_GLEAM_v4.3b_YR.nc, Ep_2005_GLEAM_v4.3b_YR.nc, Ep_2006_GLEAM_v4.3b_YR.nc |
+| `./data/v4.3b/yearly/Ep_aero` | 0 | 23 | 0.15 | Ep_aero_2003_GLEAM_v4.3b_YR.nc, Ep_aero_2004_GLEAM_v4.3b_YR.nc, Ep_aero_2005_GLEAM_v4.3b_YR.nc, Ep_aero_2006_GLEAM_v4.3b_YR.nc |
+| `./data/v4.3b/yearly/Ep_rad` | 0 | 23 | 0.13 | Ep_rad_2003_GLEAM_v4.3b_YR.nc, Ep_rad_2004_GLEAM_v4.3b_YR.nc, Ep_rad_2005_GLEAM_v4.3b_YR.nc, Ep_rad_2006_GLEAM_v4.3b_YR.nc |
+| `./data/v4.3b/yearly/Es` | 0 | 23 | 0.09 | Es_2003_GLEAM_v4.3b_YR.nc, Es_2004_GLEAM_v4.3b_YR.nc, Es_2005_GLEAM_v4.3b_YR.nc, Es_2006_GLEAM_v4.3b_YR.nc |
+| `./data/v4.3b/yearly/Et` | 0 | 23 | 0.10 | Et_2003_GLEAM_v4.3b_YR.nc, Et_2004_GLEAM_v4.3b_YR.nc, Et_2005_GLEAM_v4.3b_YR.nc, Et_2006_GLEAM_v4.3b_YR.nc |
+| `./data/v4.3b/yearly/Ew` | 0 | 23 | 0.09 | Ew_2003_GLEAM_v4.3b_YR.nc, Ew_2004_GLEAM_v4.3b_YR.nc, Ew_2005_GLEAM_v4.3b_YR.nc, Ew_2006_GLEAM_v4.3b_YR.nc |
+| `./data/v4.3b/yearly/H` | 0 | 23 | 0.14 | H_2003_GLEAM_v4.3b_YR.nc, H_2004_GLEAM_v4.3b_YR.nc, H_2005_GLEAM_v4.3b_YR.nc, H_2006_GLEAM_v4.3b_YR.nc |
+| `./data/v4.3b/yearly/S` | 0 | 23 | 0.10 | S_2003_GLEAM_v4.3b_YR.nc, S_2004_GLEAM_v4.3b_YR.nc, S_2005_GLEAM_v4.3b_YR.nc, S_2006_GLEAM_v4.3b_YR.nc |
+| `./data/v4.3b/yearly/SMrz` | 0 | 23 | 0.10 | SMrz_2003_GLEAM_v4.3b_YR.nc, SMrz_2004_GLEAM_v4.3b_YR.nc, SMrz_2005_GLEAM_v4.3b_YR.nc, SMrz_2006_GLEAM_v4.3b_YR.nc |
+| `./data/v4.3b/yearly/SMs` | 0 | 23 | 0.10 | SMs_2003_GLEAM_v4.3b_YR.nc, SMs_2004_GLEAM_v4.3b_YR.nc, SMs_2005_GLEAM_v4.3b_YR.nc, SMs_2006_GLEAM_v4.3b_YR.nc |

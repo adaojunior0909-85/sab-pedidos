@@ -1,7 +1,10 @@
 {
  "gleam_sonda": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "06/12 21:13"
+  "inicio": "06/12 21:13",
+  "fim": "06/12 21:14",
+  "minutos": 1,
+  "codigo": 0
  }
 }
