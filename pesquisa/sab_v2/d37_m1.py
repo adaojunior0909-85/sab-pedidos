@@ -35,11 +35,12 @@ VARS = {'tmax_C': 'tmax', 'tmin_C': 'tmin', 'RH': 'ur', 'vpd': 'vpd', 'rs': 'rs'
 NOME = {'tmax': ('temperatura máxima do ar', '°C'), 'tmin': ('temperatura mínima do ar', '°C'),
         'ur': ('umidade relativa do ar', '%'), 'vpd': ('déficit de pressão de vapor', 'kPa'),
         'rs': ('radiação solar', 'MJ/m²/dia'), 'u2': ('velocidade do vento a 2 m', 'm/s'),
-        'eto': ('evapotranspiração de referência', 'mm/dia'), 'chuva': ('precipitação', 'mm/dia')}
+        'eto': ('evapotranspiração de referência', 'mm/dia'), 'chuva': ('precipitação', 'mm/dia'),
+        'ea': ('pressão de vapor real do ar', 'kPa')}
 REL = ('chuva', 'eto', 'rs', 'u2')                           # viés também em %
 # controle de qualidade (emenda 4, item 9): faixas físicas
 FAIXA = {'tmax': (-15, 50), 'tmin': (-15, 50), 'ur': (0.01, 100), 'vpd': (0, 10), 'rs': (0, 45), 'u2': (0, 30),
-         'eto': (0, 15), 'chuva': (0, 500)}
+         'eto': (0, 15), 'chuva': (0, 500), 'ea': (0.05, 5)}
 PERIODOS = {'2000–2012': (2000, 2012), '2013–2025': (2013, 2025), '2026': (2026, 2026), '2000–2026': (2000, 2026)}
 # Emenda 12 (07/12/2026): 2026 ainda parcial (o ano fecha em janeiro de 2027); para comparar 2026 com o passado sem
 # misturar estação do ano, o histórico também é medido só nos meses que 2026 já tem (MESES_2026, definido na análise).
@@ -48,6 +49,28 @@ PERIODOS[MESMOS] = (2000, 2025)
 MESES_2026 = list(range(1, 13))
 # Emenda 12: janelas das horas da máxima e da mínima (sensibilidade; principal = D6, ≥ 20 das 24 h do dia UTC).
 JANELA = {'tmax': (15, 21), 'tmin': (6, 12)}                  # UTC: 12–18 h e 03–09 h no horário de Brasília
+
+
+# Emenda 13 (07/12/2026): pressão de vapor real pelo ponto de orvalho de cada hora (ea = e°(Td), média das horas, ≥ 20
+# das 24) × a do SAB pela FAO-56, eq. 19 (ea = UR média/100 × [e°(Tmáx) + e°(Tmín)]/2). ATENÇÃO: nas automáticas do
+# INMET o ponto de orvalho sai do MESMO sensor da umidade relativa (calculado de T e UR), então não é medida
+# independente da umidade: confere a conta diária do vapor que o SAB usa (e com ela o déficit de pressão de vapor).
+# Pressão atmosférica: média das horas (≥ 20) × a da FAO-56, eq. 7, pela altitude (a que a ETo usa).
+def vapor_pressao(d, dia, alt):
+    """Emenda 13: ea pelo ponto de orvalho e pressão do dia (kPa); NaN com menos de 20 horas."""
+    import decisiva_d6 as D6
+    td = pd.to_numeric(d.td, errors='coerce').where(lambda x: x.between(-20, 35))
+    pa = pd.to_numeric(d.p, errors='coerce').where(lambda x: x.between(600, 1100)) / 10
+    g = pd.DataFrame({'data': d.data, 'ea': D6.e0(td), 'p': pa}).groupby('data')
+    out = pd.DataFrame({'ea': g.ea.mean().where(g.ea.count() >= 20), 'p': g.p.mean().where(g.p.count() >= 20)})
+    out['p_fao'] = 101.3 * ((293 - 0.0065 * alt) / 293) ** 5.26
+    return out.reindex(dia.index)
+
+
+def ea_fao(tmax, tmin, ur):
+    """FAO-56, eq. 19 (com a umidade relativa média), a conta que o SAB usa no déficit de pressão de vapor."""
+    e0 = lambda t: 0.6108 * np.exp(17.27 * t / (t + 237.3))  # noqa: E731
+    return (e0(tmax) + e0(tmin)) / 2 * ur / 100
 
 
 def no_periodo(datas, per):
@@ -87,7 +110,8 @@ def diario_estacao(est, d):
     doy = pd.DatetimeIndex(dia.index).dayofyear
     dia['eto'] = D6.eto_fao56(dia.tmax, dia.tmin, dia.ur, dia.u2, dia.rs, est['lat'], est['alt'], doy)
     dia = dia.join(janela(d, dia))                              # emenda 12 (sensibilidade)
-    dia = dia[['tmax', 'tmin', 'ur', 'vpd', 'rs', 'u2', 'eto', 'chuva', 'tmax_j', 'tmin_j']].astype('float32')
+    dia = dia.join(vapor_pressao(d, dia, est['alt']))           # emenda 13
+    dia = dia[['tmax', 'tmin', 'ur', 'vpd', 'rs', 'u2', 'eto', 'chuva', 'tmax_j', 'tmin_j', 'ea', 'p', 'p_fao']].astype('float32')
     dia.index.name = 'data'
     out = dia.reset_index()
     out.insert(0, 'codigo', est['codigo'])
@@ -107,7 +131,7 @@ def dados():
     fim, tmp = limite(), os.path.join(RAIZ, 'grandes', 'tmp_d37_m1')
     for a in sorted(ids):
         saida = os.path.join(GRANDES, 'estacoes', f'{a}.csv.gz')
-        if os.path.exists(saida):
+        if os.path.exists(saida) and 'ea' in pd.read_csv(saida, nrows=0).columns:   # emenda 13: ano sem ea é refeito
             continue
         if time.time() > fim:
             print('Tempo desta vez acabou; a próxima retoma daqui.', flush=True)
@@ -173,6 +197,8 @@ def qc(d):
     """Emenda 4, item 9. d: estação longa (codigo, data, variáveis). Devolve d limpo e a contagem por regra."""
     cont = {}
     for v, (lo, hi) in FAIXA.items():
+        if v not in d:
+            continue
         fora = d[v].notna() & ~d[v].between(lo, hi)
         cont[f'{v}: fora de {lo}–{hi}'] = int(fora.sum())
         d.loc[fora, v] = np.nan
@@ -181,6 +207,8 @@ def qc(d):
     d.loc[inv, ['tmax', 'tmin']] = np.nan
     d = d.sort_values(['codigo', 'data'])
     for v in FAIXA:
+        if v not in d:
+            continue
         x = d[v]
         bloco = ((x != x.shift()) | (d.codigo != d.codigo.shift()) | (d.data - d.data.shift() != pd.Timedelta(days=1))).cumsum()
         tam = x.groupby(bloco).transform('size')
@@ -407,6 +435,9 @@ def analise():
     sab['codigo'] = sab.ponto.astype(str)
     d = est.merge(sab.drop(columns='ponto'), on=['codigo', 'data'], suffixes=('_e', '_s'), how='inner')
     d = d.merge(meta, on='codigo', how='left').sort_values(['codigo', 'data']).reset_index(drop=True)
+    if 'ea' in d:                                             # emenda 13: o SAB não tem a banda; sai das que tem
+        d = d.rename(columns={'ea': 'ea_e'})
+        d['ea_s'] = ea_fao(d.tmax_s, d.tmin_s, d.ur_s)
     global MESES_2026
     MESES_2026 = sorted(int(m) for m in d[d.data.dt.year == 2026].data.dt.month.unique()) or list(range(1, 13))
     MNAR = []
@@ -420,7 +451,7 @@ def analise():
                        'escolhido em cada base separada.', '',
                        f'{d.codigo.nunique()} estações com par SAB × estação. Controle de qualidade (valores retirados): ' +
                        '; '.join(f'{k} {v}' for k, v in cont.items() if v) + '.', '']
-    for v in VARS.values():
+    for v in list(VARS.values()) + (['ea'] if 'ea_e' in d else []):
         nome, un = NOME[v]
         L += [f'## {nome} ({un})', '']
         partes = []
@@ -511,6 +542,23 @@ def analise():
                     ma = mensal_tab(t[no_periodo(t.data, per)], v)
                     comparar(L, per, 'Brasil', 'mensal, todas', ma, 'mensal, sem as marcadas', ma[~ma.codigo.isin(sem)], v)
             L.append('')
+    if 'p' in d and d.p.notna().any():                       # emenda 13: pressão da estação × a da FAO-56 pela altitude
+        x = d.dropna(subset=['p', 'p_fao'])
+        L += ['## Pressão atmosférica: estação × FAO-56 eq. 7 pela altitude (a que a ETo usa; emenda 13, só leitura)', '',
+              'A ETo muda na mesma proporção da constante psicrométrica (γ ∝ pressão) no termo aerodinâmico; diferença '
+              'de 1% na pressão mexe bem menos de 1% na ETo.', '',
+              '| Período | Estrato | Estações | Dias | Pressão da estação (kPa) | FAO-56 (kPa) | Diferença (kPa e %) |', '|---|---|---|---|---|---|---|']
+        for per in PERIODOS:
+            xp = x[no_periodo(x.data, per)]
+            for gnome, cods in [('Brasil', None)] + [(r, set(meta.codigo[meta.regiao == r])) for r in D37.REG]:
+                xg = xp if cods is None else xp[xp.codigo.isin(cods)]
+                if len(xg) < 30:
+                    continue
+                pe = xg.groupby('codigo')[['p', 'p_fao']].mean()
+                dif = (pe.p_fao - pe.p).median()
+                L.append(f'| {per} | {gnome} | {len(pe)} | {len(xg):,} | {pe.p.median():.2f} | {pe.p_fao.median():.2f} | '
+                         f'{dif:+.2f} ({100 * (pe.p_fao / pe.p - 1).median():+.1f}%) |')
+        L.append('')
     MNAR = pd.DataFrame(MNAR)
     if len(MNAR):
         MNAR['p_holm'] = D37.holm(MNAR.p.to_numpy())
@@ -603,6 +651,13 @@ def sintetico():
     mcar.loc[rng2.random(n) < 0.1, 'tmax_e'] = np.nan
     fn = falta_nao_aleatoria(pd.concat([mnar, mcar]), 'tmax').set_index('codigo')
     assert fn.marcada['A'] and not fn.marcada['B'], fn
+    # emenda 13: ea pelo ponto de orvalho e pressão (Td = 20 °C → 2,338 kPa; 1013 hPa → 101,3 kPa; < 20 h → vazio)
+    hv = pd.DataFrame({'data': np.repeat(pd.to_datetime(['2005-01-01', '2005-01-02']), 24), 'h': np.tile(np.arange(24), 2),
+                       'td': 20.0, 'p': 1013.0})
+    hv.loc[(hv.data == '2005-01-02') & (hv.h < 6), 'td'] = np.nan
+    vp = vapor_pressao(hv, pd.DataFrame(index=pd.to_datetime(['2005-01-01', '2005-01-02'])), 0.0)
+    assert abs(vp.ea.iloc[0] - 2.338) < 0.002 and np.isnan(vp.ea.iloc[1]) and abs(vp.p.iloc[1] - 101.3) < 1e-6, vp
+    assert abs(vp.p_fao.iloc[0] - 101.3) < 1e-6 and abs(ea_fao(25.0, 25.0, 50.0) - 0.5 * 3.168) < 0.002
     # emenda 12: mesmos meses de 2026
     global MESES_2026
     MESES_2026 = [1, 2]
@@ -610,7 +665,7 @@ def sintetico():
     assert list(no_periodo(dd, MESMOS)) == [True, False, False] and list(no_periodo(dd, '2026')) == [False, False, True]
     MESES_2026 = list(range(1, 13))
     print('D37 M1 sintético: ok (controle de qualidade, deslocamento do dia, anomalias, escala mensal, regra do mês, '
-          'janela das horas, falta não aleatória, mesmos meses)', flush=True)
+          'janela das horas, falta não aleatória, mesmos meses, pressão de vapor e pressão)', flush=True)
 
 
 if __name__ == '__main__':
