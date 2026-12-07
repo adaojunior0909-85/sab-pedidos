@@ -6,6 +6,7 @@ Leituras não alteram nada e não entram aqui, exceto quando geram um achado que
 
 | Data e hora | Ação | Onde | Autorização do responsável | Como conferir |
 |---|---|---|---|---|
+| 07/12 ~21h30 BRT | Sonda do GLEAM: 1ª tentativa recusada no servidor antigo (hydras.ugent.be: "Authentication failed"); servidor trocado para aether.ugent.be:2225 (e-mail do GLEAM) e sonda redisparada | `pesquisa/sab_v2/gleam_sonda.py`; fila | responsável mandou o e-mail do GLEAM com o servidor | `pesquisa/resultados_d37/GLEAM_SONDA.md` |
 | 07/12 ~21h10 BRT | T5 (GLEAM): segredos `GLEAM_USUARIO`/`GLEAM_SENHA` ligados no passo da fila (`rotina_conferencia.yml`); `pesquisa/sab_v2/gleam_sonda.py` novo (só entra no SFTP e lista as pastas; nada baixa); tarefa `gleam_sonda` na `fila.py` e disparada | validacoes-2; fila | responsável criou a conta GLEAM e os segredos ("Pronto adicionados e agora?"); T5 autorizado na emenda 2/6 do D37 | `pesquisa/resultados_d37/GLEAM_SONDA.md`; LOG `rotinas/conferencia/logs/gleam_sonda.txt` |
 | 06/12 ~21h BRT | Tarefa agendada "SAB – vigia diária (só leitura)" (trig_01DHSBCqo5WjuN2TgMZKRpE5) apagada; a do CEMADEN (21/12) continua | tarefas agendadas do Claude | "Pode cancelar os vigias?" | lista de tarefas agendadas |
 | 06/12 19h05 BRT | Emenda 6 do D37 fixada; `d37_resto.py` (T4, S1/S2, B5, D1); tarefas na `fila.py`; aviso único do D37 no `aviso_issue.py`; 4 cadeias disparadas (só leitura) | validacoes-2; fila | "Preciso que todos os testes sejam feitos no GitHub ... quando tudo acabar você me avisa" | commit 5300fb3; issue #25 |

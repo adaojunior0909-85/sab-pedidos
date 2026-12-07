@@ -1,7 +1,7 @@
 """Sonda do GLEAM (D37 T5, transpiração): só entra no servidor SFTP e lista as pastas.
 
 Nada é baixado nem gravado no servidor. Usuário e senha vêm só dos segredos do GitHub (GLEAM_USUARIO, GLEAM_SENHA);
-nunca são impressos. Servidor: GLEAM_HOST/GLEAM_PORTA (padrão hydras.ugent.be:2225, o endereço publicado pelo GLEAM).
+nunca são impressos. Servidor: GLEAM_HOST/GLEAM_PORTA (padrão aether.ugent.be:2225, do e-mail do GLEAM ao responsável em 07/12).
 Saída: pesquisa/resultados_d37/GLEAM_SONDA.md (árvore até 4 níveis, com tamanho e quantidade de arquivos por pasta).
 """
 import os
@@ -21,7 +21,7 @@ def main():
         import paramiko
     usuario = os.environ.get('GLEAM_USUARIO', '').strip()
     senha = os.environ.get('GLEAM_SENHA', '')
-    host = os.environ.get('GLEAM_HOST', 'hydras.ugent.be').strip()
+    host = os.environ.get('GLEAM_HOST', 'aether.ugent.be').strip()
     porta = int(os.environ.get('GLEAM_PORTA', '2225'))
     linhas = ['# Sonda do GLEAM (SFTP, só lista)', '',
               f'Rodada: {time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}; servidor {host}:{porta}.', '']
