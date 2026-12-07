@@ -142,3 +142,28 @@ Situação às 02h50 de 07/12. O aviso final do D37 sai sozinho na **issue #25**
 - Dados guardados para sempre: Releases `bruto-inmet` (28 ZIPs do INMET), `pacotes-2026-12-07` (22.113 arquivos, 4,35 GB
   dos artefatos que venciam em 30 dias), `bruto-gleam-v4.3a` (quando o T5 terminar); manifestos com SHA-256 em
   `pesquisa/rastro/`; índice em `registro/MAPA_DOS_DADOS.md`. **Rodar `rastro_pacotes` de novo antes de 30/12.**
+
+---
+
+## G. Como uma conversa nova acha tudo (rastreabilidade completa)
+- **Repositórios:** `adaojunior0909-85/sab-pedidos` (este: pesquisa, fila, registro, página de pedido) e
+  `adaojunior0909-85/sab-motor` (o motor diário que grava o SAB_V1; não tem CLAUDE.md).
+- **Ramos:** `validacoes-2` = **tudo o que está aqui** (registro, protocolos, resultados, fila). A `main` só recebe
+  código por PR que o responsável junta; o `CLAUDE.md` da `main` é de 06/12 18h29 e manda ler o
+  `registro/RETOMADA_POS_E5.md` do `validacoes-2`, que aponta para este arquivo. Ramo das conversas do Claude:
+  `claude/vigilant-newton-7vpy3m` (código que vai para a `main`).
+- **Primeiro passo de qualquer conversa nova:** `git fetch origin validacoes-2 && git checkout validacoes-2`, ler o
+  `CLAUDE.md` **deste** ramo e depois este arquivo.
+- **O que foi feito, por quem e com qual autorização:** `registro/AUDITORIA_PROJETO.md` (uma linha por alteração, a
+  mais nova em cima, com a frase do responsável) e `git log origin/validacoes-2` (horário certo:
+  `TZ=America/Sao_Paulo git log --date=format-local:'%d/%m %H:%M'`). Conversas inteiras: `registro/conversas/`.
+  Passagens: `registro/PASSAGEM_2026-12-06.md` (17h50) e `registro/PASSAGEM_2026-12-06_NOITE.md` (22h15).
+- **O que rodou no GitHub:** aba Actions → "Rotina - Conferência final (fila)"; o LOG de cada tarefa em
+  `rotinas/conferencia/logs/<tarefa>.txt` (com o commit do código e a tentativa); estado em
+  `rotinas/conferencia/fila_estado_<cadeia>.json`; painel a cada 3 h em `registro/PAINEL_FILA.md`; avisos de falha e de
+  fim na issue #25.
+- **De onde veio cada dado:** `pesquisa/rastro/FONTES.md` (fontes e coleções do Earth Engine com versão),
+  `pesquisa/rastro/manifesto_<fonte>.jsonl` (cada arquivo com SHA-256, data, commit e rodada), Releases do GitHub
+  (`bruto-inmet`, `pacotes-2026-12-07`, `bruto-gleam-v4.3a`) e o índice `registro/MAPA_DOS_DADOS.md`.
+- **Decisões e regras:** protocolos `pesquisa/PROTOCOLO_D*.md` (cada emenda com data e hora, fixada antes de rodar);
+  resultados em `pesquisa/resultados_*/`.
