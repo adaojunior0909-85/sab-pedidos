@@ -114,3 +114,125 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 6247, in insert
     raise ValueError(f"cannot insert {column}, already exists")
 ValueError: cannot insert data, already exists
+
+===== 07/12/2026 12:11 (Brasília), tentativa 1 =====
+código: commit 1046172cda128045f0da47de60f9368ba5f8be02 | earthengine-api 1.7.51 | Python 3.12.16
+D37 resto sintético: ok (Lyne-Hollick: base ≤ vazão e cai nos picos; ano hidrológico out–set)
+   artefato grandes-47805627523: 0 arquivos novos de d37_resto
+   artefato grandes-47796942314: 0 arquivos novos de d37_resto
+   artefato grandes-47778385628: 369 arquivos novos de d37_resto
+   artefato grandes-47756136672: 0 arquivos novos de d37_resto
+   artefato grandes-47766173506: 0 arquivos novos de d37_resto
+   artefato grandes-47733981303: 0 arquivos novos de d37_resto
+   artefato grandes-47733898321: 0 arquivos novos de d37_resto
+   artefato grandes-47733914993: 0 arquivos novos de d37_resto
+   artefato grandes-47466122600: 0 arquivos novos de d37_resto
+   artefato grandes-47362870330: 0 arquivos novos de d37_resto
+   artefato grandes-47314417840: 0 arquivos novos de d37_resto
+   artefato grandes-47310399162: 0 arquivos novos de d37_resto
+   artefato grandes-47268252711: 0 arquivos novos de d37_resto
+   artefato grandes-47258501099: 0 arquivos novos de d37_resto
+   artefato grandes-47263376873: 0 arquivos novos de d37_resto
+   artefato grandes-47254660349: 0 arquivos novos de d37_resto
+   artefato grandes-47250999514: 0 arquivos novos de d37_resto
+   artefato grandes-47247836458: 0 arquivos novos de d37_resto
+   artefato grandes-47194176957: 0 arquivos novos de d37_resto
+   artefato grandes-47120981491: 0 arquivos novos de d37_resto
+   artefato grandes-47064181005: 0 arquivos novos de d37_resto
+   artefato grandes-47060156492: 0 arquivos novos de d37_resto
+   artefato grandes-47039569486: 0 arquivos novos de d37_resto
+   artefato grandes-47017427013: 0 arquivos novos de d37_resto
+   artefato grandes-47017062002: 0 arquivos novos de d37_resto
+   artefato grandes-46996944498: 0 arquivos novos de d37_resto
+   artefato grandes-46963911137: 0 arquivos novos de d37_resto
+   artefato grandes-46934836916: 0 arquivos novos de d37_resto
+   artefato grandes-46952080150: 0 arquivos novos de d37_resto
+   artefato grandes-46934839282: 0 arquivos novos de d37_resto
+   artefato grandes-46909302396: 0 arquivos novos de d37_resto
+   artefato grandes-46932867491: 0 arquivos novos de d37_resto
+   artefato grandes-46919024381: 0 arquivos novos de d37_resto
+   artefato grandes-46926087862: 0 arquivos novos de d37_resto
+   artefato grandes-46915655741: 0 arquivos novos de d37_resto
+   artefato grandes-46809018214: 0 arquivos novos de d37_resto
+   artefato grandes-46738778658: 0 arquivos novos de d37_resto
+   artefato grandes-46701328561: 0 arquivos novos de d37_resto
+   artefato grandes-46666505484: 0 arquivos novos de d37_resto
+   artefato grandes-46647841799: 0 arquivos novos de d37_resto
+   artefato grandes-46646711299: 0 arquivos novos de d37_resto
+   artefato grandes-46647845479: 0 arquivos novos de d37_resto
+   artefato grandes-46640300931: 0 arquivos novos de d37_resto
+   artefato grandes-46639297980: 0 arquivos novos de d37_resto
+   artefato grandes-46621737645: 0 arquivos novos de d37_resto
+   artefato grandes-46592067349: 0 arquivos novos de d37_resto
+   artefato grandes-46616528362: 0 arquivos novos de d37_resto
+   artefato grandes-46594786778: 0 arquivos novos de d37_resto
+   artefato grandes-46594789652: 0 arquivos novos de d37_resto
+   artefato grandes-46592789812: 0 arquivos novos de d37_resto
+   artefato grandes-46593009055: 0 arquivos novos de d37_resto
+   artefato grandes-46587541549: 0 arquivos novos de d37_resto
+   artefato grandes-46538005322: 0 arquivos novos de d37_resto
+   artefato grandes-46535806132: 0 arquivos novos de d37_resto
+   artefato grandes-46506712210: 0 arquivos novos de d37_resto
+   artefato grandes-46447868124: 0 arquivos novos de d37_resto
+   artefato grandes-46495962814: 0 arquivos novos de d37_resto
+   artefato grandes-46442197142: 0 arquivos novos de d37_resto
+   artefato grandes-46486093270: 0 arquivos novos de d37_resto
+   artefato grandes-46474535517: 0 arquivos novos de d37_resto
+   artefato grandes-46473108252: 0 arquivos novos de d37_resto
+   artefato grandes-46453477454: 0 arquivos novos de d37_resto
+   artefato grandes-46454040377: 0 arquivos novos de d37_resto
+   artefato grandes-46449342743: 0 arquivos novos de d37_resto
+   artefato grandes-46441911468: 0 arquivos novos de d37_resto
+   artefato grandes-46416456893: 0 arquivos novos de d37_resto
+   artefato grandes-46414619043: 0 arquivos novos de d37_resto
+   escoamento de base: 897 bacias
+# D37 B5: escoamento de base observado × escoamento subsuperficial (07/12/2026 13:37, Brasília)
+
+Regras: emenda 6 de `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (fixada antes). Só leitura. Vazão diária do CAMELS-BR v1.1 (Zenodo 3964745, CC-BY-4.0), filtro de Lyne-Hollick (α = 0.925, 3 passagens). M2r previsto fora da amostra (grupos de bacias, como o B3). Teste: grupos 5–9 em 2001–2018 (442 bacias); a S1 foi ajustada nos grupos 0–4 em 1981–2000.
+
+**Divisão escolhida para o SAB_V2 (regra fixada): S1** (S1 passa sobre a S0; leitura S1 × S0: pronta com aviso em muito úmido).
+
+## Conjunto (mm/mês)
+
+| Estrato | Versão | Unidades | n pares | Média obs. (mm/mês) | Média SAB | Viés (mm/mês) | Viés % | MAE | RMSE | ubRMSE | r | r² | KGE | NSE | \|viés\| % mediano | r mediano | KGE mediano |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Brasil | atual (subsuperficial do SAB_V1) | 442 | 85556 | 28.4 | 5.7 | -22.7 | -80.1 | 23.6 | 35.5 | 27.2 | 0.505 | 0.255 | -0.469 | -0.277 | 82.5 | 0.684 | -1.130 |
+| Brasil | S0 (proporção do M0) | 442 | 85556 | 28.4 | 8.5 | -19.9 | -70.1 | 20.8 | 31.6 | 24.6 | 0.640 | 0.410 | -0.010 | -0.015 | 73.4 | 0.667 | -0.623 |
+| Brasil | S1 (fração de base por região e mês) | 442 | 85556 | 28.4 | 27.6 | -0.8 | -2.9 | 10.8 | 17.4 | 17.3 | 0.852 | 0.726 | 0.837 | 0.694 | 18.9 | 0.796 | 0.504 |
+| Norte | atual (subsuperficial do SAB_V1) | 35 | 6846 | 64.7 | 10.4 | -54.3 | -84.0 | 54.3 | 74.1 | 50.5 | 0.810 | 0.656 | 0.020 | -0.453 | 87.3 | 0.814 | -0.131 |
+| Norte | S0 (proporção do M0) | 35 | 6846 | 64.7 | 15.7 | -48.9 | -75.7 | 49.1 | 68.3 | 47.7 | 0.790 | 0.624 | 0.162 | -0.235 | 76.4 | 0.779 | 0.063 |
+| Norte | S1 (fração de base por região e mês) | 35 | 6846 | 64.7 | 59.4 | -5.3 | -8.2 | 18.6 | 27.3 | 26.8 | 0.903 | 0.815 | 0.861 | 0.803 | 13.3 | 0.881 | 0.720 |
+| Nordeste | atual (subsuperficial do SAB_V1) | 95 | 19529 | 6.6 | 1.5 | -5.1 | -77.4 | 5.7 | 13.2 | 12.2 | 0.325 | 0.106 | -0.375 | -0.063 | 84.4 | 0.432 | -2.253 |
+| Nordeste | S0 (proporção do M0) | 95 | 19529 | 6.6 | 1.6 | -4.9 | -75.2 | 5.6 | 13.1 | 12.1 | 0.335 | 0.112 | -0.211 | -0.043 | 86.9 | 0.444 | -1.185 |
+| Nordeste | S1 (fração de base por região e mês) | 95 | 19529 | 6.6 | 6.3 | -0.3 | -4.1 | 5.1 | 11.8 | 11.8 | 0.534 | 0.285 | 0.529 | 0.148 | 56.5 | 0.598 | -0.206 |
+| Centro-Oeste | atual (subsuperficial do SAB_V1) | 40 | 7685 | 31.2 | 3.8 | -27.5 | -87.9 | 27.8 | 33.2 | 18.7 | 0.315 | 0.099 | -1.730 | -1.874 | 91.1 | 0.716 | -1.052 |
+| Centro-Oeste | S0 (proporção do M0) | 40 | 7685 | 31.2 | 7.9 | -23.3 | -74.6 | 24.3 | 29.5 | 18.1 | 0.441 | 0.195 | -0.821 | -1.263 | 77.7 | 0.589 | -0.834 |
+| Centro-Oeste | S1 (fração de base por região e mês) | 40 | 7685 | 31.2 | 26.4 | -4.8 | -15.3 | 12.5 | 16.6 | 15.9 | 0.723 | 0.522 | 0.522 | 0.280 | 20.5 | 0.778 | 0.407 |
+| Sudeste | atual (subsuperficial do SAB_V1) | 170 | 33699 | 27.3 | 5.5 | -21.7 | -79.8 | 23.2 | 31.5 | 22.8 | 0.425 | 0.181 | -1.521 | -0.680 | 82.1 | 0.715 | -1.543 |
+| Sudeste | S0 (proporção do M0) | 170 | 33699 | 27.3 | 7.8 | -19.4 | -71.3 | 20.5 | 27.4 | 19.4 | 0.607 | 0.368 | -0.530 | -0.274 | 73.0 | 0.709 | -0.982 |
+| Sudeste | S1 (fração de base por região e mês) | 170 | 33699 | 27.3 | 25.9 | -1.4 | -5.0 | 10.4 | 15.4 | 15.3 | 0.810 | 0.655 | 0.782 | 0.600 | 14.2 | 0.811 | 0.563 |
+| Sul | atual (subsuperficial do SAB_V1) | 102 | 17797 | 39.3 | 9.5 | -29.8 | -75.8 | 30.3 | 37.1 | 22.1 | 0.507 | 0.257 | -0.362 | -1.098 | 76.2 | 0.648 | -0.170 |
+| Sul | S0 (proporção do M0) | 102 | 17797 | 39.3 | 14.8 | -24.6 | -62.4 | 25.6 | 31.9 | 20.4 | 0.608 | 0.370 | -0.056 | -0.551 | 63.0 | 0.680 | -0.063 |
+| Sul | S1 (fração de base por região e mês) | 102 | 17797 | 39.3 | 42.3 | 3.0 | 7.6 | 14.1 | 21.0 | 20.8 | 0.750 | 0.562 | 0.707 | 0.330 | 17.1 | 0.810 | 0.616 |
+| semiárido | atual (subsuperficial do SAB_V1) | 43 | 8711 | 3.6 | 1.0 | -2.6 | -71.3 | 3.1 | 6.3 | 5.8 | 0.510 | 0.260 | -0.584 | 0.082 | 77.9 | 0.506 | -1.165 |
+| semiárido | S0 (proporção do M0) | 43 | 8711 | 3.6 | 1.0 | -2.6 | -71.8 | 2.9 | 6.0 | 5.4 | 0.598 | 0.358 | -0.092 | 0.190 | 82.2 | 0.481 | -0.562 |
+| semiárido | S1 (fração de base por região e mês) | 43 | 8711 | 3.6 | 4.1 | 0.5 | 13.0 | 2.9 | 5.8 | 5.8 | 0.658 | 0.432 | 0.633 | 0.219 | 67.7 | 0.595 | -0.063 |
+| subúmido seco | atual (subsuperficial do SAB_V1) | 47 | 9328 | 10.5 | 3.1 | -7.4 | -70.2 | 8.8 | 16.2 | 14.4 | 0.290 | 0.084 | -0.531 | -0.316 | 76.5 | 0.605 | -1.703 |
+| subúmido seco | S0 (proporção do M0) | 47 | 9328 | 10.5 | 3.5 | -7.0 | -66.4 | 8.2 | 15.3 | 13.6 | 0.346 | 0.119 | -0.118 | -0.165 | 71.3 | 0.585 | -1.044 |
+| subúmido seco | S1 (fração de base por região e mês) | 47 | 9328 | 10.5 | 10.5 | -0.1 | -0.7 | 6.5 | 14.0 | 14.0 | 0.460 | 0.212 | 0.452 | 0.015 | 34.6 | 0.767 | 0.265 |
+| subúmido úmido | atual (subsuperficial do SAB_V1) | 203 | 40146 | 24.9 | 4.5 | -20.4 | -81.9 | 21.4 | 27.9 | 19.1 | 0.435 | 0.190 | -1.864 | -0.848 | 86.3 | 0.708 | -1.550 |
+| subúmido úmido | S0 (proporção do M0) | 203 | 40146 | 24.9 | 6.9 | -18.0 | -72.4 | 18.9 | 24.5 | 16.7 | 0.589 | 0.347 | -0.665 | -0.428 | 74.7 | 0.662 | -1.019 |
+| subúmido úmido | S1 (fração de base por região e mês) | 203 | 40146 | 24.9 | 23.2 | -1.6 | -6.6 | 9.9 | 14.2 | 14.1 | 0.789 | 0.622 | 0.718 | 0.521 | 17.3 | 0.806 | 0.489 |
+| úmido | atual (subsuperficial do SAB_V1) | 140 | 25550 | 42.6 | 8.7 | -33.8 | -79.5 | 34.4 | 44.5 | 28.9 | 0.462 | 0.213 | -0.469 | -0.866 | 79.8 | 0.686 | -0.236 |
+| úmido | S0 (proporção do M0) | 140 | 25550 | 42.6 | 13.8 | -28.7 | -67.5 | 29.6 | 39.0 | 26.3 | 0.591 | 0.350 | -0.074 | -0.429 | 68.0 | 0.714 | -0.134 |
+| úmido | S1 (fração de base por região e mês) | 140 | 25550 | 42.6 | 42.7 | 0.1 | 0.3 | 15.4 | 23.0 | 23.0 | 0.772 | 0.596 | 0.759 | 0.501 | 17.2 | 0.819 | 0.601 |
+| muito úmido | atual (subsuperficial do SAB_V1) | 9 | 1821 | 117.4 | 23.1 | -94.4 | -80.4 | 94.4 | 112.0 | 60.4 | 0.784 | 0.615 | 0.153 | -1.393 | 80.4 | 0.793 | 0.163 |
+| muito úmido | S0 (proporção do M0) | 9 | 1821 | 117.4 | 30.5 | -86.9 | -74.0 | 87.2 | 105.1 | 59.1 | 0.738 | 0.544 | 0.211 | -1.105 | 74.6 | 0.798 | 0.204 |
+| muito úmido | S1 (fração de base por região e mês) | 9 | 1821 | 117.4 | 110.9 | -6.5 | -5.5 | 24.7 | 33.1 | 32.5 | 0.895 | 0.802 | 0.882 | 0.791 | 7.9 | 0.830 | 0.779 |
+
+## Atual → S0 (o que o SAB_V2 entregaria mantendo a proporção)
+
+| Estrato | Valor | n (blocos de 2°) | Métrica | Atual | SAB_V2 | Diferença (IC 95% por blocos) | p (Holm) | Situação |
+|---|---|---|---|---|---|---|---|---|
+| Brasil | Brasil | 442 (109) | KGE | -1.130 | -0.623 | +0.507 (+0.318 a +0.634) | 0.011 | melhora |
+| Brasil | Brasil | 442 (109) | |viés| % | 82.468 | 73.437 | -9.032 (-11.189 a -7.053) | 0.011 | melhora |

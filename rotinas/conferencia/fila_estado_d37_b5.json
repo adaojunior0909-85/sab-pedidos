@@ -1,7 +1,10 @@
 {
  "d37_b5": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "07/12 12:11"
+  "inicio": "07/12 12:11",
+  "fim": "07/12 13:37",
+  "minutos": 86,
+  "codigo": 0
  }
 }
