@@ -1,7 +1,10 @@
 {
  "d37_gleam": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "07/12 02:26"
+  "situacao": "ok",
+  "inicio": "07/12 02:26",
+  "fim": "07/12 05:13",
+  "minutos": 167,
+  "codigo": 0
  }
 }
