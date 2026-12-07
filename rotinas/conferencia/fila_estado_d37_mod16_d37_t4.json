@@ -1,5 +1,7 @@
 {
  "d37_mod16": {
-  "tentativas": 0
+  "tentativas": 0,
+  "situacao": "rodando",
+  "inicio": "07/12 01:57"
  }
 }
