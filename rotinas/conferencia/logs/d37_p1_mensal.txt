@@ -1,0 +1,181 @@
+
+===== 07/12/2026 14:22 (Brasília), tentativa 1 =====
+código: commit 97ab05ae556f9c504715373078a62606189691ee | earthengine-api 1.7.51 | Python 3.12.16
+D37 sintético: ok (erro do p99 23.3% → 11.8% com o X7reg; total do mês conservado; Holm, ETS, Rx1day/R95p, controle de qualidade; IC por blocos 3.54 × por unidade 0.72)
+   artefato grandes-47850742965: 0 arquivos novos de d24
+   artefato grandes-47805627523: 0 arquivos novos de d24
+   artefato grandes-47796942314: 81 arquivos novos de d24
+   artefato grandes-47778385628: 0 arquivos novos de d24
+   artefato grandes-47756136672: 0 arquivos novos de d24
+   artefato grandes-47766173506: 0 arquivos novos de d24
+   artefato grandes-47733981303: 0 arquivos novos de d24
+   artefato grandes-47733898321: 0 arquivos novos de d24
+   artefato grandes-47733914993: 0 arquivos novos de d24
+   artefato grandes-47466122600: 0 arquivos novos de d24
+   artefato grandes-47362870330: 0 arquivos novos de d24
+   artefato grandes-47314417840: 0 arquivos novos de d24
+   artefato grandes-47310399162: 0 arquivos novos de d24
+   artefato grandes-47268252711: 0 arquivos novos de d24
+   artefato grandes-47258501099: 0 arquivos novos de d24
+   artefato grandes-47263376873: 0 arquivos novos de d24
+   artefato grandes-47254660349: 0 arquivos novos de d24
+   artefato grandes-47250999514: 0 arquivos novos de d24
+   artefato grandes-47247836458: 0 arquivos novos de d24
+   artefato grandes-47194176957: 0 arquivos novos de d24
+   artefato grandes-47120981491: 0 arquivos novos de d24
+   artefato grandes-47064181005: 0 arquivos novos de d24
+   artefato grandes-47060156492: 0 arquivos novos de d24
+   artefato grandes-47039569486: 0 arquivos novos de d24
+   artefato grandes-47017427013: 0 arquivos novos de d24
+gh: HTTP 503
+   artefato grandes-47017062002: 0 arquivos novos de d24
+   artefato grandes-46996944498: 0 arquivos novos de d24
+   artefato grandes-46963911137: 0 arquivos novos de d24
+   artefato grandes-46934836916: 0 arquivos novos de d24
+   artefato grandes-46952080150: 0 arquivos novos de d24
+   artefato grandes-46934839282: 0 arquivos novos de d24
+   artefato grandes-46909302396: 0 arquivos novos de d24
+   artefato grandes-46932867491: 0 arquivos novos de d24
+   artefato grandes-46919024381: 0 arquivos novos de d24
+   artefato grandes-46926087862: 0 arquivos novos de d24
+   artefato grandes-46915655741: 0 arquivos novos de d24
+   artefato grandes-46809018214: 0 arquivos novos de d24
+   artefato grandes-46738778658: 0 arquivos novos de d24
+   artefato grandes-46701328561: 0 arquivos novos de d24
+   artefato grandes-46666505484: 0 arquivos novos de d24
+   artefato grandes-46647841799: 0 arquivos novos de d24
+   artefato grandes-46646711299: 0 arquivos novos de d24
+   artefato grandes-46647845479: 0 arquivos novos de d24
+   artefato grandes-46640300931: 0 arquivos novos de d24
+   artefato grandes-46639297980: 0 arquivos novos de d24
+   artefato grandes-46621737645: 0 arquivos novos de d24
+   artefato grandes-46592067349: 0 arquivos novos de d24
+   artefato grandes-46616528362: 0 arquivos novos de d24
+   artefato grandes-46594786778: 0 arquivos novos de d24
+   artefato grandes-46594789652: 0 arquivos novos de d24
+   artefato grandes-46592789812: 0 arquivos novos de d24
+   artefato grandes-46593009055: 0 arquivos novos de d24
+   artefato grandes-46587541549: 0 arquivos novos de d24
+   artefato grandes-46538005322: 0 arquivos novos de d24
+   artefato grandes-46535806132: 0 arquivos novos de d24
+   artefato grandes-46506712210: 0 arquivos novos de d24
+   artefato grandes-46447868124: 0 arquivos novos de d24
+   artefato grandes-46495962814: 0 arquivos novos de d24
+   artefato grandes-46442197142: 0 arquivos novos de d24
+   artefato grandes-46486093270: 0 arquivos novos de d24
+   artefato grandes-46474535517: 0 arquivos novos de d24
+   artefato grandes-46473108252: 0 arquivos novos de d24
+   artefato grandes-46453477454: 0 arquivos novos de d24
+   artefato grandes-46454040377: 0 arquivos novos de d24
+   artefato grandes-46449342743: 0 arquivos novos de d24
+   artefato grandes-46441911468: 0 arquivos novos de d24
+   artefato grandes-46416456893: 0 arquivos novos de d24
+   artefato grandes-46414619043: 0 arquivos novos de d24
+   artefato grandes-47850742965: 0 arquivos novos de d17
+   artefato grandes-47805627523: 12650 arquivos novos de d17
+   artefato grandes-47796942314: 0 arquivos novos de d17
+   artefato grandes-47778385628: 0 arquivos novos de d17
+   artefato grandes-47756136672: 0 arquivos novos de d17
+   artefato grandes-47766173506: 0 arquivos novos de d17
+   artefato grandes-47733981303: 0 arquivos novos de d17
+   artefato grandes-47733898321: 0 arquivos novos de d17
+   artefato grandes-47733914993: 0 arquivos novos de d17
+   artefato grandes-47466122600: 0 arquivos novos de d17
+   artefato grandes-47362870330: 0 arquivos novos de d17
+   artefato grandes-47314417840: 0 arquivos novos de d17
+   artefato grandes-47310399162: 0 arquivos novos de d17
+   artefato grandes-47268252711: 0 arquivos novos de d17
+   artefato grandes-47258501099: 0 arquivos novos de d17
+   artefato grandes-47263376873: 0 arquivos novos de d17
+   artefato grandes-47254660349: 0 arquivos novos de d17
+   artefato grandes-47250999514: 0 arquivos novos de d17
+   artefato grandes-47247836458: 0 arquivos novos de d17
+   artefato grandes-47194176957: 0 arquivos novos de d17
+   artefato grandes-47120981491: 0 arquivos novos de d17
+   artefato grandes-47064181005: 0 arquivos novos de d17
+   artefato grandes-47060156492: 0 arquivos novos de d17
+   artefato grandes-47039569486: 0 arquivos novos de d17
+   artefato grandes-47017427013: 0 arquivos novos de d17
+   artefato grandes-47017062002: 0 arquivos novos de d17
+   artefato grandes-46996944498: 0 arquivos novos de d17
+   artefato grandes-46963911137: 0 arquivos novos de d17
+   artefato grandes-46934836916: 0 arquivos novos de d17
+   artefato grandes-46952080150: 0 arquivos novos de d17
+   artefato grandes-46934839282: 0 arquivos novos de d17
+   artefato grandes-46909302396: 0 arquivos novos de d17
+   artefato grandes-46932867491: 0 arquivos novos de d17
+   artefato grandes-46919024381: 0 arquivos novos de d17
+   artefato grandes-46926087862: 0 arquivos novos de d17
+   artefato grandes-46915655741: 0 arquivos novos de d17
+   artefato grandes-46809018214: 0 arquivos novos de d17
+   artefato grandes-46738778658: 0 arquivos novos de d17
+   artefato grandes-46701328561: 0 arquivos novos de d17
+   artefato grandes-46666505484: 0 arquivos novos de d17
+   artefato grandes-46647841799: 0 arquivos novos de d17
+   artefato grandes-46646711299: 0 arquivos novos de d17
+   artefato grandes-46647845479: 0 arquivos novos de d17
+   artefato grandes-46640300931: 0 arquivos novos de d17
+   artefato grandes-46639297980: 0 arquivos novos de d17
+   artefato grandes-46621737645: 0 arquivos novos de d17
+   artefato grandes-46592067349: 0 arquivos novos de d17
+   artefato grandes-46616528362: 0 arquivos novos de d17
+   artefato grandes-46594786778: 0 arquivos novos de d17
+   artefato grandes-46594789652: 0 arquivos novos de d17
+   artefato grandes-46592789812: 0 arquivos novos de d17
+   artefato grandes-46593009055: 0 arquivos novos de d17
+   artefato grandes-46587541549: 0 arquivos novos de d17
+   artefato grandes-46538005322: 0 arquivos novos de d17
+   artefato grandes-46535806132: 0 arquivos novos de d17
+   artefato grandes-46506712210: 0 arquivos novos de d17
+   artefato grandes-46447868124: 0 arquivos novos de d17
+   artefato grandes-46495962814: 0 arquivos novos de d17
+   artefato grandes-46442197142: 0 arquivos novos de d17
+   artefato grandes-46486093270: 0 arquivos novos de d17
+   artefato grandes-46474535517: 0 arquivos novos de d17
+   artefato grandes-46473108252: 0 arquivos novos de d17
+   artefato grandes-46453477454: 0 arquivos novos de d17
+   artefato grandes-46454040377: 0 arquivos novos de d17
+   artefato grandes-46449342743: 0 arquivos novos de d17
+   artefato grandes-46441911468: 0 arquivos novos de d17
+   artefato grandes-46416456893: 0 arquivos novos de d17
+   artefato grandes-46414619043: 0 arquivos novos de d17
+# D37 P1: sensibilidade da escala mensal à regra do mês (07/12/2026 16:13, Brasília)
+
+**Feita depois do resultado do P1 (07/12, 07h59), a pedido do responsável (emenda 11).** Não muda a recomendação do P1, que usa as métricas diárias por unidade, e não substitui o `P1.md` (que usou só meses 100% completos).
+Regras: principal = mês com ≥ 90% dos dias pareados e sem falha de 5 ou mais dias seguidos; sensibilidade = 100% (a do P1.md) e ≥ 80%. Total somado só nos dias com estação e SAB. "A conclusão muda?" compara a diferença SAB_V2 − atual de cada regra com a da principal, pelas margens do D38 §1 (r 0,02; KGE 0,05; |viés| 3 pontos; MAE 5%).
+
+Controle de qualidade da verdade: 0 valores fora de 0–500 mm/dia e 146 em sequências de ≥ 10 dias iguais e ≠ 0 retirados.
+
+## 2000–2012
+
+| Estrato | Regra do mês | Meses (pares) | Viés % atual → SAB_V2 | MAE atual → SAB_V2 | r atual → SAB_V2 | KGE atual → SAB_V2 | A conclusão muda? |
+|---|---|---|---|---|---|---|---|
+| Brasil | mensal | 12924 | 9.0 → 7.3 | 41.88 → 35.21 | 0.822 → 0.857 | 0.776 → 0.811 | — |
+| Brasil | mensal (100%) | 10153 | 9.5 → 7.6 | 39.88 → 33.50 | 0.823 → 0.858 | 0.779 → 0.813 | não |
+| Brasil | mensal (≥ 80%) | 13312 | 9.3 → 7.5 | 42.07 → 35.35 | 0.819 → 0.855 | 0.772 → 0.807 | não |
+| Norte | mensal | 1283 | 9.5 → 8.6 | 53.98 → 51.16 | 0.822 → 0.831 | 0.758 → 0.767 | — |
+| Norte | mensal (100%) | 1045 | 9.5 → 8.6 | 53.67 → 50.91 | 0.819 → 0.827 | 0.757 → 0.765 | não |
+| Norte | mensal (≥ 80%) | 1301 | 9.3 → 8.4 | 54.48 → 51.58 | 0.819 → 0.828 | 0.756 → 0.765 | não |
+| Nordeste | mensal | 3525 | 11.7 → 7.7 | 34.24 → 28.38 | 0.839 → 0.875 | 0.800 → 0.850 | — |
+| Nordeste | mensal (100%) | 2846 | 11.2 → 7.5 | 33.12 → 27.43 | 0.852 → 0.887 | 0.814 → 0.862 | não |
+| Nordeste | mensal (≥ 80%) | 3614 | 11.7 → 7.8 | 34.29 → 28.46 | 0.839 → 0.875 | 0.800 → 0.848 | não |
+| Centro-Oeste | mensal | 2274 | 24.7 → 20.1 | 49.51 → 44.53 | 0.775 → 0.792 | 0.628 → 0.673 | — |
+| Centro-Oeste | mensal (100%) | 1734 | 27.1 → 21.9 | 46.77 → 42.04 | 0.760 → 0.776 | 0.603 → 0.653 | não |
+| Centro-Oeste | mensal (≥ 80%) | 2367 | 25.8 → 21.1 | 50.06 → 45.01 | 0.769 → 0.785 | 0.616 → 0.661 | não |
+| Sudeste | mensal | 3662 | -0.7 → 0.5 | 37.64 → 30.41 | 0.857 → 0.897 | 0.834 → 0.861 | — |
+| Sudeste | mensal (100%) | 2903 | 0.5 → 1.1 | 34.18 → 27.69 | 0.855 → 0.893 | 0.835 → 0.858 | não |
+| Sudeste | mensal (≥ 80%) | 3758 | -0.8 → 0.4 | 37.62 → 30.36 | 0.857 → 0.897 | 0.834 → 0.861 | não |
+| Sul | mensal | 2180 | 6.4 → 4.7 | 46.27 → 35.18 | 0.758 → 0.840 | 0.670 → 0.758 | — |
+| Sul | mensal (100%) | 1625 | 6.3 → 4.3 | 45.67 → 34.20 | 0.759 → 0.844 | 0.665 → 0.758 | não |
+| Sul | mensal (≥ 80%) | 2272 | 7.0 → 5.1 | 46.40 → 35.19 | 0.754 → 0.838 | 0.663 → 0.753 | não |
+
+### Conjunto, mensal (mm/mês)
+
+| Estrato | Versão | Unidades | n pares | Média obs. (mm) | Média SAB | Viés (mm) | Viés % | MAE | RMSE | ubRMSE | r | r² | KGE | NSE | \|viés\| % mediano | r mediano | KGE mediano |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Brasil | atual (X1) | 228 | 12924 | 110.28 | 120.18 | 9.91 | 9.0 | 41.88 | 68.12 | 67.39 | 0.822 | 0.675 | 0.776 | 0.643 | 10.6 | 0.841 | 0.749 |
+| Brasil | só F2w | 228 | 12924 | 110.28 | 118.30 | 8.02 | 7.3 | 35.19 | 60.46 | 59.92 | 0.857 | 0.735 | 0.810 | 0.719 | 9.2 | 0.894 | 0.808 |
+| Brasil | SAB_V2 (F2w + X7reg) | 228 | 12924 | 110.28 | 118.28 | 8.00 | 7.3 | 35.21 | 60.46 | 59.93 | 0.857 | 0.735 | 0.811 | 0.719 | 9.2 | 0.893 | 0.809 |
+| Norte | atual (X1) | 29 | 1283 | 150.92 | 165.19 | 14.27 | 9.5 | 53.98 | 83.66 | 82.44 | 0.822 | 0.676 | 0.758 | 0.650 | 10.5 | 0.894 | 0.811 |
+| Norte | só F2w | 29 | 1283 | 150.92 | 163.83 | 12.91 | 8.6 | 51.15 | 81.20 | 80.17 | 0.831 | 0.690 | 0.767 | 0.670 | 9.3 | 0.901 | 0.814 |
+| Norte | SAB_V2 (F2w + X7reg) | 29 | 1283 | 150.92 | 163.86 | 12.94 | 8.6 | 51.16 | 81.20 | 80.16 | 0.831 | 0.690 | 0.767 | 0.670 | 9.5 | 0.901 | 0.813 |

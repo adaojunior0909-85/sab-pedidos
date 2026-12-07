@@ -1,7 +1,10 @@
 {
  "d37_p1_mensal": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "07/12 14:22"
+  "inicio": "07/12 14:22",
+  "fim": "07/12 16:13",
+  "minutos": 111,
+  "codigo": 0
  }
 }
