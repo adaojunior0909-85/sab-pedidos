@@ -1,7 +1,8 @@
 {
  "d37_u_hist": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 0,
+  "inicio": "07/12 18:07"
  },
  "d37_u_analise": {
   "situacao": "pendente",

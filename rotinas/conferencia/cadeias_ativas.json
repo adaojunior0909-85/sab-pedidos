@@ -26,5 +26,9 @@
  "m7reg_sonda,m7reg_conferir,m7reg_asset,m7reg_relatorio": {
   "atualizado": "2026-12-07T16:39:56+00:00",
   "run": "47869023696"
+ },
+ "d37_u_hist,d37_u_analise": {
+  "atualizado": "2026-12-07T21:07:10+00:00",
+  "run": "47919009519"
  }
 }
