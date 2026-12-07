@@ -25,7 +25,10 @@
  },
  "d37_u_analise": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "07/12 17:26"
+  "situacao": "ok",
+  "inicio": "07/12 17:26",
+  "fim": "07/12 17:38",
+  "minutos": 12,
+  "codigo": 0
  }
 }
