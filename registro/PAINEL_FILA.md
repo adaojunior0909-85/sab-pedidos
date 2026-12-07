@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 07/12/2026 07:06, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 07/12/2026 08:19, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -83,8 +83,8 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d37_gleam | `d37_gleam_d37_t5` | ✅ ok | 07/12 05:13 | ✅ GLEAM por bacia pronto |
 | d37_m1_dados | `d37_m1_dados_d37_m1_extrair_d37_m1_analise` | ? ? | — |  |
 | d37_mod16 | `d37_mod16_d37_t4` | ✅ ok | 07/12 02:43 | ✅ MOD16 por bacia pronto |
-| d37_p1 | `d37_p1_d37_p2` | ⌛ pendente | — |  |
-| d37_p2 | `d37_p1_d37_p2` | ⌛ pendente | — |  |
+| d37_p1 | `d37_p1_d37_p2` | ✅ ok | 07/12 07:59 | Ainda rodando na fila: P2, P2A. Este resumo se refaz sozinho quando terminarem. |
+| d37_p2 | `d37_p1_d37_p2` | ⏳ rodando | — |  |
 | d37_s | `d37_u_celulas_d37_s_extrair_d37_s` | ✅ ok | 07/12 04:20 | / temperatura da folha / GLDAS 2.1 (superfície) / 2001–2025 / muito úmido / 683 / -0.26 / 0.66 / 0.716 / 0.512 / |
 | d37_s_extrair | `d37_u_celulas_d37_s_extrair_d37_s` | ❌ falhou | 07/12 04:19 | ee.ee_exception.EEException: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1. |
 | d37_t4 | `d37_mod16_d37_t4` | ✅ ok | 07/12 02:44 | / região / Centro-Oeste / 59 (20) / r / 0.563 / 0.437 / -0.126 (-0.252 a +0.013) / 0.264 / aviso / |
@@ -163,4 +163,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_b5 (pendente), d37_m1_dados (?), d37_p1 (pendente), d37_p2 (pendente), d37_s_extrair (falhou), k16 (pendente), m7reg_asset (pendente), resolucao_modis (pendente).
+**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_b5 (pendente), d37_m1_dados (?), d37_p2 (rodando), d37_s_extrair (falhou), k16 (pendente), m7reg_asset (pendente), resolucao_modis (pendente).
