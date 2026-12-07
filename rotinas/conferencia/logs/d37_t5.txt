@@ -1,0 +1,150 @@
+
+===== 07/12/2026 05:14 (Brasília), tentativa 1 =====
+código: commit 9ae3d45af377d8ce07c9bc42e069bffe3272e80d | earthengine-api 1.7.51 | Python 3.12.16
+# D37 T5: SAB × GLEAM v4.3a por bacia do CAMELS-BR (07/12/2026 05:14, Brasília)
+
+Regras: emenda 8 de `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (fixada antes de rodar). Só leitura. GLEAM é modelo (referência, não verdade). Média na bacia: centros de pixel de 0,1° dentro do polígono, peso cos(lat).
+
+**Resumo:** T5b (a banda de transpiração é evaporação do solo?): 1980–2000: sim; 2001–2025: sim. T5d (emenda 9): nenhum aviso.
+
+Bacias com GLEAM: 120; meses 1995–2005.
+
+## T5a. Evapotranspiração real anual × GLEAM (E), atual × SAB_V2 (T2 fora da amostra)
+
+### 1981–2000 (120 bacias)
+
+**Leitura (regra fixada; principal |viés| %): pronta com aviso em subúmido seco.**
+
+| Estrato | Versão | Unidades | n pares | Média obs. (mm/ano) | Média SAB | Viés (mm/ano) | Viés % | MAE | RMSE | ubRMSE | r | r² | KGE | NSE | \|viés\| % mediano | r mediano | KGE mediano |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Brasil | atual (SAB_V1) | 120 | 600 | 1222 | 1344 | 122 | 10.0 | 122 | 123 | 9 | 1.000 | 1.000 | 0.900 | -0.838 | 10.0 | 1.000 | 0.900 |
+| Brasil | SAB_V2 (T2) | 120 | 600 | 1222 | 1234 | 12 | 1.0 | 12 | 12 | 1 | 1.000 | 1.000 | 0.990 | 0.982 | 1.0 | 1.000 | 0.990 |
+| Norte | atual (SAB_V1) | 24 | 120 | 1217 | 1338 | 122 | 10.0 | 122 | 122 | 10 | 1.000 | 1.000 | 0.900 | -0.520 | 10.0 | 1.000 | 0.900 |
+| Norte | SAB_V2 (T2) | 24 | 120 | 1217 | 1229 | 12 | 1.0 | 12 | 12 | 1 | 1.000 | 1.000 | 0.990 | 0.985 | 1.0 | 1.000 | 0.990 |
+| Nordeste | atual (SAB_V1) | 24 | 120 | 1223 | 1346 | 122 | 10.0 | 122 | 123 | 9 | 1.000 | 1.000 | 0.900 | -1.020 | 10.0 | 1.000 | 0.900 |
+| Nordeste | SAB_V2 (T2) | 24 | 120 | 1223 | 1236 | 12 | 1.0 | 12 | 12 | 1 | 1.000 | 1.000 | 0.990 | 0.980 | 1.0 | 1.000 | 0.990 |
+| Centro-Oeste | atual (SAB_V1) | 24 | 120 | 1218 | 1340 | 122 | 10.0 | 122 | 122 | 9 | 1.000 | 1.000 | 0.900 | -0.999 | 10.0 | 1.000 | 0.900 |
+| Centro-Oeste | SAB_V2 (T2) | 24 | 120 | 1218 | 1231 | 12 | 1.0 | 12 | 12 | 1 | 1.000 | 1.000 | 0.990 | 0.980 | 1.0 | 1.000 | 0.990 |
+| Sudeste | atual (SAB_V1) | 24 | 120 | 1226 | 1349 | 123 | 10.0 | 123 | 123 | 10 | 1.000 | 1.000 | 0.900 | -0.578 | 10.0 | 1.000 | 0.900 |
+| Sudeste | SAB_V2 (T2) | 24 | 120 | 1226 | 1238 | 12 | 1.0 | 12 | 12 | 1 | 1.000 | 1.000 | 0.990 | 0.984 | 1.0 | 1.000 | 0.990 |
+| Sul | atual (SAB_V1) | 24 | 120 | 1225 | 1348 | 123 | 10.0 | 123 | 123 | 8 | 1.000 | 1.000 | 0.900 | -1.331 | 10.0 | 1.000 | 0.900 |
+| Sul | SAB_V2 (T2) | 24 | 120 | 1225 | 1237 | 12 | 1.0 | 12 | 12 | 1 | 1.000 | 1.000 | 0.990 | 0.977 | 1.0 | 1.000 | 0.990 |
+| subúmido seco | atual (SAB_V1) | 8 | 40 | 1247 | 1372 | 125 | 10.0 | 125 | 125 | 8 | 1.000 | 1.000 | 0.900 | -1.295 | 10.0 | 1.000 | 0.900 |
+| subúmido seco | SAB_V2 (T2) | 8 | 40 | 1247 | 1260 | 12 | 1.0 | 12 | 12 | 1 | 1.000 | 1.000 | 0.990 | 0.977 | 1.0 | 1.000 | 0.990 |
+| subúmido úmido | atual (SAB_V1) | 59 | 295 | 1219 | 1341 | 122 | 10.0 | 122 | 122 | 9 | 1.000 | 1.000 | 0.900 | -0.828 | 10.0 | 1.000 | 0.900 |
+| subúmido úmido | SAB_V2 (T2) | 59 | 295 | 1219 | 1231 | 12 | 1.0 | 12 | 12 | 1 | 1.000 | 1.000 | 0.990 | 0.982 | 1.0 | 1.000 | 0.990 |
+| úmido | atual (SAB_V1) | 43 | 215 | 1220 | 1342 | 122 | 10.0 | 122 | 122 | 9 | 1.000 | 1.000 | 0.900 | -0.848 | 10.0 | 1.000 | 0.900 |
+| úmido | SAB_V2 (T2) | 43 | 215 | 1220 | 1232 | 12 | 1.0 | 12 | 12 | 1 | 1.000 | 1.000 | 0.990 | 0.982 | 1.0 | 1.000 | 0.990 |
+| muito úmido | atual (SAB_V1) | 10 | 50 | 1231 | 1354 | 123 | 10.0 | 123 | 123 | 9 | 1.000 | 1.000 | 0.900 | -0.718 | 10.0 | 1.000 | 0.900 |
+| muito úmido | SAB_V2 (T2) | 10 | 50 | 1231 | 1244 | 12 | 1.0 | 12 | 12 | 1 | 1.000 | 1.000 | 0.990 | 0.983 | 1.0 | 1.000 | 0.990 |
+
+| Estrato | Valor | n (blocos de 2°) | Métrica | Atual | SAB_V2 | Diferença (IC 95% por blocos) | p (Holm) | Situação |
+|---|---|---|---|---|---|---|---|---|
+| Brasil | Brasil | 120 (53) | |viés| % | 10.000 | 1.000 | -9.000 (-9.000 a -9.000) | 0.010 | melhora |
+✅ teste sintético do T5 ok
+   artefato grandes-47756136672: 93 arquivos novos de d37_resto
+   artefato grandes-47766173506: 276 arquivos novos de d37_resto
+   artefato grandes-47733981303: 0 arquivos novos de d37_resto
+   artefato grandes-47733898321: 0 arquivos novos de d37_resto
+   artefato grandes-47733914993: 0 arquivos novos de d37_resto
+   artefato grandes-47466122600: 0 arquivos novos de d37_resto
+   artefato grandes-47362870330: 0 arquivos novos de d37_resto
+   artefato grandes-47314417840: 0 arquivos novos de d37_resto
+   artefato grandes-47310399162: 0 arquivos novos de d37_resto
+   artefato grandes-47268252711: 0 arquivos novos de d37_resto
+   artefato grandes-47258501099: 0 arquivos novos de d37_resto
+   artefato grandes-47263376873: 0 arquivos novos de d37_resto
+   artefato grandes-47254660349: 0 arquivos novos de d37_resto
+   artefato grandes-47250999514: 0 arquivos novos de d37_resto
+   artefato grandes-47247836458: 0 arquivos novos de d37_resto
+   artefato grandes-47194176957: 0 arquivos novos de d37_resto
+   artefato grandes-47120981491: 0 arquivos novos de d37_resto
+   artefato grandes-47064181005: 0 arquivos novos de d37_resto
+   artefato grandes-47060156492: 0 arquivos novos de d37_resto
+   artefato grandes-47039569486: 0 arquivos novos de d37_resto
+   artefato grandes-47017427013: 0 arquivos novos de d37_resto
+   artefato grandes-47017062002: 0 arquivos novos de d37_resto
+   artefato grandes-46996944498: 0 arquivos novos de d37_resto
+   artefato grandes-46963911137: 0 arquivos novos de d37_resto
+   artefato grandes-46934836916: 0 arquivos novos de d37_resto
+   artefato grandes-46952080150: 0 arquivos novos de d37_resto
+   artefato grandes-46934839282: 0 arquivos novos de d37_resto
+   artefato grandes-46909302396: 0 arquivos novos de d37_resto
+   artefato grandes-46932867491: 0 arquivos novos de d37_resto
+   artefato grandes-46919024381: 0 arquivos novos de d37_resto
+   artefato grandes-46926087862: 0 arquivos novos de d37_resto
+   artefato grandes-46915655741: 0 arquivos novos de d37_resto
+   artefato grandes-46809018214: 0 arquivos novos de d37_resto
+   artefato grandes-46738778658: 0 arquivos novos de d37_resto
+   artefato grandes-46701328561: 0 arquivos novos de d37_resto
+   artefato grandes-46666505484: 0 arquivos novos de d37_resto
+   artefato grandes-46647841799: 0 arquivos novos de d37_resto
+   artefato grandes-46646711299: 0 arquivos novos de d37_resto
+   artefato grandes-46647845479: 0 arquivos novos de d37_resto
+   artefato grandes-46640300931: 0 arquivos novos de d37_resto
+   artefato grandes-46639297980: 0 arquivos novos de d37_resto
+   artefato grandes-46621737645: 0 arquivos novos de d37_resto
+   artefato grandes-46592067349: 0 arquivos novos de d37_resto
+   artefato grandes-46616528362: 0 arquivos novos de d37_resto
+   artefato grandes-46594786778: 0 arquivos novos de d37_resto
+   artefato grandes-46594789652: 0 arquivos novos de d37_resto
+   artefato grandes-46592789812: 0 arquivos novos de d37_resto
+   artefato grandes-46593009055: 0 arquivos novos de d37_resto
+   artefato grandes-46587541549: 0 arquivos novos de d37_resto
+   artefato grandes-46538005322: 0 arquivos novos de d37_resto
+   artefato grandes-46535806132: 0 arquivos novos de d37_resto
+   artefato grandes-46506712210: 0 arquivos novos de d37_resto
+   artefato grandes-46447868124: 0 arquivos novos de d37_resto
+   artefato grandes-46495962814: 0 arquivos novos de d37_resto
+   artefato grandes-46442197142: 0 arquivos novos de d37_resto
+   artefato grandes-46486093270: 0 arquivos novos de d37_resto
+   artefato grandes-46474535517: 0 arquivos novos de d37_resto
+   artefato grandes-46473108252: 0 arquivos novos de d37_resto
+   artefato grandes-46453477454: 0 arquivos novos de d37_resto
+   artefato grandes-46454040377: 0 arquivos novos de d37_resto
+   artefato grandes-46449342743: 0 arquivos novos de d37_resto
+   artefato grandes-46441911468: 0 arquivos novos de d37_resto
+   artefato grandes-46416456893: 0 arquivos novos de d37_resto
+   artefato grandes-46414619043: 0 arquivos novos de d37_resto
+   92 de 92 partes (ano × grupo de variáveis) prontas
+✅ GLEAM por bacia pronto
+# D37 T5: SAB × GLEAM v4.3a por bacia do CAMELS-BR (07/12/2026 06:07, Brasília)
+
+Regras: emenda 8 de `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (fixada antes de rodar). Só leitura. GLEAM é modelo (referência, não verdade). Média na bacia: centros de pixel de 0,1° dentro do polígono, peso cos(lat).
+
+**Resumo:** T5b (a banda de transpiração é evaporação do solo?): 1980–2000: não confirmado; 2001–2025: não confirmado. T5d (emenda 9): velocidade do vento a 2 m e déficit de pressão de vapor em Norte (1980–2000); déficit hídrico em Sul (1980–2000); déficit hídrico em Sul (2001–2025).
+
+Bacias com GLEAM: 897; meses 1980–2025.
+
+## T5a. Evapotranspiração real anual × GLEAM (E), atual × SAB_V2 (T2 fora da amostra)
+
+### 1981–2000 (512 bacias)
+
+**Leitura (regra fixada; principal |viés| %): volta ao atual onde há veto: Centro-Oeste (KGE), Centro-Oeste (r), Nordeste (KGE), Norte (KGE), Sudeste (KGE), Sudeste (r), Sul (KGE), Sul (r), semiárido (KGE), subúmido seco (KGE), subúmido úmido (KGE), subúmido úmido (r), úmido (KGE), úmido (r).**
+
+| Estrato | Versão | Unidades | n pares | Média obs. (mm/ano) | Média SAB | Viés (mm/ano) | Viés % | MAE | RMSE | ubRMSE | r | r² | KGE | NSE | \|viés\| % mediano | r mediano | KGE mediano |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Brasil | atual (SAB_V1) | 512 | 9459 | 816 | 978 | 162 | 19.8 | 182 | 198 | 114 | 0.519 | 0.269 | 0.355 | -1.342 | 22.6 | 0.566 | 0.395 |
+| Brasil | SAB_V2 (T2) | 512 | 9459 | 816 | 932 | 116 | 14.2 | 155 | 191 | 152 | 0.485 | 0.235 | 0.454 | -1.176 | 16.9 | 0.011 | -0.961 |
+| Norte | atual (SAB_V1) | 38 | 682 | 1146 | 1077 | -69 | -6.0 | 155 | 181 | 167 | 0.725 | 0.525 | 0.291 | 0.261 | 14.3 | 0.277 | 0.123 |
+| Norte | SAB_V2 (T2) | 38 | 682 | 1146 | 1146 | -0 | -0.0 | 192 | 228 | 228 | 0.246 | 0.061 | 0.198 | -0.170 | 17.1 | 0.249 | -0.574 |
+| Nordeste | atual (SAB_V1) | 84 | 1528 | 797 | 897 | 100 | 12.6 | 120 | 139 | 96 | 0.659 | 0.434 | 0.635 | -0.597 | 13.9 | 0.634 | 0.366 |
+| Nordeste | SAB_V2 (T2) | 84 | 1528 | 797 | 949 | 152 | 19.1 | 191 | 245 | 192 | 0.596 | 0.356 | 0.075 | -4.004 | 20.5 | 0.633 | -1.122 |
+| Centro-Oeste | atual (SAB_V1) | 59 | 1107 | 856 | 1023 | 167 | 19.5 | 174 | 185 | 79 | 0.448 | 0.201 | 0.382 | -4.830 | 20.7 | 0.543 | 0.418 |
+| Centro-Oeste | SAB_V2 (T2) | 59 | 1107 | 856 | 1007 | 151 | 17.7 | 168 | 199 | 129 | 0.184 | 0.034 | 0.103 | -5.791 | 18.9 | 0.116 | -1.164 |
+| Sudeste | atual (SAB_V1) | 193 | 3574 | 766 | 958 | 192 | 25.1 | 192 | 201 | 59 | 0.606 | 0.367 | 0.517 | -13.782 | 24.8 | 0.598 | 0.435 |
+| Sudeste | SAB_V2 (T2) | 193 | 3574 | 766 | 890 | 124 | 16.2 | 141 | 173 | 120 | 0.275 | 0.076 | -0.273 | -9.934 | 16.6 | -0.066 | -1.080 |
+| Sul | atual (SAB_V1) | 138 | 2568 | 791 | 1007 | 215 | 27.2 | 215 | 232 | 86 | 0.110 | 0.012 | 0.059 | -19.489 | 27.2 | 0.573 | 0.380 |
+| Sul | SAB_V2 (T2) | 138 | 2568 | 791 | 890 | 98 | 12.4 | 136 | 162 | 129 | -0.066 | 0.004 | -0.464 | -9.011 | 16.0 | -0.089 | -0.505 |
+| semiárido | atual (SAB_V1) | 15 | 263 | 696 | 846 | 150 | 21.6 | 151 | 163 | 64 | 0.778 | 0.605 | 0.682 | -3.406 | 20.7 | 0.695 | 0.449 |
+| semiárido | SAB_V2 (T2) | 15 | 263 | 696 | 791 | 95 | 13.7 | 137 | 174 | 146 | 0.547 | 0.300 | -0.071 | -4.032 | 14.4 | 0.445 | -1.126 |
+| subúmido seco | atual (SAB_V1) | 50 | 932 | 739 | 901 | 162 | 22.0 | 165 | 175 | 66 | 0.634 | 0.401 | 0.546 | -7.487 | 23.0 | 0.524 | 0.314 |
+| subúmido seco | SAB_V2 (T2) | 50 | 932 | 739 | 886 | 147 | 19.9 | 163 | 206 | 145 | 0.545 | 0.297 | -0.424 | -10.726 | 20.9 | 0.440 | -1.396 |
+| subúmido úmido | atual (SAB_V1) | 273 | 5054 | 805 | 978 | 173 | 21.5 | 179 | 192 | 84 | 0.505 | 0.256 | 0.456 | -4.949 | 22.9 | 0.566 | 0.417 |
+| subúmido úmido | SAB_V2 (T2) | 273 | 5054 | 805 | 944 | 139 | 17.3 | 159 | 197 | 139 | 0.443 | 0.196 | 0.108 | -5.232 | 17.2 | -0.018 | -1.135 |
+| úmido | atual (SAB_V1) | 166 | 3056 | 850 | 1009 | 158 | 18.6 | 194 | 216 | 147 | 0.428 | 0.183 | 0.191 | -0.791 | 22.8 | 0.553 | 0.370 |
+| úmido | SAB_V2 (T2) | 166 | 3056 | 850 | 938 | 87 | 10.2 | 143 | 172 | 149 | 0.594 | 0.352 | 0.578 | -0.144 | 15.1 | -0.041 | -0.509 |
+| muito úmido | atual (SAB_V1) | 8 | 154 | 1155 | 1046 | -109 | -9.4 | 204 | 219 | 190 | 0.930 | 0.865 | 0.373 | 0.370 | 17.7 | 0.291 | 0.262 |
+| muito úmido | SAB_V2 (T2) | 8 | 154 | 1155 | 934 | -221 | -19.1 | 231 | 276 | 165 | 0.830 | 0.689 | 0.648 | 0.002 | 20.5 | -0.010 | -1.347 |
+
+| Estrato | Valor | n (blocos de 2°) | Métrica | Atual | SAB_V2 | Diferença (IC 95% por blocos) | p (Holm) | Situação |
