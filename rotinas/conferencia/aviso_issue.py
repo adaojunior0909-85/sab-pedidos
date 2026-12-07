@@ -59,6 +59,24 @@ def d37_completo():
     return all(est.get(k, {}).get('situacao') == 'ok' for k in D37_FINAIS)
 
 
+def disparar_fila(so):
+    tok = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
+    if not tok:
+        print('aviso: sem token, fila não disparada', flush=True)
+        return False
+    req = urllib.request.Request(f'https://api.github.com/repos/{REPO}/actions/workflows/rotina_conferencia.yml/dispatches',
+                                 data=json.dumps({'ref': 'validacoes-2', 'inputs': {'so': so}}).encode(), method='POST',
+                                 headers={'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json',
+                                          'Content-Type': 'application/json'})
+    try:
+        urllib.request.urlopen(req, timeout=60).read()
+        print('aviso: fila disparada com so=' + so, flush=True)
+        return True
+    except Exception as x:  # noqa: BLE001
+        comentar(f'❌ Não consegui disparar `{so}` depois do D37 ({x}). Precisa de disparo à mão.')
+        return False
+
+
 def depois_da_tarefa(tid, e):
     """Chamado pela fila depois de cada tarefa. Avisa só falha de tarefa vigiada ou o fim de uma sequência."""
     try:
@@ -80,6 +98,9 @@ def depois_da_tarefa(tid, e):
                         '`pesquisa/resultados_d37/` (A0, P1, P2, M1, U, T4, S, B5, D1). Abra uma conversa com o Claude e '
                         'peça: "verificar o resultado final do D37".'):
                 open(marca, 'w').write(e.get('fim', '') + '\n')
+                # [07/12 ~03h50, "Execute a melhor decisão possível ... rodando no GitHub"] com o D37 inteiro, o D38 §1
+                # refaz a não inferioridade com todos os quadros (só lê arquivos; sem Earth Engine)
+                disparar_fila('d38_quadro_final')
     except Exception as x:  # noqa: BLE001   o aviso nunca derruba a fila
         print('aviso:', x, flush=True)
 
