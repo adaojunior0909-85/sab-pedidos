@@ -9,7 +9,10 @@
  },
  "d37_u_dia": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "07/12 13:41"
+  "situacao": "ok",
+  "inicio": "07/12 13:41",
+  "fim": "07/12 16:02",
+  "minutos": 141,
+  "codigo": 0
  }
 }
