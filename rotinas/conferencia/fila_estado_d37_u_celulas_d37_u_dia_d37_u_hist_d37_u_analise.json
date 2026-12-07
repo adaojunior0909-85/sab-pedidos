@@ -17,7 +17,10 @@
  },
  "d37_u_hist": {
   "tentativas": 3,
-  "situacao": "rodando",
-  "inicio": "07/12 17:20"
+  "situacao": "falhou",
+  "inicio": "07/12 17:20",
+  "fim": "07/12 17:25",
+  "minutos": 5,
+  "codigo": 1
  }
 }
