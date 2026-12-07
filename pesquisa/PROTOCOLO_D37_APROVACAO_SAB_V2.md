@@ -47,7 +47,7 @@ para o recuo, e o B2 não; (c) o O1 não testa correção nenhuma, só mostra co
   MAE, RMSE, ubRMSE, r de Pearson, r², KGE (Kling 2012: r, β = μs/μo, γ = CVs/CVo) e NSE.
 - **Por unidade** (estação, posto, bacia ou ponto) e mediana no estrato: |viés| %, MAE, RMSE, r, KGE, NSE.
 - **Precipitação, também:** detecção de dia com precipitação ≥ 1 mm (POD), alarme falso (FAR) e erro do percentil 99.
-- Escalas: diária e mensal (precipitação e umidade do solo); mensal (escoamento); anual (evapotranspiração real).
+- Escalas: diária e mensal (precipitação e umidade do solo; e, pela emenda 10, todas as variáveis do M1); mensal (escoamento); anual (evapotranspiração real).
 - Estratos: Brasil, as 5 regiões, os 5 climas (aridez) e o período (P1: 2000–2012, 2013–2025, 2026; P2: 1961–1990,
   1991–2025).
 
@@ -351,3 +351,25 @@ camadas do solo de 5 cm e 95 cm desde a 4.3; forçantes da 4.3a: MSWX (radiaçã
 4. **H (calor sensível): fora** (o SAB não tem saldo de radiação da superfície; não dá comparação confiável).
 5. Texto da emenda 8, item 5, corrigido pela documentação: a zona das raízes do GLEAM 4.3 vai a 100 cm (5 + 95 cm); o
    principal continua o r das anomalias; o viés passa a ser comparável.
+
+## Emenda 10 (07/12/2026, ~10h05, Brasília): escala mensal no M1, fixada antes de qualquer resultado do M1
+Pedido do responsável (07/12): "Mas isso para todas as variáveis?" (o mensal em todos os períodos, como no P1) e "Sim
+pode fazer". O M1 ainda não rodou (`d37_m1_dados`, `d37_m1_extrair` e `d37_m1_analise` na fila).
+
+**O que entra:**
+1. **Escala mensal no M1**, além da diária, com os mesmos períodos (2000–2012, 2013–2025, 2026, 2000–2026) e os mesmos
+   estratos (Brasil, 5 regiões, 5 climas e, na precipitação, sem as marcadas da emenda 7 do D35). As variáveis são as
+   temperaturas máxima e mínima do ar, a umidade relativa do ar, o déficit de pressão de vapor, a radiação solar, a
+   velocidade do vento a 2 m, a evapotranspiração de referência e a precipitação.
+2. **Só meses completos:** todos os dias do mês com a estação e o SAB, depois do controle de qualidade e do
+   deslocamento do dia.
+   - Precipitação e ETo: total do mês.
+   - Demais variáveis: média do mês.
+3. **Métricas:** as mesmas da diária. A r das anomalias é calculada sem o ciclo do ano (média do mesmo mês na própria
+   estação).
+4. **Por estação:** exige ≥ 12 meses (≥ 6 em 2026).
+5. **IC por blocos e Holm:** continuam sobre o viés mediano diário. Na média do mês, o viés é o mesmo; no total do mês,
+   é o diário × dias.
+6. **Teste sintético antes:** mês completo entra, mês com um dia faltando sai, total e média corretos, anomalia sem o
+   ciclo (`D37M1_SINTETICO=1`).
+7. Nada mais muda no M1. A escala diária fica igual, porque o código só foi reorganizado.

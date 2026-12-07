@@ -194,19 +194,76 @@ def melhor_desloc(t, v):
     return best, rb
 
 
-def por_estacao(t, v):
+def por_estacao(t, v, minimo=(365, 150), min_anom=60):
+    """Métricas por estação. minimo = (pares exigidos no histórico, em 2026); diário (365, 150), mensal (12, 6)."""
     linhas = []
     for c, g in t.groupby('codigo'):
         e, s = g[f'{v}_e'].to_numpy(float), g[f'{v}_s'].to_numpy(float)
         ok = np.isfinite(e) & np.isfinite(s)
-        if ok.sum() < (150 if g.data.dt.year.min() == 2026 else 365):
+        if ok.sum() < (minimo[1] if g.data.dt.year.min() == 2026 else minimo[0]):
             continue
         m = D37.metricas_pares(e[ok], s[ok])
         ae, as_ = g.ae.to_numpy(float)[ok], g['as'].to_numpy(float)[ok]
         k = np.isfinite(ae) & np.isfinite(as_)
         linhas.append({'codigo': c, **m.to_dict(),
-                       'r_anom': float(np.corrcoef(ae[k], as_[k])[0, 1]) if k.sum() > 60 else np.nan})
+                       'r_anom': float(np.corrcoef(ae[k], as_[k])[0, 1]) if k.sum() > min_anom else np.nan})
     return pd.DataFrame(linhas)
+
+
+SOMA = ('chuva', 'eto')                                       # na escala mensal: total do mês; as demais: média do mês
+
+
+def mensal_tab(t, v):
+    """Emenda 10: escala mensal por estação, só nos meses completos (todos os dias do mês com estação e SAB, depois
+    do controle de qualidade e do deslocamento do dia). Precipitação e ETo: total do mês; demais: média do mês.
+    Anomalia mensal = valor − média do mesmo mês do ano na própria estação (ciclo do ano retirado)."""
+    x = t[['codigo', 'data', f'{v}_e', f'{v}_s']].dropna().copy()
+    if x.empty:
+        return x.assign(ae=np.nan, **{'as': np.nan})
+    x['mes'] = x.data.dt.to_period('M')
+    g = x.groupby(['codigo', 'mes'])
+    m = g[[f'{v}_e', f'{v}_s']].agg('sum' if v in SOMA else 'mean')
+    m['dias'] = g.size()
+    m = m.reset_index()
+    m = m[m.dias.to_numpy() == m.mes.dt.days_in_month.to_numpy()].copy()
+    m['data'] = m.mes.dt.to_timestamp()
+    mm = m.data.dt.month
+    m['ae'] = m[f'{v}_e'] - m.groupby(['codigo', mm])[f'{v}_e'].transform('mean')
+    m['as'] = m[f'{v}_s'] - m.groupby(['codigo', mm])[f'{v}_s'].transform('mean')
+    return m.drop(columns=['mes', 'dias']).reset_index(drop=True)
+
+
+def grupos_de(tp, pe, meta, v, marcadas, extras=True):
+    grupos = [('Brasil', tp, pe)] + [(r, tp[tp.codigo.isin(meta.codigo[meta.regiao == r])], pe[pe.regiao == r])
+                                     for r in D37.REG] + \
+             [(c, tp[tp.codigo.isin(meta.codigo[meta.clima == c])], pe[pe.clima == c]) for c in D37.CLIMAS]
+    if extras and 'alt_pixel' in meta:
+        dalt = (meta.alt - meta.alt_pixel).abs()
+        for nm, sel in (('|Δ altitude| < 100 m', dalt < 100), ('100–300 m', dalt.between(100, 300)), ('> 300 m', dalt > 300)):
+            cs = meta.codigo[sel]
+            grupos.append((nm, tp[tp.codigo.isin(cs)], pe[pe.codigo.isin(cs)]))
+    if extras and 'proprio' in meta:
+        cs = meta.codigo[meta.proprio == 0]
+        grupos.append(('pixel preenchido (litoral)', tp[tp.codigo.isin(cs)], pe[pe.codigo.isin(cs)]))
+    if v == 'chuva':
+        grupos.append((f'sem as {len(marcadas)} marcadas (D35 em. 7)', tp[~tp.codigo.isin(marcadas)], pe[~pe.codigo.isin(marcadas)]))
+    return grupos
+
+
+def linhas_grupos(per, grupos, v, escala, L, R, min_par=30, min_anom=60):
+    for gnome, x, px in grupos:
+        ok = x[f'{v}_e'].notna() & x[f'{v}_s'].notna()
+        if ok.sum() < min_par or px.empty:
+            continue
+        m = D37.metricas_pares(x.loc[ok, f'{v}_e'], x.loc[ok, f'{v}_s'])
+        k = ok & x.ae.notna() & x['as'].notna()
+        ra = float(np.corrcoef(x.ae[k], x['as'][k])[0, 1]) if k.sum() > min_anom else np.nan
+        vies = f'{m.vies:+.2f} ({m.vies_pct:+.1f}%)' if v in REL else f'{m.vies:+.2f}'
+        L.append(f'| {per} | {gnome} | {len(px)} | {int(m.n):,} | {m.media_obs:.2f} | {m.media_sab:.2f} | {vies} | '
+                 f'{m.mae:.2f} | {m.rmse:.2f} | {m.r:.3f} | {ra:.3f} | {m.kge:.3f} | '
+                 f'{px.vies.median():+.2f} / {px.r.median():.3f} / {px.kge.median():.3f} |')
+        R.append({'variavel': v, 'escala': escala, 'periodo': per, 'estrato': gnome, 'estacoes': len(px), **m.to_dict(),
+                  'r_anom': ra, 'vies_med': px.vies.median(), 'r_med': px.r.median(), 'kge_med': px.kge.median()})
 
 
 def analise():
@@ -265,32 +322,7 @@ def analise():
             if tp.empty:
                 continue
             pe = por_estacao(tp, v).merge(meta, on='codigo', how='left')
-            grupos = [('Brasil', tp, pe)] + [(r, tp[tp.codigo.isin(meta.codigo[meta.regiao == r])], pe[pe.regiao == r])
-                                             for r in D37.REG] + \
-                     [(c, tp[tp.codigo.isin(meta.codigo[meta.clima == c])], pe[pe.clima == c]) for c in D37.CLIMAS]
-            if 'alt_pixel' in meta:
-                dalt = (meta.alt - meta.alt_pixel).abs()
-                for nm, sel in (('|Δ altitude| < 100 m', dalt < 100), ('100–300 m', dalt.between(100, 300)), ('> 300 m', dalt > 300)):
-                    cs = meta.codigo[sel]
-                    grupos.append((nm, tp[tp.codigo.isin(cs)], pe[pe.codigo.isin(cs)]))
-            if 'proprio' in meta:
-                cs = meta.codigo[meta.proprio == 0]
-                grupos.append(('pixel preenchido (litoral)', tp[tp.codigo.isin(cs)], pe[pe.codigo.isin(cs)]))
-            if v == 'chuva':
-                grupos.append((f'sem as {len(marcadas)} marcadas (D35 em. 7)', tp[~tp.codigo.isin(marcadas)], pe[~pe.codigo.isin(marcadas)]))
-            for gnome, x, px in grupos:
-                ok = x[f'{v}_e'].notna() & x[f'{v}_s'].notna()
-                if ok.sum() < 30 or px.empty:
-                    continue
-                m = D37.metricas_pares(x.loc[ok, f'{v}_e'], x.loc[ok, f'{v}_s'])
-                k = ok & x.ae.notna() & x['as'].notna()
-                ra = float(np.corrcoef(x.ae[k], x['as'][k])[0, 1]) if k.sum() > 60 else np.nan
-                vies = f'{m.vies:+.2f} ({m.vies_pct:+.1f}%)' if v in REL else f'{m.vies:+.2f}'
-                L.append(f'| {per} | {gnome} | {len(px)} | {int(m.n):,} | {m.media_obs:.2f} | {m.media_sab:.2f} | {vies} | '
-                         f'{m.mae:.2f} | {m.rmse:.2f} | {m.r:.3f} | {ra:.3f} | {m.kge:.3f} | '
-                         f'{px.vies.median():+.2f} / {px.r.median():.3f} / {px.kge.median():.3f} |')
-                R.append({'variavel': v, 'periodo': per, 'estrato': gnome, 'estacoes': len(px), **m.to_dict(), 'r_anom': ra,
-                          'vies_med': px.vies.median(), 'r_med': px.r.median(), 'kge_med': px.kge.median()})
+            linhas_grupos(per, grupos_de(tp, pe, meta, v, marcadas), v, 'diária', L, R)
             # estações do ano (Brasil)
             for est_, meses in (('DJF', (12, 1, 2)), ('MAM', (3, 4, 5)), ('JJA', (6, 7, 8)), ('SON', (9, 10, 11))):
                 x = tp[tp.data.dt.month.isin(meses)]
@@ -308,6 +340,18 @@ def analise():
                                                               blocos=D37.blocos_de(pe2))
                 Q.append({'variavel': v, 'periodo': per, 'vies_mediano': mud, 'ic_lo': lo, 'ic_hi': hi, 'p': pv,
                           'estacoes': n, 'blocos': nb})
+        # emenda 10 (07/12/2026): escala mensal, mesmos períodos e estratos
+        tm = mensal_tab(t, v)
+        un_m = 'mm/mês' if v in SOMA else un
+        L += ['', f'### {nome}: escala mensal ({"total" if v in SOMA else "média"} do mês, {un_m}; só meses completos; emenda 10)', '',
+              f'| Período | Estrato | Estações | Meses | Média da estação | Média do SAB | Viés{" (%)" if v in REL else ""} | MAE | RMSE | r | r das anomalias | KGE | Mediana por estação: viés / r / KGE |',
+              '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+        for per, (a0_, a1) in PERIODOS.items():
+            tp = tm[tm.data.dt.year.between(a0_, a1)]
+            if tp.empty:
+                continue
+            pe = por_estacao(tp, v, minimo=(12, 6), min_anom=12).merge(meta, on='codigo', how='left')
+            linhas_grupos(per, grupos_de(tp, pe, meta, v, marcadas), v, 'mensal', L, R, min_par=12, min_anom=12)
         L.append('')
     Q = pd.DataFrame(Q)
     if len(Q):
@@ -345,7 +389,18 @@ def sintetico():
     assert lag == -1 and r > 0.99, (lag, r)     # SAB adiantado 1 dia: compara com o dia anterior
     ae = anomalia(t, 'tmax_e')
     assert abs(np.nanmean(ae)) < 0.2 and np.nanstd(ae) < 2.0, (np.nanmean(ae), np.nanstd(ae))
-    print('D37 M1 sintético: ok (controle de qualidade, deslocamento do dia, anomalias)', flush=True)
+    # emenda 10: mês completo entra (total ou média), mês com 1 dia faltando sai; anomalia mensal sem o ciclo
+    dd = pd.date_range('2001-01-01', '2002-12-31')
+    tt = pd.DataFrame({'codigo': 'X', 'data': dd, 'chuva_e': 1.0, 'chuva_s': 2.0, 'tmax_e': 30.0, 'tmax_s': 31.0})
+    tt.loc[40, 'chuva_s'] = np.nan                          # fevereiro de 2001 incompleto
+    mc = mensal_tab(tt, 'chuva')
+    assert len(mc) == 23 and np.allclose(mc.chuva_e[mc.data == '2001-01-01'], 31) and \
+        np.allclose(mc.chuva_s[mc.data == '2001-03-01'], 62) and not (mc.data == '2001-02-01').any(), mc.head()
+    mt = mensal_tab(tt, 'tmax')
+    assert len(mt) == 24 and np.allclose(mt.tmax_e, 30) and np.allclose(mt.tmax_s, 31) and np.allclose(mt.ae, 0)
+    pe = por_estacao(mc.assign(chuva_s=mc.chuva_s * 1.1), 'chuva', minimo=(12, 6), min_anom=12)
+    assert len(pe) == 1 and abs(pe.vies.iloc[0] - (2.2 * 31 - 31)) < 3, pe
+    print('D37 M1 sintético: ok (controle de qualidade, deslocamento do dia, anomalias, escala mensal)', flush=True)
 
 
 if __name__ == '__main__':
