@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 07/12/2026 05:13, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 07/12/2026 07:06, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -88,6 +88,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d37_s | `d37_u_celulas_d37_s_extrair_d37_s` | ✅ ok | 07/12 04:20 | / temperatura da folha / GLDAS 2.1 (superfície) / 2001–2025 / muito úmido / 683 / -0.26 / 0.66 / 0.716 / 0.512 / |
 | d37_s_extrair | `d37_u_celulas_d37_s_extrair_d37_s` | ❌ falhou | 07/12 04:19 | ee.ee_exception.EEException: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1. |
 | d37_t4 | `d37_mod16_d37_t4` | ✅ ok | 07/12 02:44 | / região / Centro-Oeste / 59 (20) / r / 0.563 / 0.437 / -0.126 (-0.252 a +0.013) / 0.264 / aviso / |
+| d37_t5 | `d37_gleam_d37_t5` | ✅ ok | 07/12 06:07 | / Estrato / Valor / n (blocos de 2°) / Métrica / Atual / SAB_V2 / Diferença (IC 95% por blocos) / p (Holm) / Situação / |
 | d37_u_celulas | `d37_u_celulas_d37_s_extrair_d37_s` | ✅ ok | 07/12 01:58 | ✅ 7841 células de 3×3 pixels com dado |
 | d38_qc | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §3: 22 reprovadas; resultado em pesquisa/resultados_d38/QC_ESTACOES.md |
 | d38_quadro | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §1: 14 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
