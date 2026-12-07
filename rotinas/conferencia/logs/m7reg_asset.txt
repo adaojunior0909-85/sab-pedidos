@@ -1,0 +1,126 @@
+
+===== 06/12/2026 19:55 (Brasília), tentativa 1 =====
+código: commit 184c54e61d5918194fc1588c0be4bd702c345007 | earthengine-api 1.7.51 | Python 3.12.16
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+06/12/2026 19:55: 0 de 11 meses prontos
+   enviado M7REG_2026_01
+06/12/2026 19:58: 0 de 11 meses prontos
+06/12/2026 20:00: 0 de 11 meses prontos
+06/12/2026 20:02: 0 de 11 meses prontos
+06/12/2026 20:04: 0 de 11 meses prontos
+06/12/2026 20:07: 0 de 11 meses prontos
+06/12/2026 20:09: 0 de 11 meses prontos
+06/12/2026 20:11: 0 de 11 meses prontos
+06/12/2026 20:13: 0 de 11 meses prontos
+06/12/2026 20:16: 0 de 11 meses prontos
+06/12/2026 20:18: 0 de 11 meses prontos
+06/12/2026 20:20: 0 de 11 meses prontos
+06/12/2026 20:22: 0 de 11 meses prontos
+06/12/2026 20:25: 0 de 11 meses prontos
+06/12/2026 20:27: 0 de 11 meses prontos
+06/12/2026 20:29: 0 de 11 meses prontos
+06/12/2026 20:31: 0 de 11 meses prontos
+06/12/2026 20:33: 0 de 11 meses prontos
+06/12/2026 20:36: 0 de 11 meses prontos
+06/12/2026 20:38: 0 de 11 meses prontos
+06/12/2026 20:40: 0 de 11 meses prontos
+06/12/2026 20:42: 0 de 11 meses prontos
+06/12/2026 20:45: 0 de 11 meses prontos
+06/12/2026 20:47: 0 de 11 meses prontos
+06/12/2026 20:49: 0 de 11 meses prontos
+06/12/2026 20:51: 0 de 11 meses prontos
+06/12/2026 20:53: 0 de 11 meses prontos
+06/12/2026 20:56: 0 de 11 meses prontos
+06/12/2026 20:58: 0 de 11 meses prontos
+06/12/2026 21:00: 0 de 11 meses prontos
+06/12/2026 21:02: 0 de 11 meses prontos
+06/12/2026 21:04: 0 de 11 meses prontos
+06/12/2026 21:06: 0 de 11 meses prontos
+06/12/2026 21:09: 0 de 11 meses prontos
+06/12/2026 21:11: 0 de 11 meses prontos
+06/12/2026 21:13: 0 de 11 meses prontos
+06/12/2026 21:15: 0 de 11 meses prontos
+06/12/2026 21:17: 0 de 11 meses prontos
+06/12/2026 21:19: 0 de 11 meses prontos
+06/12/2026 21:22: 0 de 11 meses prontos
+06/12/2026 21:24: 0 de 11 meses prontos
+06/12/2026 21:26: 0 de 11 meses prontos
+06/12/2026 21:28: 0 de 11 meses prontos
+06/12/2026 21:30: 0 de 11 meses prontos
+06/12/2026 21:32: 0 de 11 meses prontos
+06/12/2026 21:34: 0 de 11 meses prontos
+06/12/2026 21:37: 0 de 11 meses prontos
+06/12/2026 21:39: 0 de 11 meses prontos
+06/12/2026 21:41: 0 de 11 meses prontos
+06/12/2026 21:43: 0 de 11 meses prontos
+06/12/2026 21:45: 0 de 11 meses prontos
+06/12/2026 21:47: 0 de 11 meses prontos
+06/12/2026 21:50: 0 de 11 meses prontos
+06/12/2026 21:52: 0 de 11 meses prontos
+06/12/2026 21:54: 0 de 11 meses prontos
+06/12/2026 21:56: 0 de 11 meses prontos
+06/12/2026 21:58: 0 de 11 meses prontos
+06/12/2026 22:00: 0 de 11 meses prontos
+06/12/2026 22:03: 0 de 11 meses prontos
+06/12/2026 22:05: 0 de 11 meses prontos
+06/12/2026 22:07: 0 de 11 meses prontos
+06/12/2026 22:09: 0 de 11 meses prontos
+06/12/2026 22:11: 0 de 11 meses prontos
+06/12/2026 22:13: 0 de 11 meses prontos
+06/12/2026 22:16: 0 de 11 meses prontos
+06/12/2026 22:18: 0 de 11 meses prontos
+06/12/2026 22:20: 0 de 11 meses prontos
+06/12/2026 22:22: 0 de 11 meses prontos
+06/12/2026 22:24: 0 de 11 meses prontos
+06/12/2026 22:26: 0 de 11 meses prontos
+06/12/2026 22:29: 0 de 11 meses prontos
+06/12/2026 22:31: 0 de 11 meses prontos
+06/12/2026 22:33: 0 de 11 meses prontos
+06/12/2026 22:35: 0 de 11 meses prontos
+06/12/2026 22:37: 0 de 11 meses prontos
+06/12/2026 22:39: 0 de 11 meses prontos
+06/12/2026 22:42: 0 de 11 meses prontos
+06/12/2026 22:44: 0 de 11 meses prontos
+06/12/2026 22:46: 0 de 11 meses prontos
+06/12/2026 22:48: 0 de 11 meses prontos
+06/12/2026 22:50: 0 de 11 meses prontos
+06/12/2026 22:53: 0 de 11 meses prontos
+06/12/2026 22:55: 0 de 11 meses prontos
+06/12/2026 22:57: 0 de 11 meses prontos
+06/12/2026 22:59: 0 de 11 meses prontos
+06/12/2026 23:01: 0 de 11 meses prontos
+06/12/2026 23:03: 0 de 11 meses prontos
+06/12/2026 23:06: 0 de 11 meses prontos
+06/12/2026 23:08: 0 de 11 meses prontos
+06/12/2026 23:10: 0 de 11 meses prontos
+06/12/2026 23:12: 0 de 11 meses prontos
+06/12/2026 23:14: 0 de 11 meses prontos
+06/12/2026 23:18: 0 de 11 meses prontos
+06/12/2026 23:20: 0 de 11 meses prontos
+06/12/2026 23:22: 0 de 11 meses prontos
+06/12/2026 23:24: 0 de 11 meses prontos
+06/12/2026 23:27: 0 de 11 meses prontos
+06/12/2026 23:29: 0 de 11 meses prontos
+06/12/2026 23:31: 0 de 11 meses prontos
+06/12/2026 23:33: 0 de 11 meses prontos
+06/12/2026 23:35: 0 de 11 meses prontos
+06/12/2026 23:38: 0 de 11 meses prontos
+06/12/2026 23:40: 0 de 11 meses prontos
+06/12/2026 23:42: 0 de 11 meses prontos
+06/12/2026 23:44: 0 de 11 meses prontos
+06/12/2026 23:46: 0 de 11 meses prontos
+06/12/2026 23:48: 0 de 11 meses prontos
+06/12/2026 23:51: 0 de 11 meses prontos
+06/12/2026 23:53: 0 de 11 meses prontos
+06/12/2026 23:55: 0 de 11 meses prontos
+06/12/2026 23:57: 0 de 11 meses prontos
+06/12/2026 23:59: 0 de 11 meses prontos
+Falhou: {'M7REG_2026_01': 'Execution failed; out of memory.'}
