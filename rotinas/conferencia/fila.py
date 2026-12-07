@@ -529,6 +529,12 @@ TAREFAS += [
     {'id': 'gleam_sonda', 'nome': 'GLEAM: entrar no SFTP e listar as pastas (só lista, nada baixa)',
      'cmd': PY + ['pesquisa/sab_v2/gleam_sonda.py'], 'min': 10, 'so_disparo': True, 'sem_vez': True,
      'resultado': 'pesquisa/resultados_d37/GLEAM_SONDA.md'},
+    # [06/12 22h20, "Pode release e rastreabilidade" do responsável] manifesto com SHA-256 e cópia permanente (Releases)
+    {'id': 'rastro_drive', 'nome': 'Rastreabilidade: ZIPs do INMET (Drive, só leitura) com SHA-256 na Release bruto-inmet',
+     'cmd': PY + ['pesquisa/rastro_tarefas.py', 'drive'], 'min': 300, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
+     'resultado': 'pesquisa/rastro/manifesto_inmet.jsonl'},
+    {'id': 'rastro_pacotes', 'nome': 'Rastreabilidade: retrato dos artefatos grandes-* (SHA-256) na Release pacotes-<data>',
+     'cmd': PY + ['pesquisa/rastro_tarefas.py', 'pacotes'], 'min': 330, 'so_disparo': True, 'sem_vez': True},
     {'id': 'gleam_docs', 'nome': 'GLEAM: ler README, Log e atributos das variáveis (só lê)',
      'cmd': PY + ['pesquisa/sab_v2/gleam_sonda.py', 'docs'], 'min': 10, 'so_disparo': True, 'sem_vez': True,
      'resultado': 'pesquisa/resultados_d37/GLEAM_DOCS.md'},

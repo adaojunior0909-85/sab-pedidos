@@ -27,6 +27,7 @@ for p in (RAIZ, PESQ, AQUI, os.path.join(PESQ, 'chuva'), os.path.join(PESQ, 'sol
     sys.path.insert(0, p)
 import d37_aprovacao as D37  # noqa: E402
 import d37_resto as R  # noqa: E402
+import rastro  # noqa: E402
 
 GRANDES = os.path.join(RAIZ, 'grandes', 'd37_resto')
 PASTA = os.path.join(GRANDES, 'gleam')
@@ -109,6 +110,21 @@ def ler_nc(arq, var):
         return da[dl].values, da[do].values, v, da.attrs.get('units', '')
 
 
+def recortar(origem, saida, sha_orig, remoto):
+    """Recorte do Brasil (CAIXA), sem nenhuma conta: os valores e os atributos do arquivo original, comprimidos."""
+    import xarray as xr
+    with xr.open_dataset(origem, mask_and_scale=False) as ds:
+        dl = [d for d in ds.dims if d.lower().startswith('lat')][0]
+        do = [d for d in ds.dims if d.lower().startswith('lon')][0]
+        la, lo = ds[dl].values, ds[do].values
+        sl = slice(CAIXA[1], CAIXA[0]) if la[0] > la[-1] else slice(CAIXA[0], CAIXA[1])
+        sub = ds.sel({dl: sl, do: slice(CAIXA[2], CAIXA[3])}).load()
+    sub.attrs.update({'recorte_SAB': f'lat {CAIXA[0]}..{CAIXA[1]}, lon {CAIXA[2]}..{CAIXA[3]}; sem alteração dos valores',
+                      'arquivo_original': remoto, 'sha256_original': sha_orig})
+    enc = {v: {'zlib': True, 'complevel': 5} for v in sub.data_vars}
+    sub.to_netcdf(saida, encoding=enc)
+
+
 # ================================================================ baixar (SFTP)
 def _baixar():
     R.restaurar()
@@ -122,7 +138,9 @@ def _baixar():
         print('❌ Faltam os segredos GLEAM_USUARIO/GLEAM_SENHA', flush=True)
         return 1
     os.makedirs(PASTA, exist_ok=True)
-    falta = [(a, suf, vs) for a in ANOS for suf, vs in PARTES if not os.path.exists(os.path.join(PASTA, f'{a}{suf}.csv'))]
+    reg = {(r.get('ano'), r.get('var')) for r in rastro.lidos('gleam') if r.get('tipo') == 'recorte_BR'}
+    falta = [(a, suf, vs) for a in ANOS for suf, vs in PARTES          # [rastreabilidade] recorte guardado e manifesto
+             if not os.path.exists(os.path.join(PASTA, f'{a}{suf}.csv')) or any((a, v) not in reg for v in vs)]
     print(f'   {2 * len(ANOS) - len(falta)} de {2 * len(ANOS)} partes (ano × grupo de variáveis) prontas', flush=True)
     if not falta:
         print('✅ GLEAM por bacia pronto', flush=True)
@@ -155,8 +173,15 @@ def _baixar():
             else:
                 raise RuntimeError(f'GLEAM {var} {ano} não baixou')
             mb = os.path.getsize(local) / 1e6
-            lat, lon, v, un = ler_nc(local, var)
+            orig = rastro.registrar('gleam', VERSAO, f'sftp://{HOST}:{PORTA}/{remoto}', local, tipo='original', ano=ano, var=var)
+            rec = os.path.join(tmp, f'GLEAM_{VERSAO}_MO_{var}_{ano}_recorte_BR.nc')
+            recortar(local, rec, orig['sha256'], remoto)
             os.remove(local)
+            rastro.registrar('gleam', VERSAO, f'recorte {CAIXA} de sftp://{HOST}:{PORTA}/{remoto}', rec,
+                             guardar_como=os.path.basename(rec), tag=f'bruto-gleam-{VERSAO}', tipo='recorte_BR', ano=ano,
+                             var=var, sha256_original=orig['sha256'])
+            lat, lon, v, un = ler_nc(rec, var)
+            os.remove(rec)
             unidades[var] = un
             if var in FLUXOS:
                 v = para_mm_mes(v, un, ano)
