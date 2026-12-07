@@ -1,5 +1,7 @@
 # Passagem para a próxima conversa (06/12/2026, ~22h15 Brasília) — LEIA PRIMEIRO
 
+> **Atualização 07/12 02h55:** leia antes `registro/SAB_V2_DECISOES.md` (decisões do V2 e situação da fila na madrugada; o GLEAM não estava rodando às 22h10, só começou às ~02h25).
+
 Pedido do responsável (06/12, ~22h05): "Atualize tudo no GitHub inclusive toda essa nossa conversa de hoje para que a
 outra conta consiga auditar tudo que foi feito. Que após isso irei começar uma nova chamada para economizar tokens,
 então preciso de tudo bem detalhado para não perder informações".

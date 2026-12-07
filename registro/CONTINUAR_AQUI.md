@@ -1,5 +1,12 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 🧭 07/12 02h55: DECISÕES DO SAB_V2 — leia primeiro `registro/SAB_V2_DECISOES.md`
+Tudo do V2 num lugar: o que já foi decidido (com data e palavras do responsável), o que falta decidir com resultado
+pronto (umidade do solo e degrau de 2015, D10, F2w no histórico, 28 estações, V1.9, EQM da K19, divisão do escoamento,
+formato e armazenamento, V1.8 diária, vigia), o que espera a fila (A0, P1/P2, M1, U, T4, T5, S, B5, D1, M7reg, F1–F3,
+D8) e a construção. Madrugada de 07/12: A0 e M7reg refeitos em pedaços (Earth Engine sem memória), B5 corrigido, GLEAM
+disparado (nunca tinha começado). Conversa: `registro/conversas/CONVERSA_2026-12-07.md`.
+
 ## 🌙 06/12 22h15: PASSAGEM DA NOITE — leia primeiro `registro/PASSAGEM_2026-12-06_NOITE.md`
 Tudo o que foi feito na noite de 06/12 (T5 e emenda 9 do D37 com o GLEAM 4.3a, rastreabilidade com Releases e manifestos
 SHA-256, rodadas presas na fila, horários conferidos pelos commits) e a conversa inteira em

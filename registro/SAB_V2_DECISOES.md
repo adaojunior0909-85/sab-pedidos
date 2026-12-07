@@ -1,0 +1,144 @@
+# SAB_V2: o que já foi decidido, o que falta decidir e o que espera resultado (07/12/2026, ~02h50 Brasília)
+
+Pedido do responsável (07/12, 02h29): "Para o V2 então quais foram todas as decisões já tomadas, quais tem que ser
+analisadas e tomadas e o que dependerá de outros resultados para finalizarmos. Atualize tudo no GitHub que quero seguir
+em outra nova pesquisa para economizar tokens, então tudo seja bem detalhado para não se perder nada".
+
+**Leia este arquivo primeiro numa conversa nova.** Ele junta o que estava espalhado em `registro/FALTA_SAB_V2.md`,
+`registro/COMPARATIVO_TRATAMENTOS_2026-12-04.md`, `registro/RELATORIO_UNICO_2026-12-04.md`, `pesquisa/PLANO_SAB_V2.md`,
+`pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md`, `pesquisa/resultados_d37/RESUMO_SAB_V2.md`, `registro/PASSAGEM_2026-12-06.md`
+e `registro/PASSAGEM_2026-12-06_NOITE.md`. Cada linha diz de onde vem. **Regra 0 continua:** sem um "pode" do responsável
+na conversa, só ler, conferir e relatar.
+
+O que é o SAB_V2 (decisão de 30/11/2026, `pesquisa/PLANO_SAB_V2.md`): o histórico corrigido de **1961 até hoje**,
+gravado num asset **novo e paralelo** (`SAB_V2`), com todas as correções aprovadas, auditado antes de valer. O SAB_V1
+(1961–2025) **nunca é regravado**. Nada do SAB_V2 foi gravado até agora; os testes de gravação vão só para a área de
+simulação `SAB_SIM` (Earth Engine, projeto `clima-492922`).
+
+---
+
+## A. Decisões já tomadas (com a data e as palavras do responsável)
+
+### A1. Regras do projeto que valem para o SAB_V2
+| Decisão | Quando | Fonte |
+|---|---|---|
+| SAB_V2 paralelo, de 1961 até hoje, com todas as correções aprovadas; SAB_V1 1961–2025 nunca regravado | 30/11 ("Preciso que faça em toda parte histórica também todas essas correções") | `pesquisa/PLANO_SAB_V2.md` |
+| Só limites físicos (sem "cortes" estatísticos) | 30/11 | `PLANO_SAB_V2.md`, seção "Regra: só limites físicos" |
+| Sempre o período mais longo de cada referência; custo e tempo não decidem | 30/11 ("quanto mais robusto melhor, indiferente se irá demorar") | `PLANO_SAB_V2.md` |
+| Decisão pelo quadro de evidências (D35), não por régua de passar/não passar | 01/12 | `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md` (emendas 1 a 8) |
+| Teste de aprovação do SAB_V2 (D37): atual × V2, todas as métricas, do histórico à previsão, todas as variáveis | 06/12 16h25 | `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` |
+| D37 emenda 1 (cada variável em 1961–1980, 1981–2000, 2001–2025, 2026 e previsão; "pronta" só se for pronta em todos os períodos com verdade) | 06/12 16h40 | protocolo D37 |
+| D37 emenda 2 (20 variáveis, todas as fontes, alinhamento de pixel e de dia; C891 "CRIOSFERA" fora) | 06/12 ~17h ("Pode") | protocolo D37 |
+| D37 emenda 3: **troca das fontes como regra do V2** (previsão GFS → ERA5-Land → BR-DWGD); ao trocar, refazer o teste no BR-DWGD e conferir o degrau | 06/12 18h05 ("faça o que for preciso") | protocolo D37 |
+| D37 emenda 4: estatística rigorosa (blocos espaciais de 2°, Holm, ETS, ETCCDI...) | 06/12 18h05 | protocolo D37 |
+| D37 emenda 5: o máximo de dados e o período mais longo de cada fonte | 06/12 18h05 | protocolo D37 |
+| D37 emenda 6: T4, S1/S2, B5 e D1 fixados antes de rodar; tudo roda no GitHub | 06/12 19h00 | protocolo D37 |
+| D37 emenda 7: cobertura por variável e **regra mais rigorosa para qualquer correção nova** que os resultados pedirem | 06/12 20h55 | protocolo D37, seção B |
+| D37 emendas 8 e 9: T5 com o GLEAM 4.3a (transpiração, ET real e partes, umidade do solo 5 e 95 cm, Ep, Ep_rad, Ep_aero, S) | 06/12 21h23 e 21h36 ("Pode t5", "Pode emenda 9") | protocolo D37 |
+| Rastreabilidade: manifestos SHA-256 + cópias brutas em Releases do GitHub (não vencem) | 06/12 21h50 ("Pode release e rastreabilidade") | `registro/MAPA_DOS_DADOS.md`, `pesquisa/rastro/` |
+| Dicionário: "precipitação", nunca "chuva" (coluna `Precipitacao_Efetiva_mm`) | 06/12 ~16h (PR #32 juntado) | topo do `CONTINUAR_AQUI.md` |
+| Uma tarefa do Earth Engine por vez na fila | 04/12 23h00 | `RETOMADA_POS_E5.md` |
+| Sem conferências automáticas do Claude; avisar só em falha ou conclusão (issue #25) | 04/12 22h14 | topo do `CONTINUAR_AQUI.md` |
+
+### A2. Correções que entram no SAB_V2 (decididas)
+| Variável | Correção | Resultado que sustentou | Quando | Fonte |
+|---|---|---|---|---|
+| precipitação | V1.8 revista: fator por região (C3, janela de 5 anos) | 2026 −9,6% no Brasil corrigido; D32 confirma no Sul × ANA | 30/11 (pacote V1.8); **gravada no SAB_V1 de 2026 em 04/12 16h40** | `PLANO_SAB_V2.md`; `AUDITORIA_PROJETO.md` |
+| precipitação | **F2w** (fusão com pluviômetros: metade F0, metade F2) | \|viés\| mensal 10,1% → 8,6% (−1,4 ponto, IC −2,2 a −0,8); detecção 80,8% → 87,5%; correlação diária 0,433 → 0,593; sem veto regional | 04/12 12h41 | `COMPARATIVO_TRATAMENTOS_2026-12-04.md` §1 |
+| precipitação (extremos) | **X7reg** (N QMfc90, NE QMfc95, CO QMc95, SE QMfc95, Sul QMc95), substitui o LOCI95c | erro do p99 37,2% → 21,7% (−15,5 pontos, IC −17,3 a −13,8); \|viés\| mensal 9,8% → 9,9% (neutro) | 04/12 12h41 | idem |
+| precipitação do Sul | **λ = 0** (Sul sem o fator da V1.8) | automáticas 16,6% → 8,0%; ANA neutro (15,5% → 17,1%) — as redes discordam | 04/12 10h42 (vai na **V1.9**, que ainda pede "pode") | `COMPARATIVO...` §3 e §7 |
+| radiação solar | Norte × 0,941 (D6) | estações 2026 Norte +6% | 30/11 | `PLANO_SAB_V2.md` |
+| velocidade do vento a 2 m | Nordeste × 0,825 (D6); **nenhum tratamento novo** (W7 não passou) | os fatores de uma metade erram na outra (CO +12% → −51%) | 30/11 e 04/12 | `COMPARATIVO...` §4 |
+| evapotranspiração de referência | refeita com as correções (N × 0,928, NE × 0,923) | 2026 N +5,5%, NE +8,7% | 30/11 | `PLANO_SAB_V2.md` |
+| evapotranspiração real | ≤ evapotranspiração de referência (2026); **T2** (por bacia e ano) | \|viés\| 11,2% → 5,5% (2020–2025); 10,7% → 4,7% (1961–1979); 8,1% → 4,1% (2001–2018) | 01/12 (D24) e 04/12 | `RESUMO_SAB_V2.md` |
+| escoamento superficial | **E3** (D9: nunca acima da precipitação) | KGE 0,31 → 0,35 | 30/11 | `PLANO_SAB_V2.md` |
+| escoamento subsuperficial | **R2** (D11: fator limitado a [0,5; 2]; escada contínua no semiárido) | com o E3, total × rios KGE 0,35 → 0,44; viés −36% → −17% | 30/11 | idem |
+| escoamento total | **M2r** nas bacias → na grade, **M7reg** (N e Sul M2g; CO e SE M2s; NE M0) | KGE 0,00 → 0,67 (1961–1979); 0,14 → 0,70 (2001–2018); 0,13 → 0,69 (ANA 2019–2025); 2026 \|viés\| 35,9% → 25,8% | 04/12 21h26 ("pode usar o escoamento por regiao"): **só no SAB_SIM**; entrar no V2 depende do relatório (ver C) | `COMPARATIVO...` §2; `RESUMO_SAB_V2.md` |
+| umidade volumétrica do solo | **U0b** (D13; o mais simples, empata no ubRMSE 0,054; U0bc é a alternativa se priorizar o \|viés\|) | SMAP 2015–2023 \|viés\| 0,070 → 0,058 m³/m³ | 04/12 | `COMPARATIVO...` §5 |
+
+### A3. O que já ficou de FORA (decidido)
+- F2 em todas as outras formas (F2hc, F2oc, F2t, F2h, F7reg); M2 sem limite na grade (`m2_pixels` não passou: 12,0% dos
+  pixel-meses cortados pela física); U0T/U0Tn; QM/QMf/QMfc puros; LOCI95c (trocado pelo X7reg). Fonte: `RELATORIO_UNICO_2026-12-04.md`
+  e `COMPARATIVO...` §1.
+- D12 M2 "para tudo" e D14 T2 "para tudo" em 30/11 → refeitos pela segunda chance (D24) e pelas emendas do D35.
+- Fusão F0 (30/11) foi substituída pelo F2w (04/12).
+
+---
+
+## B. O que precisa ser analisado e decidido pelo responsável (resultado já existe ou é proposta)
+| # | Assunto | O que há | O que decidir | Onde ler |
+|---|---|---|---|---|
+| B1 | **Umidade do solo no V2** | D37: 2001–2025 "volta ao atual onde há veto: Norte (r), muito úmido (r)"; 2026 "não aprovada" (\|viés\| 0,063 → 0,054 m³/m³, mas neutro no Brasil) | aceitar o U0b só onde não há veto, ou não usar em 2026 | `pesquisa/resultados_d37/RESUMO_SAB_V2.md` |
+| B2 | Umidade do solo: o "degrau de 2015" (SMAP começa em 2015) | resultado pronto, ainda não lido com o responsável | se corrige o degrau e como | `pesquisa/resultados_d13/DEGRAU_2015_VIES_SECO.md` |
+| B3 | **D10: 5 degraus de dados no histórico** (temperaturas, umidade relativa, DPV) | proposta de correção na leitura | aprovar ou não cada degrau | `pesquisa/resultados_d10/ETAPA2.md`, seção "Decisão" |
+| B4 | **F2w no histórico 1961–2025** | o BR-DWGD já é interpolado dos pluviômetros; fundir de novo os mesmos postos pode contar o dado duas vezes. Validado só em 2000–2026 | F2w só em 2026 e na previsão, ou teste próprio no histórico (espera o P2) | `FALTA_SAB_V2.md` 2.1 |
+| B5 | **Tirar as 28 estações marcadas** (21 automáticas, 7 ANA) das medidas | todas com total muito abaixo das vizinhas | aprovar (muda só as tabelas, não a grade) | `COMPARATIVO...` §6 |
+| B6 | **V1.9** do SAB_V1 (Sul λ = 0, Pλ no NE e CO, sem as 28) | testado em `E7_LOCAL.md`, `E8_LOCAL.md` | "pode" para o caminho SAB_SIM → testes → backup → troca | `COMPARATIVO...` §7 |
+| B7 | Motor com o EQM da K19 (temperaturas, umidade relativa, radiação, vento; **não** a precipitação) | conciliar com a K21 (o EQM subiu o viés do vento de +0,085 para +0,107 m/s) | "pode" no sab-motor | topo do `CONTINUAR_AQUI.md` |
+| B8 | Divisão do escoamento total corrigido em superficial e subsuperficial | lacuna achada em 06/12; o B5 (fluxo de base) vai propor a regra | aprovar a regra quando o B5 sair | protocolo D37, emenda 6 |
+| B9 | **Formato e armazenamento do SAB_V2** | estimativa ~240 GB sem compressão (16 bandas, ~24 mil dias, 394 × 394 pixels) | só as bandas que mudam ou um arquivo por ano; conferir a cota do projeto `clima-492922` | `FALTA_SAB_V2.md` §3 |
+| B10 | Previsão: troca ERA5-Land → BR-DWGD está **desligada** no motor (`DATA_LIMITE_PROTECAO = '2025-12-31'`, `CONVERTER_EM_DEFINITIVO = False` em `05b_motor_sab_v1_7_GRAVACAO.py`) | regra escrita na emenda 3; código não mudou | "pode" para ligar no motor quando o BR-DWGD publicar 2026 (depois do teste) | `PASSAGEM_2026-12-06.md` §4 |
+| B11 | V1.8 diária no SAB_V1 (dias novos de 2026 ainda gravados como V1.7 pelo motor) | prova ok em 07/12 01h36: SAB_SIM/V18D_PROVA igual à V18S (diferença 0,00) | "pode gravar" em `rotinas/gravacao/AUTORIZACAO_V18_DIARIO.txt` | `rotinas/conferencia/logs/v18d_prova.txt` |
+| B12 | Vigia da fila manda e-mail a cada 3 h sobre as mesmas 5 rodadas presas | GitHub recusou cancelar (409) e apagar (403) | "pode ajustar o vigia" (avisar uma vez por rodada) | `PASSAGEM_2026-12-06_NOITE.md` |
+
+---
+
+## C. O que depende de resultados que ainda vão sair (fila do GitHub, só leitura salvo o SAB_SIM)
+Situação às 02h50 de 07/12. O aviso final do D37 sai sozinho na **issue #25**; o resumo se refaz sozinho em
+`pesquisa/resultados_d37/RESUMO_SAB_V2.md` (e `registro/RESUMO_SAB_V2.md`).
+
+| Resultado | Cadeia (`inputs[so]`) | Situação | Decide o quê | Sai em |
+|---|---|---|---|---|
+| **A0** alinhamento (pixel, litoral, altitude) | `d37_a0` | refeito em pedaços (07/12 02h06; 250 pixels por consulta, conferência de cada um dos 11.576 pixels); na fila | se as comparações por ponto valem | `pesquisa/resultados_d37/A0_ALINHAMENTO.md` |
+| **P1** precipitação × automáticas 2000–2026; **P2/P2A** × ANA 1961–2025 e média dos postos no pixel | `d37_p1,d37_p2` | esperando a vez | F2w e X7reg no histórico (B4) e antes de 2000; Sul λ = 0 | `P1.*`, `P2.*` |
+| **M1** automáticas, todas as variáveis | `d37_m1_dados,d37_m1_extrair,d37_m1_analise` | esperando | temperaturas, umidade relativa, vento, radiação no V2 | `M1.*` |
+| **U** umidade do solo (SMAP diário, L4, GLDAS; células 3×3, 1961–2026) | `d37_u_celulas,d37_u_dia,d37_u_hist,d37_u_analise` e `..._d37_s_extrair_d37_s` | células prontas (7.841); o resto esperando | B1, B2 e U0b antes de 2015 | `U*.md` |
+| **T4** ET real × GLEAM e MOD16 | `d37_mod16,d37_t4` | rodando | T2 na grade (pixel a pixel) | `T4.md` |
+| **T5** GLEAM 4.3a (transpiração, ET real e partes, umidade 5/95 cm, Ep, S) | `d37_gleam,d37_t5` | **download rodando desde 07/12 ~02h25** (antes nunca tinha começado: ver E) | transpiração e T2 na grade; avisos por região | `T5.md` |
+| **S1/S2** temperaturas do solo e de superfície × MODIS e GLDAS | `d37_u_celulas,d37_s_extrair,d37_s` | esperando | temperaturas do solo e da folha no V2 | `S*.md` |
+| **B5** fluxo de base (Lyne-Hollick, α = 0,925, 3 passadas) | `d37_b5` | corrigido em 07/12 02h28 (erro de nome de coluna); na fila | regra da divisão superficial/subsuperficial (B8) | `B5.md` |
+| **D1** regras físicas das derivadas | `d37_d1` | esperando | amplitude térmica, déficit hídrico, precipitação efetiva | `D1.md` |
+| **M7reg no SAB_SIM** (escoamento por região, 2026 jan–nov) | `m7reg_sonda,m7reg_conferir,m7reg_asset,m7reg_relatorio` | refeito em 5 pedaços por mês (07/12 02h24; 55 pedaços, conferência de sobreposição e cobertura); na fila | **se o M7reg entra no V2** | `pesquisa/resultados_sab_v2/M7REG_SIM.md` e `pesquisa/resultados_sab_v2/m7reg/CONFERENCIA_PEDACOS.md` |
+| **F1–F3** previsão GFS × verdade | coleta `rotina_previsao_v2.yml` (PR #33 juntado em 07/12 00h16) | precisa de ≥ 30 emissões: ~06/01/2027 | previsão no V2 | `rotinas/resultados/previsao_v2/COLETA.md` |
+| **D8** previsão GFS, 14 variáveis | congelado | resultado ~23–26/12 | previsão | relato da `rotina_previsao` (ver `registro/TAREFAS_AGENDADAS.md` §2) |
+| BR-DWGD de 2026 publicado | fora do SAB | sem data | teste das correções no BR-DWGD e degrau ERA5 → BR-DWGD (emenda 3) | — |
+| CEMADEN | tarefa agendada (conta antiga) em 21/12 | — | ampliar a conferência | — |
+
+---
+
+## D. Depois das decisões: construir, conferir, entregar (nada disso existe ainda)
+1. **Script que monta o SAB_V2** na grade, 1961–2026, com todas as correções aprovadas e o mesmo dicionário de bandas.
+2. **Ensaio** em poucos anos (um por década) no SAB_SIM, um pedido por vez, com o tempo estimado de tudo.
+3. **Conferência do V2 montado:** integridade (K17, K19, K26: dias, máscara, limites físicos); degraus no tempo e nas
+   divisas (D26, D28) e nas passagens 2025 → 2026 → previsão; quadro do D35 V1 × V2 por variável, região, clima e década,
+   sempre com o valor e a diferença.
+4. **"Pode gravar"** do responsável para o asset `SAB_V2`.
+5. **Entrega:** rotina de pedidos e painel lendo o V2 (escolher se o usuário pode pedir V1 ou V2); selo de confiança por
+   variável e período (D35, emenda 1, item F); nova versão no Zenodo (DOI) e documentação.
+
+**Ordem sugerida:** B (decisões com resultado pronto) → esperar C (D37 inteiro) → decidir B4, B8, M7reg → D1 a D5.
+
+---
+
+## E. Erros de 06–07/12 a não repetir
+- **Dizer que algo está rodando sem conferir qual rodada é.** Em 07/12 às 02h03 foi dito ao responsável que o GLEAM
+  baixava havia 4h40; a rodada 47722123040 era do `d37_p1,d37_p2` esperando a vez, e o `d37_gleam` nunca tinha começado.
+  Conferir sempre pelo `FILA_SO` no LOG da rodada ou pelo `fila_estado_<cadeia>.json`.
+- **Escrever horário de memória.** Vários horários da auditoria estavam errados; o certo é o do `git log` com
+  `TZ=America/Sao_Paulo`.
+- **Anotar resultado antes de ele sair** (a "cancelada" que o GitHub recusou).
+- **Pedido grande demais ao Earth Engine** ("User memory limit exceeded", "out of memory"): dividir em pedaços com
+  conferência de que nada falta nem se repete (A0 e M7reg, 07/12).
+- **Tarefa com `min` alto demais** nunca roda ("não cabe no tempo deste job"): manter `min` ≤ ~220.
+- Responder só em português, curto, com o valor e a diferença.
+
+---
+
+## F. Onde está cada coisa
+- Conversas inteiras: `registro/conversas/CONVERSA_2026-12-06.md` e `registro/conversas/CONVERSA_2026-12-07.md`.
+- Toda alteração com a autorização: `registro/AUDITORIA_PROJETO.md`.
+- Estado da fila: `registro/PAINEL_FILA.md` (a cada 3 h) e `rotinas/conferencia/fila_estado_*.json`; LOGs em
+  `rotinas/conferencia/logs/<tarefa>.txt`.
+- Dados guardados para sempre: Releases `bruto-inmet` (28 ZIPs do INMET), `pacotes-2026-12-07` (22.113 arquivos, 4,35 GB
+  dos artefatos que venciam em 30 dias), `bruto-gleam-v4.3a` (quando o T5 terminar); manifestos com SHA-256 em
+  `pesquisa/rastro/`; índice em `registro/MAPA_DOS_DADOS.md`. **Rodar `rastro_pacotes` de novo antes de 30/12.**

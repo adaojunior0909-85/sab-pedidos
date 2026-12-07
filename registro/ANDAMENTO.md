@@ -3,6 +3,9 @@
 Atualizado em **02/12/2026, ~15h30 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
+**07/12, 02h55:** decisões do SAB_V2 num só lugar: `registro/SAB_V2_DECISOES.md`. A0 e M7reg em pedaços (Earth Engine sem memória), B5
+corrigido, GLEAM disparado; tudo na fila, aviso na issue #25.
+
 **06/12, 22h15 (passagem da noite):** leia `registro/PASSAGEM_2026-12-06_NOITE.md`. T5 e emenda 9 do D37 (GLEAM 4.3a: evapotranspiração real e partes,
 umidade do solo 5 e 95 cm, Ep, Ep_rad, Ep_aero, S) na fila; rastreabilidade (Releases do GitHub + manifestos SHA-256 em
 `pesquisa/rastro/`) rodando; conversa do dia em `registro/conversas/CONVERSA_2026-12-06.md`.

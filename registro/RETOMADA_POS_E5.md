@@ -1,6 +1,6 @@
 # Retomada depois da cascata E5 (gerado sozinho em 03/12/2026 05:11, Brasília; commit e4ac7d4)
 
-> **Mais recente (06/12/2026, 22h15):** leia antes `registro/PASSAGEM_2026-12-06_NOITE.md` e depois `registro/PASSAGEM_2026-12-06.md` (17h50). Este arquivo é de 03/12; a lista
+> **Mais recente (07/12/2026, 02h55):** leia antes `registro/SAB_V2_DECISOES.md`; depois `registro/PASSAGEM_2026-12-06_NOITE.md` e depois `registro/PASSAGEM_2026-12-06.md` (17h50). Este arquivo é de 03/12; a lista
 > obrigatória abaixo continua valendo.
 
 Pedido do responsável (03/12/2026, 21h17): "após terminar o E5 salvar tudo de forma detalhada e minuciosa para a

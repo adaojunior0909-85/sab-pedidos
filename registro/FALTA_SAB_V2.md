@@ -1,5 +1,7 @@
 # O que falta para o SAB_V2 ficar redondo (06/12/2026, ~16h20 Brasília)
 
+> **Mais recente (07/12, 02h55):** `registro/SAB_V2_DECISOES.md` junta este arquivo com as decisões já tomadas e o que espera a fila.
+
 Levantamento só de leitura, a pedido do responsável ("quais coisas faltam fazer para que o v2 fique tudo redondo?").
 O SAB_V2 é o histórico corrigido (1961–2025) montado num asset novo, em paralelo ao SAB_V1 (regra 3), mais 2026 com
 as correções aprovadas. Fontes: `registro/COMPARATIVO_TRATAMENTOS_2026-12-04.md` §7, `registro/RELATORIO_UNICO_2026-12-04.md`,
