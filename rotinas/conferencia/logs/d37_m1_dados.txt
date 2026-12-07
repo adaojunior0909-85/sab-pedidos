@@ -1,0 +1,156 @@
+
+===== 07/12/2026 18:23 (Brasília), tentativa 1 =====
+código: commit 2db72efc1d2424243461eb40e3444c9c4cd0add8 | earthengine-api 1.7.51 | Python 3.12.16
+D37 M1 sintético: ok (controle de qualidade, deslocamento do dia, anomalias, escala mensal, regra do mês, janela das horas, falta não aleatória, mesmos meses, pressão de vapor e pressão)
+   artefato grandes-47920370641: 0 arquivos novos de d37_m1
+   artefato grandes-47869307320: 0 arquivos novos de d37_m1
+   artefato grandes-47877786059: 0 arquivos novos de d37_m1
+   artefato grandes-47877790924: 0 arquivos novos de d37_m1
+   artefato grandes-47850742965: 0 arquivos novos de d37_m1
+   artefato grandes-47805627523: 0 arquivos novos de d37_m1
+   artefato grandes-47796942314: 0 arquivos novos de d37_m1
+   artefato grandes-47778385628: 0 arquivos novos de d37_m1
+   artefato grandes-47756136672: 0 arquivos novos de d37_m1
+   artefato grandes-47766173506: 0 arquivos novos de d37_m1
+   artefato grandes-47733981303: 0 arquivos novos de d37_m1
+   artefato grandes-47733898321: 0 arquivos novos de d37_m1
+   artefato grandes-47733914993: 0 arquivos novos de d37_m1
+   artefato grandes-47466122600: 0 arquivos novos de d37_m1
+   artefato grandes-47362870330: 0 arquivos novos de d37_m1
+   artefato grandes-47314417840: 0 arquivos novos de d37_m1
+   artefato grandes-47310399162: 0 arquivos novos de d37_m1
+   artefato grandes-47268252711: 0 arquivos novos de d37_m1
+   artefato grandes-47258501099: 0 arquivos novos de d37_m1
+   artefato grandes-47263376873: 0 arquivos novos de d37_m1
+   artefato grandes-47254660349: 0 arquivos novos de d37_m1
+   artefato grandes-47250999514: 0 arquivos novos de d37_m1
+   artefato grandes-47247836458: 0 arquivos novos de d37_m1
+   artefato grandes-47194176957: 0 arquivos novos de d37_m1
+   artefato grandes-47120981491: 0 arquivos novos de d37_m1
+   artefato grandes-47064181005: 0 arquivos novos de d37_m1
+   artefato grandes-47060156492: 0 arquivos novos de d37_m1
+   artefato grandes-47039569486: 0 arquivos novos de d37_m1
+   artefato grandes-47017427013: 0 arquivos novos de d37_m1
+   artefato grandes-47017062002: 0 arquivos novos de d37_m1
+   artefato grandes-46996944498: 0 arquivos novos de d37_m1
+   artefato grandes-46963911137: 0 arquivos novos de d37_m1
+   artefato grandes-46934836916: 0 arquivos novos de d37_m1
+   artefato grandes-46952080150: 0 arquivos novos de d37_m1
+   artefato grandes-46934839282: 0 arquivos novos de d37_m1
+   artefato grandes-46909302396: 0 arquivos novos de d37_m1
+   artefato grandes-46932867491: 0 arquivos novos de d37_m1
+   artefato grandes-46919024381: 0 arquivos novos de d37_m1
+   artefato grandes-46926087862: 0 arquivos novos de d37_m1
+   artefato grandes-46915655741: 0 arquivos novos de d37_m1
+   artefato grandes-46809018214: 0 arquivos novos de d37_m1
+   artefato grandes-46738778658: 0 arquivos novos de d37_m1
+   artefato grandes-46701328561: 0 arquivos novos de d37_m1
+   artefato grandes-46666505484: 0 arquivos novos de d37_m1
+   artefato grandes-46647841799: 0 arquivos novos de d37_m1
+   artefato grandes-46646711299: 0 arquivos novos de d37_m1
+   artefato grandes-46647845479: 0 arquivos novos de d37_m1
+   artefato grandes-46640300931: 0 arquivos novos de d37_m1
+   artefato grandes-46639297980: 0 arquivos novos de d37_m1
+   artefato grandes-46621737645: 0 arquivos novos de d37_m1
+   artefato grandes-46592067349: 0 arquivos novos de d37_m1
+   artefato grandes-46616528362: 0 arquivos novos de d37_m1
+   artefato grandes-46594786778: 0 arquivos novos de d37_m1
+   artefato grandes-46594789652: 0 arquivos novos de d37_m1
+   artefato grandes-46592789812: 0 arquivos novos de d37_m1
+   artefato grandes-46593009055: 0 arquivos novos de d37_m1
+   artefato grandes-46587541549: 0 arquivos novos de d37_m1
+   artefato grandes-46538005322: 0 arquivos novos de d37_m1
+   artefato grandes-46535806132: 0 arquivos novos de d37_m1
+   artefato grandes-46506712210: 0 arquivos novos de d37_m1
+   artefato grandes-46447868124: 0 arquivos novos de d37_m1
+   artefato grandes-46495962814: 0 arquivos novos de d37_m1
+   artefato grandes-46442197142: 0 arquivos novos de d37_m1
+   artefato grandes-46486093270: 0 arquivos novos de d37_m1
+   artefato grandes-46474535517: 0 arquivos novos de d37_m1
+   artefato grandes-46473108252: 0 arquivos novos de d37_m1
+   artefato grandes-46453477454: 0 arquivos novos de d37_m1
+   artefato grandes-46454040377: 0 arquivos novos de d37_m1
+   artefato grandes-46449342743: 0 arquivos novos de d37_m1
+   artefato grandes-46441911468: 0 arquivos novos de d37_m1
+   artefato grandes-46416456893: 0 arquivos novos de d37_m1
+   artefato grandes-46414619043: 0 arquivos novos de d37_m1
+   2000: 5 estações, 1049 dias
+   2001: 16 estações, 2897 dias
+   2002: 33 estações, 6768 dias
+   2003: 55 estações, 18735 dias
+   2004: 62 estações, 20338 dias
+   2005: 64 estações, 23041 dias
+   2006: 154 estações, 31492 dias
+   2007: 264 estações, 74597 dias
+   2008: 417 estações, 130813 dias
+   2009: 434 estações, 155642 dias
+   2010: 446 estações, 160185 dias
+   2011: 456 estações, 164484 dias
+   2012: 468 estações, 168069 dias
+   2013: 473 estações, 171355 dias
+   2014: 475 estações, 172793 dias
+   2015: 484 estações, 174662 dias
+   ⚠️ INMET_NE_MA_S108_SAO BENTO_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S102_PEF IPIRANGA_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S103_CRMN MANAUS_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S105_DTCEA TABATINGA_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S115_PEF YAUARETE_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S116_PEF ESTIRAO DO EQUADOR_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S117_DTCEA TEFE_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S121_SANTA ISABEL DO RIO NEGRO_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S107_DOM ELISEU_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S111_ULIANOPOLIS_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S120_DTCEA JACAREACANGA_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S101_FORTE PRINCIPE_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S104_DTCEA VILHENA_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S110_DTCEA GUAJARA-MIRIM_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RR_S113_BALIZA_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RR_S114_PACARAIMA_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_SE_MG_S122_EB_PEF_BONFIM_01-12-2016_A_31-12-2016.CSV: could not convert string to float: 'F'
+   2016: 512 estações, 181645 dias
+   ⚠️ INMET_NE_MA_S108_SAO BENTO_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S102_PEF IPIRANGA_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S103_CRMN MANAUS_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S105_DTCEA TABATINGA_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S115_PEF YAUARETE_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S116_PEF ESTIRAO DO EQUADOR_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S117_DTCEA TEFE_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S121_SANTA ISABEL DO RIO NEGRO_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S107_DOM ELISEU_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S111_ULIANOPOLIS_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S120_DTCEA JACAREACANGA_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S101_FORTE PRINCIPE_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S104_DTCEA VILHENA_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S110_DTCEA GUAJARA-MIRIM_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RR_S113_BALIZA_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RR_S114_PACARAIMA_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_SE_MG_S122_EB_PEF_BONFIM_01-01-2017_A_31-12-2017.CSV: could not convert string to float: 'F'
+   2017: 546 estações, 192776 dias
+   ⚠️ INMET_NE_MA_S108_SAO BENTO_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S102_PEF IPIRANGA_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S103_CRMN MANAUS_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S105_DTCEA TABATINGA_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S115_PEF YAUARETE_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S116_PEF ESTIRAO DO EQUADOR_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S117_DTCEA TEFE_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_AM_S121_SANTA ISABEL DO RIO NEGRO_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S107_DOM ELISEU_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S111_ULIANOPOLIS_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_PA_S120_DTCEA JACAREACANGA_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S101_FORTE PRINCIPE_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S104_DTCEA VILHENA_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RO_S110_DTCEA GUAJARA-MIRIM_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RR_S113_BALIZA_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_N_RR_S114_PACARAIMA_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   ⚠️ INMET_SE_MG_S122_EB_PEF_BONFIM_01-01-2018_A_31-12-2018.CSV: could not convert string to float: 'F'
+   2018: 579 estações, 207479 dias
+   2019: 589 estações, 213259 dias
+   2020: 588 estações, 215208 dias
+   2021: 588 estações, 214620 dias
+   2022: 567 estações, 206205 dias
+   2023: 567 estações, 206955 dias
+   2024: 565 estações, 206790 dias
+   2025: 594 estações, 209177 dias
+   ⚠️ INMET_CO_MS_A772_AMAMBAI - NOVO HORIZONTE_18-02-2026_A_31-10-2026.CSV: could not convert string to float: 'NULL'
+   2026: 633 estações, 189601 dias
+✅ M1: estações prontas

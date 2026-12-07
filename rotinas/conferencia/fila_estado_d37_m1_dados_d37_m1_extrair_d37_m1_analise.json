@@ -1,7 +1,10 @@
 {
  "d37_m1_dados": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "07/12 18:23"
+  "inicio": "07/12 18:23",
+  "fim": "07/12 18:37",
+  "minutos": 14,
+  "codigo": 0
  }
 }
