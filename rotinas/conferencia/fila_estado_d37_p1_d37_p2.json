@@ -1,8 +1,7 @@
 {
  "d37_p1": {
-  "situacao": "rodando",
-  "tentativas": 0,
-  "inicio": "06/12 21:22"
+  "situacao": "pendente",
+  "tentativas": 0
  },
  "d37_p2": {
   "situacao": "pendente",
