@@ -529,6 +529,9 @@ TAREFAS += [
     {'id': 'gleam_sonda', 'nome': 'GLEAM: entrar no SFTP e listar as pastas (só lista, nada baixa)',
      'cmd': PY + ['pesquisa/sab_v2/gleam_sonda.py'], 'min': 10, 'so_disparo': True, 'sem_vez': True,
      'resultado': 'pesquisa/resultados_d37/GLEAM_SONDA.md'},
+    {'id': 'gleam_docs', 'nome': 'GLEAM: ler README, Log e atributos das variáveis (só lê)',
+     'cmd': PY + ['pesquisa/sab_v2/gleam_sonda.py', 'docs'], 'min': 10, 'so_disparo': True, 'sem_vez': True,
+     'resultado': 'pesquisa/resultados_d37/GLEAM_DOCS.md'},
     # [06/12 21h25, "Pode t5" do responsável] D37 T5, emenda 8: GLEAM 4.3a por bacia (SFTP, só leitura) e análise
     {'id': 'd37_gleam', 'nome': 'D37 T5: GLEAM 4.3a mensal 1980–2025 (E, Et, Eb, SMs, SMrz) por bacia — só lê',
      'cmd': PY + ['pesquisa/sab_v2/d37_t5.py', 'baixar'], 'min': 300, 'parcial': True, 'so_disparo': True, 'sem_vez': True},

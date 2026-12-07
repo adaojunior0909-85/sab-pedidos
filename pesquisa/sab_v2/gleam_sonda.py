@@ -59,11 +59,46 @@ def main():
             for p in pastas[:40]:
                 andar(caminho.rstrip('/') + '/' + p, nivel + 1)
 
+    if len(sys.argv) > 1 and sys.argv[1] == 'docs':
+        return docs(sftp, tr)
     andar('.', 0)
     sftp.close()
     tr.close()
     escrever(linhas)
     print('\n'.join(linhas[-15:]))
+    return 0
+
+
+def docs(sftp, tr):
+    """Baixa o README e o Log do GLEAM 4.3 (PDF → texto) e os atributos de um arquivo anual de cada variável."""
+    import tempfile
+    import xarray as xr
+    try:
+        import pypdf
+    except ImportError:
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'pypdf'], check=True)
+        import pypdf
+    tmp = tempfile.mkdtemp()
+    L = ['# Documentação do GLEAM 4.3a (lida do próprio servidor SFTP)', '']
+    for nome in ('README_GLEAM4.3.pdf', 'Log_file_GLEAM4.3.pdf'):
+        loc = os.path.join(tmp, nome)
+        sftp.get('data/' + nome, loc)
+        txt = '\n'.join((pg.extract_text() or '') for pg in pypdf.PdfReader(loc).pages)
+        L += [f'## {nome}', '', '```', txt.strip(), '```', '']
+    L += ['## Atributos dos arquivos anuais de 2020 (variável, unidade, nome longo, dimensões)', '']
+    for v in sorted(sftp.listdir('data/v4.3a/yearly')):
+        loc = os.path.join(tmp, f'{v}.nc')
+        sftp.get(f'data/v4.3a/yearly/{v}/{v}_2020_GLEAM_v4.3a_YR.nc', loc)
+        with xr.open_dataset(loc) as ds:
+            for k, da in ds.data_vars.items():
+                L.append(f'- **{v}** → `{k}` {dict(da.attrs)} dims {dict(da.sizes)}')
+            L.append(f'  - atributos globais: {dict(ds.attrs)}')
+        os.remove(loc)
+    sftp.close()
+    tr.close()
+    os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
+    open(SAIDA.replace('GLEAM_SONDA', 'GLEAM_DOCS'), 'w').write('\n'.join(L) + '\n')
+    print('\n'.join(L[-20:]))
     return 0
 
 
