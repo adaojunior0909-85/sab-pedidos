@@ -530,19 +530,21 @@ TAREFAS += [
      'cmd': PY + ['pesquisa/sab_v2/gleam_sonda.py'], 'min': 10, 'so_disparo': True, 'sem_vez': True,
      'resultado': 'pesquisa/resultados_d37/GLEAM_SONDA.md'},
     # [06/12 22h20, "Pode release e rastreabilidade" do responsável] manifesto com SHA-256 e cópia permanente (Releases)
+    # [06/12 22h10] 'min' ≤ 220: a fila só começa uma tarefa se min × 1,5 couber no job de 350 min (com 300/330 as
+    # rodadas de 00h51 UTC terminaram sem rodar: "não cabe no tempo deste job"); o limite real vem do TEMPO_MAX_MIN
     {'id': 'rastro_drive', 'nome': 'Rastreabilidade: ZIPs do INMET (Drive, só leitura) com SHA-256 na Release bruto-inmet',
-     'cmd': PY + ['pesquisa/rastro_tarefas.py', 'drive'], 'min': 300, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
+     'cmd': PY + ['pesquisa/rastro_tarefas.py', 'drive'], 'min': 200, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
      'resultado': 'pesquisa/rastro/manifesto_inmet.jsonl'},
     {'id': 'rastro_pacotes', 'nome': 'Rastreabilidade: retrato dos artefatos grandes-* (SHA-256) na Release pacotes-<data>',
-     'cmd': PY + ['pesquisa/rastro_tarefas.py', 'pacotes'], 'min': 330, 'so_disparo': True, 'sem_vez': True},
+     'cmd': PY + ['pesquisa/rastro_tarefas.py', 'pacotes'], 'min': 200, 'so_disparo': True, 'sem_vez': True},
     {'id': 'gleam_docs', 'nome': 'GLEAM: ler README, Log e atributos das variáveis (só lê)',
      'cmd': PY + ['pesquisa/sab_v2/gleam_sonda.py', 'docs'], 'min': 10, 'so_disparo': True, 'sem_vez': True,
      'resultado': 'pesquisa/resultados_d37/GLEAM_DOCS.md'},
     # [06/12 21h25, "Pode t5" do responsável] D37 T5, emenda 8: GLEAM 4.3a por bacia (SFTP, só leitura) e análise
     {'id': 'd37_gleam', 'nome': 'D37 T5: GLEAM 4.3a mensal 1980–2025 (E, Et, Eb, SMs, SMrz) por bacia — só lê',
-     'cmd': PY + ['pesquisa/sab_v2/d37_t5.py', 'baixar'], 'min': 300, 'parcial': True, 'so_disparo': True, 'sem_vez': True},
+     'cmd': PY + ['pesquisa/sab_v2/d37_t5.py', 'baixar'], 'min': 200, 'parcial': True, 'so_disparo': True, 'sem_vez': True},
     {'id': 'd37_t5', 'nome': 'D37 T5: transpiração, ET real, umidade do solo, Ep, S e divisão da ET × GLEAM (emendas 8 e 9)',
-     'cmd': PY + ['pesquisa/sab_v2/d37_t5.py', 't5'], 'min': 300, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
+     'cmd': PY + ['pesquisa/sab_v2/d37_t5.py', 't5'], 'min': 200, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
      'depois_de': 'd37_gleam', 'resultado': 'pesquisa/resultados_d37/T5.md'},
     {'id': 'd37_t4', 'nome': 'D37 T4: evapotranspiração real × GLEAM e × MOD16, atual × SAB_V2',
      'cmd': PY + ['pesquisa/sab_v2/d37_resto.py', 't4'], 'min': 30, 'so_disparo': True, 'depois_de': 'd37_mod16',
