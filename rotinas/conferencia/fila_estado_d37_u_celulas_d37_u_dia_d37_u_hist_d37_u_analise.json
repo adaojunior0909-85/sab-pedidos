@@ -1,7 +1,10 @@
 {
  "d37_u_celulas": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "07/12 13:41"
+  "situacao": "ok",
+  "inicio": "07/12 13:41",
+  "fim": "07/12 13:41",
+  "minutos": 0,
+  "codigo": 0
  }
 }

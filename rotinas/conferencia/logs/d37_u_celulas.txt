@@ -14,3 +14,8 @@ D37 U sintético: ok (colocação tripla recupera os erros 0,03 / 0,02 / 0,01: [
    candidatas: 20000 de 20064
    candidatas: 20064 de 20064
 ✅ 7841 células de 3×3 pixels com dado
+
+===== 07/12/2026 13:41 (Brasília), tentativa 1 =====
+código: commit e9733a4454a4cdb72f5de1af672436e90f011aad | earthengine-api 1.7.51 | Python 3.12.16
+D37 U sintético: ok (colocação tripla recupera os erros 0,03 / 0,02 / 0,01: [0.0298 0.0199 0.0102])
+células já prontas
