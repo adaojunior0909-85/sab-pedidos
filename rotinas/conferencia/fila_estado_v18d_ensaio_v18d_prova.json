@@ -1,7 +1,8 @@
 {
  "v18d_ensaio": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 0,
+  "inicio": "07/12 01:30"
  },
  "v18d_prova": {
   "situacao": "pendente",
