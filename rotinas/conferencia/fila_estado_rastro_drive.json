@@ -1,7 +1,10 @@
 {
  "rastro_drive": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "06/12 22:09"
+  "situacao": "ok",
+  "inicio": "06/12 22:09",
+  "fim": "06/12 22:12",
+  "minutos": 3,
+  "codigo": 0
  }
 }
