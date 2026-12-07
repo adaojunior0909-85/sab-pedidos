@@ -1,12 +1,12 @@
-# D37 A0: alinhamento das conferências com a grade do SAB (06/12/2026 17:41, Brasília)
+# D37 A0: alinhamento das conferências com a grade do SAB (07/12/2026 18:12, Brasília)
 
 Regras: emenda 2, seção A, de `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md`. Grade do SAB: 0,1° (Δ = 0,0999985°), origem 73,9° O / 5,4° N; o pixel de um ponto é o que o contém. Só leitura.
 
 | Conjunto | Pontos | Pixel usado = recalculado | Distância ao centro do pixel (mediana / p95 / máx.) | Fora da grade | Pixels com ≥ 2 pontos | Pontos em pixel preenchido (litoral) | Δ altitude ponto − pixel (mediana / p95 de \|Δ\|) | \|Δ\| > 300 m |
 |---|---|---|---|---|---|---|---|---|
-| ANA pluviômetros (D17, P2) | 16652 | 100.0% | 4.2 / 6.6 / 7.8 km | 0 | 3412 de 9661 | falta o Earth Engine | falta o Earth Engine | — |
-| INMET automáticas (D24, P1, M1) | 686 | 100.0% | 4.3 / 6.4 / 7.8 km | 1 (C891) | 7 de 679 | falta o Earth Engine | falta o Earth Engine | — |
-| pontos do SMAP (D13, U1–U4) | 2000 | 100.0% | 4.4 / 6.7 / 7.7 km | 0 | 26 de 1974 | falta o Earth Engine | falta o Earth Engine | — |
+| ANA pluviômetros (D17, P2) | 16652 | 100.0% | 4.2 / 6.6 / 7.8 km | 0 | 3412 de 9661 | 0.1% | sem altitude do ponto | — |
+| INMET automáticas (D24, P1, M1) | 686 | 100.0% | 4.3 / 6.4 / 7.8 km | 1 (C891) | 7 de 679 | 0.4% | +4 m / 172 m | 2.0% |
+| pontos do SMAP (D13, U1–U4) | 2000 | 100.0% | 4.4 / 6.7 / 7.7 km | 0 | 26 de 1974 | 0.0% | sem altitude do ponto | — |
 
 ## Bacias (escoamento, evapotranspiração real)
 

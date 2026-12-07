@@ -1,7 +1,10 @@
 {
  "d37_a0": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "07/12 18:07"
+  "inicio": "07/12 18:07",
+  "fim": "07/12 18:12",
+  "minutos": 5,
+  "codigo": 0
  }
 }
