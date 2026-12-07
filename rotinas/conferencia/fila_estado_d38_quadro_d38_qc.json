@@ -6,5 +6,10 @@
   "fim": "07/12 03:25",
   "minutos": 0,
   "codigo": 0
+ },
+ "d38_qc": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "07/12 03:25"
  }
 }
