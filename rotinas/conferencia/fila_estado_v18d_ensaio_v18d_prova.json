@@ -8,8 +8,11 @@
   "codigo": 0
  },
  "v18d_prova": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "07/12 01:31"
+  "inicio": "07/12 01:31",
+  "fim": "07/12 01:36",
+  "minutos": 5,
+  "codigo": 0
  }
 }
