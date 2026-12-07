@@ -65,21 +65,42 @@ simulação `SAB_SIM` (Earth Engine, projeto `clima-492922`).
 
 ---
 
+## B0. Decisões de 07/12 (~03h10 e ~03h20) e o D38
+Palavras do responsável: "Se o resultado foi neutro mas reduziu as métricas de erro não acha que é viável as correções?
+Se os degraus são dos modelos então deve ficar sem correção e com a informação para rastreabilidade futura. [...] B12
+desativa todos os vigias. B3 isso mesmo e não somente nessa variável mas em todas as demais. B7 simular com o maior
+rigor possível [...]. Os tratamentos de forma individual tem que ser para todas as variáveis com o maior rigor
+estatístico e com o maior número de dados e conferência com a literatura." Depois: "Execute a melhor decisão possível,
+sempre fazendo testes, simulações e etc e pedir a minha aprovação para gravar [...] rodando no GitHub".
+- **Protocolo `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md`** (fixado ~03h40 antes de rodar): §1 não inferioridade (o
+  "neutro" que reduz o erro entra com aviso se não passar da margem e sem veto); §2 degraus das referências sem
+  correção, só registro; §3 QC iterativo das estações; §4 homogeneidade nas 20 variáveis; §5 EQM do motor com rigor;
+  §6 tratamentos individuais de todas as variáveis, com literatura; §7 ordem.
+- Rodando no GitHub: `d38_quadro` e `d38_qc` (sem Earth Engine). Fase 2 (§4–§6) depois do D37.
+- Ensaio no contêiner antes do disparo (mesmos dados): U1 2026 → "executar com aviso onde não há veto" (não inferior;
+  |viés| 0,063 → 0,054 m³/m³); U2 2015–2023 → "executar onde não há veto" (Norte e muito úmido no r); T4 → tratar
+  individualmente; QC: 22 reprovadas (17 marcam muito menos, 5 muito mais), 6 das 28 da emenda 7 voltam; Sul nas
+  automáticas piora com a V1.8 nos três conjuntos (+7,7 pontos sem as reprovadas), ANA neutra.
+- Análises detalhadas desta conversa: `registro/SAB_V2_QUADRO_DECISOES_2026-12-07.md`,
+  `registro/SAB_VERSOES_V1_A_V2_2026-12-07.md` (V1.0 → V2 com as métricas), `registro/SAB_COMPLEMENTO_E_DECISOES_2026-12-07.md`
+  (as 20 variáveis; decidir agora × esperar testes × esperar decisões).
+- Gravar (B11 e o SAB_V2): só com o "pode gravar" do responsável.
+
 ## B. O que precisa ser analisado e decidido pelo responsável (resultado já existe ou é proposta)
 | # | Assunto | O que há | O que decidir | Onde ler |
 |---|---|---|---|---|
 | B1 | **Umidade do solo no V2** | D37: 2001–2025 "volta ao atual onde há veto: Norte (r), muito úmido (r)"; 2026 "não aprovada" (\|viés\| 0,063 → 0,054 m³/m³, mas neutro no Brasil) | aceitar o U0b só onde não há veto, ou não usar em 2026 | `pesquisa/resultados_d37/RESUMO_SAB_V2.md` |
-| B2 | Umidade do solo: o "degrau de 2015" (SMAP começa em 2015) | resultado pronto, ainda não lido com o responsável | se corrige o degrau e como | `pesquisa/resultados_d13/DEGRAU_2015_VIES_SECO.md` |
-| B3 | **D10: 5 degraus de dados no histórico** (temperaturas, umidade relativa, DPV) | proposta de correção na leitura | aprovar ou não cada degrau | `pesquisa/resultados_d10/ETAPA2.md`, seção "Decisão" |
+| B2 | Umidade do solo: o "degrau de 2015" | **ENCERRADO 07/12 ~03h10:** degrau +0,0043 m³/m³ é comum e está do lado do GLDAS; "se os degraus são dos modelos então deve ficar sem correção e com a informação para rastreabilidade" | sem correção; registrado em `pesquisa/resultados_d38/RASTRO_DEGRAUS_REFERENCIAS.md` (D38 §2) | `pesquisa/resultados_d13/DEGRAU_2015_VIES_SECO.md` |
+| B3 | **D10: 5 degraus de DADOS no histórico — CORRIGIDO 07/12: são todos da velocidade do vento a 2 m** (nas temperaturas, UR e DPV os degraus são das referências) | CO 2000-10 (+10,3% → +7,2%), Sul 1969-10 (+9,0% → +2,6%), Sul 2006-01 (+14,7% → +1,6%) melhoram; Norte 1994-05 (+0,1% → +0,4%) e Sul 1986-02 (+0,1% → +1,9%) não | **decidido 07/12 ~03h10 ("B3 isso mesmo e ... em todas as demais"):** os 3 que melhoram entram no V2; os 2 outros vão ao tratamento individual; homogeneidade estendida às 20 variáveis (D38 §4, fase 2) | `pesquisa/resultados_d10/ETAPA2.md`; `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md` §4 |
 | B4 | **F2w no histórico 1961–2025** | o BR-DWGD já é interpolado dos pluviômetros; fundir de novo os mesmos postos pode contar o dado duas vezes. Validado só em 2000–2026 | F2w só em 2026 e na previsão, ou teste próprio no histórico (espera o P2) | `FALTA_SAB_V2.md` 2.1 |
-| B5 | **Tirar as 28 estações marcadas** (21 automáticas, 7 ANA) das medidas | todas com total muito abaixo das vizinhas | aprovar (muda só as tabelas, não a grade) | `COMPARATIVO...` §6 |
+| B5 | **Estações suspeitas nas medidas** — revisto 07/12: das 28 marcadas, 10 têm 1–2 meses e 2 concordam com o SAB (as vizinhas é que tinham defeito) | QC iterativo (Durre et al. 2010) no lugar do "tirar as 28" | aplicar o QC iterativo do D38 §3 (`d38_qc`); muda só as tabelas | `pesquisa/resultados_d38/QC_ESTACOES.md` |
 | B6 | **V1.9** do SAB_V1 (Sul λ = 0, Pλ no NE e CO, sem as 28) | testado em `E7_LOCAL.md`, `E8_LOCAL.md` | "pode" para o caminho SAB_SIM → testes → backup → troca | `COMPARATIVO...` §7 |
-| B7 | Motor com o EQM da K19 (temperaturas, umidade relativa, radiação, vento; **não** a precipitação) | conciliar com a K21 (o EQM subiu o viés do vento de +0,085 para +0,107 m/s) | "pode" no sab-motor | topo do `CONTINUAR_AQUI.md` |
+| B7 | Motor com EQM — **revisto 07/12:** a K19 D5 comparou com a V1.5 (o motor roda a V1.7); a UR já usa EQM desde a V1.6; o EQM do vento foi reprovado na K21 | novo de verdade: Tmax (−6%), Tmin (−1%), radiação (−7%) | **decidido 07/12 ~03h10:** simular com o maior rigor (dados brutos, ajuste 1986–2015, teste 2016–2025, 2026 independente, BSRN/SONDA) antes de qualquer mudança (D38 §5, fase 2) | `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md` §5 |
 | B8 | Divisão do escoamento total corrigido em superficial e subsuperficial | lacuna achada em 06/12; o B5 (fluxo de base) vai propor a regra | aprovar a regra quando o B5 sair | protocolo D37, emenda 6 |
 | B9 | **Formato e armazenamento do SAB_V2** | estimativa ~240 GB sem compressão (16 bandas, ~24 mil dias, 394 × 394 pixels) | só as bandas que mudam ou um arquivo por ano; conferir a cota do projeto `clima-492922` | `FALTA_SAB_V2.md` §3 |
 | B10 | Previsão: troca ERA5-Land → BR-DWGD está **desligada** no motor (`DATA_LIMITE_PROTECAO = '2025-12-31'`, `CONVERTER_EM_DEFINITIVO = False` em `05b_motor_sab_v1_7_GRAVACAO.py`) | regra escrita na emenda 3; código não mudou | "pode" para ligar no motor quando o BR-DWGD publicar 2026 (depois do teste) | `PASSAGEM_2026-12-06.md` §4 |
 | B11 | V1.8 diária no SAB_V1 (dias novos de 2026 ainda gravados como V1.7 pelo motor) | prova ok em 07/12 01h36: SAB_SIM/V18D_PROVA igual à V18S (diferença 0,00) | "pode gravar" em `rotinas/gravacao/AUTORIZACAO_V18_DIARIO.txt` | `rotinas/conferencia/logs/v18d_prova.txt` |
-| B12 | Vigia da fila manda e-mail a cada 3 h sobre as mesmas 5 rodadas presas | GitHub recusou cancelar (409) e apagar (403) | "pode ajustar o vigia" (avisar uma vez por rodada) | `PASSAGEM_2026-12-06_NOITE.md` |
+| B12 | Vigias | **FEITO 07/12 ~03h40** ("B12 desativa todos os vigias"; opção recomendada): sem avisos dos vigias; religamento silencioso das cadeias paradas (até 3 em 24 h); comenta só se o disparo falhar ou as 3 tentativas acabarem. Erros e fins de tarefa seguem na issue #25 | — | `rotinas/conferencia/vigia_fila.py` |
 
 ---
 
@@ -93,7 +114,7 @@ Situação às 02h50 de 07/12. O aviso final do D37 sai sozinho na **issue #25**
 | **P1** precipitação × automáticas 2000–2026; **P2/P2A** × ANA 1961–2025 e média dos postos no pixel | `d37_p1,d37_p2` | esperando a vez | F2w e X7reg no histórico (B4) e antes de 2000; Sul λ = 0 | `P1.*`, `P2.*` |
 | **M1** automáticas, todas as variáveis | `d37_m1_dados,d37_m1_extrair,d37_m1_analise` | esperando | temperaturas, umidade relativa, vento, radiação no V2 | `M1.*` |
 | **U** umidade do solo (SMAP diário, L4, GLDAS; células 3×3, 1961–2026) | `d37_u_celulas,d37_u_dia,d37_u_hist,d37_u_analise` e `..._d37_s_extrair_d37_s` | células prontas (7.841); o resto esperando | B1, B2 e U0b antes de 2015 | `U*.md` |
-| **T4** ET real × GLEAM e MOD16 | `d37_mod16,d37_t4` | rodando | T2 na grade (pixel a pixel) | `T4.md` |
+| **T4** ET real × GLEAM e MOD16 | `d37_mod16,d37_t4` | **SAIU 07/12 02h44:** contra o GLEAM 1981–2000 o T2 afasta-se: KGE mediano por bacia 0,451 → −0,549, r mediano 0,556 → 0,375, \|viés\| 6,4% → 7,6% (neutro); MOD16 igual. O balanço (verdade principal) segue melhorando (11,2% → 5,5%), mas a variação de ano para ano piora → **tratamento individual (T2m, T2λ; D38 §6)** | T2 na grade | `T4.md` |
 | **T5** GLEAM 4.3a (transpiração, ET real e partes, umidade 5/95 cm, Ep, S) | `d37_gleam,d37_t5` | **download rodando desde 07/12 ~02h25** (antes nunca tinha começado: ver E) | transpiração e T2 na grade; avisos por região | `T5.md` |
 | **S1/S2** temperaturas do solo e de superfície × MODIS e GLDAS | `d37_u_celulas,d37_s_extrair,d37_s` | esperando | temperaturas do solo e da folha no V2 | `S*.md` |
 | **B5** fluxo de base (Lyne-Hollick, α = 0,925, 3 passadas) | `d37_b5` | corrigido em 07/12 02h28 (erro de nome de coluna); na fila | regra da divisão superficial/subsuperficial (B8) | `B5.md` |

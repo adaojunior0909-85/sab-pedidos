@@ -546,6 +546,14 @@ TAREFAS += [
     {'id': 'd37_t5', 'nome': 'D37 T5: transpiração, ET real, umidade do solo, Ep, S e divisão da ET × GLEAM (emendas 8 e 9)',
      'cmd': PY + ['pesquisa/sab_v2/d37_t5.py', 't5'], 'min': 200, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
      'depois_de': 'd37_gleam', 'resultado': 'pesquisa/resultados_d37/T5.md'},
+    # [07/12 ~03h40, "Execute a melhor decisão possível ... rodando no GitHub" do responsável] D38 (protocolo
+    # pesquisa/PROTOCOLO_D38_TRATAMENTOS.md): só lê arquivos do repositório, sem Earth Engine (por isso sem_vez)
+    {'id': 'd38_quadro', 'nome': 'D38 §1 e §2: não inferioridade nos quadros do D37 e registro dos degraus das referências',
+     'cmd': PY + ['pesquisa/sab_v2/d38.py', 'quadro'], 'min': 10, 'so_disparo': True, 'sem_vez': True,
+     'resultado': 'pesquisa/resultados_d38/NAO_INFERIORIDADE.md'},
+    {'id': 'd38_qc', 'nome': 'D38 §3: controle de qualidade iterativo das estações; V1.7 → V1.8 com e sem as reprovadas',
+     'cmd': PY + ['pesquisa/sab_v2/d38.py', 'qc'], 'min': 10, 'so_disparo': True, 'sem_vez': True,
+     'resultado': 'pesquisa/resultados_d38/QC_ESTACOES.md'},
     {'id': 'd37_t4', 'nome': 'D37 T4: evapotranspiração real × GLEAM e × MOD16, atual × SAB_V2',
      'cmd': PY + ['pesquisa/sab_v2/d37_resto.py', 't4'], 'min': 30, 'so_disparo': True, 'depois_de': 'd37_mod16',
      'resultado': 'pesquisa/resultados_d37/T4.md'},

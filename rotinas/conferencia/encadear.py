@@ -168,7 +168,7 @@ if __name__ == '__main__':
         print('vigia:', e)
     try:                                   # [03/12] vigia das cadeias: parada ou travada → rodada so=vigia avisa e religa
         import vigia_fila
-        if vigia_fila.problemas():
+        if any(p[0] == 'parada' for p in vigia_fila.problemas()):   # [07/12] travada não chama mais o vigia (sem aviso)
             disparar('vigia')
             print('vigia: problema achado; rodada so=vigia disparada', flush=True)
     except Exception as e:

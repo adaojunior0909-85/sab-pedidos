@@ -77,11 +77,55 @@ def problemas(agora=None, ativas=None, rodadas=None):
     return out
 
 
-def ja_avisou(chave, horas=24):
-    """Quantas vezes o vigia já avisou desta chave nas últimas 'horas' (pelos comentários da issue #25)."""
-    desde = (datetime.now(timezone.utc) - timedelta(hours=horas)).strftime('%Y-%m-%dT%H:%M:%SZ')
-    cs = api(f'issues/25/comments?since={desde}&per_page=100')
-    return sum(1 for c in cs if MARCA in c.get('body', '') and f'`{chave[:120]}`' in c.get('body', ''))
+# [07/12/2026 ~03h30, pedido do responsável: "B12 desativa todos os vigias"; escolhida a opção recomendada no chat:
+# desligar os AVISOS dos vigias e manter o religamento automático, sem e-mail. Os avisos de erro e de fim de cada
+# tarefa continuam na issue #25 (aviso_issue.depois_da_tarefa, pela fila).] Desde então:
+#   - rodada TRAVADA (> 6,5 h): só escreve no LOG; não comenta (o GitHub recusa cancelar as rodadas presas de 06/12);
+#   - cadeia PARADA: religa e chama de novo em silêncio, até 3 vezes em 24 h (contadas em vigia_tentativas.json);
+#     comenta na issue SÓ se o disparo falhar ou se as 3 tentativas acabarem (uma vez a cada 24 h por cadeia).
+ARQ_TENT = os.path.join(AQUI, 'vigia_tentativas.json')
+
+
+def ler_tentativas():
+    try:
+        return json.load(open(ARQ_TENT, encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+
+
+def _recentes(lista, agora, horas=24):
+    return [t for t in lista if agora - datetime.fromisoformat(t) < timedelta(hours=horas)]
+
+
+def decidir(tipo, chave, tent, agora):
+    """Sem efeito colateral: ('nada'|'religar'|'avisar_fim', tent atualizado). Usada pelo teste sintético."""
+    e = tent.setdefault(chave, {'tentativas': [], 'avisado': []})
+    e['tentativas'] = _recentes(e.get('tentativas', []), agora)
+    e['avisado'] = _recentes(e.get('avisado', []), agora)
+    if tipo != 'parada':
+        return 'nada', tent
+    if len(e['tentativas']) < 3:
+        e['tentativas'].append(agora.isoformat(timespec='seconds'))
+        return 'religar', tent
+    if not e['avisado']:
+        e['avisado'].append(agora.isoformat(timespec='seconds'))
+        return 'avisar_fim', tent
+    return 'nada', tent
+
+
+def _subir_tentativas():
+    if os.environ.get('GITHUB_ACTIONS') != 'true':
+        return
+    g = lambda *a: subprocess.run(['git', *a], cwd=RAIZ).returncode == 0  # noqa: E731
+    g('add', os.path.relpath(ARQ_TENT, RAIZ))
+    if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=RAIZ).returncode == 0:
+        return
+    g('commit', '-q', '-m', 'Vigia: tentativas de religar cadeias paradas [skip ci]')
+    ramo = os.environ.get('GITHUB_REF_NAME', 'validacoes-2')
+    for _ in range(5):
+        g('pull', '-q', '--rebase', '-X', 'theirs', 'origin', ramo)
+        if g('push', '-q', 'origin', f'HEAD:{ramo}'):
+            return
 
 
 def agir():
@@ -91,22 +135,40 @@ def agir():
     if not achados:
         print('vigia: nada parado nem travado', flush=True)
         return 0
+    agora = datetime.now(timezone.utc)
+    tent = ler_tentativas()
     for tipo, chave, texto in achados:
-        n = ja_avisou(chave)
-        if tipo == 'parada' and n < 3:
+        acao, tent = decidir(tipo, chave, tent, agora)
+        print(f'vigia: {texto} → {acao}', flush=True)
+        if acao == 'religar':
             subprocess.run(['gh', 'workflow', 'enable', 'rotina_conferencia.yml'], cwd=RAIZ)
             r = subprocess.run(['gh', 'workflow', 'run', 'rotina_conferencia.yml', '--ref', 'validacoes-2', '-f',
                                 f'so={chave}'], cwd=RAIZ)
-            acao = ('Religuei o workflow e chamei a cadeia de novo (as tarefas já ok não rodam outra vez).'
-                    if r.returncode == 0 else f'Tentei chamar de novo e falhou (código {r.returncode}): precisa de disparo à mão.')
-        elif tipo == 'parada':
-            acao = 'Já tentei 3 vezes em 24 h; não chamo de novo sozinho. Precisa de olhar o LOG.'
-        else:
-            acao = 'Confira em Actions; se não andar, cancele a rodada e a cadeia é chamada de novo na próxima volta do vigia.'
-        aviso_issue.comentar(f'⚠️ {MARCA} {texto} ({datetime.now(BRT):%d/%m %H:%M}, Brasília). {acao}\n\n'
-                             f'Cadeia: `{chave[:120]}`')
+            if r.returncode != 0:
+                aviso_issue.comentar(f'❌ {MARCA} {texto} ({agora.astimezone(BRT):%d/%m %H:%M}, Brasília). Tentei '
+                                     f'chamar a cadeia de novo e o GitHub recusou (código {r.returncode}): precisa de '
+                                     f'disparo à mão.\n\nCadeia: `{chave[:120]}`')
+        elif acao == 'avisar_fim':
+            aviso_issue.comentar(f'❌ {MARCA} {texto} ({agora.astimezone(BRT):%d/%m %H:%M}, Brasília). Já religuei 3 '
+                                 f'vezes em 24 h sem sucesso; não chamo de novo sozinho. Precisa olhar o LOG.\n\n'
+                                 f'Cadeia: `{chave[:120]}`')
+    json.dump(tent, open(ARQ_TENT, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    _subir_tentativas()
     return 0
 
 
+def _teste_sintetico():
+    t0 = datetime(2026, 12, 7, 6, tzinfo=timezone.utc)
+    tent = {}
+    seq = [decidir('parada', 'x', tent, t0 + timedelta(hours=h))[0] for h in range(6)]
+    assert seq == ['religar', 'religar', 'religar', 'avisar_fim', 'nada', 'nada'], seq
+    assert decidir('travada', '123', tent, t0)[0] == 'nada'
+    assert decidir('parada', 'x', tent, t0 + timedelta(hours=30))[0] == 'religar'   # 24 h depois recomeça
+    print('vigia: teste sintético ok', flush=True)
+
+
 if __name__ == '__main__':
+    if os.environ.get('VIGIA_SINTETICO') == '1':
+        _teste_sintetico()
+        sys.exit(0)
     sys.exit(agir())

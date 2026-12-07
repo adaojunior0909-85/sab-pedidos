@@ -1,5 +1,10 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 🧭 07/12 03h45: D38 (não inferioridade, QC, tratamentos individuais) — leia `registro/SAB_V2_DECISOES.md`, seção B0
+Decisões do responsável de 07/12 ~03h10/03h20 e o protocolo `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md`. Rodando no GitHub:
+`d38_quadro`, `d38_qc` (resultados em `pesquisa/resultados_d38/`). Vigias sem aviso. Fase 2 do D38 (§4 homogeneidade
+nas 20 variáveis, §5 EQM com rigor, §6 tratamentos individuais) depois do D37. Gravar: só com "pode gravar".
+
 ## 🧭 07/12 02h55: DECISÕES DO SAB_V2 — leia primeiro `registro/SAB_V2_DECISOES.md`
 Tudo do V2 num lugar: o que já foi decidido (com data e palavras do responsável), o que falta decidir com resultado
 pronto (umidade do solo e degrau de 2015, D10, F2w no histórico, 28 estações, V1.9, EQM da K19, divisão do escoamento,
