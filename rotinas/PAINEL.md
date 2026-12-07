@@ -1,6 +1,6 @@
 # Painel de controle das rotinas automáticas do SAB
 
-Atualizado em 06/12/2026 22:11 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
+Atualizado em 07/12/2026 01:14 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
 
 | Rotina | Quando roda | Última execução | Situação | Resumo |
 |---|---|---|---|---|
@@ -8,7 +8,7 @@ Atualizado em 06/12/2026 22:11 (Brasília). Cada rotina roda sozinha no GitHub A
 | RONI do mês (02_auditoria_roni_cpc.py) | todo dia 11, 10h23 | 24/11/2026 21:14 | ✅ | asset RONI_CPC_v6 regravado e conferido (921 estações) |
 | K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 26/11/2026 20:02 | 👀 | 345 dias de 2026 (até 2026-12-11); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK |
 | Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 06/12/2026 22:11 | 👀 | fotografia de 2026-12-06: 23 dias GFS (2026-11-29 a 2026-12-21) e a persistência (2026-11-28) |
-| Conferência final (validações, escoamento e K26 de 1961 até a previsão) | de 2 em 2 horas, 10h17 a 20h17, até a fila acabar (depois desliga sozinha) | 06/12/2026 18:21 | 👀 | 17 de 17 tarefas prontas; TERMINOU: leia o CONFERENCIA_FINAL.md |
+| Conferência final (validações, escoamento e K26 de 1961 até a previsão) | de 2 em 2 horas, 10h17 a 20h17, até a fila acabar (depois desliga sozinha) | 07/12/2026 01:14 | 👀 | 17 de 17 tarefas prontas; TERMINOU: leia o CONFERENCIA_FINAL.md |
 | Piloto da previsão estendida (Tmin e Tmax) | dias 3 e 17, 08h17 | 04/12/2026 05:34 | ✅ | 2 emissão(ões); a última em 2026-12-01 |
 
 ## Detalhes da última execução de cada rotina
@@ -52,7 +52,7 @@ Atualizado em 06/12/2026 22:11 (Brasília). Cada rotina roda sozinha no GitHub A
 
 ### Conferência final (validações, escoamento e K26 de 1961 até a previsão)
 
-👀 06/12/2026 18:21 (Brasília)
+👀 07/12/2026 01:14 (Brasília)
 
 - 17 de 17 tarefas prontas; TERMINOU: leia o CONFERENCIA_FINAL.md
 - Resultados: `rotinas/conferencia/CONFERENCIA_FINAL.md`
