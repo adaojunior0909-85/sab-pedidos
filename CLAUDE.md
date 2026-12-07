@@ -1,6 +1,13 @@
 # SAB (Sistema Agrometeorológico Brasileiro): instruções para qualquer conversa do Claude
 
-Este arquivo é lido sozinho pelo Claude Code ao abrir o repositório. **Leia-o inteiro antes de agir.** Depois leia,
+Este arquivo é lido sozinho pelo Claude Code ao abrir o repositório. **Leia-o inteiro antes de agir.**
+
+**Primeiro passo:** todo o trabalho (registro, protocolos, resultados, fila) está no ramo `validacoes-2`, não na `main`.
+Rode `git fetch origin validacoes-2 && git checkout validacoes-2` e leia o `CLAUDE.md` de lá (pode ser mais novo que
+este). Onde está cada coisa (repositórios `sab-pedidos` e `sab-motor`, auditoria, conversas, LOGs, fontes dos dados):
+seção G de `registro/SAB_V2_DECISOES.md`.
+
+Depois leia,
 nesta ordem (branch `validacoes-2`): **`registro/SAB_V2_DECISOES.md` primeiro** (07/12: tudo do SAB_V2 — decidido, a
 decidir, esperando resultado, construção, erros a não repetir); depois **`registro/PASSAGEM_2026-12-06_NOITE.md`** (noite de 06/12: T5 e emenda 9
 com o GLEAM, rastreabilidade com Releases, rodadas presas, conversa inteira em `registro/conversas/`); depois
