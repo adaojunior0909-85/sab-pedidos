@@ -4,3 +4,6 @@ código: commit ed893588cd23d69d252401b339a6223d75bcc576 | earthengine-api 1.7.5
 
 ===== 06/12/2026 21:09 (Brasília), tentativa 2 =====
 código: commit f634ba42dc7b5f81b1603450ceb90607adcdc22c | earthengine-api 1.7.51 | Python 3.12.16
+
+===== 06/12/2026 21:09 (Brasília), tentativa 3 =====
+código: commit 2f9adf6a2129d356c02cb8944aca6a71edcf8a10 | earthengine-api 1.7.51 | Python 3.12.16
