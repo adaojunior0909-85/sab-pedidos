@@ -1,70 +1,142 @@
 {
- "gerado": "2026-12-07T18:08-03:00",
+ "gerado": "2026-12-07T18:31-03:00",
  "fontes": {
   "SAB (SAB_V1, sem a previsão)": {
    "colecao": "SAB",
-   "erro": "List.map: A mapped algorithm must take one argument.",
-   "uso": "todas"
+   "inicio": "1961-01-01",
+   "fim": "2026-11-30",
+   "uso": "todas",
+   "meses_sem_imagem": [],
+   "meses_incompletos": []
   },
   "ERA5-Land diário": {
    "colecao": "ECMWF/ERA5_LAND/DAILY_AGGR",
-   "erro": "List.map: A mapped algorithm must take one argument.",
-   "uso": "base de 2026; T e U"
+   "inicio": "1950-01-02",
+   "fim": "2026-11-30",
+   "uso": "base de 2026; T e U",
+   "meses_sem_imagem": [],
+   "meses_incompletos": [
+    "1950-01 (30)"
+   ]
   },
   "ERA5-Land por hora": {
    "colecao": "ECMWF/ERA5_LAND/HOURLY",
-   "erro": "List.map: A mapped algorithm must take one argument.",
-   "uso": "janela do dia (D20)"
+   "inicio": "1950-01-01",
+   "fim": "2026-12-01",
+   "uso": "janela do dia (D20)",
+   "meses_sem_imagem": [],
+   "meses_incompletos": [
+    "1950-01 (743)",
+    "2026-12 (8)"
+   ]
   },
   "GLDAS 2.0 (Noah, 3 h)": {
    "colecao": "NASA/GLDAS/V20/NOAH/G025/T3H",
-   "erro": "List.map: A mapped algorithm must take one argument.",
-   "uso": "umidade e temperatura do solo (U, S)"
+   "inicio": "1948-01-01",
+   "fim": "2014-12-31",
+   "uso": "umidade e temperatura do solo (U, S)",
+   "meses_sem_imagem": [],
+   "meses_incompletos": [
+    "1948-01 (247)"
+   ]
   },
   "GLDAS 2.1 (Noah, 3 h)": {
    "colecao": "NASA/GLDAS/V021/NOAH/G025/T3H",
-   "erro": "List.map: A mapped algorithm must take one argument.",
-   "uso": "umidade e temperatura do solo (U, S)"
+   "inicio": "2000-01-01",
+   "fim": "2026-11-16",
+   "uso": "umidade e temperatura do solo (U, S)",
+   "meses_sem_imagem": [],
+   "meses_incompletos": [
+    "2000-01 (247)",
+    "2026-11 (128)"
+   ]
   },
   "SMAP L3 (SPL3SMP_E)": {
    "colecao": "NASA/SMAP/SPL3SMP_E/006",
-   "erro": "List.map: A mapped algorithm must take one argument.",
-   "uso": "umidade volumétrica do solo (U)"
+   "inicio": "2015-03-31",
+   "fim": "2026-12-04",
+   "uso": "umidade volumétrica do solo (U)",
+   "meses_sem_imagem": [],
+   "meses_incompletos": [
+    "2015-03 (1)",
+    "2015-05 (30)",
+    "2015-12 (30)",
+    "2016-05 (30)",
+    "2016-09 (29)",
+    "2019-06 (19)",
+    "2019-07 (9)",
+    "2022-08 (6)",
+    "2022-09 (10)",
+    "2022-11 (29)",
+    "2025-03 (30)",
+    "2026-10 (30)",
+    "2026-11 (29)",
+    "2026-12 (4)"
+   ]
   },
   "SMAP L4 (SPL4SMGP, 3 h)": {
    "colecao": "NASA/SMAP/SPL4SMGP/008",
-   "erro": "List.map: A mapped algorithm must take one argument.",
-   "uso": "umidade volumétrica do solo (U)"
+   "inicio": "2015-03-31",
+   "fim": "2026-12-04",
+   "uso": "umidade volumétrica do solo (U)",
+   "meses_sem_imagem": [],
+   "meses_incompletos": [
+    "2015-03 (8)",
+    "2026-12 (32)"
+   ]
   },
   "MODIS MOD11A2 (8 dias)": {
    "colecao": "MODIS/061/MOD11A2",
-   "erro": "List.map: A mapped algorithm must take one argument.",
-   "uso": "temperatura da folha (S)"
+   "inicio": "2000-02-18",
+   "fim": "2026-11-17",
+   "uso": "temperatura da folha (S)",
+   "meses_sem_imagem": [],
+   "meses_incompletos": []
   },
   "MODIS MOD16A2GF (8 dias)": {
    "colecao": "MODIS/061/MOD16A2GF",
-   "erro": "List.map: A mapped algorithm must take one argument.",
-   "uso": "evapotranspiração real (T4)"
+   "inicio": "2000-01-01",
+   "fim": "2025-12-27",
+   "uso": "evapotranspiração real (T4)",
+   "meses_sem_imagem": [],
+   "meses_incompletos": []
   },
   "CHIRPS diário": {
    "colecao": "UCSB-CHG/CHIRPS/DAILY",
-   "erro": "List.map: A mapped algorithm must take one argument.",
-   "uso": "precipitação (D23 emenda 1)"
+   "inicio": "1981-01-01",
+   "fim": "2026-09-30",
+   "uso": "precipitação (D23 emenda 1)",
+   "meses_sem_imagem": [],
+   "meses_incompletos": []
   },
   "PERSIANN-CDR": {
    "colecao": "NOAA/PERSIANN-CDR",
-   "erro": "List.map: A mapped algorithm must take one argument.",
-   "uso": "precipitação (D23 emenda 1)"
+   "inicio": "1983-01-01",
+   "fim": "2026-07-31",
+   "uso": "precipitação (D23 emenda 1)",
+   "meses_sem_imagem": [],
+   "meses_incompletos": [
+    "2021-07 (30)"
+   ]
   },
   "IMERG V07 (meia hora)": {
    "colecao": "NASA/GPM_L3/IMERG_V07",
-   "erro": "List.map: A mapped algorithm must take one argument.",
-   "uso": "precipitação (D23 emenda 1)"
+   "inicio": "1998-01-01",
+   "fim": "2026-12-06",
+   "uso": "precipitação (D23 emenda 1)",
+   "meses_sem_imagem": [],
+   "meses_incompletos": [
+    "2026-11 (1425)",
+    "2026-12 (247)"
+   ]
   },
   "BR-DWGD (Xavier)": {
    "colecao": "projects/ee-alexandrexavier/assets/BR-DWGD",
-   "erro": "List.map: A mapped algorithm must take one argument.",
-   "uso": "base do SAB 1961–2025"
+   "inicio": "1961-01-01",
+   "fim": "2025-12-31",
+   "uso": "base do SAB 1961–2025",
+   "meses_sem_imagem": [],
+   "meses_incompletos": []
   },
   "INMET automáticas (ZIPs anuais, Drive)": {
    "inicio": "2000",

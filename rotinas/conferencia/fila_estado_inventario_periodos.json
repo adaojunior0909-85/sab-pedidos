@@ -1,7 +1,10 @@
 {
  "inventario_periodos": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "07/12 18:27"
+  "inicio": "07/12 18:27",
+  "fim": "07/12 18:31",
+  "minutos": 3,
+  "codigo": 0
  }
 }
