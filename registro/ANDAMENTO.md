@@ -59,6 +59,8 @@ a capa quando o GitHub pula o horário. Estado do dia em `registro/CONTINUAR_AQU
 
 ## ✅ Concluídos
 
+- 07/12: leitura completa de como o BR-DWGD foi feito (artigos 2016/2022, suplementar, relatório v_3.2.4) → `registro/BRDWGD_COMO_FOI_FEITO_2026-12-07.md`; B13 registrado (comparar com outras bases o que o autor calculou; conferir o que ele analisou).
+
 | Protocolo | O que testou | Resultado |
 |---|---|---|
 | D8 | Previsão GFS contra o dia ERA5 que a substitui | Roda todo dia na rotina da previsão (relato cresce com os dias) |

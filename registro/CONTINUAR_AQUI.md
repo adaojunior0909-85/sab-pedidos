@@ -1,5 +1,12 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 📚 07/12 ~11h: como o BR-DWGD foi feito + B13 (comparar com outras bases) — `registro/BRDWGD_COMO_FOI_FEITO_2026-12-07.md`
+Lidos os artigos de 2016 e 2022, o suplementar e o relatório v_3.2.4. Nada vem de modelo: tudo é medido em estação e interpolado;
+a radiação solar das convencionais vem de Angström (0,25 + 0,50·n/N), o vento a 2 m de u2 = 0,75 × u10 e a ETo é calculada na grade (FAO-56).
+Sul sem estação meteorológica em 1986, 1987 e 1990; homogeneidade só visual, nenhuma na precipitação.
+Pedido do responsável: comparar com outras bases o que foi calculado e conferir o que foi analisado → **B13** em
+`registro/SAB_V2_DECISOES.md` (C1–C5, A1–A7). O protocolo vem antes; o disparo entra na rodada única, com "pode".
+
 ## ⏸️ 07/12 ~03h30: ESPERANDO O D37 INTEIRO — nenhuma decisão nem código novo até lá
 O responsável decidiu esperar tudo o que roda e decidir de uma vez ("Vamos esperar tudo e registre tudo e atualize tudo. Quando acabar me avise no GitHub e aqui"). Aviso no GitHub (issue #25: "Todos os
 testes do D37 terminaram", depois o `d38_quadro_final`) e na conversa (tarefa agendada `trig_018WYJNce5nexL5xCMAPBVUg`).
