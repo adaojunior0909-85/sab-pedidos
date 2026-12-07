@@ -1,0 +1,46 @@
+{
+ "47708196496": {
+  "tentativas": [],
+  "avisado": []
+ },
+ "47623172195": {
+  "tentativas": [],
+  "avisado": []
+ },
+ "47572919382": {
+  "tentativas": [],
+  "avisado": []
+ },
+ "47451376347": {
+  "tentativas": [],
+  "avisado": []
+ },
+ "47346430222": {
+  "tentativas": [],
+  "avisado": []
+ },
+ "d24_por_estacao,sab_v2_d35": {
+  "tentativas": [],
+  "avisado": []
+ },
+ "resolucao_modis": {
+  "tentativas": [],
+  "avisado": []
+ },
+ "conferencia_v18_gravada,k16": {
+  "tentativas": [
+   "2026-12-07T23:56:21+00:00"
+  ],
+  "avisado": []
+ },
+ "d23b_refazer,d23b_analise_refeita": {
+  "tentativas": [],
+  "avisado": []
+ },
+ "m7reg_sonda,m7reg_conferir,m7reg_asset,m7reg_relatorio": {
+  "tentativas": [
+   "2026-12-07T23:56:21+00:00"
+  ],
+  "avisado": []
+ }
+}
