@@ -1,7 +1,10 @@
 {
  "gleam_docs": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "06/12 21:30"
+  "situacao": "ok",
+  "inicio": "06/12 21:30",
+  "fim": "06/12 21:31",
+  "minutos": 0,
+  "codigo": 0
  }
 }
