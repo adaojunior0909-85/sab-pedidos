@@ -95,3 +95,22 @@ Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 6247, in insert
     raise ValueError(f"cannot insert {column}, already exists")
 ValueError: cannot insert data, already exists
+
+===== 07/12/2026 02:08 (Brasília), tentativa 3 =====
+código: commit 5cd8dfb8b7b1a7c0ca7546f161877d6c3cd207df | earthengine-api 1.7.51 | Python 3.12.16
+D37 resto sintético: ok (Lyne-Hollick: base ≤ vazão e cai nos picos; ano hidrológico out–set)
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/d37_resto.py", line 425, in <module>
+    sys.exit({'t4': t4, 'mod16': mod16, 's_extrair': s_extrair, 's': s, 'b5': b5, 'd1': d1}[sys.argv[1]]() or 0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/d37_resto.py", line 291, in b5
+    x = base_mensal(a)
+        ^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/d37_resto.py", line 274, in base_mensal
+    out = pd.DataFrame({'base_obs_mm': g.b.mean() * dias, 'q_dia_mm': g.q.mean() * dias, 'dias': n}).reset_index()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 8253, in reset_index
+    new_obj.insert(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 6247, in insert
+    raise ValueError(f"cannot insert {column}, already exists")
+ValueError: cannot insert data, already exists
