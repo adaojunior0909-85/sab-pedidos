@@ -1,0 +1,5 @@
+
+===== 07/12/2026 01:31 (Brasília), tentativa 1 =====
+código: commit da80d266501a75a1aa87bc450ba3a9b0e0c239c1 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da V1.8 diária: ok (escolhe só os provisórios ERA5 V1.7 de 2026; nomes dos dias)
+ENSAIO V1.8 diária: 5 dia(s) novo(s) V1.7 de 2026 para levar à V1.8 (SAB_2026_11_24 a SAB_2026_11_28); 0 fora de 2026 (não tratados); motor: 05b_motor_sab_v1_7b_GRAVACAO.py mantém os dias V1.8 (ALGORITMOS_PROVISORIOS_ACEITOS); autorização: NÃO (AUTORIZACAO_V18_DIARIO.txt).
