@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 07/12/2026 15:26, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 07/12/2026 17:38, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -84,15 +84,17 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d37_m1_dados | `d37_m1_dados_d37_m1_extrair_d37_m1_analise` | ? ? | — |  |
 | d37_mod16 | `d37_mod16_d37_t4` | ✅ ok | 07/12 02:43 | ✅ MOD16 por bacia pronto |
 | d37_p1 | `d37_p1_d37_p2` | ✅ ok | 07/12 07:59 | Ainda rodando na fila: P2, P2A. Este resumo se refaz sozinho quando terminarem. |
-| d37_p1_mensal | `d37_p1_mensal` | ⏳ rodando | — |  |
+| d37_p1_mensal | `d37_p1_mensal` | ✅ ok | 07/12 16:13 | / Norte / SAB_V2 (F2w + X7reg) / 29 / 1283 / 150.92 / 163.86 / 12.94 / 8.6 / 51.16 / 81.20 / 80.16 / 0.831 / 0.690 / 0.767 / 0.670 / 9.5 / 0 |
 | d37_p2 | `d37_p1_d37_p2` | ✅ ok | 07/12 09:03 | - **Não coberto** (depende da grade montada): integridade (K17, K19, K26), degraus nas divisas e no tempo (D26, D28), D10 e as passagens 202 |
 | d37_p2_mensal | `d37_p2_mensal` | ✅ ok | 07/12 15:25 | / Norte / SAB_V2 (F2w + X7reg) / 125 / 10144 / 180.01 / 180.76 / 0.75 / 0.4 / 44.77 / 70.02 / 70.02 / 0.884 / 0.781 / 0.825 / 0.781 / 7.1 /  |
 | d37_s | `d37_u_celulas_d37_s_extrair_d37_s` | ✅ ok | 07/12 04:20 | / temperatura da folha / GLDAS 2.1 (superfície) / 2001–2025 / muito úmido / 683 / -0.26 / 0.66 / 0.716 / 0.512 / |
 | d37_s_extrair | `d37_u_celulas_d37_s_extrair_d37_s` | ❌ falhou | 07/12 04:19 | ee.ee_exception.EEException: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1. |
 | d37_t4 | `d37_mod16_d37_t4` | ✅ ok | 07/12 02:44 | / região / Centro-Oeste / 59 (20) / r / 0.563 / 0.437 / -0.126 (-0.252 a +0.013) / 0.264 / aviso / |
 | d37_t5 | `d37_gleam_d37_t5` | ✅ ok | 07/12 06:07 | / Estrato / Valor / n (blocos de 2°) / Métrica / Atual / SAB_V2 / Diferença (IC 95% por blocos) / p (Holm) / Situação / |
+| d37_u_analise | `d37_u_celulas_d37_u_dia_d37_u_hist_d37_u_analise` | ✅ ok | 07/12 17:38 | ✅ U: análise pronta |
 | d37_u_celulas | `d37_u_celulas_d37_u_dia_d37_u_hist_d37_u_analise` | ✅ ok | 07/12 13:41 | células já prontas |
-| d37_u_dia | `d37_u_celulas_d37_u_dia_d37_u_hist_d37_u_analise` | ⏳ rodando | — |  |
+| d37_u_dia | `d37_u_celulas_d37_u_dia_d37_u_hist_d37_u_analise` | ✅ ok | 07/12 16:02 | ✅ U: extração diária pronta |
+| d37_u_hist | `d37_u_celulas_d37_u_dia_d37_u_hist_d37_u_analise` | ❌ falhou | 07/12 17:25 | RuntimeError: Earth Engine não respondeu |
 | d38_qc | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §3: 22 reprovadas; resultado em pesquisa/resultados_d38/QC_ESTACOES.md |
 | d38_quadro | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §1: 14 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
 | d9_auditoria | `d9_auditoria` | ✅ ok | 30/11 03:49 | Não. No ERA5-Land, o escoamento de cada pixel nasce só da chuva que cai **nele mesmo** (o que não infiltra ou transborda do solo). O modelo  |
@@ -166,4 +168,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_m1_dados (?), d37_p1_mensal (rodando), d37_s_extrair (falhou), d37_u_dia (rodando), k16 (pendente), m7reg_asset (pendente), resolucao_modis (pendente).
+**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_m1_dados (?), d37_s_extrair (falhou), d37_u_hist (falhou), k16 (pendente), m7reg_asset (pendente), resolucao_modis (pendente).
