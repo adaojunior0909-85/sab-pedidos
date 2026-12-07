@@ -1,10 +1,6 @@
 {
  "d37_b5": {
-  "tentativas": 3,
-  "situacao": "falhou",
-  "inicio": "07/12 02:08",
-  "fim": "07/12 02:08",
-  "minutos": 0,
-  "codigo": 1
+  "situacao": "pendente",
+  "tentativas": 0
  }
 }

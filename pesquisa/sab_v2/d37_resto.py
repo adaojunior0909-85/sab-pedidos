@@ -268,7 +268,8 @@ def base_mensal(arq):
         if len(g) >= 30:
             base.loc[g.index] = lyne_hollick(g.to_numpy())
     d = pd.DataFrame({'q': q, 'b': base})
-    g = d.groupby([d.index.year, d.index.month])
+    # [07/12, "Pode B5"] ano e mês com nomes próprios: os dois vinham do índice 'data' e o reset_index recusava
+    g = d.groupby([d.index.year.rename('ano'), d.index.month.rename('mes')])
     n = g.b.count()
     dias = pd.to_datetime(dict(year=n.index.get_level_values(0), month=n.index.get_level_values(1), day=1)).dt.days_in_month.to_numpy()
     out = pd.DataFrame({'base_obs_mm': g.b.mean() * dias, 'q_dia_mm': g.q.mean() * dias, 'dias': n}).reset_index()
