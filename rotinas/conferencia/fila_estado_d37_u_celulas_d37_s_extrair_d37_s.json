@@ -9,7 +9,10 @@
  },
  "d37_s_extrair": {
   "tentativas": 3,
-  "situacao": "rodando",
-  "inicio": "07/12 04:19"
+  "situacao": "falhou",
+  "inicio": "07/12 04:19",
+  "fim": "07/12 04:19",
+  "minutos": 0,
+  "codigo": 1
  }
 }
