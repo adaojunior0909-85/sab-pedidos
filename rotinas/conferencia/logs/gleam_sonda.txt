@@ -1,0 +1,3 @@
+
+===== 06/12/2026 21:09 (Brasília), tentativa 1 =====
+código: commit ed893588cd23d69d252401b339a6223d75bcc576 | earthengine-api 1.7.51 | Python 3.12.16
