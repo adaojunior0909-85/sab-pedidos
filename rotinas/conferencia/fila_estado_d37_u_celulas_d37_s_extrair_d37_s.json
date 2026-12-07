@@ -9,7 +9,10 @@
  },
  "d37_s_extrair": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "07/12 03:45"
+  "situacao": "pendente",
+  "inicio": "07/12 03:45",
+  "fim": "07/12 04:18",
+  "minutos": 33,
+  "codigo": 1
  }
 }

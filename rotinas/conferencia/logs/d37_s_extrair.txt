@@ -1,0 +1,349 @@
+
+===== 07/12/2026 03:45 (Brasília), tentativa 1 =====
+código: commit 544344b19571bf937b732659c1d9e03bfe3b356e | earthengine-api 1.7.51 | Python 3.12.16
+D37 resto sintético: ok (Lyne-Hollick: base ≤ vazão e cai nos picos; ano hidrológico out–set)
+   artefato grandes-47733981303: 26 arquivos novos de d37_resto
+   artefato grandes-47733898321: 0 arquivos novos de d37_resto
+   artefato grandes-47733914993: 0 arquivos novos de d37_resto
+   artefato grandes-47466122600: 0 arquivos novos de d37_resto
+   artefato grandes-47362870330: 0 arquivos novos de d37_resto
+   artefato grandes-47314417840: 0 arquivos novos de d37_resto
+   artefato grandes-47310399162: 0 arquivos novos de d37_resto
+   artefato grandes-47268252711: 0 arquivos novos de d37_resto
+   artefato grandes-47258501099: 0 arquivos novos de d37_resto
+   artefato grandes-47263376873: 0 arquivos novos de d37_resto
+   artefato grandes-47254660349: 0 arquivos novos de d37_resto
+   artefato grandes-47250999514: 0 arquivos novos de d37_resto
+   artefato grandes-47247836458: 0 arquivos novos de d37_resto
+   artefato grandes-47194176957: 0 arquivos novos de d37_resto
+   artefato grandes-47120981491: 0 arquivos novos de d37_resto
+   artefato grandes-47064181005: 0 arquivos novos de d37_resto
+   artefato grandes-47060156492: 0 arquivos novos de d37_resto
+   artefato grandes-47039569486: 0 arquivos novos de d37_resto
+   artefato grandes-47017427013: 0 arquivos novos de d37_resto
+   artefato grandes-47017062002: 0 arquivos novos de d37_resto
+   artefato grandes-46996944498: 0 arquivos novos de d37_resto
+   artefato grandes-46963911137: 0 arquivos novos de d37_resto
+   artefato grandes-46934836916: 0 arquivos novos de d37_resto
+   artefato grandes-46952080150: 0 arquivos novos de d37_resto
+   artefato grandes-46934839282: 0 arquivos novos de d37_resto
+   artefato grandes-46909302396: 0 arquivos novos de d37_resto
+   artefato grandes-46932867491: 0 arquivos novos de d37_resto
+   artefato grandes-46919024381: 0 arquivos novos de d37_resto
+   artefato grandes-46926087862: 0 arquivos novos de d37_resto
+   artefato grandes-46915655741: 0 arquivos novos de d37_resto
+   artefato grandes-46809018214: 0 arquivos novos de d37_resto
+   artefato grandes-46738778658: 0 arquivos novos de d37_resto
+   artefato grandes-46701328561: 0 arquivos novos de d37_resto
+   artefato grandes-46666505484: 0 arquivos novos de d37_resto
+   artefato grandes-46647841799: 0 arquivos novos de d37_resto
+   artefato grandes-46646711299: 0 arquivos novos de d37_resto
+   artefato grandes-46647845479: 0 arquivos novos de d37_resto
+   artefato grandes-46640300931: 0 arquivos novos de d37_resto
+   artefato grandes-46639297980: 0 arquivos novos de d37_resto
+   artefato grandes-46621737645: 0 arquivos novos de d37_resto
+   artefato grandes-46592067349: 0 arquivos novos de d37_resto
+   artefato grandes-46616528362: 0 arquivos novos de d37_resto
+   artefato grandes-46594786778: 0 arquivos novos de d37_resto
+   artefato grandes-46594789652: 0 arquivos novos de d37_resto
+   artefato grandes-46592789812: 0 arquivos novos de d37_resto
+   artefato grandes-46593009055: 0 arquivos novos de d37_resto
+   artefato grandes-46587541549: 0 arquivos novos de d37_resto
+   artefato grandes-46538005322: 0 arquivos novos de d37_resto
+   artefato grandes-46535806132: 0 arquivos novos de d37_resto
+   artefato grandes-46506712210: 0 arquivos novos de d37_resto
+   artefato grandes-46447868124: 0 arquivos novos de d37_resto
+   artefato grandes-46495962814: 0 arquivos novos de d37_resto
+   artefato grandes-46442197142: 0 arquivos novos de d37_resto
+   artefato grandes-46486093270: 0 arquivos novos de d37_resto
+   artefato grandes-46474535517: 0 arquivos novos de d37_resto
+   artefato grandes-46473108252: 0 arquivos novos de d37_resto
+   artefato grandes-46453477454: 0 arquivos novos de d37_resto
+   artefato grandes-46454040377: 0 arquivos novos de d37_resto
+   artefato grandes-46449342743: 0 arquivos novos de d37_resto
+   artefato grandes-46441911468: 0 arquivos novos de d37_resto
+   artefato grandes-46416456893: 0 arquivos novos de d37_resto
+   artefato grandes-46414619043: 0 arquivos novos de d37_resto
+   S: 2001, lote 0
+   S: 2001, lote 1
+   S: 2001, lote 2
+   S: 2001, lote 3
+   S: 2001, lote 4
+   S: 2001, lote 5
+   S: 2001, lote 6
+   S: 2001, lote 7
+   S: 2001, lote 8
+   S: 2001, lote 9
+   S: 2002, lote 0
+   S: 2002, lote 1
+   S: 2002, lote 2
+   S: 2002, lote 3
+   S: 2002, lote 4
+   S: 2002, lote 5
+   S: 2002, lote 6
+   S: 2002, lote 7
+   S: 2002, lote 8
+   S: 2002, lote 9
+   S: 2003, lote 0
+   S: 2003, lote 1
+   S: 2003, lote 2
+   S: 2003, lote 3
+   S: 2003, lote 4
+   S: 2003, lote 5
+   S: 2003, lote 6
+   S: 2003, lote 7
+   S: 2003, lote 8
+   S: 2003, lote 9
+   S: 2004, lote 0
+   S: 2004, lote 1
+   S: 2004, lote 2
+   S: 2004, lote 3
+   S: 2004, lote 4
+   S: 2004, lote 5
+   S: 2004, lote 6
+   S: 2004, lote 7
+   S: 2004, lote 8
+   S: 2004, lote 9
+   S: 2005, lote 0
+   S: 2005, lote 1
+   S: 2005, lote 2
+   S: 2005, lote 3
+   S: 2005, lote 4
+   S: 2005, lote 5
+   S: 2005, lote 6
+   S: 2005, lote 7
+   S: 2005, lote 8
+   S: 2005, lote 9
+   S: 2006, lote 0
+   S: 2006, lote 1
+   S: 2006, lote 2
+   S: 2006, lote 3
+   S: 2006, lote 4
+   S: 2006, lote 5
+   S: 2006, lote 6
+   S: 2006, lote 7
+   S: 2006, lote 8
+   S: 2006, lote 9
+   S: 2007, lote 0
+   S: 2007, lote 1
+   S: 2007, lote 2
+   S: 2007, lote 3
+   S: 2007, lote 4
+   S: 2007, lote 5
+   S: 2007, lote 6
+   S: 2007, lote 7
+   S: 2007, lote 8
+   S: 2007, lote 9
+   S: 2008, lote 0
+   S: 2008, lote 1
+   S: 2008, lote 2
+   S: 2008, lote 3
+   S: 2008, lote 4
+   S: 2008, lote 5
+   S: 2008, lote 6
+   S: 2008, lote 7
+   S: 2008, lote 8
+   S: 2008, lote 9
+   S: 2009, lote 0
+   S: 2009, lote 1
+   S: 2009, lote 2
+   S: 2009, lote 3
+   S: 2009, lote 4
+   S: 2009, lote 5
+   S: 2009, lote 6
+   S: 2009, lote 7
+   S: 2009, lote 8
+   S: 2009, lote 9
+   S: 2010, lote 0
+   S: 2010, lote 1
+   S: 2010, lote 2
+   S: 2010, lote 3
+   S: 2010, lote 4
+   S: 2010, lote 5
+   S: 2010, lote 6
+   S: 2010, lote 7
+   S: 2010, lote 8
+   S: 2010, lote 9
+   S: 2011, lote 0
+   S: 2011, lote 1
+   S: 2011, lote 2
+   S: 2011, lote 3
+   S: 2011, lote 4
+   S: 2011, lote 5
+   S: 2011, lote 6
+   S: 2011, lote 7
+   S: 2011, lote 8
+   S: 2011, lote 9
+   S: 2012, lote 0
+   S: 2012, lote 1
+   S: 2012, lote 2
+   S: 2012, lote 3
+   S: 2012, lote 4
+   S: 2012, lote 5
+   S: 2012, lote 6
+   S: 2012, lote 7
+   S: 2012, lote 8
+   S: 2012, lote 9
+   S: 2013, lote 0
+   S: 2013, lote 1
+   S: 2013, lote 2
+   S: 2013, lote 3
+   S: 2013, lote 4
+   S: 2013, lote 5
+   S: 2013, lote 6
+   S: 2013, lote 7
+   S: 2013, lote 8
+   S: 2013, lote 9
+   S: 2014, lote 0
+   S: 2014, lote 1
+   S: 2014, lote 2
+   S: 2014, lote 3
+   S: 2014, lote 4
+   S: 2014, lote 5
+   S: 2014, lote 6
+   S: 2014, lote 7
+   S: 2014, lote 8
+   S: 2014, lote 9
+   S: 2015, lote 0
+   S: 2015, lote 1
+   S: 2015, lote 2
+   S: 2015, lote 3
+   S: 2015, lote 4
+   S: 2015, lote 5
+   S: 2015, lote 6
+   S: 2015, lote 7
+   S: 2015, lote 8
+   S: 2015, lote 9
+   S: 2016, lote 0
+   S: 2016, lote 1
+   S: 2016, lote 2
+   S: 2016, lote 3
+   S: 2016, lote 4
+   S: 2016, lote 5
+   S: 2016, lote 6
+   S: 2016, lote 7
+   S: 2016, lote 8
+   S: 2016, lote 9
+   S: 2017, lote 0
+   S: 2017, lote 1
+   S: 2017, lote 2
+   S: 2017, lote 3
+   S: 2017, lote 4
+   S: 2017, lote 5
+   S: 2017, lote 6
+   S: 2017, lote 7
+   S: 2017, lote 8
+   S: 2017, lote 9
+   S: 2018, lote 0
+   S: 2018, lote 1
+   S: 2018, lote 2
+   S: 2018, lote 3
+   S: 2018, lote 4
+   S: 2018, lote 5
+   S: 2018, lote 6
+   S: 2018, lote 7
+   S: 2018, lote 8
+   S: 2018, lote 9
+   S: 2019, lote 0
+   S: 2019, lote 1
+   S: 2019, lote 2
+   S: 2019, lote 3
+   S: 2019, lote 4
+   S: 2019, lote 5
+   S: 2019, lote 6
+   S: 2019, lote 7
+   S: 2019, lote 8
+   S: 2019, lote 9
+   S: 2020, lote 0
+   S: 2020, lote 1
+   S: 2020, lote 2
+   S: 2020, lote 3
+   S: 2020, lote 4
+   S: 2020, lote 5
+   S: 2020, lote 6
+   S: 2020, lote 7
+   S: 2020, lote 8
+   S: 2020, lote 9
+   S: 2021, lote 0
+   S: 2021, lote 1
+   S: 2021, lote 2
+   S: 2021, lote 3
+   S: 2021, lote 4
+   S: 2021, lote 5
+   S: 2021, lote 6
+   S: 2021, lote 7
+   S: 2021, lote 8
+   S: 2021, lote 9
+   S: 2022, lote 0
+   S: 2022, lote 1
+   S: 2022, lote 2
+   S: 2022, lote 3
+   S: 2022, lote 4
+   S: 2022, lote 5
+   S: 2022, lote 6
+   S: 2022, lote 7
+   S: 2022, lote 8
+   S: 2022, lote 9
+   S: 2023, lote 0
+   S: 2023, lote 1
+   S: 2023, lote 2
+   S: 2023, lote 3
+   S: 2023, lote 4
+   S: 2023, lote 5
+   S: 2023, lote 6
+   S: 2023, lote 7
+   S: 2023, lote 8
+   S: 2023, lote 9
+   S: 2024, lote 0
+   S: 2024, lote 1
+   S: 2024, lote 2
+   S: 2024, lote 3
+   S: 2024, lote 4
+   S: 2024, lote 5
+   S: 2024, lote 6
+   S: 2024, lote 7
+   S: 2024, lote 8
+   S: 2024, lote 9
+   S: 2025, lote 0
+   S: 2025, lote 1
+   S: 2025, lote 2
+   S: 2025, lote 3
+   S: 2025, lote 4
+   S: 2025, lote 5
+   S: 2025, lote 6
+   S: 2025, lote 7
+   S: 2025, lote 8
+   S: 2025, lote 9
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py", line 361, in _execute_cloud_call
+    return call.execute(num_retries=num_retries)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/http.py", line 1018, in execute
+    raise HttpError(resp, content, uri=self.uri)
+googleapiclient.errors.HttpError: <HttpError 400 when requesting https://earthengine.googleapis.com/v1/projects/clima-492922/value:compute?prettyPrint=false&alt=json returned "Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.". Details: "Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.">
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/d37_resto.py", line 426, in <module>
+    sys.exit({'t4': t4, 'mod16': mod16, 's_extrair': s_extrair, 's': s, 'b5': b5, 'd1': d1}[sys.argv[1]]() or 0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/d37_resto.py", line 197, in s_extrair
+    crs=sp.CRS, crsTransform=sp.TRANSFORM, tileScale=4).getInfo()['features']
+                                                        ^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/collection.py", line 590, in getInfo
+    return super().getInfo()
+           ^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/computedobject.py", line 108, in getInfo
+    return data.computeValue(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py", line 1082, in computeValue
+    return _execute_cloud_call(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py", line 363, in _execute_cloud_call
+    raise _translate_cloud_exception(e)  # pylint: disable=raise-missing-from
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ee.ee_exception.EEException: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1.
