@@ -1,0 +1,156 @@
+
+===== 07/12/2026 14:22 (Brasília), tentativa 1 =====
+código: commit aaf0a5b1be57caf9fb3ab90021e1ab55a369eb68 | earthengine-api 1.7.51 | Python 3.12.16
+D37 sintético: ok (erro do p99 23.3% → 11.8% com o X7reg; total do mês conservado; Holm, ETS, Rx1day/R95p, controle de qualidade; IC por blocos 3.54 × por unidade 0.72)
+   artefato grandes-47850742965: 0 arquivos novos de d17
+   artefato grandes-47805627523: 12650 arquivos novos de d17
+   artefato grandes-47796942314: 0 arquivos novos de d17
+   artefato grandes-47778385628: 0 arquivos novos de d17
+   artefato grandes-47756136672: 0 arquivos novos de d17
+   artefato grandes-47766173506: 0 arquivos novos de d17
+   artefato grandes-47733981303: 0 arquivos novos de d17
+   artefato grandes-47733898321: 0 arquivos novos de d17
+   artefato grandes-47733914993: 0 arquivos novos de d17
+   artefato grandes-47466122600: 0 arquivos novos de d17
+   artefato grandes-47362870330: 0 arquivos novos de d17
+   artefato grandes-47314417840: 0 arquivos novos de d17
+   artefato grandes-47310399162: 0 arquivos novos de d17
+   artefato grandes-47268252711: 0 arquivos novos de d17
+   artefato grandes-47258501099: 0 arquivos novos de d17
+   artefato grandes-47263376873: 0 arquivos novos de d17
+   artefato grandes-47254660349: 0 arquivos novos de d17
+   artefato grandes-47250999514: 0 arquivos novos de d17
+   artefato grandes-47247836458: 0 arquivos novos de d17
+   artefato grandes-47194176957: 0 arquivos novos de d17
+   artefato grandes-47120981491: 0 arquivos novos de d17
+   artefato grandes-47064181005: 0 arquivos novos de d17
+   artefato grandes-47060156492: 0 arquivos novos de d17
+   artefato grandes-47039569486: 0 arquivos novos de d17
+   artefato grandes-47017427013: 0 arquivos novos de d17
+   artefato grandes-47017062002: 0 arquivos novos de d17
+   artefato grandes-46996944498: 0 arquivos novos de d17
+   artefato grandes-46963911137: 0 arquivos novos de d17
+   artefato grandes-46934836916: 0 arquivos novos de d17
+   artefato grandes-46952080150: 0 arquivos novos de d17
+   artefato grandes-46934839282: 0 arquivos novos de d17
+   artefato grandes-46909302396: 0 arquivos novos de d17
+   artefato grandes-46932867491: 0 arquivos novos de d17
+   artefato grandes-46919024381: 0 arquivos novos de d17
+   artefato grandes-46926087862: 0 arquivos novos de d17
+   artefato grandes-46915655741: 0 arquivos novos de d17
+   artefato grandes-46809018214: 0 arquivos novos de d17
+   artefato grandes-46738778658: 0 arquivos novos de d17
+   artefato grandes-46701328561: 0 arquivos novos de d17
+   artefato grandes-46666505484: 0 arquivos novos de d17
+   artefato grandes-46647841799: 0 arquivos novos de d17
+   artefato grandes-46646711299: 0 arquivos novos de d17
+   artefato grandes-46647845479: 0 arquivos novos de d17
+   artefato grandes-46640300931: 0 arquivos novos de d17
+   artefato grandes-46639297980: 0 arquivos novos de d17
+   artefato grandes-46621737645: 0 arquivos novos de d17
+   artefato grandes-46592067349: 0 arquivos novos de d17
+   artefato grandes-46616528362: 0 arquivos novos de d17
+   artefato grandes-46594786778: 0 arquivos novos de d17
+   artefato grandes-46594789652: 0 arquivos novos de d17
+   artefato grandes-46592789812: 0 arquivos novos de d17
+   artefato grandes-46593009055: 0 arquivos novos de d17
+   artefato grandes-46587541549: 0 arquivos novos de d17
+   artefato grandes-46538005322: 0 arquivos novos de d17
+   artefato grandes-46535806132: 0 arquivos novos de d17
+   artefato grandes-46506712210: 0 arquivos novos de d17
+   artefato grandes-46447868124: 0 arquivos novos de d17
+   artefato grandes-46495962814: 0 arquivos novos de d17
+   artefato grandes-46442197142: 0 arquivos novos de d17
+   artefato grandes-46486093270: 0 arquivos novos de d17
+   artefato grandes-46474535517: 0 arquivos novos de d17
+   artefato grandes-46473108252: 0 arquivos novos de d17
+   artefato grandes-46453477454: 0 arquivos novos de d17
+   artefato grandes-46454040377: 0 arquivos novos de d17
+   artefato grandes-46449342743: 0 arquivos novos de d17
+   artefato grandes-46441911468: 0 arquivos novos de d17
+   artefato grandes-46416456893: 0 arquivos novos de d17
+   artefato grandes-46414619043: 0 arquivos novos de d17
+   9367 postos da ANA com ≥ 3 anos em 1961–2026
+   deslocamento do posto: 0 (r mediana {0: 0.7852808983458388, -1: 0.28454346381738205})
+   deslocamento em 2026 (à parte): 0 (r mediana {-1: 0.28233206039534464, 0: 0.31613698981423666, 1: 0.16393363152179136})
+   P2-área: 392 pixels com ≥ 3 postos
+# D37 P2A: sensibilidade da escala mensal à regra do mês (07/12/2026 15:25, Brasília)
+
+**Feita depois do resultado do P2A (07/12, 09h03), a pedido do responsável (emenda 11).** Não muda a recomendação do P2A, que usa as métricas diárias por unidade, e não substitui o `P2A.md` (que usou só meses 100% completos).
+Regras: principal = mês com ≥ 90% dos dias pareados e sem falha de 5 ou mais dias seguidos; sensibilidade = 100% (a do P1.md) e ≥ 80%. Total somado só nos dias com estação e SAB. "A conclusão muda?" compara a diferença SAB_V2 − atual de cada regra com a da principal, pelas margens do D38 §1 (r 0,02; KGE 0,05; |viés| 3 pontos; MAE 5%).
+
+Controle de qualidade da verdade: 6 valores fora de 0–500 mm/dia e 288 em sequências de ≥ 10 dias iguais e ≠ 0 retirados.
+
+## 1961–2025
+
+| Estrato | Regra do mês | Meses (pares) | Viés % atual → SAB_V2 | MAE atual → SAB_V2 | r atual → SAB_V2 | KGE atual → SAB_V2 | A conclusão muda? |
+|---|---|---|---|---|---|---|---|
+| Brasil | mensal | 41272 | -1.7 → -1.0 | 12.92 → 13.85 | 0.952 → 0.951 | 0.936 → 0.935 | — |
+| Brasil | mensal (100%) | 39682 | -1.2 → -0.5 | 12.06 → 12.99 | 0.964 → 0.962 | 0.951 → 0.949 | não |
+| Brasil | mensal (≥ 80%) | 41715 | -1.8 → -1.0 | 12.96 → 13.90 | 0.952 → 0.951 | 0.936 → 0.935 | não |
+| Norte | mensal | 272 | -0.4 → -0.4 | 25.59 → 25.59 | 0.958 → 0.958 | 0.887 → 0.888 | — |
+| Norte | mensal (100%) | 231 | -0.4 → -0.4 | 23.83 → 23.83 | 0.963 → 0.963 | 0.896 → 0.896 | não |
+| Norte | mensal (≥ 80%) | 288 | 0.2 → 0.2 | 25.42 → 25.57 | 0.958 → 0.957 | 0.884 → 0.885 | não |
+| Nordeste | mensal | 6842 | -0.9 → -1.2 | 10.22 → 10.53 | 0.982 → 0.981 | 0.966 → 0.966 | — |
+| Nordeste | mensal (100%) | 6820 | -0.9 → -1.2 | 10.18 → 10.49 | 0.982 → 0.981 | 0.966 → 0.966 | não |
+| Nordeste | mensal (≥ 80%) | 6850 | -1.0 → -1.2 | 10.25 → 10.55 | 0.982 → 0.981 | 0.966 → 0.966 | não |
+| Centro-Oeste | mensal | 835 | 3.7 → 4.2 | 13.90 → 14.89 | 0.962 → 0.959 | 0.941 → 0.937 | — |
+| Centro-Oeste | mensal (100%) | 706 | 4.0 → 4.3 | 12.93 → 13.75 | 0.973 → 0.971 | 0.947 → 0.943 | não |
+| Centro-Oeste | mensal (≥ 80%) | 877 | 3.7 → 4.1 | 13.92 → 14.94 | 0.962 → 0.960 | 0.942 → 0.938 | não |
+| Sudeste | mensal | 27950 | -2.1 → -1.2 | 13.27 → 14.21 | 0.946 → 0.946 | 0.930 → 0.930 | — |
+| Sudeste | mensal (100%) | 26879 | -1.3 → -0.4 | 12.13 → 13.10 | 0.962 → 0.961 | 0.949 → 0.947 | não |
+| Sudeste | mensal (≥ 80%) | 28242 | -2.1 → -1.2 | 13.32 → 14.26 | 0.946 → 0.946 | 0.930 → 0.930 | não |
+| Sul | mensal | 5373 | -1.4 → -0.6 | 13.77 → 15.45 | 0.941 → 0.929 | 0.923 → 0.914 | — |
+| Sul | mensal (100%) | 5046 | -1.6 → -0.8 | 13.58 → 15.19 | 0.943 → 0.931 | 0.927 → 0.918 | não |
+| Sul | mensal (≥ 80%) | 5458 | -1.4 → -0.5 | 13.69 → 15.40 | 0.941 → 0.929 | 0.923 → 0.914 | não |
+
+### Conjunto, mensal (mm/mês)
+
+| Estrato | Versão | Unidades | n pares | Média obs. (mm) | Média SAB | Viés (mm) | Viés % | MAE | RMSE | ubRMSE | r | r² | KGE | NSE | \|viés\| % mediano | r mediano | KGE mediano |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Brasil | atual (BR-DWGD) | 261 | 41272 | 121.26 | 119.14 | -2.12 | -1.7 | 12.92 | 33.25 | 33.18 | 0.952 | 0.906 | 0.936 | 0.906 | 2.9 | 0.986 | 0.953 |
+| Brasil | só F2w | 261 | 41272 | 121.26 | 120.02 | -1.24 | -1.0 | 13.85 | 33.55 | 33.53 | 0.951 | 0.904 | 0.935 | 0.904 | 3.3 | 0.984 | 0.947 |
+| Brasil | SAB_V2 (F2w + X7reg) | 261 | 41272 | 121.26 | 120.01 | -1.25 | -1.0 | 13.85 | 33.57 | 33.54 | 0.951 | 0.904 | 0.935 | 0.904 | 3.3 | 0.984 | 0.947 |
+| Norte | atual (BR-DWGD) | 4 | 272 | 152.86 | 152.22 | -0.64 | -0.4 | 25.59 | 38.80 | 38.79 | 0.958 | 0.917 | 0.887 | 0.913 | 4.2 | 0.955 | 0.835 |
+| Norte | só F2w | 4 | 272 | 152.86 | 152.22 | -0.64 | -0.4 | 25.59 | 38.80 | 38.79 | 0.958 | 0.917 | 0.887 | 0.913 | 4.2 | 0.955 | 0.835 |
+| Norte | SAB_V2 (F2w + X7reg) | 4 | 272 | 152.86 | 152.27 | -0.58 | -0.4 | 25.59 | 38.77 | 38.76 | 0.958 | 0.917 | 0.888 | 0.913 | 4.2 | 0.956 | 0.836 |
+# D37 P2: sensibilidade da escala mensal à regra do mês (07/12/2026 15:25, Brasília)
+
+**Feita depois do resultado do P2 (07/12, 09h03), a pedido do responsável (emenda 11).** Não muda a recomendação do P2, que usa as métricas diárias por unidade, e não substitui o `P2.md` (que usou só meses 100% completos).
+Regras: principal = mês com ≥ 90% dos dias pareados e sem falha de 5 ou mais dias seguidos; sensibilidade = 100% (a do P1.md) e ≥ 80%. Total somado só nos dias com estação e SAB. "A conclusão muda?" compara a diferença SAB_V2 − atual de cada regra com a da principal, pelas margens do D38 §1 (r 0,02; KGE 0,05; |viés| 3 pontos; MAE 5%).
+
+Controle de qualidade da verdade: 235 valores fora de 0–500 mm/dia e 3675 em sequências de ≥ 10 dias iguais e ≠ 0 retirados.
+
+## 1961–1980
+
+| Estrato | Regra do mês | Meses (pares) | Viés % atual → SAB_V2 | MAE atual → SAB_V2 | r atual → SAB_V2 | KGE atual → SAB_V2 | A conclusão muda? |
+|---|---|---|---|---|---|---|---|
+| Brasil | mensal | 500782 | 0.1 → 0.6 | 24.90 → 25.64 | 0.896 → 0.891 | 0.851 → 0.847 | — |
+| Brasil | mensal (100%) | 497453 | 0.3 → 0.9 | 24.57 → 25.31 | 0.908 → 0.903 | 0.866 → 0.862 | não |
+| Brasil | mensal (≥ 80%) | 501565 | 0.0 → 0.6 | 24.95 → 25.68 | 0.895 → 0.891 | 0.850 → 0.846 | não |
+| Norte | mensal | 10144 | 0.4 → 0.4 | 44.77 → 44.77 | 0.884 → 0.884 | 0.825 → 0.825 | — |
+| Norte | mensal (100%) | 10025 | 0.4 → 0.4 | 44.72 → 44.72 | 0.884 → 0.884 | 0.824 → 0.824 | não |
+| Norte | mensal (≥ 80%) | 10185 | 0.4 → 0.4 | 44.73 → 44.72 | 0.884 → 0.884 | 0.825 → 0.825 | não |
+| Nordeste | mensal | 192448 | 0.8 → 1.5 | 25.22 → 26.10 | 0.891 → 0.884 | 0.840 → 0.834 | — |
+| Nordeste | mensal (100%) | 192292 | 0.8 → 1.5 | 25.20 → 26.08 | 0.891 → 0.885 | 0.840 → 0.834 | não |
+| Nordeste | mensal (≥ 80%) | 192491 | 0.8 → 1.5 | 25.24 → 26.12 | 0.891 → 0.884 | 0.839 → 0.833 | não |
+| Centro-Oeste | mensal | 18345 | 0.3 → 0.3 | 30.44 → 30.56 | 0.916 → 0.915 | 0.874 → 0.874 | — |
+| Centro-Oeste | mensal (100%) | 18208 | 0.4 → 0.4 | 30.35 → 30.47 | 0.916 → 0.916 | 0.874 → 0.874 | não |
+| Centro-Oeste | mensal (≥ 80%) | 18410 | 0.3 → 0.3 | 30.52 → 30.64 | 0.916 → 0.915 | 0.874 → 0.873 | não |
+| Sudeste | mensal | 197715 | -0.5 → 0.1 | 23.49 → 24.18 | 0.887 → 0.884 | 0.844 → 0.840 | — |
+| Sudeste | mensal (100%) | 195496 | 0.1 → 0.7 | 22.68 → 23.37 | 0.915 → 0.912 | 0.879 → 0.876 | não |
+| Sudeste | mensal (≥ 80%) | 198186 | -0.5 → 0.1 | 23.58 → 24.26 | 0.886 → 0.883 | 0.842 → 0.839 | não |
+| Sul | mensal | 82130 | 0.0 → 0.5 | 23.86 → 24.62 | 0.894 → 0.886 | 0.845 → 0.840 | — |
+| Sul | mensal (100%) | 81432 | -0.1 → 0.4 | 23.81 → 24.57 | 0.894 → 0.887 | 0.846 → 0.841 | não |
+| Sul | mensal (≥ 80%) | 82293 | 0.1 → 0.5 | 23.86 → 24.62 | 0.894 → 0.886 | 0.845 → 0.840 | não |
+
+### Conjunto, mensal (mm/mês)
+
+| Estrato | Versão | Unidades | n pares | Média obs. (mm) | Média SAB | Viés (mm) | Viés % | MAE | RMSE | ubRMSE | r | r² | KGE | NSE | \|viés\| % mediano | r mediano | KGE mediano |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Brasil | atual (BR-DWGD) | 3289 | 500782 | 106.90 | 106.96 | 0.06 | 0.1 | 24.90 | 48.08 | 48.08 | 0.896 | 0.802 | 0.851 | 0.802 | 5.2 | 0.936 | 0.873 |
+| Brasil | só F2w | 3289 | 500782 | 106.90 | 107.57 | 0.67 | 0.6 | 25.64 | 48.99 | 48.99 | 0.891 | 0.795 | 0.846 | 0.795 | 5.6 | 0.932 | 0.870 |
+| Brasil | SAB_V2 (F2w + X7reg) | 3289 | 500782 | 106.90 | 107.57 | 0.67 | 0.6 | 25.64 | 48.99 | 48.99 | 0.891 | 0.795 | 0.847 | 0.795 | 5.6 | 0.932 | 0.870 |
+| Norte | atual (BR-DWGD) | 125 | 10144 | 180.01 | 180.76 | 0.75 | 0.4 | 44.77 | 70.02 | 70.01 | 0.884 | 0.781 | 0.825 | 0.781 | 7.1 | 0.920 | 0.836 |
+| Norte | só F2w | 125 | 10144 | 180.01 | 180.76 | 0.75 | 0.4 | 44.77 | 70.02 | 70.01 | 0.884 | 0.781 | 0.825 | 0.781 | 7.1 | 0.920 | 0.836 |
+| Norte | SAB_V2 (F2w + X7reg) | 125 | 10144 | 180.01 | 180.76 | 0.75 | 0.4 | 44.77 | 70.02 | 70.02 | 0.884 | 0.781 | 0.825 | 0.781 | 7.1 | 0.920 | 0.836 |

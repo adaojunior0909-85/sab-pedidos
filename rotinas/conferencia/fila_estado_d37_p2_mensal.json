@@ -1,7 +1,10 @@
 {
  "d37_p2_mensal": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "07/12 14:22"
+  "situacao": "ok",
+  "inicio": "07/12 14:22",
+  "fim": "07/12 15:25",
+  "minutos": 63,
+  "codigo": 0
  }
 }
