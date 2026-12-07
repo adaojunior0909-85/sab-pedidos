@@ -1,0 +1,70 @@
+# ROTINA DIÁRIA: coleta da previsão para conferir o SAB_V2 na previsão (D37, emendas 1 e 2; pesquisa/PROTOCOLO_D37_
+# APROVACAO_SAB_V2.md no branch validacoes-2). Todo dia, às 16h51 de Brasília (depois do motor e da rotina do acerto),
+# guarda a previsão GFS em vigor (16 bandas, todos os dias previstos) nos postos telemétricos da ANA, nas automáticas do
+# INMET, nos pontos do SMAP e nas bacias do CAMELS-BR, porque o SAB_V1 sobrescreve a previsão quando o ERA5 chega.
+# SÓ LEITURA no Earth Engine. A fotografia sobe como artefato 'grandes-previsao-*' (90 dias), que a fila do validacoes-2
+# já sabe juntar; o registro de cada emissão sobe em rotinas/resultados/previsao_v2/ do validacoes-2.
+name: Rotina - coleta da previsao (SAB_V2)
+
+on:
+  schedule:
+    - cron: '51 19 * * *'       # 16h51 de Brasília, todo dia
+  workflow_dispatch:
+
+permissions:
+  contents: write     # só para subir rotinas/resultados/previsao_v2 no validacoes-2
+
+concurrency:
+  group: rotina-previsao-v2
+  cancel-in-progress: false
+
+jobs:
+  rotina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: validacoes-2
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Instalar as bibliotecas
+        run: pip install -r requirements.txt -r pesquisa/requirements.txt
+
+      - name: Credencial do Earth Engine
+        env:
+          EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+        run: |
+          if [ -z "$EE_CREDENCIAL" ]; then echo "Falta o segredo EE_CREDENCIAL"; exit 1; fi
+          mkdir -p ~/.config/earthengine
+          printf '%s' "$EE_CREDENCIAL" > ~/.config/earthengine/credentials
+
+      - name: Fotografia da previsão
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: python -W ignore rotinas/previsao/fotografia_v2.py
+
+      - name: Apagar a credencial da máquina
+        if: always()
+        run: rm -f ~/.config/earthengine/credentials
+
+      - name: Guardar a fotografia (artefato, 90 dias)
+        uses: actions/upload-artifact@v4
+        with:
+          name: grandes-previsao-${{ github.run_id }}
+          path: grandes/
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Subir o registro da coleta
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rotinas/resultados/previsao_v2
+          if git diff --cached --quiet; then echo "Nada novo para subir."; exit 0; fi
+          git commit -m "Coleta da previsão do SAB_V2 ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3 4; do git pull --rebase -q origin validacoes-2 && git push -q origin HEAD:validacoes-2 && exit 0; sleep $((i*10)); done
+          exit 1
