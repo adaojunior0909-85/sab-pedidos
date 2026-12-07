@@ -1,7 +1,10 @@
 {
  "d37_b5": {
   "tentativas": 2,
-  "situacao": "rodando",
-  "inicio": "07/12 02:06"
+  "situacao": "pendente",
+  "inicio": "07/12 02:06",
+  "fim": "07/12 02:07",
+  "minutos": 1,
+  "codigo": 1
  }
 }
