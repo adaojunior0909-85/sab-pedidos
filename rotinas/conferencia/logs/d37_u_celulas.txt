@@ -1,0 +1,16 @@
+
+===== 07/12/2026 01:58 (Brasília), tentativa 1 =====
+código: commit b3b63720256b0e959ec3efb05c8ac858077698dc | earthengine-api 1.7.51 | Python 3.12.16
+D37 U sintético: ok (colocação tripla recupera os erros 0,03 / 0,02 / 0,01: [0.0298 0.0199 0.0102])
+   candidatas: 2000 de 20064
+   candidatas: 4000 de 20064
+   candidatas: 6000 de 20064
+   candidatas: 8000 de 20064
+   candidatas: 10000 de 20064
+   candidatas: 12000 de 20064
+   candidatas: 14000 de 20064
+   candidatas: 16000 de 20064
+   candidatas: 18000 de 20064
+   candidatas: 20000 de 20064
+   candidatas: 20064 de 20064
+✅ 7841 células de 3×3 pixels com dado
