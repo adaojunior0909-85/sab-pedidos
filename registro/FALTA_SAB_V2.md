@@ -30,7 +30,7 @@ resultado em `registro/RESUMO_SAB_V2.md` (parte local pronta; precipitação na 
    Conferir contra o GLDAS por década (o item do degrau de 2015 acima ajuda).
 5. **Variáveis sem tratamento no histórico:** temperaturas máxima e mínima do ar, umidade relativa do ar e déficit de
    pressão de vapor dependem do D10; velocidade do vento a 2 m (nenhum tratamento passou, W7); radiação solar (λ = 0);
-   transpiração; temperaturas do solo e da folha (o AppEEARS mostrou o SAB colado no MODIS: mediana +0,10 °C).
+   transpiração (desde 06/12 o T5 compara com o GLEAM 4.3a: `pesquisa/resultados_d37/T5.md`, quando sair); temperaturas do solo e da folha (o AppEEARS mostrou o SAB colado no MODIS: mediana +0,10 °C).
    Amplitude térmica, déficit hídrico e precipitação efetiva saem das corrigidas.
 
 6. **Troca das fontes não está escrita como regra (achado de 06/12 17h40).** GFS → ERA5-Land é automática no motor;
@@ -62,3 +62,8 @@ resultado em `registro/RESUMO_SAB_V2.md` (parte local pronta; precipitação na 
 ## Ordem sugerida
 1 (decisões) → 2.1 e 2.2 (decidir e testar F2w e X7reg no histórico) → 2.3 e 2.4 (T2 na grade, U0b antes de 2015) →
 D10 → 3 (script, formato, ensaio) → 4 (conferência) → "pode gravar" → 5 (entrega).
+
+7. **Rastreabilidade dos dados (06/12, 21h50, "Pode release e rastreabilidade"):** manifestos com SHA-256 em
+   `pesquisa/rastro/`, cópias brutas nas Releases `bruto-gleam-v4.3a` e `bruto-inmet` e retratos dos artefatos em
+   `pacotes-AAAA-MM-DD` (os artefatos vencem em 30 dias: rodar `rastro_pacotes` de novo antes de 30/12). Índice:
+   `registro/MAPA_DOS_DADOS.md`.

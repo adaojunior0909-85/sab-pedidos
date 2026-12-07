@@ -1,6 +1,14 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
-## 🌿 06/12 21h25: T5 × GLEAM 4.3a (emenda 8) na fila
+## 🌙 06/12 22h15: PASSAGEM DA NOITE — leia primeiro `registro/PASSAGEM_2026-12-06_NOITE.md`
+Tudo o que foi feito na noite de 06/12 (T5 e emenda 9 do D37 com o GLEAM 4.3a, rastreabilidade com Releases e manifestos
+SHA-256, rodadas presas na fila, horários conferidos pelos commits) e a conversa inteira em
+`registro/conversas/CONVERSA_2026-12-06.md`. Rodando no GitHub às 22h10: `d37_gleam` (47722123040), `rastro_drive` e
+`rastro_pacotes` (47727034570, 47727037084). Índice dos dados: `registro/MAPA_DOS_DADOS.md`; fontes:
+`pesquisa/rastro/FONTES.md`. Esperando o responsável: "pode ajustar o vigia" (avisar uma vez por rodada presa); a
+rodada 47346430222 não é para mexer; painel 2026.12.6 e página nova a colar.
+
+## 🌿 06/12 21h23 (antes escrito 21h25): T5 × GLEAM 4.3a (emenda 8) na fila
 Sonda ok no SFTP aether.ugent.be:2225 (GLEAM 4.3a, 1980–2025, 0,1°; `pesquisa/resultados_d37/GLEAM_SONDA.md`). PR #33
 juntado pelo responsável (00h16 UTC de 07/12; coleta `rotina_previsao_v2.yml` ativa: conferir a 1ª linha de
 `rotinas/resultados/previsao_v2/COLETA.md`). Cadeia `so=d37_gleam,d37_t5` (sem esperar a vez; só leitura) → `T5.md`.

@@ -328,7 +328,7 @@ as pastas). Código: `pesquisa/sab_v2/d37_t5.py`; fila `so=d37_gleam,d37_t5`.
 6. **Cobertura (emenda 7, A):** transpiração passa a ter verdade de referência 1980–2025 (GLEAM, T5); 2026 e previsão
    continuam sem fonte. `d37_t5` entra na lista de tarefas finais do aviso da issue #25.
 
-## Emenda 9 (06/12/2026, 21h55, Brasília): as outras variáveis do GLEAM (evaporação potencial, suas partes, estresse e divisão)
+## Emenda 9 (06/12/2026, 21h35, Brasília; horário corrigido pelo commit, antes escrito 21h55): as outras variáveis do GLEAM (evaporação potencial, suas partes, estresse e divisão)
 Autorização do responsável (06/12, ~21h50): "Pode emenda 9". Base: README e Log do GLEAM 4.3 lidos do servidor
 (`pesquisa/resultados_d37/GLEAM_DOCS.md`): E = Et + Eb + Ew + Ei + Es + Ec; S = E/Ep; Ep pela equação de Penman (saldo de
 radiação, temperatura do ar, vento, altura da vegetação, DPV), com as partes radiativa (Ep_rad) e aerodinâmica (Ep_aero);

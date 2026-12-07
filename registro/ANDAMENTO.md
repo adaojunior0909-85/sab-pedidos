@@ -3,6 +3,10 @@
 Atualizado em **02/12/2026, ~15h30 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
+**06/12, 22h15 (passagem da noite):** leia `registro/PASSAGEM_2026-12-06_NOITE.md`. T5 e emenda 9 do D37 (GLEAM 4.3a: evapotranspiração real e partes,
+umidade do solo 5 e 95 cm, Ep, Ep_rad, Ep_aero, S) na fila; rastreabilidade (Releases do GitHub + manifestos SHA-256 em
+`pesquisa/rastro/`) rodando; conversa do dia em `registro/conversas/CONVERSA_2026-12-06.md`.
+
 **06/12, 19h05:** todo o D37 rodando no GitHub (A0, P1, P2, M1, U, T4, S, B5, D1); aviso único na issue #25 quando terminar.
 
 **06/12, 18h35:** M1 (automáticas, todas as variáveis) e U1–U4 (umidade do solo em todas as células, 1961–2026, colocação tripla) escritos, testados e na fila. Faltam T4/T5, S1/S2, B5, D1.
