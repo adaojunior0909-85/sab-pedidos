@@ -1,0 +1,75 @@
+{
+ "gerado": "2026-12-07T18:08-03:00",
+ "fontes": {
+  "SAB (SAB_V1, sem a previsão)": {
+   "colecao": "SAB",
+   "erro": "List.map: A mapped algorithm must take one argument.",
+   "uso": "todas"
+  },
+  "ERA5-Land diário": {
+   "colecao": "ECMWF/ERA5_LAND/DAILY_AGGR",
+   "erro": "List.map: A mapped algorithm must take one argument.",
+   "uso": "base de 2026; T e U"
+  },
+  "ERA5-Land por hora": {
+   "colecao": "ECMWF/ERA5_LAND/HOURLY",
+   "erro": "List.map: A mapped algorithm must take one argument.",
+   "uso": "janela do dia (D20)"
+  },
+  "GLDAS 2.0 (Noah, 3 h)": {
+   "colecao": "NASA/GLDAS/V20/NOAH/G025/T3H",
+   "erro": "List.map: A mapped algorithm must take one argument.",
+   "uso": "umidade e temperatura do solo (U, S)"
+  },
+  "GLDAS 2.1 (Noah, 3 h)": {
+   "colecao": "NASA/GLDAS/V021/NOAH/G025/T3H",
+   "erro": "List.map: A mapped algorithm must take one argument.",
+   "uso": "umidade e temperatura do solo (U, S)"
+  },
+  "SMAP L3 (SPL3SMP_E)": {
+   "colecao": "NASA/SMAP/SPL3SMP_E/006",
+   "erro": "List.map: A mapped algorithm must take one argument.",
+   "uso": "umidade volumétrica do solo (U)"
+  },
+  "SMAP L4 (SPL4SMGP, 3 h)": {
+   "colecao": "NASA/SMAP/SPL4SMGP/008",
+   "erro": "List.map: A mapped algorithm must take one argument.",
+   "uso": "umidade volumétrica do solo (U)"
+  },
+  "MODIS MOD11A2 (8 dias)": {
+   "colecao": "MODIS/061/MOD11A2",
+   "erro": "List.map: A mapped algorithm must take one argument.",
+   "uso": "temperatura da folha (S)"
+  },
+  "MODIS MOD16A2GF (8 dias)": {
+   "colecao": "MODIS/061/MOD16A2GF",
+   "erro": "List.map: A mapped algorithm must take one argument.",
+   "uso": "evapotranspiração real (T4)"
+  },
+  "CHIRPS diário": {
+   "colecao": "UCSB-CHG/CHIRPS/DAILY",
+   "erro": "List.map: A mapped algorithm must take one argument.",
+   "uso": "precipitação (D23 emenda 1)"
+  },
+  "PERSIANN-CDR": {
+   "colecao": "NOAA/PERSIANN-CDR",
+   "erro": "List.map: A mapped algorithm must take one argument.",
+   "uso": "precipitação (D23 emenda 1)"
+  },
+  "IMERG V07 (meia hora)": {
+   "colecao": "NASA/GPM_L3/IMERG_V07",
+   "erro": "List.map: A mapped algorithm must take one argument.",
+   "uso": "precipitação (D23 emenda 1)"
+  },
+  "BR-DWGD (Xavier)": {
+   "colecao": "projects/ee-alexandrexavier/assets/BR-DWGD",
+   "erro": "List.map: A mapped algorithm must take one argument.",
+   "uso": "base do SAB 1961–2025"
+  },
+  "INMET automáticas (ZIPs anuais, Drive)": {
+   "inicio": "2000",
+   "fim": "2026 (parcial até o último ZIP)",
+   "uso": "M1 e P1 (todas as variáveis medidas)"
+  }
+ }
+}
