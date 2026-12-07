@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 07/12/2026 01:30, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 07/12/2026 02:44, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -77,14 +77,16 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d33_parnaiba | `d33_parnaiba` | ✅ ok | 01/12 09:50 | E (mais bacias no Parnaíba fora do CAMELS-BR) fica para depois: precisa do contorno e dos atributos de cada bacia nova. |
 | d36_fator_clima | `d36_fator_clima_cascata_historico` | ✅ ok | 01/12 11:39 | Menor mediana do /viés/ por estação no Brasil: **F0** (3.2%; F0 3.2%, FR 4.4%). Régua do D30, só como referência: o FK cairia ≥ 10% sobre o  |
 | d36_litoral | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 19:00 | Menor mediana do /viés/ por estação no Brasil: **F0** (3.2%; F0 3.2%, FR 4.4%). Régua do D30, só como referência: o FK cairia ≥ 10% sobre o  |
-| d37_a0 | `d37_a0` | ⌛ pendente | — |  |
-| d37_b5 | `d37_b5` | ? ? | — |  |
+| d37_a0 | `d37_a0` | ⌛ pendente | — | ee.ee_exception.EEException: User memory limit exceeded. |
+| d37_b5 | `d37_b5` | ⌛ pendente | — | ValueError: cannot insert data, already exists |
 | d37_d1 | `d37_d1` | ? ? | — |  |
+| d37_gleam | `d37_gleam_d37_t5` | ⏳ rodando | — |  |
 | d37_m1_dados | `d37_m1_dados_d37_m1_extrair_d37_m1_analise` | ? ? | — |  |
-| d37_mod16 | `d37_mod16_d37_t4` | ? ? | — |  |
+| d37_mod16 | `d37_mod16_d37_t4` | ✅ ok | 07/12 02:43 | ✅ MOD16 por bacia pronto |
 | d37_p1 | `d37_p1_d37_p2` | ⌛ pendente | — |  |
 | d37_p2 | `d37_p1_d37_p2` | ⌛ pendente | — |  |
-| d37_u_celulas | `d37_u_celulas_d37_s_extrair_d37_s` | ? ? | — |  |
+| d37_t4 | `d37_mod16_d37_t4` | ✅ ok | 07/12 02:44 | / região / Centro-Oeste / 59 (20) / r / 0.563 / 0.437 / -0.126 (-0.252 a +0.013) / 0.264 / aviso / |
+| d37_u_celulas | `d37_u_celulas_d37_s_extrair_d37_s` | ✅ ok | 07/12 01:58 | ✅ 7841 células de 3×3 pixels com dado |
 | d9_auditoria | `d9_auditoria` | ✅ ok | 30/11 03:49 | Não. No ERA5-Land, o escoamento de cada pixel nasce só da chuva que cai **nele mesmo** (o que não infiltra ou transborda do solo). O modelo  |
 | d9_extrair | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | Anos prontos: 38 |
 | d9_metricas | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | **E3 coef. do SAB × chuva**: elegível e com a maior mediana do KGE em 1981-2018 (0.35; E0 0.31). Entra na V1.8 (2026 e previsão) e no SAB_V2 |
@@ -120,7 +122,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | k26_rodada3 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:05 | } |
 | k26_rodada4 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:16 | } |
 | m2_pixels | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 06:41 | **Não passa em alguma conferência: vai ao responsável com esta tabela.** |
-| m7reg_asset | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ❌ falhou | 07/12 00:36 | ee.ee_exception.EEException: Cannot overwrite asset 'projects/clima-492922/assets/SAB_SIM/M7REG_2026'. |
+| m7reg_asset | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ⌛ pendente | — | ee.ee_exception.EEException: Cannot overwrite asset 'projects/clima-492922/assets/SAB_SIM/M7REG_2026'. |
 | m7reg_conferir | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ✅ ok | 06/12 19:53 | **Passa: pode gravar o asset no SAB_SIM.** |
 | m7reg_sonda | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ✅ ok | 04/12 21:40 | sonda: árvore 0,37 -> 0.37; conjunto [1; 3; 3,5] -> 2.5; [0,37; 0,5] -> 0.435: modo media |
 | metricas_completas | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 18:42 | / Precipitação (ANA telemétricas no Sul (independente); mm) / mensal / Brasil / V18E / 45 / 346 / +5.8% / 15.5% / 70.08 / 101.45 / 100.99 /  |
@@ -147,8 +149,8 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | sab_v2_tratamentos_fx | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 02:36 | Quadros completos por estrato: `TRATAMENTO_X_<candidato>.csv` e `TRATAMENTO_F2_conferencia.csv`. |
 | solo_degrau_2015 | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 01:41 | - Se 2015 NÃO é especial, o "degrau de 2015" é variação comum entre períodos e não pede tratamento próprio; o U0T volta a depender só do vié |
 | solo_porosidade_gldas | `solo_porosidade_gldas` | ✅ ok | 04/12 01:18 | Detalhe: `conferencia_porosidade_pontos.csv`, `conferencia_gldas_decadas.csv`, cache do GLDAS em `gldas_dia15/`. |
-| v18d_ensaio | `v18d_ensaio_v18d_prova` | ⌛ pendente | — |  |
-| v18d_prova | `v18d_ensaio_v18d_prova` | ⌛ pendente | — |  |
+| v18d_ensaio | `v18d_ensaio_v18d_prova` | ✅ ok | 07/12 01:31 | ENSAIO V1.8 diária: 5 dia(s) novo(s) V1.7 de 2026 para levar à V1.8 (SAB_2026_11_24 a SAB_2026_11_28); 0 fora de 2026 (não tratados); motor: |
+| v18d_prova | `v18d_ensaio_v18d_prova` | ✅ ok | 07/12 01:36 | PROVA V1.8 diária: OK (maior diferença 0.00e+00; tolerância 0.001). SAB_2026_11_10: et_potencial 0.00e+00, pr_mm 0.00e+00, rs 0.00e+00, runo |
 | v18e_asset | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 11:41 | ✅ V18E (V1.8 estratificada (passo 3: todas as correções com o λ de cada estrato, a partir da E0)): 350 dias no projects/clima-492922/assets/ |
 | v18e_ensaio | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:54 | ✅ ensaio da cascata: V18E exportam com dados reais |
 | v18e_testes | `v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 12:50 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 1; o pior: bacia west |
@@ -156,4 +158,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_b5 (?), d37_d1 (?), d37_m1_dados (?), d37_mod16 (?), d37_p1 (pendente), d37_p2 (pendente), d37_u_celulas (?), k16 (pendente), m7reg_asset (falhou), resolucao_modis (pendente), v18d_ensaio (pendente), v18d_prova (pendente).
+**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_b5 (pendente), d37_d1 (?), d37_gleam (rodando), d37_m1_dados (?), d37_p1 (pendente), d37_p2 (pendente), k16 (pendente), m7reg_asset (pendente), resolucao_modis (pendente).
