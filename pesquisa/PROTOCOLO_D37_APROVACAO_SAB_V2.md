@@ -415,3 +415,7 @@ substitui o "só meses completos" da emenda 10):
 - ≥ 80% aceita 24 dias.
 - O total é somado só nos dias pareados.
 - Variáveis `D37_SINTETICO=1` e `D37M1_SINTETICO=1`.
+8. **Correção no mesmo dia (07/12, ~15h):** o P2 (e o P2A) também já tinham saído (07/12, 09h03) com a regra de 100%. A
+   sensibilidade deles também é **feita depois do resultado**, em arquivos à parte (`P2_MENSAL_SENSIBILIDADE.md`,
+   `P2A_MENSAL_SENSIBILIDADE.md`; tarefa `d37_p2_mensal`), sem mudar a recomendação. A regra principal nova vale para o
+   M1 e para o que rodar daqui em diante.

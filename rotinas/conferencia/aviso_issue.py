@@ -15,7 +15,10 @@ VIGIADAS = ('cascata_', 'registro_pos_e5', 'pos_e5_', 'v18e_', 'v18s_', 'd36_', 
             'fim_sequencia', 'metricas_', 'resolucao_modis', 'resolucao_appeears')                                                          # prefixos das tarefas vigiadas
 # [03/12 ~09h50, pedido do responsável: "avisar somente se der erro e ou terminar"] os avisos de meio de caminho
 # (v18e_testes, v18s_testes, d36) saíram: a sequência pós-V18E avisa só falha ou o fim (fim_sequencia.py comenta o resumo)
-FIM = {'cascata_e5_testes': 'A cascata terminou a E5 (fichas em `pesquisa/resultados_cascata/`).',
+FIM = {'d38_quadro_final': 'O D37 terminou e o D38 refez a não inferioridade com todos os quadros '
+                           '(`pesquisa/resultados_d38/NAO_INFERIORIDADE.md`). Peça ao Claude: "verificar o resultado '
+                           'final do D37 e do D38" para o quadro único das decisões.',
+       'cascata_e5_testes': 'A cascata terminou a E5 (fichas em `pesquisa/resultados_cascata/`).',
        'resolucao_modis': 'A resolução nativa do MODIS Terra e do MOD16 terminou (exportação em lote e quadrados de 2°): '
                           '`pesquisa/resultados_resolucao/RESULTADOS.md`, seção do fim, e `MODIS_METODO.csv`.',
        'resolucao_appeears': 'O AppEEARS (3ª forma do MODIS Terra e do MOD16) terminou: '
@@ -89,9 +92,9 @@ def depois_da_tarefa(tid, e):
                      f'LOG: `rotinas/conferencia/logs/{tid}.txt`.')
         elif s == 'ok' and tid in FIM:
             comentar(f'✅ {FIM[tid]} ({e.get("fim", "")}, Brasília)')
-        elif s == 'ok':
-            comentar(f'✅ **{tid} terminou** ({e.get("fim", "")}, Brasília). LOG: `rotinas/conferencia/logs/{tid}.txt`; '
-                     'estado em `registro/ESTADO_AUTOMATICO.md`.')
+        # [07/12 ~15h, pedido do responsável ("Pode fazer essa correção"): menos e-mails] o término de cada tarefa
+        # não avisa mais; avisam só a falha, os marcos do FIM e o D37 inteiro (abaixo). O término segue no
+        # registro/PAINEL_FILA.md e no registro/ESTADO_AUTOMATICO.md.
         marca = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'aviso_d37_completo.txt')
         if e.get('situacao') == 'ok' and tid in D37_FINAIS and not os.path.exists(marca) and d37_completo():
             if comentar('🎉 **Todos os testes do D37 (aprovação do SAB_V2) terminaram.** Resultados em '

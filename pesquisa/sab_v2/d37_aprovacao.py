@@ -909,26 +909,26 @@ def parte_p1(so_mensal=False):
                 '2000–2026': np.ones(len(anos), bool)}
     versoes = {'atual (X1)': X1[conf], 'só F2w': F2w[conf], 'SAB_V2 (F2w + X7reg)': V2[conf]}
     if so_mensal:
-        return p1_mensal(info, E[conf], versoes, periodos, mes_idx)
+        return mensal_depois('P1', info, E[conf], versoes, periodos, mes_idx, '07/12, 07h59')
     return avaliar_chuva('P1', info, E[conf], versoes, periodos, mes_idx,
                          'automáticas do INMET 2000–2026, base ERA5-Land calibrada (a de 2026)')
 
 
-def p1_mensal(info, E, versoes, periodos, mes_idx):
-    """Emenda 11: sensibilidade da escala mensal do P1, FEITA DEPOIS DO RESULTADO (P1 saiu em 07/12 07h59). Não muda a
-    recomendação do P1 (que usa as métricas diárias por estação) e não substitui o P1.md."""
+def mensal_depois(nome, info, E, versoes, periodos, mes_idx, quando):
+    """Emenda 11: sensibilidade da escala mensal de um teste que JÁ TINHA SAÍDO com a regra de 100% (P1, P2, P2A).
+    FEITA DEPOIS DO RESULTADO: não muda a recomendação (métricas diárias por unidade) e não substitui o <nome>.md."""
     E, qc = qc_precipitacao(E)
     C = []
     for per, sel in periodos.items():
         mi = mes_idx[sel]
         for v, Xv in versoes.items():
             for regra, (Em, Xm) in mensal_pares(E[:, sel], Xv[:, sel], mi).items():
-                C += conjunto(somas(Em, Xm), info, 'P1', regra, per, v, 12 if per != '2026' else 5)
+                C += conjunto(somas(Em, Xm), info, nome, regra, per, v, 12 if per != '2026' else 5)
     C = pd.DataFrame(C)
     nomes = list(versoes)
-    L = [f'# D37 P1: sensibilidade da escala mensal à regra do mês ({agora()}, Brasília)', '',
-         '**Feita depois do resultado do P1 (07/12, 07h59), a pedido do responsável (emenda 11).** Não muda a recomendação '
-         'do P1, que usa as métricas diárias por estação, e não substitui o `P1.md` (que usou só meses 100% completos).',
+    L = [f'# D37 {nome}: sensibilidade da escala mensal à regra do mês ({agora()}, Brasília)', '',
+         f'**Feita depois do resultado do {nome} ({quando}), a pedido do responsável (emenda 11).** Não muda a recomendação '
+         f'do {nome}, que usa as métricas diárias por unidade, e não substitui o `{nome}.md` (que usou só meses 100% completos).',
          'Regras: principal = mês com ≥ 90% dos dias pareados e sem falha de 5 ou mais dias seguidos; sensibilidade = 100% '
          '(a do P1.md) e ≥ 80%. Total somado só nos dias com estação e SAB. "A conclusão muda?" compara a diferença '
          'SAB_V2 − atual de cada regra com a da principal, pelas margens do D38 §1 (r 0,02; KGE 0,05; |viés| 3 pontos; '
@@ -938,13 +938,13 @@ def p1_mensal(info, E, versoes, periodos, mes_idx):
         for regra in REGRAS_MES:
             L += [f'### Conjunto, {regra} (mm/mês)', ''] + tabela_conjunto(C[(C.periodo == per) & (C.escala == regra)], 'mm', 2) + ['']
     os.makedirs(SAIDA, exist_ok=True)
-    C.to_csv(os.path.join(SAIDA, 'P1_mensal_sensibilidade.csv'), index=False)
-    open(os.path.join(SAIDA, 'P1_MENSAL_SENSIBILIDADE.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    C.to_csv(os.path.join(SAIDA, f'{nome}_mensal_sensibilidade.csv'), index=False)
+    open(os.path.join(SAIDA, f'{nome}_MENSAL_SENSIBILIDADE.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     print('\n'.join(L[:40]), flush=True)
     return 0
 
 
-def parte_p2():
+def parte_p2(so_mensal=False):
     """Pluviômetros da ANA 1961–2025: base = SAB_V1 histórico (BR-DWGD) no pixel do posto."""
     import d17_analise as A
     import d21_fusao as F
@@ -1042,14 +1042,21 @@ def parte_p2():
             lin.append(inv.iloc[idx[0]][['regiao', 'clima', 'lat', 'lon']].to_dict() | {'pid': p_, 'postos': len(idx)})
         print(f'   P2-área: {len(pix)} pixels com ≥ 3 postos', flush=True)
         per_a = {'1961–2025': ano <= 2025, '2026': ano == 2026}
-        avaliar_chuva('P2A', pd.DataFrame(lin), Aa, {'atual (BR-DWGD)': Sa, 'só F2w': Fa, 'SAB_V2 (F2w + X7reg)': Va},
-                      per_a, mes_idx, 'média dos postos da ANA no mesmo pixel (≥ 3 no dia) × o pixel (regra 3 da emenda 2)')
+        if so_mensal:
+            mensal_depois('P2A', pd.DataFrame(lin), Aa, {'atual (BR-DWGD)': Sa, 'só F2w': Fa, 'SAB_V2 (F2w + X7reg)': Va},
+                          per_a, mes_idx, '07/12, 09h03')
+        else:
+            avaliar_chuva('P2A', pd.DataFrame(lin), Aa, {'atual (BR-DWGD)': Sa, 'só F2w': Fa, 'SAB_V2 (F2w + X7reg)': Va},
+                          per_a, mes_idx, 'média dos postos da ANA no mesmo pixel (≥ 3 no dia) × o pixel (regra 3 da emenda 2)')
         del Aa, Sa, Fa, Va
     conf = ~esc
     periodos = {'1961–1980': ano <= 1980, '1981–2000': (ano >= 1981) & (ano <= 2000), '2001–2025': (ano >= 2001) & (ano <= 2025),
                 '2026': ano == 2026, '1961–2025': ano <= 2025}
     Pc, Sc, Fc, Vc = P[conf], S[conf], F2w[conf], V2[conf]
     del P, S, F2w, V2
+    if so_mensal:
+        return mensal_depois('P2', inv[conf].reset_index(drop=True), Pc,
+                             {'atual (BR-DWGD)': Sc, 'só F2w': Fc, 'SAB_V2 (F2w + X7reg)': Vc}, periodos, mes_idx, '07/12, 09h03')
     return avaliar_chuva('P2', inv[conf].reset_index(drop=True), Pc,
                          {'atual (BR-DWGD)': Sc, 'só F2w': Fc, 'SAB_V2 (F2w + X7reg)': Vc},
                          periodos, mes_idx, f'pluviômetros da ANA 1961–2026, base BR-DWGD no histórico e o SAB_V1 de 2026 (deslocamento {lag}; em 2026, {lag26})')
@@ -1273,7 +1280,8 @@ if __name__ == '__main__':
         sys.exit(0)
     modo = sys.argv[1] if len(sys.argv) > 1 else 'local'
     r = {'local': parte_local, 'hist': parte_hist, 'P1': parte_p1, 'P1m': lambda: parte_p1(True), 'P2': parte_p2,
+         'P2m': lambda: parte_p2(True),
          'resumo': resumo}[modo]()
-    if modo not in ('resumo', 'P1m'):
+    if modo not in ('resumo', 'P1m', 'P2m'):
         resumo()
     sys.exit(r or 0)
