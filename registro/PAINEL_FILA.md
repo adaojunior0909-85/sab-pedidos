@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 06/12/2026 20:39, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 06/12/2026 21:52, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -78,8 +78,13 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d36_fator_clima | `d36_fator_clima_cascata_historico` | ✅ ok | 01/12 11:39 | Menor mediana do /viés/ por estação no Brasil: **F0** (3.2%; F0 3.2%, FR 4.4%). Régua do D30, só como referência: o FK cairia ≥ 10% sobre o  |
 | d36_litoral | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 19:00 | Menor mediana do /viés/ por estação no Brasil: **F0** (3.2%; F0 3.2%, FR 4.4%). Régua do D30, só como referência: o FK cairia ≥ 10% sobre o  |
 | d37_a0 | `d37_a0` | ⌛ pendente | — |  |
+| d37_b5 | `d37_b5` | ? ? | — |  |
+| d37_d1 | `d37_d1` | ? ? | — |  |
+| d37_m1_dados | `d37_m1_dados_d37_m1_extrair_d37_m1_analise` | ? ? | — |  |
+| d37_mod16 | `d37_mod16_d37_t4` | ? ? | — |  |
 | d37_p1 | `d37_p1_d37_p2` | ⌛ pendente | — |  |
 | d37_p2 | `d37_p1_d37_p2` | ⌛ pendente | — |  |
+| d37_u_celulas | `d37_u_celulas_d37_s_extrair_d37_s` | ? ? | — |  |
 | d9_auditoria | `d9_auditoria` | ✅ ok | 30/11 03:49 | Não. No ERA5-Land, o escoamento de cada pixel nasce só da chuva que cai **nele mesmo** (o que não infiltra ou transborda do solo). O modelo  |
 | d9_extrair | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | Anos prontos: 38 |
 | d9_metricas | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | **E3 coef. do SAB × chuva**: elegível e com a maior mediana do KGE em 1981-2018 (0.35; E0 0.31). Entra na V1.8 (2026 e previsão) e no SAB_V2 |
@@ -92,6 +97,8 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | decisiva_d6c | `decisiva_d6c` | ✅ ok | 29/11 19:15 | Estações com algum mês de 2026 por estado: AC 1; AL 6; AM 7; AP 2; BA 11; CE 5; DF 2; GO 8; MA 5; MG 22; MS 1; MT 6; PA 10; PB 8; PE 7; PI 4 |
 | decisiva_d6h | `decisiva_d6h` | ✅ ok | 29/11 18:06 | - ETo (%): Brasil inconclusivo (< 30 estações) (BR +1.72; 20 estações) |
 | fim_sequencia_v18s | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 04/12 01:41 | aviso: comentário enviado na issue 25 |
+| gleam_docs | `gleam_docs` | ✅ ok | 06/12 21:31 | - atributos globais: {'Dataset': 'Global Land Evaporation Amsterdam Model', 'Version': '4.3a', 'Authors': 'Hydro-Climate Extremes Lab (H-CEL |
+| gleam_sonda | `gleam_sonda` | ✅ ok | 06/12 21:14 | / `./data/v4.3b/yearly/SMs` / 0 / 23 / 0.10 / SMs_2003_GLEAM_v4.3b_YR.nc, SMs_2004_GLEAM_v4.3b_YR.nc, SMs_2005_GLEAM_v4.3b_YR.nc, SMs_2006_G |
 | gravar_v18 | `gravar_v18_backup_gravar_v18_conferir_backup_gravar_v18` | ✅ ok | 04/12 16:40 | TROCA: 327 dias de 2026 do SAB_V1 agora na V1.8 (de SAB_SIM/V18S); 23 ficaram como estavam. |
 | gravar_v18_backup | `gravar_v18_backup_gravar_v18_conferir_backup_gravar_v18` | ✅ ok | 04/12 16:34 | BACKUP: 352 imagens de 2026 do SAB_V1 em projects/clima-492922/assets/SAB_BACKUP_2026_V17 (352 copiadas nesta rodada). |
 | gravar_v18_conferir_backup | `gravar_v18_backup_gravar_v18_conferir_backup_gravar_v18` | ✅ ok | 04/12 16:36 | CONFERÊNCIA DO BACKUP: OK (352 imagens; faltam 0; diferenças 0). |
@@ -147,4 +154,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_p1 (pendente), d37_p2 (pendente), k16 (pendente), m7reg_asset (rodando), resolucao_modis (pendente), v18d_ensaio (pendente), v18d_prova (pendente).
+**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_b5 (?), d37_d1 (?), d37_m1_dados (?), d37_mod16 (?), d37_p1 (pendente), d37_p2 (pendente), d37_u_celulas (?), k16 (pendente), m7reg_asset (rodando), resolucao_modis (pendente), v18d_ensaio (pendente), v18d_prova (pendente).
