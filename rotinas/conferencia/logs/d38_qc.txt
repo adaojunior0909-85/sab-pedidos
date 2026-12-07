@@ -1,0 +1,5 @@
+
+===== 07/12/2026 03:25 (Brasília), tentativa 1 =====
+código: commit bed838c05aac5e9cc4bafe6f783185ef288b69a3 | earthengine-api 1.7.51 | Python 3.12.16
+D38: testes sintéticos ok
+✅ D38 §3: 22 reprovadas; resultado em pesquisa/resultados_d38/QC_ESTACOES.md

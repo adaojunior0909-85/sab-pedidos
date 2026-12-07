@@ -1,0 +1,23 @@
+ordem,codigo,rede,regiao,meses,estacao_mm,sab_v17_mm,desvio_ln,vizinhas
+1,a:A819,automáticas,Sul,1,0.2,282.3,7.1892,5
+2,n:3055019,ANA no Sul,Sul,7,6.4,917.2,4.9022,5
+3,n:2651084,ANA no Sul,Sul,3,27.0,432.1,2.7456,5
+4,a:A871,automáticas,Sul,1,10.2,130.1,2.4828,3
+5,a:A908,automáticas,Centro-Oeste,1,41.2,294.1,2.3324,4
+6,a:A837,automáticas,Sul,1,34.1,348.2,2.2792,5
+7,n:2950118,ANA no Sul,Sul,8,145.8,1075.8,2.1977,5
+8,a:A351,automáticas,Nordeste,2,7.8,1.4,-1.6755,4
+9,a:A027,automáticas,Centro-Oeste,8,270.0,800.7,1.6568,5
+10,a:A241,automáticas,Norte,3,171.4,612.3,1.6557,5
+11,a:A387,automáticas,Nordeste,2,3.4,17.1,1.4192,5
+12,n:2852079,ANA no Sul,Sul,8,348.4,1353.4,1.3869,5
+13,a:A376,automáticas,Nordeste,2,5.6,1.1,-1.3633,3
+14,a:A768,automáticas,Sudeste,1,9.0,26.6,1.2644,4
+15,a:A901,automáticas,Centro-Oeste,3,13.0,39.1,1.1185,5
+16,n:3054030,ANA no Sul,Sul,6,227.8,605.3,1.0878,3
+17,a:A606,automáticas,Sudeste,4,296.0,853.9,0.9186,5
+18,a:A421,automáticas,Nordeste,1,49.4,29.4,-0.7639,5
+19,a:A965,automáticas,Centro-Oeste,5,317.8,109.7,-0.7513,3
+20,a:A506,automáticas,Sudeste,8,720.8,1069.9,0.7458,3
+21,a:A929,automáticas,Centro-Oeste,2,398.4,156.7,-0.7366,3
+22,a:A553,automáticas,Sudeste,7,433.2,642.8,0.7084,4
