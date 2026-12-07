@@ -3,6 +3,8 @@
 Atualizado em **02/12/2026, ~15h30 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
+**07/12, ~18h25:** emenda 13 do D37 (variáveis das bases que já usamos e ficaram sem conferir: SMAP da tarde, MODIS Aqua, ponto de orvalho, CAMELS-BR, TerraClimate, SMAP L4, MOD16 potencial) escrita, testada e na fila.
+
 **07/12, ~18h:** emenda 12 do D37 (máximo de dados por variável, 2026 parcial, mês válido com no máximo 3 dias seguidos faltando, sensibilidades da literatura) aplicada e testada; consertos do U, do S, do vigia e do D38; inventário dos períodos. U, S, A0 e inventário redisparados. Ver `registro/CONTINUAR_AQUI.md` (topo).
 
 **07/12, ~03h30: ESPERANDO O D37 INTEIRO** (decisão do responsável: decidir tudo de uma vez). D38 §1–§3 ok no GitHub (03h24). Aviso na issue #25 e na conversa (tarefa agendada). Ver `registro/SAB_V2_DECISOES.md`, topo.

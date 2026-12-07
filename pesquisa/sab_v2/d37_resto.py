@@ -107,6 +107,12 @@ def t4():
         refs.append(('MOD16', ano_hidrologico(m, 'et_mod16_mm'), 'et_mod16_mm', (2002, 2018)))
     else:
         L += ['MOD16: extração (`mod16`) ainda não feita.', '']
+    mgb = os.path.join(PESQ, 'dados', 'camels_d12', 'e13_mensal.csv.gz')       # emenda 13: MGB do CAMELS-BR
+    if os.path.exists(mgb):
+        m = pd.read_csv(mgb, usecols=['id', 'ano', 'mes', 'et_mgb']).dropna()
+        m['id'] = m.id.astype(gl.id.dtype)
+        mh = ano_hidrologico(m, 'et_mgb')
+        refs.append(('MGB (CAMELS-BR)', mh, 'et_mgb', (1981, int(mh.ano_h.max()))))
     for nome, ref, col, (a0, a1) in refs:
         x = D37.com_estratos(tt.merge(ref, on=['id', 'ano_h']).query('@a0 <= ano_h <= @a1'))
         for per, sel in ((f'{a0}–2000', x.ano_h <= 2000), (f'2001–{a1}', x.ano_h >= 2001)):

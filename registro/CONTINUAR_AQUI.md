@@ -1,5 +1,10 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 🔎 07/12 ~18h25: emenda 13 do D37 ("Sim, pode fazer a emenda 13 com tudo") — variáveis das bases que já usamos
+- SMAP L3 da tarde (`d37_u_pm`, `d37_u_tarde`); MODIS Aqua, TerraClimate (déficit hídrico, aet, pet), SMAP L4 e MOD16 potencial
+  (`d37_e13_mensal`, `d37_e13`); CAMELS-BR (`d37_e13_camels`, MGB no `d37_t4`); ponto de orvalho e pressão no M1.
+- M1 parado no começo (07/12 ~18h15) e redisparado com o ponto de orvalho. O aviso final do D37 espera também `d37_u_tarde` e `d37_e13`.
+
 ## 🔧 07/12 ~18h: emenda 12 do D37 aplicada ("Sim, pode aplicar tudo") — `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md`
 - Máximo de dados por variável, sem corte comum; 2026 parcial (refazer em janeiro de 2027); mês válido ≥ 90% e no máximo 3 dias seguidos.
 - Sensibilidades novas: janela das horas (máxima e mínima), falta não aleatória, "2000–2025 nos mesmos meses de 2026",

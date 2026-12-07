@@ -224,6 +224,104 @@ def media(ee, col, nomes):
     return ee.Image(ee.Algorithms.If(col.size().gt(0), col.mean().toFloat(), vazia))
 
 
+# ---------------------------------------------------------------- emenda 13: SMAP L3 da tarde (18h, passagem ascendente)
+SMAP3_ID = 'NASA/SMAP/SPL3SMP_E/006'
+
+
+def img_pm(ee, dia):
+    d = ee.Date(dia.isoformat())
+    c = ee.ImageCollection(SMAP3_ID).filterDate(d, d.advance(1, 'day')).select('soil_moisture_pm')
+    m = media(ee, c, ['soil_moisture_pm'])
+    return m.updateMask(m.gt(-0.5).And(m.lt(1))).rename(f'smap3p__{dia:%Y%m%d}')
+
+
+def dia_pm():
+    """Emenda 13: a passagem da tarde do SMAP L3 nas mesmas células e dias do `dia` (3 meses por pedido)."""
+    restaurar()
+    ee, sp = ee_ini()
+    cel = pd.read_csv(CEL)
+    fim_dia = ultimo_dia(ee, sp)
+    tri = pd.period_range('2015Q2', pd.Period(fim_dia, 'Q'), freq='Q')
+    fim = limite()
+    arq = lambda q, k: os.path.join(GRANDES, 'dia_pm', f'{q.year}_T{q.quarter}_{k // LOTE:02d}.npz')  # noqa: E731
+    tarefas = [(q, k) for q in tri for k in range(0, len(cel), LOTE)]
+    falta = [t for t in tarefas if not os.path.exists(arq(*t))]
+    print(f'   {len(tarefas) - len(falta)} de {len(tarefas)} lotes prontos (tarde do SMAP, até {fim_dia})', flush=True)
+    for n, (q, k) in enumerate(falta):
+        if time.time() > fim:
+            print('Tempo desta vez acabou; a próxima retoma daqui (do artefato).', flush=True)
+            raise SystemExit(3)
+        dias = [d.date() for d in pd.date_range(q.start_time, q.end_time.normalize()) if date(2015, 3, 31) <= d.date() <= fim_dia]
+        img = ee.Image.cat([img_pm(ee, d) for d in dias]).toFloat()
+        guardar(arq(q, k), reduzir(ee, sp, img, cel.iloc[k:k + LOTE]), [f'smap3p__{d:%Y%m%d}' for d in dias])
+        print(f'   tarde: {n + 1} de {len(falta)} ({q}, lote {k // LOTE})', flush=True)
+    print('✅ U: tarde do SMAP pronta', flush=True)
+
+
+def alinhar(M, ids_m, datas_m, ids, datas):
+    """Põe a matriz M (ids_m × datas_m) na ordem de ids × datas (NaN onde falta)."""
+    out = np.full((len(ids), len(datas)), np.nan, np.float32)
+    li = pd.Index(ids_m).get_indexer(ids)
+    cj = pd.Index(datas_m).get_indexer(datas)
+    r, c = np.flatnonzero(li >= 0), np.flatnonzero(cj >= 0)
+    out[np.ix_(r, c)] = M[np.ix_(li[r], cj[c])]
+    return out
+
+
+def manha_tarde(am, pm):
+    """Média das passagens que existem no dia (uma ou as duas)."""
+    with np.errstate(all='ignore'):
+        return np.where(np.isfinite(am) & np.isfinite(pm), (am + pm) / 2, np.where(np.isfinite(am), am, pm)).astype(np.float32)
+
+
+def tarde():
+    """Emenda 13: o U1/U2 com a tarde e com manhã + tarde como referência (a manhã segue a principal; a decisão não
+    muda por aqui: se a recomendação mudar, o caso é marcado). Saída: U_SMAP_TARDE.md (não é *_quadro.csv)."""
+    restaurar()
+    cel, D, ids, datas, doy, mes, anos, U0, U0b, A, info = preparar()
+    P, pid, pdat = ler('dia_pm', ['smap3p'])
+    if not P:
+        open(os.path.join(SAIDA, 'U_SMAP_TARDE.md'), 'w', encoding='utf-8').write('# U: tarde do SMAP\n\nExtração ainda não feita.\n')
+        return 1
+    pm = alinhar(P['smap3p'], pid, pdat, ids, datas)
+    refs = {'manhã (principal)': D['smap3'], 'tarde': pm, 'manhã + tarde': manha_tarde(D['smap3'], pm)}
+    AR = {k: anomalias(v, doy) for k, v in refs.items()}
+    L = [f'# D37 U, emenda 13: SMAP L3 da manhã, da tarde e das duas ({D37.agora()}, Brasília)', '',
+         'Só leitura. A manhã (6h) é a referência principal: perto das 6h o solo e a planta estão quase na mesma temperatura '
+         'e a medida erra menos (O\'Neill et al., guia do SMAP L3). A tarde (18h) dobra as amostras e erra mais. Mesmas '
+         'células, regras e métricas do `U.md`; IC por blocos de 2° e Holm.', '',
+         '| Teste | Período | Referência | Células | Dias com SMAP (mediana por célula) | |viés| atual → SAB_V2 (m³/m³) | '
+         'ubRMSE atual → SAB_V2 | r das anomalias atual → SAB_V2 | Recomendação | Muda em relação à manhã? |',
+         '|---|---|---|---|---|---|---|---|---|---|']
+    linhas = []
+    for nome, per, sel in (('U2', '2015–2023', anos <= 2023), ('U1', '2026', anos == 2026),
+                           ('U2b', '2024–2025 (anos do ajuste, só leitura)', (anos >= 2024) & (anos <= 2025))):
+        mn = 30 if per == '2026' else 100
+        base = None
+        for ref, O in refs.items():
+            Pa = metricas_celula(O[:, sel], U0[:, sel], AR[ref][:, sel], A['sm5'][:, sel], mn)
+            Pb = metricas_celula(O[:, sel], U0b[:, sel], AR[ref][:, sel], A['U0b'][:, sel], mn)
+            q = D37.quadro(Pa.join(info), Pb.join(info), ['abs_vies', 'ubrmse', 'r', 'rmse', 'r_anom'])
+            rec = D37.recomendar(q, '|viés| (unidade)')
+            base = rec if base is None else base
+            nd = np.isfinite(O[:, sel]).sum(1)
+            L.append(f'| {nome} | {per} | {ref} | {int(Pa.n.notna().sum())} | {np.median(nd[nd > 0]) if (nd > 0).any() else 0:.0f} | '
+                     f'{np.nanmedian(Pa.abs_vies):.4f} → {np.nanmedian(Pb.abs_vies):.4f} | {np.nanmedian(Pa.ubrmse):.4f} → '
+                     f'{np.nanmedian(Pb.ubrmse):.4f} | {np.nanmedian(Pa.r_anom):.3f} → {np.nanmedian(Pb.r_anom):.3f} | {rec} | '
+                     f'{"—" if ref.startswith("manhã (") else ("não" if rec == base else "**sim**")} |')
+            q.insert(0, 'referencia', ref)
+            q.insert(0, 'periodo', per)
+            q.insert(0, 'teste', nome)
+            linhas.append(q)
+            tc = colocacao_tripla(AR[ref][:, sel], A['gl5'][:, sel], A['U0b'][:, sel])
+            if np.isfinite(tc[:, 0]).sum() >= 10:
+                L[-1] = L[-1][:-2] + f' Colocação tripla (erro mediano): SMAP {np.nanmedian(tc[:, 0]):.4f}, SAB_V2 {np.nanmedian(tc[:, 2]):.4f}. |'
+    pd.concat(linhas, ignore_index=True).to_csv(os.path.join(SAIDA, 'U_tarde_sens.csv'), index=False)
+    open(os.path.join(SAIDA, 'U_SMAP_TARDE.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    print('\n'.join(L), flush=True)
+    print('✅ U: tarde do SMAP analisada', flush=True)
+
+
 def sm_padrao(ee, i):
     """Bandas de umidade do solo com os nomes novos ou antigos (são os mesmos nos dois dicionários)."""
     return i.select(['soil_moisture_0_5cm_m3_m3', 'soil_moisture_0_100cm_m3_m3'], ['s5', 's100'])
@@ -307,8 +405,8 @@ def metricas_celula(O, S, AO, AS, minimo):
     return pu
 
 
-def analise():
-    restaurar()
+def preparar():
+    """Dados do dia, U0 (atual), U0b (SAB_V2) e anomalias (comum à análise e à da tarde, emenda 13)."""
     import d35_emenda6_local as E6
     cel = pd.read_csv(CEL)
     D, ids, datas = ler('dia', DIA_VARS)
@@ -337,6 +435,12 @@ def analise():
     A = {k: anomalias(D[k], doy) for k in ('smap3', 'gl5', 'sm5', 'sm100', 'smap4r', 'gl100')}
     A['U0b'] = anomalias(U0b, doy)
     info = cel[['regiao', 'clima', 'lat', 'lon']].reset_index(drop=True)
+    return cel, D, ids, datas, doy, mes, anos, U0, U0b, A, info
+
+
+def analise():
+    restaurar()
+    cel, D, ids, datas, doy, mes, anos, U0, U0b, A, info = preparar()
     L = [f'# D37 U1–U4: umidade volumétrica do solo em todas as células do Brasil ({D37.agora()}, Brasília)', '',
          f'Regras: `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (emendas 2, 4 e 5). Só leitura. {len(cel)} células de '
          f'{LADO}×{LADO} pixels (~33 km, a escala do SMAP), média da área de cada fonte na grade do SAB. Dias: '
@@ -443,11 +547,19 @@ def sintetico():
     assert abs(med[0] - 0.03) < 0.006 and abs(med[1] - 0.02) < 0.006 and abs(med[2] - 0.01) < 0.006, med
     m = anomalias_mensais(np.array([[1.0, 2, 3, 5]]), [1, 1, 2, 2])
     assert np.allclose(m, [[-0.5, 0.5, -1, 1]])
-    print(f'D37 U sintético: ok (colocação tripla recupera os erros 0,03 / 0,02 / 0,01: {med.round(4)})', flush=True)
+    # emenda 13: alinhar e juntar manhã e tarde
+    M = np.arange(6, dtype=np.float32).reshape(2, 3)
+    al = alinhar(M, [10, 20], pd.to_datetime(['2020-01-01', '2020-01-02', '2020-01-03']), np.array([20, 30]),
+                 pd.to_datetime(['2020-01-02', '2020-01-05']))
+    assert al[0, 0] == 4 and np.isnan(al[0, 1]) and np.isnan(al[1]).all(), al
+    mt = manha_tarde(np.array([0.2, np.nan, 0.2, np.nan]), np.array([0.4, 0.3, np.nan, np.nan]))
+    assert np.allclose(mt[:3], [0.3, 0.3, 0.2]) and np.isnan(mt[3]), mt
+    print(f'D37 U sintético: ok (colocação tripla recupera os erros 0,03 / 0,02 / 0,01: {med.round(4)}; manhã + tarde)', flush=True)
 
 
 if __name__ == '__main__':
     sintetico()
     if os.environ.get('D37U_SINTETICO') == '1':
         sys.exit(0)
-    sys.exit({'celulas': celulas, 'dia': dia, 'hist': hist, 'analise': analise}[sys.argv[1]]() or 0)
+    sys.exit({'celulas': celulas, 'dia': dia, 'hist': hist, 'analise': analise, 'dia_pm': dia_pm,
+              'tarde': tarde}[sys.argv[1]]() or 0)

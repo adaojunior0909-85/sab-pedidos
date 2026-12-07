@@ -504,3 +504,82 @@ Fixada antes dos resultados que ela afeta (M1 ainda não rodou; U histórico 202
 - `VIGIA_SINTETICO=1`: rodada presa não esconde cadeia morta; cadeia antiga não é religada; cadeia na fila do GitHub não
   é dada como parada.
 - `INVENTARIO_SINTETICO=1` e `D38_SINTETICO=1`.
+
+## Emenda 13 (07/12/2026, ~18h25, Brasília): as variáveis das bases que já usamos e ficaram sem conferir
+Pedidos do responsável (07/12): "temos algumas bases de dados que estamos apenas conferindo algumas variáveis mas vai que
+essas tem outras variáveis que podemos usar tbm para conferência?", "Você está me dizendo que pegou dados parciais no dia
+e não amostragem toda?" e "Sim, pode fazer a emenda 13 com tudo".
+
+Fixada antes de qualquer resultado das partes novas. Tudo é só leitura. Valem as regras das emendas 4, 11 e 12: mês
+válido, blocos de 2°, Holm, margens do D38.
+
+**1. SMAP L3 da tarde** (`d37_u.py dia_pm` e `tarde`; saída `U_SMAP_TARDE.md`)
+- A manhã (6h) **continua a referência principal**: perto das 6h o solo e a planta estão quase na mesma temperatura, e
+  a medida erra menos (guia do produto SMAP L3).
+- A tarde (18h) e "manhã + tarde" (média das passagens do dia) entram como **sensibilidade**, com o mesmo U1/U2:
+  - IC por blocos e colocação tripla;
+  - quantos dias com SMAP cada célula ganha.
+- Se a recomendação mudar com a tarde, o caso é marcado no quadro único.
+- O arquivo é `U_tarde_sens.csv` e não `*_quadro.csv`: o D38 não o lê como teste novo.
+
+**2. MODIS Aqua** (`d37_e13.py`)
+- MYD11A2, de dia (13h30) e de noite (01h30), 2002–2026, ao lado do Terra que o S já usa (10h30 e 22h30).
+- **Cada horário é comparado separado**, e a média dos 4 horários vem ao lado. Média de fotos de horas diferentes não
+  substitui a comparação por horário.
+- Temperatura da folha: comparada com o dia, a noite, a média do Aqua e a média dos 4 horários. Temperatura do solo:
+  comparada com a noite do Aqua.
+
+**3. Pressão de vapor real pelo ponto de orvalho e pressão atmosférica** (M1, automáticas do INMET)
+- ea = média de e°(Td) das horas, com ≥ 20 das 24 horas. Comparada com a do SAB pela FAO-56, eq. 19 (a conta do déficit
+  de pressão de vapor).
+- **Limite registrado:** nas automáticas, o ponto de orvalho sai do mesmo sensor da umidade relativa. Por isso ele não é
+  medida independente da umidade: confere a conta diária do vapor.
+- Pressão: média das horas × FAO-56, eq. 7, pela altitude (a que a ETo usa). Só leitura.
+- Os anos baixados antes desta emenda são baixados de novo. A rodada do M1 que tinha acabado de começar foi parada
+  (07/12, ~18h15) para entrar com isso.
+
+**4. CAMELS-BR** (`d37_e13.py camels`; Zenodo, doi:10.5281/zenodo.3964745)
+- Por bacia e mês, 1980–2018:
+  - precipitação MSWEP, CPC e CHIRPS;
+  - temperaturas mínima, média e máxima do CPC;
+  - evapotranspiração real do MGB.
+- O mês vale pela regra das emendas 11 e 12, aplicada na série diária da referência.
+- O SAB é o das bacias do D12 (`resultados_d12/mensal`, como está).
+- **Independência registrada:**
+  - o CPC usa estações do GTS, e parte delas também está no BR-DWGD;
+  - o MSWEP mistura satélite, reanálise e estações;
+  - o MGB é modelo hidrológico.
+- **T4:** o MGB entra como terceira referência (atual × SAB_V2, ano hidrológico). Assim, o `T4_quadro.csv` ganha o teste
+  "T4 MGB (CAMELS-BR)" e o D38 passa a lê-lo.
+
+**5. TerraClimate, déficit hídrico** (`d37_e13.py`)
+- O SAB calcula o déficit hídrico como ETo − ET real (≥ 0), somado no mês. O TerraClimate tem a mesma ideia (`def` =
+  pet − aet).
+- Período: 1961–1990, 1991–2025 e 2026.
+- No mesmo pedido, o `aet` e o `pet` do TerraClimate. O `pet` é Penman–Monteith de referência, então a ETo pode ser
+  comparada em valor.
+
+**6 a 8. Só leitura** (entram no quadro único como evidência e não decidem nada sozinhas)
+- **6. SMAP L4:** evapotranspiração real e temperaturas do solo (1ª camada) e da superfície, 2015–2026. É modelo com
+  assimilação, não medição.
+- **7. MOD16, evapotranspiração potencial:** a definição é diferente da FAO-56, então **só o ritmo** (r das anomalias
+  mensais), nunca o valor.
+- **8. Pressão atmosférica:** item 3.
+
+**9. Fora, com o motivo**
+- A previsão e o ERA5-Land de 2026: são a base do SAB nesse ano.
+- As entradas do GLDAS (temperatura do ar, precipitação etc.): vêm de reanálise parecida, e a conferência seria em
+  círculo.
+- Rajada, direção do vento e nível dos rios: não existem no SAB.
+
+**10. Teste sintético antes** (todos passaram em 07/12)
+- `D37M1_SINTETICO=1`: Td = 20 °C dá ea = 2,338 kPa; menos de 20 horas deixa o dia vazio; 1013 hPa dá 101,3 kPa; FAO-56,
+  eq. 7 e eq. 19.
+- `D37U_SINTETICO=1`: alinhar matrizes; média manhã + tarde.
+- `D37E13_SINTETICO=1`:
+  - regra do mês na série diária (3 dias seguidos ficam e 4 tiram o mês; abaixo de 90% sai);
+  - total = média × dias;
+  - dia ausente conta como falta;
+  - anomalia mensal.
+- `D37R_SINTETICO=1`.
+- O formato do CAMELS-BR foi conferido num arquivo real (MGB: 898 bacias, 1980–2014).
