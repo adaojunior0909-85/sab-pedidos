@@ -16,11 +16,8 @@
   "codigo": 0
  },
  "d37_u_hist": {
-  "tentativas": 2,
+  "tentativas": 3,
   "situacao": "rodando",
-  "inicio": "07/12 17:20",
-  "fim": "07/12 17:20",
-  "minutos": 5,
-  "codigo": 1
+  "inicio": "07/12 17:20"
  }
 }
