@@ -36,6 +36,62 @@ vento a 2 m e, calculados na grade pela FAO-56, a evapotranspiração de referê
 | ANA pluviômetros (já usados no D21: 8.385 postos) e telemétricas | 1961–2026 | APIs públicas da ANA |
 | Órgãos estaduais (DAEE/SPÁGUAS-SP, IAT-PR, FUNCEME-CE, AESA-PB, EMPARN-RN etc.) e CEMADEN | conforme o acesso | só onde o acesso for aberto; levantamento antes |
 
+## 2b. Busca máxima de dados brutos, só com qualidade e tudo justificado (acrescentado em 07/12/2026)
+Pedido do responsável: "adicionar para que a busca dos dados brutos sejam o maior possível para ter um maior número de
+amostragem? Mas desde que sejam dados de qualidades e justificar tudo depois".
+
+### 2b.1 Fontes a levantar (só acesso aberto ou cedido oficialmente; nunca contornar bloqueio, regra 4; respeitar a licença)
+| Grupo | Fontes | Variáveis |
+|---|---|---|
+| Federais | INMET (convencionais e automáticas); ANA (Hidroweb, com os postos de outros operadores cadastrados nela, e telemetria); CEMADEN (pluviômetros automáticos, desde ~2014); SGB/CPRM | todas / precipitação |
+| Estaduais | DAEE/SPÁGUAS-SP; IAC/CIIAGRO-SP; IDR-Paraná (ex-IAPAR) e IAT-PR; EPAGRI/CIRAM-SC; SEAPDR/Emater-RS; FUNCEME-CE; AESA-PB; EMPARN-RN; APAC-PE; INEMA-BA; IGAM-MG; INCAPER-ES; SEMARH-AL; SEMAR-PI; SIMEHGO-GO; e as demais que tiverem rede aberta | precipitação e, onde houver, temperaturas, umidade, vento e radiação |
+| Agro e pesquisa | Embrapa Agritempo e redes da Embrapa; universidades com estações documentadas | todas |
+| Setor elétrico | COPEL, CEMIG, Furnas e outras (muitas já estão na Hidroweb) | precipitação |
+| Aeroportos | DECEA/REDEMET (METAR/SYNOP) e as cópias internacionais (NOAA ISD/GSOD, GHCN-Daily) | temperaturas, umidade, vento, precipitação |
+| Radiação | SONDA (INPE), BSRN (estações no Brasil), LABREN, piranômetros das automáticas do INMET | radiação solar |
+| Torres de fluxo | LBA e AmeriFlux/FLUXNET no Brasil (Amazônia, Pantanal, Cerrado) | radiação, vento, umidade, temperatura |
+| Redes privadas e cidadãs | cooperativas, usinas, redes amadoras | só entram se passarem no §2b.3 (camada C) |
+
+### 2b.2 Critérios de admissão (fixados antes de olhar os dados)
+1. **Metadados mínimos:** coordenadas, altitude, operador e instrumento quando houver.
+   - Coordenada dentro do Brasil ou a até 50 km da divisa.
+   - Altitude conferida com o modelo de relevo: mais de 100 m de diferença vai para verificação.
+2. **Duplicatas:** a mesma estação em mais de uma fonte (≤ 1 km e valores idênticos ou r ≥ 0,99) fica só uma vez, a
+   da fonte original, com o pareamento registrado. É o caso comum entre INMET, GHCN e ISD, e entre a ANA e os estaduais.
+3. **Dia e unidade:** tudo convertido para a janela do dia do SAB. A defasagem é conferida pela correlação com as
+   vizinhas (0 × ±1 dia) e corrigida ou descartada.
+4. **Controle de qualidade** (o do §3, passos 1 e 2), mais estas checagens:
+   - valores repetidos (linha reta);
+   - totais acumulados depois de falhas (vários dias lançados num só);
+   - zeros falsos na estação chuvosa;
+   - unidades trocadas;
+   - consistência interna.
+5. **Tamanho mínimo:**
+   - para a grade, ≥ 1 ano com ≥ 80% dos dias depois do QC;
+   - para a validação, qualquer tamanho com o QC aprovado.
+
+### 2b.3 Camadas de confiança e teste de cada fonte
+| Camada | O que é | Como entra |
+|---|---|---|
+| A | Redes oficiais com instrumento e manutenção documentados (INMET, ANA, CEMADEN, estaduais, SONDA/BSRN) | entra se passar no §2b.2 |
+| B | Outras institucionais (Embrapa, universidades, setor elétrico, aeroportos) | entra só se a grade **com** a fonte não piorar a validação cruzada e a rede guardada (regra do §4), testado fonte a fonte |
+| C | Privadas e cidadãs | o mesmo teste da B, com margem mais exigente: precisa **melhorar** com significância. Do contrário, serve só de conferência |
+
+A **rede guardada** (§3, passo 6) é sorteada antes, só da camada A, estratificada por região, e nunca entra na grade.
+
+### 2b.4 Justificativa de tudo (rastro)
+- **`pesquisa/resultados_d39/FONTES.md`:** uma ficha por fonte, com:
+  - origem e endereço, licença, data do download;
+  - período, variáveis e número de estações;
+  - camada;
+  - estações e dados aprovados e reprovados, com o motivo;
+  - duplicatas removidas;
+  - efeito na validação (com × sem a fonte, valor e diferença).
+- **`pesquisa/resultados_d39/REPROVADOS.csv`:** cada estação ou trecho descartado, com o código do motivo (faixa,
+  linha reta, acumulado, vizinhas, homogeneidade, metadado, duplicata, defasagem).
+- **Contagem final** por variável, região e década: estações antes e depois, e o ganho em relação ao autor (15.116
+  pluviômetros e 1.252 estações meteorológicas).
+
 ## 3. Etapas (os detalhes e os limites numéricos vão nas emendas, antes de rodar)
 1. **Controle de qualidade do histórico inteiro:**
    - faixas físicas;
