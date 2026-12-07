@@ -156,3 +156,35 @@ Traceback (most recent call last):
     raise _translate_cloud_exception(e)  # pylint: disable=raise-missing-from
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ee.ee_exception.EEException: Cannot overwrite asset 'projects/clima-492922/assets/SAB_SIM/M7REG_2026'.
+
+===== 07/12/2026 00:36 (Brasília), tentativa 3 =====
+código: commit 4e54d036fca359d4a217ba22998229ae5c83ae1f | earthengine-api 1.7.51 | Python 3.12.16
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py", line 361, in _execute_cloud_call
+    return call.execute(num_retries=num_retries)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/http.py", line 1018, in execute
+    raise HttpError(resp, content, uri=self.uri)
+googleapiclient.errors.HttpError: <HttpError 400 when requesting https://earthengine.googleapis.com/v1/projects/clima-492922/assets?assetId=SAB_SIM%2FM7REG_2026&prettyPrint=false&alt=json returned "Cannot overwrite asset 'projects/clima-492922/assets/SAB_SIM/M7REG_2026'.". Details: "Cannot overwrite asset 'projects/clima-492922/assets/SAB_SIM/M7REG_2026'.">
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/m7reg_sim.py", line 501, in <module>
+    sys.exit({'arvores': parte_arvores, 'sonda': parte_sonda, 'conferir': parte_conferir, 'asset': parte_asset,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/m7reg_sim.py", line 422, in parte_asset
+    ee.data.createAsset({'type': 'IMAGE_COLLECTION'}, destino_ok(DESTINO))
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/_utils.py", line 39, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py", line 1510, in createAsset
+    return _execute_cloud_call(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py", line 363, in _execute_cloud_call
+    raise _translate_cloud_exception(e)  # pylint: disable=raise-missing-from
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ee.ee_exception.EEException: Cannot overwrite asset 'projects/clima-492922/assets/SAB_SIM/M7REG_2026'.
