@@ -1,5 +1,10 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## ⏸️ 07/12 ~03h30: ESPERANDO O D37 INTEIRO — nenhuma decisão nem código novo até lá
+O responsável decidiu esperar tudo o que roda e decidir de uma vez ("Vamos esperar tudo e registre tudo e atualize tudo. Quando acabar me avise no GitHub e aqui"). Aviso no GitHub (issue #25: "Todos os
+testes do D37 terminaram", depois o `d38_quadro_final`) e na conversa (tarefa agendada `trig_018WYJNce5nexL5xCMAPBVUg`).
+Depois: pedir "verificar o resultado final do D37 e do D38". Detalhes: `registro/SAB_V2_DECISOES.md`, topo.
+
 ## 🧭 07/12 03h45: D38 (não inferioridade, QC, tratamentos individuais) — leia `registro/SAB_V2_DECISOES.md`, seção B0
 Decisões do responsável de 07/12 ~03h10/03h20 e o protocolo `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md`. Rodando no GitHub:
 `d38_quadro`, `d38_qc` (resultados em `pesquisa/resultados_d38/`). Vigias sem aviso. Fase 2 do D38 (§4 homogeneidade

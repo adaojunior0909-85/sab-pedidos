@@ -16,6 +16,14 @@ O que roda sozinho no GitHub e **não** precisa de tarefa agendada:
 - `rotina_encadear` (a cada 3 h: painel `registro/PAINEL_FILA.md`; dispara as análises de
   `rotinas/conferencia/encadeamento.json` só quando a linha tem `"autorizado"` preenchido).
 
+## 0. SAB: avisar quando o D37 terminar (criada em 07/12 ~03h30, conversa session_01SALJFgUWh6c1c8gL2aKKjd)
+- Pedido do responsável (07/12 ~03h30): "Quando acabar me avise no GitHub e aqui". Id `trig_018WYJNce5nexL5xCMAPBVUg`.
+- cron: `CRON_TZ=America/Sao_Paulo 17 8,20 * * *` (08h17 e 20h17)
+- O que faz (só lê): confere se existe `rotinas/conferencia/aviso_d37_completo.txt` no `validacoes-2`. Se não existe,
+  procura "falhou" nos `fila_estado_d37*.json` e `fila_estado_m7reg*.json` e avisa só falha nova. Se existe, confere o
+  `d38_quadro_final`, avisa na conversa e no celular ("peça 'verificar o resultado final do D37 e do D38'") e se desativa.
+- Fica presa a esta conversa. Numa conversa nova, recriar só com autorização e apagar esta.
+
 ## 1. SAB – vigia diária (recorrente)
 - cron: `CRON_TZ=America/Sao_Paulo 43 19 * * *`
 - texto:

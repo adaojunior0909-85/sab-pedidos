@@ -65,6 +65,21 @@ simulação `SAB_SIM` (Earth Engine, projeto `clima-492922`).
 
 ---
 
+## ⏸️ DECISÃO EM VIGOR (07/12 ~03h30): ESPERAR TUDO E DECIDIR DE UMA VEZ
+Palavras do responsável (~03h25): "Antes de qualquer decisão não seria melhor aguardar o que está rodando e juntar todas
+as decisões de uma só vez?" e (~03h30): "Vamos esperar tudo e registre tudo e atualize tudo. Quando acabar me avise no GitHub e aqui".
+- **Nenhuma decisão do B e nenhuma fase 2 do D38 antes do fim do D37.** Nada é programado nem gravado enquanto isso
+  (economia de tokens). O B11 (V1.8 diária) também espera: o script converte depois todos os dias acumulados.
+- **Aviso no GitHub:** issue #25, "🎉 Todos os testes do D37 terminaram" (`rotinas/conferencia/aviso_issue.py`); em
+  seguida a fila dispara sozinha o `d38_quadro_final` (não inferioridade com todos os quadros), que também avisa ao terminar.
+- **Aviso na conversa:** tarefa agendada "SAB: avisar quando o D37 terminar" (`trig_018WYJNce5nexL5xCMAPBVUg`, 08h17 e
+  20h17 de Brasília, só lê; ver `registro/TAREFAS_AGENDADAS.md` §0).
+- **Depois do aviso:** pedir "verificar o resultado final do D37 e do D38" → quadro único (20 variáveis, valor e
+  diferença) → o responsável decide tudo numa rodada → fase 2 do D38 (§4–§6) só onde ainda precisar → montagem do V2 →
+  "pode gravar".
+- Resultados do D38 que já saíram no GitHub (07/12 03h24, iguais ao ensaio): `pesquisa/resultados_d38/NAO_INFERIORIDADE.md`,
+  `QC_ESTACOES.md`, `RASTRO_DEGRAUS_REFERENCIAS.md`.
+
 ## B0. Decisões de 07/12 (~03h10 e ~03h20) e o D38
 Palavras do responsável: "Se o resultado foi neutro mas reduziu as métricas de erro não acha que é viável as correções?
 Se os degraus são dos modelos então deve ficar sem correção e com a informação para rastreabilidade futura. [...] B12

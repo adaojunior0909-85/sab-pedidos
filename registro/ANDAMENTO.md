@@ -3,6 +3,8 @@
 Atualizado em **02/12/2026, ~15h30 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
+**07/12, ~03h30: ESPERANDO O D37 INTEIRO** (decisão do responsável: decidir tudo de uma vez). D38 §1–§3 ok no GitHub (03h24). Aviso na issue #25 e na conversa (tarefa agendada). Ver `registro/SAB_V2_DECISOES.md`, topo.
+
 **07/12, 03h45:** D38 (protocolo fixado antes; `d38_quadro` e `d38_qc` no GitHub); vigias sem aviso; B2 encerrado; B3 = vento (3 degraus entram no V2); B5 → QC iterativo; T4 saiu (T2 → tratamento individual). Ver `registro/SAB_V2_DECISOES.md`, seção B0.
 
 **07/12, 02h55:** decisões do SAB_V2 num só lugar: `registro/SAB_V2_DECISOES.md`. A0 e M7reg em pedaços (Earth Engine sem memória), B5
