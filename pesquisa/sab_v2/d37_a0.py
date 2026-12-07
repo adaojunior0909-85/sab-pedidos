@@ -6,6 +6,7 @@
 #     python pesquisa/sab_v2/d37_a0.py            (D37A0_LOCAL=1: só a parte sem o Earth Engine)
 import json
 import os
+import time
 import sys
 from datetime import datetime, timedelta, timezone
 
@@ -74,16 +75,70 @@ def com_ee(d):
     px = d[~d.fora_grade].drop_duplicates(['lin', 'col'])[['lin', 'col']].reset_index(drop=True)
     px['lat_c'] = Y0 - (px.lin + 0.5) * DX
     px['lon_c'] = X0 + (px.col + 0.5) * DX
-    linhas = []
-    for k in range(0, len(px), 2000):
+
+    def consulta(lote):
         fc = ee.FeatureCollection([ee.Feature(ee.Geometry.Point([r.lon_c, r.lat_c]), {'lin': int(r.lin), 'col': int(r.col)})
-                                   for r in px.iloc[k:k + 2000].itertuples()])
+                                   for r in lote.itertuples()])
         fs = img.reduceRegions(collection=fc, reducer=ee.Reducer.first(), crs=sp.CRS, crsTransform=sp.TRANSFORM,
-                               tileScale=4).getInfo()['features']
-        linhas += [f['properties'] for f in fs]
-        print(f'   Earth Engine: {min(k + 2000, len(px))} de {len(px)} pixels', flush=True)
-    e = pd.DataFrame(linhas)
+                               tileScale=16).getInfo()['features']
+        return [f['properties'] for f in fs]
+
+    linhas = em_pedacos(px, consulta)
+    e = conferir_pedacos(px, linhas)
     return d.merge(e[['lin', 'col', 'proprio', 'alt_pixel']], on=['lin', 'col'], how='left')
+
+
+# [07/12, pedido do responsável: "já faça a divisão para que os dados sejam baixados com segurança e precisão"]
+# A 1ª tentativa (2.000 pixels por consulta) estourou a memória do Earth Engine. Agora: lotes de 250 pixels; se um lote
+# estourar a memória ou o tempo, ele é partido ao meio até 10 pixels; erro que não é de tamanho para tudo. O cálculo de
+# cada pixel não muda (mesma imagem, mesmo redutor, mesma grade), só o tamanho do pedido. No fim, cada pixel tem de voltar
+# exatamente uma vez: nenhum a menos, nenhum repetido.
+LOTE, LOTE_MIN = 250, 10
+ERROS_DE_TAMANHO = ('memory', 'timed out', 'timeout', 'too many', 'computation time', 'aborted', 'capacity')
+
+
+def em_pedacos(px, consulta, lote=LOTE, eco=True):
+    linhas, feitos = [], 0
+
+    def pedir(parte):
+        for k in range(3):
+            try:
+                return consulta(parte)
+            except Exception as x:  # noqa: BLE001
+                msg = str(x).lower()
+                if any(t in msg for t in ERROS_DE_TAMANHO) and len(parte) > LOTE_MIN:
+                    meio = len(parte) // 2
+                    if eco:
+                        print(f'   lote de {len(parte)} pixels grande demais ({str(x)[:60]}): partido em 2', flush=True)
+                    return pedir(parte.iloc[:meio]) + pedir(parte.iloc[meio:])
+                if any(t in msg for t in ERROS_DE_TAMANHO + ('503', '500', 'unavailable', 'quota')) and k < 2:
+                    time.sleep(30 * (k + 1))
+                    continue
+                raise
+        raise RuntimeError('lote sem resposta')
+
+    for k in range(0, len(px), lote):
+        linhas += pedir(px.iloc[k:k + lote])
+        feitos = min(k + lote, len(px))
+        if eco and (feitos % 2000 < lote or feitos == len(px)):
+            print(f'   Earth Engine: {feitos} de {len(px)} pixels', flush=True)
+    return linhas
+
+
+def conferir_pedacos(px, linhas):
+    e = pd.DataFrame(linhas)
+    for c in ('proprio', 'alt_pixel'):
+        if c not in e:
+            e[c] = np.nan
+    chave = set(zip(px.lin.astype(int), px.col.astype(int)))
+    volta = list(zip(e.lin.astype(int), e.col.astype(int)))
+    rep = len(volta) - len(set(volta))
+    falta = chave - set(volta)
+    sobra = set(volta) - chave
+    if rep or falta or sobra:
+        raise RuntimeError(f'pedaços não conferem: {len(falta)} pixels faltando, {rep} repetidos, {len(sobra)} a mais')
+    print(f'   conferência dos pedaços: {len(e)} pixels, cada um exatamente uma vez', flush=True)
+    return e
 
 
 def relatorio(d, b, ee_ok):
@@ -128,6 +183,31 @@ def relatorio(d, b, ee_ok):
 def sintetico():
     lin, col = pixel([5.4 - 0.05, 5.4 - 0.15, -33.0], [-73.9 + 0.05, -73.9 + 0.25, -53.0])
     assert list(lin) == [0, 1, int((5.4 + 33.0) / DX)] and list(col) == [0, 2, int((73.9 - 53.0) / DX)]
+    # pedaços: um lote acima de 37 pixels "estoura a memória"; tem de voltar tudo, uma vez só, na mesma ordem
+    px = pd.DataFrame({'lin': np.arange(1000) // 40, 'col': np.arange(1000) % 40})
+    chamadas = []
+
+    def falsa(lote):
+        chamadas.append(len(lote))
+        if len(lote) > 37:
+            raise Exception('User memory limit exceeded.')
+        return [{'lin': int(r.lin), 'col': int(r.col), 'proprio': 1, 'alt_pixel': float(r.lin * 7 + r.col)} for r in lote.itertuples()]
+    e = conferir_pedacos(px, em_pedacos(px, falsa, eco=False))
+    assert len(e) == 1000 and max(c for c in chamadas if c <= 37) <= 37
+    assert (e.alt_pixel.values == (px.lin * 7 + px.col).values).all()
+    try:
+        conferir_pedacos(px, em_pedacos(px.iloc[:500], falsa, eco=False))
+        raise AssertionError('faltando pixels e passou')
+    except RuntimeError:
+        pass
+
+    def quebrada(lote):
+        raise Exception('Asset not found')
+    try:
+        em_pedacos(px, quebrada, eco=False)
+        raise AssertionError('erro de verdade e passou')
+    except Exception as x:  # noqa: BLE001
+        assert 'Asset not found' in str(x)
     print('A0 sintético: ok', flush=True)
 
 
