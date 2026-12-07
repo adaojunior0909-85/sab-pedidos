@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 07/12/2026 13:24, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 07/12/2026 15:26, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -78,7 +78,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d36_fator_clima | `d36_fator_clima_cascata_historico` | ✅ ok | 01/12 11:39 | Menor mediana do /viés/ por estação no Brasil: **F0** (3.2%; F0 3.2%, FR 4.4%). Régua do D30, só como referência: o FK cairia ≥ 10% sobre o  |
 | d36_litoral | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 19:00 | Menor mediana do /viés/ por estação no Brasil: **F0** (3.2%; F0 3.2%, FR 4.4%). Régua do D30, só como referência: o FK cairia ≥ 10% sobre o  |
 | d37_a0 | `d37_a0` | ⌛ pendente | — | ee.ee_exception.EEException: User memory limit exceeded. |
-| d37_b5 | `d37_b5` | ⏳ rodando | — | ValueError: cannot insert data, already exists |
+| d37_b5 | `d37_b5` | ✅ ok | 07/12 13:37 | / Brasil / Brasil / 442 (109) / /viés/ % / 82.468 / 73.437 / -9.032 (-11.189 a -7.053) / 0.011 / melhora / |
 | d37_d1 | `d37_d1` | ✅ ok | 07/12 03:43 | - precipitação efetiva, déficit hídrico e amplitude térmica saem das variáveis corrigidas pelas mesmas fórmulas da rotina de pedidos, então  |
 | d37_gleam | `d37_gleam_d37_t5` | ✅ ok | 07/12 05:13 | ✅ GLEAM por bacia pronto |
 | d37_m1_dados | `d37_m1_dados_d37_m1_extrair_d37_m1_analise` | ? ? | — |  |
@@ -86,11 +86,13 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d37_p1 | `d37_p1_d37_p2` | ✅ ok | 07/12 07:59 | Ainda rodando na fila: P2, P2A. Este resumo se refaz sozinho quando terminarem. |
 | d37_p1_mensal | `d37_p1_mensal` | ⏳ rodando | — |  |
 | d37_p2 | `d37_p1_d37_p2` | ✅ ok | 07/12 09:03 | - **Não coberto** (depende da grade montada): integridade (K17, K19, K26), degraus nas divisas e no tempo (D26, D28), D10 e as passagens 202 |
+| d37_p2_mensal | `d37_p2_mensal` | ✅ ok | 07/12 15:25 | / Norte / SAB_V2 (F2w + X7reg) / 125 / 10144 / 180.01 / 180.76 / 0.75 / 0.4 / 44.77 / 70.02 / 70.02 / 0.884 / 0.781 / 0.825 / 0.781 / 7.1 /  |
 | d37_s | `d37_u_celulas_d37_s_extrair_d37_s` | ✅ ok | 07/12 04:20 | / temperatura da folha / GLDAS 2.1 (superfície) / 2001–2025 / muito úmido / 683 / -0.26 / 0.66 / 0.716 / 0.512 / |
 | d37_s_extrair | `d37_u_celulas_d37_s_extrair_d37_s` | ❌ falhou | 07/12 04:19 | ee.ee_exception.EEException: Image.subtract: If one image has no bands, the other must also have no bands. Got 0 and 1. |
 | d37_t4 | `d37_mod16_d37_t4` | ✅ ok | 07/12 02:44 | / região / Centro-Oeste / 59 (20) / r / 0.563 / 0.437 / -0.126 (-0.252 a +0.013) / 0.264 / aviso / |
 | d37_t5 | `d37_gleam_d37_t5` | ✅ ok | 07/12 06:07 | / Estrato / Valor / n (blocos de 2°) / Métrica / Atual / SAB_V2 / Diferença (IC 95% por blocos) / p (Holm) / Situação / |
-| d37_u_celulas | `d37_u_celulas_d37_s_extrair_d37_s` | ✅ ok | 07/12 01:58 | ✅ 7841 células de 3×3 pixels com dado |
+| d37_u_celulas | `d37_u_celulas_d37_u_dia_d37_u_hist_d37_u_analise` | ✅ ok | 07/12 13:41 | células já prontas |
+| d37_u_dia | `d37_u_celulas_d37_u_dia_d37_u_hist_d37_u_analise` | ⏳ rodando | — |  |
 | d38_qc | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §3: 22 reprovadas; resultado em pesquisa/resultados_d38/QC_ESTACOES.md |
 | d38_quadro | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §1: 14 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
 | d9_auditoria | `d9_auditoria` | ✅ ok | 30/11 03:49 | Não. No ERA5-Land, o escoamento de cada pixel nasce só da chuva que cai **nele mesmo** (o que não infiltra ou transborda do solo). O modelo  |
@@ -164,4 +166,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_b5 (rodando), d37_m1_dados (?), d37_p1_mensal (rodando), d37_s_extrair (falhou), k16 (pendente), m7reg_asset (pendente), resolucao_modis (pendente).
+**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_m1_dados (?), d37_p1_mensal (rodando), d37_s_extrair (falhou), d37_u_dia (rodando), k16 (pendente), m7reg_asset (pendente), resolucao_modis (pendente).
