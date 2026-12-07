@@ -1,1 +1,7 @@
-{"gleam_sonda": {"situacao": "pendente", "tentativas": 0}}
+{
+ "gleam_sonda": {
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "06/12 21:13"
+ }
+}
