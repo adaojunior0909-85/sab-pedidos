@@ -59,21 +59,49 @@ def rodadas_ativas():
     return out
 
 
-def problemas(agora=None, ativas=None, rodadas=None):
-    """[(tipo, so_ou_run, texto)]: cadeias paradas e rodadas travadas."""
+def rodada(run_id):
+    """Situação de uma rodada pelo id (None se o GitHub não responder)."""
+    try:
+        return api(f'actions/runs/{run_id}')
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def problemas(agora=None, ativas=None, rodadas=None, consultar=None):
+    """[(tipo, so_ou_run, texto)]: cadeias paradas e rodadas travadas.
+    [07/12/2026, conserto autorizado pelo responsável ("Sim, pode aplicar tudo")] Antes, a cadeia só era dada como
+    parada quando NÃO havia nenhuma rodada em andamento; as rodadas presas de 04 a 06/12 (que o GitHub não deixa
+    cancelar) ficavam sempre "em andamento" e o vigia ficou cego (a A0 morreu em 07/12 e ninguém viu). Agora cada cadeia
+    é olhada pela própria rodada (o id que a fila grava em cadeias_ativas.json a cada redisparo): parada = a rodada dela
+    não está em andamento e terminou há mais de 30 min sem outra rodada da cadeia ter começado. Rodadas com mais de
+    6,5 h não contam como em andamento. Cadeias sem sinal há mais de 36 h são antigas (abandonadas em dias passados):
+    só aparecem no LOG, nunca são religadas sozinhas."""
     agora = agora or datetime.now(timezone.utc)
     ativas = ler() if ativas is None else ativas
     rodadas = rodadas_ativas() if rodadas is None else rodadas
-    out = []
+    consultar = consultar or rodada
+    out, vivas = [], set()
     for r in rodadas:
         ini = datetime.fromisoformat(r['run_started_at'].replace('Z', '+00:00'))
         if agora - ini > timedelta(hours=6.5):
             out.append(('travada', str(r['id']), f"rodada {r['id']} da conferência está há {(agora - ini).total_seconds() / 3600:.1f} h"))
-    if not rodadas:
-        for so, e in ativas.items():
-            t = datetime.fromisoformat(e['atualizado'])
-            if agora - t > timedelta(minutes=20):
-                out.append(('parada', so, f'a cadeia `{so[:120]}` está sem nenhuma rodada da conferência em andamento'))
+        else:
+            vivas.add(str(r['id']))
+    for so, e in ativas.items():
+        t = datetime.fromisoformat(e['atualizado'])
+        run = str(e.get('run', ''))
+        if run in vivas or agora - t < timedelta(minutes=30):
+            continue
+        if agora - t > timedelta(hours=36):
+            out.append(('antiga', so, f'a cadeia `{so[:120]}` não dá sinal desde {t:%d/%m %H:%M} UTC (só registro)'))
+            continue
+        r = consultar(run) if run else None
+        if r is not None and r.get('status') != 'completed':
+            continue                                   # ainda na fila do GitHub
+        fim = datetime.fromisoformat((r or {}).get('updated_at', e['atualizado']).replace('Z', '+00:00'))
+        if agora - fim > timedelta(minutes=30):
+            out.append(('parada', so, f'a cadeia `{so[:120]}` está sem rodada em andamento (a última, {run}, acabou '
+                                      f'{(r or {}).get("conclusion", "?")})'))
     return out
 
 
@@ -164,6 +192,19 @@ def _teste_sintetico():
     assert seq == ['religar', 'religar', 'religar', 'avisar_fim', 'nada', 'nada'], seq
     assert decidir('travada', '123', tent, t0)[0] == 'nada'
     assert decidir('parada', 'x', tent, t0 + timedelta(hours=30))[0] == 'religar'   # 24 h depois recomeça
+    # 07/12: rodada presa de outro dia não pode esconder uma cadeia morta; cadeia antiga não é religada
+    agora = datetime(2026, 12, 7, 18, tzinfo=timezone.utc)
+    iso = lambda h: (agora - timedelta(hours=h)).isoformat(timespec='seconds')  # noqa: E731
+    presa = {'id': 1, 'run_started_at': iso(40)}
+    viva = {'id': 2, 'run_started_at': iso(1)}
+    ativas = {'a0': {'atualizado': iso(12), 'run': '9'}, 'm1': {'atualizado': iso(5), 'run': '2'},
+              'velha': {'atualizado': iso(80), 'run': '7'}, 'nova': {'atualizado': iso(0.2), 'run': '8'},
+              'fila_gh': {'atualizado': iso(2), 'run': '5'}}
+    cons = {'9': {'status': 'completed', 'conclusion': 'failure', 'updated_at': iso(11)},
+            '5': {'status': 'queued', 'updated_at': iso(2)}}
+    p = problemas(agora, ativas, [presa, viva], lambda r: cons.get(r))
+    tipos = {(t, k) for t, k, _ in p}
+    assert tipos == {('travada', '1'), ('parada', 'a0'), ('antiga', 'velha')}, p
     print('vigia: teste sintético ok', flush=True)
 
 

@@ -76,30 +76,48 @@ def principal(metricas):
     return sorted(metricas)[0]
 
 
+def _num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return float('nan')
+
+
 def ler_quadros():
+    """[07/12/2026] Linhas sem unidade (n = 0: estrato sem dado, como Norte no DJF do P2A) vêm com os números vazios:
+    ficam de fora (antes derrubavam a leitura)."""
     linhas = []
     for f in sorted(glob.glob(os.path.join(RAIZ, 'pesquisa', 'resultados_d37', '*_quadro.csv'))):
         for x in csv.DictReader(open(f, encoding='utf-8-sig')):
+            nums = {k: _num(x.get(c)) for k, c in (('atual', 'atual'), ('v2', 'v2'), ('mud', 'mudanca'), ('lo', 'ic_lo'),
+                                                   ('hi', 'ic_hi'), ('ph', 'p_holm'))}
+            n = _num(x.get('n'))
+            if not (n > 0) or any(v != v for k, v in nums.items() if k != 'ph'):
+                continue
+            if nums['ph'] != nums['ph']:
+                nums['ph'] = 1.0
             per = x.get('periodo') or PERIODO_LOCAL.get(x['teste'], '—')
-            linhas.append(dict(fonte=os.path.basename(f), teste=x['teste'], periodo=per, estrato=x['estrato'],
-                               valor=x['valor'], n=int(float(x['n'])) if x.get('n') else None, metrica=x['metrica'],
-                               atual=float(x['atual']), v2=float(x['v2']), mud=float(x['mudanca']),
-                               lo=float(x['ic_lo']), hi=float(x['ic_hi']), ph=float(x['p_holm']), d37=x['situacao']))
+            pbh = _num(x.get('p_bh'))
+            est = x['estrato'].split(' · ')[0]       # 'Brasil · DJF' no período '2000–2012 · DJF' (estação do ano)
+            linhas.append(dict(fonte=os.path.basename(f), teste=x['teste'], periodo=per, estrato=est,
+                               valor=x['valor'], n=int(n), metrica=x['metrica'], d37=x['situacao'],
+                               pbh=pbh if pbh == pbh else nums['ph'], **nums))
     return linhas
 
 
-def decisao_grupo(g, fator=1.0):
-    """g: linhas de um teste × período. Devolve (decisão, motivo, estratos para tratamento individual)."""
+def decisao_grupo(g, fator=1.0, chave='ph'):
+    """g: linhas de um teste × período. Devolve (decisão, motivo, estratos para tratamento individual).
+    chave='pbh': o mesmo com o p de Benjamini e Hochberg no lugar do Holm (emenda 12 do D37: só leitura)."""
     br = [x for x in g if x['estrato'] == 'Brasil']
     if not br:
         return 'sem Brasil', 'quadro sem a linha do Brasil', []
     pm = principal({x['metrica'] for x in br})
     p = next(x for x in br if x['metrica'] == pm)
-    cp = classificar(pm, p['atual'], p['mud'], p['lo'], p['hi'], p['n'], fator, p['ph'])
+    cp = classificar(pm, p['atual'], p['mud'], p['lo'], p['hi'], p['n'], fator, p[chave])
     veto_br = [x['metrica'] for x in br if x['metrica'] != pm and
-               classificar(x['metrica'], x['atual'], x['mud'], x['lo'], x['hi'], x['n'], fator, x['ph']) == 'veto']
+               classificar(x['metrica'], x['atual'], x['mud'], x['lo'], x['hi'], x['n'], fator, x[chave]) == 'veto']
     vetados = sorted({f"{x['valor']} ({x['metrica']})" for x in g if x['estrato'] in ('região', 'clima') and
-                      classificar(x['metrica'], x['atual'], x['mud'], x['lo'], x['hi'], x['n'], fator, x['ph']) == 'veto'})
+                      classificar(x['metrica'], x['atual'], x['mud'], x['lo'], x['hi'], x['n'], fator, x[chave]) == 'veto'})
     if cp == 'melhora' and not veto_br:
         d = 'executar' if not vetados else 'executar onde não há veto'
     elif cp == 'nao_inferior' and not veto_br:
@@ -125,19 +143,23 @@ def quadro():
           'Regras: `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md`, §1 (fixadas antes de rodar). Só lê os quadros '
           '`pesquisa/resultados_d37/*_quadro.csv`; os números são os do D37 (bootstrap por blocos de 2°, Holm). '
           'Margens: |viés| 3 pontos; KGE e NSE 0,05; r 0,02; ubRMSE 0,005 m³/m³; |viés| da umidade 0,01 m³/m³; MAE e '
-          'RMSE 5% do valor atual. Sensibilidade: margens × 0,5 e × 2 (só informação).', '',
+          'RMSE 5% do valor atual. Sensibilidade: margens × 0,5 e × 2 e, pela emenda 12 do D37, o p de Benjamini e '
+          'Hochberg no lugar do Holm (só informação; a decisão é a da margem do protocolo com Holm).', '',
           '## Decisão por teste e período', '',
-          '| Variável | Teste | Período | Decisão (margem do protocolo) | Margem × 0,5 | Margem × 2 | Métrica principal no Brasil | Estratos com veto (tratamento individual) |',
-          '|---|---|---|---|---|---|---|---|']
+          '| Variável | Teste | Período | Decisão (margem do protocolo) | Margem × 0,5 | Margem × 2 | Com BH (leitura) | Métrica principal no Brasil | Estratos com veto (tratamento individual) |',
+          '|---|---|---|---|---|---|---|---|---|']
     linhas_csv = []
     for (t, per), g in grupos.items():
         d, mot, vet = decisao_grupo(g)
         d05 = decisao_grupo(g, 0.5)[0]
         d2 = decisao_grupo(g, 2.0)[0]
+        dbh = decisao_grupo(g, 1.0, 'pbh')[0]
         marca = '' if d == d05 == d2 else ' ⚠️ depende da margem'
-        md.append(f'| {variavel(t)} | {t} | {per} | **{d}**{marca} | {d05} | {d2} | {mot} | {"; ".join(vet) or "—"} |')
+        if dbh != d:
+            marca += ' ⚠️ muda com BH'
+        md.append(f'| {variavel(t)} | {t} | {per} | **{d}**{marca} | {d05} | {d2} | {dbh} | {mot} | {"; ".join(vet) or "—"} |')
         linhas_csv.append(dict(variavel=variavel(t), teste=t, periodo=per, decisao=d, decisao_m05=d05, decisao_m2=d2,
-                               principal=mot, vetados='; '.join(vet)))
+                               decisao_bh=dbh, principal=mot, vetados='; '.join(vet)))
     md += ['', '## Todas as linhas (classe pela regra do D38 ao lado da situação do D37)', '',
            '| Teste | Período | Estrato | Valor | n | Métrica | Atual | SAB_V2 | Mudança (IC 95%) | p Holm | D37 | D38 |',
            '|---|---|---|---|---|---|---|---|---|---|---|---|']

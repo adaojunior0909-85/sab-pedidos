@@ -1,5 +1,13 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 🔧 07/12 ~18h: emenda 12 do D37 aplicada ("Sim, pode aplicar tudo") — `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md`
+- Máximo de dados por variável, sem corte comum; 2026 parcial (refazer em janeiro de 2027); mês válido ≥ 90% e no máximo 3 dias seguidos.
+- Sensibilidades novas: janela das horas (máxima e mínima), falta não aleatória, "2000–2025 nos mesmos meses de 2026",
+  blocos de 1° e 4°, BH ao lado do Holm (D37 e D38).
+- Consertos: U histórico 2026 e S 2026 (mês sem imagem), vigia cego, D38 quebrando com linhas vazias.
+- Inventário dos períodos: `registro/INVENTARIO_PERIODOS.md` (tarefa `inventario_periodos`).
+- Redisparados: `d37_u_hist,d37_u_analise`, `d37_s_extrair,d37_s`, `d37_a0` e `inventario_periodos`. M1 e m7reg seguem esperando a vez.
+
 ## 🧱 07/12: D39 registrado (grade própria do SAB a partir das estações) — `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`
 Pedido do responsável: "quero igual para melhor e não depender dos dados dele e que sirva para validação para os próximos anos".
 É só uma proposta: nada roda até a rodada única. Regra do D38; onde piorar, tratamento individual; se ainda piorar, fica o BR-DWGD com aviso (B14).

@@ -374,7 +374,7 @@ pode fazer". O M1 ainda não rodou (`d37_m1_dados`, `d37_m1_extrair` e `d37_m1_a
    ciclo (`D37M1_SINTETICO=1`).
 7. Nada mais muda no M1. A escala diária fica igual, porque o código só foi reorganizado.
 
-## Emenda 11 (07/12/2026, ~10h40, Brasília): regra do mês válido (≥ 90% dos dias) e sensibilidade
+## Emenda 11 (07/12/2026, ~10h40, Brasília): regra do mês válido (≥ 90% dos dias) e sensibilidade (itens 1 e 2 revistos pela emenda 12)
 Pedido do responsável (07/12): "Sobre os meses completos não pode ocorrer de alguns meses ter 85 90% dos dados [...]
 e prejudicar em um conjunto final dos dados?" e "Sim pode aplicar, mas sempre seguindo com rigor análises estatísticas
 e conforme a literatura".
@@ -419,3 +419,88 @@ substitui o "só meses completos" da emenda 10):
    sensibilidade deles também é **feita depois do resultado**, em arquivos à parte (`P2_MENSAL_SENSIBILIDADE.md`,
    `P2A_MENSAL_SENSIBILIDADE.md`; tarefa `d37_p2_mensal`), sem mudar a recomendação. A regra principal nova vale para o
    M1 e para o que rodar daqui em diante.
+
+## Emenda 12 (07/12/2026, ~18h05, Brasília): máximo de dados por variável, 2026 parcial e sensibilidades da literatura
+Pedidos do responsável (07/12):
+- "analisar de cada variável o maior número de dados possíveis mas respeitando aquelas regras de 90% [...] indiferente
+  se não tem os dados completos em 2026, pois creio que somente em janeiro de 2027 teremos o ano completo";
+- "Tudo está de acordo com análises estatísticas e com a literatura?" e "Sim, pode aplicar tudo".
+
+Fixada antes dos resultados que ela afeta (M1 ainda não rodou; U histórico 2026 e S 2026 refeitos depois desta emenda).
+
+**1. Máximo de dados, sem corte comum**
+- Cada variável usa **todo o período de cada fonte**, do primeiro ao último mês publicado (Klemeš, 1986; Wilks, 2019).
+- Mês sem imagem, ou sem o par estação × SAB, fica de fora **em silêncio**: não para a extração.
+  - Conserto no código: `d37_u.media` devolve bandas mascaradas em mês vazio; vale para o U histórico e para o S.
+- Quais meses ficaram de fora sai no inventário (item 8).
+
+**2. 2026 parcial**
+- 2026 entra com os meses válidos que já tem.
+- Medidas **anuais** de 2026 (evapotranspiração real por ano hidrológico, balanços) só com o ano completo.
+- Tudo de 2026 é **refeito em janeiro de 2027**, com o ano fechado.
+- Para comparar 2026 com o passado sem misturar estação do ano, o M1 tem um período a mais: **"2000–2025 (mesmos meses de
+  2026)"** (só os meses do calendário que 2026 já tem).
+
+**3. Mês válido: falha máxima de 3 dias seguidos** (revê a emenda 11, item 1)
+- Principal: **≥ 90% dos dias pareados e no máximo 3 dias seguidos sem par** (antes: nenhuma falha de 5 ou mais).
+- Sensibilidade: 100% e ≥ 80% (≥ 80% com a mesma falha máxima de 3 dias).
+- Literatura (corrige o item 2 da emenda 11):
+  - regra "3/5" da OMM (WMO-No. 341, 1989): sem valor mensal com mais de 3 dias seguidos ou mais de 5 no total faltando;
+  - WMO-No. 1203 (2017): sem valor mensal com 11 ou mais dias faltando. O segundo critério dela (dias seguidos) **não foi
+    conferido no texto oficial** (o PDF da OMM não abriu daqui); a emenda 11 tinha escrito "menos de 5 seguidos" sem
+    conferir;
+  - total mensal de precipitação: a prática convencional não aceita dia faltando. Aqui o dia faltando é aceito porque a
+    comparação é **pareada** (o mesmo dia sai da estação e do SAB). A regra de 100% fica na sensibilidade.
+- Resultado: a regra principal cumpre a "3/5" nos dias seguidos e fica abaixo das duas no total (≤ 3 faltando num mês
+  de 30 dias).
+- O P1 e o P2 já saíram (07/12) com a regra de 100%. As sensibilidades mensais deles (`*_MENSAL_SENSIBILIDADE.md`) foram
+  feitas com a falha de 5 dias e ficam como estão (registro). O M1 e o que rodar daqui em diante usam 3 dias.
+
+**4. Janela das horas da máxima e da mínima** (M1, sensibilidade)
+- Principal: o D6 (≥ 20 das 24 horas do dia UTC).
+- Sensibilidade: o dia só vale com **todas** as horas da janela típica do extremo:
+  - máxima: 15 a 21 UTC;
+  - mínima: 06 a 12 UTC.
+- Mede quanto o extremo perdido numa hora em branco pesa (WMO-No. 8, 2018, cap. 2).
+- Saída: tabela "sensibilidade à janela das horas" no M1.md, diária e mensal. Margens do D38 §1.
+
+**5. Falta não aleatória** (M1; Little e Rubin, 2019)
+- Em cada estação, compara a anomalia do SAB (que não falta) nos dias **sem** dado da estação com os dias **com** dado.
+- Erro padrão com n efetivo pela autocorrelação de 1 dia: n·(1−ρ)/(1+ρ) (Wilks, 2019, cap. 5).
+- Marca a estação com |t| > 3 e ao menos 30 dias sem dado.
+- Brasil: diferença mediana com IC 95% por blocos de 2°; Holm entre as variáveis.
+- Sensibilidade: medidas sem as estações marcadas (diária e mensal). Se mudar pelas margens do D38, o caso vai ao quadro
+  único com aviso.
+
+**6. Tamanho do bloco e outra correção para muitos testes** (quadro do D37 e D38; só leitura)
+- O IC por blocos é refeito com blocos de **1° e 4°** (Künsch, 1989; Lahiri, 2003), além do de 2°.
+- Ao lado do Holm, sai o p de **Benjamini e Hochberg (1995)**, que controla a taxa de falsas descobertas.
+- Coluna "Muda com" no quadro: bloco 1°, bloco 4°, BH, margem × 0,5 ou × 2.
+- No D38: coluna "Com BH (leitura)" ao lado das margens × 0,5 e × 2.
+- **A decisão continua a do protocolo** (bloco de 2°, Holm, margem do D38 §1). Onde muda, o caso é marcado.
+
+**7. Consertos que esta emenda leva junto**
+- U histórico e S: mês de 2026 sem imagem derrubava a extração (consertado pelo item 1).
+- Vigia das cadeias:
+  - estava cego, porque rodadas presas de 04 a 06/12 contavam como "em andamento";
+  - agora cada cadeia é olhada pela própria rodada;
+  - cadeia sem sinal há mais de 36 h só vai ao LOG e nunca é religada sozinha.
+- D38: linhas sem unidade (n = 0) derrubavam a leitura dos quadros e ficam de fora. Linhas por estação do ano
+  ("Brasil · DJF") passam a ser lidas como Brasil (antes saíam "sem Brasil").
+
+**8. Inventário dos períodos** (`rotinas/conferencia/inventario_periodos.py`, tarefa `inventario_periodos`)
+- Só lê o Earth Engine.
+- Para cada fonte: primeira e última data, meses sem imagem e meses incompletos.
+- Saídas: `registro/INVENTARIO_PERIODOS.md` e `rotinas/conferencia/periodos.json`.
+- Rodar todo mês exige agendamento na `main` (PR): fica para depois, com autorização.
+
+**9. Testes sintéticos antes** (todos passaram em 07/12)
+- `D37_SINTETICO=1`: BH ≤ Holm e o exemplo clássico; regra do mês.
+- `D37M1_SINTETICO=1`:
+  - 3 dias seguidos ficam e 4 tiram o mês;
+  - a janela das horas tira o dia que perdeu uma hora dentro da janela e mantém o que perdeu fora;
+  - a falta ligada à anomalia é marcada e a falta ao acaso não;
+  - "mesmos meses" seleciona só os meses de 2026.
+- `VIGIA_SINTETICO=1`: rodada presa não esconde cadeia morta; cadeia antiga não é religada; cadeia na fila do GitHub não
+  é dada como parada.
+- `INVENTARIO_SINTETICO=1` e `D38_SINTETICO=1`.

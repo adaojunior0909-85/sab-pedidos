@@ -41,6 +41,30 @@ REL = ('chuva', 'eto', 'rs', 'u2')                           # viés também em 
 FAIXA = {'tmax': (-15, 50), 'tmin': (-15, 50), 'ur': (0.01, 100), 'vpd': (0, 10), 'rs': (0, 45), 'u2': (0, 30),
          'eto': (0, 15), 'chuva': (0, 500)}
 PERIODOS = {'2000–2012': (2000, 2012), '2013–2025': (2013, 2025), '2026': (2026, 2026), '2000–2026': (2000, 2026)}
+# Emenda 12 (07/12/2026): 2026 ainda parcial (o ano fecha em janeiro de 2027); para comparar 2026 com o passado sem
+# misturar estação do ano, o histórico também é medido só nos meses que 2026 já tem (MESES_2026, definido na análise).
+MESMOS = '2000–2025 (mesmos meses de 2026)'
+PERIODOS[MESMOS] = (2000, 2025)
+MESES_2026 = list(range(1, 13))
+# Emenda 12: janelas das horas da máxima e da mínima (sensibilidade; principal = D6, ≥ 20 das 24 h do dia UTC).
+JANELA = {'tmax': (15, 21), 'tmin': (6, 12)}                  # UTC: 12–18 h e 03–09 h no horário de Brasília
+
+
+def no_periodo(datas, per):
+    a0_, a1 = PERIODOS[per]
+    m = datas.dt.year.between(a0_, a1)
+    return m & datas.dt.month.isin(MESES_2026) if per == MESMOS else m
+
+
+def janela(d, dia):
+    """Emenda 12: máxima e mínima do dia só quando TODAS as horas da janela típica do extremo existem (15–21 UTC para a
+    máxima, 06–12 UTC para a mínima), além da regra principal das 20 horas. Mede quanto o extremo perdido numa hora em
+    branco pesa (literatura: WMO-No. 8, 2018, cap. 2; extremos do dia tirados de dados horários)."""
+    out = {}
+    for v, (h0, h1) in JANELA.items():
+        n = d[d.h.between(h0, h1)].groupby('data')[v].count()
+        out[f'{v}_j'] = dia[v].where(n.reindex(dia.index, fill_value=0) == h1 - h0 + 1)
+    return pd.DataFrame(out, index=dia.index)
 
 
 def limite():
@@ -62,7 +86,8 @@ def diario_estacao(est, d):
     dia['chuva'] = ch.reindex(dia.index)
     doy = pd.DatetimeIndex(dia.index).dayofyear
     dia['eto'] = D6.eto_fao56(dia.tmax, dia.tmin, dia.ur, dia.u2, dia.rs, est['lat'], est['alt'], doy)
-    dia = dia[['tmax', 'tmin', 'ur', 'vpd', 'rs', 'u2', 'eto', 'chuva']].astype('float32')
+    dia = dia.join(janela(d, dia))                              # emenda 12 (sensibilidade)
+    dia = dia[['tmax', 'tmin', 'ur', 'vpd', 'rs', 'u2', 'eto', 'chuva', 'tmax_j', 'tmin_j']].astype('float32')
     dia.index.name = 'data'
     out = dia.reset_index()
     out.insert(0, 'codigo', est['codigo'])
@@ -213,12 +238,13 @@ def por_estacao(t, v, minimo=(365, 150), min_anom=60):
 SOMA = ('chuva', 'eto')                                       # na escala mensal: total do mês; as demais: média do mês
 
 
-# Emenda 11 (07/12/2026): regra do mês válido (a mesma do P1/P2: D37.REGRAS_MES). Principal ≥ 90% dos dias pareados e
-# nenhuma falha de 5 ou mais dias seguidos (mais exigente que a OMM, WMO-No. 1203, 2017); sensibilidade 100% e ≥ 80%.
-REGRAS_MES = {'mensal': (0.9, 5), 'mensal (100%)': (1.0, 1), 'mensal (≥ 80%)': (0.8, 5)}
+# Emenda 11 (07/12/2026), revista pela emenda 12: regra do mês válido (a mesma do P1/P2: D37.REGRAS_MES). Principal
+# ≥ 90% dos dias pareados e no máximo 3 dias seguidos sem par (regra "3/5" da OMM, WMO-No. 341, 1989, e WMO-No. 1203,
+# 2017); sensibilidade 100% e ≥ 80%.
+REGRAS_MES = {'mensal': (0.9, 4), 'mensal (100%)': (1.0, 1), 'mensal (≥ 80%)': (0.8, 4)}
 
 
-def mensal_tab(t, v, fmin=0.9, gmax=5):
+def mensal_tab(t, v, fmin=0.9, gmax=4):
     """Emendas 10 e 11: escala mensal por estação. O mês vale com fração de dias pareados (estação e SAB, depois do
     controle de qualidade e do deslocamento do dia) ≥ fmin e maior falha de dias seguidos dentro do mês < gmax.
     Precipitação e ETo: total somado só nos dias pareados; demais: média dos dias pareados.
@@ -254,11 +280,11 @@ def sensibilidade(t, v, meta):
     L = ['| Período | Estrato | Regra do mês | Meses | Viés | MAE | r | KGE | Muda em relação à principal? |',
          '|---|---|---|---|---|---|---|---|---|']
     tabs = {k: mensal_tab(t, v, *fg) for k, fg in REGRAS_MES.items()}
-    for per, (a0_, a1) in PERIODOS.items():
+    for per in PERIODOS:
         for gnome, cods in [('Brasil', None)] + [(r, set(meta.codigo[meta.regiao == r])) for r in D37.REG]:
             base = None
             for k, tm in tabs.items():
-                x = tm[tm.data.dt.year.between(a0_, a1)]
+                x = tm[no_periodo(tm.data, per)]
                 if cods is not None:
                     x = x[x.codigo.isin(cods)]
                 if len(x) < 12:
@@ -275,6 +301,50 @@ def sensibilidade(t, v, meta):
                 vies = f'{m.vies:+.2f} ({m.vies_pct:+.1f}%)' if v in REL else f'{m.vies:+.2f}'
                 L.append(f'| {per} | {gnome} | {k} | {int(m.n):,} | {vies} | {m.mae:.2f} | {m.r:.3f} | {m.kge:.3f} | {muda} |')
     return L
+
+
+def comparar(L, per, gnome, nome_a, a, nome_b, b, v):
+    """Linhas de uma tabela de sensibilidade: medidas de a (principal) e de b, e se b muda pelas margens do D38 §1."""
+    ma, mb = (D37.metricas_pares(x[f'{v}_e'], x[f'{v}_s']) for x in (a, b))
+    for k, m in ((nome_a, ma), (nome_b, mb)):
+        if m.n < 30:
+            return
+    ruins = [n for n, ok in (('r', abs(mb.r - ma.r) > 0.02), ('KGE', abs(mb.kge - ma.kge) > 0.05),
+                             ('MAE', ma.mae > 0 and abs(mb.mae / ma.mae - 1) > 0.05),
+                             ('viés %', v in REL and abs(abs(mb.vies_pct) - abs(ma.vies_pct)) > 3)) if ok]
+    for k, m, muda in ((nome_a, ma, '—'), (nome_b, mb, ('sim: ' + ', '.join(ruins)) if ruins else 'não')):
+        vies = f'{m.vies:+.2f} ({m.vies_pct:+.1f}%)' if v in REL else f'{m.vies:+.2f}'
+        L.append(f'| {per} | {gnome} | {k} | {int(m.n):,} | {vies} | {m.mae:.2f} | {m.r:.3f} | {m.kge:.3f} | {muda} |')
+
+
+CAB_SENS = ['| Período | Estrato | Regra | Pares | Viés | MAE | r | KGE | Muda em relação à principal? |',
+            '|---|---|---|---|---|---|---|---|---|']
+
+
+def falta_nao_aleatoria(t, v, minimo=30, limite=3.0):
+    """Emenda 12: a falta da estação depende do tempo que fazia? (Little e Rubin, 2019: falta não aleatória, MNAR.)
+    Em cada estação, compara a anomalia do SAB (que não falta) nos dias SEM dado da estação com os dias COM dado.
+    Erro padrão com n efetivo pela autocorrelação de 1 dia (n·(1−ρ)/(1+ρ); Wilks, 2019, cap. 5). Marca a estação com
+    |t| > 3 e ao menos 30 dias sem dado. Devolve uma linha por estação (dif, t, marcada)."""
+    linhas = []
+    for c, g in t.groupby('codigo'):
+        s = g['as'].to_numpy(float)
+        tem_s = np.isfinite(s)
+        falta = tem_s & g[f'{v}_e'].isna().to_numpy()
+        tem = tem_s & ~falta
+        if falta.sum() < minimo or tem.sum() < minimo:
+            continue
+        ss = pd.Series(s)
+        rho = ss.autocorr(1) if tem_s.sum() > 10 else 0.0
+        rho = float(np.clip(rho if np.isfinite(rho) else 0.0, 0.0, 0.99))
+        f_ = (1 - rho) / (1 + rho)
+        a, b = s[falta], s[tem]
+        se = np.sqrt(a.var(ddof=1) / max(len(a) * f_, 2) + b.var(ddof=1) / max(len(b) * f_, 2))
+        dif = a.mean() - b.mean()
+        tt = dif / se if se > 0 else np.nan
+        linhas.append({'codigo': c, 'dias_sem': int(falta.sum()), 'dias_com': int(tem.sum()), 'dif': dif, 't': tt,
+                       'marcada': bool(np.isfinite(tt) and abs(tt) > limite)})
+    return pd.DataFrame(linhas, columns=['codigo', 'dias_sem', 'dias_com', 'dif', 't', 'marcada'])
 
 
 def grupos_de(tp, pe, meta, v, marcadas, extras=True):
@@ -330,10 +400,16 @@ def analise():
                      for f in sorted(glob.glob(os.path.join(GRANDES, 'estacoes', '*.csv.gz')))], ignore_index=True)
     est = est[est.codigo.isin(meta.codigo)]
     est, cont = qc(est)
+    for v in JANELA:                                          # emenda 12: a janela só vale onde a regra principal vale
+        if f'{v}_j' in est:
+            est.loc[est[v].isna(), f'{v}_j'] = np.nan
     sab = A.ler('sab')
     sab['codigo'] = sab.ponto.astype(str)
     d = est.merge(sab.drop(columns='ponto'), on=['codigo', 'data'], suffixes=('_e', '_s'), how='inner')
     d = d.merge(meta, on='codigo', how='left').sort_values(['codigo', 'data']).reset_index(drop=True)
+    global MESES_2026
+    MESES_2026 = sorted(int(m) for m in d[d.data.dt.year == 2026].data.dt.month.unique()) or list(range(1, 13))
+    MNAR = []
     q7 = pd.read_csv(os.path.join(PESQ, 'resultados_sab_v2', 'E7_Q_estacoes.csv'))   # D35 emenda 7 (precipitação 2026)
     q7 = q7[(q7.marcada == True) & q7.codigo.astype(str).str.startswith('a:')]  # noqa: E712
     marcadas = set(q7.codigo.astype(str).str[2:])
@@ -359,10 +435,11 @@ def analise():
             partes.append(t)
         t = pd.concat(partes, ignore_index=True)
         t['ae'], t['as'] = anomalia(t, f'{v}_e'), anomalia(t, f'{v}_s')
+        L.append(f'- Período "{MESMOS}": meses {", ".join(str(m) for m in MESES_2026)} (os que 2026 já tem; emenda 12).')
         L += ['', f'| Período | Estrato | Estações | Pares | Média da estação | Média do SAB | Viés{" (%)" if v in REL else ""} | MAE | RMSE | r | r das anomalias | KGE | Mediana por estação: viés / r / KGE |',
               '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
-        for per, (a0_, a1) in PERIODOS.items():
-            tp = t[t.data.dt.year.between(a0_, a1)]
+        for per in PERIODOS:
+            tp = t[no_periodo(t.data, per)]
             if tp.empty:
                 continue
             pe = por_estacao(tp, v).merge(meta, on='codigo', how='left')
@@ -390,14 +467,61 @@ def analise():
         L += ['', f'### {nome}: escala mensal ({"total" if v in SOMA else "média"} do mês, {un_m}; só meses completos; emenda 10)', '',
               f'| Período | Estrato | Estações | Meses | Média da estação | Média do SAB | Viés{" (%)" if v in REL else ""} | MAE | RMSE | r | r das anomalias | KGE | Mediana por estação: viés / r / KGE |',
               '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
-        for per, (a0_, a1) in PERIODOS.items():
-            tp = tm[tm.data.dt.year.between(a0_, a1)]
+        for per in PERIODOS:
+            tp = tm[no_periodo(tm.data, per)]
             if tp.empty:
                 continue
             pe = por_estacao(tp, v, minimo=(12, 6), min_anom=12).merge(meta, on='codigo', how='left')
             linhas_grupos(per, grupos_de(tp, pe, meta, v, marcadas), v, 'mensal', L, R, min_par=12, min_anom=12)
         L += ['', f'### {nome}: sensibilidade da escala mensal à regra do mês (emenda 11; Brasil e regiões)', '']
         L += sensibilidade(t, v, meta) + ['']
+        # emenda 12: janela das horas do extremo (só máxima e mínima)
+        if v in JANELA and f'{v}_j' in d:
+            tj = t.merge(d[['codigo', 'data', f'{v}_j']], on=['codigo', 'data'], how='left')
+            tj[f'{v}_e'] = tj[f'{v}_j']
+            h0, h1 = JANELA[v]
+            L += [f'### {nome}: sensibilidade à janela das horas (emenda 12: dia só com todas as horas de {h0:02d} a '
+                  f'{h1:02d} UTC, além das 20 horas)', ''] + CAB_SENS
+            for per in PERIODOS:
+                for gnome, cods in [('Brasil', None)] + [(r, set(meta.codigo[meta.regiao == r])) for r in D37.REG]:
+                    a, b = t[no_periodo(t.data, per)], tj[no_periodo(tj.data, per)]
+                    if cods is not None:
+                        a, b = a[a.codigo.isin(cods)], b[b.codigo.isin(cods)]
+                    comparar(L, per, gnome, 'diária, 20 h', a.dropna(subset=[f'{v}_e', f'{v}_s']),
+                             'diária, janela', b.dropna(subset=[f'{v}_e', f'{v}_s']), v)
+                    ma, mb = mensal_tab(a, v), mensal_tab(b, v)
+                    comparar(L, per, gnome, 'mensal, 20 h', ma, 'mensal, janela', mb, v)
+            L.append('')
+        # emenda 12: a falta da estação é aleatória em relação ao tempo? (2000–2026)
+        fn = falta_nao_aleatoria(t, v)
+        if len(fn) >= 10:
+            fm = fn.merge(meta[['codigo', 'lat', 'lon']], on='codigo', how='left')
+            mud, lo, hi, n, pv, nb = D37.ic_dif_medianas(np.zeros(len(fm)), fm.dif.to_numpy(), blocos=D37.blocos_de(fm))
+            MNAR.append({'variavel': v, 'estacoes': n, 'blocos': nb, 'dif_mediana': mud, 'ic_lo': lo, 'ic_hi': hi, 'p': pv,
+                         'marcadas': int(fn.marcada.sum())})
+            sem = set(fn.codigo[fn.marcada])
+            L += [f'### {nome}: falta não aleatória (emenda 12)', '',
+                  f'{len(fn)} estações com ≥ 30 dias sem dado; {len(sem)} com |t| > 3 (a anomalia do SAB nos dias sem dado '
+                  f'difere da dos dias com dado). Diferença mediana: {mud:+.3f} {un} (IC 95% por blocos {lo:+.3f} a '
+                  f'{hi:+.3f}). Sensibilidade sem as marcadas:', ''] + CAB_SENS
+            if sem:
+                for per in PERIODOS:
+                    a = t[no_periodo(t.data, per)].dropna(subset=[f'{v}_e', f'{v}_s'])
+                    comparar(L, per, 'Brasil', 'todas', a, f'sem as {len(sem)} marcadas', a[~a.codigo.isin(sem)], v)
+                    ma = mensal_tab(t[no_periodo(t.data, per)], v)
+                    comparar(L, per, 'Brasil', 'mensal, todas', ma, 'mensal, sem as marcadas', ma[~ma.codigo.isin(sem)], v)
+            L.append('')
+    MNAR = pd.DataFrame(MNAR)
+    if len(MNAR):
+        MNAR['p_holm'] = D37.holm(MNAR.p.to_numpy())
+        L += ['## Falta não aleatória: resumo (emenda 12; Holm entre as variáveis)', '',
+              '| Variável | Estações (blocos) | Diferença mediana da anomalia do SAB (dias sem − com dado) | IC 95% | p (Holm) | '
+              'Estações marcadas |', '|---|---|---|---|---|---|']
+        for r in MNAR.itertuples():
+            L.append(f'| {NOME[r.variavel][0]} | {r.estacoes} ({r.blocos}) | {r.dif_mediana:+.3f} {NOME[r.variavel][1]} | '
+                     f'{r.ic_lo:+.3f} a {r.ic_hi:+.3f} | {r.p_holm:.3f} | {r.marcadas} |')
+        L.append('')
+        MNAR.round(5).to_csv(os.path.join(SAIDA, 'M1_falta_nao_aleatoria.csv'), index=False)
     Q = pd.DataFrame(Q)
     if len(Q):
         Q['p_holm'] = D37.holm(Q.p.to_numpy())
@@ -456,7 +580,37 @@ def sintetico():
     assert list(m90.data.dt.month) == [4], m90                 # maio (falha de 5 no meio) e junho (5 no fim) saem
     assert mensal_tab(t3, 'tmax', 1.0, 1).empty
     assert list(mensal_tab(t3, 'tmax', 0.8, 6).data.dt.month) == [4, 5, 6]
-    print('D37 M1 sintético: ok (controle de qualidade, deslocamento do dia, anomalias, escala mensal, regra do mês)', flush=True)
+    # emenda 12: no máximo 3 dias seguidos; 4 seguidos já tira o mês
+    t4 = pd.DataFrame({'codigo': 'Y', 'data': pd.date_range('2005-07-01', '2005-08-31'), 'tmax_e': 30.0, 'tmax_s': 31.0})
+    t4.loc[t4.data.isin(pd.date_range('2005-07-10', '2005-07-12')) | t4.data.isin(pd.date_range('2005-08-10', '2005-08-13')),
+           'tmax_s'] = np.nan
+    assert list(mensal_tab(t4, 'tmax').data.dt.month) == [7], mensal_tab(t4, 'tmax')
+    # emenda 12: janela das horas
+    h = pd.DataFrame({'data': np.repeat(pd.to_datetime(['2005-01-01', '2005-01-02']), 24), 'h': np.tile(np.arange(24), 2),
+                      'tmax': 25.0, 'tmin': 15.0})
+    h.loc[(h.data == '2005-01-02') & (h.h == 18), 'tmax'] = np.nan       # falta 1 hora na janela da máxima
+    h.loc[(h.data == '2005-01-02') & (h.h == 2), 'tmin'] = np.nan        # falta 1 hora FORA da janela da mínima
+    dj = janela(h, h.groupby('data')[['tmax', 'tmin']].max())
+    assert np.isnan(dj.tmax_j.iloc[1]) and dj.tmax_j.iloc[0] == 25 and (dj.tmin_j == 15).all(), dj
+    # emenda 12: falta não aleatória (falta nos dias de anomalia alta é marcada; falta ao acaso não)
+    rng2 = np.random.default_rng(5)
+    n = 2000
+    a_s = pd.Series(rng2.normal(0, 1, n)).rolling(3, min_periods=1).mean().to_numpy()
+    base = pd.DataFrame({'codigo': 'A', 'as': a_s, 'tmax_e': 30.0})
+    mnar = base.copy()
+    mnar.loc[a_s > 0.8, 'tmax_e'] = np.nan
+    mcar = base.assign(codigo='B')
+    mcar.loc[rng2.random(n) < 0.1, 'tmax_e'] = np.nan
+    fn = falta_nao_aleatoria(pd.concat([mnar, mcar]), 'tmax').set_index('codigo')
+    assert fn.marcada['A'] and not fn.marcada['B'], fn
+    # emenda 12: mesmos meses de 2026
+    global MESES_2026
+    MESES_2026 = [1, 2]
+    dd = pd.Series(pd.to_datetime(['2010-01-05', '2010-03-05', '2026-01-05']))
+    assert list(no_periodo(dd, MESMOS)) == [True, False, False] and list(no_periodo(dd, '2026')) == [False, False, True]
+    MESES_2026 = list(range(1, 13))
+    print('D37 M1 sintético: ok (controle de qualidade, deslocamento do dia, anomalias, escala mensal, regra do mês, '
+          'janela das horas, falta não aleatória, mesmos meses)', flush=True)
 
 
 if __name__ == '__main__':

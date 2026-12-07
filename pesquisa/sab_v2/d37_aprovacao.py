@@ -134,10 +134,11 @@ def mensal_matriz(M, mes_idx):
     return np.where(cnt == dias[None, :], tot, np.nan).astype(np.float32)
 
 
-# Emenda 11 (07/12/2026): regra do mês válido. Principal: ≥ 90% dos dias com estação e SAB e nenhuma falha de 5 ou mais
-# dias seguidos (mais exigente que a OMM, WMO-No. 1203, 2017: até 10 dias faltando e menos de 5 seguidos).
+# Emenda 11 (07/12/2026), revista pela emenda 12: regra do mês válido. Principal: ≥ 90% dos dias com estação e SAB e
+# nenhuma falha de 4 ou mais dias seguidos (no máximo 3 seguidos), mais exigente que as duas regras da OMM: a "3/5" do
+# WMO-No. 341 (1989; até 5 faltando e até 3 seguidos) e a do WMO-No. 1203 (2017; descarta com 11 ou mais faltando).
 # Sensibilidade: 100% (a regra antiga) e ≥ 80% (mesma falha máxima). Total do mês somado só nos dias pareados.
-REGRAS_MES = {'mensal': (0.9, 5), 'mensal (100%)': (1.0, 1), 'mensal (≥ 80%)': (0.8, 5)}
+REGRAS_MES = {'mensal': (0.9, 4), 'mensal (100%)': (1.0, 1), 'mensal (≥ 80%)': (0.8, 4)}
 # margens do D38 §1 para dizer se a conclusão muda com a regra do mês
 MARGEM_SENS = {'r': 0.02, 'kge': 0.05, 'abs_vies_pct': 3.0, 'mae_rel': 0.05}
 
@@ -273,12 +274,28 @@ def extremos_etccdi(E, X, anos, min_dias=300, lote=400):
 
 
 # ================================================================ quadro do D35 (emendas 1 e 2) com a semente do D37
-def blocos_de(U):
-    """Bloco de 2° × 2° de cada unidade (emenda 4, item 1); None quando não há coordenada."""
+def blocos_de(U, graus=None):
+    """Bloco de 2° × 2° de cada unidade (emenda 4, item 1); None quando não há coordenada. graus: outro tamanho
+    (emenda 12: sensibilidade com 1° e 4°)."""
+    g = graus or BLOCO_GRAUS
     for la, lo in (('lat', 'lon'), ('gauge_lat', 'gauge_lon')):
         if la in U and lo in U and np.isfinite(U[la].to_numpy(float)).all():
-            return (np.floor(U[la].to_numpy(float) / BLOCO_GRAUS) * 1000 + np.floor(U[lo].to_numpy(float) / BLOCO_GRAUS)).astype(int)
+            return (np.floor(U[la].to_numpy(float) / g) * 1000 + np.floor(U[lo].to_numpy(float) / g)).astype(int)
     return None
+
+
+def bh(p):
+    """p ajustado por Benjamini e Hochberg (1995), taxa de falsas descobertas (emenda 12: só leitura, ao lado do Holm)."""
+    p = np.asarray(p, float)
+    out = np.full(len(p), np.nan)
+    ok = np.flatnonzero(np.isfinite(p))
+    if not len(ok):
+        return out
+    o = ok[np.argsort(p[ok])]
+    m = len(o)
+    adj = [p[j] * m / (i + 1) for i, j in enumerate(o)]
+    out[o] = np.minimum(np.minimum.accumulate(adj[::-1])[::-1], 1.0)
+    return out
 
 
 def mediana_ponderada(v, W):
@@ -367,6 +384,7 @@ def quadro(A, B, metricas):
     """A, B: métricas por unidade (mesma ordem; colunas regiao/clima em A) da versão atual e do SAB_V2."""
     L = []
     bl_all = blocos_de(A)
+    bl_sens = {g: blocos_de(A, g) for g in (1.0, 4.0)}          # emenda 12: sensibilidade ao tamanho do bloco
     for tipo, valor, sel in estratos_de(A):
         for col in metricas:
             if col not in A or col not in B:
@@ -375,17 +393,41 @@ def quadro(A, B, metricas):
             a, b = A[col].to_numpy(float)[sel], B[col].to_numpy(float)[sel]
             mud, lo, hi, n, p, nb = ic_dif_medianas(a, b, blocos=None if bl_all is None else bl_all[sel])
             mg = margem * abs(np.nanmedian(a)) if rel and np.isfinite(a).any() else margem
+            sens = {}
+            for g, blg in bl_sens.items():
+                if blg is None:
+                    continue
+                _, lo_g, hi_g, _, p_g, _ = ic_dif_medianas(a, b, blocos=blg[sel])
+                sens[f'ic_lo_b{int(g)}'], sens[f'ic_hi_b{int(g)}'], sens[f'p_b{int(g)}'] = lo_g, hi_g, p_g
             L.append({'estrato': tipo, 'valor': valor, 'n': n, 'blocos': nb if bl_all is not None else 'sem coordenada',
                       'metrica': nome, 'col': col, 'atual': float(np.nanmedian(a)) if n else np.nan,
                       'v2': float(np.nanmedian(b)) if n else np.nan, 'mudanca': mud, 'ic_lo': lo, 'ic_hi': hi, 'p': p,
-                      'margem': mg, 'menor': menor})
+                      'margem': mg, 'menor': menor, **sens})
     q = pd.DataFrame(L)
     if not len(q):
         return q
     q['p_holm'] = np.nan
+    q['p_bh'] = np.nan
     for col, g in q.groupby('col'):            # família de Holm: os estratos de uma métrica (emenda 4, item 3)
         q.loc[g.index, 'p_holm'] = holm(g.p.to_numpy())
+        q.loc[g.index, 'p_bh'] = bh(g.p.to_numpy())             # emenda 12: só leitura
     q['situacao'] = [julgar(r.mudanca, r.ic_lo, r.ic_hi, r.margem, r.menor, r.n, r.p_holm) for r in q.itertuples()]
+    # emenda 12: a situação muda com o bloco de 1° ou 4°, com o BH no lugar do Holm, ou com a margem × 0,5 ou × 2?
+    sens = []
+    for r in q.itertuples():
+        muda = []
+        for g in (1, 4):
+            if f'ic_lo_b{g}' in q and np.isfinite(getattr(r, f'ic_lo_b{g}')):
+                ph = holm(q.loc[q.col == r.col, f'p_b{g}'].to_numpy())[list(q.index[q.col == r.col]).index(r.Index)]
+                if julgar(r.mudanca, getattr(r, f'ic_lo_b{g}'), getattr(r, f'ic_hi_b{g}'), r.margem, r.menor, r.n, ph) != r.situacao:
+                    muda.append(f'bloco {g}°')
+        if julgar(r.mudanca, r.ic_lo, r.ic_hi, r.margem, r.menor, r.n, r.p_bh) != r.situacao:
+            muda.append('BH')
+        for fm in (0.5, 2.0):
+            if julgar(r.mudanca, r.ic_lo, r.ic_hi, r.margem * fm, r.menor, r.n, r.p_holm) != r.situacao:
+                muda.append(f'margem × {fm:g}'.replace('.', ','))
+        sens.append(', '.join(muda) if muda else 'estável')
+    q['sensibilidade'] = sens
     return q.drop(columns=['col', 'margem', 'menor'])
 
 
@@ -456,11 +498,13 @@ def tabela_conjunto(C, unidade_txt, nd=2):
 
 
 def tabela_quadro(q, nd=3):
-    L = ['| Estrato | Valor | n (blocos de 2°) | Métrica | Atual | SAB_V2 | Diferença (IC 95% por blocos) | p (Holm) | Situação |',
-         '|---|---|---|---|---|---|---|---|---|']
+    L = ['| Estrato | Valor | n (blocos de 2°) | Métrica | Atual | SAB_V2 | Diferença (IC 95% por blocos) | p (Holm) | Situação | '
+         'Muda com (emenda 12) |',
+         '|---|---|---|---|---|---|---|---|---|---|']
     for r in q.itertuples():
         L.append(f'| {r.estrato} | {r.valor} | {r.n} ({r.blocos}) | {r.metrica} | {f(r.atual, nd)} | {f(r.v2, nd)} | '
-                 f'{r.mudanca:+.{nd}f} ({r.ic_lo:+.{nd}f} a {r.ic_hi:+.{nd}f}) | {r.p_holm:.3f} | {r.situacao} |')
+                 f'{r.mudanca:+.{nd}f} ({r.ic_lo:+.{nd}f} a {r.ic_hi:+.{nd}f}) | {r.p_holm:.3f} | {r.situacao} | '
+                 f'{getattr(r, "sensibilidade", "—")} |')
     return L
 
 
@@ -1202,6 +1246,9 @@ def sintetico():
     mi = np.repeat([0, 1], [3, 4])
     M = np.array([[1, 2, 3, 1, 1, np.nan, 1.0]])
     assert np.allclose(mensal_matriz(M, mi)[0, 0], 6) and np.isnan(mensal_matriz(M, mi)[0, 1])
+    # 3a. emenda 12: BH ≤ Holm e igual ao exemplo clássico
+    pb = bh(np.array([0.01, 0.04, 0.03, 0.2]))
+    assert np.allclose(pb, [0.04, 0.0533333, 0.0533333, 0.2]) and (pb <= holm(np.array([0.01, 0.04, 0.03, 0.2])) + 1e-12).all(), pb
     # 3b. emenda 11: mês de 30 dias com 27 pareados (90%) e falhas curtas vale na principal, não na 100%; com falha de 5
     # dias seguidos não vale; ≥ 80% aceita 24 dias; total somado só nos dias pareados
     mi3 = np.repeat([0, 1, 2], 30)

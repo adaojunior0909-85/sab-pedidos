@@ -185,11 +185,14 @@ def s_extrair():
                 sab = sab.map(lambda i: ee.Image(ee.Algorithms.If(i.bandNames().contains('tsolo_C'),
                                                                       i.select(['tsolo_C', 'tfolha_C'], ['tsolo', 'tfolha']),
                                                                       i.select(['soil_temperature_C', 'skin_temperature_C'],
-                                                                               ['tsolo', 'tfolha'])))).mean()
-                g = G.filterDate(d0, d1).select(['SoilTMP0_10cm_inst', 'AvgSurfT_inst']).mean().subtract(273.15)
+                                                                               ['tsolo', 'tfolha']))))
+                sab = U.media(ee, sab, ['tsolo', 'tfolha'])          # mês sem imagem: bandas mascaradas (emenda 12)
+                gn = ['SoilTMP0_10cm_inst', 'AvgSurfT_inst']
+                g = U.media(ee, G.filterDate(d0, d1).select(gn), gn).subtract(273.15)
                 a.append(ee.Image.cat([sab, g.rename(['gsolo', 'gsup'])]).rename([f'{v}__{ano}{m:02d}01' for v in S_VARS[:4]]))
                 nomes_a += [f'{v}__{ano}{m:02d}01' for v in S_VARS[:4]]
-                lst = MO.filterDate(d0, d1).select(['LST_Day_1km', 'LST_Night_1km']).mean().multiply(0.02).subtract(273.15)
+                ln = ['LST_Day_1km', 'LST_Night_1km']
+                lst = U.media(ee, MO.filterDate(d0, d1).select(ln), ln).multiply(0.02).subtract(273.15)
                 b.append(lst.rename([f'{v}__{ano}{m:02d}01' for v in S_VARS[4:]]))
                 nomes_b += [f'{v}__{ano}{m:02d}01' for v in S_VARS[4:]]
             c = cel.iloc[k:k + U.LOTE]

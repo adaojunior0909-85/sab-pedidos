@@ -199,12 +199,13 @@ def hist():
                 s100 = ee.Image(ee.Algorithms.If(alg.equals('V1.0'), ip.select('s100').multiply(c.select('c_swat')).min(c.select('teto_swat')),
                                                  ip.select('s100')))
                 return ee.Image.cat([s5, s100]).rename(['sab5', 'sab100'])
-            sab = ee.ImageCollection(sp.SAB).filterDate(d0, d1).filter(
-                ee.Filter.stringStartsWith('versao', 'provisoria_gfs').Not()).map(corr).mean()
+            sab = media(ee, ee.ImageCollection(sp.SAB).filterDate(d0, d1).filter(
+                ee.Filter.stringStartsWith('versao', 'provisoria_gfs').Not()).map(corr), ['sab5', 'sab100'])
             partes = [sab]
             for nome, G, ok in (('ga', GA, a <= 2014), ('gb', GB, a >= 2000)):
                 if ok:
-                    g = G.filterDate(d0, d1).select(['SoilMoi0_10cm_inst', 'SoilMoi10_40cm_inst', 'SoilMoi40_100cm_inst']).mean()
+                    gn = ['SoilMoi0_10cm_inst', 'SoilMoi10_40cm_inst', 'SoilMoi40_100cm_inst']
+                    g = media(ee, G.filterDate(d0, d1).select(gn), gn)
                     partes += [g.select(0).divide(100).rename(f'{nome}5'), g.reduce(ee.Reducer.sum()).divide(1000).rename(f'{nome}100')]
             img = ee.Image.cat(partes)
             nomes = ['sab5', 'sab100'] + (['ga5', 'ga100'] if a <= 2014 else []) + (['gb5', 'gb100'] if a >= 2000 else [])
@@ -213,6 +214,14 @@ def hist():
         guardar(arq(a, k), reduzir(ee, sp, ee.Image.cat(imgs).toFloat(), cel.iloc[k:k + LOTE]), bandas)
         print(f'   hist: {n + 1} de {len(falta)} ({a}, lote {k // LOTE})', flush=True)
     print('✅ U: extração mensal pronta', flush=True)
+
+
+def media(ee, col, nomes):
+    """Média da coleção; mês sem imagem (2026 ainda não fechado, MODIS que falta) vira bandas mascaradas com os mesmos
+    nomes em vez de imagem sem banda, que derrubava o pedido inteiro (07/12/2026, emenda 12: meses sem dado ficam de
+    fora, em silêncio, e não param a extração)."""
+    vazia = ee.Image.constant([0] * len(nomes)).rename(nomes).updateMask(ee.Image.constant(0)).toFloat()
+    return ee.Image(ee.Algorithms.If(col.size().gt(0), col.mean().toFloat(), vazia))
 
 
 def sm_padrao(ee, i):
