@@ -1,5 +1,12 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 🌿 06/12 21h25: T5 × GLEAM 4.3a (emenda 8) na fila
+Sonda ok no SFTP aether.ugent.be:2225 (GLEAM 4.3a, 1980–2025, 0,1°; `pesquisa/resultados_d37/GLEAM_SONDA.md`). PR #33
+juntado pelo responsável (00h16 UTC de 07/12; coleta `rotina_previsao_v2.yml` ativa: conferir a 1ª linha de
+`rotinas/resultados/previsao_v2/COLETA.md`). Cadeia `so=d37_gleam,d37_t5` (sem esperar a vez; só leitura) → `T5.md`.
+O aviso final da issue #25 agora espera também o `d37_t5`. Painel 2026.12.6 e página nova: o responsável ainda não
+colou (está no celular).
+
 ## 📌 06/12 20h55: emenda 7 do D37 (cobertura por variável e regra rigorosa para correções novas). Responsável com 98% do limite: retomar daqui. Vigia das 22h43 UTC: 2 falhas antigas no painel (k16, A5), nada novo.
 
 ## ⏳ 06/12 19h05: TUDO DO D37 RODANDO NO GITHUB — esperar o aviso (pedido do responsável: "tudo roda lá... quando tudo acabar você me avisa")

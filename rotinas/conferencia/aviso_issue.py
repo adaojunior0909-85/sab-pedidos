@@ -43,7 +43,7 @@ def comentar(texto):
 
 
 # [06/12 19h00, D37 emenda 6] quando TODAS estas terminarem bem, um aviso só de "tudo pronto" (uma vez)
-D37_FINAIS = ['d37_a0', 'd37_p1', 'd37_p2', 'd37_m1_analise', 'd37_u_analise', 'd37_t4', 'd37_s', 'd37_b5', 'd37_d1']
+D37_FINAIS = ['d37_a0', 'd37_p1', 'd37_p2', 'd37_m1_analise', 'd37_u_analise', 'd37_t4', 'd37_t5', 'd37_s', 'd37_b5', 'd37_d1']
 
 
 def d37_completo():

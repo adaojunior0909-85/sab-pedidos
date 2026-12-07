@@ -304,3 +304,26 @@ rigorosa possível de acordo com a literatura e estatística". Fixada antes de q
 7. **Sem degraus:** conferência no tempo (D28) e nas divisas (D26) antes de aprovar.
 8. **Incerteza publicada:** cada valor corrigido sai com o selo de confiança por variável, região e período.
 9. **Decisão do responsável** pelo quadro de evidências; gravar só com o "pode gravar"; o SAB_V1 nunca é regravado.
+
+## Emenda 8 (06/12/2026, 21h25, Brasília): T5 com o GLEAM 4.3a (transpiração, evapotranspiração real, umidade do solo)
+Autorização do responsável (06/12, ~21h20): "Pode t5". Fixada antes de baixar qualquer dado do GLEAM (a sonda só listou
+as pastas). Código: `pesquisa/sab_v2/d37_t5.py`; fila `so=d37_gleam,d37_t5`.
+1. **Fonte:** GLEAM v4.3a mensal (SFTP aether.ugent.be:2225; conta do responsável, credencial só nos segredos do
+   GitHub), 1980–2025, 0,1°: E (evapotranspiração real), Et (transpiração), Eb (evaporação do solo), SMs (umidade do solo
+   superficial), SMrz (zona das raízes). Fluxos em mm/mês (mm/dia × dias do mês, se o arquivo disser mm/dia).
+2. **Unidade de comparação:** as 897 bacias do CAMELS-BR; média na bacia = centros de pixel de 0,1° dentro do polígono,
+   peso cos(lat) (bacia menor que um pixel: o pixel mais perto). O SAB vem das somas mensais por bacia já extraídas no
+   D12 (`resultados_d12/mensal`), como entregue (com os mínimos ET real ≤ ETo e transpiração ≤ ET real).
+3. **T5a, evapotranspiração real anual** (ano hidrológico out–set) × E, atual × SAB_V2 (T2 fora da amostra, os mesmos 10
+   grupos do T3/T4), 1981–2000 e 2001–2018; 2019–2025 só o atual (o T2 na grade não existe). Quadro do D35 com blocos de
+   2° e Holm (emenda 4); principal |viés| %. GLEAM é referência, não verdade: o balanço (T1–T3) continua o principal.
+4. **T5b, transpiração mensal** (`Transpiracao_Planta_mm`) × Et e × Eb, 1980–2000 e 2001–2025, todas as bacias com ≥ 24
+   meses. **Regra:** a banda "se comporta como evaporação do solo" se o r com Eb for maior que com Et (quadro "melhora",
+   p Holm < 0,05) no Brasil e sem "veto" em nenhuma região. Se sim: aviso no dicionário e proposta ao responsável de
+   trocar a fonte da transpiração no SAB_V2, com protocolo próprio (emenda 7, seção B). Se não: aviso com as métricas.
+   Também sai a parte da ET real (SAB transpiração/ET real × GLEAM Et/E e Eb/E) por região. Nenhuma correção sai do T5.
+5. **T5c, umidade volumétrica do solo mensal**, atual: 0–5 cm × SMs e 0–100 cm × SMrz, 1980–2000 e 2001–2025; valor e
+   r das anomalias mensais (a zona das raízes do GLEAM não é 0–100 cm: vale o ritmo). É a segunda verdade independente
+   do U (emenda 7, B5), sem decisão sozinha.
+6. **Cobertura (emenda 7, A):** transpiração passa a ter verdade de referência 1980–2025 (GLEAM, T5); 2026 e previsão
+   continuam sem fonte. `d37_t5` entra na lista de tarefas finais do aviso da issue #25.
