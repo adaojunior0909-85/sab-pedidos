@@ -77,9 +77,13 @@ def consultar():
             fim = ee.Date(col.aggregate_max('system:time_start')).format('YYYY-MM-dd').getInfo()
             a0, a1 = int(ini[:4]), int(fim[:4])
             cont = {}
+            def contar(ano, col=col):
+                def um(m):                                    # o Earth Engine quer função de UM argumento (07/12)
+                    d0 = ee.Date.fromYMD(ano, m, 1)
+                    return col.filterDate(d0, d0.advance(1, 'month')).size()
+                return ee.List.sequence(1, 12).map(um)
             for a in range(a0, a1 + 1):                      # um pedido por ano (pedidos pequenos)
-                ns = ee.List.sequence(1, 12).map(lambda m, a=a: col.filterDate(
-                    ee.Date.fromYMD(a, m, 1), ee.Date.fromYMD(a, m, 1).advance(1, 'month')).size()).getInfo()
+                ns = contar(a).getInfo()
                 for m, n in enumerate(ns, 1):
                     chave = f'{a}-{m:02d}'
                     if ini[:7] <= chave <= fim[:7]:
