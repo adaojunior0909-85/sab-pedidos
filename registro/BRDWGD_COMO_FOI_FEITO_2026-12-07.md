@@ -129,35 +129,42 @@ O artigo de 2016 calculava a ETo **na estação** e depois interpolava. A partir
 - [Artigo 2022](https://rmets.onlinelibrary.wiley.com/doi/abs/10.1002/joc.7731)
 - [Artigo 2016](https://rmets.onlinelibrary.wiley.com/doi/abs/10.1002/joc.4518)
 
-## 6. REGISTRADO PARA O V2 (pedido do responsável, 07/12/2026)
-Palavras do responsável: "Pode salvar tudo, e aonde tudo foi calculado vamos comparar com os dados de outras bases para
-o v2 e aonde foi realizado análises, deixa isso registrado já que a base principal dos nossos dados é o BRDWGD".
+## 6. REGISTRADO PARA O V2 (pedido do responsável, 07/12/2026, com a correção dele)
 
-Por isso, e porque o BR-DWGD é a base principal do SAB, entra no V2 o item **B13**.
+Palavras do responsável:
+- "aonde tudo foi calculado vamos comparar com os dados de outras bases para o v2";
+- correção: "Eu escrevi errado, aonde foi realizado as análises de acordo com os dados do Brasil permanece como dado principal".
 
-**O que o item B13 cobre:** tudo o que o autor **calculou ou estimou** é comparado com outras bases, e tudo o que ele
-**analisou** é refeito ou conferido com o nosso rigor.
+O BR-DWGD é a base principal do SAB. A regra do **B13** tem dois lados:
+- **O que vem de medição e análise com os dados do Brasil** (estações brasileiras, interpolação e ajustes tirados delas)
+  **permanece como dado principal**. O B13 não cria comparação para trocá-lo.
+- **Só o que o autor calculou ou estimou com fórmula ou coeficiente genérico** (não tirado dos dados do Brasil) é
+  comparado com outras bases para o V2.
 
 **Regras:**
 - O protocolo é fixado antes de rodar, com teste sintético antes, no período mais longo e com o Earth Engine só leitura.
 - O disparo entra na **rodada única de decisões**, depois do D37, e precisa do "pode" do responsável.
 
-### 6.1 O que o autor calculou ou estimou → comparar com outras bases
-| # | Variável | O que o autor fez | Comparar com (as já baixadas no SAB estão em **negrito**) | Atenção |
+### 6.1 Calculado ou estimado → comparar com outras bases (B13)
+| # | Variável | O que o autor calculou ou estimou | Comparar com (as já baixadas no SAB estão em **negrito**) | Atenção |
 |---|---|---|---|---|
-| C1 | Evapotranspiração de referência (ETo) | FAO-56 na grade com as 5 variáveis interpoladas (G = 0) | **ETo das estações do INMET** (convencionais e automáticas, D23 e M1); **GLEAM Ep**; **MOD16 PET**; AgERA5; NASA POWER; ETo FAO-56 calculada com o ERA5-Land | O GLEAM Ep (Priestley-Taylor) e o MOD16 PET não são a mesma grandeza: comparar a correlação e a anomalia, não o valor absoluto |
-| C2 | Radiação solar | Convencionais: Angström com coeficientes fixos (0,25 + 0,50·n/N)·Ra; automáticas: medida | **BSRN/SONDA** (medida); **piranômetros das automáticas do INMET**; **ERA5-Land**; **GLDAS**; **NASA POWER**; CERES SYN1deg | Coeficientes de Angström calibrados por região do Brasil; possível degrau na troca para as automáticas (2003–2008) |
-| C3 | Velocidade do vento a 2 m | u2 = 0,75 × u10 (fator fixo); 3,42 % descartado; R 0,55 | **ERA5-Land** (u10 → u2 com o mesmo fator); MERRA-2; NASA POWER (WS2M); automáticas do INMET a 10 m | Ligar com os degraus do D10/B3 e com a troca de estações em 2003–2008 |
-| C4 | Temperatura máxima e mínima do ar | Gradiente vertical fixo de 0,0060 °C/m; 5 vizinhas | **ERA5-Land**; **GLDAS**; **NASA POWER**; CHIRTS-daily (1983–2016); estações de altitude | Conferir nas serras (Mantiqueira, Serra Geral, Planalto) e onde a estação mais próxima está longe |
-| C5 | Umidade relativa do ar (e o déficit de pressão de vapor derivado) | Média do dia; nas automáticas, média horária 0–24 UTC | **ERA5-Land** (ponto de orvalho); AgERA5; NASA POWER | A forma da média muda entre convencional e automática |
+| C1 | Evapotranspiração de referência (ETo) | Calculada na grade pela FAO-56 (G = 0, albedo 0,23) com as 5 variáveis | **ETo das estações do INMET** (D23 e M1); **GLEAM Ep**; **MOD16 PET**; AgERA5; NASA POWER; ETo FAO-56 calculada com o ERA5-Land | O GLEAM Ep e o MOD16 PET não são a mesma grandeza: comparar a correlação e a anomalia |
+| C2 | Radiação solar, **nas estações convencionais** | Estimada pela insolação com os coeficientes genéricos da FAO-56: (0,25 + 0,50·n/N)·Ra | **BSRN/SONDA** (medida); **piranômetros das automáticas do INMET**; **ERA5-Land**; **GLDAS**; **NASA POWER**; CERES | Coeficientes de Angström calibrados para o Brasil; possível degrau na troca para as automáticas (2003–2008) |
+| C3 | Velocidade do vento a 2 m | Convertida da medição a 10 m com o fator genérico u2 = 0,75 × u10 (FAO-56) | **ERA5-Land**; MERRA-2; NASA POWER (WS2M); automáticas do INMET a 10 m | Ligar com os degraus do D10/B3 |
 
-### 6.2 O que o autor analisou → refazer ou conferir com o nosso rigor
-| # | O que o autor fez | O que o SAB faz | Onde |
-|---|---|---|---|
-| A1 | Controle de qualidade só por faixas | QC iterativo com vizinhas (Durre et al. 2010) | D38 §3 (já rodou para as medidas) |
-| A2 | Homogeneidade **só visual**; **nenhuma na precipitação** | Teste estatístico nas 20 variáveis, **incluindo a precipitação** | D38 §4 (fase 2) |
-| A3 | Interpolação com as 5 estações mais próximas, sem estações em áreas vazias (Amazônia antes de 1991: em geral nenhum pluviômetro num raio de 200 km) | Comparar a precipitação com **CHIRPS** (1981+), **ERA5-Land**, **GLDAS**, **PERSIANN**, **IMERG**, MSWEP e GPCC onde a estação mais próxima está longe; mapa de confiança pelos arquivos "_Control" | novo (B13) |
-| A4 | Sul (Atlântico Sul e Uruguai) **sem estação meteorológica em 1986, 1987 e 1990** | Comparar esses anos com o **ERA5-Land** e com a **ANA** (precipitação); tratar individualmente o degrau Sul 1986 | D38 §6 + B3 |
-| A5 | Janela do dia: precipitação das automáticas de 10 a 10 UTC; demais variáveis de 0 a 24 UTC; janela das convencionais não informada | Conferir a defasagem contra as outras bases e as estações | D20 + B13 |
-| A6 | O fim da série tem menos dados (órgãos atrasam a publicação) | Conferir pelo "_Control" quantas estações entraram em 2024–2025 | novo (B13) |
-| A7 | Validação cruzada (deixa uma estação de fora) com as mesmas estações | A comparação SAB × INMET/ANA em 1961–2025 **não é independente**; independentes só 2026 e as bases externas | ressalva do D23 |
+### 6.2 Medição e análise com os dados do Brasil → permanece como dado principal
+| Variável ou etapa | Por quê |
+|---|---|
+| Precipitação | Medida em 15.116 pluviômetros brasileiros e interpolada (ADW) com escolha pela validação cruzada nas estações do Brasil |
+| Temperatura máxima e mínima do ar | Medidas; o gradiente com a altitude (0,0060 °C/m) foi tirado de 1.375 pares de estações brasileiras |
+| Umidade relativa do ar | Medida |
+| Radiação solar **nas automáticas** | Medida (piranômetro) |
+| Controle de qualidade, homogeneidade, interpolação e janela do dia do autor | Análises feitas com os dados do Brasil |
+
+**Notas** (não fazem parte do B13 e não mudam a regra acima):
+- **Decisões anteriores seguem como estão:** os degraus do vento (B3, 07/12) e o D38 §3–§6 foram decididos antes.
+- **Rastreabilidade, sem troca de dado:**
+  - Sul sem estação meteorológica em 1986, 1987 e 1990;
+  - Amazônia antes de 1991 com poucas estações;
+  - os arquivos "_Control" do autor (número de estações e distância até a mais próxima) servem de aviso de confiança.
+- **Independência:** a comparação SAB × INMET/ANA em 1961–2025 não é independente, porque são as mesmas estações (ressalva do D23).

@@ -4,8 +4,9 @@
 Lidos os artigos de 2016 e 2022, o suplementar e o relatório v_3.2.4. Nada vem de modelo: tudo é medido em estação e interpolado;
 a radiação solar das convencionais vem de Angström (0,25 + 0,50·n/N), o vento a 2 m de u2 = 0,75 × u10 e a ETo é calculada na grade (FAO-56).
 Sul sem estação meteorológica em 1986, 1987 e 1990; homogeneidade só visual, nenhuma na precipitação.
-Pedido do responsável: comparar com outras bases o que foi calculado e conferir o que foi analisado → **B13** em
-`registro/SAB_V2_DECISOES.md` (C1–C5, A1–A7). O protocolo vem antes; o disparo entra na rodada única, com "pode".
+Pedido do responsável (com a correção dele): comparar com outras bases **só o que foi calculado ou estimado** (C1 ETo,
+C2 radiação das convencionais, C3 vento 0,75 × u10); o que vem de medição e análise com os dados do Brasil **permanece como
+dado principal** → **B13** em `registro/SAB_V2_DECISOES.md`. O protocolo vem antes; o disparo entra na rodada única, com "pode".
 
 ## ⏸️ 07/12 ~03h30: ESPERANDO O D37 INTEIRO — nenhuma decisão nem código novo até lá
 O responsável decidiu esperar tudo o que roda e decidir de uma vez ("Vamos esperar tudo e registre tudo e atualize tudo. Quando acabar me avise no GitHub e aqui"). Aviso no GitHub (issue #25: "Todos os

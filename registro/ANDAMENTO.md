@@ -59,7 +59,7 @@ a capa quando o GitHub pula o horário. Estado do dia em `registro/CONTINUAR_AQU
 
 ## ✅ Concluídos
 
-- 07/12: leitura completa de como o BR-DWGD foi feito (artigos 2016/2022, suplementar, relatório v_3.2.4) → `registro/BRDWGD_COMO_FOI_FEITO_2026-12-07.md`; B13 registrado (comparar com outras bases o que o autor calculou; conferir o que ele analisou).
+- 07/12: leitura completa de como o BR-DWGD foi feito (artigos 2016/2022, suplementar, relatório v_3.2.4) → `registro/BRDWGD_COMO_FOI_FEITO_2026-12-07.md`; B13 registrado (comparar com outras bases só o que o autor calculou ou estimou: ETo, radiação das convencionais, vento; o que vem de medição e análise com os dados do Brasil permanece como dado principal).
 
 | Protocolo | O que testou | Resultado |
 |---|---|---|
