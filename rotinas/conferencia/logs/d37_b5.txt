@@ -1,0 +1,78 @@
+
+===== 07/12/2026 01:58 (Brasília), tentativa 1 =====
+código: commit f92deb7e6a08fc7f163dd289a2594bb0b63157cc | earthengine-api 1.7.51 | Python 3.12.16
+D37 resto sintético: ok (Lyne-Hollick: base ≤ vazão e cai nos picos; ano hidrológico out–set)
+   artefato grandes-47466122600: 0 arquivos novos de d37_resto
+   artefato grandes-47362870330: 0 arquivos novos de d37_resto
+   artefato grandes-47314417840: 0 arquivos novos de d37_resto
+   artefato grandes-47310399162: 0 arquivos novos de d37_resto
+   artefato grandes-47268252711: 0 arquivos novos de d37_resto
+   artefato grandes-47258501099: 0 arquivos novos de d37_resto
+   artefato grandes-47263376873: 0 arquivos novos de d37_resto
+   artefato grandes-47254660349: 0 arquivos novos de d37_resto
+   artefato grandes-47250999514: 0 arquivos novos de d37_resto
+   artefato grandes-47247836458: 0 arquivos novos de d37_resto
+   artefato grandes-47194176957: 0 arquivos novos de d37_resto
+   artefato grandes-47120981491: 0 arquivos novos de d37_resto
+   artefato grandes-47064181005: 0 arquivos novos de d37_resto
+   artefato grandes-47060156492: 0 arquivos novos de d37_resto
+   artefato grandes-47039569486: 0 arquivos novos de d37_resto
+   artefato grandes-47017427013: 0 arquivos novos de d37_resto
+   artefato grandes-47017062002: 0 arquivos novos de d37_resto
+   artefato grandes-46996944498: 0 arquivos novos de d37_resto
+   artefato grandes-46963911137: 0 arquivos novos de d37_resto
+   artefato grandes-46934836916: 0 arquivos novos de d37_resto
+   artefato grandes-46952080150: 0 arquivos novos de d37_resto
+   artefato grandes-46934839282: 0 arquivos novos de d37_resto
+   artefato grandes-46909302396: 0 arquivos novos de d37_resto
+   artefato grandes-46932867491: 0 arquivos novos de d37_resto
+   artefato grandes-46919024381: 0 arquivos novos de d37_resto
+   artefato grandes-46926087862: 0 arquivos novos de d37_resto
+   artefato grandes-46915655741: 0 arquivos novos de d37_resto
+   artefato grandes-46809018214: 0 arquivos novos de d37_resto
+   artefato grandes-46738778658: 0 arquivos novos de d37_resto
+   artefato grandes-46701328561: 0 arquivos novos de d37_resto
+   artefato grandes-46666505484: 0 arquivos novos de d37_resto
+   artefato grandes-46647841799: 0 arquivos novos de d37_resto
+   artefato grandes-46646711299: 0 arquivos novos de d37_resto
+   artefato grandes-46647845479: 0 arquivos novos de d37_resto
+   artefato grandes-46640300931: 0 arquivos novos de d37_resto
+   artefato grandes-46639297980: 0 arquivos novos de d37_resto
+   artefato grandes-46621737645: 0 arquivos novos de d37_resto
+   artefato grandes-46592067349: 0 arquivos novos de d37_resto
+   artefato grandes-46616528362: 0 arquivos novos de d37_resto
+   artefato grandes-46594786778: 0 arquivos novos de d37_resto
+   artefato grandes-46594789652: 0 arquivos novos de d37_resto
+   artefato grandes-46592789812: 0 arquivos novos de d37_resto
+   artefato grandes-46593009055: 0 arquivos novos de d37_resto
+   artefato grandes-46587541549: 0 arquivos novos de d37_resto
+   artefato grandes-46538005322: 0 arquivos novos de d37_resto
+   artefato grandes-46535806132: 0 arquivos novos de d37_resto
+   artefato grandes-46506712210: 0 arquivos novos de d37_resto
+   artefato grandes-46447868124: 0 arquivos novos de d37_resto
+   artefato grandes-46495962814: 0 arquivos novos de d37_resto
+   artefato grandes-46442197142: 0 arquivos novos de d37_resto
+   artefato grandes-46486093270: 0 arquivos novos de d37_resto
+   artefato grandes-46474535517: 0 arquivos novos de d37_resto
+   artefato grandes-46473108252: 0 arquivos novos de d37_resto
+   artefato grandes-46453477454: 0 arquivos novos de d37_resto
+   artefato grandes-46454040377: 0 arquivos novos de d37_resto
+   artefato grandes-46449342743: 0 arquivos novos de d37_resto
+   artefato grandes-46441911468: 0 arquivos novos de d37_resto
+   artefato grandes-46416456893: 0 arquivos novos de d37_resto
+   artefato grandes-46414619043: 0 arquivos novos de d37_resto
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/d37_resto.py", line 425, in <module>
+    sys.exit({'t4': t4, 'mod16': mod16, 's_extrair': s_extrair, 's': s, 'b5': b5, 'd1': d1}[sys.argv[1]]() or 0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/d37_resto.py", line 291, in b5
+    x = base_mensal(a)
+        ^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/d37_resto.py", line 274, in base_mensal
+    out = pd.DataFrame({'base_obs_mm': g.b.mean() * dias, 'q_dia_mm': g.q.mean() * dias, 'dias': n}).reset_index()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 8253, in reset_index
+    new_obj.insert(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/frame.py", line 6247, in insert
+    raise ValueError(f"cannot insert {column}, already exists")
+ValueError: cannot insert data, already exists
