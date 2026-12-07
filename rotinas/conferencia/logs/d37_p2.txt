@@ -1,0 +1,186 @@
+
+===== 07/12/2026 08:01 (Brasília), tentativa 1 =====
+código: commit 292293f75220735018452a99547d307825a309ac | earthengine-api 1.7.51 | Python 3.12.16
+D37 sintético: ok (erro do p99 23.3% → 11.8% com o X7reg; total do mês conservado; Holm, ETS, Rx1day/R95p, controle de qualidade; IC por blocos 3.54 × por unidade 0.72)
+   artefato grandes-47796942314: 12650 arquivos novos de d17
+   artefato grandes-47778385628: 0 arquivos novos de d17
+   artefato grandes-47756136672: 0 arquivos novos de d17
+   artefato grandes-47766173506: 0 arquivos novos de d17
+   artefato grandes-47733981303: 0 arquivos novos de d17
+   artefato grandes-47733898321: 0 arquivos novos de d17
+   artefato grandes-47733914993: 0 arquivos novos de d17
+   artefato grandes-47466122600: 0 arquivos novos de d17
+   artefato grandes-47362870330: 0 arquivos novos de d17
+   artefato grandes-47314417840: 0 arquivos novos de d17
+   artefato grandes-47310399162: 0 arquivos novos de d17
+   artefato grandes-47268252711: 0 arquivos novos de d17
+   artefato grandes-47258501099: 0 arquivos novos de d17
+   artefato grandes-47263376873: 0 arquivos novos de d17
+   artefato grandes-47254660349: 0 arquivos novos de d17
+   artefato grandes-47250999514: 0 arquivos novos de d17
+   artefato grandes-47247836458: 0 arquivos novos de d17
+   artefato grandes-47194176957: 0 arquivos novos de d17
+   artefato grandes-47120981491: 0 arquivos novos de d17
+   artefato grandes-47064181005: 0 arquivos novos de d17
+   artefato grandes-47060156492: 0 arquivos novos de d17
+   artefato grandes-47039569486: 0 arquivos novos de d17
+   artefato grandes-47017427013: 0 arquivos novos de d17
+   artefato grandes-47017062002: 0 arquivos novos de d17
+   artefato grandes-46996944498: 0 arquivos novos de d17
+   artefato grandes-46963911137: 0 arquivos novos de d17
+   artefato grandes-46934836916: 0 arquivos novos de d17
+   artefato grandes-46952080150: 0 arquivos novos de d17
+   artefato grandes-46934839282: 0 arquivos novos de d17
+   artefato grandes-46909302396: 0 arquivos novos de d17
+   artefato grandes-46932867491: 0 arquivos novos de d17
+   artefato grandes-46919024381: 0 arquivos novos de d17
+   artefato grandes-46926087862: 0 arquivos novos de d17
+   artefato grandes-46915655741: 0 arquivos novos de d17
+   artefato grandes-46809018214: 0 arquivos novos de d17
+   artefato grandes-46738778658: 0 arquivos novos de d17
+   artefato grandes-46701328561: 0 arquivos novos de d17
+   artefato grandes-46666505484: 0 arquivos novos de d17
+   artefato grandes-46647841799: 0 arquivos novos de d17
+   artefato grandes-46646711299: 0 arquivos novos de d17
+   artefato grandes-46647845479: 0 arquivos novos de d17
+   artefato grandes-46640300931: 0 arquivos novos de d17
+   artefato grandes-46639297980: 0 arquivos novos de d17
+   artefato grandes-46621737645: 0 arquivos novos de d17
+   artefato grandes-46592067349: 0 arquivos novos de d17
+   artefato grandes-46616528362: 0 arquivos novos de d17
+   artefato grandes-46594786778: 0 arquivos novos de d17
+   artefato grandes-46594789652: 0 arquivos novos de d17
+   artefato grandes-46592789812: 0 arquivos novos de d17
+   artefato grandes-46593009055: 0 arquivos novos de d17
+   artefato grandes-46587541549: 0 arquivos novos de d17
+   artefato grandes-46538005322: 0 arquivos novos de d17
+   artefato grandes-46535806132: 0 arquivos novos de d17
+   artefato grandes-46506712210: 0 arquivos novos de d17
+   artefato grandes-46447868124: 0 arquivos novos de d17
+   artefato grandes-46495962814: 0 arquivos novos de d17
+   artefato grandes-46442197142: 0 arquivos novos de d17
+   artefato grandes-46486093270: 0 arquivos novos de d17
+   artefato grandes-46474535517: 0 arquivos novos de d17
+   artefato grandes-46473108252: 0 arquivos novos de d17
+   artefato grandes-46453477454: 0 arquivos novos de d17
+   artefato grandes-46454040377: 0 arquivos novos de d17
+   artefato grandes-46449342743: 0 arquivos novos de d17
+   artefato grandes-46441911468: 0 arquivos novos de d17
+   artefato grandes-46416456893: 0 arquivos novos de d17
+   artefato grandes-46414619043: 0 arquivos novos de d17
+   9367 postos da ANA com ≥ 3 anos em 1961–2026
+   deslocamento do posto: 0 (r mediana {0: 0.7852808983458388, -1: 0.28454346381738205})
+   deslocamento em 2026 (à parte): 0 (r mediana {-1: 0.28233206039534464, 0: 0.31613698981423666, 1: 0.16393363152179136})
+   P2-área: 392 pixels com ≥ 3 postos
+# D37 P2A: precipitação, média dos postos da ANA no mesmo pixel (≥ 3 no dia) × o pixel (regra 3 da emenda 2) (07/12/2026 09:00, Brasília)
+
+Regras fixadas antes em `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (emendas 1 a 5). Só leitura. Métricas por estação ou posto (metade de conferência) e no conjunto, diárias e mensais (meses completos). IC 95% por blocos de 2° × 2°, p ajustado por Holm entre os estratos; ETS = acerto descontado o acaso; Rx1day e R95p como no ETCCDI.
+
+Controle de qualidade da verdade (emenda 4, item 9): 6 valores fora de 0–500 mm/dia e 288 em sequências de ≥ 10 dias iguais e ≠ 0 retirados.
+
+## 1961–2025
+
+**Recomendação (regra fixada; principal |viés| %): não aprovada (o Brasil não melhora no |viés| %: neutro).**
+
+### Conjunto, escala diária (mm/dia)
+
+| Estrato | Versão | Unidades | n pares | Média obs. (mm) | Média SAB | Viés (mm) | Viés % | MAE | RMSE | ubRMSE | r | r² | KGE | NSE | \|viés\| % mediano | r mediano | KGE mediano |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Brasil | atual (BR-DWGD) | 262 | 1285006 | 4.02 | 3.95 | -0.07 | -1.7 | 1.24 | 3.97 | 3.97 | 0.909 | 0.827 | 0.887 | 0.826 | 3.1 | 0.941 | 0.902 |
+| Brasil | só F2w | 262 | 1285006 | 4.02 | 3.98 | -0.04 | -1.0 | 1.34 | 4.09 | 4.09 | 0.903 | 0.816 | 0.882 | 0.816 | 3.3 | 0.933 | 0.890 |
+| Brasil | SAB_V2 (F2w + X7reg) | 262 | 1285006 | 4.02 | 3.98 | -0.04 | -1.0 | 1.42 | 4.33 | 4.33 | 0.896 | 0.803 | 0.896 | 0.793 | 3.3 | 0.924 | 0.888 |
+| Norte | atual (BR-DWGD) | 4 | 9356 | 4.97 | 5.04 | 0.06 | 1.3 | 3.70 | 7.41 | 7.41 | 0.729 | 0.531 | 0.663 | 0.525 | 3.3 | 0.691 | 0.657 |
+| Norte | só F2w | 4 | 9356 | 4.97 | 5.04 | 0.06 | 1.3 | 3.70 | 7.41 | 7.41 | 0.729 | 0.531 | 0.663 | 0.525 | 3.3 | 0.691 | 0.657 |
+| Norte | SAB_V2 (F2w + X7reg) | 4 | 9356 | 4.97 | 5.03 | 0.06 | 1.2 | 3.79 | 7.89 | 7.89 | 0.721 | 0.519 | 0.716 | 0.461 | 3.3 | 0.679 | 0.672 |
+| Nordeste | atual (BR-DWGD) | 55 | 209868 | 2.83 | 2.80 | -0.03 | -1.1 | 1.00 | 2.78 | 2.78 | 0.934 | 0.872 | 0.897 | 0.871 | 4.1 | 0.933 | 0.870 |
+| Nordeste | só F2w | 55 | 209868 | 2.83 | 2.79 | -0.04 | -1.3 | 1.04 | 2.84 | 2.84 | 0.930 | 0.866 | 0.898 | 0.865 | 4.3 | 0.929 | 0.862 |
+| Nordeste | SAB_V2 (F2w + X7reg) | 55 | 209868 | 2.83 | 2.79 | -0.03 | -1.2 | 1.12 | 3.14 | 3.14 | 0.920 | 0.847 | 0.910 | 0.835 | 4.3 | 0.917 | 0.882 |
+| Centro-Oeste | atual (BR-DWGD) | 12 | 29409 | 3.48 | 3.60 | 0.12 | 3.6 | 1.53 | 4.37 | 4.37 | 0.858 | 0.736 | 0.825 | 0.730 | 1.8 | 0.900 | 0.853 |
+| Centro-Oeste | só F2w | 12 | 29409 | 3.48 | 3.62 | 0.13 | 3.9 | 1.61 | 4.47 | 4.47 | 0.852 | 0.726 | 0.818 | 0.719 | 2.7 | 0.896 | 0.853 |
+| Centro-Oeste | SAB_V2 (F2w + X7reg) | 12 | 29409 | 3.48 | 3.62 | 0.14 | 3.9 | 1.83 | 5.27 | 5.27 | 0.829 | 0.687 | 0.812 | 0.608 | 3.1 | 0.865 | 0.804 |
+| Sudeste | atual (BR-DWGD) | 151 | 868253 | 4.22 | 4.13 | -0.09 | -2.1 | 1.24 | 4.04 | 4.04 | 0.909 | 0.826 | 0.889 | 0.825 | 2.7 | 0.944 | 0.913 |
+| Sudeste | só F2w | 151 | 868253 | 4.22 | 4.17 | -0.05 | -1.3 | 1.36 | 4.15 | 4.15 | 0.903 | 0.816 | 0.884 | 0.815 | 3.0 | 0.936 | 0.901 |
+| Sudeste | SAB_V2 (F2w + X7reg) | 151 | 868253 | 4.22 | 4.16 | -0.05 | -1.3 | 1.42 | 4.35 | 4.35 | 0.898 | 0.806 | 0.897 | 0.798 | 3.0 | 0.929 | 0.894 |
+| Sul | atual (BR-DWGD) | 40 | 168120 | 4.54 | 4.48 | -0.06 | -1.3 | 1.34 | 4.47 | 4.47 | 0.909 | 0.826 | 0.885 | 0.826 | 2.8 | 0.952 | 0.915 |
+# D37 P2: precipitação, pluviômetros da ANA 1961–2026, base BR-DWGD no histórico e o SAB_V1 de 2026 (deslocamento 0; em 2026, 0) (07/12/2026 09:03, Brasília)
+
+Regras fixadas antes em `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (emendas 1 a 5). Só leitura. Métricas por estação ou posto (metade de conferência) e no conjunto, diárias e mensais (meses completos). IC 95% por blocos de 2° × 2°, p ajustado por Holm entre os estratos; ETS = acerto descontado o acaso; Rx1day e R95p como no ETCCDI.
+
+Controle de qualidade da verdade (emenda 4, item 9): 235 valores fora de 0–500 mm/dia e 3675 em sequências de ≥ 10 dias iguais e ≠ 0 retirados.
+
+## 1961–1980
+
+**Recomendação (regra fixada; principal |viés| %): não aprovada (o Brasil não melhora no |viés| %: neutro).**
+
+### Conjunto, escala diária (mm/dia)
+
+| Estrato | Versão | Unidades | n pares | Média obs. (mm) | Média SAB | Viés (mm) | Viés % | MAE | RMSE | ubRMSE | r | r² | KGE | NSE | \|viés\| % mediano | r mediano | KGE mediano |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Brasil | atual (BR-DWGD) | 3287 | 15309753 | 3.52 | 3.52 | 0.00 | 0.0 | 2.57 | 6.82 | 6.82 | 0.753 | 0.568 | 0.649 | 0.567 | 5.2 | 0.778 | 0.651 |
+| Brasil | só F2w | 3287 | 15309753 | 3.52 | 3.54 | 0.02 | 0.6 | 2.65 | 6.98 | 6.98 | 0.739 | 0.547 | 0.640 | 0.546 | 5.6 | 0.767 | 0.642 |
+| Brasil | SAB_V2 (F2w + X7reg) | 3287 | 15309753 | 3.52 | 3.54 | 0.02 | 0.6 | 2.66 | 7.12 | 7.12 | 0.732 | 0.536 | 0.675 | 0.528 | 5.6 | 0.761 | 0.683 |
+| Norte | atual (BR-DWGD) | 124 | 314345 | 5.92 | 5.94 | 0.03 | 0.4 | 4.73 | 9.35 | 9.35 | 0.694 | 0.481 | 0.544 | 0.480 | 7.1 | 0.728 | 0.555 |
+| Norte | só F2w | 124 | 314345 | 5.92 | 5.94 | 0.03 | 0.4 | 4.73 | 9.35 | 9.35 | 0.694 | 0.481 | 0.544 | 0.480 | 7.1 | 0.728 | 0.555 |
+| Norte | SAB_V2 (F2w + X7reg) | 124 | 314345 | 5.92 | 5.94 | 0.03 | 0.4 | 4.70 | 9.51 | 9.51 | 0.687 | 0.473 | 0.619 | 0.463 | 7.1 | 0.722 | 0.635 |
+| Nordeste | atual (BR-DWGD) | 1100 | 5863007 | 2.64 | 2.66 | 0.02 | 0.8 | 2.40 | 6.44 | 6.44 | 0.697 | 0.486 | 0.564 | 0.486 | 8.2 | 0.711 | 0.552 |
+| Nordeste | só F2w | 1100 | 5863007 | 2.64 | 2.68 | 0.04 | 1.5 | 2.48 | 6.65 | 6.65 | 0.673 | 0.453 | 0.550 | 0.452 | 8.4 | 0.689 | 0.535 |
+| Nordeste | SAB_V2 (F2w + X7reg) | 1100 | 5863007 | 2.64 | 2.68 | 0.04 | 1.5 | 2.49 | 6.81 | 6.81 | 0.663 | 0.440 | 0.592 | 0.426 | 8.4 | 0.681 | 0.573 |
+| Centro-Oeste | atual (BR-DWGD) | 184 | 567668 | 4.11 | 4.10 | -0.00 | -0.1 | 3.34 | 7.88 | 7.88 | 0.713 | 0.509 | 0.581 | 0.508 | 5.9 | 0.738 | 0.596 |
+| Centro-Oeste | só F2w | 184 | 567668 | 4.11 | 4.10 | -0.00 | -0.1 | 3.35 | 7.91 | 7.91 | 0.710 | 0.505 | 0.580 | 0.504 | 5.9 | 0.732 | 0.587 |
+| Centro-Oeste | SAB_V2 (F2w + X7reg) | 184 | 567668 | 4.11 | 4.10 | -0.00 | -0.0 | 3.39 | 8.25 | 8.25 | 0.692 | 0.479 | 0.644 | 0.462 | 5.9 | 0.712 | 0.647 |
+| Sudeste | atual (BR-DWGD) | 1192 | 6049423 | 3.86 | 3.84 | -0.02 | -0.5 | 2.52 | 7.02 | 7.02 | 0.764 | 0.584 | 0.670 | 0.584 | 4.1 | 0.813 | 0.704 |
+| Sudeste | só F2w | 1192 | 6049423 | 3.86 | 3.87 | 0.00 | 0.1 | 2.60 | 7.16 | 7.16 | 0.753 | 0.568 | 0.662 | 0.567 | 4.5 | 0.802 | 0.695 |
+| Sudeste | SAB_V2 (F2w + X7reg) | 1192 | 6049423 | 3.86 | 3.87 | 0.00 | 0.1 | 2.61 | 7.25 | 7.25 | 0.749 | 0.561 | 0.690 | 0.556 | 4.5 | 0.799 | 0.721 |
+| Sul | atual (BR-DWGD) | 687 | 2515310 | 4.32 | 4.32 | 0.00 | 0.1 | 2.64 | 6.55 | 6.55 | 0.816 | 0.665 | 0.739 | 0.665 | 4.0 | 0.853 | 0.761 |
+# Resumo do teste de aprovação do SAB_V2 (D37) (07/12/2026 09:03, Brasília)
+
+Protocolo: `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (regras e emenda 1 fixadas antes de rodar). "Atual" = SAB_V1 como é entregue hoje; "SAB_V2" = com o pacote de correções. Em cada célula: atual → SAB_V2 (diferença; situação no Brasil pelo quadro do D35), mediana por estação, posto, bacia ou ponto, sempre fora da amostra de ajuste. Só leitura: nada foi gravado no Earth Engine. Todas as métricas (viés na unidade e %, MAE, RMSE, ubRMSE, r, r², KGE, NSE, detecção, alarme falso, erro do p99), por região e clima: `pesquisa/resultados_d37/`.
+
+## Matriz: métrica principal de cada variável, do histórico até a previsão
+
+| Variável | Métrica | 1961–1980 | 1981–2000 | 2001–2025 | 2026 | previsão |
+|---|---|---|---|---|---|---|
+| precipitação | \|viés\| % | P2 ANA: 5.2 → 5.6 (+0.4; neutro) | P2 ANA: 5.2 → 5.3 (+0.2; neutro) | P2 ANA: 5.4 → 5.6 (+0.2; neutro)<br>P1 automáticas: 9.4 → 8.4 (-1.0; neutro) | P2 ANA: 18.5 → 17.4 (-1.1; neutro)<br>P1 automáticas: 15.1 → 15.0 (-0.2; neutro) | coleta da previsão a fazer (F1–F3) |
+| precipitação (cauda) | erro do p99 % | P2 ANA: 35.3 → 21.6 (-13.8; melhora) | P2 ANA: 33.8 → 19.7 (-14.0; melhora) | P2 ANA: 34.3 → 19.8 (-14.5; melhora)<br>P1 automáticas: 37.6 → 23.0 (-14.6; melhora) | P1 automáticas: 42.8 → 30.6 (-12.2; neutro) | coleta da previsão a fazer (F1–F3) |
+| precipitação (cauda, área) | erro do p99 % | — | — | P2A média dos postos no pixel 1961–2025: 9.5 → 11.8 (+2.2; neutro) | P2A média dos postos no pixel: — → — (+nan; pequeno) | coleta da previsão a fazer (F1–F3) |
+| escoamento total | KGE | B2 vazão 1961–1979: 0.00 → 0.67 (+0.67; melhora) | B3 bacias novas: 0.04 → 0.69 (+0.66; melhora) | B3 bacias novas: 0.14 → 0.70 (+0.55; melhora)<br>B1 ANA 2019–2025: 0.13 → 0.69 (+0.56; melhora) | B4 240 bacias [\|viés\| %]: 35.9 → 25.8 (-10.0; melhora) | coleta da previsão a fazer (F1–F3) |
+| evapotranspiração real | \|viés\| % | T2 balanço 1961–1979: 10.7 → 4.7 (-6.0; melhora) | T3 bacias novas: 9.9 → 5.0 (-4.9; melhora) | T3 bacias novas: 8.1 → 4.1 (-4.0; melhora)<br>T1 balanço 2020–2025: 11.2 → 5.5 (-5.7; melhora) | sem verdade até set/2027 | sem verdade |
+| umidade do solo 0–5 cm | \|viés\| (unidade) | U3 (GLDAS) a fazer | U3 (GLDAS) a fazer | U2 SMAP 2015–2023: 0.070 → 0.058 (-0.012; melhora) | U1 SMAP 2026: 0.063 → 0.054 (-0.008; neutro) | coleta da previsão a fazer (F1–F3) |
+
+## Recomendação por teste e período (regra fixada; o responsável decide)
+
+| Variável | Período | Teste | Verdade | Recomendação |
+|---|---|---|---|---|
+| precipitação | 1961–1980 | P2 | ANA | não aprovada (o Brasil não melhora no \|viés\| %: neutro) |
+| precipitação | 1981–2000 | P2 | ANA | não aprovada (o Brasil não melhora no \|viés\| %: neutro) |
+| precipitação | 2001–2025 | P2 | ANA | não aprovada (o Brasil não melhora no \|viés\| %: neutro) |
+| precipitação | 2001–2025 | P1 | automáticas | não aprovada (o Brasil não melhora no \|viés\| %: neutro) |
+| precipitação | 2026 | P2 | ANA | não aprovada (o Brasil não melhora no \|viés\| %: neutro) |
+| precipitação | 2026 | P1 | automáticas | não aprovada (o Brasil não melhora no \|viés\| %: neutro) |
+| precipitação (cauda) | 1961–1980 | P2 | ANA | volta ao atual onde há veto: Centro-Oeste (ETS ≥ 20 mm), Centro-Oeste (NSE), Centro-Oeste (erro do R95p %), Centro-Oeste (r), Nordeste (ETS ≥ 10 mm), Nordeste (ETS ≥ 20 mm), Nordeste (NSE), Nordeste (erro do R95p %), Nordeste (r), Sudeste (ETS ≥ 20 mm), Sudeste (erro do R95p %), Sul (ETS ≥ 20 mm), Sul (erro do R95p %), muito úmido (ETS ≥ 20 mm), semiárido (ETS ≥ 10 mm), semiárido (ETS ≥ 20 mm), semiárido (NSE), semiárido (erro do R95p %), semiárido (r), subúmido seco (ETS ≥ 10 mm), subúmido seco (ETS ≥ 20 mm), subúmido seco (erro do R95p %), subúmido úmido (ETS ≥ 20 mm), subúmido úmido (erro do R95p %), úmido (ETS ≥ 20 mm), úmido (erro do R95p %) |
+| precipitação (cauda) | 1981–2000 | P2 | ANA | volta ao atual onde há veto: Centro-Oeste (ETS ≥ 20 mm), Centro-Oeste (erro do R95p %), Centro-Oeste (r), Nordeste (ETS ≥ 20 mm), Nordeste (erro do R95p %), Sudeste (erro do R95p %), Sul (ETS ≥ 20 mm), Sul (erro do R95p %), muito úmido (ETS ≥ 20 mm), semiárido (ETS ≥ 20 mm), semiárido (erro do R95p %), subúmido seco (ETS ≥ 10 mm), subúmido seco (ETS ≥ 20 mm), subúmido seco (erro do R95p %), subúmido úmido (ETS ≥ 20 mm), subúmido úmido (erro do R95p %), úmido (ETS ≥ 20 mm), úmido (erro do R95p %) |
+| precipitação (cauda) | 2001–2025 | P2 | ANA | volta ao atual onde há veto: Centro-Oeste (ETS ≥ 20 mm), Centro-Oeste (erro do R95p %), Centro-Oeste (r), Nordeste (ETS ≥ 10 mm), Nordeste (ETS ≥ 20 mm), Nordeste (erro do R95p %), Norte (erro do R95p %), Sudeste (ETS ≥ 20 mm), Sudeste (erro do R95p %), Sudeste (r), Sul (ETS ≥ 10 mm), Sul (ETS ≥ 20 mm), Sul (MAE), Sul (erro do R95p %), semiárido (ETS ≥ 10 mm), semiárido (ETS ≥ 20 mm), semiárido (erro do R95p %), semiárido (r), subúmido seco (ETS ≥ 20 mm), subúmido seco (erro do R95p %), subúmido úmido (ETS ≥ 20 mm), subúmido úmido (erro do R95p %), subúmido úmido (r), úmido (ETS ≥ 20 mm), úmido (erro do R95p %), úmido (r) |
+| precipitação (cauda) | 2001–2025 | P1 | automáticas | volta ao atual onde há veto: Norte (NSE) |
+| precipitação (cauda) | 2026 | P1 | automáticas | não aprovada (o Brasil não melhora no erro do p99 %: neutro) |
+| precipitação (cauda, área) | 2001–2025 | P2A | média dos postos no pixel 1961–2025 | não aprovada (o Brasil não melhora no erro do p99 %: neutro) |
+| precipitação (cauda, área) | 2026 | P2A | média dos postos no pixel | não aprovada (o Brasil não melhora no erro do p99 %: pequeno) |
+| escoamento total | 1961–1980 | B2 | vazão 1961–1979 | pronta com aviso em muito úmido |
+| escoamento total | 1981–2000 | B3 | bacias novas | pronta com aviso em muito úmido |
+| escoamento total | 2001–2025 | B3 | bacias novas | pronta com aviso em muito úmido |
+| escoamento total | 2001–2025 | B1 | ANA 2019–2025 | pronta com aviso em muito úmido |
+| escoamento total | 2026 | B4 | 240 bacias | pronta com aviso em muito úmido |
+| evapotranspiração real | 1961–1980 | T2 | balanço 1961–1979 | pronta com aviso em muito úmido |
+| evapotranspiração real | 1981–2000 | T3 | bacias novas | pronta com aviso em muito úmido |
+| evapotranspiração real | 2001–2025 | T3 | bacias novas | pronta com aviso em muito úmido |
+| evapotranspiração real | 2001–2025 | T1 | balanço 2020–2025 | pronta com aviso em muito úmido |
+| umidade do solo 0–5 cm | 2001–2025 | U2 | SMAP 2015–2023 | volta ao atual onde há veto: Norte (r), muito úmido (r) |
+| umidade do solo 0–5 cm | 2026 | U1 | SMAP 2026 | não aprovada (o Brasil não melhora no \|viés\| (unidade): neutro) |
+
+## Leitura pela regra da emenda 1 (item 6)
+
+Uma correção é "pronta" no SAB_V2 só se for "pronta" (ou "com aviso") em **todos** os períodos que têm verdade; onde há veto, ela fica sem efeito naquele estrato e período e o motivo fica escrito.
+
+- **Demais variáveis** (temperaturas máxima e mínima do ar, umidade relativa do ar, déficit de pressão de vapor, radiação solar, velocidade do vento a 2 m, evapotranspiração de referência): sem mudança no SAB_V2 até o D10; como estão hoje, por período: seção O1 de `pesquisa/resultados_d37/LOCAL.md`.
+- **Previsão (F1–F3):** precisa da coleta diária da previsão nos pontos de verdade (≥ 30 emissões).
+- **Não coberto** (depende da grade montada): integridade (K17, K19, K26), degraus nas divisas e no tempo (D26, D28), D10 e as passagens 2025 → 2026 → previsão (`registro/FALTA_SAB_V2.md`).
+
