@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 07/12/2026 12:00, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 07/12/2026 13:24, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -78,7 +78,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d36_fator_clima | `d36_fator_clima_cascata_historico` | ✅ ok | 01/12 11:39 | Menor mediana do /viés/ por estação no Brasil: **F0** (3.2%; F0 3.2%, FR 4.4%). Régua do D30, só como referência: o FK cairia ≥ 10% sobre o  |
 | d36_litoral | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 19:00 | Menor mediana do /viés/ por estação no Brasil: **F0** (3.2%; F0 3.2%, FR 4.4%). Régua do D30, só como referência: o FK cairia ≥ 10% sobre o  |
 | d37_a0 | `d37_a0` | ⌛ pendente | — | ee.ee_exception.EEException: User memory limit exceeded. |
-| d37_b5 | `d37_b5` | ⌛ pendente | — | ValueError: cannot insert data, already exists |
+| d37_b5 | `d37_b5` | ⏳ rodando | — | ValueError: cannot insert data, already exists |
 | d37_d1 | `d37_d1` | ✅ ok | 07/12 03:43 | - precipitação efetiva, déficit hídrico e amplitude térmica saem das variáveis corrigidas pelas mesmas fórmulas da rotina de pedidos, então  |
 | d37_gleam | `d37_gleam_d37_t5` | ✅ ok | 07/12 05:13 | ✅ GLEAM por bacia pronto |
 | d37_m1_dados | `d37_m1_dados_d37_m1_extrair_d37_m1_analise` | ? ? | — |  |
@@ -164,4 +164,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 
-**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_b5 (pendente), d37_m1_dados (?), d37_p1_mensal (rodando), d37_s_extrair (falhou), k16 (pendente), m7reg_asset (pendente), resolucao_modis (pendente).
+**Em aberto:** d23b_refazer (pendente), d37_a0 (pendente), d37_b5 (rodando), d37_m1_dados (?), d37_p1_mensal (rodando), d37_s_extrair (falhou), k16 (pendente), m7reg_asset (pendente), resolucao_modis (pendente).
