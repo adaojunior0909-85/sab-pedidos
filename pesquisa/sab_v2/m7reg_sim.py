@@ -18,7 +18,8 @@
 #            (dias que a gravação da V1.8 não mudou), contra a conta local (`m2_pixels` + sklearn). Passa se a mediana
 #            de |Δ ln fator| ≤ 0,02 e o p95 ≤ 0,10 (o Earth Engine lê em float32 e as entradas fixas do lugar são
 #            médias em grade um pouco diferente). Saída: m7reg/CONFERENCIA_PIXELS.md.
-#   asset    (Earth Engine, grava SÓ em SAB_SIM/M7REG_2026) uma imagem por mês de 2026 (jan a nov) com as bandas
+#   asset    (Earth Engine, grava SÓ em SAB_SIM/M7REG_2026) [07/12: 5 pedaços por mês, um por região, M7REG_2026_MM_N|NE|
+#            CO|SE|S, conferidos em m7reg/CONFERENCIA_PEDACOS.md] uma imagem por mês de 2026 (jan a nov) com as bandas
 #            m0_total, m2_ln_fator, m7reg (mm/mês), fator (m7reg/m0_total) e regra (0 = M0, 1 = M2g, 2 = M2g recuado
 #            para o M0, 3 = M2s). Nome novo: nada é sobrescrito; o SAB_V1 e o SAB_V2 não são tocados.
 #   relatorio (Earth Engine, só leitura) médias por região do M0 e do M7reg em 2026 no asset; confere com a tabela da
@@ -397,6 +398,59 @@ def m7reg_mes(ee, sp, img, ln, recuo, regiao):
     return m7.rename('m7reg'), m7.divide(m0.max(1e-6)).rename('fator'), regra.rename('regra').toByte()
 
 
+SIGLA = ['N', 'NE', 'CO', 'SE', 'S']
+MES_REG = {f'M7REG_2026_{m:02d}_{SIGLA[k - 1]}': (m, k) for m in MESES_2026 for k in range(1, 6)}
+PEDACOS = list(MES_REG)
+
+
+def caixas_regioes(ee, sp, reg):
+    """Caixa dos estados de cada região (GAUL) + 0,3°; trava se algum pixel da região ficar fora da caixa."""
+    todo = ee.Geometry.Rectangle([-74, -34, -34, 5.4], 'EPSG:4326', False)
+    caixas = {}
+    for k in range(1, 6):
+        canto = reg.eq(k).selfMask().reduceToVectors(geometry=todo, crs=sp.CRS, crsTransform=sp.TRANSFORM, maxPixels=1e10,
+                                                     geometryType='bb').geometry().bounds(1).getInfo()['coordinates'][0]
+        xs, ys = [p[0] for p in canto], [p[1] for p in canto]
+        caixas[k] = ee.Geometry.Rectangle([min(xs) - 0.3, min(ys) - 0.3, max(xs) + 0.3, max(ys) + 0.3], 'EPSG:4326', False)
+        n = {nome: reg.eq(k).selfMask().reduceRegion(ee.Reducer.count(), g, crs=sp.CRS, crsTransform=sp.TRANSFORM,
+                                                     maxPixels=1e10).getInfo()['regiao']
+             for nome, g in (('caixa', caixas[k]), ('Brasil', todo))}
+        print(f'   {REG[k - 1]}: caixa {min(xs) - 0.3:.1f} a {max(xs) + 0.3:.1f} °E, {min(ys) - 0.3:.1f} a {max(ys) + 0.3:.1f} °N; '
+              f'pixels da região na caixa {n["caixa"]} de {n["Brasil"]}', flush=True)
+        if n['caixa'] != n['Brasil'] or not n['Brasil']:
+            raise RuntimeError(f'caixa de {REG[k - 1]} não contém todos os pixels da região; nada é gravado')
+    return caixas
+
+
+def conferir_pedacos(ee, sp, reg):
+    """Por mês: pixels de cada pedaço = pixels da região; soma dos 5 = pixels do mosaico (sem sobreposição) = pixels do
+    Brasil com região. Grava m7reg/CONFERENCIA_PEDACOS.md; devolve 0 só se tudo bater."""
+    todo = ee.Geometry.Rectangle([-74, -34, -34, 5.4], 'EPSG:4326', False)
+    col = ee.ImageCollection(DESTINO)
+
+    def conta(img):
+        return img.reduceRegion(ee.Reducer.count(), todo, crs=sp.CRS, crsTransform=sp.TRANSFORM, maxPixels=1e10).getInfo()
+    alvo = {k: conta(reg.eq(k).selfMask().rename('regra'))['regra'] for k in range(1, 6)}
+    L = ['# M7reg em pedaços: conferência (' + agora() + ', Brasília)', '',
+         'Cada mês tem 5 pedaços (um por região). Passa se, em todos os meses, cada pedaço tem exatamente os pixels da '
+         'sua região e o mosaico tem a soma dos 5 (nenhum pixel em dois pedaços, nenhum faltando).', '',
+         '| Mês | ' + ' | '.join(REG) + ' | Soma | Mosaico | Brasil | Confere |', '|---' * 10 + '|']
+    ok_tudo = True
+    for m in MESES_2026:
+        c = col.filter(ee.Filter.eq('mes', m))
+        npc = c.size().getInfo()
+        n = [conta(c.filter(ee.Filter.eq('cod_regiao', k)).first().select('regra'))['regra'] for k in range(1, 6)]
+        mos = conta(c.select('regra').mosaic())['regra']
+        ok = npc == 5 and all(n[k - 1] == alvo[k] for k in range(1, 6)) and sum(n) == mos == sum(alvo.values())
+        ok_tudo &= ok
+        L.append(f'| {m:02d} | ' + ' | '.join(str(x) for x in n) + f' | {sum(n)} | {mos} | {sum(alvo.values())} | '
+                 f'{"✅" if ok else "❌ (" + str(npc) + " pedaços)"} |')
+        print(L[-1], flush=True)
+    L += ['', f'**{"Passa: os pedaços formam o mês inteiro, sem sobra e sem buraco." if ok_tudo else "Não passa: ver ❌."}**']
+    open(os.path.join(PASTA, 'CONFERENCIA_PEDACOS.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    return 0 if ok_tudo else 1
+
+
 def regioes_img(ee):
     import unicodedata
     from validar_2026_independente import UF_REGIAO
@@ -419,10 +473,9 @@ def parte_asset():
     arv = json.load(open(os.path.join(PASTA, 'arvores.json')))
     X, esc = arv['X'], escala_da_sonda(arv['n'])
     try:
+        ee.data.getAsset(destino_ok(DESTINO))  # [07/12] a coleção já existe (vazia) desde a 1ª tentativa: usar a mesma
+    except Exception:  # noqa: BLE001
         ee.data.createAsset({'type': 'IMAGE_COLLECTION'}, destino_ok(DESTINO))
-    except Exception as x:  # noqa: BLE001
-        if 'already exists' not in str(x).lower():
-            raise
     fixos = estaticos(ee, sp).addBands(aridez(ee, sp))
     anos = list(range(1991, 2027))
     reg = regioes_img(ee).reproject(crs=sp.CRS, crsTransform=sp.TRANSFORM)
@@ -432,30 +485,35 @@ def parte_asset():
     marcas = [imgs[m].select('m0_total').multiply(lns[m].exp()).gt(imgs[m].select('chuva').max(0))
               .Or(lns[m].abs().gte(LIM - 1e-6)) for m in MESES_2026]
     recuo = ee.ImageCollection(marcas).mean().gt(0.20).rename('recuo')
-    caixa = ee.Geometry.Rectangle([-74, -34, -34, 5.4], 'EPSG:4326', False)
+    # [07/12, "Em partes mas seguindo todo rigor"] o mês inteiro estourou a memória do Earth Engine (janeiro, 06/12): cada
+    # mês vai em 5 pedaços, um por região, cada um só com os pixels da sua região (máscara regiao == k) e recortado na
+    # caixa dos estados da região (+0,3°). O cálculo de cada pixel é o mesmo. Antes de gravar, confere que a caixa de cada
+    # região contém todos os pixels dela; no fim, que os pedaços não se sobrepõem nem deixam buraco (conferir_pedacos).
+    caixas = caixas_regioes(ee, sp, reg)
 
-    def enviar(m):
-        nome = f'M7REG_2026_{m:02d}'
+    def enviar(nome):
+        m, k = MES_REG[nome]
         m7, fator, regra = m7reg_mes(ee, sp, imgs[m], lns[m], recuo, reg)
         img = ee.Image.cat([imgs[m].select('m0_total'), lns[m].rename('m2_ln_fator'), m7, fator, regra]).updateMask(
-            reg.gt(0)).set({'ano': 2026, 'mes': m, 'system:time_start': ee.Date.fromYMD(2026, m, 1).millis(),
+            reg.eq(k)).set({'ano': 2026, 'mes': m, 'regiao': REG[k - 1], 'cod_regiao': k,
+                            'system:time_start': ee.Date.fromYMD(2026, m, 1).millis(),
                             'regra': json.dumps(REGRA), 'origem': 'D35 emenda 7 (M7reg)', 'teste': 'SAB_SIM'})
         ee.batch.Export.image.toAsset(image=img, description=nome, assetId=destino_ok(f'{DESTINO}/{nome}'),
-                                      region=caixa, crs=sp.CRS, crsTransform=sp.TRANSFORM, maxPixels=1e13).start()
+                                      region=caixas[k], crs=sp.CRS, crsTransform=sp.TRANSFORM, maxPixels=1e13).start()
         print(f'   enviado {nome}', flush=True)
 
-    # [05/12, "1 busca por vez"] um mês por vez: o próximo só sai quando o anterior terminou
+    # [05/12, "1 busca por vez"] um pedaço por vez: o próximo só sai quando o anterior terminou
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
     while True:
         prontos = {a['id'].split('/')[-1] for a in ee.data.listAssets({'parent': DESTINO}).get('assets', [])}
-        falta = [m for m in MESES_2026 if f'M7REG_2026_{m:02d}' not in prontos]
+        falta = [n for n in PEDACOS if n not in prontos]
         tarefas = {t.get('description'): t for t in sorted(ee.data.getTaskList(), key=lambda t: t.get('creation_timestamp_ms', 0))
-                   if str(t.get('description', '')).startswith('M7REG_2026_')}
+                   if t.get('description') in PEDACOS}
         abertas = [d for d, t in tarefas.items() if t.get('state') in ('READY', 'RUNNING', 'PENDING', 'SUBMITTED')]
-        falhou = [d for d, t in tarefas.items() if t.get('state') == 'FAILED' and int(d.split('_')[-1]) in falta]
-        print(f'{agora()}: {len(MESES_2026) - len(falta)} de {len(MESES_2026)} meses prontos', flush=True)
+        falhou = [d for d, t in tarefas.items() if t.get('state') == 'FAILED' and d in falta]
+        print(f'{agora()}: {len(PEDACOS) - len(falta)} de {len(PEDACOS)} pedaços prontos (11 meses × 5 regiões)', flush=True)
         if not falta:
-            return 0
+            return conferir_pedacos(ee, sp, reg)
         if falhou and not abertas:
             print('Falhou:', {d: tarefas[d].get('error_message', '')[:150] for d in falhou}, flush=True)
             return 1
@@ -468,11 +526,14 @@ def parte_asset():
 
 def parte_relatorio():
     ee, sp = iniciar()
+    if 'Passa:' not in open(os.path.join(PASTA, 'CONFERENCIA_PEDACOS.md'), encoding='utf-8').read():
+        print('Trava: a conferência dos pedaços não passou; relatório não sai.', flush=True)
+        return 1
     col = ee.ImageCollection(DESTINO)
     reg = regioes_img(ee).reproject(crs=sp.CRS, crsTransform=sp.TRANSFORM)
     linhas = []
     for m in MESES_2026:
-        img = col.filter(ee.Filter.eq('mes', m)).first()
+        img = col.filter(ee.Filter.eq('mes', m)).mosaic()  # [07/12] 5 pedaços por mês, um por região
         r = img.select(['m0_total', 'm7reg']).addBands(img.select('regra').eq(2).rename('recuado')).addBands(reg) \
             .reduceRegion(ee.Reducer.mean().repeat(3).group(groupField=3, groupName='regiao'), ee.Geometry.Rectangle(
                 [-74, -34, -34, 5.4], 'EPSG:4326', False), crs=sp.CRS, crsTransform=sp.TRANSFORM, maxPixels=1e10,

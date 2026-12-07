@@ -16,11 +16,7 @@
   "codigo": 0
  },
  "m7reg_asset": {
-  "tentativas": 3,
-  "situacao": "falhou",
-  "inicio": "07/12 00:36",
-  "fim": "07/12 00:36",
-  "minutos": 0,
-  "codigo": 1
+  "situacao": "pendente",
+  "tentativas": 0
  }
 }
