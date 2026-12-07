@@ -77,6 +77,10 @@ as decisões de uma só vez?" e (~03h30): "Vamos esperar tudo e registre tudo e 
 - **Depois do aviso:** pedir "verificar o resultado final do D37 e do D38" → quadro único (20 variáveis, valor e
   diferença) → o responsável decide tudo numa rodada → fase 2 do D38 (§4–§6) só onde ainda precisar → montagem do V2 →
   "pode gravar".
+- **Já saíram até 07/12 06h43:** T4, T5 (GLEAM), S (2001–2025), D1, D38. **Falha a ajustar na rodada única:**
+  `d37_s_extrair` parou em 2026 ("Image.subtract: ... 0 and 1": mês de 2026 sem MODIS); 2001–2025 completo, o `d37_s`
+  saiu ok sem 2026. Confirmado pelo responsável (07/12 ~06h50): "Vamos aguardar resultado final e fazemos todos os
+  ajustes analisando todos os resultados".
 - Resultados do D38 que já saíram no GitHub (07/12 03h24, iguais ao ensaio): `pesquisa/resultados_d38/NAO_INFERIORIDADE.md`,
   `QC_ESTACOES.md`, `RASTRO_DEGRAUS_REFERENCIAS.md`.
 
