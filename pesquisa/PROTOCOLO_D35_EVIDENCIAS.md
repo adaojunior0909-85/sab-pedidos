@@ -536,3 +536,15 @@ gravado no SAB_V1 (só SAB_SIM/V110).
 - **Depois:** os tratamentos aceitos vão juntos à SAB_SIM/V110 (a partir da V1.9 escolhida), com a conferência técnica
   e a estatística (V110 contra a V1.9 e a V1.8, todas as variáveis e fontes); a gravação da V1.10 pede outro "pode
   gravar".
+
+## Emenda 11-a (08/12/2026, ~14h15, Brasília): não haverá V1.10; tudo o que passa da V1.9 vai ao SAB_V2
+- **Palavras do responsável:** "Após o v1.9 será tudo aplicado no V2 como estamos fazendo. Que o v2 irá gravar tudo,
+  histórico + 2026 e previsão. Você tem várias fontes de dados e não deve ser específico as estações da Ana. Por isso
+  estamos montando o V2 para corrigir tudo que for necessário acima do V1.9."
+- **O que muda:** a emenda 11 fica **sem efeito** antes de qualquer resultado (nenhum código dela foi rodado nem
+  publicado). Não existe V1.10 nem `SAB_SIM/V110`. A V1.9 (emendas 9 e 10) é a **última versão do SAB_V1**, só em 2026.
+- **Para onde vai:** a correção de todas as variáveis, com todas as fontes juntas (automáticas e convencionais do
+  INMET, ANA, vazão das bacias, SMAP; bases em grade só como leitura), no histórico 1961–2025, em 2026 e na previsão, é
+  o que já está fixado no **D37** (emendas 1 a 13) e no **§6 do D38** (tratamento individual por variável × período ×
+  estrato). Nenhuma fonte decide sozinha: na precipitação do Sul, por exemplo, o §6 do D38 usa a colocação tripla
+  automáticas × ANA × SAB.

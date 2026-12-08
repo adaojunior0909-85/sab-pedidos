@@ -71,6 +71,12 @@ INMET) segue a regra de não inferioridade do D38, não a do D37: MAE 4,23 → 3
 total 15,1% → 15,0% (neutro). **A fusão entra no SAB_V2 com aviso; nos extremos do Sul (veto no R95p) não entra**
 (tratamento individual). Em discussão no mesmo momento: juntar V1.8 diária e V1.9 numa gravação só (sem decisão ainda).
 
+## ✅ 08/12 (~14h15): V1.9 é a última do SAB_V1; o resto vai ao SAB_V2
+- Responsável: "Após o v1.9 será tudo aplicado no V2 como estamos fazendo. Que o v2 irá gravar tudo, histórico + 2026 e
+  previsão. Você tem várias fontes de dados e não deve ser específico as estações da Ana."
+- Sem V1.10 (D35, emenda 11-a). As correções de todas as variáveis, com todas as fontes, nos três períodos, seguem o
+  D37 e o §6 do D38.
+
 ## ⏸️ DECISÃO EM VIGOR (07/12 ~03h30): ESPERAR TUDO E DECIDIR DE UMA VEZ
 Palavras do responsável (~03h25): "Antes de qualquer decisão não seria melhor aguardar o que está rodando e juntar todas
 as decisões de uma só vez?" e (~03h30): "Vamos esperar tudo e registre tudo e atualize tudo. Quando acabar me avise no GitHub e aqui".
