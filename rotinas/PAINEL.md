@@ -1,10 +1,10 @@
 # Painel de controle das rotinas automáticas do SAB
 
-Atualizado em 07/12/2026 23:57 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
+Atualizado em 08/12/2026 02:44 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
 
 | Rotina | Quando roda | Última execução | Situação | Resumo |
 |---|---|---|---|---|
-| Conferência da gravação (o motor gravou?) | toda segunda-feira, 14h29 | 01/12/2026 04:50 | ✅ | 349 dias de 2026 (327 ERA5 até 2026-11-23, 22 GFS até 2026-12-15); dia 2026-12-01 gravado há 20 h; versões {'V1.7': 349}; histórico intocado |
+| Conferência da gravação (o motor gravou?) | toda segunda-feira, 14h29 | 08/12/2026 02:44 | ❌ | dias de 2026 com outra versão do algoritmo: ['V1.8'] |
 | RONI do mês (02_auditoria_roni_cpc.py) | todo dia 11, 10h23 | 24/11/2026 21:14 | ✅ | asset RONI_CPC_v6 regravado e conferido (921 estações) |
 | K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 26/11/2026 20:02 | 👀 | 345 dias de 2026 (até 2026-12-11); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK |
 | Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 06/12/2026 22:11 | 👀 | fotografia de 2026-12-06: 23 dias GFS (2026-11-29 a 2026-12-21) e a persistência (2026-11-28) |
@@ -15,9 +15,11 @@ Atualizado em 07/12/2026 23:57 (Brasília). Cada rotina roda sozinha no GitHub A
 
 ### Conferência da gravação (o motor gravou?)
 
-✅ 01/12/2026 04:50 (Brasília)
+❌ 08/12/2026 02:44 (Brasília)
 
-- 349 dias de 2026 (327 ERA5 até 2026-11-23, 22 GFS até 2026-12-15); dia 2026-12-01 gravado há 20 h; versões {'V1.7': 349}; histórico intocado
+- dias de 2026 com outra versão do algoritmo: ['V1.8']
+- 356 dias de 2026 (334 ERA5 até 2026-11-30, 22 GFS até 2026-12-22); dia 2026-12-08 gravado há 18 h; versões {'V1.7': 29, 'V1.8': 327}; histórico intocado
+- **O que fazer:** Abra o Actions do sab-motor: a rodada da noite deu erro? Me mande o log.
 
 ### RONI do mês (02_auditoria_roni_cpc.py)
 
