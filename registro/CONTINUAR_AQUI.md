@@ -1,5 +1,17 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 🗂️ 07/12 ~21h15: CONFERÊNCIA DO QUE FICOU PARA TRÁS (projeto "SAB" da outra conta) — só registro
+Pedido do responsável (06/12 15h24, na outra conta: "verifique tudo que ficou para trás ... atualize o GitHub para eu voltar à conta principal").
+Conferido em 07/12 ~21h10 que **nada ficou de fora do GitHub**: a retomada na conta principal (06/12 15h30, bloco abaixo) já registrou tudo,
+e os arquivos do projeto já estavam em `registro/arquivos_projeto/` e `registro/` (iguais, conferidos por SHA-256). Faltavam só o PDF
+`SAB_versoes_e_metricas_2026-12-04.pdf` e as 27 capturas da página (`pagina/*.png`): copiados agora para `registro/arquivos_projeto/resultados/` e
+`registro/arquivos_projeto/pagina/`. **AppEEARS:** concluído e baixado pela fila em 05/12 02h28 (`pesquisa/resultados_resolucao/APPEEARS.md`);
+nenhum e-mail da NASA na caixa @alunos.utfpr (o aviso deve ter ido ao e-mail da conta Earthdata). Nada novo a baixar.
+**Estado da fila no painel de 07/12 20h55:** D37 quase todo ok; rodando `d37_m1_extrair`; ❌ `d37_u_hist` ("Earth Engine não respondeu", 17h25) e
+❌ `d37_s_extrair` (imagem sem bandas, 04h19; o `d37_s` ficou ok); ⌛ `d37_e13_camels`, `m7reg_asset`, `k16`, `d23b_refazer`, `resolucao_modis`.
+**Decisões em aberto da outra conta:** levar a regra de um pedido por vez ao `sab_pedido.py` e ao sab-motor (produção, por PR; cartão de 05/12 02h19
+sem resposta) — ver `registro/SAB_V2_DECISOES.md` para o resto.
+
 ## 🔎 07/12 ~18h25: emenda 13 do D37 ("Sim, pode fazer a emenda 13 com tudo") — variáveis das bases que já usamos
 - SMAP L3 da tarde (`d37_u_pm`, `d37_u_tarde`); MODIS Aqua, TerraClimate (déficit hídrico, aet, pet), SMAP L4 e MOD16 potencial
   (`d37_e13_mensal`, `d37_e13`); CAMELS-BR (`d37_e13_camels`, MGB no `d37_t4`); ponto de orvalho e pressão no M1.
