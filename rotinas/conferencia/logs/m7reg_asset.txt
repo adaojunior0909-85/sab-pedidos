@@ -224,3 +224,16 @@ Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL
 
   warnings.warn(warning, category=DeprecationWarning)
 Trava: a região Norte ficou sem pixel na imagem das regiões; nada é gravado.
+
+===== 08/12/2026 16:32 (Brasília), tentativa 3 =====
+código: commit 2b59ad59902451b93e6fceaaa94c6da91512b34c | earthengine-api 1.7.51 | Python 3.12.16
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+Trava: a região Norte ficou sem pixel na imagem das regiões; nada é gravado.
