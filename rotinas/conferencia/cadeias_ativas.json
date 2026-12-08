@@ -16,7 +16,15 @@
   "run": "47544523903"
  },
  "d37_s_extrair,d37_s": {
-  "atualizado": "2026-12-08T16:37:40+00:00",
-  "run": "48108132309"
+  "atualizado": "2026-12-08T11:45:24+00:00",
+  "run": "48052674888"
+ },
+ "v19s_ensaio,v19s_asset,v19s_tecnica,v19s_testes,v19s_decisao": {
+  "atualizado": "2026-12-08T16:53:57+00:00",
+  "run": "48111437291"
+ },
+ "d37_u_pm,d37_u_tarde": {
+  "atualizado": "2026-12-08T16:57:20+00:00",
+  "run": "48112145727"
  }
 }
