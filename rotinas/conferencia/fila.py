@@ -511,6 +511,31 @@ TAREFAS += [
     {'id': 'v19s_decisao', 'nome': 'V1.9: decisão pela regra da emenda 9 (V1.8 → V1.9 por região; só lê)',
      'cmd': PY + ['pesquisa/cascata/v19.py', 'estatistica'], 'min': 150, 'so_disparo': True, 'sem_vez': True,
      'depois_de': 'v19s_testes', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19_DECISAO.md'},
+    # [08/12, D35 emenda 9] GRAVAÇÃO DA V1.9 (mesmo caminho da V1.8, GRAVAR_VERSAO=V1.9). O ensaio só lê; backup, troca e
+    # V1.9 diária PARAM sozinhos sem "pode gravar" em rotinas/gravacao/AUTORIZACAO_GRAVAR_V19.txt (e _V19_DIARIO.txt) e
+    # sem o motor aceitando 'V1.9'. Desfazer: gravar_v18.py voltar com GRAVAR_VERSAO=V1.9 (volta à V1.8).
+    {'id': 'gravar_v19_ensaio', 'nome': 'Gravação da V1.9: ensaio (só lê: o que seria trocado, dias iguais à V18S, motor)',
+     'cmd': PY + ['rotinas/gravacao/gravar_v18.py', 'ensaio'], 'env': {'GRAVAR_VERSAO': 'V1.9'}, 'min': 30,
+     'so_disparo': True, 'sem_vez': True, 'resultado': 'rotinas/gravacao/GRAVAR_V19.md'},
+    {'id': 'gravar_v19_backup', 'nome': 'Gravação da V1.9: cópia de segurança das imagens de 2026 (SAB_BACKUP_2026_V18)',
+     'cmd': PY + ['rotinas/gravacao/gravar_v18.py', 'backup'], 'env': {'GRAVAR_VERSAO': 'V1.9'}, 'min': 120, 'parcial': True,
+     'so_disparo': True, 'sem_vez': True, 'fora_motor_min': 120, 'resultado': 'rotinas/gravacao/GRAVAR_V19.md'},
+    {'id': 'gravar_v19_conferir_backup', 'nome': 'Gravação da V1.9: conferência da cópia de segurança',
+     'cmd': PY + ['rotinas/gravacao/gravar_v18.py', 'conferir_backup'], 'env': {'GRAVAR_VERSAO': 'V1.9'}, 'min': 60,
+     'so_disparo': True, 'sem_vez': True, 'depois_de': 'gravar_v19_backup', 'depois_de_ok': True,
+     'resultado': 'rotinas/gravacao/GRAVAR_V19.md'},
+    {'id': 'gravar_v19', 'nome': 'Gravação da V1.9: troca dos dias V1.8 de 2026 no SAB_V1 (de SAB_SIM/V19S)',
+     'cmd': PY + ['rotinas/gravacao/gravar_v18.py', 'trocar'], 'env': {'GRAVAR_VERSAO': 'V1.9'}, 'min': 180, 'parcial': True,
+     'so_disparo': True, 'sem_vez': True, 'depois_de': 'gravar_v19_conferir_backup', 'depois_de_ok': True,
+     'fora_motor_min': 180, 'resultado': 'rotinas/gravacao/GRAVAR_V19.md'},
+    {'id': 'conferencia_v19_gravada', 'nome': 'Conferência da V1.9 gravada: SAB_V1 de 2026 igual ao SAB_SIM/V19S (só leitura)',
+     'cmd': PY + ['pesquisa/conferencias/conferir_gravacao_v18.py'], 'env': {'GRAVAR_VERSAO': 'V1.9'}, 'min': 90,
+     'so_disparo': True, 'sem_vez': True, 'depois_de': 'gravar_v19', 'depois_de_ok': True,
+     'resultado': 'pesquisa/resultados_gravacao_v19/CONFERENCIA.md'},
+    {'id': 'v19d_rodar', 'nome': 'V1.9 diária: dias novos V1.7 de 2026 → V1.9 no SAB_V1 (só com o "pode gravar")',
+     'cmd': PY + ['rotinas/gravacao/v18_diario.py', 'rodar'], 'env': {'GRAVAR_VERSAO': 'V1.9'}, 'min': 120, 'parcial': True,
+     'so_disparo': True, 'sem_vez': True, 'depois_de': 'conferencia_v19_gravada', 'depois_de_ok': True,
+     'fora_motor_min': 120, 'resultado': 'rotinas/gravacao/GRAVAR_V19.md'},
     # [06/12 ~16h20, "faça todos os testes antes para aprovar a versão 2 do sab" do responsável] D37: teste de aprovação
     # do SAB_V2 (pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md, fixado antes, commit 3e44e39). Só leitura: usa os artefatos
     # do D24/D17, nada no Earth Engine. A parte local (escoamento, ET real, solo) já rodou no contêiner.

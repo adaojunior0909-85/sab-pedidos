@@ -25,15 +25,22 @@ RAIZ = os.path.dirname(os.path.dirname(AQUI))
 sys.path.insert(0, RAIZ)
 PROJETO = 'clima-492922'
 SAB = f'projects/{PROJETO}/assets/SAB_V1'
-V18S = f'projects/{PROJETO}/assets/SAB_SIM/V18S'
-BACKUP = f'projects/{PROJETO}/assets/SAB_BACKUP_2026_V17'
+# [08/12, D35 emenda 9] o mesmo caminho serve à V1.9 (GRAVAR_VERSAO=V1.9): troca os dias V1.8 de 2026 pela SAB_SIM/V19S,
+# com cópia de segurança própria (SAB_BACKUP_2026_V18), estado, registro e autorização próprios. Sem a variável: V1.8.
+VERSAO = os.environ.get('GRAVAR_VERSAO', 'V1.8').strip()
+CONF = {'V1.8': {'sim': 'V18S', 'backup': 'SAB_BACKUP_2026_V17', 'antes': 'V1.7', 'ref': 'E0', 'suf': 'v18'},
+        'V1.9': {'sim': 'V19S', 'backup': 'SAB_BACKUP_2026_V18', 'antes': 'V1.8', 'ref': 'V18S', 'suf': 'v19'}}[VERSAO]
+SIM_NOME = CONF['sim']
+V18S = f'projects/{PROJETO}/assets/SAB_SIM/{SIM_NOME}'          # (nome antigo: a coleção simulada que vai ao SAB_V1)
+REF_ATUAL = f'projects/{PROJETO}/assets/SAB_SIM/{CONF["ref"]}'  # o que o SAB_V1 tem hoje nesses dias (ensaio)
+BACKUP = f'projects/{PROJETO}/assets/{CONF["backup"]}'
 DIAS_JSON = os.path.join(RAIZ, 'pesquisa', 'resultados_cascata', 'dias.json')
-ESTADO = os.path.join(AQUI, 'estado_gravar_v18.json')
-REGISTRO = os.path.join(AQUI, 'GRAVAR_V18.md')
-AUTORIZACAO = os.path.join(AQUI, 'AUTORIZACAO_GRAVAR_V18.txt')   # 1ª linha "pode gravar"; depois quem, quando e onde
+ESTADO = os.path.join(AQUI, f'estado_gravar_{CONF["suf"]}.json')
+REGISTRO = os.path.join(AQUI, f'GRAVAR_{CONF["suf"].upper()}.md')
+AUTORIZACAO = os.path.join(AQUI, f'AUTORIZACAO_GRAVAR_{CONF["suf"].upper()}.txt')   # 1ª linha "pode gravar"; depois quem, quando e onde
 BRT = timezone(timedelta(hours=-3))
-ALG_ANTES, ALG_NOVO = 'V1.7', 'V1.8'
-MARCAS_SIM = ('etapa', 'etapa_nome', 'simulacao', 'ids', 'ensaio')
+ALG_ANTES, ALG_NOVO = CONF['antes'], VERSAO
+MARCAS_SIM = ('etapa', 'etapa_nome', 'simulacao', 'ids', 'ensaio', 'exp_pr')
 FRASE = 'pode gravar'
 MOTOR_REPO = 'adaojunior0909-85/sab-motor'
 ID_OK = re.compile(r'^SAB_2026_\d{2}_\d{2}$')
@@ -55,7 +62,7 @@ def anotar(txt):
     novo = not os.path.exists(REGISTRO)
     with open(REGISTRO, 'a', encoding='utf-8') as f:
         if novo:
-            f.write('# Gravação da V1.8 no SAB_V1: registro automático de cada passo\n\n')
+            f.write(f'# Gravação da {ALG_NOVO} no SAB_V1: registro automático de cada passo\n\n')
         f.write(f'- {agora()} (Brasília): {txt}\n')
     print(txt, flush=True)
 
@@ -111,7 +118,7 @@ def plano(ee):
             pular.append((x['origem'], 'previsão GFS no congelamento: o motor refaz'))
             continue
         if x['id'] not in v18:
-            pular.append((x['origem'], 'falta no SAB_SIM/V18S'))
+            pular.append((x['origem'], f'falta no SAB_SIM/{SIM_NOME}'))
             continue
         agora_v1 = inv.get(x['origem'])
         if agora_v1 is None:
@@ -129,7 +136,7 @@ def igual_e0(ee, dias, n_pts=50):
     out = {}
     for x in dias:
         a = ee.Image(f'{SAB}/{x["origem"]}')
-        b = ee.Image(f'{V18S.rsplit("/", 1)[0]}/E0/{x["id"]}')
+        b = ee.Image(f'{REF_ATUAL}/{x["id"]}')
         bandas = b.bandNames()
         dif = a.select(bandas).subtract(b.select(bandas)).abs()
         pts = dif.sample(region=regiao, scale=11132, numPixels=n_pts, seed=7, geometries=False)
@@ -153,11 +160,11 @@ def ensaio(ee):
     for _, m in pular:
         motivos[m] = motivos.get(m, 0) + 1
     ruins = {k: v for k, v in e0.items() if v is None or v > 1e-4}
-    anotar(f'ENSAIO (só leitura): {len(inv)} dias de 2026 no SAB_V1; {len(trocar)} dias seriam trocados pela V1.8 '
+    anotar(f'ENSAIO (só leitura): {len(inv)} dias de 2026 no SAB_V1; {len(trocar)} dias seriam trocados pela {ALG_NOVO} '
            f'({trocar[0]["origem"] if trocar else "-"} a {trocar[-1]["origem"] if trocar else "-"}); '
            f'{len(pular)} ficam como estão (' + '; '.join(f'{m}: {n}' for m, n in motivos.items()) + '). '
-           f'Amostra de {len(e0)} dias igual à E0 congelada: {"sim" if not ruins else "NÃO em " + ", ".join(ruins)}. '
-           f'Motor aceita a V1.8: {"sim" if motor_aceita_v18()[0] else "não (" + motor_aceita_v18()[1] + ")"}.')
+           f'Amostra de {len(e0)} dias igual à {CONF["ref"]} congelada: {"sim" if not ruins else "NÃO em " + ", ".join(ruins)}. '
+           f'Motor aceita a {ALG_NOVO}: {"sim" if motor_aceita_v18()[0] else "não (" + motor_aceita_v18()[1] + ")"}.')
     return 0 if not ruins else 1
 
 
@@ -240,10 +247,10 @@ def motor_aceita_v18():
         va = re.search(r"^VERSAO_ALGORITMO\s*=\s*'([^']+)'", motor, re.M)
         aceitos = re.search(r"^ALGORITMOS_PROVISORIOS_ACEITOS\s*=\s*\(([^)]*)\)", motor, re.M)
         if va and va.group(1) == ALG_NOVO:
-            return True, f'{m.group(1)} grava a V1.8'
+            return True, f'{m.group(1)} grava a {ALG_NOVO}'
         if aceitos and f"'{ALG_NOVO}'" in aceitos.group(1):
-            return True, f'{m.group(1)} mantém os dias V1.8 (ALGORITMOS_PROVISORIOS_ACEITOS)'
-        return False, f'{m.group(1)} grava {va.group(1) if va else "?"} e refaria os dias V1.8'
+            return True, f'{m.group(1)} mantém os dias {ALG_NOVO} (ALGORITMOS_PROVISORIOS_ACEITOS)'
+        return False, f'{m.group(1)} grava {va.group(1) if va else "?"} e refaria os dias {ALG_NOVO}'
     except Exception as x:  # noqa: BLE001
         return False, f'não consegui ler o motor ({str(x)[:120]})'
 
@@ -256,7 +263,7 @@ def trocar(ee):
         raise SystemExit('Parado: a cópia de segurança não foi conferida (rode backup e conferir_backup).')
     ok, motivo = motor_aceita_v18()
     if not ok:
-        raise SystemExit(f'Parado: o motor diário ainda não aceita a V1.8 ({motivo}).')
+        raise SystemExit(f'Parado: o motor diário ainda não aceita a {ALG_NOVO} ({motivo}).')
     trocar_, pular, _ = plano(ee)
     feitos = set(st.get('trocados', []))
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
@@ -271,7 +278,8 @@ def trocar(ee):
         if p_atual.get('versao_algoritmo') != ALG_ANTES or p_atual.get('versao') != 'provisoria_era5':
             continue                                   # mudou desde o plano: não mexe
         ee.data.copyAsset(f'{V18S}/{x["id"]}', destino_sab(x['origem']), True)
-        novos = {'versao_algoritmo': ALG_NOVO, 'gravado_por': 'gravar_v18', 'origem_v18': f'SAB_SIM/V18S/{x["id"]}'}
+        novos = {'versao_algoritmo': ALG_NOVO, 'gravado_por': f'gravar_{CONF["suf"]}',
+                 f'origem_{CONF["suf"]}': f'SAB_SIM/{SIM_NOME}/{x["id"]}'}
         mascara = [f'properties.{k}' for k in list(novos) + list(MARCAS_SIM)]
         ee.data.updateAsset(destino_sab(x['origem']), {'properties': novos}, mascara)
         feitos.add(x['origem'])
@@ -281,7 +289,7 @@ def trocar(ee):
     st['trocados'] = sorted(feitos)
     st['troca'] = {'quando': agora(), 'dias': len(feitos), 'pulados': len(pular)}
     gravar_estado(st)
-    anotar(f'TROCA: {len(feitos)} dias de 2026 do SAB_V1 agora na V1.8 (de SAB_SIM/V18S); {len(pular)} ficaram como estavam.')
+    anotar(f'TROCA: {len(feitos)} dias de 2026 do SAB_V1 agora na {ALG_NOVO} (de SAB_SIM/{SIM_NOME}); {len(pular)} ficaram como estavam.')
     return 0
 
 
@@ -296,7 +304,7 @@ def voltar(ee):
     st['voltou'] = {'quando': agora(), 'dias': len(feitos)}
     st['trocados'] = []
     gravar_estado(st)
-    anotar(f'VOLTAR: {len(feitos)} dias restaurados da cópia de segurança (V1.7).')
+    anotar(f'VOLTAR: {len(feitos)} dias restaurados da cópia de segurança ({ALG_ANTES}).')
     return 0
 
 
@@ -342,8 +350,8 @@ def sintetico():
     for k in range(1, 6):
         o = f'SAB_2026_01_{k:02d}'
         dias.append({'id': o[-8:], 'origem': o, 'versao': 'provisoria_era5' if k <= 4 else 'provisoria_gfs'})
-        fake.data.a[f'{SAB}/{o}'] = {'versao': dias[-1]['versao'], 'versao_algoritmo': 'V1.7', 'x': k}
-        fake.data.a[f'{V18S}/{o[-8:]}'] = {'versao': dias[-1]['versao'], 'versao_algoritmo': 'V1.7', 'etapa': 'V18S',
+        fake.data.a[f'{SAB}/{o}'] = {'versao': dias[-1]['versao'], 'versao_algoritmo': ALG_ANTES, 'x': k}
+        fake.data.a[f'{V18S}/{o[-8:]}'] = {'versao': dias[-1]['versao'], 'versao_algoritmo': ALG_ANTES, 'etapa': SIM_NOME, 'exp_pr': '{}',
                                           'simulacao': 'D34', 'x': k}
     fake.data.a[f'{SAB}/SAB_2026_01_03']['versao_algoritmo'] = 'V1.6'      # mudou desde o congelamento
     DIAS_JSON = os.path.join(tmp, 'dias.json')
@@ -386,12 +394,12 @@ def sintetico():
     os.environ['MOTOR_TESTE'] = 'sim'
     trocar(fake)
     a = fake.data.a
-    assert a[f'{SAB}/SAB_2026_01_01']['versao_algoritmo'] == 'V1.8' and 'etapa' not in a[f'{SAB}/SAB_2026_01_01']
+    assert a[f'{SAB}/SAB_2026_01_01']['versao_algoritmo'] == ALG_NOVO and 'etapa' not in a[f'{SAB}/SAB_2026_01_01'] and 'exp_pr' not in a[f'{SAB}/SAB_2026_01_01']
     assert a[f'{SAB}/SAB_2026_01_03']['versao_algoritmo'] == 'V1.6', 'dia que mudou não pode ser trocado'
-    assert a[f'{SAB}/SAB_2026_01_05']['versao_algoritmo'] == 'V1.7', 'previsão não é trocada'
+    assert a[f'{SAB}/SAB_2026_01_05']['versao_algoritmo'] == ALG_ANTES, 'previsão não é trocada'
     assert ler_estado()['trocados'] == ['SAB_2026_01_01', 'SAB_2026_01_02', 'SAB_2026_01_04']
     voltar(fake)
-    assert a[f'{SAB}/SAB_2026_01_01']['versao_algoritmo'] == 'V1.7' and 'gravado_por' not in a[f'{SAB}/SAB_2026_01_01']
+    assert a[f'{SAB}/SAB_2026_01_01']['versao_algoritmo'] == ALG_ANTES and 'gravado_por' not in a[f'{SAB}/SAB_2026_01_01']
     try:
         destino_sab('SAB_2025_12_31')
         raise AssertionError('deixou escrever no histórico')
@@ -399,7 +407,7 @@ def sintetico():
         pass
     os.environ.pop('MOTOR_TESTE')
     os.environ.pop('GRAVAR_V18')
-    print('sintético da gravação da V1.8 (plano, travas, backup, troca, voltar, histórico protegido): ok', flush=True)
+    print(f'sintético da gravação da {ALG_NOVO} (plano, travas, backup, troca, voltar, histórico protegido): ok', flush=True)
 
 
 if __name__ == '__main__':

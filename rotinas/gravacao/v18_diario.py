@@ -28,7 +28,11 @@ import gravar_v18 as G  # noqa: E402
 
 ID_DIA = re.compile(r'^SAB_\d{4}_\d{2}_\d{2}$')
 
-AUTORIZACAO = os.path.join(AQUI, 'AUTORIZACAO_V18_DIARIO.txt')
+# [08/12, D35 emenda 9] com GRAVAR_VERSAO=V1.9 (gravar_v18.VERSAO) os dias novos vão para a V1.9 (SAB_SIM/V19S,
+# expoente da precipitação da V1.9); o motor continua gravando 'V1.7' e a cópia dos dias V1.7 continua a mesma.
+ALG_MOTOR = 'V1.7'
+BACKUP_V17 = f'projects/{G.PROJETO}/assets/SAB_BACKUP_2026_V17'
+AUTORIZACAO = os.path.join(AQUI, f'AUTORIZACAO_{G.CONF["suf"].upper()}_DIARIO.txt')
 PROVA = f'projects/{G.PROJETO}/assets/SAB_SIM/V18D_PROVA'
 # [08/12, D35 emenda 9] a mesma prova para a V1.9 (fator da precipitação f^e por região, sim.EXP_PR_V19)
 PROVA19 = f'projects/{G.PROJETO}/assets/SAB_SIM/V19D_PROVA'
@@ -54,7 +58,7 @@ def escolher(registros):
     """Dias novos a levar para a V1.8: provisórios ERA5, V1.7, de 2026. registros: [(origem, versao, algoritmo)]."""
     out, fora = [], []
     for origem, versao, alg in registros:
-        if versao != 'provisoria_era5' or alg != G.ALG_ANTES or not ID_DIA.match(origem or ''):
+        if versao != 'provisoria_era5' or alg != ALG_MOTOR or not ID_DIA.match(origem or ''):
             continue
         (out if G.ID_OK.match(origem) else fora).append(origem)
     return sorted(out), sorted(fora)
@@ -140,7 +144,7 @@ def prova(ee, destino=PROVA, referencia=G.V18S, expo=None, versao='V1.8'):
     import sim as S
     col = destino
     S.garantir(ee, col, 'IMAGE_COLLECTION')
-    base = ee.ImageCollection(G.BACKUP)
+    base = ee.ImageCollection(BACKUP_V17)
     dias_json = {x['origem']: x for x in json.load(open(G.DIAS_JSON))}
     ultimo_v18s = max(S.ymd(x) for x in dias_json.values() if x['versao'] == 'provisoria_era5')
     aux, dias = montar_aux(ee, list(DIAS_PROVA), base, expo)
@@ -148,7 +152,7 @@ def prova(ee, destino=PROVA, referencia=G.V18S, expo=None, versao='V1.8'):
     prontos = set(G.listar(ee, col))
     for x in dias:
         if x['id'] not in prontos:
-            img = S.corrigir_v18e(ee, ee.Image(f'{G.BACKUP}/{x["origem"]}'), x, aux)
+            img = S.corrigir_v18e(ee, ee.Image(f'{BACKUP_V17}/{x["origem"]}'), x, aux)
             exportar(ee, ee.Image(img).set({'prova': f'{versao} diária'}), f'{col}/{x["id"]}',
                      f'{col.split("/")[-1]}_{x["id"]}_{int(time.time())}')
     esperar(ee, col, [x['id'] for x in dias], time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 120))
@@ -164,45 +168,46 @@ def prova(ee, destino=PROVA, referencia=G.V18S, expo=None, versao='V1.8'):
 
 def rodar(ee):
     if not autorizado():
-        raise SystemExit('Parado: falta o "pode gravar" do responsável (rotinas/gravacao/AUTORIZACAO_V18_DIARIO.txt).')
+        raise SystemExit(f'Parado: falta o "pode gravar" do responsável ({os.path.basename(AUTORIZACAO)}).')
     ok_m, motivo = G.motor_aceita_v18()
     if not ok_m:
-        raise SystemExit(f'Parado: o motor não aceita a V1.8 ({motivo}).')
+        raise SystemExit(f'Parado: o motor não aceita a {G.ALG_NOVO} ({motivo}).')
     novos_, fora = novos(ee)
     if not novos_:
-        G.anotar(f'V1.8 diária: nenhum dia novo V1.7 de 2026 ({len(fora)} fora de 2026).')
+        G.anotar(f'{G.ALG_NOVO} diária: nenhum dia novo {ALG_MOTOR} de 2026 ({len(fora)} fora de 2026).')
         return 0
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
     # 1. backup do dia V1.7 (nunca sobrescreve um backup que já existe)
-    feitos = set(G.listar(ee, G.BACKUP))
+    feitos = set(G.listar(ee, BACKUP_V17))
     for o in novos_:
         if o not in feitos:
-            ee.data.copyAsset(f'{G.SAB}/{o}', f'{G.BACKUP}/{o}')
+            ee.data.copyAsset(f'{G.SAB}/{o}', f'{BACKUP_V17}/{o}')
     # 2. a V1.8 do dia no SAB_SIM/V18S, a partir da cópia V1.7
-    aux, dias = montar_aux(ee, novos_, ee.ImageCollection(G.BACKUP))
+    import sim as S
+    aux, dias = montar_aux(ee, novos_, ee.ImageCollection(BACKUP_V17), S.EXP_PR_V19 if G.VERSAO == 'V1.9' else None)
     prontos = set(G.listar(ee, G.V18S))
     ativos = {t['description'] for t in ee.data.getTaskList() if t.get('state') in ('READY', 'RUNNING')}
     for x in dias:
-        desc = f'V18D_{x["id"]}'
+        desc = f'{G.SIM_NOME}D_{x["id"]}'
         if x['id'] in prontos or desc in ativos:
             continue
-        import sim as S
-        img = ee.Image(S.corrigir_v18e(ee, ee.Image(f'{G.BACKUP}/{x["origem"]}'), x, aux))
-        exportar(ee, img.set({'etapa': 'V18S', 'simulacao': 'v18_diario', 'ids': S.IDS_OK}), f'{G.V18S}/{x["id"]}', desc)
+        img = ee.Image(S.corrigir_v18e(ee, ee.Image(f'{BACKUP_V17}/{x["origem"]}'), x, aux))
+        exportar(ee, img.set({'etapa': G.SIM_NOME, 'simulacao': 'v18_diario', 'ids': S.IDS_OK}), f'{G.V18S}/{x["id"]}', desc)
     esperar(ee, G.V18S, [x['id'] for x in dias], limite)
     # 3. troca no SAB_V1 (só se o dia ainda for o mesmo V1.7) e 4. conferência
     trocados, pior = [], 0.0
     for x in dias:
         p = G.props(ee, G.destino_sab(x['origem']))
-        if p.get('versao_algoritmo') != G.ALG_ANTES or p.get('versao') != 'provisoria_era5':
+        if p.get('versao_algoritmo') != ALG_MOTOR or p.get('versao') != 'provisoria_era5':
             continue
         ee.data.copyAsset(f'{G.V18S}/{x["id"]}', G.destino_sab(x['origem']), True)
-        novos_p = {'versao_algoritmo': G.ALG_NOVO, 'gravado_por': 'v18_diario', 'origem_v18': f'SAB_SIM/V18S/{x["id"]}'}
+        novos_p = {'versao_algoritmo': G.ALG_NOVO, 'gravado_por': 'v18_diario',
+                   f'origem_{G.CONF["suf"]}': f'SAB_SIM/{G.SIM_NOME}/{x["id"]}'}
         ee.data.updateAsset(G.destino_sab(x['origem']), {'properties': novos_p},
                             [f'properties.{k}' for k in list(novos_p) + list(G.MARCAS_SIM)])
         pior = max(pior, max(maior_dif(ee, G.destino_sab(x['origem']), f'{G.V18S}/{x["id"]}').values()))
         trocados.append(x['origem'])
-    G.anotar(f'V1.8 diária: {len(trocados)} dia(s) trocado(s) no SAB_V1 ({", ".join(trocados)}); conferência SAB_V1 = V18S: '
+    G.anotar(f'{G.ALG_NOVO} diária: {len(trocados)} dia(s) trocado(s) no SAB_V1 ({", ".join(trocados)}); conferência SAB_V1 = {G.SIM_NOME}: '
              f'{"OK" if pior <= TOL else "FALHOU"} (maior diferença {pior:.2e}); {len(fora)} fora de 2026.')
     return 0 if pior <= TOL else 1
 

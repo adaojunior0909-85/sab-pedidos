@@ -15,7 +15,10 @@ PESQ = os.path.dirname(AQUI)
 RAIZ = os.path.dirname(PESQ)
 for p in (PESQ, RAIZ, os.path.join(PESQ, 'cascata')):
     sys.path.insert(0, p)
-SAIDA = os.path.join(PESQ, 'resultados_gravacao_v18')
+# [08/12, D35 emenda 9] GRAVAR_VERSAO=V1.9: confere a V1.9 gravada contra a SAB_SIM/V19S (estado e saída próprios)
+VERSAO = os.environ.get('GRAVAR_VERSAO', 'V1.8').strip()
+SIM_NOME, SUF = {'V1.8': ('V18S', 'v18'), 'V1.9': ('V19S', 'v19')}[VERSAO]
+SAIDA = os.path.join(PESQ, f'resultados_gravacao_{SUF}')
 BRT = timezone(timedelta(hours=-3))
 TOL = 1e-4                                   # diferença máxima aceita (arredondamento de exportação)
 
@@ -26,11 +29,11 @@ def main():
     import sab_pedido as sp
     ee.Initialize(project=sp.PROJETO)
     n_pts = int(os.environ.get('CONF_PONTOS', '300'))
-    v18 = ee.ImageCollection(f'{S.SIM}/V18S')
+    v18 = ee.ImageCollection(f'{S.SIM}/{SIM_NOME}')
     ids = sorted(v18.aggregate_array('system:index').getInfo())
     # [04/12] só os dias que a gravação trocou (rotinas/gravacao/estado_gravar_v18.json): os dias de previsão do V18S
     # (congelados em 23/11) já foram refeitos pelo motor e não são comparáveis
-    arq_est = os.path.join(RAIZ, 'rotinas', 'gravacao', 'estado_gravar_v18.json')
+    arq_est = os.path.join(RAIZ, 'rotinas', 'gravacao', f'estado_gravar_{SUF}.json')
     if os.path.exists(arq_est):
         trocados = {o[-8:] for o in json.load(open(arq_est)).get('trocados', [])}
         if trocados:
@@ -39,7 +42,7 @@ def main():
     v1_ids = {i[-8:]: i for i in v1.aggregate_array('system:index').getInfo()}
     os.makedirs(SAIDA, exist_ok=True)
     if os.environ.get('CONF_SECO') == '1':
-        print(f'{len(ids)} dias no V18S; {len(v1_ids)} dias de 2026 no SAB_V1')
+        print(f'{len(ids)} dias no {SIM_NOME}; {len(v1_ids)} dias de 2026 no SAB_V1')
         return 0
     random.seed(20261204)
     linhas, faltam, difs = [], [], []
@@ -49,7 +52,7 @@ def main():
         if d not in v1_ids:
             faltam.append(d)
             continue
-        a = ee.Image(f'{S.SIM}/V18S/{i}')
+        a = ee.Image(f'{S.SIM}/{SIM_NOME}/{i}')
         b = ee.ImageCollection(sp.SAB).filter(ee.Filter.eq('system:index', v1_ids[d])).first()
         bandas = a.bandNames().getInfo()
         dif = a.select(bandas).subtract(ee.Image(b).select(bandas)).abs()
@@ -66,10 +69,10 @@ def main():
     ruins = [x for x in linhas if x['max_dif'] is None or x['max_dif'] > TOL]
     agora = datetime.now(BRT).strftime('%d/%m/%Y %H:%M')
     ok = not ruins and not faltam
-    txt = [f'# Conferência da V1.8 gravada no SAB_V1 ({agora}, Brasília)', '',
-           f'{len(linhas)} dias comparados com o SAB_SIM/V18S em {n_pts} pontos sorteados por dia, todas as bandas.', '',
-           f'- Resultado: **{"IGUAL ao V18S (as métricas de V18S.md e METRICAS_COMPLETAS.md valem para a versão gravada)" if ok else "DIFERENTE"}**',
-           f'- Dias do V18S que faltam no SAB_V1: {len(faltam)} {faltam[:10]}',
+    txt = [f'# Conferência da {VERSAO} gravada no SAB_V1 ({agora}, Brasília)', '',
+           f'{len(linhas)} dias comparados com o SAB_SIM/{SIM_NOME} em {n_pts} pontos sorteados por dia, todas as bandas.', '',
+           f'- Resultado: **{f"IGUAL ao {SIM_NOME} (as métricas de {SIM_NOME}.md valem para a versão gravada)" if ok else "DIFERENTE"}**',
+           f'- Dias do {SIM_NOME} que faltam no SAB_V1: {len(faltam)} {faltam[:10]}',
            f'- Dias com diferença acima de {TOL}: {len(ruins)} {[x["dia"] for x in ruins[:10]]}',
            f'- Detalhe por dia: `CONFERENCIA.csv`']
     open(os.path.join(SAIDA, 'CONFERENCIA.md'), 'w', encoding='utf-8').write('\n'.join(txt) + '\n')
