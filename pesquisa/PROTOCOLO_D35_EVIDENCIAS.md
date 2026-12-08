@@ -413,3 +413,38 @@ muda; a K19 mostra o EQM melhorando as cinco variáveis). Valem as emendas 1, 2,
   Brasil não tem veto; entre os dois, o de menor |viés| nas regiões tratadas. O NSE mensal do Nordeste pede a série
   mensal das bacias (cache da fila): fica registrado, sem rodada aqui.
 - **O que esta emenda não faz:** não grava nada, não muda a V1.8 que será gravada hoje (decisão das 10h42) nem o motor.
+
+## Emenda 9 (08/12/2026, ~15h de Brasília): V1.9 na grade (simulação e testes antes da gravação), regras fixadas antes
+
+Pedidos do responsável (08/12): "Porque não junta o 1.8 e 1.9 em uma só para corrigir tudo de uma vez?" e "Faça todos
+os testes para a gravação anterior do v2 e vamos finalizar isso hoje, caso precise de ajustes pontuais já vamos fazer
+tbm". A V1.9 junta a V1.8 (V18S, gravada em 04/12) com o que as emendas 7 (S7) e 8 (P8) já decidiram, numa gravação só
+de 2026 (os 327 dias V1.8 e os dias novos que o motor gravou como V1.7). **Nada é gravado no SAB_V1 nesta emenda**: só
+o SAB_SIM/V19S; a troca pede o "pode gravar" do responsável depois do relatório.
+
+- **O que muda da V18S para a V19S (só a precipitação; o resto é a mesma conta):** o fator diário da precipitação de
+  cada região, f, vira f^e antes da transição suave das divisas (D26): **Sul e = 0** (sem fator: λ = 0 do S7),
+  **Nordeste e Centro-Oeste e = 0,5** (Pλ do P8), Norte e Sudeste e = 1 (o fator já é 1). O escoamento é refeito pela
+  mesma conta da V1.8 (depende da precipitação). Mesmos 350 dias de `resultados_cascata/dias.json`, a partir da E0.
+- **Conferência técnica (V19S × V18S × E0, 11 dias ERA5, um por mês, 5 mil pixels sorteados por dia):**
+  (T1) bandas que não dependem da precipitação iguais à V18S (|diferença| ≤ 0,001); (T2) nos pixels longe das divisas
+  (razão V18S ÷ E0 igual ao fator da região a 1e-4) com E0 ≥ 0,5 mm: V19S ÷ E0 = f^e a 0,001 em ≥ 99% dos pixels de
+  cada região (≥ 50 pixels por região); (T3) mesmo número de pixels com dado que a V18S. Falhou uma: para e conserta
+  (erro de conta, não de decisão).
+- **Conferência estatística (V1.8 → V1.9, 2026, dias ERA5, os mesmos pares estação × SAB dos testes da cascata, depois
+  do controle de qualidade):** por estação, |viés| do total nos meses completos (pontos de %) e MAE diário (mm/dia);
+  mudança = mediana V1.9 − mediana V1.8, IC 95% por bootstrap de blocos de 2° (1000 sorteios, semente 20261208).
+  Classes do D38: **melhora** (IC inteiro < 0), **não inferior** (limite de cima do IC < margem), **pior** (o resto).
+  Margens do D38/P8: |viés| 3 pontos; MAE 0,1 mm/dia.
+  - **Regiões tratadas, com as fontes das decisões que as criaram:** Sul (S7): automáticas do Sul e ANA no Sul
+    (independente); Nordeste e Centro-Oeste (P8): convencionais da região. A região **entra** se todas as duas métricas
+    de todas as fontes dela (com ≥ 5 estações) forem melhora ou não inferior, e ao menos uma for melhora.
+  - **Guarda do Brasil:** automáticas (todas) e bacias (|viés| do escoamento, 240 bacias de 2026): não inferior.
+  - **Só leitura (não decide):** convencionais do Sul (8 estações), automáticas do Nordeste e do Centro-Oeste, as
+    outras variáveis (iguais por construção), degraus nas divisas.
+- **Ajuste pontual (uma vez, fixado agora):** região que não entra volta ao fator da V1.8 (e = 1) e a V19S é refeita só
+  com essa mudança, com a conferência técnica de novo. Se a guarda do Brasil falhar, nada é ajustado sozinho: vai ao
+  responsável.
+- **Depois (com a V1.9 aprovada aqui):** prova da V1.9 diária (refaz 2 dias pelo caminho diário e compara com a V19S;
+  diferença ≤ 0,001) e o motor do sab-motor aceitar os dias 'V1.9' (PR, o responsável junta). Só então o "pode gravar":
+  cópia de segurança da V1.8 de 2026 → troca pela V19S → conferência pixel a pixel → dias novos pela V1.9 diária.
