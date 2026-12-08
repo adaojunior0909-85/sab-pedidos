@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 08/12/2026 15:21, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 08/12/2026 16:33, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -139,7 +139,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | k26_rodada3 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:05 | } |
 | k26_rodada4 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:16 | } |
 | m2_pixels | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 06:41 | **Não passa em alguma conferência: vai ao responsável com esta tabela.** |
-| m7reg_asset | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ⌛ pendente | 08/12 10:49 | TypeError: 'NoneType' object is not subscriptable |
+| m7reg_asset | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ❌ falhou | 08/12 16:32 | Trava: a região Norte ficou sem pixel na imagem das regiões; nada é gravado. |
 | m7reg_conferir | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ✅ ok | 06/12 19:53 | **Passa: pode gravar o asset no SAB_SIM.** |
 | m7reg_sonda | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ✅ ok | 04/12 21:40 | sonda: árvore 0,37 -> 0.37; conjunto [1; 3; 3,5] -> 2.5; [0,37; 0,5] -> 0.435: modo media |
 | metricas_completas | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 18:42 | / Precipitação (ANA telemétricas no Sul (independente); mm) / mensal / Brasil / V18E / 45 / 346 / +5.8% / 15.5% / 70.08 / 101.45 / 100.99 /  |
@@ -177,4 +177,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v19s_asset | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ⏳ rodando | — |  |
 | v19s_ensaio | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 08/12 13:59 | ✅ ensaio da cascata: V19S exportam com dados reais |
 
-**Em aberto:** d23b_refazer (pendente), d37_s_extrair (falhou), d37_u_hist (falhou), d37_u_pm (?), k16 (pendente), m7reg_asset (pendente), resolucao_modis (pendente), v19s_asset (rodando).
+**Em aberto:** d23b_refazer (pendente), d37_s_extrair (falhou), d37_u_hist (falhou), d37_u_pm (?), k16 (pendente), m7reg_asset (falhou), resolucao_modis (pendente), v19s_asset (rodando).
