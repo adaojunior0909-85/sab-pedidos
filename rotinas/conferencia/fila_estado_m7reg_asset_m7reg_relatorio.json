@@ -1,6 +1,6 @@
 {
  "m7reg_asset": {
-  "situacao": "pendente",
+  "situacao": "rodando",
   "tentativas": 2,
   "inicio": "08/12 20:01",
   "fim": "08/12 20:01",
