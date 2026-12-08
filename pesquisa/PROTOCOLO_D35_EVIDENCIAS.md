@@ -448,3 +448,46 @@ o SAB_SIM/V19S; a troca pede o "pode gravar" do responsável depois do relatóri
 - **Depois (com a V1.9 aprovada aqui):** prova da V1.9 diária (refaz 2 dias pelo caminho diário e compara com a V19S;
   diferença ≤ 0,001) e o motor do sab-motor aceitar os dias 'V1.9' (PR, o responsável junta). Só então o "pode gravar":
   cópia de segurança da V1.8 de 2026 → troca pela V19S → conferência pixel a pixel → dias novos pela V1.9 diária.
+
+## Emenda 10 (08/12/2026, ~14h05 de Brasília): onde a V1.9 piora, tratamento individual pela literatura, regras fixadas antes
+
+Pedido do responsável (08/12, ~14h): "Aonde piora vamos tratar de forma individual conforme a literatura e todas as
+métricas estatísticas respeitando as regras de número de dados diários e mensais". Fixada **antes** de sair qualquer
+resultado da V19S (só o ensaio de 2 dias tinha terminado, sem métricas). Vem depois da emenda 9 (a decisão por região
+fica como está); esta emenda trata o que **ainda piora** dentro da V1.9. Nada é gravado no SAB_V1.
+
+- **Dados (regras de número de dados, as da emenda 12 do D37 / OMM-1203 e WMO-341):** escala diária = só dias com par
+  estação × SAB (depois do controle de qualidade e do deslocamento do dia); **mês válido** = ≥ 90% dos dias do mês com
+  par e no máximo 3 dias seguidos sem par (`d37_m1.mensal_tab`, fmin 0,9, gmax 4); estação entra com ≥ 6 meses válidos
+  (2026, dias ERA5 até 23/11); estrato com ≥ 5 estações (bacias: ≥ 5 bacias, cada uma com ≥ 6 meses de vazão). Fontes:
+  automáticas e convencionais do INMET, ANA no Sul (independente), vazão da ANA (independente); as 22 estações
+  reprovadas pelo controle de qualidade do D38 (Durre et al., 2010) ficam fora das métricas, não da grade.
+- **Todas as métricas** (diária e mensal): viés e |viés| do total (%), MAE, RMSE, ubRMSE, r de Pearson, KGE de 2012
+  (Kling et al., 2012, com r, β e γ) e NSE; na precipitação também detecção de dia chuvoso (≥ 1 mm, ETCCDI: POD, FAR e
+  CSI) e erro do p99 (%). Escoamento: mensal por bacia (|viés|, NSE, KGE, r).
+- **Onde piora:** estrato região × clima (aridez; as duas classes que o motor já aplica pixel a pixel, `sim.lam_img`) em
+  que a V1.9 fica **pior com IC 95% inteiro do lado ruim** (bootstrap de blocos de 2°, 1000, semente 20261208; emenda 2)
+  em alguma métrica, contra a V1.8 (no ar) **ou** contra a V1.7 (E0, sem correção).
+- **Tratamentos candidatos (só os que o motor consegue aplicar todo dia, pixel a pixel):**
+  - **Precipitação e velocidade do vento a 2 m (escala linear com encolhimento, Teutschbein e Seibert, 2012; Schmidli
+    et al., 2006):** no estrato, efeito da correção da V1.9 encolhido, x = E0 × F^μ, μ ∈ {0 (= V1.7); 0,25; 0,5; 0,75;
+    1 (= V1.9)} e, na precipitação, também o fator inteiro da V1.8.
+  - **Garoa (dias < 1 mm; "drizzle effect", Dai, 2006; ajuste da frequência do LOCI, Schmidli et al., 2006):** por
+    região, limiar t ∈ {0,1; 0,2; 0,3; 0,5; 0,7; 1,0} mm abaixo do qual o dia vira 0 e fator k nos dias ≥ t que conserva
+    o total do estrato na metade de escolha; t = o que iguala a frequência de dias ≥ 1 mm da estação.
+  - **Escoamento:** no estrato da bacia (região × clima do exutório), efeito da V1.9 sobre a V1.7 encolhido,
+    esc = E0 + μ (V1.9 − E0), μ ∈ {0; 0,25; 0,5; 0,75}.
+  - **Ponto isolado (estação):** não há correção diária por estação que o motor aplique (precisaria do dado da estação
+    todo dia); estação que piora e passou no controle de qualidade fica com **aviso** na V1.9 e entra na fusão com os
+    pluviômetros do SAB_V2 (F2w, P1 decidido hoje pelo D38).
+- **Escolha e conferência:** estações (e bacias) divididas em duas metades por blocos de 2° (semente 20261208). Na
+  metade de escolha, o candidato de menor MAE diário (escoamento: menor |viés|; garoa: o t da frequência) sem piora
+  significativa em outra métrica. Na metade de conferência, entra se: (a) a métrica que piorou deixa de piorar
+  significativamente contra a referência que acusou a piora; (b) nenhuma métrica piora significativamente contra a
+  V1.9; (c) no Sul, a ANA (independente) não piora significativamente. Empate (diferença ≤ margem do D38) → o mais
+  simples (μ maior, isto é, mais perto da V1.9). Margens do D38: |viés| 3 pontos; MAE e RMSE 2%; r 0,02; KGE e NSE
+  0,05; CSI 0,02; p99 3 pontos.
+- **Sem candidato que passe:** o estrato fica na V1.9 **com aviso** (registrado com as métricas), e vai ao tratamento
+  do SAB_V2.
+- **Depois:** os tratamentos aceitos entram juntos numa rodada SAB_SIM/V19T (só SAB_SIM), com a conferência técnica e
+  a conferência estatística da emenda 9 de novo (V19T contra a V1.8 e a V1.7); só então o "pode gravar".
