@@ -1,8 +1,8 @@
 {
  "d37_t4": {
-  "situacao": "pendente",
+  "situacao": "rodando",
   "tentativas": 0,
-  "inicio": "08/12 13:36",
+  "inicio": "08/12 14:20",
   "fim": "08/12 14:19",
   "codigo": "tempo",
   "parciais": 1
