@@ -408,9 +408,15 @@ def caixas_regioes(ee, sp, reg):
     todo = ee.Geometry.Rectangle([-74, -34, -34, 5.4], 'EPSG:4326', False)
     caixas = {}
     for k in range(1, 6):
-        canto = reg.eq(k).selfMask().reduceToVectors(geometry=todo, crs=sp.CRS, crsTransform=sp.TRANSFORM, maxPixels=1e10,
-                                                     geometryType='bb').geometry().bounds(1).getInfo()['coordinates'][0]
-        xs, ys = [p[0] for p in canto], [p[1] for p in canto]
+        # [08/12] antes: reduceToVectors(geometryType='bb').geometry().bounds() devolveu geometria vazia (coordinates None,
+        # TypeError). Agora: mínimo e máximo da longitude e da latitude dos centros dos pixels da região (+ meio pixel).
+        mm = ee.Image.pixelLonLat().updateMask(reg.eq(k)).reduceRegion(
+            ee.Reducer.minMax(), todo, crs=sp.CRS, crsTransform=sp.TRANSFORM, maxPixels=1e10).getInfo()
+        if mm.get('longitude_min') is None:
+            raise SystemExit(f'Trava: a região {REG[k - 1]} ficou sem pixel na imagem das regiões; nada é gravado.')
+        meio = abs(sp.TRANSFORM[0]) / 2
+        xs = [mm['longitude_min'] - meio, mm['longitude_max'] + meio]
+        ys = [mm['latitude_min'] - meio, mm['latitude_max'] + meio]
         caixas[k] = ee.Geometry.Rectangle([min(xs) - 0.3, min(ys) - 0.3, max(xs) + 0.3, max(ys) + 0.3], 'EPSG:4326', False)
         n = {nome: reg.eq(k).selfMask().reduceRegion(ee.Reducer.count(), g, crs=sp.CRS, crsTransform=sp.TRANSFORM,
                                                      maxPixels=1e10).getInfo()['regiao']
