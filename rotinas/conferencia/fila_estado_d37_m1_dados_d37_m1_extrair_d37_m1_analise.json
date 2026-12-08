@@ -9,8 +9,10 @@
  },
  "d37_m1_extrair": {
   "tentativas": 1,
-  "situacao": "rodando",
+  "situacao": "ok",
   "inicio": "08/12 04:47",
-  "parciais": 2
+  "fim": "08/12 09:06",
+  "minutos": 260,
+  "codigo": 0
  }
 }
