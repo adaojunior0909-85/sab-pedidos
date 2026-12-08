@@ -1,0 +1,36 @@
+
+===== 07/12/2026 18:37 (Brasília), tentativa 1 =====
+código: commit 90acecb431c862d57ba2205861d6abb6a31e5801 | earthengine-api 1.7.51 | Python 3.12.16
+D37 M1 sintético: ok (controle de qualidade, deslocamento do dia, anomalias, escala mensal, regra do mês, janela das horas, falta não aleatória, mesmos meses, pressão de vapor e pressão)
+   0 de 81 lotes prontos (686 estações)
+   lotes: 1 de 81
+   lotes: 2 de 81
+   lotes: 3 de 81
+   lotes: 4 de 81
+   lotes: 5 de 81
+   lotes: 6 de 81
+   lotes: 7 de 81
+   lotes: 8 de 81
+   lotes: 9 de 81
+   lotes: 10 de 81
+   lotes: 11 de 81
+   lotes: 12 de 81
+   lotes: 13 de 81
+   lotes: 14 de 81
+   lotes: 15 de 81
+   lotes: 16 de 81
+   lotes: 17 de 81
+   lotes: 18 de 81
+   lotes: 19 de 81
+   lotes: 20 de 81
+   lotes: 21 de 81
+   lotes: 22 de 81
+   lotes: 23 de 81
+   lotes: 24 de 81
+   lotes: 25 de 81
+   lotes: 26 de 81
+   lotes: 27 de 81
+   lotes: 28 de 81
+   lotes: 29 de 81
+   lotes: 30 de 81
+Tempo desta vez acabou; a próxima retoma daqui (do artefato).
