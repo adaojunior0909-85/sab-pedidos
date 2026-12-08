@@ -211,3 +211,16 @@ Traceback (most recent call last):
     canto = reg.eq(k).selfMask().reduceToVectors(geometry=todo, crs=sp.CRS, crsTransform=sp.TRANSFORM, maxPixels=1e10,
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: 'NoneType' object is not subscriptable
+
+===== 08/12/2026 16:31 (Brasília), tentativa 2 =====
+código: commit 644d795cbba9a202c5fc14571fa9c9c4c7cda867 | earthengine-api 1.7.51 | Python 3.12.16
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+Trava: a região Norte ficou sem pixel na imagem das regiões; nada é gravado.
