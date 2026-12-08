@@ -74,7 +74,7 @@ def problemas(agora=None, ativas=None, rodadas=None, consultar=None):
     cancelar) ficavam sempre "em andamento" e o vigia ficou cego (a A0 morreu em 07/12 e ninguém viu). Agora cada cadeia
     é olhada pela própria rodada (o id que a fila grava em cadeias_ativas.json a cada redisparo): parada = a rodada dela
     não está em andamento e terminou há mais de 30 min sem outra rodada da cadeia ter começado. Rodadas com mais de
-    6,5 h não contam como em andamento. Cadeias sem sinal há mais de 36 h são antigas (abandonadas em dias passados):
+    6,5 h não contam como em andamento. Cadeias sem sinal há mais de 12 h são antigas (abandonadas em dias passados):
     só aparecem no LOG, nunca são religadas sozinhas."""
     agora = agora or datetime.now(timezone.utc)
     ativas = ler() if ativas is None else ativas
@@ -92,7 +92,7 @@ def problemas(agora=None, ativas=None, rodadas=None, consultar=None):
         run = str(e.get('run', ''))
         if run in vivas or agora - t < timedelta(minutes=30):
             continue
-        if agora - t > timedelta(hours=36):
+        if agora - t > timedelta(hours=12):            # [08/12] era 36 h: religou a K16, parada de propósito em 04/12
             out.append(('antiga', so, f'a cadeia `{so[:120]}` não dá sinal desde {t:%d/%m %H:%M} UTC (só registro)'))
             continue
         r = consultar(run) if run else None
@@ -205,6 +205,10 @@ def _teste_sintetico():
     p = problemas(agora, ativas, [presa, viva], lambda r: cons.get(r))
     tipos = {(t, k) for t, k, _ in p}
     assert tipos == {('travada', '1'), ('parada', 'a0'), ('antiga', 'velha')}, p
+    # 08/12: cadeia sem sinal há 30 h (a K16 de 06/12) não é religada
+    p2 = problemas(agora, {'k16': {'atualizado': iso(30), 'run': '6'}}, [],
+                   lambda r: {'status': 'completed', 'updated_at': iso(29)})
+    assert [t for t, _, _ in p2] == ['antiga'], p2
     print('vigia: teste sintético ok', flush=True)
 
 

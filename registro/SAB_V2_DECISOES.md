@@ -176,6 +176,9 @@ Situação às 02h50 de 07/12. O aviso final do D37 sai sozinho na **issue #25**
 - **Tarefa com `min` alto demais** nunca roda ("não cabe no tempo deste job"): manter `min` ≤ ~220.
 - **Dar uma cadeia por viva sem olhar a rodada dela.** Em 07/12 a A0 morreu (máquina do GitHub perdida) e o vigia não viu,
   porque rodadas presas de outros dias contavam como "em andamento". Conserto na emenda 12 do D37.
+- **Religar cadeia antiga sozinho.** O conserto do vigia (emenda 12) tratava como "antiga" só a cadeia sem sinal há mais de
+  36 h; às 20h56 de 07/12 ele religou a K16, parada de propósito em 04/12. A rodada foi parada (08/12, com autorização) e o
+  limite baixou para 12 h.
 - **Mês sem imagem no Earth Engine** (2026 ainda aberto, MODIS que falta) derrubava extrações inteiras (U histórico, S):
   usar `d37_u.media` (bandas mascaradas).
 - **Usar só parte do que uma base oferece sem mostrar ao responsável o que fica de fora** (SMAP só da manhã, MODIS só Terra; 07/12): toda escolha de recorte vai ao responsável com o que se perde.
