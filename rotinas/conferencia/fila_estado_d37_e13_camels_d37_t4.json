@@ -8,8 +8,11 @@
   "codigo": 0
  },
  "d37_e13_camels": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "08/12 15:13"
+  "inicio": "08/12 15:13",
+  "fim": "08/12 15:20",
+  "minutos": 7,
+  "codigo": 0
  }
 }

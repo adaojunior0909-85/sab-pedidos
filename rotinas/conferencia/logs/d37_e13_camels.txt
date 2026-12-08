@@ -1,0 +1,12 @@
+
+===== 08/12/2026 15:13 (Brasília), tentativa 1 =====
+código: commit 71a05b4f72a30e062249fc0be2fd7fc81e71c079 | earthengine-api 1.7.51 | Python 3.12.16
+D37 E13 sintético: ok (regra do mês na série diária, total do mês, anomalia mensal)
+   pr_chirps: 897 bacias, 409032 meses válidos
+   pr_mswep: 897 bacias, 398268 meses válidos
+   pr_cpc: 897 bacias, 419796 meses válidos
+   et_mgb: 897 bacias, 376740 meses válidos
+   tmin_cpc: 897 bacias, 418002 meses válidos
+   tmed_cpc: 897 bacias, 418002 meses válidos
+   tmax_cpc: 897 bacias, 418002 meses válidos
+✅ E13: CAMELS-BR mensal pronto (897 bacias, 419796 linhas) → /home/runner/work/sab-pedidos/sab-pedidos/pesquisa/dados/camels_d12/e13_mensal.csv.gz
