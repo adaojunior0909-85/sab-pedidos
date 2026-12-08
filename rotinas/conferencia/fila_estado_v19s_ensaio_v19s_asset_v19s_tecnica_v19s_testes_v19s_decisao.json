@@ -8,8 +8,12 @@
   "codigo": 0
  },
  "v19s_asset": {
-  "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "08/12 13:59"
+  "tentativas": 0,
+  "situacao": "pendente",
+  "inicio": "08/12 13:59",
+  "parciais": 1,
+  "fim": "08/12 18:50",
+  "minutos": 290,
+  "codigo": 3
  }
 }
