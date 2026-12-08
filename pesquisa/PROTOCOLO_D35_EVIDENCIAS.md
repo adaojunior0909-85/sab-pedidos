@@ -492,7 +492,7 @@ fica como está); esta emenda trata o que **ainda piora** dentro da V1.9. Nada �
 - **Depois:** os tratamentos aceitos entram juntos numa rodada SAB_SIM/V19T (só SAB_SIM), com a conferência técnica e
   a conferência estatística da emenda 9 de novo (V19T contra a V1.8 e a V1.7); só então o "pode gravar".
 
-## Emenda 11 (08/12/2026, ~14h20 de Brasília): todas as variáveis, com todos os dados que já temos (V1.10), regras fixadas antes
+## Emenda 11 (08/12/2026, ~14h10 de Brasília): todas as variáveis, com todos os dados que já temos (V1.10), regras fixadas antes
 
 Pedidos do responsável (08/12): "Vai fazer isso em todas as variareis e com todos os dados que já temos?" e "Sim, pode
 fazer a emenda 11 e seguir com a V1.9". A V1.9 (emendas 9 e 10) segue como está e pode ser gravada antes; esta emenda
