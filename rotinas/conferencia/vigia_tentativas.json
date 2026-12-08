@@ -39,7 +39,8 @@
  },
  "m7reg_sonda,m7reg_conferir,m7reg_asset,m7reg_relatorio": {
   "tentativas": [
-   "2026-12-07T23:56:21+00:00"
+   "2026-12-07T23:56:21+00:00",
+   "2026-12-08T06:52:47+00:00"
   ],
   "avisado": []
  }
