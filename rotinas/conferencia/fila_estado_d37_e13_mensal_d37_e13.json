@@ -9,7 +9,10 @@
  },
  "d37_e13": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "08/12 13:30"
+  "situacao": "ok",
+  "inicio": "08/12 13:30",
+  "fim": "08/12 13:32",
+  "minutos": 3,
+  "codigo": 0
  }
 }
