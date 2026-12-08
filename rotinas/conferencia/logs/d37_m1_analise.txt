@@ -1,0 +1,121 @@
+
+===== 08/12/2026 09:08 (Brasília), tentativa 1 =====
+código: commit 47eba2578bdca2f80bda866d00325cc35db8079c | earthengine-api 1.7.51 | Python 3.12.16
+D37 M1 sintético: ok (controle de qualidade, deslocamento do dia, anomalias, escala mensal, regra do mês, janela das horas, falta não aleatória, mesmos meses, pressão de vapor e pressão)
+   artefato grandes-48013418346: 108 arquivos novos de d37_m1
+   artefato grandes-47971225518: 0 arquivos novos de d37_m1
+   artefato grandes-previsao-48003364265: 0 arquivos novos de d37_m1
+   artefato grandes-47922052163: 0 arquivos novos de d37_m1
+   artefato grandes-47920370641: 0 arquivos novos de d37_m1
+   artefato grandes-47869307320: 0 arquivos novos de d37_m1
+   artefato grandes-47877786059: 0 arquivos novos de d37_m1
+   artefato grandes-47877790924: 0 arquivos novos de d37_m1
+   artefato grandes-47850742965: 0 arquivos novos de d37_m1
+   artefato grandes-47805627523: 0 arquivos novos de d37_m1
+   artefato grandes-47796942314: 0 arquivos novos de d37_m1
+   artefato grandes-47778385628: 0 arquivos novos de d37_m1
+   artefato grandes-47756136672: 0 arquivos novos de d37_m1
+   artefato grandes-47766173506: 0 arquivos novos de d37_m1
+   artefato grandes-47733981303: 0 arquivos novos de d37_m1
+   artefato grandes-47733898321: 0 arquivos novos de d37_m1
+   artefato grandes-47733914993: 0 arquivos novos de d37_m1
+   artefato grandes-47466122600: 0 arquivos novos de d37_m1
+   artefato grandes-47362870330: 0 arquivos novos de d37_m1
+   artefato grandes-47314417840: 0 arquivos novos de d37_m1
+   artefato grandes-47310399162: 0 arquivos novos de d37_m1
+   artefato grandes-47268252711: 0 arquivos novos de d37_m1
+   artefato grandes-47258501099: 0 arquivos novos de d37_m1
+   artefato grandes-47263376873: 0 arquivos novos de d37_m1
+   artefato grandes-47254660349: 0 arquivos novos de d37_m1
+   artefato grandes-47250999514: 0 arquivos novos de d37_m1
+   artefato grandes-47247836458: 0 arquivos novos de d37_m1
+   artefato grandes-47194176957: 0 arquivos novos de d37_m1
+   artefato grandes-47120981491: 0 arquivos novos de d37_m1
+   artefato grandes-47064181005: 0 arquivos novos de d37_m1
+   artefato grandes-47060156492: 0 arquivos novos de d37_m1
+   artefato grandes-47039569486: 0 arquivos novos de d37_m1
+   artefato grandes-47017427013: 0 arquivos novos de d37_m1
+   artefato grandes-47017062002: 0 arquivos novos de d37_m1
+   artefato grandes-46996944498: 0 arquivos novos de d37_m1
+   artefato grandes-46963911137: 0 arquivos novos de d37_m1
+   artefato grandes-46934836916: 0 arquivos novos de d37_m1
+   artefato grandes-46952080150: 0 arquivos novos de d37_m1
+   artefato grandes-46934839282: 0 arquivos novos de d37_m1
+   artefato grandes-46909302396: 0 arquivos novos de d37_m1
+   artefato grandes-46932867491: 0 arquivos novos de d37_m1
+   artefato grandes-46919024381: 0 arquivos novos de d37_m1
+   artefato grandes-46926087862: 0 arquivos novos de d37_m1
+   artefato grandes-46915655741: 0 arquivos novos de d37_m1
+   artefato grandes-46809018214: 0 arquivos novos de d37_m1
+   artefato grandes-46738778658: 0 arquivos novos de d37_m1
+   artefato grandes-46701328561: 0 arquivos novos de d37_m1
+   artefato grandes-46666505484: 0 arquivos novos de d37_m1
+   artefato grandes-46647841799: 0 arquivos novos de d37_m1
+   artefato grandes-46646711299: 0 arquivos novos de d37_m1
+   artefato grandes-46647845479: 0 arquivos novos de d37_m1
+   artefato grandes-46640300931: 0 arquivos novos de d37_m1
+   artefato grandes-46639297980: 0 arquivos novos de d37_m1
+   artefato grandes-46621737645: 0 arquivos novos de d37_m1
+   artefato grandes-46592067349: 0 arquivos novos de d37_m1
+   artefato grandes-46616528362: 0 arquivos novos de d37_m1
+   artefato grandes-46594786778: 0 arquivos novos de d37_m1
+   artefato grandes-46594789652: 0 arquivos novos de d37_m1
+   artefato grandes-46592789812: 0 arquivos novos de d37_m1
+   artefato grandes-46593009055: 0 arquivos novos de d37_m1
+   artefato grandes-46587541549: 0 arquivos novos de d37_m1
+   artefato grandes-46538005322: 0 arquivos novos de d37_m1
+   artefato grandes-46535806132: 0 arquivos novos de d37_m1
+   artefato grandes-46506712210: 0 arquivos novos de d37_m1
+   artefato grandes-46447868124: 0 arquivos novos de d37_m1
+   artefato grandes-46495962814: 0 arquivos novos de d37_m1
+   artefato grandes-46442197142: 0 arquivos novos de d37_m1
+   artefato grandes-46486093270: 0 arquivos novos de d37_m1
+   artefato grandes-46474535517: 0 arquivos novos de d37_m1
+   artefato grandes-46473108252: 0 arquivos novos de d37_m1
+   artefato grandes-46453477454: 0 arquivos novos de d37_m1
+   artefato grandes-46454040377: 0 arquivos novos de d37_m1
+   artefato grandes-46449342743: 0 arquivos novos de d37_m1
+   artefato grandes-46441911468: 0 arquivos novos de d37_m1
+   artefato grandes-46416456893: 0 arquivos novos de d37_m1
+   artefato grandes-46414619043: 0 arquivos novos de d37_m1
+# D37 M1: SAB × estações automáticas do INMET, todas as variáveis, 2000–2026 (08/12/2026 09:36, Brasília)
+
+Regras: `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (emendas 2, 4 e 5). Só leitura. Pixel de 0,1° que contém a estação (centro do pixel). Estas variáveis não mudam no SAB_V2: as medidas dizem **como estão**. Base do SAB: BR-DWGD em 2000–2025 e ERA5-Land calibrado (V1.8) em 2026; o deslocamento do dia é escolhido em cada base separada.
+
+686 estações com par SAB × estação. Controle de qualidade (valores retirados): vpd: fora de 0–10 77; rs: fora de 0–45 1726; eto: fora de 0–15 231; ur: ≥ 10 dias iguais 526; rs: ≥ 10 dias iguais 289; chuva: ≥ 10 dias iguais 298.
+
+## temperatura máxima do ar (°C)
+
+- Deslocamento do dia (BR-DWGD): +0 (r mediano 1.000).
+- Deslocamento do dia (ERA5-Land): +0 (r mediano 0.914).
+- Período "2000–2025 (mesmos meses de 2026)": meses 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 (os que 2026 já tem; emenda 12).
+
+| Período | Estrato | Estações | Pares | Média da estação | Média do SAB | Viés | MAE | RMSE | r | r das anomalias | KGE | Mediana por estação: viés / r / KGE |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2000–2012 | Brasil | 452 | 849,745 | 29.31 | 29.41 | +0.10 | 0.42 | 0.85 | 0.985 | 0.978 | 0.967 | +0.02 / 1.000 / 0.987 |
+| 2000–2012 | Norte | 59 | 89,898 | 32.25 | 32.32 | +0.06 | 0.33 | 0.65 | 0.967 | 0.953 | 0.957 | +0.02 / 0.997 / 0.987 |
+| 2000–2012 | Nordeste | 125 | 227,845 | 31.50 | 31.53 | +0.03 | 0.42 | 0.97 | 0.958 | 0.931 | 0.950 | -0.01 / 0.997 / 0.985 |
+| 2000–2012 | Centro-Oeste | 81 | 154,937 | 30.94 | 31.01 | +0.07 | 0.30 | 0.56 | 0.988 | 0.986 | 0.984 | +0.02 / 1.000 / 0.990 |
+| 2000–2012 | Sudeste | 109 | 227,248 | 28.06 | 28.17 | +0.12 | 0.52 | 0.92 | 0.977 | 0.984 | 0.948 | +0.02 / 1.000 / 0.987 |
+| 2000–2012 | Sul | 78 | 149,817 | 24.44 | 24.68 | +0.25 | 0.44 | 0.91 | 0.988 | 0.991 | 0.966 | +0.14 / 1.000 / 0.987 |
+| 2000–2012 | semiárido | 64 | 112,756 | 32.38 | 32.29 | -0.09 | 0.35 | 0.63 | 0.980 | 0.966 | 0.979 | -0.05 / 0.999 / 0.986 |
+| 2000–2012 | subúmido seco | 38 | 73,369 | 30.52 | 30.64 | +0.12 | 0.52 | 1.36 | 0.935 | 0.947 | 0.915 | -0.01 / 1.000 / 0.987 |
+| 2000–2012 | subúmido úmido | 186 | 361,666 | 30.03 | 30.11 | +0.08 | 0.36 | 0.64 | 0.987 | 0.984 | 0.981 | +0.02 / 1.000 / 0.989 |
+| 2000–2012 | úmido | 146 | 272,067 | 26.89 | 27.09 | +0.20 | 0.48 | 0.98 | 0.986 | 0.982 | 0.958 | +0.04 / 1.000 / 0.987 |
+| 2000–2012 | muito úmido | 18 | 29,887 | 28.08 | 28.22 | +0.15 | 0.57 | 0.95 | 0.986 | 0.954 | 0.982 | +0.10 / 0.987 / 0.948 |
+| 2000–2012 | |Δ altitude| < 100 m | 400 | 745,102 | 29.60 | 29.70 | +0.10 | 0.34 | 0.76 | 0.987 | 0.976 | 0.979 | +0.02 / 1.000 / 0.989 |
+| 2000–2012 | 100–300 m | 44 | 86,981 | 27.55 | 27.61 | +0.06 | 0.71 | 0.88 | 0.987 | 0.988 | 0.950 | +0.21 / 1.000 / 0.965 |
+| 2000–2012 | > 300 m | 8 | 17,662 | 25.79 | 26.37 | +0.58 | 1.98 | 2.61 | 0.953 | 0.988 | 0.731 | +0.10 / 1.000 / 0.914 |
+| 2000–2012 | Brasil · DJF | — | 203,465 | 30.50 | 30.59 | +0.09 | 0.43 | 0.87 | 0.968 | — | 0.939 | — |
+| 2000–2012 | Brasil · MAM | — | 205,367 | 28.99 | 29.09 | +0.10 | 0.41 | 0.79 | 0.983 | — | 0.962 | — |
+| 2000–2012 | Brasil · JJA | — | 215,815 | 27.57 | 27.68 | +0.11 | 0.41 | 0.90 | 0.988 | — | 0.972 | — |
+| 2000–2012 | Brasil · SON | — | 225,098 | 30.21 | 30.31 | +0.10 | 0.42 | 0.84 | 0.987 | — | 0.968 | — |
+| 2013–2025 | Brasil | 592 | 2,058,847 | 29.78 | 29.85 | +0.07 | 0.39 | 0.79 | 0.987 | 0.983 | 0.973 | +0.01 / 1.000 / 0.988 |
+| 2013–2025 | Norte | 88 | 264,281 | 32.55 | 32.64 | +0.09 | 0.31 | 0.63 | 0.970 | 0.958 | 0.967 | +0.01 / 1.000 / 0.990 |
+| 2013–2025 | Nordeste | 146 | 487,583 | 32.17 | 32.19 | +0.02 | 0.34 | 0.74 | 0.976 | 0.967 | 0.964 | -0.02 / 1.000 / 0.988 |
+| 2013–2025 | Centro-Oeste | 112 | 361,446 | 31.23 | 31.30 | +0.07 | 0.30 | 0.56 | 0.989 | 0.988 | 0.985 | +0.02 / 1.000 / 0.989 |
+| 2013–2025 | Sudeste | 150 | 577,972 | 28.72 | 28.73 | +0.01 | 0.50 | 0.92 | 0.978 | 0.984 | 0.960 | -0.01 / 1.000 / 0.987 |
+| 2013–2025 | Sul | 96 | 367,565 | 24.87 | 25.10 | +0.23 | 0.43 | 0.90 | 0.988 | 0.991 | 0.969 | +0.12 / 1.000 / 0.988 |
+| 2013–2025 | semiárido | 76 | 254,755 | 33.08 | 32.97 | -0.10 | 0.30 | 0.56 | 0.985 | 0.975 | 0.982 | -0.07 / 1.000 / 0.989 |
+| 2013–2025 | subúmido seco | 44 | 162,627 | 31.15 | 31.21 | +0.05 | 0.44 | 1.01 | 0.964 | 0.980 | 0.948 | -0.03 / 1.000 / 0.984 |
+✅ M1: análise pronta

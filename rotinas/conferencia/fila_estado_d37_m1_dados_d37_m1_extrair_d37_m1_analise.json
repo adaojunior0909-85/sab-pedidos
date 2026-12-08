@@ -17,7 +17,10 @@
  },
  "d37_m1_analise": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "08/12 09:08"
+  "situacao": "ok",
+  "inicio": "08/12 09:08",
+  "fim": "08/12 09:41",
+  "minutos": 34,
+  "codigo": 0
  }
 }
