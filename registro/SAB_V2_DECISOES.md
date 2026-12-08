@@ -65,6 +65,12 @@ simulação `SAB_SIM` (Earth Engine, projeto `clima-492922`).
 
 ---
 
+## ✅ 08/12 (~14h): P1 decidido pela regra do D38
+Palavras do responsável: "Pode valer o d38." O P1 (precipitação do SAB_V2 com os pluviômetros, F2w, × automáticas do
+INMET) segue a regra de não inferioridade do D38, não a do D37: MAE 4,23 → 3,60 mm/dia (−15%), r 0,44 → 0,58, |viés| do
+total 15,1% → 15,0% (neutro). **A fusão entra no SAB_V2 com aviso; nos extremos do Sul (veto no R95p) não entra**
+(tratamento individual). Em discussão no mesmo momento: juntar V1.8 diária e V1.9 numa gravação só (sem decisão ainda).
+
 ## ⏸️ DECISÃO EM VIGOR (07/12 ~03h30): ESPERAR TUDO E DECIDIR DE UMA VEZ
 Palavras do responsável (~03h25): "Antes de qualquer decisão não seria melhor aguardar o que está rodando e juntar todas
 as decisões de uma só vez?" e (~03h30): "Vamos esperar tudo e registre tudo e atualize tudo. Quando acabar me avise no GitHub e aqui".
