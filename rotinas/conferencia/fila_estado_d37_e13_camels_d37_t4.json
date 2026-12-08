@@ -1,9 +1,11 @@
 {
  "d37_t4": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
   "inicio": "08/12 14:20",
-  "parciais": 1
+  "fim": "08/12 15:12",
+  "minutos": 52,
+  "codigo": 0
  },
  "d37_e13_camels": {
   "situacao": "pendente",
