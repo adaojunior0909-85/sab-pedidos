@@ -1,8 +1,7 @@
 {
  "d37_s_extrair": {
-  "situacao": "rodando",
-  "tentativas": 0,
-  "inicio": "08/12 10:50"
+  "situacao": "pendente",
+  "tentativas": 0
  },
  "d37_s": {
   "situacao": "pendente",
