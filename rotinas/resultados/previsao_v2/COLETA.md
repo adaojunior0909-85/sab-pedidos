@@ -1,0 +1,7 @@
+# Coleta diária da previsão para conferir o SAB_V2 (D37, F1–F3)
+
+Uma linha por emissão. A fotografia fica no artefato 'grandes-*' do GitHub (90 dias). A conferência roda com ≥ 30 emissões.
+
+| Emissão | Dias GFS | Persistência | Pontos e bacias | Valores | Tempo |
+|---|---|---|---|---|---|
+| 2026-12-08 | 22 (2026-12-01 a 2026-12-22) | 2026-11-30 | 15002 | 4860648 | 291 s |
