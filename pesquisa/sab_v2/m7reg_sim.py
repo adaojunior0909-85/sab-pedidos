@@ -399,8 +399,27 @@ def m7reg_mes(ee, sp, img, ln, recuo, regiao):
 
 
 SIGLA = ['N', 'NE', 'CO', 'SE', 'S']
-MES_REG = {f'M7REG_2026_{m:02d}_{SIGLA[k - 1]}': (m, k) for m in MESES_2026 for k in range(1, 6)}
+# [08/12, "Pode fazer"] o pedaço Norte × janeiro estourou a memória do Earth Engine ("out of memory"): cada região é
+# dividida em faixas de longitude alinhadas à grade (Norte 4, Nordeste e Centro-Oeste 2, Sudeste e Sul 1). O cálculo de
+# cada pixel é o mesmo; a conferência dos pedaços continua (região inteira, sem sobreposição nem buraco).
+PARTES = {1: 4, 2: 2, 3: 2, 4: 1, 5: 1}
+MES_REG = {f'M7REG_2026_{m:02d}_{SIGLA[k - 1]}{j}': (m, k, j) for m in MESES_2026 for k in range(1, 6)
+           for j in range(1, PARTES[k] + 1)}
 PEDACOS = list(MES_REG)
+N_MES = sum(PARTES.values())
+
+
+LIMITES = {}
+
+
+def faixas(sp, k):
+    """Bordas (oeste, leste) das faixas da região k, nas bordas dos pixels da grade; a primeira e a última vão ao infinito
+    na máscara (nenhum pixel da região fica de fora)."""
+    x0, x1 = LIMITES[k][:2]
+    dx, ox = abs(sp.TRANSFORM[0]), sp.TRANSFORM[2]
+    p = PARTES[k]
+    b = [ox + round((x0 + j * (x1 - x0) / p - ox) / dx) * dx for j in range(p + 1)]
+    return [(-1e9 if j == 0 else b[j], 1e9 if j == p - 1 else b[j + 1]) for j in range(p)]
 
 
 def caixas_regioes(ee, sp, reg):
@@ -418,6 +437,7 @@ def caixas_regioes(ee, sp, reg):
         xs = [mm['longitude_min'] - meio, mm['longitude_max'] + meio]
         ys = [mm['latitude_min'] - meio, mm['latitude_max'] + meio]
         caixas[k] = ee.Geometry.Rectangle([min(xs) - 0.3, min(ys) - 0.3, max(xs) + 0.3, max(ys) + 0.3], 'EPSG:4326', False)
+        LIMITES[k] = (min(xs), max(xs), min(ys) - 0.3, max(ys) + 0.3)
         n = {nome: reg.eq(k).selfMask().reduceRegion(ee.Reducer.count(), g, crs=sp.CRS, crsTransform=sp.TRANSFORM,
                                                      maxPixels=1e10).getInfo()['regiao']
              for nome, g in (('caixa', caixas[k]), ('Brasil', todo))}
@@ -438,16 +458,18 @@ def conferir_pedacos(ee, sp, reg):
         return img.reduceRegion(ee.Reducer.count(), todo, crs=sp.CRS, crsTransform=sp.TRANSFORM, maxPixels=1e10).getInfo()
     alvo = {k: conta(reg.eq(k).selfMask().rename('regra'))['regra'] for k in range(1, 6)}
     L = ['# M7reg em pedaços: conferência (' + agora() + ', Brasília)', '',
-         'Cada mês tem 5 pedaços (um por região). Passa se, em todos os meses, cada pedaço tem exatamente os pixels da '
-         'sua região e o mosaico tem a soma dos 5 (nenhum pixel em dois pedaços, nenhum faltando).', '',
+         f'Cada mês tem {N_MES} pedaços (faixas de longitude de cada região: {PARTES}). Passa se, em todos os meses, a soma '
+         'dos pedaços de cada região tem exatamente os pixels da região e o mosaico tem a soma de todos (nenhum pixel em '
+         'dois pedaços, nenhum faltando).', '',
          '| Mês | ' + ' | '.join(REG) + ' | Soma | Mosaico | Brasil | Confere |', '|---' * 10 + '|']
     ok_tudo = True
     for m in MESES_2026:
         c = col.filter(ee.Filter.eq('mes', m))
         npc = c.size().getInfo()
-        n = [conta(c.filter(ee.Filter.eq('cod_regiao', k)).first().select('regra'))['regra'] for k in range(1, 6)]
+        n = [sum(conta(c.filter(ee.Filter.eq('cod_regiao', k)).filter(ee.Filter.eq('parte', j)).first().select('regra'))['regra']
+                 for j in range(1, PARTES[k] + 1)) for k in range(1, 6)]
         mos = conta(c.select('regra').mosaic())['regra']
-        ok = npc == 5 and all(n[k - 1] == alvo[k] for k in range(1, 6)) and sum(n) == mos == sum(alvo.values())
+        ok = npc == N_MES and all(n[k - 1] == alvo[k] for k in range(1, 6)) and sum(n) == mos == sum(alvo.values())
         ok_tudo &= ok
         L.append(f'| {m:02d} | ' + ' | '.join(str(x) for x in n) + f' | {sum(n)} | {mos} | {sum(alvo.values())} | '
                  f'{"✅" if ok else "❌ (" + str(npc) + " pedaços)"} |')
@@ -499,14 +521,20 @@ def parte_asset():
     caixas = caixas_regioes(ee, sp, reg)
 
     def enviar(nome):
-        m, k = MES_REG[nome]
+        m, k, j = MES_REG[nome]
+        w, e = faixas(sp, k)[j - 1]
+        lon = ee.Image.pixelLonLat().select('longitude')
         m7, fator, regra = m7reg_mes(ee, sp, imgs[m], lns[m], recuo, reg)
         img = ee.Image.cat([imgs[m].select('m0_total'), lns[m].rename('m2_ln_fator'), m7, fator, regra]).updateMask(
-            reg.eq(k)).set({'ano': 2026, 'mes': m, 'regiao': REG[k - 1], 'cod_regiao': k,
+            reg.eq(k).And(lon.gte(w)).And(lon.lt(e))).set({'ano': 2026, 'mes': m, 'regiao': REG[k - 1], 'cod_regiao': k,
+                                                          'parte': j, 'partes': PARTES[k],
                             'system:time_start': ee.Date.fromYMD(2026, m, 1).millis(),
                             'regra': json.dumps(REGRA), 'origem': 'D35 emenda 7 (M7reg)', 'teste': 'SAB_SIM'})
         ee.batch.Export.image.toAsset(image=img, description=nome, assetId=destino_ok(f'{DESTINO}/{nome}'),
-                                      region=caixas[k], crs=sp.CRS, crsTransform=sp.TRANSFORM, maxPixels=1e13).start()
+                                      region=ee.Geometry.Rectangle([max(w, LIMITES[k][0]) - 0.3, LIMITES[k][2],
+                                                                    min(e, LIMITES[k][1]) + 0.3, LIMITES[k][3]],
+                                                                   'EPSG:4326', False).intersection(caixas[k], 1),
+                                      crs=sp.CRS, crsTransform=sp.TRANSFORM, maxPixels=1e13).start()
         print(f'   enviado {nome}', flush=True)
 
     # [05/12, "1 busca por vez"] um pedaço por vez: o próximo só sai quando o anterior terminou
@@ -518,7 +546,7 @@ def parte_asset():
                    if t.get('description') in PEDACOS}
         abertas = [d for d, t in tarefas.items() if t.get('state') in ('READY', 'RUNNING', 'PENDING', 'SUBMITTED')]
         falhou = [d for d, t in tarefas.items() if t.get('state') == 'FAILED' and d in falta]
-        print(f'{agora()}: {len(PEDACOS) - len(falta)} de {len(PEDACOS)} pedaços prontos (11 meses × 5 regiões)', flush=True)
+        print(f'{agora()}: {len(PEDACOS) - len(falta)} de {len(PEDACOS)} pedaços prontos (11 meses × {N_MES} faixas das 5 regiões)', flush=True)
         if not falta:
             return conferir_pedacos(ee, sp, reg)
         if falhou and not abertas:

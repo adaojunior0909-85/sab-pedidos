@@ -681,7 +681,7 @@ TAREFAS += [
      'resultado': 'pesquisa/resultados_sab_v2/m7reg/CONFERENCIA_PIXELS.md'},
     {'id': 'm7reg_asset', 'nome': 'M7reg: asset SAB_SIM/M7REG_2026 (jan a nov de 2026; só no SAB_SIM)',
      'cmd': PY + ['pesquisa/sab_v2/m7reg_sim.py', 'asset'], 'min': 120, 'parcial': True, 'so_disparo': True,
-     'depois_de': 'm7reg_conferir', 'depois_de_ok': True, 'fora_motor_min': 120},
+     'depois_de': ['m7reg_conferir', 'v19s_asset'], 'depois_de_ok': True, 'fora_motor_min': 120},   # [08/12] depois da V19S
     {'id': 'm7reg_relatorio', 'nome': 'M7reg: médias por região do M0 e do M7reg em 2026 no asset (só leitura)',
      'cmd': PY + ['pesquisa/sab_v2/m7reg_sim.py', 'relatorio'], 'min': 30, 'so_disparo': True,
      'depois_de': 'm7reg_asset', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_sab_v2/M7REG_SIM.md'},
