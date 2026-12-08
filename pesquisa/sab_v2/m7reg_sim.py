@@ -458,14 +458,15 @@ def conferir_pedacos(ee, sp, reg):
 
 
 def regioes_img(ee):
-    import unicodedata
-    from validar_2026_independente import UF_REGIAO
+    # [08/12] as chaves do UF_REGIAO são minúsculas (hindcast.sem_acento); antes o nome ia com maiúsculas, nenhum estado
+    # casava e a imagem saía toda 0 (região Norte "sem pixel"). Agora usa a mesma função e trava se faltar estado.
+    from hindcast import UF_REGIAO, sem_acento
     gaul = ee.FeatureCollection('FAO/GAUL/2015/level1').filter(ee.Filter.eq('ADM0_NAME', 'Brazil'))
     nomes = gaul.aggregate_array('ADM1_NAME').getInfo()
-
-    def sem(n):
-        return unicodedata.normalize('NFKD', n).encode('ascii', 'ignore').decode()
-    cod = {n: REG.index(UF_REGIAO[sem(n)]) + 1 for n in nomes if UF_REGIAO.get(sem(n)) in REG}
+    cod = {n: REG.index(UF_REGIAO[sem_acento(n)]) + 1 for n in nomes if UF_REGIAO.get(sem_acento(n)) in REG}
+    if len(set(cod)) < 27:
+        raise SystemExit(f'Trava: só {len(set(cod))} de 27 estados casaram com uma região ({sorted(set(nomes) - set(cod))}); '
+                         'nada é gravado.')
     fc = gaul.map(lambda f: f.set('cod', ee.Dictionary(cod).get(f.get('ADM1_NAME'), 0)))
     return fc.reduceToImage(['cod'], ee.Reducer.first()).rename('regiao')
 
