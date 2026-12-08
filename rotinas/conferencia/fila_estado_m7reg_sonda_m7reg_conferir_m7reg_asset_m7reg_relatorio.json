@@ -17,10 +17,7 @@
  },
  "m7reg_asset": {
   "situacao": "rodando",
-  "tentativas": 2,
-  "inicio": "08/12 16:32",
-  "fim": "08/12 16:32",
-  "minutos": 0,
-  "codigo": 1
+  "tentativas": 3,
+  "inicio": "08/12 16:32"
  }
 }
