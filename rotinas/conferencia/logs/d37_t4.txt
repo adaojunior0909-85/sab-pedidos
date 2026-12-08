@@ -52,3 +52,43 @@ Regras: emendas 2, 4 e 6 de `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md`. Só le
 | região | Centro-Oeste | 59 (20) | |viés| % | 2.775 | 3.401 | +0.626 (-3.794 a +2.970) | 1.000 | neutro |
 | região | Centro-Oeste | 59 (20) | MAE | 41.470 | 87.994 | +46.524 (+30.560 a +54.113) | 0.024 | veto |
 | região | Centro-Oeste | 59 (20) | r | 0.563 | 0.437 | -0.126 (-0.252 a +0.013) | 0.264 | aviso |
+
+===== 08/12/2026 13:36 (Brasília), tentativa 1 =====
+código: commit 114aaa68e141b18cc8670e5c995a67ced436b81e | earthengine-api 1.7.51 | Python 3.12.16
+D37 resto sintético: ok (Lyne-Hollick: base ≤ vazão e cai nos picos; ano hidrológico out–set)
+   artefato grandes-48055665533: 370 arquivos novos de d37_resto
+   artefato grandes-48056315875: 0 arquivos novos de d37_resto
+   artefato grandes-48013418346: 0 arquivos novos de d37_resto
+   artefato grandes-47971225518: 0 arquivos novos de d37_resto
+   artefato grandes-previsao-48003364265: 0 arquivos novos de d37_resto
+   artefato grandes-47922052163: 0 arquivos novos de d37_resto
+   artefato grandes-47920370641: 0 arquivos novos de d37_resto
+   artefato grandes-47869307320: 0 arquivos novos de d37_resto
+   artefato grandes-47877786059: 0 arquivos novos de d37_resto
+   artefato grandes-47877790924: 0 arquivos novos de d37_resto
+   artefato grandes-47850742965: 0 arquivos novos de d37_resto
+   artefato grandes-47805627523: 0 arquivos novos de d37_resto
+   artefato grandes-47796942314: 0 arquivos novos de d37_resto
+   artefato grandes-47778385628: 0 arquivos novos de d37_resto
+   artefato grandes-47756136672: 0 arquivos novos de d37_resto
+   artefato grandes-47766173506: 0 arquivos novos de d37_resto
+   artefato grandes-47733981303: 0 arquivos novos de d37_resto
+   artefato grandes-47733898321: 0 arquivos novos de d37_resto
+   artefato grandes-47733914993: 0 arquivos novos de d37_resto
+   artefato grandes-47466122600: 0 arquivos novos de d37_resto
+   artefato grandes-47362870330: 0 arquivos novos de d37_resto
+   artefato grandes-47314417840: 0 arquivos novos de d37_resto
+   artefato grandes-47310399162: 0 arquivos novos de d37_resto
+   artefato grandes-47268252711: 0 arquivos novos de d37_resto
+   artefato grandes-47258501099: 0 arquivos novos de d37_resto
+   artefato grandes-47263376873: 0 arquivos novos de d37_resto
+   artefato grandes-47254660349: 0 arquivos novos de d37_resto
+   artefato grandes-47250999514: 0 arquivos novos de d37_resto
+   artefato grandes-47247836458: 0 arquivos novos de d37_resto
+   artefato grandes-47194176957: 0 arquivos novos de d37_resto
+read tcp 10.1.1.185:53644->57.150.75.161:443: read: connection timed out
+   artefato grandes-47120981491: 0 arquivos novos de d37_resto
+   artefato grandes-47064181005: 0 arquivos novos de d37_resto
+   artefato grandes-47060156492: 0 arquivos novos de d37_resto
+   artefato grandes-47039569486: 0 arquivos novos de d37_resto
+   artefato grandes-47017427013: 0 arquivos novos de d37_resto
