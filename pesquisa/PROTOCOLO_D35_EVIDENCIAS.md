@@ -414,7 +414,7 @@ muda; a K19 mostra o EQM melhorando as cinco variáveis). Valem as emendas 1, 2,
   mensal das bacias (cache da fila): fica registrado, sem rodada aqui.
 - **O que esta emenda não faz:** não grava nada, não muda a V1.8 que será gravada hoje (decisão das 10h42) nem o motor.
 
-## Emenda 9 (08/12/2026, ~15h de Brasília): V1.9 na grade (simulação e testes antes da gravação), regras fixadas antes
+## Emenda 9 (08/12/2026, ~13h50 de Brasília): V1.9 na grade (simulação e testes antes da gravação), regras fixadas antes
 
 Pedidos do responsável (08/12): "Porque não junta o 1.8 e 1.9 em uma só para corrigir tudo de uma vez?" e "Faça todos
 os testes para a gravação anterior do v2 e vamos finalizar isso hoje, caso precise de ajustes pontuais já vamos fazer

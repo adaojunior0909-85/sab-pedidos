@@ -22,9 +22,16 @@ ETAPAS = ['E0', 'E1', 'E2', 'E3', 'E4', 'E5']
 NOMES = {'E0': 'base (SAB_V1 de 2026, sem correção)', 'E1': 'precipitação', 'E2': 'radiação solar',
          'E3': 'velocidade do vento a 2 m', 'E4': 'escoamento', 'E5': 'umidade volumétrica do solo',
          'V18E': 'V1.8 estratificada (passo 3: todas as correções com o λ de cada estrato, a partir da E0)',
-         'V18S': 'V1.8 estratificada com transição suave nas divisas (D26: fator médio num disco de 1°)'}
-ANTES = {'V18E': 'E0', 'V18S': 'E0'}   # [03/12, passo 3] as rodadas estratificadas saem da E0 e são comparadas com ela
-V18 = ('V18E', 'V18S')
+         'V18S': 'V1.8 estratificada com transição suave nas divisas (D26: fator médio num disco de 1°)',
+         'V19S': 'V1.9: a V18S com a precipitação do Sul sem fator (S7) e o fator pela metade no Nordeste e Centro-Oeste (P8)'}
+ANTES = {'V18E': 'E0', 'V18S': 'E0',   # [03/12, passo 3] as rodadas estratificadas saem da E0 e são comparadas com ela
+         'V19S': 'V18S'}               # [08/12, D35 emenda 9] a V1.9 é comparada com a V1.8 (V18S)...
+FONTE_IMG = {'V18E': 'E0', 'V18S': 'E0', 'V19S': 'E0'}   # ...mas é calculada a partir da E0, como a V18S
+V18 = ('V18E', 'V18S', 'V19S')
+# [08/12, D35 emenda 9] expoente do fator diário da precipitação por região na V1.9 (f → f^e antes da transição suave);
+# região de fora = 1. 'V19_EXP_PR' (json) troca só para o ajuste pontual fixado na emenda 9 (região volta a e = 1).
+EXP_PR_V19 = json.loads(os.environ.get('V19_EXP_PR') or '{"Sul": 0.0, "Nordeste": 0.5, "Centro-Oeste": 0.5}')
+SUAVE = ('V18S', 'V19S')
 RAIO_SUAVE = 10                 # [03/12, decisão 2 do responsável, D26] pixels de 0,1° (≈ 1°), como pesquisa/d26_bordas.py
 
 
@@ -242,7 +249,7 @@ def corrigir_v18e(ee, img, info, aux):
     b = {n: img.select(n) for n in ORDEM}
     d = ymd(info)
     data_str = f'{d[:4]}-{d[4:6]}-{d[6:]}'
-    f_pr = regiao_fator(ee, {r: aux['fpr'][r][d] for r in REG})
+    f_pr = regiao_fator(ee, fatores_dia(aux['fpr'], d, aux.get('exp_pr')))
     if aux.get('terra') is not None:                     # V18S: transição suave nas divisas (D26)
         f_pr = suavizar(ee, f_pr, aux['terra'])
     b['pr_mm'] = b['pr_mm'].multiply(f_pr.subtract(1).multiply(L['pr']).add(1))
@@ -260,6 +267,12 @@ def corrigir_v18e(ee, img, info, aux):
     out = ee.Image.cat([b[n].rename(n) for n in ORDEM]).toFloat()
     return ee.Image(out.updateMask(img.select('pr_mm').mask()).copyProperties(img)
                     .set('system:time_start', img.get('system:time_start')))
+
+
+def fatores_dia(fpr, d, expo=None):
+    """[08/12, D35 emenda 9] Fator da precipitação de cada região no dia d, elevado ao expoente da região (V1.9)."""
+    expo = expo or {}
+    return {r: float(fpr[r][d]) ** float(expo.get(r, 1.0)) for r in REG}
 
 
 def aplicar(ee, img, etapa, info, aux):
@@ -326,7 +339,9 @@ def montar_aux(ee, etapa, dias):
             aux.update(montar_aux(ee, e, dias))
         dec, cli = decisao_v18(), clima_img(ee)
         aux['lam'] = {v: lam_img(ee, dec[v], cli) for v in ('pr', 'rs', 'u2', 'esc', 'solo')}
-        if etapa == 'V18S':                              # [03/12, D26] fatores por região com transição suave
+        if etapa == 'V19S':                              # [08/12, D35 emenda 9]
+            aux['exp_pr'] = dict(EXP_PR_V19)
+        if etapa in SUAVE:                               # [03/12, D26] fatores por região com transição suave
             aux['terra'] = terra_img(ee)
             aux['f_rs'] = suavizar(ee, aux['f_rs'], aux['terra'])
             aux['f_u2'] = suavizar(ee, aux['f_u2'], aux['terra'])
@@ -441,6 +456,7 @@ def exportar(etapa):
     garantir(ee, col, 'IMAGE_COLLECTION')
     dias = dias_congelados(ee)
     ant = anterior(etapa)
+    ant = FONTE_IMG.get(etapa, ant)                      # [08/12] a V19S sai da E0 (compara com a V18S nos testes)
     if etapa != 'E0':
         apagar_antigos(ee, col)
         prontos_ant = existentes(ee, f'{SIM}/{ant}')
@@ -484,7 +500,8 @@ def exportar(etapa):
                     .set('system:time_start', img.get('system:time_start'))
             else:
                 img = aplicar(ee, ee.Image(f'{SIM}/{ant}/{x["id"]}'), etapa, x, aux)
-            img = ee.Image(img).set({'etapa': etapa, 'etapa_nome': NOMES[etapa], 'simulacao': 'D34', 'ids': IDS_OK})
+            img = ee.Image(img).set({'etapa': etapa, 'etapa_nome': NOMES[etapa], 'simulacao': 'D34', 'ids': IDS_OK,
+                                     **({'exp_pr': json.dumps(aux['exp_pr'], sort_keys=True)} if 'exp_pr' in aux else {})})
             ee.batch.Export.image.toAsset(image=img, description=desc, assetId=destino_ok(f'{col}/{x["id"]}'),
                                           region=regiao, crs='EPSG:4326', crsTransform=TRANSFORM, maxPixels=1e13).start()
             enviados += 1
@@ -515,6 +532,14 @@ def sintetico():
             assert abs(s[s.index.month == m].mean() / alvo - 1) < 0.01, (reg, m)
         assert np.abs(np.diff(np.log(s.to_numpy()))).max() < 0.02, reg       # sem salto > 2% de um dia para o outro
     assert ymd({'id': '26_01_01'}) == '20260101' and ymd('20261231') == '20261231'
+    # [08/12, D35 emenda 9] V1.9: Sul sem fator, Nordeste e Centro-Oeste com a raiz do fator, o resto igual à V1.8
+    d0 = '20260115'
+    fv = fatores_dia(f, d0, EXP_PR_V19)
+    assert fv['Sul'] == 1.0 and fv['Norte'] == f['Norte'][d0] == 1.0 and fv['Sudeste'] == 1.0, fv
+    for r in ('Nordeste', 'Centro-Oeste'):
+        assert abs(fv[r] - f[r][d0] ** 0.5) < 1e-12 and abs(fv[r] ** 2 - f[r][d0]) < 1e-9, (r, fv[r], f[r][d0])
+    assert fatores_dia(f, d0) == {r: f[r][d0] for r in REG}                  # sem expoente = V1.8
+    assert anterior('V19S') == 'V18S' and FONTE_IMG['V19S'] == 'E0' and 'V19S' in V18 and 'V19S' in SUAVE
     arq = os.path.join(SAIDA, 'dias.json')
     if os.path.exists(arq):                                                  # cada dia congelado acha o seu fator
         dias = json.load(open(arq))
@@ -532,5 +557,7 @@ if __name__ == '__main__':
             ensaio(['V18E'])
         elif sys.argv[1] == 'ensaio_v18s':
             ensaio(['V18S'])
+        elif sys.argv[1] == 'ensaio_v19s':
+            ensaio(['V19S'])
         else:
             exportar(sys.argv[1])

@@ -491,6 +491,23 @@ TAREFAS += [
     {'id': 'v18d_rodar', 'nome': 'V1.8 diária: troca dos dias novos no SAB_V1 (só com o "pode gravar")',
      'cmd': PY + ['rotinas/gravacao/v18_diario.py', 'rodar'], 'min': 120, 'parcial': True, 'so_disparo': True,
      'fora_motor_min': 120, 'resultado': 'rotinas/gravacao/GRAVAR_V18.md'},
+    # [08/12 ~14h, D35 emenda 9; "Faça todos os testes para a gravação anterior do v2 e vamos finalizar isso hoje"]
+    # V1.9 = V18S com a precipitação do Sul sem fator (S7) e o fator pela metade no NE e CO (P8). Grava SÓ no
+    # SAB_SIM/V19S; sem_vez para não esperar o D37 (o D37 só lê; a V19S só escreve no SAB_SIM).
+    {'id': 'v19s_ensaio', 'nome': 'V1.9: ensaio (2 dias em SAB_SIM/ENSAIO; só SAB_SIM)',
+     'cmd': PY + ['pesquisa/cascata/sim.py', 'ensaio_v19s'], 'min': 45, 'parcial': True, 'so_disparo': True, 'sem_vez': True},
+    {'id': 'v19s_asset', 'nome': 'V1.9: todos os dias de 2026 em SAB_SIM/V19S (a partir da E0; só SAB_SIM)',
+     'cmd': PY + ['pesquisa/cascata/sim.py', 'V19S'], 'min': 120, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
+     'depois_de': 'v19s_ensaio', 'depois_de_ok': True},
+    {'id': 'v19s_tecnica', 'nome': 'V1.9: conferência técnica V19S × V18S × E0 (emenda 9; só lê)',
+     'cmd': PY + ['pesquisa/cascata/v19.py', 'tecnica'], 'min': 60, 'so_disparo': True, 'sem_vez': True,
+     'depois_de': 'v19s_asset', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19_TECNICA.md'},
+    {'id': 'v19s_testes', 'nome': 'V1.9: testes da cascata contra a V1.8 (quadro do D35, degraus; só lê)',
+     'cmd': PY + ['pesquisa/cascata/testes.py', 'V19S'], 'min': 150, 'so_disparo': True, 'sem_vez': True,
+     'depois_de': 'v19s_tecnica', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19S.md'},
+    {'id': 'v19s_decisao', 'nome': 'V1.9: decisão pela regra da emenda 9 (V1.8 → V1.9 por região; só lê)',
+     'cmd': PY + ['pesquisa/cascata/v19.py', 'estatistica'], 'min': 150, 'so_disparo': True, 'sem_vez': True,
+     'depois_de': 'v19s_testes', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19_DECISAO.md'},
     # [06/12 ~16h20, "faça todos os testes antes para aprovar a versão 2 do sab" do responsável] D37: teste de aprovação
     # do SAB_V2 (pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md, fixado antes, commit 3e44e39). Só leitura: usa os artefatos
     # do D24/D17, nada no Earth Engine. A parte local (escoamento, ET real, solo) já rodou no contêiner.
