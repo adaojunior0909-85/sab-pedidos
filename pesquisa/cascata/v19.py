@@ -21,6 +21,8 @@ for p in (AQUI, PESQ, RAIZ, os.path.join(PESQ, 'escoamento'), os.path.join(PESQ,
 import sim as S  # noqa: E402
 
 SAIDA = S.SAIDA
+ETAPA = os.environ.get('V19_ETAPA', 'V19S')          # [08/12, emenda 10] V19T: a V1.9 com os tratamentos individuais
+PREF = 'V19' if ETAPA == 'V19S' else 'V19T'           # prefixo dos arquivos de saída
 BRT = timezone(timedelta(hours=-3))
 TOL_T1, TOL_T2, INTERIOR = 1e-3, 1e-3, 1e-4
 MIN_PIX, MIN_OK = 50, 0.99
@@ -123,16 +125,27 @@ def dias_teste():
     return [por_mes[m] for m in sorted(por_mes)]
 
 
-def avaliar_t2(df, fpr, d, expo):
-    """df: e0, v18, v19, reg (1..5 na ordem de S.UFS). Por região: pixels longe das divisas e % com V19 ÷ E0 = f^e."""
+def avaliar_t2(df, fpr, d, expo, trat=None):
+    """df: e0, v18, v19, reg (1..5 na ordem de S.UFS) e, na V19T, cli (clima 0..4). Por região: pixels longe das
+    divisas e % com V19 ÷ E0 = a conta (f^e; na V19T, com o tratamento da célula: μ, fator da V1.8 ou garoa)."""
     nomes = list(S.UFS)
     df = df[(df.e0 >= 0.5) & (df.reg >= 1)].copy()
     df['regiao'] = [nomes[int(k) - 1] for k in df.reg]
     df['f'] = [fpr[r][d] for r in df.regiao]
     df['fe'] = [fpr[r][d] ** expo.get(r, 1.0) for r in df.regiao]
-    dentro = df[(df.v18 / df.e0 - df.f).abs() <= INTERIOR * np.maximum(1, df.f)]
-    ok = (dentro.v19 / dentro.e0 - dentro.fe).abs() <= TOL_T2
-    return {r: (int((dentro.regiao == r).sum()), int(ok[dentro.regiao == r].sum())) for r in nomes}
+    esperado = df.e0 * df.fe
+    if trat:
+        cel = [S.CODIGO_REG[r] * 10 + int(c) for r, c in zip(df.regiao, df.get('cli', pd.Series(-1, index=df.index)))]
+        mu = np.array([trat['mu_pr'].get(c, 1.0) for c in cel])
+        v18 = np.array([c in trat['v18_pr'] for c in cel])
+        gt = np.array([trat['garoa_t'].get(c, -1.0) for c in cel])
+        gk = np.array([trat['garoa_k'].get(c, 1.0) for c in cel])
+        esperado = np.where(v18, df.e0 * df.f, df.e0 * df.fe.to_numpy() ** mu)
+        esperado = np.where(gt > 0, np.where(esperado < gt, 0.0, esperado * gk), esperado)
+        esperado = pd.Series(esperado, index=df.index)
+    dentro = (df.v18 / df.e0 - df.f).abs() <= INTERIOR * np.maximum(1, df.f)
+    ok = (df.v19 / df.e0 - esperado / df.e0).abs() <= TOL_T2          # a regra da emenda 9: na razão ao E0
+    return {r: (int((dentro & (df.regiao == r)).sum()), int((ok & dentro & (df.regiao == r)).sum())) for r in nomes}
 
 
 def tecnica():
@@ -141,12 +154,18 @@ def tecnica():
     expo = dict(S.EXP_PR_V19)
     fpr = S.fatores_pr_diarios()
     geo = ee.FeatureCollection('FAO/GAUL/2015/level0').filter(ee.Filter.eq('ADM0_NAME', 'Brazil')).geometry()
-    iguais = [b for b in S.ORDEM if b not in ('pr_mm', 'runoff_sup_mm', 'runoff_sub_mm')]
+    iguais = [b for b in S.ORDEM if b not in ('pr_mm', 'runoff_sup_mm', 'runoff_sub_mm')
+              + (('u2', 'et_potencial') if ETAPA == 'V19T' else ())]
     reg = T.grade_regiao(ee)
+    trat, cli = None, None
+    if ETAPA == 'V19T':
+        arq = os.path.join(SAIDA, 'V19_TRATAMENTOS.json')
+        trat = S.tratamentos_tab(json.load(open(arq))['aceitos'] if os.path.exists(arq) else [])
+        cli = S.clima_img(ee).rename('cli')
     t1, t3, cont = {}, {}, {r: [0, 0] for r in S.UFS}
     for x in dias_teste():
         i, d = x['id'], S.ymd(x)
-        e0, v18, v19 = (ee.Image(f'{S.SIM}/{e}/{i}') for e in ('E0', 'V18S', 'V19S'))
+        e0, v18, v19 = (ee.Image(f'{S.SIM}/{e}/{i}') for e in ('E0', 'V18S', ETAPA))
         prop = v19.get('exp_pr').getInfo()
         if prop and json.loads(prop) != expo:
             raise RuntimeError(f'V19S/{i} foi feita com outro expoente ({prop}); esperado {expo}')
@@ -157,10 +176,10 @@ def tecnica():
             ee.Reducer.sum(), geo, crs='EPSG:4326', crsTransform=S.TRANSFORM, maxPixels=1e10, tileScale=4).getInfo()
         t3[i] = (cnt['a'], cnt['b'])
         img = ee.Image.cat(e0.select('pr_mm').rename('e0'), v18.select('pr_mm').rename('v18'),
-                           v19.select('pr_mm').rename('v19'), reg)
+                           v19.select('pr_mm').rename('v19'), reg, *([cli] if cli is not None else []))
         amostra = img.sample(region=geo, scale=11132, numPixels=5000, seed=SEMENTE, geometries=False).getInfo()
         df = pd.DataFrame([f['properties'] for f in amostra['features']])
-        for r, (n_, ok_) in avaliar_t2(df, fpr, d, expo).items():
+        for r, (n_, ok_) in avaliar_t2(df, fpr, d, expo, trat).items():
             cont[r][0] += n_
             cont[r][1] += ok_
         print(f'   {i}: T1 maior diferença {t1[i]:.2e}; T3 pixels {t3[i][0]:.0f} × {t3[i][1]:.0f}; amostra {len(df)}', flush=True)
@@ -168,10 +187,10 @@ def tecnica():
     ok3 = all(abs(a - b) < 0.5 for a, b in t3.values())
     ok2 = all(n_ >= MIN_PIX and ok_ >= MIN_OK * n_ for n_, ok_ in cont.values())
     passou = ok1 and ok2 and ok3
-    L = [f'# V1.9 (SAB_SIM/V19S): conferência técnica ({agora()}, Brasília)', '',
+    L = [f'# V1.9 (SAB_SIM/{ETAPA}): conferência técnica ({agora()}, Brasília)', '',
          'Regras fixadas antes (D35, emenda 9). Só leitura. Expoente do fator da precipitação usado: '
          + ', '.join(f'{r} {e:g}' for r, e in expo.items()) + ' (as outras regiões: 1).', '',
-         f'- **T1** (bandas que não dependem da precipitação iguais à V18S, ≤ {TOL_T1}): {"ok" if ok1 else "FALHOU"}; '
+         f'- **T1** (bandas que não dependem da precipitação{" nem do vento" if ETAPA == "V19T" else ""} iguais à V18S, ≤ {TOL_T1}): {"ok" if ok1 else "FALHOU"}; '
          f'maior diferença {max(t1.values()):.2e} em {len(t1)} dias.',
          f'- **T2** (longe das divisas, com E0 ≥ 0,5 mm: V19S ÷ E0 = f^e a {TOL_T2}; ≥ 99% e ≥ {MIN_PIX} pixels por região): '
          f'{"ok" if ok2 else "FALHOU"}.',
@@ -180,9 +199,9 @@ def tecnica():
     for r, (n_, ok_) in cont.items():
         L.append(f'| {r} | {expo.get(r, 1.0):g} | {n_} | {ok_} | {100 * ok_ / n_ if n_ else 0:.2f}% |')
     L += ['', f'**Resultado: {"PASSOU" if passou else "NÃO PASSOU (parar e consertar a conta)"}.**', '']
-    open(os.path.join(SAIDA, 'V19_TECNICA.md'), 'w', encoding='utf-8').write('\n'.join(L))
+    open(os.path.join(SAIDA, f'{PREF}_TECNICA.md'), 'w', encoding='utf-8').write('\n'.join(L))
     json.dump({'passou': passou, 't1': t1, 't3': t3, 't2': cont, 'expo': expo},
-              open(os.path.join(SAIDA, 'V19_TECNICA.json'), 'w'), indent=1)
+              open(os.path.join(SAIDA, f'{PREF}_TECNICA.json'), 'w'), indent=1)
     print('\n'.join(L), flush=True)
     return 0 if passou else 1
 
@@ -197,13 +216,13 @@ def pares_de(etapa):
 
 def estatistica():
     import metricas as M
-    if not os.path.exists(os.path.join(SAIDA, 'V19S.md')):
-        print('Falta V19S.md (testes da V19S): a decisão espera.', flush=True)
+    if not os.path.exists(os.path.join(SAIDA, f'{ETAPA}.md')):
+        print(f'Falta {ETAPA}.md (testes da {ETAPA}): a decisão espera.', flush=True)
         raise SystemExit(3)
-    tec = os.path.join(SAIDA, 'V19_TECNICA.json')
+    tec = os.path.join(SAIDA, f'{PREF}_TECNICA.json')
     if not os.path.exists(tec) or not json.load(open(tec))['passou']:
         raise SystemExit('A conferência técnica da V19S não passou (ou não rodou): sem decisão estatística.')
-    P18, P19 = pares_de('V18S'), pares_de('V19S')
+    P18, P19 = pares_de('V18S'), pares_de(ETAPA)
     linhas, leitura = [], []
     for fonte in ('auto', 'ana', 'conv', 'bacias'):
         var = 'esc' if fonte == 'bacias' else 'pr'
@@ -231,7 +250,7 @@ def estatistica():
     dec, guarda = decidir(linhas)
     expo = dict(S.EXP_PR_V19)
     ajuste = {r: 1.0 for r, (ok, _) in dec.items() if not ok}
-    L = [f'# V1.9 × V1.8 (2026, dias ERA5): decisão pela regra da emenda 9 do D35 ({agora()}, Brasília)', '',
+    L = [f'# V1.9 ({ETAPA}) × V1.8 (2026, dias ERA5): decisão pela regra da emenda 9 do D35 ({agora()}, Brasília)', '',
          'Regras fixadas antes de rodar (D35, emenda 9; classes e margens do D38: |viés| 3 pontos, MAE 0,1 mm/dia). '
          'Mudança = mediana V1.9 − mediana V1.8 por estação (mesmos pares), IC 95% por bootstrap de blocos de 2°. '
          'Negativo = o erro caiu. Nada é gravado.', '',
@@ -260,10 +279,10 @@ def estatistica():
         L.append(f"| {r['lugar']} | {NOME_F[r['fonte']]} | {r['versao']} | {r['n_est']} | {r['n_pares']} | {r['vies_pct']:+.1f}% | "
                  f"{f(r['abs_vies_med'], 1)}% | {f(r['mae'])} | {f(r['rmse'])} | {f(r['r'])} | {f(r['kge'])} | {f(r['nse'])} |")
     L.append('')
-    open(os.path.join(SAIDA, 'V19_DECISAO.md'), 'w', encoding='utf-8').write('\n'.join(L))
-    pd.DataFrame(linhas).to_csv(os.path.join(SAIDA, 'V19_QUADRO.csv'), index=False)
+    open(os.path.join(SAIDA, f'{PREF}_DECISAO.md'), 'w', encoding='utf-8').write('\n'.join(L))
+    pd.DataFrame(linhas).to_csv(os.path.join(SAIDA, f'{PREF}_QUADRO.csv'), index=False)
     json.dump({'regioes': {r: ok for r, (ok, _) in dec.items()}, 'guarda': guarda, 'expo': expo, 'ajuste': ajuste,
-               'passou': bool(guarda and not ajuste)}, open(os.path.join(SAIDA, 'V19_DECISAO.json'), 'w'), indent=1)
+               'passou': bool(guarda and not ajuste)}, open(os.path.join(SAIDA, f'{PREF}_DECISAO.json'), 'w'), indent=1)
     print('\n'.join(L[:20]), flush=True)
     return 0
 
@@ -325,10 +344,21 @@ def sintetico():
     df.loc[4, 'v19'] = df.loc[4, 'v18']                      # Sul ainda com o fator da V1.8: erro de conta
     assert avaliar_t2(df, fpr, '20260115', expo)['Sul'] == (1, 0)
     assert ordem == S.REG, ordem
+    # V19T: célula Sul × úmido (clima 3) com μ = 0,5 no fator da V1.9 (no Sul o fator da V1.9 é 1: fica igual)
+    tr = S.tratamentos_tab([{'regiao': 'Nordeste', 'clima': 'úmido', 'var': 'pr', 'param': ['mu', 0.5]},
+                            {'regiao': 'Centro-Oeste', 'clima': 'úmido', 'var': 'pr', 'param': ['garoa', [3.0, 1.1]]}])
+    dt = pd.DataFrame({'e0': [2.0, 2.0, 2.0], 'reg': [2, 3, 3], 'cli': [3, 3, 1]})
+    dt['v18'] = dt.e0 * [1.21, 1.44, 1.44]
+    dt['v19'] = [2.0 * 1.21 ** 0.25, 0.0, 2.0 * 1.2]                     # NE μ 0,5 de √f; CO úmido: 2,4 < 3 → 0
+    c2 = avaliar_t2(dt, fpr, '20260115', expo, tr)
+    assert c2['Nordeste'] == (1, 1) and c2['Centro-Oeste'] == (2, 2), c2
     print('✅ teste sintético da V1.9 (v19.py): ok (métricas por estação, IC por blocos, classes do D38, decisão, T2)', flush=True)
 
 
 if __name__ == '__main__':
     sintetico()
+    if ETAPA == 'V19T' and S.sem_tratamentos():
+        print('V19T: nenhum tratamento aceito na emenda 10; nada a conferir (a V1.9 é a V19S).', flush=True)
+        sys.exit(0)
     if os.environ.get('V19_SINTETICO') != '1':
         sys.exit({'tecnica': tecnica, 'estatistica': estatistica}[sys.argv[1]]())

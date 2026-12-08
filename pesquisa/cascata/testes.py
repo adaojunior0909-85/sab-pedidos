@@ -28,7 +28,8 @@ SAIDA = os.path.join(S.SAIDA, 'ensaio') if ENSAIO else S.SAIDA
 ALVO = {'E1': ['pr'], 'E2': ['rs', 'eto'], 'E3': ['u2', 'eto'], 'E4': ['esc'], 'E5': ['solo'],
         'V18E': ['pr', 'rs', 'u2', 'eto', 'esc', 'solo'],
         'V18S': ['pr', 'rs', 'u2', 'eto', 'esc', 'solo'],
-        'V19S': ['pr', 'esc']}   # [08/12, D35 emenda 9] V1.9 comparada com a V1.8 (V18S): só a precipitação e o escoamento mudam   # [03/12, D26] V18E com transição suave nas divisas   # [03/12, passo 3] comparada com a E0
+        'V19S': ['pr', 'esc'],
+        'V19T': ['pr', 'u2', 'eto', 'esc']}   # [08/12, emenda 10] V1.9 com os tratamentos individuais   # [08/12, D35 emenda 9] V1.9 comparada com a V1.8 (V18S): só a precipitação e o escoamento mudam   # [03/12, D26] V18E com transição suave nas divisas   # [03/12, passo 3] comparada com a E0
 NOME_VAR = {'pr': 'precipitação', 'rs': 'radiação solar', 'u2': 'velocidade do vento a 2 m',
             'eto': 'evapotranspiração de referência', 'esc': 'escoamento (superficial + subsuperficial)',
             'solo': 'umidade volumétrica do solo (0–5 cm)'}
@@ -601,7 +602,7 @@ def escrever_vereditos():
     V = ['# D34/D35: fichas da cascata (2026; simulação, nada no SAB_V1)', '',
          'Uma ficha por etapa: em quantos estratos cada variável melhora ou piora, o pior caso, quantos pontos melhoram e '
          'pioram e a mudança do conjunto com intervalo de confiança. O detalhe está em `E<k>.md`.', '']
-    for e in S.ETAPAS[1:] + ['V18E', 'V18S', 'V19S']:
+    for e in S.ETAPAS[1:] + ['V18E', 'V18S', 'V19S', 'V19T']:
         arq = os.path.join(SAIDA, f'{e}.md')
         if os.path.exists(arq):
             t = open(arq, encoding='utf-8').read()
@@ -676,4 +677,7 @@ if __name__ == '__main__':
     sintetico()
     if os.environ.get('CASCATA_SINTETICO') != '1':
         e = sys.argv[1]
+        if e == 'V19T' and S.sem_tratamentos():
+            print('V19T: nenhum tratamento aceito na emenda 10; sem testes (a V1.9 é a V19S).', flush=True)
+            raise SystemExit(0)
         relatar(e, *medir_etapa(e))

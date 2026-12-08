@@ -511,6 +511,27 @@ TAREFAS += [
     {'id': 'v19s_decisao', 'nome': 'V1.9: decisão pela regra da emenda 9 (V1.8 → V1.9 por região; só lê)',
      'cmd': PY + ['pesquisa/cascata/v19.py', 'estatistica'], 'min': 150, 'so_disparo': True, 'sem_vez': True,
      'depois_de': 'v19s_testes', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19_DECISAO.md'},
+    # [08/12 ~14h, D35 emenda 10; "Aonde piora vamos tratar de forma individual conforme a literatura..."] onde a V1.9
+    # ainda piora: tratamento por célula região × clima (só lê); os aceitos vão juntos à SAB_SIM/V19T (só SAB_SIM).
+    {'id': 'v19_trat', 'nome': 'V1.9: onde ainda piora e o tratamento individual (emenda 10; só lê)',
+     'cmd': PY + ['pesquisa/cascata/v19_trat.py'], 'min': 150, 'so_disparo': True, 'sem_vez': True,
+     'depois_de': 'v19s_decisao', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19_TRATAMENTOS.md'},
+    {'id': 'v19t_ensaio', 'nome': 'V1.9 tratada: ensaio (2 dias em SAB_SIM/ENSAIO)',
+     'cmd': PY + ['pesquisa/cascata/sim.py', 'ensaio_v19t'], 'min': 45, 'parcial': True, 'so_disparo': True,
+     'sem_vez': True, 'depois_de': 'v19_trat', 'depois_de_ok': True},
+    {'id': 'v19t_asset', 'nome': 'V1.9 tratada: todos os dias de 2026 em SAB_SIM/V19T (só SAB_SIM)',
+     'cmd': PY + ['pesquisa/cascata/sim.py', 'V19T'], 'min': 120, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
+     'depois_de': 'v19t_ensaio', 'depois_de_ok': True},
+    {'id': 'v19t_tecnica', 'nome': 'V1.9 tratada: conferência técnica (só lê)',
+     'cmd': PY + ['pesquisa/cascata/v19.py', 'tecnica'], 'env': {'V19_ETAPA': 'V19T'}, 'min': 60, 'so_disparo': True,
+     'sem_vez': True, 'depois_de': 'v19t_asset', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19T_TECNICA.md'},
+    {'id': 'v19t_testes', 'nome': 'V1.9 tratada: testes da cascata contra a V1.8 (só lê)',
+     'cmd': PY + ['pesquisa/cascata/testes.py', 'V19T'], 'min': 150, 'so_disparo': True, 'sem_vez': True,
+     'depois_de': 'v19t_tecnica', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19T.md'},
+    {'id': 'v19t_decisao', 'nome': 'V1.9 tratada: decisão pela regra da emenda 9 (só lê)',
+     'cmd': PY + ['pesquisa/cascata/v19.py', 'estatistica'], 'env': {'V19_ETAPA': 'V19T'}, 'min': 150,
+     'so_disparo': True, 'sem_vez': True, 'depois_de': 'v19t_testes', 'depois_de_ok': True,
+     'resultado': 'pesquisa/resultados_cascata/V19T_DECISAO.md'},
     # [08/12, D35 emenda 9] GRAVAÇÃO DA V1.9 (mesmo caminho da V1.8, GRAVAR_VERSAO=V1.9). O ensaio só lê; backup, troca e
     # V1.9 diária PARAM sozinhos sem "pode gravar" em rotinas/gravacao/AUTORIZACAO_GRAVAR_V19.txt (e _V19_DIARIO.txt) e
     # sem o motor aceitando 'V1.9'. Desfazer: gravar_v18.py voltar com GRAVAR_VERSAO=V1.9 (volta à V1.8).

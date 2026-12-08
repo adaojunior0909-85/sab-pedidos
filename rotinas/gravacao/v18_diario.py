@@ -91,6 +91,8 @@ def montar_aux(ee, origens, base, expo=None):
     aux['f_u2'] = S.suavizar(ee, aux['f_u2'], aux['terra'])
     if expo:
         aux['exp_pr'] = dict(expo)
+    if G.SIM_NOME == 'V19T':                     # [08/12, emenda 10] os tratamentos aprovados por célula, como a V19T
+        aux.update(S.tratamentos_img(ee, cli))
     return aux, dias
 
 

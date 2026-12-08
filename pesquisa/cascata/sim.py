@@ -23,15 +23,16 @@ NOMES = {'E0': 'base (SAB_V1 de 2026, sem correção)', 'E1': 'precipitação', 
          'E3': 'velocidade do vento a 2 m', 'E4': 'escoamento', 'E5': 'umidade volumétrica do solo',
          'V18E': 'V1.8 estratificada (passo 3: todas as correções com o λ de cada estrato, a partir da E0)',
          'V18S': 'V1.8 estratificada com transição suave nas divisas (D26: fator médio num disco de 1°)',
-         'V19S': 'V1.9: a V18S com a precipitação do Sul sem fator (S7) e o fator pela metade no Nordeste e Centro-Oeste (P8)'}
+         'V19S': 'V1.9: a V18S com a precipitação do Sul sem fator (S7) e o fator pela metade no Nordeste e Centro-Oeste (P8)',
+         'V19T': 'V1.9 com os tratamentos individuais aprovados onde ainda piorava (D35, emenda 10)'}
 ANTES = {'V18E': 'E0', 'V18S': 'E0',   # [03/12, passo 3] as rodadas estratificadas saem da E0 e são comparadas com ela
-         'V19S': 'V18S'}               # [08/12, D35 emenda 9] a V1.9 é comparada com a V1.8 (V18S)...
-FONTE_IMG = {'V18E': 'E0', 'V18S': 'E0', 'V19S': 'E0'}   # ...mas é calculada a partir da E0, como a V18S
-V18 = ('V18E', 'V18S', 'V19S')
+         'V19S': 'V18S', 'V19T': 'V18S'}   # [08/12, D35 emendas 9 e 10] a V1.9 é comparada com a V1.8 (V18S)...
+FONTE_IMG = {'V18E': 'E0', 'V18S': 'E0', 'V19S': 'E0', 'V19T': 'E0'}   # ...mas é calculada a partir da E0, como a V18S
+V18 = ('V18E', 'V18S', 'V19S', 'V19T')
 # [08/12, D35 emenda 9] expoente do fator diário da precipitação por região na V1.9 (f → f^e antes da transição suave);
 # região de fora = 1. 'V19_EXP_PR' (json) troca só para o ajuste pontual fixado na emenda 9 (região volta a e = 1).
 EXP_PR_V19 = json.loads(os.environ.get('V19_EXP_PR') or '{"Sul": 0.0, "Nordeste": 0.5, "Centro-Oeste": 0.5}')
-SUAVE = ('V18S', 'V19S')
+SUAVE = ('V18S', 'V19S', 'V19T')
 RAIO_SUAVE = 10                 # [03/12, decisão 2 do responsável, D26] pixels de 0,1° (≈ 1°), como pesquisa/d26_bordas.py
 
 
@@ -41,6 +42,7 @@ def anterior(etapa):
     k = ETAPAS.index(etapa)
     return ETAPAS[k - 1] if k >= 1 else None
 REG = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul']
+CODIGO_REG = {r: k + 2 for k, r in enumerate(REG)}     # [08/12, emenda 10] célula = código da região × 10 + clima (fora = 1)
 UFS = {'Norte': ['Acre', 'Amapa', 'Amazonas', 'Para', 'Rondonia', 'Roraima', 'Tocantins'],
        'Nordeste': ['Alagoas', 'Bahia', 'Ceara', 'Maranhao', 'Paraiba', 'Pernambuco', 'Piaui', 'Rio Grande Do Norte', 'Sergipe'],
        'Centro-Oeste': ['Distrito Federal', 'Goias', 'Mato Grosso', 'Mato Grosso Do Sul'],
@@ -252,21 +254,71 @@ def corrigir_v18e(ee, img, info, aux):
     f_pr = regiao_fator(ee, fatores_dia(aux['fpr'], d, aux.get('exp_pr')))
     if aux.get('terra') is not None:                     # V18S: transição suave nas divisas (D26)
         f_pr = suavizar(ee, f_pr, aux['terra'])
+    f_u2 = aux['f_u2']
+    if 'mu_pr' in aux:                                   # [08/12, emenda 10] V19T: tratamentos por célula
+        f18 = regiao_fator(ee, fatores_dia(aux['fpr'], d))
+        if aux.get('terra') is not None:
+            f18 = suavizar(ee, f18, aux['terra'])
+        f_pr = f_pr.pow(aux['mu_pr']).where(aux['v18_pr'].eq(1), f18)
+        f_u2 = f_u2.pow(aux['mu_u2'])
     b['pr_mm'] = b['pr_mm'].multiply(f_pr.subtract(1).multiply(L['pr']).add(1))
+    if 'garoa_t' in aux:                                 # LOCI (Schmidli et al., 2006): limiar e fator por célula
+        gt, pr0 = aux['garoa_t'], b['pr_mm']
+        b['pr_mm'] = pr0.where(gt.gt(0).And(pr0.lt(gt)), 0).where(gt.gt(0).And(pr0.gte(gt)), pr0.multiply(aux['garoa_k']))
     b['rs'] = b['rs'].multiply(aux['f_rs'].subtract(1).multiply(L['rs']).add(1))
-    b['u2'] = b['u2'].multiply(aux['f_u2'].subtract(1).multiply(L['u2']).add(1))
+    b['u2'] = b['u2'].multiply(f_u2.subtract(1).multiply(L['u2']).add(1))
     b['et_potencial'] = eto_pm(ee, b['tmax_C'], b['tmin_C'], b['RH'], b['u2'], b['rs'], data_str, aux['elev'])
     # [03/12 05h40] copyProperties devolve ee.Element (sem .select): sem o ee.Image(...) o corrigir(..., 'E4') quebrava
     meio = ee.Image(ee.Image.cat([b[n].rename(n) for n in ORDEM]).toFloat().copyProperties(img)
                     .set('system:time_start', img.get('system:time_start')))
     e4 = ee.Image(corrigir(ee, meio, 'E4', info, aux))       # [03/12 05h50] corrigir devolve ee.Element (copyProperties)
+    l_esc = L['esc'].multiply(aux['mu_esc']) if 'mu_esc' in aux else L['esc']   # [08/12, emenda 10]
     for n in ('runoff_sup_mm', 'runoff_sub_mm'):
-        b[n] = b[n].multiply(ee.Image(1).subtract(L['esc'])).add(e4.select(n).multiply(L['esc']))
+        b[n] = b[n].multiply(ee.Image(1).subtract(l_esc)).add(e4.select(n).multiply(l_esc))
     sm = 'soil_moisture_0_5cm_m3_m3'
     b[sm] = b[sm].multiply(ee.Image(1).subtract(L['solo'])).add(b[sm].min(aux['poro']).multiply(L['solo']))
     out = ee.Image.cat([b[n].rename(n) for n in ORDEM]).toFloat()
     return ee.Image(out.updateMask(img.select('pr_mm').mask()).copyProperties(img)
                     .set('system:time_start', img.get('system:time_start')))
+
+
+def celula_img(ee, cli):
+    """[08/12, emenda 10] Código da célula região × clima de cada pixel: (2..6) × 10 + clima (0..4); fora: 1×10 + clima."""
+    return regiao_fator(ee, CODIGO_REG).multiply(10).add(cli).round().toInt()
+
+
+def tratamentos_tab(aceitos):
+    """Da lista de tratamentos aceitos (V19_TRATAMENTOS.json) às tabelas célula → parâmetro (puro; testado)."""
+    import estratos as X
+    t = {'mu_pr': {}, 'v18_pr': {}, 'garoa_t': {}, 'garoa_k': {}, 'mu_u2': {}, 'mu_esc': {}}
+    for a in aceitos:
+        cel = CODIGO_REG[a['regiao']] * 10 + X.CLIMAS.index(a['clima'])
+        tipo, p = a['param']
+        if a['var'] == 'pr' and tipo == 'mu':
+            t['mu_pr'][cel] = float(p)
+        elif a['var'] == 'pr' and tipo == 'v18':
+            t['v18_pr'][cel] = 1.0
+        elif a['var'] == 'pr' and tipo == 'garoa':
+            t['garoa_t'][cel], t['garoa_k'][cel] = float(p[0]), float(p[1])
+        elif a['var'] in ('u2', 'esc') and tipo == 'mu':
+            t[f'mu_{a["var"]}'][cel] = float(p)
+    return t
+
+
+def tratamentos_img(ee, cli):
+    arq = os.path.join(SAIDA, 'V19_TRATAMENTOS.json')
+    aceitos = json.load(open(arq))['aceitos'] if os.path.exists(arq) else []
+    t = tratamentos_tab(aceitos)
+    cel = celula_img(ee, cli)
+    padrao = {'mu_pr': 1.0, 'v18_pr': 0.0, 'garoa_t': -1.0, 'garoa_k': 1.0, 'mu_u2': 1.0, 'mu_esc': 1.0}
+    out = {}
+    for k, tab in t.items():
+        if tab:
+            out[k] = cel.remap(list(tab), list(tab.values()), padrao[k]).toFloat()
+        else:
+            out[k] = ee.Image.constant(padrao[k]).toFloat()
+    out['tratamentos'] = aceitos
+    return out
 
 
 def fatores_dia(fpr, d, expo=None):
@@ -339,8 +391,10 @@ def montar_aux(ee, etapa, dias):
             aux.update(montar_aux(ee, e, dias))
         dec, cli = decisao_v18(), clima_img(ee)
         aux['lam'] = {v: lam_img(ee, dec[v], cli) for v in ('pr', 'rs', 'u2', 'esc', 'solo')}
-        if etapa == 'V19S':                              # [08/12, D35 emenda 9]
+        if etapa in ('V19S', 'V19T'):                    # [08/12, D35 emenda 9]
             aux['exp_pr'] = dict(EXP_PR_V19)
+        if etapa == 'V19T':                              # [08/12, D35 emenda 10] tratamentos aprovados por célula
+            aux.update(tratamentos_img(ee, cli))
         if etapa in SUAVE:                               # [03/12, D26] fatores por região com transição suave
             aux['terra'] = terra_img(ee)
             aux['f_rs'] = suavizar(ee, aux['f_rs'], aux['terra'])
@@ -368,6 +422,9 @@ def montar_aux(ee, etapa, dias):
 
 
 def ensaio(etapas=None):
+    if etapas == ['V19T'] and sem_tratamentos():
+        print('V19T: nenhum tratamento aceito; sem ensaio.', flush=True)
+        return
     """[02/12, pedido do responsável] Ensaio curto com dados reais antes de soltar a cadeia: cada etapa E1–E5 aplicada
     a 2 dias da E0 (1 de janeiro e um dia ERA5 de novembro), exportada em SAB_SIM/ENSAIO, esperando o fim das
     exportações. Pega em minutos o erro que antes só aparecia depois de horas de fila."""
@@ -448,7 +505,16 @@ def ensaio(etapas=None):
     print(f'✅ ensaio da cascata: {", ".join(etapas)} exportam com dados reais', flush=True)
 
 
+def sem_tratamentos():
+    """[08/12, emenda 10] Sem tratamento aceito, a V19T seria igual à V19S: não roda (as tarefas seguintes também não)."""
+    arq = os.path.join(SAIDA, 'V19_TRATAMENTOS.json')
+    return os.path.exists(arq) and not json.load(open(arq))['aceitos']
+
+
 def exportar(etapa):
+    if etapa == 'V19T' and sem_tratamentos():
+        print('V19T: nenhum tratamento aceito na emenda 10; a V1.9 fica a V19S (nada a simular).', flush=True)
+        return
     ee = _ee()
     import sab_pedido as sp
     garantir(ee, SIM, 'FOLDER')
@@ -540,6 +606,15 @@ def sintetico():
         assert abs(fv[r] - f[r][d0] ** 0.5) < 1e-12 and abs(fv[r] ** 2 - f[r][d0]) < 1e-9, (r, fv[r], f[r][d0])
     assert fatores_dia(f, d0) == {r: f[r][d0] for r in REG}                  # sem expoente = V1.8
     assert anterior('V19S') == 'V18S' and FONTE_IMG['V19S'] == 'E0' and 'V19S' in V18 and 'V19S' in SUAVE
+    # [08/12, emenda 10] tabela de tratamentos por célula
+    tt = tratamentos_tab([{'regiao': 'Sul', 'clima': 'úmido', 'var': 'pr', 'param': ['mu', 0.5]},
+                          {'regiao': 'Nordeste', 'clima': 'semiárido', 'var': 'pr', 'param': ['garoa', [0.3, 1.04]]},
+                          {'regiao': 'Centro-Oeste', 'clima': 'úmido', 'var': 'pr', 'param': ['v18', None]},
+                          {'regiao': 'Nordeste', 'clima': 'semiárido', 'var': 'u2', 'param': ['mu', 0.25]},
+                          {'regiao': 'Norte', 'clima': 'muito úmido', 'var': 'esc', 'param': ['mu', 0.0]}])
+    assert tt['mu_pr'] == {63: 0.5} and tt['garoa_t'] == {30: 0.3} and tt['garoa_k'] == {30: 1.04}
+    assert tt['v18_pr'] == {43: 1.0} and tt['mu_u2'] == {30: 0.25} and tt['mu_esc'] == {24: 0.0}
+    assert len({CODIGO_REG[r] * 10 + c for r in REG for c in range(5)}) == 25 and min(CODIGO_REG.values()) == 2
     arq = os.path.join(SAIDA, 'dias.json')
     if os.path.exists(arq):                                                  # cada dia congelado acha o seu fator
         dias = json.load(open(arq))
@@ -559,5 +634,7 @@ if __name__ == '__main__':
             ensaio(['V18S'])
         elif sys.argv[1] == 'ensaio_v19s':
             ensaio(['V19S'])
+        elif sys.argv[1] == 'ensaio_v19t':
+            ensaio(['V19T'])
         else:
             exportar(sys.argv[1])

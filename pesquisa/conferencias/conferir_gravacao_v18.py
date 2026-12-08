@@ -18,6 +18,7 @@ for p in (PESQ, RAIZ, os.path.join(PESQ, 'cascata')):
 # [08/12, D35 emenda 9] GRAVAR_VERSAO=V1.9: confere a V1.9 gravada contra a SAB_SIM/V19S (estado e saída próprios)
 VERSAO = os.environ.get('GRAVAR_VERSAO', 'V1.8').strip()
 SIM_NOME, SUF = {'V1.8': ('V18S', 'v18'), 'V1.9': ('V19S', 'v19')}[VERSAO]
+SIM_NOME = os.environ.get('GRAVAR_SIM') or SIM_NOME          # [08/12, emenda 10] V1.9 tratada: V19T
 SAIDA = os.path.join(PESQ, f'resultados_gravacao_{SUF}')
 BRT = timezone(timedelta(hours=-3))
 TOL = 1e-4                                   # diferença máxima aceita (arredondamento de exportação)

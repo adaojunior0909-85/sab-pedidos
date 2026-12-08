@@ -30,7 +30,7 @@ SAB = f'projects/{PROJETO}/assets/SAB_V1'
 VERSAO = os.environ.get('GRAVAR_VERSAO', 'V1.8').strip()
 CONF = {'V1.8': {'sim': 'V18S', 'backup': 'SAB_BACKUP_2026_V17', 'antes': 'V1.7', 'ref': 'E0', 'suf': 'v18'},
         'V1.9': {'sim': 'V19S', 'backup': 'SAB_BACKUP_2026_V18', 'antes': 'V1.8', 'ref': 'V18S', 'suf': 'v19'}}[VERSAO]
-SIM_NOME = CONF['sim']
+SIM_NOME = os.environ.get('GRAVAR_SIM') or CONF['sim']   # [08/12, emenda 10] V1.9 tratada: GRAVAR_SIM=V19T
 V18S = f'projects/{PROJETO}/assets/SAB_SIM/{SIM_NOME}'          # (nome antigo: a coleção simulada que vai ao SAB_V1)
 REF_ATUAL = f'projects/{PROJETO}/assets/SAB_SIM/{CONF["ref"]}'  # o que o SAB_V1 tem hoje nesses dias (ensaio)
 BACKUP = f'projects/{PROJETO}/assets/{CONF["backup"]}'
