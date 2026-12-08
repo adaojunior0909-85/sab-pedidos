@@ -30,6 +30,9 @@ ID_DIA = re.compile(r'^SAB_\d{4}_\d{2}_\d{2}$')
 
 AUTORIZACAO = os.path.join(AQUI, 'AUTORIZACAO_V18_DIARIO.txt')
 PROVA = f'projects/{G.PROJETO}/assets/SAB_SIM/V18D_PROVA'
+# [08/12, D35 emenda 9] a mesma prova para a V1.9 (fator da precipitação f^e por região, sim.EXP_PR_V19)
+PROVA19 = f'projects/{G.PROJETO}/assets/SAB_SIM/V19D_PROVA'
+V19S = f'projects/{G.PROJETO}/assets/SAB_SIM/V19S'
 DIAS_PROVA = ('SAB_2026_11_10', 'SAB_2026_11_20')
 BANDAS_CONFERIR = ['pr_mm', 'u2', 'rs', 'et_potencial', 'runoff_sup_mm', 'runoff_sub_mm', 'soil_moisture_0_5cm_m3_m3']
 TOL = 1e-3
@@ -64,8 +67,9 @@ def novos(ee):
     return escolher(reg)
 
 
-def montar_aux(ee, origens, base):
-    """O mesmo aux da V18S (sim.montar_aux('V18S')), com o k3 tirado da cópia V1.7 ('base') até o último dia novo."""
+def montar_aux(ee, origens, base, expo=None):
+    """O mesmo aux da V18S (sim.montar_aux('V18S')), com o k3 tirado da cópia V1.7 ('base') até o último dia novo.
+    expo (V1.9): expoente do fator da precipitação por região."""
     import sim as S
     dias = [{'id': id_curto(o), 'origem': o, 'versao': 'provisoria_era5'} for o in origens]
     aux = {}
@@ -81,6 +85,8 @@ def montar_aux(ee, origens, base):
     aux['terra'] = S.terra_img(ee)
     aux['f_rs'] = S.suavizar(ee, aux['f_rs'], aux['terra'])
     aux['f_u2'] = S.suavizar(ee, aux['f_u2'], aux['terra'])
+    if expo:
+        aux['exp_pr'] = dict(expo)
     return aux, dias
 
 
@@ -123,28 +129,36 @@ def ensaio(ee):
     return 0
 
 
-def prova(ee):
+def prova19(ee):
+    """[08/12, D35 emenda 9] A prova da V1.9 diária: os mesmos 2 dias, com o expoente da V1.9, contra o SAB_SIM/V19S."""
+    import sim as S
+    return prova(ee, PROVA19, V19S, dict(S.EXP_PR_V19), 'V1.9')
+
+
+def prova(ee, destino=PROVA, referencia=G.V18S, expo=None, versao='V1.8'):
     """Refaz 2 dias conhecidos pelo caminho diário e compara com o SAB_SIM/V18S (só grava no SAB_SIM/V18D_PROVA)."""
     import sim as S
-    S.garantir(ee, PROVA, 'IMAGE_COLLECTION')
+    col = destino
+    S.garantir(ee, col, 'IMAGE_COLLECTION')
     base = ee.ImageCollection(G.BACKUP)
     dias_json = {x['origem']: x for x in json.load(open(G.DIAS_JSON))}
     ultimo_v18s = max(S.ymd(x) for x in dias_json.values() if x['versao'] == 'provisoria_era5')
-    aux, dias = montar_aux(ee, list(DIAS_PROVA), base)
+    aux, dias = montar_aux(ee, list(DIAS_PROVA), base, expo)
     aux['k3'] = {m: S.k3_do_mes(ee, base, m, ultimo_v18s) for m in sorted({int(S.ymd(x)[4:6]) for x in dias})}
-    prontos = set(G.listar(ee, PROVA))
+    prontos = set(G.listar(ee, col))
     for x in dias:
         if x['id'] not in prontos:
             img = S.corrigir_v18e(ee, ee.Image(f'{G.BACKUP}/{x["origem"]}'), x, aux)
-            exportar(ee, ee.Image(img).set({'prova': 'v18_diario'}), f'{PROVA}/{x["id"]}', f'V18D_PROVA_{x["id"]}_{int(time.time())}')
-    esperar(ee, PROVA, [x['id'] for x in dias], time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 120))
+            exportar(ee, ee.Image(img).set({'prova': f'{versao} diária'}), f'{col}/{x["id"]}',
+                     f'{col.split("/")[-1]}_{x["id"]}_{int(time.time())}')
+    esperar(ee, col, [x['id'] for x in dias], time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 120))
     pior, linhas = 0.0, []
     for x in dias:
-        d = maior_dif(ee, f'{PROVA}/{x["id"]}', f'{G.V18S}/{x["id"]}')
+        d = maior_dif(ee, f'{col}/{x["id"]}', f'{referencia}/{x["id"]}')
         pior = max(pior, max(d.values()))
         linhas.append(f'{x["origem"]}: ' + ', '.join(f'{k} {v:.2e}' for k, v in d.items()))
     ok = pior <= TOL
-    G.anotar(f'PROVA V1.8 diária: {"OK" if ok else "FALHOU"} (maior diferença {pior:.2e}; tolerância {TOL}). ' + ' | '.join(linhas))
+    G.anotar(f'PROVA {versao} diária: {"OK" if ok else "FALHOU"} (maior diferença {pior:.2e}; tolerância {TOL}). ' + ' | '.join(linhas))
     return 0 if ok else 1
 
 
@@ -214,4 +228,4 @@ if __name__ == '__main__':
     passo = sys.argv[1] if len(sys.argv) > 1 else 'ensaio'
     import sim as S
     ee = S._ee()
-    sys.exit({'ensaio': ensaio, 'prova': prova, 'rodar': rodar}[passo](ee))
+    sys.exit({'ensaio': ensaio, 'prova': prova, 'prova19': prova19, 'rodar': rodar}[passo](ee))
