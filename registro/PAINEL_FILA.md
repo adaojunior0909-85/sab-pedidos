@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 08/12/2026 03:51, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 08/12/2026 05:21, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -84,7 +84,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d37_e13_mensal | `d37_e13_mensal_d37_e13` | ? ? | — |  |
 | d37_gleam | `d37_gleam_d37_t5` | ✅ ok | 07/12 05:13 | ✅ GLEAM por bacia pronto |
 | d37_m1_dados | `d37_m1_dados_d37_m1_extrair_d37_m1_analise` | ✅ ok | 07/12 18:37 | ✅ M1: estações prontas |
-| d37_m1_extrair | `d37_m1_dados_d37_m1_extrair_d37_m1_analise` | ⏳ rodando | — | Tempo desta vez acabou; a próxima retoma daqui (do artefato). |
+| d37_m1_extrair | `d37_m1_dados_d37_m1_extrair_d37_m1_analise` | ⏳ rodando | — | lotes: 25 de 51 |
 | d37_mod16 | `d37_mod16_d37_t4` | ✅ ok | 07/12 02:43 | ✅ MOD16 por bacia pronto |
 | d37_p1 | `d37_p1_d37_p2` | ✅ ok | 07/12 07:59 | Ainda rodando na fila: P2, P2A. Este resumo se refaz sozinho quando terminarem. |
 | d37_p1_mensal | `d37_p1_mensal` | ✅ ok | 07/12 16:13 | / Norte / SAB_V2 (F2w + X7reg) / 29 / 1283 / 150.92 / 163.86 / 12.94 / 8.6 / 51.16 / 81.20 / 80.16 / 0.831 / 0.690 / 0.767 / 0.670 / 9.5 / 0 |
