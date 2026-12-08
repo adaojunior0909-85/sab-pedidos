@@ -491,3 +491,48 @@ fica como está); esta emenda trata o que **ainda piora** dentro da V1.9. Nada �
   do SAB_V2.
 - **Depois:** os tratamentos aceitos entram juntos numa rodada SAB_SIM/V19T (só SAB_SIM), com a conferência técnica e
   a conferência estatística da emenda 9 de novo (V19T contra a V1.8 e a V1.7); só então o "pode gravar".
+
+## Emenda 11 (08/12/2026, ~14h20 de Brasília): todas as variáveis, com todos os dados que já temos (V1.10), regras fixadas antes
+
+Pedidos do responsável (08/12): "Vai fazer isso em todas as variareis e com todos os dados que já temos?" e "Sim, pode
+fazer a emenda 11 e seguir com a V1.9". A V1.9 (emendas 9 e 10) segue como está e pode ser gravada antes; esta emenda
+prepara a **V1.10**: as mesmas regras de tratamento individual, agora em todas as variáveis do SAB de 2026 e com todas
+as fontes que já estão no repositório ou nos artefatos. Fixada antes de qualquer resultado desta emenda. Nada é
+gravado no SAB_V1 (só SAB_SIM/V110).
+
+- **Fontes (todas as que já temos para 2026), regra de dados da emenda 10 (mês válido ≥ 90% dos dias com par e no
+  máximo 3 dias seguidos sem par; estação com ≥ 6 meses válidos; estrato com ≥ 5 estações; sem as reprovadas do D38):**
+  - INMET **automáticas, todas as variáveis** (pares do D37 M1, 686 estações, 2000–2026: temperatura máxima e mínima do
+    ar, umidade relativa do ar, déficit de pressão de vapor, radiação solar, velocidade do vento a 2 m,
+    evapotranspiração de referência, precipitação, pressão de vapor real do ar);
+  - INMET **convencionais** (precipitação, radiação solar, velocidade do vento a 2 m, evapotranspiração de referência);
+  - **ANA** no Sul (precipitação, independente) e **vazão da ANA** em 240 bacias (escoamento, independente);
+  - **SMAP L3** (umidade volumétrica do solo 0–5 cm, independente);
+  - **bases em grade** (MSWEP, CHIRPS, CPC, GLDAS, TerraClimate, MODIS, SMAP L4, GLEAM): **só leitura**, pelos resultados
+    que já saíram (D23, D37 E13 e T4). São modelos ou misturas, não verdade de chão; não decidem.
+- **Variáveis que a V1.9 muda** (precipitação, velocidade do vento a 2 m, escoamento): as regras da emenda 10, agora
+  também com as automáticas na velocidade do vento a 2 m.
+- **Variáveis que a V1.9 não muda** (temperatura máxima e mínima do ar, umidade relativa do ar, radiação solar; o déficit
+  de pressão de vapor e a evapotranspiração de referência são **refeitos** delas pela FAO-56, eq. 11–13 e 6, e
+  conferidos como derivadas):
+  - **Onde piora:** estrato região × clima em que 2026 fica pior que 2000–2025 nos mesmos meses e nas mesmas estações
+    (IC 95% inteiro do lado ruim, blocos de 2°) em alguma métrica, **ou** em que o viés mediano de 2026 tem o IC 95%
+    inteiro além da incerteza de medida da OMM (WMO-No. 8, anexo 1.A): temperaturas 0,2 °C; umidade relativa 3 pontos;
+    radiação solar 5%; velocidade do vento 0,5 m/s.
+  - **Candidatos (Teutschbein e Seibert, 2012; Gudmundsson et al., 2012), por célula região × clima:** escala linear
+    constante (aditiva nas temperaturas e na umidade relativa; multiplicativa na radiação e no vento), a mesma pela
+    metade, e mapeamento empírico de quantis por decis (EQM). Umidade relativa limitada a 1–100%; radiação ≥ 0.
+  - **Escolha e conferência (amostra dividida no espaço e no tempo, Klemeš, 1986):** ajuste na metade de escolha das
+    estações (blocos de 2°) com os meses de janeiro a junho de 2026; conferência na outra metade com os meses de julho
+    em diante. Entra se: (a) a piora que acusou deixa de ser significativa; (b) nenhuma métrica fica significativamente
+    pior que a V1.9, inclusive no déficit de pressão de vapor e na evapotranspiração de referência refeitos; (c) as
+    convencionais (radiação, vento, ETo), quando houver ≥ 5 no estrato, também não pioram. Empate (dentro das margens
+    do D38) → o mais simples (sem correção, metade, escala linear, EQM).
+- **Umidade volumétrica do solo 0–5 cm:** o U0b (viés por região e mês ajustado no SMAP 2024–2025) já decidido pelo D38
+  para 2026 ("executar com aviso onde não há veto"): entra fora do Norte e do clima muito úmido (os vetos no r).
+- **Evapotranspiração real e temperaturas do solo e da folha:** sem verdade de chão em 2026 que decida (só modelos);
+  ficam como estão, com aviso, e vão ao SAB_V2.
+- **Estação isolada:** como na emenda 10 (aviso; fusão do SAB_V2).
+- **Depois:** os tratamentos aceitos vão juntos à SAB_SIM/V110 (a partir da V1.9 escolhida), com a conferência técnica
+  e a estatística (V110 contra a V1.9 e a V1.8, todas as variáveis e fontes); a gravação da V1.10 pede outro "pode
+  gravar".
