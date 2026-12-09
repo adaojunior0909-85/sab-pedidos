@@ -1,5 +1,7 @@
 # SAB_V2: o que já foi decidido, o que falta decidir e o que espera resultado (07/12/2026, ~02h50 Brasília)
 
+**09/12/2026 ~16h: correções do registro pela auditoria (nenhuma decisão, regra, margem ou classe muda): (1) P1 por período e veto do Norte no NSE em 2013–2025 gravados abaixo, na seção do P1 (item 8 da emenda 1 do D38); (2) o B1 abaixo e a linha "B1 (09/12)" usam o U antigo e ficam sujeitos ao quadro novo (U novo traz mais vetos): reavaliar depois do `d38_quadro_final`; (3) a seção "Estado em 09/12 ~03h" ficou superada pela seção "Estado em 09/12 ~16h".**
+
 **09/12/2026: o UCSB-CHG/CHIRPS/DAILY termina em 31/10/2026 (CHIRPS_COBERTURA.md); o peso das redes pela colocação tripla usa só os dias pareados com CHIRPS (janeiro a outubro de 2026); E0 e V18S seguem com todos os meses até 30/11/2026. Nota técnica no fim da emenda 12 do D35; nenhuma regra muda.**
 
 **09/12/2026 11h05: item 4 da emenda 1 do D38 aplicado (emenda 3 do PROTOCOLO_D38), pela regra já fixada em pesquisa/cascata/decidir.py: região com menos de 10 unidades segue o clima de cada pixel; clima com menos de 10 unidades segue o Brasil; os dois com aviso. Nenhuma lista de vetos muda.**
@@ -79,13 +81,26 @@ INMET) segue a regra de não inferioridade do D38, não a do D37: MAE 4,23 → 3
 total 15,1% → 15,0% (neutro). **A fusão entra no SAB_V2 com aviso; nos extremos do Sul (veto no R95p) não entra**
 (tratamento individual). Em discussão no mesmo momento: juntar V1.8 diária e V1.9 numa gravação só (sem decisão ainda).
 
+**Correção de 09/12 ~16h (números do P1 por período, de `pesquisa/resultados_d37/P1_quadro.csv`, Brasil, atual → SAB_V2; diferença; IC 95%; p de Holm; o texto de 08/12 acima fica como foi dito):**
+- O "15,1% → 15,0% (neutro)" é **só de 2026**: |viés| do total 15,12% → 14,96% (−0,16 ponto; IC −2,70 a +0,94; Holm 1,0) = neutro.
+- **2000–2026:** |viés| 9,70% → 8,17% (−1,54 ponto; IC −2,32 a −0,70; Holm 0,044) = **melhora**; MAE 4,22 → 3,44 mm/dia (−0,78 mm/dia); r 0,433 → 0,579 (+0,147); erro do p99 37,7% → 23,0% (−14,7 pontos).
+- 2000–2012: |viés| 10,73% → 9,22% (−1,51 ponto; Holm 0,088; neutro). 2013–2025: 9,37% → 8,40% (−0,97 ponto; Holm 0,580; neutro).
+- **Veto do Norte, NSE, 2013–2025:** 0,023 → −0,082 (−0,105; IC −0,124 a −0,043; Holm 0,028) = veto → o Norte vai ao tratamento individual (fase 2). Em 2000–2012 e em 2026 é aviso; em 2000–2026, aviso.
+- Veto do Sul (erro do R95p) só em 2000–2026: 7,54% → 19,22% (+11,68 pontos; IC +6,93 a +15,03; Holm 0,011); em 2000–2012 e 2013–2025 é aviso e em 2026 o estrato é pequeno.
+- Os números "MAE 4,23 → 3,60 mm/dia e r 0,44 → 0,58" do texto de 08/12 vêm de `pesquisa/resultados_d37/P1.md`; o quadro por período acima dá 4,22 → 3,44 (2000–2026): a diferença não foi explicada e fica para o `d38_quadro_final`.
+
 ## ✅ 08/12 (~14h15): V1.9 é a última do SAB_V1; o resto vai ao SAB_V2
 - Responsável: "Após o v1.9 será tudo aplicado no V2 como estamos fazendo. Que o v2 irá gravar tudo, histórico + 2026 e
   previsão. Você tem várias fontes de dados e não deve ser específico as estações da Ana."
 - Sem V1.10 (D35, emenda 11-a). As correções de todas as variáveis, com todas as fontes, nos três períodos, seguem o
   D37 e o §6 do D38.
 
-## 🔄 Estado em 09/12 ~03h (detalhe em `registro/PASSAGEM_2026-12-09.md`)
+## 🔄 Estado em 09/12 ~16h (auditoria; substitui o de ~03h abaixo; detalhe em `registro/PASSAGEM_2026-12-09_NOITE.md`)
+- **V1.9 original (V19_DECISAO):** nenhuma região entra (Sul, Nordeste e Centro-Oeste voltam ao fator da V1.8); a V1.9 revista (cadeia `v19r_*`) a substituiu: `v19r_baixar`, `v19r_extrair`, `v19r_analise` e `v19r_ensaio` ok; `v19r_asset` rodando e depois `v19r_conferir` (→ `V19R_DECISAO.md`). Até agora só a umidade do solo 0–5 cm do Sudeste e do Sul entra. Gravação travada sem o "pode gravar" e ainda montada para a V19S (falta apontar para a V19R).
+- **D37:** só falta `m7reg_asset` → `m7reg_relatorio` (pendente; 110 faixas). `d37_u_pm` e `d37_u_tarde` ok. Depois o `d38_quadro_final`, à mão, com "pode" próprio.
+- **Superada (abaixo):** a seção "Estado em 09/12 ~03h".
+
+## 🔄 (superado) Estado em 09/12 ~03h (detalhe em `registro/PASSAGEM_2026-12-09.md`)
 - **V1.9 (SAB_V1, 2026):** `v19s_asset` rodando no SAB_SIM (~187 de 350 dias às 23h45 de 08/12); decisão por região
   prevista ~11h–13h de 09/12; onde ainda piorar, tratamento individual (V19T, emenda 10); gravação travada sem o "pode
   gravar". PR #6 do sab-motor (motor aceita 'V1.9') juntado pelo responsável em 08/12 14h21.
