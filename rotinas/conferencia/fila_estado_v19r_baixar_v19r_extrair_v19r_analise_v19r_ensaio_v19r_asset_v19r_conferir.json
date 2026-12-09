@@ -30,5 +30,10 @@
   "fim": "09/12 15:27",
   "minutos": 4,
   "codigo": 0
+ },
+ "v19r_asset": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "09/12 15:27"
  }
 }
