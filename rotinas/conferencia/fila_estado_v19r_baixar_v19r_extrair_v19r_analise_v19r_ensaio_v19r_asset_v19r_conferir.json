@@ -17,7 +17,10 @@
  },
  "v19r_analise": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "09/12 14:40"
+  "situacao": "ok",
+  "inicio": "09/12 14:40",
+  "fim": "09/12 15:23",
+  "minutos": 43,
+  "codigo": 0
  }
 }
