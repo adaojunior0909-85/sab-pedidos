@@ -1,6 +1,14 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
 
+## 🧪 09/12 ~18h58: tarefa `d39_evaonline` gravada na fila, ESPERANDO DISPARO (só leitura)
+- EVAonline (Zenodo 10.5281/zenodo.19339254) × automáticas do INMET, 2000–2020; critérios em `pesquisa/resultados_d39_evaonline/CRITERIOS.md`;
+  código `pesquisa/sab_v2/d39_evaonline.py` (sintético: `D39EVA_SINTETICO=1`). **Não é o protocolo D39 da grade própria.**
+- Disparar só depois que o `fila_estado` mostrar `v19r_asset` ok e sem outra exportação do Earth Engine rodando (autorizado
+  pelo responsável em 09/12 18h36), com a linha do disparo em `registro/AUDITORIA_PROJETO.md`:
+  `gh api -X POST repos/adaojunior0909-85/sab-pedidos/actions/workflows/rotina_conferencia.yml/dispatches -f ref=validacoes-2 -f "inputs[so]=d39_evaonline"`
+- Saídas: `pesquisa/resultados_d39_evaonline/` (`EVAONLINE.md`, `INVENTARIO.md`, `medidas.csv`, `mapeamento.csv`, `colunas.csv`, `nao_atribuidas.csv`).
+
 ## 🧭 09/12 ~13h30: PASSAGEM — leia primeiro `registro/PASSAGEM_2026-12-09_NOITE.md`
 D38 emendas 2 e 3 no código (c0d31c2d); CHIRPS/DAILY termina em 31/10/2026 e o `v19r_extrair` foi corrigido (a8bf8fd2); cadeia `v19r_*` redisparada (rodada 48348184275). Falta: `m7reg_asset`, `d37_u_pm`, depois `d38_quadro_final` à mão com pode próprio. Nada gravado no SAB_V1/V2.
 

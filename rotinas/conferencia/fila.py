@@ -551,6 +551,12 @@ TAREFAS += [
     {'id': 'v19r_conferir', 'nome': 'V1.9 revista: conferência V19R × V1.8 em todas as estações, guarda do Brasil (só leitura)',
      'cmd': PY + ['pesquisa/cascata/v19r.py', 'conferir'], 'min': 60, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
      'depois_de': 'v19r_asset', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19R_DECISAO.md'},
+    # [09/12 18h36, "Pode criar a tarefa d39_evaonline na fila" do responsável] EVAonline (Zenodo 10.5281/zenodo.19339254)
+    # × automáticas do INMET: só leitura, sem Earth Engine (por isso sem_vez); usa o cache do D37 M1 (grandes/d37_m1).
+    # Critérios fixados antes de ver os dados: pesquisa/resultados_d39_evaonline/CRITERIOS.md.
+    {'id': 'd39_evaonline', 'nome': 'D39 EVAonline: ZIP do Zenodo (md5, colunas, cidades) e evapotranspiração de referência × automáticas do INMET até 2020 (só leitura)',
+     'cmd': PY + ['pesquisa/sab_v2/d39_evaonline.py'], 'min': 60, 'so_disparo': True, 'sem_vez': True,
+     'resultado': 'pesquisa/resultados_d39_evaonline/EVAONLINE.md'},
     # [09/12, pedido do responsável] cobertura do CHIRPS em 2026 (diagnóstico do v19r_extrair; só leitura)
     {'id': 'chirps_cobertura', 'nome': 'Cobertura do CHIRPS em 2026: última data e imagens por mês (só leitura)',
      'cmd': PY + ['pesquisa/cascata/chirps_cobertura.py'], 'min': 15, 'so_disparo': True, 'sem_vez': True,
