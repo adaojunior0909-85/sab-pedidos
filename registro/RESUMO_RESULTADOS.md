@@ -1,10 +1,11 @@
 # Resumo de todos os resultados (gerado sozinho a cada 3 h; só leitura)
 
-Atualizado em 09/12/2026 14:13 (Brasília). Cada linha é a seção "Decisão" de um arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.
+Atualizado em 09/12/2026 15:44 (Brasília). Cada linha é a seção "Decisão" de um arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.
 
 | Teste | Arquivo | Decisão |
 |---|---|---|
 | ALTERNATIVAS | `pesquisa/resultados_alternativas/FASE_A.md` | Nenhum modelo alternativo cumpre a regra da emenda 3 em nenhum estrato que decide. Os estratos ficam com o que o passo 3 decidir (fator encolhido ou sem correção). |
+| CASCATA | `pesquisa/resultados_cascata/V19R_REVISAO.md` | / Variável / Região / Clima / Estações / Escolhido (L1) / Escolhido (L2) / Entra? / Motivo / /---/---/---/---/---/---/---/---/ / precipitação / Centro-Oeste / subúmido seco / 23 / — / — / não / L1: menos de 5 estações em cada metade (0 e 13) / L2: 9 estações (menos de 10) / / precipitação / Centro-Oeste / subúmido úmido / 822 / V1.8 / V1.8 / não / L1: a V1.8 é a melhor na escolha / L2: a V1.8 é a  |
 | CASCATA | `pesquisa/resultados_cascata/V19_DECISAO.md` | - **Sul** (expoente 0): **não entra: volta ao fator da V1.8 (ajuste pontual)** — pior: ANA telemétricas (independente), /viés/ do total (pontos de %). - **Nordeste** (expoente 0.5): **não entra: volta ao fator da V1.8 (ajuste pontual)** — pior: INMET convencionais, /viés/ do total (pontos de %). - **Centro-Oeste** (expoente 0.5): **não entra: volta ao fator da V1.8 (ajuste pontual)** — pior: INMET |
 | CORRECAO_ERA5 | `pesquisa/resultados_correcao_era5/RESULTADOS.md` | ### Chuva |
 | D10 | `pesquisa/resultados_d10/ETAPA2.md` | **5 degrau(s) de DADOS** nas quebras de data desconhecida; as correções aprovadas vão ao responsável como proposta (correção na leitura, K16). Já decidido e não reaberto: a precipitação de 2020–2025 (D1) e o histórico sem degrau em 2020 nas automáticas (D6-H), salvo família nova marcando DADOS. |
