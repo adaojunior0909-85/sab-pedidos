@@ -25,7 +25,10 @@
  },
  "v19r_ensaio": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "09/12 15:23"
+  "situacao": "ok",
+  "inicio": "09/12 15:23",
+  "fim": "09/12 15:27",
+  "minutos": 4,
+  "codigo": 0
  }
 }
