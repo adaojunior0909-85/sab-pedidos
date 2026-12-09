@@ -1,0 +1,67 @@
+diff --git a/pesquisa/cascata/v19r.py b/pesquisa/cascata/v19r.py
+index 991f1e0e..bffa5dfb 100644
+--- a/pesquisa/cascata/v19r.py
++++ b/pesquisa/cascata/v19r.py
+@@ -392,7 +392,8 @@ def comparar_w(a, b, met, mets=None, semente=VT.SEMENTE, n=VT.N_BOOT):
+     nome, maior_pior, margem, rel = M[met]
+     j = a[[met]].join(b[[met]], lsuffix='_a', rsuffix='_b', how='inner').dropna()
+     if len(j) < VT.MIN_EST:
+-        return {'n': len(j), 'd': np.nan, 'lo': np.nan, 'hi': np.nan, 'pior': False, 'melhor': False, 'empate': True}
++        return {'n': len(j), 'd': np.nan, 'lo': np.nan, 'hi': np.nan, 'pior': False, 'melhor': False, 'empate': True,
++                'a': np.nan, 'b': np.nan}
+     dif = (j[f'{met}_b'] - j[f'{met}_a']).to_numpy() * (1 if maior_pior else -1)
+     w = a['w'].reindex(j.index).fillna(1.0).to_numpy(float) if 'w' in a else np.ones(len(j))
+     blk = VT.blocos(a.reindex(j.index))
+@@ -407,7 +408,9 @@ def comparar_w(a, b, met, mets=None, semente=VT.SEMENTE, n=VT.N_BOOT):
+     d = mediana_p(dif, w)
+     marg = margem * (abs(mediana_p(j[f'{met}_a'], w)) if rel else 1.0)
+     return {'n': len(j), 'd': d, 'lo': float(lo), 'hi': float(hi), 'pior': bool(lo > 0), 'melhor': bool(hi < 0),
+-            'empate': abs(d) <= abs(marg)}
++            'empate': abs(d) <= abs(marg),
++            # [09/12/2026, regra 6b] o valor (mediana ponderada da métrica) antes e depois, para mostrar com a diferença
++            'a': float(mediana_p(j[f'{met}_a'], w)), 'b': float(mediana_p(j[f'{met}_b'], w))}
+ 
+ 
+ def colocacao_tripla(x, y, z):
+@@ -766,6 +769,15 @@ def conferir_derivadas(d, dec):
+     return dec
+ 
+ 
++def texto_solo(leit, c, pi=()):
++    """[09/12/2026, regra 6b] Uma leitura da umidade do solo no relatório: valor antes → depois e a diferença, sempre com a unidade
++    (m³/m³), mais o IC de 95%. O p de Holm não é calculado nesta análise (a regra da emenda 12 usa o IC de 95% por blocos de
++    2° e a margem), por isso o texto diz isso em vez de inventar um número."""
++    u = 'm³/m³'
++    return (f"{leit}: MAE {c['a']:.4f} → {c['b']:.4f} {u} (diferença {c['d']:+.4f} {u}; IC 95% {c['lo']:+.4f} a {c['hi']:+.4f} {u}; "
++            f"{c['n']} pontos; p de Holm: não calculado nesta análise)" + (f"; piora {', '.join(pi)}" if pi else ''))
++
++
+ def analisar_solo(P18):
+     """U0b fora do Norte e do clima muito úmido, conferido no SMAP L3 de 2026 (independente), nas duas leituras.
+     Mês válido do SMAP: ≥ 8 passagens (regra do satélite, testes.py desde 02/12; o SMAP não passa todo dia)."""
+@@ -794,8 +806,7 @@ def analisar_solo(P18):
+             mets = met_outras('solo')
+             c = comparar_w(ta, tb, 'mae', mets)
+             pi = [m for m in ('abs_vies', 'ubrmse', 'r') if m in tb and comparar_w(ta, tb, m, mets)['pior']]
+-            res.append((c['melhor'] and not pi, f"{leit}: MAE {c['d']:+.4f} (IC {c['lo']:+.4f} a {c['hi']:+.4f}; {c['n']} pontos)"
+-                        + (f"; piora {', '.join(pi)}" if pi else '')))
++            res.append((c['melhor'] and not pi, texto_solo(leit, c, pi)))
+         dec.append({'var': 'solo', 'regiao': reg, 'clima': 'menos o muito úmido', 'entra': all(r for r, _ in res),
+                     'param': ('u0b', reg), 'motivo': ' | '.join(m for _, m in res)})
+     return u0b, dec
+@@ -1041,6 +1052,15 @@ def sintetico():
+     assert 3.6 < eto < 4.2, eto
+     assert aplicar_outras(np.array([99.0]), ('add', 5.0), 'ur')[0] == 100
+     assert cands_outras('rs', 'Norte', d.rename(columns={'rs_e': 'e', 'rs_s': 's'}))[-1][1][1] == 1 / S.FATOR_RS['Norte']
++    # [09/12/2026, regra 6b] a umidade do solo mostra o valor em m³/m³ com a diferença
++    ja = pd.DataFrame({'mae': [0.060, 0.062, 0.058, 0.061, 0.059, 0.063], 'lat': [-20.0, -20.1, -25.0, -25.1, -10.0, -10.1],
++                       'lon': [-45.0, -45.1, -50.0, -50.1, -40.0, -40.1]}, index=list('abcdef'))
++    jb = ja.assign(mae=ja.mae - 0.006)
++    cc = comparar_w(ja, jb, 'mae', met_outras('solo'))
++    assert abs(cc['a'] - 0.0605) < 0.002 and abs(cc['b'] - (cc['a'] - 0.006)) < 0.0015 and abs(cc['d'] + 0.006) < 1e-9, cc
++    tx = texto_solo('L1', cc, ['r'])
++    assert 'm³/m³' in tx and '→' in tx and 'diferença -0.0060 m³/m³' in tx and 'p de Holm: não calculado' in tx and '; piora r' in tx, tx
++    assert comparar_w(ja.iloc[:2], jb.iloc[:2], 'mae', met_outras('solo'))['a'] != comparar_w(ja.iloc[:2], jb.iloc[:2], 'mae', met_outras('solo'))['a']   # NaN
+     # [09/12/2026] mês sem imagens do CHIRPS (novembro) é pulado; os com imagens ficam, na ordem
+     mm = [(2026, k, 1, 30) for k in range(1, 12)]
+     com, sem = meses_com_imagens(mm, lambda m: 0 if m[1] == 11 else 30)
