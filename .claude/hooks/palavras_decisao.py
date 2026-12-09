@@ -7,7 +7,7 @@ except Exception:
     sys.exit(0)
 t = "".join(c for c in unicodedata.normalize("NFD", p.lower()) if unicodedata.category(c) != "Mn")
 chaves = ("decidir", "decida", "decidimos", "resultado final", "quadro unico", "quadro de evidencias",
-          "nova emenda", "propor emenda", "aplicar a regra", "nao inferioridade")
+          "nova emenda", "propor emenda", "aplicar a regra", "nao inferioridade", "auditoria", "auditar")
 if any(k in t for k in chaves):
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext":
         "ASSUNTO DE DECISÃO (gancho do SAB): delegue a análise ao subagente decisor-sab (Opus, esforço alto) "
