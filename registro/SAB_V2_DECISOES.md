@@ -1,5 +1,7 @@
 # SAB_V2: o que já foi decidido, o que falta decidir e o que espera resultado (07/12/2026, ~02h50 Brasília)
 
+**09/12/2026 11h04: leitura do item 3 da emenda 1 do D38 gravada na emenda 2 do PROTOCOLO_D38 (só a evapotranspiração real junta T2/T3 com T4 e T5a do mesmo período; veto do T4/T5a no Brasil leva ao tratamento individual; escrita depois de conhecido o veto do T4, KGE 0,451 → −0,549 em 1981–2000). O código ainda não a segue.**
+
 **09/12 09h52: margem única da umidade do solo no D38 = 0,005 m³/m³ (|viés| e ubRMSE), gravada na emenda 1 do PROTOCOLO_D38; PR #36 juntado.**
 
 Pedido do responsável (07/12, 02h29): "Para o V2 então quais foram todas as decisões já tomadas, quais tem que ser

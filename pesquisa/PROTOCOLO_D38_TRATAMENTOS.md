@@ -189,3 +189,23 @@ resultado foi visto para escolhê-la; só regras já fixadas antes são reaprove
    reais antes, e o código mudou depois (exigência do Holm, que já vinha da emenda 4 do D37). O critério não mudou.
 8. **Pendentes de correção no registro** (não feitas nesta emenda): números do P1 de 08/12 e o veto do Norte no NSE; B1 depende do
    quadro novo.
+
+## Emenda 2 (09/12/2026, ~11h04 Brasília): leitura do item 3 da emenda 1 (testes da mesma variável × período)
+Origem: pedido do responsável ("Pode gravar ... a leitura do item 3 da emenda 1"), depois da conferência do `decisor-sab`
+(leitura A). O texto do item 3 ("T2 e T3 lidos junto com T4 e T5; a mesma correção não pode sair executar num teste e veto
+noutro") fica aplicado assim, sem mudar nenhum critério, margem ou regra do §1:
+a. **Só a evapotranspiração real junta testes:** T2/T3 (balanço hídrico das bacias) com T4 (GLEAM e MOD16) e T5a, **do mesmo período**.
+b. **Métrica principal** do grupo = |viés| do balanço (T2/T3).
+c. **Veto no Brasil em T4 ou T5a** conta como veto em outra métrica do Brasil (§1.1 itens 3 e 6): a evapotranspiração real daquele
+   período vai ao tratamento individual.
+d. **Os estratos vetados de todos os testes do grupo se somam** (§1.1 item 4).
+e. **Aviso ou neutro** em T4/T5a só dão aviso; não mudam a decisão do balanço.
+f. **Período sem T4/T5a** decide pelo balanço, com aviso (por exemplo, o T2 de 1961–1979 e o T1 de 2020–2025).
+g. **Não se juntam:** umidade do solo antiga (LOCAL/HIST) × nova (U); P1 × P2 × P2A; as duas etapas do B5; e o T5b (não testa a
+   correção T2).
+h. **Desvio a registrar:** esta leitura foi escrita **depois** de conhecido o veto do T4 (GLEAM) no Brasil, 1981–2000: KGE 0,451 →
+   −0,549 (−1,000; IC −1,167 a −0,734; p de Holm 0,011). A leitura A é a de menor escolha entre as conferidas, e o resultado
+   entra no quadro com este aviso.
+i. **Código:** o `d38.py` do commit c57edd8a (função `consolidar` e `FAMILIA`) ainda **não** segue esta leitura (junta mais do que o
+   texto, e o T2 do teste sintético está num período que não existe nos dados); a correção vai em commit próprio, com teste
+   sintético e revisão do `decisor-sab`, e o `d38_quadro_final` só roda depois.
