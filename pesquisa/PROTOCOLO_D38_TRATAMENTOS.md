@@ -209,3 +209,17 @@ h. **Desvio a registrar:** esta leitura foi escrita **depois** de conhecido o ve
 i. **Código:** o `d38.py` do commit c57edd8a (função `consolidar` e `FAMILIA`) ainda **não** segue esta leitura (junta mais do que o
    texto, e o T2 do teste sintético está num período que não existe nos dados); a correção vai em commit próprio, com teste
    sintético e revisão do `decisor-sab`, e o `d38_quadro_final` só roda depois.
+
+## Emenda 3 (09/12/2026, ~11h05 Brasília): aplicação do item 4 da emenda 1 (estrato com menos de 10 unidades)
+Origem: pedido do responsável ("Pode gravar ... como o item 4 da emenda 1 é aplicado"), depois da conferência do `decisor-sab`
+(opção A). **Nenhuma regra nova:** reaproveita a regra já fixada em `pesquisa/cascata/decidir.py` (02/12/2026, ~21h14, antes do D37 e
+do D38) e a de `PROTOCOLO_D35_EVIDENCIAS.md` (emenda 1, item D). O mapa de clima é o de aridez do D35 (`pesquisa/cascata/estratos.py`);
+não se cria mapa região → clima.
+a. **Região com menos de 10 unidades** não decide (não aprova nem veta sozinha) e, em cada pixel, segue a decisão do **seu** clima
+   (λ do pixel = o menor entre o da região e o do clima, `sim.lam_img`). Região que cruza vários climas: cada pixel segue o seu.
+b. **Clima com menos de 10 unidades** não decide e segue o **Brasil**.
+c. Os dois ficam **sob aviso**, com o n à vista.
+d. **Efeito nas decisões:** nenhum. O código já não deixa estrato pequeno aprovar nem vetar; esta emenda só fixa a regra e o rótulo.
+   Nenhuma lista de vetos muda.
+e. **Código:** a legenda e a coluna dos estratos pequenos do `d38.py` ainda dizem só "sob aviso"; o ajuste vai em commit próprio, com
+   teste sintético e revisão do `decisor-sab`.
