@@ -8,11 +8,7 @@
   "codigo": 0
  },
  "v19r_extrair": {
-  "tentativas": 3,
-  "situacao": "falhou",
-  "inicio": "09/12 08:52",
-  "fim": "09/12 08:53",
-  "minutos": 0,
-  "codigo": 1
+  "situacao": "pendente",
+  "tentativas": 0
  }
 }
