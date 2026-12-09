@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 09/12/2026 08:53, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 09/12/2026 10:05, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -96,10 +96,10 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d37_s_extrair | `d37_s_extrair_d37_s` | ✅ ok | 09/12 04:39 | ✅ S: extração pronta |
 | d37_t4 | `d37_e13_camels_d37_t4` | ✅ ok | 08/12 15:12 | / região / Centro-Oeste / 59 (20) / r / 0.563 / 0.437 / -0.126 (-0.252 a +0.013) / 0.264 / aviso / estável / |
 | d37_t5 | `d37_gleam_d37_t5` | ✅ ok | 07/12 06:07 | / Estrato / Valor / n (blocos de 2°) / Métrica / Atual / SAB_V2 / Diferença (IC 95% por blocos) / p (Holm) / Situação / |
-| d37_u_analise | `d37_u_celulas_d37_u_dia_d37_u_hist_d37_u_analise` | ✅ ok | 07/12 17:38 | ✅ U: análise pronta |
+| d37_u_analise | `d37_u_hist_d37_u_analise` | ✅ ok | 09/12 09:32 | ✅ U: análise pronta |
 | d37_u_celulas | `d37_u_celulas_d37_u_dia_d37_u_hist_d37_u_analise` | ✅ ok | 07/12 13:41 | células já prontas |
 | d37_u_dia | `d37_u_celulas_d37_u_dia_d37_u_hist_d37_u_analise` | ✅ ok | 07/12 16:02 | ✅ U: extração diária pronta |
-| d37_u_hist | `d37_u_celulas_d37_u_dia_d37_u_hist_d37_u_analise` | ❌ falhou | 07/12 17:25 | RuntimeError: Earth Engine não respondeu |
+| d37_u_hist | `d37_u_hist_d37_u_analise` | ✅ ok | 09/12 09:14 | ✅ U: extração mensal pronta |
 | d37_u_pm | `d37_u_pm_d37_u_tarde` | ? ? | — |  |
 | d38_qc | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §3: 22 reprovadas; resultado em pesquisa/resultados_d38/QC_ESTACOES.md |
 | d38_quadro | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §1: 14 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
@@ -182,4 +182,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v19s_tecnica | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 04:51 | **Resultado: PASSOU.** |
 | v19s_testes | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 05:03 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 3, que pioram 14; o pior: bacia urug |
 
-**Em aberto:** d23b_refazer (pendente), d37_u_hist (falhou), d37_u_pm (?), k16 (pendente), m7reg_asset (falhou), resolucao_modis (pendente), v19r_extrair (falhou).
+**Em aberto:** d23b_refazer (pendente), d37_u_pm (?), k16 (pendente), m7reg_asset (falhou), resolucao_modis (pendente), v19r_extrair (falhou).
