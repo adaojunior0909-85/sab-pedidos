@@ -1,7 +1,10 @@
 {
  "d37_u_pm": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "09/12 14:14"
+  "situacao": "ok",
+  "inicio": "09/12 14:14",
+  "fim": "09/12 15:28",
+  "minutos": 74,
+  "codigo": 0
  }
 }
