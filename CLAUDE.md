@@ -46,6 +46,7 @@ Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro)
 7. GitHub: só `gh api` (REST). Disparar a fila:
    `gh api -X POST repos/adaojunior0909-85/sab-pedidos/actions/workflows/rotina_conferencia.yml/dispatches -f ref=validacoes-2 -f "inputs[so]=<tarefas separadas por vírgula>"`
 8. Uma conversa por vez mexendo no repositório.
+9. Sempre que precisar de uma ação, decisão ou autorização do responsável, termine a resposta com o texto pronto para ele copiar, em bloco de código (uma opção por bloco). Ao terminar um trabalho, ofereça também, pronto, o comando de encerramento (gravar a passagem). O responsável não deve precisar escrever nem conferir comandos por conta própria.
 
 ## Como a fila funciona (`rotinas/conferencia/fila.py`, workflow `rotina_conferencia.yml`)
 - Cada tarefa tem `id`, `cmd`, `min`, `parcial` (código 3 = continua na próxima rodada), `depois_de`, `so_disparo`
