@@ -101,9 +101,9 @@ def depois_da_tarefa(tid, e):
                         '`pesquisa/resultados_d37/` (A0, P1, P2, M1, U, T4, S, B5, D1). Abra uma conversa com o Claude e '
                         'peça: "verificar o resultado final do D37".'):
                 open(marca, 'w').write(e.get('fim', '') + '\n')
-                # [07/12 ~03h50, "Execute a melhor decisão possível ... rodando no GitHub"] com o D37 inteiro, o D38 §1
-                # refaz a não inferioridade com todos os quadros (só lê arquivos; sem Earth Engine)
-                disparar_fila('d38_quadro_final')
+                # [09/12, "Pode segurar o disparo automático do d38_quadro_final"] o d38_quadro_final NÃO dispara mais
+                # sozinho: é disparado à mão, com "pode" próprio, depois das pendências da emenda 1 do D38 (antes, de
+                # 07/12 ~03h50: com o D37 inteiro, a fila disparava o D38 §1; só lê arquivos, sem Earth Engine)
     except Exception as x:  # noqa: BLE001   o aviso nunca derruba a fila
         print('aviso:', x, flush=True)
 

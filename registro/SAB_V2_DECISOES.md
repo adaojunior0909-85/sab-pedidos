@@ -96,7 +96,7 @@ as decisões de uma só vez?" e (~03h30): "Vamos esperar tudo e registre tudo e 
 - **Nenhuma decisão do B e nenhuma fase 2 do D38 antes do fim do D37.** Nada é programado nem gravado enquanto isso
   (economia de tokens). O B11 (V1.8 diária) também espera: o script converte depois todos os dias acumulados.
 - **Aviso no GitHub:** issue #25, "🎉 Todos os testes do D37 terminaram" (`rotinas/conferencia/aviso_issue.py`); em
-  seguida a fila dispara sozinha o `d38_quadro_final` (não inferioridade com todos os quadros), que também avisa ao terminar.
+  seguida o `d38_quadro_final` (não inferioridade com todos os quadros) **não dispara mais sozinho** (09/12, pedido do responsável): é disparado à mão, com "pode" próprio, depois das pendências da emenda 1 do D38; ele também avisa ao terminar.
 - **Aviso na conversa:** tarefa agendada "SAB: avisar quando o D37 terminar" (`trig_018WYJNce5nexL5xCMAPBVUg`, 08h17 e
   20h17 de Brasília, só lê; ver `registro/TAREFAS_AGENDADAS.md` §0).
 - **Depois do aviso:** pedir "verificar o resultado final do D37 e do D38" → quadro único (20 variáveis, valor e
