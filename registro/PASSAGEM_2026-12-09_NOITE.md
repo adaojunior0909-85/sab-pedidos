@@ -1,0 +1,59 @@
+# Passagem de 09/12/2026, ~13h30 (Brasília): D38 emendas 2 e 3 no código, V1.9 revista destravada
+
+Continua `PASSAGEM_2026-12-09_TARDE.md` (auditoria do D38). Lembrete: o estado de qualquer tarefa vem do gancho SessionStart
+(`estado_sab.py`) ou do `fila_estado` e do LOG conferidos na hora, nunca desta passagem sozinha.
+
+## O que foi feito (todo commitado e conferido no GitHub, ramo validacoes-2)
+| Commit | O quê | Revisão do decisor-sab |
+|---|---|---|
+| `c0d31c2d` | `pesquisa/sab_v2/d38.py` segue a emenda 2 (evapotranspiração real: balanço T1/T2/T3 com T4 e T5a do mesmo período; sem T5b; umidade do solo antiga × nova não se juntam; estratos vetados somados; veto do T4/T5a no Brasil → tratamento individual) e a emenda 3 (rótulos "região pequena: segue o clima de cada pixel" e "clima pequeno: segue o Brasil"; nenhuma lista de vetos muda). Teste sintético incluso | todos ✅ |
+| `33e505ca` | tarefa `chirps_cobertura` (só leitura no Earth Engine) | — |
+| `a8bf8fd2` | `pesquisa/cascata/v19r.py`: pula meses do CHIRPS sem imagens, apaga cache vazio de mês que ganhou imagens, lista no `V19R_REVISAO.md` os meses do CHIRPS no peso das redes; nota técnica no fim da emenda 12 do D35 e no topo do `SAB_V2_DECISOES.md` (nenhuma regra muda) | todos ✅ (após 2 ❌ corrigidos) |
+| `ba08daaf` | `v19r_extrair` de volta a pendente (tentativas 0) | — |
+
+## Diagnóstico do `v19r_extrair` (09/12)
+Falhou 3 vezes ("extração sem as bandas ['precipitation']"). Causa confirmada por `chirps_cobertura`
+(`pesquisa/resultados_cascata/CHIRPS_COBERTURA.md`): o `UCSB-CHG/CHIRPS/DAILY` termina em **31/10/2026** (novembro e dezembro: 0
+imagens). As coleções `CHIRPS/V3/DAILY_RNL` e `DAILY_SAT` não existem/sem acesso. O peso das redes passa a usar só jan–out; E0 e V18S
+seguem até 30/11.
+
+## O que está rodando (conferir no gancho)
+- Rodada `48348184275` (disparada 09/12 ~13h22 Brasília): `so=v19r_baixar,v19r_extrair,v19r_analise,v19r_ensaio,v19r_asset,v19r_conferir`
+  (o `v19r_baixar` já estava ok). Resultados saem sozinhos: `V19R_REVISAO.md`, depois `V19R_DECISAO.md`.
+- Rodada antiga `48300855063` (início 09/12 ~09h22 Brasília) ainda "em andamento" no passo da fila, sem que se saiba qual tarefa:
+  pode haver duas rodadas ao mesmo tempo no Earth Engine (regra de uma exportação por vez). Se `v19r_ensaio` ou `v19r_asset` falharem por
+  conflito, essa é a causa provável. Conferir se ela terminou.
+
+## O que falta (ordem certa, sugerida pelo decisor-sab)
+1. Fim do D37: `m7reg_asset` (falhou por falta de memória em 08/12, pendente) e `d37_u_pm` (esperando a vez).
+2. Só então o `d38_quadro_final`, **à mão, com "pode" próprio** (regra em `SAB_V2_DECISOES.md`: não dispara sozinho). O código já segue as emendas 1, 2 e 3.
+3. Quadro único (20 variáveis, valor e diferença) → o responsável decide numa rodada. B1 ("nada a decidir" no registro × "reavaliar" na passagem da tarde) entra aqui.
+4. Corrigir no registro os números do P1 e o veto do Norte (emenda 1, item 8 do D38) — precisa de "pode".
+5. V1.9 revista: terminar a cadeia `v19r`; a V1.9 original não vale em nenhuma região (V19_DECISAO); **gravar só com "pode gravar"**.
+- Observações do decisor-sab, não feitas (opcional, pedem "pode"): a tabela conjunta da evapotranspiração real no D38 não mostra a sensibilidade (margem × 0,5, × 2 e BH) nem o teste de origem de cada estrato vetado.
+- Pendentes antigos sem urgência: `d23b_refazer`, `k16`, `resolucao_modis`.
+
+## Decisões do responsável hoje (palavras)
+| Quando (aprox., Brasília) | Palavras | O que virou |
+|---|---|---|
+| 11h | "Pode corrigir pesquisa/sab_v2/d38.py ... leitura do item 3 ... com teste sintético antes ... Sem rodar o d38_quadro_final" | commit `c0d31c2d` |
+| 11h | "Pode corrigir ... (estratos_pequenos e a legenda) ... sem mudar nenhuma lista de vetos" | commit `c0d31c2d` |
+| 13h | "Pode escrever e disparar uma tarefa só de leitura que liste a última data e o número de imagens por mês do ... CHIRPS/DAILY em 2026" | `33e505ca` + rodada |
+| 13h | "Pode corrigir o v19r_extrair para pular os meses sem imagens do CHIRPS ..." e depois "Pode corrigir ... além do que já está feito ... com a mesma nota técnica" | `a8bf8fd2` |
+| 13h20 | "Pode marcar o v19r_extrair como pendente ... e disparar ... a mesma cadeia" | `ba08daaf` + rodada `48348184275` |
+
+## Texto pronto para o responsável (um "pode" por ação)
+Nada pendente de "pode" agora. O próximo "pode" provável, depois que a cadeia v19r terminar, é pedir a leitura do `V19R_DECISAO.md`
+(só leitura); depois, o `d38_quadro_final`, só quando `m7reg_asset` e `d37_u_pm` terminarem.
+
+## Conta/conversa nova
+- Uma conversa nova **não herda** as tarefas agendadas; pergunte antes de criar (regra 8 e `TAREFAS_AGENDADAS.md`). A conta nova precisa de
+  GitHub conectado ao `sab-pedidos` e `sab-motor`. O CLAUDE.md da `main` é só um ponteiro para o `validacoes-2`.
+- Subagentes `decisor-sab` ficam em `.claude/agents` (no repositório); o gancho SessionStart injeta o estado.
+
+## Erros a evitar
+- Não commitar código de protocolo sem revisão do decisor-sab ✅ item a item (regra 9); com ❌, parar e mostrar.
+- A leitura da emenda 2 do D38 é por **variável × período**: nunca juntar umidade do solo antiga × nova, P1 × P2 × P2A, nem o T5b.
+- Não afirmar estado de tarefa pelo painel ou por passagem; o log da `v19r_extrair` mostra o erro antigo até a nova rodada gravar o seu.
+- O contêiner da conversa não baixa artefatos nem lê o Earth Engine: use a fila (tarefa só leitura) e o resultado em `pesquisa/resultados_*`.
+- `sleep` longo é bloqueado: espere com laço em segundo plano.

@@ -1,6 +1,9 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
 
+## 🧭 09/12 ~13h30: PASSAGEM — leia primeiro `registro/PASSAGEM_2026-12-09_NOITE.md`
+D38 emendas 2 e 3 no código (c0d31c2d); CHIRPS/DAILY termina em 31/10/2026 e o `v19r_extrair` foi corrigido (a8bf8fd2); cadeia `v19r_*` redisparada (rodada 48348184275). Falta: `m7reg_asset`, `d37_u_pm`, depois `d38_quadro_final` à mão com pode próprio. Nada gravado no SAB_V1/V2.
+
 ## 🔄 09/12 ~06h50: V1.9 REVISTA rodando (emenda 12 do D35; todas as regiões e variáveis, máximo de dados) — ver seção 3-R de `registro/PASSAGEM_2026-12-09.md`; cadeia `v19r_*`, resultado em `pesquisa/resultados_cascata/V19R_REVISAO.md`.
 
 ## 🧭 09/12 ~03h: PASSAGEM — leia primeiro `registro/PASSAGEM_2026-12-09.md`
