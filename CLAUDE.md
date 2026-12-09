@@ -7,17 +7,13 @@ Rode `git fetch origin validacoes-2 && git checkout validacoes-2` e leia o `CLAU
 este). Onde está cada coisa (repositórios `sab-pedidos` e `sab-motor`, auditoria, conversas, LOGs, fontes dos dados):
 seção G de `registro/SAB_V2_DECISOES.md`.
 
-Depois leia,
-nesta ordem (branch `validacoes-2`): **`registro/SAB_V2_DECISOES.md` primeiro** (07/12: tudo do SAB_V2 — decidido, a
-decidir, esperando resultado, construção, erros a não repetir); depois **`registro/PASSAGEM_2026-12-06_NOITE.md`** (noite de 06/12: T5 e emenda 9
-com o GLEAM, rastreabilidade com Releases, rodadas presas, conversa inteira em `registro/conversas/`); depois
-`registro/PASSAGEM_2026-12-06.md` (passagem entre contas de 06/12, 17h50: fila, PRs, D37, propostas); depois **`registro/RETOMADA_POS_E5.md`, se existir** (gerado sozinho depois da
-cascata E5, com a lista obrigatória contra os erros do passado); **se não existir, o bloco "🧭 COMECE AQUI" no topo de
-`registro/CONTINUAR_AQUI.md`** (o que está rodando e onde ver, decisões com horário de Brasília, regra em vigor, o que
-falta, erros a evitar, links); depois `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md` (regra de decisão D35 com as emendas 1 a 3),
-`registro/ANDAMENTO.md` (o que está feito, rodando, esperando),
-`registro/CONTINUAR_AQUI.md` (seções do topo = o mais recente), `registro/ESTATISTICAS.md`, `registro/LINKS.md`,
-`pesquisa/PLANO_SAB_V2.md`.
+**Leitura inicial (curta, para economizar tokens):** leia só (1) o `CLAUDE.md` do `validacoes-2`, (2) `registro/SAB_V2_DECISOES.md`
+e (3) **todas** as passagens da data mais nova (`ls registro | grep PASSAGEM`; pode haver mais de uma no mesmo dia, ex. `_MANHA`,
+`_TARDE`). Todo o resto (`registro/CONTINUAR_AQUI.md`, `ANDAMENTO.md`, `PAINEL_FILA.md`, `RETOMADA_POS_E5.md`, protocolos
+`pesquisa/PROTOCOLO_D*.md`, resultados, `ESTATISTICAS.md`, `LINKS.md`, `PLANO_SAB_V2.md`, passagens mais antigas) só quando o assunto
+pedir, **por busca (grep), sem ler inteiro**.
+
+Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro), confira por busca a seção de erros a evitar da registro/RETOMADA_POS_E5.md e da passagem mais nova.
 
 ## Quem e o quê
 - Responsável: Adão Alves Rodrigues Junior (UTFPR Pato Branco). Fala **só português**; quer passo a passo clique a
