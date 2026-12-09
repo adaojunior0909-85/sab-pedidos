@@ -1,8 +1,11 @@
 {
  "d37_u_hist": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "09/12 09:03"
+  "inicio": "09/12 09:03",
+  "fim": "09/12 09:14",
+  "minutos": 11,
+  "codigo": 0
  },
  "d37_u_analise": {
   "situacao": "pendente",
