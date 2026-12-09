@@ -1,0 +1,12 @@
+{
+  "model": "sonnet",
+  "effortLevel": "medium",
+  "advisorModel": "opus",
+  "autoCompactWindow": 200000,
+  "env": { "CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS": "1" },
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/palavras_decisao.py\"" } ] }
+    ]
+  }
+}
