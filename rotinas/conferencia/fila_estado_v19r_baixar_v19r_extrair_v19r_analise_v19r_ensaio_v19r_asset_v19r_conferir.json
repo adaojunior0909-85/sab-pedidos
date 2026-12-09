@@ -9,7 +9,10 @@
  },
  "v19r_extrair": {
   "tentativas": 2,
-  "situacao": "rodando",
-  "inicio": "09/12 08:52"
+  "situacao": "pendente",
+  "inicio": "09/12 08:52",
+  "fim": "09/12 08:52",
+  "minutos": 0,
+  "codigo": 1
  }
 }
