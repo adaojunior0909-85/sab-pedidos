@@ -14,5 +14,10 @@
   "fim": "09/12 14:38",
   "minutos": 75,
   "codigo": 0
+ },
+ "v19r_analise": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "09/12 14:40"
  }
 }
