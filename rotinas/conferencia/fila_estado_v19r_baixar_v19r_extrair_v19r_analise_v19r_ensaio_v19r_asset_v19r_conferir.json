@@ -8,7 +8,8 @@
   "codigo": 0
  },
  "v19r_extrair": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "09/12 13:23"
  }
 }
