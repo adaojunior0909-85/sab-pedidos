@@ -1,0 +1,15 @@
+# D37 U, emenda 13: SMAP L3 da manhã, da tarde e das duas (09/12/2026 15:42, Brasília)
+
+Só leitura. A manhã (6h) é a referência principal: perto das 6h o solo e a planta estão quase na mesma temperatura e a medida erra menos (O'Neill et al., guia do SMAP L3). A tarde (18h) dobra as amostras e erra mais. Mesmas células, regras e métricas do `U.md`; IC por blocos de 2° e Holm.
+
+| Teste | Período | Referência | Células | Dias com SMAP (mediana por célula) | |viés| atual → SAB_V2 (m³/m³) | ubRMSE atual → SAB_V2 | r das anomalias atual → SAB_V2 | Recomendação | Muda em relação à manhã? |
+|---|---|---|---|---|---|---|---|---|---|
+| U2 | 2015–2023 | manhã (principal) | 7841 | 1142 | 0.0582 → 0.0524 | 0.0594 → 0.0558 | 0.537 → 0.533 | não aprovada (o Brasil não melhora no |viés| (unidade): neutro) | — Colocação tripla (erro mediano): SMAP 0.0379, SAB_V2 0.0161. |
+| U2 | 2015–2023 | tarde | 7841 | 1130 | 0.0476 → 0.0459 | 0.0644 → 0.0599 | 0.497 → 0.490 | não aprovada (o Brasil não melhora no |viés| (unidade): neutro) | não Colocação tripla (erro mediano): SMAP 0.0397, SAB_V2 0.0174. |
+| U2 | 2015–2023 | manhã + tarde | 7841 | 1526 | 0.0509 → 0.0464 | 0.0612 → 0.0570 | 0.535 → 0.530 | não aprovada (o Brasil não melhora no |viés| (unidade): neutro) | não Colocação tripla (erro mediano): SMAP 0.0373, SAB_V2 0.0169. |
+| U1 | 2026 | manhã (principal) | 7841 | 122 | 0.0567 → 0.0489 | 0.0571 → 0.0527 | 0.481 → 0.477 | volta ao atual onde há veto: Norte (r das anomalias), Norte (r), Sul (r das anomalias), muito úmido (r das anomalias), muito úmido (r), subúmido úmido (|viés| (unidade)), úmido (r) | — Colocação tripla (erro mediano): SMAP 0.0328, SAB_V2 0.0147. |
+| U1 | 2026 | tarde | 7841 | 121 | 0.0469 → 0.0506 | 0.0627 → 0.0559 | 0.425 → 0.422 | não aprovada (o Brasil não melhora no |viés| (unidade): neutro) | **sim** Colocação tripla (erro mediano): SMAP 0.0349, SAB_V2 0.0156. |
+| U1 | 2026 | manhã + tarde | 7841 | 164 | 0.0485 → 0.0463 | 0.0588 → 0.0531 | 0.467 → 0.467 | não aprovada (o Brasil não melhora no |viés| (unidade): neutro) | **sim** Colocação tripla (erro mediano): SMAP 0.0319, SAB_V2 0.0152. |
+| U2b | 2024–2025 (anos do ajuste, só leitura) | manhã (principal) | 7841 | 272 | 0.0568 → 0.0478 | 0.0594 → 0.0551 | 0.531 → 0.521 | volta ao atual onde há veto: Norte (r das anomalias), Norte (r), muito úmido (r das anomalias), muito úmido (r), subúmido úmido (|viés| (unidade)) | — Colocação tripla (erro mediano): SMAP 0.0349, SAB_V2 0.0172. |
+| U2b | 2024–2025 (anos do ajuste, só leitura) | tarde | 7841 | 266 | 0.0446 → 0.0486 | 0.0648 → 0.0590 | 0.475 → 0.465 | não aprovada (o Brasil não melhora no |viés| (unidade): neutro) | **sim** Colocação tripla (erro mediano): SMAP 0.0363, SAB_V2 0.0191. |
+| U2b | 2024–2025 (anos do ajuste, só leitura) | manhã + tarde | 7841 | 360 | 0.0481 → 0.0444 | 0.0609 → 0.0557 | 0.525 → 0.514 | não aprovada (o Brasil não melhora no |viés| (unidade): neutro) | **sim** Colocação tripla (erro mediano): SMAP 0.0333, SAB_V2 0.0182. |
