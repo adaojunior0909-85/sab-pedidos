@@ -8,8 +8,11 @@
   "codigo": 0
  },
  "d37_s": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "09/12 04:40"
+  "inicio": "09/12 04:40",
+  "fim": "09/12 04:40",
+  "minutos": 0,
+  "codigo": 0
  }
 }
