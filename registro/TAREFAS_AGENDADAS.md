@@ -24,6 +24,18 @@ O que roda sozinho no GitHub e **não** precisa de tarefa agendada:
   `d38_quadro_final`, avisa na conversa e no celular ("peça 'verificar o resultado final do D37 e do D38'") e se desativa.
 - Fica presa a esta conversa. Numa conversa nova, recriar só com autorização e apagar esta.
 
+## 0b. Conferir a V1.9 de manhã (criada em 08/12 ~19h46, conversa session_01SALJFgUWh6c1c8gL2aKKjd)
+- Pedido do responsável (08/12 15h02): "Me avise quando sair o resultado da V1.9". Id `trig_01VxH1nr5UQKiFjw4MxtKGpG`.
+- quando: uma vez, 09/12 07h47 (`send_later`); se a V1.9 não tiver saído, ela mesma agenda outra conferência.
+- texto:
+  > Conferir de novo a V1.9 na fila (v19s_asset: quantos dias de 350 prontos no LOG; depois v19s_tecnica, v19s_testes,
+  > v19s_decisao, v19d_prova; V19_TECNICA.md e V19_DECISAO.md). Se a decisão saiu, disparar
+  > v19_trat,v19t_ensaio,v19t_asset,v19t_tecnica,v19t_testes,v19t_decisao e avisar o responsável (português, curto,
+  > valor e diferença). Se não, dizer onde está e nova previsão, e agendar outra conferência. Quando o v19s_asset estiver
+  > ok, disparar também so=m7reg_asset,m7reg_relatorio (autorizado pelo responsável em 08/12 ~20h10: "Pode fazer";
+  > faixas de longitude, roda depois da V19S).
+- Os dois disparos foram autorizados (08/12: "Me avise quando sair o resultado da V1.9", "Pode fazer"). Gravar não.
+
 ## 1. SAB – vigia diária (recorrente)
 - cron: `CRON_TZ=America/Sao_Paulo 43 19 * * *`
 - texto:

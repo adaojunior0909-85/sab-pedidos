@@ -1,5 +1,19 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+
+## 🧭 09/12 ~03h: PASSAGEM — leia primeiro `registro/PASSAGEM_2026-12-09.md`
+Tudo de 07/12 (madrugada) a 09/12, com as palavras do responsável, o estado da fila, o código mudado, as tarefas
+agendadas e os erros a não repetir. Conversa inteira: `registro/conversas/CONVERSA_2026-12-07_a_09.md`.
+- **V1.9** (última do SAB_V1, só 2026; D35 emendas 9 e 10): V1.8 + Sul sem fator + NE e CO com o fator pela metade.
+  `v19s_asset` rodando (~187 de 350 dias às 23h45 de 08/12); decisão prevista ~11h–13h de 09/12; depois o tratamento
+  individual (V19T). Gravação preparada e travada sem o "pode gravar". PR #6 do sab-motor (aceita 'V1.9') juntado em 08/12 14h21.
+- **Sem V1.10** (emenda 11-a, 08/12 ~14h15): o resto vai ao SAB_V2 pelo D37 e o D38 §6, com todas as fontes.
+- **P1** (08/12) e **B1** (09/12) seguem a regra do D38. B1: U0b entra onde melhora; 2026 com aviso; Norte e muito
+  úmido → tratamento individual (U0bc).
+- **D37 falta:** `d37_s_extrair,d37_s` (temperaturas do solo e de superfície 2026, rodando), `d37_u_hist,d37_u_analise`
+  e `d37_u_pm,d37_u_tarde` (esperando a vez); `m7reg_asset,m7reg_relatorio` (110 pedaços em faixas, depois da V1.9).
+- Tarefas agendadas: `trig_01VxH1nr5UQKiFjw4MxtKGpG` (V1.9, 09/12 07h47) e `trig_018WYJNce5nexL5xCMAPBVUg` (D37).
+
 ## 🗂️ 07/12 ~21h15: CONFERÊNCIA DO QUE FICOU PARA TRÁS (projeto "SAB" da outra conta) — só registro
 Pedido do responsável (06/12 15h24, na outra conta: "verifique tudo que ficou para trás ... atualize o GitHub para eu voltar à conta principal").
 Conferido em 07/12 ~21h10 que **nada ficou de fora do GitHub**: a retomada na conta principal (06/12 15h30, bloco abaixo) já registrou tudo,

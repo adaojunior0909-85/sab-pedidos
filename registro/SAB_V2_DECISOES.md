@@ -77,6 +77,17 @@ total 15,1% → 15,0% (neutro). **A fusão entra no SAB_V2 com aviso; nos extrem
 - Sem V1.10 (D35, emenda 11-a). As correções de todas as variáveis, com todas as fontes, nos três períodos, seguem o
   D37 e o §6 do D38.
 
+## 🔄 Estado em 09/12 ~03h (detalhe em `registro/PASSAGEM_2026-12-09.md`)
+- **V1.9 (SAB_V1, 2026):** `v19s_asset` rodando no SAB_SIM (~187 de 350 dias às 23h45 de 08/12); decisão por região
+  prevista ~11h–13h de 09/12; onde ainda piorar, tratamento individual (V19T, emenda 10); gravação travada sem o "pode
+  gravar". PR #6 do sab-motor (motor aceita 'V1.9') juntado pelo responsável em 08/12 14h21.
+- **B1 (09/12):** segue o D38 (linha B1 abaixo); nada a decidir.
+- **D37 falta:** S 2026 (temperaturas do solo e de superfície, rodando), U3 histórico × GLDAS e SMAP da tarde
+  (esperando a vez), M7reg no SAB_SIM (110 pedaços em faixas de longitude, depois da V1.9). Depois: aviso na issue #25 e
+  `d38_quadro_final`.
+- **Não autorizado:** rodar o E13 de novo depois do S e do CAMELS (proposto em 08/12 13h32; o E13 saiu antes deles e
+  pode ter partes vazias); exceção à regra de uma exportação por vez.
+
 ## ⏸️ DECISÃO EM VIGOR (07/12 ~03h30): ESPERAR TUDO E DECIDIR DE UMA VEZ
 Palavras do responsável (~03h25): "Antes de qualquer decisão não seria melhor aguardar o que está rodando e juntar todas
 as decisões de uma só vez?" e (~03h30): "Vamos esperar tudo e registre tudo e atualize tudo. Quando acabar me avise no GitHub e aqui".

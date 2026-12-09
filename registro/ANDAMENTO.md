@@ -3,6 +3,12 @@
 Atualizado em **02/12/2026, ~15h30 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
+**09/12, ~03h (passagem):** leia `registro/PASSAGEM_2026-12-09.md`. V1.9 simulando no SAB_SIM (decisão ~11h–13h de 09/12; gravar só com "pode gravar"; PR #6 do motor juntado); sem V1.10 (tudo além da V1.9 vai ao SAB_V2); P1 e B1 pelo D38; D37 falta S 2026, U histórico, SMAP da tarde e m7reg (em faixas, depois da V1.9).
+
+**08/12, ~13h40–20h10:** P1 pelo D38; V1.9 (emendas 9 e 10) escrita, testada e na fila; emenda 11 (V1.10) anulada pela 11-a; PR #6 no sab-motor; consertos do S, U e m7reg (contorno, nomes, faixas contra "out of memory"); 5 rodadas fantasmas que o GitHub não deixa cancelar.
+
+**07/12, ~22h35:** K16 cancelada (o vigia a religou); vigia só religa cadeia com sinal nas últimas 12 h.
+
 **07/12, ~18h25:** emenda 13 do D37 (variáveis das bases que já usamos e ficaram sem conferir: SMAP da tarde, MODIS Aqua, ponto de orvalho, CAMELS-BR, TerraClimate, SMAP L4, MOD16 potencial) escrita, testada e na fila.
 
 **07/12, ~18h:** emenda 12 do D37 (máximo de dados por variável, 2026 parcial, mês válido com no máximo 3 dias seguidos faltando, sensibilidades da literatura) aplicada e testada; consertos do U, do S, do vigia e do D38; inventário dos períodos. U, S, A0 e inventário redisparados. Ver `registro/CONTINUAR_AQUI.md` (topo).

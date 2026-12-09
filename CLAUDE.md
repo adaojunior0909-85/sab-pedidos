@@ -8,7 +8,9 @@ este). Onde está cada coisa (repositórios `sab-pedidos` e `sab-motor`, auditor
 seção G de `registro/SAB_V2_DECISOES.md`.
 
 Depois leia,
-nesta ordem (branch `validacoes-2`): **`registro/SAB_V2_DECISOES.md` primeiro** (07/12: tudo do SAB_V2 — decidido, a
+nesta ordem (branch `validacoes-2`): **`registro/PASSAGEM_2026-12-09.md` primeiro** (07/12 a 09/12: V1.9 na fila, sem
+V1.10, P1 e B1 pelo D38, D37 quase no fim, m7reg em faixas, PR #6 do motor juntado, tarefas agendadas, erros a não
+repetir; conversa inteira em `registro/conversas/CONVERSA_2026-12-07_a_09.md`); depois **`registro/SAB_V2_DECISOES.md`** (07/12: tudo do SAB_V2 — decidido, a
 decidir, esperando resultado, construção, erros a não repetir); depois **`registro/PASSAGEM_2026-12-06_NOITE.md`** (noite de 06/12: T5 e emenda 9
 com o GLEAM, rastreabilidade com Releases, rodadas presas, conversa inteira em `registro/conversas/`); depois
 `registro/PASSAGEM_2026-12-06.md` (passagem entre contas de 06/12, 17h50: fila, PRs, D37, propostas); depois **`registro/RETOMADA_POS_E5.md`, se existir** (gerado sozinho depois da
