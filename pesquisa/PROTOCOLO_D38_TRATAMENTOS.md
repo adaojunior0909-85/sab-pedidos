@@ -170,3 +170,20 @@ B5, D1). Tarefa da fila: `d38_quadro`. Resultado: `pesquisa/resultados_d38/NAO_I
 3. `d38_quadro` de novo, com tudo.
 4. Fase 2: §4, §5 e §6, cada um com emenda e teste sintético antes.
 5. Com tudo decidido: formato do SAB_V2 (B9), montagem, ensaio no SAB_SIM, conferência e pedido do **"pode gravar"**.
+
+## Emenda 1 (09/12/2026, ~09h30 Brasília), fixada antes do `d38_quadro_final` e de qualquer número novo
+Origem: auditoria do D38 em 09/12 (só leitura), autorizada pelo responsável ("faça a auditoria do D38"; "sim" para esta emenda). Nenhum
+resultado foi visto para escolhê-la; só regras já fixadas antes são reaproveitadas.
+1. **Margens ausentes no §1.2:** valem as que o D37 fixou antes de rodar (3 pontos para R95p, Rx1day e p99; 0,02 para ETS e para o r das
+   anomalias). Nenhuma margem nova é escolhida aqui.
+2. **Margem única da umidade volumétrica do solo (D38: 0,01 m³/m³; D37: 0,005 m³/m³): em aberto, a fixar pelo responsável** antes
+   de rodar o quadro final. Até lá, o quadro mostra as duas.
+3. **Quadros separados por fonte** (U antigo LOCAL/HIST e U novo de 07/12 17h38 não se juntam); decisão por **variável × período**,
+   com T2 e T3 lidos junto com T4 e T5 (a mesma correção não pode sair "executar" num teste e "veto" noutro).
+4. **Estrato com menos de 10 unidades** (§1.1 item 5): segue a classe de clima, como já escrito; o código passa a implementá-lo.
+5. **Sensibilidade (margem × 0,5 e × 2):** compara a lista de estratos vetados, não só o rótulo da decisão.
+6. **Unidades (regras 6 e 6b):** todo quadro mostra valor (mm, °C, m³/m³...) e diferença; nomes do dicionário.
+7. **Desvio a registrar:** o protocolo foi fixado às 03h24 e a rodada às 03h25 de 07/12 (o texto diz ~03h40); houve ensaio com dados
+   reais antes, e o código mudou depois (exigência do Holm, que já vinha da emenda 4 do D37). O critério não mudou.
+8. **Pendentes de correção no registro** (não feitas nesta emenda): números do P1 de 08/12 e o veto do Norte no NSE; B1 depende do
+   quadro novo.
