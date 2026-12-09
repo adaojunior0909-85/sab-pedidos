@@ -9,8 +9,10 @@
  },
  "v19s_asset": {
   "tentativas": 1,
-  "situacao": "rodando",
+  "situacao": "ok",
   "inicio": "08/12 23:46",
-  "parciais": 2
+  "fim": "09/12 04:42",
+  "minutos": 296,
+  "codigo": 0
  }
 }
