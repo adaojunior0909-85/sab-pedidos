@@ -5,6 +5,9 @@
   "autoCompactWindow": 200000,
   "env": { "CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS": "1" },
   "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && python3 .claude/hooks/estado_sab.py", "timeout": 120 } ] }
+    ],
     "UserPromptSubmit": [
       { "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/palavras_decisao.py\"" } ] }
     ]
