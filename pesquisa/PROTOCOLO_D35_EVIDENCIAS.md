@@ -548,3 +548,78 @@ gravado no SAB_V1 (só SAB_SIM/V110).
   o que já está fixado no **D37** (emendas 1 a 13) e no **§6 do D38** (tratamento individual por variável × período ×
   estrato). Nenhuma fonte decide sozinha: na precipitação do Sul, por exemplo, o §6 do D38 usa a colocação tripla
   automáticas × ANA × SAB.
+
+## Emenda 12 (09/12/2026, ~06h20 de Brasília): V1.9 revista em todas as regiões e variáveis, com o máximo de dados e regras de homogeneidade, fixadas antes
+- **Palavras do responsável (09/12):** "Quero que revise todas as regiões para v1.9 e vamos tratar os dados onde piora
+  de forma individual, nem que busquemos dados da Ana, inmet, simepar e demais estações automáticas ou não"; "tínhamos
+  combinados de usar o maior número de dados certo?"; "Incluir todas as variáveis ou o máximo possível"; sobre as cinco
+  regras de homogeneidade e o peso das redes: "Pode" ("Se for preciso download manual vamos fazendo com o que temos").
+- **O que muda:** a emenda 11-a (V1.9 = última versão do SAB_V1, só a precipitação de três regiões) fica superada **só
+  para a V1.9**: a V1.9 é revista nas 5 regiões × clima e em todas as variáveis que têm verdade de chão em 2026. O
+  resto (histórico, previsão, fusão) continua no SAB_V2 (D37, §6 do D38). Fixada **antes** de qualquer dado novo ser
+  baixado ou medido; a decisão de 09/12 05h18 (`V19_DECISAO.md`: as três regiões voltam ao fator da V1.8) é o ponto de
+  partida, isto é, **a referência é a V1.8 (V18S)** e a V1.7 (E0) é a base sem correção. Nada é gravado no SAB_V1:
+  só o SAB_SIM/V19R; a troca pede outro "pode gravar".
+- **Fontes (máximo de dados, corte fixo em 30/11/2026, dias ERA5 até essa data):**
+  - precipitação: INMET automáticas (`a:`) e convencionais (`c:`), **ANA telemétricas do Brasil todo** (`t:`, as 5.527
+    estações ativas de `ListaEstacoesTelemetricas`, baixadas agora de 01/01 a 30/11/2026; substituem as 45 do D32) e
+    **ANA convencionais** (`p:`, os pluviômetros do D17, Release `pacotes-2026-12-07`, os dias de 2026 que houver);
+  - temperatura máxima e mínima do ar, umidade relativa do ar, radiação solar, velocidade do vento a 2 m, déficit de
+    pressão de vapor e evapotranspiração de referência: INMET automáticas (D37 M1) e, na radiação, no vento e na ETo,
+    também as convencionais (pares da cascata);
+  - umidade volumétrica do solo 0–5 cm: SMAP L3 (independente); escoamento: vazão da ANA em 240 bacias (guarda);
+  - Simepar, Cemaden e redes estaduais: só entram se o acesso for aberto sem contornar bloqueio (regra 4); se não,
+    ficam registradas como pedido a fazer, com aviso. Bases em grade (MSWEP, GLDAS etc.): só leitura.
+  - o que não puder ser baixado agora (INMET de novembro, que depende de download manual) fica fora, com aviso; não
+    se espera por ele.
+- **Cinco regras de homogeneidade (iguais para todas as fontes):**
+  1. **pareado:** toda comparação é no mesmo par estação × dia (as versões comparadas veem exatamente os mesmos dias);
+  2. **mesmo controle e mesma regra:** dia acima de 500 mm vira falta; meses suspeitos pela `testes.marcar_qualidade`
+     rodada com **todas as redes juntas** (parada, persistência ≥ 5 dias, pico contra os vizinhos a 50 km); as 22
+     reprovadas do D38 fora; alinhamento do dia (estação D ↔ SAB D−1, D ou D+1) escolhido **por rede** pela maior
+     correlação diária mediana na E0 e mantido nas outras versões; mês válido ≥ 90% dos dias com par e no máximo 3
+     seguidos sem par; estação com ≥ 6 meses válidos; estrato com ≥ 5 estações;
+  3. **corte fixo:** só dados até 30/11/2026; o arquivo congelado de cada rede tem o SHA-256 registrado em
+     `V19R_DADOS.md` antes da análise;
+  4. **duas leituras obrigatórias:** (L1) máximo de dados (cada estação com todos os seus meses válidos) e (L2) janela
+     comum **janeiro a junho de 2026** (todas as redes têm dado). Um tratamento **só entra se as duas leituras o
+     aprovarem com o mesmo candidato**; se discordarem, a célula fica na V1.8 com aviso de tratamento individual;
+  5. **por mês e por estação do ano:** o relatório traz cada célula tratada mês a mês e em DJF, MAM, JJA e SON (só
+     leitura, não decide).
+- **Peso das redes pela colocação tripla** (Stoffelen, 1998; McColl et al., 2014), só na precipitação: em cada região,
+  por rede, com os dias pareados estação × V1.7 (ERA5-Land) × CHIRPS diário (primeira coleção com 2026 entre
+  `UCSB-CHG/CHIRPS/DAILY`, `UCSB-CHG/CHIRPS/V3/DAILY_RNL`, `UCSB-CHG/CHIRPS/V3/DAILY_SAT`): R² da rede com a verdade
+  (limitado a 0,05–0,95), peso = R²/(1 − R²) (razão sinal-ruído). O peso entra na mediana das diferenças por estação
+  (mediana ponderada, também no bootstrap) e nas somas que ajustam a escala linear. Rede ou região sem trio suficiente
+  (< 1.000 dias) ou sem CHIRPS: peso 1, com aviso. Nas outras variáveis, peso 1.
+- **Células e candidatos (todas as células região × clima com ≥ 5 estações em cada metade; candidatos fixados agora):**
+  - precipitação, a partir da V1.7 (E0): (i) V1.8 (fica como está); (ii) fator da V1.8 encolhido, E0 × (V18S/E0)^μ,
+    μ ∈ {0,75; 0,5; 0,25; 0}; (iii) escala linear da célula, E0 × c, com c = Σ peso·estação ÷ Σ peso·E0 na metade de
+    escolha, e (iv) a metade dela, E0 × √c; (v) garoa (LOCI) sobre a V1.8, limiar t ∈ {0,1; 0,2; 0,3; 0,5; 0,7; 1,0}
+    mm que iguala a frequência de dias ≥ 1 mm, fator k que conserva o total. **Métrica principal: |viés| do total
+    mensal** (é o que os fatores corrigem); as outras não podem piorar;
+  - temperatura máxima e mínima do ar e umidade relativa do ar: escala linear aditiva da célula (d = média estação −
+    V1.8) e a metade dela; umidade limitada a 1–100%; radiação solar e velocidade do vento a 2 m: escala linear
+    multiplicativa e a metade dela (≥ 0); onde a V1.8 já tem fator (radiação no Norte × 0,941; vento no Nordeste ×
+    0,825) também o fator encolhido, μ ∈ {0,5; 0}. **Métrica principal: MAE diário.** Sem mapeamento de quantis (piorou
+    na V1.6 e o motor não aplica por pixel). Déficit de pressão de vapor e evapotranspiração de referência **refeitos**
+    pela FAO-56 (a conta do motor) com as variáveis corrigidas;
+  - umidade volumétrica do solo 0–5 cm: U0b (viés por região e mês ajustado no SMAP 2024–2025, D37 U1), fora do Norte e
+    do clima muito úmido (vetos do D38), limitado a 0,02 e à porosidade;
+  - evapotranspiração real, temperaturas do solo e da folha, transpiração, umidade 0–100 cm: sem verdade de chão em 2026
+    que decida; ficam como na V1.8, com aviso. Escoamento: refeito pela conta da V1.8 a partir da precipitação nova.
+- **Escolha e conferência (amostra dividida no espaço, Klemeš, 1986):** estações em duas metades por blocos de 2°
+  (semente 20261208; todas as redes juntas). Na metade de escolha: o candidato de menor métrica principal sem piora
+  significativa (IC 95% inteiro do lado ruim, bootstrap de blocos de 2°, 1000 sorteios) em outra métrica contra a V1.8;
+  empate (dentro da margem do D38) → o mais simples, na ordem da lista. Na metade de conferência entra se: (a) a
+  métrica principal **melhora** contra a V1.8 (IC inteiro do lado bom); (b) nenhuma métrica piora significativamente
+  contra a V1.8 (no déficit de pressão de vapor e na ETo refeitos também); (c) **cada rede** com ≥ 5 estações na
+  célula não piora significativamente no |viés| nem no MAE (a falha da V1.9 de 05h18: as automáticas melhoravam e a
+  ANA piorava); (d) as duas leituras concordam (regra 4). Se o déficit de pressão de vapor ou a ETo piorarem, as
+  correções da célula saem nesta ordem até não piorar: vento, radiação, umidade, mínima, máxima.
+- **Depois:** os tratamentos aceitos vão juntos ao SAB_SIM/V19R (a partir da E0, mesmos dias de `dias.json`), com a
+  conferência técnica (bandas não tratadas iguais à V18S a 0,001; razões iguais às da tabela nos pixels longe das
+  divisas) e a estatística em **todas** as estações das duas leituras: V19R × V18S por região e por rede, classes do
+  D38. **Guarda do Brasil:** automáticas, ANA telemétricas e bacias não inferiores (margens do D38). Região que piorar
+  na conferência volta à V1.8 (uma vez, como na emenda 9). Só então o relatório ao responsável e o pedido de "pode
+  gravar".
