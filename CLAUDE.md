@@ -33,7 +33,7 @@ Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro)
    `encadeamento.json`, criar, mudar ou apagar tarefas agendadas. Uma autorização vale para o que foi pedido, não
    para o resto. As tarefas agendadas também só relatam.
 1. **Nunca** pôr credencial em arquivo ou conversa (a do Earth Engine fica só no segredo `EE_CREDENCIAL` do GitHub).
-2. **Nada na `main` sem o responsável:** abrir PR (`gh api -X POST repos/.../pulls`), ele junta.
+2. **Nada na `main` sem o responsável:** abrir PR (`gh api -X POST repos/.../pulls`), ele junta. PR para a main sempre de um ramo novo criado a partir da main atual, só com os arquivos da mudança; nunca do validacoes-2. O CLAUDE.md da main é só um ponteiro: as regras mudam só aqui, no validacoes-2, por commit. Arquivos em .claude/ mudam nos dois ramos (commit aqui + PR na main).
 3. **Earth Engine só leitura** nas validações. **Nunca gravar** no EE nem rodar o motor em modo gravar sem o
    "pode gravar" explícito. O histórico 1961–2025 do SAB_V1 nunca é regravado; correções vão para o SAB_V2 (paralelo).
 4. Não contornar sites que bloqueiam acesso (ex.: INMET). Google Drive do responsável: só ler; alterar só se ele pedir.
@@ -48,6 +48,8 @@ Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro)
    `gh api -X POST repos/adaojunior0909-85/sab-pedidos/actions/workflows/rotina_conferencia.yml/dispatches -f ref=validacoes-2 -f "inputs[so]=<tarefas separadas por vírgula>"`
 8. Uma conversa por vez mexendo no repositório.
 9. Sempre que precisar de uma ação, decisão ou autorização do responsável, termine a resposta com o texto pronto para ele copiar, em bloco de código (uma opção por bloco). Ao terminar um trabalho, ofereça também, pronto, o comando de encerramento (gravar a passagem). O responsável não deve precisar escrever nem conferir comandos por conta própria. Toda decisão gravada em protocolo vai também, no mesmo commit, para o topo do `registro/SAB_V2_DECISOES.md`. O texto pronto nunca traz valor de exemplo: quando houver opções, um bloco por opção, a recomendada primeiro, conferida contra as decisões já gravadas. Antes de oferecer um texto de 'pode' que dispare a fila, grave, rode quadro final ou altere o registro de resultados, delegue a proposta ao subagente decisor-sab, que confere contra as decisões em vigor (seção DECISÃO EM VIGOR do registro/SAB_V2_DECISOES.md) e a ordem das dependências. Um 'pode' por ação, na ordem certa, nunca várias ações num bloco só. O que contrariar decisão em vigor não entra no texto pronto; é apontado como conflito.
+10. Antes de abrir PR, liste os PRs abertos (gh api repos/adaojunior0909-85/sab-pedidos/pulls?state=open); se outro mexe no mesmo arquivo, avise o responsável e espere ele juntar. Depois de abrir, confira pelo gh api o número de commits e de arquivos do PR e informe; se for maior que o da mudança, feche o PR e refaça.
+11. Depois de qualquer commit, push ou PR, confirme no GitHub (git fetch e git show) que a mudança está lá, nos ramos certos, e diga o que conferiu. Nunca diga 'feito' sem conferir.
 
 ## Como a fila funciona (`rotinas/conferencia/fila.py`, workflow `rotina_conferencia.yml`)
 - Cada tarefa tem `id`, `cmd`, `min`, `parcial` (código 3 = continua na próxima rodada), `depois_de`, `so_disparo`
