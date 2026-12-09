@@ -57,3 +57,10 @@ Nada pendente de "pode" agora. O próximo "pode" provável, depois que a cadeia 
 - Não afirmar estado de tarefa pelo painel ou por passagem; o log da `v19r_extrair` mostra o erro antigo até a nova rodada gravar o seu.
 - O contêiner da conversa não baixa artefatos nem lê o Earth Engine: use a fila (tarefa só leitura) e o resultado em `pesquisa/resultados_*`.
 - `sleep` longo é bloqueado: espere com laço em segundo plano.
+
+## Adendo (09/12 ~16h): auditoria completa pelo decisor-sab e correções do registro
+- Estado: `v19r_baixar`, `v19r_extrair`, `v19r_analise`, `v19r_ensaio` ok; `v19r_asset` rodando (~meio-dia de 10/12), depois `v19r_conferir` → `V19R_DECISAO.md`. D37: só falta `m7reg_asset` → `m7reg_relatorio` (pendente, 110 faixas). `d37_u_pm` e `d37_u_tarde` ok. `d39_evaonline` autorizado, roda depois do `v19r_asset`. Rodadas 48348184275 e 48300855063 terminaram; a antiga era do `d37_u`.
+- V1.9: a original não entra em nenhuma região; a revista só traz a umidade do solo 0–5 cm (Sudeste e Sul), com veto do D37 no r das anomalias do Sul e o SMAP da tarde piorando o |viés| do Brasil (0,0469 → 0,0506 m³/m³). A gravação ainda aponta para a V19S (`fila.py` 577–581, `gravar_v18.py` 32, `v18_diario.py` 39 e 94): **só corrigir depois do `V19R_DECISAO.md` e se algo entrar** (o caminho diário da V19R exige desenho, não é só trocar o nome). Não há arquivos de autorização de gravação.
+- Corrigido no registro (commit `5f6ee2b6`, nenhuma decisão muda): P1 por período e veto do Norte (NSE 2013–2025); B1 marcado como sujeito ao quadro novo; seção de estado atualizada.
+- **Ainda não feito (cada um pede "pode")**: `m7reg_asset,m7reg_relatorio` (depois do `v19r_asset` ok); `d38_quadro_final` (depois do M7reg); `V19R_REVISAO.md` sem valor em m³/m³ e sem p de Holm (regra 6b; ajustar `escrever` do `v19r.py`); caminho de gravação da V19R; fase 2 do D38 (§4–§6); montagem do SAB_V2; decisões B1, B4, B8, M7reg, Norte, T2, B9, B11, B13, B14 numa rodada.
+- O painel marca `m7reg_asset` como "falhou" por uma linha antiga; o programa (gancho) diz pendente e vale.
