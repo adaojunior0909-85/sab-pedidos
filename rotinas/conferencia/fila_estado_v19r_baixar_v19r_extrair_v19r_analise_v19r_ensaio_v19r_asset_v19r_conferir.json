@@ -22,5 +22,10 @@
   "fim": "09/12 15:23",
   "minutos": 43,
   "codigo": 0
+ },
+ "v19r_ensaio": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "09/12 15:23"
  }
 }
