@@ -130,3 +130,27 @@ Traceback (most recent call last):
   File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/testes.py", line 249, in extrair
     raise RuntimeError(f'extração sem as bandas {falta} ({colecao}): confira o nome das bandas e o cache em {pasta}')
 RuntimeError: extração sem as bandas ['precipitation'] (UCSB-CHG/CHIRPS/DAILY): confira o nome das bandas e o cache em /home/runner/work/sab-pedidos/sab-pedidos/grandes/v19r/ext/CHIRPS/v1
+
+===== 09/12/2026 08:52 (Brasília), tentativa 3 =====
+código: commit 5f6eb0454fcd0b9c613a7b0f8081f5f491398c98 | earthengine-api 1.7.51 | Python 3.12.16
+   precipitação · Sul · úmido: entra μ = 0.25 no fator da V1.8
+   precipitação · Sul · úmido: fica a V1.8
+   temperatura máxima do ar: 1 células entram
+   temperatura mínima do ar: 0 células entram
+   umidade relativa do ar: 0 células entram
+   radiação solar: 0 células entram
+   velocidade do vento a 2 m: 0 células entram
+✅ teste sintético da V1.9 revista (mediana ponderada, colocação tripla, dia da ANA, candidatos, duas leituras, mês a mês, outras variáveis, FAO-56): ok
+   pontos: {'t': 2991, 'p': 2036, 'a': 687, 'c': 626}
+   CHIRPS: UCSB-CHG/CHIRPS/DAILY
+   E0: 11 meses extraídos
+   V18S: 11 meses extraídos
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/v19r.py", line 1002, in <module>
+    sys.exit({'baixar': baixar, 'extrair': extrair, 'analise': analise, 'conferir': conferir}[passo]() or 0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/v19r.py", line 304, in extrair
+    T.extrair(ee, col, os.path.join(G, 'ext', nome, ver), pts, grupos, [m])
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/testes.py", line 249, in extrair
+    raise RuntimeError(f'extração sem as bandas {falta} ({colecao}): confira o nome das bandas e o cache em {pasta}')
+RuntimeError: extração sem as bandas ['precipitation'] (UCSB-CHG/CHIRPS/DAILY): confira o nome das bandas e o cache em /home/runner/work/sab-pedidos/sab-pedidos/grandes/v19r/ext/CHIRPS/v1
