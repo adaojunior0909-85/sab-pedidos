@@ -1,5 +1,7 @@
 # SAB_V2: o que já foi decidido, o que falta decidir e o que espera resultado (07/12/2026, ~02h50 Brasília)
 
+**09/12 09h52: margem única da umidade do solo no D38 = 0,005 m³/m³ (|viés| e ubRMSE), gravada na emenda 1 do PROTOCOLO_D38; PR #36 juntado.**
+
 Pedido do responsável (07/12, 02h29): "Para o V2 então quais foram todas as decisões já tomadas, quais tem que ser
 analisadas e tomadas e o que dependerá de outros resultados para finalizarmos. Atualize tudo no GitHub que quero seguir
 em outra nova pesquisa para economizar tokens, então tudo seja bem detalhado para não se perder nada".
