@@ -535,9 +535,9 @@ TAREFAS += [
     # [09/12, D35 emenda 12] V1.9 REVISTA: todas as regiões e variáveis, máximo de dados (corte 30/11/2026), cinco regras
     # de homogeneidade e peso das redes pela colocação tripla. Só leitura, menos o SAB_SIM/V19R. Nada no SAB_V1.
     {'id': 'v19r_baixar', 'nome': 'V1.9 revista: ANA telemétricas do Brasil (01/01–30/11/2026) e pluviômetros do D17 (sem Earth Engine)',
-     'cmd': PY + ['pesquisa/cascata/v19r.py', 'baixar'], 'min': 300, 'parcial': True, 'so_disparo': True, 'sem_vez': True},
+     'cmd': PY + ['pesquisa/cascata/v19r.py', 'baixar'], 'min': 60, 'parcial': True, 'so_disparo': True, 'sem_vez': True},
     {'id': 'v19r_extrair', 'nome': 'V1.9 revista: E0, V18S e CHIRPS nos pontos de todas as redes (só leitura)',
-     'cmd': PY + ['pesquisa/cascata/v19r.py', 'extrair'], 'min': 240, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
+     'cmd': PY + ['pesquisa/cascata/v19r.py', 'extrair'], 'min': 60, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
      'depois_de': 'v19r_baixar', 'depois_de_ok': True},
     {'id': 'v19r_analise', 'nome': 'V1.9 revista: escolha e conferência por célula, duas leituras (só leitura)',
      'cmd': PY + ['pesquisa/cascata/v19r.py', 'analise'], 'min': 200, 'so_disparo': True, 'sem_vez': True,
@@ -549,7 +549,7 @@ TAREFAS += [
      'cmd': PY + ['pesquisa/cascata/sim.py', 'V19R'], 'min': 120, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
      'depois_de': 'v19r_ensaio', 'depois_de_ok': True},
     {'id': 'v19r_conferir', 'nome': 'V1.9 revista: conferência V19R × V1.8 em todas as estações, guarda do Brasil (só leitura)',
-     'cmd': PY + ['pesquisa/cascata/v19r.py', 'conferir'], 'min': 240, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
+     'cmd': PY + ['pesquisa/cascata/v19r.py', 'conferir'], 'min': 60, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
      'depois_de': 'v19r_asset', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19R_DECISAO.md'},
     # [08/12, D35 emenda 9] GRAVAÇÃO DA V1.9 (mesmo caminho da V1.8, GRAVAR_VERSAO=V1.9). O ensaio só lê; backup, troca e
     # V1.9 diária PARAM sozinhos sem "pode gravar" em rotinas/gravacao/AUTORIZACAO_GRAVAR_V19.txt (e _V19_DIARIO.txt) e
