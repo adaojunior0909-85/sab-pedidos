@@ -4,6 +4,8 @@ Regra (pedido do responsável, 06/12: "Pode release e rastreabilidade"): todo ar
 tamanho e SHA-256 no `manifesto_<fonte>.jsonl` desta pasta; onde a fonte pode mudar ou sumir, a cópia fica numa Release
 do GitHub (não vence). O código usado em cada resultado é o commit registrado no manifesto e no histórico do git.
 
+Passo a passo de cada download, links atuais e o que trocar se mudarem: `registro/FONTES_E_DOWNLOADS.md` (09/12).
+
 ## Fontes baixadas como arquivo (manifesto com SHA-256)
 | Fonte | Versão | Origem | Cópia permanente |
 |---|---|---|---|
@@ -11,7 +13,7 @@ do GitHub (não vence). O código usado em cada resultado é o commit registrado
 | INMET automáticas (M1, D24, D6H) | ZIPs anuais 2000–2026 | Drive do responsável, pasta "SAB INMET" (cópia do portal do INMET) | Release `bruto-inmet` |
 | INMET convencionais (D23) | "BDMEP conv.zip", 626 estações, 1961–2026 | Drive do responsável | Release `bruto-inmet` |
 | CAMELS-BR (vazão, bacias) | Zenodo registro 3964745 | https://zenodo.org/records/3964745 (DOI permanente) | o próprio Zenodo; as tabelas usadas estão em `pesquisa/dados/camels_d12/` |
-| ANA (pluviômetros e telemétricas) | série baixada no dia (o webservice não tem versão) | https://telemetriaws1.ana.gov.br/ServiceANA.asmx | as séries baixadas estão nos artefatos `grandes-*` → Release `pacotes-<data>` com SHA-256 de cada arquivo |
+| ANA (pluviômetros e telemétricas; desde 09/12 as 5.208 telemétricas ativas do Brasil, código sem zeros à esquerda) | série baixada no dia (o webservice não tem versão) | https://telemetriaws1.ana.gov.br/ServiceANA.asmx | as séries baixadas estão nos artefatos `grandes-*` → Release `pacotes-<data>` com SHA-256 de cada arquivo |
 | RONI (NOAA CPC) | arquivo do dia | https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt | `pesquisa/dados/roni_cpc.csv` no repositório |
 | NASA POWER | API do dia | https://power.larc.nasa.gov/api/ | resultados em `pesquisa/resultados_power/` |
 | MODIS pelo AppEEARS | pedido do dia | https://appeears.earthdatacloud.nasa.gov/api | artefatos → Release `pacotes-<data>` |

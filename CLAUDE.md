@@ -64,6 +64,8 @@ falta, erros a evitar, links); depois `pesquisa/PROTOCOLO_D35_EVIDENCIAS.md` (re
 - LOG de cada tarefa: `rotinas/conferencia/logs/<id>.txt`; resultados em `pesquisa/resultados_*`.
 
 ## Dados do Drive do responsável (só leitura, pela pasta "SAB INMET", compartilhada por link)
+- **Todas as fontes, links, passo a passo dos downloads e o que trocar se um link mudar:** `registro/FONTES_E_DOWNLOADS.md`
+  (leia antes de procurar qualquer dado).
 - "BDMEP conv.zip" (626 estações convencionais do INMET, diário 1961–2026): id `1s9GR4uZLngqSViX4yg9kDUHmtrsTIqkA`,
   baixa com `curl -L "https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t"`.
 - ZIPs anuais das automáticas (2000–2026) e "BDMEP.zip" na mesma pasta (ids pelo conector do Drive).

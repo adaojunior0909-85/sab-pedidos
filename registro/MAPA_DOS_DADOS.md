@@ -2,6 +2,8 @@
 
 Para abrir no celular sem medo. Nada aqui precisa ser mexido à mão.
 
+**Fontes, links e passo a passo de cada download (09/12):** `registro/FONTES_E_DOWNLOADS.md`.
+
 ## 1. No repositório (permanente) — `adaojunior0909-85/sab-pedidos`, branch `validacoes-2`, ~960 MB
 | Pasta | O que tem | Para quem |
 |---|---|---|
