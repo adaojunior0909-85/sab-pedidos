@@ -1,0 +1,19 @@
+{
+ "regioes": {
+  "Sul": false,
+  "Nordeste": false,
+  "Centro-Oeste": false
+ },
+ "guarda": true,
+ "expo": {
+  "Sul": 0.0,
+  "Nordeste": 0.5,
+  "Centro-Oeste": 0.5
+ },
+ "ajuste": {
+  "Sul": 1.0,
+  "Nordeste": 1.0,
+  "Centro-Oeste": 1.0
+ },
+ "passou": false
+}

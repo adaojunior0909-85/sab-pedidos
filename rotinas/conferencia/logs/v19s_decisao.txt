@@ -1,0 +1,194 @@
+
+===== 09/12/2026 05:04 (Brasília), tentativa 1 =====
+código: commit 0ff3d043492b9449cdfb16778cef6aae99672df4 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da V1.9 (v19.py): ok (métricas por estação, IC por blocos, classes do D38, decisão, T2)
+   artefato grandes-48244214457: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-previsao-48227780416: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-48116846037: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-48055705725: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-48055665533: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-48056315875: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-48013418346: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47971225518: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-previsao-48003364265: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47922052163: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47920370641: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47869307320: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47877786059: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47877790924: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47850742965: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47805627523: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47796942314: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47778385628: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47756136672: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47766173506: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47733981303: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47733898321: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47733914993: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47466122600: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47362870330: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47314417840: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47310399162: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47268252711: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47258501099: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47263376873: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47254660349: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47250999514: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47247836458: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47194176957: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47120981491: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47064181005: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47060156492: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47039569486: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47017427013: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47017062002: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46996944498: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46963911137: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46934836916: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46952080150: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46934839282: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46909302396: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46932867491: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46919024381: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46926087862: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46915655741: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46809018214: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46738778658: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46701328561: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46666505484: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46647841799: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46646711299: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46647845479: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46640300931: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46639297980: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46621737645: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46592067349: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46616528362: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46594786778: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46594789652: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46592789812: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46593009055: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46587541549: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46538005322: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46535806132: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46506712210: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46447868124: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46495962814: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46442197142: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46486093270: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46474535517: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46473108252: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46453477454: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46454040377: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46449342743: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46441911468: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46416456893: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46414619043: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   V18S: versão do asset 20261203201450; dias ERA5 até 23/11 (previsão GFS fora)
+   automáticas: estação D ↔ SAB D+0 (correlação mediana {0: 0.45841534999247824})
+   ANA: estação D ↔ SAB D+0 (correlação mediana {0: 0.6911925734123878})
+   artefato grandes-48244214457: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-previsao-48227780416: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-48116846037: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-48055705725: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-48055665533: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-48056315875: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-48013418346: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47971225518: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-previsao-48003364265: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47922052163: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47920370641: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47869307320: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47877786059: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47877790924: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47850742965: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47805627523: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47796942314: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47778385628: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47756136672: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47766173506: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47733981303: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47733898321: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47733914993: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47466122600: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47362870330: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47314417840: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47310399162: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47268252711: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47258501099: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47263376873: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47254660349: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47250999514: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47247836458: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47194176957: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47120981491: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47064181005: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47060156492: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47039569486: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47017427013: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-47017062002: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46996944498: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46963911137: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46934836916: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46952080150: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46934839282: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46909302396: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46932867491: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46919024381: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46926087862: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46915655741: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46809018214: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46738778658: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46701328561: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46666505484: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46647841799: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46646711299: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46647845479: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46640300931: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46639297980: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46621737645: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46592067349: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46616528362: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46594786778: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46594789652: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46592789812: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46593009055: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46587541549: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46538005322: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46535806132: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46506712210: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46447868124: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46495962814: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46442197142: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46486093270: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46474535517: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46473108252: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46453477454: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46454040377: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46449342743: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46441911468: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46416456893: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   artefato grandes-46414619043: 0 arquivos novos de cascata, d13, d23, d24, d32, d33
+   V19S: versão do asset 20261209074116; dias ERA5 até 23/11 (previsão GFS fora)
+   automáticas: estação D ↔ SAB D+0 (correlação mediana {0: 0.45774312722349075})
+   ANA: estação D ↔ SAB D+0 (correlação mediana {0: 0.6872369980919241})
+# V1.9 (V19S) × V1.8 (2026, dias ERA5): decisão pela regra da emenda 9 do D35 (09/12/2026 05:18, Brasília)
+
+Regras fixadas antes de rodar (D35, emenda 9; classes e margens do D38: |viés| 3 pontos, MAE 0,1 mm/dia). Mudança = mediana V1.9 − mediana V1.8 por estação (mesmos pares), IC 95% por bootstrap de blocos de 2°. Negativo = o erro caiu. Nada é gravado.
+
+## Decisão
+
+- **Sul** (expoente 0): **não entra: volta ao fator da V1.8 (ajuste pontual)** — pior: ANA telemétricas (independente), |viés| do total (pontos de %).
+- **Nordeste** (expoente 0.5): **não entra: volta ao fator da V1.8 (ajuste pontual)** — pior: INMET convencionais, |viés| do total (pontos de %).
+- **Centro-Oeste** (expoente 0.5): **não entra: volta ao fator da V1.8 (ajuste pontual)** — pior: INMET convencionais, |viés| do total (pontos de %).
+- **Guarda do Brasil** (automáticas e bacias não inferiores): ok.
+
+**Ajuste pontual (fixado antes):** refazer a V19S com expoente 1 em Sul, Nordeste, Centro-Oeste e repetir a conferência técnica.
+
+## Quadro (decide: as fontes de cada região; Brasil: a guarda; o resto é leitura)
+
+| Lugar | Referência | Métrica | Estações | V1.8 | V1.9 | Mudança (IC 95%) | Classe | Papel |
+|---|---|---|---|---|---|---|---|---|
+| Brasil | INMET automáticas | |viés| do total (pontos de %) | 452 | 18.66 | 18.48 | -0.18 (-1.61 a +0.59) | não inferior | guarda |
+| Brasil | INMET automáticas | MAE diário (mm/dia) | 434 | 4.33 | 4.22 | -0.11 (-0.15 a -0.02) | melhora | guarda |
+| Norte | INMET automáticas | |viés| do total (pontos de %) | 46 | 19.30 | 19.30 | +0.00 (-0.50 a +1.54) | não inferior | leitura |

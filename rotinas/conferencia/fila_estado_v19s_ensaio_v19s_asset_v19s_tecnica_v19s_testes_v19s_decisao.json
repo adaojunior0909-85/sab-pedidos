@@ -33,7 +33,10 @@
  },
  "v19s_decisao": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "09/12 05:04"
+  "situacao": "ok",
+  "inicio": "09/12 05:04",
+  "fim": "09/12 05:18",
+  "minutos": 15,
+  "codigo": 0
  }
 }
