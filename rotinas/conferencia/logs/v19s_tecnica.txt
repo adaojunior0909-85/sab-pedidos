@@ -1,0 +1,42 @@
+
+===== 09/12/2026 04:43 (Brasília), tentativa 1 =====
+código: commit b5714cfca45f75625b3fb9114aaa7ab1a9bfbbfe | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da V1.9 (v19.py): ok (métricas por estação, IC por blocos, classes do D38, decisão, T2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   26_01_01: T1 maior diferença 0.00e+00; T3 pixels 70448 × 70448; amostra 4951
+   26_02_01: T1 maior diferença 0.00e+00; T3 pixels 70448 × 70448; amostra 4951
+   26_03_01: T1 maior diferença 0.00e+00; T3 pixels 70448 × 70448; amostra 4951
+   26_04_01: T1 maior diferença 0.00e+00; T3 pixels 70448 × 70448; amostra 4951
+   26_05_01: T1 maior diferença 0.00e+00; T3 pixels 70448 × 70448; amostra 4951
+   26_06_01: T1 maior diferença 0.00e+00; T3 pixels 70448 × 70448; amostra 4951
+   26_07_01: T1 maior diferença 0.00e+00; T3 pixels 70448 × 70448; amostra 4951
+   26_08_01: T1 maior diferença 0.00e+00; T3 pixels 70448 × 70448; amostra 4951
+   26_09_01: T1 maior diferença 0.00e+00; T3 pixels 70448 × 70448; amostra 4951
+   26_10_01: T1 maior diferença 0.00e+00; T3 pixels 70448 × 70448; amostra 4951
+   26_11_01: T1 maior diferença 0.00e+00; T3 pixels 70448 × 70448; amostra 4951
+# V1.9 (SAB_SIM/V19S): conferência técnica (09/12/2026 04:51, Brasília)
+
+Regras fixadas antes (D35, emenda 9). Só leitura. Expoente do fator da precipitação usado: Sul 0, Nordeste 0.5, Centro-Oeste 0.5 (as outras regiões: 1).
+
+- **T1** (bandas que não dependem da precipitação iguais à V18S, ≤ 0.001): ok; maior diferença 0.00e+00 em 11 dias.
+- **T2** (longe das divisas, com E0 ≥ 0,5 mm: V19S ÷ E0 = f^e a 0.001; ≥ 99% e ≥ 50 pixels por região): ok.
+- **T3** (mesmo número de pixels com dado que a V18S): ok.
+
+| Região | Expoente | Pixels conferidos | Iguais à conta | % |
+|---|---|---|---|---|
+| Norte | 1 | 13260 | 13260 | 100.00% |
+| Nordeste | 0.5 | 2911 | 2911 | 100.00% |
+| Centro-Oeste | 0.5 | 3132 | 3132 | 100.00% |
+| Sudeste | 1 | 2256 | 2256 | 100.00% |
+| Sul | 0 | 1688 | 1688 | 100.00% |
+
+**Resultado: PASSOU.**
+

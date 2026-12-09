@@ -17,7 +17,10 @@
  },
  "v19s_tecnica": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "09/12 04:43"
+  "situacao": "ok",
+  "inicio": "09/12 04:43",
+  "fim": "09/12 04:51",
+  "minutos": 8,
+  "codigo": 0
  }
 }
