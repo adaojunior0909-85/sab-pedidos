@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 09/12/2026 13:03, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 09/12/2026 14:13, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -29,7 +29,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | cascata_ensaio | `cascata_ensaio` | ✅ ok | 02/12 17:21 | - E0 é a base. |
 | cascata_historico | `d36_fator_clima_cascata_historico` | ✅ ok | 01/12 11:55 | Dias acima da porosidade por década (H2): 2010s 6.63%, 2020s 5.56%. |
 | censo_escoamento | `censo_escoamento` | ✅ ok | 30/11 11:40 | 2026 grade: 3058 unidades em 1331 s |
-| chirps_cobertura | `chirps_cobertura` | ⏳ rodando | — |  |
+| chirps_cobertura | `chirps_cobertura` | ✅ ok | 09/12 13:03 | - coleção indisponível: EEException: ImageCollection.load: ImageCollection asset 'UCSB-CHG/CHIRPS/V3/DAILY_SAT' not found (does not exist or |
 | conferencia_v18_gravada | `conferencia_v18_gravada` | ✅ ok | 04/12 16:58 | - Detalhe por dia: `CONFERENCIA.csv` |
 | d10_etapa2 | `d10_etapa2` | ✅ ok | 02/12 15:05 | **5 degrau(s) de DADOS** nas quebras de data desconhecida; as correções aprovadas vão ao responsável como proposta (correção na leitura, K16 |
 | d11_extrair | `d11_extrair_d11_metricas` | ✅ ok | 30/11 06:49 | Anos prontos: 38 |
@@ -176,11 +176,11 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 | v19r_baixar | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 09/12 08:31 | D17: 2036 pluviômetros da ANA com ≥ 120 dias em 2026 (status 1) |
-| v19r_extrair | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ❌ falhou | 09/12 08:53 | RuntimeError: extração sem as bandas ['precipitation'] (UCSB-CHG/CHIRPS/DAILY): confira o nome das bandas e o cache em /home/runner/work/sab |
+| v19r_extrair | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ⏳ rodando | — | RuntimeError: extração sem as bandas ['precipitation'] (UCSB-CHG/CHIRPS/DAILY): confira o nome das bandas e o cache em /home/runner/work/sab |
 | v19s_asset | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 04:42 | ✅ V19S (V1.9: a V18S com a precipitação do Sul sem fator (S7) e o fator pela metade no Nordeste e Centro-Oeste (P8)): 350 dias no projects/c |
 | v19s_decisao | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 05:18 | / Norte / INMET automáticas / /viés/ do total (pontos de %) / 46 / 19.30 / 19.30 / +0.00 (-0.50 a +1.54) / não inferior / leitura / |
 | v19s_ensaio | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 08/12 13:59 | ✅ ensaio da cascata: V19S exportam com dados reais |
 | v19s_tecnica | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 04:51 | **Resultado: PASSOU.** |
 | v19s_testes | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 05:03 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 3, que pioram 14; o pior: bacia urug |
 
-**Em aberto:** chirps_cobertura (rodando), d23b_refazer (pendente), d37_u_pm (?), k16 (pendente), m7reg_asset (falhou), resolucao_modis (pendente), v19r_extrair (falhou).
+**Em aberto:** d23b_refazer (pendente), d37_u_pm (?), k16 (pendente), m7reg_asset (falhou), resolucao_modis (pendente), v19r_extrair (rodando).
