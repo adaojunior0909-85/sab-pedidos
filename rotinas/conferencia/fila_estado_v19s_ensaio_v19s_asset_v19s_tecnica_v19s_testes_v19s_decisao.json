@@ -14,5 +14,10 @@
   "fim": "09/12 04:42",
   "minutos": 296,
   "codigo": 0
+ },
+ "v19s_tecnica": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "09/12 04:43"
  }
 }
