@@ -551,6 +551,10 @@ TAREFAS += [
     {'id': 'v19r_conferir', 'nome': 'V1.9 revista: conferência V19R × V1.8 em todas as estações, guarda do Brasil (só leitura)',
      'cmd': PY + ['pesquisa/cascata/v19r.py', 'conferir'], 'min': 60, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
      'depois_de': 'v19r_asset', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19R_DECISAO.md'},
+    # [09/12, pedido do responsável] cobertura do CHIRPS em 2026 (diagnóstico do v19r_extrair; só leitura)
+    {'id': 'chirps_cobertura', 'nome': 'Cobertura do CHIRPS em 2026: última data e imagens por mês (só leitura)',
+     'cmd': PY + ['pesquisa/cascata/chirps_cobertura.py'], 'min': 15, 'so_disparo': True, 'sem_vez': True,
+     'resultado': 'pesquisa/resultados_cascata/CHIRPS_COBERTURA.md'},
     # [08/12, D35 emenda 9] GRAVAÇÃO DA V1.9 (mesmo caminho da V1.8, GRAVAR_VERSAO=V1.9). O ensaio só lê; backup, troca e
     # V1.9 diária PARAM sozinhos sem "pode gravar" em rotinas/gravacao/AUTORIZACAO_GRAVAR_V19.txt (e _V19_DIARIO.txt) e
     # sem o motor aceitando 'V1.9'. Desfazer: gravar_v18.py voltar com GRAVAR_VERSAO=V1.9 (volta à V1.8).
