@@ -1,0 +1,41 @@
+
+===== 09/12/2026 06:41 (Brasília), tentativa 1 =====
+código: commit 4cc1464041544c2bea0a10ab632d90bd710df234 | earthengine-api 1.7.51 | Python 3.12.16
+   precipitação · Sul · úmido: entra μ = 0.25 no fator da V1.8
+   precipitação · Sul · úmido: fica a V1.8
+   temperatura máxima do ar: 1 células entram
+   temperatura mínima do ar: 0 células entram
+   umidade relativa do ar: 0 células entram
+   radiação solar: 0 células entram
+   velocidade do vento a 2 m: 0 células entram
+✅ teste sintético da V1.9 revista (mediana ponderada, colocação tripla, dia da ANA, candidatos, duas leituras, mês a mês, outras variáveis, FAO-56): ok
+   ANA: 5208 estações telemétricas ativas no Brasil ({'Setor Elétrico': 2919, 'RHN': 1488, 'Açudes Semiárido': 520, 'CotaOnline': 136, 'Setores Regulados': 101, 'Poços': 41, 'Inpe/Sivam(desativadas)': 3})
+   ANA telemétricas: 0 prontas, 5208 faltam
+   ANA telemétricas: 200 de 5208
+   ANA telemétricas: 400 de 5208
+   ANA telemétricas: 600 de 5208
+   ANA telemétricas: 800 de 5208
+   ANA telemétricas: 1000 de 5208
+   ANA telemétricas: 1200 de 5208
+   ANA telemétricas: 1400 de 5208
+   ANA telemétricas: 1600 de 5208
+   ANA telemétricas: 1800 de 5208
+   ANA telemétricas: 2000 de 5208
+   ANA telemétricas: 2200 de 5208
+   ANA telemétricas: 2400 de 5208
+   ANA telemétricas: 2600 de 5208
+   ANA telemétricas: 2800 de 5208
+   ANA telemétricas: 3000 de 5208
+   ANA telemétricas: 3200 de 5208
+   ANA telemétricas: 3400 de 5208
+   ANA telemétricas: 3600 de 5208
+   ANA telemétricas: 3800 de 5208
+   ANA telemétricas: 4000 de 5208
+   ANA telemétricas: 4200 de 5208
+   ANA telemétricas: 4400 de 5208
+   ANA telemétricas: 4600 de 5208
+   ANA telemétricas: 4800 de 5208
+   ANA telemétricas: 5000 de 5208
+✅ ANA telemétricas: 5208 consultadas, 2991 com precipitação em 2026
+   D17: Release baixada (0); 10408 pluviômetros
+   D17: 2036 pluviômetros da ANA com ≥ 120 dias em 2026 (status 1)

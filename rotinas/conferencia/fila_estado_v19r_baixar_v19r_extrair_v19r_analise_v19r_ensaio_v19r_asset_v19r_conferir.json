@@ -1,7 +1,10 @@
 {
  "v19r_baixar": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "09/12 06:41"
+  "situacao": "ok",
+  "inicio": "09/12 06:41",
+  "fim": "09/12 08:31",
+  "minutos": 110,
+  "codigo": 0
  }
 }
