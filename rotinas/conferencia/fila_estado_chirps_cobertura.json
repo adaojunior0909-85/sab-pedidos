@@ -1,7 +1,10 @@
 {
  "chirps_cobertura": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "09/12 13:03"
+  "situacao": "ok",
+  "inicio": "09/12 13:03",
+  "fim": "09/12 13:03",
+  "minutos": 0,
+  "codigo": 0
  }
 }

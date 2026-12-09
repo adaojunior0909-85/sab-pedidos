@@ -1,0 +1,32 @@
+
+===== 09/12/2026 13:03 (Brasília), tentativa 1 =====
+código: commit cc3cba4b051136a8d3203ba9aa84368e9b16847a | earthengine-api 1.7.51 | Python 3.12.16
+# Cobertura do CHIRPS em 2026 (só leitura no Earth Engine)
+
+## UCSB-CHG/CHIRPS/DAILY
+
+- última imagem da coleção: 2026-10-31; bandas: precipitation
+
+| Mês de 2026 | Imagens | Dias do mês |
+|---|---|---|
+| 01 | 31 | 31 |
+| 02 | 28 | 28 |
+| 03 | 31 | 31 |
+| 04 | 30 | 30 |
+| 05 | 31 | 31 |
+| 06 | 30 | 30 |
+| 07 | 31 | 31 |
+| 08 | 31 | 31 |
+| 09 | 30 | 30 |
+| 10 | 31 | 31 |
+| 11 | 0 | 30 |
+| 12 | 0 | 31 |
+
+## UCSB-CHG/CHIRPS/V3/DAILY_RNL
+
+- coleção indisponível: EEException: ImageCollection.load: ImageCollection asset 'UCSB-CHG/CHIRPS/V3/DAILY_RNL' not found (does not exist or caller does not have access).
+
+## UCSB-CHG/CHIRPS/V3/DAILY_SAT
+
+- coleção indisponível: EEException: ImageCollection.load: ImageCollection asset 'UCSB-CHG/CHIRPS/V3/DAILY_SAT' not found (does not exist or caller does not have access).
+
