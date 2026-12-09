@@ -89,6 +89,7 @@ a capa quando o GitHub pula o horário. Estado do dia em `registro/CONTINUAR_AQU
 | Página e painel | Logos, duas portas, contador de acessos, gráficos no painel 2026.12.3 | **No ar** (implantado pelo responsável) |
 
 ## ⏳ Rodando no GitHub
+- 09/12 ~06h45: **V1.9 revista** (D35 emenda 12), cadeia `v19r_baixar → v19r_extrair → v19r_analise → v19r_ensaio → v19r_asset → v19r_conferir`; resultados em `pesquisa/resultados_cascata/V19R_*.md`. Gravação pede outro "pode gravar".
 
 | Protocolo | O que está fazendo | Depois |
 |---|---|---|

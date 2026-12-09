@@ -1,6 +1,8 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
 
+## 🔄 09/12 ~06h50: V1.9 REVISTA rodando (emenda 12 do D35; todas as regiões e variáveis, máximo de dados) — ver seção 3-R de `registro/PASSAGEM_2026-12-09.md`; cadeia `v19r_*`, resultado em `pesquisa/resultados_cascata/V19R_REVISAO.md`.
+
 ## 🧭 09/12 ~03h: PASSAGEM — leia primeiro `registro/PASSAGEM_2026-12-09.md`
 Tudo de 07/12 (madrugada) a 09/12, com as palavras do responsável, o estado da fila, o código mudado, as tarefas
 agendadas e os erros a não repetir. Conversa inteira: `registro/conversas/CONVERSA_2026-12-07_a_09.md`.
