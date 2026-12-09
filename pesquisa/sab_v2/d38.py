@@ -37,10 +37,11 @@ MENOR_MELHOR = {'|viés| %', '|viés| (unidade)', 'MAE', 'RMSE', 'ubRMSE', 'erro
 VARIAVEL = {'B': 'escoamento total', 'T1': 'evapotranspiração real', 'T2': 'evapotranspiração real',
             'T3': 'evapotranspiração real', 'T4': 'evapotranspiração real × modelos (GLEAM, MOD16)',
             'T5': 'evapotranspiração real × balanço hídrico', 'P': 'precipitação', 'U': 'umidade do solo 0–5 cm'}
-# [Emenda 1, item 3] T2 e T3 são lidos junto com T4 e T5 (mesma variável × período): a mesma correção não pode sair
-# "executar" num teste e "veto" noutro
+# [Emenda 1, item 3, lido pela emenda 2, itens a e g] Só a evapotranspiração real junta testes: o balanço (T1, T2, T3) com T4
+# (GLEAM e MOD16) e T5a, do mesmo período. Não se juntam: umidade do solo antiga × nova, P1 × P2 × P2A, as etapas do B5 e o T5b.
 FAMILIA = {'T1': 'evapotranspiração real', 'T2': 'evapotranspiração real', 'T3': 'evapotranspiração real',
-           'T4': 'evapotranspiração real', 'T5': 'evapotranspiração real'}
+           'T4': 'evapotranspiração real', 'T5a': 'evapotranspiração real'}
+BALANCO = ('T1', 'T2', 'T3')                         # métrica principal do grupo: |viés| do balanço (emenda 2, item b)
 # [Emenda 1, item 6] unidade das métricas que dependem da variável (as escalas são as do código do D37: B e T em mm/mês,
 # precipitação em mm/dia, umidade do solo em m³/m³)
 UNIDADE_VAR = {'B': 'mm/mês', 'T': 'mm/mês', 'P': 'mm/dia', 'U': 'm³/m³'}
@@ -49,10 +50,11 @@ N_MIN = 10                                          # D35 emenda 1, item D (estr
 
 
 def familia(teste):
+    """Família de testes que se juntam (emenda 2, itens a e g); None = o teste decide sozinho (T5b, umidade do solo, P, B)."""
     for k in sorted(FAMILIA, key=len, reverse=True):
         if teste.startswith(k):
             return FAMILIA[k]
-    return variavel(teste)
+    return None
 
 
 def unidade(teste, metrica):
@@ -179,23 +181,52 @@ def agrupar(L):
     return grupos
 
 
+REGRA_PEQUENO = {'região': 'região pequena: segue o clima de cada pixel', 'clima': 'clima pequeno: segue o Brasil'}
+
+
 def estratos_pequenos(g):
-    """[Emenda 1, item 4] Estrato (região ou clima) com menos de 10 unidades: não aprova nem veta sozinho (a classe 'pequeno'
-    nunca entra na lista de vetos) e fica sob aviso, com a classe de clima a que pertence como referência (D35 emenda 1,
-    item D). Os quadros do D37 não trazem a ligação região → clima; por isso o estrato aparece com o n e a regra, sem
-    herdar classe inventada."""
-    return sorted({f"{x['valor']} (n = {x['n']})" for x in g
+    """[Emenda 1, item 4; emenda 3, itens a–c] Estrato (região ou clima) com menos de 10 unidades: não aprova nem veta sozinho
+    (a classe 'pequeno' nunca entra na lista de vetos) e fica sob aviso, com o n e a regra à vista: região pequena segue o
+    clima de cada pixel; clima pequeno segue o Brasil. Só o rótulo: nenhuma lista de vetos depende desta função."""
+    return sorted({f"{x['valor']} (n = {x['n']}): {REGRA_PEQUENO[x['estrato']]}" for x in g
                    if x['estrato'] in ('região', 'clima') and x['n'] < N_MIN})
 
 
-def consolidar(decisoes):
-    """[Emenda 1, item 3] Decisões de testes diferentes da mesma variável × período (T2, T3, T4, T5): se um diz 'executar' e
-    outro não, a correção vai para o tratamento individual; senão vale o rótulo comum."""
-    exe = {d for d in decisoes if d.startswith('executar')}
-    nao = {d for d in decisoes if not d.startswith('executar')}
+def classes_brasil(g, fator=1.0, chave='ph'):
+    """Classe de cada métrica na linha do Brasil de um teste × período."""
+    return [(x['metrica'], classificar(x['metrica'], x['atual'], x['mud'], x['lo'], x['hi'], x['n'], fator, x[chave]))
+            for x in g if x['estrato'] == 'Brasil']
+
+
+def consolidar(itens):
+    """[Emenda 2, itens a–f] Testes da evapotranspiração real do mesmo período. itens: dicts com teste, decisao (a do próprio
+    teste), vetados (estratos vetados dele) e classes (as do Brasil). Devolve (decisão conjunta, estratos vetados somados, avisos).
+    b) decide o balanço (T1, T2, T3); c) veto no Brasil em T4 ou T5a (qualquer métrica) leva ao tratamento individual;
+    d) os estratos vetados de todos os testes se somam; e) aviso ou neutro em T4/T5a só dão aviso; f) sem T4/T5a, decide o
+    balanço, com aviso."""
+    bal = [i for i in itens if i['teste'].startswith(BALANCO)]
+    fora = [i for i in itens if not i['teste'].startswith(BALANCO)]
+    vetados = sorted({v for i in itens for v in i['vetados']})
+    avisos = []
+    if not fora:
+        avisos.append('período sem T4/T5a: decide o balanço, com aviso')
+    for i in fora:
+        if any(c in ('aviso', 'neutro_pior') for _, c in i['classes']):
+            avisos.append(f"{i['teste']}: aviso no Brasil (não muda a decisão)")
+    if not bal:
+        return 'sem decisão (período sem teste do balanço)', vetados, avisos
+    veto_fora = sorted(i['teste'] for i in fora if any(c == 'veto' for _, c in i['classes']))
+    if veto_fora:
+        return f"tratar individualmente (veto no Brasil em {', '.join(veto_fora)})", vetados, avisos
+    rot = {i['decisao'] for i in bal}
+    exe = {d for d in rot if d.startswith('executar')}
+    nao = rot - exe
     if exe and nao:
-        return 'tratar individualmente (testes da mesma variável e período discordam)'
-    return ' / '.join(sorted(exe or nao))
+        return 'tratar individualmente (testes do balanço discordam)', vetados, avisos
+    d = ' / '.join(sorted(rot))
+    if vetados and d in ('executar', 'executar com aviso (não inferior)'):
+        d = 'executar onde não há veto' if d == 'executar' else 'executar com aviso onde não há veto'
+    return d, vetados, avisos
 
 
 def quadro():
@@ -212,7 +243,7 @@ def quadro():
           'Benjamini e Hochberg no lugar do Holm (só informação; a decisão é a da margem do protocolo com Holm); '
           'compara também a lista de estratos vetados.', '',
           '## Decisão por fonte, teste e período', '',
-          '| Variável | Fonte | Teste | Período | Decisão (margem do protocolo) | Margem × 0,5 | Margem × 2 | Com BH (leitura) | Métrica principal no Brasil | Estratos com veto (tratamento individual) | Estratos pequenos sob aviso (< 10) |',
+          '| Variável | Fonte | Teste | Período | Decisão (margem do protocolo) | Margem × 0,5 | Margem × 2 | Com BH (leitura) | Métrica principal no Brasil | Estratos com veto (tratamento individual) | Estratos pequenos sob aviso (< 10 unidades: região segue o clima de cada pixel; clima segue o Brasil) |',
           '|---|---|---|---|---|---|---|---|---|---|---|']
     linhas_csv = []
     por_var = {}
@@ -234,13 +265,14 @@ def quadro():
                                decisao_m2=d2, decisao_bh=dbh, principal=mot, vetados='; '.join(vet),
                                vetados_m05='; '.join(v05), vetados_m2='; '.join(v2), vetados_bh='; '.join(vbh),
                                pequenos='; '.join(peq)))
-        por_var.setdefault((familia(t), per), []).append((t, d))
-    consol = [(v, per, sorted(t for t, _ in L2), consolidar([d for _, d in L2]))
-              for (v, per), L2 in sorted(por_var.items()) if len(L2) > 1]
+        if familia(t):
+            por_var.setdefault((familia(t), per), []).append(dict(teste=t, decisao=d, vetados=vet, classes=classes_brasil(g)))
+    consol = [(v, per, sorted(i['teste'] for i in L2), *consolidar(L2)) for (v, per), L2 in sorted(por_var.items())]
     if consol:
-        md += ['', '## Decisão por variável × período (testes da mesma variável lidos juntos, emenda 1 item 3)', '',
-               '| Variável | Período | Testes | Decisão conjunta |', '|---|---|---|---|']
-        md += [f'| {v} | {per} | {", ".join(ts)} | **{c}** |' for v, per, ts, c in consol]
+        md += ['', '## Decisão por variável × período (evapotranspiração real: balanço com T4 e T5a do mesmo período, emenda 2)', '',
+               '| Variável | Período | Testes | Decisão conjunta | Estratos vetados (soma dos testes) | Aviso |', '|---|---|---|---|---|---|']
+        md += [f'| {v} | {per} | {", ".join(ts)} | **{c}** | {"; ".join(vet) or "—"} | {"; ".join(av) or "—"} |'
+               for v, per, ts, c, vet, av in consol]
     md += ['', '## Todas as linhas (classe pela regra do D38 ao lado da situação do D37)', '',
            '| Fonte | Teste | Período | Estrato | Valor | n | Métrica | Atual | SAB_V2 | Mudança (IC 95%) | p Holm | D37 | D38 |',
            '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
@@ -253,7 +285,7 @@ def quadro():
     md += ['', 'Classes: **melhora** (IC inteiro do lado bom e p de Holm < 0,05); **nao_inferior** (estimativa do lado bom e limite do IC '
            'abaixo da margem; o IC é o de 95% do D37, sem ajuste de Holm); **neutro_pior** (estimativa do lado ruim sem passar a margem, ou IC largo); **aviso** '
            '(piora estimada acima da margem, IC cruza o zero); **veto** (piora acima da margem com IC inteiro do lado '
-           'ruim e p de Holm < 0,05); **pequeno** (< 10 unidades: segue a classe de clima, D35 emenda 1 item D).']
+           'ruim e p de Holm < 0,05); **pequeno** (< 10 unidades, não decide nem veta: região pequena segue o clima de cada pixel e clima pequeno segue o Brasil, emenda 3 e D35 emenda 1 item D).']
     open(os.path.join(SAI, 'NAO_INFERIORIDADE.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
     with open(os.path.join(SAI, 'nao_inferioridade.csv'), 'w', encoding='utf-8', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(linhas_csv[0]))
@@ -503,16 +535,28 @@ def sinteticos_emenda1():
     open(os.path.join(qd, 'LOCAL_quadro.csv'), 'w', encoding='utf-8').write(
         cabl + lin('U1', '', 'Brasil', 'Brasil', 50, u, 0.06, 0.05, -0.015, -0.005, 0.01, True) +
         lin('U1', '', 'região', 'Norte', 30, u, 0.06, 0.066, 0.004, 0.008, 0.01, True) +
-        lin('U1', '', 'clima', 'úmido', 8, u, 0.06, 0.09, 0.02, 0.04, 0.01, True))
+        lin('U1', '', 'clima', 'úmido', 8, u, 0.06, 0.09, 0.02, 0.04, 0.01, True) +
+        lin('U1', '', 'região', 'Sul', 6, u, 0.06, 0.09, 0.02, 0.04, 0.01, True))
     # fonte B (U novo): mesmo teste e período, Norte piora só 0,004: sem veto na margem cheia, veto com a margem × 0,5
     open(os.path.join(qd, 'U_quadro.csv'), 'w', encoding='utf-8').write(
         cab + lin('U1', '2026', 'Brasil', 'Brasil', 50, u, 0.06, 0.05, -0.015, -0.005, 0.01) +
         lin('U1', '2026', 'região', 'Norte', 30, u, 0.06, 0.064, 0.003, 0.005, 0.01))
-    # T2 melhora e T4 veto no Brasil, mesmo período: a decisão conjunta não pode sair 'executar'
+    # evapotranspiração real (emenda 2), nos períodos reais dos quadros: T2 1961–1979 (sem T4/T5a), T3 1981–2000 e 2001–2018
+    vb = '|viés| %'
     open(os.path.join(qd, 'HIST_quadro.csv'), 'w', encoding='utf-8').write(
-        cab + lin('T2', '1981–2000', 'Brasil', 'Brasil', 100, '|viés| %', 10, 7, -4, -2, 0.01))
+        cab + lin('T2', '1961–1979', 'Brasil', 'Brasil', 100, vb, 10, 7, -4, -2, 0.01) +
+        lin('T3', '1981–2000', 'Brasil', 'Brasil', 100, vb, 10, 7, -4, -2, 0.01) +
+        lin('T3', '2001–2018', 'Brasil', 'Brasil', 100, vb, 10, 7, -4, -2, 0.01))
+    # T4 GLEAM 1981–2000: veto no Brasil (KGE) com o balanço em melhora: a decisão conjunta não pode sair 'executar'
+    # T4 MOD16 2001–2018: Brasil ok, mas a região Norte tem veto: o estrato vetado chega à decisão conjunta
     open(os.path.join(qd, 'T4_quadro.csv'), 'w', encoding='utf-8').write(
-        cab + lin('T4 GLEAM (CAMELS-BR)', '1981–2000', 'Brasil', 'Brasil', 100, 'KGE', 0.45, -0.55, -1.2, -0.8, 0.01))
+        cab + lin('T4 GLEAM (CAMELS-BR)', '1981–2000', 'Brasil', 'Brasil', 100, 'KGE', 0.45, -0.55, -1.2, -0.8, 0.01) +
+        lin('T4 MOD16', '2001–2018', 'Brasil', 'Brasil', 100, 'KGE', 0.45, 0.50, 0.0, 0.1, 0.3) +
+        lin('T4 MOD16', '2001–2018', 'região', 'Norte', 30, 'KGE', 0.4, -0.3, -0.9, -0.5, 0.01))
+    # T5a 2001–2018: aviso no Brasil (só aviso, não muda a decisão); T5b com veto no Brasil não entra na conta (item g)
+    open(os.path.join(qd, 'T5_quadro.csv'), 'w', encoding='utf-8').write(
+        cab + lin('T5a', '2001–2018', 'Brasil', 'Brasil', 100, vb, 10, 14, -1, 8, 0.3) +
+        lin('T5b r: Et → Eb', '2001–2018', 'Brasil', 'Brasil', 100, 'KGE', 0.45, -0.55, -1.2, -0.8, 0.01))
     g_ant = globals()['RAIZ'], globals()['SAI'], globals()['rastro']
     try:
         globals()['RAIZ'], globals()['SAI'] = tmp, os.path.join(tmp, 'saida')
@@ -525,8 +569,21 @@ def sinteticos_emenda1():
         globals()['RAIZ'], globals()['SAI'], globals()['rastro'] = g_ant
     assert 'LOCAL_quadro.csv' in md and 'U_quadro.csv' in md
     assert 'lista de vetos muda (× 0,5: entra Norte (|viés| (unidade)); sai —)' in md, md      # item 5: a lista, não o rótulo
-    assert 'úmido (n = 8)' in md                                                               # item 4: estrato pequeno sob aviso
-    assert 'Decisão por variável × período' in md and 'testes da mesma variável e período discordam' in md   # item 3
+    assert 'úmido (n = 8): clima pequeno: segue o Brasil' in md                                # item 4 e emenda 3: aviso e regra
+    assert 'Sul (n = 6): região pequena: segue o clima de cada pixel' in md and 'região segue o clima de cada pixel; clima segue o Brasil' in md
+    assert 'Decisão por variável × período' in md                                              # emenda 2
+    sec = md.split('## Decisão por variável × período')[1].split('## Todas as linhas')[0]
+    ds = {}
+    for r in sec.splitlines():
+        c = [x.strip() for x in r.strip('|').split('|')]
+        if c[0] == 'evapotranspiração real':
+            ds[c[1]] = c
+    assert 'umidade' not in sec and 'T5b' not in sec and 'U1' not in sec, sec         # item g: U antigo × novo, T5b fora
+    assert set(ds) == {'1961–1979', '1981–2000', '2001–2018'}, ds
+    assert ds['1961–1979'][3] == '**executar**' and 'sem T4/T5a' in ds['1961–1979'][5], ds['1961–1979']      # item f
+    assert ds['1981–2000'][3].startswith('**tratar individualmente (veto no Brasil em T4 GLEAM'), ds['1981–2000']  # item c
+    assert ds['2001–2018'][3] == '**executar onde não há veto**', ds['2001–2018']                            # itens d e e
+    assert 'Norte (KGE)' in ds['2001–2018'][4] and 'T5a: aviso' in ds['2001–2018'][5], ds['2001–2018']
     assert '+0.006 m³/m³' in md and '0.060 m³/m³' in md                                        # item 6: valor e diferença, com unidade
     assert '-3.000 pontos' in md and '10.000%' in md                                          # item 6: % → pontos
     for proibida in ('chuva', 'Tmax', 'Tmin'):
@@ -534,9 +591,16 @@ def sinteticos_emenda1():
     # item 4: o estrato pequeno não veta sozinho
     g = [dict(estrato='Brasil', valor='Brasil', metrica='|viés| %', atual=10, v2=7, mud=-3, lo=-4, hi=-2, n=100, ph=0.01),
          dict(estrato='clima', valor='úmido', metrica='|viés| %', atual=10, v2=20, mud=10, lo=5, hi=15, n=8, ph=0.001)]
-    assert decisao_grupo(g)[0] == 'executar' and decisao_grupo(g)[2] == [] and estratos_pequenos(g) == ['úmido (n = 8)']
-    assert consolidar(['executar', 'executar com aviso (não inferior)']) == 'executar / executar com aviso (não inferior)'
-    assert familia('T5b r: Et → Eb') == familia('T2') == familia('T4 MOD16')
+    assert decisao_grupo(g)[0] == 'executar' and decisao_grupo(g)[2] == []
+    assert estratos_pequenos(g) == ['úmido (n = 8): clima pequeno: segue o Brasil']
+    g.append(dict(estrato='região', valor='Sul', metrica='|viés| %', atual=10, v2=20, mud=10, lo=5, hi=15, n=6, ph=0.001))
+    assert estratos_pequenos(g)[0] == 'Sul (n = 6): região pequena: segue o clima de cada pixel'
+    assert decisao_grupo(g) == decisao_grupo(g[:2])                    # emenda 3, item d: nenhuma lista de vetos muda
+    t2 = dict(teste='T2', decisao='executar', vetados=[], classes=[('|viés| %', 'melhora')])
+    t4 = dict(teste='T4 GLEAM', decisao='tratar individualmente', vetados=[], classes=[('KGE', 'veto')])
+    assert consolidar([t2, t4])[0].startswith('tratar individualmente') and consolidar([t2])[0] == 'executar'
+    assert familia('T5b r: Et → Eb') is None and familia('U1') is None and familia('P1') is None
+    assert familia('T5a') == familia('T2') == familia('T4 MOD16') == familia('T1') == 'evapotranspiração real'
     assert unidade('U1', '|viés| (unidade)') == 'm³/m³' and unidade('P1', 'MAE') == 'mm/dia' and unidade('B5', 'KGE') == ''
 
 
