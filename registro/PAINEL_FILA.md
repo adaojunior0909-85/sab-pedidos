@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 09/12/2026 10:05, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 09/12/2026 13:03, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -29,6 +29,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | cascata_ensaio | `cascata_ensaio` | ✅ ok | 02/12 17:21 | - E0 é a base. |
 | cascata_historico | `d36_fator_clima_cascata_historico` | ✅ ok | 01/12 11:55 | Dias acima da porosidade por década (H2): 2010s 6.63%, 2020s 5.56%. |
 | censo_escoamento | `censo_escoamento` | ✅ ok | 30/11 11:40 | 2026 grade: 3058 unidades em 1331 s |
+| chirps_cobertura | `chirps_cobertura` | ⏳ rodando | — |  |
 | conferencia_v18_gravada | `conferencia_v18_gravada` | ✅ ok | 04/12 16:58 | - Detalhe por dia: `CONFERENCIA.csv` |
 | d10_etapa2 | `d10_etapa2` | ✅ ok | 02/12 15:05 | **5 degrau(s) de DADOS** nas quebras de data desconhecida; as correções aprovadas vão ao responsável como proposta (correção na leitura, K16 |
 | d11_extrair | `d11_extrair_d11_metricas` | ✅ ok | 30/11 06:49 | Anos prontos: 38 |
@@ -182,4 +183,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v19s_tecnica | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 04:51 | **Resultado: PASSOU.** |
 | v19s_testes | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 05:03 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 3, que pioram 14; o pior: bacia urug |
 
-**Em aberto:** d23b_refazer (pendente), d37_u_pm (?), k16 (pendente), m7reg_asset (falhou), resolucao_modis (pendente), v19r_extrair (falhou).
+**Em aberto:** chirps_cobertura (rodando), d23b_refazer (pendente), d37_u_pm (?), k16 (pendente), m7reg_asset (falhou), resolucao_modis (pendente), v19r_extrair (falhou).
