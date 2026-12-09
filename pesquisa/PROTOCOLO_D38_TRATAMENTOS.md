@@ -176,8 +176,10 @@ Origem: auditoria do D38 em 09/12 (só leitura), autorizada pelo responsável ("
 resultado foi visto para escolhê-la; só regras já fixadas antes são reaproveitadas.
 1. **Margens ausentes no §1.2:** valem as que o D37 fixou antes de rodar (3 pontos para R95p, Rx1day e p99; 0,02 para ETS e para o r das
    anomalias). Nenhuma margem nova é escolhida aqui.
-2. **Margem única da umidade volumétrica do solo (D38: 0,01 m³/m³; D37: 0,005 m³/m³): em aberto, a fixar pelo responsável** antes
-   de rodar o quadro final. Até lá, o quadro mostra as duas.
+2. **Margem única da umidade volumétrica do solo: 0,005 m³/m³, para o |viés| e para o ubRMSE (fixada em 09/12/2026, 09h52 Brasília,
+   antes do `d38_quadro_final` e sem ver número por estrato).** Palavras do responsável: "Pode: fixe 0,005 m³/m³ como margem única da
+   umidade do solo (|viés| e ubRMSE) no D38 e grave na emenda 1, com data, hora e estas palavras." Substitui os 0,01 m³/m³ do §1.2
+   para o |viés|; coincide com o D37 §4 e com o D13/D35 (ubRMSE). A sensibilidade (× 0,5 e × 2) continua só informativa.
 3. **Quadros separados por fonte** (U antigo LOCAL/HIST e U novo de 07/12 17h38 não se juntam); decisão por **variável × período**,
    com T2 e T3 lidos junto com T4 e T5 (a mesma correção não pode sair "executar" num teste e "veto" noutro).
 4. **Estrato com menos de 10 unidades** (§1.1 item 5): segue a classe de clima, como já escrito; o código passa a implementá-lo.
