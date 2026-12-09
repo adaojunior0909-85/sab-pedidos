@@ -25,7 +25,10 @@
  },
  "v19s_testes": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "09/12 04:51"
+  "situacao": "ok",
+  "inicio": "09/12 04:51",
+  "fim": "09/12 05:03",
+  "minutos": 12,
+  "codigo": 0
  }
 }
