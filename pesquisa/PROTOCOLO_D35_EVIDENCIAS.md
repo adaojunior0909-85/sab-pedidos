@@ -623,3 +623,9 @@ gravado no SAB_V1 (só SAB_SIM/V110).
   D38. **Guarda do Brasil:** automáticas, ANA telemétricas e bacias não inferiores (margens do D38). Região que piorar
   na conferência volta à V1.8 (uma vez, como na emenda 9). Só então o relatório ao responsável e o pedido de "pode
   gravar".
+
+**Nota técnica da emenda 12 (09/12/2026; não é emenda: nenhum critério, margem ou regra muda).** O `UCSB-CHG/CHIRPS/DAILY` termina em
+31/10/2026 (`pesquisa/resultados_cascata/CHIRPS_COBERTURA.md`; novembro e dezembro têm 0 imagens). O peso das redes pela colocação
+tripla usa só os dias pareados estação × E0 × CHIRPS (janeiro a outubro de 2026); o mês sem imagens fica fora do peso, com aviso, como
+já previa "sem CHIRPS: peso 1, com aviso". O peso de cada rede e região, estimado com janeiro a outubro, vale para todos os dias dela (novembro não recebe peso 1). E0, V18S e os candidatos seguem com todos os meses até 30/11/2026. O `v19r.py` pula o mês sem
+imagens, apaga o cache vazio de um mês que passou a ter imagens, e o `V19R_REVISAO.md` lista os meses do CHIRPS que entraram no peso.

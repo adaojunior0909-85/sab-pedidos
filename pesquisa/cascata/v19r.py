@@ -277,6 +277,40 @@ def colecao_chirps(ee):
     return None
 
 
+def meses_com_imagens(meses, contar):
+    """[09/12/2026] Separa os meses (ano, mês, d0, d1) em (com imagens, sem imagens) da coleção. contar(mês) = nº de imagens.
+    Motivo: o UCSB-CHG/CHIRPS/DAILY termina em 31/10/2026 (CHIRPS_COBERTURA.md); novembro sem imagens gravava cache vazio e
+    derrubava a extração ('extração sem as bandas')."""
+    com, sem = [], []
+    for m in meses:
+        (com if contar(m) > 0 else sem).append(m)
+    return com, sem
+
+
+def limpar_cache_vazio(pasta, m):
+    """[09/12/2026] Apaga os arquivos de cache VAZIOS do mês m = (ano, mês, ...) em pasta: sobras de uma rodada em que o mês
+    ainda não tinha imagens (o artefato sobe mesmo com a rodada falha). Sem isto, o T.extrair reaproveitava o vazio e o mês,
+    já com imagens, saía sem banda. Devolve os nomes apagados."""
+    apagados = []
+    for f in sorted(glob.glob(os.path.join(pasta, f'*_{m[0]}{m[1]:02d}_*.csv.gz'))):
+        try:
+            vazio = len(pd.read_csv(f)) == 0
+        except pd.errors.EmptyDataError:
+            vazio = True
+        if vazio:
+            os.remove(f)
+            apagados.append(os.path.basename(f))
+    return apagados
+
+
+def meses_com_chirps(x):
+    """[09/12/2026] Meses (AAAA-MM) em que o peso das redes tem dias pareados com CHIRPS (estação, E0 e CHIRPS)."""
+    if 'ch' not in x:
+        return []
+    y = x.dropna(subset=['e', 's_E0', 'ch'])
+    return sorted(y.data.dt.strftime('%Y-%m').unique())
+
+
 def extrair():
     """E0, V18S (e CHIRPS) nos pontos de todas as redes, mês a mês; retoma do cache."""
     import testes as T
@@ -297,12 +331,24 @@ def extrair():
     fim = limite()
     for nome, col, grupos in trab:
         ver = T.versao_asset(ee, col) if nome != 'CHIRPS' else 'v1'
-        for m in meses:
+        meses_nome = meses
+        if nome == 'CHIRPS':                         # [09/12/2026] só os meses em que a coleção tem imagens
+            def _n(m, col=col):
+                ini = f'{m[0]}-{m[1]:02d}-{m[2]:02d}'
+                return ee.ImageCollection(col).filterDate(ini, ee.Date.fromYMD(m[0], m[1], m[3]).advance(1, 'day')).size().getInfo()
+            meses_nome, sem = meses_com_imagens(meses, _n)
+            for m in meses_nome:                     # cache vazio de rodada anterior não vale para mês com imagens
+                ap = limpar_cache_vazio(os.path.join(G, 'ext', nome, ver), m)
+                if ap:
+                    log(f'   AVISO: cache vazio de {m[0]}-{m[1]:02d} apagado ({len(ap)} arquivos); o mês agora tem imagens do CHIRPS')
+            for m in sem:
+                log(f'   AVISO: CHIRPS sem imagens em {m[0]}-{m[1]:02d}: mês pulado (o peso das redes usa só os meses com CHIRPS)')
+        for m in meses_nome:
             if time.time() > fim:
                 log('Tempo desta vez acabou; a próxima rodada continua do cache.')
                 raise SystemExit(3)
             T.extrair(ee, col, os.path.join(G, 'ext', nome, ver), pts, grupos, [m])
-        log(f'   {nome}: {len(meses)} meses extraídos')
+        log(f'   {nome}: {len(meses_nome)} meses extraídos')
     log('✅ extração pronta')
 
 
@@ -315,7 +361,9 @@ def ler_ext(nome, grupos):
     L = []
     for g in grupos:
         for f in glob.glob(os.path.join(pasta, f'{g}_*.csv.gz')):
-            L.append(pd.read_csv(f, dtype={'data': str}))
+            d = pd.read_csv(f, dtype={'data': str})
+            if len(d):                                   # [09/12/2026] cache vazio de mês sem imagens não entra
+                L.append(d)
     if not L:
         return None
     x = pd.concat(L, ignore_index=True)
@@ -836,6 +884,9 @@ def escrever(x, d, dec, u0b, lags, n_flag, tc, dados, meses):
           'Simepar, Cemaden e redes estaduais: sem acesso aberto sem cadastro; ficam como pedido a fazer (aviso). '
           'INMET de novembro: download manual pendente (aviso).', '',
           f'## Peso das redes (colocação tripla estação × V1.7 × {ch or "sem CHIRPS"})', '',
+          f'Meses do CHIRPS que entraram no peso das redes (dias pareados estação × E0 × CHIRPS): '
+          f'{", ".join(meses_com_chirps(x)) or "nenhum (peso 1 para todas as redes)"}. Meses sem imagens do CHIRPS ficam fora do '
+          'peso, com aviso; E0 e V18S e os candidatos usam todos os dias.', '',
           '| Rede | Região | Dias | R² | Peso | Nota |', '|---|---|---|---|---|---|']
     for _, r in tc.iterrows():
         L.append(f"| {REDES.get(r.rede, r.rede)} | {r.regiao} | {r.dias} | {r.R2:.2f} | {r.peso:.2f} | {r.nota} |")
@@ -990,6 +1041,41 @@ def sintetico():
     assert 3.6 < eto < 4.2, eto
     assert aplicar_outras(np.array([99.0]), ('add', 5.0), 'ur')[0] == 100
     assert cands_outras('rs', 'Norte', d.rename(columns={'rs_e': 'e', 'rs_s': 's'}))[-1][1][1] == 1 / S.FATOR_RS['Norte']
+    # [09/12/2026] mês sem imagens do CHIRPS (novembro) é pulado; os com imagens ficam, na ordem
+    mm = [(2026, k, 1, 30) for k in range(1, 12)]
+    com, sem = meses_com_imagens(mm, lambda m: 0 if m[1] == 11 else 30)
+    assert sem == [(2026, 11, 1, 30)] and len(com) == 10 and com[-1][1] == 10, (com, sem)
+    assert meses_com_imagens(mm, lambda m: 30)[1] == [] and meses_com_imagens(mm, lambda m: 0)[0] == []
+    import gzip
+    import tempfile
+
+    def _gz(f, txt):
+        with gzip.open(f, 'wt') as h:
+            h.write(txt)
+    tmp = tempfile.mkdtemp()
+    cab = 'codigo,data,banda,v\n'
+    _gz(os.path.join(tmp, 'a_202611_00.csv.gz'), cab)                       # vazio (mês sem imagens na rodada antiga)
+    _gz(os.path.join(tmp, 'a_202610_00.csv.gz'), cab + 'a:1,20261001,precipitation,3.0\n')
+    _gz(os.path.join(tmp, 't_202611_00.csv.gz'), '')                        # sem nem cabeçalho
+    assert limpar_cache_vazio(tmp, (2026, 10, 1, 31)) == []                              # outubro tem dados: fica
+    assert limpar_cache_vazio(tmp, (2026, 11, 1, 30)) == ['a_202611_00.csv.gz', 't_202611_00.csv.gz']
+    assert sorted(os.listdir(tmp)) == ['a_202610_00.csv.gz']
+    # ler_ext com cache vazio: ignora o vazio; só vazio → None (peso 1)
+    g_ant = globals()['G']
+    try:
+        globals()['G'] = tmp
+        pe = os.path.join(tmp, 'ext', 'CHIRPS', 'v1')
+        os.makedirs(pe)
+        _gz(os.path.join(pe, 'a_202611_00.csv.gz'), cab)
+        assert ler_ext('CHIRPS', 'a') is None
+        _gz(os.path.join(pe, 'a_202610_00.csv.gz'), cab + 'a:1,20261001,precipitation,3.0\n')
+        lx = ler_ext('CHIRPS', 'a')
+        assert list(lx.columns) == ['codigo', 'data', 'precipitation'] and len(lx) == 1, lx
+    finally:
+        globals()['G'] = g_ant
+    xx = pd.DataFrame({'data': pd.to_datetime(['2026-10-03', '2026-11-05', '2026-01-02']), 'e': [1.0, 1, 1],
+                       's_E0': [1.0, 1, 1], 'ch': [2.0, np.nan, 3.0]})
+    assert meses_com_chirps(xx) == ['2026-01', '2026-10'] and meses_com_chirps(xx.drop(columns='ch')) == []
     log('✅ teste sintético da V1.9 revista (mediana ponderada, colocação tripla, dia da ANA, candidatos, duas leituras, '
         'mês a mês, outras variáveis, FAO-56): ok')
 

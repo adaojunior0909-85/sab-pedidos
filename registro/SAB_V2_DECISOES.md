@@ -1,5 +1,7 @@
 # SAB_V2: o que já foi decidido, o que falta decidir e o que espera resultado (07/12/2026, ~02h50 Brasília)
 
+**09/12/2026: o UCSB-CHG/CHIRPS/DAILY termina em 31/10/2026 (CHIRPS_COBERTURA.md); o peso das redes pela colocação tripla usa só os dias pareados com CHIRPS (janeiro a outubro de 2026); E0 e V18S seguem com todos os meses até 30/11/2026. Nota técnica no fim da emenda 12 do D35; nenhuma regra muda.**
+
 **09/12/2026 11h05: item 4 da emenda 1 do D38 aplicado (emenda 3 do PROTOCOLO_D38), pela regra já fixada em pesquisa/cascata/decidir.py: região com menos de 10 unidades segue o clima de cada pixel; clima com menos de 10 unidades segue o Brasil; os dois com aviso. Nenhuma lista de vetos muda.**
 
 **09/12/2026 11h04: leitura do item 3 da emenda 1 do D38 gravada na emenda 2 do PROTOCOLO_D38 (só a evapotranspiração real junta T2/T3 com T4 e T5a do mesmo período; veto do T4/T5a no Brasil leva ao tratamento individual; escrita depois de conhecido o veto do T4, KGE 0,451 → −0,549 em 1981–2000). O código ainda não a segue.**
