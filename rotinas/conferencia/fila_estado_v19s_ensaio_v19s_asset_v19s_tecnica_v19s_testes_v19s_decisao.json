@@ -30,5 +30,10 @@
   "fim": "09/12 05:03",
   "minutos": 12,
   "codigo": 0
+ },
+ "v19s_decisao": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "09/12 05:04"
  }
 }
