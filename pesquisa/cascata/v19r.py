@@ -392,7 +392,8 @@ def comparar_w(a, b, met, mets=None, semente=VT.SEMENTE, n=VT.N_BOOT):
     nome, maior_pior, margem, rel = M[met]
     j = a[[met]].join(b[[met]], lsuffix='_a', rsuffix='_b', how='inner').dropna()
     if len(j) < VT.MIN_EST:
-        return {'n': len(j), 'd': np.nan, 'lo': np.nan, 'hi': np.nan, 'pior': False, 'melhor': False, 'empate': True}
+        return {'n': len(j), 'd': np.nan, 'lo': np.nan, 'hi': np.nan, 'pior': False, 'melhor': False, 'empate': True,
+                'a': np.nan, 'b': np.nan, 'p': np.nan}
     dif = (j[f'{met}_b'] - j[f'{met}_a']).to_numpy() * (1 if maior_pior else -1)
     w = a['w'].reindex(j.index).fillna(1.0).to_numpy(float) if 'w' in a else np.ones(len(j))
     blk = VT.blocos(a.reindex(j.index))
@@ -407,7 +408,75 @@ def comparar_w(a, b, met, mets=None, semente=VT.SEMENTE, n=VT.N_BOOT):
     d = mediana_p(dif, w)
     marg = margem * (abs(mediana_p(j[f'{met}_a'], w)) if rel else 1.0)
     return {'n': len(j), 'd': d, 'lo': float(lo), 'hi': float(hi), 'pior': bool(lo > 0), 'melhor': bool(hi < 0),
-            'empate': abs(d) <= abs(marg)}
+            'empate': abs(d) <= abs(marg),
+            # [09/12/2026, regra 6b] o valor (mediana ponderada da métrica) antes e depois, para mostrar com a diferença
+            'a': float(mediana_p(j[f'{met}_a'], w)), 'b': float(mediana_p(j[f'{met}_b'], w)),
+            # [09/12/2026, D37 emenda 4] p bicaudal do bootstrap: 2 × menor fração de um lado do zero, +1 em cima e embaixo
+            'p': p_bicaudal(ds)}
+
+
+def p_bicaudal(ds):
+    ds = np.asarray(ds, float)
+    ds = ds[np.isfinite(ds)]
+    if not len(ds):
+        return np.nan
+    return float(min(1.0, 2 * (min((ds <= 0).sum(), (ds >= 0).sum()) + 1) / (len(ds) + 1)))
+
+
+def holm(p):
+    """p ajustado por Holm (1979), igual ao d37_aprovacao.holm."""
+    p = np.asarray(p, float)
+    out = np.full(len(p), np.nan)
+    ok = np.flatnonzero(np.isfinite(p))
+    if not len(ok):
+        return out
+    o = ok[np.argsort(p[ok])]
+    m = len(o)
+    adj = np.maximum.accumulate([(m - i) * p[j] for i, j in enumerate(o)])
+    out[o] = np.minimum(adj, 1.0)
+    return out
+
+
+# [09/12/2026] nomes das métricas no D38 (margens e classes de pesquisa/sab_v2/d38.py) e unidade de cada uma
+D38_NOME = {('pr', 'abs_vies'): '|viés| %', ('pr', 'mae'): 'MAE', ('esc', 'abs_vies'): '|viés| %',
+            ('solo', 'abs_vies'): '|viés| (unidade)', ('solo', 'ubrmse'): 'ubRMSE', ('solo', 'mae'): 'MAE', ('solo', 'r'): 'r'}
+UNID_CONF = {('pr', 'abs_vies'): '%', ('pr', 'mae'): 'mm/dia', ('esc', 'abs_vies'): '%', ('solo', 'abs_vies'): 'm³/m³',
+             ('solo', 'ubrmse'): 'm³/m³', ('solo', 'mae'): 'm³/m³', ('solo', 'r'): ''}
+
+
+def linha_conf(leit, reg, rede, var, met, c, maior_pior):
+    """Uma linha da conferência com a mudança bruta (V19R − V1.8) e o IC, a partir do resultado do comparar_w (+ = pior)."""
+    if maior_pior:
+        mud, lo, hi = c['d'], c['lo'], c['hi']
+    else:
+        mud, lo, hi = -c['d'], -c['hi'], -c['lo']
+    return {'leitura': leit, 'regiao': reg, 'rede': rede, 'var': var, 'met': met, 'metrica': D38_NOME[(var, met)],
+            'unidade': UNID_CONF[(var, met)], 'n': c['n'], 'v18': c['a'], 'v19r': c['b'], 'mud': mud, 'lo': lo, 'hi': hi,
+            'p': c['p']}
+
+
+def classificar_conf(L):
+    """[09/12/2026] Classes do D38 (§1.1) na conferência: Holm por leitura × rede × métrica sobre os estratos (Brasil e
+    regiões), como a emenda 4 do D37; a classe sai do d38.classificar (melhora e veto exigem p de Holm < 0,05)."""
+    import d38
+    t = pd.DataFrame(L)
+    if not len(t):
+        return t.assign(p_holm=[], classe=[])
+    t['p_holm'] = np.nan
+    for _, g in t.groupby(['leitura', 'rede', 'metrica'], sort=False):
+        t.loc[g.index, 'p_holm'] = holm(g.p.to_numpy())
+    t['classe'] = [d38.classificar(r.metrica, r.v18, r.mud, r.lo, r.hi, r.n, 1.0,
+                                   r.p_holm if np.isfinite(r.p_holm) else 1.0) for r in t.itertuples()]
+    return t
+
+
+def guarda_volta(t, redes_guarda):
+    """Guarda do Brasil: as redes da guarda não inferiores pelo D38 (melhora ou nao_inferior em todas as linhas do Brasil).
+    Volta à V1.8: região com veto (D38 §1.1 item 4) em alguma rede ou variável."""
+    g = t[(t.regiao == 'Brasil') & t.rede.isin(redes_guarda)] if len(t) else t
+    guarda_ok = bool(len(g)) and bool(g.classe.isin(['melhora', 'nao_inferior']).all())
+    volta = set(t[(t.regiao != 'Brasil') & (t.rede != 'todas') & (t.classe == 'veto')].regiao) if len(t) else set()
+    return guarda_ok, volta
 
 
 def colocacao_tripla(x, y, z):
@@ -766,6 +835,15 @@ def conferir_derivadas(d, dec):
     return dec
 
 
+def texto_solo(leit, c, pi=()):
+    """[09/12/2026, regra 6b] Uma leitura da umidade do solo no relatório: valor antes → depois e a diferença, sempre com a unidade
+    (m³/m³), mais o IC de 95%. O p de Holm não é calculado nesta análise (a regra da emenda 12 usa o IC de 95% por blocos de
+    2° e a margem), por isso o texto diz isso em vez de inventar um número."""
+    u = 'm³/m³'
+    return (f"{leit}: MAE {c['a']:.4f} → {c['b']:.4f} {u} (diferença mediana por ponto {c['d']:+.4f} {u}; IC 95% {c['lo']:+.4f} a {c['hi']:+.4f} {u}; "
+            f"{c['n']} pontos; p de Holm: não calculado nesta análise)" + (f"; piora {', '.join(pi)}" if pi else ''))
+
+
 def analisar_solo(P18):
     """U0b fora do Norte e do clima muito úmido, conferido no SMAP L3 de 2026 (independente), nas duas leituras.
     Mês válido do SMAP: ≥ 8 passagens (regra do satélite, testes.py desde 02/12; o SMAP não passa todo dia)."""
@@ -777,7 +855,7 @@ def analisar_solo(P18):
     b = E6.vies_regiao_mes(cal, 'U0')
     u0b = {f'{rg}|{int(ms)}': float(v) for (rg, ms), v in b.items()}
     if ('smap', 'solo') not in P18:
-        return u0b, [{'var': 'solo', 'regiao': '—', 'clima': '—', 'entra': False, 'motivo': 'sem pares do SMAP de 2026'}]
+        return u0b, [{'var': 'solo', 'regiao': '—', 'clima': '—', 'entra': False, 'motivo': 'sem pares do SMAP de 2026'}], None
     x = P18[('smap', 'solo')][0].dropna(subset=['e', 's'])
     x = x[x.data <= CORTE]
     x['s_c'] = np.clip(x.s - [u0b.get(f'{r}|{m}', 0.0) for r, m in zip(x.regiao, x.data.dt.month)], 0.02,
@@ -794,11 +872,44 @@ def analisar_solo(P18):
             mets = met_outras('solo')
             c = comparar_w(ta, tb, 'mae', mets)
             pi = [m for m in ('abs_vies', 'ubrmse', 'r') if m in tb and comparar_w(ta, tb, m, mets)['pior']]
-            res.append((c['melhor'] and not pi, f"{leit}: MAE {c['d']:+.4f} (IC {c['lo']:+.4f} a {c['hi']:+.4f}; {c['n']} pontos)"
-                        + (f"; piora {', '.join(pi)}" if pi else '')))
+            res.append((c['melhor'] and not pi, texto_solo(leit, c, pi)))
         dec.append({'var': 'solo', 'regiao': reg, 'clima': 'menos o muito úmido', 'entra': all(r for r, _ in res),
                     'param': ('u0b', reg), 'motivo': ' | '.join(m for _, m in res)})
-    return u0b, dec
+    return u0b, dec, x
+
+
+def por_mes_solo(xs, dec):
+    """[09/12/2026] Regra 5 da emenda 12 para a umidade do solo: cada célula tratada mês a mês e por estação do ano
+    (média do SMAP, da V1.8 e da tratada, viés e MAE em m³/m³; só leitura, não decide)."""
+    L = []
+    if xs is None:
+        return pd.DataFrame(L)
+    for q in dec:
+        if not q['entra'] or q['var'] != 'solo':
+            continue
+        h = xs[(xs.regiao == q['regiao']) & (xs.clima != 'muito úmido')]
+        grupos = [(f'{m:02d}', h.data.dt.month == m) for m in sorted(h.data.dt.month.unique())]
+        grupos += [(k, h.data.dt.month.isin(v)) for k, v in ESTACOES_ANO.items()]
+        for nome, sel in grupos:
+            g = h[sel]
+            if not len(g):
+                continue
+            L.append({'variavel': 'umidade volumétrica do solo 0–5 cm', 'unidade': 'm³/m³', 'regiao': q['regiao'],
+                      'clima': q['clima'], 'periodo': nome, 'pontos': g.codigo.nunique(), 'smap': g.e.mean(),
+                      'v18': g.s.mean(), 'trat': g.s_c.mean(), 'v18_vies': g.s.mean() - g.e.mean(),
+                      'trat_vies': g.s_c.mean() - g.e.mean(), 'v18_mae': float(np.abs(g.s - g.e).mean()),
+                      'trat_mae': float(np.abs(g.s_c - g.e).mean())})
+    return pd.DataFrame(L)
+
+
+COLS_MESES = ['variavel', 'unidade', 'regiao', 'clima', 'periodo', 'estacoes', 'pontos', 'estacao_mm', 'v18_mm', 'trat_mm',
+              'v18_vies_pct', 'trat_vies_pct', 'smap', 'v18', 'trat', 'v18_vies', 'trat_vies', 'v18_mae', 'trat_mae']
+
+
+def juntar_meses(mpr, msolo):
+    """Uma tabela só (V19R_MESES.csv), com cabeçalho mesmo vazia."""
+    partes = [d for d in (mpr.assign(variavel='precipitação', unidade='mm') if len(mpr) else mpr, msolo) if len(d)]
+    return pd.concat(partes, ignore_index=True).reindex(columns=COLS_MESES) if partes else pd.DataFrame(columns=COLS_MESES)
 
 
 def solo_tab(x, col):
@@ -860,16 +971,17 @@ def analise():
         log('   convencionais (radiação, vento) e SMAP: não deu', str(e)[:200])
         P18 = {}
     dec += conferir_derivadas(d, analisar_outras(d, conv))
-    u0b, dsolo = analisar_solo(P18)
+    u0b, dsolo, xs = analisar_solo(P18)
     dec += dsolo
     meses = por_mes(x, dec)
-    meses.to_csv(os.path.join(SAIDA, 'V19R_MESES.csv'), index=False)
+    msolo = por_mes_solo(xs, dec)
+    juntar_meses(meses, msolo).to_csv(os.path.join(SAIDA, 'V19R_MESES.csv'), index=False)
     tc.to_csv(os.path.join(SAIDA, 'V19R_PESOS.csv'), index=False)
-    escrever(x, d, dec, u0b, lags, n_flag, tc, dados, meses)
+    escrever(x, d, dec, u0b, lags, n_flag, tc, dados, meses, msolo)
     return 0
 
 
-def escrever(x, d, dec, u0b, lags, n_flag, tc, dados, meses):
+def escrever(x, d, dec, u0b, lags, n_flag, tc, dados, meses, msolo=None):
     ch = json.load(open(os.path.join(G, 'chirps.json'))).get('chirps') if os.path.exists(os.path.join(G, 'chirps.json')) else None
     L = [f'# V1.9 revista: todas as regiões e variáveis, máximo de dados (D35, emenda 12; {VT.agora()}, Brasília)', '',
          'Regras fixadas antes (emenda 12, 09/12 ~06h20). Referência: a V1.8 (no ar). Corte: 30/11/2026. Nada é gravado: '
@@ -902,6 +1014,15 @@ def escrever(x, d, dec, u0b, lags, n_flag, tc, dados, meses):
         for _, r in meses.iterrows():
             L.append(f'| {r.regiao} | {r.clima} | {r.periodo} | {r.estacoes} | {r.estacao_mm:,.0f} | {r.v18_mm:,.0f} ({r.v18_vies_pct:+.1f}%) | '
                      f'{r.trat_mm:,.0f} ({r.trat_vies_pct:+.1f}%) | {r.v18_mae:.2f} → {r.trat_mae:.2f} |')
+    if msolo is not None and len(msolo):
+        L += ['', '## Umidade do solo tratada, mês a mês e por estação do ano (regra 5; só leitura; SMAP L3 2026)', '',
+              '| Região | Clima | Período | Pontos | SMAP (m³/m³) | V1.8 (m³/m³; viés) | Tratada (m³/m³; viés) | MAE V1.8 → tratada (m³/m³) |',
+              '|---|---|---|---|---|---|---|---|']
+        for _, r in msolo.iterrows():
+            L.append(f'| {r.regiao} | {r.clima} | {r.periodo} | {r.pontos} | {r.smap:.4f} | {r.v18:.4f} ({r.v18_vies:+.4f}) | '
+                     f'{r.trat:.4f} ({r.trat_vies:+.4f}) | {r.v18_mae:.4f} → {r.trat_mae:.4f} |')
+    if not len(meses) and (msolo is None or not len(msolo)):
+        L += ['', 'Mês a mês (regra 5): nenhuma célula tratada; `V19R_MESES.csv` só com o cabeçalho.']
     L += ['', 'Sem verdade de chão em 2026 que decida (ficam como na V1.8, com aviso): evapotranspiração real, temperaturas '
           'do solo e da folha, transpiração, umidade do solo 0–100 cm. Escoamento: refeito da precipitação nova e conferido '
           'nas bacias (guarda).', '']
@@ -934,7 +1055,7 @@ def conferir():
     x = x.merge(v19[['codigo', 'data', 'pr_mm']].rename(columns={'pr_mm': 's_V19R'}), on=['codigo', 'data'])
     P, _ = pesos_tc(x)
     x['w'] = [P.get((r, g), 1.0) for r, g in zip(x.rede, x.regiao)]
-    L, volta = [], set()
+    L = []
     for leit, xx in (('L1', x), ('L2', x[x.data.dt.month <= 6])):
         ta, tb = tab_pr(xx, 's_V18S'), tab_pr(xx, 's_V19R')
         for reg in S.REG + ['Brasil']:
@@ -943,45 +1064,58 @@ def conferir():
                 sa = sa if rede == 'todas' else sa[sa.rede == rede]
                 for m in ('abs_vies', 'mae'):
                     c = comparar_w(sa, tb.reindex(sa.index), m)
-                    if not np.isfinite(c['d']):
-                        continue
-                    cls = 'melhora' if c['melhor'] else ('pior' if c['hi'] > VT.MET[m][2] * (
-                        abs(float(sa[m].median())) if VT.MET[m][3] else 1) else 'não inferior')
-                    L.append({'leitura': leit, 'regiao': reg, 'rede': REDES.get(rede, rede), 'metrica': VT.MET[m][0],
-                              'n': c['n'], 'v18': float(sa[m].median()), 'v19r': float(tb.reindex(sa.index)[m].median()),
-                              'd': c['d'], 'lo': c['lo'], 'hi': c['hi'], 'classe': cls})
-                    if cls == 'pior' and reg != 'Brasil' and rede != 'todas':
-                        volta.add(reg)
-    # escoamento e as convencionais/SMAP pelos testes da cascata (mesmos pares da V18S)
-    P19 = {}
+                    if np.isfinite(c['d']):
+                        L.append(linha_conf(leit, reg, REDES.get(rede, rede), 'pr', m, c, VT.MET[m][1]))
+    # escoamento (bacias) e umidade do solo × SMAP L3 2026, pelos testes da cascata (mesmos pares da V18S)
     try:
+        P19, P18 = {}, {}
         T.medir_etapa('V19R', P19)
-        P18 = {}
         T.medir_etapa('V18S', P18)
+    except Exception as e:  # noqa: BLE001
+        log('   testes da cascata (bacias, SMAP): não deu', str(e)[:200])
+        P19, P18 = {}, {}
+    try:
         b18, b19 = P18[('bacias', 'esc')][0], P19[('bacias', 'esc')][0]
         j = b18[['codigo', 'mes', 'e', 's']].merge(b19[['codigo', 'mes', 's']], on=['codigo', 'mes'], suffixes=('_18', '_19'))
         j = j.merge(b18.drop_duplicates('codigo')[['codigo', 'regiao']], on='codigo')
         tb18 = VT.tabela(j.rename(columns={'s_18': 's'}).assign(data=pd.NaT), 's', True, True)
         tb19 = VT.tabela(j.rename(columns={'s_19': 's'}).assign(data=pd.NaT), 's', True, True)
-        c = VT.comparar(tb18, tb19, 'abs_vies')
-        cls = 'melhora' if c['hi'] < 0 else ('pior' if c['hi'] > 3 else 'não inferior')
-        L.append({'leitura': 'L1', 'regiao': 'Brasil', 'rede': 'bacias (vazão da ANA)', 'metrica': '|viés| do escoamento',
-                  'n': c['n'], 'v18': float(tb18.abs_vies.median()), 'v19r': float(tb19.abs_vies.median()),
-                  'd': c['d'], 'lo': c['lo'], 'hi': c['hi'], 'classe': cls})
+        c = comparar_w(tb18, tb19, 'abs_vies')            # peso 1: igual ao VT.comparar, com o p bicaudal
+        L.append(linha_conf('L1', 'Brasil', 'bacias (vazão da ANA)', 'esc', 'abs_vies', c, True))
     except Exception as e:  # noqa: BLE001
         log('   bacias: não deu', str(e)[:200])
-    t = pd.DataFrame(L)
+    try:                                                   # [09/12/2026] a umidade do solo é a correção que entra: conferida
+        k = ['codigo', 'data']
+        s18 = P18[('smap', 'solo')][0].dropna(subset=['e', 's'])
+        s19 = P19[('smap', 'solo')][0].dropna(subset=['e', 's'])[k + ['s']].rename(columns={'s': 's_19'})
+        xs = s18.merge(s19, on=k)
+        xs = xs[xs.data <= CORTE]
+        mets = met_outras('solo')
+        for leit, hh in (('L1', xs), ('L2', xs[xs.data.dt.month <= 6])):
+            for reg in S.REG + ['Brasil']:
+                h = hh if reg == 'Brasil' else hh[hh.regiao == reg]
+                ta, tb = solo_tab(h, 's'), solo_tab(h, 's_19')
+                for m in ('abs_vies', 'ubrmse', 'mae', 'r'):
+                    if m not in ta or m not in tb:
+                        continue
+                    c = comparar_w(ta, tb, m, mets)
+                    if np.isfinite(c['d']):
+                        L.append(linha_conf(leit, reg, 'SMAP L3', 'solo', m, c, mets[m][1]))
+    except Exception as e:  # noqa: BLE001
+        log('   SMAP: não deu', str(e)[:200])
+    t = classificar_conf(L)
     t.to_csv(os.path.join(SAIDA, 'V19R_CONFERENCIA.csv'), index=False)
-    guarda = t[(t.regiao == 'Brasil') & t.rede.isin([REDES['a'], REDES['t'], 'bacias (vazão da ANA)'])]
-    guarda_ok = not (guarda.classe == 'pior').any()
+    guarda_ok, volta = guarda_volta(t, [REDES['a'], REDES['t'], 'bacias (vazão da ANA)'])
     M = [f'# V1.9 revista: conferência V19R × V1.8 (D35, emenda 12; {VT.agora()}, Brasília)', '',
          f"Guarda do Brasil (automáticas, ANA telemétricas, bacias): {'ok' if guarda_ok else '**falhou: vai ao responsável**'}. "
-         f"Regiões que pioram em alguma rede e voltam à V1.8 (uma vez): {', '.join(sorted(volta)) or 'nenhuma'}.", '',
-         '| Leitura | Região | Rede | Métrica | Estações | V1.8 | V19R | Mudança (+ = pior) | IC 95% | Classe |',
-         '|---|---|---|---|---|---|---|---|---|---|']
+         f"Regiões com veto (D38) em alguma rede ou variável, que voltam à V1.8 (uma vez): {', '.join(sorted(volta)) or 'nenhuma'}.", '',
+         'Classes do D38 (§1.1): melhora e veto exigem p de Holm < 0,05 (Holm por leitura × rede × métrica sobre os estratos, emenda 4 '
+         'do D37); guarda = melhora ou não inferior no Brasil. Mudança = V19R − V1.8 (mediana das diferenças por estação ou ponto).', '',
+         '| Leitura | Região | Rede | Métrica | Unidade | Estações/pontos | V1.8 | V19R | Mudança | IC 95% | p de Holm | Classe |',
+         '|---|---|---|---|---|---|---|---|---|---|---|---|']
     for _, r in t.iterrows():
-        M.append(f'| {r.leitura} | {r.regiao} | {r.rede} | {r.metrica} | {r.n} | {r.v18:.3f} | {r.v19r:.3f} | {r.d:+.3f} | '
-                 f'{r.lo:+.3f} a {r.hi:+.3f} | {r.classe} |')
+        M.append(f'| {r.leitura} | {r.regiao} | {r.rede} | {r.metrica} | {r.unidade} | {r.n} | {r.v18:.4f} | {r.v19r:.4f} | '
+                 f'{r.mud:+.4f} | {r.lo:+.4f} a {r.hi:+.4f} | {r.p_holm:.3f} | {r.classe} |')
     open(os.path.join(SAIDA, 'V19R_DECISAO.md'), 'w', encoding='utf-8').write('\n'.join(M + ['']))
     json.dump({'volta_v18': sorted(volta), 'guarda_ok': guarda_ok, 'quando': VT.agora()},
               open(os.path.join(SAIDA, 'V19R_DECISAO.json'), 'w'), ensure_ascii=False)
@@ -1041,6 +1175,50 @@ def sintetico():
     assert 3.6 < eto < 4.2, eto
     assert aplicar_outras(np.array([99.0]), ('add', 5.0), 'ur')[0] == 100
     assert cands_outras('rs', 'Norte', d.rename(columns={'rs_e': 'e', 'rs_s': 's'}))[-1][1][1] == 1 / S.FATOR_RS['Norte']
+    # [09/12/2026, regra 6b] a umidade do solo mostra o valor em m³/m³ com a diferença
+    ja = pd.DataFrame({'mae': [0.060, 0.062, 0.058, 0.061, 0.059, 0.063], 'lat': [-20.0, -20.1, -25.0, -25.1, -10.0, -10.1],
+                       'lon': [-45.0, -45.1, -50.0, -50.1, -40.0, -40.1]}, index=list('abcdef'))
+    jb = ja.assign(mae=ja.mae - 0.006)
+    cc = comparar_w(ja, jb, 'mae', met_outras('solo'))
+    assert abs(cc['a'] - 0.0605) < 0.002 and abs(cc['b'] - (cc['a'] - 0.006)) < 0.0015 and abs(cc['d'] + 0.006) < 1e-9, cc
+    tx = texto_solo('L1', cc, ['r'])
+    assert 'm³/m³' in tx and '→' in tx and 'diferença mediana por ponto -0.0060 m³/m³' in tx and 'p de Holm: não calculado' in tx and '; piora r' in tx, tx
+    assert comparar_w(ja.iloc[:2], jb.iloc[:2], 'mae', met_outras('solo'))['a'] != comparar_w(ja.iloc[:2], jb.iloc[:2], 'mae', met_outras('solo'))['a']   # NaN
+    # [09/12/2026] diferença mediana por ponto ≠ b − a (as medianas não se subtraem): o rótulo diz "mediana por ponto"
+    jc = ja.assign(mae=ja.mae + np.array([-0.010, 0.0, 0.0, 0.0, 0.0, 0.020]))
+    c2 = comparar_w(ja, jc, 'mae', met_outras('solo'))
+    assert abs(c2['d'] - (c2['b'] - c2['a'])) > 1e-6 and 'diferença mediana por ponto' in texto_solo('L1', c2), c2
+    # p bicaudal e Holm (emenda 4 do D37)
+    assert p_bicaudal([1.0] * 999) == 2 / 1000 and p_bicaudal([-1.0, 1.0] * 500) == 1.0
+    assert np.allclose(holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06])
+    # classes do D38 na conferência: melhora com Holm; veto de região → volta; guarda só com melhora/não inferior
+    cb = {'n': 50, 'd': -2.0, 'lo': -3.0, 'hi': -1.0, 'a': 10.0, 'b': 8.0, 'p': 0.002}
+    cv = {'n': 30, 'd': 5.0, 'lo': 2.0, 'hi': 8.0, 'a': 10.0, 'b': 15.0, 'p': 0.002}
+    cn = {'n': 30, 'd': 1.0, 'lo': -1.0, 'hi': 2.0, 'a': 10.0, 'b': 11.0, 'p': 0.4}
+    Lc = [linha_conf('L1', 'Brasil', 'automáticas', 'pr', 'abs_vies', cb, True),
+          linha_conf('L1', 'Sul', 'automáticas', 'pr', 'abs_vies', cv, True),
+          linha_conf('L1', 'Norte', 'automáticas', 'pr', 'abs_vies', cn, True)]
+    tc_ = classificar_conf(Lc)
+    assert list(tc_.classe) == ['melhora', 'veto', 'neutro_pior'], list(tc_.classe)
+    assert guarda_volta(tc_, ['automáticas']) == (True, {'Sul'})
+    tc2 = classificar_conf([linha_conf('L1', 'Brasil', 'automáticas', 'pr', 'abs_vies', cn, True)])
+    assert guarda_volta(tc2, ['automáticas']) == (False, set())           # neutro_pior no Brasil: a guarda não passa
+    # r (maior é melhor): mudança bruta com o sinal de volta; queda de 0,05 com Holm < 0,05 = veto
+    cr = {'n': 30, 'd': 0.05, 'lo': 0.03, 'hi': 0.07, 'a': 0.70, 'b': 0.65, 'p': 0.002}
+    lr = linha_conf('L1', 'Sul', 'SMAP L3', 'solo', 'r', cr, False)
+    assert lr['mud'] == -0.05 and lr['lo'] == -0.07 and lr['unidade'] == '' and classificar_conf([lr]).classe[0] == 'veto'
+    assert linha_conf('L1', 'Sul', 'SMAP L3', 'solo', 'mae', cb, True)['unidade'] == 'm³/m³'
+    # regra 5 para a umidade do solo e tabela com cabeçalho mesmo vazia
+    xs_ = pd.DataFrame({'codigo': ['a', 'a', 'b'], 'data': pd.to_datetime(['2026-01-05', '2026-07-05', '2026-01-06']),
+                        'regiao': ['Sul'] * 3, 'clima': ['úmido'] * 3, 'e': [0.30, 0.20, 0.32], 's': [0.36, 0.26, 0.38],
+                        's_c': [0.31, 0.22, 0.33]})
+    ms_ = por_mes_solo(xs_, [{'var': 'solo', 'regiao': 'Sul', 'clima': 'menos o muito úmido', 'entra': True}])
+    jan = ms_[ms_.periodo == '01'].iloc[0]
+    assert abs(jan.v18_vies - 0.06) < 1e-9 and abs(jan.trat_vies - 0.01) < 1e-9 and jan.pontos == 2, jan
+    assert set(ms_.periodo) >= {'01', '07', 'DJF', 'JJA'}
+    vazio = juntar_meses(pd.DataFrame(), pd.DataFrame())
+    assert list(vazio.columns) == COLS_MESES and len(vazio) == 0
+    assert por_mes_solo(None, []).empty and len(juntar_meses(pd.DataFrame(), ms_)) == len(ms_)
     # [09/12/2026] mês sem imagens do CHIRPS (novembro) é pulado; os com imagens ficam, na ordem
     mm = [(2026, k, 1, 30) for k in range(1, 12)]
     com, sem = meses_com_imagens(mm, lambda m: 0 if m[1] == 11 else 30)
