@@ -5,3 +5,4 @@ Uma linha por emissão. A fotografia fica no artefato 'grandes-*' do GitHub (90 
 | Emissão | Dias GFS | Persistência | Pontos e bacias | Valores | Tempo |
 |---|---|---|---|---|---|
 | 2026-12-08 | 22 (2026-12-01 a 2026-12-22) | 2026-11-30 | 15002 | 4860648 | 291 s |
+| 2026-12-09 | 23 (2026-12-01 a 2026-12-23) | 2026-11-30 | 15002 | 5070676 | 168 s |
