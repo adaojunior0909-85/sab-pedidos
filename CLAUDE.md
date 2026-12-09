@@ -15,6 +15,8 @@ pedir, **por busca (grep), sem ler inteiro**.
 
 Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro), confira por busca a seção de erros a evitar da registro/RETOMADA_POS_E5.md e da passagem mais nova.
 
+Leia também `git log -20 --oneline` do `validacoes-2`, para saber o que foi feito depois da última passagem.
+
 ## Quem e o quê
 - Responsável: Adão Alves Rodrigues Junior (UTFPR Pato Branco). Fala **só português**; quer passo a passo clique a
   clique quando tiver de agir; lê no celular (respostas curtas e diretas). Está com pouco limite de uso: economize.
@@ -46,7 +48,7 @@ Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro)
 7. GitHub: só `gh api` (REST). Disparar a fila:
    `gh api -X POST repos/adaojunior0909-85/sab-pedidos/actions/workflows/rotina_conferencia.yml/dispatches -f ref=validacoes-2 -f "inputs[so]=<tarefas separadas por vírgula>"`
 8. Uma conversa por vez mexendo no repositório.
-9. Sempre que precisar de uma ação, decisão ou autorização do responsável, termine a resposta com o texto pronto para ele copiar, em bloco de código (uma opção por bloco). Ao terminar um trabalho, ofereça também, pronto, o comando de encerramento (gravar a passagem). O responsável não deve precisar escrever nem conferir comandos por conta própria.
+9. Sempre que precisar de uma ação, decisão ou autorização do responsável, termine a resposta com o texto pronto para ele copiar, em bloco de código (uma opção por bloco). Ao terminar um trabalho, ofereça também, pronto, o comando de encerramento (gravar a passagem). O responsável não deve precisar escrever nem conferir comandos por conta própria. Toda decisão gravada em protocolo vai também, no mesmo commit, para o topo do `registro/SAB_V2_DECISOES.md`. O texto pronto nunca traz valor de exemplo: quando houver opções, um bloco por opção, a recomendada primeiro, conferida contra as decisões já gravadas.
 
 ## Como a fila funciona (`rotinas/conferencia/fila.py`, workflow `rotina_conferencia.yml`)
 - Cada tarefa tem `id`, `cmd`, `min`, `parcial` (código 3 = continua na próxima rodada), `depois_de`, `so_disparo`
