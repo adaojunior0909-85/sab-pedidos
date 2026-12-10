@@ -1,1 +1,7 @@
-{"m7reg_asset": {"situacao": "pendente", "tentativas": 0}}
+{
+ "m7reg_asset": {
+  "situacao": "rodando",
+  "tentativas": 0,
+  "inicio": "10/12 08:34"
+ }
+}
