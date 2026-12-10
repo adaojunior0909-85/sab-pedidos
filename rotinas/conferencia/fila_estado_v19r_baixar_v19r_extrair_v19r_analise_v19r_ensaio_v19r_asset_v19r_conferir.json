@@ -38,5 +38,10 @@
   "fim": "10/12 03:14",
   "minutos": 160,
   "codigo": 0
+ },
+ "v19r_conferir": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "10/12 03:14"
  }
 }
