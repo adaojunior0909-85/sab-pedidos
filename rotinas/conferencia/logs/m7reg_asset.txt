@@ -497,3 +497,22 @@ Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL
 10/12/2026 11:56: 0 de 110 pedaços prontos (11 meses × 10 faixas das 5 regiões)
 10/12/2026 11:58: 0 de 110 pedaços prontos (11 meses × 10 faixas das 5 regiões)
 Falhou: {'M7REG_2026_01_N1': 'Execution failed; out of memory.'}
+
+===== 10/12/2026 11:59 (Brasília), tentativa 2 =====
+código: commit f083c76050f7c8b055d3628c5cfde0678262e2b9 | earthengine-api 1.7.51 | Python 3.12.16
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   Norte: caixa -74.3 a -45.6 °E, -14.0 a 5.6 °N; pixels da região na caixa 31741 de 31741
+   Nordeste: caixa -49.1 a -34.4 °E, -18.7 a -0.7 °N; pixels da região na caixa 13222 de 13222
+   Centro-Oeste: caixa -62.0 a -45.7 °E, -24.4 a -7.0 °N; pixels da região na caixa 13690 de 13690
+   Sudeste: caixa -53.5 a -39.3 °E, -25.7 a -14.0 °N; pixels da região na caixa 8173 de 8173
+   Sul: caixa -58.0 a -47.8 °E, -34.1 a -22.3 °N; pixels da região na caixa 5376 de 5376
+10/12/2026 12:00: 0 de 110 pedaços prontos (11 meses × 10 faixas das 5 regiões)
+Falhou: {'M7REG_2026_01_N1': 'Execution failed; out of memory.'}
