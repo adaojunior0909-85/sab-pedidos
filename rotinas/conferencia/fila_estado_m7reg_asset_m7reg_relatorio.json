@@ -1,10 +1,6 @@
 {
  "m7reg_asset": {
-  "situacao": "falhou",
-  "tentativas": 3,
-  "inicio": "10/12 12:00",
-  "fim": "10/12 12:01",
-  "minutos": 1,
-  "codigo": 1
+  "situacao": "pendente",
+  "tentativas": 0
  }
 }

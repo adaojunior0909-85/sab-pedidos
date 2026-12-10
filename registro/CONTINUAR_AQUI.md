@@ -1,6 +1,16 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
 
+## 🛠️ 10/12 ~14h: `m7reg_asset` refeito EM ETAPAS GRAVADAS no SAB_SIM; cadeia `m7reg_asset,m7reg_relatorio` disparada
+- Por quê: falta de memória no Earth Engine mesmo em 1/4 do Norte (10/12 08h34 BRT); e as tentativas 2 e 3 só releram a falha antiga, sem reenviar.
+- Agora 46 exportações, uma por vez: `SAB_SIM/M7REG_2026_ETAPAS` (FIXOS; PCT_2026_MM; ENT_2026_MM = 26 entradas; LN_2026_MM; RECUO) e
+  `SAB_SIM/M7REG_2026_MESES` (M7REG_2026_MM, conta leve). Conferência: `pesquisa/resultados_sab_v2/m7reg/CONFERENCIA_ETAPAS.md`;
+  relatório: `pesquisa/resultados_sab_v2/M7REG_SIM.md`. Cálculo de cada pixel inalterado (revisão do decisor-sab sem ❌).
+- Retentativa: falha de rodada anterior → reenvia a etapa; na mesma rodada, até 2 envios por etapa.
+- Risco apontado: se a etapa PCT (percentis de 36 anos) estourar a memória, a cadeia para como falha.
+- Pendente de registro (fora do "pode" de 10/12): `registro/SAB_V2_DECISOES.md` linha ~183 ainda fala em "5 pedaços por mês" e `CONFERENCIA_PEDACOS.md`.
+- Aviso de fim ou falha: issue #25. Depois: `d38_quadro_final` à mão, com "pode" próprio.
+
 ## 🚀 10/12 05h57: cadeia `m7reg_asset,m7reg_relatorio` DISPARADA (só SAB_SIM)
 - Autorizada por Adão em 10/12 (05h48 e 05h57). Rodada 48509615860; começa às 08h30 (fim da janela do motor). Falta de memória de 08/12 tratada no ec17e93 (110 pedaços).
 - Workflow `rotina_conferencia.yml` religado antes do disparo (estava desligado pela rodada agendada de 01h10).
