@@ -535,3 +535,134 @@ Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL
    Sul: caixa -58.0 a -47.8 °E, -34.1 a -22.3 °N; pixels da região na caixa 5376 de 5376
 10/12/2026 12:01: 0 de 110 pedaços prontos (11 meses × 10 faixas das 5 regiões)
 Falhou: {'M7REG_2026_01_N1': 'Execution failed; out of memory.'}
+
+===== 10/12/2026 16:35 (Brasília), tentativa 1 =====
+código: commit a0437744713e6c80814e754a289bd6223aa0ba7e | earthengine-api 1.7.51 | Python 3.12.16
+10/12/2026 16:36: 0 de 46 etapas gravadas; enviando FIXOS
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   enviado FIXOS
+10/12/2026 16:38: 0 de 46 etapas gravadas; FIXOS em andamento no Earth Engine
+10/12/2026 16:40: 0 de 46 etapas gravadas; FIXOS em andamento no Earth Engine
+10/12/2026 16:42: 0 de 46 etapas gravadas; FIXOS em andamento no Earth Engine
+10/12/2026 16:45: 0 de 46 etapas gravadas; FIXOS em andamento no Earth Engine
+10/12/2026 16:47: 0 de 46 etapas gravadas; FIXOS em andamento no Earth Engine
+10/12/2026 16:49: 1 de 46 etapas gravadas; enviando PCT_2026_01
+   enviado PCT_2026_01
+10/12/2026 16:52: 1 de 46 etapas gravadas; PCT_2026_01 em andamento no Earth Engine
+10/12/2026 16:54: 2 de 46 etapas gravadas; enviando PCT_2026_02
+   enviado PCT_2026_02
+10/12/2026 16:56: 2 de 46 etapas gravadas; PCT_2026_02 em andamento no Earth Engine
+10/12/2026 16:58: 3 de 46 etapas gravadas; enviando PCT_2026_03
+   enviado PCT_2026_03
+10/12/2026 17:01: 3 de 46 etapas gravadas; PCT_2026_03 em andamento no Earth Engine
+10/12/2026 17:03: 3 de 46 etapas gravadas; PCT_2026_03 em andamento no Earth Engine
+10/12/2026 17:05: 3 de 46 etapas gravadas; PCT_2026_03 em andamento no Earth Engine
+10/12/2026 17:08: 4 de 46 etapas gravadas; enviando PCT_2026_04
+   enviado PCT_2026_04
+10/12/2026 17:10: 4 de 46 etapas gravadas; PCT_2026_04 em andamento no Earth Engine
+10/12/2026 17:12: 4 de 46 etapas gravadas; PCT_2026_04 em andamento no Earth Engine
+10/12/2026 17:15: 4 de 46 etapas gravadas; PCT_2026_04 em andamento no Earth Engine
+10/12/2026 17:17: 4 de 46 etapas gravadas; PCT_2026_04 em andamento no Earth Engine
+10/12/2026 17:19: 4 de 46 etapas gravadas; PCT_2026_04 em andamento no Earth Engine
+10/12/2026 17:21: 4 de 46 etapas gravadas; PCT_2026_04 em andamento no Earth Engine
+10/12/2026 17:23: 4 de 46 etapas gravadas; PCT_2026_04 em andamento no Earth Engine
+10/12/2026 17:26: 4 de 46 etapas gravadas; PCT_2026_04 em andamento no Earth Engine
+10/12/2026 17:28: 5 de 46 etapas gravadas; enviando PCT_2026_05
+   enviado PCT_2026_05
+10/12/2026 17:30: 5 de 46 etapas gravadas; PCT_2026_05 em andamento no Earth Engine
+10/12/2026 17:32: 5 de 46 etapas gravadas; PCT_2026_05 em andamento no Earth Engine
+10/12/2026 17:35: 5 de 46 etapas gravadas; PCT_2026_05 em andamento no Earth Engine
+10/12/2026 17:37: 6 de 46 etapas gravadas; enviando PCT_2026_06
+   enviado PCT_2026_06
+10/12/2026 17:39: 6 de 46 etapas gravadas; PCT_2026_06 em andamento no Earth Engine
+10/12/2026 17:42: 6 de 46 etapas gravadas; PCT_2026_06 em andamento no Earth Engine
+10/12/2026 17:44: 7 de 46 etapas gravadas; enviando PCT_2026_07
+   enviado PCT_2026_07
+10/12/2026 17:46: 7 de 46 etapas gravadas; PCT_2026_07 em andamento no Earth Engine
+10/12/2026 17:49: 8 de 46 etapas gravadas; enviando PCT_2026_08
+   enviado PCT_2026_08
+10/12/2026 17:51: 8 de 46 etapas gravadas; PCT_2026_08 em andamento no Earth Engine
+10/12/2026 17:53: 8 de 46 etapas gravadas; PCT_2026_08 em andamento no Earth Engine
+10/12/2026 17:55: 9 de 46 etapas gravadas; enviando PCT_2026_09
+   enviado PCT_2026_09
+10/12/2026 17:58: 9 de 46 etapas gravadas; PCT_2026_09 em andamento no Earth Engine
+10/12/2026 18:00: 9 de 46 etapas gravadas; PCT_2026_09 em andamento no Earth Engine
+10/12/2026 18:02: 9 de 46 etapas gravadas; PCT_2026_09 em andamento no Earth Engine
+10/12/2026 18:05: 10 de 46 etapas gravadas; enviando PCT_2026_10
+   enviado PCT_2026_10
+10/12/2026 18:07: 10 de 46 etapas gravadas; PCT_2026_10 em andamento no Earth Engine
+10/12/2026 18:09: 10 de 46 etapas gravadas; PCT_2026_10 em andamento no Earth Engine
+10/12/2026 18:11: 10 de 46 etapas gravadas; PCT_2026_10 em andamento no Earth Engine
+10/12/2026 18:14: 11 de 46 etapas gravadas; enviando PCT_2026_11
+   enviado PCT_2026_11
+10/12/2026 18:16: 11 de 46 etapas gravadas; PCT_2026_11 em andamento no Earth Engine
+10/12/2026 18:18: 12 de 46 etapas gravadas; enviando ENT_2026_01
+   enviado ENT_2026_01
+10/12/2026 18:21: 12 de 46 etapas gravadas; ENT_2026_01 em andamento no Earth Engine
+10/12/2026 18:23: 12 de 46 etapas gravadas; ENT_2026_01 em andamento no Earth Engine
+10/12/2026 18:25: 13 de 46 etapas gravadas; enviando ENT_2026_02
+   enviado ENT_2026_02
+10/12/2026 18:28: 14 de 46 etapas gravadas; enviando ENT_2026_03
+   enviado ENT_2026_03
+10/12/2026 18:30: 14 de 46 etapas gravadas; ENT_2026_03 em andamento no Earth Engine
+10/12/2026 18:32: 15 de 46 etapas gravadas; enviando ENT_2026_04
+   enviado ENT_2026_04
+10/12/2026 18:35: 15 de 46 etapas gravadas; ENT_2026_04 em andamento no Earth Engine
+10/12/2026 18:37: 16 de 46 etapas gravadas; enviando ENT_2026_05
+   enviado ENT_2026_05
+10/12/2026 18:39: 17 de 46 etapas gravadas; enviando ENT_2026_06
+   enviado ENT_2026_06
+10/12/2026 18:42: 18 de 46 etapas gravadas; enviando ENT_2026_07
+   enviado ENT_2026_07
+10/12/2026 18:44: 19 de 46 etapas gravadas; enviando ENT_2026_08
+   enviado ENT_2026_08
+10/12/2026 18:47: 20 de 46 etapas gravadas; enviando ENT_2026_09
+   enviado ENT_2026_09
+10/12/2026 18:49: 21 de 46 etapas gravadas; enviando ENT_2026_10
+   enviado ENT_2026_10
+10/12/2026 18:52: 22 de 46 etapas gravadas; enviando ENT_2026_11
+   enviado ENT_2026_11
+10/12/2026 18:54: 23 de 46 etapas gravadas; enviando LN_2026_01
+   enviado LN_2026_01
+10/12/2026 18:56: 24 de 46 etapas gravadas; enviando LN_2026_02
+   enviado LN_2026_02
+10/12/2026 18:59: 25 de 46 etapas gravadas; enviando LN_2026_03
+   enviado LN_2026_03
+10/12/2026 19:01: 26 de 46 etapas gravadas; enviando LN_2026_04
+   enviado LN_2026_04
+10/12/2026 19:04: 27 de 46 etapas gravadas; enviando LN_2026_05
+   enviado LN_2026_05
+10/12/2026 19:06: 28 de 46 etapas gravadas; enviando LN_2026_06
+   enviado LN_2026_06
+10/12/2026 19:09: 29 de 46 etapas gravadas; enviando LN_2026_07
+   enviado LN_2026_07
+10/12/2026 19:11: 30 de 46 etapas gravadas; enviando LN_2026_08
+   enviado LN_2026_08
+10/12/2026 19:13: 31 de 46 etapas gravadas; enviando LN_2026_09
+   enviado LN_2026_09
+10/12/2026 19:16: 32 de 46 etapas gravadas; enviando LN_2026_10
+   enviado LN_2026_10
+10/12/2026 19:18: 33 de 46 etapas gravadas; enviando LN_2026_11
+   enviado LN_2026_11
+10/12/2026 19:21: 34 de 46 etapas gravadas; enviando RECUO
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/m7reg_sim.py", line 637, in <module>
+    sys.exit({'arvores': parte_arvores, 'sonda': parte_sonda, 'conferir': parte_conferir, 'asset': parte_asset,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/m7reg_sim.py", line 562, in parte_asset
+    enviar(nome)
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/m7reg_sim.py", line 534, in enviar
+    img, props = construir(nome)
+                 ^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/m7reg_sim.py", line 503, in construir
+    m = int(nome[-2:])
+        ^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'UO'
