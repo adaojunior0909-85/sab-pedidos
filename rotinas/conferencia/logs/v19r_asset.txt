@@ -133,3 +133,165 @@ Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL
    [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_04_29
    [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_04_30
    [uma por vez] o tempo deste job acabou esperando a vez; a fila retoma.
+
+===== 09/12/2026 19:37 (Brasília), tentativa 1 =====
+código: commit ad9058cbc9ad7102260cd600cabf47bf0bba7f3e | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da simulação: ok (só grava no SAB_SIM; fator da precipitação com a média do mês e sem salto)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   V19R: 119 de 350 dias prontos; 0 tarefas ativas
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_01
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_02
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_03
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_04
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_05
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_06
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_07
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_08
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_09
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_10
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_11
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_12
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_13
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_14
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_15
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_16
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_17
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_18
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_19
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_20
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_21
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_22
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_23
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_24
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_25
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_26
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_27
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_28
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_29
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_30
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_05_31
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_01
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_02
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_03
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_04
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_05
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_06
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_07
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_08
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_09
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_10
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_11
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_12
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_13
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_14
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_15
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_16
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_17
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_18
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_19
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_20
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_21
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_22
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_23
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_24
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_25
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_26
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_27
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_28
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_29
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_06_30
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_01
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_02
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_03
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_04
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_05
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_06
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_07
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_08
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_09
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_10
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_11
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_12
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_13
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_14
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_15
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_16
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_17
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_18
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_19
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_20
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_21
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_22
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_23
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_24
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_25
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_26
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_27
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_28
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_29
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_30
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_07_31
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_01
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_02
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_03
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_04
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_05
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_06
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_07
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_08
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_09
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_10
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_11
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_12
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_13
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_14
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_15
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_16
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_17
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_18
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_19
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_20
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_21
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_22
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_23
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_24
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_25
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_26
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_27
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_28
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_29
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_30
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_08_31
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_01
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_02
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_03
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_04
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_05
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_06
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_07
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_08
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_09
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_10
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_11
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_12
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_13
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_14
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_15
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_16
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_17
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_18
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_19
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_20
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_21
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_22
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_23
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar SIM_V19R_26_09_24
+   [uma por vez] o tempo deste job acabou esperando a vez; a fila retoma.
