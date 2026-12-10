@@ -1,6 +1,11 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
 
+## 🚀 10/12 05h57: cadeia `m7reg_asset,m7reg_relatorio` DISPARADA (só SAB_SIM)
+- Autorizada por Adão em 10/12 (05h48 e 05h57). Rodada 48509615860; começa às 08h30 (fim da janela do motor). Falta de memória de 08/12 tratada no ec17e93 (110 pedaços).
+- Workflow `rotina_conferencia.yml` religado antes do disparo (estava desligado pela rodada agendada de 01h10).
+- Depois do D37 completo: `d37_u_pm` já ok em 09/12; segue `d38_quadro_final` à mão, com "pode" próprio. Resultado do M7reg: `pesquisa/resultados_sab_v2/M7REG_SIM.md`.
+
 ## 🧪 09/12 ~18h58: tarefa `d39_evaonline` gravada na fila, ESPERANDO DISPARO (só leitura)
 - EVAonline (Zenodo 10.5281/zenodo.19339254) × automáticas do INMET, 2000–2020; critérios em `pesquisa/resultados_d39_evaonline/CRITERIOS.md`;
   código `pesquisa/sab_v2/d39_evaonline.py` (sintético: `D39EVA_SINTETICO=1`). **Não é o protocolo D39 da grade própria.**
