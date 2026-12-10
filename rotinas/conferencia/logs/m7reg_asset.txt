@@ -666,3 +666,21 @@ Traceback (most recent call last):
     m = int(nome[-2:])
         ^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'UO'
+
+===== 10/12/2026 19:23 (Brasília), tentativa 2 =====
+código: commit 84d3c201a78dacb9a049b0151a1c214af0357e09 | earthengine-api 1.7.51 | Python 3.12.16
+10/12/2026 19:23: 34 de 46 etapas gravadas; enviando RECUO
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/m7reg_sim.py", line 660, in <module>
+    sys.exit({'arvores': parte_arvores, 'sonda': parte_sonda, 'conferir': parte_conferir, 'asset': parte_asset,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/m7reg_sim.py", line 583, in parte_asset
+    ultimo = (nome, enviar(nome), time.time())
+                    ^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/m7reg_sim.py", line 545, in enviar
+    img, props = construir(nome)
+                 ^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/sab_v2/m7reg_sim.py", line 514, in construir
+    m = int(nome[-2:])
+        ^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'UO'
