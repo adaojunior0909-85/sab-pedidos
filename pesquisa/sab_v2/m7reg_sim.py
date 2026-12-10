@@ -477,6 +477,17 @@ def proximo_passo(ordem, prontos, tarefas, inicio_ms, envios, max_envios=MAX_ENV
     return 'enviar', n, f'enviando {n}'
 
 
+def enviada_sem_lista(ultimo, ids_listados, agora_s, prazo_s=600):
+    """[10/12, trava contra envio duplicado, junto com a conferência a cada 20 s] Parte pura (testada em testes/).
+    ultimo = (nome, id da tarefa, hora do envio em s) do último envio desta rodada, ou None. Verdadeiro enquanto essa
+    tarefa ainda não aparece na lista de tarefas do Earth Engine (até prazo_s): nesse intervalo o laço espera e não
+    decide nada, para não mandar a mesma etapa de novo."""
+    if not ultimo:
+        return False
+    _, tid, quando = ultimo
+    return bool(tid) and tid not in ids_listados and agora_s - quando < prazo_s
+
+
 def parte_asset():
     ee, sp = iniciar(so_leitura=False)
     if not os.path.exists(os.path.join(PASTA, 'CONFERENCIA_PIXELS.md')) or \
@@ -535,20 +546,30 @@ def parte_asset():
         props = dict(props, ano=2026, etapa=nome, teste='SAB_SIM')
         if 'mes' in props:
             props['system:time_start'] = ee.Date.fromYMD(2026, props['mes'], 1).millis()
-        ee.batch.Export.image.toAsset(image=img.set(props), description=nome,
-                                      assetId=destino_ok(f'{pasta_da_etapa(nome)}/{nome}'), region=todo,
-                                      crs=sp.CRS, crsTransform=sp.TRANSFORM, maxPixels=1e13,
-                                      pyramidingPolicy={'.default': 'sample'}).start()
+        tarefa = ee.batch.Export.image.toAsset(image=img.set(props), description=nome,
+                                               assetId=destino_ok(f'{pasta_da_etapa(nome)}/{nome}'), region=todo,
+                                               crs=sp.CRS, crsTransform=sp.TRANSFORM, maxPixels=1e13,
+                                               pyramidingPolicy={'.default': 'sample'})
+        tarefa.start()
         print(f'   enviado {nome}', flush=True)
+        return getattr(tarefa, 'id', None)
 
     # [05/12, "1 busca por vez"] uma exportação por vez: a próxima só sai quando a anterior terminou
     inicio_ms = time.time() * 1000
     envios = {}
+    ultimo = None      # (nome, id da tarefa, hora do envio): trava contra envio duplicado
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
     while True:
         prontos = {a['id'].split('/')[-1] for p in (ETAPAS, FINAL)
                    for a in ee.data.listAssets({'parent': p}).get('assets', [])}
-        tarefas = {t.get('description'): t for t in sorted(ee.data.getTaskList(), key=lambda t: t.get('creation_timestamp_ms', 0))
+        lista = ee.data.getTaskList()
+        if enviada_sem_lista(ultimo, {t.get('id') for t in lista}, time.time()):
+            print(f'{agora()}: {ultimo[0]} enviada e ainda não aparece na lista de tarefas; esperando', flush=True)
+            if time.time() > limite - 5 * 60:
+                raise SystemExit(3)
+            time.sleep(20)
+            continue
+        tarefas = {t.get('description'): t for t in sorted(lista, key=lambda t: t.get('creation_timestamp_ms', 0))
                    if t.get('description') in ORDEM}
         acao, nome, texto = proximo_passo(ORDEM, prontos, tarefas, inicio_ms, envios)
         print(f'{agora()}: {len([n for n in ORDEM if n in prontos])} de {len(ORDEM)} etapas gravadas; {texto}', flush=True)
@@ -559,10 +580,12 @@ def parte_asset():
             return 1
         if acao == 'enviar':
             envios[nome] = envios.get(nome, 0) + 1
-            enviar(nome)
+            ultimo = (nome, enviar(nome), time.time())
         if time.time() > limite - 5 * 60:
             raise SystemExit(3)
-        time.sleep(120)
+        # [10/12 18h32, "Pode mudar o intervalo de conferência do m7reg_asset de 120 s para 20 s"] antes 120 s: perdia
+        # ~1 a 2 min por etapa entre o fim de uma e o envio da seguinte. Continua uma exportação por vez; só a espera encurta.
+        time.sleep(20)
 
 
 def conferir_meses(ee, sp):

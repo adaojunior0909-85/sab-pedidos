@@ -65,5 +65,11 @@ confere(pp(O, set(), fim_sem_lista, T0, {'FIXOS': 1})[0] == 'esperar', 'terminou
 canc = {'FIXOS': {'state': 'CANCELLED', 'creation_timestamp_ms': T0 + 1}}
 confere(pp(O, set(), canc, T0, {'FIXOS': 2})[0] == 'falhou', 'cancelada nesta rodada conta no limite de envios')
 confere(pp(O, {'FIXOS', 'PCT_2026_02'}, {}, T0, {})[1] == 'PCT_2026_01', 'sempre a primeira que falta, na ordem')
+# [10/12] trava contra envio duplicado (conferência a cada 20 s)
+es = M.enviada_sem_lista
+confere(es(('FIXOS', 'T1', 100.0), set(), 120.0), 'enviada e ainda não listada: espera, não reenvia')
+confere(not es(('FIXOS', 'T1', 100.0), {'T1'}, 120.0), 'enviada e já listada: segue o passo normal')
+confere(not es(('FIXOS', 'T1', 100.0), set(), 100.0 + 601), 'não listada depois de 10 min: para de esperar')
+confere(not es(None, set(), 0.0) and not es(('FIXOS', None, 100.0), set(), 120.0), 'sem envio (ou sem id): não espera')
 print(f'\n{"TUDO OK" if not falhas else f"{falhas} FALHA(S)"}')
 sys.exit(1 if falhas else 0)
