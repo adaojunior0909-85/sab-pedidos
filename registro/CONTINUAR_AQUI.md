@@ -2,6 +2,7 @@
 
 
 ## 🛠️ 10/12 ~14h: `m7reg_asset` refeito EM ETAPAS GRAVADAS no SAB_SIM; cadeia `m7reg_asset,m7reg_relatorio` disparada
+- Commit 030dca1; disparo às 13h58 (rodada 48599354638), autorizado por Adão em 10/12. Se cair na janela do motor (14h50–16h30), a fila espera sozinha.
 - Por quê: falta de memória no Earth Engine mesmo em 1/4 do Norte (10/12 08h34 BRT); e as tentativas 2 e 3 só releram a falha antiga, sem reenviar.
 - Agora 46 exportações, uma por vez: `SAB_SIM/M7REG_2026_ETAPAS` (FIXOS; PCT_2026_MM; ENT_2026_MM = 26 entradas; LN_2026_MM; RECUO) e
   `SAB_SIM/M7REG_2026_MESES` (M7REG_2026_MM, conta leve). Conferência: `pesquisa/resultados_sab_v2/m7reg/CONFERENCIA_ETAPAS.md`;
