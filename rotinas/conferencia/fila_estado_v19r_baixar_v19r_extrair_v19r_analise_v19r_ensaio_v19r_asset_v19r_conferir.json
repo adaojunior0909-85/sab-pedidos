@@ -33,8 +33,10 @@
  },
  "v19r_asset": {
   "tentativas": 1,
-  "situacao": "rodando",
+  "situacao": "ok",
   "inicio": "10/12 00:34",
-  "parciais": 2
+  "fim": "10/12 03:14",
+  "minutos": 160,
+  "codigo": 0
  }
 }
