@@ -41,7 +41,10 @@
  },
  "v19r_conferir": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "10/12 03:14"
+  "situacao": "ok",
+  "inicio": "10/12 03:14",
+  "fim": "10/12 03:52",
+  "minutos": 38,
+  "codigo": 0
  }
 }

@@ -1,0 +1,156 @@
+leitura,regiao,rede,var,met,metrica,unidade,n,v18,v19r,mud,lo,hi,p,p_holm,classe
+L1,Norte,INMET automáticas,pr,abs_vies,|viés| %,%,30,11.95908720308826,11.95908720308826,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Norte,INMET automáticas,pr,mae,MAE,mm/dia,30,6.305247102912678,6.305247102912678,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Norte,ANA telemétricas,pr,abs_vies,|viés| %,%,292,17.1084662035188,17.1084662035188,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Norte,ANA telemétricas,pr,mae,MAE,mm/dia,292,5.299455430073691,5.299455430073691,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Norte,ANA convencionais (pluviômetros),pr,abs_vies,|viés| %,%,200,13.649232821367697,13.649232821367697,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Norte,ANA convencionais (pluviômetros),pr,mae,MAE,mm/dia,200,8.93441218377518,8.93441218377518,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Norte,todas,pr,abs_vies,|viés| %,%,526,16.53880455839518,16.53880455839518,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Norte,todas,pr,mae,MAE,mm/dia,526,5.742042390446912,5.742042390446912,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Nordeste,INMET automáticas,pr,abs_vies,|viés| %,%,29,23.123843726383075,23.123843726383075,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Nordeste,INMET automáticas,pr,mae,MAE,mm/dia,29,3.0417756642287457,3.0417756642287457,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Nordeste,INMET convencionais,pr,abs_vies,|viés| %,%,10,10.342179428883203,10.342179428883203,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Nordeste,INMET convencionais,pr,mae,MAE,mm/dia,10,3.1874946051352353,3.1874946051352353,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Nordeste,ANA telemétricas,pr,abs_vies,|viés| %,%,208,22.47206207034449,22.47206207034449,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Nordeste,ANA telemétricas,pr,mae,MAE,mm/dia,208,3.2553571222877595,3.2553571222877595,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Nordeste,ANA convencionais (pluviômetros),pr,abs_vies,|viés| %,%,310,19.4267860397649,19.4267860397649,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Nordeste,ANA convencionais (pluviômetros),pr,mae,MAE,mm/dia,310,4.532997142373506,4.532997142373506,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Nordeste,todas,pr,abs_vies,|viés| %,%,557,20.84635038298903,20.84635038298903,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Nordeste,todas,pr,mae,MAE,mm/dia,557,3.600801734361491,3.600801734361491,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Centro-Oeste,INMET automáticas,pr,abs_vies,|viés| %,%,54,18.126323402905008,18.126323402905008,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Centro-Oeste,INMET automáticas,pr,mae,MAE,mm/dia,54,4.595440854233925,4.595440854233925,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Centro-Oeste,INMET convencionais,pr,abs_vies,|viés| %,%,7,24.983891259788095,24.983891259788095,0.0,0.0,0.0,1.0,1.0,pequeno
+L1,Centro-Oeste,INMET convencionais,pr,mae,MAE,mm/dia,7,5.023674950302789,5.023674950302789,0.0,0.0,0.0,1.0,1.0,pequeno
+L1,Centro-Oeste,ANA telemétricas,pr,abs_vies,|viés| %,%,385,22.87070254195813,22.87070254195813,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Centro-Oeste,ANA telemétricas,pr,mae,MAE,mm/dia,385,4.225770735631569,4.225770735631569,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Centro-Oeste,ANA convencionais (pluviômetros),pr,abs_vies,|viés| %,%,131,12.96875782427378,12.96875782427378,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Centro-Oeste,ANA convencionais (pluviômetros),pr,mae,MAE,mm/dia,131,5.645892452365121,5.645892452365121,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Centro-Oeste,todas,pr,abs_vies,|viés| %,%,577,20.623922026681573,20.623922026681573,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Centro-Oeste,todas,pr,mae,MAE,mm/dia,577,4.526158948063052,4.526158948063052,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sudeste,INMET automáticas,pr,abs_vies,|viés| %,%,105,16.837990649180202,16.837990649180202,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sudeste,INMET automáticas,pr,mae,MAE,mm/dia,105,3.9087105956930954,3.9087105956930954,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sudeste,INMET convencionais,pr,abs_vies,|viés| %,%,8,22.72200528776187,22.72200528776187,0.0,0.0,0.0,1.0,1.0,pequeno
+L1,Sudeste,INMET convencionais,pr,mae,MAE,mm/dia,8,4.768413506841314,4.768413506841314,0.0,0.0,0.0,1.0,1.0,pequeno
+L1,Sudeste,ANA telemétricas,pr,abs_vies,|viés| %,%,608,20.901560056149094,20.901560056149094,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sudeste,ANA telemétricas,pr,mae,MAE,mm/dia,608,3.8268593143976135,3.8268593143976135,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sudeste,ANA convencionais (pluviômetros),pr,abs_vies,|viés| %,%,433,15.538060588633662,15.538060588633662,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sudeste,ANA convencionais (pluviômetros),pr,mae,MAE,mm/dia,433,4.224843240830962,4.224843240830962,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sudeste,todas,pr,abs_vies,|viés| %,%,1154,18.28628554190137,18.28628554190137,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sudeste,todas,pr,mae,MAE,mm/dia,1154,3.9498985363859203,3.9498985363859203,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sul,INMET automáticas,pr,abs_vies,|viés| %,%,59,13.242484447338377,13.242484447338377,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sul,INMET automáticas,pr,mae,MAE,mm/dia,59,4.124742233415185,4.124742233415185,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sul,ANA telemétricas,pr,abs_vies,|viés| %,%,560,16.213980945564877,16.213980945564877,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sul,ANA telemétricas,pr,mae,MAE,mm/dia,560,4.720469321634246,4.720469321634246,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sul,ANA convencionais (pluviômetros),pr,abs_vies,|viés| %,%,216,14.982676823963725,14.982676823963725,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sul,ANA convencionais (pluviômetros),pr,mae,MAE,mm/dia,216,4.632398586000801,4.632398586000801,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sul,todas,pr,abs_vies,|viés| %,%,837,15.721009576569124,15.721009576569124,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Sul,todas,pr,mae,MAE,mm/dia,837,4.707729107779368,4.707729107779368,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Brasil,INMET automáticas,pr,abs_vies,|viés| %,%,277,16.163884609057575,16.163884609057575,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Brasil,INMET automáticas,pr,mae,MAE,mm/dia,277,4.116996488260814,4.116996488260814,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Brasil,INMET convencionais,pr,abs_vies,|viés| %,%,31,14.13789761937162,14.13789761937162,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Brasil,INMET convencionais,pr,mae,MAE,mm/dia,31,4.61175943490297,4.61175943490297,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Brasil,ANA telemétricas,pr,abs_vies,|viés| %,%,2053,18.28628554190137,18.28628554190137,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Brasil,ANA telemétricas,pr,mae,MAE,mm/dia,2053,4.376053458766296,4.376053458766296,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Brasil,ANA convencionais (pluviômetros),pr,abs_vies,|viés| %,%,1290,15.598307436823777,15.598307436823777,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Brasil,ANA convencionais (pluviômetros),pr,mae,MAE,mm/dia,1290,4.510685043019309,4.510685043019309,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Brasil,todas,pr,abs_vies,|viés| %,%,3651,17.31185780883575,17.31185780883575,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Brasil,todas,pr,mae,MAE,mm/dia,3651,4.394940707262543,4.394940707262543,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Norte,INMET automáticas,pr,abs_vies,|viés| %,%,25,8.541759668691274,8.541759668691274,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Norte,INMET automáticas,pr,mae,MAE,mm/dia,25,9.534477939501446,9.534477939501446,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Norte,ANA telemétricas,pr,abs_vies,|viés| %,%,140,11.600826883343618,11.600826883343618,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Norte,ANA telemétricas,pr,mae,MAE,mm/dia,140,7.565924473222118,7.565924473222118,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Norte,ANA convencionais (pluviômetros),pr,abs_vies,|viés| %,%,172,13.432993379620529,13.432993379620529,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Norte,ANA convencionais (pluviômetros),pr,mae,MAE,mm/dia,172,9.938641669414006,9.938641669414006,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Norte,todas,pr,abs_vies,|viés| %,%,339,11.968208643456746,11.968208643456746,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Norte,todas,pr,mae,MAE,mm/dia,339,8.422423171886999,8.422423171886999,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Nordeste,INMET automáticas,pr,abs_vies,|viés| %,%,19,21.542583060390097,21.542583060390097,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Nordeste,INMET automáticas,pr,mae,MAE,mm/dia,19,4.4437615698364885,4.4437615698364885,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Nordeste,ANA telemétricas,pr,abs_vies,|viés| %,%,117,17.12194785170008,17.12194785170008,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Nordeste,ANA telemétricas,pr,mae,MAE,mm/dia,117,4.265692998887583,4.265692998887583,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Nordeste,ANA convencionais (pluviômetros),pr,abs_vies,|viés| %,%,201,20.032657879140626,20.032657879140626,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Nordeste,ANA convencionais (pluviômetros),pr,mae,MAE,mm/dia,201,4.642969565789051,4.642969565789051,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Nordeste,todas,pr,abs_vies,|viés| %,%,339,18.9666367431913,18.9666367431913,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Nordeste,todas,pr,mae,MAE,mm/dia,339,4.481889235887108,4.481889235887108,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Centro-Oeste,INMET automáticas,pr,abs_vies,|viés| %,%,25,21.77769628852484,21.77769628852484,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Centro-Oeste,INMET automáticas,pr,mae,MAE,mm/dia,25,5.095805614213273,5.095805614213273,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Centro-Oeste,ANA telemétricas,pr,abs_vies,|viés| %,%,182,21.370953960967164,21.370953960967164,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Centro-Oeste,ANA telemétricas,pr,mae,MAE,mm/dia,182,4.784146548673326,4.784146548673326,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Centro-Oeste,ANA convencionais (pluviômetros),pr,abs_vies,|viés| %,%,131,12.96875782427378,12.96875782427378,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Centro-Oeste,ANA convencionais (pluviômetros),pr,mae,MAE,mm/dia,131,5.645892452365121,5.645892452365121,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Centro-Oeste,todas,pr,abs_vies,|viés| %,%,341,19.353529876925833,19.353529876925833,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Centro-Oeste,todas,pr,mae,MAE,mm/dia,341,5.004983936275847,5.004983936275847,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sudeste,INMET automáticas,pr,abs_vies,|viés| %,%,78,15.345093248126652,15.345093248126652,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sudeste,INMET automáticas,pr,mae,MAE,mm/dia,78,4.614447128549193,4.614447128549193,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sudeste,ANA telemétricas,pr,abs_vies,|viés| %,%,379,21.01467050351613,21.01467050351613,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sudeste,ANA telemétricas,pr,mae,MAE,mm/dia,379,4.12621172719546,4.12621172719546,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sudeste,ANA convencionais (pluviômetros),pr,abs_vies,|viés| %,%,333,16.24760204122402,16.24760204122402,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sudeste,ANA convencionais (pluviômetros),pr,mae,MAE,mm/dia,333,4.890761436804427,4.890761436804427,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sudeste,todas,pr,abs_vies,|viés| %,%,794,18.81882609448399,18.81882609448399,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sudeste,todas,pr,mae,MAE,mm/dia,794,4.4543428259744635,4.4543428259744635,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sul,INMET automáticas,pr,abs_vies,|viés| %,%,32,14.229608845942865,14.229608845942865,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sul,INMET automáticas,pr,mae,MAE,mm/dia,32,3.4103504879025803,3.4103504879025803,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sul,ANA telemétricas,pr,abs_vies,|viés| %,%,361,16.69000599552699,16.69000599552699,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sul,ANA telemétricas,pr,mae,MAE,mm/dia,361,3.707833304833772,3.707833304833772,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sul,ANA convencionais (pluviômetros),pr,abs_vies,|viés| %,%,216,14.982676823963725,14.982676823963725,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sul,ANA convencionais (pluviômetros),pr,mae,MAE,mm/dia,216,4.632398586000801,4.632398586000801,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sul,todas,pr,abs_vies,|viés| %,%,610,16.558613820027958,16.558613820027958,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Sul,todas,pr,mae,MAE,mm/dia,610,3.7767356607498592,3.7767356607498592,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Brasil,INMET automáticas,pr,abs_vies,|viés| %,%,179,15.52434023815753,15.52434023815753,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Brasil,INMET automáticas,pr,mae,MAE,mm/dia,179,4.481889235887108,4.481889235887108,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Brasil,INMET convencionais,pr,abs_vies,|viés| %,%,12,15.835232131725107,15.835232131725107,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Brasil,INMET convencionais,pr,mae,MAE,mm/dia,12,5.453371216471154,5.453371216471154,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Brasil,ANA telemétricas,pr,abs_vies,|viés| %,%,1179,18.03823834422371,18.03823834422371,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Brasil,ANA telemétricas,pr,mae,MAE,mm/dia,1179,4.039249682112774,4.039249682112774,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Brasil,ANA convencionais (pluviômetros),pr,abs_vies,|viés| %,%,1053,16.065207963598205,16.065207963598205,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Brasil,ANA convencionais (pluviômetros),pr,mae,MAE,mm/dia,1053,5.007608020803984,5.007608020803984,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Brasil,todas,pr,abs_vies,|viés| %,%,2423,17.214982627362797,17.214982627362797,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Brasil,todas,pr,mae,MAE,mm/dia,2423,4.318010938421242,4.318010938421242,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Brasil,bacias (vazão da ANA),esc,abs_vies,|viés| %,%,240,35.44491400006997,35.44491400006997,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Norte,SMAP L3,solo,abs_vies,|viés| (unidade),m³/m³,901,0.08465823036718373,0.0880274149058879,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Norte,SMAP L3,solo,ubrmse,ubRMSE,m³/m³,901,0.08136875830215358,0.07963060142415361,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Norte,SMAP L3,solo,mae,MAE,m³/m³,901,0.10480218319552287,0.10559540671436193,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Norte,SMAP L3,solo,r,r,,901,0.5225405464908601,0.5075711939838584,0.0,-0.0,0.0,1.0,1.0,nao_inferior
+L1,Nordeste,SMAP L3,solo,abs_vies,|viés| (unidade),m³/m³,341,0.02820671346986941,0.02820671346986941,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Nordeste,SMAP L3,solo,ubrmse,ubRMSE,m³/m³,341,0.04099158458592681,0.04099158458592681,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Nordeste,SMAP L3,solo,mae,MAE,m³/m³,341,0.040488077481818756,0.040488077481818756,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Nordeste,SMAP L3,solo,r,r,,341,0.7862563410754322,0.7862563410754322,0.0,-0.0,0.0,1.0,1.0,nao_inferior
+L1,Centro-Oeste,SMAP L3,solo,abs_vies,|viés| (unidade),m³/m³,388,0.05855061200360458,0.05753634184619128,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Centro-Oeste,SMAP L3,solo,ubrmse,ubRMSE,m³/m³,388,0.05408242705368111,0.05376339662861358,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Centro-Oeste,SMAP L3,solo,mae,MAE,m³/m³,388,0.07466361903740187,0.0741143940717487,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Centro-Oeste,SMAP L3,solo,r,r,,388,0.6586091513508582,0.6606793686225532,0.0,-0.0,0.0,1.0,1.0,nao_inferior
+L1,Sudeste,SMAP L3,solo,abs_vies,|viés| (unidade),m³/m³,225,0.04608685483068228,0.04583638114392758,0.0010824270174289372,-0.005866193674138335,0.006389619037508967,0.9410589410589411,1.0,neutro_pior
+L1,Sudeste,SMAP L3,solo,ubrmse,ubRMSE,m³/m³,225,0.04955718554558791,0.037968805927234214,-0.013228103724860885,-0.015417276977884004,-0.010663270520890875,0.001998001998001998,0.011988011988011988,melhora
+L1,Sudeste,SMAP L3,solo,mae,MAE,m³/m³,225,0.05811119048317273,0.051678121794660886,-0.006404909258708361,-0.00731298553410524,-0.0045481107758952545,0.001998001998001998,0.011988011988011988,melhora
+L1,Sudeste,SMAP L3,solo,r,r,,225,0.5501644491052867,0.742435516142301,0.16851134937158763,0.11397650844940621,0.2161798399307195,0.001998001998001998,0.011988011988011988,melhora
+L1,Sul,SMAP L3,solo,abs_vies,|viés| (unidade),m³/m³,124,0.06946201639904338,0.06783505906621112,-0.0037146499202509557,-0.0037293390840546503,0.0027695621388989546,0.39760239760239763,1.0,nao_inferior
+L1,Sul,SMAP L3,solo,ubrmse,ubRMSE,m³/m³,124,0.060782028279076535,0.06038098797792277,-0.0029016074869755576,-0.004742615787618046,-0.0009498106580427892,0.023976023976023976,0.11988011988011987,nao_inferior
+L1,Sul,SMAP L3,solo,mae,MAE,m³/m³,124,0.08439555569728216,0.07967531075954436,-0.0036516865678628135,-0.005290794692914706,-0.0009309667664715582,0.011988011988011988,0.05994005994005994,nao_inferior
+L1,Sul,SMAP L3,solo,r,r,,124,0.7703619243118491,0.7679897531713141,-0.014083569086891012,-0.05038389908362195,0.0,0.06793206793206794,0.3396603396603397,neutro_pior
+L1,Brasil,SMAP L3,solo,abs_vies,|viés| (unidade),m³/m³,1979,0.060357895101135615,0.061640813745228576,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Brasil,SMAP L3,solo,ubrmse,ubRMSE,m³/m³,1979,0.06126260053191257,0.05958072301312842,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Brasil,SMAP L3,solo,mae,MAE,m³/m³,1979,0.08135357693706649,0.08084879050679973,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L1,Brasil,SMAP L3,solo,r,r,,1979,0.6583666837755134,0.6845862960958512,0.0,-0.0,0.0,1.0,1.0,nao_inferior
+L2,Norte,SMAP L3,solo,abs_vies,|viés| (unidade),m³/m³,761,0.09141481870466205,0.09383406369502731,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Norte,SMAP L3,solo,ubrmse,ubRMSE,m³/m³,761,0.06071366123877374,0.06043367655955666,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Norte,SMAP L3,solo,mae,MAE,m³/m³,761,0.099187966944774,0.10070018097653109,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Norte,SMAP L3,solo,r,r,,731,0.43409292146476347,0.41694013859284973,0.0,-0.0,0.0,1.0,1.0,nao_inferior
+L2,Nordeste,SMAP L3,solo,abs_vies,|viés| (unidade),m³/m³,341,0.028533628802264437,0.028533628802264437,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Nordeste,SMAP L3,solo,ubrmse,ubRMSE,m³/m³,341,0.041673880847702106,0.04187191456313487,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Nordeste,SMAP L3,solo,mae,MAE,m³/m³,341,0.04359883477757959,0.04359883477757959,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Nordeste,SMAP L3,solo,r,r,,341,0.7914602684658554,0.7914602684658554,0.0,-0.0,0.0,1.0,1.0,nao_inferior
+L2,Centro-Oeste,SMAP L3,solo,abs_vies,|viés| (unidade),m³/m³,387,0.06272276001747917,0.06272276001747917,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Centro-Oeste,SMAP L3,solo,ubrmse,ubRMSE,m³/m³,387,0.041737429343835585,0.04115776638213931,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Centro-Oeste,SMAP L3,solo,mae,MAE,m³/m³,387,0.07208875447654012,0.07208875447654012,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Centro-Oeste,SMAP L3,solo,r,r,,387,0.7295826121116308,0.7339639780994197,0.0,-0.0,0.0,1.0,1.0,nao_inferior
+L2,Sudeste,SMAP L3,solo,abs_vies,|viés| (unidade),m³/m³,225,0.05234500540600104,0.048630421788552224,-0.016978562860698484,-0.017067678716471968,0.0,0.059940059940059943,0.2997002997002997,nao_inferior
+L2,Sudeste,SMAP L3,solo,ubrmse,ubRMSE,m³/m³,225,0.03716758972641742,0.03275940998962485,-0.003832148831880669,-0.005647153890927591,-0.0018386622005665126,0.001998001998001998,0.011988011988011988,melhora
+L2,Sudeste,SMAP L3,solo,mae,MAE,m³/m³,225,0.05687613828988636,0.05110665546970806,-0.011578692529131396,-0.01417566128380158,-0.0018418374689420057,0.03796203796203796,0.1898101898101898,nao_inferior
+L2,Sudeste,SMAP L3,solo,r,r,,225,0.7510168527706492,0.7814225804395937,0.03288425488022961,0.023904364384087717,0.04472044558939492,0.001998001998001998,0.011988011988011988,melhora
+L2,Sul,SMAP L3,solo,abs_vies,|viés| (unidade),m³/m³,124,0.06857537843199336,0.06481985976434733,-0.011603644008145616,-0.011968635188208676,-0.010944672263813803,0.017982017982017984,0.1078921078921079,nao_inferior
+L2,Sul,SMAP L3,solo,ubrmse,ubRMSE,m³/m³,124,0.04901400280513769,0.047009175543035374,-0.003233434644850708,-0.006285969492830931,8.817552009411644e-06,0.0919080919080919,0.4595404595404595,nao_inferior
+L2,Sul,SMAP L3,solo,mae,MAE,m³/m³,124,0.08097314212813098,0.07812281757427166,-0.01054901208117389,-0.011792894755091016,-0.005132580804123599,0.005994005994005994,0.03596403596403597,melhora
+L2,Sul,SMAP L3,solo,r,r,,124,0.7391324534361396,0.7834617167386249,0.027572396076210426,-0.0,0.04774014385621117,0.059940059940059943,0.2997002997002997,nao_inferior
+L2,Brasil,SMAP L3,solo,abs_vies,|viés| (unidade),m³/m³,1838,0.061280123935026284,0.061560704980577745,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Brasil,SMAP L3,solo,ubrmse,ubRMSE,m³/m³,1838,0.04630544436517842,0.04498531487218859,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Brasil,SMAP L3,solo,mae,MAE,m³/m³,1838,0.0733656019356291,0.07449761670845396,0.0,0.0,0.0,1.0,1.0,nao_inferior
+L2,Brasil,SMAP L3,solo,r,r,,1808,0.6975559885430799,0.7155920187948137,0.0,-0.0,0.0,1.0,1.0,nao_inferior
