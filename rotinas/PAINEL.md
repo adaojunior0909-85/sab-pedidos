@@ -1,13 +1,13 @@
 # Painel de controle das rotinas automáticas do SAB
 
-Atualizado em 10/12/2026 01:10 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
+Atualizado em 10/12/2026 05:17 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
 
 | Rotina | Quando roda | Última execução | Situação | Resumo |
 |---|---|---|---|---|
 | Conferência da gravação (o motor gravou?) | toda segunda-feira, 14h29 | 08/12/2026 02:44 | ❌ | dias de 2026 com outra versão do algoritmo: ['V1.8'] |
 | RONI do mês (02_auditoria_roni_cpc.py) | todo dia 11, 10h23 | 24/11/2026 21:14 | ✅ | asset RONI_CPC_v6 regravado e conferido (921 estações) |
 | K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 26/11/2026 20:02 | 👀 | 345 dias de 2026 (até 2026-12-11); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK |
-| Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 09/12/2026 01:07 | 👀 | fotografia de 2026-12-09: 23 dias GFS (2026-12-01 a 2026-12-23) e a persistência (2026-11-30) |
+| Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 10/12/2026 05:17 | 👀 | fotografia de 2026-12-10: 23 dias GFS (2026-12-02 a 2026-12-24) e a persistência (2026-12-01) |
 | Conferência final (validações, escoamento e K26 de 1961 até a previsão) | de 2 em 2 horas, 10h17 a 20h17, até a fila acabar (depois desliga sozinha) | 10/12/2026 01:10 | 👀 | 17 de 17 tarefas prontas; TERMINOU: leia o CONFERENCIA_FINAL.md |
 | Piloto da previsão estendida (Tmin e Tmax) | dias 3 e 17, 08h17 | 04/12/2026 05:34 | ✅ | 2 emissão(ões); a última em 2026-12-01 |
 
@@ -43,14 +43,14 @@ Atualizado em 10/12/2026 01:10 (Brasília). Cada rotina roda sozinha no GitHub A
 
 ### Acerto da previsão GFS (1 a 15 dias)
 
-👀 09/12/2026 01:07 (Brasília)
+👀 10/12/2026 05:17 (Brasília)
 
-- fotografia de 2026-12-09: 23 dias GFS (2026-12-01 a 2026-12-23) e a persistência (2026-11-30)
-- 0 dia(s) previsto(s) conferido(s) nesta execução
-- Tmax (°C), prazo 1 d: MAE 1.34, ganho sobre a persistência +41%
-- Tmax (°C), prazo 5 d: MAE 1.48, ganho sobre a persistência +23%
+- fotografia de 2026-12-10: 23 dias GFS (2026-12-02 a 2026-12-24) e a persistência (2026-12-01)
+- 15 dia(s) previsto(s) conferido(s) nesta execução
+- Tmax (°C), prazo 1 d: MAE 1.33, ganho sobre a persistência +40%
+- Tmax (°C), prazo 5 d: MAE 1.44, ganho sobre a persistência +35%
 - Chuva (mm), prazo 1 d: MAE 4.01, ganho sobre a persistência +32%
-- Chuva (mm), prazo 5 d: MAE 4.41, ganho sobre a persistência +34%
+- Chuva (mm), prazo 5 d: MAE 4.37, ganho sobre a persistência +34%
 - tabelas completas em rotinas/resultados/previsao/ACERTO.md
 - Resultados: `rotinas/resultados/previsao/`
 
