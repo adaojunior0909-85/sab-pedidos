@@ -1,6 +1,9 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
 
+## 🔄 10/12 17h12: V1.9 revista, conferência técnica rodando (`so=v19r_tecnica`, commit 679df57, só leitura)
+- Resultado em `pesquisa/resultados_cascata/V19R_TECNICA.md`. Se NÃO PASSAR por pixels "não tratados" diferentes da V1.8 (Norte, muito úmido), a causa é o limite do U0b no `sim.py` l.296 aplicado no Brasil inteiro: corrigir o `sim.py` (pede "pode"), refazer `v19r_asset` e `v19r_conferir`, e rodar a `v19r_analise` de novo (o `V19R_MESES.csv` está vazio). A gravação segue apontando para a V19S e travada sem o "pode gravar". Relatório completo da V1.9: arquivo do projeto `v19/RELATORIO_V19_2026-12-10.md`.
+
 ## 🛠️ 10/12 ~14h: `m7reg_asset` refeito EM ETAPAS GRAVADAS no SAB_SIM; cadeia `m7reg_asset,m7reg_relatorio` disparada
 - Commit 030dca1; disparo às 13h58 (rodada 48599354638), autorizado por Adão em 10/12. Se cair na janela do motor (14h50–16h30), a fila espera sozinha.
 - Por quê: falta de memória no Earth Engine mesmo em 1/4 do Norte (10/12 08h34 BRT); e as tentativas 2 e 3 só releram a falha antiga, sem reenviar.
