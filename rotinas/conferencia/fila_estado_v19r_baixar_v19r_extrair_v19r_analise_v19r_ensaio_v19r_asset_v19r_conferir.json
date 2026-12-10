@@ -32,12 +32,9 @@
   "codigo": 0
  },
  "v19r_asset": {
-  "tentativas": 0,
-  "situacao": "pendente",
-  "inicio": "09/12 19:37",
-  "parciais": 2,
-  "fim": "10/12 00:33",
-  "minutos": 295,
-  "codigo": 3
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "10/12 00:34",
+  "parciais": 2
  }
 }
