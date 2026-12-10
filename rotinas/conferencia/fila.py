@@ -551,6 +551,12 @@ TAREFAS += [
     {'id': 'v19r_conferir', 'nome': 'V1.9 revista: conferência V19R × V1.8 em todas as estações, guarda do Brasil (só leitura)',
      'cmd': PY + ['pesquisa/cascata/v19r.py', 'conferir'], 'min': 60, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
      'depois_de': 'v19r_asset', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19R_DECISAO.md'},
+    # [10/12 17h04, "Pode escrever a conferência técnica da V19R ... e rodá-la só lendo o SAB_SIM/V19R que já existe"
+    # do responsável] emenda 12 do D35: T1 bandas não tratadas = V18S, T2 conta do U0b longe das divisas, T3 pixels.
+    # Só lê o Earth Engine (sem exportação; por isso sem_vez). Resultado sempre em V19R_TECNICA.md (sai com 0).
+    {'id': 'v19r_tecnica', 'nome': 'V1.9 revista: conferência técnica V19R × V18S (emenda 12; só lê)',
+     'cmd': PY + ['pesquisa/cascata/v19r.py', 'tecnica'], 'min': 60, 'so_disparo': True, 'sem_vez': True,
+     'depois_de': 'v19r_asset', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19R_TECNICA.md'},
     # [09/12 18h36, "Pode criar a tarefa d39_evaonline na fila" do responsável] EVAonline (Zenodo 10.5281/zenodo.19339254)
     # × automáticas do INMET: só leitura, sem Earth Engine (por isso sem_vez); usa o cache do D37 M1 (grandes/d37_m1).
     # Critérios fixados antes de ver os dados: pesquisa/resultados_d39_evaonline/CRITERIOS.md.

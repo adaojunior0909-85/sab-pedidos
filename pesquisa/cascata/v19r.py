@@ -1258,9 +1258,188 @@ def sintetico():
         'mês a mês, outras variáveis, FAO-56): ok')
 
 
+# ================================================================ 6. conferência técnica (emenda 12)
+# [10/12, "Pode escrever a conferência técnica da V19R (bandas não tratadas iguais à V18S a 0,001, U0b só no Sudeste e
+# Sul fora do muito úmido, olhando as divisas) ... e rodá-la só lendo o SAB_SIM/V19R que já existe" do responsável,
+# 17h04] Emenda 12 do D35: "conferência técnica (bandas não tratadas iguais à V18S a 0,001; razões iguais às da tabela
+# nos pixels longe das divisas)". Mesmos limiares da técnica da V19S (v19.py): T1 ≤ 0,001 no Brasil todo; T2 longe das
+# divisas, ≥ 99% dos pixels iguais à conta e ≥ 50 pixels por grupo; T3 mesmo número de pixels com dado. Só lê.
+TOL_TEC, MIN_PIX_TEC, MIN_OK_TEC = 1e-3, 50, 0.99
+SOLO_B = 'soil_moisture_0_5cm_m3_m3'
+BANDAS_VAR = {'pr': ('pr_mm', 'runoff_sup_mm', 'runoff_sub_mm'), 'tmax': ('tmax_C', 'tmin_C', 'vpd', 'et_potencial'),   # a mínima é limitada pela máxima (sim.py)
+              'tmin': ('tmin_C', 'vpd', 'et_potencial'), 'ur': ('RH', 'vpd', 'et_potencial'),
+              'rs': ('rs', 'et_potencial'), 'u2': ('u2', 'et_potencial'), 'solo': (SOLO_B,)}
+NOME_B = {'pr_mm': ('precipitação', 'mm'), 'tmax_C': ('temperatura máxima do ar', '°C'),
+          'tmin_C': ('temperatura mínima do ar', '°C'), 'RH': ('umidade relativa do ar', '%'),
+          'et_potencial': ('evapotranspiração de referência', 'mm'), 'et_real': ('evapotranspiração real', 'mm'),
+          'vpd': ('déficit de pressão de vapor', 'kPa'), 'rs': ('radiação solar', 'MJ/m²/dia'),
+          'u2': ('velocidade do vento a 2 m', 'm/s'), 'tsolo_C': ('temperatura do solo', '°C'),
+          'tfolha_C': ('temperatura da folha', '°C'), SOLO_B: ('umidade volumétrica do solo 0–5 cm', 'm³/m³'),
+          'runoff_sup_mm': ('escoamento superficial', 'mm'), 'runoff_sub_mm': ('escoamento subsuperficial', 'mm')}
+
+
+def bandas_tratadas(aceitos):
+    """Bandas que a V19R pode mudar, pelos tratamentos aceitos (o resto tem de ser igual à V18S)."""
+    out = set()
+    for a in aceitos:
+        out.update(BANDAS_VAR.get(a['var'], ()))
+    return out
+
+
+def esperado_solo(df, u, solo):
+    """df: reg (1..5 na ordem de S.UFS), cli (0..4), mes, v18, poro. A conta da emenda 12 (protocolo): U0b só nas
+    regiões aceitas e fora do muito úmido (clima 4), limitado a 0,02 e à porosidade; no resto, igual à V18S."""
+    nomes = list(S.UFS)
+    reg = [nomes[int(k) - 1] for k in df.reg]
+    trat = np.array([r in solo for r in reg]) & (df.cli.to_numpy() != 4)
+    ub = np.array([u.get(int(m), {}).get(r, 0.0) for m, r in zip(df.mes, reg)])
+    conta = np.minimum(np.maximum(df.v18.to_numpy() - ub, 0.02), df.poro.to_numpy())
+    return pd.Series(np.where(trat, conta, df.v18.to_numpy()), index=df.index), pd.Series(trat, index=df.index)
+
+
+def avaliar_solo(df, u, solo):
+    """Por região × grupo (tratado / não tratado) × lugar (longe / perto das divisas): pixels, iguais à conta (a 0,001)
+    e, entre os diferentes, quantos têm a V18S fora de 0,02–porosidade (o sinal do limite aplicado fora do U0b)."""
+    nomes = list(S.UFS)
+    df = df[df.reg >= 1].dropna(subset=['v18', 'v19', 'poro', 'cli']).copy()
+    df['regiao'] = [nomes[int(k) - 1] for k in df.reg]
+    esp, trat = esperado_solo(df, u, solo)
+    df['grupo'] = np.where(trat, 'tratado', 'não tratado')
+    df['lugar'] = np.where(df.borda > 0, 'perto', 'longe')
+    df['ok'] = (df.v19 - esp).abs() <= TOL_TEC
+    df['fora'] = ~df.ok & ((df.v18 < 0.02) | (df.v18 > df.poro))
+    df['dif'] = df.v19 - df.v18
+    g = df.groupby(['regiao', 'grupo', 'lugar'])
+    return pd.DataFrame({'n': g.size(), 'ok': g.ok.sum(), 'fora': g.fora.sum(), 'v18_med': g.v18.median(),
+                         'v19_med': g.v19.median(), 'dif_med': g.dif.median()}).reset_index()
+
+
+def julgar_solo(tab, solo):
+    """Passa se, longe das divisas, todo grupo com ≥ 50 pixels tem ≥ 99% iguais à conta e cada região aceita tem
+    ≥ 50 pixels tratados conferidos."""
+    longe = tab[tab.lugar == 'longe']
+    grandes = longe[longe.n >= MIN_PIX_TEC]
+    ok_grupos = bool((grandes.ok >= MIN_OK_TEC * grandes.n).all())
+    ok_trat = all(longe[(longe.regiao == r) & (longe.grupo == 'tratado')].n.sum() >= MIN_PIX_TEC for r in solo)
+    return ok_grupos and ok_trat
+
+
+def tecnica():
+    import testes as T
+    import v19 as V19
+    ee = S._ee()
+    j = json.load(open(os.path.join(SAIDA, 'V19R_TRATAMENTOS.json')))
+    t, u = S.revisao_tab(j['aceitos'], j.get('u0b', {}))
+    solo = sorted({a['regiao'] for a in j['aceitos'] if a['var'] == 'solo'})
+    mudam = bandas_tratadas(j['aceitos'])
+    iguais = [b for b in S.ORDEM if b not in mudam]
+    geo = ee.FeatureCollection('FAO/GAUL/2015/level0').filter(ee.Filter.eq('ADM0_NAME', 'Brazil')).geometry()
+    proj = ee.Projection('EPSG:4326', S.TRANSFORM)
+    reg = T.grade_regiao(ee).reproject(proj)
+    terra = reg.updateMask(reg.gt(0))
+    k = ee.Kernel.circle(radius=S.RAIO_SUAVE, units='pixels', normalize=False)
+    borda = terra.reduceNeighborhood(ee.Reducer.max(), k).neq(terra.reduceNeighborhood(ee.Reducer.min(), k)) \
+        .unmask(0).rename('borda')                    # região diferente a até 1° (o raio do D26)
+    cli = S.clima_img(ee).rename('cli')
+    poro = S.porosidade(ee)
+    log(f'   tratamentos aceitos: {[(a["var"], a["regiao"], a["clima"]) for a in j["aceitos"]]}; '
+        f'U0b nas regiões {solo}; bandas que podem mudar: {sorted(mudam)}')
+    t1, t3, partes = {}, {}, []
+    for x in V19.dias_teste():
+        i, d = x['id'], S.ymd(x)
+        v18, v19 = (ee.Image(f'{S.SIM}/{e}/{i}') for e in ('V18S', 'V19R'))
+        dif = v19.select(iguais).subtract(v18.select(iguais)).abs().reduceRegion(
+            ee.Reducer.max(), geo, crs='EPSG:4326', crsTransform=S.TRANSFORM, maxPixels=1e10, tileScale=4).getInfo()
+        t1[i] = {b: (v or 0.0) for b, v in dif.items()}
+        cnt = ee.Image.cat(v18.select(SOLO_B).mask().rename('a'), v19.select(SOLO_B).mask().rename('b')).reduceRegion(
+            ee.Reducer.sum(), geo, crs='EPSG:4326', crsTransform=S.TRANSFORM, maxPixels=1e10, tileScale=4).getInfo()
+        t3[i] = (cnt['a'], cnt['b'])
+        img = ee.Image.cat(v18.select(SOLO_B).rename('v18'), v19.select(SOLO_B).rename('v19'),
+                           poro.rename('poro'), reg, cli, borda)
+        am = img.sample(region=geo, projection=proj, numPixels=5000, seed=VT.SEMENTE, geometries=False,
+                        tileScale=4).getInfo()
+        df = pd.DataFrame([f['properties'] for f in am['features']])
+        if df.empty:
+            log(f'   {i}: amostra vazia (dia pulado, com aviso)')
+            continue
+        df['mes'] = int(d[4:6])
+        partes.append(df)
+        log(f'   {i}: T1 maior diferença {max(t1[i].values()):.2e}; T3 pixels {t3[i][0]:.0f} × {t3[i][1]:.0f}; '
+            f'amostra {len(df)}')
+    tab = avaliar_solo(pd.concat(partes, ignore_index=True), u, solo)
+    ok1 = all(v <= TOL_TEC for dd in t1.values() for v in dd.values())
+    ok3 = all(abs(a - b) < 0.5 for a, b in t3.values())
+    ok2 = julgar_solo(tab, solo)
+    passou = ok1 and ok2 and ok3
+    pior = max(((b, v) for dd in t1.values() for b, v in dd.items()), key=lambda z: z[1])
+    L = [f'# V1.9 revista (SAB_SIM/V19R): conferência técnica ({agora_brt()}, Brasília)', '',
+         'Regras da emenda 12 do D35 (bandas não tratadas iguais à V18S a 0,001; a conta da tabela longe das divisas), '
+         'com os limiares da técnica da V19S (≥ 99% dos pixels e ≥ 50 por grupo). Só leitura do SAB_SIM/V19R e da V18S, '
+         f'um dia ERA5 por mês ({len(t1)} dias). Divisa = outra região a até 1° (o raio da transição suave do D26).', '',
+         f'- **T1** (bandas não tratadas iguais à V18S, ≤ {TOL_TEC}; {len(iguais)} bandas): {"ok" if ok1 else "FALHOU"}; '
+         f'maior diferença {pior[1]:.2e} {NOME_B.get(pior[0], (pior[0], ""))[1]} ({NOME_B.get(pior[0], (pior[0], ""))[0]}).',
+         f'- **T2** (umidade volumétrica do solo 0–5 cm: U0b só em {", ".join(solo)}, fora do muito úmido, limitado a '
+         f'0,02 e à porosidade; no resto igual à V18S a {TOL_TEC}): {"ok" if ok2 else "FALHOU"}.',
+         f'- **T3** (mesmo número de pixels com dado que a V18S): {"ok" if ok3 else "FALHOU"}.', '',
+         '| Região | Grupo | Divisa | Pixels | Iguais à conta | % | Diferentes com a V1.8 fora de 0,02–porosidade | '
+         'Mediana V1.8 (m³/m³) | Mediana V19R (m³/m³) | Mediana de V19R − V1.8 por pixel (m³/m³) |',
+         '|---|---|---|---|---|---|---|---|---|---|']
+    for _, r in tab.sort_values(['regiao', 'grupo', 'lugar']).iterrows():
+        L.append(f'| {r.regiao} | {r.grupo} | {r.lugar} | {int(r.n)} | {int(r.ok)} | {100 * r.ok / r.n:.2f}% | '
+                 f'{int(r.fora)} | {r.v18_med:.4f} | {r.v19_med:.4f} | {r.dif_med:+.4f} |')
+    if tab.fora.sum() > 0:
+        L += ['', f'**Aviso:** {int(tab.fora.sum())} pixels diferentes da conta têm a V1.8 fora de 0,02–porosidade: o '
+              'limite do U0b está sendo aplicado onde o U0b não entra (mesmo que o T2 passe pelos 99%).']
+    L += ['', 'Leitura: "não tratado" com pixels diferentes e a V18S fora de 0,02–porosidade indica o limite do '
+          '`sim.py` aplicado fora do U0b. "Perto" das divisas é só leitura (o U0b é pintado por estado, sem a '
+          'transição suave do D26).', '',
+          f'**Resultado: {"PASSOU" if passou else "NÃO PASSOU (parar e consertar a conta antes de qualquer gravação)"}.**', '']
+    open(os.path.join(SAIDA, 'V19R_TECNICA.md'), 'w', encoding='utf-8').write('\n'.join(L))
+    json.dump({'passou': passou, 't1': t1, 't3': t3, 't2': tab.to_dict('records'), 'solo': solo},
+              open(os.path.join(SAIDA, 'V19R_TECNICA.json'), 'w'), indent=1, default=float)
+    log('\n'.join(L))
+    return 0                                          # relatório: o resultado está no arquivo (sem retentativas)
+
+
+def agora_brt():
+    from datetime import datetime, timedelta, timezone
+    return datetime.now(timezone(timedelta(hours=-3))).strftime('%d/%m/%Y %H:%M')
+
+
+def sintetico_tecnica():
+    u = {1: {'Sudeste': 0.03, 'Sul': -0.02}}
+    solo = ['Sudeste', 'Sul']
+    # reg: 1 Norte, 4 Sudeste, 5 Sul; cli 4 = muito úmido
+    df = pd.DataFrame({'reg': [1, 1, 4, 4, 5, 5, 4], 'cli': [3, 3, 3, 4, 2, 2, 3], 'mes': 1,
+                       'v18': [0.30, 0.50, 0.25, 0.40, 0.30, 0.47, 0.035], 'poro': [0.45, 0.45, 0.45, 0.45, 0.46, 0.46, 0.45],
+                       'borda': [0, 0, 0, 0, 0, 1, 0]})
+    esp, trat = esperado_solo(df, u, solo)
+    assert list(trat) == [False, False, True, False, True, True, True]
+    assert np.allclose(esp, [0.30, 0.50, 0.22, 0.40, 0.32, 0.46, 0.02]), list(esp)
+    # V19R correta: igual à conta; V19R com o limite em todo pixel: o Norte (0,50 > porosidade) muda
+    certa = df.assign(v19=esp.to_numpy())
+    errada = df.assign(v19=np.where(trat, esp, np.minimum(np.maximum(df.v18, 0.02), df.poro)))
+    tc, te = avaliar_solo(certa, u, solo), avaliar_solo(errada, u, solo)
+    assert tc.ok.sum() == len(df) and tc.fora.sum() == 0
+    ln = te[(te.regiao == 'Norte') & (te.grupo == 'não tratado')]
+    assert int(ln.n.sum()) == 2 and int(ln.ok.sum()) == 1 and int(ln.fora.sum()) == 1
+    assert set(bandas_tratadas([{'var': 'solo'}])) == {SOLO_B}
+    assert {'pr_mm', 'runoff_sup_mm'} <= bandas_tratadas([{'var': 'pr'}])
+    assert 'tmin_C' in bandas_tratadas([{'var': 'tmax'}])
+    # julgamento: 60 pixels por grupo longe das divisas
+    big = pd.concat([df.iloc[[0, 2, 4]]] * 60, ignore_index=True).assign(borda=0)
+    assert julgar_solo(avaliar_solo(big.assign(v19=esperado_solo(big, u, solo)[0].to_numpy()), u, solo), solo)
+    bad = big.assign(v19=esperado_solo(big, u, solo)[0].to_numpy())
+    bad.loc[bad.reg == 1, 'v19'] += 0.01
+    assert not julgar_solo(avaliar_solo(bad, u, solo), solo)
+    assert not julgar_solo(avaliar_solo(big[big.reg != 5].assign(v19=esperado_solo(big[big.reg != 5], u, solo)[0].to_numpy()), u, solo), solo)
+    log('✅ teste sintético da conferência técnica da V19R (conta do U0b, limite fora do U0b detectado, julgamento): ok')
+
+
 if __name__ == '__main__':
     passo = sys.argv[1] if len(sys.argv) > 1 else 'sintetico'
     sintetico()
+    sintetico_tecnica()
     if os.environ.get('V19R_SINTETICO') == '1' or passo == 'sintetico':
         sys.exit(0)
-    sys.exit({'baixar': baixar, 'extrair': extrair, 'analise': analise, 'conferir': conferir}[passo]() or 0)
+    sys.exit({'baixar': baixar, 'extrair': extrair, 'analise': analise, 'conferir': conferir, 'tecnica': tecnica}[passo]() or 0)
