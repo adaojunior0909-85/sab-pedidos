@@ -153,3 +153,36 @@ com o "pode gravar".
 - O D21 mostrou que juntar postos ajuda pouco no Norte e no Centro-Oeste, onde faltam estações.
 - **Processamento:** 65 anos × 8 variáveis, rodado em pedaços na fila do GitHub. O armazenamento entra junto com o B9.
 - A comparação nas estações que entram na grade não é independente; a decisão usa a validação cruzada e a rede guardada.
+
+## Emenda 1 (11/12/2026, ~11h35 de Brasília): teste de resolução, 0,1° × 0,05°, por variável
+**Autorização do responsável (11/12, 11h31):** "Grava a emenda para testes futuros". Fixada antes de olhar qualquer
+dado. Só registro: nada roda, e o escopo das fases do SAB_V2 não é decidido aqui.
+
+**Por quê:** o responsável quer resolução mais fina que 0,1°. O que limita a resolução real é a densidade de
+estações, não o tamanho do pixel; por isso a resolução de cada variável sai de um teste, e não de uma escolha prévia.
+
+1. **Concorrentes, para cada uma das 8 variáveis da grade** (P, Tmax, Tmin, UR, u₂, Rs, DPV, ETo; a amplitude
+   segue Tmax e Tmin):
+   - (a) grade diária de 0,1°;
+   - (b) grade diária de 0,05°;
+   - (c) normal climatológica de 1991–2020 a 0,05°, ajustada pelo relevo, combinada com a anomalia diária
+     interpolada a 0,1°: somada à normal nas temperaturas, UR, u₂, Rs, DPV e ETo; como razão, multiplicada pela
+     normal, na precipitação.
+   Cada concorrente usa o melhor interpolador do §3, passo 5, escolhido pela validação cruzada.
+2. **Covariáveis:** modelo de relevo de alta resolução em todas as variáveis (fonte citada na ficha do §2b.4).
+   **Precipitação por satélite** entra só como concorrente separado, na precipitação, e só com estas condições
+   escritas antes:
+   - o produto é citado e a licença respeitada; a base deixa de vir só das estações naquele período, e isso fica
+     registrado por período;
+   - produtos que usam pluviômetros (CHIRPS, IMERG final) não servem de comparação independente;
+   - a cobertura começa em 1981 (CHIRPS) ou 2000 (IMERG); antes disso o método é outro, e a homogeneidade da série
+     é testada na emenda do §3, passo 2.
+3. **Teste:** rede guardada e validação cruzada (uma estação fora e blocos de 1°), por variável, região e período,
+   com as métricas do §3, passo 6, nos mesmos pontos e dias para os concorrentes.
+4. **Regra:** (b) ou (c) só substituem (a) se melhorarem com significância (IC 95% inteiro do lado bom e p de Holm
+   < 0,05), como no D38 §1. Empate ou piora: a variável fica a 0,1°. O satélite segue a mesma regra contra o
+   melhor concorrente sem satélite.
+5. **Armazenamento (conferido em 11/12; float32, sem compressão; 1961–2026 = 24.106 dias):** 15,0 GB por banda a
+   0,1° (394 × 394) e 59,9 GB a 0,05° (788 × 788). As 8 bandas: 120 GB a 0,1° e 479 GB a 0,05°. Só Tmax, Tmin,
+   DPV e ETo a 0,05°: cerca de 300 GB; em inteiro de 16 bits com fator de escala, cerca de metade. O formato
+   final e a cota do projeto `clima-492922` seguem no B9; a cota não foi conferida.

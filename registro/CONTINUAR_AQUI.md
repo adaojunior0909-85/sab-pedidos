@@ -2,6 +2,11 @@
 
 
 
+## 📝 11/12 11h35: emenda 1 do D39 (teste 0,1° × 0,05°) registrada, nada rodou
+- `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`, emenda 1 ("Grava a emenda para testes futuros", 11/12 11h31): cada variável fica com a resolução que acertar mais na rede guardada; 0,05° só entra se melhorar com significância.
+- Armazenamento conferido: 8 bandas a 0,1° = 120 GB; a 0,05° = 479 GB (float32, sem compressão). Cota do clima-492922 não conferida (B9).
+- Escopo das fases do SAB_V2 (fase 1 base própria; fase 2 modelo de solo e água) ainda sem registro.
+
 ## 📝 11/12 11h15: padrão de nomes técnicos e unidades do SAB_V2 registrado
 - `registro/PADRAO_NOMES_SAB_V2.md` ("Pode registrar o padrão", 11/12 11h13): nomes e unidades das 20 variáveis do SAB_V2.
 - Só registro. Rotina de pedidos, painel e motor não mudaram; trocar os nomes no SAB_V1 precisa de outro "pode".
