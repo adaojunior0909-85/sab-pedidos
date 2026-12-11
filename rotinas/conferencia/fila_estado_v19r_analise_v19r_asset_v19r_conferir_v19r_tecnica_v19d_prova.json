@@ -20,8 +20,9 @@
   "codigo": 0
  },
  "v19r_conferir": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "11/12 17:49"
  },
  "v19d_prova": {
   "situacao": "ok",
