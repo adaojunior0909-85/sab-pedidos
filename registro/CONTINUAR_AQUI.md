@@ -2,6 +2,11 @@
 
 
 
+## 📝 11/12 09h45: registro corrigido, a V1.8 não tem radiação Norte × 0,941
+- `registro/SAB_VERSOES_V1_A_V2_2026-12-07.md` corrigido (λ = 0 no `DECISAO_V18.md`); nota datada no fim do arquivo lista onde a mesma premissa aparece (emenda 12 do D35, `v19r.py` l.51, `SAB_V2_DECISOES.md` l.62, `VISAO_GERAL_VERSOES_2026-12-04.md` l.14), sem mexer neles. Resultado da V1.9 não muda. Autorizado por Adão (11/12 09h39). Ver auditoria.
+- `v19r_asset` terminou "pendente" às 09h41 (o tempo do job acabou esperando a vez, uma exportação por vez) e a fila o recomeçou às 09h42.
+
+
 ## 🔧 11/12 02h20: V1.9 revista sendo refeita com o U0b só onde entra; M7reg terminou ok
 - **M7reg:** `m7reg_asset` e `m7reg_relatorio` ok (10/12 23h47) → `pesquisa/resultados_sab_v2/M7REG_SIM.md`. O D37 está completo; `d38_quadro_final` e `d39_evaonline` disparados em 11/12 02h14 (ver auditoria).
 - **V1.9:** a conferência técnica de 10/12 deu NÃO PASSOU (limite 0,02–porosidade aplicado no Brasil inteiro). Corrigido no `sim.py` (`solo_u0b`), autorizado por Adão (11/12 02h10). Cadeia `so=v19r_analise,v19r_asset,v19r_conferir,v19r_tecnica,v19d_prova` disparada (só SAB_SIM; as 350 imagens antigas da V19R são apagadas e refeitas). A gravação da V1.9 agora aponta para a `SAB_SIM/V19R` e continua travada sem o "pode gravar".

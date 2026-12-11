@@ -17,7 +17,7 @@ Sinais: ✅ melhora · ⚠️ piora · ➖ neutro ou igual. Sempre o valor e a d
 | **V1.5** | 20/10 (pacote v4) | 2026 em diante | ERA5-Land calibrado pela média 1986–2025 + previsão GFS 15 dias; máscara de qualidade | substituída |
 | **V1.6** | 08–09/11 (K21) | 2026 em diante | umidade relativa do ar pelo EQM (quantis); radiação solar ≤ céu claro (FAO-56 eq. 37); teto da precipitação; vento volta à correção na média | substituída |
 | **V1.7** | 24–25/11 | 2026 em diante | radiação solar = 0 no litoral (ERA5-Land com 0 no mar) vira vazio | **motor gravando hoje** (V1.7b desde 04/12 preserva os dias da V1.8) |
-| **V1.8** | 30/11 (D5/D6); gravada 04/12 16h40 | 2026 | precipitação: fator por região (janela de 5 anos) com transição suave; radiação Norte × 0,941; vento Nordeste × 0,825; ETo refeita; escoamento E3 + R2 | **gravada em 2026 até 04/12**; dias novos ainda saem V1.7 (B11) |
+| **V1.8** | 30/11 (D5/D6); gravada 04/12 16h40 | 2026 | precipitação: fator por região (janela de 5 anos) com transição suave; vento Nordeste × 0,825 (radiação sem correção: λ = 0, ver nota de 11/12); ETo refeita; escoamento E3 + R2 | **gravada em 2026 até 04/12**; dias novos ainda saem V1.7 (B11) |
 | **V1.9** | testada 04/12 | 2026 | Sul λ = 0; Pλ no NE e no CO; 28 estações fora das medidas; EQM nas temperaturas e na radiação | só teste (B6, B7) |
 | **SAB_V2** | 30/11 em diante | 1961 até hoje | tudo da V1.8 + F2w, X7reg, M2r/M7reg, T2, U0b, D10 | só teste (SAB_SIM); nada gravado |
 
@@ -135,7 +135,7 @@ Passagem 2021–2025 → 2026 (Brasil): −1,47 p.p. (automáticas) e −1,06 p.
 |---|---|---|
 | V1.6 | ≤ céu claro (Rso) | 1.695 pixel-dias de 2026 acima de 1,1 Rso corrigidos |
 | V1.7 | 0 no litoral vira vazio | ERA5-Land com 0 no mar em 04–20/03 e 23/09–08/10/2026 |
-| V1.8 | Norte × 0,941 | convencionais: Brasil viés +1,1% → +1,1% ➖; Norte +3,9% → +3,9% ➖ (as estações do conjunto não mudam); D10 EA: Norte +6,1% (automáticas) |
+| V1.8 | sem correção (λ = 0 em todas as regiões; o × 0,941 do Norte foi aprovado no D6_VC mas não entrou; ver nota de 11/12) | convencionais: Brasil viés +1,1% → +1,1% ➖; Norte +3,9% → +3,9% ➖ (as estações do conjunto não mudam); D10 EA: Norte +6,1% (automáticas) |
 | V1.9 (EQM) | quantis | erro 2,34 → 2,19 MJ/m²/dia (−0,15, −7%) ✅ |
 | V2 | — | nada novo; limite rs ≤ 1,1 Rso a testar |
 
@@ -241,3 +241,19 @@ V1.7 → V1.8: sem mudança. Versão pixel a pixel espera o T4/T5 ⏳.
 | V1.8 → V2 | umidade do solo no Norte e muito úmido | r piora | U0bc (B1) |
 | V1.8 → V2 | vento (D10) Norte 1994, Sul 1986 | degrau +0,3 e +1,8 ponto | homogeneização individual (B3) |
 | V1.8 → V2 | X7reg, correlação diária | 0,432 → 0,420 (−0,012) | neutro; conferir antes de 2000 (P2) |
+
+---
+
+## Nota de 11/12/2026 (09h45, Brasília): correção da radiação do Norte na V1.8
+
+As linhas da V1.8 na seção 1 e na seção 5 diziam "radiação Norte × 0,941". **A V1.8 gravada não tem radiação Norte × 0,941**:
+o `pesquisa/resultados_cascata/DECISAO_V18.md` (radiação solar: "A não cumprido: a correção não entra", λ = 0 em todas
+as regiões) e o `pesquisa/resultados_cascata/V18E_DECISAO.json` (`rs`: λ = 0 em todas as regiões e climas) mostram
+que nenhuma correção da radiação entrou. O × 0,941 foi aprovado no D6_VC (`pesquisa/resultados_decisiva/RESULTADOS_D6_VC.md`
+l.7), mas não passou na decisão da V1.8. A radiação do Norte segue no §6 do D38 (correção por região × mês depois do M1).
+
+Partiram da mesma premissa (V1.8 com × 0,941), sem que isso mude o resultado da V1.9: a emenda 12 do D35
+(`pesquisa/PROTOCOLO_D35_EVIDENCIAS.md` l.603–604), o `pesquisa/cascata/v19r.py` (`FATOR_V18`, l.51), o
+`registro/SAB_V2_DECISOES.md` l.62 (tabela A2) e o `registro/VISAO_GERAL_VERSOES_2026-12-04.md` l.14. Por isso os candidatos
+"fator da V1.8 encolhido" da radiação do Norte na V19R foram × 1,031 e × 1,063; nenhum entrou e o resultado da V1.9 não
+muda. Protocolo, código, tabela A2 e VISAO_GERAL não foram mexidos (fora deste "pode"). Autorizado por Adão (11/12 09h39).
