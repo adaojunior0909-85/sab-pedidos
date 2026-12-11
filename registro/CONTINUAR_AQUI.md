@@ -1,6 +1,11 @@
-# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~14h30 de Brasília; seções abaixo do topo podem ser mais antigas)
+# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~16h08 de Brasília; seções abaixo do topo podem ser mais antigas)
 
 
+
+## 📝 11/12 16h08: PR #44 aberto na main e tarefa da cota do Earth Engine na fila
+- PR #44 (virada para 2027 no `estado_sab.py`) espera o merge dele na main.
+- `d39_cota_ee` (só leitura no EE) disparada; resultado em `pesquisa/resultados_d39/COTA_EE.md`. Depois dela, a proposta do formato em inteiro com escala vai ao B9 (como proposta para a rodada única).
+- Downloads GHCN-Daily, ISD-Lite, SONDA/LABREN, Agritempo e lista do BR-DWGD: bloqueados pela rede desta conversa; esperam o responsável liberar os sites.
 
 ## 📝 11/12 14h35: controle parcial do §2b.2 e estudo de inteiro com escala gravados (`pesquisa/resultados_d39/`)
 - Controle: 1 reprovada por coordenada, 124 duplicatas propostas (dependem da emenda 3), telemétricas inconclusivas. Falta a emenda 3 com os limites numéricos antes do resto do controle.

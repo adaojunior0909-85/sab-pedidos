@@ -565,6 +565,10 @@ TAREFAS += [
     {'id': 'd39_evaonline', 'nome': 'D39 EVAonline: ZIP do Zenodo (md5, colunas, cidades) e evapotranspiração de referência × automáticas do INMET até 2020 (só leitura)',
      'cmd': PY + ['pesquisa/sab_v2/d39_evaonline.py'], 'min': 60, 'so_disparo': True, 'sem_vez': True,
      'resultado': 'pesquisa/resultados_d39_evaonline/EVAONLINE.md'},
+    # [11/12 16h00, item 8 do "Pode tudo" do responsável] D39: cota e ocupação do clima-492922 (só leitura no EE)
+    {'id': 'd39_cota_ee', 'nome': 'D39: cota e ocupação do Earth Engine no clima-492922 e tipo de pixel da SAB_V1 (só leitura)',
+     'cmd': PY + ['pesquisa/sab_v2/d39_cota_ee.py'], 'min': 30, 'so_disparo': True, 'sem_vez': True,
+     'resultado': 'pesquisa/resultados_d39/COTA_EE.md'},
     # [09/12, pedido do responsável] cobertura do CHIRPS em 2026 (diagnóstico do v19r_extrair; só leitura)
     {'id': 'chirps_cobertura', 'nome': 'Cobertura do CHIRPS em 2026: última data e imagens por mês (só leitura)',
      'cmd': PY + ['pesquisa/cascata/chirps_cobertura.py'], 'min': 15, 'so_disparo': True, 'sem_vez': True,
