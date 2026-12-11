@@ -2,6 +2,11 @@
 
 
 
+## 📝 11/12 11h55: emenda 2 do D39 (escopo: fase 1 agora, fase 2 depois) registrada, nada rodou
+- Fase 1: 8 bandas da grade própria (P, Tmax, Tmin, UR, u₂, Rs, DPV, ETo); as outras 8 seguem do ERA5-Land calibrado. Fase 2 (solo, água e superfície por modelo próprio) só com protocolo próprio.
+- Próximo passo, com "pode" próprio: levantamento e download das redes (§2b do D39). Depois: emendas numéricas do §3, teste sintético, código. Execução só depois da rodada única (B14).
+- Pedido do responsável (11/12 11h41): "use o máximo das skills ... quero o maior nível de precisão dos dados". No chat, cada passo carrega as skills que se aplicam: sab, trabalho-seguro, organizar-dados-brutos (redes), statistical-analysis e uncertainty-and-units (métricas e unidades), geomaster (grades), od-expert (controle de qualidade), validate-data (antes de entregar), verification-before-completion, test-driven-development (código); revisão do decisor-sab antes de cada commit de protocolo.
+
 ## 📝 11/12 11h35: emenda 1 do D39 (teste 0,1° × 0,05°) registrada, nada rodou
 - `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`, emenda 1 ("Grava a emenda para testes futuros", 11/12 11h31): cada variável fica com a resolução que acertar mais na rede guardada; 0,05° só entra se melhorar com significância.
 - Armazenamento conferido: 8 bandas a 0,1° = 120 GB; a 0,05° = 479 GB (float32, sem compressão). Cota do clima-492922 não conferida (B9).

@@ -186,3 +186,42 @@ estações, não o tamanho do pixel; por isso a resolução de cada variável sa
    0,1° (394 × 394) e 59,9 GB a 0,05° (788 × 788). As 8 bandas: 120 GB a 0,1° e 479 GB a 0,05°. Só Tmax, Tmin,
    DPV e ETo a 0,05°: cerca de 300 GB; em inteiro de 16 bits com fator de escala, cerca de metade. O formato
    final e a cota do projeto `clima-492922` seguem no B9; a cota não foi conferida.
+
+## Emenda 2 (11/12/2026, ~11h55 de Brasília): escopo do SAB_V2 base própria, fase 1 agora e fase 2 depois
+**Autorização do responsável (11/12, 11h41):** "Pode registrar e use o máximo das skills que temos no claude para
+executar isso, pois quero o maior nível de precisão dos dados", em resposta a "Posso registrar o escopo assim?". Só
+registro: nada roda, nada é gravado no Earth Engine e o SAB_V1 não muda. Não antecipa a rodada única: a aprovação do
+D39 continua nela (B14).
+
+1. **Fase 1 (este protocolo):** a grade própria das estações produz 8 bandas guardadas, com os nomes do
+   `registro/PADRAO_NOMES_SAB_V2.md`: precipitação (P), temperatura máxima e mínima do ar a 2 m, umidade relativa do
+   ar, velocidade do vento a 2 m (u₂), radiação solar global (Rs), déficit de pressão de vapor do ar (DPV) e
+   evapotranspiração de referência (ETo). A amplitude térmica diária do ar (Tmax − Tmin) é calculada na exportação.
+   A resolução de cada banda sai do teste da emenda 1. Cada banda substitui o BR-DWGD só pela regra do §4; onde
+   piorar, segue o §5 (fica o BR-DWGD, com aviso e o ponto pendente). Até lá vale o B13.
+2. **Durante a fase 1, as outras 8 bandas guardadas continuam do ERA5-Land calibrado**, como no SAB_V1 e nos itens 2,
+   5, 8 e 9 da emenda 4 do D38: evapotranspiração real, transpiração da vegetação, escoamento superficial e
+   subsuperficial, temperatura do solo de 0–7 cm, temperatura da superfície e umidade volumétrica do solo de 0–5 cm e
+   de 0–100 cm. Precipitação não escoada (P − Qs) e déficit de evapotranspiração (ETo − ETr) são calculados na
+   exportação; o escoamento total (Qs + Qsb) é calculado no painel e, se entrar no CSV, na exportação. O dicionário
+   avisa que P − Qs e ETo − ETr juntam duas origens: P e ETo da grade própria, Qs e ETr do ERA5-Land, que os calculou
+   com a precipitação dele mesmo.
+3. **Fase 2:** as 11 variáveis de solo, água e superfície (as 8 bandas do item 2, mais P − Qs, escoamento total e
+   ETo − ETr) passam a sair de um modelo próprio de balanço de água e energia, forçado pela grade da fase 1. Ela só
+   começa depois da fase 1 aprovada e com protocolo próprio, registrado antes de olhar qualquer dado (regra 5). Esse
+   protocolo fixa o modelo, os mapas de entrada, as conferências independentes e a regra de decisão, e diz quais
+   conferências já foram vistas no D37 (como no item 13 da emenda 4 do D38). Até lá, nada da fase 2 roda.
+4. **Fora do escopo desta emenda:** a previsão (GFS calibrado); a relação com os itens 3, 4, 6 e 7 da emenda 4 do D38
+   (precipitação, velocidade do vento a 2 m e variáveis do ar sobre o BR-DWGD); e contra qual precipitação vale a
+   regra E3 (escoamento superficial nunca acima da precipitação) quando P vier da grade própria e Qs do ERA5-Land.
+   Cada um é decisão própria, com o seu "pode".
+5. **Ordem da fase 1, cada passo com "pode" próprio:**
+   1. levantamento e download das redes (§2b), com a ficha de cada fonte;
+   2. emendas com os limites numéricos do §3 (controle de qualidade, homogeneidade, Angström, vento, interpolação), a
+      janela do dia da grade e a definição de UR e de vento da grade (pendências 2 e 3 do
+      `registro/PADRAO_NOMES_SAB_V2.md`, cada uma com decisão própria);
+   3. teste sintético;
+   4. código, escrito com teste antes e revisado antes do commit;
+   5. execução por partes na fila do GitHub, só depois da aprovação do D39 na rodada única (B14);
+   6. gravação no Earth Engine só com o "pode gravar", depois de fechados o formato e a cota (B9).
+6. **Precisão:** pedido do responsável, citado acima. Como cumprir fica fixado em cada emenda do item 5.
