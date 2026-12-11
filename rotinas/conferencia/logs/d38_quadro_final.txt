@@ -1,0 +1,6 @@
+
+===== 11/12/2026 03:16 (Brasília), tentativa 1 =====
+código: commit 65d4fabfd0ce3c7371b39eb3f5d85bd2c8de867e | earthengine-api 1.7.51 | Python 3.12.16
+✅ D38 §1: 9 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md
+D38: testes sintéticos ok
+✅ D38 §1: 77 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md

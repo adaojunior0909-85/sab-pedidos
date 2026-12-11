@@ -9,7 +9,10 @@
  },
  "d38_quadro_final": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "11/12 03:16"
+  "situacao": "ok",
+  "inicio": "11/12 03:16",
+  "fim": "11/12 03:16",
+  "minutos": 0,
+  "codigo": 0
  }
 }
