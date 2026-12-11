@@ -1,6 +1,9 @@
-# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~16h25 de Brasília; seções abaixo do topo podem ser mais antigas)
+# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~17h44 de Brasília; seções abaixo do topo podem ser mais antigas)
 
 
+
+## 📝 11/12 17h44: decisão registrada: a SAB_V1 sai do Earth Engine depois do SAB_V2
+- Só quando o SAB_V2 estiver no ar com o motor diário e depois de exportada uma cópia para fora do EE; exportar e excluir pedem "pode" na hora.
 
 ## 📝 11/12 16h25: auditoria geral da tarde aplicada (só textos; nenhuma regra muda)
 - Horas dos registros de 14h17 corrigidas; linha B9 alinhada ao ESCALA; ponteiros da cota lida; rascunho da emenda 3 com a segunda revisão.
