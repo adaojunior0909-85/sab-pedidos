@@ -7,7 +7,10 @@
 - **V1.9:** a conferência técnica de 10/12 deu NÃO PASSOU (limite 0,02–porosidade aplicado no Brasil inteiro). Corrigido no `sim.py` (`solo_u0b`), autorizado por Adão (11/12 02h10). Cadeia `so=v19r_analise,v19r_asset,v19r_conferir,v19r_tecnica,v19d_prova` disparada (só SAB_SIM; as 350 imagens antigas da V19R são apagadas e refeitas). A gravação da V1.9 agora aponta para a `SAB_SIM/V19R` e continua travada sem o "pode gravar".
 - **Depois da cadeia:** comparar o antes (`pesquisa/resultados_cascata/V19R_antes_conserto_2026-12-11/`) e o depois (V1.8 × V1.9 corrigida, por região e variável, Norte incluído). Para passar: T2 ok na `V19R_TECNICA.md`, Norte igual à V1.8 na `V19R_DECISAO.md`, `v19d_prova` OK em `rotinas/gravacao/GRAVAR_V19.md`. Só então oferecer o "pode gravar" da V1.9.
 
-## 🚀 11/12 02h14: `d38_quadro_final` e `d39_evaonline` DISPARADOS (só leitura, sem Earth Engine)
+## ✅ 11/12 03h17: `d38_quadro_final` e `d39_evaonline` TERMINARAM OK (rodada 48719114915, disparada 02h14)
+- D38 §1: 77 testes × período (executar 14; onde não há veto 5; com aviso 16; com aviso onde não há veto 4; tratar individualmente 38, quase todos P2/P2A, T4, T5). B1: U2 0,070 → 0,058 m³/m³, executar onde não há veto (Norte e muito úmido vetados). Evapotranspiração real 1981–2018: tratar individualmente (veto do Brasil no T4/T5a).
+- D39 EVAonline: SAB MAE 0,37 mm/dia (+0,4%) × EVAonline 0,91 (+15,8%) × Open-Meteo 0,71 (+6,9%) contra as automáticas, 2000–2020. Conferir a diferença 0,5–2,1 mm/dia entre o "Xavier" do ZIP e o SAB.
+- Próximo: decisão do SAB_V2 de uma vez (decisão em vigor de 07/12), com "pode" próprio. Detalhes em `registro/AUDITORIA_PROJETO.md`.
 - Autorizado por Adão (11/12 02h12). Cadeia `so=d38_quadro_final,d39_evaonline`, rodada 48719114915. As duas são `sem_vez`: não disputam o Earth Engine com a cadeia `v19r_*`.
 - Resultados: `pesquisa/resultados_d38/NAO_INFERIORIDADE.md` (D38 §1/§2 com todos os quadros do D37; reavaliar o B1) e `pesquisa/resultados_d39_evaonline/EVAONLINE.md`. LOGs em `rotinas/conferencia/logs/`.
 - Com o D37 completo e o quadro final pronto, o próximo passo é a decisão do SAB_V2 de uma vez (decisão em vigor de 07/12), com "pode" próprio.
