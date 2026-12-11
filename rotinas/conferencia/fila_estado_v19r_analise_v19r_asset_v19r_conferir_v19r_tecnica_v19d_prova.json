@@ -1,7 +1,8 @@
 {
  "v19r_tecnica": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "11/12 18:32"
  },
  "v19r_analise": {
   "situacao": "ok",
