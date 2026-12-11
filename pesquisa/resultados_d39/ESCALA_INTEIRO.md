@@ -36,6 +36,8 @@ OMM e mais de 100 vezes abaixo do erro de interpolação do próprio BR-DWGD.
 
 **Há um limite que pesa mais que os bytes:** o máximo de **10.000 assets por projeto**, na mesma tabela oficial.
 
+> **Lido em 11/12 ~16h11 (`COTA_EE.md`, tarefa `d39_cota_ee`):** o limite do `clima-492922` é de **50.000 assets**, não 10.000, e as imagens das coleções contam nele. Detalhes na nota do fim.
+
 > **Não confirmado (revisão do decisor-sab, 11/12):** o próprio SAB_V1 tem 24.050 imagens diárias de 16 bandas no mesmo projeto `clima-492922` (auditoria de 22/10, `registro/drive_colab_2026-12-03/auditoria_A3_2026-10-22__Untitled16.ipynb`). Ou as imagens de uma coleção não contam nesse limite, ou o limite é outro. O agrupamento de dias por imagem fica em aberto até a leitura da cota e da ocupação do projeto no Earth Engine (pede "pode" próprio).
 
 - Com uma imagem por dia, os 24.106 dias de 1961–2026 passam desse limite numa coleção só.
@@ -379,3 +381,24 @@ Os números conferem com a emenda 1 do D39 (15,0 GB por banda a 0,1° e 59,9 GB 
 - Nos trechos sobre o BR-DWGD, `pr`, `Tmax`, `Tmin`, `RH`, `u2`/`U2`, `Rs` e `ET` são os nomes das bandas do asset do autor (`ET` = evapotranspiração de referência), não os nomes do SAB (regra 6).
 - Os tipos de pixel do BR-DWGD no Earth Engine (pr, Tmax e Tmin em 16 bits; RH, u2, Rs e ET de 0 a 255) estão confirmados pela auditoria de 22/10 citada acima.
 - Correções da auditoria do dia aplicadas: diferença no Rs (0,057 MJ m⁻²), margem mínima 1,8×, faixa plausível do DPV até ~8 kPa, contagem de imagens com 16 bandas e a ressalva do limite de assets.
+
+## Nota da cota lida no Earth Engine (11/12/2026, ~16h16 de Brasília; nenhuma regra muda)
+Leitura só de consulta, tarefa `d39_cota_ee` (item 8 do "Pode tudo" de 16h00; rodada de 16h09 a 16h11),
+resultado em `pesquisa/resultados_d39/COTA_EE.md`. Responde aos itens 2 e 3 do §8 e corrige o §1 e o §5:
+- **Cota do projeto** (`getAssetRootQuota`): 28.114 de **50.000 assets** (56,2%) e 114,99 GB de **268,44 GB**
+  (42,8%). Os 268.435.456.000 bytes são 250 × 2³⁰: o "250 GB" da página é em GiB. Livres: **21.886 assets** e
+  **153,44 GB**.
+- **As imagens das coleções contam como assets:** os 28.114 são a raiz mais as imagens (SAB_V1 sozinha tem 24.101).
+  O limite de 10.000 do §1 não é o deste projeto.
+- **A cota conta o tamanho comprimido (H3 do §5):** a soma dos `sizeBytes` lidos (114,99 GB) é o uso da cota. A SAB_V1
+  (16 bandas float32, 394 × 394) ocupa 96,20 GB em 24.101 imagens, em média 3,99 MB por imagem, **40,2%** dos 9,94 MB
+  crus. Medida real, só para float32; o 16 bits não foi medido.
+- **Consequências para o B9 (proposta, não decisão):**
+  - uma imagem por dia em 1961–2026 (24.106) não cabe nos 21.886 assets livres; vários dias por imagem (por mês: 792
+    imagens) resolvem, e o número máximo de bandas por imagem continua sem confirmação (§8);
+  - fase 1 a 0,1° (8 bandas): com a taxa medida do float32, ~48 GB mesmo em float32; em 16 bits, no máximo isso
+    (provavelmente menos, §5). Cabe nos 153,44 GB livres;
+  - fase 1 a 0,05°: ~192 GB em float32 com a mesma taxa (não cabe); em 16 bits, entre ~48 e ~96 GB se o inteiro
+    ficar entre 20% e 40% dos seus 239,5 GB crus (o float32 medido ficou em 40%), faixa não medida. Só um teste de 1 a 3 dias em 16 bits no `SAB_SIM` mede,
+    e isso precisa do "pode gravar".
+

@@ -1,6 +1,10 @@
-# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~16h08 de Brasília; seções abaixo do topo podem ser mais antigas)
+# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~16h17 de Brasília; seções abaixo do topo podem ser mais antigas)
 
 
+
+## 📝 11/12 16h17: cota do Earth Engine lida, B9 com proposta e rascunho da emenda 3 do D39
+- Cota do `clima-492922`: 28.114 de 50.000 assets, 114,99 de 268,44 GB; a cota conta o comprimido. Uma imagem por dia em 1961–2026 não cabe nos assets livres: a proposta do B9 é vários dias por imagem e inteiro de 16 bits com escala (decisão dele na rodada única).
+- Rascunho da emenda 3 em `pesquisa/resultados_d39/RASCUNHO_EMENDA3_D39.md`: falta ele escolher a janela do dia, os números marcados [proposta] e a fonte original dos 3 pares; conferir Durre et al. (2010) antes de gravar.
 
 ## 📝 11/12 16h08: PR #44 aberto na main e tarefa da cota do Earth Engine na fila
 - PR #44 (virada para 2027 no `estado_sab.py`) espera o merge dele na main.
