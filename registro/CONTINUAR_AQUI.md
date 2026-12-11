@@ -2,6 +2,10 @@
 
 
 
+## 📝 11/12 13h25: `rastro_pacotes` liberada e disparada (Release `pacotes-2026-12-11`)
+- Guarda os caches `grandes/d37_m1/` e `grandes/v19r/` que faltavam na `pacotes-2026-12-07`. Conferir depois: `pesquisa/rastro/PACOTES_2026-12-11.md` e os assets da Release.
+- Controle do §2b.2 continua aguardando "pode".
+
 ## 📝 11/12 12h50: D39 §2b, fichas das redes já baixadas em `pesquisa/resultados_d39/FONTES.md` (só leitura)
 - Baixadas: INMET convencionais (626, 1961–29/11/2026), INMET automáticas (687, 2000–31/10/2026), ANA convencionais (10.408 com série, só precipitação, sem altitude), ANA telemétricas (2.991 com precipitação, só 2026). Nenhuma passou no §2b.2.
 - **Pendente:** guardar numa Release os caches `grandes/d37_m1/` e `grandes/v19r/` (autorizado em 11/12 12h42, não feito: a rede da conversa da conta principal recusa o download dos artefatos). O artefato mais novo vence em 10/01/2027.

@@ -1,10 +1,6 @@
 {
  "rastro_pacotes": {
-  "tentativas": 1,
-  "situacao": "ok",
-  "inicio": "06/12 22:09",
-  "fim": "06/12 22:34",
-  "minutos": 25,
-  "codigo": 0
+  "situacao": "pendente",
+  "tentativas": 0
  }
 }
