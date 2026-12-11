@@ -127,3 +127,11 @@ Baixar qualquer rede desta seção pede "pode" próprio.
 | Temperaturas, umidade, vento, radiação | INMET convencionais e automáticas | 626 + 687 |
 
 A contagem por região e década, antes e depois do §2b.2, entra aqui quando o controle rodar.
+
+## Controle parcial do §2b.2 (11/12/2026, "Pode começar o controle", 13h31)
+Só a parte com número já fixado, na precipitação diária das quatro redes já baixadas: coordenada (Brasil ou até 50 km da divisa, pela máscara da grade do SAB, porque o limite do IBGE foi recusado pela rede da conversa), duplicatas entre fontes (≤ 1 km e idênticos ou r ≥ 0,99) e tamanho mínimo provisório (pré-QC, não reprova). Resultado em `pesquisa/resultados_d39/qc_2b2/QC_2B2_PARCIAL.md`.
+- Reprovada pelo critério fixado: 1 automática (C891, coordenada errada). Pendentes de ilha oceânica: 4.
+- Duplicatas propostas: 124 postos da ANA que repetem convencionais do INMET (valem só depois da emenda 3 fixar as definições operacionais como foram aplicadas). 3 pares com fonte original "a decidir".
+- Pares com as telemétricas: todos inconclusivos (só 2026, menos de 365 dias em comum).
+- Não aplicado (limites ainda não fixados): faixas, vizinhas, homogeneidade, defasagem, altitude, linha reta, acumulados, zeros falsos, unidades. O `REPROVADOS.csv` do §2b.4 ainda não existe; a lista parcial é `qc_2b2/REPROVADOS_PARCIAL.csv`.
+

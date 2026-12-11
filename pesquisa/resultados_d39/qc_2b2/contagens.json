@@ -1,0 +1,109 @@
+{
+ "por_fonte": {
+  "INMET_CONV": {
+   "no_cadastro_ou_arquivo": 626,
+   "com_1_dia_ou_mais": 587,
+   "fora_br50km_reprovadas": 0,
+   "fora_mascara_pendentes_divisa": 0,
+   "duplicata_reprovadas": 0,
+   "ficam": 626,
+   "ficam_com_1_dia_ou_mais": 587,
+   "ficam_tamanho_ok": 571,
+   "ficam_tamanho_nao": 55
+  },
+  "INMET_AUT": {
+   "no_cadastro_ou_arquivo": 687,
+   "com_1_dia_ou_mais": 684,
+   "fora_br50km_reprovadas": 1,
+   "fora_mascara_pendentes_divisa": 2,
+   "duplicata_reprovadas": 0,
+   "ficam": 686,
+   "ficam_com_1_dia_ou_mais": 684,
+   "ficam_tamanho_ok": 597,
+   "ficam_tamanho_nao": 89
+  },
+  "ANA_CONV": {
+   "no_cadastro_ou_arquivo": 10408,
+   "com_1_dia_ou_mais": 10408,
+   "fora_br50km_reprovadas": 0,
+   "fora_mascara_pendentes_divisa": 2,
+   "duplicata_reprovadas": 124,
+   "ficam": 10284,
+   "ficam_com_1_dia_ou_mais": 10284,
+   "ficam_tamanho_ok": 9936,
+   "ficam_tamanho_nao": 348
+  },
+  "ANA_TELE": {
+   "no_cadastro_ou_arquivo": 5195,
+   "com_1_dia_ou_mais": 2991,
+   "fora_br50km_reprovadas": 0,
+   "fora_mascara_pendentes_divisa": 0,
+   "duplicata_reprovadas": 0,
+   "ficam": 5195,
+   "ficam_com_1_dia_ou_mais": 2991,
+   "ficam_tamanho_ok": 2044,
+   "ficam_tamanho_nao": 3151
+  }
+ },
+ "pares": {
+  "ANA_CONV x ANA_TELE": {
+   "pares_ate_1km": 2023,
+   "DUPLICATA_IDENTICOS": 0,
+   "DUPLICATA_R": 0,
+   "INCONCLUSIVO": 2023,
+   "NAO_DUPLICATA": 0,
+   "duplicata_original_A_DECIDIR": 0,
+   "reprovacoes_geradas": 0
+  },
+  "INMET_AUT x ANA_CONV": {
+   "pares_ate_1km": 142,
+   "DUPLICATA_IDENTICOS": 0,
+   "DUPLICATA_R": 0,
+   "INCONCLUSIVO": 98,
+   "NAO_DUPLICATA": 44,
+   "duplicata_original_A_DECIDIR": 0,
+   "reprovacoes_geradas": 0
+  },
+  "INMET_AUT x ANA_TELE": {
+   "pares_ate_1km": 49,
+   "DUPLICATA_IDENTICOS": 0,
+   "DUPLICATA_R": 0,
+   "INCONCLUSIVO": 49,
+   "NAO_DUPLICATA": 0,
+   "duplicata_original_A_DECIDIR": 0,
+   "reprovacoes_geradas": 0
+  },
+  "INMET_CONV x ANA_CONV": {
+   "pares_ate_1km": 362,
+   "DUPLICATA_IDENTICOS": 110,
+   "DUPLICATA_R": 18,
+   "INCONCLUSIVO": 56,
+   "NAO_DUPLICATA": 178,
+   "duplicata_original_A_DECIDIR": 3,
+   "reprovacoes_geradas": 125
+  },
+  "INMET_CONV x ANA_TELE": {
+   "pares_ate_1km": 48,
+   "DUPLICATA_IDENTICOS": 0,
+   "DUPLICATA_R": 0,
+   "INCONCLUSIVO": 48,
+   "NAO_DUPLICATA": 0,
+   "duplicata_original_A_DECIDIR": 0,
+   "reprovacoes_geradas": 0
+  },
+  "INMET_CONV x INMET_AUT": {
+   "pares_ate_1km": 118,
+   "DUPLICATA_IDENTICOS": 0,
+   "DUPLICATA_R": 0,
+   "INCONCLUSIVO": 24,
+   "NAO_DUPLICATA": 94,
+   "duplicata_original_A_DECIDIR": 0,
+   "reprovacoes_geradas": 0
+  }
+ },
+ "totais": {
+  "reprovadas": 125,
+  "reprovadas_unicas": 125,
+  "pares": 2742
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "ana_conv_operadora_inmet": 516,
+ "ana_conv_inmet_com_inmet_conv_ate_1km": 214,
+ "ana_conv_inmet_reprovadas_dup": 124,
+ "ana_conv_inmet_pares_por_decisao": {
+  "DUPLICATA_IDENTICOS": 109,
+  "NAO_DUPLICATA": 79,
+  "DUPLICATA_R": 16,
+  "INCONCLUSIVO": 14
+ },
+ "quase_dup_inmet_op_inmet_r_0985_0990": 8,
+ "quase_dup_inmet_op_inmet_r_095_099": 48,
+ "quase_dup_inmet_op_inmet_frac_095_099": 42,
+ "inmet_conv_x_ana_conv_lag_info_ge_099": 0,
+ "conv_aut_r0_max": 0.3446,
+ "conv_aut_r_info_A(t+1)xB(t)_mediana": 0.9525,
+ "conv_aut_r_info_A(t+1)xB(t)_ge_099": 5,
+ "aut_anaconv_r0_mediana": 0.2149,
+ "aut_anaconv_r_info_A(t)xB(t+1)_mediana": 0.78755,
+ "aut_anaconv_r_info_ge_099": 0,
+ "pares_com_tele_dias_comuns_max": 303,
+ "anaconv_tele_com_n_ge_30": 378,
+ "anaconv_tele_n_ge_30_r_ge_099_info": 0,
+ "anaconv_tele_n_ge_30_r_lt_099_info": 369,
+ "anaconv_tele_mesmo_codigo": 306,
+ "a_decidir": [
+  {
+   "fonte_a": "INMET_CONV",
+   "codigo_a": "82184",
+   "fonte_b": "ANA_CONV",
+   "codigo_b": "152003",
+   "operadora_b": "DEPV",
+   "dist_km": 0.342,
+   "dias_comuns": 4638,
+   "r": 1.0,
+   "frac_identicos": 1.0,
+   "decisao": "DUPLICATA_IDENTICOS"
+  },
+  {
+   "fonte_a": "INMET_CONV",
+   "codigo_a": "83225",
+   "fonte_b": "ANA_CONV",
+   "codigo_b": "1238029",
+   "operadora_b": "SUDENE",
+   "dist_km": 0.367,
+   "dias_comuns": 2916,
+   "r": 0.9907,
+   "frac_identicos": 0.9787,
+   "decisao": "DUPLICATA_R"
+  },
+  {
+   "fonte_a": "INMET_CONV",
+   "codigo_a": "83867",
+   "fonte_b": "ANA_CONV",
+   "codigo_b": "2649021",
+   "operadora_b": "IAT-PR",
+   "dist_km": 0.0,
+   "dias_comuns": 6757,
+   "r": 0.9921,
+   "frac_identicos": 0.9888,
+   "decisao": "DUPLICATA_R"
+  }
+ ],
+ "faixa_40_60km": [
+  {
+   "fonte": "INMET_AUT",
+   "codigo": "A422",
+   "dentro_pixel": false,
+   "dist_km": 51.29
+  },
+  {
+   "fonte": "ANA_CONV",
+   "codigo": "1738001",
+   "dentro_pixel": false,
+   "dist_km": 50.63
+  }
+ ],
+ "inconclusivos_por_n_zero": 1852
+}

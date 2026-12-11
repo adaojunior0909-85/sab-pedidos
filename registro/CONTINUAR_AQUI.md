@@ -2,6 +2,11 @@
 
 
 
+## 📝 11/12 14h35: controle parcial do §2b.2 e estudo de inteiro com escala gravados (`pesquisa/resultados_d39/`)
+- Controle: 1 reprovada por coordenada, 124 duplicatas propostas (dependem da emenda 3), telemétricas inconclusivas. Falta a emenda 3 com os limites numéricos antes do resto do controle.
+- Escala: cabe em 16 bits com escala por banda; o formato vai ao B9 (rodada única). Falta ler a cota e a ocupação do `clima-492922` (tarefa nova, com "pode").
+- Pedidos de "pode" feitos em 11/12 ~14h15 (um por ação): PR da virada na main; GHCN-Daily; ISD-Lite; SONDA/LABREN; Agritempo; lista do BR-DWGD; rascunho da emenda 3; tarefa da cota; disparo; proposta do B9.
+
 ## 📝 11/12 14h30: auditoria geral de 11/12 aplicada (só textos do registro e notas nos protocolos)
 - Erros corrigidos: linha da emenda 4 do D38 no topo do DECISOES; contagens do FONTES.md; tamanho dos assets; horas trocadas pela hora do commit. Nos protocolos, nota datada no fim. Nenhuma regra muda.
 

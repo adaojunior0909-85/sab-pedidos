@@ -1,0 +1,21 @@
+OK  INMET_CONV arquivos: 626 | 626
+OK  INMET_CONV com ≥1 dia: 587 | 587
+OK  INMET_AUT com ≥1 dia (cache M1): 684 | 684
+OK  ANA_CONV arquivos .npz: 10408 | 10408
+OK  ANA_TELE arquivos .json: 5195 | 5195
+OK  ANA_TELE com ≥1 dia: 2991 | 2991
+OK  pares ≤1 km INMET_CONV x INMET_AUT: 118 | 118
+OK  pares ≤1 km INMET_CONV x ANA_CONV: 362 | 362
+OK  pares ≤1 km INMET_CONV x ANA_TELE: 48 | 48
+OK  pares ≤1 km INMET_AUT x ANA_CONV: 142 | 142
+OK  pares ≤1 km INMET_AUT x ANA_TELE: 49 | 49
+OK  pares ≤1 km ANA_CONV x ANA_TELE: 2023 | 2023
+OK  pares ≤1 km total: 2742 | 2742
+OK  INMET_CONV x ANA_CONV: decisões diferentes (pandas × numpy): 0 | 0
+OK  INMET_CONV x ANA_CONV: n ou r diferentes: 0 | 0
+OK  INMET_CONV x ANA_CONV duplicatas: 128 | 128
+OK  INMET_CONV com ≥1 ano ≥80% (todas; nenhuma reprovada): 571 | 571
+OK  ANA_TELE com ≥1 ano ≥80% (nenhuma reprovada): 2044 | 2044
+OK  reprovadas por duplicata (conjunto): True | True
+OK  reprovadas por duplicata (número): 124 | 124
+TUDO CONFERE

@@ -1,0 +1,66 @@
+dias 1961-2026 = 24106
+
+== 1. Bytes crus (sem compressão, retângulo inteiro da grade) ==
+0,1°   float32       por banda   14.97 GB ( 13.94 GiB) | 8 bandas   119.7 GB | 16 bandas   239.5 GB
+0,1°   int16/uint16  por banda    7.48 GB (  6.97 GiB) | 8 bandas    59.9 GB | 16 bandas   119.7 GB
+0,05°  float32       por banda   59.87 GB ( 55.76 GiB) | 8 bandas   479.0 GB | 16 bandas   958.0 GB
+0,05°  int16/uint16  por banda   29.94 GB ( 27.88 GiB) | 8 bandas   239.5 GB | 16 bandas   479.0 GB
+
+Cenários (GB, sem compressão):
+  fase 1, 8 bandas a 0,1°                          float32   119.7 | int16    59.9
+  fase 1, 8 bandas a 0,05°                         float32   479.0 | int16   239.5
+  fase 1, Tmax/Tmin/DPV/ETo a 0,05° e 4 a 0,1°     float32   299.4 | int16   149.7
+  fase 1 (8 a 0,1°) + fase 2 (8 a 0,1°)            float32   239.5 | int16   119.7
+  fase 1 (8 a 0,05°) + fase 2 (8 a 0,1°)           float32   598.7 | int16   299.4
+
+fração de células com valor na grade de 0,1°: 70982/155236 = 0.457
+
+== 2. Codificação proposta ==
+Precipitação P                   uint16 esc 0.02    desl 0    faixa    0.0000 a 1310.6800 mm d-1      ausente  65535 erro máx 0.01 | plausível 0..700 -> cobre (margem no topo 1.9x)
+Temperatura máxima do ar         int16  esc 0.01    desl 0    faixa -327.6700 a  327.6700 °C          ausente -32768 erro máx 0.005 | plausível -15..50 -> cobre (margem no topo 6.6x)
+Temperatura mínima do ar         int16  esc 0.01    desl 0    faixa -327.6700 a  327.6700 °C          ausente -32768 erro máx 0.005 | plausível -15..40 -> cobre (margem no topo 8.2x)
+Umidade relativa do ar           uint16 esc 0.01    desl 0    faixa    0.0000 a  655.3400 %           ausente  65535 erro máx 0.005 | plausível 0..100 -> cobre (margem no topo 6.6x)
+Velocidade do vento a 2 m        uint16 esc 0.01    desl 0    faixa    0.0000 a  655.3400 m s-1       ausente  65535 erro máx 0.005 | plausível 0..25 -> cobre (margem no topo 26.2x)
+Radiação solar global            uint16 esc 0.01    desl 0    faixa    0.0000 a  655.3400 MJ m-2 d-1  ausente  65535 erro máx 0.005 | plausível 0..45 -> cobre (margem no topo 14.6x)
+DPV                              uint16 esc 0.001   desl 0    faixa    0.0000 a   65.5340 kPa         ausente  65535 erro máx 0.0005 | plausível 0..8 -> cobre (margem no topo 8.2x)
+ETo                              uint16 esc 0.01    desl 0    faixa    0.0000 a  655.3400 mm d-1      ausente  65535 erro máx 0.005 | plausível 0..15 -> cobre (margem no topo 43.7x)
+Escoamento superficial Qs        uint16 esc 0.02    desl 0    faixa    0.0000 a 1310.6800 mm d-1      ausente  65535 erro máx 0.01 | plausível 0..700 -> cobre (margem no topo 1.9x)
+Escoamento subsuperficial Qsb    uint16 esc 0.02    desl 0    faixa    0.0000 a 1310.6800 mm d-1      ausente  65535 erro máx 0.01 | plausível 0..300 -> cobre (margem no topo 4.4x)
+Temperatura do solo 0-7 cm       int16  esc 0.01    desl 0    faixa -327.6700 a  327.6700 °C          ausente -32768 erro máx 0.005 | plausível -10..60 -> cobre (margem no topo 5.5x)
+Temperatura da superfície        int16  esc 0.01    desl 0    faixa -327.6700 a  327.6700 °C          ausente -32768 erro máx 0.005 | plausível -20..75 -> cobre (margem no topo 4.4x)
+Evapotranspiração real ETr       int16  esc 0.001   desl 0    faixa  -32.7670 a   32.7670 mm d-1      ausente -32768 erro máx 0.0005 | plausível -2..15 -> cobre (margem no topo 2.2x)
+Transpiração da vegetação        int16  esc 0.001   desl 0    faixa  -32.7670 a   32.7670 mm d-1      ausente -32768 erro máx 0.0005 | plausível -1..12 -> cobre (margem no topo 2.7x)
+Umidade volumétrica 0-5 cm       uint16 esc 0.0001  desl 0    faixa    0.0000 a    6.5534 m3 m-3      ausente  65535 erro máx 5e-05 | plausível 0..0.8 -> cobre (margem no topo 8.2x)
+Umidade volumétrica 0-100 cm     uint16 esc 0.0001  desl 0    faixa    0.0000 a    6.5534 m3 m-3      ausente  65535 erro máx 5e-05 | plausível 0..0.8 -> cobre (margem no topo 8.2x)
+
+BR-DWGD (escala, deslocamento; tipo deduzido do valor ausente e da faixa):
+  pr         int16   esc 0.00686666  desl 225        faixa   0.0002 a 449.9998 erro máx 0.0034333
+  Tmax/Tmin  int16   esc 0.00106815  desl 15         faixa -20.0001 a  50.0001 erro máx 0.00053407
+  RH         8 bits  esc 0.393701    desl -0.393701  faixa  -0.0000 a 100.0000 erro máx 0.19685
+  ET         8 bits  esc 0.0511811   desl -0.0511811 faixa   0.0000 a  13.0000 erro máx 0.025591
+  Rs         8 bits  esc 0.157087    desl -0.057087  faixa   0.1000 a  40.0000 erro máx 0.078543
+  u2         8 bits  esc 0.0590551   desl -0.059055  faixa   0.0000 a  15.0000 erro máx 0.029528
+
+== 3. Erro de arredondamento acumulado (arredondar ao mais próximo) ==
+Teórico: por dia, erro uniforme em [-q/2, q/2], média 0, desvio q/sqrt(12).
+  P (q = 0,02 mm)        desvio mês(31 d) 0.0321 mm | ano(365 d) 0.1103 mm | pior caso (todos no mesmo sentido) mês 0.310 mm, ano 3.65 mm
+  P (q = 0,01 mm)        desvio mês(31 d) 0.0161 mm | ano(365 d) 0.0552 mm | pior caso (todos no mesmo sentido) mês 0.155 mm, ano 1.82 mm
+  P (q = 0,1 mm)         desvio mês(31 d) 0.1607 mm | ano(365 d) 0.5515 mm | pior caso (todos no mesmo sentido) mês 1.550 mm, ano 18.25 mm
+  ETo (q = 0,01 mm)      desvio mês(31 d) 0.0161 mm | ano(365 d) 0.0552 mm | pior caso (todos no mesmo sentido) mês 0.155 mm, ano 1.82 mm
+  ETr (q = 0,001 mm)     desvio mês(31 d) 0.0016 mm | ano(365 d) 0.0055 mm | pior caso (todos no mesmo sentido) mês 0.015 mm, ano 0.18 mm
+  ETo simulada, q=0.01: viés médio por dia +5.20e-08 mm; soma anual: média +0.0000, desvio 0.0552, máx |.| 0.2183 mm (ETo anual ~1643 mm)
+      se o cast TRUNCAR sem round(): viés anual -1.824 mm (= -q/2 x 365 = -1.825)
+  ETo simulada, q=0.001: viés médio por dia +1.01e-07 mm; soma anual: média +0.0000, desvio 0.0055, máx |.| 0.0253 mm (ETo anual ~1643 mm)
+      se o cast TRUNCAR sem round(): viés anual -0.182 mm (= -q/2 x 365 = -0.182)
+  P simulada, q=0.1: soma anual média 1242 mm; erro anual médio -0.2600 mm (-0.0209%), desvio 0.4097, máx |.| 1.763; dias que trocam de classe no limiar 0,5 mm: 0.4189%
+  P simulada, q=0.02: soma anual média 1242 mm; erro anual médio -0.0102 mm (-0.0008%), desvio 0.0815, máx |.| 0.316; dias que trocam de classe no limiar 0,5 mm: 0.0900%
+  P simulada, q=0.01: soma anual média 1242 mm; erro anual médio -0.0028 mm (-0.0002%), desvio 0.0410, máx |.| 0.157; dias que trocam de classe no limiar 0,5 mm: 0.0448%
+    pior caso de valores pequenos (365 dias com P logo abaixo de q/2 = 0.05 mm): -18.25 mm/ano
+    pior caso de valores pequenos (365 dias com P logo abaixo de q/2 = 0.01 mm): -3.65 mm/ano
+    pior caso de valores pequenos (365 dias com P logo abaixo de q/2 = 0.005 mm): -1.82 mm/ano
+
+== 4. Compressão DEFLATE de campos sintéticos (hipótese; não é como o EE conta) ==
+  394x394 Tmax: comprimido/float32 cru = float32 0.39 | int16 0.14 | int16 + preditor 0.06
+  394x394 P   : comprimido/float32 cru = float32 0.16 | int16 0.06 | int16 + preditor 0.05
+  788x788 Tmax: comprimido/float32 cru = float32 0.38 | int16 0.10 | int16 + preditor 0.04
+  788x788 P   : comprimido/float32 cru = float32 0.16 | int16 0.05 | int16 + preditor 0.03
