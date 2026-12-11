@@ -9,7 +9,10 @@
  },
  "m7reg_relatorio": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "10/12 23:47"
+  "situacao": "ok",
+  "inicio": "10/12 23:47",
+  "fim": "10/12 23:47",
+  "minutos": 0,
+  "codigo": 0
  }
 }
