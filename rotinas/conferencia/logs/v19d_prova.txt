@@ -1,0 +1,16 @@
+
+===== 11/12/2026 17:44 (Brasília), tentativa 1 =====
+código: commit 3af99edc444facaa9de7bf6c84c53f1c84391732 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da V1.8 diária: ok (escolhe só os provisórios ERA5 V1.7 de 2026; nomes dos dias)
+   criado IMAGE_COLLECTION: projects/clima-492922/assets/SAB_SIM/V19RD_PROVA
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas; esperando para enviar V19RD_PROVA_26_11_20_1797021895
+PROVA V1.9 (V19R) diária: OK (maior diferença 0.00e+00; tolerância 0.001). SAB_2026_11_10: et_potencial 0.00e+00, pr_mm 0.00e+00, rs 0.00e+00, runoff_sub_mm 0.00e+00, runoff_sup_mm 0.00e+00, soil_moisture_0_5cm_m3_m3 0.00e+00, u2 0.00e+00 | SAB_2026_11_20: et_potencial 0.00e+00, pr_mm 0.00e+00, rs 0.00e+00, runoff_sub_mm 0.00e+00, runoff_sup_mm 0.00e+00, soil_moisture_0_5cm_m3_m3 0.00e+00, u2 0.00e+00
