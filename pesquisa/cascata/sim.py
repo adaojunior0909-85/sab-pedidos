@@ -293,10 +293,17 @@ def corrigir_v18e(ee, img, info, aux):
     sm = 'soil_moisture_0_5cm_m3_m3'
     b[sm] = b[sm].multiply(ee.Image(1).subtract(L['solo'])).add(b[sm].min(aux['poro']).multiply(L['solo']))
     if R is not None and R['u0b']:                       # [09/12, emenda 12] U0b por região e mês
-        b[sm] = b[sm].subtract(R['u0b'][int(d[4:6])]).max(0.02).min(aux['poro'])
+        b[sm] = solo_u0b(b[sm], R['u0b'][int(d[4:6])], R['u0b_onde'], aux['poro'])
     out = ee.Image.cat([b[n].rename(n) for n in ORDEM]).toFloat()
     return ee.Image(out.updateMask(img.select('pr_mm').mask()).copyProperties(img)
                     .set('system:time_start', img.get('system:time_start')))
+
+
+def solo_u0b(sm, u, onde, poro):
+    """[11/12, conserto da emenda 12 do D35] U0b só onde ele entra (onde = 1: estados das regiões aceitas, fora do muito
+    úmido), limitado a 0,02 e à porosidade; no resto, a umidade volumétrica do solo 0–5 cm fica igual à V18S. Antes o
+    limite 0,02–porosidade valia no Brasil inteiro e mudava pixels não tratados (V19R_TECNICA.md de 10/12: NÃO PASSOU)."""
+    return sm.where(onde, sm.subtract(u).max(0.02).min(poro))
 
 
 def celula_img(ee, cli):
@@ -394,6 +401,10 @@ def revisao_img(ee, cli, terra):
         for r, v in por_reg.items():
             img = img.paint(est.filter(ee.Filter.inList('ADM1_NAME', UFS[r])), v)
         R['u0b'][m] = img.where(umido, 0).toFloat()
+    onde = ee.Image.constant(0)                          # [11/12] onde o U0b entra: os mesmos estados, fora do muito úmido
+    for r in sorted({r for por_reg in u.values() for r in por_reg}):
+        onde = onde.paint(est.filter(ee.Filter.inList('ADM1_NAME', UFS[r])), 1)
+    R['u0b_onde'] = onde.where(umido, 0)
     R['aceitos'] = j['aceitos']
     return R
 
@@ -437,8 +448,17 @@ FALHAS_DESDE_MS = 1796223600000   # 02/12/2026 15h UTC: falhas de antes (id do d
 IDS_OK = 'v2'   # [02/12] imagens feitas depois da correção do id do dia (a E1 antiga ficou sem o fator da precipitação)
 
 
+# [11/12, autorizado pelo responsável] a V19R foi refeita com o U0b só onde entra (solo_u0b): as imagens antigas (ids = v2)
+# deixam de valer e são apagadas por apagar_antigos (só no SAB_SIM/V19R); as novas levam ids = v3_u0b
+IDS_OK_ETAPA = {'V19R': 'v3_u0b'}
+
+
+def ids_ok(col):
+    return IDS_OK_ETAPA.get(col.rstrip('/').split('/')[-1], IDS_OK)
+
+
 def validos(ee, col):
-    return set(ee.ImageCollection(col).filter(ee.Filter.eq('ids', IDS_OK)).aggregate_array('system:index').getInfo())
+    return set(ee.ImageCollection(col).filter(ee.Filter.eq('ids', ids_ok(col))).aggregate_array('system:index').getInfo())
 
 
 def apagar_antigos(ee, col):
@@ -648,7 +668,7 @@ def exportar(etapa):
                     .set('system:time_start', img.get('system:time_start'))
             else:
                 img = aplicar(ee, ee.Image(f'{SIM}/{ant}/{x["id"]}'), etapa, x, aux)
-            img = ee.Image(img).set({'etapa': etapa, 'etapa_nome': NOMES[etapa], 'simulacao': 'D34', 'ids': IDS_OK,
+            img = ee.Image(img).set({'etapa': etapa, 'etapa_nome': NOMES[etapa], 'simulacao': 'D34', 'ids': ids_ok(col),
                                      **({'exp_pr': json.dumps(aux['exp_pr'], sort_keys=True)} if 'exp_pr' in aux else {})})
             ee.batch.Export.image.toAsset(image=img, description=desc, assetId=destino_ok(f'{col}/{x["id"]}'),
                                           region=regiao, crs='EPSG:4326', crsTransform=TRANSFORM, maxPixels=1e13).start()
@@ -709,6 +729,33 @@ def sintetico():
     assert rt['mu_pr'] == {60 + cu: 0.5} and rt['c_pr'] == {20 + X_.CLIMAS.index('muito úmido'): 0.9}
     assert rt['add_tmax'] == {50 + cu: -0.4} and rt['mul_u2'] == {} and ru[1] == {'Sul': 0.05} and ru[2] == {'Sul': 0.0}
     assert 'V19R' in V18 and 'V19R' in SUAVE and FONTE_IMG['V19R'] == 'E0' and anterior('V19R') == 'V18S'
+    assert ids_ok(f'{SIM}/V19R') == 'v3_u0b' and ids_ok(f'{SIM}/V18S') == IDS_OK == ids_ok(f'{SIM}/E1')
+    # [11/12] U0b só onde entra: fora dele (Norte, muito úmido, regiões sem U0b) a umidade do solo fica igual à V18S,
+    # mesmo abaixo de 0,02 ou acima da porosidade; onde entra, subtrai e limita a 0,02–porosidade
+    class _Img:                                                              # imagem de mentira (numpy), mesmos métodos do ee.Image
+        def __init__(s, a):
+            s.a = np.asarray(a, dtype=float)
+
+        def _v(s, o):
+            return o.a if isinstance(o, _Img) else o
+
+        def subtract(s, o):
+            return _Img(s.a - s._v(o))
+
+        def max(s, o):
+            return _Img(np.maximum(s.a, s._v(o)))
+
+        def min(s, o):
+            return _Img(np.minimum(s.a, s._v(o)))
+
+        def where(s, t, v):                                                  # ee.Image.where: troca onde t ≠ 0
+            return _Img(np.where(s._v(t) != 0, s._v(v), s.a))
+    v18 = _Img([0.50, 0.01, 0.30, 0.25, 0.47, 0.035, 0.40])
+    poro = _Img([0.45, 0.45, 0.45, 0.45, 0.46, 0.45, 0.45])
+    u_ = _Img([0.0, 0.0, 0.0, 0.03, -0.02, 0.03, 0.0])
+    onde_ = _Img([0, 0, 0, 1, 1, 1, 0])                                      # 3 primeiros e o último: não tratados
+    got = solo_u0b(v18, u_, onde_, poro).a
+    assert np.allclose(got, [0.50, 0.01, 0.30, 0.22, 0.46, 0.02, 0.40]), list(got)
     arq = os.path.join(SAIDA, 'dias.json')
     if os.path.exists(arq):                                                  # cada dia congelado acha o seu fator
         dias = json.load(open(arq))

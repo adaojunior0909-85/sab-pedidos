@@ -37,6 +37,7 @@ PROVA = f'projects/{G.PROJETO}/assets/SAB_SIM/V18D_PROVA'
 # [08/12, D35 emenda 9] a mesma prova para a V1.9 (fator da precipitação f^e por região, sim.EXP_PR_V19)
 PROVA19 = f'projects/{G.PROJETO}/assets/SAB_SIM/V19D_PROVA'
 V19S = f'projects/{G.PROJETO}/assets/SAB_SIM/V19S'
+PROVA19R = f'projects/{G.PROJETO}/assets/SAB_SIM/V19RD_PROVA'   # [11/12] prova da V1.9 diária pela V19R
 DIAS_PROVA = ('SAB_2026_11_10', 'SAB_2026_11_20')
 BANDAS_CONFERIR = ['pr_mm', 'u2', 'rs', 'et_potencial', 'runoff_sup_mm', 'runoff_sub_mm', 'soil_moisture_0_5cm_m3_m3']
 TOL = 1e-3
@@ -93,6 +94,10 @@ def montar_aux(ee, origens, base, expo=None):
         aux['exp_pr'] = dict(expo)
     if G.SIM_NOME == 'V19T':                     # [08/12, emenda 10] os tratamentos aprovados por célula, como a V19T
         aux.update(S.tratamentos_img(ee, cli))
+    if G.SIM_NOME == 'V19R':                     # [11/12] V1.9 revista: o U0b (só onde entra), como a SAB_SIM/V19R
+        aux['rev'] = S.revisao_img(ee, cli, aux['terra'])
+        if any(a['var'] == 'pr' and a['param'][0] == 'garoa' for a in aux['rev']['aceitos']):   # como o sim.py
+            aux['garoa_t'], aux['garoa_k'] = aux['rev']['garoa_t'], aux['rev']['garoa_k']
     return aux, dias
 
 
@@ -136,8 +141,12 @@ def ensaio(ee):
 
 
 def prova19(ee):
-    """[08/12, D35 emenda 9] A prova da V1.9 diária: os mesmos 2 dias, com o expoente da V1.9, contra o SAB_SIM/V19S."""
+    """[08/12, D35 emenda 9] A prova da V1.9 diária: os mesmos 2 dias, com o expoente da V1.9, contra o SAB_SIM/V19S.
+    [11/12] Com GRAVAR_SIM=V19R: sem o expoente e com o U0b (aux['rev']), contra o SAB_SIM/V19R, numa coleção nova
+    (SAB_SIM/V19RD_PROVA), para não reaproveitar os 2 dias antigos da prova da V19S."""
     import sim as S
+    if G.SIM_NOME == 'V19R':
+        return prova(ee, PROVA19R, G.V18S, None, 'V1.9 (V19R)')
     return prova(ee, PROVA19, V19S, dict(S.EXP_PR_V19), 'V1.9')
 
 
@@ -186,7 +195,7 @@ def rodar(ee):
             ee.data.copyAsset(f'{G.SAB}/{o}', f'{BACKUP_V17}/{o}')
     # 2. a V1.8 do dia no SAB_SIM/V18S, a partir da cópia V1.7
     import sim as S
-    aux, dias = montar_aux(ee, novos_, ee.ImageCollection(BACKUP_V17), S.EXP_PR_V19 if G.VERSAO == 'V1.9' else None)
+    aux, dias = montar_aux(ee, novos_, ee.ImageCollection(BACKUP_V17), S.EXP_PR_V19 if G.VERSAO == 'V1.9' and G.SIM_NOME != 'V19R' else None)   # [11/12] a V19R não usa o expoente
     prontos = set(G.listar(ee, G.V18S))
     ativos = {t['description'] for t in ee.data.getTaskList() if t.get('state') in ('READY', 'RUNNING')}
     for x in dias:
@@ -194,7 +203,7 @@ def rodar(ee):
         if x['id'] in prontos or desc in ativos:
             continue
         img = ee.Image(S.corrigir_v18e(ee, ee.Image(f'{BACKUP_V17}/{x["origem"]}'), x, aux))
-        exportar(ee, img.set({'etapa': G.SIM_NOME, 'simulacao': 'v18_diario', 'ids': S.IDS_OK}), f'{G.V18S}/{x["id"]}', desc)
+        exportar(ee, img.set({'etapa': G.SIM_NOME, 'simulacao': 'v18_diario', 'ids': S.ids_ok(G.V18S)}), f'{G.V18S}/{x["id"]}', desc)
     esperar(ee, G.V18S, [x['id'] for x in dias], limite)
     # 3. troca no SAB_V1 (só se o dia ainda for o mesmo V1.7) e 4. conferência
     trocados, pior = [], 0.0

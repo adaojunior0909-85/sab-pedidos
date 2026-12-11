@@ -1,6 +1,12 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
 
+
+## 🔧 11/12 02h20: V1.9 revista sendo refeita com o U0b só onde entra; M7reg terminou ok
+- **M7reg:** `m7reg_asset` e `m7reg_relatorio` ok (10/12 23h47) → `pesquisa/resultados_sab_v2/M7REG_SIM.md`. O D37 está completo; `d38_quadro_final` e `d39_evaonline` disparados em 11/12 02h14 (ver auditoria).
+- **V1.9:** a conferência técnica de 10/12 deu NÃO PASSOU (limite 0,02–porosidade aplicado no Brasil inteiro). Corrigido no `sim.py` (`solo_u0b`), autorizado por Adão (11/12 02h10). Cadeia `so=v19r_analise,v19r_asset,v19r_conferir,v19r_tecnica,v19d_prova` disparada (só SAB_SIM; as 350 imagens antigas da V19R são apagadas e refeitas). A gravação da V1.9 agora aponta para a `SAB_SIM/V19R` e continua travada sem o "pode gravar".
+- **Depois da cadeia:** comparar o antes (`pesquisa/resultados_cascata/V19R_antes_conserto_2026-12-11/`) e o depois (V1.8 × V1.9 corrigida, por região e variável, Norte incluído). Para passar: T2 ok na `V19R_TECNICA.md`, Norte igual à V1.8 na `V19R_DECISAO.md`, `v19d_prova` OK em `rotinas/gravacao/GRAVAR_V19.md`. Só então oferecer o "pode gravar" da V1.9.
+
 ## 🚀 11/12 02h14: `d38_quadro_final` e `d39_evaonline` DISPARADOS (só leitura, sem Earth Engine)
 - Autorizado por Adão (11/12 02h12). Cadeia `so=d38_quadro_final,d39_evaonline`, rodada 48719114915. As duas são `sem_vez`: não disputam o Earth Engine com a cadeia `v19r_*`.
 - Resultados: `pesquisa/resultados_d38/NAO_INFERIORIDADE.md` (D38 §1/§2 com todos os quadros do D37; reavaliar o B1) e `pesquisa/resultados_d39_evaonline/EVAONLINE.md`. LOGs em `rotinas/conferencia/logs/`.
