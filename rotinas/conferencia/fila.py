@@ -569,6 +569,13 @@ TAREFAS += [
     {'id': 'd39_cota_ee', 'nome': 'D39: cota e ocupação do Earth Engine no clima-492922 e tipo de pixel da SAB_V1 (só leitura)',
      'cmd': PY + ['pesquisa/sab_v2/d39_cota_ee.py'], 'min': 30, 'so_disparo': True, 'sem_vez': True,
      'resultado': 'pesquisa/resultados_d39/COTA_EE.md'},
+    # [11/12 20h22, "Pode os três" do responsável, item 3] SAB_V2 (B9): teste de quantas bandas cabem numa imagem.
+    # Grava UMA imagem de teste (248 bandas, 1° x 1°) só em SAB_SIM/TESTE_BANDAS_V2_2026_01 e a APAGA no fim; lê o SAB_V1
+    # (janeiro de 2026) só para ler. Disparada pelo encadeamento.json depois das 4 etapas da V1.9 ok. Sem sem_vez: exporta,
+    # então espera a vez (uma exportação por vez).
+    {'id': 'd39_teste_bandas', 'nome': 'SAB_V2 (B9): teste de 248 bandas numa imagem em SAB_SIM/TESTE_BANDAS_V2_2026_01, apagada no fim',
+     'cmd': PY + ['pesquisa/sab_v2/d39_teste_bandas.py'], 'min': 110, 'fora_motor_min': 90, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_d39/TESTE_BANDAS.md'},
     # [09/12, pedido do responsável] cobertura do CHIRPS em 2026 (diagnóstico do v19r_extrair; só leitura)
     {'id': 'chirps_cobertura', 'nome': 'Cobertura do CHIRPS em 2026: última data e imagens por mês (só leitura)',
      'cmd': PY + ['pesquisa/cascata/chirps_cobertura.py'], 'min': 15, 'so_disparo': True, 'sem_vez': True,

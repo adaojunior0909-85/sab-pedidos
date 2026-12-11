@@ -139,9 +139,25 @@ propostos, sem nome no CMIP6. "Só na exportação" = calculada na entrega, não
 | 15 | Evapotranspiração de referência | eto | proposto (não é evspsblpot) | — | mm d-1 | — | — |
 | 16 | Evapotranspiração real | evspsbl | CMIP6 Eday | water_evapotranspiration_flux | mm d-1 (positiva) | kg m-2 s-1 | ÷ 86400 |
 | 17 | Transpiração da vegetação | tran | CMIP6 Eday | transpiration_flux | mm d-1 | kg m-2 s-1 | ÷ 86400 |
-| 18 | Déficit de evapotranspiração (ETo − ETr) | cwd | proposto; só na exportação; **a conferir na literatura** | — | mm d-1 | — | — |
-| 19 | Umidade volumétrica do solo 0–5 cm | sm05 | proposto; **a conferir na literatura** (mrsos do CMIP6 é massa em 0–10 cm) | — (a conferir) | m3 m-3 | kg m-2 | θ × espessura da camada em mm |
-| 20 | Umidade volumétrica do solo 0–100 cm | sm100 | proposto; **a conferir na literatura** (mrsol do CMIP6 é massa por camada) | — (a conferir) | m3 m-3 | kg m-2 | θ × 1000 (camada de 1 m) |
+| 18 | Déficit de evapotranspiração (ETo − ETr) | def | TerraClimate (nome `def`; a fórmula pet − aet vem de Stephenson 1998 e Tercek 2021, que a abreviam "CWD"); no SAB, def = max(ETo − ETr, 0) (`sab_pedido.py`, que já exporta `def`); declarar nos metadados; só na exportação; conferido 11/12 (`cwd` descartado: no ETCCDI, CWD é o número máximo de dias úmidos seguidos) | — (sem nome CF) | mm d-1 | — | — |
+| 19 | Umidade volumétrica do solo 0–5 cm | sm05 | proposto; conferido 11/12: sem nome curto no CMIP6 (mrsos é massa em 0–10 cm); `sm` como no ESA CCI; camada no nome | volume_fraction_of_condensed_water_in_soil (camada 0–0,05 m nos metadados) | m3 m-3 | 1 (CF); `mrsos` do CMIP6: kg m-2 | = (m3 m-3 = 1); para `mrsos`: θ × espessura da camada em mm |
+| 20 | Umidade volumétrica do solo 0–100 cm | sm100 | proposto; conferido 11/12: sem nome curto no CMIP6 (mrsol é massa por camada); `sm` como no ESA CCI; camada no nome | volume_fraction_of_condensed_water_in_soil (camada 0–1 m nos metadados) | m3 m-3 | 1 (CF); `mrsol` do CMIP6: kg m-2 | = (m3 m-3 = 1); para `mrsol`: θ × 1000 (camada de 1 m) |
 
 Não conferido: a tabela de nomes padrão CF (cfconventions.org), o texto da FAO-56 e o site do GLEAM, bloqueados nesta
 sessão; os `standard_name` acima vêm das tabelas do CMIP6. Nada muda no SAB_V1.
+
+**Nomes 18 a 20 conferidos na literatura (11/12/2026 ~20h30; "Pode os três", 11/12 20h22, item 1).** Fontes lidas:
+- CMIP6 `mrsos`: "The mass of water in all phases in the upper 10cm of the soil layer", kg m-2,
+  `mass_content_of_water_in_soil_layer` (cmip6dr.ceda.ac.uk, var 40c091a0-1dc9-db6d-6d59-01528c375ab3). `mrsol`: "in each
+  soil layer, the mass of water in all phases, including ice", kg m-2 (var 591389b8-9e49-11e5-803c-0d0b866b59f3). O CMIP6
+  não tem nome curto para umidade volumétrica.
+- CF: `volume_fraction_of_condensed_water_in_soil` (fração de volume, adimensional; água líquida e gelo), cfeditor.ceda.ac.uk,
+  termhistory/686.
+- ESA CCI Soil Moisture: variável `sm`, "Volumetric Soil Moisture", m3 m-3 (esa-cci-sm.readthedocs.io, varnames). O SMAP L4
+  usa `sm_surface` (0–5 cm) e `sm_rootzone` (0–100 cm), como já lido no código (`entrega/extras/simular_K26.py`, linha 298).
+- ETCCDI: "CWD. Maximum length of wet spell, maximum number of consecutive days with RR ≥ 1mm"
+  (etccdi.pacificclimate.org/list_27_indices.shtml). O D37 usa índices do ETCCDI (emenda 4).
+- Déficit hídrico climático = PET − AET: Stephenson (1998), J. Biogeography 25:855–870; Tercek et al. (2021), PLOS ONE,
+  doi 10.1371/journal.pone.0256586. TerraClimate no Earth Engine: banda `def` ("Climate water deficit", mm), com `pet` =
+  ETo ASCE Penman-Monteith. O hindcast do SAB já chama essa variável de `def` (`registro/CONTINUAR_AQUI.md`).
+- Cuidado com `def`: é palavra reservada do Python; como nome de banda funciona, mas no xarray só se lê por `ds['def']`.

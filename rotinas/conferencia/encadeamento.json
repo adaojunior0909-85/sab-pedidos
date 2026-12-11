@@ -52,5 +52,17 @@
   "disparar": "conferencia_v18_gravada,k16",
   "motivo": "Depois da gravação da V1.8 no SAB_V1: conferir que os dias de 2026 ficaram iguais ao SAB_SIM/V18S (assim as métricas contra ANA, INMET e SMAP do V18S valem para a versão gravada) e rodar a K16 com o painel 2026.12.4 e o e-mail 2026.12.04. Só leitura. A tarefa gravar_v18 ainda não existe: só com o \"pode gravar\"",
   "autorizado": "04/12/2026 ~00h56 (responsável, no projeto: \"pode seguir entao\", resposta à sugestão de montar a conferência ANA/INMET + K16 da V1.8)"
+ },
+ {
+  "cadeia": "v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova",
+  "quando": [
+   "v19r_asset",
+   "v19r_conferir",
+   "v19r_tecnica",
+   "v19d_prova"
+  ],
+  "disparar": "d39_teste_bandas",
+  "motivo": "SAB_V2 (B9): teste de quantas bandas cabem numa imagem do Earth Engine (248 = 8 variáveis x 31 dias), só depois das 4 etapas da V1.9 no SAB_SIM, para não haver duas exportações ao mesmo tempo. Grava só SAB_SIM/TESTE_BANDAS_V2_2026_01 e apaga no fim; nada no SAB_V1 nem nas coleções do SAB_SIM",
+  "autorizado": "11/12/2026 20h22 (responsável, no projeto: \"Pode os três\", resposta a \"Posso rodar o teste de bandas quando a V1.9 terminar? Ele grava só uma imagem de teste no SAB_SIM e apaga no fim.\")"
  }
 ]

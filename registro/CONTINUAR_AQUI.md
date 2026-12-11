@@ -1,5 +1,10 @@
-# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~20h05 de Brasília; seções abaixo do topo podem ser mais antigas)
+# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~20h30 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+
+## 📝 11/12 20h30: SAB_V2, nomes conferidos, revisão das conferências e teste de bandas
+- Nomes: sm05 e sm100 ficam; cwd → def (TerraClimate; CWD no ETCCDI é dias úmidos seguidos). Fontes no fim do PADRAO_NOMES_SAB_V2.
+- Revisão das conferências: 11 pontos, 5 graves, pendência B18 (`registro/REVISAO_CONFERENCIAS_SAB_V2_2026-12-11.md`). Nenhuma régua muda.
+- Teste de bandas `d39_teste_bandas` encadeado depois das 4 etapas da V1.9; grava só SAB_SIM/TESTE_BANDAS_V2_2026_01 e apaga. Ler `pesquisa/resultados_d39/TESTE_BANDAS.md`.
 
 ## 📝 11/12 20h05: V1.9 corrigida no código (rotina diária e Sul); 4 etapas refazendo no SAB_SIM
 - Rotina diária: grava na SAB_SIM/V19RD a partir de cópia do dia feita no mesmo dia; nunca reaproveita os dias do congelamento GFS. Sul volta à V1.8 na umidade do solo (desvio declarado da emenda 12, nota no PROTOCOLO_D35).
