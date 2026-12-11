@@ -1,13 +1,14 @@
 {
- "v19r_asset": {
+ "v19r_tecnica": {
   "situacao": "pendente",
   "tentativas": 0
+ },
+ "v19r_asset": {
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "11/12 20:04"
  },
  "v19r_conferir": {
-  "situacao": "pendente",
-  "tentativas": 0
- },
- "v19r_tecnica": {
   "situacao": "pendente",
   "tentativas": 0
  },
