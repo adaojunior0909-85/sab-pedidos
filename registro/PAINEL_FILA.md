@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 11/12/2026 13:26, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 11/12/2026 14:38, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -157,7 +157,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | pos_e5_desligar | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:11 | código: commit cf033e99e432a2f0dac1c5bc93393a55549fe5e7 / earthengine-api 1.7.51 / Python 3.12.16 |
 | power | `power` | ✅ ok | 26/11 09:31 | pares: 124740 linhas, 1981–2025 |
 | rastro_drive | `rastro_drive` | ✅ ok | 06/12 22:12 | ✅ ZIPs do INMET no manifesto e na Release bruto-inmet |
-| rastro_pacotes | `rastro_pacotes` | ⏳ rodando | — | ✅ retrato guardado |
+| rastro_pacotes | `rastro_pacotes` | ✅ ok | 11/12 13:44 | ✅ retrato guardado |
 | registro_pos_e5 | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:11 | ✅ AUDITORIA_PROJETO.md e CONTINUAR_AQUI.md atualizados |
 | resolucao | `resolucao` | ✅ ok | 03/12 14:37 | modis_mod16_et 2021-12 UF amapa: 133 s |
 | resolucao_appeears | `resolucao_appeears` | ✅ ok | 05/12 02:28 | - AppEEARS − grade do SAB: mediana -0.12 %, mediana do /dif/ 0.21 %, maior /dif/ 3.37 % (270 estado-mês) |
@@ -181,7 +181,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 | v19d_prova | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ⌛ pendente | — |  |
 | v19r_analise | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ✅ ok | 11/12 04:46 | Sem verdade de chão em 2026 que decida (ficam como na V1.8, com aviso): evapotranspiração real, temperaturas do solo e da folha, transpiraçã |
-| v19r_asset | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ⏳ rodando | — | [uma por vez] o tempo deste job acabou esperando a vez; a fila retoma. |
+| v19r_asset | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ⌛ pendente | 11/12 14:38 | [uma por vez] o tempo deste job acabou esperando a vez; a fila retoma. |
 | v19r_baixar | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 09/12 08:31 | D17: 2036 pluviômetros da ANA com ≥ 120 dias em 2026 (status 1) |
 | v19r_conferir | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 10/12 03:52 | / L2 / Brasil / SMAP L3 / r /  / 1808 / 0.6976 / 0.7156 / +0.0000 / -0.0000 a +0.0000 / 1.000 / nao_inferior / |
 | v19r_ensaio | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 09/12 15:27 | ✅ ensaio da cascata: V19R exportam com dados reais |
@@ -193,4 +193,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v19s_tecnica | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 04:51 | **Resultado: PASSOU.** |
 | v19s_testes | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 05:03 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 3, que pioram 14; o pior: bacia urug |
 
-**Em aberto:** d23b_refazer (pendente), k16 (pendente), rastro_pacotes (rodando), resolucao_modis (pendente), v19d_prova (pendente), v19r_asset (rodando).
+**Em aberto:** d23b_refazer (pendente), k16 (pendente), resolucao_modis (pendente), v19d_prova (pendente), v19r_asset (pendente).
