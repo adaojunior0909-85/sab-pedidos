@@ -3,7 +3,7 @@
 
 ## 🔁 10/12 23h05: `m7reg_asset` corrigido (quebra na RECUO) e cadeia `m7reg_asset,m7reg_relatorio` disparada de novo
 - 34 de 46 etapas já gravadas em `SAB_SIM/M7REG_2026_ETAPAS` (FIXOS, PCT, ENT, LN); a RECUO quebrava com `int('UO')` em `construir()`. Corrigido com `mes_da_etapa()`; teste 26/26 ok e teste com Earth Engine simulado. Autorizado por Adão ("Pode", 10/12 23h00).
-- Faltam RECUO e M7REG_2026_01 a 11 (~30 min, uma por vez); depois `m7reg_relatorio` (`pesquisa/resultados_sab_v2/M7REG_SIM.md`). Aviso de fim ou falha: issue #25. Depois: `d38_quadro_final` à mão, com "pode" próprio.
+- Rodada 48695070347, disparada às 23h03 dentro da janela do motor; começa sozinha às 00h30 de 11/12. Faltam RECUO e M7REG_2026_01 a 11 (~30 min, uma por vez); depois `m7reg_relatorio` (`pesquisa/resultados_sab_v2/M7REG_SIM.md`). Aviso de fim ou falha: issue #25. Depois: `d38_quadro_final` à mão, com "pode" próprio.
 
 ## 🔄 10/12 17h12: V1.9 revista, conferência técnica rodando (`so=v19r_tecnica`, commit 679df57, só leitura)
 - Resultado em `pesquisa/resultados_cascata/V19R_TECNICA.md`. Se NÃO PASSAR por pixels "não tratados" diferentes da V1.8 (Norte, muito úmido), a causa é o limite do U0b no `sim.py` l.296 aplicado no Brasil inteiro: corrigir o `sim.py` (pede "pode"), refazer `v19r_asset` e `v19r_conferir`, e rodar a `v19r_analise` de novo (o `V19R_MESES.csv` está vazio). A gravação segue apontando para a V19S e travada sem o "pode gravar". Relatório completo da V1.9: arquivo do projeto `v19/RELATORIO_V19_2026-12-10.md`.
