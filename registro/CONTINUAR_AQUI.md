@@ -1,5 +1,8 @@
-# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~17h44 de Brasília; seções abaixo do topo podem ser mais antigas)
+# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~19h30 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+
+## 📝 11/12 19h30: nomes das bandas e unidades do SAB_V2 registrados
+- Imagem `SAB_V2_AAAA_MM`, banda `<nome>_AAAAMMDD`; 20 nomes curtos (CMIP6 quando existe); unidades FAO-56 com a CF e o fator nos metadados. Ver PADRAO_NOMES_SAB_V2 (fim) e AUDITORIA_UNIDADES_SAB_V2. Nada muda no SAB_V1.
 
 
 ## 📝 11/12 17h44: decisão registrada: a SAB_V1 sai do Earth Engine depois do SAB_V2
