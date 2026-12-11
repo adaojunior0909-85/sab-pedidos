@@ -2,6 +2,9 @@
 
 
 
+## 📝 11/12 13h45: virada para 2027 corrigida na fila (marcas `dd/mm HH:MM` sem ano)
+- `fila.py`, `encadear.py` e `estado_sab.py`; teste `python3 rotinas/conferencia/teste_virada_ano.py`. O `main` tem cópia antiga do `estado_sab.py` com a mesma linha (não mexida).
+
 ## 📝 11/12 13h25: `rastro_pacotes` liberada e disparada (Release `pacotes-2026-12-11`)
 - Guarda os caches `grandes/d37_m1/` e `grandes/v19r/` que faltavam na `pacotes-2026-12-07`. Conferir depois: `pesquisa/rastro/PACOTES_2026-12-11.md` e os assets da Release.
 - Controle do §2b.2 continua aguardando "pode".

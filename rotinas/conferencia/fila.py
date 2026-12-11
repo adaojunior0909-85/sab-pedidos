@@ -12,7 +12,7 @@ import os
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
@@ -774,14 +774,19 @@ def gravar(st):
         json.dump({k: v for k, v in st.items() if not SO or k in ids}, f, ensure_ascii=False, indent=1)
 
 
-def _quando(e):
-    """Momento da última mudança de uma entrada de estado ('dd/mm HH:MM' de fim ou início). Liberada à mão
-    ({'situacao': 'pendente', 'tentativas': 0}, sem horário) conta como a mais nova."""
-    for k in ('fim', 'inicio'):
-        try:
-            return datetime.strptime(f"2026/{e[k]}", '%Y/%d/%m %H:%M')
-        except (KeyError, ValueError, TypeError):
-            pass
+def _quando(e, agora=None):
+    """Momento da última mudança de uma entrada de estado ('dd/mm HH:MM' de fim ou início, sem ano: vale o ano
+    de agora ou o anterior, o que não passar de 1 dia à frente). Liberada à mão ({'situacao': 'pendente', 'tentativas': 0},
+    sem horário) conta como a mais nova."""
+    agora = (agora or datetime.now()).replace(tzinfo=None)
+    for t in [e[k] for k in ('fim', 'inicio') if e.get(k)]:
+        for ano in (agora.year, agora.year - 1):
+            try:
+                q = datetime.strptime(f"{ano}/{t}", '%Y/%d/%m %H:%M')
+            except (ValueError, TypeError):
+                continue
+            if q <= agora + timedelta(days=1):          # [11/12/2026] marca sem ano: a mais recente até 1 dia à frente
+                return q
     return datetime.max if e.get('situacao') == 'pendente' else datetime.min
 
 
@@ -962,9 +967,8 @@ def reservar_vez(t, st, inicio):
         subir(f"Conferência: vez reservada para {t['id']} [skip ci]")
         time.sleep(20)
         git('pull', '-q', '--rebase', '-X', 'theirs', 'origin', ramo, ok=True)
-        def chave(i):                                   # 'dd/mm HH:MM' -> 'mmdd HH:MM' (ordem do tempo)
-            i = i or ''
-            return i[3:5] + i[0:2] + i[5:] if len(i) >= 11 else i
+        def chave(i):                                   # 'dd/mm HH:MM' sem ano -> momento (vale na virada do ano)
+            return _quando({'inicio': i}, estado.agora())
         meu = (chave(e['inicio']), t['id'])
         outras = [(chave(i), k) for k, i in rodando_em_outra(proprias)]
         if not [o for o in outras if o < meu]:

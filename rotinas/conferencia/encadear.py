@@ -49,16 +49,19 @@ def ultima_linha(tarefa):
         return ''
 
 
-def _quando(e):
-    """Momento da marca (dd/mm HH:MM do fim ou do início); marca sem hora (cópia antiga) fica por último."""
+def _quando(e, agora=None):
+    """Momento da marca (dd/mm HH:MM do fim ou do início, sem ano: vale o ano de agora ou o anterior, o que não
+    passar de 1 dia à frente); marca sem hora (cópia antiga) fica por último."""
+    agora = (agora or datetime.now()).replace(tzinfo=None)
     t = e.get('fim') or e.get('inicio') or ''
-    try:
-        dm, hm = t.split()
-        d, m = dm.split('/')
-        h, mi = hm.split(':')
-        return (int(m), int(d), int(h), int(mi))
-    except ValueError:
-        return (0, 0, 0, 0)
+    for ano in (agora.year, agora.year - 1):
+        try:
+            q = datetime.strptime(f"{ano}/{t}", '%Y/%d/%m %H:%M')
+        except (ValueError, TypeError):
+            continue
+        if q <= agora + timedelta(days=1):              # [11/12/2026] marca sem ano: a mais recente até 1 dia à frente
+            return q
+    return datetime.min
 
 
 def painel(cad):
