@@ -2,6 +2,11 @@
 
 
 
+## 📝 11/12 12h50: D39 §2b, fichas das redes já baixadas em `pesquisa/resultados_d39/FONTES.md` (só leitura)
+- Baixadas: INMET convencionais (626, 1961–29/11/2026), INMET automáticas (687, 2000–31/10/2026), ANA convencionais (10.408 com série, só precipitação, sem altitude), ANA telemétricas (2.991 com precipitação, só 2026). Nenhuma passou no §2b.2.
+- **Pendente:** guardar numa Release os caches `grandes/d37_m1/` e `grandes/v19r/` (autorizado em 11/12 12h42, não feito: a rede da conversa da conta principal recusa o download dos artefatos). O artefato mais novo vence em 10/01/2027.
+- Próximos passos, cada um com "pode": controle do §2b.2 nas redes baixadas; baixar as redes da seção 2 do FONTES.md; INMET de novembro.
+
 ## 📝 11/12 12h40: D40 (fase 2, modelo próprio de água e energia) registrado como rascunho, nada rodou
 - Noah-MP v5 forçado só pela grade da fase 1; reserva VIC 5 e, por pixel, o ERA5-Land calibrado. `pesquisa/PROTOCOLO_D40_MODELO_PROPRIO.md`.
 - Pendências antes de valer: §16 do D40 (itens PROPOSTA e decisões do responsável). Próximo passo da fase 2, com "pode" próprio: baixar mapas e referências com ficha (§15.2). Execução só depois da fase 1 aprovada e da rodada única (B17).

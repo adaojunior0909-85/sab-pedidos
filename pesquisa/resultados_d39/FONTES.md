@@ -1,0 +1,129 @@
+# D39 §2b: fichas das fontes de estações (levantamento iniciado em 11/12/2026)
+
+**Situação:** levantamento só de leitura das redes **já baixadas**. Nada foi baixado, rodado, filtrado ou gravado para
+fazer estas fichas. Os critérios de admissão do §2b.2 (vizinhas, homogeneidade, duplicatas entre redes, conferência da
+altitude, defasagem do dia) **ainda não foram aplicados** a nenhuma rede. Por isso os campos "aprovados e reprovados",
+"duplicatas removidas" e "efeito na validação" estão como "ainda não". O `REPROVADOS.csv` (§2b.4) só nasce quando o
+controle do §2b.2 rodar, com "pode" próprio.
+
+**Palavras do responsável:** "Pode os dois" (11/12, 12h42), resposta à mensagem que descrevia (1) começar o
+levantamento pelo inventário e pelas fichas das redes já baixadas, só lendo, e (2) guardar numa Release os caches
+diários do M1 e das telemétricas da ANA.
+
+**Como foi feito:** leitura do repositório (`validacoes-2`), dos manifestos do rastro, dos LOGs da fila e da lista da
+Release `pacotes-2026-12-07`. Cada número abaixo traz o arquivo de onde saiu. Contagens refeitas nesta data a partir
+dos arquivos, não de memória.
+
+**Camada** (§2b.3): A = redes oficiais com instrumento e manutenção documentados; B = outras institucionais; C =
+privadas e cidadãs.
+
+---
+
+## 1. Redes já baixadas
+
+### 1.1 INMET, estações convencionais (BDMEP)
+| Campo | Valor | Fonte |
+|---|---|---|
+| Origem | portal BDMEP do INMET, cópia no Drive do responsável, pasta "SAB INMET": `BDMEP conv.zip`, id `1s9GR4uZLngqSViX4yg9kDUHmtrsTIqkA`, 92.348.663 bytes (conferido no Drive em 11/12) | `CLAUDE.md` l.69; `pesquisa/rastro/manifesto_inmet.jsonl` l.28 |
+| Cópia guardada | Release `bruto-inmet`, `INMET_BDMEP_convencionais.zip`, SHA-256 `7915d8453fcc4539…` | manifesto l.28 |
+| Data do download | arquivo criado no Drive em 29/11/2026; cópia na Release em 07/12/2026 01h12 UTC | Drive; manifesto l.28 |
+| Licença | **não registrada no repositório** (a conferir nos termos do INMET) | — |
+| Camada | A | §2b.3 |
+| Variáveis | diário: temperatura máxima e mínima do ar, umidade relativa do ar, vento, insolação, precipitação (a radiação solar sai da insolação por Angström) | `pesquisa/decisiva_d6c_dados.py` l.1–3 |
+| Período | 1961 a 29/11/2026 | `CLAUDE.md` l.69; FONTES_E_DOWNLOADS |
+| Estações | 626 no cadastro (624 com dado mensal); 8.856.823 dias lidos pelo D23 | `pesquisa/resultados_decisiva/d6c/estacoes.csv` (626 linhas); `mensal_1961_2026.csv.gz` (291.166 linhas, 624 códigos); LOG `d23_extrair.txt` l.12 |
+| Metadados | código, nome, UF, latitude, longitude, altitude, região | `d6c/estacoes.csv` |
+| Forma no repositório | só o mensal (`d6c/mensal_1961_2026.csv.gz`); o diário é relido do ZIP a cada rodada | `pesquisa/d23_validacao_diaria.py` |
+| Controle já feito | faixas físicas e mínimo de horas e dias (D6) | `pesquisa/decisiva_d6.py` |
+| Aprovados e reprovados (§2b.2) | ainda não | — |
+| Duplicatas removidas | ainda não. 516 postos do INMET também têm série de precipitação na Hidroweb (1.1 × 1.3) | contagem desta data no inventário do D17 |
+| Efeito na validação | ainda não | — |
+| Falta para o §2b | licença; controle do §2b.2; diário em arquivo congelado; dados depois de 29/11/2026 | — |
+
+### 1.2 INMET, estações automáticas
+| Campo | Valor | Fonte |
+|---|---|---|
+| Origem | portal do INMET (dados históricos anuais), cópia no Drive do responsável, pasta "SAB INMET" | `pesquisa/rastro/manifesto_inmet.jsonl` l.1–27 |
+| Cópia guardada | Release `bruto-inmet`: 27 ZIPs anuais (`INMET_automaticas_2000.zip` a `_2026.zip`), 1,94 GB, cada um com SHA-256 | manifesto l.1–27 |
+| Data do download | cópia na Release em 07/12/2026 | manifesto |
+| Licença | **não registrada no repositório** (a conferir nos termos do INMET) | — |
+| Camada | A | §2b.3 |
+| Variáveis | horário → diário: temperatura máxima e mínima do ar, umidade relativa do ar, DPV, radiação solar, vento a 2 m, ETo, precipitação, pressão de vapor real | `pesquisa/sab_v2/d37_m1.py` l.1–9 |
+| Período | 2000 a 31/10/2026 | `pesquisa/resultados_cascata/V19R_DADOS.md` ("2026 até 31/10") |
+| Estações | 687 no cadastro com altitude; 686 com par no D37 M1; 633 com dado em 2026 | `pesquisa/dados/d24/estacoes.csv`; `pesquisa/resultados_d37/M1.md` l.5; LOG `d37_m1_dados.txt` |
+| Cache diário | `grandes/d37_m1/estacoes/<ano>.csv.gz`, feito em 07/12/2026 18h23; **só em artefato do GitHub Actions, fora da Release `pacotes-2026-12-07`** (conferido na lista da Release: 0 arquivos `d37_m1/`). Os artefatos `grandes-*` vencem 30 dias depois de criados; o mais novo é de 11/12/2026 e vence em 10/01/2027 (o conteúdo dele não pôde ser lido daqui) | LOG `d37_m1_dados.txt`; `pesquisa/rastro/pacotes_2026-12-07_arquivos.csv.gz` |
+| Controle já feito | M1: faixas físicas e ≥ 10 dias iguais (ex.: radiação fora de 0–45: 1.726 valores retirados). D38 §3: só os totais de precipitação de 2026 | `M1.md` l.5; `pesquisa/resultados_d38/QC_ESTACOES.md` |
+| Lacunas conhecidas | arquivos com "NULL" ou "F" que não foram lidos (ex.: A772 de 2026); novembro de 2026 por baixar à mão | LOG `d37_m1_dados.txt`; `V19R_DADOS.md` |
+| Aprovados e reprovados (§2b.2) | ainda não | — |
+| Duplicatas removidas | ainda não | — |
+| Efeito na validação | ainda não | — |
+| Falta para o §2b | licença; controle do §2b.2; cache diário numa Release; novembro de 2026 | — |
+
+### 1.3 ANA, pluviômetros convencionais (Hidroweb, série histórica)
+| Campo | Valor | Fonte |
+|---|---|---|
+| Origem | webservice da ANA (`HidroSerieHistorica`), baixado pela fila (D17) | `registro/FONTES_E_DOWNLOADS.md`; `pesquisa/chuva/d17_postos.py` |
+| Cópia guardada | Release `pacotes-2026-12-07`, pacote `d17_2026-12-07.tar.gz` (10.408 séries `d17/postos/<código>.npz`) | `pesquisa/rastro/PACOTES_2026-12-07.md`; lista da Release |
+| Data do download | 30/11/2026 11h44 | LOG `d17_postos.txt` |
+| Licença | **não registrada no repositório** (a conferir nos termos da ANA) | — |
+| Camada | A (ANA e redes estaduais oficiais hospedadas); B (setor elétrico) | §2b.3 |
+| Variáveis | só precipitação diária, com o status de cada dia (real, estimado, duvidoso, acumulado) e o nível de consistência | `d17_postos.py` |
+| Período | 1961–2026 (2026 parcial, com atraso de meses) | FONTES_E_DOWNLOADS |
+| Estações | 20.847 no inventário; 16.652 candidatos consultados; 10.408 com série | `pesquisa/dados/d17/inventario.csv`; LOG `d17_postos.txt`; lista da Release |
+| Por operador (com série / candidatos) | ANA 3.135/3.501; SPÁGUAS-SP 1.343/1.408; SUDENE 1.153/1.163; IAT-PR 732/780; FUNCEME-CE 719/728; INMET 516/604; DNOCS 503/542; AESA-PB 259/269; EMPARN-RN 141/233; CEMADEN 133/2.532; INEMA-BA 118/189; COPEL 116/130; INEA-RJ 96/169; EMAE 73/78; LIGHT 66/69; CEEE 64/99 (demais operadores com menos) | contagem desta data: inventário × lista da Release |
+| Metadados | código, UF, região, latitude, longitude, responsável, operadora, início, fim. **Sem altitude** | `inventario.csv` |
+| Controle já feito | P2: faixa 0–500 mm/dia (235 valores) e sequências ≥ 10 dias iguais e ≠ 0 (3.675 valores) | `pesquisa/resultados_d37/P2.md` |
+| Aprovados e reprovados (§2b.2) | ainda não | — |
+| Duplicatas removidas | ainda não (INMET e CEMADEN também aparecem aqui) | — |
+| Efeito na validação | ainda não | — |
+| Falta para o §2b | licença; altitude (pelo modelo de relevo ou pelo cadastro da ANA); controle do §2b.2; deduplicação com INMET e CEMADEN | — |
+
+### 1.4 ANA, estações telemétricas
+| Campo | Valor | Fonte |
+|---|---|---|
+| Origem | webservice da ANA, baixado pela fila (`v19r_baixar`) | FONTES_E_DOWNLOADS; `pesquisa/cascata/v19r.py` |
+| Cópia guardada | **só em artefato do GitHub Actions** (`grandes/v19r/ana_t/*.json` e `grandes/v19r/ana_lista.csv`), fora da Release `pacotes-2026-12-07` (0 arquivos `v19r/`). Os artefatos `grandes-*` vencem 30 dias depois de criados; o mais novo é de 11/12/2026 e vence em 10/01/2027 | lista da Release; artefatos do repositório |
+| Data do download | 09/12/2026 06h41 | LOG `v19r_baixar.txt` |
+| Licença | **não registrada no repositório** | — |
+| Camada | A | §2b.3 |
+| Variáveis | precipitação (de 15 em 15 min ou de hora em hora → dia) | FONTES_E_DOWNLOADS |
+| Período | 01/01 a 30/11/2026 | FONTES_E_DOWNLOADS |
+| Estações | 5.208 consultadas; 2.991 com precipitação em 2026; 2.985 usadas na V19R | LOG `v19r_baixar.txt`; `V19R_DADOS.md` |
+| Controle já feito | controle mensal da V19R (4.384 meses retirados, todas as redes juntas) | `V19R_DADOS.md` |
+| Aprovados e reprovados (§2b.2) | ainda não | — |
+| Falta para o §2b | cópia numa Release; série antes de 2026; licença; controle do §2b.2 | — |
+
+### 1.5 Vazão (ANA e CAMELS-BR), para a fase 2 e as conferências
+| Campo | Valor | Fonte |
+|---|---|---|
+| Origem | CAMELS-BR v1.1 (doi:10.5281/zenodo.3964745; vazão da ANA) e webservice da ANA | `pesquisa/dados/camels/LEIA.md` |
+| Licença | CAMELS-BR: CC-BY-4.0; ANA: não registrada | `camels/LEIA.md` |
+| Arquivos | `pesquisa/dados/camels_d12/vazao_mensal.csv.gz` (897 bacias), `vazao_mensal_1961_1979.csv.gz`, `vazao_ana_2019_2025.csv.gz`; `pesquisa/dados/camels/vazao_mensal.csv.gz` (512 bacias) | pasta `pesquisa/dados/` |
+| Controle já feito | mês com ≥ 25 dias observados | `camels/LEIA.md` |
+| Observação | não entra na grade da fase 1; serve ao D40 e às conferências | — |
+
+---
+
+## 2. Redes do §2b.1 ainda não baixadas
+| Rede | Situação | Fonte |
+|---|---|---|
+| CEMADEN (pluviômetros automáticos) | pedido pelo Informa.BR, protocolo 01217.009278/2026-17; resposta esperada até 21/12/2026. Só 133 dos 2.532 postos do CEMADEN no inventário da Hidroweb têm série baixada | `registro/FONTES_E_DOWNLOADS.md`; contagem desta data |
+| Simepar | sem acesso aberto conhecido; pedido a fazer | FONTES_E_DOWNLOADS |
+| Estaduais fora da Hidroweb (DAEE próprio, IAC/CIIAGRO, IDR-PR, EPAGRI/CIRAM e outras) | não baixadas; da Hidroweb só vem precipitação | — |
+| NOAA GHCN-Daily, GSOD, ISD; DECEA/REDEMET | não baixadas | — |
+| SONDA, BSRN, LABREN | não baixadas | — |
+| Torres de fluxo (LBA, AmeriFlux, FLUXNET) | não baixadas | — |
+| Embrapa Agritempo | não baixada (26 postos da Embrapa candidatos na Hidroweb) | contagem do inventário |
+| Lista de estações do BR-DWGD (Xavier) | não baixada; necessária para medir o ganho contra os 15.116 pluviômetros e as 1.252 estações (§2b.4) | `registro/BRDWGD_COMO_FOI_FEITO_2026-12-07.md` |
+
+Baixar qualquer rede desta seção pede "pode" próprio.
+
+---
+
+## 3. Contagem por variável (redes já baixadas, antes do §2b.2)
+| Variável | Redes | Estações |
+|---|---|---|
+| Precipitação | INMET convencionais, INMET automáticas, ANA convencionais (com estaduais e setor elétrico), ANA telemétricas (só 2026) | 626 + 687 + 10.408 + 2.991, **com duplicatas ainda não removidas** |
+| Temperaturas, umidade, vento, radiação | INMET convencionais e automáticas | 626 + 687 |
+
+A contagem por região e década, antes e depois do §2b.2, entra aqui quando o controle rodar.
