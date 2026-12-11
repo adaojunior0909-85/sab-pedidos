@@ -717,9 +717,7 @@ TAREFAS += [
     # [10/12] em etapas gravadas (FIXOS, PCT, ENT, LN, RECUO, M7REG) em SAB_SIM/M7REG_2026_ETAPAS e _MESES; reenvia a etapa que falhou
     {'id': 'm7reg_asset', 'nome': 'M7reg: asset SAB_SIM/M7REG_2026_MESES em etapas gravadas (jan a nov de 2026; só no SAB_SIM)',
      'cmd': PY + ['pesquisa/sab_v2/m7reg_sim.py', 'asset'], 'min': 120, 'parcial': True, 'so_disparo': True,
-     'depois_de': ['m7reg_conferir', 'v19s_asset'], 'depois_de_ok': True,   # [08/12] depois da V19S
-     # [10/12 23h28, Adão: "Comece agora"] PONTUAL: sem a espera da janela do motor só para esta rodada; o
-     # 'fora_motor_min': 120 volta no commit seguinte, assim que o m7reg_asset começar (ver AUDITORIA_PROJETO.md)
+     'depois_de': ['m7reg_conferir', 'v19s_asset'], 'depois_de_ok': True, 'fora_motor_min': 120,   # [08/12] depois da V19S
      'resultado': 'pesquisa/resultados_sab_v2/m7reg/CONFERENCIA_ETAPAS.md'},
     {'id': 'm7reg_relatorio', 'nome': 'M7reg: médias por região do M0 e do M7reg em 2026 no asset (só leitura)',
      'cmd': PY + ['pesquisa/sab_v2/m7reg_sim.py', 'relatorio'], 'min': 30, 'so_disparo': True,
