@@ -191,6 +191,8 @@ const ctx = {
               deleteTrigger: (x) => { x._t.apagado = true; },
               newTrigger: (f) => { const t = {f}; const enc = {forSpreadsheet: () => enc, onFormSubmit: () => enc, timeBased: () => enc,
                                     everyMinutes: (m) => { t.min = m; return enc; }, after: (ms) => { t.after = ms; return enc; },
+                                    everyDays: (d) => { t.dias = d; return enc; }, atHour: (h) => { t.hora = h; return enc; },
+                                    inTimezone: (z) => { t.fuso = z; return enc; },
                                     create: () => (f === 'verificarRapido' ? rapidos : gatilhos).push(t)}; return enc; }}
 };
 vm.createContext(ctx);
@@ -307,27 +309,46 @@ respostaGitHub = 204; usoDrive = 0.9;
 ctx.verificarPedidos();
 confere(P(8).Status === 'na_fila' && /espaço/.test(P(8).Detalhe), 'Drive acima de 85%: espera');
 usoDrive = 0.1;
+// [2026.12.11] janela do motor 00h50-03h30 (disparo do Apps Script entre 01h00 e 02h00)
+AGORA = new Date('2026-11-14T01:30:00-03:00').getTime();
+ctx.verificarPedidos();
+confere(P(8).Status === 'na_fila' && /horário do motor SAB \(00:50 às 03:30\)/.test(P(8).Detalhe),
+        'das 00h50 às 03h30 (motor disparado entre 01h e 02h) não começa pedido novo');
+AGORA = new Date('2026-11-14T00:50:00-03:00').getTime();
+confere(/00:50 às 03:30/.test(ctx.motorOcupado_(false)), 'às 00h50 a janela já abriu');
+AGORA = new Date('2026-11-14T00:49:00-03:00').getTime();
+confere(ctx.motorOcupado_(false) === '', 'às 00h49 ainda pode começar pedido');
 AGORA = new Date('2026-11-13T23:30:00-03:00').getTime();
-ctx.verificarPedidos();
-confere(P(8).Status === 'na_fila' && /horário do motor SAB \(22:50 às 24:00\)/.test(P(8).Detalhe),
-        'das 22h50 à meia-noite (motor das 23h07, que começa ~23h47) não começa pedido novo');
-AGORA = new Date('2026-11-14T00:40:00-03:00').getTime();
-ctx.verificarPedidos();
-confere(P(8).Status === 'na_fila' && /00:00 às 01:00/.test(P(8).Detalhe), 'da meia-noite à 01h00 (folga do atraso do GitHub) também não');
+confere(ctx.motorOcupado_(false) === '', 'às 23h30 não há mais janela (o horário das 23h07 saiu)');
+AGORA = new Date('2026-11-14T03:30:00-03:00').getTime();
+confere(ctx.motorOcupado_(false) === '', 'às 03h30 a janela já fechou');
 AGORA = new Date('2026-11-14T06:40:00-03:00').getTime();
-confere(ctx.motorOcupado_(false) === '', 'às 06h40 não há janela (a rodada da manhã nunca foi implantada)');
+confere(ctx.motorOcupado_(false) === '', 'às 06h40 não há janela');
 AGORA = new Date('2026-11-14T15:30:00-03:00').getTime();
-confere(ctx.motorOcupado_(false) === '', 'às 15h30 também não (a rodada das 15h07 saiu)');
-AGORA = new Date('2026-11-14T22:49:00-03:00').getTime();
-confere(ctx.motorOcupado_(false) === '', 'às 22h49 ainda pode começar pedido');
-AGORA = new Date('2026-11-14T01:00:00-03:00').getTime();
-confere(ctx.motorOcupado_(false) === '', 'à 01h00 a janela já fechou');
+confere(ctx.motorOcupado_(false) === '', 'às 15h30 também não');
 AGORA = new Date('2026-11-14T10:05:00-03:00').getTime();
 props.MOTOR_REPO = 'u/sab-motor'; motorRodando = 1;
 ctx.verificarPedidos();
 confere(P(8).Status === 'na_fila' && /motor SAB rodando no GitHub/.test(P(8).Detalhe) &&
         consultas.some((u) => /repos\/u\/sab-motor\/actions\/runs/.test(u)), 'motor rodando (API do GitHub): a fila espera');
 motorRodando = 0;
+// [2026.12.11] disparo diário do motor (workflow_dispatch, modo gravar) e o gatilho das 01h
+ctx.criarGatilhoMotor(); ctx.criarGatilhoMotor();
+const gm = gatilhos.filter((t) => t.f === 'dispararMotorDiario' && !t.apagado);
+confere(gm.length === 1 && gm[0].dias === 1 && gm[0].hora === 1 && gm[0].fuso === 'America/Sao_Paulo',
+        'criarGatilhoMotor: um só gatilho diário, 01h de Brasília (rodar de novo não duplica)');
+const antesMotor = acion.length;
+respostaGitHub = 204;
+confere(ctx.dispararMotorDiario().ok, 'dispararMotorDiario: GitHub aceitou (204)');
+const am = acion[acion.length - 1];
+confere(acion.length === antesMotor + 1 && /repos\/u\/sab-motor\/actions\/workflows\/motor_05b\.yml\/dispatches$/.test(am.url) &&
+        am.corpo.ref === 'main' && am.corpo.inputs.modo === 'gravar' && /^Bearer /.test(am.aut),
+        'dispara motor_05b.yml no ramo main com modo gravar e token');
+const emailsAntes = emails.length;
+respostaGitHub = 403;
+confere(!ctx.dispararMotorDiario().ok && emails.length === emailsAntes + 1 &&
+        /disparo do motor das 01h falhou/.test(emails[emails.length - 1].subject), 'GitHub recusou (403): responsável avisado por e-mail');
+respostaGitHub = 204;
 ctx.verificarPedidos();
 confere(P(8).Status === 'enviado', 'motor parado e fora das janelas: é acionado');
 R()[3][R()[0].indexOf('ID_Pedido')] = '';

@@ -733,7 +733,9 @@ SEQ_V18S = ['v18s_ensaio', 'v18s_asset', 'v18s_testes', 'metricas_completas', 'd
             'k1k7_grade', 'k1k7_k4', 'k1k7_k2k5', 'k1k7_k3', 'k1k7_k7', 'fim_sequencia_v18s']
 # janelas do motor (Brasília), as mesmas da K19 v4: K17 e K19 não começam se a próxima cair antes do fim estimado
 SEM_VEZ_IDS = {t['id'] for t in TAREFAS if t.get('sem_vez')}
-JANELAS_MOTOR = [((5, 50), (8, 30)), ((14, 50), (16, 30)), ((22, 50), (24, 0)), ((0, 0), (0, 30))]
+# [2026.12.11] motor disparado pelo Apps Script entre 01h00 e 02h00 (o cron das 23h07 atrasava 7 a 22 h; autorizado em
+# 10/12/2026, 23h51): uma janela só, 00h50-03h30. As antigas eram [(5h50-8h30), (14h50-16h30), (22h50-24h), (0h-0h30)].
+JANELAS_MOTOR = [((0, 50), (3, 30))]
 
 # FILA_SO=id1,id2 roda só essas tarefas (ex.: num branch de teste); nesse modo a fila se chama de novo enquanto
 # faltar alguma e nunca desliga o agendamento

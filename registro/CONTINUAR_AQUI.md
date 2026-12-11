@@ -1,6 +1,12 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
 
+## ⏰ 10/12 23h58: motor passa a gravar entre 01h e 03h (Apps Script), cron vira reserva; janela do motor 00h50–03h30
+- Por quê: desde 15/11 o GitHub atrasa o cron do motor (23h07) de 7 a 22 h (mediana 8 h). Medição: arquivo do projeto `motor_horario/ATRASO_MOTOR_2026-12-11.md`. Autorizado por Adão (10/12 23h51).
+- Feito: sab-motor [PR #7](https://github.com/adaojunior0909-85/sab-motor/pull/7) (guarda do cron reserva, `run-name` com o modo); `Codigo.gs` 2026.12.11 (`dispararMotorDiario`, `criarGatilhoMotor`, `testarDisparoMotor`, `JANELAS_MOTOR` 00:50–03:30); `fila.py` `JANELAS_MOTOR = [((0, 50), (3, 30))]`. Testes ok.
+- **Falta o responsável (uma vez só):** juntar o PR #7; no GitHub App, Actions: Read and write e acesso ao sab-motor; colar o `Codigo.gs` novo, rodar `criarGatilhoMotor` (e, se quiser, `testarDisparoMotor`) e implantar nova versão. Até lá o motor segue pelo cron atrasado e a fila já respeita a janela nova.
+- Pendente fora do "pode": `rotinas/k26/K26_auditoria_final.py` ainda usa a janela antiga (22h50–01h00).
+
 ## 🔁 10/12 23h05: `m7reg_asset` corrigido (quebra na RECUO) e cadeia `m7reg_asset,m7reg_relatorio` disparada de novo
 - 34 de 46 etapas já gravadas em `SAB_SIM/M7REG_2026_ETAPAS` (FIXOS, PCT, ENT, LN); a RECUO quebrava com `int('UO')` em `construir()`. Corrigido com `mes_da_etapa()`; teste 26/26 ok e teste com Earth Engine simulado. Autorizado por Adão ("Pode", 10/12 23h00).
 - Adiantado a pedido de Adão ("Comece agora", 23h28): rodada 48695070347 cancelada; rodada 48698647835 começou às 23h31 (regra da janela do motor tirada só para ela, commit 482f0bc, e já devolvida). Faltam RECUO e M7REG_2026_01 a 11 (~30 min, uma por vez); depois `m7reg_relatorio` (`pesquisa/resultados_sab_v2/M7REG_SIM.md`). Aviso de fim ou falha: issue #25. Depois: `d38_quadro_final` à mão, com "pode" próprio.

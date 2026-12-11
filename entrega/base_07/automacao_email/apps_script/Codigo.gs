@@ -1,5 +1,12 @@
 /**
- * SAB: ENVIO DOS DADOS POR E-MAIL (Apps Script da planilha de respostas do formulário). Versão 2026.12.03
+ * SAB: ENVIO DOS DADOS POR E-MAIL (Apps Script da planilha de respostas do formulário). Versão 2026.12.11
+ * [2026.12.11] O MOTOR SAB PASSA A SER DISPARADO DAQUI, TODO DIA ENTRE 01h00 E 02h00 DE BRASÍLIA (autorizado pelo
+ *   responsável em 10/12/2026, 23h51). Desde 15/11 o GitHub atrasa o agendamento do motor (cron das 23h07) de 7 a 22 h.
+ *   dispararMotorDiario (gatilho diário das 01h, criado UMA vez por criarGatilhoMotor) chama o workflow motor_05b.yml
+ *   do MOTOR_REPO com modo=gravar; o workflow_dispatch começa no mesmo minuto. O cron do sab-motor fica só de reserva
+ *   (pula se já houve gravação nas últimas 20 h). Se o GitHub recusar o disparo, o responsável recebe um e-mail.
+ *   CONFIG.JANELAS_MOTOR passa a 00h50-03h30: nenhum pedido novo começa enquanto o motor grava.
+ *   Precisa do GitHub App com Actions: Read and write no sab-motor (antes era Read-only).
  * [2026.12.03] NOMES DAS VARIÁVEIS PELO DICIONÁRIO DO SAB (precipitação efetiva, temperatura máxima/mínima do ar,
  *   velocidade do vento a 2 m, evapotranspiração de referência, umidade volumétrica do solo...); os nomes antigos
  *   continuam aceitos (CONFIG.VARIAVEIS_ANTIGAS).
@@ -61,7 +68,7 @@
  *
  * PROPRIEDADES DO SCRIPT (Configurações do projeto > Propriedades do script), nunca no código:
  *   GITHUB_APP_ID      [2026.11.02] número do GitHub App (App ID), criado uma vez; instalado no sab-pedidos e no
- *                      sab-motor, com Contents: Read and write e Actions: Read-only
+ *                      sab-motor, com Contents: Read and write e [2026.12.11] Actions: Read and write (dispara o motor)
  *   GITHUB_APP_CHAVE   a chave privada (.pem) do App, colada inteira. Com o App, o script gera sozinho um token que vale
  *                      1 hora a cada uso: NUNCA mais é preciso trocar token. (GITHUB_APP_INSTALACAO o script grava.)
  *   GITHUB_REPO        usuario/sab-pedidos
@@ -74,7 +81,7 @@
  *
  * DEPOIS DE COLAR: rode configurar() uma vez (cria as abas Pedidos e Pedidos_Teste e os acionadores), testarApp(),
  *   testarGitHub() (simulação),
- *   testarMotor() e montarFormulario(); depois atualize o App da Web (Implantar > Gerenciar implantações > lápis >
+ *   testarMotor() e montarFormulario(); [2026.12.11] criarGatilhoMotor() uma vez (gatilho diário do motor); depois atualize o App da Web (Implantar > Gerenciar implantações > lápis >
  *   Nova versão).
  * =========================================================================================
  */
@@ -91,7 +98,11 @@ const CONFIG = {
   // Nenhum pedido NOVO começa nestas janelas (horário de Brasília). Além delas, a fila também espera se a API do
   // GitHub mostrar o motor na fila ou rodando (MOTOR_REPO).
   // [2026.11.08] motor 1x por dia às 23h07; o GitHub começa ~40 min depois (~23h47) e a rodada leva ~20 min.
-  JANELAS_MOTOR: [['22:50', '24:00'], ['00:00', '01:00']],
+  // [2026.12.11] motor disparado por dispararMotorDiario entre 01h00 e 02h00; a rodada leva 21 a 52 min (mediana 28;
+  // até 143 min quando espera pedido): janela 00h50-03h30.
+  JANELAS_MOTOR: [['00:50', '03:30']],
+  MOTOR_WORKFLOW: 'motor_05b.yml',   // [2026.12.11] workflow do motor no MOTOR_REPO (ramo main)
+  MOTOR_HORA: 1,                     // [2026.12.11] o gatilho diário roda entre 01h00 e 02h00 de Brasília
   // [2026.11.08a] Acompanhamento em sequência (ver o cabeçalho): volta rápida enquanto há pedido ativo
   RAPIDO_MIN: 1,               // minutos entre as voltas enquanto um pedido calcula ou converte
   RAPIDO_JANELA_MIN: 45,       // depois de 45 min na mesma etapa (pedido grande), as voltas ficam mais espaçadas
@@ -282,6 +293,60 @@ function testarApp() {
 }
 
 // Mostra se a fila seguraria um pedido agora (janela do motor ou motor rodando no GitHub)
+// [2026.12.11] Rodar UMA vez depois de colar: cria (ou recria) o gatilho diário do motor, entre 01h00 e 02h00.
+function criarGatilhoMotor() {
+  if (!PropertiesService.getScriptProperties().getProperty('MOTOR_REPO')) {
+    throw new Error('Falta a propriedade do script MOTOR_REPO (usuario/sab-motor).');
+  }
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'dispararMotorDiario') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('dispararMotorDiario').timeBased().everyDays(1).atHour(CONFIG.MOTOR_HORA).inTimezone(FUSO).create();
+  Logger.log('✅ Gatilho criado: dispararMotorDiario todo dia entre ' + CONFIG.MOTOR_HORA + 'h00 e ' +
+             (CONFIG.MOTOR_HORA + 1) + 'h00 de Brasília (motor ' + CONFIG.MOTOR_WORKFLOW + ', modo gravar).');
+}
+
+// [2026.12.11] Chamado pelo gatilho diário: dispara a gravação do motor no GitHub (workflow_dispatch, modo gravar).
+function dispararMotorDiario() {
+  const r = dispararMotor_('gravar');
+  Logger.log(r.ok ? '✅ Motor disparado (gravar) às ' + Utilities.formatDate(new Date(), FUSO, 'HH:mm') + '.'
+                  : '❌ GitHub respondeu ' + r.codigo + ': ' + r.texto);
+  if (!r.ok) {
+    avisarResponsavel_('SAB: o disparo do motor das 01h falhou',
+      'O GitHub recusou o disparo do motor (' + CONFIG.MOTOR_WORKFLOW + ', modo gravar): ' + r.codigo + ' ' + r.texto +
+      '\n\nA gravação de hoje fica com a reserva do agendamento do GitHub (cron), que costuma começar de manhã.' +
+      '\nSe for 403, confira se o GitHub App tem Actions: Read and write e acesso ao repositório do motor.');
+  }
+  return r;
+}
+
+// [2026.12.11] Teste opcional da permissão: dispara o motor em SIMULAÇÃO (05a, não grava nada; ~20 min no Actions).
+function testarDisparoMotor() {
+  const r = dispararMotor_('simular');
+  Logger.log(r.ok ? '✅ GitHub aceitou (204). Veja "Motor SAB (simular)" na aba Actions do sab-motor.'
+                  : '❌ GitHub respondeu ' + r.codigo + ': ' + r.texto);
+}
+
+function dispararMotor_(modo) {
+  const repo = PropertiesService.getScriptProperties().getProperty('MOTOR_REPO');
+  if (!repo) return {ok: false, codigo: 'MOTOR_REPO', texto: 'falta a propriedade do script MOTOR_REPO'};
+  let token;
+  try {
+    token = tokenGitHub_();
+  } catch (erro) {
+    return {ok: false, codigo: 'App', texto: String(erro.message || erro).slice(0, 300)};
+  }
+  const resp = UrlFetchApp.fetch('https://api.github.com/repos/' + repo + '/actions/workflows/' + CONFIG.MOTOR_WORKFLOW +
+                                 '/dispatches', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    payload: JSON.stringify({ref: 'main', inputs: {modo: modo}}),
+    headers: {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json',
+              'X-GitHub-Api-Version': '2022-11-28'}
+  });
+  if (resp.getResponseCode() === 401) CacheService.getScriptCache().remove('SAB_TOKEN_APP');   // token velho: refaz
+  return {ok: resp.getResponseCode() === 204, codigo: resp.getResponseCode(), texto: resp.getContentText().slice(0, 300)};
+}
+
 function testarMotor() {
   const repo = PropertiesService.getScriptProperties().getProperty('MOTOR_REPO');
   Logger.log('MOTOR_REPO: ' + (repo || '(não definida: só as janelas de horário seguram a fila)'));

@@ -59,20 +59,22 @@ st[SEQ[ik17 - 1]] = {'situacao': 'falhou'}
 confere(f.pode(T_['k17'], st, t9, 320)[1].endswith('corrigir e liberar antes'), 'falha no passo anterior para a cadeia')
 
 print('[janela do motor (K17 e K19)]')
-confere(f.minutos_ate_motor(t9) == 350, '9h: faltam 350 min para as 14h50')
-confere(f.minutos_ate_motor(t9.replace(hour=15)) == 0, '15h: dentro da janela')
-confere(f.minutos_ate_motor(t9.replace(hour=23, minute=30)) == 0, '23h30: dentro da janela')
-confere(f.minutos_ate_motor(t9.replace(hour=1)) == 290, '1h: faltam 290 min para as 5h50')
+# [2026.12.11] janela única 00h50-03h30 (motor disparado pelo Apps Script entre 01h e 02h)
+confere(f.minutos_ate_motor(t9) == 950, '9h: faltam 950 min para as 00h50')
+confere(f.minutos_ate_motor(t9.replace(hour=1)) == 0, '1h: dentro da janela')
+confere(f.minutos_ate_motor(t9.replace(hour=3, minute=29)) == 0, '3h29: dentro da janela')
+confere(f.minutos_ate_motor(t9.replace(hour=3, minute=30)) == 1280, '3h30: janela fechada; faltam 1280 min para as 00h50')
+confere(f.minutos_ate_motor(t9.replace(hour=23, minute=30)) == 80, '23h30: faltam 80 min para as 00h50')
 k17, k19 = T_['k17'], T_['k19']
 st = {x: {'situacao': 'ok'} for x in SEQ[:ik17 + 1]}
 st['v18e_testes'] = {'situacao': 'ok'}
-meio = t9.replace(hour=12, minute=30)                # 140 min até as 14h50
-confere(f.pode(k19, st, meio, 320)[1] == 'fora do horário (janela do motor)', 'K19 não começa às 12h30 (precisa de 180)')
-confere(f.pode(k19, st, t9.replace(hour=16, minute=40), 320)[0], 'K19 começa às 16h40')
+meio = t9.replace(hour=23, minute=0)                 # [2026.12.11] 110 min até as 00h50
+confere(f.pode(k19, st, meio, 320)[1] == 'fora do horário (janela do motor)', 'K19 não começa às 23h00 (precisa de 180)')
+confere(f.pode(k19, st, t9.replace(hour=3, minute=40), 320)[0], 'K19 começa às 03h40')
 st.pop('k17')
-confere(f.pode(k17, st, meio, 320)[0], 'K17 começa às 12h30 (precisa de 90)')
-confere(not f.pode(k17, st, t9.replace(hour=13, minute=30), 320)[0],
-        'K17 não começa às 13h30')
+confere(f.pode(k17, st, meio, 320)[0], 'K17 começa às 23h00 (precisa de 90)')
+confere(not f.pode(k17, st, t9.replace(hour=0, minute=0), 320)[0],
+        'K17 não começa à 00h00 (50 min até as 00h50; precisa de 90)')
 
 print('[gancho do encadeamento: só a linha que espera a tarefa]')
 enc = carregar('encadear_t', os.path.join(CONF, 'encadear.py'))
