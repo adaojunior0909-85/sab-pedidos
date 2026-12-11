@@ -225,3 +225,12 @@ D39 continua nela (B14).
    5. execução por partes na fila do GitHub, só depois da aprovação do D39 na rodada única (B14);
    6. gravação no Earth Engine só com o "pode gravar", depois de fechados o formato e a cota (B9).
 6. **Precisão:** pedido do responsável, citado acima. Como cumprir fica fixado em cada emenda do item 5.
+
+## Nota de auditoria (11/12/2026, ~14h30 de Brasília; nenhuma regra muda)
+- Horas: a emenda 1 foi gravada no commit 709bec3 às 11h32 e a emenda 2 no commit dd96574 às 11h46 (Brasília); os
+  cabeçalhos dizem "~11h35" e "~11h55". Vale a hora do commit.
+- Onde o texto usa os símbolos `Tmax` e `Tmin` em texto corrido, leia temperatura máxima e mínima do ar (regra 6 e
+  `registro/PADRAO_NOMES_SAB_V2.md`).
+- Item 5 da emenda 1 (armazenamento): as contas de 15,0, 59,9, 120 e 479 GB são em float32 sem compressão. O estudo
+  de gravação em inteiro de 16 bits com escala por banda está em `pesquisa/resultados_d39/ESCALA_INTEIRO.md`, só
+  como estudo; formato e cota seguem no B9.

@@ -26,12 +26,12 @@ privadas e cidadãs.
 |---|---|---|
 | Origem | portal BDMEP do INMET, cópia no Drive do responsável, pasta "SAB INMET": `BDMEP conv.zip`, id `1s9GR4uZLngqSViX4yg9kDUHmtrsTIqkA`, 92.348.663 bytes (conferido no Drive em 11/12) | `CLAUDE.md` l.69; `pesquisa/rastro/manifesto_inmet.jsonl` l.28 |
 | Cópia guardada | Release `bruto-inmet`, `INMET_BDMEP_convencionais.zip`, SHA-256 `7915d8453fcc4539…` | manifesto l.28 |
-| Data do download | arquivo criado no Drive em 29/11/2026; cópia na Release em 07/12/2026 01h12 UTC | Drive; manifesto l.28 |
+| Data do download | arquivo criado no Drive em 29/11/2026; cópia na Release em 06/12/2026 22h12 de Brasília | Drive; manifesto l.28 |
 | Licença | **não registrada no repositório** (a conferir nos termos do INMET) | — |
 | Camada | A | §2b.3 |
 | Variáveis | diário: temperatura máxima e mínima do ar, umidade relativa do ar, vento, insolação, precipitação (a radiação solar sai da insolação por Angström) | `pesquisa/decisiva_d6c_dados.py` l.1–3 |
 | Período | 1961 a 29/11/2026 | `CLAUDE.md` l.69; FONTES_E_DOWNLOADS |
-| Estações | 626 no cadastro (624 com dado mensal); 8.856.823 dias lidos pelo D23 | `pesquisa/resultados_decisiva/d6c/estacoes.csv` (626 linhas); `mensal_1961_2026.csv.gz` (291.166 linhas, 624 códigos); LOG `d23_extrair.txt` l.12 |
+| Estações | 626 no cadastro (624 códigos no arquivo mensal, 586 com ao menos um valor mensal); 8.856.823 dias lidos pelo D23 | `pesquisa/resultados_decisiva/d6c/estacoes.csv` (626 estações e o cabeçalho); `mensal_1961_2026.csv.gz` (291.166 linhas, 624 códigos); LOG `d23_extrair.txt` l.12 |
 | Metadados | código, nome, UF, latitude, longitude, altitude, região | `d6c/estacoes.csv` |
 | Forma no repositório | só o mensal (`d6c/mensal_1961_2026.csv.gz`); o diário é relido do ZIP a cada rodada | `pesquisa/d23_validacao_diaria.py` |
 | Controle já feito | faixas físicas e mínimo de horas e dias (D6) | `pesquisa/decisiva_d6.py` |
@@ -51,7 +51,7 @@ privadas e cidadãs.
 | Variáveis | horário → diário: temperatura máxima e mínima do ar, umidade relativa do ar, DPV, radiação solar, vento a 2 m, ETo, precipitação, pressão de vapor real | `pesquisa/sab_v2/d37_m1.py` l.1–9 |
 | Período | 2000 a 31/10/2026 | `pesquisa/resultados_cascata/V19R_DADOS.md` ("2026 até 31/10") |
 | Estações | 687 no cadastro com altitude; 686 com par no D37 M1; 633 com dado em 2026 | `pesquisa/dados/d24/estacoes.csv`; `pesquisa/resultados_d37/M1.md` l.5; LOG `d37_m1_dados.txt` |
-| Cache diário | `grandes/d37_m1/estacoes/<ano>.csv.gz`, feito em 07/12/2026 18h23; guardado em 11/12/2026 na Release `pacotes-2026-12-11`, pacote `d37_m1_2026-12-11.tar.gz` (108 arquivos, SHA-256 `88078375a6ad8b8d…`, igual ao do manifesto); antes estava só em artefato, fora da `pacotes-2026-12-07` | LOG `d37_m1_dados.txt`; `pesquisa/rastro/PACOTES_2026-12-11.md`; `manifesto_pacotes.jsonl` |
+| Cache diário | `grandes/d37_m1/estacoes/<ano>.csv.gz`, feito em 07/12/2026 18h23; guardado em 11/12/2026 na Release `pacotes-2026-12-11`, pacote `d37_m1_2026-12-11.tar.gz` (108 arquivos: 27 `estacoes/<ano>.csv.gz`, de 2000 a 2026, e 81 `sab/<ano>_0N.npz`; SHA-256 `88078375a6ad8b8d…`, igual ao do manifesto); antes estava só em artefato, fora da `pacotes-2026-12-07` | LOG `d37_m1_dados.txt`; `pesquisa/rastro/PACOTES_2026-12-11.md`; `manifesto_pacotes.jsonl` |
 | Controle já feito | M1: faixas físicas e ≥ 10 dias iguais (ex.: radiação fora de 0–45: 1.726 valores retirados). D38 §3: só os totais de precipitação de 2026 | `M1.md` l.5; `pesquisa/resultados_d38/QC_ESTACOES.md` |
 | Lacunas conhecidas | arquivos com "NULL" ou "F" que não foram lidos (ex.: A772 de 2026); novembro de 2026 por baixar à mão | LOG `d37_m1_dados.txt`; `V19R_DADOS.md` |
 | Aprovados e reprovados (§2b.2) | ainda não | — |
@@ -70,7 +70,7 @@ privadas e cidadãs.
 | Variáveis | só precipitação diária, com o status de cada dia (real, estimado, duvidoso, acumulado) e o nível de consistência | `d17_postos.py` |
 | Período | 1961–2026 (2026 parcial, com atraso de meses) | FONTES_E_DOWNLOADS |
 | Estações | 20.847 no inventário; 16.652 candidatos consultados; 10.408 com série | `pesquisa/dados/d17/inventario.csv`; LOG `d17_postos.txt`; lista da Release |
-| Por operador (com série / candidatos) | ANA 3.135/3.501; SPÁGUAS-SP 1.343/1.408; SUDENE 1.153/1.163; IAT-PR 732/780; FUNCEME-CE 719/728; INMET 516/604; DNOCS 503/542; AESA-PB 259/269; EMPARN-RN 141/233; CEMADEN 133/2.532; INEMA-BA 118/189; COPEL 116/130; INEA-RJ 96/169; EMAE 73/78; LIGHT 66/69; CEEE 64/99 (demais operadores com menos) | contagem desta data: inventário × lista da Release |
+| Por responsável (coluna `responsavel` do inventário; com série / candidatos) | ANA 3.135/3.501; SPÁGUAS-SP 1.343/1.408; SUDENE 1.153/1.163; IAT-PR 732/780; FUNCEME-CE 719/728; INMET 516/604; DNOCS 503/542; AESA-PB 259/269; EMPARN-RN 141/233; CEMADEN 133/2.532; INEMA-BA 118/189; COPEL 116/130; INEA-RJ 96/169; EMAE 73/78; LIGHT 66/69; CEEE 64/99 (demais operadores com menos) | contagem desta data: inventário × lista da Release |
 | Metadados | código, UF, região, latitude, longitude, responsável, operadora, início, fim. **Sem altitude** | `inventario.csv` |
 | Controle já feito | P2: faixa 0–500 mm/dia (235 valores) e sequências ≥ 10 dias iguais e ≠ 0 (3.675 valores) | `pesquisa/resultados_d37/P2.md` |
 | Aprovados e reprovados (§2b.2) | ainda não | — |
@@ -91,7 +91,7 @@ privadas e cidadãs.
 | Estações | 5.208 consultadas; 2.991 com precipitação em 2026; 2.985 usadas na V19R | LOG `v19r_baixar.txt`; `V19R_DADOS.md` |
 | Controle já feito | controle mensal da V19R (4.384 meses retirados, todas as redes juntas) | `V19R_DADOS.md` |
 | Aprovados e reprovados (§2b.2) | ainda não | — |
-| Falta para o §2b | cópia numa Release; série antes de 2026; licença; controle do §2b.2 | — |
+| Falta para o §2b | série antes de 2026; licença; controle do §2b.2 (cópia guardada na Release `pacotes-2026-12-11` em 11/12) | — |
 
 ### 1.5 Vazão (ANA e CAMELS-BR), para a fase 2 e as conferências
 | Campo | Valor | Fonte |
@@ -123,7 +123,7 @@ Baixar qualquer rede desta seção pede "pode" próprio.
 ## 3. Contagem por variável (redes já baixadas, antes do §2b.2)
 | Variável | Redes | Estações |
 |---|---|---|
-| Precipitação | INMET convencionais, INMET automáticas, ANA convencionais (com estaduais e setor elétrico), ANA telemétricas (só 2026) | 626 + 687 + 10.408 + 2.991, **com duplicatas ainda não removidas** |
+| Precipitação | INMET convencionais, INMET automáticas, ANA convencionais (com estaduais e setor elétrico), ANA telemétricas (só 2026) | 626 (cadastro) + 687 (cadastro) + 10.408 (com série) + 2.991 (com precipitação em 2026); bases diferentes, **com duplicatas ainda não removidas** |
 | Temperaturas, umidade, vento, radiação | INMET convencionais e automáticas | 626 + 687 |
 
 A contagem por região e década, antes e depois do §2b.2, entra aqui quando o controle rodar.

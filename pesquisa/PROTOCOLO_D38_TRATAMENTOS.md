@@ -306,3 +306,7 @@ os números do §1 já são conhecidos e só são citados; nenhum candidato novo
 13. **Desvios a registrar:** esta emenda vem depois do quadro final do D38; o C2 já foi lido no P2; as metades de
     conferência do P2, das bacias e do SMAP já foram vistas no D37. Por isso o teste final usa unidades novas onde elas
     existem, e o resto sai com o aviso "conferência já vista".
+
+## Nota de auditoria (11/12/2026, ~14h30 de Brasília; nenhuma regra muda)
+- A emenda 4 foi gravada no commit cc3f86c, às 10h25 de Brasília; o cabeçalho diz "~10h35". Vale a hora do commit.
+- A linha da emenda 4 no topo do `registro/SAB_V2_DECISOES.md` faltava e foi acrescentada nesta data (regra 9).

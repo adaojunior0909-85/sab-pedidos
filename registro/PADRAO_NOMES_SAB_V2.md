@@ -5,7 +5,7 @@ em resposta à pergunta "Os nomes técnicos da auditoria podem virar o padrão d
 
 Origem: auditoria de nomes técnicos, unidades e definições de 11/12/2026, feita sobre o commit cc3f86c deste
 repositório e o sab-motor (V1.7b no ramo main, V1.8 no ramo claude/tender-maxwell-6ka6dt). A auditoria tem as
-18 divergências com arquivo e linha.
+18 divergências com arquivo e linha (documento fora do repositório, no Claude Docs da conversa de 11/12).
 
 ## O que este registro decide e o que não decide
 
@@ -59,13 +59,13 @@ repositório e o sab-motor (V1.7b no ramo main, V1.8 no ramo claude/tender-maxwe
 - **Precipitação não escoada:** índice não validado, P − Qs com mínimo zero. Não é a precipitação efetiva da FAO nem
   a água que infiltrou.
 - **Escoamento subsuperficial:** no ERA5-Land, a água que drena por baixo da superfície.
-- **Temperatura da superfície:** temperatura teórica que fecha o balanço de energia da superfície (skin temperature do
+- **Temperatura da superfície:** temperatura teórica que fecha o balanço de energia da superfície (variável `skin_temperature` do
   ERA5-Land). Não é medida da folha.
 - **Transpiração da vegetação:** vem da banda evaporation_from_bare_soil_sum do ERA5-Land, que, pelo catálogo do Earth
   Engine, tem os valores da transpiração da vegetação (três componentes da evapotranspiração estão trocados). Não é a
   evapotranspiração da cultura (ETc).
 - **Evapotranspiração de referência:** ETo FAO-56 Penman-Monteith; a FAO-56 desaconselha o termo "potencial".
-- **Déficit hídrico:** ETo − ETr, no sentido do balanço de Thornthwaite e Mather; não mede estresse da planta.
+- **Déficit de evapotranspiração:** ETo − ETr, no sentido do balanço de Thornthwaite e Mather; não mede estresse da planta.
 - **Déficit de pressão de vapor do ar:** e°médio − ea (FAO-56, eq. 12 e 19), média diária, em kPa.
 - **Umidade volumétrica do solo de 0–5 cm:** no SAB_V1, camada 1 do ERA5-Land (0–7 cm) ajustada à média mensal do
   SMAP L4 de 0–5 cm.

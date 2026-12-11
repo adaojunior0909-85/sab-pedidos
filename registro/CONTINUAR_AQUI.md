@@ -1,33 +1,36 @@
-# Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
+# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~14h30 de Brasília; seções abaixo do topo podem ser mais antigas)
 
 
 
-## 📝 11/12 13h50: Release `pacotes-2026-12-11` conferida (caches do M1 e das telemétricas guardados)
-- 7 pacotes, 1,82 GB; tamanho e SHA-256 de cada um iguais na Release e no `manifesto_pacotes.jsonl`. `d37_m1`: 108 arquivos; `v19r`: 5.991 (inclui `ana_t/` e `ana_lista.csv`). Pendência da nota das 12h50 resolvida.
+## 📝 11/12 14h30: auditoria geral de 11/12 aplicada (só textos do registro e notas nos protocolos)
+- Erros corrigidos: linha da emenda 4 do D38 no topo do DECISOES; contagens do FONTES.md; tamanho dos assets; horas trocadas pela hora do commit. Nos protocolos, nota datada no fim. Nenhuma regra muda.
 
-## 📝 11/12 13h45: virada para 2027 corrigida na fila (marcas `dd/mm HH:MM` sem ano)
+## 📝 11/12 13h45: Release `pacotes-2026-12-11` conferida (caches do M1 e das telemétricas guardados)
+- 7 pacotes, 1,71 GB nos assets (1,82 GB de arquivos antes de compactar); tamanho e SHA-256 de cada um iguais na Release e no `manifesto_pacotes.jsonl`. `d37_m1`: 108 arquivos (27 `estacoes/<ano>.csv.gz` e 81 `sab/<ano>_0N.npz`); `v19r`: 5.991 (inclui `ana_t/` e `ana_lista.csv`). Pendência da nota das 12h44 resolvida.
+
+## 📝 11/12 13h43: virada para 2027 corrigida na fila (marcas `dd/mm HH:MM` sem ano)
 - `fila.py`, `encadear.py` e `estado_sab.py`; teste `python3 rotinas/conferencia/teste_virada_ano.py`. O `main` tem cópia antiga do `estado_sab.py` com a mesma linha (não mexida).
 
 ## 📝 11/12 13h25: `rastro_pacotes` liberada e disparada (Release `pacotes-2026-12-11`)
 - Guarda os caches `grandes/d37_m1/` e `grandes/v19r/` que faltavam na `pacotes-2026-12-07`. Conferir depois: `pesquisa/rastro/PACOTES_2026-12-11.md` e os assets da Release.
 - Controle do §2b.2 continua aguardando "pode".
 
-## 📝 11/12 12h50: D39 §2b, fichas das redes já baixadas em `pesquisa/resultados_d39/FONTES.md` (só leitura)
-- Baixadas: INMET convencionais (626, 1961–29/11/2026), INMET automáticas (687, 2000–31/10/2026), ANA convencionais (10.408 com série, só precipitação, sem altitude), ANA telemétricas (2.991 com precipitação, só 2026). Nenhuma passou no §2b.2.
+## 📝 11/12 12h44: D39 §2b, fichas das redes já baixadas em `pesquisa/resultados_d39/FONTES.md` (só leitura)
+- Baixadas: INMET convencionais (626, 1961–29/11/2026), INMET automáticas (687, 2000–31/10/2026), ANA convencionais (10.408 com série, só precipitação, sem altitude), ANA telemétricas (2.991 com precipitação, só 2026). Nenhuma passou ainda pelo controle do §2b.2.
 - **Pendente:** guardar numa Release os caches `grandes/d37_m1/` e `grandes/v19r/` (autorizado em 11/12 12h42, não feito: a rede da conversa da conta principal recusa o download dos artefatos). O artefato mais novo vence em 10/01/2027.
 - Próximos passos, cada um com "pode": controle do §2b.2 nas redes baixadas; baixar as redes da seção 2 do FONTES.md; INMET de novembro.
 
-## 📝 11/12 12h40: D40 (fase 2, modelo próprio de água e energia) registrado como rascunho, nada rodou
+## 📝 11/12 12h38: D40 (fase 2, modelo próprio de água e energia) registrado como rascunho, nada rodou
 - Noah-MP v5 forçado só pela grade da fase 1; reserva VIC 5 e, por pixel, o ERA5-Land calibrado. `pesquisa/PROTOCOLO_D40_MODELO_PROPRIO.md`.
 - Pendências antes de valer: §16 do D40 (itens PROPOSTA e decisões do responsável). Próximo passo da fase 2, com "pode" próprio: baixar mapas e referências com ficha (§15.2). Execução só depois da fase 1 aprovada e da rodada única (B17).
-- Fase 1 continua: o levantamento das redes (§2b do D39) aguarda "pode". Já baixadas: INMET convencionais e automáticas e ANA (Hidroweb e telemétricas de 2026), sem o controle de qualidade do §2b.2; caches diários do M1 e das telemétricas guardados na Release `pacotes-2026-12-11` (11/12 13h44).
+- Fase 1 continua: o levantamento das redes (§2b do D39) aguarda "pode". Já baixadas: INMET convencionais e automáticas e ANA (Hidroweb e telemétricas de 2026), sem o controle de qualidade do §2b.2; caches diários do M1 e das telemétricas guardados na Release `pacotes-2026-12-11` (11/12 13h44; linha atualizada às 13h45).
 
-## 📝 11/12 11h55: emenda 2 do D39 (escopo: fase 1 agora, fase 2 depois) registrada, nada rodou
-- Fase 1: 8 bandas da grade própria (P, Tmax, Tmin, UR, u₂, Rs, DPV, ETo); as outras 8 seguem do ERA5-Land calibrado. Fase 2 (solo, água e superfície por modelo próprio) só com protocolo próprio.
+## 📝 11/12 11h46: emenda 2 do D39 (escopo: fase 1 agora, fase 2 depois) registrada, nada rodou
+- Fase 1: 8 bandas da grade própria (precipitação, temperatura máxima e mínima do ar, umidade relativa do ar, velocidade do vento a 2 m, radiação solar, DPV e ETo); as outras 8 seguem do ERA5-Land calibrado. Fase 2 (solo, água e superfície por modelo próprio) só com protocolo próprio.
 - Próximo passo, com "pode" próprio: levantamento e download das redes (§2b do D39). Depois: emendas numéricas do §3, teste sintético, código. Execução só depois da rodada única (B14).
 - Pedido do responsável (11/12 11h41): "use o máximo das skills ... quero o maior nível de precisão dos dados". No chat, cada passo carrega as skills que se aplicam: sab, trabalho-seguro, organizar-dados-brutos (redes), statistical-analysis e uncertainty-and-units (métricas e unidades), geomaster (grades), od-expert (controle de qualidade), validate-data (antes de entregar), verification-before-completion, test-driven-development (código); revisão do decisor-sab antes de cada commit de protocolo.
 
-## 📝 11/12 11h35: emenda 1 do D39 (teste 0,1° × 0,05°) registrada, nada rodou
+## 📝 11/12 11h32: emenda 1 do D39 (teste 0,1° × 0,05°) registrada, nada rodou
 - `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`, emenda 1 ("Grava a emenda para testes futuros", 11/12 11h31): cada variável fica com a resolução que acertar mais na rede guardada; 0,05° só entra se melhorar com significância.
 - Armazenamento conferido: 8 bandas a 0,1° = 120 GB; a 0,05° = 479 GB (float32, sem compressão). Cota do clima-492922 não conferida (B9).
 - Escopo das fases do SAB_V2 (fase 1 base própria; fase 2 modelo de solo e água) ainda sem registro.
@@ -35,9 +38,9 @@
 ## 📝 11/12 11h15: padrão de nomes técnicos e unidades do SAB_V2 registrado
 - `registro/PADRAO_NOMES_SAB_V2.md` ("Pode registrar o padrão", 11/12 11h13): nomes e unidades das 20 variáveis do SAB_V2.
 - Só registro. Rotina de pedidos, painel e motor não mudaram; trocar os nomes no SAB_V1 precisa de outro "pode".
-- Pendentes: nomes das bandas do ativo, definição única de UR e de vento, Tmax/Tmin da previsão, e° pela FAO-56, janela da precipitação do BR-DWGD.
+- Pendentes: nomes das bandas do ativo, definição única de UR e de vento, temperatura máxima e mínima do ar na previsão, e° pela FAO-56, janela da precipitação do BR-DWGD.
 
-## 📝 11/12 10h35: emenda 4 do D38 (fase 2) registrada, nada rodou
+## 📝 11/12 10h25: emenda 4 do D38 (fase 2) registrada, nada rodou
 - `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md`, emenda 4: candidatos, verdade, divisão e aceite dos 38 "tratar individualmente" e das linhas do §4.3, §5 e §6. Autorizado por Adão (11/12 10h23, "Pode registrar").
 - Próximo: teste sintético e código de cada parte, na ordem do item 11, cada um com "pode" próprio; as partes com Earth Engine esperam a cadeia da V1.9.
 
