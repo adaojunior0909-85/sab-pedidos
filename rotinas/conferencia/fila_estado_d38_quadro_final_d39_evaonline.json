@@ -6,5 +6,10 @@
   "fim": "11/12 03:16",
   "minutos": 62,
   "codigo": 0
+ },
+ "d38_quadro_final": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "11/12 03:16"
  }
 }
