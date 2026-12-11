@@ -1,8 +1,11 @@
 {
  "v19r_tecnica": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "11/12 18:32"
+  "inicio": "11/12 18:32",
+  "fim": "11/12 18:40",
+  "minutos": 8,
+  "codigo": 0
  },
  "v19r_analise": {
   "situacao": "ok",

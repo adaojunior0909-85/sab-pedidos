@@ -61,3 +61,64 @@ Leitura: "não tratado" com pixels diferentes e a V18S fora de 0,02–porosidade
 
 **Resultado: NÃO PASSOU (parar e consertar a conta antes de qualquer gravação).**
 
+
+===== 11/12/2026 18:32 (Brasília), tentativa 1 =====
+código: commit 397b9859a76cf73737df83c9ab487029f8f4874f | earthengine-api 1.7.51 | Python 3.12.16
+   precipitação · Sul · úmido: entra μ = 0.25 no fator da V1.8
+   precipitação · Sul · úmido: fica a V1.8
+   temperatura máxima do ar: 1 células entram
+   temperatura mínima do ar: 0 células entram
+   umidade relativa do ar: 0 células entram
+   radiação solar: 0 células entram
+   velocidade do vento a 2 m: 0 células entram
+✅ teste sintético da V1.9 revista (mediana ponderada, colocação tripla, dia da ANA, candidatos, duas leituras, mês a mês, outras variáveis, FAO-56): ok
+✅ teste sintético da conferência técnica da V19R (conta do U0b, limite fora do U0b detectado, julgamento): ok
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   tratamentos aceitos: [('solo', 'Sudeste', 'menos o muito úmido'), ('solo', 'Sul', 'menos o muito úmido')]; U0b nas regiões ['Sudeste', 'Sul']; bandas que podem mudar: ['soil_moisture_0_5cm_m3_m3']
+   26_01_01: T1 maior diferença 0.00e+00; T3 pixels 70420 × 70420; amostra 4933
+   26_02_01: T1 maior diferença 0.00e+00; T3 pixels 70420 × 70420; amostra 4933
+   26_03_01: T1 maior diferença 0.00e+00; T3 pixels 70420 × 70420; amostra 4933
+   26_04_01: T1 maior diferença 0.00e+00; T3 pixels 70420 × 70420; amostra 4933
+   26_05_01: T1 maior diferença 0.00e+00; T3 pixels 70420 × 70420; amostra 4933
+   26_06_01: T1 maior diferença 0.00e+00; T3 pixels 70420 × 70420; amostra 4933
+   26_07_01: T1 maior diferença 0.00e+00; T3 pixels 70420 × 70420; amostra 4933
+   26_08_01: T1 maior diferença 0.00e+00; T3 pixels 70420 × 70420; amostra 4933
+   26_09_01: T1 maior diferença 0.00e+00; T3 pixels 70420 × 70420; amostra 4933
+   26_10_01: T1 maior diferença 0.00e+00; T3 pixels 70420 × 70420; amostra 4933
+   26_11_01: T1 maior diferença 0.00e+00; T3 pixels 70420 × 70420; amostra 4933
+# V1.9 revista (SAB_SIM/V19R): conferência técnica (11/12/2026 18:40, Brasília)
+
+Regras da emenda 12 do D35 (bandas não tratadas iguais à V18S a 0,001; a conta da tabela longe das divisas), com os limiares da técnica da V19S (≥ 99% dos pixels e ≥ 50 por grupo). Só leitura do SAB_SIM/V19R e da V18S, um dia ERA5 por mês (11 dias). Divisa = outra região a até 1° (o raio da transição suave do D26).
+
+- **T1** (bandas não tratadas iguais à V18S, ≤ 0.001; 15 bandas): ok; maior diferença 0.00e+00 % (umidade relativa do ar).
+- **T2** (umidade volumétrica do solo 0–5 cm: U0b só em Sudeste, Sul, fora do muito úmido, limitado a 0,02 e à porosidade; no resto igual à V18S a 0.001): ok.
+- **T3** (mesmo número de pixels com dado que a V18S): ok.
+
+| Região | Grupo | Divisa | Pixels | Iguais à conta | % | Diferentes com a V1.8 fora de 0,02–porosidade | Mediana V1.8 (m³/m³) | Mediana V19R (m³/m³) | Mediana de V19R − V1.8 por pixel (m³/m³) |
+|---|---|---|---|---|---|---|---|---|---|
+| Centro-Oeste | não tratado | longe | 7535 | 7535 | 100.00% | 0 | 0.1906 | 0.1906 | +0.0000 |
+| Centro-Oeste | não tratado | perto | 3157 | 3157 | 100.00% | 0 | 0.1989 | 0.1989 | +0.0000 |
+| Nordeste | não tratado | longe | 7821 | 7821 | 100.00% | 0 | 0.1095 | 0.1095 | +0.0000 |
+| Nordeste | não tratado | perto | 1947 | 1947 | 100.00% | 0 | 0.1493 | 0.1493 | +0.0000 |
+| Norte | não tratado | longe | 20053 | 20053 | 100.00% | 0 | 0.3231 | 0.3231 | +0.0000 |
+| Norte | não tratado | perto | 3410 | 3410 | 100.00% | 0 | 0.2152 | 0.2152 | +0.0000 |
+| Sudeste | não tratado | longe | 22 | 22 | 100.00% | 0 | 0.2691 | 0.2691 | +0.0000 |
+| Sudeste | tratado | longe | 4301 | 4301 | 100.00% | 0 | 0.1953 | 0.2083 | +0.0121 |
+| Sudeste | tratado | perto | 2156 | 2156 | 100.00% | 0 | 0.1662 | 0.1792 | +0.0121 |
+| Sul | não tratado | longe | 55 | 55 | 100.00% | 0 | 0.3874 | 0.3874 | +0.0000 |
+| Sul | não tratado | perto | 44 | 44 | 100.00% | 0 | 0.3949 | 0.3949 | +0.0000 |
+| Sul | tratado | longe | 3201 | 3201 | 100.00% | 0 | 0.3396 | 0.3421 | -0.0058 |
+| Sul | tratado | perto | 561 | 561 | 100.00% | 0 | 0.2982 | 0.2736 | -0.0058 |
+
+Leitura: "não tratado" com pixels diferentes e a V18S fora de 0,02–porosidade indica o limite do `sim.py` aplicado fora do U0b. "Perto" das divisas é só leitura (o U0b é pintado por estado, sem a transição suave do D26).
+
+**Resultado: PASSOU.**
+
