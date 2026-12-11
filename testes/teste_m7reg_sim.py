@@ -71,5 +71,12 @@ confere(es(('FIXOS', 'T1', 100.0), set(), 120.0), 'enviada e ainda não listada:
 confere(not es(('FIXOS', 'T1', 100.0), {'T1'}, 120.0), 'enviada e já listada: segue o passo normal')
 confere(not es(('FIXOS', 'T1', 100.0), set(), 100.0 + 601), 'não listada depois de 10 min: para de esperar')
 confere(not es(None, set(), 0.0) and not es(('FIXOS', None, 100.0), set(), 120.0), 'sem envio (ou sem id): não espera')
+# [11/12] mês da etapa: RECUO e FIXOS não têm mês (10/12 19h21 quebrou com int('UO') na etapa RECUO)
+md = M.mes_da_etapa
+confere(md('RECUO') is None and md('FIXOS') is None, 'RECUO e FIXOS: sem mês, sem erro')
+confere(all(md(n) == int(n[-2:]) and 1 <= md(n) <= 12 for n in O if n not in ('FIXOS', 'RECUO')),
+        'todas as outras etapas da ordem: mês 1 a 12 tirado do nome')
+fonte = open(M.__file__, encoding='utf-8').read()
+confere('int(nome[-2:])' not in fonte.split('def parte_asset')[1], 'parte_asset não converte mais o fim do nome direto em número')
 print(f'\n{"TUDO OK" if not falhas else f"{falhas} FALHA(S)"}')
 sys.exit(1 if falhas else 0)

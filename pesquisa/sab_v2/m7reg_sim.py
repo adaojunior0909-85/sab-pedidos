@@ -488,6 +488,13 @@ def enviada_sem_lista(ultimo, ids_listados, agora_s, prazo_s=600):
     return bool(tid) and tid not in ids_listados and agora_s - quando < prazo_s
 
 
+def mes_da_etapa(nome):
+    """[11/12] Mês (1 a 12) das etapas PCT_/ENT_/LN_/M7REG_2026_MM; None para FIXOS e RECUO (sem mês). Parte pura
+    (testada em testes/)."""
+    fim = nome[-2:]
+    return int(fim) if fim.isdigit() else None
+
+
 def parte_asset():
     ee, sp = iniciar(so_leitura=False)
     if not os.path.exists(os.path.join(PASTA, 'CONFERENCIA_PIXELS.md')) or \
@@ -511,7 +518,9 @@ def parte_asset():
         if nome == 'FIXOS':
             reg = regioes_img(ee).reproject(crs=sp.CRS, crsTransform=sp.TRANSFORM)
             return ee.Image.cat([estaticos(ee, sp).addBands(aridez(ee, sp)), uso(ee, sp, 2026), reg.toFloat()]), {}
-        m = int(nome[-2:])
+        # [11/12, "Pode"] o mês só existe nas etapas que terminam em _MM; antes esta linha vinha antes do RECUO e
+        # quebrava com int('UO') (10/12 19h21, 34 de 46 etapas gravadas). Ver mes_da_etapa().
+        m = mes_da_etapa(nome)
         if nome.startswith('PCT_'):
             cur = mes(ee, 2026, m)
             ser = [mes(ee, a, m) for a in anos]
