@@ -1,4 +1,4 @@
-# V1.9 revista: todas as regiões e variáveis, máximo de dados (D35, emenda 12; 09/12/2026 15:23, Brasília)
+# V1.9 revista: todas as regiões e variáveis, máximo de dados (D35, emenda 12; 11/12/2026 04:46, Brasília)
 
 Regras fixadas antes (emenda 12, 09/12 ~06h20). Referência: a V1.8 (no ar). Corte: 30/11/2026. Nada é gravado: os tratamentos aceitos vão ao SAB_SIM/V19R e voltam a ser conferidos antes do "pode gravar".
 

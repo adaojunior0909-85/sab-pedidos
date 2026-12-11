@@ -4,9 +4,12 @@
   "tentativas": 0
  },
  "v19r_analise": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "11/12 02:20"
+  "inicio": "11/12 02:20",
+  "fim": "11/12 04:46",
+  "minutos": 145,
+  "codigo": 0
  },
  "v19r_asset": {
   "situacao": "pendente",

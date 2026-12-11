@@ -1,4 +1,4 @@
-# V1.9 revista: todas as regiões e variáveis, máximo de dados (D35, emenda 12; 09/12/2026 15:23, Brasília)
+# V1.9 revista: todas as regiões e variáveis, máximo de dados (D35, emenda 12; 11/12/2026 04:46, Brasília)
 
 Regras fixadas antes (emenda 12, 09/12 ~06h20). Referência: a V1.8 (no ar). Corte: 30/11/2026. Nada é gravado: os tratamentos aceitos vão ao SAB_SIM/V19R e voltam a ser conferidos antes do "pode gravar".
 
@@ -158,10 +158,45 @@ Meses do CHIRPS que entraram no peso das redes (dias pareados estação × E0 ×
 | velocidade do vento a 2 m | Sul | muito úmido | 5 | — | — | não | L1: 1 estações (menos de 10) | L2: 0 estações (menos de 10) |
 | velocidade do vento a 2 m | Sul | subúmido úmido | 7 | — | — | não | L1: 1 estações (menos de 10) | L2: 1 estações (menos de 10) |
 | velocidade do vento a 2 m | Sul | úmido | 132 | V1.8 | V1.8 | não | L1: a V1.8 é a melhor na escolha | L2: a V1.8 é a melhor na escolha |
-| umidade volumétrica do solo 0–5 cm | Centro-Oeste | menos o muito úmido | — | — | — | não | L1: MAE -0.0019 (IC -0.0093 a +0.0028; 388 pontos) | L2: MAE +0.0002 (IC -0.0010 a +0.0010; 387 pontos) |
-| umidade volumétrica do solo 0–5 cm | Nordeste | menos o muito úmido | — | — | — | não | L1: MAE -0.0007 (IC -0.0022 a +0.0006; 341 pontos) | L2: MAE -0.0007 (IC -0.0030 a +0.0013; 341 pontos) |
+| umidade volumétrica do solo 0–5 cm | Centro-Oeste | menos o muito úmido | — | — | — | não | L1: MAE 0.0747 → 0.0688 m³/m³ (diferença mediana por ponto -0.0019 m³/m³; IC 95% -0.0093 a +0.0028 m³/m³; 388 pontos; p de Holm: não calculado nesta análise) | L2: MAE 0.0721 → 0.0721 m³/m³ (diferença mediana por ponto +0.0002 m³/m³; IC 95% -0.0010 a +0.0010 m³/m³; 387 pontos; p de Holm: não calculado nesta análise) |
+| umidade volumétrica do solo 0–5 cm | Nordeste | menos o muito úmido | — | — | — | não | L1: MAE 0.0405 → 0.0393 m³/m³ (diferença mediana por ponto -0.0007 m³/m³; IC 95% -0.0022 a +0.0006 m³/m³; 341 pontos; p de Holm: não calculado nesta análise) | L2: MAE 0.0436 → 0.0431 m³/m³ (diferença mediana por ponto -0.0007 m³/m³; IC 95% -0.0030 a +0.0013 m³/m³; 341 pontos; p de Holm: não calculado nesta análise) |
 | umidade volumétrica do solo 0–5 cm | Norte | todos | — | — | — | não | veto do D38 (r): fica |
-| umidade volumétrica do solo 0–5 cm | Sudeste | menos o muito úmido | — | — | — | **sim** | L1: MAE -0.0064 (IC -0.0073 a -0.0050; 225 pontos) | L2: MAE -0.0121 (IC -0.0143 a -0.0059; 225 pontos) |
-| umidade volumétrica do solo 0–5 cm | Sul | menos o muito úmido | — | — | — | **sim** | L1: MAE -0.0039 (IC -0.0055 a -0.0011; 120 pontos) | L2: MAE -0.0113 (IC -0.0120 a -0.0064; 120 pontos) |
+| umidade volumétrica do solo 0–5 cm | Sudeste | menos o muito úmido | — | — | — | **sim** | L1: MAE 0.0581 → 0.0521 m³/m³ (diferença mediana por ponto -0.0064 m³/m³; IC 95% -0.0073 a -0.0050 m³/m³; 225 pontos; p de Holm: não calculado nesta análise) | L2: MAE 0.0569 → 0.0511 m³/m³ (diferença mediana por ponto -0.0121 m³/m³; IC 95% -0.0143 a -0.0059 m³/m³; 225 pontos; p de Holm: não calculado nesta análise) |
+| umidade volumétrica do solo 0–5 cm | Sul | menos o muito úmido | — | — | — | **sim** | L1: MAE 0.0840 → 0.0796 m³/m³ (diferença mediana por ponto -0.0039 m³/m³; IC 95% -0.0055 a -0.0011 m³/m³; 120 pontos; p de Holm: não calculado nesta análise) | L2: MAE 0.0810 → 0.0762 m³/m³ (diferença mediana por ponto -0.0113 m³/m³; IC 95% -0.0120 a -0.0064 m³/m³; 120 pontos; p de Holm: não calculado nesta análise) |
+
+## Umidade do solo tratada, mês a mês e por estação do ano (regra 5; só leitura; SMAP L3 2026)
+
+| Região | Clima | Período | Pontos | SMAP (m³/m³) | V1.8 (m³/m³; viés) | Tratada (m³/m³; viés) | MAE V1.8 → tratada (m³/m³) |
+|---|---|---|---|---|---|---|---|
+| Sudeste | menos o muito úmido | 01 | 225 | 0.2356 | 0.2576 (+0.0220) | 0.2353 (-0.0002) | 0.0698 → 0.0662 |
+| Sudeste | menos o muito úmido | 02 | 225 | 0.2420 | 0.2773 (+0.0354) | 0.2474 (+0.0055) | 0.0749 → 0.0678 |
+| Sudeste | menos o muito úmido | 03 | 225 | 0.2371 | 0.2765 (+0.0394) | 0.2455 (+0.0084) | 0.0791 → 0.0711 |
+| Sudeste | menos o muito úmido | 04 | 225 | 0.1947 | 0.2300 (+0.0353) | 0.2025 (+0.0078) | 0.0719 → 0.0647 |
+| Sudeste | menos o muito úmido | 05 | 225 | 0.1777 | 0.1835 (+0.0059) | 0.1791 (+0.0015) | 0.0586 → 0.0583 |
+| Sudeste | menos o muito úmido | 06 | 225 | 0.2076 | 0.2006 (-0.0070) | 0.2126 (+0.0051) | 0.0656 → 0.0652 |
+| Sudeste | menos o muito úmido | 07 | 225 | 0.1913 | 0.1751 (-0.0163) | 0.1926 (+0.0012) | 0.0640 → 0.0616 |
+| Sudeste | menos o muito úmido | 08 | 225 | 0.1825 | 0.1476 (-0.0349) | 0.1773 (-0.0052) | 0.0633 → 0.0556 |
+| Sudeste | menos o muito úmido | 09 | 225 | 0.2343 | 0.1774 (-0.0569) | 0.2208 (-0.0135) | 0.0778 → 0.0635 |
+| Sudeste | menos o muito úmido | 10 | 225 | 0.2480 | 0.1914 (-0.0567) | 0.2489 (+0.0009) | 0.0774 → 0.0630 |
+| Sudeste | menos o muito úmido | 11 | 225 | 0.2624 | 0.2271 (-0.0353) | 0.2678 (+0.0055) | 0.0642 → 0.0609 |
+| Sudeste | menos o muito úmido | DJF | 225 | 0.2385 | 0.2667 (+0.0282) | 0.2409 (+0.0024) | 0.0722 → 0.0669 |
+| Sudeste | menos o muito úmido | MAM | 225 | 0.2034 | 0.2300 (+0.0266) | 0.2092 (+0.0058) | 0.0698 → 0.0647 |
+| Sudeste | menos o muito úmido | JJA | 225 | 0.1939 | 0.1748 (-0.0191) | 0.1944 (+0.0005) | 0.0643 → 0.0609 |
+| Sudeste | menos o muito úmido | SON | 225 | 0.2472 | 0.1969 (-0.0503) | 0.2441 (-0.0031) | 0.0736 → 0.0625 |
+| Sul | menos o muito úmido | 01 | 120 | 0.2299 | 0.3052 (+0.0753) | 0.2669 (+0.0370) | 0.1013 → 0.0819 |
+| Sul | menos o muito úmido | 02 | 120 | 0.2247 | 0.2876 (+0.0629) | 0.2457 (+0.0209) | 0.0921 → 0.0749 |
+| Sul | menos o muito úmido | 03 | 120 | 0.2275 | 0.2891 (+0.0616) | 0.2579 (+0.0304) | 0.0877 → 0.0735 |
+| Sul | menos o muito úmido | 04 | 120 | 0.2735 | 0.3063 (+0.0327) | 0.2855 (+0.0120) | 0.0854 → 0.0806 |
+| Sul | menos o muito úmido | 05 | 120 | 0.3309 | 0.3377 (+0.0067) | 0.3571 (+0.0261) | 0.0874 → 0.0903 |
+| Sul | menos o muito úmido | 06 | 121 | 0.3344 | 0.3534 (+0.0189) | 0.3904 (+0.0559) | 0.0861 → 0.0976 |
+| Sul | menos o muito úmido | 07 | 120 | 0.3785 | 0.3690 (-0.0095) | 0.3915 (+0.0131) | 0.0829 → 0.0845 |
+| Sul | menos o muito úmido | 08 | 120 | 0.3828 | 0.3747 (-0.0081) | 0.3890 (+0.0062) | 0.0964 → 0.0966 |
+| Sul | menos o muito úmido | 09 | 120 | 0.3773 | 0.3663 (-0.0110) | 0.3856 (+0.0083) | 0.0996 → 0.0997 |
+| Sul | menos o muito úmido | 10 | 120 | 0.3983 | 0.3749 (-0.0234) | 0.3677 (-0.0307) | 0.0999 → 0.0999 |
+| Sul | menos o muito úmido | 11 | 120 | 0.3514 | 0.3543 (+0.0029) | 0.3144 (-0.0371) | 0.1108 → 0.1127 |
+| Sul | menos o muito úmido | DJF | 120 | 0.2274 | 0.2966 (+0.0693) | 0.2566 (+0.0292) | 0.0968 → 0.0785 |
+| Sul | menos o muito úmido | MAM | 120 | 0.2765 | 0.3106 (+0.0342) | 0.2994 (+0.0230) | 0.0869 → 0.0813 |
+| Sul | menos o muito úmido | JJA | 121 | 0.3648 | 0.3655 (+0.0007) | 0.3903 (+0.0255) | 0.0885 → 0.0930 |
+| Sul | menos o muito úmido | SON | 120 | 0.3767 | 0.3656 (-0.0110) | 0.3584 (-0.0182) | 0.1030 → 0.1036 |
 
 Sem verdade de chão em 2026 que decida (ficam como na V1.8, com aviso): evapotranspiração real, temperaturas do solo e da folha, transpiração, umidade do solo 0–100 cm. Escoamento: refeito da precipitação nova e conferido nas bacias (guarda).
