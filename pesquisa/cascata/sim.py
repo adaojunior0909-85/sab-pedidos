@@ -384,7 +384,7 @@ PADRAO_REV = {'mu_pr': 1.0, 'c_pr': 0.0, 'garoa_t': -1.0, 'garoa_k': 1.0, 'add_t
 def revisao_img(ee, cli, terra):
     arq = os.path.join(SAIDA, 'V19R_TRATAMENTOS.json')
     j = json.load(open(arq)) if os.path.exists(arq) else {'aceitos': [], 'u0b': {}}
-    t, u = revisao_tab(j['aceitos'], j.get('u0b', {}))
+    t, u = revisao_tab(aceitos_v19r(j), j.get('u0b', {}))
     cel = celula_img(ee, cli)
     R = {}
     for k, tab in t.items():
@@ -405,7 +405,7 @@ def revisao_img(ee, cli, terra):
     for r in sorted({r for por_reg in u.values() for r in por_reg}):
         onde = onde.paint(est.filter(ee.Filter.inList('ADM1_NAME', UFS[r])), 1)
     R['u0b_onde'] = onde.where(umido, 0)
-    R['aceitos'] = j['aceitos']
+    R['aceitos'] = aceitos_v19r(j)
     return R
 
 
@@ -450,7 +450,20 @@ IDS_OK = 'v2'   # [02/12] imagens feitas depois da correção do id do dia (a E1
 
 # [11/12, autorizado pelo responsável] a V19R foi refeita com o U0b só onde entra (solo_u0b): as imagens antigas (ids = v2)
 # deixam de valer e são apagadas por apagar_antigos (só no SAB_SIM/V19R); as novas levam ids = v3_u0b
-IDS_OK_ETAPA = {'V19R': 'v3_u0b'}
+# [11/12 ~19h50, "Pode corrigir os dois" do responsável] o Sul volta à V1.8 (FORA_V19R): as imagens v3_u0b deixam de
+# valer e a V19R é refeita com ids = v4_sem_sul.
+IDS_OK_ETAPA = {'V19R': 'v4_sem_sul'}
+
+# [11/12 ~19h50] Desvio declarado da emenda 12 do D35, pedido pelo responsável ("Pode corrigir os dois", 11/12 19h50,
+# caminho conservador): o U0b do solo NÃO entra no Sul. Na conferência (V19R_DECISAO.md, SMAP L3, 124 pontos) o Sul só
+# melhorou em 1 de 8 métricas (MAE de jan–jun, p de Holm 0,036), sem veto. A V19R_TRATAMENTOS.json fica como a análise
+# saiu; o filtro vale em todo lugar que lê a lista (sim.revisao_img, sem_tratamentos e v19r.tecnica).
+FORA_V19R = (('solo', 'Sul'),)
+
+
+def aceitos_v19r(j):
+    """Os tratamentos da V19R_TRATAMENTOS.json que entram, sem os de FORA_V19R (puro; testado)."""
+    return [a for a in j.get('aceitos', []) if (a['var'], a['regiao']) not in FORA_V19R]
 
 
 def ids_ok(col):
@@ -610,7 +623,10 @@ def sem_tratamentos(etapa='V19T'):
     """[08/12, emenda 10] Sem tratamento aceito, a V19T seria igual à V19S: não roda (as tarefas seguintes também não).
     [09/12, emenda 12] O mesmo para a V19R (V19R_TRATAMENTOS.json)."""
     arq = os.path.join(SAIDA, 'V19R_TRATAMENTOS.json' if etapa == 'V19R' else 'V19_TRATAMENTOS.json')
-    return os.path.exists(arq) and not json.load(open(arq))['aceitos']
+    if not os.path.exists(arq):
+        return False
+    j = json.load(open(arq))
+    return not (aceitos_v19r(j) if etapa == 'V19R' else j['aceitos'])
 
 
 def exportar(etapa):
@@ -729,7 +745,12 @@ def sintetico():
     assert rt['mu_pr'] == {60 + cu: 0.5} and rt['c_pr'] == {20 + X_.CLIMAS.index('muito úmido'): 0.9}
     assert rt['add_tmax'] == {50 + cu: -0.4} and rt['mul_u2'] == {} and ru[1] == {'Sul': 0.05} and ru[2] == {'Sul': 0.0}
     assert 'V19R' in V18 and 'V19R' in SUAVE and FONTE_IMG['V19R'] == 'E0' and anterior('V19R') == 'V18S'
-    assert ids_ok(f'{SIM}/V19R') == 'v3_u0b' and ids_ok(f'{SIM}/V18S') == IDS_OK == ids_ok(f'{SIM}/E1')
+    j_ = {'aceitos': [{'var': 'solo', 'regiao': 'Sudeste', 'clima': 'menos o muito úmido', 'param': ['u0b', 'Sudeste']},
+                      {'var': 'solo', 'regiao': 'Sul', 'clima': 'menos o muito úmido', 'param': ['u0b', 'Sul']}]}
+    assert [a['regiao'] for a in aceitos_v19r(j_)] == ['Sudeste'], 'o Sul não entra na V19R'
+    _, u_ = revisao_tab(aceitos_v19r(j_), {'Sudeste|1': 0.01, 'Sul|1': 0.02})
+    assert set(u_[1]) == {'Sudeste'}, u_
+    assert ids_ok(f'{SIM}/V19R') == 'v4_sem_sul' and ids_ok(f'{SIM}/V18S') == IDS_OK == ids_ok(f'{SIM}/E1')
     # [11/12] U0b só onde entra: fora dele (Norte, muito úmido, regiões sem U0b) a umidade do solo fica igual à V18S,
     # mesmo abaixo de 0,02 ou acima da porosidade; onde entra, subtrai e limita a 0,02–porosidade
     class _Img:                                                              # imagem de mentira (numpy), mesmos métodos do ee.Image

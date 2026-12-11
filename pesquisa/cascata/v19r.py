@@ -1329,6 +1329,7 @@ def tecnica():
     import v19 as V19
     ee = S._ee()
     j = json.load(open(os.path.join(SAIDA, 'V19R_TRATAMENTOS.json')))
+    j['aceitos'] = S.aceitos_v19r(j)                 # [11/12 ~19h50] sem o Sul (sim.FORA_V19R), como a V19R
     t, u = S.revisao_tab(j['aceitos'], j.get('u0b', {}))
     solo = sorted({a['regiao'] for a in j['aceitos'] if a['var'] == 'solo'})
     mudam = bandas_tratadas(j['aceitos'])

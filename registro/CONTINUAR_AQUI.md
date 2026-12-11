@@ -1,5 +1,9 @@
-# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~19h30 de Brasília; seções abaixo do topo podem ser mais antigas)
+# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~20h05 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+
+## 📝 11/12 20h05: V1.9 corrigida no código (rotina diária e Sul); 4 etapas refazendo no SAB_SIM
+- Rotina diária: grava na SAB_SIM/V19RD a partir de cópia do dia feita no mesmo dia; nunca reaproveita os dias do congelamento GFS. Sul volta à V1.8 na umidade do solo (desvio declarado da emenda 12, nota no PROTOCOLO_D35).
+- Fila refaz v19r_asset, v19d_prova, v19r_conferir e v19r_tecnica (cerca de 4 h). Depois: pacote para o "pode gravar" (SAB_V1 e motor sem mudança até lá).
 
 ## 📝 11/12 19h30: nomes das bandas e unidades do SAB_V2 registrados
 - Imagem `SAB_V2_AAAA_MM`, banda `<nome>_AAAAMMDD`; 20 nomes curtos (CMIP6 quando existe); unidades FAO-56 com a CF e o fator nos metadados. Ver PADRAO_NOMES_SAB_V2 (fim) e AUDITORIA_UNIDADES_SAB_V2. Nada muda no SAB_V1.
