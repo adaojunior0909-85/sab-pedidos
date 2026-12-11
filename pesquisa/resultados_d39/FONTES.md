@@ -51,13 +51,13 @@ privadas e cidadãs.
 | Variáveis | horário → diário: temperatura máxima e mínima do ar, umidade relativa do ar, DPV, radiação solar, vento a 2 m, ETo, precipitação, pressão de vapor real | `pesquisa/sab_v2/d37_m1.py` l.1–9 |
 | Período | 2000 a 31/10/2026 | `pesquisa/resultados_cascata/V19R_DADOS.md` ("2026 até 31/10") |
 | Estações | 687 no cadastro com altitude; 686 com par no D37 M1; 633 com dado em 2026 | `pesquisa/dados/d24/estacoes.csv`; `pesquisa/resultados_d37/M1.md` l.5; LOG `d37_m1_dados.txt` |
-| Cache diário | `grandes/d37_m1/estacoes/<ano>.csv.gz`, feito em 07/12/2026 18h23; **só em artefato do GitHub Actions, fora da Release `pacotes-2026-12-07`** (conferido na lista da Release: 0 arquivos `d37_m1/`). Os artefatos `grandes-*` vencem 30 dias depois de criados; o mais novo é de 11/12/2026 e vence em 10/01/2027 (o conteúdo dele não pôde ser lido daqui) | LOG `d37_m1_dados.txt`; `pesquisa/rastro/pacotes_2026-12-07_arquivos.csv.gz` |
+| Cache diário | `grandes/d37_m1/estacoes/<ano>.csv.gz`, feito em 07/12/2026 18h23; guardado em 11/12/2026 na Release `pacotes-2026-12-11`, pacote `d37_m1_2026-12-11.tar.gz` (108 arquivos, SHA-256 `88078375a6ad8b8d…`, igual ao do manifesto); antes estava só em artefato, fora da `pacotes-2026-12-07` | LOG `d37_m1_dados.txt`; `pesquisa/rastro/PACOTES_2026-12-11.md`; `manifesto_pacotes.jsonl` |
 | Controle já feito | M1: faixas físicas e ≥ 10 dias iguais (ex.: radiação fora de 0–45: 1.726 valores retirados). D38 §3: só os totais de precipitação de 2026 | `M1.md` l.5; `pesquisa/resultados_d38/QC_ESTACOES.md` |
 | Lacunas conhecidas | arquivos com "NULL" ou "F" que não foram lidos (ex.: A772 de 2026); novembro de 2026 por baixar à mão | LOG `d37_m1_dados.txt`; `V19R_DADOS.md` |
 | Aprovados e reprovados (§2b.2) | ainda não | — |
 | Duplicatas removidas | ainda não | — |
 | Efeito na validação | ainda não | — |
-| Falta para o §2b | licença; controle do §2b.2; cache diário numa Release; novembro de 2026 | — |
+| Falta para o §2b | licença; controle do §2b.2; novembro de 2026 (cache diário guardado na Release `pacotes-2026-12-11` em 11/12) | — |
 
 ### 1.3 ANA, pluviômetros convencionais (Hidroweb, série histórica)
 | Campo | Valor | Fonte |
@@ -82,7 +82,7 @@ privadas e cidadãs.
 | Campo | Valor | Fonte |
 |---|---|---|
 | Origem | webservice da ANA, baixado pela fila (`v19r_baixar`) | FONTES_E_DOWNLOADS; `pesquisa/cascata/v19r.py` |
-| Cópia guardada | **só em artefato do GitHub Actions** (`grandes/v19r/ana_t/*.json` e `grandes/v19r/ana_lista.csv`), fora da Release `pacotes-2026-12-07` (0 arquivos `v19r/`). Os artefatos `grandes-*` vencem 30 dias depois de criados; o mais novo é de 11/12/2026 e vence em 10/01/2027 | lista da Release; artefatos do repositório |
+| Cópia guardada | Release `pacotes-2026-12-11`, pacote `v19r_2026-12-11.tar.gz` (5.991 arquivos de `grandes/v19r/`, entre eles `ana_t/*.json` e `ana_lista.csv`; SHA-256 `f35dc410c2bca24c…`, igual ao do manifesto), guardado em 11/12/2026; antes estava só em artefato | `pesquisa/rastro/PACOTES_2026-12-11.md`; `manifesto_pacotes.jsonl` |
 | Data do download | 09/12/2026 06h41 | LOG `v19r_baixar.txt` |
 | Licença | **não registrada no repositório** | — |
 | Camada | A | §2b.3 |

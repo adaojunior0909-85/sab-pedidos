@@ -2,6 +2,9 @@
 
 
 
+## 📝 11/12 13h50: Release `pacotes-2026-12-11` conferida (caches do M1 e das telemétricas guardados)
+- 7 pacotes, 1,82 GB; tamanho e SHA-256 de cada um iguais na Release e no `manifesto_pacotes.jsonl`. `d37_m1`: 108 arquivos; `v19r`: 5.991 (inclui `ana_t/` e `ana_lista.csv`). Pendência da nota das 12h50 resolvida.
+
 ## 📝 11/12 13h45: virada para 2027 corrigida na fila (marcas `dd/mm HH:MM` sem ano)
 - `fila.py`, `encadear.py` e `estado_sab.py`; teste `python3 rotinas/conferencia/teste_virada_ano.py`. O `main` tem cópia antiga do `estado_sab.py` com a mesma linha (não mexida).
 
@@ -17,7 +20,7 @@
 ## 📝 11/12 12h40: D40 (fase 2, modelo próprio de água e energia) registrado como rascunho, nada rodou
 - Noah-MP v5 forçado só pela grade da fase 1; reserva VIC 5 e, por pixel, o ERA5-Land calibrado. `pesquisa/PROTOCOLO_D40_MODELO_PROPRIO.md`.
 - Pendências antes de valer: §16 do D40 (itens PROPOSTA e decisões do responsável). Próximo passo da fase 2, com "pode" próprio: baixar mapas e referências com ficha (§15.2). Execução só depois da fase 1 aprovada e da rodada única (B17).
-- Fase 1 continua: o levantamento das redes (§2b do D39) aguarda "pode". Já baixadas: INMET convencionais e automáticas e ANA (Hidroweb e telemétricas de 2026), sem o controle de qualidade do §2b.2; caches diários do M1 e das telemétricas só em artefatos que vencem em 30 dias.
+- Fase 1 continua: o levantamento das redes (§2b do D39) aguarda "pode". Já baixadas: INMET convencionais e automáticas e ANA (Hidroweb e telemétricas de 2026), sem o controle de qualidade do §2b.2; caches diários do M1 e das telemétricas guardados na Release `pacotes-2026-12-11` (11/12 13h44).
 
 ## 📝 11/12 11h55: emenda 2 do D39 (escopo: fase 1 agora, fase 2 depois) registrada, nada rodou
 - Fase 1: 8 bandas da grade própria (P, Tmax, Tmin, UR, u₂, Rs, DPV, ETo); as outras 8 seguem do ERA5-Land calibrado. Fase 2 (solo, água e superfície por modelo próprio) só com protocolo próprio.
