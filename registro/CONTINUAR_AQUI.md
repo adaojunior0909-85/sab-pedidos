@@ -1,6 +1,11 @@
 # Para continuar numa conversa nova (topo atualizado em 02/12/2026, ~23h20 de Brasília; seções abaixo do topo podem ser mais antigas)
 
 
+## 🚀 11/12 02h14: `d38_quadro_final` e `d39_evaonline` DISPARADOS (só leitura, sem Earth Engine)
+- Autorizado por Adão (11/12 02h12). Cadeia `so=d38_quadro_final,d39_evaonline`, rodada 48719114915. As duas são `sem_vez`: não disputam o Earth Engine com a cadeia `v19r_*`.
+- Resultados: `pesquisa/resultados_d38/NAO_INFERIORIDADE.md` (D38 §1/§2 com todos os quadros do D37; reavaliar o B1) e `pesquisa/resultados_d39_evaonline/EVAONLINE.md`. LOGs em `rotinas/conferencia/logs/`.
+- Com o D37 completo e o quadro final pronto, o próximo passo é a decisão do SAB_V2 de uma vez (decisão em vigor de 07/12), com "pode" próprio.
+
 ## ⏰ 10/12 23h58: motor passa a gravar entre 01h e 03h (Apps Script), cron vira reserva; janela do motor 00h50–03h30
 - Por quê: desde 15/11 o GitHub atrasa o cron do motor (23h07) de 7 a 22 h (mediana 8 h). Medição: arquivo do projeto `motor_horario/ATRASO_MOTOR_2026-12-11.md`. Autorizado por Adão (10/12 23h51).
 - Feito: sab-motor [PR #7](https://github.com/adaojunior0909-85/sab-motor/pull/7) (guarda do cron reserva, `run-name` com o modo); `Codigo.gs` 2026.12.11 (`dispararMotorDiario`, `criarGatilhoMotor`, `testarDisparoMotor`, `JANELAS_MOTOR` 00:50–03:30); `fila.py` `JANELAS_MOTOR = [((0, 50), (3, 30))]`. Testes ok.
