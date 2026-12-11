@@ -702,3 +702,54 @@ Traceback (most recent call last):
     m = int(nome[-2:])
         ^^^^^^^^^^^^^^
 ValueError: invalid literal for int() with base 10: 'UO'
+
+===== 10/12/2026 23:31 (Brasília), tentativa 1 =====
+código: commit 323e2bc1187da3f729edcc45163ac4274ec60872 | earthengine-api 1.7.51 | Python 3.12.16
+10/12/2026 23:31: 34 de 46 etapas gravadas; enviando RECUO
+   enviado RECUO
+10/12/2026 23:32: 35 de 46 etapas gravadas; reenviando M7REG_2026_01 (tarefa antiga FAILED: Execution failed; out of memory.)
+   enviado M7REG_2026_01
+10/12/2026 23:33: 35 de 46 etapas gravadas; M7REG_2026_01 em andamento no Earth Engine
+10/12/2026 23:33: 35 de 46 etapas gravadas; M7REG_2026_01 em andamento no Earth Engine
+10/12/2026 23:34: 35 de 46 etapas gravadas; M7REG_2026_01 em andamento no Earth Engine
+10/12/2026 23:34: 36 de 46 etapas gravadas; enviando M7REG_2026_02
+   enviado M7REG_2026_02
+10/12/2026 23:35: 36 de 46 etapas gravadas; M7REG_2026_02 em andamento no Earth Engine
+10/12/2026 23:35: 36 de 46 etapas gravadas; M7REG_2026_02 em andamento no Earth Engine
+10/12/2026 23:36: 37 de 46 etapas gravadas; enviando M7REG_2026_03
+   enviado M7REG_2026_03
+10/12/2026 23:37: 37 de 46 etapas gravadas; M7REG_2026_03 em andamento no Earth Engine
+10/12/2026 23:37: 38 de 46 etapas gravadas; enviando M7REG_2026_04
+   enviado M7REG_2026_04
+10/12/2026 23:38: 39 de 46 etapas gravadas; enviando M7REG_2026_05
+   enviado M7REG_2026_05
+10/12/2026 23:39: 39 de 46 etapas gravadas; M7REG_2026_05 em andamento no Earth Engine
+10/12/2026 23:39: 40 de 46 etapas gravadas; enviando M7REG_2026_06
+   enviado M7REG_2026_06
+10/12/2026 23:40: 41 de 46 etapas gravadas; enviando M7REG_2026_07
+   enviado M7REG_2026_07
+10/12/2026 23:40: 41 de 46 etapas gravadas; M7REG_2026_07 em andamento no Earth Engine
+10/12/2026 23:41: 42 de 46 etapas gravadas; enviando M7REG_2026_08
+   enviado M7REG_2026_08
+10/12/2026 23:42: 42 de 46 etapas gravadas; M7REG_2026_08 em andamento no Earth Engine
+10/12/2026 23:42: 43 de 46 etapas gravadas; enviando M7REG_2026_09
+   enviado M7REG_2026_09
+10/12/2026 23:43: 43 de 46 etapas gravadas; M7REG_2026_09 em andamento no Earth Engine
+10/12/2026 23:43: 44 de 46 etapas gravadas; enviando M7REG_2026_10
+   enviado M7REG_2026_10
+10/12/2026 23:44: 44 de 46 etapas gravadas; M7REG_2026_10 em andamento no Earth Engine
+10/12/2026 23:44: 45 de 46 etapas gravadas; enviando M7REG_2026_11
+   enviado M7REG_2026_11
+10/12/2026 23:45: 45 de 46 etapas gravadas; M7REG_2026_11 em andamento no Earth Engine
+10/12/2026 23:46: 46 de 46 etapas gravadas; todas as etapas gravadas
+| 01 | 31741 | 13222 | 13690 | 8173 | 5376 | 72202 | 72202 | 71505 | ✅ |
+| 02 | 31741 | 13222 | 13690 | 8173 | 5376 | 72202 | 72202 | 71505 | ✅ |
+| 03 | 31741 | 13222 | 13690 | 8173 | 5376 | 72202 | 72202 | 71505 | ✅ |
+| 04 | 31741 | 13222 | 13690 | 8173 | 5376 | 72202 | 72202 | 71505 | ✅ |
+| 05 | 31741 | 13222 | 13690 | 8173 | 5376 | 72202 | 72202 | 71505 | ✅ |
+| 06 | 31741 | 13222 | 13690 | 8173 | 5376 | 72202 | 72202 | 71505 | ✅ |
+| 07 | 31741 | 13222 | 13690 | 8173 | 5376 | 72202 | 72202 | 71505 | ✅ |
+| 08 | 31741 | 13222 | 13690 | 8173 | 5376 | 72202 | 72202 | 71505 | ✅ |
+| 09 | 31741 | 13222 | 13690 | 8173 | 5376 | 72202 | 72202 | 71505 | ✅ |
+| 10 | 31741 | 13222 | 13690 | 8173 | 5376 | 72202 | 72202 | 71505 | ✅ |
+| 11 | 31741 | 13222 | 13690 | 8173 | 5376 | 72202 | 72202 | 71505 | ✅ |

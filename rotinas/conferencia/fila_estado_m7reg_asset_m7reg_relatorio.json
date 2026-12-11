@@ -1,7 +1,10 @@
 {
  "m7reg_asset": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "10/12 23:31"
+  "inicio": "10/12 23:31",
+  "fim": "10/12 23:46",
+  "minutos": 15,
+  "codigo": 0
  }
 }
