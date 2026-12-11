@@ -12,10 +12,12 @@
   "codigo": 0
  },
  "v19r_asset": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
   "inicio": "11/12 14:39",
-  "parciais": 2
+  "fim": "11/12 17:44",
+  "minutos": 185,
+  "codigo": 0
  },
  "v19r_conferir": {
   "situacao": "pendente",
