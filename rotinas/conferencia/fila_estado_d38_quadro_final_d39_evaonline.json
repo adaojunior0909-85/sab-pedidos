@@ -1,7 +1,10 @@
 {
  "d39_evaonline": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "11/12 02:15"
+  "situacao": "ok",
+  "inicio": "11/12 02:15",
+  "fim": "11/12 03:16",
+  "minutos": 62,
+  "codigo": 0
  }
 }

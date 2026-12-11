@@ -1,0 +1,392 @@
+fonte,cidade,var,arquivo,coluna,nota,dias
+NASA POWER,Alvorada_do_Gurgueia_PI,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Alvorada_do_Gurgueia_PI,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Alvorada_do_Gurgueia_PI,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Alvorada_do_Gurgueia_PI,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Alvorada_do_Gurgueia_PI,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Alvorada_do_Gurgueia_PI,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Alvorada_do_Gurgueia_PI,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Alvorada_do_Gurgueia_PI,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Alvorada_do_Gurgueia_PI,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Alvorada_do_Gurgueia_PI,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Araguaina_TO,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Araguaina_TO,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Araguaina_TO,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Araguaina_TO,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Araguaina_TO,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Araguaina_TO,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Araguaina_TO,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Araguaina_TO,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Araguaina_TO,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Araguaina_TO,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Balsas_MA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Balsas_MA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Balsas_MA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Balsas_MA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Balsas_MA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Balsas_MA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Balsas_MA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Balsas_MA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Balsas_MA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Balsas_MA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Barreiras_BA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Barreiras_BA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Barreiras_BA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Barreiras_BA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Barreiras_BA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Barreiras_BA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Barreiras_BA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Barreiras_BA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Barreiras_BA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Barreiras_BA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Bom_Jesus_PI,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Bom_Jesus_PI,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Bom_Jesus_PI,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Bom_Jesus_PI,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Bom_Jesus_PI,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Bom_Jesus_PI,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Bom_Jesus_PI,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Bom_Jesus_PI,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Bom_Jesus_PI,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Bom_Jesus_PI,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Campos_Lindos_TO,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Campos_Lindos_TO,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Campos_Lindos_TO,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Campos_Lindos_TO,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Campos_Lindos_TO,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Campos_Lindos_TO,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Campos_Lindos_TO,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Campos_Lindos_TO,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Campos_Lindos_TO,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Campos_Lindos_TO,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Carolina_MA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Carolina_MA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Carolina_MA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Carolina_MA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Carolina_MA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Carolina_MA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Carolina_MA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Carolina_MA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Carolina_MA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Carolina_MA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Corrente_PI,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Corrente_PI,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Corrente_PI,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Corrente_PI,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Corrente_PI,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Corrente_PI,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Corrente_PI,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Corrente_PI,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Corrente_PI,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Corrente_PI,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Formosa_do_Rio_Preto_BA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Formosa_do_Rio_Preto_BA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Formosa_do_Rio_Preto_BA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Formosa_do_Rio_Preto_BA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Formosa_do_Rio_Preto_BA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Formosa_do_Rio_Preto_BA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Formosa_do_Rio_Preto_BA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Formosa_do_Rio_Preto_BA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Formosa_do_Rio_Preto_BA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Formosa_do_Rio_Preto_BA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Imperatriz_MA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Imperatriz_MA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Imperatriz_MA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Imperatriz_MA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Imperatriz_MA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Imperatriz_MA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Imperatriz_MA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Imperatriz_MA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Imperatriz_MA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Imperatriz_MA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Luiz_Eduardo_Magalhaes_BA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Luiz_Eduardo_Magalhaes_BA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Luiz_Eduardo_Magalhaes_BA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Luiz_Eduardo_Magalhaes_BA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Luiz_Eduardo_Magalhaes_BA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Luiz_Eduardo_Magalhaes_BA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Luiz_Eduardo_Magalhaes_BA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Luiz_Eduardo_Magalhaes_BA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Luiz_Eduardo_Magalhaes_BA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Luiz_Eduardo_Magalhaes_BA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Pedro_Afonso_TO,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Pedro_Afonso_TO,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Pedro_Afonso_TO,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Pedro_Afonso_TO,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Pedro_Afonso_TO,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Pedro_Afonso_TO,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Pedro_Afonso_TO,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Pedro_Afonso_TO,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Pedro_Afonso_TO,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Pedro_Afonso_TO,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Piracicaba_SP,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Piracicaba_SP,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Piracicaba_SP,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Piracicaba_SP,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Piracicaba_SP,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Piracicaba_SP,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Piracicaba_SP,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Piracicaba_SP,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Piracicaba_SP,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Piracicaba_SP,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Porto_Nacional_TO,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Porto_Nacional_TO,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Porto_Nacional_TO,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Porto_Nacional_TO,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Porto_Nacional_TO,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Porto_Nacional_TO,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Porto_Nacional_TO,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Porto_Nacional_TO,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Porto_Nacional_TO,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Porto_Nacional_TO,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Sao_Desiderio_BA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Sao_Desiderio_BA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Sao_Desiderio_BA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Sao_Desiderio_BA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Sao_Desiderio_BA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Sao_Desiderio_BA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Sao_Desiderio_BA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Sao_Desiderio_BA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Sao_Desiderio_BA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Sao_Desiderio_BA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Tasso_Fragoso_MA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Tasso_Fragoso_MA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Tasso_Fragoso_MA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Tasso_Fragoso_MA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Tasso_Fragoso_MA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Tasso_Fragoso_MA,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Tasso_Fragoso_MA,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Tasso_Fragoso_MA,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Tasso_Fragoso_MA,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Tasso_Fragoso_MA,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+NASA POWER,Urucui_PI,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Urucui_PI,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Urucui_PI,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Urucui_PI,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+NASA POWER,Urucui_PI,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+Open-Meteo,Urucui_PI,tmax,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MAX,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Urucui_PI,tmin,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,T2M_MIN,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Urucui_PI,ur,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,RH2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Urucui_PI,u2,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,WS2M,fonte pelo(a) coluna de fonte,10958
+Open-Meteo,Urucui_PI,rs,EVAonline_validation_v1.0.0/data/3_combined_datasets/all_climate_data_1991_2020.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) coluna de fonte; radiação em MJ/m²/dia,10958
+EVAonline,Alvorada_do_Gurgueia_PI,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Araguaina_TO,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Balsas_MA,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Barreiras_BA,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Bom_Jesus_PI,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Campos_Lindos_TO,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Carolina_MA,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Corrente_PI,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Formosa_do_Rio_Preto_BA,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Imperatriz_MA,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Luiz_Eduardo_Magalhaes_BA,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Pedro_Afonso_TO,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Piracicaba_SP,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Porto_Nacional_TO,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Sao_Desiderio_BA,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Tasso_Fragoso_MA,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+EVAonline,Urucui_PI,eto,EVAonline_validation_v1.0.0/data/4_eto_nasa_only/ALL_CITIES_ETo_NASA_ONLY_1991_2020.csv,eto_evaonline,fonte pelo(a) coluna,10958
+Xavier (no ZIP),Alvorada_do_Gurgueia_PI,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Alvorada_do_Gurgueia_PI_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Alvorada_do_Gurgueia_PI,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Alvorada_do_Gurgueia_PI_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Alvorada_do_Gurgueia_PI,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Alvorada_do_Gurgueia_PI_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Alvorada_do_Gurgueia_PI,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Alvorada_do_Gurgueia_PI_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Alvorada_do_Gurgueia_PI,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Alvorada_do_Gurgueia_PI_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Alvorada_do_Gurgueia_PI,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Alvorada_do_Gurgueia_PI_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Araguaina_TO,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Araguaina_TO_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Araguaina_TO,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Araguaina_TO_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Araguaina_TO,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Araguaina_TO_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Araguaina_TO,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Araguaina_TO_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Araguaina_TO,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Araguaina_TO_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Araguaina_TO,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Araguaina_TO_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Balsas_MA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Balsas_MA_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Balsas_MA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Balsas_MA_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Balsas_MA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Balsas_MA_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Balsas_MA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Balsas_MA_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Balsas_MA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Balsas_MA_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Balsas_MA,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Balsas_MA_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Barreiras_BA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Barreiras_BA_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Barreiras_BA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Barreiras_BA_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Barreiras_BA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Barreiras_BA_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Barreiras_BA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Barreiras_BA_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Barreiras_BA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Barreiras_BA_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Barreiras_BA,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Barreiras_BA_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Bom_Jesus_PI,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Bom_Jesus_PI_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Bom_Jesus_PI,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Bom_Jesus_PI_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Bom_Jesus_PI,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Bom_Jesus_PI_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Bom_Jesus_PI,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Bom_Jesus_PI_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Bom_Jesus_PI,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Bom_Jesus_PI_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Bom_Jesus_PI,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Bom_Jesus_PI_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Campos_Lindos_TO,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Campos_Lindos_TO_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Campos_Lindos_TO,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Campos_Lindos_TO_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Campos_Lindos_TO,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Campos_Lindos_TO_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Campos_Lindos_TO,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Campos_Lindos_TO_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Campos_Lindos_TO,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Campos_Lindos_TO_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Campos_Lindos_TO,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Campos_Lindos_TO_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Carolina_MA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Carolina_MA_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Carolina_MA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Carolina_MA_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Carolina_MA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Carolina_MA_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Carolina_MA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Carolina_MA_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Carolina_MA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Carolina_MA_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Carolina_MA,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Carolina_MA_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Corrente_PI,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Corrente_PI_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Corrente_PI,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Corrente_PI_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Corrente_PI,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Corrente_PI_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Corrente_PI,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Corrente_PI_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Corrente_PI,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Corrente_PI_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Corrente_PI,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Corrente_PI_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Formosa_do_Rio_Preto_BA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Formosa_do_Rio_Preto_BA_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Formosa_do_Rio_Preto_BA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Formosa_do_Rio_Preto_BA_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Formosa_do_Rio_Preto_BA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Formosa_do_Rio_Preto_BA_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Formosa_do_Rio_Preto_BA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Formosa_do_Rio_Preto_BA_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Formosa_do_Rio_Preto_BA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Formosa_do_Rio_Preto_BA_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Formosa_do_Rio_Preto_BA,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Formosa_do_Rio_Preto_BA_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Imperatriz_MA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Imperatriz_MA_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Imperatriz_MA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Imperatriz_MA_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Imperatriz_MA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Imperatriz_MA_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Imperatriz_MA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Imperatriz_MA_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Imperatriz_MA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Imperatriz_MA_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Imperatriz_MA,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Imperatriz_MA_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Luiz_Eduardo_Magalhaes_BA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Luiz_Eduardo_Magalhaes_BA_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Luiz_Eduardo_Magalhaes_BA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Luiz_Eduardo_Magalhaes_BA_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Luiz_Eduardo_Magalhaes_BA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Luiz_Eduardo_Magalhaes_BA_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Luiz_Eduardo_Magalhaes_BA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Luiz_Eduardo_Magalhaes_BA_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Luiz_Eduardo_Magalhaes_BA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Luiz_Eduardo_Magalhaes_BA_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Luiz_Eduardo_Magalhaes_BA,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Luiz_Eduardo_Magalhaes_BA_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Pedro_Afonso_TO,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Pedro_Afonso_TO_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Pedro_Afonso_TO,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Pedro_Afonso_TO_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Pedro_Afonso_TO,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Pedro_Afonso_TO_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Pedro_Afonso_TO,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Pedro_Afonso_TO_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Pedro_Afonso_TO,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Pedro_Afonso_TO_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Pedro_Afonso_TO,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Pedro_Afonso_TO_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Piracicaba_SP,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Piracicaba_SP_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Piracicaba_SP,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Piracicaba_SP_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Piracicaba_SP,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Piracicaba_SP_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Piracicaba_SP,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Piracicaba_SP_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Piracicaba_SP,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Piracicaba_SP_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Piracicaba_SP,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Piracicaba_SP_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Porto_Nacional_TO,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Porto_Nacional_TO_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Porto_Nacional_TO,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Porto_Nacional_TO_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Porto_Nacional_TO,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Porto_Nacional_TO_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Porto_Nacional_TO,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Porto_Nacional_TO_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Porto_Nacional_TO,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Porto_Nacional_TO_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Porto_Nacional_TO,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Porto_Nacional_TO_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Sao_Desiderio_BA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Sao_Desiderio_BA_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Sao_Desiderio_BA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Sao_Desiderio_BA_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Sao_Desiderio_BA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Sao_Desiderio_BA_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Sao_Desiderio_BA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Sao_Desiderio_BA_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Sao_Desiderio_BA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Sao_Desiderio_BA_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Sao_Desiderio_BA,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Sao_Desiderio_BA_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Tasso_Fragoso_MA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Tasso_Fragoso_MA_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Tasso_Fragoso_MA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Tasso_Fragoso_MA_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Tasso_Fragoso_MA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Tasso_Fragoso_MA_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Tasso_Fragoso_MA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Tasso_Fragoso_MA_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Tasso_Fragoso_MA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Tasso_Fragoso_MA_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Tasso_Fragoso_MA,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Tasso_Fragoso_MA_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Urucui_PI,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Urucui_PI_eto_final.csv,T2M_MAX,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Urucui_PI,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Urucui_PI_eto_final.csv,T2M_MIN,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Urucui_PI,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Urucui_PI_eto_final.csv,RH2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Urucui_PI,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Urucui_PI_eto_final.csv,WS2M,fonte pelo(a) caminho,10958
+Xavier (no ZIP),Urucui_PI,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Urucui_PI_eto_final.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Xavier (no ZIP),Urucui_PI,eto,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/cache/Urucui_PI_eto_final.csv,et0_mm,fonte pelo(a) caminho,10958
+EVAonline,Alvorada_do_Gurgueia_PI,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Alvorada_do_Gurgueia_PI_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Alvorada_do_Gurgueia_PI,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Alvorada_do_Gurgueia_PI_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Alvorada_do_Gurgueia_PI,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Alvorada_do_Gurgueia_PI_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Alvorada_do_Gurgueia_PI,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Alvorada_do_Gurgueia_PI_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Alvorada_do_Gurgueia_PI,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Alvorada_do_Gurgueia_PI_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Araguaina_TO,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Araguaina_TO_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Araguaina_TO,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Araguaina_TO_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Araguaina_TO,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Araguaina_TO_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Araguaina_TO,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Araguaina_TO_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Araguaina_TO,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Araguaina_TO_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Balsas_MA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Balsas_MA_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Balsas_MA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Balsas_MA_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Balsas_MA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Balsas_MA_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Balsas_MA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Balsas_MA_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Balsas_MA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Balsas_MA_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Barreiras_BA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Barreiras_BA_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Barreiras_BA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Barreiras_BA_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Barreiras_BA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Barreiras_BA_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Barreiras_BA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Barreiras_BA_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Barreiras_BA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Barreiras_BA_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Bom_Jesus_PI,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Bom_Jesus_PI_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Bom_Jesus_PI,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Bom_Jesus_PI_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Bom_Jesus_PI,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Bom_Jesus_PI_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Bom_Jesus_PI,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Bom_Jesus_PI_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Bom_Jesus_PI,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Bom_Jesus_PI_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Campos_Lindos_TO,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Campos_Lindos_TO_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Campos_Lindos_TO,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Campos_Lindos_TO_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Campos_Lindos_TO,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Campos_Lindos_TO_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Campos_Lindos_TO,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Campos_Lindos_TO_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Campos_Lindos_TO,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Campos_Lindos_TO_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Carolina_MA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Carolina_MA_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Carolina_MA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Carolina_MA_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Carolina_MA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Carolina_MA_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Carolina_MA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Carolina_MA_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Carolina_MA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Carolina_MA_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Corrente_PI,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Corrente_PI_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Corrente_PI,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Corrente_PI_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Corrente_PI,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Corrente_PI_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Corrente_PI,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Corrente_PI_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Corrente_PI,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Corrente_PI_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Formosa_do_Rio_Preto_BA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Formosa_do_Rio_Preto_BA_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Formosa_do_Rio_Preto_BA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Formosa_do_Rio_Preto_BA_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Formosa_do_Rio_Preto_BA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Formosa_do_Rio_Preto_BA_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Formosa_do_Rio_Preto_BA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Formosa_do_Rio_Preto_BA_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Formosa_do_Rio_Preto_BA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Formosa_do_Rio_Preto_BA_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Imperatriz_MA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Imperatriz_MA_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Imperatriz_MA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Imperatriz_MA_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Imperatriz_MA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Imperatriz_MA_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Imperatriz_MA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Imperatriz_MA_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Imperatriz_MA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Imperatriz_MA_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Luiz_Eduardo_Magalhaes_BA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Luiz_Eduardo_Magalhaes_BA_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Luiz_Eduardo_Magalhaes_BA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Luiz_Eduardo_Magalhaes_BA_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Luiz_Eduardo_Magalhaes_BA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Luiz_Eduardo_Magalhaes_BA_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Luiz_Eduardo_Magalhaes_BA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Luiz_Eduardo_Magalhaes_BA_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Luiz_Eduardo_Magalhaes_BA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Luiz_Eduardo_Magalhaes_BA_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Pedro_Afonso_TO,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Pedro_Afonso_TO_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Pedro_Afonso_TO,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Pedro_Afonso_TO_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Pedro_Afonso_TO,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Pedro_Afonso_TO_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Pedro_Afonso_TO,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Pedro_Afonso_TO_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Pedro_Afonso_TO,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Pedro_Afonso_TO_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Piracicaba_SP,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Piracicaba_SP_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Piracicaba_SP,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Piracicaba_SP_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Piracicaba_SP,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Piracicaba_SP_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Piracicaba_SP,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Piracicaba_SP_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Piracicaba_SP,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Piracicaba_SP_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Porto_Nacional_TO,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Porto_Nacional_TO_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Porto_Nacional_TO,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Porto_Nacional_TO_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Porto_Nacional_TO,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Porto_Nacional_TO_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Porto_Nacional_TO,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Porto_Nacional_TO_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Porto_Nacional_TO,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Porto_Nacional_TO_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Sao_Desiderio_BA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Sao_Desiderio_BA_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Sao_Desiderio_BA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Sao_Desiderio_BA_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Sao_Desiderio_BA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Sao_Desiderio_BA_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Sao_Desiderio_BA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Sao_Desiderio_BA_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Sao_Desiderio_BA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Sao_Desiderio_BA_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Tasso_Fragoso_MA,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Tasso_Fragoso_MA_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Tasso_Fragoso_MA,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Tasso_Fragoso_MA_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Tasso_Fragoso_MA,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Tasso_Fragoso_MA_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Tasso_Fragoso_MA,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Tasso_Fragoso_MA_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Tasso_Fragoso_MA,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Tasso_Fragoso_MA_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+EVAonline,Urucui_PI,tmax,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Urucui_PI_FUSED.csv,T2M_MAX,fonte pelo(a) caminho,10958
+EVAonline,Urucui_PI,tmin,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Urucui_PI_FUSED.csv,T2M_MIN,fonte pelo(a) caminho,10958
+EVAonline,Urucui_PI,ur,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Urucui_PI_FUSED.csv,RH2M,fonte pelo(a) caminho,10958
+EVAonline,Urucui_PI,u2,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Urucui_PI_FUSED.csv,WS2M,fonte pelo(a) caminho,10958
+EVAonline,Urucui_PI,rs,EVAonline_validation_v1.0.0/data/6_validation_full_pipeline/xavier_validation/preprocessed/Urucui_PI_FUSED.csv,ALLSKY_SFC_SW_DWN,fonte pelo(a) caminho; radiação em MJ/m²/dia,10958
+Open-Meteo,Alvorada_do_Gurgueia_PI,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Alvorada_do_Gurgueia_PI_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Araguaina_TO,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Araguaina_TO_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Balsas_MA,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Balsas_MA_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Barreiras_BA,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Barreiras_BA_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Bom_Jesus_PI,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Bom_Jesus_PI_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Campos_Lindos_TO,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Campos_Lindos_TO_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Carolina_MA,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Carolina_MA_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Corrente_PI,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Corrente_PI_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Formosa_do_Rio_Preto_BA,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Formosa_do_Rio_Preto_BA_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Imperatriz_MA,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Imperatriz_MA_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Luiz_Eduardo_Magalhaes_BA,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Luiz_Eduardo_Magalhaes_BA_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Pedro_Afonso_TO,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Pedro_Afonso_TO_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Piracicaba_SP,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Piracicaba_SP_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Porto_Nacional_TO,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Porto_Nacional_TO_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Sao_Desiderio_BA,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Sao_Desiderio_BA_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Tasso_Fragoso_MA,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Tasso_Fragoso_MA_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
+Open-Meteo,Urucui_PI,eto,EVAonline_validation_v1.0.0/data/original_data/eto_open_meteo/Urucui_PI_OpenMeteo_ETo.csv,eto_openmeteo,fonte pelo(a) coluna,10958
