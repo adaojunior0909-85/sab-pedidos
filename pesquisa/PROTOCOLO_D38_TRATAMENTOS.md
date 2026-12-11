@@ -223,3 +223,86 @@ d. **Efeito nas decisões:** nenhum. O código já não deixa estrato pequeno ap
    Nenhuma lista de vetos muda.
 e. **Código:** a legenda e a coluna dos estratos pequenos do `d38.py` ainda dizem só "sob aviso"; o ajuste vai em commit próprio, com
    teste sintético e revisão do `decisor-sab`.
+
+## Emenda 4 (11/12/2026, ~10h35 Brasília): fase 2 (§4–§6) fixada antes de rodar
+Origem: pedido do responsável (11/12, 10h20: "vamos fazer essa comparação com todo o histórico e comparar tudo de acordo
+com o rigor estatístico e científico, e vamos deixar o V2 redondo para salvar as melhoras desde o histórico até a previsão")
+e "Pode registrar" (11/12, 10h23) para esta emenda. **Nada roda com esta emenda:** cada parte abaixo ainda pede "pode"
+próprio, teste sintético antes e um pedido do Earth Engine por vez. Escrita **depois** do `d38_quadro_final` (11/12 03h17):
+os números do §1 já são conhecidos e só são citados; nenhum candidato novo foi rodado.
+
+1. **O que entra (os 38 "tratar individualmente" do §1, mais o §4.3, o §5 e as linhas do §6 que esperavam o D37):**
+   - precipitação, histórico: P2 em 1961–1980, 1981–2000, 2001–2025 e 1961–2025 (no ano e em DJF, MAM, JJA, SON; 20 casos) e
+     P2A 1961–2025 (no ano e nas 4 estações do ano; 5 casos);
+   - precipitação, 2026: P1 SON, P2 SON e P2A 2026 (ano, DJF, MAM, JJA) (6 casos);
+   - evapotranspiração real: T4 GLEAM 1981–2000 e 2001–2018, T4 MOD16 2001–2018, T5a 1981–2000 e 2001–2018 (5 casos);
+     T5b 1980–2000 e 2001–2025 (2 casos; ver item 2);
+   - velocidade do vento a 2 m (§4.3); temperaturas máxima e mínima do ar, umidade relativa do ar, déficit de pressão de
+     vapor, radiação solar e evapotranspiração de referência (§6, depois do M1); umidade do solo 0–5 cm no Norte e no muito
+     úmido (§6); escoamento total no Nordeste e no semiárido (§6).
+
+2. **T5b não é tratamento.** O T5b pergunta se a banda de transpiração se parece com a evaporação do solo do GLEAM; não
+   testa a correção T2 (emenda 2, item g), e a transpiração não muda no SAB_V2. Os 2 casos ficam como leitura no selo de
+   confiança da transpiração, sem candidato.
+
+3. **Precipitação no histórico (25 casos).** Candidatos fixados agora, do mais simples ao mais complexo:
+   - **C0** atual (BR-DWGD);
+   - **C1** só o X7reg, ajustado de novo sobre o BR-DWGD (sem a F2w). Motivo: o BR-DWGD já é interpolado dos postos da
+     ANA, e a F2w junta de novo os mesmos postos (`registro/FALTA_SAB_V2.md` §2.1), o que pode contar o mesmo dado duas
+     vezes (Xavier et al., 2022; Maraun e Widmann, 2018);
+   - **C2** só a F2w (já lido como sensibilidade no P2: aviso de "número já visto");
+   - **C3** F2w + X7reg (o SAB_V2 testado no D37).
+   - Unidade de decisão: região × clima (mapa de aridez do D35), por período (1961–1980, 1981–2000, 2001–2025).
+   - Ajuste do X7reg do C1: 1961–1990, metade de escolha dos postos (semente 20261206, a do P2); escolha entre C0–C3 na
+     metade de escolha.
+   - **Teste final em unidades nunca usadas:** os postos do inventário da ANA (20.847) que o P2 não usou, listados com
+     SHA-256 pelo código antes de rodar; em 2001–2025 também as automáticas do INMET (P1). Estrato com menos de 10
+     unidades segue a emenda 3. Onde não houver postos novos, o resultado sai na metade de conferência do P2 com o aviso
+     "conferência já vista".
+   - Aceite: §1 com Holm e as margens da emenda 1; nenhum veto em r, ETS (1, 10, 20 mm), erro do R95p e NSE; o erro do
+     p99 não piora além da margem. Empate: ganha o mais simples (C0, C1, C2, C3, nessa ordem).
+
+4. **Precipitação de 2026 (6 casos).** Todos "pequeno" ou com a estação do ano incompleta. Sem candidato novo: os mesmos
+   testes são relidos com 2026 inteiro (dezembro fechado e o INMET de novembro baixado). **Sul:** colocação tripla
+   automáticas × ANA × SAB (§6; Roebeling et al., 2012; McColl et al., 2014); λ ∈ {0; 0,25; 0,5; 0,75; 1} escolhido pela
+   rede de menor erro na metade de escolha e conferido na outra.
+
+5. **Evapotranspiração real (5 casos).** Candidatos do §6: **T2m** (T2 só na média de cada bacia ou pixel, mantendo as
+   anomalias anuais do T0), **T2λ** (λ ∈ {0,25; 0,5; 0,75}) e T2 só onde o r não piora. Escolha nos grupos 0–4 de bacias
+   (semente 20261130 do D12); conferência nos grupos 5–9. Leitura conjunta da emenda 2 (balanço + GLEAM + MOD16 do mesmo
+   período). Aceite: o balanço melhora ou fica não inferior e nenhum veto no Brasil no T4 ou no T5a (KGE, r). Aviso: as
+   bacias de conferência já foram vistas no D37.
+
+6. **Velocidade do vento a 2 m (§4.3).** RHtests e HOMER com série de referência, metadados de troca de anemômetro quando
+   houver, e a queda de longo prazo separada do degrau. Aceite do §4.2 na metade de conferência (o degrau cai e o r das
+   anomalias não piora). Se os dois métodos discordarem no sinal, fica sem correção.
+
+7. **Variáveis do ar do M1 (§6).** Correção por região × mês só onde o M1 (automáticas, 2000–2025) mostrar |viés mediano|
+   acima da margem do D38 com IC por blocos sem o zero. Modelo mais simples primeiro: viés constante por região × mês;
+   quantis só se o simples falhar (D37, emenda 7B). Ajuste em metade das estações (sorteio por região); teste final na
+   outra metade e em anos inteiros não usados no ajuste (2000–2012 × 2013–2025, nos dois sentidos). **Antes de 2000**
+   (sem verdade independente) a correção só vale se o viés for o mesmo nas duas metades do tempo (IC sobrepostos) e o D10
+   não mostrar degrau em 2000; senão a variável fica como está antes de 2000, com aviso.
+
+8. **Umidade do solo 0–5 cm, Norte e muito úmido (§6).** **U0bc** (região × clima × mês) e casamento de distribuições
+   (Reichle e Koster, 2004). Escolha no SMAP 2024–2025 (metade de escolha); teste no SMAP 2015–2023 (metade de
+   conferência) e na colocação tripla SMAP × GLDAS × SAB. Aceite: sem veto no r nem no r das anomalias.
+
+9. **Escoamento total, Nordeste e semiárido (§6).** Sem candidato novo: M7reg e M0 relidos na série mensal das bacias do
+   Nordeste (B1, 2019–2025), com o §1.
+
+10. **Regras comuns:** teste sintético antes de cada parte; IC 95% por blocos de 2° (2.000 sorteios, semente 20261211);
+    Holm por família (teste × período × métrica sobre os estratos); nomes do dicionário com valor e diferença; com e sem
+    as estações suspeitas do §3; regras físicas do D1 e balanço; degraus no tempo (D28) e nas divisas (D26) em tudo o que
+    muda a grade.
+
+11. **Ordem e Earth Engine:** T5b (leitura) → variáveis do ar (pares do M1) → evapotranspiração real → precipitação no
+    histórico → vento → umidade do solo → escoamento → 2026 relido no ano inteiro. Cada código diz se usa o Earth Engine;
+    os que usam esperam a cadeia da V1.9 terminar e vão um por vez.
+
+12. **Decisão:** o quadro do D38 é refeito com a fase 2 e o responsável decide o SAB_V2 de uma vez (decisão de 07/12).
+    Gravar continua pedindo o "pode gravar".
+
+13. **Desvios a registrar:** esta emenda vem depois do quadro final do D38; o C2 já foi lido no P2; as metades de
+    conferência do P2, das bacias e do SMAP já foram vistas no D37. Por isso o teste final usa unidades novas onde elas
+    existem, e o resto sai com o aviso "conferência já vista".

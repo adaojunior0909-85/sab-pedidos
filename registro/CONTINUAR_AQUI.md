@@ -2,6 +2,11 @@
 
 
 
+## 📝 11/12 10h35: emenda 4 do D38 (fase 2) registrada, nada rodou
+- `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md`, emenda 4: candidatos, verdade, divisão e aceite dos 38 "tratar individualmente" e das linhas do §4.3, §5 e §6. Autorizado por Adão (11/12 10h23, "Pode registrar").
+- Próximo: teste sintético e código de cada parte, na ordem do item 11, cada um com "pode" próprio; as partes com Earth Engine esperam a cadeia da V1.9.
+
+
 ## 📝 11/12 09h45: registro corrigido, a V1.8 não tem radiação Norte × 0,941
 - `registro/SAB_VERSOES_V1_A_V2_2026-12-07.md` corrigido (λ = 0 no `DECISAO_V18.md`); nota datada no fim do arquivo lista onde a mesma premissa aparece (emenda 12 do D35, `v19r.py` l.51, `SAB_V2_DECISOES.md` l.62, `VISAO_GERAL_VERSOES_2026-12-04.md` l.14), sem mexer neles. Resultado da V1.9 não muda. Autorizado por Adão (11/12 09h39). Ver auditoria.
 - `v19r_asset` terminou "pendente" às 09h41 (o tempo do job acabou esperando a vez, uma exportação por vez) e a fila o recomeçou às 09h42.
