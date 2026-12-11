@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 11/12/2026 14:38, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 11/12/2026 16:12, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -106,6 +106,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d38_qc | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §3: 22 reprovadas; resultado em pesquisa/resultados_d38/QC_ESTACOES.md |
 | d38_quadro | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §1: 14 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
 | d38_quadro_final | `d38_quadro_final_d39_evaonline` | ✅ ok | 11/12 03:16 | ✅ D38 §1: 77 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
+| d39_cota_ee | `d39_cota_ee` | ✅ ok | 11/12 16:11 | / vpd / `{"type": "PixelType", "precision": "float"}` / |
 | d39_evaonline | `d38_quadro_final_d39_evaonline` | ✅ ok | 11/12 03:16 | ✅ D39 EVAonline: comparação pronta |
 | d9_auditoria | `d9_auditoria` | ✅ ok | 30/11 03:49 | Não. No ERA5-Land, o escoamento de cada pixel nasce só da chuva que cai **nele mesmo** (o que não infiltra ou transborda do solo). O modelo  |
 | d9_extrair | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | Anos prontos: 38 |
@@ -181,7 +182,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 | v19d_prova | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ⌛ pendente | — |  |
 | v19r_analise | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ✅ ok | 11/12 04:46 | Sem verdade de chão em 2026 que decida (ficam como na V1.8, com aviso): evapotranspiração real, temperaturas do solo e da folha, transpiraçã |
-| v19r_asset | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ⌛ pendente | 11/12 14:38 | [uma por vez] o tempo deste job acabou esperando a vez; a fila retoma. |
+| v19r_asset | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ⏳ rodando | — | [uma por vez] o tempo deste job acabou esperando a vez; a fila retoma. |
 | v19r_baixar | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 09/12 08:31 | D17: 2036 pluviômetros da ANA com ≥ 120 dias em 2026 (status 1) |
 | v19r_conferir | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 10/12 03:52 | / L2 / Brasil / SMAP L3 / r /  / 1808 / 0.6976 / 0.7156 / +0.0000 / -0.0000 a +0.0000 / 1.000 / nao_inferior / |
 | v19r_ensaio | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 09/12 15:27 | ✅ ensaio da cascata: V19R exportam com dados reais |
@@ -193,4 +194,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v19s_tecnica | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 04:51 | **Resultado: PASSOU.** |
 | v19s_testes | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 05:03 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 3, que pioram 14; o pior: bacia urug |
 
-**Em aberto:** d23b_refazer (pendente), k16 (pendente), resolucao_modis (pendente), v19d_prova (pendente), v19r_asset (pendente).
+**Em aberto:** d23b_refazer (pendente), k16 (pendente), resolucao_modis (pendente), v19d_prova (pendente), v19r_asset (rodando).
