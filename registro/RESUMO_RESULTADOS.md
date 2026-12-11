@@ -1,6 +1,6 @@
 # Resumo de todos os resultados (gerado sozinho a cada 3 h; só leitura)
 
-Atualizado em 10/12/2026 23:04 (Brasília). Cada linha é a seção "Decisão" de um arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.
+Atualizado em 11/12/2026 03:17 (Brasília). Cada linha é a seção "Decisão" de um arquivo de resultado, pela regra fixada antes de rodar. Detalhes no arquivo de cada linha.
 
 | Teste | Arquivo | Decisão |
 |---|---|---|
@@ -30,7 +30,7 @@ Atualizado em 10/12/2026 23:04 (Brasília). Cada linha é a seção "Decisão" d
 | D29 | `pesquisa/resultados_d29/INCERTEZA.md` | **6 de 12 diferenças são estatisticamente seguras** (IC 95% de um lado só, depois de Holm). As outras estão dentro do acaso: a decisão delas vale pela regra, mas deve ser dita com essa ressalva. |
 | D30 | `pesquisa/resultados_d30/CONTINUO.md` | - precipitação: **fica o fator por região** (Brasil 25.2% → 28.8% (precisa cair 10%)). - radiação solar: **o fator contínuo substitui o fator por região.** - velocidade do vento a 2 m: **fica o fator por região** (Brasil 38.2% → 38.6% (precisa cair 10%); Centro-Oeste: 61.4% → 65.0%; Norte: 38.2% → 42.6%). |
 | D32 | `pesquisa/resultados_d32/SUL_ANA.md` | **A V1.8 se confirma no Sul** (nenhuma das duas medidas piora mais de 3 pontos). |
-| D38 | `pesquisa/resultados_d38/NAO_INFERIORIDADE.md` | / Variável / Teste / Período / Decisão (margem do protocolo) / Margem × 0,5 / Margem × 2 / Métrica principal no Brasil / Estratos com veto (tratamento individual) / /---/---/---/---/---/---/---/---/ / escoamento total / B3 / 1981–2000 / **executar** / executar / executar / /viés/ %: 35.950 → 13.501 (-22.450; IC -27.459 a -18.240; p Holm 0.011) = melhora / — / / escoamento total / B3 / 2001–2018 /  |
+| D38 | `pesquisa/resultados_d38/NAO_INFERIORIDADE.md` | / Variável / Fonte / Teste / Período / Decisão (margem do protocolo) / Margem × 0,5 / Margem × 2 / Com BH (leitura) / Métrica principal no Brasil / Estratos com veto (tratamento individual) / Estratos pequenos sob aviso (< 10 unidades: região segue o clima de cada pixel; clima segue o Brasil) / /---/---/---/---/---/---/---/---/---/---/---/ / escoamento total / B5_quadro.csv / B5 atual→S0 / — / **e |
 | D9 | `pesquisa/resultados_d9/RESULTADOS.md` | **E3 coef. do SAB × chuva**: elegível e com a maior mediana do KGE em 1981-2018 (0.35; E0 0.31). Entra na V1.8 (2026 e previsão) e no SAB_V2 (1961 em diante), com as auditorias e o OK do responsável (PLANO_SAB_V2.md). |
 | D9B | `pesquisa/resultados_d9b/RESULTADOS_A.md` | Entre as duas faixas da regra (72% encharcado, 11% seco/normal): **o E3 fica**, e o caso vai ao responsável com estes números. |
 | DECISIVA | `pesquisa/resultados_decisiva/DECISAO_FINAL.md` | / O quê / Decisão / /---/---/ / Histórico 2020–2025 (chuva) / **manter o BR-DWGD**; o ajuste do M5 na chuva 2021–25 NÃO deve ser aplicado / / 2026 (dias ERA5) / **a V1.8 (C3) está na direção certa**: ela leva o ERA5-Land ao nível do BR-DWGD, que concorda com os pluviômetros; o C3G (que passou na leva 1) é a versão melhorada / / Previsão (matriz do GFS 2021–2025) / **manter**: a calibração foi feit |

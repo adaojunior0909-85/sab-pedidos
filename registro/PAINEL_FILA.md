@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 10/12/2026 23:04, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 11/12/2026 03:17, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -105,6 +105,8 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d37_u_tarde | `d37_u_pm_d37_u_tarde` | ✅ ok | 09/12 15:44 | ✅ U: tarde do SMAP analisada |
 | d38_qc | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §3: 22 reprovadas; resultado em pesquisa/resultados_d38/QC_ESTACOES.md |
 | d38_quadro | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §1: 14 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
+| d38_quadro_final | `d38_quadro_final_d39_evaonline` | ✅ ok | 11/12 03:16 | ✅ D38 §1: 77 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
+| d39_evaonline | `d38_quadro_final_d39_evaonline` | ✅ ok | 11/12 03:16 | ✅ D39 EVAonline: comparação pronta |
 | d9_auditoria | `d9_auditoria` | ✅ ok | 30/11 03:49 | Não. No ERA5-Land, o escoamento de cada pixel nasce só da chuva que cai **nele mesmo** (o que não infiltra ou transborda do solo). O modelo  |
 | d9_extrair | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | Anos prontos: 38 |
 | d9_metricas | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | **E3 coef. do SAB × chuva**: elegível e com a maior mediana do KGE em 1981-2018 (0.35; E0 0.31). Entra na V1.8 (2026 e previsão) e no SAB_V2 |
@@ -141,8 +143,9 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | k26_rodada3 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:05 | } |
 | k26_rodada4 | `k26_rodada1_k26_rodada2_k26_rodada3_k26_rodada4` | ✅ ok | 01/12 10:16 | } |
 | m2_pixels | `solo_degrau_2015_sab_v2_tratamento_m2_sab_v2_tratamentos_fx_m2_pixels` | ✅ ok | 04/12 06:41 | **Não passa em alguma conferência: vai ao responsável com esta tabela.** |
-| m7reg_asset | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ❌ falhou | 08/12 16:32 | ValueError: invalid literal for int() with base 10: 'UO' |
+| m7reg_asset | `m7reg_asset_m7reg_relatorio` | ✅ ok | 10/12 23:46 | / 11 / 31741 / 13222 / 13690 / 8173 / 5376 / 72202 / 72202 / 71505 / ✅ / |
 | m7reg_conferir | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ✅ ok | 06/12 19:53 | **Passa: pode gravar o asset no SAB_SIM.** |
+| m7reg_relatorio | `m7reg_asset_m7reg_relatorio` | ✅ ok | 10/12 23:47 | / Sul / M2g / 87.6 / 84.5 / -3.6% / 0% / |
 | m7reg_sonda | `m7reg_sonda_m7reg_conferir_m7reg_asset_m7reg_relatorio` | ✅ ok | 04/12 21:40 | sonda: árvore 0,37 -> 0.37; conjunto [1; 3; 3,5] -> 2.5; [0,37; 0,5] -> 0.435: modo media |
 | metricas_completas | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 18:42 | / Precipitação (ANA telemétricas no Sul (independente); mm) / mensal / Brasil / V18E / 45 / 346 / +5.8% / 15.5% / 70.08 / 101.45 / 100.99 /  |
 | multifonte_chuva | `multifonte_chuva` | ✅ ok | 26/11 05:53 | / 1981-1990 / Norte / -1.0 / 0.96 / - / -2.8 / 0.93 / +3.7 / 0.87 / |
@@ -176,7 +179,8 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_asset | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:16 | ✅ V18S (V1.8 estratificada com transição suave nas divisas (D26: fator médio num disco de 1°)): 350 dias no projects/clima-492922/assets/SAB |
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
-| v19r_analise | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 09/12 15:23 | Sem verdade de chão em 2026 que decida (ficam como na V1.8, com aviso): evapotranspiração real, temperaturas do solo e da folha, transpiraçã |
+| v19d_prova | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ⌛ pendente | — |  |
+| v19r_analise | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ⏳ rodando | — | Sem verdade de chão em 2026 que decida (ficam como na V1.8, com aviso): evapotranspiração real, temperaturas do solo e da folha, transpiraçã |
 | v19r_asset | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 10/12 03:14 | ✅ V19R (V1.9 revista: V1.8 com os tratamentos por célula região × clima de todas as variáveis (D35, emenda 12)): 350 dias no projects/clima- |
 | v19r_baixar | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 09/12 08:31 | D17: 2036 pluviômetros da ANA com ≥ 120 dias em 2026 (status 1) |
 | v19r_conferir | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 10/12 03:52 | / L2 / Brasil / SMAP L3 / r /  / 1808 / 0.6976 / 0.7156 / +0.0000 / -0.0000 a +0.0000 / 1.000 / nao_inferior / |
@@ -189,4 +193,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v19s_tecnica | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 04:51 | **Resultado: PASSOU.** |
 | v19s_testes | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 05:03 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 3, que pioram 14; o pior: bacia urug |
 
-**Em aberto:** d23b_refazer (pendente), k16 (pendente), m7reg_asset (falhou), resolucao_modis (pendente).
+**Em aberto:** d23b_refazer (pendente), k16 (pendente), resolucao_modis (pendente), v19d_prova (pendente), v19r_analise (rodando).
