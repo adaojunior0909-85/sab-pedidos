@@ -317,7 +317,7 @@ Formato e cota do `clima-492922` seguem no B9. A cota não foi conferida.
 6. Contra qual precipitação vale a E3 nos pixels que ficam com o ERA5-Land calibrado (emenda 2 do D39, item 4;
    decisão própria, fora do D40).
 
-## Nota de auditoria (11/12/2026, ~14h30 de Brasília; nenhuma regra muda)
+## Nota de auditoria (11/12/2026, ~14h17 de Brasília; nenhuma regra muda)
 - §13, item 5: "cerca de 360 GB por variável" é o retângulo de 394 × 394 células (359 GB, float32, 24.106 dias ×
   24 h); só nas 70.982 células com valor (§13, item 3) seriam cerca de 164 GB.
 - Onde o texto usa os símbolos `Tmax` e `Tmin` em texto corrido, leia temperatura máxima e mínima do ar (regra 6).

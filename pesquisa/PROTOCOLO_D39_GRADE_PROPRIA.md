@@ -226,7 +226,7 @@ D39 continua nela (B14).
    6. gravação no Earth Engine só com o "pode gravar", depois de fechados o formato e a cota (B9).
 6. **Precisão:** pedido do responsável, citado acima. Como cumprir fica fixado em cada emenda do item 5.
 
-## Nota de auditoria (11/12/2026, ~14h30 de Brasília; nenhuma regra muda)
+## Nota de auditoria (11/12/2026, ~14h17 de Brasília; nenhuma regra muda)
 - Horas: a emenda 1 foi gravada no commit 709bec3 às 11h32 e a emenda 2 no commit dd96574 às 11h46 (Brasília); os
   cabeçalhos dizem "~11h35" e "~11h55". Vale a hora do commit.
 - Onde o texto usa os símbolos `Tmax` e `Tmin` em texto corrido, leia temperatura máxima e mínima do ar (regra 6 e

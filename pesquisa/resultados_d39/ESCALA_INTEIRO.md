@@ -38,7 +38,7 @@ OMM e mais de 100 vezes abaixo do erro de interpolação do próprio BR-DWGD.
 
 > **Lido em 11/12 ~16h11 (`COTA_EE.md`, tarefa `d39_cota_ee`):** o limite do `clima-492922` é de **50.000 assets**, não 10.000, e as imagens das coleções contam nele. Detalhes na nota do fim.
 
-> **Não confirmado (revisão do decisor-sab, 11/12):** o próprio SAB_V1 tem 24.050 imagens diárias de 16 bandas no mesmo projeto `clima-492922` (auditoria de 22/10, `registro/drive_colab_2026-12-03/auditoria_A3_2026-10-22__Untitled16.ipynb`). Ou as imagens de uma coleção não contam nesse limite, ou o limite é outro. O agrupamento de dias por imagem fica em aberto até a leitura da cota e da ocupação do projeto no Earth Engine (pede "pode" próprio).
+> **Não confirmado (revisão do decisor-sab, 11/12):** o próprio SAB_V1 tem 24.050 imagens diárias de 16 bandas no mesmo projeto `clima-492922` (auditoria de 22/10, `registro/drive_colab_2026-12-03/auditoria_A3_2026-10-22__Untitled16.ipynb`). Ou as imagens de uma coleção não contam nesse limite, ou o limite é outro. O agrupamento de dias por imagem fica em aberto até a leitura da cota e da ocupação do projeto no Earth Engine (pede "pode" próprio). *(Lida em 11/12: ver o ponteiro acima e a nota do fim.)*
 
 - Com uma imagem por dia, os 24.106 dias de 1961–2026 passam desse limite numa coleção só.
 - O SAB_V2 precisaria juntar vários dias por imagem: um mês por imagem dá 792 imagens com as 8 bandas da fase 1 (com as 16 bandas: 792 e 1.056); um ano por variável dá 528.
@@ -95,7 +95,7 @@ linhas 1014–1037, e `entrega/base_07/03_matriz_gfs_v2_1.py`, linhas 207–217.
   | ET | 0 | 0,051181102 |
 
 - Os deslocamentos de RH, Rs, U2 e ET (0) diferem dos que o SAB usa (−1 passo; −0,057 no Rs). A diferença é de um passo
-  de quantização na umidade relativa, no vento a 2 m e na evapotranspiração de referência (0,39 % de UR, 0,06 m s⁻¹
+  de quantização na umidade relativa, no vento a 2 m e na evapotranspiração de referência (0,39 % de umidade relativa do ar, 0,06 m s⁻¹
   e 0,05 mm); no Rs é de 0,057 MJ m⁻², cerca de 1/3 do passo de 0,157 MJ m⁻².
 - Essa versão vai só até 2020/2022.
 - O SAB lê o asset do autor, e não o do sat-io.
@@ -103,7 +103,7 @@ linhas 1014–1037, e `entrega/base_07/03_matriz_gfs_v2_1.py`, linhas 207–217.
 **Duas lições do BR-DWGD para o SAB_V2:**
 
 - A base de referência atual já é quantizada, e de forma grosseira em 4 variáveis (8 bits). Com as escalas propostas
-  no §3, o SAB_V2 em 16 bits fica de 5 a 40 vezes mais fino que o BR-DWGD em UR, ETo, Rs e u2.
+  no §3, o SAB_V2 em 16 bits fica de 5 a 40 vezes mais fino que o BR-DWGD em umidade relativa do ar, ETo, Rs e u2.
 - A codificação do BR-DWGD corta a precipitação em 450 mm d⁻¹, que também é o limite do controle de qualidade do autor.
   O SAB_V2 não deve herdar esse teto (§3).
 
@@ -114,7 +114,7 @@ linhas 1014–1037, e `entrega/base_07/03_matriz_gfs_v2_1.py`, linhas 207–217.
 - **Erro máximo:** meia escala, no máximo 1/10 da resolução de registro da OMM (WMO-No. 8, Anexo 1.A) e muito abaixo
   da incerteza.
 - **Faixa:** o máximo representável fica com margem de pelo menos 1,8× sobre o máximo plausível no Brasil (1,87× na precipitação e no escoamento superficial: 1.310,68 ÷ 700).
-- **Deslocamento 0:** o zero é exato e o inteiro bruto se lê de cabeça. Por exemplo, Tmax 2534 = 25,34 °C.
+- **Deslocamento 0:** o zero é exato e o inteiro bruto se lê de cabeça. Por exemplo, temperatura máxima do ar 2534 = 25,34 °C.
 - **Unidade:** a do `registro/PADRAO_NOMES_SAB_V2.md`. Decodificado, o valor já sai na unidade do padrão, sem nenhuma
   conversão.
 - **Tipo:** `uint16` para o que nunca é negativo e `int16` para o que pode ser.
@@ -136,7 +136,7 @@ linhas 1014–1037, e `entrega/base_07/03_matriz_gfs_v2_1.py`, linhas 207–217.
 | 11 | Umidade relativa do ar (%) | uint16 | 0,01 | 0 | 0 a 655,34 | 0 a 100 | 65535 | 0,005 % | 1 % / 3 % | 6,90 % | 1/600 |
 | 12 | Velocidade do vento a 2 m (m s⁻¹) | uint16 | 0,01 | 0 | 0 a 655,34 | 0 a 25 | 65535 | 0,005 m s⁻¹ | 0,5 m s⁻¹ até 5; 10 % acima | 0,85 m s⁻¹ | 1/100 |
 | 13 | Radiação solar global (MJ m⁻² d⁻¹) | uint16 | 0,01 | 0 | 0 a 655,34 | 0 a 45 (Ra < 44) | 65535 | 0,005 MJ m⁻² d⁻¹ | 2 % / 5 % do total diário (≈ 1 MJ a 20 MJ) | 2,81 MJ m⁻² | ~1/200 |
-| 14 | Déficit de pressão de vapor do ar (kPa) | uint16 | 0,001 | 0 | 0 a 65,534 | 0 a ~8 | 65535 | 0,0005 kPa | derivada: ≈ 0,10 kPa (UR ± 3 %, T ± 0,2 K, a 25 °C e 60 %) | ≈ 0,22 kPa (UR com RMSE de 6,9 %) | 1/200 |
+| 14 | Déficit de pressão de vapor do ar (kPa) | uint16 | 0,001 | 0 | 0 a 65,534 | 0 a ~8 | 65535 | 0,0005 kPa | derivada: ≈ 0,10 kPa (umidade relativa do ar ± 3 %, T ± 0,2 K, a 25 °C e 60 %) | ≈ 0,22 kPa (umidade relativa do ar com RMSE de 6,9 %) | 1/200 |
 | 15 | Evapotranspiração de referência (mm d⁻¹) | uint16 | 0,01 | 0 | 0 a 655,34 | 0 a 15 | 65535 | 0,005 mm | derivada (herda as 5 entradas) | não interpolada; o passo do BR-DWGD é de 0,051 mm | ≤ 1/20 da resolução de 0,1 mm |
 | 8 | Amplitude térmica diária do ar (°C) | não se grava | — | — | — | — | — | ≤ 0,01 °C (soma dos dois erros) | — | — | — |
 
@@ -152,7 +152,7 @@ linhas 1014–1037, e `entrega/base_07/03_matriz_gfs_v2_1.py`, linhas 207–217.
   ±65,5 °C, com erro de 0,001 °C. A escala 0,01 é suficiente pela OMM e se lê melhor.
 - **DPV e ETo:** devem ser calculados em ponto flutuante, com as entradas ainda sem arredondar, e só depois codificados.
   Calcular a partir das entradas já quantizadas soma os erros. Mesmo assim, o erro ficaria em ~0,001 kPa e ~0,01 mm.
-- **Amplitude:** é calculada na exportação a partir de Tmax e Tmin decodificadas.
+- **Amplitude:** é calculada na exportação a partir das temperaturas máxima e mínima do ar decodificadas.
 
 ### 3.2 Demais variáveis (fase 1 ERA5-Land calibrado / fase 2 modelo próprio, D40)
 
@@ -224,7 +224,7 @@ do pluviômetro (5 %).
 | Cenário | float32 | 16 bits | Cabe em 250 GB sem compressão? |
 |---|---|---|---|
 | Fase 1, 8 bandas a 0,1° | 119,7 | 59,9 | sim |
-| Fase 1 com Tmax, Tmin, DPV e ETo a 0,05° e 4 bandas a 0,1° | 299,4 | 149,7 | sim |
+| Fase 1 com temperatura máxima e mínima do ar, DPV e ETo a 0,05° e 4 bandas a 0,1° | 299,4 | 149,7 | sim |
 | Fase 1 (0,1°) + fase 2 (0,1°) | 239,5 | 119,7 | sim |
 | Fase 1 (4 a 0,05° + 4 a 0,1°) + fase 2 (0,1°) | 419,1 | 209,6 | sim, apertado |
 | Fase 1, 8 bandas a 0,05° | 479,0 | 239,5 | só se o projeto estiver vazio |
@@ -254,6 +254,7 @@ Os números conferem com a emenda 1 do D39 (15,0 GB por banda a 0,1° e 59,9 GB 
   `ee.data.getAssetRootQuota`. É uma gravação no Earth Engine e precisa do "pode gravar"; não foi feita.
 - A cota dos 250 GB vale para o projeto inteiro. O que `clima-492922` já ocupa (`SAB_V1`, `SICSB_*`, `SAB_SIM` e
   outros) **não foi conferido**. Também não se sabe se o "GB" da página é 10⁹ ou 2³⁰ bytes: a diferença é de 7 %.
+> Lido em 11/12: ver a nota da cota no fim deste arquivo (50.000 assets; uso e compressão medidos).
 - **Limite de número de assets:** 10.000 por projeto, como no §1. A página não diz com todas as letras que cada imagem
   de uma ImageCollection conta como um asset, mas cada imagem gravada é um asset próprio. O número máximo de bandas por
   imagem não aparece nas páginas oficiais lidas, e precisa ser conferido antes de escolher "um mês por imagem"
@@ -296,7 +297,7 @@ Os números conferem com a emenda 1 do D39 (15,0 GB por banda a 0,1° e 59,9 GB 
 | Pirâmides (`MEAN`) em inteiro | os níveis grosseiros ficam inteiros, com erro de até meio passo a mais | ler na escala nativa (0,1° ou 0,05°); `pyramidingPolicy` `MEAN` para variáveis contínuas |
 | Mistura `int16`/`uint16` numa exportação | erro de tipos incompatíveis ou promoção a 32 bits | decodificar para float antes de exportar várias bandas juntas |
 | Limiar de 0,5 mm | 0,09 % dos dias trocam de classe com q = 0,02 | o limiar em inteiro (k > 25) é o mesmo após decodificar; diferença desprezível diante da resolução do pluviômetro (0,1 mm) |
-| Limite de 10.000 assets | gravação diária não cabe | vários dias por imagem (mês ou ano), decidido no B9 |
+| Limite de assets (10.000 na página; 50.000 lidos no projeto em 11/12) | gravação diária não cabe nos 21.886 livres | vários dias por imagem (mês ou ano), decidido no B9 |
 
 ## 8. O que ficou sem confirmação
 
@@ -319,7 +320,7 @@ Os números conferem com a emenda 1 do D39 (15,0 GB por banda a 0,1° e 59,9 GB 
 
 **Earth Engine:**
 
-- Cotas, revista em 09/12/2026 (250 GB e 10.000 assets por projeto; o projeto não comercial começa no nível
+- Cotas, revista em 09/12/2026 (250 GB e 10.000 assets por projeto, na página; o `clima-492922` tem 50.000, lido em 11/12; o projeto não comercial começa no nível
   Community): https://developers.google.com/earth-engine/guides/usage
 - Níveis não comerciais (Community 150, Contributor 1.000 e Partner até 100.000 EECU-hora; não traz limite de
   armazenamento): https://developers.google.com/earth-engine/guides/noncommercial_tiers
@@ -377,22 +378,22 @@ Os números conferem com a emenda 1 do D39 (15,0 GB por banda a 0,1° e 59,9 GB 
   0,1–40 MJ m⁻²; 0–15 m s⁻¹).
 - O script foi rodado do início ao fim; a saída está em `saida_contas.txt`.
 
-## Nota de auditoria (11/12/2026, ~14h30 de Brasília)
+## Nota de auditoria (11/12/2026, ~14h17 de Brasília)
 - Nos trechos sobre o BR-DWGD, `pr`, `Tmax`, `Tmin`, `RH`, `u2`/`U2`, `Rs` e `ET` são os nomes das bandas do asset do autor (`ET` = evapotranspiração de referência), não os nomes do SAB (regra 6).
 - Os tipos de pixel do BR-DWGD no Earth Engine (pr, Tmax e Tmin em 16 bits; RH, u2, Rs e ET de 0 a 255) estão confirmados pela auditoria de 22/10 citada acima.
 - Correções da auditoria do dia aplicadas: diferença no Rs (0,057 MJ m⁻²), margem mínima 1,8×, faixa plausível do DPV até ~8 kPa, contagem de imagens com 16 bandas e a ressalva do limite de assets.
 
-## Nota da cota lida no Earth Engine (11/12/2026, ~16h16 de Brasília; nenhuma regra muda)
+## Nota da cota lida no Earth Engine (11/12/2026, ~16h17 de Brasília; nenhuma regra muda)
 Leitura só de consulta, tarefa `d39_cota_ee` (item 8 do "Pode tudo" de 16h00; rodada de 16h09 a 16h11),
 resultado em `pesquisa/resultados_d39/COTA_EE.md`. Responde aos itens 2 e 3 do §8 e corrige o §1 e o §5:
 - **Cota do projeto** (`getAssetRootQuota`): 28.114 de **50.000 assets** (56,2%) e 114,99 GB de **268,44 GB**
   (42,8%). Os 268.435.456.000 bytes são 250 × 2³⁰: o "250 GB" da página é em GiB. Livres: **21.886 assets** e
   **153,44 GB**.
-- **As imagens das coleções contam como assets:** os 28.114 são a raiz mais as imagens (SAB_V1 sozinha tem 24.101).
+- **As imagens das coleções contam como assets:** os 28.114 são os 13 assets da raiz, as 19 coleções dentro de pastas e 28.082 imagens (SAB_V1 sozinha tem 24.101).
   O limite de 10.000 do §1 não é o deste projeto.
-- **A cota conta o tamanho comprimido (H3 do §5):** a soma dos `sizeBytes` lidos (114,99 GB) é o uso da cota. A SAB_V1
+- **A cota conta o `sizeBytes`, e há sinal de compressão (H3 do §5):** a soma dos `sizeBytes` lidos (114,99 GB) é o uso da cota. A SAB_V1
   (16 bandas float32, 394 × 394) ocupa 96,20 GB em 24.101 imagens, em média 3,99 MB por imagem, **40,2%** dos 9,94 MB
-  crus. Medida real, só para float32; o 16 bits não foi medido.
+  crus, abaixo dos 45,7% da H2 (só pixels válidos), o que indica compressão. Medida só para float32; o 16 bits não foi medido.
 - **Consequências para o B9 (proposta, não decisão):**
   - uma imagem por dia em 1961–2026 (24.106) não cabe nos 21.886 assets livres; vários dias por imagem (por mês: 792
     imagens) resolvem, e o número máximo de bandas por imagem continua sem confirmação (§8);

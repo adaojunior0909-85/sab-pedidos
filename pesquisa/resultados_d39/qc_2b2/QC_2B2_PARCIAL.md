@@ -1,6 +1,6 @@
 # D39 §2b.2: controle de admissão, PARTE JÁ FIXADA (parcial, só leitura, 11/12/2026)
 
-**Situação:** cálculo local, fora do repositório; nada foi gravado no repositório, no GitHub Actions nem no Earth Engine. Aplicados só os critérios do §2b.2 com limite já fixado: (1) coordenada no Brasil ou a até 50 km da divisa; (2) duplicatas entre fontes; (5) tamanho mínimo para a grade, este **PROVISÓRIO (pré-QC)**, porque o protocolo pede "≥ 1 ano com ≥ 80% dos dias **depois do QC**" e o QC ainda não tem limites. Variável: só precipitação diária.
+**Situação:** cálculo local, fora do repositório; nada foi gravado no repositório, no GitHub Actions nem no Earth Engine (o relatório foi gravado depois no repositório, commit 352af42). Aplicados só os critérios do §2b.2 com limite já fixado: (1) coordenada no Brasil ou a até 50 km da divisa; (2) duplicatas entre fontes; (5) tamanho mínimo para a grade, este **PROVISÓRIO (pré-QC)**, porque o protocolo pede "≥ 1 ano com ≥ 80% dos dias **depois do QC**" e o QC ainda não tem limites. Variável: só precipitação diária.
 
 ## 0. Definições escritas antes de olhar as séries (proposta para a emenda dos limites, não decisão)
 
@@ -137,7 +137,7 @@ Regra 5 do projeto: só critérios com limite fixado antes. Ficaram de fora, por
 - `PENDENTES_DIVISA.csv`, `NAO_ATENDE_TAMANHO_PROVISORIO.csv`, `contagens.json`, `info.json`, `conferencia.log`, `DEFINICOES_PRE_DADOS.md`.
 - Scripts em `pesquisa/resultados_d39/qc_2b2/scripts/` (rodados em `/home/user/qc_d39/` na conversa; para rodar de novo, ajustar as pastas): `01_ler_fontes.py`, `02_fora_br.py`, `03_pares.py`, `04_saidas.py`, `05_conferir.py`, `06_info.py`, `07_relatorio.py` (rodados com `python3 -I`, nesta ordem).
 
-## Nota de auditoria e de autorização (11/12/2026, ~14h30 de Brasília; acrescentada à mão depois da geração pelo `07_relatorio.py`)
+## Nota de auditoria e de autorização (11/12/2026, ~14h17 de Brasília; acrescentada à mão depois da geração pelo `07_relatorio.py`)
 - **Autorização:** "Pode começar o controle" (Adão, 11/12/2026 13h31), em resposta à proposta de começar o controle de qualidade do INMET e da ANA. Só a parte do §2b.2 com número já fixado; nada no Earth Engine.
 - **Reprovações:** só a C891 sai pelo critério já fixado no protocolo (coordenada). As 124 duplicatas dependem das definições operacionais (365 dias em comum; idênticos = |diferença| ≤ 0,05 mm em ≥ 99% dos dias; INMET como fonte original dos postos que ele opera). Por isso são **reprovações propostas**, que só valem depois da emenda 3 do D39 fixar essas definições exatamente como foram aplicadas.
 - **Ordem das definições (regra 5):** o `DEFINICOES_PRE_DADOS.md` traz o carimbo interno de 13h50 (antes do `01`, 13h50m52), mas o arquivo foi regravado às 13h56, depois das saídas (13h53). Não há como provar daqui que o conteúdo não mudou; o SHA-256 do arquivo guardado é `9d32456d2db6efe8a12553703a3b3d716e3da4f9fa2b59597cefd27f1b9d2b01`. A emenda 3 deve declarar isso entre as conferências já vistas.

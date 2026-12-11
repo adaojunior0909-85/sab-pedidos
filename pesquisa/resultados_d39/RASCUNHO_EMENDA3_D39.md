@@ -2,7 +2,7 @@
 
 **Situação: rascunho, não gravado no protocolo.** Pedido no item 7 do "Pode tudo, se pedir cadastro não pare…" do
 responsável (11/12/2026, 16h00 de Brasília): redigir o texto. Gravar a emenda em `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`
-e no topo do `registro/SAB_V2_DECISOES.md` precisa de outro "pode" dele (regra 9), depois dos downloads do §2b.1.
+e no topo do `registro/SAB_V2_DECISOES.md` precisa de outro "pode" dele (regras 0 e 9), depois dos downloads do §2b.1.
 Nada aqui reprova estação, muda dado ou roda tarefa. Revisado pelo decisor-sab em 11/12 (16 correções aplicadas nesta
 versão).
 
@@ -51,7 +51,7 @@ As 10 do `DEFINICOES_PRE_DADOS.md`, sem mudança:
 5. a ≤ 1 km: n < 365 → inconclusivo; idênticos → duplicata; senão r ≥ 0,99 (D39:59) → duplicata; senão não duplicata
    (ANA convencional × telemétrica: "co-localizado, instrumentos diferentes");
 6. dia com dado (tamanho mínimo provisório): precipitação presente, sem QC; INMET convencional: campo PRECIPITACAO não
-   nulo; INMET automática: coluna não vazia no cache do M1 (≥ 22 horas); ANA convencional: valor ≥ 0 com qualquer status;
+   nulo; INMET automática: coluna não vazia no cache do M1 (dia de 12 a 12 UTC com ≥ 22 horas); ANA convencional: valor ≥ 0 com qualquer status;
    ANA telemétrica: dia presente no JSON (≥ 22 horas);
 7. tamanho mínimo provisório: ≥ 1 ano civil com ≥ 80% dos dias do ano civil (≥ 292 em 365, ≥ 293 em 366), denominador
    sempre o ano civil inteiro, também em 2026;
@@ -62,7 +62,7 @@ As 10 do `DEFINICOES_PRE_DADOS.md`, sem mudança:
 
 ## 2. Fonte original [aplicado; vista]
 - INMET × ANA com operadora INMET na ANA: a original é a do INMET; o registro da ANA sai como duplicata.
-- ANA convencional × telemétrica: cada uma é original da sua série.
+- ANA convencional × telemétrica: cada uma é original da sua série quando r < 0,99 (co-localizado); com r ≥ 0,99, original a decidir (QC:88-89).
 - Qualquer outro caso: **a decidir pelo responsável**. Hoje são 3 pares: 82184 × 152003 (operadora DEPV), 83225 ×
   1238029 (SUDENE) e 83867 × 2649021 (IAT-PR). Nenhuma dessas operadoras é a rede de uma das duas séries, então uma regra
   por operadora não os resolve; a escolha é dele, caso a caso, e foi vista antes de qualquer regra.
@@ -72,7 +72,7 @@ As 10 do `DEFINICOES_PRE_DADOS.md`, sem mudança:
   - o SAB usa 12 UTC de D−1 a 12 UTC de D até 2025 (BR-DWGD) e 00 a 24 UTC em 2026 (`entrega/JANELA_DA_PRECIPITACAO.md:8-9`);
   - a janela do BR-DWGD não está confirmada: 12 a 12 UTC (JANELA:8) ou 10 a 10 UTC nas automáticas
     (`registro/BRDWGD_COMO_FOI_FEITO_2026-12-07.md:21`); é a pendência 6 do `registro/PADRAO_NOMES_SAB_V2.md`;
-  - nas automáticas do BR-DWGD, as variáveis do ar são de 0 a 24 UTC (BRDWGD_COMO_FOI_FEITO:114).
+  - nas automáticas do BR-DWGD, as variáveis do ar são de 0 a 24 UTC (BRDWGD_COMO_FOI_FEITO:113-114).
 - O cache de validação das automáticas (D24/M1: horas de 12 UTC de D a 11 UTC de D+1, `pesquisa/chuva/d24_automaticas.py:47`)
   não é a janela do SAB.
 - Os números do item 0.4 batem com a convenção de leitura da convencional: o valor lançado no dia D+1 é o lido às 12 UTC
@@ -109,7 +109,7 @@ A umidade relativa do ar também depende da pendência 2 do PADRAO_NOMES (uma de
   na radiação, o mesmo limite é [proposta] (Durre et al. não cobrem essas variáveis).
 - **Status da ANA:** [proposta] os status 3 (duvidoso) e 4 (acumulado de vários dias) saem da série diária; o D17 já
   usa só o status 1 ([protocolo] `pesquisa/PROTOCOLO_D17_EXTREMOS_CHUVA.md:38-39`). Se ficarem só os status 1 e 2,
-  relatar a sensibilidade sem o 2, como no D17.
+  relatar a sensibilidade sem o 2 (o D17 faz o inverso: principal só com o status 1 e sensibilidade com 1 e 2).
 - **Acumulados nas outras redes:** [proposta] valor depois de ≥ 2 dias sem dado e acima do percentil 99 dos dias com
   precipitação da própria estação vai para verificação pelas vizinhas.
 - **Zeros falsos:** [proposta] mês com todos os dias iguais a zero, num mês cuja média da estação é ≥ 100 mm, enquanto
@@ -149,7 +149,7 @@ A umidade relativa do ar também depende da pendência 2 do PADRAO_NOMES (uma de
   até haver a divisa oficial do IBGE.
 - Tamanho mínimo: ≥ 1 ano civil com ≥ 80% dos dias depois do QC ([protocolo] D39:70). Dia com dado depois do QC = item 6
   do `DEFINICOES_PRE_DADOS.md` sem os dias reprovados pelos itens 4 a 8 e sem os status retirados no item 6 desta emenda;
-  denominador como no item 7 do DEF ([aplicado]).
+  denominador como no item 7 do `DEFINICOES_PRE_DADOS.md` ([aplicado]).
 
 ## 10. Para gravar (fora deste rascunho)
 1. Conferir no artigo de Durre et al. (2010) cada número marcado [literatura, a conferir].

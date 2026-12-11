@@ -1,22 +1,25 @@
-# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~16h17 de Brasília; seções abaixo do topo podem ser mais antigas)
+# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~16h25 de Brasília; seções abaixo do topo podem ser mais antigas)
 
 
+
+## 📝 11/12 16h25: auditoria geral da tarde aplicada (só textos; nenhuma regra muda)
+- Horas dos registros de 14h17 corrigidas; linha B9 alinhada ao ESCALA; ponteiros da cota lida; rascunho da emenda 3 com a segunda revisão.
 
 ## 📝 11/12 16h17: cota do Earth Engine lida, B9 com proposta e rascunho da emenda 3 do D39
-- Cota do `clima-492922`: 28.114 de 50.000 assets, 114,99 de 268,44 GB; a cota conta o comprimido. Uma imagem por dia em 1961–2026 não cabe nos assets livres: a proposta do B9 é vários dias por imagem e inteiro de 16 bits com escala (decisão dele na rodada única).
-- Rascunho da emenda 3 em `pesquisa/resultados_d39/RASCUNHO_EMENDA3_D39.md`: falta ele escolher a janela do dia, os números marcados [proposta] e a fonte original dos 3 pares; conferir Durre et al. (2010) antes de gravar.
+- Cota do `clima-492922`: 28.114 de 50.000 assets, 114,99 de 268,44 GB; a cota conta o `sizeBytes`, e a SAB_V1 a 40,2% do cru indica compressão. Uma imagem por dia em 1961–2026 não cabe nos assets livres: a proposta do B9 é vários dias por imagem e inteiro de 16 bits com escala (decisão dele na rodada única).
+- Rascunho da emenda 3 em `pesquisa/resultados_d39/RASCUNHO_EMENDA3_D39.md`: falta ele escolher a janela do dia, os números marcados [proposta] e a fonte original dos 3 pares, e as definições de umidade relativa do ar e de vento (pendências 2 e 3 do PADRAO_NOMES); conferir Durre et al. (2010) antes de gravar.
 
 ## 📝 11/12 16h08: PR #44 aberto na main e tarefa da cota do Earth Engine na fila
 - PR #44 (virada para 2027 no `estado_sab.py`) espera o merge dele na main.
-- `d39_cota_ee` (só leitura no EE) disparada; resultado em `pesquisa/resultados_d39/COTA_EE.md`. Depois dela, a proposta do formato em inteiro com escala vai ao B9 (como proposta para a rodada única).
+- `d39_cota_ee` (só leitura no EE) disparada logo depois deste commit; resultado em `pesquisa/resultados_d39/COTA_EE.md`. Depois dela, a proposta do formato em inteiro com escala vai ao B9 (como proposta para a rodada única).
 - Downloads GHCN-Daily, ISD-Lite, SONDA/LABREN, Agritempo e lista do BR-DWGD: bloqueados pela rede desta conversa; esperam o responsável liberar os sites.
 
-## 📝 11/12 14h35: controle parcial do §2b.2 e estudo de inteiro com escala gravados (`pesquisa/resultados_d39/`)
+## 📝 11/12 14h17: controle parcial do §2b.2 e estudo de inteiro com escala gravados (`pesquisa/resultados_d39/`)
 - Controle: 1 reprovada por coordenada, 124 duplicatas propostas (dependem da emenda 3), telemétricas inconclusivas. Falta a emenda 3 com os limites numéricos antes do resto do controle.
 - Escala: cabe em 16 bits com escala por banda; o formato vai ao B9 (rodada única). Falta ler a cota e a ocupação do `clima-492922` (tarefa nova, com "pode").
 - Pedidos de "pode" feitos em 11/12 ~14h15 (um por ação): PR da virada na main; GHCN-Daily; ISD-Lite; SONDA/LABREN; Agritempo; lista do BR-DWGD; rascunho da emenda 3; tarefa da cota; disparo; proposta do B9.
 
-## 📝 11/12 14h30: auditoria geral de 11/12 aplicada (só textos do registro e notas nos protocolos)
+## 📝 11/12 14h17: auditoria geral de 11/12 aplicada (só textos do registro e notas nos protocolos)
 - Erros corrigidos: linha da emenda 4 do D38 no topo do DECISOES; contagens do FONTES.md; tamanho dos assets; horas trocadas pela hora do commit. Nos protocolos, nota datada no fim. Nenhuma regra muda.
 
 ## 📝 11/12 13h45: Release `pacotes-2026-12-11` conferida (caches do M1 e das telemétricas guardados)
