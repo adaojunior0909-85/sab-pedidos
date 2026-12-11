@@ -1,4 +1,4 @@
-# V1.9 revista: conferência V19R × V1.8 (D35, emenda 12; 10/12/2026 03:52, Brasília)
+# V1.9 revista: conferência V19R × V1.8 (D35, emenda 12; 11/12/2026 18:30, Brasília)
 
 Guarda do Brasil (automáticas, ANA telemétricas, bacias): ok. Regiões com veto (D38) em alguma rede ou variável, que voltam à V1.8 (uma vez): nenhuma.
 
@@ -36,8 +36,8 @@ Classes do D38 (§1.1): melhora e veto exigem p de Holm < 0,05 (Holm por leitura
 | L1 | Centro-Oeste | todas | MAE | mm/dia | 577 | 4.5262 | 4.5262 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Sudeste | INMET automáticas | |viés| % | % | 105 | 16.8380 | 16.8380 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Sudeste | INMET automáticas | MAE | mm/dia | 105 | 3.9087 | 3.9087 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Sudeste | INMET convencionais | |viés| % | % | 8 | 22.7220 | 22.7220 | +0.0000 | +0.0000 a +0.0000 | 1.000 | pequeno |
-| L1 | Sudeste | INMET convencionais | MAE | mm/dia | 8 | 4.7684 | 4.7684 | +0.0000 | +0.0000 a +0.0000 | 1.000 | pequeno |
+| L1 | Sudeste | INMET convencionais | |viés| % | % | 8 | 14.1379 | 14.1379 | +0.0000 | +0.0000 a +0.0000 | 1.000 | pequeno |
+| L1 | Sudeste | INMET convencionais | MAE | mm/dia | 8 | 4.4359 | 4.4359 | +0.0000 | +0.0000 a +0.0000 | 1.000 | pequeno |
 | L1 | Sudeste | ANA telemétricas | |viés| % | % | 608 | 20.9016 | 20.9016 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Sudeste | ANA telemétricas | MAE | mm/dia | 608 | 3.8269 | 3.8269 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Sudeste | ANA convencionais (pluviômetros) | |viés| % | % | 433 | 15.5381 | 15.5381 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
@@ -48,8 +48,8 @@ Classes do D38 (§1.1): melhora e veto exigem p de Holm < 0,05 (Holm por leitura
 | L1 | Sul | INMET automáticas | MAE | mm/dia | 59 | 4.1247 | 4.1247 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Sul | ANA telemétricas | |viés| % | % | 560 | 16.2140 | 16.2140 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Sul | ANA telemétricas | MAE | mm/dia | 560 | 4.7205 | 4.7205 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Sul | ANA convencionais (pluviômetros) | |viés| % | % | 216 | 14.9827 | 14.9827 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Sul | ANA convencionais (pluviômetros) | MAE | mm/dia | 216 | 4.6324 | 4.6324 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Sul | ANA convencionais (pluviômetros) | |viés| % | % | 216 | 14.9488 | 14.9488 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Sul | ANA convencionais (pluviômetros) | MAE | mm/dia | 216 | 4.6271 | 4.6271 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Sul | todas | |viés| % | % | 837 | 15.7210 | 15.7210 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Sul | todas | MAE | mm/dia | 837 | 4.7077 | 4.7077 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Brasil | INMET automáticas | |viés| % | % | 277 | 16.1639 | 16.1639 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
@@ -66,8 +66,8 @@ Classes do D38 (§1.1): melhora e veto exigem p de Holm < 0,05 (Holm por leitura
 | L2 | Norte | INMET automáticas | MAE | mm/dia | 25 | 9.5345 | 9.5345 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Norte | ANA telemétricas | |viés| % | % | 140 | 11.6008 | 11.6008 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Norte | ANA telemétricas | MAE | mm/dia | 140 | 7.5659 | 7.5659 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Norte | ANA convencionais (pluviômetros) | |viés| % | % | 172 | 13.4330 | 13.4330 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Norte | ANA convencionais (pluviômetros) | MAE | mm/dia | 172 | 9.9386 | 9.9386 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Norte | ANA convencionais (pluviômetros) | |viés| % | % | 172 | 13.4108 | 13.4108 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Norte | ANA convencionais (pluviômetros) | MAE | mm/dia | 172 | 9.9227 | 9.9227 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Norte | todas | |viés| % | % | 339 | 11.9682 | 11.9682 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Norte | todas | MAE | mm/dia | 339 | 8.4224 | 8.4224 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Nordeste | INMET automáticas | |viés| % | % | 19 | 21.5426 | 21.5426 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
@@ -80,8 +80,8 @@ Classes do D38 (§1.1): melhora e veto exigem p de Holm < 0,05 (Holm por leitura
 | L2 | Nordeste | todas | MAE | mm/dia | 339 | 4.4819 | 4.4819 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Centro-Oeste | INMET automáticas | |viés| % | % | 25 | 21.7777 | 21.7777 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Centro-Oeste | INMET automáticas | MAE | mm/dia | 25 | 5.0958 | 5.0958 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Centro-Oeste | ANA telemétricas | |viés| % | % | 182 | 21.3710 | 21.3710 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Centro-Oeste | ANA telemétricas | MAE | mm/dia | 182 | 4.7841 | 4.7841 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Centro-Oeste | ANA telemétricas | |viés| % | % | 182 | 21.2048 | 21.2048 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Centro-Oeste | ANA telemétricas | MAE | mm/dia | 182 | 4.7721 | 4.7721 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Centro-Oeste | ANA convencionais (pluviômetros) | |viés| % | % | 131 | 12.9688 | 12.9688 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Centro-Oeste | ANA convencionais (pluviômetros) | MAE | mm/dia | 131 | 5.6459 | 5.6459 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Centro-Oeste | todas | |viés| % | % | 341 | 19.3535 | 19.3535 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
@@ -94,12 +94,12 @@ Classes do D38 (§1.1): melhora e veto exigem p de Holm < 0,05 (Holm por leitura
 | L2 | Sudeste | ANA convencionais (pluviômetros) | MAE | mm/dia | 333 | 4.8908 | 4.8908 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Sudeste | todas | |viés| % | % | 794 | 18.8188 | 18.8188 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Sudeste | todas | MAE | mm/dia | 794 | 4.4543 | 4.4543 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Sul | INMET automáticas | |viés| % | % | 32 | 14.2296 | 14.2296 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Sul | INMET automáticas | MAE | mm/dia | 32 | 3.4104 | 3.4104 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Sul | INMET automáticas | |viés| % | % | 32 | 15.3777 | 15.3777 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Sul | INMET automáticas | MAE | mm/dia | 32 | 3.6891 | 3.6891 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Sul | ANA telemétricas | |viés| % | % | 361 | 16.6900 | 16.6900 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Sul | ANA telemétricas | MAE | mm/dia | 361 | 3.7078 | 3.7078 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Sul | ANA convencionais (pluviômetros) | |viés| % | % | 216 | 14.9827 | 14.9827 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Sul | ANA convencionais (pluviômetros) | MAE | mm/dia | 216 | 4.6324 | 4.6324 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Sul | ANA convencionais (pluviômetros) | |viés| % | % | 216 | 14.9488 | 14.9488 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Sul | ANA convencionais (pluviômetros) | MAE | mm/dia | 216 | 4.6271 | 4.6271 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Sul | todas | |viés| % | % | 610 | 16.5586 | 16.5586 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Sul | todas | MAE | mm/dia | 610 | 3.7767 | 3.7767 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Brasil | INMET automáticas | |viés| % | % | 179 | 15.5243 | 15.5243 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
@@ -113,51 +113,51 @@ Classes do D38 (§1.1): melhora e veto exigem p de Holm < 0,05 (Holm por leitura
 | L2 | Brasil | todas | |viés| % | % | 2423 | 17.2150 | 17.2150 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Brasil | todas | MAE | mm/dia | 2423 | 4.3180 | 4.3180 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Brasil | bacias (vazão da ANA) | |viés| % | % | 240 | 35.4449 | 35.4449 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Norte | SMAP L3 | |viés| (unidade) | m³/m³ | 901 | 0.0847 | 0.0880 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Norte | SMAP L3 | ubRMSE | m³/m³ | 901 | 0.0814 | 0.0796 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Norte | SMAP L3 | MAE | m³/m³ | 901 | 0.1048 | 0.1056 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Norte | SMAP L3 | r |  | 901 | 0.5225 | 0.5076 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Norte | SMAP L3 | |viés| (unidade) | m³/m³ | 901 | 0.0847 | 0.0847 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Norte | SMAP L3 | ubRMSE | m³/m³ | 901 | 0.0814 | 0.0814 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Norte | SMAP L3 | MAE | m³/m³ | 901 | 0.1048 | 0.1048 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Norte | SMAP L3 | r |  | 901 | 0.5225 | 0.5225 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Nordeste | SMAP L3 | |viés| (unidade) | m³/m³ | 341 | 0.0282 | 0.0282 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Nordeste | SMAP L3 | ubRMSE | m³/m³ | 341 | 0.0410 | 0.0410 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Nordeste | SMAP L3 | MAE | m³/m³ | 341 | 0.0405 | 0.0405 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Nordeste | SMAP L3 | r |  | 341 | 0.7863 | 0.7863 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Centro-Oeste | SMAP L3 | |viés| (unidade) | m³/m³ | 388 | 0.0586 | 0.0575 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Centro-Oeste | SMAP L3 | ubRMSE | m³/m³ | 388 | 0.0541 | 0.0538 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Centro-Oeste | SMAP L3 | MAE | m³/m³ | 388 | 0.0747 | 0.0741 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Centro-Oeste | SMAP L3 | r |  | 388 | 0.6586 | 0.6607 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Centro-Oeste | SMAP L3 | |viés| (unidade) | m³/m³ | 388 | 0.0586 | 0.0586 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Centro-Oeste | SMAP L3 | ubRMSE | m³/m³ | 388 | 0.0541 | 0.0541 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Centro-Oeste | SMAP L3 | MAE | m³/m³ | 388 | 0.0747 | 0.0747 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Centro-Oeste | SMAP L3 | r |  | 388 | 0.6586 | 0.6586 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L1 | Sudeste | SMAP L3 | |viés| (unidade) | m³/m³ | 225 | 0.0461 | 0.0458 | +0.0011 | -0.0059 a +0.0064 | 1.000 | neutro_pior |
 | L1 | Sudeste | SMAP L3 | ubRMSE | m³/m³ | 225 | 0.0496 | 0.0380 | -0.0132 | -0.0154 a -0.0107 | 0.012 | melhora |
 | L1 | Sudeste | SMAP L3 | MAE | m³/m³ | 225 | 0.0581 | 0.0517 | -0.0064 | -0.0073 a -0.0045 | 0.012 | melhora |
 | L1 | Sudeste | SMAP L3 | r |  | 225 | 0.5502 | 0.7424 | +0.1685 | +0.1140 a +0.2162 | 0.012 | melhora |
 | L1 | Sul | SMAP L3 | |viés| (unidade) | m³/m³ | 124 | 0.0695 | 0.0678 | -0.0037 | -0.0037 a +0.0028 | 1.000 | nao_inferior |
-| L1 | Sul | SMAP L3 | ubRMSE | m³/m³ | 124 | 0.0608 | 0.0604 | -0.0029 | -0.0047 a -0.0009 | 0.120 | nao_inferior |
+| L1 | Sul | SMAP L3 | ubRMSE | m³/m³ | 124 | 0.0608 | 0.0604 | -0.0029 | -0.0047 a -0.0009 | 0.160 | nao_inferior |
 | L1 | Sul | SMAP L3 | MAE | m³/m³ | 124 | 0.0844 | 0.0797 | -0.0037 | -0.0053 a -0.0009 | 0.060 | nao_inferior |
 | L1 | Sul | SMAP L3 | r |  | 124 | 0.7704 | 0.7680 | -0.0141 | -0.0504 a +0.0000 | 0.340 | neutro_pior |
-| L1 | Brasil | SMAP L3 | |viés| (unidade) | m³/m³ | 1979 | 0.0604 | 0.0616 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Brasil | SMAP L3 | ubRMSE | m³/m³ | 1979 | 0.0613 | 0.0596 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Brasil | SMAP L3 | MAE | m³/m³ | 1979 | 0.0814 | 0.0808 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Brasil | SMAP L3 | r |  | 1979 | 0.6584 | 0.6846 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Norte | SMAP L3 | |viés| (unidade) | m³/m³ | 761 | 0.0914 | 0.0938 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Norte | SMAP L3 | ubRMSE | m³/m³ | 761 | 0.0607 | 0.0604 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Norte | SMAP L3 | MAE | m³/m³ | 761 | 0.0992 | 0.1007 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Norte | SMAP L3 | r |  | 731 | 0.4341 | 0.4169 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Brasil | SMAP L3 | |viés| (unidade) | m³/m³ | 1979 | 0.0604 | 0.0601 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Brasil | SMAP L3 | ubRMSE | m³/m³ | 1979 | 0.0613 | 0.0598 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Brasil | SMAP L3 | MAE | m³/m³ | 1979 | 0.0814 | 0.0810 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Brasil | SMAP L3 | r |  | 1979 | 0.6584 | 0.6885 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Norte | SMAP L3 | |viés| (unidade) | m³/m³ | 761 | 0.0914 | 0.0914 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Norte | SMAP L3 | ubRMSE | m³/m³ | 761 | 0.0607 | 0.0607 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Norte | SMAP L3 | MAE | m³/m³ | 761 | 0.0992 | 0.0992 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Norte | SMAP L3 | r |  | 758 | 0.4110 | 0.4110 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Nordeste | SMAP L3 | |viés| (unidade) | m³/m³ | 341 | 0.0285 | 0.0285 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Nordeste | SMAP L3 | ubRMSE | m³/m³ | 341 | 0.0417 | 0.0419 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Nordeste | SMAP L3 | ubRMSE | m³/m³ | 341 | 0.0417 | 0.0417 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Nordeste | SMAP L3 | MAE | m³/m³ | 341 | 0.0436 | 0.0436 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Nordeste | SMAP L3 | r |  | 341 | 0.7915 | 0.7915 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Centro-Oeste | SMAP L3 | |viés| (unidade) | m³/m³ | 387 | 0.0627 | 0.0627 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Centro-Oeste | SMAP L3 | ubRMSE | m³/m³ | 387 | 0.0417 | 0.0412 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Centro-Oeste | SMAP L3 | ubRMSE | m³/m³ | 387 | 0.0417 | 0.0417 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Centro-Oeste | SMAP L3 | MAE | m³/m³ | 387 | 0.0721 | 0.0721 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Centro-Oeste | SMAP L3 | r |  | 387 | 0.7296 | 0.7340 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Centro-Oeste | SMAP L3 | r |  | 387 | 0.7296 | 0.7296 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Sudeste | SMAP L3 | |viés| (unidade) | m³/m³ | 225 | 0.0523 | 0.0486 | -0.0170 | -0.0171 a +0.0000 | 0.300 | nao_inferior |
 | L2 | Sudeste | SMAP L3 | ubRMSE | m³/m³ | 225 | 0.0372 | 0.0328 | -0.0038 | -0.0056 a -0.0018 | 0.012 | melhora |
 | L2 | Sudeste | SMAP L3 | MAE | m³/m³ | 225 | 0.0569 | 0.0511 | -0.0116 | -0.0142 a -0.0018 | 0.190 | nao_inferior |
 | L2 | Sudeste | SMAP L3 | r |  | 225 | 0.7510 | 0.7814 | +0.0329 | +0.0239 a +0.0447 | 0.012 | melhora |
-| L2 | Sul | SMAP L3 | |viés| (unidade) | m³/m³ | 124 | 0.0686 | 0.0648 | -0.0116 | -0.0120 a -0.0109 | 0.108 | nao_inferior |
+| L2 | Sul | SMAP L3 | |viés| (unidade) | m³/m³ | 124 | 0.0686 | 0.0648 | -0.0116 | -0.0120 a -0.0109 | 0.132 | nao_inferior |
 | L2 | Sul | SMAP L3 | ubRMSE | m³/m³ | 124 | 0.0490 | 0.0470 | -0.0032 | -0.0063 a +0.0000 | 0.460 | nao_inferior |
 | L2 | Sul | SMAP L3 | MAE | m³/m³ | 124 | 0.0810 | 0.0781 | -0.0105 | -0.0118 a -0.0051 | 0.036 | melhora |
-| L2 | Sul | SMAP L3 | r |  | 124 | 0.7391 | 0.7835 | +0.0276 | -0.0000 a +0.0477 | 0.300 | nao_inferior |
-| L2 | Brasil | SMAP L3 | |viés| (unidade) | m³/m³ | 1838 | 0.0613 | 0.0616 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Brasil | SMAP L3 | ubRMSE | m³/m³ | 1838 | 0.0463 | 0.0450 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Brasil | SMAP L3 | MAE | m³/m³ | 1838 | 0.0734 | 0.0745 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Brasil | SMAP L3 | r |  | 1808 | 0.6976 | 0.7156 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Sul | SMAP L3 | r |  | 124 | 0.7391 | 0.7835 | +0.0276 | -0.0000 a +0.0477 | 0.440 | nao_inferior |
+| L2 | Brasil | SMAP L3 | |viés| (unidade) | m³/m³ | 1838 | 0.0613 | 0.0609 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Brasil | SMAP L3 | ubRMSE | m³/m³ | 1838 | 0.0463 | 0.0454 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Brasil | SMAP L3 | MAE | m³/m³ | 1838 | 0.0734 | 0.0731 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Brasil | SMAP L3 | r |  | 1835 | 0.6929 | 0.7103 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |

@@ -20,9 +20,12 @@
   "codigo": 0
  },
  "v19r_conferir": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "11/12 17:49"
+  "inicio": "11/12 17:49",
+  "fim": "11/12 18:30",
+  "minutos": 42,
+  "codigo": 0
  },
  "v19d_prova": {
   "situacao": "ok",
