@@ -49,6 +49,7 @@ simulação `SAB_SIM` (Earth Engine, projeto `clima-492922`).
 | D37 emendas 8 e 9: T5 com o GLEAM 4.3a (transpiração, ET real e partes, umidade do solo 5 e 95 cm, Ep, Ep_rad, Ep_aero, S) | 06/12 21h23 e 21h36 ("Pode t5", "Pode emenda 9") | protocolo D37 |
 | Rastreabilidade: manifestos SHA-256 + cópias brutas em Releases do GitHub (não vencem) | 06/12 21h50 ("Pode release e rastreabilidade") | `registro/MAPA_DOS_DADOS.md`, `pesquisa/rastro/` |
 | Dicionário: "precipitação", nunca "chuva" (coluna `Precipitacao_Efetiva_mm`) | 06/12 ~16h (PR #32 juntado) | topo do `CONTINUAR_AQUI.md` |
+| **Padrão de nomes técnicos e unidades das 20 variáveis do SAB_V2** (português, nunca "chuva", sem inglês, SI com base de tempo, umidade do solo em θ m³ m⁻³; o SAB_V1 não muda; bandas e definições por período ficam pendentes) | 11/12 11h13 ("Pode registrar o padrão") | `registro/PADRAO_NOMES_SAB_V2.md` |
 | Uma tarefa do Earth Engine por vez na fila | 04/12 23h00 | `RETOMADA_POS_E5.md` |
 | Sem conferências automáticas do Claude; avisar só em falha ou conclusão (issue #25) | 04/12 22h14 | topo do `CONTINUAR_AQUI.md` |
 

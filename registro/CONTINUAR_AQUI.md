@@ -2,6 +2,11 @@
 
 
 
+## 📝 11/12 11h15: padrão de nomes técnicos e unidades do SAB_V2 registrado
+- `registro/PADRAO_NOMES_SAB_V2.md` ("Pode registrar o padrão", 11/12 11h13): nomes e unidades das 20 variáveis do SAB_V2.
+- Só registro. Rotina de pedidos, painel e motor não mudaram; trocar os nomes no SAB_V1 precisa de outro "pode".
+- Pendentes: nomes das bandas do ativo, definição única de UR e de vento, Tmax/Tmin da previsão, e° pela FAO-56, janela da precipitação do BR-DWGD.
+
 ## 📝 11/12 10h35: emenda 4 do D38 (fase 2) registrada, nada rodou
 - `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md`, emenda 4: candidatos, verdade, divisão e aceite dos 38 "tratar individualmente" e das linhas do §4.3, §5 e §6. Autorizado por Adão (11/12 10h23, "Pode registrar").
 - Próximo: teste sintético e código de cada parte, na ordem do item 11, cada um com "pode" próprio; as partes com Earth Engine esperam a cadeia da V1.9.
