@@ -1,19 +1,18 @@
 {
- "v19r_tecnica": {
-  "situacao": "pendente",
-  "tentativas": 0
- },
- "v19r_asset": {
-  "situacao": "rodando",
-  "tentativas": 1,
-  "inicio": "12/12 01:24"
- },
- "v19r_conferir": {
-  "situacao": "pendente",
-  "tentativas": 0
- },
- "v19d_prova": {
-  "situacao": "pendente",
-  "tentativas": 0
- }
+  "v19r_tecnica": {
+    "situacao": "pendente",
+    "tentativas": 0
+  },
+  "v19r_asset": {
+    "situacao": "pendente",
+    "tentativas": 0
+  },
+  "v19r_conferir": {
+    "situacao": "pendente",
+    "tentativas": 0
+  },
+  "v19d_prova": {
+    "situacao": "pendente",
+    "tentativas": 0
+  }
 }
