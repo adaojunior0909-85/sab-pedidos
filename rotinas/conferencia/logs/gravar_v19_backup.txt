@@ -1,0 +1,4 @@
+
+===== 12/12/2026 03:54 (Brasília), tentativa 1 =====
+código: commit 201f74576f5f7662ee76da5320a4ac0d55ae8a03 | earthengine-api 1.7.51 | Python 3.12.16
+BACKUP: 360 imagens de 2026 do SAB_V1 em projects/clima-492922/assets/SAB_BACKUP_2026_V18 (360 copiadas nesta rodada).
