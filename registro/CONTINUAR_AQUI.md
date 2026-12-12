@@ -1,5 +1,16 @@
-# Para continuar numa conversa nova (topo atualizado em 12/12/2026, ~01h05 de Brasília; seções abaixo do topo podem ser mais antigas)
+# Para continuar numa conversa nova (topo atualizado em 12/12/2026, ~14h10 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+
+
+## 🔁 12/12 14h10: estado para continuar em outra conta (pedido do responsável: "atualize todo o github que irei continuar em outra conta ok")
+- **V1.9 no SAB_V1:** gravada (12/12 04h01) e conferida (04h04). Juntados: sab-pedidos #46 (98ca73a, diária V1.9 também com a previsão GFS de 2026) e #47 (52595d5, trava); sab-motor #8 (62b7c14, diária no `motor_05b.yml`) e #9 (629aeaa, motor V1.7d). Autorização em `AUTORIZACAO_V19_DIARIO.txt` (linha 1 "pode gravar").
+- **Trava em 31/12/2026** (12/12 07h27, palavras do responsável: "Faça a trava de atualização até 31/12/2026 para v1 até 1.9. Somente o V terá a atualização para frente, então agora vamos focar no v2"): `DATA_LIMITE_FIM = '2026-12-31'` no motor V1.7d (o `rodar_motor.py` confere a linha) e `FIM_SAB_V1 = '2026-12-31'` no `rotinas/gravacao/v18_diario.py`. Nenhum dia depois de 31/12/2026 é gravado no SAB_V1.
+- **Primeira rodada automática: 01h de 13/12** (motor 05b em modo gravar, disparado pelo Apps Script; o cron é reserva). Conferir no run do `motor_05b.yml` do sab-motor: (1) o resumo do passo com as linhas "Diária V1.9" e o fim do `GRAVAR_V19.md`; (2) o artefato `diaria-v19`; (3) as contagens de dias ERA5 e GFS trocados e a linha "cópia conferida OK"; (4) nenhuma issue nova no sab-motor (em falha ela abre uma marcando o responsável). O `GRAVAR_V19.md` do motor não volta ao sab-pedidos.
+- **Exclusão das datas antigas do SAB_V1: parada.** Palavras do responsável (12/12 13h59): "por enquanto nao vamos apagar o sab v1". Não apagar nem preparar a exclusão sem novo "pode".
+- **5 rodadas presas na fila do GitHub** ("Rotina - Conferência final (fila)", workflow_dispatch no validacoes-2, "queued" sem jobs): 47346430222 (04/12 10h42, e5fea2c), 47451376347 (04/12 21h02, bc2f999), 47572919382 (05/12 18h44, 95fd9e2), 47623172195 (06/12 04h30, a2c7859), 47708196496 (06/12 19h08, e6ed1f2). Recomendei cancelar (se começarem, rodam código antigo); **o responsável ainda não respondeu. NÃO cancelar sem o sim dele.** Desde 07/12 saíram 268 rodadas normais, então elas não travam a fila.
+- **Fila (14h03 de Brasília):** nada rodando, nada falhou; pendentes `d23b_refazer`, `k16`, `resolucao_modis` (desde 04/12, sem disparo).
+- **Fica em aberto:** (1) o título de `pesquisa/resultados_d37/T4.md` ainda diz "GLEAM e MOD16" (cosmético, pede "pode"); (2) os itens do D38 na linha de 12/12 09h25 do `SAB_V2_DECISOES.md`; (3) a exclusão de datas (parada); (4) as 5 rodadas presas (resposta do responsável); (5) o item 2c da regra do ano corrente não vale mais para o SAB_V1 (trava). Downloads e rascunho da rotina GEFS/ECMWF: ver as seções gravadas pelas outras conversas.
+- **Como retomar:** `python3 .claude/hooks/estado_sab.py` e `registro/PASSO_A_PASSO_OUTRA_CONTA.md`. Nada de senha ou código no repositório.
 
 ## ⚡ 12/12 01h05: montagem da V19R com até 3 exportações por vez (pedido do responsável)
 - Só o `v19r_asset` (EE_MAX_ABERTAS=3); se estourar o limite volta a 1 e grava `rotinas/conferencia/um_por_vez_ee/ESTOUROU.txt` (fica em 1 até apagar).
