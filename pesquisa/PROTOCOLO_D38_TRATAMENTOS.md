@@ -504,3 +504,45 @@ métrica, limiar ou regra de veto muda.
    da fase 2, junto com a colocação do Sul (emenda 4, item 4).
 5. Desvio declarado: os itens 1, 3 e 4 foram escritos depois de ver o quadro de 11/12; nenhuma decisão anual muda com
    eles (reclassificação de 12/12, `/mnt/project-files/sab_auditoria_d38_s1/`).
+
+## Emenda 7 (12/12/2026): período do MGB no T4
+
+Palavras do responsável: "Pode os dois" (12/12/2026 06h39 Brasília), para o rascunho, e "Pode gravar a emenda 7" (06h48), em resposta a "Posso gravar a emenda 7 do D38 sobre o período do MGB?". Revisada pelo decisor-sab (Opus) antes de gravar.
+
+Escrita **antes** de existir qualquer resultado do T4 com o MGB: o `pesquisa/resultados_d37/T4_quadro.csv` tem 132 linhas
+(GLEAM 1981–2000 e 2001–2018, MOD16 2001–2018) e nenhuma do MGB; do MGB só se viu a contagem "897 bacias, 376740 meses
+válidos" (`rotinas/conferencia/logs/d37_e13_camels.txt:8`). Nenhuma margem, métrica, mínimo ou regra de veto muda.
+
+**O vazio.** O D37, emenda 13, item 4, pôs o MGB do CAMELS-BR como terceira referência do T4 ("T4 MGB (CAMELS-BR)", e o
+D38 passa a lê-lo). O item escreveu "1980–2018" para o CAMELS-BR, mas o próprio D37 registrou "MGB: 898 bacias,
+1980–2014", e o `e13_mensal.csv.gz` tem o `et_mgb` de jan/1980 a dez/2014 (897 bacias, todos os anos com 12 meses). O
+`d37_resto.py` soma o ano hidrológico (out–set) só com os 12 meses e rotula cada referência `{a0}–2000` e `2001–{a1}`:
+o MGB sairia 1981–2000 (20 anos; o ano 1981 usa out–dez de 1980) e 2001–2014 (14 anos); 1980 e 2015 ficam fora pela
+regra dos 12 meses. O §1 junta a evapotranspiração real "do mesmo período" (emenda 2, item a) pelo rótulo exato; o
+balanço (T3) e o T5a têm 1981–2000 e 2001–2018. O MGB de 2001–2014 não casaria com nada e sairia "sem decisão (período
+sem teste do balanço)". O MOD16 já tinha o mesmo descompasso sem regra: dados de 2002–2018 com o rótulo "2001–2018".
+
+1. **O período do balanço manda.** Cada teste do T4 (GLEAM, MOD16 e MGB) entra no grupo do período do balanço que
+   contém os anos dele: 1981–2000 ou 2001–2018. O MGB de 2001–2014 entra no grupo 2001–2018. O item a da emenda 2 passa a
+   ler "T4 (GLEAM, MOD16 e MGB), dentro do período do balanço".
+2. **Rótulo do período do balanço, cobertura real à vista.** O T4 rotula cada referência pelo período do balanço, como já
+   acontece com o MOD16, e o quadro do T4 e o do §1 ganham a coluna "anos cobertos" com os anos reais (MGB 1981–2000 e
+   2001–2014; MOD16 2002–2018; GLEAM 1981–2000 e 2001–2018). Cobertura menor que o período do balanço gera o aviso
+   "referência cobre só AAAA–AAAA do período". Os rótulos do `d38.py` que dizem "GLEAM, MOD16" passam a incluir o MGB.
+3. **A regra de decisão não muda.** Itens b a f da emenda 2 seguem iguais: veto no Brasil no T4 MGB leva ao tratamento
+   individual; aviso ou neutro só dão aviso; os estratos vetados se somam. Margens, métricas (|viés| %, MAE, r, KGE) e
+   mínimos (10 bacias; 3 anos por bacia) são os de sempre.
+4. **Ordem, cada passo com o seu "pode":** (a) esta emenda; (b) rótulo e coluna de cobertura no `d37_resto.py` e no
+   `d38.py`, com teste sintético e revisão do decisor-sab item por item; (c) rodar o `d37_t4` com o MGB; (d) rodar o §1
+   de novo.
+5. **Desvios declarados.** (a) Escrita depois do quadro do §1 de 12/12/2026 06h21, em que a evapotranspiração real de
+   1981–2000 e de 2001–2018 já sai "tratar individualmente" (veto no Brasil em T4 GLEAM, T4 MOD16 e T5a). (b) É uma
+   releitura do item a da emenda 2 ("do mesmo período"). (c) Pela regra, o MGB só pode somar vetos de estratos ou avisos:
+   nenhuma decisão da evapotranspiração real muda por esta emenda; o efeito possível é mais estratos em tratamento
+   individual na fase 2. (d) Vale também para o MOD16; os números dele não mudam, só ganham a coluna de cobertura e o
+   aviso.
+
+Fontes: `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (emenda 6, item 1; emenda 13, item 4, linhas 542 e 585);
+`pesquisa/sab_v2/d37_resto.py:74, 83–87, 107, 115–120, 143`; `pesquisa/sab_v2/d38.py:259–286, 379, 393`;
+`pesquisa/dados/camels_d12/e13_mensal.csv.gz`; `pesquisa/resultados_d37/T4_quadro.csv`, `HIST_quadro.csv` e
+`T5_quadro.csv`. Rascunho e revisão: `/mnt/project-files/sab_auditoria_d38_s1/EMENDA_MGB_RASCUNHO.md`.
