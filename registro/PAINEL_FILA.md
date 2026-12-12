@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 11/12/2026 18:31, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 12/12/2026 00:59, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -182,16 +182,17 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
 | v19d_prova | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ✅ ok | 11/12 17:49 | PROVA V1.9 (V19R) diária: OK (maior diferença 0.00e+00; tolerância 0.001). SAB_2026_11_10: et_potencial 0.00e+00, pr_mm 0.00e+00, rs 0.00e+0 |
 | v19r_analise | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ✅ ok | 11/12 04:46 | Sem verdade de chão em 2026 que decida (ficam como na V1.8, com aviso): evapotranspiração real, temperaturas do solo e da folha, transpiraçã |
-| v19r_asset | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ✅ ok | 11/12 17:44 | ✅ V19R (V1.9 revista: V1.8 com os tratamentos por célula região × clima de todas as variáveis (D35, emenda 12)): 350 dias no projects/clima- |
+| v19r_asset | `v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ⌛ pendente | 12/12 00:58 | [uma por vez] o tempo deste job acabou esperando a vez; a fila retoma. |
 | v19r_baixar | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 09/12 08:31 | D17: 2036 pluviômetros da ANA com ≥ 120 dias em 2026 (status 1) |
 | v19r_conferir | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ✅ ok | 11/12 18:30 | / L2 / Brasil / SMAP L3 / r /  / 1835 / 0.6929 / 0.7103 / +0.0000 / -0.0000 a +0.0000 / 1.000 / nao_inferior / |
 | v19r_ensaio | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 09/12 15:27 | ✅ ensaio da cascata: V19R exportam com dados reais |
 | v19r_extrair | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 09/12 14:38 | ✅ extração pronta |
-| v19r_tecnica | `v19r_tecnica` | ✅ ok | 10/12 17:22 | **Resultado: NÃO PASSOU (parar e consertar a conta antes de qualquer gravação).** |
+| v19r_tecnica | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ✅ ok | 11/12 18:40 | **Resultado: PASSOU.** |
 | v19s_asset | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 04:42 | ✅ V19S (V1.9: a V18S com a precipitação do Sul sem fator (S7) e o fator pela metade no Nordeste e Centro-Oeste (P8)): 350 dias no projects/c |
 | v19s_decisao | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 05:18 | / Norte / INMET automáticas / /viés/ do total (pontos de %) / 46 / 19.30 / 19.30 / +0.00 (-0.50 a +1.54) / não inferior / leitura / |
 | v19s_ensaio | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 08/12 13:59 | ✅ ensaio da cascata: V19S exportam com dados reais |
 | v19s_tecnica | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 04:51 | **Resultado: PASSOU.** |
 | v19s_testes | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 05:03 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 3, que pioram 14; o pior: bacia urug |
 
-**Em aberto:** d23b_refazer (pendente), k16 (pendente), resolucao_modis (pendente).
+**Em aberto:** d23b_refazer (pendente), k16 (pendente), resolucao_modis (pendente), v19r_asset (pendente).
+**Próximos passos planejados:** d39_teste_bandas: esperando v19r_asset, v19r_conferir, v19r_tecnica, v19d_prova.
