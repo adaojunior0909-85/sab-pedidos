@@ -4,7 +4,7 @@
 # começar e troca ee.batch.Task.start por uma versão que, antes de enviar, espera não haver NENHUMA tarefa da conta
 # (desta fila, de outra cadeia ou do motor) em READY ou RUNNING. Nenhum script é mudado; o que cada um calcula não muda.
 # [12/12/2026 ~01h, Brasília; mudança do responsável na regra de 1 por vez, só para a montagem da V19R: "Teste mandar 3
-# por vez se estourar o limite voltamos a 1 por vez"] a tarefa da fila pode pôr EE_MAX_ABERTAS (hoje só v19r_asset, = 3):
+# por vez se estourar o limite voltamos a 1 por vez"] a tarefa da fila pode pôr EE_MAX_ABERTAS (hoje só v19r_asset, = 5; era 3 até 12/12 01h10):
 # envia enquanto houver MENOS que esse número de tarefas abertas na conta. "Estourar o limite" = o Earth Engine recusar o
 # envio (cota, muitas tarefas, recurso esgotado) ou qualquer tarefa enviada por este processo terminar FAILED: aí volta
 # sozinho para 1 por vez (e avisa no LOG) e grava ESTOUROU.txt nesta pasta: as rodadas seguintes também ficam em 1 até
