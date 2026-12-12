@@ -187,6 +187,8 @@ leitura no `sab-motor`): GFS → ERA5-Land é automática no motor; ERA5-Land �
 4. **SAB_V1:** o motor continua com `CONVERTER_EM_DEFINITIVO = False` até o responsável decidir; mudar o motor é PR no
    `sab-motor` e gravar é só com o "pode gravar".
 
+**Nota de 12/12/2026 (regra do ano corrente):** depois que o D39 for aprovado, a fonte definitiva de cada ano fechado no V2 é a grade própria do ano (D39 §6); o BR-DWGD passa a reserva. Antes disso, ou se o D39 não for aprovado, vale esta emenda. Ver `registro/REGRA_ANO_CORRENTE_SAB_V2.md`.
+
 ## Emenda 4 (06/12/2026, 18h00, Brasília): estatística rigorosa, de acordo com a literatura
 Mesma autorização ("tudo bem rigoroso... para que a confiabilidade dos dados seja a maior possível em todas as
 variáveis"). Fixada antes de rodar: o P1, o P2 e o A0 ainda estão esperando a vez na fila. Vale para **todas** as
