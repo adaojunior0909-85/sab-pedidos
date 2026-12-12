@@ -16,8 +16,11 @@
   "tentativas": 0
  },
  "v19d_prova": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "12/12 02:36"
+  "inicio": "12/12 02:36",
+  "fim": "12/12 02:43",
+  "minutos": 7,
+  "codigo": 0
  }
 }
