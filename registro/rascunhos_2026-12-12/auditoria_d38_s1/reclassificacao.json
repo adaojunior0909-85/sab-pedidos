@@ -1,0 +1,940 @@
+{
+ "replica": {
+  "grupos": 77,
+  "publicados": 77,
+  "decisoes_diferentes": [],
+  "listas_de_veto_diferentes": 0,
+  "so_no_publicado": [],
+  "so_na_replica": []
+ },
+ "descartadas": {
+  "linhas": 252,
+  "grupos_que_somem": [
+   [
+    "P2A_quadro.csv",
+    "P2A",
+    "2026 · SON"
+   ]
+  ],
+  "brasil_descartado": [
+   [
+    "P2A_quadro.csv",
+    "P2A",
+    "2026",
+    "erro do R95p %"
+   ],
+   [
+    "P2A_quadro.csv",
+    "P2A",
+    "2026",
+    "erro do Rx1day %"
+   ],
+   [
+    "P2A_quadro.csv",
+    "P2A",
+    "2026",
+    "erro do p99 %"
+   ],
+   [
+    "P2A_quadro.csv",
+    "P2A",
+    "2026 · SON",
+    "ETS ≥ 1 mm"
+   ],
+   [
+    "P2A_quadro.csv",
+    "P2A",
+    "2026 · SON",
+    "r"
+   ],
+   [
+    "P2A_quadro.csv",
+    "P2A",
+    "2026 · SON",
+    "|viés| %"
+   ],
+   [
+    "P2_quadro.csv",
+    "P2",
+    "2026",
+    "erro do R95p %"
+   ],
+   [
+    "P2_quadro.csv",
+    "P2",
+    "2026",
+    "erro do Rx1day %"
+   ]
+  ]
+ },
+ "variantes": {
+  "POD/FAR com margem do D37": [
+   {
+    "grupo": "P2A_quadro.csv | P2A | 1961–2025",
+    "antes": "tratar individualmente",
+    "depois": "tratar individualmente",
+    "vbr_antes": [
+     "ETS ≥ 1 mm",
+     "ETS ≥ 10 mm",
+     "ETS ≥ 20 mm",
+     "MAE",
+     "erro do R95p %"
+    ],
+    "vbr_depois": [
+     "ETS ≥ 1 mm",
+     "ETS ≥ 10 mm",
+     "ETS ≥ 20 mm",
+     "MAE",
+     "erro do R95p %"
+    ],
+    "entra": [
+     "Nordeste (detecção ≥ 1 mm %)",
+     "muito úmido (detecção ≥ 1 mm %)",
+     "semiárido (detecção ≥ 1 mm %)"
+    ],
+    "sai": [],
+    "principal_depois": "|viés| % = neutro_pior"
+   }
+  ],
+  "KGE como principal do escoamento (D37 §4)": [],
+  "umidade do solo com 0,01 m³/m³ (margem antes da emenda 1)": []
+ },
+ "bordas": {
+  "nao_inferior_com_mudanca_zero": [
+   [
+    "P1_quadro.csv",
+    "P1",
+    "2026 · JJA",
+    "região",
+    "Nordeste",
+    "ETS ≥ 1 mm"
+   ],
+   [
+    "P1_quadro.csv",
+    "P1",
+    "2026 · JJA",
+    "clima",
+    "semiárido",
+    "ETS ≥ 1 mm"
+   ],
+   [
+    "P1_quadro.csv",
+    "P1",
+    "2026 · SON",
+    "região",
+    "Norte",
+    "ETS ≥ 1 mm"
+   ],
+   [
+    "P1_quadro.csv",
+    "P1",
+    "2026 · SON",
+    "região",
+    "Nordeste",
+    "|viés| %"
+   ],
+   [
+    "P1_quadro.csv",
+    "P1",
+    "2026 · SON",
+    "região",
+    "Nordeste",
+    "r"
+   ],
+   [
+    "P1_quadro.csv",
+    "P1",
+    "2026 · SON",
+    "clima",
+    "semiárido",
+    "r"
+   ],
+   [
+    "P1_quadro.csv",
+    "P1",
+    "2026 · SON",
+    "clima",
+    "semiárido",
+    "ETS ≥ 1 mm"
+   ],
+   [
+    "P1_quadro.csv",
+    "P1",
+    "2026",
+    "região",
+    "Nordeste",
+    "ETS ≥ 50 mm"
+   ],
+   [
+    "P1_quadro.csv",
+    "P1",
+    "2026",
+    "região",
+    "Centro-Oeste",
+    "ETS ≥ 50 mm"
+   ],
+   [
+    "P1_quadro.csv",
+    "P1",
+    "2026",
+    "clima",
+    "semiárido",
+    "ETS ≥ 50 mm"
+   ],
+   [
+    "P1_quadro.csv",
+    "P1",
+    "2026",
+    "clima",
+    "subúmido seco",
+    "ETS ≥ 50 mm"
+   ],
+   [
+    "P2_quadro.csv",
+    "P2",
+    "2026 · JJA",
+    "região",
+    "Nordeste",
+    "|viés| %"
+   ],
+   [
+    "P2_quadro.csv",
+    "P2",
+    "2026 · JJA",
+    "clima",
+    "subúmido seco",
+    "ETS ≥ 1 mm"
+   ],
+   [
+    "P2_quadro.csv",
+    "P2",
+    "2026",
+    "Brasil",
+    "Brasil",
+    "ETS ≥ 50 mm"
+   ],
+   [
+    "P2_quadro.csv",
+    "P2",
+    "2026",
+    "região",
+    "Nordeste",
+    "ETS ≥ 50 mm"
+   ],
+   [
+    "P2_quadro.csv",
+    "P2",
+    "2026",
+    "região",
+    "Sudeste",
+    "ETS ≥ 50 mm"
+   ],
+   [
+    "P2_quadro.csv",
+    "P2",
+    "2026",
+    "região",
+    "Sul",
+    "ETS ≥ 50 mm"
+   ],
+   [
+    "P2_quadro.csv",
+    "P2",
+    "2026",
+    "clima",
+    "semiárido",
+    "ETS ≥ 50 mm"
+   ],
+   [
+    "P2_quadro.csv",
+    "P2",
+    "2026",
+    "clima",
+    "subúmido úmido",
+    "ETS ≥ 50 mm"
+   ],
+   [
+    "P2_quadro.csv",
+    "P2",
+    "2026",
+    "clima",
+    "úmido",
+    "ETS ≥ 50 mm"
+   ],
+   [
+    "P2_quadro.csv",
+    "P2",
+    "2026",
+    "clima",
+    "muito úmido",
+    "ETS ≥ 50 mm"
+   ]
+  ],
+  "brasil_estimativa_boa_mas_IC_largo": [],
+  "brasil_pequeno": [
+   [
+    [
+     "P2A_quadro.csv",
+     "P2A",
+     "2026 · DJF"
+    ],
+    "|viés| % = pequeno"
+   ],
+   [
+    [
+     "P2A_quadro.csv",
+     "P2A",
+     "2026 · MAM"
+    ],
+    "|viés| % = pequeno"
+   ],
+   [
+    [
+     "P2A_quadro.csv",
+     "P2A",
+     "2026 · JJA"
+    ],
+    "|viés| % = pequeno"
+   ],
+   [
+    [
+     "P2A_quadro.csv",
+     "P2A",
+     "2026"
+    ],
+    "|viés| % = pequeno"
+   ],
+   [
+    [
+     "P2_quadro.csv",
+     "P2",
+     "2026 · SON"
+    ],
+    "|viés| % = pequeno"
+   ]
+  ],
+  "linhas_sazonais_aviso_no_D37": 82,
+  "das_quais_veto_no_D38": 82
+ },
+ "sem_blocos": [],
+ "quadro_emenda5": [
+  {
+   "fonte": "B5_quadro.csv",
+   "teste": "B5 S0→S1",
+   "periodo": "—",
+   "decisao": "executar",
+   "principal": "|viés| % = melhora",
+   "veto_brasil": [],
+   "vetados": [],
+   "avisos_estacao": [],
+   "antes": "executar"
+  },
+  {
+   "fonte": "B5_quadro.csv",
+   "teste": "B5 atual→S0",
+   "periodo": "—",
+   "decisao": "executar onde não há veto",
+   "principal": "|viés| % = melhora",
+   "veto_brasil": [],
+   "vetados": [
+    "Centro-Oeste (r)",
+    "subúmido úmido (r)"
+   ],
+   "avisos_estacao": [],
+   "antes": "executar onde não há veto"
+  },
+  {
+   "fonte": "HIST_quadro.csv",
+   "teste": "B3",
+   "periodo": "1981–2000",
+   "decisao": "executar",
+   "principal": "|viés| % = melhora",
+   "veto_brasil": [],
+   "vetados": [],
+   "avisos_estacao": [],
+   "antes": "executar"
+  },
+  {
+   "fonte": "HIST_quadro.csv",
+   "teste": "B3",
+   "periodo": "2001–2018",
+   "decisao": "executar",
+   "principal": "|viés| % = melhora",
+   "veto_brasil": [],
+   "vetados": [],
+   "avisos_estacao": [],
+   "antes": "executar"
+  },
+  {
+   "fonte": "HIST_quadro.csv",
+   "teste": "B4",
+   "periodo": "2026",
+   "decisao": "executar",
+   "principal": "|viés| % = melhora",
+   "veto_brasil": [],
+   "vetados": [],
+   "avisos_estacao": [],
+   "antes": "executar"
+  },
+  {
+   "fonte": "HIST_quadro.csv",
+   "teste": "T2",
+   "periodo": "1961–1979",
+   "decisao": "executar",
+   "principal": "|viés| % = melhora",
+   "veto_brasil": [],
+   "vetados": [],
+   "avisos_estacao": [],
+   "antes": "executar"
+  },
+  {
+   "fonte": "HIST_quadro.csv",
+   "teste": "T3",
+   "periodo": "1981–2000",
+   "decisao": "executar",
+   "principal": "|viés| % = melhora",
+   "veto_brasil": [],
+   "vetados": [],
+   "avisos_estacao": [],
+   "antes": "executar"
+  },
+  {
+   "fonte": "HIST_quadro.csv",
+   "teste": "T3",
+   "periodo": "2001–2018",
+   "decisao": "executar",
+   "principal": "|viés| % = melhora",
+   "veto_brasil": [],
+   "vetados": [],
+   "avisos_estacao": [],
+   "antes": "executar"
+  },
+  {
+   "fonte": "LOCAL_quadro.csv",
+   "teste": "B1",
+   "periodo": "2019–2025",
+   "decisao": "executar",
+   "principal": "|viés| % = melhora",
+   "veto_brasil": [],
+   "vetados": [],
+   "avisos_estacao": [],
+   "antes": "executar"
+  },
+  {
+   "fonte": "LOCAL_quadro.csv",
+   "teste": "B2",
+   "periodo": "1961–1979",
+   "decisao": "executar",
+   "principal": "|viés| % = melhora",
+   "veto_brasil": [],
+   "vetados": [],
+   "avisos_estacao": [],
+   "antes": "executar"
+  },
+  {
+   "fonte": "LOCAL_quadro.csv",
+   "teste": "T1",
+   "periodo": "2020–2025",
+   "decisao": "executar",
+   "principal": "|viés| % = melhora",
+   "veto_brasil": [],
+   "vetados": [],
+   "avisos_estacao": [],
+   "antes": "executar"
+  },
+  {
+   "fonte": "P1_quadro.csv",
+   "teste": "P1",
+   "periodo": "2000–2012",
+   "decisao": "executar com aviso (não inferior)",
+   "principal": "|viés| % = nao_inferior",
+   "veto_brasil": [],
+   "vetados": [],
+   "avisos_estacao": [],
+   "antes": "executar com aviso (não inferior)"
+  },
+  {
+   "fonte": "P1_quadro.csv",
+   "teste": "P1",
+   "periodo": "2000–2026",
+   "decisao": "executar onde não há veto",
+   "principal": "|viés| % = melhora",
+   "veto_brasil": [],
+   "vetados": [
+    "Sul (erro do R95p %)"
+   ],
+   "avisos_estacao": [],
+   "antes": "executar onde não há veto"
+  },
+  {
+   "fonte": "P1_quadro.csv",
+   "teste": "P1",
+   "periodo": "2013–2025",
+   "decisao": "executar com aviso onde não há veto",
+   "principal": "|viés| % = nao_inferior",
+   "veto_brasil": [],
+   "vetados": [
+    "Norte (NSE)"
+   ],
+   "avisos_estacao": [],
+   "antes": "executar com aviso onde não há veto"
+  },
+  {
+   "fonte": "P1_quadro.csv",
+   "teste": "P1",
+   "periodo": "2026",
+   "decisao": "executar com aviso (não inferior)",
+   "principal": "|viés| % = nao_inferior",
+   "veto_brasil": [],
+   "vetados": [],
+   "avisos_estacao": [
+    "SON: tratar individualmente"
+   ],
+   "antes": "executar com aviso (não inferior)"
+  },
+  {
+   "fonte": "P2A_quadro.csv",
+   "teste": "P2A",
+   "periodo": "1961–2025",
+   "decisao": "tratar individualmente",
+   "principal": "|viés| % = neutro_pior",
+   "veto_brasil": [
+    "ETS ≥ 1 mm",
+    "ETS ≥ 10 mm",
+    "ETS ≥ 20 mm",
+    "MAE",
+    "erro do R95p %"
+   ],
+   "vetados": [
+    "Centro-Oeste (MAE)",
+    "Centro-Oeste (NSE)",
+    "Centro-Oeste (r)",
+    "Nordeste (ETS ≥ 10 mm)",
+    "Nordeste (ETS ≥ 20 mm)",
+    "Nordeste (detecção ≥ 1 mm %)",
+    "Nordeste (erro do R95p %)",
+    "Sudeste (ETS ≥ 1 mm)",
+    "Sudeste (ETS ≥ 10 mm)",
+    "Sudeste (ETS ≥ 20 mm)",
+    "Sudeste (MAE)",
+    "Sudeste (erro do R95p %)",
+    "Sul (ETS ≥ 1 mm)",
+    "Sul (ETS ≥ 10 mm)",
+    "Sul (ETS ≥ 20 mm)",
+    "Sul (MAE)",
+    "Sul (erro do R95p %)",
+    "Sul (r)",
+    "muito úmido (ETS ≥ 10 mm)",
+    "muito úmido (ETS ≥ 20 mm)",
+    "muito úmido (MAE)",
+    "muito úmido (detecção ≥ 1 mm %)",
+    "muito úmido (r)",
+    "semiárido (detecção ≥ 1 mm %)",
+    "subúmido seco (ETS ≥ 20 mm)",
+    "subúmido úmido (ETS ≥ 1 mm)",
+    "subúmido úmido (ETS ≥ 20 mm)",
+    "subúmido úmido (MAE)",
+    "subúmido úmido (NSE)",
+    "subúmido úmido (erro do R95p %)",
+    "úmido (ETS ≥ 1 mm)",
+    "úmido (ETS ≥ 10 mm)",
+    "úmido (ETS ≥ 20 mm)",
+    "úmido (MAE)",
+    "úmido (erro do R95p %)",
+    "úmido (r)"
+   ],
+   "avisos_estacao": [
+    "DJF: tratar individualmente (vetos Sudeste (ETS ≥ 1 mm), subúmido úmido (ETS ≥ 1 mm), úmido (ETS ≥ 1 mm), úmido (r))",
+    "MAM: tratar individualmente (vetos Nordeste (r), Sudeste (ETS ≥ 1 mm), Sul (ETS ≥ 1 mm), muito úmido (ETS ≥ 1 mm), semiárido (r), subúmido úmido (ETS ≥ 1 mm)…)",
+    "JJA: tratar individualmente (vetos Sudeste (ETS ≥ 1 mm))",
+    "SON: tratar individualmente (vetos Centro-Oeste (r), Sudeste (ETS ≥ 1 mm), Sul (ETS ≥ 1 mm), Sul (r), subúmido úmido (ETS ≥ 1 mm), subúmido úmido (r))"
+   ],
+   "antes": "tratar individualmente"
+  },
+  {
+   "fonte": "P2A_quadro.csv",
+   "teste": "P2A",
+   "periodo": "2026",
+   "decisao": "tratar individualmente",
+   "principal": "|viés| % = pequeno",
+   "veto_brasil": [],
+   "vetados": [],
+   "avisos_estacao": [
+    "DJF: tratar individualmente",
+    "MAM: tratar individualmente",
+    "JJA: tratar individualmente"
+   ],
+   "antes": "tratar individualmente"
+  },
+  {
+   "fonte": "P2_quadro.csv",
+   "teste": "P2",
+   "periodo": "1961–1980",
+   "decisao": "tratar individualmente",
+   "principal": "|viés| % = neutro_pior",
+   "veto_brasil": [
+    "ETS ≥ 20 mm",
+    "erro do R95p %"
+   ],
+   "vetados": [
+    "Centro-Oeste (ETS ≥ 20 mm)",
+    "Centro-Oeste (NSE)",
+    "Centro-Oeste (erro do R95p %)",
+    "Centro-Oeste (r)",
+    "Nordeste (ETS ≥ 10 mm)",
+    "Nordeste (ETS ≥ 20 mm)",
+    "Nordeste (NSE)",
+    "Nordeste (erro do R95p %)",
+    "Nordeste (r)",
+    "Sudeste (ETS ≥ 20 mm)",
+    "Sudeste (erro do R95p %)",
+    "Sul (ETS ≥ 20 mm)",
+    "Sul (erro do R95p %)",
+    "muito úmido (ETS ≥ 20 mm)",
+    "semiárido (ETS ≥ 10 mm)",
+    "semiárido (ETS ≥ 20 mm)",
+    "semiárido (NSE)",
+    "semiárido (erro do R95p %)",
+    "semiárido (r)",
+    "subúmido seco (ETS ≥ 10 mm)",
+    "subúmido seco (ETS ≥ 20 mm)",
+    "subúmido seco (erro do R95p %)",
+    "subúmido úmido (ETS ≥ 20 mm)",
+    "subúmido úmido (erro do R95p %)",
+    "úmido (ETS ≥ 20 mm)",
+    "úmido (erro do R95p %)"
+   ],
+   "avisos_estacao": [
+    "DJF: tratar individualmente (vetos Centro-Oeste (r), Nordeste (r), muito úmido (r), semiárido (r), subúmido seco (r))",
+    "MAM: tratar individualmente (vetos Centro-Oeste (r), Nordeste (r), semiárido (r), subúmido seco (r))",
+    "JJA: tratar individualmente (vetos Nordeste (r), semiárido (r), subúmido seco (r))",
+    "SON: tratar individualmente (vetos Nordeste (r), semiárido (r))"
+   ],
+   "antes": "tratar individualmente"
+  },
+  {
+   "fonte": "P2_quadro.csv",
+   "teste": "P2",
+   "periodo": "1961–2025",
+   "decisao": "tratar individualmente",
+   "principal": "|viés| % = neutro_pior",
+   "veto_brasil": [
+    "ETS ≥ 20 mm",
+    "erro do R95p %"
+   ],
+   "vetados": [
+    "Centro-Oeste (ETS ≥ 20 mm)",
+    "Centro-Oeste (NSE)",
+    "Centro-Oeste (erro do R95p %)",
+    "Centro-Oeste (r)",
+    "Nordeste (ETS ≥ 10 mm)",
+    "Nordeste (ETS ≥ 20 mm)",
+    "Nordeste (erro do R95p %)",
+    "Nordeste (r)",
+    "Norte (erro do R95p %)",
+    "Sudeste (ETS ≥ 20 mm)",
+    "Sudeste (erro do R95p %)",
+    "Sul (ETS ≥ 20 mm)",
+    "Sul (erro do R95p %)",
+    "semiárido (ETS ≥ 10 mm)",
+    "semiárido (ETS ≥ 20 mm)",
+    "semiárido (NSE)",
+    "semiárido (erro do R95p %)",
+    "semiárido (r)",
+    "subúmido seco (ETS ≥ 10 mm)",
+    "subúmido seco (ETS ≥ 20 mm)",
+    "subúmido seco (erro do R95p %)",
+    "subúmido seco (r)",
+    "subúmido úmido (ETS ≥ 20 mm)",
+    "subúmido úmido (erro do R95p %)",
+    "úmido (ETS ≥ 20 mm)",
+    "úmido (erro do R95p %)"
+   ],
+   "avisos_estacao": [
+    "DJF: tratar individualmente (vetos Centro-Oeste (r), Nordeste (r), Sul (r), semiárido (r), subúmido úmido (r), úmido (r))",
+    "MAM: tratar individualmente (vetos Centro-Oeste (r), Nordeste (r), semiárido (r), subúmido seco (r))",
+    "JJA: tratar individualmente (vetos semiárido (r), subúmido seco (r))",
+    "SON: tratar individualmente (vetos Centro-Oeste (r), Nordeste (r), semiárido (r))"
+   ],
+   "antes": "tratar individualmente"
+  },
+  {
+   "fonte": "P2_quadro.csv",
+   "teste": "P2",
+   "periodo": "1981–2000",
+   "decisao": "tratar individualmente",
+   "principal": "|viés| % = neutro_pior",
+   "veto_brasil": [
+    "ETS ≥ 10 mm",
+    "ETS ≥ 20 mm",
+    "erro do R95p %"
+   ],
+   "vetados": [
+    "Centro-Oeste (ETS ≥ 20 mm)",
+    "Centro-Oeste (erro do R95p %)",
+    "Centro-Oeste (r)",
+    "Nordeste (ETS ≥ 20 mm)",
+    "Nordeste (erro do R95p %)",
+    "Sudeste (erro do R95p %)",
+    "Sul (ETS ≥ 20 mm)",
+    "Sul (erro do R95p %)",
+    "muito úmido (ETS ≥ 20 mm)",
+    "semiárido (ETS ≥ 20 mm)",
+    "semiárido (erro do R95p %)",
+    "subúmido seco (ETS ≥ 10 mm)",
+    "subúmido seco (ETS ≥ 20 mm)",
+    "subúmido seco (erro do R95p %)",
+    "subúmido úmido (ETS ≥ 20 mm)",
+    "subúmido úmido (erro do R95p %)",
+    "úmido (ETS ≥ 20 mm)",
+    "úmido (erro do R95p %)"
+   ],
+   "avisos_estacao": [
+    "DJF: tratar individualmente (vetos Centro-Oeste (r), Nordeste (r), semiárido (r), subúmido seco (r))",
+    "MAM: tratar individualmente (vetos Centro-Oeste (r), Nordeste (r), semiárido (r))",
+    "JJA: tratar individualmente (vetos semiárido (r))",
+    "SON: tratar individualmente (vetos Centro-Oeste (r), Nordeste (r), semiárido (r), subúmido seco (r))"
+   ],
+   "antes": "tratar individualmente"
+  },
+  {
+   "fonte": "P2_quadro.csv",
+   "teste": "P2",
+   "periodo": "2001–2025",
+   "decisao": "tratar individualmente",
+   "principal": "|viés| % = neutro_pior",
+   "veto_brasil": [
+    "ETS ≥ 20 mm",
+    "erro do R95p %"
+   ],
+   "vetados": [
+    "Centro-Oeste (ETS ≥ 20 mm)",
+    "Centro-Oeste (erro do R95p %)",
+    "Centro-Oeste (r)",
+    "Nordeste (ETS ≥ 10 mm)",
+    "Nordeste (ETS ≥ 20 mm)",
+    "Nordeste (erro do R95p %)",
+    "Norte (erro do R95p %)",
+    "Sudeste (ETS ≥ 20 mm)",
+    "Sudeste (erro do R95p %)",
+    "Sudeste (r)",
+    "Sul (ETS ≥ 10 mm)",
+    "Sul (ETS ≥ 20 mm)",
+    "Sul (MAE)",
+    "Sul (erro do R95p %)",
+    "semiárido (ETS ≥ 10 mm)",
+    "semiárido (ETS ≥ 20 mm)",
+    "semiárido (erro do R95p %)",
+    "semiárido (r)",
+    "subúmido seco (ETS ≥ 20 mm)",
+    "subúmido seco (erro do R95p %)",
+    "subúmido úmido (ETS ≥ 20 mm)",
+    "subúmido úmido (erro do R95p %)",
+    "subúmido úmido (r)",
+    "úmido (ETS ≥ 20 mm)",
+    "úmido (erro do R95p %)",
+    "úmido (r)"
+   ],
+   "avisos_estacao": [
+    "DJF: tratar individualmente (vetos Centro-Oeste (r), Nordeste (r), Sudeste (r), Sul (r), semiárido (r), subúmido úmido (r)…)",
+    "MAM: tratar individualmente (vetos Centro-Oeste (r), Nordeste (r), Sudeste (r), semiárido (r), subúmido úmido (r))",
+    "JJA: tratar individualmente",
+    "SON: tratar individualmente (vetos Centro-Oeste (r), Sudeste (r), úmido (r))"
+   ],
+   "antes": "tratar individualmente"
+  },
+  {
+   "fonte": "P2_quadro.csv",
+   "teste": "P2",
+   "periodo": "2026",
+   "decisao": "executar com aviso onde não há veto",
+   "principal": "|viés| % = nao_inferior",
+   "veto_brasil": [],
+   "vetados": [
+    "Centro-Oeste (NSE)",
+    "Norte (NSE)",
+    "muito úmido (NSE)"
+   ],
+   "avisos_estacao": [
+    "SON: tratar individualmente"
+   ],
+   "antes": "executar com aviso onde não há veto"
+  },
+  {
+   "fonte": "T4_quadro.csv",
+   "teste": "T4 GLEAM (CAMELS-BR)",
+   "periodo": "1981–2000",
+   "decisao": "tratar individualmente",
+   "principal": "|viés| % = neutro_pior",
+   "veto_brasil": [
+    "KGE",
+    "MAE",
+    "r"
+   ],
+   "vetados": [
+    "Centro-Oeste (KGE)",
+    "Centro-Oeste (MAE)",
+    "Nordeste (KGE)",
+    "Nordeste (MAE)",
+    "Norte (KGE)",
+    "Sudeste (KGE)",
+    "Sudeste (MAE)",
+    "Sudeste (r)",
+    "Sul (KGE)",
+    "Sul (r)",
+    "subúmido úmido (KGE)",
+    "subúmido úmido (MAE)",
+    "subúmido úmido (r)",
+    "úmido (KGE)"
+   ],
+   "avisos_estacao": [],
+   "antes": "tratar individualmente"
+  },
+  {
+   "fonte": "T4_quadro.csv",
+   "teste": "T4 GLEAM (CAMELS-BR)",
+   "periodo": "2001–2018",
+   "decisao": "tratar individualmente",
+   "principal": "|viés| % = neutro_pior",
+   "veto_brasil": [
+    "KGE",
+    "MAE",
+    "r"
+   ],
+   "vetados": [
+    "Centro-Oeste (KGE)",
+    "Centro-Oeste (MAE)",
+    "Centro-Oeste (r)",
+    "Nordeste (KGE)",
+    "Nordeste (MAE)",
+    "Norte (KGE)",
+    "Sudeste (KGE)",
+    "Sudeste (MAE)",
+    "Sudeste (r)",
+    "Sul (KGE)",
+    "Sul (r)",
+    "subúmido seco (KGE)",
+    "subúmido seco (MAE)",
+    "subúmido seco (r)",
+    "subúmido úmido (KGE)",
+    "subúmido úmido (MAE)",
+    "subúmido úmido (r)",
+    "úmido (KGE)",
+    "úmido (r)"
+   ],
+   "avisos_estacao": [],
+   "antes": "tratar individualmente"
+  },
+  {
+   "fonte": "T4_quadro.csv",
+   "teste": "T4 MOD16",
+   "periodo": "2001–2018",
+   "decisao": "tratar individualmente",
+   "principal": "|viés| % = neutro_pior",
+   "veto_brasil": [
+    "KGE"
+   ],
+   "vetados": [
+    "Nordeste (KGE)",
+    "Sudeste (KGE)",
+    "Sudeste (MAE)",
+    "subúmido úmido (KGE)",
+    "úmido (KGE)",
+    "úmido (r)"
+   ],
+   "avisos_estacao": [],
+   "antes": "tratar individualmente"
+  },
+  {
+   "fonte": "T5_quadro.csv",
+   "teste": "T5a",
+   "periodo": "1981–2000",
+   "decisao": "tratar individualmente (o Brasil piora em outra métrica)",
+   "principal": "|viés| % = melhora",
+   "veto_brasil": [
+    "KGE",
+    "r"
+   ],
+   "vetados": [
+    "Centro-Oeste (KGE)",
+    "Centro-Oeste (r)",
+    "Nordeste (KGE)",
+    "Norte (KGE)",
+    "Sudeste (KGE)",
+    "Sudeste (r)",
+    "Sul (KGE)",
+    "Sul (r)",
+    "semiárido (KGE)",
+    "subúmido seco (KGE)",
+    "subúmido úmido (KGE)",
+    "subúmido úmido (r)",
+    "úmido (KGE)",
+    "úmido (r)"
+   ],
+   "avisos_estacao": [],
+   "antes": "tratar individualmente (o Brasil piora em outra métrica)"
+  },
+  {
+   "fonte": "T5_quadro.csv",
+   "teste": "T5a",
+   "periodo": "2001–2018",
+   "decisao": "tratar individualmente (o Brasil piora em outra métrica)",
+   "principal": "|viés| % = nao_inferior",
+   "veto_brasil": [
+    "KGE"
+   ],
+   "vetados": [
+    "Centro-Oeste (KGE)",
+    "Nordeste (KGE)",
+    "Nordeste (MAE)",
+    "Norte (KGE)",
+    "Sudeste (KGE)",
+    "Sul (KGE)",
+    "Sul (r)",
+    "semiárido (KGE)",
+    "subúmido seco (KGE)",
+    "subúmido úmido (KGE)",
+    "úmido (KGE)"
+   ],
+   "avisos_estacao": [],
+   "antes": "tratar individualmente (o Brasil piora em outra métrica)"
+  },
+  {
+   "fonte": "U_quadro.csv",
+   "teste": "U1",
+   "periodo": "2026",
+   "decisao": "executar onde não há veto",
+   "principal": "|viés| (unidade) = melhora",
+   "veto_brasil": [],
+   "vetados": [
+    "Norte (r das anomalias)",
+    "Norte (r)",
+    "Sul (r das anomalias)",
+    "muito úmido (r das anomalias)",
+    "muito úmido (r)",
+    "subúmido úmido (|viés| (unidade))",
+    "úmido (r)"
+   ],
+   "avisos_estacao": [],
+   "antes": "executar onde não há veto"
+  },
+  {
+   "fonte": "U_quadro.csv",
+   "teste": "U2",
+   "periodo": "2015–2023",
+   "decisao": "executar com aviso onde não há veto",
+   "principal": "|viés| (unidade) = nao_inferior",
+   "veto_brasil": [],
+   "vetados": [
+    "Norte (r das anomalias)",
+    "Norte (r)",
+    "muito úmido (r das anomalias)",
+    "muito úmido (r)",
+    "subúmido úmido (|viés| (unidade))",
+    "úmido (r)"
+   ],
+   "avisos_estacao": [],
+   "antes": "executar com aviso onde não há veto"
+  }
+ ]
+}

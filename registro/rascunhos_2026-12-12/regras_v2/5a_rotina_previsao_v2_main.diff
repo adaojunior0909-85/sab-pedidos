@@ -1,0 +1,96 @@
+--- a/.github/workflows/rotina_previsao_v2.yml
++++ b/.github/workflows/rotina_previsao_v2.yml
+@@ -3,16 +3,24 @@
+ # guarda a previsão GFS em vigor (16 bandas, todos os dias previstos) nos postos telemétricos da ANA, nas automáticas do
+ # INMET, nos pontos do SMAP e nas bacias do CAMELS-BR, porque o SAB_V1 sobrescreve a previsão quando o ERA5 chega.
+ # SÓ LEITURA no Earth Engine. A fotografia sobe como artefato 'grandes-previsao-*' (90 dias), que a fila do validacoes-2
+-# já sabe juntar; o registro de cada emissão sobe em rotinas/resultados/previsao_v2/ do validacoes-2.
++# já sabe juntar, e fica guardada PARA SEMPRE como arquivo da release 'previsao-v2-AAAA-MM' (uma release por mês, um
++# arquivo por emissão; D37 e protocolo da previsão própria, escolha 4d de 12/12/2026); o registro de cada emissão sobe em
++# rotinas/resultados/previsao_v2/ do validacoes-2.
+ name: Rotina - coleta da previsao (SAB_V2)
+ 
+ on:
+   schedule:
+     - cron: '51 19 * * *'       # 16h51 de Brasília, todo dia
+   workflow_dispatch:
++    inputs:
++      recuperar:
++        description: 'sim = só copiar para as releases as fotografias dos artefatos que ainda não venceram (uma vez)'
++        required: false
++        default: ''
+ 
+ permissions:
+-  contents: write     # só para subir rotinas/resultados/previsao_v2 no validacoes-2
++  contents: write     # subir rotinas/resultados/previsao_v2 no validacoes-2 e guardar a fotografia na release do mês
++  actions: read       # só a recuperação ('recuperar'): baixar os artefatos 'grandes-previsao-*' que ainda existem
+ 
+ concurrency:
+   group: rotina-previsao-v2
+@@ -42,7 +50,25 @@
+           mkdir -p ~/.config/earthengine
+           printf '%s' "$EE_CREDENCIAL" > ~/.config/earthengine/credentials
+ 
++      - name: Recuperar as fotografias dos artefatos antigos (só com recuperar = sim)
++        if: inputs.recuperar == 'sim'
++        env:
++          GH_TOKEN: ${{ github.token }}
++          GH_REPO: ${{ github.repository }}
++        run: |
++          set -o pipefail
++          mkdir -p grandes/previsao_v2 recuperar
++          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --paginate \
++            --jq '.artifacts[] | select(.name | startswith("grandes-previsao-")) | select(.expired | not) | .id' |
++          while read -r id; do
++            { gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "recuperar/$id.zip" &&
++              unzip -q -o "recuperar/$id.zip" -d "recuperar/$id"; } || { echo "artefato $id não baixou; sigo"; continue; }
++            cp -n recuperar/"$id"/previsao_v2/*.csv.gz grandes/previsao_v2/ 2>/dev/null || true
++          done
++          ls grandes/previsao_v2/*.csv.gz || { echo "nenhuma fotografia recuperada"; exit 1; }
++
+       - name: Fotografia da previsão
++        if: inputs.recuperar != 'sim'
+         env:
+           PYTHONUNBUFFERED: '1'
+         run: python -W ignore rotinas/previsao/fotografia_v2.py
+@@ -52,6 +78,7 @@
+         run: rm -f ~/.config/earthengine/credentials
+ 
+       - name: Guardar a fotografia (artefato, 90 dias)
++        if: inputs.recuperar != 'sim'
+         uses: actions/upload-artifact@v4
+         with:
+           name: grandes-previsao-${{ github.run_id }}
+@@ -60,6 +87,7 @@
+           if-no-files-found: ignore
+ 
+       - name: Subir o registro da coleta
++        if: inputs.recuperar != 'sim'
+         run: |
+           git config user.name "github-actions[bot]"
+           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+@@ -68,3 +96,24 @@
+           git commit -m "Coleta da previsão do SAB_V2 ($(date -u +%Y-%m-%d))"
+           for i in 1 2 3 4; do git pull --rebase -q origin validacoes-2 && git push -q origin HEAD:validacoes-2 && exit 0; sleep $((i*10)); done
+           exit 1
++
++      - name: Guardar a fotografia para sempre (release do mês)
++        if: always() && hashFiles('grandes/previsao_v2/*.csv.gz') != ''
++        env:
++          GH_TOKEN: ${{ github.token }}
++          GH_REPO: ${{ github.repository }}
++        run: |
++          for f in grandes/previsao_v2/*.csv.gz; do
++            n=$(basename "$f")
++            gzip -t "$f" || { echo "::warning::$n incompleto; não sobe"; continue; }
++            tag="previsao-v2-${n:0:7}"
++            if ! gh release view "$tag" >/dev/null 2>&1; then
++              gh release create "$tag" --target validacoes-2 --latest=false --title "Fotografias da previsão (${n:0:7})" \
++                --notes "Coleta diária da previsão do SAB_V1 para conferir o SAB_V2 (D37, F1-F3). Um arquivo por emissão."
++            fi
++            if gh release view "$tag" --json assets --jq '.assets[].name' | grep -qx "$n"; then
++              echo "$n já está na release $tag"
++              continue
++            fi
++            for i in 1 2 3; do gh release upload "$tag" "$f" $([ "$i" -gt 1 ] && echo --clobber) && break; [ "$i" = 3 ] && exit 1; sleep $((i * 15)); done
++          done

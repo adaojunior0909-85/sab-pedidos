@@ -1,0 +1,32 @@
+--- a/pesquisa/capa_anomalia.py
++++ b/pesquisa/capa_anomalia.py
+@@ -172,10 +172,19 @@
+     CF.teste()
+     v = roni_tabela()
+     assert [y for y in range(1961, 2026) if v.get((y, 11), -9) >= 1.5] == [1982, 1991, 1997, 2015]
++    assert janela_atual(date(2026, 12, 12)) == ('2026-01-01', '2027-01-01')
++    assert janela_atual(date(2027, 5, 20)) == ('2026-01-01', '2027-06-09')       # a previsão de 20/05 vai até 04/06
++    assert janela_atual(date(2028, 12, 31)) == ('2026-01-01', '2029-01-20')
+     assert classe_enso(2.3) == 'El Niño muito forte' and classe_enso(-0.7) == 'La Niña fraco' and classe_enso(0.2) == 'neutro'
+     print('✅ teste sintético da anomalia: ok (Sul +50 %, Norte +1,2 °C, Nordeste +19 % fica "perto do normal")')
+ 
+ 
++def janela_atual(hoje):
++    """[Virada de 2027, 12/12/2026] Dias novos (de 2026 em diante) até hoje + 20, sem data fixa de fim: a previsão vai até
++    hoje + 15 e o último dia ERA5 fica antes de hoje. Antes era até 2027-06-01, que cortava a previsão a partir de 18/05/2027."""
++    return '2026-01-01', str(hoje + timedelta(days=20))
++
++
+ # ---------------------------------------------------------------- Earth Engine (só leitura)
+ def _sem_acento(s):
+     return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower().strip()
+@@ -231,8 +240,8 @@
+         print(f'   ⚠️ RONI do Earth Engine: {str(e)[:120]}; uso a tabela do D19', flush=True)
+         RONI = roni_tabela()
+         FONTE_RONI = {}
+-    col26 = ee.ImageCollection(sp.SAB).filterDate('2026-01-01', '2027-06-01')
+     hoje = datetime.now(sp.BRT).date()
++    col26 = ee.ImageCollection(sp.SAB).filterDate(*janela_atual(hoje))
+     ult = ee.Date(col26.filter(ee.Filter.neq('fonte', FONTE_GFS)).aggregate_max('system:time_start')).format(
+         'YYYY-MM-dd').getInfo()
+     fim_obs = datetime.strptime(ult, '%Y-%m-%d').date()
