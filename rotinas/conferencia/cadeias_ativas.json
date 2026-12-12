@@ -18,5 +18,9 @@
  "v19r_asset,v19r_conferir,v19r_tecnica,v19d_prova": {
   "atualizado": "2026-12-12T04:36:46+00:00",
   "run": "48931598717"
+ },
+ "v19d_prova,gravar_v19_ensaio,gravar_v19_backup,gravar_v19_conferir_backup,gravar_v19,conferencia_v19_gravada,v19d_rodar": {
+  "atualizado": "2026-12-12T07:08:36+00:00",
+  "run": "48945241925"
  }
 }
