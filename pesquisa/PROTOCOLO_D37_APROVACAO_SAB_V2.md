@@ -106,6 +106,8 @@ Regras das partes novas (as mesmas da seção 4):
 6. **Decisão final:** uma correção é "pronta" no SAB_V2 só se for "pronta" (ou "pronta com aviso") **em todos os
    períodos que têm verdade**; se piorar em um período, ela vale só nos outros e o motivo fica escrito.
 
+**Nota de 12/12/2026 (F1–F3 × trava do SAB_V1; nenhuma regra muda):** a coleta (`rotinas/previsao/fotografia_v2.py`) lê o asset `SAB_V1`, que não recebe dia depois de 31/12/2026 (trava de 12/12 07h27): até lá são 24 emissões (08 a 31/12/2026), as últimas com o horizonte cortado; desde 13/12 a previsão do SAB_V1 sai com a V1.9 (D42 §11, item 2). **O mínimo de 30 emissões do item 5 não muda.** F1–F3 seguem "coleta em andamento" e nenhum F1–F3 é calculado antes de uma emenda datada que fixe, antes de qualquer conta: a referência das emissões de 2027; a de 13 a 31/12; se 2026 e 2027 somam e como contam as de horizonte cortado; o que F2 e F3 comparam em 2027 (o K1* do D42 §11 não cobre solo e água); a persistência em 2027. PENDENTE do responsável.
+
 ## Emenda 2 (06/12/2026, 17h05, Brasília): as 20 variáveis, todas as fontes e o alinhamento de pixel e de dia
 Pedido do responsável (06/12, ~17h): "Pode" (emenda 2 e PR da coleta da previsão) e "quero saber se as conferências
 estão seguindo as regras de ajuste do tamanho do pixel, alinhamento dos pixels e etc, tudo que fique o mais auditado
@@ -188,6 +190,8 @@ leitura no `sab-motor`): GFS → ERA5-Land é automática no motor; ERA5-Land �
    `sab-motor` e gravar é só com o "pode gravar".
 
 **Nota de 12/12/2026 (regra do ano corrente):** depois que o D39 for aprovado, a fonte definitiva de cada ano fechado no V2 é a grade própria do ano (D39 §6); o BR-DWGD passa a reserva. Antes disso, ou se o D39 não for aprovado, vale esta emenda. Ver `registro/REGRA_ANO_CORRENTE_SAB_V2.md`.
+
+**Nota de 12/12/2026 (B10):** o item 4 desta emenda fica resolvido: a troca não é ligada no SAB_V1 (trava de 12/12 07h27; D35, emenda 11-a); `CONVERTER_EM_DEFINITIVO = False` fica, e a troca para o definitivo vale só no SAB_V2, pela nota acima.
 
 ## Emenda 4 (06/12/2026, 18h00, Brasília): estatística rigorosa, de acordo com a literatura
 Mesma autorização ("tudo bem rigoroso... para que a confiabilidade dos dados seja a maior possível em todas as

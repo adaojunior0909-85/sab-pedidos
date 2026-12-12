@@ -141,4 +141,5 @@ Lido no `sab-pedidos` e no `sab-motor` (`05b_motor_sab_v1_7b_GRAVACAO.py`), **an
 - **§5 item 2, fonte definitiva do ano fechado (2b). Decisão do responsável (12/12/2026).** A fonte é a grade própria do ano (D39 §6). Junto vai uma nota no D37, emenda 3: o BR-DWGD vira reserva (`pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md`, fim da emenda 3).
 - **§5 item 5, dias de 2027 no SAB_V1 (2c). Sem efeito:** a trava de 12/12 07h27 (SAB_V1 termina em 31/12/2026) tira os dias de 2027 do SAB_V1.
 - **§5 item 9, conferir o código da virada (2d).** Feito em 12/12, só leitura (§2.8). Nada para em 01/01/2027, mas a conferência semanal da gravação passa a falhar já em 22/12/2026 (com a trava, a previsão acaba em 31/12/2026; corrigido em 12/12/2026, auditoria). A capa começaria a falhar em 18/05/2027 e foi corrigida em 12/12 (commit 203b08c); a conferência semanal da gravação falha por volta de 22/12/2026 (não corrigida).
-- **§5 itens 3, 4, 6, 7 e 8:** sem decisão nova. Seguem como PROPOSTA ou como decisão à parte, como está no §5.
+- **§5 item 6, B10 (12/12/2026). Sem efeito no SAB_V1** (trava de 12/12 07h27; D35, emenda 11-a): `CONVERTER_EM_DEFINITIVO = False` fica; a troca para o definitivo vale só no SAB_V2 e segue a 2b.
+- **§5 itens 3, 4, 7 e 8:** sem decisão nova. Seguem como PROPOSTA ou como decisão à parte, como está no §5.
