@@ -82,3 +82,45 @@ Traceback (most recent call last):
   File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/sim.py", line 87, in destino_ok
     raise RuntimeError(f'destino recusado (fora do SAB_SIM): {asset_id}')
 RuntimeError: destino recusado (fora do SAB_SIM): projects/clima-492922/assets/SAB_BACKUP_2026_V17D
+
+===== 12/12/2026 04:04 (Brasília), tentativa 3 =====
+código: commit 4c321c5c33c5daf1a8a3f55f64880c7d24b4ac3b | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da V1.8 diária: ok (escolhe só os provisórios ERA5 V1.7 de 2026; nomes dos dias; coleção e cópia próprias da diária, sem reaproveitar o congelamento)
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py", line 361, in _execute_cloud_call
+    return call.execute(num_retries=num_retries)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/http.py", line 1044, in execute
+    raise HttpError(resp, content, uri=self.uri)
+googleapiclient.errors.HttpError: <HttpError 404 when requesting https://earthengine.googleapis.com/v1/projects/clima-492922/assets/SAB_BACKUP_2026_V17D?prettyPrint=false&alt=json returned "Asset 'projects/clima-492922/assets/SAB_BACKUP_2026_V17D' does not exist or doesn't allow this operation.". Details: "Asset 'projects/clima-492922/assets/SAB_BACKUP_2026_V17D' does not exist or doesn't allow this operation.">
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/sim.py", line 491, in garantir
+    ee.data.getAsset(path)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py", line 500, in getAsset
+    return _execute_cloud_call(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/data.py", line 363, in _execute_cloud_call
+    raise _translate_cloud_exception(e)  # pylint: disable=raise-missing-from
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ee.ee_exception.EEException: Asset 'projects/clima-492922/assets/SAB_BACKUP_2026_V17D' does not exist or doesn't allow this operation.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/rotinas/gravacao/v18_diario.py", line 332, in <module>
+    sys.exit({'ensaio': ensaio, 'prova': prova, 'prova19': prova19, 'rodar': rodar}[passo](ee))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/rotinas/gravacao/v18_diario.py", line 242, in rodar
+    S.garantir(ee, BACKUP_D, 'IMAGE_COLLECTION')
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/sim.py", line 493, in garantir
+    ee.data.createAsset({'type': tipo}, destino_ok(path) if path != SIM else path)
+                                        ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/sim.py", line 87, in destino_ok
+    raise RuntimeError(f'destino recusado (fora do SAB_SIM): {asset_id}')
+RuntimeError: destino recusado (fora do SAB_SIM): projects/clima-492922/assets/SAB_BACKUP_2026_V17D
