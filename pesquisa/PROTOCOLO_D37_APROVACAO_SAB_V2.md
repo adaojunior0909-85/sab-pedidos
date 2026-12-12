@@ -589,3 +589,15 @@ válido, blocos de 2°, Holm, margens do D38.
   - anomalia mensal.
 - `D37R_SINTETICO=1`.
 - O formato do CAMELS-BR foi conferido num arquivo real (MGB: 898 bacias, 1980–2014).
+
+## Emenda 14 (12/12/2026): F1–F3 depois da trava do SAB_V1, fixada antes de qualquer conta de F1–F3 e antes do código do K1*
+
+Autorização do responsável (12/12/2026): "B, recomendado: pode gravar a emenda 14 do D37 (F1–F3 depois da trava), só texto e antes do código do K1*..." Resolve a nota de 12/12/2026 no fim da emenda 1 (F1–F3 × trava). Nenhuma outra regra, margem ou classe muda.
+
+1. **Mínimo.** O mínimo de **30 emissões** do item 5 da emenda 1 **não muda** e conta **por prazo** (emenda 4, item 8): emissão com o horizonte cortado pela trava conta só nos prazos que tem.
+2. **Referência da série inteira: a família V1.7.** (a) fotografias de 08 a 12/12/2026 (`rotinas/resultados/previsao_v2/COLETA.md`); (b) cópia V1.7 da rodada do dia (`SAB_BACKUP_2026_V17G`, guardada em `grandes/previsao_v2/AAAA-MM-DD_v17g.csv.gz` a partir de 13/12/2026, commit 15fe0a3d); (c) de 2027 em diante, o K1* do D42 §11 (Emenda 1 ao D42), recalculado e nunca gravado no Earth Engine. A fotografia com a V1.9 (a previsão que o SAB_V1 entrega desde 13/12/2026) fica **só como leitura**.
+3. **Condição.** Esta referência só vale para F1–F3 depois que o teste de equivalência do D42 §11 (item 6, limite de 1×10⁻³ por variável) passar. Até lá, nenhum F1–F3 é calculado com o K1*.
+4. **Série.** As emissões de 2026 e de 2027 somam numa **série só**.
+5. **F2 e F3 em 2027.** Ficam **sem referência** em 2027 até o SAB_V2 ter previsão de solo e água: o K1* do D42 §11 cobre só as 6 variáveis da fase 1 (D42 §5), não solo e água.
+6. **Persistência em 2027.** A linha de persistência (o último dia ERA5 do SAB_V1, emenda 4, item 8) **sai** em 2027, porque o SAB_V1 não recebe mais dia depois de 31/12/2026. O ganho é medido só sobre a **climatologia**.
+7. **Regra 5.** Fixada antes do código do K1* e antes de qualquer conta de F1–F3 ou de diferença entre o K1* e a V17G. A coleta atual (`rotinas/previsao/fotografia_v2.py`) só guarda; nenhum resultado foi visto.
