@@ -1,6 +1,7 @@
 {
  "d37_t4": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 0,
+  "inicio": "12/12 07:27"
  }
 }
