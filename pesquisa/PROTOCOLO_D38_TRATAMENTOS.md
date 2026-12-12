@@ -487,3 +487,20 @@ métrica principal da evapotranspiração real; o teste B5 continua decidindo pe
   (item 4.2).
 - **Lista de postos do BR-DWGD:** não está na página do autor nem no GitHub dele; a pasta do Google Drive não abriu nesta
   rede (403). Até ser aberta, vale o aviso "pode estar no BR-DWGD" do item 3.2.
+
+## Emenda 6 (12/12/2026): casos que o §1 não cobria
+
+Palavras do responsável: "Registrar a emenda 6" (12/12/2026 02h15 Brasília) e "Gravar quando liberar" (02h35), em resposta a "Posso gravar a emenda 6 e o d38.py corrigido num commit quando o repositório liberar?". O `d38.py` que a aplica vai no mesmo commit (revisado por Opus duas vezes; testes sintéticos ok).
+
+Escrita depois de conhecido o quadro de 11/12; nenhuma margem,
+métrica, limiar ou regra de veto muda.
+1. **Brasil com menos de 10 unidades:** o grupo fica "sem decisão (amostra pequena no Brasil)", com o n à vista. Não
+   abre tratamento individual por si. P2A 2026 segue para a releitura de 2026 da fase 2, como já está na emenda 5.
+2. **Grupo sem dado:** aparece no quadro como "sem dado", com o número de linhas descartadas de cada grupo.
+3. **P1:** aplica-se o D37 §4 ("correção que só foi medida sobre a base ERA5-Land (P1) e não melhora no P2 fica só
+   para 2026 e a previsão"). Os grupos do P1 de 2000–2012 e 2013–2025 levam esse rótulo; o de 2000–2026 é só leitura,
+   porque o período não foi fixado e contém os anos do ajuste do X7reg.
+4. **Precipitação de 2026:** P1, P2 e P2A não se juntam (emenda 2); a decisão de 2026 fica para a releitura de 2026
+   da fase 2, junto com a colocação do Sul (emenda 4, item 4).
+5. Desvio declarado: os itens 1, 3 e 4 foram escritos depois de ver o quadro de 11/12; nenhuma decisão anual muda com
+   eles (reclassificação de 12/12, `/mnt/project-files/sab_auditoria_d38_s1/`).

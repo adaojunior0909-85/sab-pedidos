@@ -6,6 +6,9 @@
 #     python pesquisa/sab_v2/d38.py quadro     (§1 e §2: não inferioridade nos quadros do D37 + degraus das referências)
 #     python pesquisa/sab_v2/d38.py qc         (§3: QC iterativo das estações, V1.7 → V1.8 com e sem as reprovadas)
 #     D38_SINTETICO=1 python pesquisa/sab_v2/d38.py   (só os testes sintéticos)
+# [12/12/2026] §1 refeito pela emenda 5, item 1 (lista fixa de quadros; estações do ano viram aviso; o quadro de 11/12
+# fica guardado ao lado), pela emenda 1, item 1 (margem de detecção e alarme falso do D37) e pela emenda 6 (Brasil com
+# menos de 10 unidades; grupo sem dado; alcance do P1; precipitação de 2026). classificar() não muda (o v19r.py o usa).
 import csv
 import glob
 import math
@@ -30,22 +33,67 @@ MARGEM_UMIDADE = 0.005                              # m³/m³
 MARGEM_ABS = {'|viés| %': 3.0, 'KGE': 0.05, 'NSE': 0.05, 'r': 0.02, 'ubRMSE': MARGEM_UMIDADE,
               '|viés| (unidade)': MARGEM_UMIDADE,
               'erro do R95p %': 3.0, 'erro do Rx1day %': 3.0, 'erro do p99 %': 3.0,
-              'ETS ≥ 1 mm': 0.02, 'ETS ≥ 10 mm': 0.02, 'ETS ≥ 20 mm': 0.02, 'ETS ≥ 50 mm': 0.02, 'r das anomalias': 0.02}
+              'ETS ≥ 1 mm': 0.02, 'ETS ≥ 10 mm': 0.02, 'ETS ≥ 20 mm': 0.02, 'ETS ≥ 50 mm': 0.02, 'r das anomalias': 0.02,
+              # [12/12/2026, emenda 1 item 1] as do D37 (d37_aprovacao.py, QUADRO 'pod' e 'far': 3 pontos)
+              'detecção ≥ 1 mm %': 3.0, 'alarme falso ≥ 1 mm %': 3.0}
 MARGEM_REL = {'MAE': 0.05, 'RMSE': 0.05}            # fração do valor atual
 MENOR_MELHOR = {'|viés| %', '|viés| (unidade)', 'MAE', 'RMSE', 'ubRMSE', 'erro do R95p %', 'erro do Rx1day %',
-                'erro do p99 %'}
+                'erro do p99 %', 'alarme falso ≥ 1 mm %'}         # detecção: maior é melhor
 VARIAVEL = {'B': 'escoamento total', 'T1': 'evapotranspiração real', 'T2': 'evapotranspiração real',
             'T3': 'evapotranspiração real', 'T4': 'evapotranspiração real × modelos (GLEAM, MOD16)',
-            'T5': 'evapotranspiração real × balanço hídrico', 'P': 'precipitação', 'U': 'umidade do solo 0–5 cm'}
+            'T5a': 'evapotranspiração real × GLEAM (T5a)', 'T5b': 'transpiração × GLEAM (T5b, só leitura)',
+            'P': 'precipitação', 'U': 'umidade do solo 0–5 cm'}
 # [Emenda 1, item 3, lido pela emenda 2, itens a e g] Só a evapotranspiração real junta testes: o balanço (T1, T2, T3) com T4
 # (GLEAM e MOD16) e T5a, do mesmo período. Não se juntam: umidade do solo antiga × nova, P1 × P2 × P2A, as etapas do B5 e o T5b.
 FAMILIA = {'T1': 'evapotranspiração real', 'T2': 'evapotranspiração real', 'T3': 'evapotranspiração real',
            'T4': 'evapotranspiração real', 'T5a': 'evapotranspiração real'}
 BALANCO = ('T1', 'T2', 'T3')                         # métrica principal do grupo: |viés| do balanço (emenda 2, item b)
-# [Emenda 1, item 6] unidade das métricas que dependem da variável (as escalas são as do código do D37: B e T em mm/mês,
-# precipitação em mm/dia, umidade do solo em m³/m³)
-UNIDADE_VAR = {'B': 'mm/mês', 'T': 'mm/mês', 'P': 'mm/dia', 'U': 'm³/m³'}
-PERIODO_LOCAL = {'B1': '2019–2025', 'B2': '1961–1979', 'T1': '2020–2025', 'U1': '2026'}
+# [Emenda 1, item 6] unidade das métricas que dependem da variável (escalas do código do D37: B em mm/mês; T em mm/ano,
+# exceto o T5b, mensal; precipitação em mm/dia; umidade do solo em m³/m³)
+UNIDADE_VAR = {'B': 'mm/mês', 'T': 'mm/ano', 'P': 'mm/dia', 'U': 'm³/m³'}   # [12/12] T1 a T5a são anuais (ano hidrológico)
+PERIODO_LOCAL = {'B1': '2019–2025', 'B2': '1961–1979', 'T1': '2020–2025', 'U1': '2026',
+                 'B5': '2001–2018'}                  # [12/12] B5: grupos 5–9 em 2001–2018 (resultados_d37/B5.md:3)
+
+# [12/12/2026, emenda 5, item 1.1] Lista fixa dos quadros que decidem: arquivo → testes (None = todos os testes do arquivo).
+# Ficam como leitura: U2b (anos do ajuste), U1 e U2 antigos (LOCAL e HIST, superados pelo U_quadro.csv de 10/12) e T5b.
+# O T4 entra inteiro: o 'T4 MGB (CAMELS-BR)' da emenda 13 do D37 decide quando estiver no quadro.
+QUADROS_DECIDEM = {'B5_quadro.csv': None, 'HIST_quadro.csv': ('B3', 'B4', 'T2', 'T3'),
+                   'LOCAL_quadro.csv': ('B1', 'B2', 'T1'), 'P1_quadro.csv': None, 'P2_quadro.csv': None,
+                   'P2A_quadro.csv': None, 'T4_quadro.csv': None, 'T5_quadro.csv': ('T5a',),
+                   'U_quadro.csv': ('U1', 'U2')}
+
+# [12/12/2026, emenda 6, itens 3 e 4] Alcance de cada grupo da precipitação (fonte, teste, período). P1: D37 §4 (correção
+# medida só sobre a base ERA5-Land que não melhora no P2 fica só para 2026 e a previsão); 2000–2026 não é período fixado e
+# contém os anos do ajuste do X7reg (2000–2012); 2026: P1, P2 e P2A não se juntam e a decisão vai à releitura de 2026.
+ALCANCE = {('P1', '2000–2012'): 'só 2026 e previsão (D37 §4: o P2 não melhora no histórico)',
+           ('P1', '2013–2025'): 'só 2026 e previsão (D37 §4: o P2 não melhora no histórico)',
+           ('P1', '2026'): 'releitura de 2026 da fase 2 (emenda 6, item 4)',
+           ('P2', '2026'): 'releitura de 2026 da fase 2 (emenda 6, item 4)',
+           ('P2A', '2026'): 'releitura de 2026 da fase 2 (emenda 6, item 4)'}
+SO_LEITURA_PERIODO = {('P1', '2000–2026'): 'só leitura (emenda 6, item 3: período não fixado, com os anos do ajuste do X7reg)'}
+
+
+def periodo_local(teste):
+    for k in sorted(PERIODO_LOCAL, key=len, reverse=True):
+        if teste.startswith(k):
+            return PERIODO_LOCAL[k]
+    return '—'
+
+
+def decide(fonte, teste):
+    """[Emenda 5, item 1.1] True se a linha está na lista fixa dos quadros que decidem."""
+    if fonte not in QUADROS_DECIDEM:
+        return False
+    ts = QUADROS_DECIDEM[fonte]
+    return ts is None or teste in ts
+
+
+def base_estacao(periodo):
+    """'2000–2012 · DJF' → ('2000–2012', 'DJF'); '2026' → ('2026', None)."""
+    if ' · ' in periodo:
+        b, e = periodo.split(' · ', 1)
+        return b, e
+    return periodo, None
 N_MIN = 10                                          # D35 emenda 1, item D (estrato pequeno)
 
 
@@ -62,6 +110,8 @@ def unidade(teste, metrica):
     if metrica.endswith('%'):
         return '%'
     if metrica in ('MAE', 'RMSE', 'ubRMSE', '|viés| (unidade)'):
+        if teste.startswith('T5b'):
+            return 'mm/mês'                          # [12/12] o T5b é mensal (resultados_d37/T5.md:179 e 187)
         return UNIDADE_VAR.get(teste[:1], '')
     return ''
 
@@ -126,24 +176,30 @@ def _num(v):
 
 def ler_quadros():
     """[07/12/2026] Linhas sem unidade (n = 0: estrato sem dado, como Norte no DJF do P2A) vêm com os números vazios:
-    ficam de fora (antes derrubavam a leitura)."""
+    ficam de fora (antes derrubavam a leitura).
+    [12/12/2026, emenda 6, item 2] Devolve (linhas, sem_dado): sem_dado conta, por (fonte, teste, período), as linhas que
+    ficaram de fora; cada linha leva 'decide' (emenda 5, item 1.1)."""
     linhas = []
+    sem_dado = {}
     for f in sorted(glob.glob(os.path.join(RAIZ, 'pesquisa', 'resultados_d37', '*_quadro.csv'))):
         for x in csv.DictReader(open(f, encoding='utf-8-sig')):
             nums = {k: _num(x.get(c)) for k, c in (('atual', 'atual'), ('v2', 'v2'), ('mud', 'mudanca'), ('lo', 'ic_lo'),
                                                    ('hi', 'ic_hi'), ('ph', 'p_holm'))}
             n = _num(x.get('n'))
             if not (n > 0) or any(v != v for k, v in nums.items() if k != 'ph'):
+                k = (os.path.basename(f), x['teste'], x.get('periodo') or periodo_local(x['teste']))
+                sem_dado[k] = sem_dado.get(k, 0) + 1
                 continue
             if nums['ph'] != nums['ph']:
                 nums['ph'] = 1.0
-            per = x.get('periodo') or PERIODO_LOCAL.get(x['teste'], '—')
+            per = x.get('periodo') or periodo_local(x['teste'])
             pbh = _num(x.get('p_bh'))
             est = x['estrato'].split(' · ')[0]       # 'Brasil · DJF' no período '2000–2012 · DJF' (estação do ano)
             linhas.append(dict(fonte=os.path.basename(f), teste=x['teste'], periodo=per, estrato=est,
                                valor=x['valor'], n=int(n), metrica=x['metrica'], d37=x['situacao'],
-                               pbh=pbh if pbh == pbh else nums['ph'], **nums))
-    return linhas
+                               pbh=pbh if pbh == pbh else nums['ph'], decide=decide(os.path.basename(f), x['teste']),
+                               **nums))
+    return linhas, sem_dado
 
 
 def decisao_grupo(g, fator=1.0, chave='ph'):
@@ -165,6 +221,8 @@ def decisao_grupo(g, fator=1.0, chave='ph'):
         d = 'executar com aviso (não inferior)' if not vetados else 'executar com aviso onde não há veto'
     elif cp in ('melhora', 'nao_inferior') and veto_br:
         d = 'tratar individualmente (o Brasil piora em outra métrica)'
+    elif cp == 'pequeno':
+        d = f"sem decisão (amostra pequena no Brasil, n = {p['n']})"   # [12/12/2026] emenda 6, item 1
     else:
         d = 'tratar individualmente'
     motivo = f"{pm}: {p['atual']:.3f} → {p['v2']:.3f} ({p['mud']:+.3f}; IC {p['lo']:+.3f} a {p['hi']:+.3f}; p Holm {p['ph']:.3f}) = {cp}"
@@ -229,30 +287,78 @@ def consolidar(itens):
     return d, vetados, avisos
 
 
+def guardar_11_12():
+    """[Emenda 5, item 1.2] O quadro de 11/12 fica guardado ao lado para comparação: copia uma vez só, só se o arquivo atual
+    for mesmo o de 11/12, e nunca sobrescreve a cópia."""
+    import shutil
+    md = os.path.join(SAI, 'NAO_INFERIORIDADE.md')
+    if not os.path.exists(md):
+        return
+    with open(md, encoding='utf-8') as f:
+        topo = f.readline()
+    if '(11/12/2026' not in topo:
+        return
+    for nome, copia in (('NAO_INFERIORIDADE.md', 'NAO_INFERIORIDADE_2026-12-11.md'),
+                        ('nao_inferioridade.csv', 'nao_inferioridade_2026-12-11.csv')):
+        a, b = os.path.join(SAI, nome), os.path.join(SAI, copia)
+        if os.path.exists(a) and not os.path.exists(b):
+            shutil.copy2(a, b)
+
+
+def alcance(teste, periodo):
+    """[Emenda 6, itens 3 e 4] Para que vale a decisão do grupo ('' = sem restrição além da regra)."""
+    return SO_LEITURA_PERIODO.get((teste, periodo)) or ALCANCE.get((teste, periodo), '')
+
+
+def avisos_das_estacoes(estac, sem_dado):
+    """[Emenda 5, item 1.3] Estação do ano não decide: o resultado de cada uma (decisão diferente de 'executar' ou estrato
+    vetado) vai como aviso no caso anual do mesmo arquivo, teste e período. Estação sem nenhuma linha: 'sem dado'."""
+    av = {}
+    for (fonte, t, per), g in sorted(estac.items()):
+        b, e = base_estacao(per)
+        d, _, vet = decisao_grupo(g)
+        if d != 'executar' or vet:
+            av.setdefault((fonte, t, b), []).append(f"{e}: {d}" + (f" (vetos: {', '.join(vet)})" if vet else ''))
+    for (fonte, t, per), nl in sorted(sem_dado.items()):
+        b, e = base_estacao(per)
+        if e is not None and (fonte, t, per) not in estac and decide(fonte, t):
+            av.setdefault((fonte, t, b), []).append(f'{e}: sem dado ({nl} linhas vazias)')
+    return av
+
+
 def quadro():
     os.makedirs(SAI, exist_ok=True)
-    L = ler_quadros()
-    grupos = agrupar(L)
+    guardar_11_12()
+    L, sem_dado = ler_quadros()
+    grupos = agrupar([x for x in L if x['decide']])
+    leitura = agrupar([x for x in L if not x['decide']])
+    anuais = {k: g for k, g in grupos.items() if base_estacao(k[2])[1] is None}
+    estac = {k: g for k, g in grupos.items() if base_estacao(k[2])[1] is not None}
+    av_est = avisos_das_estacoes(estac, sem_dado)
     agora = datetime.now(BRT)
     md = [f'# D38 §1: decisões pela não inferioridade, sobre os quadros do D37 ({agora:%d/%m/%Y %H:%M}, Brasília)', '',
-          'Regras: `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md`, §1 (fixadas antes de rodar). Só lê os quadros '
-          '`pesquisa/resultados_d37/*_quadro.csv`; os números são os do D37 (bootstrap por blocos de 2°, Holm). '
-          'Margens (emenda 1, 09/12/2026): |viés| 3 pontos; erro do R95p, do Rx1day e do p99 3 pontos; KGE e NSE 0,05; r e r das '
-          'anomalias 0,02; ETS 0,02; ubRMSE e |viés| da umidade do solo 0,005 m³/m³; MAE e RMSE 5% do valor atual. '
-          'Quadros separados por fonte (arquivo). Sensibilidade: margens × 0,5 e × 2 e, pela emenda 12 do D37, o p de '
-          'Benjamini e Hochberg no lugar do Holm (só informação; a decisão é a da margem do protocolo com Holm); '
-          'compara também a lista de estratos vetados.', '',
-          '## Decisão por fonte, teste e período', '',
-          '| Variável | Fonte | Teste | Período | Decisão (margem do protocolo) | Margem × 0,5 | Margem × 2 | Com BH (leitura) | Métrica principal no Brasil | Estratos com veto (tratamento individual) | Estratos pequenos sob aviso (< 10 unidades: região segue o clima de cada pixel; clima segue o Brasil) |',
-          '|---|---|---|---|---|---|---|---|---|---|---|']
+          'Regras: `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md`, §1 (fixadas antes de rodar), com as emendas 1 a 6. Só lê os '
+          'quadros da lista fixa da emenda 5 (item 1.1); os números são os do D37 (bootstrap por blocos de 2°, Holm). '
+          'Margens (emenda 1, 09/12/2026): |viés| 3 pontos; erro do R95p, do Rx1day e do p99 3 pontos; detecção e alarme falso '
+          '≥ 1 mm 3 pontos (as do D37); KGE e NSE 0,05; r e r das anomalias 0,02; ETS 0,02; ubRMSE e |viés| da umidade do solo '
+          '0,005 m³/m³; MAE e RMSE 5% do valor atual. Quadros separados por fonte (arquivo). Estações do ano não decidem: '
+          'viram aviso no caso anual (emenda 5, item 1.3). Brasil com menos de 10 unidades: sem decisão (emenda 6, item 1). '
+          'Sensibilidade: margens × 0,5 e × 2 e, pela emenda 12 do D37, o p de Benjamini e Hochberg no lugar do Holm (só '
+          'informação); compara também a lista de estratos vetados. O quadro de 11/12 está guardado ao lado '
+          '(`NAO_INFERIORIDADE_2026-12-11.md`).', '',
+          '## Decisão por fonte, teste e período (casos anuais)', '',
+          '| Variável | Fonte | Teste | Período | Decisão (margem do protocolo) | Vale para | Margem × 0,5 | Margem × 2 | Com BH (leitura) | Métrica principal no Brasil | Estratos com veto (tratamento individual) | Estratos pequenos sob aviso (< 10 unidades: região segue o clima de cada pixel; clima segue o Brasil) | Avisos das estações do ano | Linhas sem dado |',
+          '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     linhas_csv = []
     por_var = {}
-    for (fonte, t, per), g in grupos.items():
+    for (fonte, t, per), g in anuais.items():
         d, mot, vet = decisao_grupo(g)
         d05, _, v05 = decisao_grupo(g, 0.5)
         d2, _, v2 = decisao_grupo(g, 2.0)
         dbh, _, vbh = decisao_grupo(g, 1.0, 'pbh')
         peq = estratos_pequenos(g)
+        alc = alcance(t, per)
+        so_leitura = (t, per) in SO_LEITURA_PERIODO
         marca = '' if d == d05 == d2 else ' ⚠️ depende da margem'
         if dbh != d:
             marca += ' ⚠️ muda com BH'
@@ -260,39 +366,85 @@ def quadro():
             if set(v) != set(vet):
                 entra, sai = sorted(set(v) - set(vet)), sorted(set(vet) - set(v))
                 marca += f" ⚠️ lista de vetos muda ({nome}: entra {', '.join(entra) or '—'}; sai {', '.join(sai) or '—'})"
-        md.append(f'| {variavel(t)} | {fonte} | {t} | {per} | **{d}**{marca} | {d05} | {d2} | {dbh} | {mot} | {"; ".join(vet) or "—"} | {"; ".join(peq) or "—"} |')
-        linhas_csv.append(dict(variavel=variavel(t), fonte=fonte, teste=t, periodo=per, decisao=d, decisao_m05=d05,
-                               decisao_m2=d2, decisao_bh=dbh, principal=mot, vetados='; '.join(vet),
+        dec = f'só leitura (pela regra daria: {d})' if so_leitura else d
+        aves = av_est.get((fonte, t, per), [])
+        nsd = sem_dado.get((fonte, t, per), 0)
+        md.append(f'| {variavel(t)} | {fonte} | {t} | {per} | **{dec}**{marca} | {alc or "—"} | {d05} | {d2} | {dbh} | {mot} | '
+                  f'{"; ".join(vet) or "—"} | {"; ".join(peq) or "—"} | {"; ".join(aves) or "—"} | {nsd} |')
+        linhas_csv.append(dict(variavel=variavel(t), fonte=fonte, teste=t, periodo=per, decisao=dec, alcance=alc,
+                               decisao_m05=d05, decisao_m2=d2, decisao_bh=dbh, principal=mot, vetados='; '.join(vet),
                                vetados_m05='; '.join(v05), vetados_m2='; '.join(v2), vetados_bh='; '.join(vbh),
-                               pequenos='; '.join(peq)))
-        if familia(t):
+                               pequenos='; '.join(peq), avisos_estacao='; '.join(aves), linhas_sem_dado=nsd))
+        if familia(t) and not so_leitura:
             por_var.setdefault((familia(t), per), []).append(dict(teste=t, decisao=d, vetados=vet, classes=classes_brasil(g)))
+    # [Emenda 6, item 2] grupo anual que decide e não tem nenhuma linha com dado
+    vazios = sorted(k for k in sem_dado if decide(k[0], k[1]) and base_estacao(k[2])[1] is None and k not in anuais)
+    for fonte, t, per in vazios:
+        nsd = sem_dado[(fonte, t, per)]
+        md.append(f'| {variavel(t)} | {fonte} | {t} | {per} | **sem dado** | {alcance(t, per) or "—"} | — | — | — | — | — | — | — | {nsd} |')
+        linhas_csv.append(dict(variavel=variavel(t), fonte=fonte, teste=t, periodo=per, decisao='sem dado',
+                               alcance=alcance(t, per), decisao_m05='', decisao_m2='', decisao_bh='', principal='',
+                               vetados='', vetados_m05='', vetados_m2='', vetados_bh='', pequenos='', avisos_estacao='',
+                               linhas_sem_dado=nsd))
+    orfas = sorted(k for k in av_est if k not in anuais)
+    if orfas:
+        md += ['', '## Avisos de estação do ano sem caso anual no mesmo quadro', '']
+        md += [f'- {f} · {t} · {per}: {"; ".join(av_est[(f, t, per)])}' for f, t, per in orfas]
     consol = [(v, per, sorted(i['teste'] for i in L2), *consolidar(L2)) for (v, per), L2 in sorted(por_var.items())]
     if consol:
         md += ['', '## Decisão por variável × período (evapotranspiração real: balanço com T4 e T5a do mesmo período, emenda 2)', '',
                '| Variável | Período | Testes | Decisão conjunta | Estratos vetados (soma dos testes) | Aviso |', '|---|---|---|---|---|---|']
         md += [f'| {v} | {per} | {", ".join(ts)} | **{c}** | {"; ".join(vet) or "—"} | {"; ".join(av) or "—"} |'
                for v, per, ts, c, vet, av in consol]
-    md += ['', '## Todas as linhas (classe pela regra do D38 ao lado da situação do D37)', '',
-           '| Fonte | Teste | Período | Estrato | Valor | n | Métrica | Atual | SAB_V2 | Mudança (IC 95%) | p Holm | D37 | D38 |',
-           '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+    extra_csv = []
+    md += ['', '## Estações do ano (só aviso: emenda 5, item 1.3)', '',
+           '| Fonte | Teste | Período | Resultado pela regra (não decide) | Estratos com veto | Linhas sem dado |',
+           '|---|---|---|---|---|---|']
+    for (fonte, t, per), g in sorted(estac.items()):
+        d, mot, vet = decisao_grupo(g)
+        nsd = sem_dado.get((fonte, t, per), 0)
+        md.append(f'| {fonte} | {t} | {per} | {d} | {"; ".join(vet) or "—"} | {nsd} |')
+        extra_csv.append(dict(papel='estação do ano (aviso)', fonte=fonte, teste=t, periodo=per, resultado=d,
+                              principal=mot, vetados='; '.join(vet), linhas_sem_dado=nsd))
+    md += ['', '## Quadros fora da lista fixa (só leitura: emenda 5, item 1.1)', '',
+           '| Fonte | Teste | Período | Resultado pela regra (não decide) | Estratos com veto | Linhas sem dado |',
+           '|---|---|---|---|---|---|']
+    for (fonte, t, per), g in sorted(leitura.items()):
+        d, mot, vet = decisao_grupo(g)
+        nsd = sem_dado.get((fonte, t, per), 0)
+        md.append(f'| {fonte} | {t} | {per} | {d} | {"; ".join(vet) or "—"} | {nsd} |')
+        extra_csv.append(dict(papel='só leitura', fonte=fonte, teste=t, periodo=per, resultado=d, principal=mot,
+                              vetados='; '.join(vet), linhas_sem_dado=nsd))
+    md += ['', f'Linhas sem dado (n = 0 ou números vazios), fora da conta: {sum(sem_dado.values())} no total.', '',
+           '## Todas as linhas (classe pela regra do D38 ao lado da situação do D37)', '',
+           '| Fonte | Teste | Período | Papel | Estrato | Valor | n | Métrica | Atual | SAB_V2 | Mudança (IC 95%) | p Holm | D37 | D38 |',
+           '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     for x in L:
         c = classificar(x['metrica'], x['atual'], x['mud'], x['lo'], x['hi'], x['n'], 1.0, x['ph'])
         u = unidade(x['teste'], x['metrica'])                      # emenda 1, item 6: valor e diferença, com a unidade
-        md.append(f"| {x['fonte']} | {x['teste']} | {x['periodo']} | {x['estrato']} | {x['valor']} | {x['n']} | {x['metrica']} | "
+        papel = 'só leitura' if not x['decide'] else ('estação (aviso)' if base_estacao(x['periodo'])[1] else 'decide')
+        md.append(f"| {x['fonte']} | {x['teste']} | {x['periodo']} | {papel} | {x['estrato']} | {x['valor']} | {x['n']} | {x['metrica']} | "
                   f"{com_unidade(x['atual'], u)} | {com_unidade(x['v2'], u)} | {com_unidade(x['mud'], u, True, True)} "
                   f"(IC {x['lo']:+.3f} a {x['hi']:+.3f}) | {x['ph']:.3f} | {x['d37']} | {c} |")
     md += ['', 'Classes: **melhora** (IC inteiro do lado bom e p de Holm < 0,05); **nao_inferior** (estimativa do lado bom e limite do IC '
            'abaixo da margem; o IC é o de 95% do D37, sem ajuste de Holm); **neutro_pior** (estimativa do lado ruim sem passar a margem, ou IC largo); **aviso** '
            '(piora estimada acima da margem, IC cruza o zero); **veto** (piora acima da margem com IC inteiro do lado '
-           'ruim e p de Holm < 0,05); **pequeno** (< 10 unidades, não decide nem veta: região pequena segue o clima de cada pixel e clima pequeno segue o Brasil, emenda 3 e D35 emenda 1 item D).']
+           'ruim e p de Holm < 0,05); **pequeno** (< 10 unidades, não decide nem veta: região pequena segue o clima de cada pixel e clima pequeno segue o Brasil, emenda 3 e D35 emenda 1 item D). '
+           'Decisão **sem decisão (amostra pequena no Brasil)**: o Brasil tem menos de 10 unidades na métrica principal (emenda 6, item 1). '
+           '**sem dado**: o grupo não tem nenhuma linha com número (emenda 6, item 2).']
     open(os.path.join(SAI, 'NAO_INFERIORIDADE.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
     with open(os.path.join(SAI, 'nao_inferioridade.csv'), 'w', encoding='utf-8', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(linhas_csv[0]))
         w.writeheader()
         w.writerows(linhas_csv)
+    if extra_csv:
+        with open(os.path.join(SAI, 'nao_inferioridade_estacoes_e_leitura.csv'), 'w', encoding='utf-8', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=list(extra_csv[0]))
+            w.writeheader()
+            w.writerows(extra_csv)
     rastro()
-    print(f'✅ D38 §1: {len(grupos)} testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md', flush=True)
+    print(f'✅ D38 §1: {len(anuais) + len(vazios)} casos anuais ({len(estac)} estações como aviso, {len(leitura)} grupos só '
+          f'leitura); resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md', flush=True)
 
 
 # ---------------------------------------------------------------- §2 degraus das referências (só registro)
@@ -501,6 +653,7 @@ def sinteticos():
     fora2, _ = qc_iterativo(est2)
     assert 'boa' not in {c for c, *_ in fora2} and {f'r{i}' for i in range(3)} <= {c for c, *_ in fora2}, fora2
     sinteticos_emenda1()
+    sinteticos_emendas_5_6()
     print('D38: testes sintéticos ok', flush=True)
 
 
@@ -534,13 +687,13 @@ def sinteticos_emenda1():
     # fonte A (LOCAL): U1 2026, Norte piora 0,006 (> 0,005): veto; clima 'úmido' com 8 unidades: pequeno
     open(os.path.join(qd, 'LOCAL_quadro.csv'), 'w', encoding='utf-8').write(
         cabl + lin('U1', '', 'Brasil', 'Brasil', 50, u, 0.06, 0.05, -0.015, -0.005, 0.01, True) +
-        lin('U1', '', 'região', 'Norte', 30, u, 0.06, 0.066, 0.004, 0.008, 0.01, True) +
-        lin('U1', '', 'clima', 'úmido', 8, u, 0.06, 0.09, 0.02, 0.04, 0.01, True) +
-        lin('U1', '', 'região', 'Sul', 6, u, 0.06, 0.09, 0.02, 0.04, 0.01, True))
+        lin('U1', '', 'região', 'Norte', 30, u, 0.06, 0.066, 0.004, 0.008, 0.01, True))
     # fonte B (U novo): mesmo teste e período, Norte piora só 0,004: sem veto na margem cheia, veto com a margem × 0,5
     open(os.path.join(qd, 'U_quadro.csv'), 'w', encoding='utf-8').write(
         cab + lin('U1', '2026', 'Brasil', 'Brasil', 50, u, 0.06, 0.05, -0.015, -0.005, 0.01) +
-        lin('U1', '2026', 'região', 'Norte', 30, u, 0.06, 0.064, 0.003, 0.005, 0.01))
+        lin('U1', '2026', 'região', 'Norte', 30, u, 0.06, 0.064, 0.003, 0.005, 0.01) +
+        lin('U1', '2026', 'clima', 'úmido', 8, u, 0.06, 0.09, 0.02, 0.04, 0.01) +
+        lin('U1', '2026', 'região', 'Sul', 6, u, 0.06, 0.09, 0.02, 0.04, 0.01))
     # evapotranspiração real (emenda 2), nos períodos reais dos quadros: T2 1961–1979 (sem T4/T5a), T3 1981–2000 e 2001–2018
     vb = '|viés| %'
     open(os.path.join(qd, 'HIST_quadro.csv'), 'w', encoding='utf-8').write(
@@ -561,7 +714,7 @@ def sinteticos_emenda1():
     try:
         globals()['RAIZ'], globals()['SAI'] = tmp, os.path.join(tmp, 'saida')
         globals()['rastro'] = lambda: None
-        grupos = agrupar(ler_quadros())
+        grupos = agrupar(ler_quadros()[0])
         assert len([k for k in grupos if k[1] == 'U1' and k[2] == '2026']) == 2, list(grupos)   # item 3: fontes separadas
         quadro()
         md = open(os.path.join(tmp, 'saida', 'NAO_INFERIORIDADE.md'), encoding='utf-8').read()
@@ -572,7 +725,7 @@ def sinteticos_emenda1():
     assert 'úmido (n = 8): clima pequeno: segue o Brasil' in md                                # item 4 e emenda 3: aviso e regra
     assert 'Sul (n = 6): região pequena: segue o clima de cada pixel' in md and 'região segue o clima de cada pixel; clima segue o Brasil' in md
     assert 'Decisão por variável × período' in md                                              # emenda 2
-    sec = md.split('## Decisão por variável × período')[1].split('## Todas as linhas')[0]
+    sec = md.split('## Decisão por variável × período')[1].split('\n## ')[0]   # [12/12] só a seção da emenda 2
     ds = {}
     for r in sec.splitlines():
         c = [x.strip() for x in r.strip('|').split('|')]
@@ -603,6 +756,101 @@ def sinteticos_emenda1():
     assert familia('T5a') == familia('T2') == familia('T4 MOD16') == familia('T1') == 'evapotranspiração real'
     assert unidade('U1', '|viés| (unidade)') == 'm³/m³' and unidade('P1', 'MAE') == 'mm/dia' and unidade('B5', 'KGE') == ''
 
+
+
+def sinteticos_emendas_5_6():
+    """[12/12/2026] Um teste para cada item da correção: emenda 5, item 1 (lista fixa; estações como aviso; quadro de 11/12
+    guardado), emenda 1, item 1 (detecção e alarme falso) e emenda 6 (Brasil pequeno; sem dado; alcance do P1 e de 2026)."""
+    import tempfile
+    # emenda 5, item 1.1: lista fixa
+    assert decide('LOCAL_quadro.csv', 'B1') and not decide('LOCAL_quadro.csv', 'U1')
+    assert decide('HIST_quadro.csv', 'T3') and not decide('HIST_quadro.csv', 'U2')
+    assert decide('U_quadro.csv', 'U2') and not decide('U_quadro.csv', 'U2b')
+    assert decide('T5_quadro.csv', 'T5a') and not decide('T5_quadro.csv', 'T5b r: Et → Eb')
+    assert decide('T4_quadro.csv', 'T4 MGB (CAMELS-BR)') and decide('B5_quadro.csv', 'B5 S0→S1')
+    assert not decide('OUTRO_quadro.csv', 'P1')
+    assert base_estacao('2000–2012 · DJF') == ('2000–2012', 'DJF') and base_estacao('2026') == ('2026', None)
+    assert periodo_local('B5 atual→S0') == '2001–2018' and periodo_local('B1') == '2019–2025'
+    # emenda 1, item 1: detecção (maior é melhor) e alarme falso (menor é melhor), 3 pontos
+    assert margem('detecção ≥ 1 mm %', 90) == 3.0 and margem('alarme falso ≥ 1 mm %', 12) == 3.0
+    assert classificar('detecção ≥ 1 mm %', 90, -4, -5, -3, 50) == 'veto'
+    assert classificar('detecção ≥ 1 mm %', 90, 4, 3, 5, 50) == 'melhora'
+    assert classificar('alarme falso ≥ 1 mm %', 12, 4, 1, 6, 50) == 'veto'
+    assert classificar('alarme falso ≥ 1 mm %', 12, -2, -3, -1, 50) == 'melhora'
+    # rótulos e unidade
+    assert unidade('T1', 'MAE') == 'mm/ano' and variavel('T5a') == 'evapotranspiração real × GLEAM (T5a)'
+    assert variavel('T5b r: Et → Eb').startswith('transpiração')
+    # emenda 6, item 1: Brasil com menos de 10 unidades
+    g = [dict(estrato='Brasil', valor='Brasil', metrica='|viés| %', atual=20, v2=8, mud=-12, lo=-19, hi=-1, n=5, ph=0.01)]
+    assert decisao_grupo(g)[0] == 'sem decisão (amostra pequena no Brasil, n = 5)', decisao_grupo(g)
+    # de ponta a ponta, em pasta temporária
+    cab = 'teste,periodo,estrato,valor,n,blocos,metrica,atual,v2,mudanca,ic_lo,ic_hi,p,p_holm,situacao\n'
+
+    def lin(t, per, est, val, n, met, a, v, lo, hi, ph):
+        return f'{t},{per},{est},{val},{n},5,{met},{a},{v},{v - a},{lo},{hi},0.01,{ph},x\n'
+
+    def vazia(t, per, est, val, met):
+        return f'{t},{per},{est},{val},0,0,{met},,,,,,,,x\n'
+    tmp = tempfile.mkdtemp()
+    qd = os.path.join(tmp, 'pesquisa', 'resultados_d37')
+    os.makedirs(qd)
+    vb = '|viés| %'
+    open(os.path.join(qd, 'P2A_quadro.csv'), 'w', encoding='utf-8').write(
+        cab + lin('P2A', '2026', 'Brasil', 'Brasil', 5, vb, 20, 8, -19, -1, 0.01) +
+        lin('P2A', '2026 · DJF', 'Brasil', 'Brasil', 50, vb, 20, 18, -3, -1, 0.01) +
+        lin('P2A', '2026 · DJF', 'região', 'Nordeste', 30, vb, 20, 26, 2, 9, 0.01) +
+        vazia('P2A', '2026 · DJF', 'região', 'Norte', vb) +
+        vazia('P2A', '2026 · SON', 'Brasil', 'Brasil', vb) + vazia('P2A', '2026 · SON', 'região', 'Norte', vb) +
+        lin('P2A', '1961–2025', 'Brasil', 'Brasil', 200, vb, 3, 2, -1.5, -0.5, 0.01) +
+        lin('P2A', '1961–2025', 'Brasil', 'Brasil', 200, 'detecção ≥ 1 mm %', 95, 94, -1.5, -0.5, 0.01) +
+        lin('P2A', '1961–2025', 'região', 'Sul', 40, 'detecção ≥ 1 mm %', 95, 90, -7, -3, 0.01))
+    open(os.path.join(qd, 'P1_quadro.csv'), 'w', encoding='utf-8').write(
+        cab + lin('P1', '2000–2012', 'Brasil', 'Brasil', 100, vb, 10, 8, -3, -1, 0.01) +
+        lin('P1', '2000–2026', 'Brasil', 'Brasil', 100, vb, 10, 8, -3, -1, 0.01) +
+        lin('P1', '2013–2025 · JJA', 'região', 'Norte', 30, vb, 10, 15, 2, 8, 0.01))    # estação sem caso anual
+    open(os.path.join(qd, 'P2_quadro.csv'), 'w', encoding='utf-8').write(
+        cab + vazia('P2', '2026', 'Brasil', 'Brasil', vb) + vazia('P2', '2026', 'região', 'Sul', vb))   # anual sem dado
+    open(os.path.join(qd, 'U_quadro.csv'), 'w', encoding='utf-8').write(
+        cab + lin('U2b', '2024–2025', 'Brasil', 'Brasil', 50, '|viés| (unidade)', 0.06, 0.05, -0.015, -0.005, 0.01))
+    sai = os.path.join(tmp, 'saida')
+    os.makedirs(sai)
+    open(os.path.join(sai, 'NAO_INFERIORIDADE.md'), 'w', encoding='utf-8').write(
+        '# D38 §1: decisões pela não inferioridade, sobre os quadros do D37 (11/12/2026 03:16, Brasília)\nantigo\n')
+    open(os.path.join(sai, 'nao_inferioridade.csv'), 'w', encoding='utf-8').write('antigo\n')
+    g_ant = globals()['RAIZ'], globals()['SAI'], globals()['rastro']
+    try:
+        globals()['RAIZ'], globals()['SAI'] = tmp, sai
+        globals()['rastro'] = lambda: None
+        quadro()
+        md = open(os.path.join(sai, 'NAO_INFERIORIDADE.md'), encoding='utf-8').read()
+        open(os.path.join(sai, 'NAO_INFERIORIDADE.md'), 'w', encoding='utf-8').write(
+            '# D38 §1: decisões pela não inferioridade, sobre os quadros do D37 (11/12/2026 09:00, Brasília)\nnovo\n')
+        quadro()                                               # segunda rodada: a cópia de 11/12 não pode mudar
+        rows = list(csv.DictReader(open(os.path.join(sai, 'nao_inferioridade.csv'), encoding='utf-8')))
+    finally:
+        globals()['RAIZ'], globals()['SAI'], globals()['rastro'] = g_ant
+    assert open(os.path.join(sai, 'NAO_INFERIORIDADE_2026-12-11.md'), encoding='utf-8').read().endswith('antigo\n')
+    assert open(os.path.join(sai, 'nao_inferioridade_2026-12-11.csv'), encoding='utf-8').read() == 'antigo\n'
+    dec = {(r['teste'], r['periodo']): r for r in rows}
+    assert set(dec) == {('P2A', '2026'), ('P2A', '1961–2025'), ('P1', '2000–2012'), ('P1', '2000–2026'),
+                        ('P2', '2026')}, set(dec)
+    assert dec[('P2', '2026')]['decisao'] == 'sem dado' and dec[('P2', '2026')]['linhas_sem_dado'] == '2'
+    assert dec[('P2', '2026')]['alcance'].startswith('releitura de 2026')
+    assert '## Avisos de estação do ano sem caso anual no mesmo quadro' in md
+    assert '- P1_quadro.csv · P1 · 2013–2025: JJA:' in md
+    assert '| P2A_quadro.csv | P2A | 2026 · DJF | executar onde não há veto | Nordeste (|viés| %) | 1 |' in md
+    r = dec[('P2A', '2026')]
+    assert r['decisao'] == 'sem decisão (amostra pequena no Brasil, n = 5)', r                       # emenda 6, item 1
+    assert 'DJF: executar onde não há veto (vetos: Nordeste (|viés| %))' in r['avisos_estacao'], r   # emenda 5, item 1.3
+    assert 'SON: sem dado (2 linhas vazias)' in r['avisos_estacao'], r                                # emenda 6, item 2
+    assert r['alcance'].startswith('releitura de 2026'), r                                            # emenda 6, item 4
+    r = dec[('P2A', '1961–2025')]
+    assert r['decisao'] == 'executar onde não há veto' and r['vetados'] == 'Sul (detecção ≥ 1 mm %)', r   # emenda 1, item 1
+    assert dec[('P1', '2000–2012')]['alcance'].startswith('só 2026 e previsão')                         # emenda 6, item 3
+    assert dec[('P1', '2000–2026')]['decisao'] == 'só leitura (pela regra daria: executar)'
+    assert '| U_quadro.csv | U2b | 2024–2025 | executar |' in md                                       # emenda 5, item 1.1
+    assert 'Linhas sem dado (n = 0 ou números vazios), fora da conta: 5 no total.' in md
+    assert unidade('T5b r: Et → Eb', 'MAE') == 'mm/mês' and unidade('T5a', 'MAE') == 'mm/ano'
 
 if __name__ == '__main__':
     sinteticos()
