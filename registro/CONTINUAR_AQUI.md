@@ -1,5 +1,8 @@
-# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~20h30 de Brasília; seções abaixo do topo podem ser mais antigas)
+# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~21h15 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+
+## 📝 11/12 21h15: emenda 3 do D39, recomendação auditada no rascunho (nada gravado no protocolo)
+- 17 escolhas auditadas: tirar o 0,10 do r (regra 5), INMET nos 3 pares vistos como desvio declarado, janela da precipitação 10–10 UTC (ou 12–12 UTC). Gravar espera os downloads, Durre et al. e outro "pode".
 
 ## 📝 11/12 20h30: SAB_V2, nomes conferidos, revisão das conferências e teste de bandas
 - Nomes: sm05 e sm100 ficam; cwd → def (TerraClimate; CWD no ETCCDI é dias úmidos seguidos). Fontes no fim do PADRAO_NOMES_SAB_V2.

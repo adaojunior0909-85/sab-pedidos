@@ -15,6 +15,39 @@ Marcas de origem de cada número:
   da gravação; se o artigo disser outro número, vale o do artigo.
 - **[proposta]**: número ou regra nova, escolhida agora, com o motivo ao lado. É o responsável quem fixa.
 
+## Recomendação auditada (11/12/2026, ~21h10 de Brasília; ainda rascunho, nada gravado no protocolo)
+
+"Pode, as duas" (12/12 00h09 UTC = 11/12 21h09 de Brasília), respondendo à recomendação de deixar a versão auditada da
+emenda 3 no rascunho até os downloads do §2b.1 e a conferência de Durre et al. (2010). Auditoria por revisor separado
+das 17 escolhas recomendadas em 11/12 ~20h40 (9 mantidas, 7 ajustadas, 1 trocada). Esta seção vale sobre as seções
+abaixo onde as duas diferem. Escolha final de cada número continua com o responsável.
+
+| # | Escolha | Recomendação auditada | Regra 5 |
+|---|---|---|---|
+| 1 | Janela do dia (item 3) | Só para a precipitação: 10 UTC de D−1 a 10 UTC de D, a hora da leitura da ANA (7h locais em UTC−3, lançada no dia da leitura; Cartilha do observador: pluviometria, ANA/SGB, 2024, p. 13 e 20; também `pesquisa/PROTOCOLO_D20_JANELA_DO_DIA.md:22`) e a das automáticas no BR-DWGD (`registro/BRDWGD_COMO_FOI_FEITO_2026-12-07.md:21`); convencionais do INMET (12 UTC) com deslocamento de 2 h declarado. Alternativa aceitável: 12–12 UTC, com as 2 h da ANA declaradas. Variáveis do ar em 0–24 UTC (BRDWGD:113-114). Declarar a troca de janela em 2026 (ERA5-Land em 00–24 UTC) e a mistura de janelas em P − Qs. | Justificar só por metadado; tirar do texto o item 0.4 como confirmação |
+| 2 | Deslocamento por estação (item 3) | Sem o limite de 0,10 no r. Cada rede com o deslocamento da sua convenção documentada; corrigir uma estação só se, com ≥ 2 vizinhas de outra rede, o deslocamento alternativo vencer em todas e o IC 95% (reamostragem em blocos anuais) da diferença de r excluir 0; por trecho. Teste sintético antes. | O 0,10 foi escolhido depois de ver os pares: fere a regra 5. Se for mantido, só como desvio declarado |
+| 3 | Fonte original dos 3 pares (item 2) | INMET nos 3 (82184 × 152003, 83225 × 1238029, 83867 × 2649021), por metadado; a série que sai não é vizinha da que fica. | Pares já vistos: decisão caso a caso declarada como desvio; efeito desprezível (r ≥ 0,99) |
+| 4 | Faixas físicas (item 4) | Como no item 4, mais radiação solar < 0,03 × Ra → verificação (decisão de 30/11, `pesquisa/PLANO_SAB_V2.md:119`). Recorde mundial de precipitação em 24 h: 1.825 mm (OMM, conferido); 1.828,8 mm fica "a conferir". | Antes dos dados |
+| 5 | Mínima acima da máxima (item 5) | Os dois valores do dia reprovados. | Antes dos dados |
+| 6 | Linha reta (item 6) | 20 dias iguais também na umidade relativa do ar, no vento e na radiação; no vento, contar também as sequências de zero. | Antes dos dados |
+| 7 | Status da ANA (item 6) | Só o status 1 no principal; sensibilidade com 1 e 2, como o D17 (`pesquisa/PROTOCOLO_D17_EXTREMOS_CHUVA.md:38-39`). | Decisão já gravada |
+| 8 | Acumulados (item 6) | Como no item 6. | Antes dos dados |
+| 9 | Zeros falsos (item 6) | Como no item 6. | Antes dos dados |
+| 10 | Unidades trocadas (item 6) | Como no item 6. | Antes dos dados |
+| 11 | Vizinhas (item 7) | Primeiro da mesma rede; com menos de 3, completar com outras redes, já com a defasagem corrigida. Estações a ≤ 1 km uma da outra não são vizinhas entre si. É proposta nova: muda o "mesmo do D38 §3" do D39:99 e o "com < 3, não julgada" (D38:77, D35:376). | Usou só as contagens de inventário (QC:50-53); declarar |
+| 12 | Variáveis do ar diárias (item 7) | > 5 desvios robustos (MAD × 1,4826), por estação e mês do calendário, reprovado. | Antes dos dados |
+| 13 | Precipitação mensal (item 7) | \|ln(estação ÷ mediana das vizinhas)\| > ln 2, declarado como diferente do D38. | Antes dos dados |
+| 14 | Homogeneidade (item 8) | Como no item 8, com o vento em ln da razão, como o D10 (D10:49-50); vizinhas com quebra confirmada saem da referência antes de testar as outras. | Antes dos dados |
+| 15 | Altitude e ilhas (item 9) | Mesmo relevo do SAB; as 4 ilhas só para conferência (A302 e 332000 ficam fora da extensão da grade). | Ilhas já vistas |
+| 16 | Umidade relativa do ar (pendência 2 do PADRAO_NOMES) | Média diária como cada rede mede: convencional, a média diária do BDMEP (leituras de horário fixo); automática, média das 24 horas de 0–24 UTC; diferença entre redes declarada e testada na homogeneidade. Decisão própria, fora da emenda 3 (D39:221-222). | Sem influência de dado visto |
+| 17 | Vento (pendência 3 do PADRAO_NOMES) | Média escalar da velocidade medida, levada a 2 m pela eq. 47 da FAO-56 (0,748 a 10 m, tabela 2.9, conferido); altura do metadado de cada estação; sujeita à conferência com estações (D39:107). Decisão própria. | Sem influência de dado visto |
+
+Não conferido: todos os números de Durre et al. (2010) (ncei.noaa.gov bloqueado; nenhum outro caminho tentado),
+inclusive as duas regras que a recomendação não citou (máxima abaixo da mínima do dia vizinho, item 5; teste diário da
+precipitação com vizinhas, item 7), que ficam como no rascunho até a conferência; o artigo do BR-DWGD de 2022 (DOI não
+abriu); o guia de homogeneização da OMM (WMO-No. 1245), lido só numa cópia fora do site da OMM e por isso não contado
+como conferido; a hora de leitura das convencionais do INMET fora do repositório; se a ANA seguia o horário de verão.
+
 ## 0. O que já foi visto antes desta emenda (regra 5)
 
 A regra 5 pede critério fixado antes de ver os dados. Já foram vistos:
@@ -135,7 +168,7 @@ A umidade relativa do ar também depende da pendência 2 do PADRAO_NOMES (uma de
 - Pettitt e SNHT (Alexandersson) com α = 0,01, tamanho efetivo corrigido pela autocorrelação de ordem 1; quebra
   candidata quando os dois concordam (± 12 meses) ([protocolo] `pesquisa/PROTOCOLO_D10_EMENDAS.md:57-59`).
 - [proposta] Série testada: mensal da estação contra a mediana das vizinhas do item 7, em diferença (temperatura,
-  umidade relativa do ar, vento) ou em ln da razão (precipitação, radiação), sem o ciclo do ano, como o D10 faz com o
+  umidade relativa do ar) ou em ln da razão (precipitação, radiação, vento; correção da auditoria de 11/12), sem o ciclo do ano, como o D10 faz com o
   SAB (D10:49-50). Mês válido: regra do D6 (≥ 25 dias; precipitação com todos os dias), como no D10:51.
 - [protocolo] Estação testada só com ≥ 6 anos válidos de cada lado da data testada (D10:51).
 - [proposta] **Quebra confirmada**: candidata do teste que aparece também com outra combinação de vizinhas (tirando a
