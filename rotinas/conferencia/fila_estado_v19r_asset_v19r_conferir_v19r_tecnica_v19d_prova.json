@@ -4,10 +4,8 @@
   "tentativas": 0
  },
  "v19r_asset": {
-  "situacao": "rodando",
-  "tentativas": 1,
-  "inicio": "12/12 01:00",
-  "parciais": 1
+  "situacao": "pendente",
+  "tentativas": 0
  },
  "v19r_conferir": {
   "situacao": "pendente",
