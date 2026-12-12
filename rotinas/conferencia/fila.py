@@ -556,7 +556,8 @@ TAREFAS += [
      # [12/12 ~01h, "Teste mandar 3 por vez se estourar o limite voltamos a 1 por vez" do responsável] só esta montagem;
      # [12/12 01h10, "Já que 3 deu certo vai de 5 por vez" / "Quando 3 acabar enviar mais 5"] 5 abertas
      # [12/12 01h15, "Esse delay que me mata"] consulta a cada 10 s; [12/12 01h20, "Reduza o tempo a cada 5 segundos"] 5 s
-     'env': {'EE_MAX_ABERTAS': '5', 'EE_ESPERA_S': '5'}},
+     # [12/12 01h31, "Está com muito delay ainda o que consegue fazer?"] lista completa de tarefas no máximo a cada 60 s
+     'env': {'EE_MAX_ABERTAS': '5', 'EE_ESPERA_S': '5', 'EE_LISTA_S': '60'}},
     {'id': 'v19r_conferir', 'nome': 'V1.9 revista: conferência V19R × V1.8 em todas as estações, guarda do Brasil (só leitura)',
      'cmd': PY + ['pesquisa/cascata/v19r.py', 'conferir'], 'min': 60, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
      'depois_de': 'v19r_asset', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19R_DECISAO.md'},

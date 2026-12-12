@@ -96,19 +96,49 @@ def _trocar(batch):
     meus = set()
     if pedido > 1:
         print(f'   [uma por vez] até {pedido} exportações abertas (EE_MAX_ABERTAS); volta a 1 se estourar', flush=True)
+    # [12/12 01h31, "Está com muito delay ainda o que consegue fazer?" do responsável] a lista completa de tarefas da
+    # conta (ee.data.getTaskList) vem em páginas de 500 e leva dezenas de segundos com o histórico grande; pedida antes
+    # de CADA envio, ela era a maior parte do tempo entre um dia e outro. Com EE_LISTA_S (v19r_asset: 60 s), a lista
+    # completa vem no máximo uma vez nesse intervalo (para contar as tarefas de outras cadeias e do motor e ver falhas);
+    # entre uma e outra, só as tarefas que ESTE processo abriu são consultadas, uma a uma por id (rápido). Quando a
+    # conta está cheia e há tarefas de fora abertas, espera a próxima lista completa para ver se elas acabaram.
+    # Sem a variável (ou 0): lista completa antes de cada envio, como antes.
+    try:
+        lista_s = max(0.0, float(os.environ.get('EE_LISTA_S') or 0))
+    except ValueError:
+        lista_s = 0.0
+    cache = {'t': None, 'outros': 0, 'meus_ab': set()}
+
+    def contar():
+        import ee
+        agora = time.time()
+        if lista_s <= 0 or cache['t'] is None or agora - cache['t'] >= lista_s:
+            lista = ee.data.getTaskList()
+            cache['t'] = agora
+            ab = abertas(lista)
+            vistos = {t.get('id') for t in lista}
+            # as que este processo acabou de abrir e ainda não aparecem na lista continuam contando como abertas
+            cache['meus_ab'] = {t.get('id') for t in ab if t.get('id') in meus} | (cache['meus_ab'] - vistos)
+            cache['outros'] = sum(1 for t in ab if t.get('id') not in meus)
+            return cache['outros'] + len(cache['meus_ab']), max_abertas(estado, lista, meus)
+        if cache['meus_ab']:
+            for t in ee.data.getTaskStatus(sorted(cache['meus_ab'])):
+                if t.get('state') == 'FAILED':
+                    max_abertas(estado, [t], meus)
+                if t.get('state') in ('COMPLETED', 'FAILED', 'CANCELLED'):      # UNKNOWN (ainda não visível): segue aberta
+                    cache['meus_ab'].discard(t.get('id'))
+        return cache['outros'] + len(cache['meus_ab']), estado['max']
 
     def start(self, *a, **k):
-        import ee
         avisou = False
         while True:
             try:
-                lista = ee.data.getTaskList()
-                ab = abertas(lista)
-                mx = max_abertas(estado, lista, meus)
+                n_ab, mx = contar()
             except Exception as e:  # noqa: BLE001
                 print(f'   [uma por vez] lista de tarefas: {str(e)[:100]}', flush=True)
-                ab, mx = [], 1
-            if len(ab) < mx:
+                cache['t'] = None
+                n_ab, mx = 0, 1                                  # como antes: sem a lista, envia 1
+            if n_ab < mx:
                 try:
                     r = original(self, *a, **k)
                 except Exception as e:  # noqa: BLE001
@@ -118,9 +148,10 @@ def _trocar(batch):
                     raise
                 if getattr(self, 'id', None):
                     meus.add(self.id)
+                    cache['meus_ab'].add(self.id)
                 return r
             if not avisou:
-                print(f'   [uma por vez] {len(ab)} tarefa(s) do Earth Engine abertas (máximo {mx}); esperando para enviar '
+                print(f'   [uma por vez] {n_ab} tarefa(s) do Earth Engine abertas (máximo {mx}); esperando para enviar '
                       f'{getattr(self, "config", {}).get("description", "")}', flush=True)
                 avisou = True
             if time.time() > limite - 10 * 60:

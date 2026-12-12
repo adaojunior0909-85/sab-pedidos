@@ -300,3 +300,5 @@ juntados; o D13 etapa B já rodou e o V4 escolheu o U0T.
 - Relatório de todos os resultados (só leitura), num documento do Claude: "SAB: todos os resultados (02/12/2026)".
 - Patches guardados nos arquivos do projeto: `cascata/correcao_ids_cascata.patch` e `cascata/correcao_resolucao.patch`.
 - Tarefa agendada desta conversa: conferir os testes da E0 às 14h35 de 02/12 (só leitura).
+
+| 12/12/2026 01h40 | Montagem V19R: a trava de exportações pedia a lista COMPLETA de tarefas da conta (páginas de 500) antes de cada envio; com o histórico grande, ~45 s entre dias mesmo com vagas livres (print do responsável: 3 abertas de 5). Agora, com EE_LISTA_S=60 (só v19r_asset), lista completa no máximo a cada 60 s e, entre uma e outra, só as tarefas deste processo por id. Pedido do responsável: "Está com muito delay ainda o que consegue fazer?". Testes em testes/teste_um_por_vez_ee.py. Só SAB_SIM. |
