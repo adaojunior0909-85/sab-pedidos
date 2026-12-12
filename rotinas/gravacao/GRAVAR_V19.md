@@ -9,3 +9,4 @@
 - 12/12/2026 03:54 (Brasília): ENSAIO (só leitura): 360 dias de 2026 no SAB_V1; 327 dias seriam trocados pela V1.9 (SAB_2026_01_01 a SAB_2026_11_23); 23 ficam como estão (previsão GFS no congelamento: o motor refaz: 23). Amostra de 10 dias igual à V18S congelada: sim. Motor aceita a V1.9: sim. Trava da V19R (ids 'v4_sem_sul'): todos os dias com os ids certos. Provas: ok (v19r_conferir, v19r_tecnica, v19d_prova ok depois do v19r_asset de 12/12 02:36).
 - 12/12/2026 03:56 (Brasília): BACKUP: 360 imagens de 2026 do SAB_V1 em projects/clima-492922/assets/SAB_BACKUP_2026_V18 (360 copiadas nesta rodada).
 - 12/12/2026 03:57 (Brasília): CONFERÊNCIA DO BACKUP: OK (360 imagens; faltam 0; diferenças 0).
+- 12/12/2026 04:01 (Brasília): TROCA: 327 dias de 2026 do SAB_V1 agora na V1.9 (de SAB_SIM/V19R; ids 'v4_sem_sul', código 541b6384); 23 ficaram como estavam.

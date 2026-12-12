@@ -33,7 +33,10 @@
  },
  "gravar_v19": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "12/12 03:57"
+  "situacao": "ok",
+  "inicio": "12/12 03:57",
+  "fim": "12/12 04:01",
+  "minutos": 3,
+  "codigo": 0
  }
 }
