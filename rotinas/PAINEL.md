@@ -1,11 +1,11 @@
 # Painel de controle das rotinas automáticas do SAB
 
-Atualizado em 12/12/2026 03:37 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
+Atualizado em 12/12/2026 04:06 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
 
 | Rotina | Quando roda | Última execução | Situação | Resumo |
 |---|---|---|---|---|
 | Conferência da gravação (o motor gravou?) | toda segunda-feira, 14h29 | 08/12/2026 02:44 | ❌ | dias de 2026 com outra versão do algoritmo: ['V1.8'] |
-| RONI do mês (02_auditoria_roni_cpc.py) | todo dia 11, 10h23 | 12/12/2026 03:36 | ❌ | parou: 2026       SON     2.15 |
+| RONI do mês (02_auditoria_roni_cpc.py) | todo dia 11, 10h23 | 12/12/2026 04:06 | ✅ | asset RONI_CPC_v6 regravado e conferido (922 estações) |
 | K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 26/11/2026 20:02 | 👀 | 345 dias de 2026 (até 2026-12-11); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK |
 | Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 11/12/2026 06:43 | 👀 | fotografia de 2026-12-11: 23 dias GFS (2026-12-03 a 2026-12-25) e a persistência (2026-12-02) |
 | Conferência final (validações, escoamento e K26 de 1961 até a previsão) | de 2 em 2 horas, 10h17 a 20h17, até a fila acabar (depois desliga sozinha) | 12/12/2026 03:32 | 👀 | 17 de 17 tarefas prontas; TERMINOU: leia o CONFERENCIA_FINAL.md |
@@ -23,12 +23,13 @@ Atualizado em 12/12/2026 03:37 (Brasília). Cada rotina roda sozinha no GitHub A
 
 ### RONI do mês (02_auditoria_roni_cpc.py)
 
-❌ 12/12/2026 03:36 (Brasília)
+✅ 12/12/2026 04:06 (Brasília)
 
-- parou: 2026       SON     2.15
-- o asset anterior continua valendo
+- asset RONI_CPC_v6 regravado e conferido (922 estações)
+- ONI réplica × oficial (base exata): viés +0.01 °C, maior diferença 0.46, mesma fase em 94%
+- ONI: página v6 (922 trimestres) × arquivo de 2 casas: iguais dentro do arredondamento
+- ONI × RONI: mesma fase em 83% de 922 trimestres; 56 trecho(s) com fase diferente
 - Resultados: `rotinas/resultados/roni/2026-12-12`
-- **O que fazer:** Se parou num empate do CPC, o log diz qual valor digitar; me mande o log.
 
 ### K26, rodada 1 (2026 inteiro, só leitura)
 

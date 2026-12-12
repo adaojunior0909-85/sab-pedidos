@@ -1,10 +1,12 @@
 {
  "rotina": "roni",
- "quando": "12/12/2026 03:36",
- "situacao": "falhou",
+ "quando": "12/12/2026 04:06",
+ "situacao": "ok",
  "resumo": [
-  "parou: 2026       SON     2.15",
-  "o asset anterior continua valendo"
+  "asset RONI_CPC_v6 regravado e conferido (922 estações)",
+  "ONI réplica × oficial (base exata): viés +0.01 °C, maior diferença 0.46, mesma fase em 94%",
+  "ONI: página v6 (922 trimestres) × arquivo de 2 casas: iguais dentro do arredondamento",
+  "ONI × RONI: mesma fase em 83% de 922 trimestres; 56 trecho(s) com fase diferente"
  ],
  "pasta": "rotinas/resultados/roni/2026-12-12",
  "detalhes": {}
