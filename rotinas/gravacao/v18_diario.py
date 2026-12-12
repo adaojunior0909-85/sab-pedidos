@@ -239,7 +239,10 @@ def rodar(ee):
         G.anotar(f'{G.ALG_NOVO} diária: nenhum dia novo {ALG_MOTOR} de 2026 ({len(fora)} fora de 2026).')
         return 0
     import sim as S
-    S.garantir(ee, BACKUP_D, 'IMAGE_COLLECTION')
+    try:                                     # [12/12] a cópia de segurança fica fora do SAB_SIM, como a SAB_BACKUP_2026_V18
+        ee.data.getAsset(BACKUP_D)          # da gravação: o S.garantir recusa criar fora do SAB_SIM ("pode" de 12/12 04h06)
+    except Exception:  # noqa: BLE001
+        ee.data.createAsset({'type': 'IMAGE_COLLECTION'}, BACKUP_D)
     S.garantir(ee, DIARIA, 'IMAGE_COLLECTION')
     tag = S.ids_ok(G.V18S)
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
