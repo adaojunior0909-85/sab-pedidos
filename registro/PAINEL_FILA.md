@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 12/12/2026 08:46, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 12/12/2026 20:16, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -106,7 +106,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d37_u_tarde | `d37_u_pm_d37_u_tarde` | ✅ ok | 09/12 15:44 | ✅ U: tarde do SMAP analisada |
 | d38_qc | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §3: 22 reprovadas; resultado em pesquisa/resultados_d38/QC_ESTACOES.md |
 | d38_quadro | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §1: 14 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
-| d38_quadro_final | `d38_quadro_final` | ✅ ok | 12/12 06:21 | ✅ D38 §1: 29 casos anuais (43 estações como aviso, 5 grupos só leitura); resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
+| d38_quadro_final | `d38_quadro_final` | ✅ ok | 12/12 08:47 | ✅ D38 §1: 31 casos anuais (43 estações como aviso, 5 grupos só leitura); resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
 | d39_cota_ee | `d39_cota_ee` | ✅ ok | 11/12 16:11 | / vpd / `{"type": "PixelType", "precision": "float"}` / |
 | d39_evaonline | `d38_quadro_final_d39_evaonline` | ✅ ok | 11/12 03:16 | ✅ D39 EVAonline: comparação pronta |
 | d39_teste_bandas | `d39_teste_bandas` | ✅ ok | 12/12 03:37 | - Asset de teste: apagado e conferido. |
