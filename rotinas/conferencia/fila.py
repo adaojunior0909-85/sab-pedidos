@@ -40,6 +40,9 @@ def tarefa_k26(r, nao_antes=None):
             'resultado': f'rotinas/resultados/k26_rodada{r}/'}
 
 
+# [12/12, "pode corrigir a trava"] conferências da SAB_SIM/V19R que a gravação da V1.9 exige ok e mais novas que o último
+# v19r_asset (auditoria total, achado A1)
+PROVAS_V19R = ['v19r_conferir', 'v19r_tecnica', 'v19d_prova']
 TAREFAS = [
     {'id': 'validar_2026', 'nome': '2026 (ERA5 calibrado) contra CHIRPS (chuva) e MODIS (calor)',
      'cmd': PY + ['pesquisa/validar_2026_independente.py'], 'min': 20, 'resultado': 'pesquisa/resultados_2026/RESULTADOS.md'},
@@ -583,30 +586,34 @@ TAREFAS += [
     # [08/12, D35 emenda 9] GRAVAÇÃO DA V1.9 (mesmo caminho da V1.8, GRAVAR_VERSAO=V1.9). O ensaio só lê; backup, troca e
     # V1.9 diária PARAM sozinhos sem "pode gravar" em rotinas/gravacao/AUTORIZACAO_GRAVAR_V19.txt (e _V19_DIARIO.txt) e
     # sem o motor aceitando 'V1.9'. Desfazer: gravar_v18.py voltar com GRAVAR_VERSAO=V1.9 (volta à V1.8).
-    # [11/12, "apontar a gravação para a V19R (sem gravar)" do responsável] a V1.9 gravada vem da SAB_SIM/V19R (V1.8 + U0b
-    # no Sudeste e no Sul fora do muito úmido; emenda 12 do D35), não mais da V19S: GRAVAR_SIM=V19R em todas as tarefas abaixo.
+    # [11/12, "apontar a gravação para a V19R (sem gravar)" do responsável] a V1.9 gravada vem da SAB_SIM/V19R (emenda 12 do
+    # D35), não mais da V19S: GRAVAR_SIM=V19R em todas as tarefas abaixo. [11/12 ~20h, "pode corrigir os dois"] o Sul voltou à
+    # V1.8 (só o Sudeste recebe a U0b; ids 'v4_sem_sul'). [12/12, "pode corrigir a trava"] backup, troca e V1.9 diária só
+    # depois de v19r_conferir, v19r_tecnica e v19d_prova ok E mais novas que o último v19r_asset (depois_de_mais_novo_que);
+    # a troca ainda confere os ids de cada imagem da V19R (gravar_v18.py).
     {'id': 'gravar_v19_ensaio', 'nome': 'Gravação da V1.9: ensaio (só lê: o que seria trocado, dias iguais à V18S, motor)',
      'cmd': PY + ['rotinas/gravacao/gravar_v18.py', 'ensaio'], 'env': {'GRAVAR_VERSAO': 'V1.9', 'GRAVAR_SIM': 'V19R'}, 'min': 30,
      'so_disparo': True, 'sem_vez': True, 'resultado': 'rotinas/gravacao/GRAVAR_V19.md'},
     {'id': 'gravar_v19_backup', 'nome': 'Gravação da V1.9: cópia de segurança das imagens de 2026 (SAB_BACKUP_2026_V18)',
      'cmd': PY + ['rotinas/gravacao/gravar_v18.py', 'backup'], 'env': {'GRAVAR_VERSAO': 'V1.9', 'GRAVAR_SIM': 'V19R'}, 'min': 120, 'parcial': True,
-     'so_disparo': True, 'sem_vez': True, 'fora_motor_min': 120, 'resultado': 'rotinas/gravacao/GRAVAR_V19.md'},
+     'so_disparo': True, 'sem_vez': True, 'fora_motor_min': 120, 'depois_de': PROVAS_V19R, 'depois_de_ok': True,
+     'depois_de_mais_novo_que': 'v19r_asset', 'resultado': 'rotinas/gravacao/GRAVAR_V19.md'},
     {'id': 'gravar_v19_conferir_backup', 'nome': 'Gravação da V1.9: conferência da cópia de segurança',
      'cmd': PY + ['rotinas/gravacao/gravar_v18.py', 'conferir_backup'], 'env': {'GRAVAR_VERSAO': 'V1.9', 'GRAVAR_SIM': 'V19R'}, 'min': 60,
      'so_disparo': True, 'sem_vez': True, 'depois_de': 'gravar_v19_backup', 'depois_de_ok': True,
      'resultado': 'rotinas/gravacao/GRAVAR_V19.md'},
     {'id': 'gravar_v19', 'nome': 'Gravação da V1.9: troca dos dias V1.8 de 2026 no SAB_V1 (de SAB_SIM/V19R)',
      'cmd': PY + ['rotinas/gravacao/gravar_v18.py', 'trocar'], 'env': {'GRAVAR_VERSAO': 'V1.9', 'GRAVAR_SIM': 'V19R'}, 'min': 180, 'parcial': True,
-     'so_disparo': True, 'sem_vez': True, 'depois_de': 'gravar_v19_conferir_backup', 'depois_de_ok': True,
-     'fora_motor_min': 180, 'resultado': 'rotinas/gravacao/GRAVAR_V19.md'},
+     'so_disparo': True, 'sem_vez': True, 'depois_de': ['gravar_v19_conferir_backup'] + PROVAS_V19R, 'depois_de_ok': True,
+     'depois_de_mais_novo_que': 'v19r_asset', 'fora_motor_min': 180, 'resultado': 'rotinas/gravacao/GRAVAR_V19.md'},
     {'id': 'conferencia_v19_gravada', 'nome': 'Conferência da V1.9 gravada: SAB_V1 de 2026 igual ao SAB_SIM/V19R (só leitura)',
      'cmd': PY + ['pesquisa/conferencias/conferir_gravacao_v18.py'], 'env': {'GRAVAR_VERSAO': 'V1.9', 'GRAVAR_SIM': 'V19R'}, 'min': 90,
      'so_disparo': True, 'sem_vez': True, 'depois_de': 'gravar_v19', 'depois_de_ok': True,
      'resultado': 'pesquisa/resultados_gravacao_v19/CONFERENCIA.md'},
     {'id': 'v19d_rodar', 'nome': 'V1.9 diária: dias novos V1.7 de 2026 → V1.9 no SAB_V1 (só com o "pode gravar")',
      'cmd': PY + ['rotinas/gravacao/v18_diario.py', 'rodar'], 'env': {'GRAVAR_VERSAO': 'V1.9', 'GRAVAR_SIM': 'V19R'}, 'min': 120, 'parcial': True,
-     'so_disparo': True, 'sem_vez': True, 'depois_de': 'conferencia_v19_gravada', 'depois_de_ok': True,
-     'fora_motor_min': 120, 'resultado': 'rotinas/gravacao/GRAVAR_V19.md'},
+     'so_disparo': True, 'sem_vez': True, 'depois_de': ['conferencia_v19_gravada'] + PROVAS_V19R, 'depois_de_ok': True,
+     'depois_de_mais_novo_que': 'v19r_asset', 'fora_motor_min': 120, 'resultado': 'rotinas/gravacao/GRAVAR_V19.md'},
     # [06/12 ~16h20, "faça todos os testes antes para aprovar a versão 2 do sab" do responsável] D37: teste de aprovação
     # do SAB_V2 (pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md, fixado antes, commit 3e44e39). Só leitura: usa os artefatos
     # do D24/D17, nada no Earth Engine. A parte local (escoamento, ET real, solo) já rodou no contêiner.
@@ -801,10 +808,10 @@ def _quando(e, agora=None):
     return datetime.max if e.get('situacao') == 'pendente' else datetime.min
 
 
-def situacao_dep(x, st):
-    """[02/12, auditoria item 4] Situação de uma tarefa da qual outra depende: a entrada MAIS NOVA entre os arquivos
-    das cadeias que têm essa tarefa (a cadeia longa da cascata guardava a E0 testes 'falhou' enquanto outra cadeia já
-    a tinha refeito 'ok')."""
+def entrada_dep(x, st):
+    """[02/12, auditoria item 4] Entrada de uma tarefa da qual outra depende: a MAIS NOVA entre os arquivos das cadeias
+    que têm essa tarefa (a cadeia longa da cascata guardava a E0 testes 'falhou' enquanto outra cadeia já a tinha
+    refeito 'ok')."""
     melhor = st.get(x)
     for arq in glob.glob(os.path.join(AQUI, 'fila_estado_*.json')):
         if arq == ARQ_ESTADO or x not in os.path.basename(arq):
@@ -815,7 +822,17 @@ def situacao_dep(x, st):
             continue
         if e and (melhor is None or _quando(e) > _quando(melhor)):
             melhor = e
-    return (melhor or {}).get('situacao')
+    return melhor
+
+
+def inicio_de(e):
+    """A entrada só com o horário de início (para 'mais nova que': conta quando a tarefa começou)."""
+    e = e or {}
+    return {k: v for k, v in e.items() if k != 'fim'} if e.get('inicio') else e
+
+
+def situacao_dep(x, st):
+    return (entrada_dep(x, st) or {}).get('situacao')
 
 
 def git(*a, ok=False):
@@ -889,8 +906,20 @@ def pode(t, st, agora, sobra_min):
     if falta:
         return False, f"espera {', '.join(falta)}"
     falhou = [x for x in antes if sit[x] == 'falhou']
-    if falhou and t.get('depois_de_ok'):
+    # [12/12, "pode corrigir a trava"; auditoria total D-01] anterior 'falhou' SEGURA por padrão (antes só com
+    # depois_de_ok=True; 34 tarefas soltavam com a anterior falhada). Para soltar de propósito: 'depois_de_ok': False.
+    if falhou and t.get('depois_de_ok', True):
         return False, f"{', '.join(falhou)} falhou: corrigir e liberar antes"
+    ref_id = t.get('depois_de_mais_novo_que')
+    if ref_id:
+        # [12/12, achado A1] as anteriores têm de ser mais novas que a última rodada ok de ref_id (prova velha não vale)
+        # (compara o INÍCIO da anterior com o fim do asset: prova que começou antes de o asset terminar não vale)
+        ref = entrada_dep(ref_id, st)
+        if not ref or ref.get('situacao') != 'ok' or _quando(ref) == datetime.min:
+            return False, f"{ref_id} não está ok ({(ref or {}).get('situacao') or 'sem registro'}) ou sem horário"
+        velhas = [x for x in antes if _quando(inicio_de(entrada_dep(x, st))) <= _quando(ref)]
+        if velhas:
+            return False, f"{', '.join(velhas)} mais velha que o último {ref_id}: refazer antes"
     if t.get('nao_antes') and agora.strftime('%Y-%m-%d') < t['nao_antes']:
         return False, f"só a partir de {t['nao_antes']}"
     if t.get('fora_motor_min') and minutos_ate_motor(agora) < t['fora_motor_min']:

@@ -108,17 +108,78 @@ def inventario_2026(ee):
     return {i: {'versao': v, 'alg': a} for i, v, a in zip(ids, ver, alg)}
 
 
+# [12/12, "pode corrigir a trava"; auditoria total, achado A1] a V1.9 gravada vem só das imagens da V19R refeitas com os
+# ids aprovados (sim.IDS_OK_ETAPA) e só depois das conferências dela mais novas que o último v19r_asset.
+PROVAS_SIM = {'V19R': ('v19r_asset', ('v19r_conferir', 'v19r_tecnica', 'v19d_prova'))}
+FALTA, IDS_RUINS = 'falta no SAB_SIM/', 'ids diferentes de '
+
+
+def ids_exigidos():
+    """ids que cada imagem da SAB_SIM/<SIM_NOME> tem de ter (None: coleção sem ids próprios, como a V18S)."""
+    sys.path.insert(0, os.path.join(RAIZ, 'pesquisa', 'cascata'))
+    import sim as S
+    return S.IDS_OK_ETAPA.get(SIM_NOME)
+
+
+def com_ids_ok(ee):
+    """Nomes das imagens da SAB_SIM/<SIM_NOME> com os ids exigidos."""
+    sys.path.insert(0, os.path.join(RAIZ, 'pesquisa', 'cascata'))
+    import sim as S
+    return S.validos(ee, V18S)
+
+
+def problemas_sim(pular):
+    """Dias provisórios ERA5 que faltam na SAB_SIM ou estão com ids errados: com ids exigidos, param a troca toda."""
+    return [(o, m) for o, m in pular if m.startswith(FALTA) or m.startswith(IDS_RUINS)] if ids_exigidos() else []
+
+
+def entrada_fila(x):
+    """Entrada mais nova da tarefa x entre os arquivos de estado das cadeias da fila (a mesma regra da fila)."""
+    sys.path.insert(0, os.path.join(RAIZ, 'rotinas', 'conferencia'))
+    import fila as F
+    return F.entrada_dep(x, F.ler()), F._quando
+
+
+def provas_ok():
+    """(ok, motivo): as conferências da SAB_SIM ficaram ok DEPOIS da última rodada ok do asset (prova velha não vale)."""
+    if SIM_NOME not in PROVAS_SIM:
+        return True, 'sem provas exigidas'
+    ref_id, provas = PROVAS_SIM[SIM_NOME]
+    ref, quando = entrada_fila(ref_id)
+    if not ref or ref.get('situacao') != 'ok' or not (ref.get('fim') or ref.get('inicio')):
+        return False, f"{ref_id} não está ok ({(ref or {}).get('situacao') or 'sem registro'}) ou sem horário"
+    ruins = []
+    for x in provas:
+        e, _ = entrada_fila(x)
+        ini = {k: v for k, v in (e or {}).items() if k != 'fim'} if (e or {}).get('inicio') else (e or {})
+        if not e or e.get('situacao') != 'ok' or not ini.get('inicio', ini.get('fim')) or quando(ini) <= quando(ref):
+            ruins.append(f"{x} ({(e or {}).get('situacao') or 'sem registro'} {(e or {}).get('fim') or ''})".replace(' )', ')'))
+    if ruins:
+        return False, f"não ok ou mais velhas que o {ref_id} de {ref.get('fim')}: " + ', '.join(ruins)
+    return True, f"{', '.join(provas)} ok depois do {ref_id} de {ref.get('fim')}"
+
+
+def commit_atual():
+    r = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=RAIZ, capture_output=True, text=True)
+    return r.stdout.strip() or '?'
+
+
 def plano(ee):
     dias = json.load(open(DIAS_JSON))
     inv = inventario_2026(ee)
     v18 = set(listar(ee, V18S))
+    exige = ids_exigidos()
+    bons = com_ids_ok(ee) if exige else v18
     trocar, pular = [], []
     for x in dias:
         if x['versao'] != 'provisoria_era5':
             pular.append((x['origem'], 'previsão GFS no congelamento: o motor refaz'))
             continue
         if x['id'] not in v18:
-            pular.append((x['origem'], f'falta no SAB_SIM/{SIM_NOME}'))
+            pular.append((x['origem'], f'{FALTA}{SIM_NOME}'))
+            continue
+        if x['id'] not in bons:
+            pular.append((x['origem'], f"{IDS_RUINS}'{exige}' no SAB_SIM/{SIM_NOME}"))
             continue
         agora_v1 = inv.get(x['origem'])
         if agora_v1 is None:
@@ -160,12 +221,19 @@ def ensaio(ee):
     for _, m in pular:
         motivos[m] = motivos.get(m, 0) + 1
     ruins = {k: v for k, v in e0.items() if v is None or v > 1e-4}
+    prob = problemas_sim(pular)
+    pv_ok, pv = provas_ok()
+    trava = ''
+    if ids_exigidos():
+        trava = (f" Trava da {SIM_NOME} (ids '{ids_exigidos()}'): " +
+                 (f"{len(prob)} dias faltam ou têm ids errados ({', '.join(o for o, _ in prob[:5])}); a troca para." if prob
+                  else 'todos os dias com os ids certos.') + f" Provas: {'ok' if pv_ok else 'NÃO'} ({pv}).")
     anotar(f'ENSAIO (só leitura): {len(inv)} dias de 2026 no SAB_V1; {len(trocar)} dias seriam trocados pela {ALG_NOVO} '
            f'({trocar[0]["origem"] if trocar else "-"} a {trocar[-1]["origem"] if trocar else "-"}); '
            f'{len(pular)} ficam como estão (' + '; '.join(f'{m}: {n}' for m, n in motivos.items()) + '). '
            f'Amostra de {len(e0)} dias igual à {CONF["ref"]} congelada: {"sim" if not ruins else "NÃO em " + ", ".join(ruins)}. '
-           f'Motor aceita a {ALG_NOVO}: {"sim" if motor_aceita_v18()[0] else "não (" + motor_aceita_v18()[1] + ")"}.')
-    return 0 if not ruins else 1
+           f'Motor aceita a {ALG_NOVO}: {"sim" if motor_aceita_v18()[0] else "não (" + motor_aceita_v18()[1] + ")"}.' + trava)
+    return 0 if not ruins and not prob and pv_ok else 1
 
 
 def backup(ee):
@@ -264,7 +332,15 @@ def trocar(ee):
     ok, motivo = motor_aceita_v18()
     if not ok:
         raise SystemExit(f'Parado: o motor diário ainda não aceita a {ALG_NOVO} ({motivo}).')
+    pv_ok, pv = provas_ok()
+    if not pv_ok:
+        raise SystemExit(f'Parado: as conferências da SAB_SIM/{SIM_NOME} não valem para o asset atual ({pv}).')
     trocar_, pular, _ = plano(ee)
+    prob = problemas_sim(pular)
+    if prob:
+        raise SystemExit(f'Parado antes de copiar: {len(prob)} dias da SAB_SIM/{SIM_NOME} faltam ou têm ids errados '
+                         f"({'; '.join(f'{o}: {m}' for o, m in prob[:5])}).")
+    marca = f"ids '{ids_exigidos()}', código {commit_atual()}" if ids_exigidos() else f'código {commit_atual()}'
     feitos = set(st.get('trocados', []))
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
     for x in trocar_:
@@ -287,9 +363,10 @@ def trocar(ee):
         if len(feitos) % 20 == 0:
             gravar_estado(st)
     st['trocados'] = sorted(feitos)
-    st['troca'] = {'quando': agora(), 'dias': len(feitos), 'pulados': len(pular)}
+    st['troca'] = {'quando': agora(), 'dias': len(feitos), 'pulados': len(pular), 'marca': marca, 'provas': pv}
     gravar_estado(st)
-    anotar(f'TROCA: {len(feitos)} dias de 2026 do SAB_V1 agora na {ALG_NOVO} (de SAB_SIM/{SIM_NOME}); {len(pular)} ficaram como estavam.')
+    anotar(f'TROCA: {len(feitos)} dias de 2026 do SAB_V1 agora na {ALG_NOVO} (de SAB_SIM/{SIM_NOME}; {marca}); '
+           f'{len(pular)} ficaram como estavam.')
     return 0
 
 
@@ -340,7 +417,7 @@ class _FakeData:
 
 
 def sintetico():
-    global inventario_2026, listar, DIAS_JSON, ESTADO, REGISTRO, igual_e0, AUTORIZACAO
+    global inventario_2026, listar, DIAS_JSON, ESTADO, REGISTRO, igual_e0, AUTORIZACAO, com_ids_ok, entrada_fila
     import tempfile
     tmp = tempfile.mkdtemp()
     ESTADO, REGISTRO, AUTORIZACAO = os.path.join(tmp, 'e.json'), os.path.join(tmp, 'r.md'), os.path.join(tmp, 'a.txt')
@@ -352,7 +429,7 @@ def sintetico():
         dias.append({'id': o[-8:], 'origem': o, 'versao': 'provisoria_era5' if k <= 4 else 'provisoria_gfs'})
         fake.data.a[f'{SAB}/{o}'] = {'versao': dias[-1]['versao'], 'versao_algoritmo': ALG_ANTES, 'x': k}
         fake.data.a[f'{V18S}/{o[-8:]}'] = {'versao': dias[-1]['versao'], 'versao_algoritmo': ALG_ANTES, 'etapa': SIM_NOME, 'exp_pr': '{}',
-                                          'simulacao': 'D34', 'x': k}
+                                          'simulacao': 'D34', 'x': k, 'ids': ids_exigidos() or 'v2'}
     fake.data.a[f'{SAB}/SAB_2026_01_03']['versao_algoritmo'] = 'V1.6'      # mudou desde o congelamento
     DIAS_JSON = os.path.join(tmp, 'dias.json')
     json.dump(dias, open(DIAS_JSON, 'w'))
@@ -360,6 +437,15 @@ def sintetico():
                                   for k, v in fake.data.a.items() if k.startswith(SAB + '/')}
     listar = lambda ee, p: {k.split('/')[-1]: {} for k in fake.data.a if k.startswith(p + '/')}  # noqa: E731
     igual_e0 = lambda ee, d, n_pts=50: {x['origem']: 0.0 for x in d}  # noqa: E731
+    com_ids_ok = lambda ee: {k.split('/')[-1] for k, v in fake.data.a.items()  # noqa: E731
+                             if k.startswith(V18S + '/') and v.get('ids') == ids_exigidos()}
+    from datetime import datetime as _dt
+    fila_fake = {}
+    entrada_fila = lambda x: (fila_fake.get(x), lambda e: _dt.strptime('2026/' + (e.get('fim') or e['inicio']), '%Y/%d/%m %H:%M'))  # noqa: E731
+    if SIM_NOME in PROVAS_SIM:
+        ref_id, provas = PROVAS_SIM[SIM_NOME]
+        fila_fake.update({ref_id: {'situacao': 'ok', 'fim': '11/12 10:00'}},
+                         **{x: {'situacao': 'ok', 'fim': '11/12 12:00'} for x in provas})
     tr, pu, _ = plano(fake)
     assert [x['origem'] for x in tr] == ['SAB_2026_01_01', 'SAB_2026_01_02', 'SAB_2026_01_04'], tr
     assert len(pu) == 2
@@ -392,8 +478,35 @@ def sintetico():
     except SystemExit as e:
         assert 'motor' in str(e)
     os.environ['MOTOR_TESTE'] = 'sim'
-    trocar(fake)
     a = fake.data.a
+    if ids_exigidos():
+        # [12/12, trava] ids errados, dia faltando ou prova velha: para antes de copiar qualquer dia
+        sab_antes = {k: dict(v) for k, v in a.items() if k.startswith(SAB + '/')}
+        a[f'{V18S}/26_01_02']['ids'] = 'v3'
+        assert ensaio(fake) == 1 and len(problemas_sim(plano(fake)[1])) == 1
+        for caso in ('ids', 'falta', 'prova', 'comecou_antes', 'asset'):
+            if caso == 'falta':
+                a[f'{V18S}/26_01_02']['ids'] = ids_exigidos()
+                guardado = a.pop(f'{V18S}/26_01_04')
+            if caso == 'prova':
+                a[f'{V18S}/26_01_04'] = guardado
+                fila_fake[provas[0]] = {'situacao': 'ok', 'fim': '11/12 09:00'}
+            if caso == 'comecou_antes':
+                fila_fake[provas[0]] = {'situacao': 'ok', 'inicio': '11/12 09:50', 'fim': '11/12 12:00'}
+            if caso == 'asset':
+                fila_fake[provas[0]] = {'situacao': 'ok', 'fim': '11/12 12:00'}
+                fila_fake[ref_id] = {'situacao': 'rodando', 'fim': '11/12 13:00'}
+            try:
+                trocar(fake)
+                raise AssertionError(f'trocou com {caso} errado')
+            except SystemExit as e:
+                assert ('ids errados' if caso in ('ids', 'falta') else 'não valem') in str(e), (caso, str(e))
+            assert {k: v for k, v in a.items() if k.startswith(SAB + '/')} == sab_antes, f'mexeu no SAB_V1 ({caso})'
+        fila_fake[ref_id] = {'situacao': 'ok', 'fim': '11/12 10:00'}
+        assert ensaio(fake) == 0 and provas_ok()[0]
+    trocar(fake)
+    if ids_exigidos():
+        assert f"ids '{ids_exigidos()}'" in ler_estado()['troca']['marca']
     assert a[f'{SAB}/SAB_2026_01_01']['versao_algoritmo'] == ALG_NOVO and 'etapa' not in a[f'{SAB}/SAB_2026_01_01'] and 'exp_pr' not in a[f'{SAB}/SAB_2026_01_01']
     assert a[f'{SAB}/SAB_2026_01_03']['versao_algoritmo'] == 'V1.6', 'dia que mudou não pode ser trocado'
     assert a[f'{SAB}/SAB_2026_01_05']['versao_algoritmo'] == ALG_ANTES, 'previsão não é trocada'

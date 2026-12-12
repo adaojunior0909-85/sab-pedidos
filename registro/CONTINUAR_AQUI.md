@@ -1,5 +1,11 @@
-# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~21h35 de Brasília; seções abaixo do topo podem ser mais antigas)
+# Para continuar numa conversa nova (topo atualizado em 12/12/2026, ~00h39 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+
+## 🔒 12/12 00h39: trava da gravação da V1.9 (só código; nada gravado)
+- Fila: anterior 'falhou' segura por padrão (soltar só com `'depois_de_ok': False`).
+- Backup, troca e V1.9 diária só com v19r_conferir, v19r_tecnica e v19d_prova ok e começadas depois do último v19r_asset ok.
+- `gravar_v18.py trocar` (V19R) para antes de copiar se faltar dia ou os ids não forem 'v4_sem_sul'; a linha TROCA grava ids e commit.
+- Próximo: cadeia da V19R terminar; depois PR #44 e o pacote para "pode gravar".
 
 ## 📝 11/12 21h35: D38, emenda 5 gravada (fase 2 com as correções da revisão das conferências; nada roda)
 - 25 estações do ano viram aviso; seguem 11 casos anuais (P2 ×4, P2A ×2, T4 ×3, T5a ×2) e as linhas fora do §1.
