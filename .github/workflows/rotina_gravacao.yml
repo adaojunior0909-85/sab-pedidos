@@ -1,6 +1,7 @@
 # CONFERÊNCIA DA GRAVAÇÃO (antes "saúde do banco"; renomeada em 25/11/2026): toda segunda-feira, às 14h29 de Brasília, confere no SAB_V1 (só leitura) se o motor gravou nas
-# últimas noites: dias de 2026 sem buraco, previsão até hoje + 10 dias, ERA5 com até 10 dias de atraso, o dia de hoje
-# gravado há menos de 30 h, tudo na V1.6 ou V1.7 e o histórico intocado. Resultado no rotinas/PAINEL.md.
+# últimas noites: dias de 2026 sem buraco, previsão até hoje + 10 dias (no máximo até 31/12/2026, fim do SAB_V1), ERA5 com
+# até 10 dias de atraso, o dia de hoje gravado há menos de 30 h, tudo na V1.6, V1.7, V1.8 ou V1.9 e o histórico intocado.
+# Resultado no rotinas/PAINEL.md. [12/12/2026] Só o texto deste cabeçalho mudou; as regras estão em rotinas/gravacao/regras_conferencia.py.
 # [24/11] O motor agendado para 23h07 tem começado de manhã (06h40-09h20 de Brasília: o GitHub atrasa o agendamento);
 # esta rotina roda à tarde, depois dele.
 name: Rotina - conferencia da gravacao
