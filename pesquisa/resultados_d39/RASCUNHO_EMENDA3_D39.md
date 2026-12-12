@@ -15,6 +15,22 @@ Marcas de origem de cada número:
   da gravação; se o artigo disser outro número, vale o do artigo.
 - **[proposta]**: número ou regra nova, escolhida agora, com o motivo ao lado. É o responsável quem fixa.
 
+## Escolha do responsável (12/12/2026, 02h34 de Brasília; ainda rascunho, nada gravado no protocolo)
+
+"Versão auditada" (12/12 05h34 UTC = 02h34 de Brasília), resposta à lista das 17 escolhas no chat do projeto. Com isso,
+as 17 escolhas são as da tabela "Recomendação auditada" abaixo, sem as alternativas:
+- item 1: janela de 10 UTC de D−1 a 10 UTC de D só para a precipitação (não 12–12); variáveis do ar em 0–24 UTC;
+- item 2: sem o limite de 0,10 no r; corrige só pelo critério do IC 95% fixado sem olhar os pares (o "número da melhora"
+  do §3 deixa de existir);
+- item 3: INMET nos 3 pares, como decisão já vista e declarada;
+- item 11: vizinhas da mesma rede completadas com outras redes, como proposta nova declarada;
+- itens 16 e 17 (umidade relativa do ar e vento): escolhidos como decisões próprias, fora da emenda 3, como o D39:221-222 pede;
+- demais itens como na tabela.
+
+Continua valendo: nada entra em `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md` nem em `registro/SAB_V2_DECISOES.md` antes
+dos downloads do §2b.1, da conferência dos números de Durre et al. (2010) e do teste sintético; a gravação precisa de
+outro "pode" dele. Onde esta seção, a tabela abaixo e as seções 0 a 9 diferem, vale esta seção, depois a tabela.
+
 ## Recomendação auditada (11/12/2026, ~21h10 de Brasília; ainda rascunho, nada gravado no protocolo)
 
 "Pode, as duas" (12/12 00h09 UTC = 11/12 21h09 de Brasília), respondendo à recomendação de deixar a versão auditada da
@@ -186,6 +202,7 @@ A umidade relativa do ar também depende da pendência 2 do PADRAO_NOMES (uma de
 
 ## 10. Para gravar (fora deste rascunho)
 1. Conferir no artigo de Durre et al. (2010) cada número marcado [literatura, a conferir].
-2. O responsável escolhe os números [proposta], a fonte original dos 3 pares, a janela do dia (item 3) e as definições
-   de umidade relativa do ar e de vento (pendências 2 e 3 do PADRAO_NOMES).
+2. ~~O responsável escolhe os números [proposta], a fonte original dos 3 pares, a janela do dia (item 3) e as definições
+   de umidade relativa do ar e de vento (pendências 2 e 3 do PADRAO_NOMES).~~ Escolhido em 12/12 02h34 ("Versão
+   auditada"; seção "Escolha do responsável").
 3. Teste sintético antes do código (D39:4 e D39:223).
