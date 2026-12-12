@@ -1,0 +1,4 @@
+
+===== 12/12/2026 03:56 (Brasília), tentativa 1 =====
+código: commit bbe1a1573dc46df537bae0433d0a0a5c14c85a3c | earthengine-api 1.7.51 | Python 3.12.16
+CONFERÊNCIA DO BACKUP: OK (360 imagens; faltam 0; diferenças 0).

@@ -21,5 +21,11 @@
   "quando": "12/12/2026 03:56",
   "imagens": 360,
   "copiadas_agora": 360
+ },
+ "backup_ok": true,
+ "conferencia_backup": {
+  "quando": "12/12/2026 03:57",
+  "faltam": [],
+  "diferencas": []
  }
 }
