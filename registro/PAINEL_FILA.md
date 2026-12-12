@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 12/12/2026 03:40, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 12/12/2026 06:20, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -31,6 +31,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | censo_escoamento | `censo_escoamento` | ✅ ok | 30/11 11:40 | 2026 grade: 3058 unidades em 1331 s |
 | chirps_cobertura | `chirps_cobertura` | ✅ ok | 09/12 13:03 | - coleção indisponível: EEException: ImageCollection.load: ImageCollection asset 'UCSB-CHG/CHIRPS/V3/DAILY_SAT' not found (does not exist or |
 | conferencia_v18_gravada | `conferencia_v18_gravada` | ✅ ok | 04/12 16:58 | - Detalhe por dia: `CONFERENCIA.csv` |
+| conferencia_v19_gravada | `v19d_prova_gravar_v19_ensaio_gravar_v19_backup_gravar_v19_conferir_backup_gravar_v19_conferencia_v19_gravada_v19d_rodar` | ✅ ok | 12/12 04:04 | - Detalhe por dia: `CONFERENCIA.csv` |
 | d10_etapa2 | `d10_etapa2` | ✅ ok | 02/12 15:05 | **5 degrau(s) de DADOS** nas quebras de data desconhecida; as correções aprovadas vão ao responsável como proposta (correção na leitura, K16 |
 | d11_extrair | `d11_extrair_d11_metricas` | ✅ ok | 30/11 06:49 | Anos prontos: 38 |
 | d11_metricas | `d11_extrair_d11_metricas` | ✅ ok | 30/11 06:49 | **R2 fator limitado a [0,5; 2]** substitui o R0 (KGE 0.44; R0 0.35). Entra na V1.8 (2026 e previsão) e no SAB_V2, com as auditorias e o OK d |
@@ -127,7 +128,10 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | gravar_v18_backup | `gravar_v18_backup_gravar_v18_conferir_backup_gravar_v18` | ✅ ok | 04/12 16:34 | BACKUP: 352 imagens de 2026 do SAB_V1 em projects/clima-492922/assets/SAB_BACKUP_2026_V17 (352 copiadas nesta rodada). |
 | gravar_v18_conferir_backup | `gravar_v18_backup_gravar_v18_conferir_backup_gravar_v18` | ✅ ok | 04/12 16:36 | CONFERÊNCIA DO BACKUP: OK (352 imagens; faltam 0; diferenças 0). |
 | gravar_v18_ensaio | `gravar_v18_ensaio` | ✅ ok | 04/12 01:53 | ENSAIO (só leitura): 352 dias de 2026 no SAB_V1; 327 dias seriam trocados pela V1.8 (SAB_2026_01_01 a SAB_2026_11_23); 23 ficam como estão ( |
-| gravar_v19_ensaio | `gravar_v19_ensaio_gravar_v19_backup_gravar_v19_conferir_backup_gravar_v19_conferencia_v19_gravada_v19d_rodar` | ❌ falhou | 12/12 03:39 | ENSAIO (só leitura): 360 dias de 2026 no SAB_V1; 327 dias seriam trocados pela V1.9 (SAB_2026_01_01 a SAB_2026_11_23); 23 ficam como estão ( |
+| gravar_v19 | `v19d_prova_gravar_v19_ensaio_gravar_v19_backup_gravar_v19_conferir_backup_gravar_v19_conferencia_v19_gravada_v19d_rodar` | ✅ ok | 12/12 04:01 | TROCA: 327 dias de 2026 do SAB_V1 agora na V1.9 (de SAB_SIM/V19R; ids 'v4_sem_sul', código 541b6384); 23 ficaram como estavam. |
+| gravar_v19_backup | `v19d_prova_gravar_v19_ensaio_gravar_v19_backup_gravar_v19_conferir_backup_gravar_v19_conferencia_v19_gravada_v19d_rodar` | ✅ ok | 12/12 03:56 | BACKUP: 360 imagens de 2026 do SAB_V1 em projects/clima-492922/assets/SAB_BACKUP_2026_V18 (360 copiadas nesta rodada). |
+| gravar_v19_conferir_backup | `v19d_prova_gravar_v19_ensaio_gravar_v19_backup_gravar_v19_conferir_backup_gravar_v19_conferencia_v19_gravada_v19d_rodar` | ✅ ok | 12/12 03:57 | CONFERÊNCIA DO BACKUP: OK (360 imagens; faltam 0; diferenças 0). |
+| gravar_v19_ensaio | `v19d_prova_gravar_v19_ensaio_gravar_v19_backup_gravar_v19_conferir_backup_gravar_v19_conferencia_v19_gravada_v19d_rodar` | ✅ ok | 12/12 03:54 | ENSAIO (só leitura): 360 dias de 2026 no SAB_V1; 327 dias seriam trocados pela V1.9 (SAB_2026_01_01 a SAB_2026_11_23); 23 ficam como estão ( |
 | hist_d11 | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:54 | Anos prontos: 57 |
 | hist_d9 | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:51 | Anos prontos: 57 |
 | hist_escoamento | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:54 | ⚠️ **Piora em 1961–1979 em: parnaiba, sao_francisco, western_ne_atlantic**. O caso vai ao responsável antes do SAB_V2. |
@@ -182,7 +186,8 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v18s_asset | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:16 | ✅ V18S (V1.8 estratificada com transição suave nas divisas (D26: fator médio num disco de 1°)): 350 dias no projects/clima-492922/assets/SAB |
 | v18s_ensaio | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 12:54 | ✅ ensaio da cascata: V18S exportam com dados reais |
 | v18s_testes | `v18s_ensaio_v18s_asset_v18s_testes_metricas_completas_d36_litoral_k17_k19_k1k7_grade_k1k7_k4_k1k7_k2k5_k1k7_k3_k1k7_k7_fim_sequencia_v18s` | ✅ ok | 03/12 17:45 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 22, que pioram 0; o pior: bacia west |
-| v19d_prova | `v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ✅ ok | 12/12 02:43 | PROVA V1.9 (V19R) diária: OK (maior diferença 0.00e+00; tolerância 0.001). SAB_2026_11_10: et_potencial 0.00e+00, pr_mm 0.00e+00, rs 0.00e+0 |
+| v19d_prova | `v19d_prova_gravar_v19_ensaio_gravar_v19_backup_gravar_v19_conferir_backup_gravar_v19_conferencia_v19_gravada_v19d_rodar` | ✅ ok | 12/12 03:54 | PROVA V1.9 (V19R) diária: OK (maior diferença 0.00e+00; tolerância 0.001). SAB_2026_11_10: et_potencial 0.00e+00, pr_mm 0.00e+00, rs 0.00e+0 |
+| v19d_rodar | `v19d_prova_gravar_v19_ensaio_gravar_v19_backup_gravar_v19_conferir_backup_gravar_v19_conferencia_v19_gravada_v19d_rodar` | ✅ ok | 12/12 04:36 | V1.9 diária: 10 dia(s) trocado(s) no SAB_V1 (SAB_2026_11_24, SAB_2026_11_25, SAB_2026_11_26, SAB_2026_11_27, SAB_2026_11_28, SAB_2026_11_29, |
 | v19r_analise | `v19r_analise_v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ✅ ok | 11/12 04:46 | Sem verdade de chão em 2026 que decida (ficam como na V1.8, com aviso): evapotranspiração real, temperaturas do solo e da folha, transpiraçã |
 | v19r_asset | `v19r_asset_v19r_conferir_v19r_tecnica_v19d_prova` | ✅ ok | 12/12 02:36 | ✅ V19R (V1.9 revista: V1.8 com os tratamentos por célula região × clima de todas as variáveis (D35, emenda 12)): 350 dias no projects/clima- |
 | v19r_baixar | `v19r_baixar_v19r_extrair_v19r_analise_v19r_ensaio_v19r_asset_v19r_conferir` | ✅ ok | 09/12 08:31 | D17: 2036 pluviômetros da ANA com ≥ 120 dias em 2026 (status 1) |
@@ -196,4 +201,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v19s_tecnica | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 04:51 | **Resultado: PASSOU.** |
 | v19s_testes | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 05:03 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 3, que pioram 14; o pior: bacia urug |
 
-**Em aberto:** d23b_refazer (pendente), gravar_v19_ensaio (falhou), k16 (pendente), resolucao_modis (pendente).
+**Em aberto:** d23b_refazer (pendente), k16 (pendente), resolucao_modis (pendente).
