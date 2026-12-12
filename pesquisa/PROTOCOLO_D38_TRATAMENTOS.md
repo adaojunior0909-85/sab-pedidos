@@ -310,3 +310,180 @@ os números do §1 já são conhecidos e só são citados; nenhum candidato novo
 ## Nota de auditoria (11/12/2026, ~14h17 de Brasília; nenhuma regra muda)
 - A emenda 4 foi gravada no commit cc3f86c, às 10h25 de Brasília; o cabeçalho diz "~10h35". Vale a hora do commit.
 - A linha da emenda 4 no topo do `registro/SAB_V2_DECISOES.md` faltava e foi acrescentada nesta data (regra 9).
+
+## Emenda 5 (11/12/2026, ~21h35 de Brasília): correções da revisão das conferências, fixadas antes da fase 2
+
+**Autorização do responsável:** "Pode, as duas" (11/12, 21h09), para preparar o texto; e "Pode registrar com (c)" (11/12,
+21h26), em resposta a "Recomendo registrar a emenda com a (c) e o Holm com p = 1, e depois tratar a calibração de 2026
+numa emenda própria" ((c) é o caminho do item 3.3 para as variáveis do ar no histórico). **Nada roda com esta emenda:** cada parte da fase 2 ainda pede "pode" próprio, teste sintético
+antes e um pedido do Earth Engine por vez (emenda 4, itens 10 e 11). Base: revisão das conferências de 11/12
+(`registro/REVISAO_CONFERENCIAS_SAB_V2_2026-12-11.md`, §3, pontos 1, 3, 5, 6, 7, 8, 9 e 10; linhas citadas do commit
+6aea905). Os pontos 2, 4 e 11 não tocam a fase 2. **Fora desta emenda:** a calibração de 2026 contra o BR-DWGD (motor,
+fator da precipitação da V1.8 e teto da precipitação), para decisão à parte.
+
+**Resumo.** Muda: as 25 estações do ano viram aviso (sobram 11 casos anuais); conferências já vistas e estações que o
+BR-DWGD já usa deixam de contar como teste independente; no histórico, as variáveis do ar passam a ser decididas pela
+grade própria do D39 contra redes independentes do BR-DWGD; o M7reg passa a ser medido contra vazão em todas as regiões;
+toda tabela mostra o que saiu. Fica: nenhuma margem, métrica principal ou regra de veto do §1 muda; o balanço continua a
+métrica principal da evapotranspiração real; o teste B5 continua decidindo pela regra própria.
+
+### Regra 5: o que esta emenda pode e não pode fazer
+
+- Os números do §1 do D38 já são conhecidos (quadro final de 11/12 03h17). Nenhuma margem, métrica, limiar ou regra de
+  veto do §1 muda, e o quadro de 11/12 fica guardado como está.
+- Esta emenda só (i) faz o código cumprir regras fixadas antes, (ii) acrescenta contagens e ressalvas e (iii) fixa, antes
+  de qualquer caso da fase 2 rodar, de onde vem a verdade de cada teste novo.
+- Tudo o que muda a emenda 4 ou uma decisão anterior está na lista de desvios no fim.
+
+### 1. Quadros e estações do ano (ponto 1)
+
+1. **Lista fixa dos quadros que decidem**, gravada no `d38.py` com o nome de cada arquivo. Saem da decisão, como leitura:
+   - U2b: o próprio código já o marca "só leitura" (`d37_u.py`);
+   - U1 e U2 antigos: superados pelo `U_quadro.csv` de 10/12 (linha B1 do `SAB_V2_DECISOES.md`, umidade do solo);
+   - T5b: já é só leitura pela emenda 4, item 2.
+   O **teste B5** (divisão do escoamento em superficial e subsuperficial) **continua decidindo**, pela regra própria do
+   D37 (emenda 6, item 3).
+2. O quadro do §1 é refeito com essa lista; o de 11/12 fica guardado ao lado, para comparação.
+3. **Estações do ano viram aviso**, como o D37 já mandava (emenda 4, item 5: "só leitura; não mudam a recomendação, mas um
+   veto numa estação do ano vira aviso"). Dos 38 casos "tratar individualmente", 25 são de estação do ano. Eles não abrem
+   tratamento por si; o veto de cada um aparece como aviso no caso anual do mesmo teste e período.
+4. **Seguem para a fase 2:**
+   - 11 casos anuais: P2 em 1961–1980, 1981–2000, 2001–2025 e 1961–2025 (4); P2A em 1961–2025 e em 2026 (2); T4 GLEAM
+     1981–2000 e 2001–2018 e T4 MOD16 2001–2018 (3); T5a 1981–2000 e 2001–2018 (2). O T5b (2) continua só leitura.
+   - As linhas fora do §1, como na emenda 4: velocidade do vento a 2 m (§4.3), EQM no motor (§5), variáveis do ar (§6,
+     pelo item 3.3), umidade volumétrica do solo 0–5 cm no Norte e no muito úmido, escoamento no Nordeste e no semiárido.
+   - A colocação tripla do Sul (emenda 4, item 4) continua: ela pertence à releitura de 2026 inteiro, não a um caso de
+     estação.
+5. Um candidato aceito num caso anual mostra também, por estação do ano, se aparece veto novo; se aparecer, vai como aviso
+   no dicionário.
+
+### 2. Unidades de conferência já vistas (pontos 3 e 9)
+
+1. **Automáticas do INMET.** O F2w e o X7reg foram escolhidos entre os que passavam também na metade de conferência do P1
+   (`ok_ambas`, `d35_tratamentos.py`), e o X7reg foi ajustado até 2012, período também medido. Por isso as automáticas
+   usadas no D35 não contam como teste final; saem com o aviso "conferência já vista". Antes de rodar, o código lista com
+   SHA-256 as que nunca entraram em escolha nenhuma (na prática, quase só as instaladas depois). Se forem poucas, vale a
+   emenda 3 (clima, depois Brasil); se não sobrar nenhuma, o teste fica todo como "conferência já vista".
+2. **P2A.** Só contam como conferência os pixels cujos postos estão todos na metade de conferência do P2 ou entre os postos
+   novos do item 3 da emenda 4. Pixel com posto da metade de escolha (inclusive os do ajuste do X7reg, 1961–1990) sai com
+   o aviso "dentro da amostra". Estrato que ficar pequeno segue a emenda 3; estrato sem nenhum pixel (como o Norte em DJF
+   de 2026) aparece como "sem dado", não some.
+3. **P2 e P2A em 2026** (o P2A de 2026 é caso; o P2 de 2026 SON virou aviso e fica como leitura). Conferido em 11/12: os valores do fator da V1.8 (razão C3, `d26_bordas.py`) saem do BR-DWGD de
+   2021–2025, mas os 1.964 postos da ANA de 2026 do D5 (`pesquisa/resultados_decisiva/D5_postos.csv`) foram usados para
+   escolher o fator 1 no Norte e no Sudeste (`RESULTADOS_D5.md`). Por isso esses postos saem do teste de 2026 (levam o
+   aviso "dentro da amostra"), com a emenda 3 valendo para estratos pequenos.
+
+### 3. Independência das referências (ponto 8)
+
+1. **O BR-DWGD é feito das mesmas estações.** A versão de 2022 usa 610 automáticas e 642 convencionais do INMET nas
+   variáveis do tempo; a v_3.2.4 usa 11.632 pluviômetros manuais, 2.876 automáticos da ANA e 608 do INMET
+   (`registro/BRDWGD_COMO_FOI_FEITO_2026-12-07.md`). Comparar o SAB histórico (que é o BR-DWGD) com essas estações é
+   comparação dentro da amostra, não conferência independente.
+2. **Precipitação no histórico (emenda 4, item 3).** As automáticas do INMET saem do teste final de 2001–2025 e ficam como
+   leitura "dentro da amostra". O teste final fica nos postos da ANA não usados pelo P2. Antes de rodar, o código procura a
+   lista de postos do BR-DWGD; os que estiverem nela levam o mesmo aviso. Se a lista não existir, todos os postos do teste
+   final levam o aviso "pode estar no BR-DWGD", e isso tende a favorecer o C0 (o atual), o que vai escrito no resultado.
+3. **Variáveis do ar no histórico (emenda 4, item 7): o SAB_V2 não fica igual ao BR-DWGD.** O M1 de 2000–2026 já foi
+   visto em 08/12 (`M1.md`; r mediano 1,000 com o BR-DWGD, usado para escolher o deslocamento do dia) e passa a ser
+   leitura "dentro da amostra". Nas variáveis do tempo, as versões de 2016 e 2022 do BR-DWGD usam só o INMET; a v_3.2.4
+   inclui órgãos estaduais (SPÁGUAS, SUDENE, IAT-PR, FUNCEME, DNOCS, AESA, EMPARN, COPEL e outros) sem dizer em quais
+   variáveis. Caminho escolhido pelo responsável:
+   - **O que muda o histórico:** temperaturas máxima e mínima do ar, umidade relativa do ar, velocidade do vento a 2 m,
+     radiação solar, déficit de pressão de vapor (DPV) e evapotranspiração de referência (ETo) passam a vir da grade própria do D39 (fase 1), feita das estações com QC, homogeneização e
+     interpolação com covariáveis. Até a aprovação do D39 na rodada única (B14), vale o B13; se o D39 não for aprovado, o
+     histórico fica no BR-DWGD, sem a correção por região × mês, com aviso. A correção por região × mês sobre o BR-DWGD (item 7 da emenda 4) fica só para 2026 em
+     diante, na parte que vem do ERA5-Land calibrado.
+   - **O que decide (verdade independente do BR-DWGD):** estações que nunca entram na grade e que o BR-DWGD não usa:
+     aeroportos (DECEA, METAR e SYNOP, nas cópias NOAA ISD e GSOD) para temperaturas, umidade relativa do ar e vento;
+     SONDA, LABREN e BSRN para a radiação; redes estaduais e Embrapa/Agritempo onde houver. Cada estação é conferida pelo pareamento do D39
+     §2b.2 (item 2), para não entrar uma cópia de estação do INMET. Rede estadual só conta como independente se o órgão
+     não estiver na lista do relatório v_3.2.4 ou se o pareamento não achar a estação no INMET nem nesses órgãos; senão
+     leva o aviso "pode estar no BR-DWGD".
+   - **O que confirma:** validação cruzada (uma estação fora e blocos de 1°) e a rede guardada do D39. Ali o BR-DWGD está
+     dentro da amostra e leva vantagem, então uma melhora da grade própria nesses pontos conta a favor dela.
+   - **Regra:** a do D38 §1 e do D39 §4, com as margens do D38 §1.2 e da emenda 1, por
+     variável, região e período. Melhora entra; não inferior entra com aviso; veto vai ao D39 §5; se ainda piorar, naquele
+     ponto fica o BR-DWGD com aviso e marcado como pendente.
+   - **Onde não há verdade independente** (antes das séries dos aeroportos e da radiação, e no DPV e na ETo fora dos
+     pontos do SONDA, LABREN e BSRN, porque os aeroportos não medem radiação), decide a validação cruzada, com o aviso
+     "sem verdade independente".
+   - **Regra 5:** nenhuma dessas redes foi baixada nem comparada; o critério fica fixado antes.
+   - **Depende de downloads bloqueados nesta rede** (conferido em 11/12): NOAA ISD e GHCN-Daily, BSRN e a pasta do
+     BR-DWGD no Google Drive deram 403; SONDA/LABREN e Agritempo já estavam na lista de bloqueados de 11/12. Uma tarefa da
+     fila do GitHub pode baixá-los, com "pode" próprio para cada fonte (D39, emenda 2, item 5.1); os sites não
+     bloqueiam, o bloqueio é da rede desta conversa.
+   - Não escolhido: manter o BR-DWGD e aplicar a correção por região × mês também no histórico, decidida nas mesmas
+     redes.
+   - Este caminho segue a direção já registrada no D39 (§1 e emenda 2, item 1) e fecha, só para as variáveis do ar (item 7 da
+     emenda 4), a ponta que a emenda 2, item 4, do D39 deixou fora do escopo. A relação com os itens 3, 4 e 6 da emenda 4
+     (precipitação e velocidade do vento a 2 m sobre o BR-DWGD) continua decisão própria.
+4. **D39 EVAonline.** Corrigir o cabeçalho de `d39_evaonline.py`, que chama a comparação de "independente" (só texto).
+
+### 4. Umidade volumétrica do solo (ponto 5)
+
+1. O U0b e o U0bc foram ajustados e conferidos contra o mesmo SMAP L3. Na fase 2 (emenda 4, item 8), além da divisão em
+   anos (2024–2025 × 2015–2023), as células são divididas por blocos de 2° (SHA-256, semente própria 20261212): ajuste numa
+   metade, conferência na outra.
+2. **Referência de nível fora do SMAP (conferido em 11/12):** o ISMN não tem rede no Brasil (tabela A1 de Dorigo et al.,
+   2021, HESS, versão de discussão hess-2021-2; a única da América do Sul é a LAB-net, no Chile). Há um conjunto aberto do Cemaden (Zeri et al.,
+   Mendeley Data, doi 10.17632/xrk5rfcpvg.2, licença CC BY 4.0): 360 estações no semiárido, 2015–2019, a 10 e 20 cm. Ele
+   entra como leitura do nível no semiárido (o semiárido não é caso da fase 2 na umidade do solo), com o aviso de camada diferente (10 cm × 0–5 cm). No Norte e no muito
+   úmido, que são os estratos com veto, não foi achada sonda aberta na época do SMAP: lá o nível fica "não conferido fora do
+   SMAP" e a decisão vem do r e do r das anomalias, com aviso.
+3. O cache do `d37_u.py` passa a guardar a versão do asset.
+
+### 5. Evapotranspiração real (ponto 6)
+
+1. **A régua não muda:** o balanço continua a métrica principal (emenda 2, item b) e o aceite continua o da emenda 4, item
+   5 ("o balanço melhora ou fica não inferior e nenhum veto no Brasil no T4 ou no T5a").
+2. **Ressalvas no resultado e no dicionário:** o T2 foi treinado para o mesmo balanço P − Q que o confere, com a
+   precipitação do SAB_V1; e o GLEAM pode usar forçante parecida com a do ERA5-Land (literatura, não conferido aqui).
+3. **Leitura de sensibilidade, sem decidir:** depois que a precipitação do V2 for escolhida (item 3 da emenda 4), o balanço
+   é recalculado com ela e mostrado ao lado. A ordem do item 11 da emenda 4 não muda.
+4. Contar e mostrar os anos retirados (P − Q ≤ 0) e os cortados em ±ln 2.
+
+### 6. Escoamento (ponto 7)
+
+1. O M7reg nunca foi medido contra vazão: o `m7reg_relatorio` compara a grade com a própria tabela local. Na fase 2
+   (emenda 4, item 9), o teste passa a cobrir **todas as regiões em que o M7reg muda a grade** (Norte e Sul com M2g,
+   Centro-Oeste e Sudeste com M2s), não só o Nordeste.
+2. Decide o teste de vazão em bacias do CAMELS-BR fora do ajuste (como o teste B3, validação cruzada em 10 grupos), com o aviso "conferência já vista" (bacias vistas no
+   D37; emenda 4, item 13). A
+   vazão da ANA de 2019–2025 (como o teste B1) vem das bacias do treino do M2 e fica como leitura "dentro da amostra".
+3. O `M7REG_SIM.md` fica como leitura da grade; ele não decide se o M7reg entra.
+
+### 7. Casos que somem sem aviso (ponto 10)
+
+1. Toda tabela da fase 2 mostra quantas unidades saíram e por quê: meses com M0 = 0, bacias com menos de 36 meses,
+   estações com menos de 365 pares, anos com P − Q ≤ 0, meses sem imagem, estratos com n = 0.
+2. **Família do Holm na fase 2:** fixa em Brasil, 5 regiões e 5 climas (11 estratos) para cada teste × período × métrica.
+   Estrato sem dado entra com p = 1 e aparece como "sem dado" (mais rigoroso). Vale só para a fase 2; o §1 já publicado
+   não muda.
+
+### Desvios declarados (regra 5)
+
+1. Escrita depois do quadro final do D38 (11/12 03h17), da revisão de 11/12 e do M1 (08/12); nenhum caso da fase 2 rodou.
+2. Muda o item 1 da emenda 4: 25 casos de estação do ano deixam de ser casos de tratamento (cumpre o D37, emenda 4, item 5,
+   fixado antes).
+3. Tira U1 e U2 antigos da decisão, que a emenda 1 (item 3) e a emenda 2 (item g) do D38 tratavam como fonte; base: a
+   correção da linha B1 de 10/12. O quadro do §1 é refeito com a lista fixa; o de 11/12 fica guardado.
+4. Muda o item 3 da emenda 4: as automáticas do INMET saem do teste final de 2001–2025.
+5. Muda o item 4 da emenda 4: P2 e P2A de 2026 relidos com postos filtrados, não "os mesmos testes".
+6. Muda o item 7 da emenda 4: no histórico, as variáveis do ar passam a ser decididas pela grade própria do D39 contra
+   redes independentes do BR-DWGD (escrito depois de ver o M1, que fica como leitura); a correção por região × mês fica
+   para 2026 em diante.
+7. Muda o item 8 da emenda 4: metades por blocos de 2° nas células do SMAP e o conjunto do Cemaden como referência nova.
+8. Muda o item 9 da emenda 4 e a leitura da linha "M7reg no SAB_SIM" do `SAB_V2_DECISOES.md` (que diz que o relatório
+   decide se o M7reg entra).
+9. A família do Holm na fase 2 inclui estratos sem dado, com p = 1 (mais rigorosa que no §1).
+10. Propõe mudar o D39 §2b.3, §3.6 e §7: aeroportos e SONDA, LABREN e BSRN ficam fora da grade, como verdade
+    independente, e a validação cruzada e a rede guardada passam a confirmar em vez de decidir. Vale só se o D39 for
+    aprovado na rodada única (B14).
+
+### Conferido em 11/12 e o que não abriu
+
+- **D5:** conferido no repositório (item 2.3).
+- **ISMN:** sem rede no Brasil na lista de 2021; a página atual do ISMN não foi aberta aqui. Achado o conjunto do Cemaden
+  (item 4.2).
+- **Lista de postos do BR-DWGD:** não está na página do autor nem no GitHub dele; a pasta do Google Drive não abriu nesta
+  rede (403). Até ser aberta, vale o aviso "pode estar no BR-DWGD" do item 3.2.

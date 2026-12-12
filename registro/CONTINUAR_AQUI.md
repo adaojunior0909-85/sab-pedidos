@@ -1,5 +1,11 @@
-# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~21h15 de Brasília; seções abaixo do topo podem ser mais antigas)
+# Para continuar numa conversa nova (topo atualizado em 11/12/2026, ~21h35 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+
+## 📝 11/12 21h35: D38, emenda 5 gravada (fase 2 com as correções da revisão das conferências; nada roda)
+- 25 estações do ano viram aviso; seguem 11 casos anuais (P2 ×4, P2A ×2, T4 ×3, T5a ×2) e as linhas fora do §1.
+- Variáveis do ar no histórico: grade própria do D39 decidida em redes independentes do BR-DWGD (aeroportos, SONDA, LABREN, BSRN, estaduais fora dele); só vale com o D39 aprovado (B14). Downloads dessas redes: cada fonte com "pode", pela fila do GitHub.
+- Holm da fase 2 com estrato sem dado em p = 1. Fora: calibração de 2026 contra o BR-DWGD (decisão à parte).
+- Próximo: código e teste sintético de cada parte da fase 2, na ordem do item 11 da emenda 4, cada um com "pode".
 
 ## 📝 11/12 21h15: emenda 3 do D39, recomendação auditada no rascunho (nada gravado no protocolo)
 - 17 escolhas auditadas: tirar o 0,10 do r (regra 5), INMET nos 3 pares vistos como desvio declarado, janela da precipitação 10–10 UTC (ou 12–12 UTC). Gravar espera os downloads, Durre et al. e outro "pode".
