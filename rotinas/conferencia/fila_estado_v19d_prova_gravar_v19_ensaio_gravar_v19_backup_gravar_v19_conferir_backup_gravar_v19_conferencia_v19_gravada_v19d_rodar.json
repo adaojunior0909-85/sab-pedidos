@@ -41,7 +41,10 @@
  },
  "conferencia_v19_gravada": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "12/12 04:01"
+  "situacao": "ok",
+  "inicio": "12/12 04:01",
+  "fim": "12/12 04:04",
+  "minutos": 3,
+  "codigo": 0
  }
 }
