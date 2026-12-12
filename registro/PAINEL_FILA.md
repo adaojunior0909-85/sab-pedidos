@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 12/12/2026 03:29, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 12/12/2026 03:40, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -108,6 +108,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d38_quadro_final | `d38_quadro_final_d39_evaonline` | ✅ ok | 11/12 03:16 | ✅ D38 §1: 77 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
 | d39_cota_ee | `d39_cota_ee` | ✅ ok | 11/12 16:11 | / vpd / `{"type": "PixelType", "precision": "float"}` / |
 | d39_evaonline | `d38_quadro_final_d39_evaonline` | ✅ ok | 11/12 03:16 | ✅ D39 EVAonline: comparação pronta |
+| d39_teste_bandas | `d39_teste_bandas` | ✅ ok | 12/12 03:37 | - Asset de teste: apagado e conferido. |
 | d9_auditoria | `d9_auditoria` | ✅ ok | 30/11 03:49 | Não. No ERA5-Land, o escoamento de cada pixel nasce só da chuva que cai **nele mesmo** (o que não infiltra ou transborda do solo). O modelo  |
 | d9_extrair | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | Anos prontos: 38 |
 | d9_metricas | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | **E3 coef. do SAB × chuva**: elegível e com a maior mediana do KGE em 1981-2018 (0.35; E0 0.31). Entra na V1.8 (2026 e previsão) e no SAB_V2 |
@@ -126,6 +127,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | gravar_v18_backup | `gravar_v18_backup_gravar_v18_conferir_backup_gravar_v18` | ✅ ok | 04/12 16:34 | BACKUP: 352 imagens de 2026 do SAB_V1 em projects/clima-492922/assets/SAB_BACKUP_2026_V17 (352 copiadas nesta rodada). |
 | gravar_v18_conferir_backup | `gravar_v18_backup_gravar_v18_conferir_backup_gravar_v18` | ✅ ok | 04/12 16:36 | CONFERÊNCIA DO BACKUP: OK (352 imagens; faltam 0; diferenças 0). |
 | gravar_v18_ensaio | `gravar_v18_ensaio` | ✅ ok | 04/12 01:53 | ENSAIO (só leitura): 352 dias de 2026 no SAB_V1; 327 dias seriam trocados pela V1.8 (SAB_2026_01_01 a SAB_2026_11_23); 23 ficam como estão ( |
+| gravar_v19_ensaio | `gravar_v19_ensaio_gravar_v19_backup_gravar_v19_conferir_backup_gravar_v19_conferencia_v19_gravada_v19d_rodar` | ❌ falhou | 12/12 03:39 | ENSAIO (só leitura): 360 dias de 2026 no SAB_V1; 327 dias seriam trocados pela V1.9 (SAB_2026_01_01 a SAB_2026_11_23); 23 ficam como estão ( |
 | hist_d11 | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:54 | Anos prontos: 57 |
 | hist_d9 | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:51 | Anos prontos: 57 |
 | hist_escoamento | `hist_d9_hist_d11_hist_escoamento` | ✅ ok | 30/11 07:54 | ⚠️ **Piora em 1961–1979 em: parnaiba, sao_francisco, western_ne_atlantic**. O caso vai ao responsável antes do SAB_V2. |
@@ -194,4 +196,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v19s_tecnica | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 04:51 | **Resultado: PASSOU.** |
 | v19s_testes | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 05:03 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 3, que pioram 14; o pior: bacia urug |
 
-**Em aberto:** d23b_refazer (pendente), k16 (pendente), resolucao_modis (pendente).
+**Em aberto:** d23b_refazer (pendente), gravar_v19_ensaio (falhou), k16 (pendente), resolucao_modis (pendente).
