@@ -38,5 +38,10 @@
   "fim": "12/12 04:01",
   "minutos": 3,
   "codigo": 0
+ },
+ "conferencia_v19_gravada": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "12/12 04:01"
  }
 }
