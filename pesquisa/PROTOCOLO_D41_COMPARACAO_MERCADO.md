@@ -16,11 +16,11 @@ Este protocolo mede **se o V2 é melhor, não inferior ou pior que cada produto 
 
 **Versão do V2:** fixada antes, por variável e período. Na precipitação histórica, a escolha 1a de 12/12, na nota de vigência do B13 (`registro/SAB_V2_DECISOES.md`, linha do B13), é a grade própria, com o BR-DWGD tratado só onde ela piorar. Se um concorrente é entrada do V2 (o ERA5-Land como covariável da grade, `D39:112`; o ERA5-Land calibrado em 2026), o resultado leva o aviso "concorrente dentro do V2".
 
-**Concorrentes (PROPOSTA):**
+**Concorrentes (lista fechada em 12/12/2026, §10):**
 
 | Variável | Concorrentes | O que já se sabe |
 |---|---|---|
-| Precipitação | MERGE (CPTEC), MSWEP, CHIRPS, IMERG, ERA5-Land, PERSIANN | MERGE: diário desde 01/01/1998, satélite IMERG-GPM V07B, pluviômetros do INMET, ANA, CEMADEN, SIMEPAR, IAC, DAEE, ONS, INEMA, FUNCEME e CEMTEC, sem lista de estações publicada (leia-me oficial do CPTEC, lido em 12/12). CHIRPS, IMERG, ERA5-Land e PERSIANN já lidos no D23. MSWEP: licença e acesso no §10 |
+| Precipitação | MERGE (CPTEC), MSWEP, CHIRPS, IMERG, ERA5-Land, PERSIANN, NASA POWER (PRECTOTCORR) | MERGE: diário desde 01/01/1998, satélite IMERG-GPM V07B, pluviômetros do INMET, ANA, CEMADEN, SIMEPAR, IAC, DAEE, ONS, INEMA, FUNCEME e CEMTEC, sem lista de estações publicada (leia-me oficial do CPTEC, lido em 12/12). CHIRPS, IMERG, ERA5-Land e PERSIANN já lidos no D23. MSWEP: licença e acesso no §10 |
 | Temperaturas máxima e mínima do ar | ERA5-Land, NASA POWER, GLDAS 2.1, AgERA5 | os três primeiros já lidos no D23; AgERA5 no §10 |
 | Umidade relativa do ar e DPV | ERA5-Land, NASA POWER, AgERA5 | a conferir |
 | Velocidade do vento a 2 m | ERA5-Land, MERRA-2, NASA POWER (WS2M) | já citados no B13 C3 (`registro/BRDWGD_COMO_FOI_FEITO_2026-12-07.md:153`). No ERA5-Land, a velocidade é calculada hora a hora antes da média do dia, e levada a 2 m pela FAO-56 (eq. 47; o fator de 10 m para 2 m é 0,748) |
@@ -99,7 +99,7 @@ O D23, o T4 (GLEAM na ETr) e o SMAP L3 da V19R já foram vistos. Não decidem aq
 ## 9. Pontos de decisão e situação em 12/12/2026
 
 1. **A frase que o V2 pode usar** (§5): decidido (3a). Ele disse "melhor com tudo já temos no mercado" (relatado em `registro/rascunhos_2026-12-12/auditoria_total/partes/G_FONTES_E_LACUNAS.md:10-11`), que pode ler "melhor que" ou "melhor, usando tudo"; a 3a fixa a leitura.
-2. **Lista fechada de concorrentes** (§2): PROPOSTA, sem decisão; fecha antes de qualquer download.
+2. **Lista fechada de concorrentes** (§2): **Decidida em 12/12/2026 (§10).**
 3. **Decide ou só informa?** Decidido (3c): só informa; não muda a aprovação do V2, para não reabrir D37 a D40.
 4. **Onde o V2 perder**: sem decisão (só registrar, ou abrir o tratamento individual do D39 §5; se abrir, as estações da verdade não podem entrar na grade).
 5. **Cemaden**: sem decisão (decide no semiárido com o aviso de camada, ou só leitura).
@@ -137,4 +137,5 @@ O D23, o T4 (GLEAM na ETr) e o SMAP L3 da V19R já foram vistos. Não decidem aq
 
   - **O que muda:** MERGE, MSWEP e CHIRPS não publicam lista de estações. Pela regra 3 do §3, a comparação com eles na precipitação é só leitura. Na precipitação, decidem só os produtos em que a verdade fica fora da entrada.
   - **Uso comercial:** se a frase do 3a for usada em material comercial, MSWEP (não comercial), ESA CCI SM (só científico) e GLEAM (pede aprovação) ficam de fora dessa frase ou pedem autorização.
-- **§9 itens 2, 4, 5 e 7:** sem decisão nova. As verdades bloqueadas (item 7) continuam com ele, no aparelho dele.
+- **§9 item 2, lista fechada de concorrentes (D-1). Decisão do responsável (12/12/2026)** ("D-1, recomendado: pode fechar a lista de concorrentes do D41 (só texto)..."). A lista é a tabela do §2, **mais o NASA POWER na precipitação (`PRECTOTCORR`)**, como no D23 (`pesquisa/resultados_d23/RESULTADOS.md:110-113`). Versões e períodos, cada uma no seu: GLEAM 4.3a (até 2024) e 4.3b (até 2025); CHIRPS v2 até 2026 e v3 de 2027 em diante. O NASA POWER é comparado pela regra de 12/12/2026 18h (`registro/SAB_V2_DECISOES.md`): média do SAB dentro da mesma célula do POWER (~55 por 69 km), e a divergência de escala não conta como erro do SAB nem do POWER. **Ressalvas dos downloads já feitos:** "antes de qualquer download" já não vale ao pé da letra: o teste do NASA POWER (12/12, 16 parâmetros; `registro/ESTADO_DOWNLOADS_2026-12-12.md`) e o GLEAM 4.3a (baixado para o D37) já existem, e os resultados do D23 (SAB_V1 × essas bases) já eram conhecidos. Por isso a lista mantém tudo o que o D41 já citava e só acrescenta o POWER na precipitação, para não escolher produto pelos resultados. Umidade do solo e evapotranspiração real do POWER (`GWETTOP`, `GWETPROF`, `EVLAND`) e o GLDAS na precipitação **não entram**. Um produto que não puder ser lido sai com o motivo registrado; não entra outro depois de ver resultados. A conferência da regra 3 do §3 (lista de entrada do POWER) fica para antes de qualquer comparação; sem lista publicada, a comparação na precipitação é só leitura.
+- **§9 itens 4, 5 e 7:** sem decisão nova. As verdades bloqueadas (item 7) continuam com ele, no aparelho dele.
