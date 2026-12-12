@@ -1,4 +1,4 @@
-# V1.9 revista: conferência V19R × V1.8 (D35, emenda 12; 11/12/2026 18:30, Brasília)
+# V1.9 revista: conferência V19R × V1.8 (D35, emenda 12; 12/12/2026 03:19, Brasília)
 
 Guarda do Brasil (automáticas, ANA telemétricas, bacias): ok. Regiões com veto (D38) em alguma rede ou variável, que voltam à V1.8 (uma vez): nenhuma.
 
@@ -129,14 +129,14 @@ Classes do D38 (§1.1): melhora e veto exigem p de Holm < 0,05 (Holm por leitura
 | L1 | Sudeste | SMAP L3 | ubRMSE | m³/m³ | 225 | 0.0496 | 0.0380 | -0.0132 | -0.0154 a -0.0107 | 0.012 | melhora |
 | L1 | Sudeste | SMAP L3 | MAE | m³/m³ | 225 | 0.0581 | 0.0517 | -0.0064 | -0.0073 a -0.0045 | 0.012 | melhora |
 | L1 | Sudeste | SMAP L3 | r |  | 225 | 0.5502 | 0.7424 | +0.1685 | +0.1140 a +0.2162 | 0.012 | melhora |
-| L1 | Sul | SMAP L3 | |viés| (unidade) | m³/m³ | 124 | 0.0695 | 0.0678 | -0.0037 | -0.0037 a +0.0028 | 1.000 | nao_inferior |
-| L1 | Sul | SMAP L3 | ubRMSE | m³/m³ | 124 | 0.0608 | 0.0604 | -0.0029 | -0.0047 a -0.0009 | 0.160 | nao_inferior |
-| L1 | Sul | SMAP L3 | MAE | m³/m³ | 124 | 0.0844 | 0.0797 | -0.0037 | -0.0053 a -0.0009 | 0.060 | nao_inferior |
-| L1 | Sul | SMAP L3 | r |  | 124 | 0.7704 | 0.7680 | -0.0141 | -0.0504 a +0.0000 | 0.340 | neutro_pior |
-| L1 | Brasil | SMAP L3 | |viés| (unidade) | m³/m³ | 1979 | 0.0604 | 0.0601 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Brasil | SMAP L3 | ubRMSE | m³/m³ | 1979 | 0.0613 | 0.0598 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Brasil | SMAP L3 | MAE | m³/m³ | 1979 | 0.0814 | 0.0810 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L1 | Brasil | SMAP L3 | r |  | 1979 | 0.6584 | 0.6885 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Sul | SMAP L3 | |viés| (unidade) | m³/m³ | 124 | 0.0695 | 0.0695 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Sul | SMAP L3 | ubRMSE | m³/m³ | 124 | 0.0608 | 0.0608 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Sul | SMAP L3 | MAE | m³/m³ | 124 | 0.0844 | 0.0844 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Sul | SMAP L3 | r |  | 124 | 0.7704 | 0.7704 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Brasil | SMAP L3 | |viés| (unidade) | m³/m³ | 1979 | 0.0604 | 0.0603 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Brasil | SMAP L3 | ubRMSE | m³/m³ | 1979 | 0.0613 | 0.0599 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Brasil | SMAP L3 | MAE | m³/m³ | 1979 | 0.0814 | 0.0811 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L1 | Brasil | SMAP L3 | r |  | 1979 | 0.6584 | 0.6921 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Norte | SMAP L3 | |viés| (unidade) | m³/m³ | 761 | 0.0914 | 0.0914 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Norte | SMAP L3 | ubRMSE | m³/m³ | 761 | 0.0607 | 0.0607 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Norte | SMAP L3 | MAE | m³/m³ | 761 | 0.0992 | 0.0992 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
@@ -149,15 +149,15 @@ Classes do D38 (§1.1): melhora e veto exigem p de Holm < 0,05 (Holm por leitura
 | L2 | Centro-Oeste | SMAP L3 | ubRMSE | m³/m³ | 387 | 0.0417 | 0.0417 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Centro-Oeste | SMAP L3 | MAE | m³/m³ | 387 | 0.0721 | 0.0721 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
 | L2 | Centro-Oeste | SMAP L3 | r |  | 387 | 0.7296 | 0.7296 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Sudeste | SMAP L3 | |viés| (unidade) | m³/m³ | 225 | 0.0523 | 0.0486 | -0.0170 | -0.0171 a +0.0000 | 0.300 | nao_inferior |
+| L2 | Sudeste | SMAP L3 | |viés| (unidade) | m³/m³ | 225 | 0.0523 | 0.0486 | -0.0170 | -0.0171 a +0.0000 | 0.360 | nao_inferior |
 | L2 | Sudeste | SMAP L3 | ubRMSE | m³/m³ | 225 | 0.0372 | 0.0328 | -0.0038 | -0.0056 a -0.0018 | 0.012 | melhora |
-| L2 | Sudeste | SMAP L3 | MAE | m³/m³ | 225 | 0.0569 | 0.0511 | -0.0116 | -0.0142 a -0.0018 | 0.190 | nao_inferior |
+| L2 | Sudeste | SMAP L3 | MAE | m³/m³ | 225 | 0.0569 | 0.0511 | -0.0116 | -0.0142 a -0.0018 | 0.228 | nao_inferior |
 | L2 | Sudeste | SMAP L3 | r |  | 225 | 0.7510 | 0.7814 | +0.0329 | +0.0239 a +0.0447 | 0.012 | melhora |
-| L2 | Sul | SMAP L3 | |viés| (unidade) | m³/m³ | 124 | 0.0686 | 0.0648 | -0.0116 | -0.0120 a -0.0109 | 0.132 | nao_inferior |
-| L2 | Sul | SMAP L3 | ubRMSE | m³/m³ | 124 | 0.0490 | 0.0470 | -0.0032 | -0.0063 a +0.0000 | 0.460 | nao_inferior |
-| L2 | Sul | SMAP L3 | MAE | m³/m³ | 124 | 0.0810 | 0.0781 | -0.0105 | -0.0118 a -0.0051 | 0.036 | melhora |
-| L2 | Sul | SMAP L3 | r |  | 124 | 0.7391 | 0.7835 | +0.0276 | -0.0000 a +0.0477 | 0.440 | nao_inferior |
-| L2 | Brasil | SMAP L3 | |viés| (unidade) | m³/m³ | 1838 | 0.0613 | 0.0609 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Brasil | SMAP L3 | ubRMSE | m³/m³ | 1838 | 0.0463 | 0.0454 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Brasil | SMAP L3 | MAE | m³/m³ | 1838 | 0.0734 | 0.0731 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
-| L2 | Brasil | SMAP L3 | r |  | 1835 | 0.6929 | 0.7103 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Sul | SMAP L3 | |viés| (unidade) | m³/m³ | 124 | 0.0686 | 0.0686 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Sul | SMAP L3 | ubRMSE | m³/m³ | 124 | 0.0490 | 0.0490 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Sul | SMAP L3 | MAE | m³/m³ | 124 | 0.0810 | 0.0810 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Sul | SMAP L3 | r |  | 124 | 0.7391 | 0.7391 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Brasil | SMAP L3 | |viés| (unidade) | m³/m³ | 1838 | 0.0613 | 0.0612 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Brasil | SMAP L3 | ubRMSE | m³/m³ | 1838 | 0.0463 | 0.0458 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Brasil | SMAP L3 | MAE | m³/m³ | 1838 | 0.0734 | 0.0733 | +0.0000 | +0.0000 a +0.0000 | 1.000 | nao_inferior |
+| L2 | Brasil | SMAP L3 | r |  | 1835 | 0.6929 | 0.7019 | +0.0000 | -0.0000 a +0.0000 | 1.000 | nao_inferior |
