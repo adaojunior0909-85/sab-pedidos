@@ -8,8 +8,11 @@
   "codigo": 0
  },
  "gravar_v19_ensaio": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "12/12 03:54"
+  "inicio": "12/12 03:54",
+  "fim": "12/12 03:54",
+  "minutos": 0,
+  "codigo": 0
  }
 }
