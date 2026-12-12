@@ -552,7 +552,9 @@ TAREFAS += [
      'sem_vez': True, 'depois_de': 'v19r_analise', 'depois_de_ok': True},
     {'id': 'v19r_asset', 'nome': 'V1.9 revista: todos os dias de 2026 em SAB_SIM/V19R (a partir da E0; só SAB_SIM)',
      'cmd': PY + ['pesquisa/cascata/sim.py', 'V19R'], 'min': 120, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
-     'depois_de': 'v19r_ensaio', 'depois_de_ok': True},
+     'depois_de': 'v19r_ensaio', 'depois_de_ok': True,
+     # [12/12 ~01h, "Teste mandar 3 por vez se estourar o limite voltamos a 1 por vez" do responsável] só esta montagem
+     'env': {'EE_MAX_ABERTAS': '3'}},
     {'id': 'v19r_conferir', 'nome': 'V1.9 revista: conferência V19R × V1.8 em todas as estações, guarda do Brasil (só leitura)',
      'cmd': PY + ['pesquisa/cascata/v19r.py', 'conferir'], 'min': 60, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
      'depois_de': 'v19r_asset', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19R_DECISAO.md'},

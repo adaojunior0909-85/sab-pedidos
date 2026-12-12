@@ -1,5 +1,9 @@
-# Para continuar numa conversa nova (topo atualizado em 12/12/2026, ~00h39 de Brasília; seções abaixo do topo podem ser mais antigas)
+# Para continuar numa conversa nova (topo atualizado em 12/12/2026, ~01h05 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+
+## ⚡ 12/12 01h05: montagem da V19R com até 3 exportações por vez (pedido do responsável)
+- Só o `v19r_asset` (EE_MAX_ABERTAS=3); se estourar o limite volta a 1 e grava `rotinas/conferencia/um_por_vez_ee/ESTOUROU.txt` (fica em 1 até apagar).
+- A rodada de 11/12 20h04 montou 140 de 350 dias (01/01 a 20/05) e parou por tempo; a próxima retoma em 21/05.
 
 ## 🔒 12/12 00h39: trava da gravação da V1.9 (só código; nada gravado)
 - Fila: anterior 'falhou' segura por padrão (soltar só com `'depois_de_ok': False`).

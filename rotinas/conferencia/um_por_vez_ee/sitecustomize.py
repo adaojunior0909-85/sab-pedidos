@@ -3,6 +3,12 @@
 # A fila (rotinas/conferencia/fila.py) põe esta pasta no PYTHONPATH com UM_POR_VEZ=1; o Python carrega este arquivo ao
 # começar e troca ee.batch.Task.start por uma versão que, antes de enviar, espera não haver NENHUMA tarefa da conta
 # (desta fila, de outra cadeia ou do motor) em READY ou RUNNING. Nenhum script é mudado; o que cada um calcula não muda.
+# [12/12/2026 ~01h, Brasília; mudança do responsável na regra de 1 por vez, só para a montagem da V19R: "Teste mandar 3
+# por vez se estourar o limite voltamos a 1 por vez"] a tarefa da fila pode pôr EE_MAX_ABERTAS (hoje só v19r_asset, = 3):
+# envia enquanto houver MENOS que esse número de tarefas abertas na conta. "Estourar o limite" = o Earth Engine recusar o
+# envio (cota, muitas tarefas, recurso esgotado) ou qualquer tarefa enviada por este processo terminar FAILED: aí volta
+# sozinho para 1 por vez (e avisa no LOG) e grava ESTOUROU.txt nesta pasta: as rodadas seguintes também ficam em 1 até
+# alguém apagar o arquivo. Sem a variável: 1 por vez, como antes.
 import os
 import sys
 import time
@@ -36,30 +42,85 @@ def abertas(lista):
     return [t for t in lista if t.get('state') in ('READY', 'RUNNING', 'PENDING', 'SUBMITTED', 'CANCEL_REQUESTED')]
 
 
+ESTOUROU = os.environ.get('EE_ESTOUROU_ARQ') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ESTOUROU.txt')
+
+
+def voltar_a_um(estado, motivo):
+    estado['max'] = 1
+    print(f'   [uma por vez] {motivo}; volta a 1 por vez (e fica em 1 nas próximas rodadas: {os.path.basename(ESTOUROU)})',
+          flush=True)
+    try:
+        with open(ESTOUROU, 'a', encoding='utf-8') as f:
+            f.write(f"{time.strftime('%d/%m/%Y %H:%M')} UTC: {motivo}\n")
+    except OSError:
+        pass
+
+
+LIMITE_EE = ('quota', 'too many', 'resource_exhausted', 'resource exhausted', 'rate limit', 'concurrent', 'limit exceeded')
+
+
+def estourou(msg):
+    """O erro do Earth Engine é de limite (cota, tarefas simultâneas, recurso esgotado)?"""
+    m = str(msg).lower()
+    return any(k in m for k in LIMITE_EE)
+
+
+def max_abertas(estado, lista, meus):
+    """Quantas tarefas abertas a conta pode ter para este processo enviar mais uma (1 se não pediu mais, ou se já
+    estourou: falha de alguma tarefa que ESTE processo enviou)."""
+    if estado['max'] > 1:
+        falhas = [t for t in lista if t.get('id') in meus and t.get('state') == 'FAILED']
+        if falhas:
+            voltar_a_um(estado, f"{falhas[0].get('description', '')} falhou "
+                                f"({str(falhas[0].get('error_message', '?'))[:120]})")
+    return estado['max']
+
+
 def _trocar(batch):
     original = batch.Task.start
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 330)
+    try:
+        pedido = max(1, int(os.environ.get('EE_MAX_ABERTAS') or 1))
+    except ValueError:
+        pedido = 1
+    if pedido > 1 and os.path.exists(ESTOUROU):
+        print(f'   [uma por vez] {os.path.basename(ESTOUROU)} existe (limite já estourou antes): 1 por vez', flush=True)
+        pedido = 1
+    estado = {'max': pedido}
+    meus = set()
+    if pedido > 1:
+        print(f'   [uma por vez] até {pedido} exportações abertas (EE_MAX_ABERTAS); volta a 1 se estourar', flush=True)
 
     def start(self, *a, **k):
         import ee
         avisou = False
         while True:
             try:
-                ab = abertas(ee.data.getTaskList())
+                lista = ee.data.getTaskList()
+                ab = abertas(lista)
+                mx = max_abertas(estado, lista, meus)
             except Exception as e:  # noqa: BLE001
                 print(f'   [uma por vez] lista de tarefas: {str(e)[:100]}', flush=True)
-                ab = []
-            if not ab:
-                break
+                ab, mx = [], 1
+            if len(ab) < mx:
+                try:
+                    r = original(self, *a, **k)
+                except Exception as e:  # noqa: BLE001
+                    if estado['max'] > 1 and estourou(e):
+                        voltar_a_um(estado, f'o Earth Engine recusou o envio ({str(e)[:120]})')
+                        continue
+                    raise
+                if getattr(self, 'id', None):
+                    meus.add(self.id)
+                return r
             if not avisou:
-                print(f'   [uma por vez] {len(ab)} tarefa(s) do Earth Engine abertas; esperando para enviar '
+                print(f'   [uma por vez] {len(ab)} tarefa(s) do Earth Engine abertas (máximo {mx}); esperando para enviar '
                       f'{getattr(self, "config", {}).get("description", "")}', flush=True)
                 avisou = True
             if time.time() > limite - 10 * 60:
                 print('   [uma por vez] o tempo deste job acabou esperando a vez; a fila retoma.', flush=True)
                 raise SystemExit(3)
             time.sleep(60)
-        return original(self, *a, **k)
     if getattr(original, '__name__', '') != '_bloqueado':      # trava de somente leitura de cada script continua
         batch.Task.start = start
 
