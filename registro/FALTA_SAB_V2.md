@@ -8,6 +8,8 @@ as correções aprovadas. Fontes: `registro/COMPARATIVO_TRATAMENTOS_2026-12-04.m
 `registro/VISAO_GERAL_VERSOES_2026-12-04.md`, `pesquisa/PLANO_SAB_V2.md`, `registro/PLANO_GRAVACAO_V18.md` e o topo de
 `registro/CONTINUAR_AQUI.md`.
 
+> **Itens superados (marcado em 12/12/2026, só texto; nada foi apagado; autorização: "pode" do responsável em 12/12 a este texto de marcação).** Este arquivo é de 06/12; o estado vigente está em `registro/SAB_V2_DECISOES.md`. Superados: **§1** — Sul λ = 0 e Pλ (V1.9 revista, emenda 12 do D35; B6 superado em 10/12) e "tirar as 28 estações" (QC iterativo do D38 §3, B5); D10 e degrau de 2015 (B3 decidido e B2 encerrado em 07/12). **§2.1 e §2.2** (F2w e X7reg no histórico) — viram os candidatos C0 a C3 da emenda 4 do D38 e a nota 1a do B13. **§2.6** (troca de fontes) — vira a emenda 3 do D37 e a regra do ano corrente (2a). **§2.7** (máximo de dados) — vira a emenda 12 do D37 (B15) e o §2b do D39. **Item 7 final** ("rodar `rastro_pacotes` antes de 30/12") — os pacotes ficaram guardados de vez na Release `pacotes-2026-12-11` (registro de 12/12 03h16). Continuam valendo: §2.3 a §2.5 (já absorvidos na emenda 4 do D38) e os §3 a §5.
+
 **Atualização 06/12 16h50:** o teste de aprovação (D37) mede a versão atual × o SAB_V2 com todas as métricas;
 resultado em `registro/RESUMO_SAB_V2.md` (parte local pronta; precipitação na fila). Os itens 2.1 e 2.2 abaixo são o P2.
 
