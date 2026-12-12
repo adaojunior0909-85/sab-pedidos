@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 12/12/2026 06:20, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 12/12/2026 08:46, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -96,7 +96,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d37_p2_mensal | `d37_p2_mensal` | ✅ ok | 07/12 15:25 | / Norte / SAB_V2 (F2w + X7reg) / 125 / 10144 / 180.01 / 180.76 / 0.75 / 0.4 / 44.77 / 70.02 / 70.02 / 0.884 / 0.781 / 0.825 / 0.781 / 7.1 /  |
 | d37_s | `d37_s_extrair_d37_s` | ✅ ok | 09/12 04:40 | / temperatura da folha / MODIS (média dia e noite) / 2026 / muito úmido / 683 / +1.72 / 1.78 / 0.680 / nan / |
 | d37_s_extrair | `d37_s_extrair_d37_s` | ✅ ok | 09/12 04:39 | ✅ S: extração pronta |
-| d37_t4 | `d37_e13_camels_d37_t4` | ✅ ok | 08/12 15:12 | / região / Centro-Oeste / 59 (20) / r / 0.563 / 0.437 / -0.126 (-0.252 a +0.013) / 0.264 / aviso / estável / |
+| d37_t4 | `d37_t4` | ✅ ok | 12/12 08:45 | / região / Centro-Oeste / 59 (20) / r / 0.563 / 0.437 / -0.126 (-0.252 a +0.013) / 0.264 / aviso / estável / |
 | d37_t5 | `d37_gleam_d37_t5` | ✅ ok | 07/12 06:07 | / Estrato / Valor / n (blocos de 2°) / Métrica / Atual / SAB_V2 / Diferença (IC 95% por blocos) / p (Holm) / Situação / |
 | d37_u_analise | `d37_u_hist_d37_u_analise` | ✅ ok | 09/12 09:32 | ✅ U: análise pronta |
 | d37_u_celulas | `d37_u_celulas_d37_u_dia_d37_u_hist_d37_u_analise` | ✅ ok | 07/12 13:41 | células já prontas |
@@ -106,7 +106,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d37_u_tarde | `d37_u_pm_d37_u_tarde` | ✅ ok | 09/12 15:44 | ✅ U: tarde do SMAP analisada |
 | d38_qc | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §3: 22 reprovadas; resultado em pesquisa/resultados_d38/QC_ESTACOES.md |
 | d38_quadro | `d38_quadro_d38_qc` | ✅ ok | 07/12 03:25 | ✅ D38 §1: 14 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
-| d38_quadro_final | `d38_quadro_final_d39_evaonline` | ✅ ok | 11/12 03:16 | ✅ D38 §1: 77 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
+| d38_quadro_final | `d38_quadro_final` | ✅ ok | 12/12 06:21 | ✅ D38 §1: 29 casos anuais (43 estações como aviso, 5 grupos só leitura); resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md |
 | d39_cota_ee | `d39_cota_ee` | ✅ ok | 11/12 16:11 | / vpd / `{"type": "PixelType", "precision": "float"}` / |
 | d39_evaonline | `d38_quadro_final_d39_evaonline` | ✅ ok | 11/12 03:16 | ✅ D39 EVAonline: comparação pronta |
 | d39_teste_bandas | `d39_teste_bandas` | ✅ ok | 12/12 03:37 | - Asset de teste: apagado e conferido. |
