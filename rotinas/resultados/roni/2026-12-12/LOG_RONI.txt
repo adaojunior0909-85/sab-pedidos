@@ -1,0 +1,78 @@
+⏳ PASSO 1: Autenticando no Earth Engine...
+✅ Autenticado com sucesso!
+
+📐 Área Niño 3.4: 6,174,328 km² (esperado ~6,17 milhões)
+📐 Área trópicos 20S-20N: 174,452,725 km² (esperado ~174 milhões)
+
+⏳ PASSO 3: Extraindo TSM mensal do OISST (1981 até o último mês completo)...
+   Grade nativa do OISST: 27,830 m
+   1981: ok
+   1982: ok
+   1983: ok
+   1984: ok
+   1985: ok
+   1986: ok
+   1987: ok
+   1988: ok
+   1989: ok
+   1990: ok
+   1991: ok
+   1992: ok
+   1993: ok
+   1994: ok
+   1995: ok
+   1996: ok
+   1997: ok
+   1998: ok
+   1999: ok
+   2000: ok
+   2001: ok
+   2002: ok
+   2003: ok
+   2004: ok
+   2005: ok
+   2006: ok
+   2007: ok
+   2008: ok
+   2009: ok
+   2010: ok
+   2011: ok
+   2012: ok
+   2013: ok
+   2014: ok
+   2015: ok
+   2016: ok
+   2017: ok
+   2018: ok
+   2019: ok
+   2020: ok
+   2021: ok
+   2022: ok
+   2023: ok
+   2024: ok
+   2025: ok
+   2026: ok
+⚠️ Meses ausentes (os trimestres vizinhos ficam vazios): ['2025-01']
+✅ 542 meses completos extraídos (1981-09 a 2026-11); 40 com dias provisórios.
+
+⏳ PASSO 4: Calculando o RONI da réplica SAB...
+   Fator de ajuste de variância (1991-2020): 1.1692  <- compare com o painel
+✅ RONI SAB calculado.
+
+⏳ PASSO 5: Conferindo a tabela oficial contra o arquivo do CPC...
+
+Traceback (most recent call last):
+  File "/home/runner/work/sab-pedidos/sab-pedidos/rotinas/roni/rodar_roni.py", line 49, in main
+    exec(compile(src, SCRIPT, 'exec'), g)
+  File "/home/runner/work/sab-pedidos/sab-pedidos/rotinas/roni/02_auditoria_roni_cpc.py", line 417, in <module>
+    oficial, rel_cpc = carregar_oficial(noaa_data)   # [V4 M02-02]
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/rotinas/roni/02_auditoria_roni_cpc.py", line 407, in carregar_oficial
+    of, rel = conciliar_oficial(ler_tabela(tabela_txt), asc, AUTO_ESTACOES_NOVAS, ESTACOES_REVISAVEIS)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/sab-pedidos/sab-pedidos/rotinas/roni/02_auditoria_roni_cpc.py", line 360, in conciliar_oficial
+    raise ValueError("Estação nova no arquivo do CPC com a 2ª casa decimal 5 (empate): o arquivo de "
+ValueError: Estação nova no arquivo do CPC com a 2ª casa decimal 5 (empate): o arquivo de 2 casas não diz para que lado o CPC arredondou. Abra https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/ , leia o valor na tabela ERSSTv6 e digite-o na tabela noaa_data deste arquivo (linha do ano, coluna do trimestre, no lugar do NaN); depois rode de novo:
+ ano Trimestre  RONI_2c
+2026       SON     2.15
+
