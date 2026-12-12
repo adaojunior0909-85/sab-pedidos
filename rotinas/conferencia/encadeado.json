@@ -14,5 +14,9 @@
  "conferencia_v18_gravada,k16": {
   "disparado_em": "04/12/2026 16:55",
   "motivo": "Disparo à mão pelo Claude: o encadeamento não disparou sozinho depois de gravar_v18 ok (a regra apontava para a cadeia \"gravar_v18\", mas o estado da cadeia se chama gravar_v18_backup_gravar_v18_conferir_backup_gravar_v18). Conferência dos números gravados, parte do §6 do PLANO_GRAVACAO_V18 (\"Pode gravar\", 04/12 13h56). Só leitura."
+ },
+ "d39_teste_bandas": {
+  "disparado_em": "12/12/2026 03:28",
+  "motivo": "SAB_V2 (B9): teste de quantas bandas cabem numa imagem do Earth Engine (248 = 8 variáveis x 31 dias), só depois das 4 etapas da V1.9 no SAB_SIM, para não haver duas exportações ao mesmo tempo. Grava só SAB_SIM/TESTE_BANDAS_V2_2026_01 e apaga no fim; nada no SAB_V1 nem nas coleções do SAB_SIM"
  }
 }
