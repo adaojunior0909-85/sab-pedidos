@@ -31,6 +31,10 @@ ID_DIA = re.compile(r'^SAB_\d{4}_\d{2}_\d{2}$')
 # [08/12, D35 emenda 9] com GRAVAR_VERSAO=V1.9 (gravar_v18.VERSAO) os dias novos vão para a V1.9 (SAB_SIM/V19S,
 # expoente da precipitação da V1.9); o motor continua gravando 'V1.7' e a cópia dos dias V1.7 continua a mesma.
 ALG_MOTOR = 'V1.7'
+# [12/12/2026] TRAVA DO FIM DO SAB_V1. Decisão do responsável: "Faça a trava de atualização até 31/12/2026 para v1 até
+# 1.9. Somente o V2 terá a atualização para frente". Nenhum dia depois desta data é escolhido, copiado ou trocado
+# (nem ERA5 nem previsão); o motor (sab-motor V1.7d, DATA_LIMITE_FIM) também não grava nenhum.
+FIM_SAB_V1 = '2026-12-31'
 BACKUP_V17 = f'projects/{G.PROJETO}/assets/SAB_BACKUP_2026_V17'
 AUTORIZACAO = os.path.join(AQUI, f'AUTORIZACAO_{G.CONF["suf"].upper()}_DIARIO.txt')
 PROVA = f'projects/{G.PROJETO}/assets/SAB_SIM/V18D_PROVA'
@@ -81,8 +85,13 @@ def escolher(registros):
     for origem, versao, alg in registros:
         if versao != 'provisoria_era5' or alg != ALG_MOTOR or not ID_DIA.match(origem or ''):
             continue
-        (out if G.ID_OK.match(origem) else fora).append(origem)
+        (out if dentro_do_v1(origem) else fora).append(origem)
     return sorted(out), sorted(fora)
+
+
+def dentro_do_v1(origem):
+    """[12/12] Dia de 2026 (fatores da V1.9) e até FIM_SAB_V1 (trava do fim do SAB_V1)."""
+    return bool(G.ID_OK.match(origem)) and origem[4:].replace('_', '-') <= FIM_SAB_V1
 
 
 def escolher_gfs(registros):
@@ -91,7 +100,7 @@ def escolher_gfs(registros):
     for origem, versao, alg in registros:
         if versao != 'provisoria_gfs' or alg != ALG_MOTOR or not ID_DIA.match(origem or ''):
             continue
-        (out if G.ID_OK.match(origem) else fora).append(origem)
+        (out if dentro_do_v1(origem) else fora).append(origem)
     return sorted(out), sorted(fora)
 
 
@@ -429,6 +438,11 @@ def sintetico():
     assert [o for o, _ in p] == ['SAB_2026_12_16'], p
     assert DIARIA_G.endswith(f'SAB_SIM/{G.SIM_NOME}G') and DIARIA_G != DIARIA and BACKUP_G not in (BACKUP_D, BACKUP_V17)
     # [11/12, revisão do decisor-sab] nenhuma função definida duas vezes (a segunda apagaria a primeira em silêncio)
+    # [12/12] trava do fim do SAB_V1: nada depois de 31/12/2026, nem ERA5 nem previsão
+    assert FIM_SAB_V1 == '2026-12-31' and dentro_do_v1('SAB_2026_12_31') and not dentro_do_v1('SAB_2027_01_01')
+    r_fim = [('SAB_2026_12_31', 'provisoria_gfs', 'V1.7'), ('SAB_2027_01_01', 'provisoria_gfs', 'V1.7'),
+             ('SAB_2027_01_02', 'provisoria_era5', 'V1.7')]
+    assert escolher_gfs(r_fim) == (['SAB_2026_12_31'], ['SAB_2027_01_01']) and escolher(r_fim) == ([], ['SAB_2027_01_02'])
     import ast
     nomes = [n.name for n in ast.parse(open(os.path.abspath(__file__)).read()).body if isinstance(n, ast.FunctionDef)]
     assert len(nomes) == len(set(nomes)), sorted({n for n in nomes if nomes.count(n) > 1})
