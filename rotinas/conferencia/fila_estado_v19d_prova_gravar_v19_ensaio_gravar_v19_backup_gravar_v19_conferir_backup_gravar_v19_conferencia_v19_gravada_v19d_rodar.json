@@ -14,5 +14,10 @@
   "fim": "12/12 03:54",
   "minutos": 0,
   "codigo": 0
+ },
+ "gravar_v19_backup": {
+  "tentativas": 1,
+  "situacao": "rodando",
+  "inicio": "12/12 03:54"
  }
 }
