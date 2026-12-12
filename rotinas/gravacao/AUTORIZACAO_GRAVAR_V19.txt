@@ -1,0 +1,5 @@
+pode gravar
+Quem autorizou: o responsável pelo projeto SAB, na conversa do projeto.
+Quando: 12/12/2026, 03h35 (Brasília).
+Mensagem do responsável: "Pode gravar", resposta a "Posso gravar a V1.9 no SAB_V1 quando o teste de bandas terminar? Isso troca 327 dias de 2026 e converte os dias de ERA5 depois de 23/11, com cópia de segurança antes."
+Escopo: gravação da V1.9 (SAB_SIM/V19R) no SAB_V1: ensaio, cópia de segurança das imagens de 2026 (SAB_BACKUP_2026_V18), conferência da cópia, troca dos 327 dias provisórios ERA5 de 2026 (até 23/11) e conferência do gravado. Fora do escopo: atualização do motor e exclusão de datas no SAB_V1. Arquivo criado pelo Claude a pedido.
