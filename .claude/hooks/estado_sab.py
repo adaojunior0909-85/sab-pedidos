@@ -7,7 +7,7 @@ Também pode ser rodado à mão: python3 .claude/hooks/estado_sab.py"""
 import json
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 
 RAMO = "origin/validacoes-2"
 BASE = "rotinas/conferencia/"
@@ -18,13 +18,20 @@ def git(*a, timeout=60):
     return r.stdout if r.returncode == 0 else ""
 
 
-def quando(e):
-    for k in ("fim", "inicio"):
-        try:
-            return datetime.strptime(f"2026/{e[k]}", "%Y/%d/%m %H:%M")
-        except (KeyError, ValueError, TypeError):
-            pass
-    return datetime.max if e.get("situacao") == "pendente" else datetime.min
+def quando(e, agora=None):
+    """Momento da última mudança de uma entrada de estado ('dd/mm HH:MM' de fim ou início, sem ano: vale o ano
+    de agora ou o anterior, o que não passar de 1 dia à frente). Liberada à mão ({'situacao': 'pendente', 'tentativas': 0},
+    sem horário) conta como a mais nova."""
+    agora = (agora or datetime.now()).replace(tzinfo=None)
+    for t in [e[k] for k in ('fim', 'inicio') if e.get(k)]:
+        for ano in (agora.year, agora.year - 1):
+            try:
+                q = datetime.strptime(f"{ano}/{t}", '%Y/%d/%m %H:%M')
+            except (ValueError, TypeError):
+                continue
+            if q <= agora + timedelta(days=1):          # [11/12/2026] marca sem ano: a mais recente até 1 dia à frente
+                return q
+    return datetime.max if e.get('situacao') == 'pendente' else datetime.min
 
 
 def saida(texto):
