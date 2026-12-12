@@ -16,7 +16,8 @@
   "tentativas": 0
  },
  "v19d_prova": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "12/12 02:36"
  }
 }
