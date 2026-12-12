@@ -1,5 +1,6 @@
 pode gravar
 Quem autorizou: o responsável pelo projeto SAB, na conversa do projeto.
-Quando: 12/12/2026, 03h35 (Brasília).
-Mensagem do responsável: "Pode gravar", resposta a "Posso gravar a V1.9 no SAB_V1 quando o teste de bandas terminar? Isso troca 327 dias de 2026 e converte os dias de ERA5 depois de 23/11, com cópia de segurança antes."
-Escopo: V1.9 diária (v19d_rodar), uma rodada depois da troca: converte para a V1.9 os dias provisórios ERA5 de 2026 que chegaram depois de 23/11 (V1.7), com cópia de segurança de cada dia. Fora do escopo: atualização do motor e exclusão de datas no SAB_V1. Arquivo criado pelo Claude a pedido.
+Quando: 12/12/2026, 03h35 (Brasília), primeira rodada; 12/12/2026, 07h22 (Brasília), ampliação para toda noite com a previsão.
+Mensagem do responsável (03h35): "Pode gravar", resposta a "Posso gravar a V1.9 no SAB_V1 quando o teste de bandas terminar? Isso troca 327 dias de 2026 e converte os dias de ERA5 depois de 23/11, com cópia de segurança antes."
+Mensagem do responsável (07h22): "Pode os dois", resposta a "Posso fazer o merge dos dois PRs e deixar a diária V1.9 gravar no SAB_V1 toda noite, com a previsão incluída?" (sab-pedidos #46 e sab-motor #8).
+Escopo: V1.9 diária (v18_diario.py rodar com GRAVAR_VERSAO=V1.9), toda noite no fim da rodada de gravação do motor: converte para a V1.9 os dias provisórios ERA5 V1.7 de 2026 e os dias de previsão GFS V1.7 de 2026 (refeitos a cada rodada), com cópia de segurança de cada dia antes da troca. Fora do escopo: dias de 2027 (continuam V1.7 até nova decisão), exclusão de datas no SAB_V1 e mudança do arquivo do motor. Arquivo criado pelo Claude a pedido.

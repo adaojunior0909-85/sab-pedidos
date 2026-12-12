@@ -2,8 +2,8 @@
 # dias novos de 2026 com as contas da V1.7 e MANTÉM os dias V1.8 (ALGORITMOS_PROVISORIOS_ACEITOS). Este script leva
 # cada dia provisório ERA5 novo (versao_algoritmo = 'V1.7') para a V1.8, com a MESMA conta da gravação de 04/12
 # (pesquisa/cascata/sim.py, corrigir_v18e + transição suave = SAB_SIM/V18S; λ de resultados_cascata/V18E_DECISAO.json)
-# e as mesmas travas do rotinas/gravacao/gravar_v18.py. Os dias de previsão GFS ficam na V1.7, como na gravação de 04/12
-# (a previsão na V1.8 é trabalho do motor V1.8). Só dias de 2026 (o fator da precipitação e o k3 são de 2026).
+# e as mesmas travas do rotinas/gravacao/gravar_v18.py. Na V1.8 os dias de previsão GFS ficam na V1.7, como na gravação
+# de 04/12; na V1.9 (V19R) a previsão de 2026 também vai para a V1.9 desde 12/12 (ver INCLUIR_GFS). Só dias de 2026 (o fator da precipitação e o k3 são de 2026).
 #   ensaio  (padrão; SÓ LÊ): lista os dias novos e confere autorização, motor e dias.
 #   prova   (grava SÓ no SAB_SIM/V18D_PROVA): refaz por este caminho 2 dias que já estão no SAB_SIM/V18S, a partir da
 #           cópia V1.7 (SAB_BACKUP_2026_V17), e mede a maior diferença banda a banda. Tem de dar ~0.
@@ -49,6 +49,16 @@ DIAS_PROVA = ('SAB_2026_11_10', 'SAB_2026_11_20')
 # e antes da troca confere que o dia do SAB_V1 ainda é igual à cópia (senão não troca e anota).
 DIARIA = f'{G.V18S}D'
 BACKUP_D = f'projects/{G.PROJETO}/assets/SAB_BACKUP_2026_V17D'
+# [12/12 ~07h15, "Era para ser para todos até para previsão" e "Pode abrir os PRs" do responsável] Na V1.9 (V19R) a
+# diária leva também os 15 dias de previsão GFS (V1.7) de 2026 à V1.9, toda noite, logo depois do motor (o registro de
+# 12/12 03h35: "previsão até ~27/12 segue V1.7 até o motor passar para a V1.9"). A previsão muda toda noite (rodada nova
+# do GFS; o motor refaz o dia porque o algoritmo V1.9 não é o dele), então tem coleções próprias que são renovadas:
+#   BACKUP_G = SAB_BACKUP_2026_V17G: a cópia do dia de previsão V1.7 da rodada de hoje (sobrescrita a cada rodada);
+#   DIARIA_G = SAB_SIM/<SIM>G (V19RG): a V1.9 do dia de previsão, refeita quando muda a rodada ou o ids.
+# Os dias ERA5 seguem como antes (BACKUP_D nunca sobrescrito). DIARIA_SEM_GFS=1 desliga a previsão.
+INCLUIR_GFS = G.SIM_NOME == 'V19R' and os.environ.get('DIARIA_SEM_GFS') != '1'
+BACKUP_G = f'projects/{G.PROJETO}/assets/SAB_BACKUP_2026_V17G'
+DIARIA_G = f'{G.V18S}G'
 BANDAS_CONFERIR = ['pr_mm', 'u2', 'rs', 'et_potencial', 'runoff_sup_mm', 'runoff_sub_mm', 'soil_moisture_0_5cm_m3_m3']
 TOL = 1e-3
 
@@ -75,18 +85,64 @@ def escolher(registros):
     return sorted(out), sorted(fora)
 
 
-def novos(ee):
+def escolher_gfs(registros):
+    """[12/12] Dias de previsão a levar para a V1.9: provisórios GFS, V1.7, de 2026 (os de 2027 ficam fora)."""
+    out, fora = [], []
+    for origem, versao, alg in registros:
+        if versao != 'provisoria_gfs' or alg != ALG_MOTOR or not ID_DIA.match(origem or ''):
+            continue
+        (out if G.ID_OK.match(origem) else fora).append(origem)
+    return sorted(out), sorted(fora)
+
+
+def registros(ee):
     col = ee.ImageCollection(G.SAB).filterDate('2026-01-01', '2100-01-01')
-    reg = list(zip(col.aggregate_array('system:index').getInfo(), col.aggregate_array('versao').getInfo(),
-                   col.aggregate_array('versao_algoritmo').getInfo()))
-    return escolher(reg)
+    return list(zip(col.aggregate_array('system:index').getInfo(), col.aggregate_array('versao').getInfo(),
+                    col.aggregate_array('versao_algoritmo').getInfo()))
 
 
-def montar_aux(ee, origens, base, expo=None):
+def novos(ee):
+    return escolher(registros(ee))
+
+
+def _rod(v):
+    """Rodada do GFS (ms) como inteiro; None se ausente."""
+    try:
+        return int(float(v))
+    except (TypeError, ValueError):
+        return None
+
+
+def plano_gfs(gfs_, rod, bkg, dg, tag):
+    """Puro (testado). gfs_: dias de previsão V1.7 de 2026 no SAB_V1; rod: {origem: rodada do dia no SAB_V1}; bkg:
+    {origem: propriedades} do BACKUP_G; dg: {id: propriedades} da DIARIA_G; tag: o ids da etapa. Devolve (copiar para
+    o BACKUP_G, apagar da DIARIA_G, exportar, parar com motivo). A previsão é renovada: cópia e V1.9 de outra rodada
+    são refeitas."""
+    copiar, apagar, exportar_, parar = [], [], [], []
+    for o in gfs_:
+        r = _rod(rod.get(o))
+        if r is None:
+            parar.append((o, 'dia de previsão sem rodada_gfs_ms'))
+            continue
+        b = bkg.get(o)
+        if b is None or _rod(b.get('rodada_gfs_ms')) != r or b.get('versao_algoritmo') != ALG_MOTOR:
+            copiar.append(o)
+        i = id_curto(o)
+        p = dg.get(i)
+        if p is None:
+            exportar_.append(o)
+        elif p.get('ids') != tag or _rod(p.get('rodada_gfs_ms')) != r:
+            apagar.append(i)
+            exportar_.append(o)
+    return copiar, apagar, exportar_, parar
+
+
+def montar_aux(ee, origens, base, expo=None, versoes=None):
     """O mesmo aux da V18S (sim.montar_aux('V18S')), com o k3 tirado da cópia V1.7 ('base') até o último dia novo.
     expo (V1.9): expoente do fator da precipitação por região."""
     import sim as S
-    dias = [{'id': id_curto(o), 'origem': o, 'versao': 'provisoria_era5'} for o in origens]
+    versoes = versoes or {}
+    dias = [{'id': id_curto(o), 'origem': o, 'versao': versoes.get(o, 'provisoria_era5')} for o in origens]
     aux = {}
     for e in ('E1', 'E2', 'E3', 'E5'):
         aux.update(S.montar_aux(ee, e, dias))
@@ -157,6 +213,10 @@ def ensaio(ee):
         c, a, e, p = plano_diario(novos_, bk, dia, S.ids_ok(G.V18S))
         txt += (f' Plano da diária: {len(c)} cópia(s) novas no SAB_BACKUP_2026_V17D; {len(a)} dia(s) velhos apagados e '
                 f'{len(e)} exportação(ões) no SAB_SIM/{G.SIM_NOME}D; {len(p)} parado(s).')
+    if INCLUIR_GFS:
+        gfs_, fora_g = escolher_gfs(registros(ee))
+        txt += (f' Previsão GFS V1.7 de 2026 para a V1.9: {len(gfs_)} dia(s)'
+                + (f' ({gfs_[0]} a {gfs_[-1]})' if gfs_ else '') + f'; {len(fora_g)} fora de 2026.')
     G.anotar(txt)
     return 0
 
@@ -228,68 +288,105 @@ def base_k3(ee):
     return ee.ImageCollection(BACKUP_V17).filterDate('2026-01-01', fim).merge(ee.ImageCollection(BACKUP_D))
 
 
+def _criar_colecao(ee, path):
+    """Cópias de segurança ficam fora do SAB_SIM (o S.garantir recusa criar fora dele)."""
+    try:                                     # [12/12] como a SAB_BACKUP_2026_V18 da gravação ("pode" de 12/12 04h06)
+        ee.data.getAsset(path)
+    except Exception:  # noqa: BLE001
+        ee.data.createAsset({'type': 'IMAGE_COLLECTION'}, path)
+
+
 def rodar(ee):
     if not autorizado():
         raise SystemExit(f'Parado: falta o "pode gravar" do responsável ({os.path.basename(AUTORIZACAO)}).')
     ok_m, motivo = G.motor_aceita_v18()
     if not ok_m:
         raise SystemExit(f'Parado: o motor não aceita a {G.ALG_NOVO} ({motivo}).')
-    novos_, fora = novos(ee)
-    if not novos_:
-        G.anotar(f'{G.ALG_NOVO} diária: nenhum dia novo {ALG_MOTOR} de 2026 ({len(fora)} fora de 2026).')
+    reg = registros(ee)
+    novos_, fora = escolher(reg)
+    gfs_, fora_g = escolher_gfs(reg) if INCLUIR_GFS else ([], [])
+    if not novos_ and not gfs_:
+        G.anotar(f'{G.ALG_NOVO} diária: nenhum dia novo {ALG_MOTOR} de 2026 ({len(fora) + len(fora_g)} fora de 2026).')
         return 0
     import sim as S
-    try:                                     # [12/12] a cópia de segurança fica fora do SAB_SIM, como a SAB_BACKUP_2026_V18
-        ee.data.getAsset(BACKUP_D)          # da gravação: o S.garantir recusa criar fora do SAB_SIM ("pode" de 12/12 04h06)
-    except Exception:  # noqa: BLE001
-        ee.data.createAsset({'type': 'IMAGE_COLLECTION'}, BACKUP_D)
-    S.garantir(ee, DIARIA, 'IMAGE_COLLECTION')
     tag = S.ids_ok(G.V18S)
     limite = time.time() + 60 * float(os.environ.get('TEMPO_MAX_MIN') or 1e9)
-    # 1. cópia do dia V1.7 ERA5 como está hoje (nunca sobrescreve; uma cópia que não é ERA5 V1.7 para o dia)
-    bk = {n: G.props(ee, f'{BACKUP_D}/{n}') for n in G.listar(ee, BACKUP_D)}
-    dia = {i: G.props(ee, f'{DIARIA}/{i}').get('ids') for i in G.listar(ee, DIARIA)}
-    copiar, apagar, _, _ = plano_diario(novos_, bk, dia, tag)
-    for o in copiar:
-        ee.data.copyAsset(f'{G.SAB}/{o}', f'{BACKUP_D}/{o}')
-    bk = {n: G.props(ee, f'{BACKUP_D}/{n}') for n in G.listar(ee, BACKUP_D)}
-    for i in apagar:
-        ee.data.deleteAsset(S.destino_ok(f'{DIARIA}/{i}'))
-    dia = {i: v for i, v in dia.items() if i not in apagar}
-    _, _, exp_, parar = plano_diario(novos_, bk, dia, tag)
-    for o, m in parar:
+    itens = []                               # (dia, coleção da cópia, coleção da V1.9) dos dias a exportar e trocar
+    parados = []
+    # 1a. ERA5: cópia do dia V1.7 como está hoje (nunca sobrescreve; uma cópia que não é ERA5 V1.7 para o dia)
+    if novos_:
+        _criar_colecao(ee, BACKUP_D)
+        S.garantir(ee, DIARIA, 'IMAGE_COLLECTION')
+        bk = {n: G.props(ee, f'{BACKUP_D}/{n}') for n in G.listar(ee, BACKUP_D)}
+        dia = {i: G.props(ee, f'{DIARIA}/{i}').get('ids') for i in G.listar(ee, DIARIA)}
+        copiar, apagar, _, _ = plano_diario(novos_, bk, dia, tag)
+        for o in copiar:
+            ee.data.copyAsset(f'{G.SAB}/{o}', f'{BACKUP_D}/{o}')
+        bk = {n: G.props(ee, f'{BACKUP_D}/{n}') for n in G.listar(ee, BACKUP_D)}
+        for i in apagar:
+            ee.data.deleteAsset(S.destino_ok(f'{DIARIA}/{i}'))
+        dia = {i: v for i, v in dia.items() if i not in apagar}
+        _, _, exp_, parar = plano_diario(novos_, bk, dia, tag)
+        parados += parar
+        ruins = {o_ for o_, _ in parar}
+        itens += [(o, 'provisoria_era5', BACKUP_D, DIARIA, o in exp_) for o in novos_ if o not in ruins]
+    # 1b. [12/12] previsão GFS: cópia da rodada de hoje (sobrescreve a de outra rodada) e V1.9 refeita na DIARIA_G
+    if gfs_:
+        _criar_colecao(ee, BACKUP_G)
+        S.garantir(ee, DIARIA_G, 'IMAGE_COLLECTION')
+        rod = {o: G.props(ee, f'{G.SAB}/{o}').get('rodada_gfs_ms') for o in gfs_}
+        bkg = {n: G.props(ee, f'{BACKUP_G}/{n}') for n in G.listar(ee, BACKUP_G)}
+        dg = {i: G.props(ee, f'{DIARIA_G}/{i}') for i in G.listar(ee, DIARIA_G)}
+        copiar_g, apagar_g, exp_g, parar_g = plano_gfs(gfs_, rod, bkg, dg, tag)
+        for o in copiar_g:
+            ee.data.copyAsset(f'{G.SAB}/{o}', f'{BACKUP_G}/{o}', True)
+        for i in apagar_g:
+            ee.data.deleteAsset(S.destino_ok(f'{DIARIA_G}/{i}'))
+        parados += parar_g
+        ruins = {o_ for o_, _ in parar_g}
+        itens += [(o, 'provisoria_gfs', BACKUP_G, DIARIA_G, o in exp_g) for o in gfs_ if o not in ruins]
+    for o, m in parados:
         G.anotar(f'{G.ALG_NOVO} diária: {o} não tratado ({m}).')
-    validos_ = [o for o in novos_ if o not in {o_ for o_, _ in parar}]
-    # 2. a V1.9 do dia na DIARIA, a partir da cópia de hoje
-    aux, dias = montar_aux(ee, validos_, base_k3(ee), S.EXP_PR_V19 if G.VERSAO == 'V1.9' and G.SIM_NOME != 'V19R' else None)   # [11/12] a V19R não usa o expoente
+    # 2. a V1.9 do dia, a partir da cópia de hoje
+    versoes = {o: v for o, v, _, _, _ in itens}
+    aux, dias = montar_aux(ee, [o for o, *_ in itens], base_k3(ee),
+                           S.EXP_PR_V19 if G.VERSAO == 'V1.9' and G.SIM_NOME != 'V19R' else None, versoes)   # [11/12] a V19R não usa o expoente
+    por_origem = {x['origem']: x for x in dias}
     ativos = {t['description'] for t in ee.data.getTaskList() if t.get('state') in ('READY', 'RUNNING')}
-    for x in dias:
-        desc = f'{G.SIM_NOME}D_{x["id"]}'
-        if x['origem'] not in exp_ or desc in ativos:
+    for o, _, bkc, col, exp in itens:
+        x = por_origem[o]
+        desc = f'{col.split("/")[-1]}_{x["id"]}'
+        if not exp or desc in ativos:
             continue
-        img = ee.Image(S.corrigir_v18e(ee, ee.Image(f'{BACKUP_D}/{x["origem"]}'), x, aux))
-        exportar(ee, img.set({'etapa': f'{G.SIM_NOME}D', 'simulacao': 'v18_diario', 'ids': tag,
-                              'copia_de': f'SAB_BACKUP_2026_V17D/{x["origem"]}'}), f'{DIARIA}/{x["id"]}', desc)   # 'fonte' do motor fica
-    esperar(ee, DIARIA, [x['id'] for x in dias], limite)
+        img = ee.Image(S.corrigir_v18e(ee, ee.Image(f'{bkc}/{o}'), x, aux))
+        exportar(ee, img.set({'etapa': col.split('/')[-1], 'simulacao': 'v18_diario', 'ids': tag,
+                              'copia_de': f'{bkc.split("/")[-1]}/{o}'}), f'{col}/{x["id"]}', desc)   # 'fonte' e 'rodada_gfs_ms' do motor ficam
+    for col in sorted({c for *_, c, _ in itens}):
+        esperar(ee, col, [por_origem[o]['id'] for o, _, _, c, _ in itens if c == col], limite)
     # 3. troca no SAB_V1 (só se o dia ainda for o mesmo V1.7 da cópia) e 4. conferência da cópia
     trocados, pior, mudou = [], 0.0, []
-    for x in dias:
-        p = G.props(ee, G.destino_sab(x['origem']))
-        if p.get('versao_algoritmo') != ALG_MOTOR or p.get('versao') != 'provisoria_era5':
+    for o, versao, bkc, col, _ in itens:
+        x = por_origem[o]
+        p = G.props(ee, G.destino_sab(o))
+        if p.get('versao_algoritmo') != ALG_MOTOR or p.get('versao') != versao:
             continue
-        if max(maior_dif(ee, G.destino_sab(x['origem']), f'{BACKUP_D}/{x["origem"]}').values()) > TOL:
-            mudou.append(x['origem'])                # o motor regravou o dia depois da cópia: não troca
+        if max(maior_dif(ee, G.destino_sab(o), f'{bkc}/{o}').values()) > TOL:
+            mudou.append(o)                  # o motor regravou o dia depois da cópia: não troca
             continue
-        ee.data.copyAsset(f'{DIARIA}/{x["id"]}', G.destino_sab(x['origem']), True)
+        ee.data.copyAsset(f'{col}/{x["id"]}', G.destino_sab(o), True)
         novos_p = {'versao_algoritmo': G.ALG_NOVO, 'gravado_por': 'v18_diario',
-                   f'origem_{G.CONF["suf"]}': f'SAB_SIM/{G.SIM_NOME}D/{x["id"]}'}
-        ee.data.updateAsset(G.destino_sab(x['origem']), {'properties': novos_p},
+                   f'origem_{G.CONF["suf"]}': f'SAB_SIM/{col.split("/")[-1]}/{x["id"]}'}
+        ee.data.updateAsset(G.destino_sab(o), {'properties': novos_p},
                             [f'properties.{k}' for k in list(novos_p) + list(G.MARCAS_SIM) + ['copia_de']])
-        pior = max(pior, max(maior_dif(ee, G.destino_sab(x['origem']), f'{DIARIA}/{x["id"]}').values()))
-        trocados.append(x['origem'])
-    G.anotar(f'{G.ALG_NOVO} diária: {len(trocados)} dia(s) trocado(s) no SAB_V1 ({", ".join(trocados)}), de SAB_SIM/{G.SIM_NOME}D; '
+        pior = max(pior, max(maior_dif(ee, G.destino_sab(o), f'{col}/{x["id"]}').values()))
+        trocados.append(o)
+    era_t = [o for o in trocados if versoes[o] == 'provisoria_era5']
+    gfs_t = [o for o in trocados if versoes[o] == 'provisoria_gfs']
+    G.anotar(f'{G.ALG_NOVO} diária: {len(trocados)} dia(s) trocado(s) no SAB_V1 ({len(era_t)} ERA5: {", ".join(era_t) or "nenhum"}; '
+             f'{len(gfs_t)} de previsão GFS: {", ".join(gfs_t) or "nenhum"}); '
              f'cópia conferida: {"OK" if pior <= TOL else "FALHOU"} (maior diferença {pior:.2e}); '
-             f'{len(mudou)} dia(s) mudaram depois da cópia e não foram trocados ({", ".join(mudou) or "nenhum"}); {len(fora)} fora de 2026.')
+             f'{len(mudou)} dia(s) mudaram depois da cópia e não foram trocados ({", ".join(mudou) or "nenhum"}); '
+             f'{len(fora) + len(fora_g)} fora de 2026.')
     return 0 if pior <= TOL else 1
 
 
@@ -317,12 +414,27 @@ def sintetico():
     c, a, e, p = plano_diario(['SAB_2026_11_24'], {'SAB_2026_11_24': bk['SAB_2026_11_25']}, {}, 'v4_sem_sul')
     assert (c, a, e, p) == ([], [], ['SAB_2026_11_24'], []), (c, a, e, p)
     assert DIARIA.endswith(f'SAB_SIM/{G.SIM_NOME}D') and DIARIA != G.V18S and BACKUP_D != BACKUP_V17
+    # [12/12] previsão GFS: só V1.7 de 2026; cópia e V1.9 renovadas quando muda a rodada ou o ids
+    g, fg = escolher_gfs(reg + [('SAB_2026_12_20', 'provisoria_gfs', 'V1.9'), ('SAB_2027_01_03', 'provisoria_gfs', 'V1.7')])
+    assert g == ['SAB_2026_12_01'] and fg == ['SAB_2027_01_03'], (g, fg)
+    gd = ['SAB_2026_12_13', 'SAB_2026_12_14', 'SAB_2026_12_15', 'SAB_2026_12_16']
+    rod = {'SAB_2026_12_13': 100, 'SAB_2026_12_14': 200.0, 'SAB_2026_12_15': 200, 'SAB_2026_12_16': None}
+    bkg = {'SAB_2026_12_13': {'rodada_gfs_ms': 100, 'versao_algoritmo': 'V1.7'},     # mesma rodada: não copia
+           'SAB_2026_12_14': {'rodada_gfs_ms': 100, 'versao_algoritmo': 'V1.7'}}     # rodada velha: copia de novo
+    dg = {'26_12_13': {'ids': 'v4_sem_sul', 'rodada_gfs_ms': 100},                   # pronto: não refaz
+          '26_12_14': {'ids': 'v4_sem_sul', 'rodada_gfs_ms': 100}}                   # rodada velha: apaga e refaz
+    c, a, e, p = plano_gfs(gd, rod, bkg, dg, 'v4_sem_sul')
+    assert c == ['SAB_2026_12_14', 'SAB_2026_12_15'], c
+    assert a == ['26_12_14'] and e == ['SAB_2026_12_14', 'SAB_2026_12_15'], (a, e)
+    assert [o for o, _ in p] == ['SAB_2026_12_16'], p
+    assert DIARIA_G.endswith(f'SAB_SIM/{G.SIM_NOME}G') and DIARIA_G != DIARIA and BACKUP_G not in (BACKUP_D, BACKUP_V17)
     # [11/12, revisão do decisor-sab] nenhuma função definida duas vezes (a segunda apagaria a primeira em silêncio)
     import ast
     nomes = [n.name for n in ast.parse(open(os.path.abspath(__file__)).read()).body if isinstance(n, ast.FunctionDef)]
     assert len(nomes) == len(set(nomes)), sorted({n for n in nomes if nomes.count(n) > 1})
     print('✅ teste sintético da V1.8 diária: ok (escolhe só os provisórios ERA5 V1.7 de 2026; nomes dos dias; '
-          'coleção e cópia próprias da diária, sem reaproveitar o congelamento)', flush=True)
+          'coleção e cópia próprias da diária, sem reaproveitar o congelamento; previsão GFS de 2026 renovada a cada '
+          'rodada)', flush=True)
 
 
 if __name__ == '__main__':
