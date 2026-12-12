@@ -1,0 +1,98 @@
+# ROTINA DIÁRIA: guarda dos membros do GEFS e do conjunto do ECMWF IFS (sem o AIFS) para a previsão própria do SAB_V2
+# (D42, §8 e §10 4d; pesquisa/PROTOCOLO_D42_PREVISAO_PROPRIA.md no validacoes-2). Todo dia às 06h23 de Brasília (09h23 UTC,
+# depois que a rodada 00Z dos dois modelos termina de sair), baixa SÓ os campos de superfície pedidos, por faixa de bytes,
+# das cópias públicas no AWS (GEFS: noaa-gefs-pds; ECMWF: ecmwf-forecasts, dados abertos CC BY 4.0 com atribuição), guarda
+# nas células da grade em volta das estações e sobe um arquivo por emissão e modelo, PARA SEMPRE, na release
+# 'membros-v2-AAAA-MM' do repositório PRIVADO sab-previsoes (segredo PREVISOES_TOKEN, o mesmo da rotina_previsao_v2).
+# Tenta a emissão de hoje e a de ontem (UTC) e pula o que já está na release. Não usa o Earth Engine.
+# O registro de cada emissão sobe em rotinas/resultados/previsao_v2/MEMBROS_<modelo>.md do validacoes-2.
+# Gravado em 12/12/2026 com o "pode gravar" do responsável (14h08); script em rotinas/previsao/membros_v2.py (validacoes-2).
+name: Rotina - membros do GEFS e do ECMWF (SAB_V2)
+
+on:
+  schedule:
+    - cron: '23 9 * * *'        # 06h23 de Brasília, todo dia
+  workflow_dispatch:
+    inputs:
+      datas:
+        description: 'datas AAAA-MM-DD separadas por vírgula (vazio = hoje e ontem, UTC)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write     # só para subir rotinas/resultados/previsao_v2/MEMBROS_*.md no validacoes-2 (a release usa o PREVISOES_TOKEN)
+
+concurrency:
+  group: rotina-membros-v2
+  cancel-in-progress: false
+
+jobs:
+  guarda:
+    strategy:
+      fail-fast: false
+      matrix:
+        modelo: [gefs, ecmwf]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330            # o AWS do ECMWF limita a taxa; a 1ª rodada manual mede o tempo de verdade
+    env:
+      GH_REPO: ${{ github.repository_owner }}/sab-previsoes
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: validacoes-2
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Instalar as bibliotecas
+        run: pip install numpy==2.5.3 pandas==3.0.5 eccodes==2.50.0   # as versões do teste local de 12/12
+
+      - name: O que já está guardado (releases deste mês e do anterior)
+        env:
+          GH_TOKEN: ${{ secrets.PREVISOES_TOKEN }}     # token só com Contents (leitura e escrita) no sab-previsoes
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::error::falta o segredo PREVISOES_TOKEN"; exit 1; fi
+          : > ja_guardados.txt
+          for m in "$(date -u +%Y-%m)" "$(date -u -d '-1 month' +%Y-%m)"; do
+            gh release view "membros-v2-$m" --json assets --jq '.assets[].name' >> ja_guardados.txt 2>/dev/null || true
+          done
+          wc -l ja_guardados.txt
+
+      - name: Baixar e guardar nas células das estações
+        env:
+          PYTHONUNBUFFERED: '1'
+          DATAS: ${{ inputs.datas }}        # por variável, nunca colado no comando
+          MODELO: ${{ matrix.modelo }}
+        run: python -W ignore rotinas/previsao/membros_v2.py --modelos "$MODELO" --datas "$DATAS" --pular ja_guardados.txt
+
+      - name: Guardar para sempre (release do mês no repositório privado sab-previsoes)
+        if: always() && hashFiles('grandes/membros_v2/*.npz') != ''
+        env:
+          GH_TOKEN: ${{ secrets.PREVISOES_TOKEN }}
+        run: |
+          for f in grandes/membros_v2/*.npz; do
+            n=$(basename "$f")
+            python -m zipfile -t "$f" >/dev/null || { echo "::warning::$n incompleto; não sobe"; continue; }
+            tag="membros-v2-${n:0:7}"
+            if ! gh release view "$tag" >/dev/null 2>&1; then
+              gh release create "$tag" --latest=false --title "Membros do GEFS e do ECMWF (${n:0:7})" \
+                --notes "Guarda diária dos membros do GEFS e do ECMWF IFS ENS nas células em volta das estações (D42 §8 e §10 4d). Um arquivo por emissão e modelo. ECMWF: dados abertos, CC BY 4.0, © ECMWF." \
+                || gh release view "$tag" >/dev/null     # o outro job da matriz pode ter criado no mesmo minuto
+            fi
+            if gh release view "$tag" --json assets --jq '.assets[].name' | grep -qx "$n"; then
+              echo "$n já está na release $tag"; continue
+            fi
+            for i in 1 2 3; do gh release upload "$tag" "$f" $([ "$i" -gt 1 ] && echo --clobber) && break; [ "$i" = 3 ] && exit 1; sleep $((i * 15)); done
+          done
+
+      - name: Subir o registro da guarda
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rotinas/resultados/previsao_v2/MEMBROS_${{ matrix.modelo }}.md 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nada novo para subir."; exit 0; fi
+          git commit -m "Guarda dos membros do ${{ matrix.modelo }} para o SAB_V2 ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3 4; do git pull --rebase -q origin validacoes-2 && git push -q origin HEAD:validacoes-2 && exit 0; sleep $((i*10)); done
+          exit 1
