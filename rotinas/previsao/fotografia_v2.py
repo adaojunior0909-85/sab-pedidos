@@ -104,8 +104,8 @@ def empilhar(ee, dias):
     return ee.Image.cat(imgs)
 
 
-def longo(props, chave):
-    """Propriedades {banda__data: valor} → linhas (id, data, banda, valor)."""
+def longo(props, chave, casas=4):
+    """Propriedades {banda__data: valor} → linhas (id, data, banda, valor). casas=None: sem arredondar (autorização de 12/12: guarda da V17G; emenda ao D42 ainda não escrita)."""
     linhas = []
     for pr in props:
         k = pr.get(chave)
@@ -113,23 +113,23 @@ def longo(props, chave):
             if '__' not in nome or v is None:
                 continue
             b, d = nome.rsplit('__', 1)
-            linhas.append((k, f'{d[:4]}-{d[4:6]}-{d[6:]}', b, round(float(v), 4)))
+            linhas.append((k, f'{d[:4]}-{d[4:6]}-{d[6:]}', b, float(v) if casas is None else round(float(v), casas)))
     return pd.DataFrame(linhas, columns=['id', 'data', 'banda', 'valor'])
 
 
-def coletar(ee, img, pts, bacias):
+def coletar(ee, img, pts, bacias, casas=4):
     partes = []
     for k in range(0, len(pts), LOTE):
         fc = ee.FeatureCollection([ee.Feature(ee.Geometry.Point([float(r.lon), float(r.lat)]), {'id': r.id})
                                    for r in pts.iloc[k:k + LOTE].itertuples()])
         fs = img.reduceRegions(collection=fc, reducer=ee.Reducer.first(), crs=sp.CRS, crsTransform=sp.TRANSFORM,
                                tileScale=4).getInfo()['features']
-        partes.append(longo([f['properties'] for f in fs], 'id'))
+        partes.append(longo([f['properties'] for f in fs], 'id', casas))
         print(f'   pontos: {min(k + LOTE, len(pts))} de {len(pts)}', flush=True)
     for k in range(0, len(bacias), 50):
         fs = img.reduceRegions(collection=ee.FeatureCollection(bacias[k:k + 50]), reducer=ee.Reducer.mean(), crs=sp.CRS,
                                crsTransform=sp.TRANSFORM, tileScale=8).getInfo()['features']
-        partes.append(longo([{**f['properties'], 'id': f'bacia:{f["properties"]["gauge_id"]}'} for f in fs], 'id'))
+        partes.append(longo([{**f['properties'], 'id': f'bacia:{f["properties"]["gauge_id"]}'} for f in fs], 'id', casas))
     print(f'   bacias: {len(bacias)}', flush=True)
     return pd.concat(partes, ignore_index=True)
 
@@ -178,10 +178,21 @@ def sintetico():
     props = [{'id': 'x', 'pr_mm__20261207': 1.23456, 'tmax_C__20261207': 30.0, 'outra': 5}, {'id': 'y', 'pr_mm__20261208': None}]
     d = longo(props, 'id')
     assert len(d) == 2 and set(d.banda) == {'pr_mm', 'tmax_C'} and d.data.iloc[0] == '2026-12-07' and d.valor.iloc[0] == 1.2346
+    assert longo([{'id': 'x', 'pr_mm__20261207': 1.23456789}], 'id', None).valor.iloc[0] == 1.23456789   # sem arredondar
     print('fotografia_v2 sintético: ok', flush=True)
 
 
 if __name__ == '__main__':
     sintetico()
-    if os.environ.get('FOTO_V2_SINTETICO') != '1':
-        sys.exit(main())
+    if os.environ.get('FOTO_V2_SINTETICO') == '1':
+        import copia_v17g  # noqa: E402  (no modo de teste o erro aparece)
+        copia_v17g.sintetico()
+    else:
+        rc = main()
+        try:                                    # a guarda da V17G nunca derruba a fotografia (import, teste e coleta)
+            import copia_v17g  # noqa: E402
+            copia_v17g.sintetico()
+            copia_v17g.main()
+        except Exception as e:  # noqa: BLE001
+            print(f'::warning::cópia V1.7G não guardada: {e}', flush=True)
+        sys.exit(rc)
