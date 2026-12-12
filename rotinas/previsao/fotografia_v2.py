@@ -7,7 +7,8 @@
 #   - bacias do CAMELS-BR (média ponderada pela área do pixel no polígono).
 # Mais o último dia ERA5 (persistência). Valor = pixel de 0,1° que contém o ponto (sp.CRS, sp.TRANSFORM), como os pedidos.
 # SÓ LEITURA no Earth Engine. A fotografia vai para grandes/previsao_v2/<emissão>.csv.gz (artefato 'grandes-*' do GitHub,
-# guardado 90 dias) e uma linha por emissão em rotinas/resultados/previsao_v2/COLETA.md. A conferência (F1–F3) só roda
+# guardado 90 dias, e, para sempre, arquivo da release 'previsao-v2-AAAA-MM' do repositório privado sab-previsoes, que o fluxo rotina_previsao_v2.yml sobe)
+# e uma linha por emissão em rotinas/resultados/previsao_v2/COLETA.md. A conferência (F1–F3) só roda
 # com ≥ 30 emissões.
 #     python rotinas/previsao/fotografia_v2.py          (FOTO_V2_SINTETICO=1: só o teste sintético)
 import json
@@ -156,13 +157,16 @@ def main():
     d['tipo'] = np.where(d.data == str(era5[-1]) if era5 else False, 'persistencia', 'previsao')
     d['versao'] = d.data.map({str(k): v for k, v in inv.items()})
     os.makedirs(GRANDES, exist_ok=True)
-    d.to_csv(arq, index=False)
+    d.to_csv(arq + '.tmp', index=False, compression='gzip')   # [guarda permanente] só vira .csv.gz se a escrita terminou
+    os.replace(arq + '.tmp', arq)
     os.makedirs(PASTA, exist_ok=True)
     reg = os.path.join(PASTA, 'COLETA.md')
     if not os.path.exists(reg):
         open(reg, 'w', encoding='utf-8').write(
             '# Coleta diária da previsão para conferir o SAB_V2 (D37, F1–F3)\n\nUma linha por emissão. A fotografia fica no '
-            "artefato 'grandes-*' do GitHub (90 dias). A conferência roda com ≥ 30 emissões.\n\n"
+            "artefato 'grandes-*' do GitHub (90 dias) e, para sempre, na release 'previsao-v2-AAAA-MM' do sab-previsoes (privado). A "
+            "conferência roda com "
+            "≥ 30 emissões.\n\n"
             '| Emissão | Dias GFS | Persistência | Pontos e bacias | Valores | Tempo |\n|---|---|---|---|---|---|\n')
     open(reg, 'a', encoding='utf-8').write(f'| {hoje} | {len(gfs)} ({gfs[0]} a {gfs[-1]}) | {era5[-1] if era5 else "—"} | '
                                           f'{d.id.nunique()} | {len(d)} | {time.time() - t0:.0f} s |\n')
