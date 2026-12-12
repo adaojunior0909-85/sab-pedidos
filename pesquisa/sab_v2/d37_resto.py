@@ -1,6 +1,7 @@
 # D37, os testes que faltavam (pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md, emendas 2, 4, 5 e 6). Só leitura. Roda na
 # fila do GitHub (pedido do responsável, 06/12: "todos os testes sejam feitos no GitHub").
-#   t4:        evapotranspiração real (anual, ano hidrológico) × GLEAM do CAMELS-BR (1981–2018) e × MOD16 (2001–2018),
+#   t4:        evapotranspiração real (anual, ano hidrológico) × GLEAM do CAMELS-BR (1981–2018), × MOD16 (2002–2018) e ×
+#              MGB do CAMELS-BR (1981–2014; emenda 13 do D37), nos períodos do balanço (emenda 7 do D38),
 #              atual × SAB_V2 (T2, previsto fora da amostra, os mesmos cortes do T2/T3) → resultados_d37/T4.md
 #   mod16:     MOD16A2GF por bacia e mês (Earth Engine, na grade do SAB), 2001–2025 → grandes/d37_resto/mod16/
 #   s_extrair: médias do mês de 2001 a 2026 nas células do U: SAB temperatura do solo e da folha, GLDAS 2.1 (solo 0–10 cm
@@ -80,6 +81,19 @@ def t2_fora_da_amostra():
     return pd.concat(out, ignore_index=True)
 
 
+# [12/12/2026, emenda 7 do D38] Períodos do balanço (T3): cada referência do T4 entra no período que contém os anos dela,
+# com o rótulo do balanço e os anos que cobre de fato à vista (coluna anos_cobertos). Antes: rótulos {a0}–2000 e 2001–{a1}.
+PERIODOS_BALANCO = (('1981–2000', 1981, 2000), ('2001–2018', 2001, 2018))
+
+
+def periodos_t4(x):
+    """[Emenda 7 do D38] Fatias de x (com a coluna ano_h) pelos períodos do balanço: (rótulo, fatia, anos cobertos)."""
+    for per, b0, b1 in PERIODOS_BALANCO:
+        xs = x[(x.ano_h >= b0) & (x.ano_h <= b1)]
+        cob = f'{int(xs.ano_h.min())}–{int(xs.ano_h.max())}' if len(xs) else ''
+        yield per, xs, cob
+
+
 def ano_hidrologico(df, col):
     df = df.assign(ano_h=np.where(df.mes >= 10, df.ano + 1, df.ano))
     g = df.groupby(['id', 'ano_h'])
@@ -115,16 +129,17 @@ def t4():
         refs.append(('MGB (CAMELS-BR)', mh, 'et_mgb', (1981, int(mh.ano_h.max()))))
     for nome, ref, col, (a0, a1) in refs:
         x = D37.com_estratos(tt.merge(ref, on=['id', 'ano_h']).query('@a0 <= ano_h <= @a1'))
-        for per, sel in ((f'{a0}–2000', x.ano_h <= 2000), (f'2001–{a1}', x.ano_h >= 2001)):
-            xs = x[sel]
+        for per, xs, cob in periodos_t4(x):                    # [12/12/2026] emenda 7 do D38
             if xs.id.nunique() < 10:
                 continue
             C, PU = D37.conjunto_longo(xs, 'id', col, {'atual (SAB_V1)': 'et', 'SAB_V2 (T2)': 'T2'}, 'T4', 'anual', per, minimo=3)
             q = D37.quadro(PU['atual (SAB_V1)'], PU['SAB_V2 (T2)'], ['abs_vies_pct', 'mae', 'r', 'kge'])
             q.insert(0, 'periodo', per)
             q.insert(0, 'teste', f'T4 {nome}')
+            q['anos_cobertos'] = cob
             QQ.append(q)
-            L += [f'## × {nome}, {per} ({xs.id.nunique()} bacias)', '',
+            parcial = f'; a referência cobre só {cob} do período' if cob != per else ''
+            L += [f'## × {nome}, {per} ({xs.id.nunique()} bacias; anos cobertos {cob}{parcial})', '',
                   f'**Leitura (regra fixada; principal |viés| %): {D37.recomendar(q, "|viés| %")}.**', ''] + \
                  D37.tabela_conjunto(pd.DataFrame(C), 'mm/ano', 0) + [''] + D37.tabela_quadro(q) + ['']
     pd.concat(QQ, ignore_index=True).to_csv(os.path.join(SAIDA, 'T4_quadro.csv'), index=False) if QQ else None
@@ -425,7 +440,14 @@ def sintetico():
                        'v': 1.0})
     a = ano_hidrologico(df, 'v')
     assert len(a) == 1 and a.ano_h.iloc[0] == 2001 and a.v.iloc[0] == 12, a
-    print('D37 resto sintético: ok (Lyne-Hollick: base ≤ vazão e cai nos picos; ano hidrológico out–set)', flush=True)
+    # [12/12/2026, emenda 7 do D38] MGB até 2014 entra em 2001–2018 com os anos cobertos à vista; GLEAM inteiro; MOD16 sem 1981–2000
+    def fatias(a0, a1):
+        return [(p, len(xs), c) for p, xs, c in periodos_t4(pd.DataFrame({'ano_h': range(a0, a1 + 1)}))]
+    assert fatias(1981, 2014) == [('1981–2000', 20, '1981–2000'), ('2001–2018', 14, '2001–2014')], fatias(1981, 2014)
+    assert fatias(1981, 2018) == [('1981–2000', 20, '1981–2000'), ('2001–2018', 18, '2001–2018')]
+    assert fatias(2002, 2018) == [('1981–2000', 0, ''), ('2001–2018', 17, '2002–2018')]
+    print('D37 resto sintético: ok (Lyne-Hollick: base ≤ vazão e cai nos picos; ano hidrológico out–set; '
+          'períodos do T4 pela emenda 7 do D38)', flush=True)
 
 
 if __name__ == '__main__':
