@@ -1,7 +1,10 @@
 {
  "d38_quadro_final": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "12/12 06:21"
+  "inicio": "12/12 06:21",
+  "fim": "12/12 06:21",
+  "minutos": 0,
+  "codigo": 0
  }
 }

@@ -4,3 +4,11 @@ código: commit 65d4fabfd0ce3c7371b39eb3f5d85bd2c8de867e | earthengine-api 1.7.5
 ✅ D38 §1: 9 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md
 D38: testes sintéticos ok
 ✅ D38 §1: 77 testes × período; resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md
+
+===== 12/12/2026 06:21 (Brasília), tentativa 1 =====
+código: commit 39f80a61d77fd67fbba7101d72f01bf4a56b161b | earthengine-api 1.7.51 | Python 3.12.16
+✅ D38 §1: 7 casos anuais (0 estações como aviso, 2 grupos só leitura); resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md
+✅ D38 §1: 5 casos anuais (2 estações como aviso, 1 grupos só leitura); resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md
+✅ D38 §1: 5 casos anuais (2 estações como aviso, 1 grupos só leitura); resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md
+D38: testes sintéticos ok
+✅ D38 §1: 29 casos anuais (43 estações como aviso, 5 grupos só leitura); resultado em pesquisa/resultados_d38/NAO_INFERIORIDADE.md
