@@ -1,5 +1,14 @@
 # Para continuar numa conversa nova (topo atualizado em 12/12/2026, ~14h10 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## 🔁 12/12 ~22h: o que foi feito à noite e o que conferir em 13/12 (só texto; autorizações "pode" do responsável em 12/12)
+- **Feito e conferido no GitHub (validacoes-2):** `fc8f8588` (ESTADO_DOWNLOADS), `01e1c218` (regra do NASA POWER: média na célula), `e10fa126` (auditoria: conferência semanal falha a partir de 22/12/2026, não 2027; PR #49 na main; pendências), `15fe0a3d` e `3286e812` (guarda diária da cópia V1.7 da rodada, `rotinas/previsao/copia_v17g.py`), `dee0d59e` (decisor-sab só leitura; PR #50 juntado pelo responsável às 21h40 UTC, `24ce2506`), `63a588e4` (**Emenda 1 ao D42**, §11: K1* no lugar do K1 lido do SAB_V1, teste de equivalência com limite 1e-3, emissão válida sem tolerância de falta, matrizes guardadas até o 4c).
+- **Atenção:** a regra "RECOMENDADO + porquê de cada opção" do decisor-sab está só no validacoes-2 e no ramo `decisor-sab-somente-leitura`; **não entrou na main** (o PR #50 já estava juntado quando ela foi gravada). Entra por PR novo, com "pode".
+- **Conferir em 13/12 (só leitura):** (1) rodadas do `motor_05b` do sab-motor desde 23h07 de 12/12 (quantas gravaram; risco de gravação dupla; "Diária V1.9"; artefato `diaria-v19`; dias ERA5 e GFS; "cópia conferida OK"; issues novas); (2) 1ª rodada da rotina dos membros às 06h23 (release `membros-v2-2026-12`, segredo `PREVISOES_TOKEN`, nenhum `MEMBROS_*.md` lido antes da emenda: já gravada); (3) 1ª cópia da V17G às 16h51 (arquivo `_v17g.csv.gz` na release `previsao-v2-2026-12`; se não saiu, corrigir antes de ~01h de 14/12, senão perde-se a cópia do dia).
+- **Do responsável:** recontar o ghcnh no Drive (esperado 1.226 arquivos, ~49,6 GB), apagar `cookies.txt` em `fluxo`, tirar o prefixo "Cópia de" do brdwgd, concluir o upload da pasta `nasa_power`.
+- **Pedem "pode" próprio, nesta ordem sugerida:** código do K1* (só leitura no EE, teste sintético, revisão do decisor; passo 3 da sequência, **não feito**); texto do cabeçalho de `MEMBROS_*.md` (`membros_v2.py:541`); PR na main que limita a conferência semanal ao `FIM_SAB_V1` (antes de 28/12/2026); limpeza dos itens superados do registro (B4, B9, B11, seção C, estado de 04h40; B3 × nota 1b); B10 sem efeito no SAB_V1; rodada única em duas etapas; lista de concorrentes do D41; F1–F3 do D37 × trava; guarda da máscara de 31/12/2025 (gravar); limpar `encadeamento.json` das cadeias velhas da V1.8; PR da regra RECOMENDADO. As 5 rodadas presas só o suporte do GitHub remove (cancelar dá 409, apagar dá 403).
+- **Data do GFS v17:** não confirmada; o Earth Engine não foi lido nesta conversa (só catálogo público: acervo desde 01/07/2015, sem política de retenção publicada).
+
+
 
 
 ## 🔁 12/12 14h10: estado para continuar em outra conta (pedido do responsável: "atualize todo o github que irei continuar em outra conta ok")
