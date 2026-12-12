@@ -6,3 +6,7 @@ ENSAIO (só leitura): 360 dias de 2026 no SAB_V1; 327 dias seriam trocados pela 
 ===== 12/12/2026 03:39 (Brasília), tentativa 2 =====
 código: commit 5ff814a906b1b4822c3742e8eabd8a5c05a7df4b | earthengine-api 1.7.51 | Python 3.12.16
 ENSAIO (só leitura): 360 dias de 2026 no SAB_V1; 327 dias seriam trocados pela V1.9 (SAB_2026_01_01 a SAB_2026_11_23); 23 ficam como estão (previsão GFS no congelamento: o motor refaz: 23). Amostra de 10 dias igual à V18S congelada: sim. Motor aceita a V1.9: sim. Trava da V19R (ids 'v4_sem_sul'): todos os dias com os ids certos. Provas: NÃO (não ok ou mais velhas que o v19r_asset de 12/12 02:36: v19d_prova (ok 12/12 02:43)).
+
+===== 12/12/2026 03:39 (Brasília), tentativa 3 =====
+código: commit 906f13da946cd8db034fd5d8fe1f17207ad353ca | earthengine-api 1.7.51 | Python 3.12.16
+ENSAIO (só leitura): 360 dias de 2026 no SAB_V1; 327 dias seriam trocados pela V1.9 (SAB_2026_01_01 a SAB_2026_11_23); 23 ficam como estão (previsão GFS no congelamento: o motor refaz: 23). Amostra de 10 dias igual à V18S congelada: sim. Motor aceita a V1.9: sim. Trava da V19R (ids 'v4_sem_sul'): todos os dias com os ids certos. Provas: NÃO (não ok ou mais velhas que o v19r_asset de 12/12 02:36: v19d_prova (ok 12/12 02:43)).

@@ -1,7 +1,10 @@
 {
  "gravar_v19_ensaio": {
   "tentativas": 3,
-  "situacao": "rodando",
-  "inicio": "12/12 03:39"
+  "situacao": "falhou",
+  "inicio": "12/12 03:39",
+  "fim": "12/12 03:39",
+  "minutos": 0,
+  "codigo": 1
  }
 }
