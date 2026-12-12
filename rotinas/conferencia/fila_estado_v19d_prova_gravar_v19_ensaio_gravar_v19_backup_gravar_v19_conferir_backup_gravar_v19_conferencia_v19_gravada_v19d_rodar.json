@@ -48,8 +48,11 @@
   "codigo": 0
  },
  "v19d_rodar": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "12/12 04:08"
+  "inicio": "12/12 04:08",
+  "fim": "12/12 04:36",
+  "minutos": 28,
+  "codigo": 0
  }
 }

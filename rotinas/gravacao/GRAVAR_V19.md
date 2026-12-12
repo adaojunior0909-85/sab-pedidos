@@ -10,3 +10,4 @@
 - 12/12/2026 03:56 (Brasília): BACKUP: 360 imagens de 2026 do SAB_V1 em projects/clima-492922/assets/SAB_BACKUP_2026_V18 (360 copiadas nesta rodada).
 - 12/12/2026 03:57 (Brasília): CONFERÊNCIA DO BACKUP: OK (360 imagens; faltam 0; diferenças 0).
 - 12/12/2026 04:01 (Brasília): TROCA: 327 dias de 2026 do SAB_V1 agora na V1.9 (de SAB_SIM/V19R; ids 'v4_sem_sul', código 541b6384); 23 ficaram como estavam.
+- 12/12/2026 04:36 (Brasília): V1.9 diária: 10 dia(s) trocado(s) no SAB_V1 (SAB_2026_11_24, SAB_2026_11_25, SAB_2026_11_26, SAB_2026_11_27, SAB_2026_11_28, SAB_2026_11_29, SAB_2026_11_30, SAB_2026_12_01, SAB_2026_12_02, SAB_2026_12_03), de SAB_SIM/V19RD; cópia conferida: OK (maior diferença 0.00e+00); 0 dia(s) mudaram depois da cópia e não foram trocados (nenhum); 0 fora de 2026.

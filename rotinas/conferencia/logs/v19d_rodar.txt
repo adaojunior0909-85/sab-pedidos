@@ -124,3 +124,27 @@ Traceback (most recent call last):
   File "/home/runner/work/sab-pedidos/sab-pedidos/pesquisa/cascata/sim.py", line 87, in destino_ok
     raise RuntimeError(f'destino recusado (fora do SAB_SIM): {asset_id}')
 RuntimeError: destino recusado (fora do SAB_SIM): projects/clima-492922/assets/SAB_BACKUP_2026_V17D
+
+===== 12/12/2026 04:08 (Brasília), tentativa 1 =====
+código: commit 58bf276d1a3a532fadd7f1374c1e1232d0ef2bd6 | earthengine-api 1.7.51 | Python 3.12.16
+✅ teste sintético da V1.8 diária: ok (escolhe só os provisórios ERA5 V1.7 de 2026; nomes dos dias; coleção e cópia próprias da diária, sem reaproveitar o congelamento)
+   criado IMAGE_COLLECTION: projects/clima-492922/assets/SAB_SIM/V19RD
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/ee/deprecation.py:215: DeprecationWarning: 
+
+Attention required for FAO/GAUL/2015/level1! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+This dataset has been superseded by FAO/GAUL/2025/level1
+
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1
+
+  warnings.warn(warning, category=DeprecationWarning)
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas (máximo 1); esperando para enviar V19RD_26_11_25
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas (máximo 1); esperando para enviar V19RD_26_11_26
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas (máximo 1); esperando para enviar V19RD_26_11_27
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas (máximo 1); esperando para enviar V19RD_26_11_28
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas (máximo 1); esperando para enviar V19RD_26_11_29
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas (máximo 1); esperando para enviar V19RD_26_11_30
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas (máximo 1); esperando para enviar V19RD_26_12_01
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas (máximo 1); esperando para enviar V19RD_26_12_02
+   [uma por vez] 1 tarefa(s) do Earth Engine abertas (máximo 1); esperando para enviar V19RD_26_12_03
+V1.9 diária: 10 dia(s) trocado(s) no SAB_V1 (SAB_2026_11_24, SAB_2026_11_25, SAB_2026_11_26, SAB_2026_11_27, SAB_2026_11_28, SAB_2026_11_29, SAB_2026_11_30, SAB_2026_12_01, SAB_2026_12_02, SAB_2026_12_03), de SAB_SIM/V19RD; cópia conferida: OK (maior diferença 0.00e+00); 0 dia(s) mudaram depois da cópia e não foram trocados (nenhum); 0 fora de 2026.
