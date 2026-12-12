@@ -88,7 +88,7 @@ def _trocar(batch):
         pedido = 1
     estado = {'max': pedido}
     # [12/12 01h15, "Esse delay que me mata" do responsável] intervalo entre consultas da lista de tarefas: 60 s por
-    # padrão; a tarefa pode pôr EE_ESPERA_S (v19r_asset: 10 s) para mandar o próximo dia logo que uma vaga abre
+    # padrão; a tarefa pode pôr EE_ESPERA_S (v19r_asset: 5 s, pedido do responsável em 12/12 01h20) para mandar o próximo dia logo que uma vaga abre
     try:
         espera = max(5.0, float(os.environ.get('EE_ESPERA_S') or 60))
     except ValueError:
