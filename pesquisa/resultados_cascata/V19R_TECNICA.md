@@ -1,9 +1,9 @@
-# V1.9 revista (SAB_SIM/V19R): conferência técnica (11/12/2026 18:40, Brasília)
+# V1.9 revista (SAB_SIM/V19R): conferência técnica (12/12/2026 03:28, Brasília)
 
 Regras da emenda 12 do D35 (bandas não tratadas iguais à V18S a 0,001; a conta da tabela longe das divisas), com os limiares da técnica da V19S (≥ 99% dos pixels e ≥ 50 por grupo). Só leitura do SAB_SIM/V19R e da V18S, um dia ERA5 por mês (11 dias). Divisa = outra região a até 1° (o raio da transição suave do D26).
 
 - **T1** (bandas não tratadas iguais à V18S, ≤ 0.001; 15 bandas): ok; maior diferença 0.00e+00 % (umidade relativa do ar).
-- **T2** (umidade volumétrica do solo 0–5 cm: U0b só em Sudeste, Sul, fora do muito úmido, limitado a 0,02 e à porosidade; no resto igual à V18S a 0.001): ok.
+- **T2** (umidade volumétrica do solo 0–5 cm: U0b só em Sudeste, fora do muito úmido, limitado a 0,02 e à porosidade; no resto igual à V18S a 0.001): ok.
 - **T3** (mesmo número de pixels com dado que a V18S): ok.
 
 | Região | Grupo | Divisa | Pixels | Iguais à conta | % | Diferentes com a V1.8 fora de 0,02–porosidade | Mediana V1.8 (m³/m³) | Mediana V19R (m³/m³) | Mediana de V19R − V1.8 por pixel (m³/m³) |
@@ -17,10 +17,8 @@ Regras da emenda 12 do D35 (bandas não tratadas iguais à V18S a 0,001; a conta
 | Sudeste | não tratado | longe | 22 | 22 | 100.00% | 0 | 0.2691 | 0.2691 | +0.0000 |
 | Sudeste | tratado | longe | 4301 | 4301 | 100.00% | 0 | 0.1953 | 0.2083 | +0.0121 |
 | Sudeste | tratado | perto | 2156 | 2156 | 100.00% | 0 | 0.1662 | 0.1792 | +0.0121 |
-| Sul | não tratado | longe | 55 | 55 | 100.00% | 0 | 0.3874 | 0.3874 | +0.0000 |
-| Sul | não tratado | perto | 44 | 44 | 100.00% | 0 | 0.3949 | 0.3949 | +0.0000 |
-| Sul | tratado | longe | 3201 | 3201 | 100.00% | 0 | 0.3396 | 0.3421 | -0.0058 |
-| Sul | tratado | perto | 561 | 561 | 100.00% | 0 | 0.2982 | 0.2736 | -0.0058 |
+| Sul | não tratado | longe | 3256 | 3256 | 100.00% | 0 | 0.3402 | 0.3402 | +0.0000 |
+| Sul | não tratado | perto | 605 | 605 | 100.00% | 0 | 0.3050 | 0.3050 | +0.0000 |
 
 Leitura: "não tratado" com pixels diferentes e a V18S fora de 0,02–porosidade indica o limite do `sim.py` aplicado fora do U0b. "Perto" das divisas é só leitura (o U0b é pintado por estado, sem a transição suave do D26).
 
