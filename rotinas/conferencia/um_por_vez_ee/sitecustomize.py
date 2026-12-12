@@ -87,6 +87,12 @@ def _trocar(batch):
         print(f'   [uma por vez] {os.path.basename(ESTOUROU)} existe (limite já estourou antes): 1 por vez', flush=True)
         pedido = 1
     estado = {'max': pedido}
+    # [12/12 01h15, "Esse delay que me mata" do responsável] intervalo entre consultas da lista de tarefas: 60 s por
+    # padrão; a tarefa pode pôr EE_ESPERA_S (v19r_asset: 10 s) para mandar o próximo dia logo que uma vaga abre
+    try:
+        espera = max(5.0, float(os.environ.get('EE_ESPERA_S') or 60))
+    except ValueError:
+        espera = 60.0
     meus = set()
     if pedido > 1:
         print(f'   [uma por vez] até {pedido} exportações abertas (EE_MAX_ABERTAS); volta a 1 se estourar', flush=True)
@@ -120,7 +126,7 @@ def _trocar(batch):
             if time.time() > limite - 10 * 60:
                 print('   [uma por vez] o tempo deste job acabou esperando a vez; a fila retoma.', flush=True)
                 raise SystemExit(3)
-            time.sleep(60)
+            time.sleep(espera)
     if getattr(original, '__name__', '') != '_bloqueado':      # trava de somente leitura de cada script continua
         batch.Task.start = start
 

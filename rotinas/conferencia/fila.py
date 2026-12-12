@@ -555,7 +555,8 @@ TAREFAS += [
      'depois_de': 'v19r_ensaio', 'depois_de_ok': True,
      # [12/12 ~01h, "Teste mandar 3 por vez se estourar o limite voltamos a 1 por vez" do responsável] só esta montagem;
      # [12/12 01h10, "Já que 3 deu certo vai de 5 por vez" / "Quando 3 acabar enviar mais 5"] 5 abertas
-     'env': {'EE_MAX_ABERTAS': '5'}},
+     # [12/12 01h15, "Esse delay que me mata"] consulta a cada 10 s em vez de 60 s
+     'env': {'EE_MAX_ABERTAS': '5', 'EE_ESPERA_S': '10'}},
     {'id': 'v19r_conferir', 'nome': 'V1.9 revista: conferência V19R × V1.8 em todas as estações, guarda do Brasil (só leitura)',
      'cmd': PY + ['pesquisa/cascata/v19r.py', 'conferir'], 'min': 60, 'parcial': True, 'so_disparo': True, 'sem_vez': True,
      'depois_de': 'v19r_asset', 'depois_de_ok': True, 'resultado': 'pesquisa/resultados_cascata/V19R_DECISAO.md'},
