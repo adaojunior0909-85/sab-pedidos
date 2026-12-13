@@ -299,6 +299,7 @@ os números do §1 já são conhecidos e só são citados; nenhum candidato novo
 11. **Ordem e Earth Engine:** T5b (leitura) → variáveis do ar (pares do M1) → evapotranspiração real → precipitação no
     histórico → vento → umidade do solo → escoamento → 2026 relido no ano inteiro. Cada código diz se usa o Earth Engine;
     os que usam esperam a cadeia da V1.9 terminar e vão um por vez.
+    *(Remissão de 13/12/2026: a ordem deste item foi alterada pela "Emenda da ordem da fase 2", no fim deste arquivo.)*
 
 12. **Decisão:** o quadro do D38 é refeito com a fase 2 e o responsável decide o SAB_V2 de uma vez (decisão de 07/12).
     Gravar continua pedindo o "pode gravar".
@@ -561,3 +562,19 @@ Fontes: `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (emenda 6, item 1; emenda 1
 `pesquisa/sab_v2/d37_resto.py:74, 83–87, 107, 115–120, 143`; `pesquisa/sab_v2/d38.py:259–286, 379, 393`;
 `pesquisa/dados/camels_d12/e13_mensal.csv.gz`; `pesquisa/resultados_d37/T4_quadro.csv`, `HIST_quadro.csv` e
 `T5_quadro.csv`. Rascunho e revisão: `/mnt/project-files/sab_auditoria_d38_s1/EMENDA_MGB_RASCUNHO.md`.
+
+## Emenda da ordem da fase 2 (13/12/2026)
+Escolha 6A do responsável (da lista de 13/12 noite; não é o item 6 da entrada das seis escolhas), primeira das 2
+emendas de desvio. Só texto; nenhum código muda; nada roda nem grava.
+1. As etapas da fase 2 **podem rodar fora da ordem do item 11 da emenda 4**. Podem rodar antes as que não dependem das
+   redes de fora nem do D39: T5b (leitura), evapotranspiração real, precipitação no histórico (com o aviso "pode estar
+   no BR-DWGD" do item 3.2 da emenda 5), umidade volumétrica do solo de 0–5 cm no Norte e no muito úmido, escoamento
+   no Nordeste e no semiárido, e a parte de 2026 em diante das variáveis do ar.
+2. **Esperam:** as variáveis do ar no histórico e a velocidade do vento a 2 m (grade própria do D39, opção (a) do
+   vento) e a releitura de 2026 no ano inteiro (inclusive a precipitação de 2026, emenda 6, item 4).
+3. **Não muda:** nenhuma margem, métrica, classe ou regra de veto; o item 10 (teste sintético antes de cada parte) e o
+   item 12 (quadro refeito com a fase 2 e decidido de uma vez) da emenda 4; um pedido do Earth Engine por vez; a leitura
+   de sensibilidade do item 5.3 da emenda 5 continua depois da escolha da precipitação do V2; a R1 (esta emenda não
+   aprova nem roda nenhuma etapa; cada uma pede o seu "pode").
+4. **Desvio declarado:** muda o item 11 da emenda 4 e a frase "A ordem do item 11 da emenda 4 não muda" do item 5.3 da
+   emenda 5. Escrita depois do quadro do §1 e antes de qualquer caso da fase 2 rodar.
