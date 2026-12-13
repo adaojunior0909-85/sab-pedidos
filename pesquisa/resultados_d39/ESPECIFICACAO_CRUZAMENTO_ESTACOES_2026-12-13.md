@@ -1,0 +1,62 @@
+# D39 §2b.2: especificação do cruzamento de estações das redes novas com o INMET e a ANA (13/12/2026)
+
+**Só texto. Nada foi rodado nem baixado; o protocolo e o registro não mudam.** Autorização: "Pode escrever, só como arquivo de texto em pesquisa/resultados_d39/ no validacoes-2, a especificação do cruzamento de estações brasileiras do GHCN-Daily, GHCNh, SONDA, BSRN e LBA com o INMET e a ANA ... sem rodar nada, sem baixar nada e sem alterar o protocolo nem o registro" (13/12). Marcas: **[protocolo]** = já fixado no D39 ou no `qc_2b2/DEFINICOES_PRE_DADOS.md` (com a linha); **[proposta]** = escolha nova, a fixar antes de rodar (regra 5), não decidida; **[não conferido]** = não li o arquivo.
+
+**Pergunta que o cruzamento responde:** quantas estações brasileiras de cada rede nova **não** são a mesma estação do INMET ou da ANA (candidatas a verdade independente e a dado novo), e quantas são duplicatas. O resultado é só contagem e lista; não decide entrada na grade nem reprova nada (isso é o §2b.2 e a emenda 3).
+
+## 1. Onde está cada lista de estações
+
+| Rede | Lista de estações | Onde | Campos que a lista tem |
+|---|---|---|---|
+| INMET convencionais (626) | `pesquisa/resultados_decisiva/d6c/estacoes.csv` | repositório | código, nome, UF, latitude, longitude, altitude, região (FONTES.md §1.1) |
+| INMET automáticas (687) | `pesquisa/dados/d24/estacoes.csv` | repositório | cadastro com altitude (FONTES.md §1.2) |
+| ANA convencionais e redes hospedadas (20.847 no inventário; 10.408 com série) | `pesquisa/dados/d17/inventario.csv` | repositório | código, UF, região, latitude, longitude, responsável, operadora, início, fim; **sem altitude** (FONTES.md §1.3) |
+| ANA telemétricas (5.208 consultadas; 2.991 com precipitação em 2026) | lista do LOG `v19r_baixar.txt` e `V19R_DADOS.md` | repositório | [não conferido] os campos |
+| GHCN-Daily | `ghcnd-stations.txt` de 05/12/2026 (NOAA); os 5.990 arquivos `BR*.csv.gz` | pasta `SAB INMET/ghcnd` no Drive; a lista, se foi subida junto, [não conferido] | ID (`BR` + número), latitude, longitude, elevação, nome |
+| GHCNh | `ghcnh-station-list.txt` (NOAA); 1.226 arquivos `GHCNh_BR…_por.psv` | pasta `SAB INMET/ghcnh` no Drive | ID (`BR` + 9 caracteres), latitude, longitude, elevação, nome; ICAO/WMO se constarem [não conferido] |
+| SONDA (INPE) | 21 estações (BRB, CAI, CBA, CGR, CGU, CMS, CPA, CTB, CTS, FLN, JOI, MDS, NAT, ORN, PMA, PTR, SBR, SLZ, SMS, SPK, STM), 161 arquivos | pasta `SAB INMET/sonda` no Drive | coordenadas: no cabeçalho dos arquivos ou na página do SONDA [não conferido] |
+| BSRN (PANGAEA) | 3 estações (FLO, SMS, PTR); BRB e RLM inativas | 3 ZIPs na raiz da `SAB INMET` (só no Drive; redistribuição proibida) | coordenadas e altitude nos metadados do PANGAEA (doi 10.1594/PANGAEA.974493, .987256, .987255) [não conferido] |
+| LBA (ORNL DAAC 1842) | 9 torres (BAN, CAX, FNS, K34, K67, K77, K83, PDG, RJA); 36 `.txt` e 2 PDFs | pasta `SAB INMET/fluxo` no Drive | coordenadas nos 2 PDFs ou no cabeçalho dos `.txt` [não conferido] |
+
+**Nota que corrige uma afirmação anterior desta conversa:** parte das redes estaduais **já está dentro** do inventário da ANA/Hidroweb (com série / candidatos: SPÁGUAS-SP 1.343/1.408, SUDENE 1.153/1.163, IAT-PR 732/780, FUNCEME-CE 719/728, DNOCS 503/542, AESA-PB 259/269, EMPARN-RN 141/233, INEMA-BA 118/189, COPEL 116/130, entre outras; FONTES.md §1.3). O que não foi baixado são as estaduais **fora** da Hidroweb (FONTES.md §2). O cruzamento abaixo trata esses postos como "ANA".
+
+## 2. Chaves e tolerâncias
+1. **Distância:** haversine, raio 6.371,0 km [protocolo, `DEFINICOES_PRE_DADOS.md` item 8].
+2. **Duplicata (mesma estação em mais de uma fonte):** distância **≤ 1 km** e valores idênticos ou r ≥ 0,99 [protocolo, §2b.2 item 2]; o par só é decidido com **≥ 365 dias em comum**, senão "inconclusivo" [protocolo, itens 2 a 5 das definições]. Idênticos = |diferença| ≤ 0,05 mm em ≥ 99% dos dias em comum [protocolo, item 4], **definido só para precipitação**.
+3. **Altitude:** diferença de mais de **100 m** contra o modelo de relevo vai para verificação [protocolo, §2b.2 item 1]. A ANA **não tem altitude**; a altitude vem do modelo de relevo ou do cadastro da ANA [protocolo, FONTES.md §1.3, fonte ainda a escolher].
+4. **Fora do Brasil:** coordenada a mais de 50 km do limite do país sai [protocolo, definições item 9].
+5. **Chave cadastral (só para achar candidatos mais rápido, nunca para decidir):** [proposta] código OMM (WMO) das convencionais do INMET contra o número no ID do GHCN-Daily e do GHCNh, e código ICAO dos aeroportos, **se** os arquivos o trazerem. [não conferido] se IDs e cadastro do INMET têm esses campos.
+6. **Faixas de leitura (só informativas, [proposta]):** além do limite de 1 km, contar quantas estações novas têm outra estação da ANA ou do INMET a ≤ 5 km e ≤ 10 km, sem classificá-las como duplicata. Serve para saber se a "nova" cai no mesmo pixel de 0,1° (≈ 11 km) de uma estação já usada, porque isso decide se ela traz informação nova para a grade.
+
+## 3. Variável a comparar em cada par
+- **GHCN-Daily e GHCNh × INMET:** temperaturas máxima e mínima do ar, umidade, vento e precipitação, quando a rede traz a variável; a regra de "idênticos" e r ≥ 0,99 vale para a precipitação [protocolo]; para as demais variáveis, o critério (por exemplo r ≥ 0,99 da temperatura diária) é [proposta].
+- **GHCN-Daily e GHCNh × ANA:** só precipitação.
+- **GHCNh:** é horário. Para comparar com o dia do INMET, é preciso agregar na janela do dia da variável (0–24 UTC no ar; precipitação, escolha de 12/12 ainda rascunho). [proposta] usar só dias com ≥ 22 horas, como o cache do M1.
+- **SONDA, BSRN e LBA × INMET automáticas:** só **radiação solar**, por distância (≤ 1 km para duplicata); a comparação por correlação [proposta]. Pelo cadastro, não se espera sobreposição com a ANA.
+- **SONDA, BSRN e LBA × ANA e INMET convencionais:** só distância; essas redes não medem chuva na lista conhecida, então o resultado esperado é "nova" quando não há estação a ≤ 1 km.
+
+## 4. O que a fila precisa ler
+- Os cadastros do repositório (INMET convencionais e automáticas, inventário da ANA, telemétricas).
+- As listas de estações do GHCN-Daily e do GHCNh e as coordenadas de SONDA, BSRN e LBA, **hoje só no Drive** (o container da conversa não baixa artefatos nem os arquivos grandes, e o BSRN não pode ser redistribuído). Opção: uma tarefa de fila lê o Drive, ou o responsável sobe só as listas pequenas ao repositório. [proposta; pede "pode" próprio]
+- Para a decisão de duplicata (item 2 de §2): as séries diárias de precipitação já em cache (`grandes-*`/pacotes) do INMET e da ANA, e as das redes novas. O `qc_2b2/scripts/` (`01_ler_fontes.py` a `07_relatorio.py`) já faz o pareamento de precipitação entre INMET e ANA com este critério; a especificação é **reaproveitá-lo** e estendê-lo, e não escrever outro. [proposta]
+- Earth Engine: **não é usado**; só leitura de arquivos.
+
+## 5. Resultado esperado (formato)
+Um arquivo `CRUZAMENTO_REDES_NOVAS.md` e um CSV `cruzamento_redes_novas.csv` em `pesquisa/resultados_d39/`, com, por rede:
+1. total de estações no Brasil (dentro do limite do item 4 de §2);
+2. quantas têm **dado suficiente** (≥ 1 ano com ≥ 80% dos dias [protocolo, §2b.2 item 5]);
+3. quantas são **duplicatas** de uma estação do INMET ou da ANA (por tipo: idênticos, r ≥ 0,99), quantas **inconclusivas** (< 365 dias em comum) e quantas **novas**;
+4. das novas, quantas têm outra estação a ≤ 5 km e ≤ 10 km (item 6 de §2);
+5. altitude: quantas com diferença > 100 m do relevo;
+6. por região e UF, e uma lista de cada estação com o par escolhido e o motivo (rastro, §2b.4).
+Cada contagem sai **com a regra usada ao lado**, e a regra de cada coluna é a de §2.
+
+## 6. Antes de rodar
+1. Fixar a especificação em emenda (regra 5), com os itens [proposta] decididos pelo responsável, e conferir os [não conferido].
+2. Teste sintético do pareamento (estações inventadas a 0,5 km, 1,5 km e 3 km; séries idênticas, r = 0,995, r = 0,9 e curtas).
+3. Revisão do decisor-sab item por item antes do commit do código; qualquer ❌ = sem commit.
+4. "Pode" próprio do responsável para rodar na fila (Earth Engine só leitura; este cruzamento nem usa).
+5. A contagem alimenta o §2b.2 e a ficha de cada rede (§2b.4); **não** dá aprovação ao D39.
+
+## 7. O que este arquivo não é
+Não é decisão, não muda o protocolo nem o registro, e não autoriza baixar, rodar ou gravar nada.
