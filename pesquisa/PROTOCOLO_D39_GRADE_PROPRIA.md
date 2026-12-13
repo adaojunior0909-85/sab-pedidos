@@ -137,6 +137,8 @@ A **rede guardada** (§3, passo 6) é sorteada antes, só da camada A, estratifi
 
 O SAB fica sempre com a melhor opção em cada ponto e reduz a dependência aos poucos, sem nunca piorar o dado.
 
+*(Remissão de 13/12/2026: o que o quadro mostra sobre os pontos do passo 5 está na "Emenda do §5 (13/12/2026)", no fim deste arquivo.)*
+
 ## 6. Atualização anual (depois de aprovado)
 Quando os dados de um ano saem:
 1. QC, homogeneidade e grade daquele ano, no GitHub;
@@ -234,3 +236,16 @@ D39 continua nela (B14).
 - Item 5 da emenda 1 (armazenamento): as contas de 15,0, 59,9, 120 e 479 GB são em float32 sem compressão. O estudo
   de gravação em inteiro de 16 bits com escala por banda está em `pesquisa/resultados_d39/ESCALA_INTEIRO.md`, só
   como estudo; formato e cota seguem no B9.
+
+## Emenda do §5 (13/12/2026)
+Escolha 13A do responsável, fixada **antes de rodar** (a grade do D39 não rodou; regra 5). Só texto.
+1. O quadro de evidências do D39 (como no D35) mostra, para cada variável × região × período do §4, a **contagem de
+   pontos que ficam no BR-DWGD** pelo passo 5 do §5 e a **porcentagem** que essa contagem representa do total de
+   pontos daquela variável × região × período, **sempre a contagem junto com a porcentagem**.
+2. **Sem régua:** nenhuma contagem ou porcentagem aprova, reprova ou veta a grade própria, uma variável, uma região
+   ou um período, e não há limite de quantos pontos podem ficar no BR-DWGD.
+3. A **unidade do ponto** (a mesma em que o §5 marca o ponto como pendente) é fixada **antes de qualquer disparo**,
+   numa emenda datada, e não depois de ver os dados.
+4. Não muda: a regra de decisão do §4 (a do D38 §1, com as mesmas margens e classes), os passos 1 a 5 do §5, as
+   emendas 1 e 2, as decisões de 13/12 sobre os pontos em que a grade própria piorar (o V2 mantém o BR-DWGD com aviso
+   e pendente; opções A e B fora do V2) e o rascunho dos limites do controle de qualidade.
