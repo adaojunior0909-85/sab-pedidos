@@ -419,6 +419,14 @@ métrica principal da evapotranspiração real; o teste B5 continua decidindo pe
      regra 5 acima ficou velha quanto ao GHCNh, e a regra 5 segue respeitada (o critério é fixado antes de qualquer
      cruzamento). O texto antigo acima fica como histórico. GHCN-Daily, BSRN, SONDA, LABREN e a rota dos downloads (escolha
      8A) não são tratados aqui.
+   - **Nota de 13/12/2026 (escolha 8A do responsável; só texto; nenhuma margem, métrica ou classe muda; nada roda, baixa nem grava):**
+     no trecho "Depende de downloads" acima, onde se lê que "uma tarefa da fila do GitHub pode baixá-los", vale: as fontes
+     desse trecho são **baixadas pelo responsável, no aparelho dele**, e **sobem, por ele, para a pasta `SAB INMET` do
+     Drive**; **nenhuma tarefa da fila do GitHub baixa essas fontes**; o Claude **só lê o Drive e relata**, sem alterar nada
+     lá (regra 4 do CLAUDE.md). O texto antigo fica como histórico. Não muda: o D39 (emenda 2, item 5.1, com a ficha e o
+     "pode" de cada passo); os downloads que a fila já faz (ANA) e o Earth Engine; a leitura futura do Drive pela fila
+     (pede "pode" próprio); a rota da REDEMET (decidida só se faltar aeroporto no GHCNh); quais fontes entram; nenhum código;
+     o CLAUDE.md.
    - Não escolhido: manter o BR-DWGD e aplicar a correção por região × mês também no histórico, decidida nas mesmas
      redes.
    - Este caminho segue a direção já registrada no D39 (§1 e emenda 2, item 1) e fecha, só para as variáveis do ar (item 7 da
