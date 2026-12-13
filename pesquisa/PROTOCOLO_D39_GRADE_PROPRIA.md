@@ -1,6 +1,6 @@
 # D39: grade própria do SAB a partir das estações (proposta registrada em 07/12/2026)
 
-**Situação:** PROPOSTA REGISTRADA. **Nada roda** até a rodada única de decisões (depois do D37).
+**Situação:** PROPOSTA REGISTRADA. **Nada roda** até a rodada única de decisões (depois do D37). **Nota de situação (12/12/2026):** o fim do D37 foi cumprido, menos o F1–F3 e a releitura de 2026; saiu o quadro do §1 do D38, e a fase 2 do D38 vai para a etapa 1 da rodada única (etapa 1 aprova o que roda, incluindo a fase 1 do D39). Entre 11/12 e 12/12 rodaram, com "pode" explícito do responsável, três testes: `d39_cota_ee` e `d39_evaonline` só de leitura, e `d39_teste_bandas`, que **gravou e apagou** uma imagem de teste em `SAB_SIM/TESTE_BANDAS_V2_2026_01` (248 bandas por imagem: CABE). **Nada da grade em si roda** (nenhuma exportação nem gravação da grade) até a emenda 3 e o "pode" da etapa 1.
 - Antes de qualquer disparo, este protocolo é completado com emendas datadas, com o teste sintético antes, e
   aprovado pelo responsável.
 - Gravar no Earth Engine só com o "pode gravar".

@@ -105,7 +105,7 @@ Cada emissão de cada modelo, nos pontos de verdade, fica guardada sem prazo de 
 2. **Verdade:** decidido (4b): estações; o próprio SAB nunca decide.
 3. **Régua de aceite** do §7: decidido no núcleo (4c); margem mínima de CRPSS, veto, cobertura e as duas verdades seguem PROPOSTA.
 4. **Tamanho mínimo** em tempo real: decidido (4c), ≥ 90 emissões. Se o hindcast do GEFS decide sozinho: sem decisão.
-5. **Onde guardar as previsões** de forma permanente (§8): a fotografia do K1 está guardada desde 12/12 (4d); os membros do GEFS e do ECMWF, ainda não.
+5. **Onde guardar as previsões** de forma permanente (§8): a fotografia do K1 está guardada desde 12/12 (4d); os membros do GEFS e do ECMWF, ainda não. **Nota de situação (12/12, noite):** a rotina dos membros existe desde 12/12 (PR #49 juntado, `rotina_membros_v2.yml`, 06h23 de Brasília, segredo `PREVISOES_TOKEN`); a primeira rodada era esperada em 13/12 06h23 e só vale como emissão depois de conferida pela definição de emissão válida da §11.
 6. **Solo e água na previsão:** sem decisão (esperar o modelo do D40 ou manter o balde com aviso).
 7. **Temperaturas máxima e mínima do ar** vindas do próprio modelo: sem decisão.
 8. **Relação com o D37, emenda 1, item 5** (§3g): sem decisão (emenda ao D37 ou produto paralelo até o aceite). E o D8: sem decisão (decide como está e vira o K1, ou fica só como leitura).
@@ -127,7 +127,7 @@ Cada emissão de cada modelo, nos pontos de verdade, fica guardada sem prazo de 
   - release mensal `previsao-v2-AAAA-MM` no repositório privado `sab-previsoes`, um arquivo por emissão, com gravação atômica;
   - estimativa do rascunho: cerca de 34 MB por emissão e 12 GB por ano (por cima), sem custo em dinheiro;
   - ligada antes de 08/03/2027, quando venceria o primeiro artefato de 90 dias.
-  - **Limite:** isso guarda só a fotografia do SAB_V1 (o K1 nos pontos). Os membros do GEFS e do ECMWF que o §8 pede ainda não são guardados: **a rotina de download e guarda do GEFS e do ECMWF não existe ainda**, e o portal do ECMWF guarda só de 2 a 4 dias. **As 90 emissões do 4c só começam a contar quando essa rotina existir.**
+  - **Limite:** isso guarda só a fotografia do SAB_V1 (o K1 nos pontos). Os membros do GEFS e do ECMWF que o §8 pede ainda não são guardados: **a rotina de download e guarda do GEFS e do ECMWF não existia em 12/12 de manhã (nota de situação: foi criada na tarde de 12/12 pelo PR #49; ver §9 item 5)**, e o portal do ECMWF guarda só de 2 a 4 dias. **As 90 emissões do 4c só começam a contar quando essa rotina existir** (nota de situação: ela existe desde 12/12; a contagem segue a definição de emissão válida da §11, só a partir de 13/12/2026).
   - Texto da proposta: `registro/rascunhos_2026-12-12/regras_v2/5_GUARDA_PERMANENTE_PREVISOES.md`.
 - **§9 itens 4 (hindcast) e 6 a 9:** sem decisão nova.
 
