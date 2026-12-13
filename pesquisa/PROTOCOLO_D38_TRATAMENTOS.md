@@ -412,6 +412,13 @@ métrica principal da evapotranspiração real; o teste B5 continua decidindo pe
      BR-DWGD no Google Drive deram 403; SONDA/LABREN e Agritempo já estavam na lista de bloqueados de 11/12. Uma tarefa da
      fila do GitHub pode baixá-los, com "pode" próprio para cada fonte (D39, emenda 2, item 5.1); os sites não
      bloqueiam, o bloqueio é da rede desta conversa.
+   - **Nota de 13/12/2026 (escolha 7A do responsável; só texto; nenhuma margem, métrica ou classe muda; nada roda nem grava):**
+     onde este item 3.3 diz "NOAA ISD e GSOD" (no "O que decide") e "NOAA ISD" (no "Depende de downloads"), vale **GHCNh**
+     (NOAA, horário). A **REDEMET** entra só onde faltar aeroporto no GHCNh. O GHCNh **já foi baixado para o Drive do
+     responsável** (pasta `SAB INMET/ghcnh`) e **não foi comparado com nada**: a frase "nenhuma dessas redes foi baixada" da
+     regra 5 acima ficou velha quanto ao GHCNh, e a regra 5 segue respeitada (o critério é fixado antes de qualquer
+     cruzamento). O texto antigo acima fica como histórico. GHCN-Daily, BSRN, SONDA, LABREN e a rota dos downloads (escolha
+     8A) não são tratados aqui.
    - Não escolhido: manter o BR-DWGD e aplicar a correção por região × mês também no histórico, decidida nas mesmas
      redes.
    - Este caminho segue a direção já registrada no D39 (§1 e emenda 2, item 1) e fecha, só para as variáveis do ar (item 7 da
