@@ -1,5 +1,7 @@
 # Para continuar numa conversa nova (topo atualizado em 12/12/2026, ~14h10 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## ▶️ 13/12 ~04h10: LEIA ANTES `registro/PASSAGEM_2026-12-13_AUDITORIA.md` (só texto; auditoria da manhã, escolha 4 do vento suspensa, correções ainda pendentes e texto pronto para colar em outra conta)
+
 ## ▶️ 13/12 ~02h50: LEIA PRIMEIRO `registro/PASSAGEM_2026-12-13_MANHA.md` (só texto; passagem para outra conta)
 - Todas as decisões dos "pode" amplos (R1, B10, 1a a 4d) estão confirmadas uma a uma em 13/12; a conferência semanal da gravação **já estava corrigida** pelo PR #51 (o texto de 22/12 abaixo está superado). Pendências do responsável, prazos, checagens de 13/12 (07h15 e 17h15), PR #53 e ações fora do GitHub: ver a passagem.
 
