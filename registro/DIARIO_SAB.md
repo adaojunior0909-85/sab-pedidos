@@ -1,0 +1,108 @@
+# Diário cronológico do SAB (registro/DIARIO_SAB.md)
+
+Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológico detalhado do SAB ... com cada decisão, pedido, 'pode', commit, resultado e pendência, com data, hora e fonte"). Só texto; nenhuma regra, margem ou classe muda.
+
+**Como ler:** a Parte 1 lista, em ordem, todos os commits do ramo `validacoes-2` (fonte = o hash do commit; hora de Brasília como gravada pelo git). A Parte 2 guarda o que só existe na conversa (pedidos e "pode" do responsável), com o commit que o executou. A Parte 3 lista o que está pendente em 13/12/2026 ~23h. Para o texto completo de qualquer item, abra o commit (`git show <hash>`) ou `registro/SAB_V2_DECISOES.md`.
+**Manutenção:** acrescentar no fim da Parte 1 e da Parte 2 a cada commit e a cada "pode"; nunca apagar linha.
+
+## Parte 1. Commits do validacoes-2 (fonte: git log)
+
+### 13/12/2026 (60 commits)
+| Hora | Hash | Tipo | O que foi |
+|---|---|---|---|
+| 04:40 | `eb5c5be` | regra de trabalho | Registro: três pendências do responsável (umidade do solo 0–100 cm, temperaturas do solo e da superfície, margem em unidade física das variáveis do ar de 2026), sem recomendação (só texto; nenhuma regra muda) [skip ci] |
+| 04:42 | `a230d31` | regra de trabalho | CLAUDE.md: nota de 13/12 nas linhas D12, D14, D17 e D21 (substituídas pelo que está nas seções A2 e A3 do registro); só texto, nada apagado [skip ci] |
+| 04:43 | `13d9231` | regra de trabalho | Registro: quadro das 20 variáveis do SAB_V2 (resultados até 12/12) e linha do topo; só leitura, nenhuma regra muda [skip ci] |
+| 04:44 | `279e7be` | decisão | Registro: conflito PENDENTE do responsável sobre os extremos do Sul no P1 (decisão de 08/12 × D38 §1 de 12/12), sem recomendação (só texto; nenhuma regra muda) [skip ci] |
+| 04:46 | `7332740` | regra de trabalho | Registro: lacuna 8 do quadro das 20 variáveis com a lista completa do §1.2 do D38 (só texto; nenhuma regra muda) [skip ci] |
+| 04:52 | `3313a84` | pendência | Registro: PENDENTE do responsável, decisões gravadas por 'pode' amplo a confirmar ou reabrir uma a uma (só texto; nenhuma regra muda) [skip ci] |
+| 04:55 | `bfa8d32` | decisão | Registro: decisão R1 (rodada única em duas etapas) confirmada pelo responsável; só texto, nenhum item da etapa 1 aprovado [skip ci] |
+| 05:27 | `17d6d92` | decisão | Registro: B10 (R2) confirmada pelo responsável (só texto) |
+| 05:29 | `06bc984` | decisão | Registro: decisão 1a confirmada pelo responsável (só texto) |
+| 05:30 | `663ba47` | decisão | Registro: decisão 1b confirmada pelo responsável (só texto) |
+| 05:30 | `a09ca2b` | decisão | Registro: decisão 1c confirmada pelo responsável (só texto) |
+| 05:31 | `0c4462d` | decisão | Registro: decisão 2a confirmada pelo responsável (só texto) |
+| 05:32 | `cf5db17` | decisão | Registro: decisão 2b confirmada pelo responsável (só texto) |
+| 05:32 | `34b4c39` | decisão | Registro: decisão 2c confirmada pelo responsável (só texto) |
+| 05:33 | `86918cd` | decisão | Registro: decisão 2d confirmada pelo responsável (só texto) |
+| 05:33 | `7b0ea7b` | decisão | Registro: decisão 3a confirmada pelo responsável (só texto) |
+| 05:34 | `6af9efb` | decisão | Registro: decisão 3b confirmada pelo responsável (só texto) |
+| 05:34 | `990d5b0` | decisão | Registro: decisão 3c confirmada pelo responsável (só texto) |
+| 05:35 | `f33a9db` | decisão | Registro: decisão 3d confirmada pelo responsável (só texto) |
+| 05:35 | `f751db1` | decisão | Registro: decisão 4a confirmada pelo responsável (só texto) |
+| 05:36 | `cc829ea` | decisão | Registro: decisão 4b confirmada pelo responsável (só texto) |
+| 05:37 | `71d50ad` | decisão | Registro: decisão 4c confirmada pelo responsável (só texto) |
+| 05:38 | `873846a` | decisão | Registro: decisão 4d confirmada pelo responsável (só texto) |
+| 05:40 | `3f85ad4` | registro/código | Registro: conferência semanal da gravação já corrigida pelo PR #51 (só texto) |
+| 05:44 | `57c9840` | passagem | Registro: passagem de 13/12 (madrugada) para continuar em outra conta (só texto) |
+| 05:54 | `306b520` | registro/código | D39: lista do que falta para a fase 1 poder rodar (só texto) |
+| 05:59 | `e146bd0` | registro/código | Registro: pontos em que a grade própria piorar mantêm o BR-DWGD com aviso (só texto) |
+| 06:08 | `b6d1dc7` | pendência | Registro: PENDENTE, opções de tratamento adicional nos pontos em que a grade própria piorar (só texto) |
+| 06:14 | `c076a19` | registro/código | D39: especificação do cruzamento de estações das redes novas com INMET e ANA (só texto) |
+| 06:24 | `f4e11a9` | decisão | D39: escolhas 1A, 2B, 3A e 4A na especificação do cruzamento de estações (só texto) |
+| 06:26 | `4effe14` | passagem | Registro: acréscimo à passagem de 13/12 com as decisões e arquivos de depois das 02h50 (só texto) |
+| 06:28 | `5162318` | registro/código | D39: tolerância de idêntico nas variáveis que não são chuva na especificação do cruzamento (só texto) |
+| 06:29 | `311fc21` | registro/código | D39: pares co-localizados em coluna própria na especificação do cruzamento (só texto) |
+| 06:30 | `4e9a558` | registro/código | Registro: pontos em que a grade própria piorar valem só os tratamentos previstos; A e B fora do V2 (só texto) |
+| 06:32 | `eeea095` | registro/código | D39: BR-DWGD como mais uma lista de estações na especificação do cruzamento (só texto) |
+| 06:42 | `3986b36` | decisão | SAB_V2: decisão do responsável sobre juntar decisões só de texto num único pode (só texto) |
+| 06:43 | `434c700` | decisão | SAB_V2: seis escolhas do responsavel registradas e pendencias correspondentes marcadas como resolvidas (so texto) |
+| 06:44 | `5818776` | passagem | Passagem de 13/12: seção 9 com o que foi feito depois do 8 (só texto) |
+| 07:06 | `07855d2` | decisão | SAB_V2: conflito do vento (escolha 4 x D38 3.3 e D39) registrado como pendente; escolha 4 suspensa (so texto) |
+| 07:08 | `ef36918` | passagem | Passagem de 13/12: auditoria final da manha e texto para outra conta (so texto) |
+| 07:08 | `27b75b8` | passagem | Passagem de 13/12: corrige a contagem de commits (so texto) |
+| 08:18 | `448e858` | rotina automática | Coleta da previsão do SAB_V2 (2026-12-13) |
+| 08:55 | `573ff00` | rotina automática | Capa: anomalia atual (2026-12-13) |
+| 09:02 | `2aeacf5` | passagem | Passagem de 13/12: rascunho do pre_gravacao_v2 (barrado pelo decisor) e resultado da revisao (so texto) |
+| 14:41 | `aefbca5` | rotina automática | Painel da fila (2026-12-13 14:41 UTC) [skip ci] |
+| 18:30 | `52e94aa` | regra de trabalho | Regra 9: exceção de juntar decisões só de texto num único pode (só texto) |
+| 18:40 | `17fbfb9` | registro/código | Registro: opção (a) do vento (grade própria do D39 com o BR-DWGD de reserva) e notas nos cinco trechos (só texto) |
+| 20:05 | `cac123c` | decisão | Registro: escolha 17A (pre_gravacao_v2 fica em rascunho) e três PENDENTE marcados como resolvidos (só texto) |
+| 20:10 | `aeed1d6` | decisão | Registro: escolha 12A (E3 contra a precipitação entregue no V2, mesmo pixel) (só texto) |
+| 20:20 | `cf2e181` | decisão | D13 e registro: escolha 3A (solo 0–100 cm como está) como desvio declarado da emenda 2 (só texto) |
+| 20:24 | `8cc641b` | decisão | Passagem de 13/12 (noite): escolhas gravadas e não gravadas, ordem dos próximos pode e comando para outra conta (só texto) |
+| 20:32 | `9edb8a7` | decisão | Registro: escolha 5A (histórico, ano atual e previsão com identidade própria) e notas RESOLVIDO (só texto) |
+| 20:39 | `b04e250` | decisão | Escolha 7A: GHCNh no lugar do ISD/GSOD na emenda 5 do D38, nota datada e entrada no registro (só texto) |
+| 21:28 | `c960c84` | decisão | Escolha 8A: downloads no aparelho do responsável, para o Drive; nota na emenda 5 do D38 e entrada no registro (só texto) |
+| 21:34 | `f8cf554` | decisão | Registro: correção das marcas da escolha 7A (RESOLVIDO e nota sobre a 0b) (só texto) |
+| 21:39 | `ccae8ca` | registro/código | D39: emenda do §5 (13/12/2026), contagem e porcentagem de pontos no BR-DWGD sem régua; entrada no registro (só texto) |
+| 21:46 | `7b8c7aa` | regra de trabalho | Regra de coerência do bloco recomendado: regra 9 do CLAUDE.md, item 12 do decisor-sab e entrada no registro (só texto) |
+| 21:55 | `f9f184d` | decisão | D38: emenda da ordem da fase 2 (13/12/2026), primeira das 2 emendas de desvio da escolha 6A; entrada no registro (só texto) |
+| 22:06 | `29ff91a` | decisão | D39: emenda das redes que chegarem depois (13/12/2026), segunda das 2 emendas de desvio da escolha 6A; entrada no registro (só texto) |
+| 22:19 | `3db19a1` | registro/código | D39: emenda da unidade do ponto (13/12/2026), pixel avaliado pelas estações de teste; entrada no registro (só texto) |
+
+## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
+
+| Ordem | Pedido ou "pode" (resumo fiel) | Resultado | Commit |
+|---|---|---|---|
+| 1 | Ler o CLAUDE.md do validacoes-2, o registro e as passagens de 13/12; mostrar só o estado e o próximo "pode" | Feito, só leitura | (nenhum) |
+| 2 | "Pode registrar ... a escolha 5A" (histórico, ano atual e previsão com identidade própria) | Gravado | `9edb8a7` |
+| 3 | Pergunta se algumas decisões podem ser juntadas; decisor-sab barrou juntar 7A+8A+13A num "pode" só (regra 9) | Barrado, sem commit | (nenhum) |
+| 4 | "Pode gravar, só texto, a escolha 7A" (GHCNh no lugar do ISD/GSOD) | Gravado | `b04e250` |
+| 5 | "Pode gravar ... a escolha 8A" (downloads no aparelho do responsável, para o Drive) | Gravado | `c960c84` |
+| 6 | "Pode gravar ... notas RESOLVIDO 7A, 0b, 8A" | Gravado | `f8cf554` |
+| 7 | "Pode gravar ... a escolha 13A" (emenda do §5 do D39) | Gravado | `ccae8ca` |
+| 8 | "Pode gravar ... a regra de coerência do bloco recomendado" | Gravado | `7b8c7aa` |
+| 9 | "Pode abrir um PR na main com só o .claude/agents/decisor-sab.md ... Eu junto" | PR #55 aberto (ele junta) | (PR #55, não é commit do validacoes-2) |
+| 10 | "Pode gravar ... a primeira das 2 emendas de desvio da escolha 6A" (ordem da fase 2 do D38) | Gravado | `f9f184d` |
+| 11 | "Pode gravar ... a segunda das 2 emendas" (redes que chegarem depois, D39) | Gravado | `29ff91a` |
+| 12 | "Pode gravar ... Emenda da unidade do ponto (13/12/2026)", opção A (D39) | Gravado | `3db19a1` |
+| 13 | Pedir ao decisor-sab que confira o texto do "pode" do código e do teste sintético da fase 2 do D38; pedir a lista auditada do que falta para a V1.9 e o V2 | Feito, só leitura | (nenhum) |
+| 14 | "sim execute o recomendavel" (opção A, módulo comum da fase 2) | Resultou no "pode" seguinte | (nenhum) |
+| 15 | "Pode escrever, só código e teste sintético, o módulo comum da fase 2 do D38 em pesquisa/sab_v2/d38_fase2_comum.py ... decisor-sab revisa ... com ❌, não há commit" | Módulo escrito; 1ª revisão: 3 ❌ (7.1 em dois pontos e nomes do dicionário) | **sem commit** |
+| 16 | "Pode corrigir o d38_fase2_comum.py ... (1) contar descartadas e linha de saídas; (2) Saidas.retirar; (3) nome da variável e unidade do escoamento; (4) cabeçalho; (5) teste do Holm de 11. Depois, mandar de novo à revisão" | Corrigido; 2ª revisão: 3 ❌ novos (unidade do M7reg em KGE/NSE/r, nome "Umidade volumétrica do solo", estações suspeitas sem contagem) | **sem commit** |
+| 17 | Pergunta sobre criar um "canal" com o máximo de detalhe para não perder informações; depois pedido de mudar de Sessões para Canais com o SAB | Expliquei que o canal se cria no aplicativo (botão + ao lado de Canais); nada criado por mim | (nenhum) |
+| 18 | "Pode criar um registro cronológico detalhado do SAB (registro/DIARIO_SAB.md, só texto) ... Só isso." | Este arquivo criado; **commit ainda não autorizado** | (aguardando "pode" do commit) |
+
+## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
+
+- **Fila:** nada rodando, nada falhou. Pendentes desde 04/12: `d23b_refazer`, `k16`, `resolucao_modis` (disparar ou retirar, cada um com "pode").
+- **PR #55** (decisor-sab.md na main): aberto, aguarda o responsável juntar.
+- **`pesquisa/sab_v2/d38_fase2_comum.py`:** não rastreado, sem commit. Aguarda o "pode" da correção dos 3 ❌ da 2ª revisão (unidade do M7reg só no MAE/RMSE e afins; nome "Umidade volumétrica do solo"; contagem das estações suspeitas na análise "sem suspeitas") e nova revisão do decisor-sab. Depois, "pode" do commit (com a entrada no topo do SAB_V2_DECISOES.md).
+- **Fase 2 do D38, 4 etapas restantes** (evapotranspiração, precipitação, solo com ajuste no d37_u.py, escoamento): cada uma com "pode" próprio.
+- **A confirmar na etapa do escoamento:** unidade do M7reg (mm/mês pela regra do B; o dicionário dá mm/dia para a grade diária).
+- **Outros "pode" não dados:** emenda só de texto do ar de 2026; registro da escolha 16A; nova leitura da cota do EE (só leitura); "pode gravar" do B9 no SAB_SIM; correções de texto "0b"; atualização do topo do `CONTINUAR_AQUI.md` e da passagem; `rastro_pacotes` antes de 30/12/2026 (artefatos `grandes-*` vencem); este diário no git.
+- **Com o responsável:** juntar o PR #55; downloads da 8A (GHCNh, NASA POWER, INMET de dezembro, limpezas no Drive); trazer o PDF de Durre et al. (2010); confirmar as tarefas agendadas desta conta.
+- **14/12 de manhã, só leitura:** conferir se a rotina dos membros do GEFS/ECMWF (D42) rodou (0 execuções desde 12/12); conferência semanal de 14/12 às 14h29; ERA5 de dezembro em janeiro de 2027.
+- **Itens desatualizados na auditoria:** topo do `CONTINUAR_AQUI.md` (L3, L12), `PASSAGEM_2026-12-13_NOITE.md` §3, §4 e §6, `TAREFAS_AGENDADAS.md` §2, L262 e L263 do registro, cabeçalho do `COLETA_V17G.md`.
+- **Não auditados:** `sab-motor` e `sab-previsoes` (HTTP 403 na auditoria).
