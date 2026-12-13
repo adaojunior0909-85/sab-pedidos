@@ -1,0 +1,148 @@
+# RASCUNHO NÃO REVISADO, NÃO USAR COMO CÓDIGO (13/12/2026). Guardado como .txt em registro/ para não se perder.
+# O decisor-sab BARROU o commit como código (regra 9): itens 2, 3, 4, 6 e 8 com ❌. Falta aplicar as correções 1 a 11 da revisão e revisar de novo.
+# Ver registro/PASSAGEM_2026-12-13_AUDITORIA.md §9. Quando corrigido e revisado: copiar para pesquisa/sab_v2/pre_gravacao_v2.py, com "pode".
+
+#!/usr/bin/env python3
+"""Quadro de pré-requisitos para gravar o histórico 1961–2025 do SAB_V2 (13/12/2026).
+
+SÓ LEITURA. Não usa o Earth Engine, não baixa nada, não roda a fila e não grava nada.
+Lê arquivos do repositório (rotinas/conferencia/fila_estado_*.json, registro/SAB_V2_DECISOES.md,
+CLAUDE.md, pesquisa/sab_v2/) e imprime ✅ ou ❌ por item, com a evidência.
+
+Limites (o script não confere): o conteúdo do Drive, a cota do Earth Engine, os números de
+Durre et al. (2010) e o SENTIDO de uma decisão (isso é do decisor-sab). A existência de código
+é procurada POR NOME de arquivo em pesquisa/sab_v2/; arquivo com outro nome não é visto.
+
+Uso (na raiz do repositório):  python3 pesquisa/sab_v2/pre_gravacao_v2.py
+"""
+import glob
+import json
+import os
+import re
+import sys
+from datetime import date
+
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+OK, NAO = '✅', '❌'
+linhas = []
+
+
+def item(ok, titulo, evidencia=''):
+    linhas.append((ok, titulo, evidencia))
+
+
+def ler(caminho):
+    try:
+        with open(os.path.join(RAIZ, caminho), encoding='utf-8') as f:
+            return f.read()
+    except OSError:
+        return None
+
+
+def achar(padroes, pasta='pesquisa/sab_v2'):
+    """Arquivos .py da pasta cujo nome casa com algum padrão (sem diferenciar maiúsculas)."""
+    achados = []
+    for p in sorted(glob.glob(os.path.join(RAIZ, pasta, '*.py'))):
+        nome = os.path.basename(p).lower()
+        if nome == os.path.basename(__file__).lower():
+            continue
+        if any(re.search(pad, nome) for pad in padroes):
+            achados.append(os.path.basename(p))
+    return achados
+
+
+# 1. Existência de código e testes (por nome de arquivo)
+EXISTENCIA = [
+    ('Script de montagem do SAB_V2', [r'monta', r'montagem', r'sab_v2_hist', r'construir']),
+    ('Código do D39 fase 1 (grade própria)', [r'^d39_(grade|qc|fase1|homog|interp|sab_e)']),
+    ('Código da fase 2 do D38', [r'^d38_fase2', r'^d38_f2', r'fase2']),
+    ('Teste sintético do D39', [r'sintet']),
+    ('Teste de resolução 0,1° × 0,05° (emenda 1 do D39)', [r'resolucao', r'resolução']),
+]
+for titulo, pads in EXISTENCIA:
+    a = achar(pads)
+    item(bool(a), titulo, ', '.join(a) if a else 'nenhum arquivo com esse nome em pesquisa/sab_v2/')
+
+def _quando(v):
+    """Chave de ordem de uma entrada da fila: (mês, dia, hora, minuto) de 'fim' ou 'inicio' (dd/mm hh:mm)."""
+    m = re.match(r'(\d\d)/(\d\d) (\d\d):(\d\d)', str(v.get('fim') or v.get('inicio') or ''))
+    return (int(m.group(2)), int(m.group(1)), int(m.group(3)), int(m.group(4))) if m else (0, 0, 0, 0)
+
+
+# 2. Fila pelos fila_estado (a leitura junta todos os arquivos; o da cadeia por último)
+estado = {}
+for f in sorted(glob.glob(os.path.join(RAIZ, 'rotinas', 'conferencia', 'fila_estado_*.json'))):
+    try:
+        d = json.load(open(f, encoding='utf-8'))
+    except (OSError, ValueError):
+        continue
+    if isinstance(d, dict):
+        for k, v in d.items():
+            if isinstance(v, dict):
+                # a mesma tarefa pode estar em vários arquivos (cadeias diferentes): vale a entrada mais recente
+                if k not in estado or _quando(v) >= _quando(estado[k]):
+                    estado[k] = v
+sit = {}
+for k, v in estado.items():
+    sit.setdefault(v.get('situacao', '?'), []).append(k)
+rodando = sit.get('rodando', [])
+falhou = sit.get('falhou', [])
+item(not rodando, 'Fila: nada rodando', ', '.join(rodando) if rodando else f'{len(estado)} tarefas lidas')
+item(not falhou, 'Fila: nada falhou', ', '.join(sorted(falhou)) if falhou else 'nenhuma com situação "falhou"')
+pend = sorted(sit.get('pendente', []))
+item(True if pend == [] else True, 'Fila: pendentes sem disparo (informativo)', ', '.join(pend) if pend else 'nenhuma')
+for tid in ('m7reg_asset', 'm7reg_relatorio', 'd39_cota_ee', 'd39_teste_bandas', 'd38_quadro_final'):
+    v = estado.get(tid)
+    item(bool(v) and v.get('situacao') == 'ok', f'Tarefa {tid} ok',
+         f"{v.get('situacao')} ({v.get('fim', '?')})" if v else 'sem entrada nos fila_estado')
+
+# 3. Registro: PENDENTES e escolha 4 do vento
+reg = ler('registro/SAB_V2_DECISOES.md')
+if reg is None:
+    item(False, 'registro/SAB_V2_DECISOES.md legível', 'arquivo não encontrado')
+else:
+    topo = [l for l in reg.split('\n')[:80] if l.startswith('**')]
+    abertas = []
+    for l in topo:
+        cab = l[:l.find('**', 2) + 2] if l.find('**', 2) > 0 else l[:160]
+        if 'PENDENTE' in cab and 'RESOLVID' not in cab and 'resolve o PENDENTE' not in l[:400]:
+            abertas.append(cab[:150])
+    item(not abertas, 'Registro: sem PENDENTE do responsável aberto no topo',
+         f'{len(abertas)} aberta(s): ' + ' | '.join(abertas) if abertas else 'nenhuma no topo')
+    suspenso = 'ITEM 4 SUSPENSO' in reg
+    item(not suspenso, 'Escolha 4 (vento) sem suspensão em aberto',
+         'escolha 4 SUSPENSA: o vento espera a resposta do responsável' if suspenso else 'sem marca de suspensão')
+    # contradição: vento marcado RESOLVIDA em outra linha enquanto a escolha 4 está suspensa
+    contra = [i + 1 for i, l in enumerate(reg.split('\n'))
+              if 'velocidade do vento a 2 m' in l and 'RESOLVIDA' in l and 'ITEM 4 SUSPENSO' not in l
+              and not l.startswith('**13/12/2026: DECISÃO DO RESPONSÁVEL: seis escolhas')]
+    item(not (suspenso and contra), 'Sem contradição RESOLVIDA × suspensa (vento)',
+         'linha(s) ' + ', '.join(map(str, contra)) + ' marcam o vento como RESOLVIDA com a escolha 4 suspensa'
+         if (suspenso and contra) else 'sem contradição')
+
+# 4. CLAUDE.md: exceção na regra 9
+cl = ler('CLAUDE.md')
+if cl is None:
+    item(False, 'CLAUDE.md legível', 'arquivo não encontrado')
+else:
+    r9 = [l for l in cl.split('\n') if l.startswith('9.')]
+    tem = any(('únic' in l and 'pode' in l and ('texto' in l)) and ('juntad' in l or 'juntar' in l or 'junt' in l) for l in r9)
+    item(tem, 'Regra 9 do CLAUDE.md traz a exceção de juntar "pode" (decisão de 13/12)',
+         'exceção presente' if tem else 'a regra 9 diz "um pode por ação" sem a exceção (conflito com a decisão 3986b362)')
+
+# 5. Prazos
+hoje = date.today()
+for d, nome in ((date(2026, 12, 21), 'resposta do CEMADEN'),
+                (date(2026, 12, 31), 'trava do SAB_V1 (nenhum dia entra depois)'),
+                (date(2027, 1, 10), 'rodar rastro_pacotes (pede "pode")'),
+                (date(2027, 1, 11), 'conferência semanal falha se a defasagem do ERA5 passar de 10 dias')):
+    dias = (d - hoje).days
+    item(dias >= 0, f'Prazo {d.strftime("%d/%m/%Y")}: {nome}',
+         f'faltam {dias} dia(s)' if dias >= 0 else f'passou há {-dias} dia(s)')
+
+print(f'Pré-requisitos da gravação do histórico do SAB_V2 ({hoje.strftime("%d/%m/%Y")}); só leitura')
+for ok, t, e in linhas:
+    print(f'{OK if ok else NAO} {t}' + (f': {e}' if e else ''))
+print(f'\n{sum(1 for o, _, _ in linhas if o)} ✅ e {sum(1 for o, _, _ in linhas if not o)} ❌. '
+      'O script não confere o Drive, a cota do EE, Durre et al. nem o sentido das decisões.')
+sys.exit(0)
