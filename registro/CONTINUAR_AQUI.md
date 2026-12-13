@@ -1,5 +1,7 @@
 # Para continuar numa conversa nova (topo atualizado em 12/12/2026, ~14h10 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## ▶️ 13/12 noite: LEIA PRIMEIRO `registro/PASSAGEM_2026-12-13_NOITE.md` (só texto; escolhas 17A, 12A, 3A e vento gravadas; 5A, 6A, 7A, 8A, 13A e 16A feitas e ainda NÃO gravadas; ordem dos próximos pode e comando para outra conta)
+
 ## ▶️ 13/12 ~04h10: LEIA ANTES `registro/PASSAGEM_2026-12-13_AUDITORIA.md` (só texto; auditoria da manhã, escolha 4 do vento suspensa, correções ainda pendentes e texto pronto para colar em outra conta)
 
 ## ▶️ 13/12 ~02h50: LEIA PRIMEIRO `registro/PASSAGEM_2026-12-13_MANHA.md` (só texto; passagem para outra conta)

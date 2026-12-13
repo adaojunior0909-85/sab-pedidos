@@ -3,6 +3,8 @@
 Atualizado em **02/12/2026, ~15h30 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).
 Detalhes técnicos: `registro/CONTINUAR_AQUI.md`. Rodadas no GitHub: aba **Actions** → "Rotina - Conferência final (fila)".
 
+**13/12, noite:** vento (a), 17A, 12A e 3A gravadas (`17fbfb9e`, `cac123cb`, `aeed1d64`, `cf2e1814`); PR #54 juntado, PR #53 fechado sem juntar; 5A, 6A, 7A, 8A, 13A e 16A feitas e ainda não gravadas. Ver `registro/PASSAGEM_2026-12-13_NOITE.md`.
+
 **12/12, ~22h:** Emenda 1 ao D42 gravada (`63a588e4`), guarda da cópia V1.7 da rodada (`15fe0a3d`), auditoria das decisões (`e10fa126`), regra do NASA POWER (`01e1c218`), decisor-sab só leitura (PR #50 juntado). Código do K1* ainda não escrito. Em 13/12 conferir o motor (desde 23h07), a rotina dos membros (06h23) e a 1ª cópia da V17G (16h51). Detalhes: topo de `registro/CONTINUAR_AQUI.md`.
 
 **09/12, ~13h30 (passagem):** leia `registro/PASSAGEM_2026-12-09_NOITE.md`. d38.py segue as emendas 2 e 3; `v19r_extrair` corrigido (CHIRPS só até 31/10) e cadeia `v19r_*` rodando; falta fechar o D37 (`m7reg_asset`, `d37_u_pm`) antes do `d38_quadro_final` (à mão, com pode próprio).
