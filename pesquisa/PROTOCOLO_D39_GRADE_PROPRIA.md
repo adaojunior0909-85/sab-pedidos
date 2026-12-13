@@ -120,6 +120,7 @@ A **rede guardada** (§3, passo 6) é sorteada antes, só da camada A, estratifi
    - por região, variável e período;
    - a **rede guardada** (sorteada antes, estratificada por região) nunca entra na grade.
 7. **Comparação com o BR-DWGD:** nos mesmos pontos e dias, com IC por reamostragem em blocos e Holm, como no D37 e D38.
+   *(Remissão de 13/12/2026: a unidade do ponto está na "Emenda da unidade do ponto (13/12/2026)", no fim deste arquivo.)*
 
 ## 4. Regra de decisão (a mesma do D38 §1)
 | Grade nova × BR-DWGD (por região, variável e período) | O que acontece |
@@ -139,6 +140,7 @@ A **rede guardada** (§3, passo 6) é sorteada antes, só da camada A, estratifi
 O SAB fica sempre com a melhor opção em cada ponto e reduz a dependência aos poucos, sem nunca piorar o dado.
 
 *(Remissão de 13/12/2026: o que o quadro mostra sobre os pontos do passo 5 está na "Emenda do §5 (13/12/2026)", no fim deste arquivo.)*
+*(Remissão de 13/12/2026: a unidade do ponto do passo 5 está na "Emenda da unidade do ponto (13/12/2026)", no fim deste arquivo.)*
 
 ## 6. Atualização anual (depois de aprovado)
 Quando os dados de um ano saem:
@@ -276,3 +278,29 @@ não houve sorteio da rede guardada; regra 5). Só texto.
    antes da execução) e o sorteio único da rede guardada do §2b.3 e do §3, passo 6. Escrita antes de a grade rodar e de
    qualquer sorteio da rede guardada (o controle de admissão parcial da precipitação de 11/12, em
    `pesquisa/resultados_d39/qc_2b2`, já foi visto e não trata da rede guardada nem da ordem).
+
+## Emenda da unidade do ponto (13/12/2026)
+Fecha o item 3 da Emenda do §5 (escolha 13A). Fixada **antes de qualquer disparo**: a grade do D39 não rodou e não
+existe nenhuma comparação da grade própria com o BR-DWGD (regra 5). Fixa regra; nenhuma margem ou classe muda.
+1. **Unidade do ponto:** o pixel da grade entregue daquela variável, na resolução que sair do teste da emenda 1. É nele
+   que o §5, passo 5, deixa o BR-DWGD e marca o ponto como pendente, e é ele que a Emenda do §5 conta. É a mesma unidade
+   da escolha 12A e da 1b.
+2. **Avaliação:** pelas estações de teste dentro do pixel, como no P2A do D38, emenda 5, item 2.2. São as da validação
+   cruzada e da rede guardada (§3, passo 6) e, onde houver, as de verdade independente (D38, emenda 5, item 3.3), cada
+   uma com o aviso que já leva. As que caem no mesmo pixel são avaliadas juntas, nos mesmos dias (§3, passo 7).
+3. **Só em variável × região × período com veto no §4:** o pixel passa pelos passos 1 a 4 do §5, com a regra do §4. Vai
+   ao BR-DWGD (com aviso, motivo e pendente) só o pixel que ainda ficar em veto. Fora das células com veto, vale o §4.
+4. **Pixel sem estação de teste** numa célula com veto não tem veredito próprio: fica com a grade própria, com o aviso
+   "sem verificação própria", e não vai ao BR-DWGD (escolha 1a). Não some do quadro.
+5. **Quadro (Emenda do §5, item 1):** o total de pontos é o de pixels da grade daquela variável × região × período. O
+   quadro mostra três contagens, cada uma com a porcentagem desse total e sempre juntas: pixels que ficam no BR-DWGD,
+   pixels avaliados e pixels sem verificação própria. Sem régua.
+6. **Fixados na emenda 3, antes do disparo, sem ver os dados:** a família de Holm e os blocos da reamostragem no nível
+   do pixel; o que se entrega quando a variável sai a 0,05° e o BR-DWGD é de 0,1°.
+7. **Rodada nova** (Emenda das redes que chegarem depois, item 2): usa a mesma unidade. Um pixel que ganhar estação de
+   teste passa a ter veredito.
+8. **Já visto (regra 5):** os testes `d39_cota_ee`, `d39_evaonline` e `d39_teste_bandas`, o `qc_2b2` parcial e o M1 do
+   D38. Nenhum compara a grade própria com o BR-DWGD.
+9. **Não muda:** o §4, os passos do §5, as emendas 1 e 2, a Emenda do §5 (fora o item 3, que esta fecha), a Emenda das
+   redes, o rascunho da emenda 3, as escolhas 1a, 1b, 5A e 12A, as decisões de 13/12 sobre os pontos que pioram
+   (BR-DWGD com aviso e pendente; opções A e B fora do V2) e a R1. Não aprova nem roda nada.
