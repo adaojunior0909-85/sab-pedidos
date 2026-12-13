@@ -1,5 +1,8 @@
 # Para continuar numa conversa nova (topo atualizado em 12/12/2026, ~14h10 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## ▶️ 13/12 ~02h50: LEIA PRIMEIRO `registro/PASSAGEM_2026-12-13_MANHA.md` (só texto; passagem para outra conta)
+- Todas as decisões dos "pode" amplos (R1, B10, 1a a 4d) estão confirmadas uma a uma em 13/12; a conferência semanal da gravação **já estava corrigida** pelo PR #51 (o texto de 22/12 abaixo está superado). Pendências do responsável, prazos, checagens de 13/12 (07h15 e 17h15), PR #53 e ações fora do GitHub: ver a passagem.
+
 ## 🔁 12/12 ~22h: o que foi feito à noite e o que conferir em 13/12 (só texto; autorizações "pode" do responsável em 12/12)
 - **Feito e conferido no GitHub (validacoes-2):** `fc8f8588` (ESTADO_DOWNLOADS), `01e1c218` (regra do NASA POWER: média na célula), `e10fa126` (auditoria: conferência semanal falha a partir de 22/12/2026, não 2027; PR #49 na main; pendências), `15fe0a3d` e `3286e812` (guarda diária da cópia V1.7 da rodada, `rotinas/previsao/copia_v17g.py`), `dee0d59e` (decisor-sab só leitura; PR #50 juntado pelo responsável às 21h40 UTC, `24ce2506`), `63a588e4` (**Emenda 1 ao D42**, §11: K1* no lugar do K1 lido do SAB_V1, teste de equivalência com limite 1e-3, emissão válida sem tolerância de falta, matrizes guardadas até o 4c).
 - **Atenção:** a regra "RECOMENDADO + porquê de cada opção" do decisor-sab está só no validacoes-2 e no ramo `decisor-sab-somente-leitura`; **não entrou na main** (o PR #50 já estava juntado quando ela foi gravada). Entra por PR novo, com "pode".
