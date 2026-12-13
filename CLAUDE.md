@@ -77,16 +77,16 @@ Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro)
   - D11 (subsuperficial R2 + escada contínua no semiárido).
   - D12 (escoamento treinado com a vazão de 897 bacias: **fica o M0**). O M2 sobe o KGE mediano de 0,44 para 0,74 no
     Brasil, mas piora a Amazônia e o Nordeste atlântico; a regra não aceita piorar uma região. As tabelas viram aviso
-    por região e período (`pesquisa/resultados_d12/`).
+    por região e período (`pesquisa/resultados_d12/`). **[Nota de 13/12/2026: substituída pelo que está nas seções A2 e A3 do `registro/SAB_V2_DECISOES.md`; o texto acima fica como histórico.]**
   - D13 etapa A (umidade do solo: correção obrigatória).
   - D14 (evapotranspiração real × balanço das bacias: **fica o T0**). O T2 baixa o |viés| anual de 8,4% para 4,4%
-    (V1), mas não cai os 5 pontos em V1, V2, V3 e V5 (`pesquisa/resultados_d14/`).
+    (V1), mas não cai os 5 pontos em V1, V2, V3 e V5 (`pesquisa/resultados_d14/`). **[Nota de 13/12/2026: substituída pelo que está nas seções A2 e A3 do `registro/SAB_V2_DECISOES.md`; o texto acima fica como histórico.]**
   - D15 (nível 2026 fica; previsão das temperaturas do solo e de superfície segue para a fase 2).
   - D16 (vento fica no piloto com aviso; PR #17 juntado).
-  - D17 (extremos: fica o X1 com aviso).
+  - D17 (extremos: fica o X1 com aviso). **[Nota de 13/12/2026: substituída pelo que está nas seções A2 e A3 do `registro/SAB_V2_DECISOES.md`; o texto acima fica como histórico.]**
   - D19 (RONI fica).
   - D20 (janela do dia fica como hoje).
-  - D21 (fusão com pluviômetros: fica o F0, sem fusão).
+  - D21 (fusão com pluviômetros: fica o F0, sem fusão). **[Nota de 13/12/2026: substituída pelo que está nas seções A2 e A3 do `registro/SAB_V2_DECISOES.md`; o texto acima fica como histórico.]**
   - D22 etapa A (balanço hídrico das bacias): o resíduo mediano no Brasil é de 40 mm/ano (+3% da precipitação). O
     Norte fica com 212 mm (+11%) e o Sul com 12 mm (+1%) (`pesquisa/resultados_d22/ETAPA_A.md`). B1 e B2 vêm depois.
   - D23 (SAB × 626 estações do INMET, diário e mensal: tabelas prontas em `pesquisa/resultados_d23/`). Ressalva:
