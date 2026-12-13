@@ -78,6 +78,7 @@ amostragem? Mas desde que sejam dados de qualidades e justificar tudo depois".
 | C | Privadas e cidadãs | o mesmo teste da B, com margem mais exigente: precisa **melhorar** com significância. Do contrário, serve só de conferência |
 
 A **rede guardada** (§3, passo 6) é sorteada antes, só da camada A, estratificada por região, e nunca entra na grade.
+*(Redes que chegarem depois: ver a "Emenda das redes que chegarem depois (13/12/2026)", no fim deste arquivo.)*
 
 ### 2b.4 Justificativa de tudo (rastro)
 - **`pesquisa/resultados_d39/FONTES.md`:** uma ficha por fonte, com:
@@ -249,3 +250,29 @@ Escolha 13A do responsável, fixada **antes de rodar** (a grade do D39 não rodo
 4. Não muda: a regra de decisão do §4 (a do D38 §1, com as mesmas margens e classes), os passos 1 a 5 do §5, as
    emendas 1 e 2, as decisões de 13/12 sobre os pontos em que a grade própria piorar (o V2 mantém o BR-DWGD com aviso
    e pendente; opções A e B fora do V2) e o rascunho dos limites do controle de qualidade.
+
+## Emenda das redes que chegarem depois (13/12/2026)
+Segunda das 2 emendas de desvio da escolha 6A do responsável, fixada **antes de rodar** (a grade do D39 não rodou e
+não houve sorteio da rede guardada; regra 5). Só texto.
+1. A fase 1 pode seguir com as redes que já estão no repositório ou no Drive antes do primeiro disparo da fase 1. Essa
+   lista de redes e o arquivo de cada rede ficam **congelados antes desse disparo**, com o SHA-256 de cada arquivo
+   registrado na ficha da fonte em `pesquisa/resultados_d39/FONTES.md` (§2b.4), como no corte fixo da emenda 12 do D35.
+2. Rede que chegar depois **não entra nessa execução**: entra numa **rodada nova** do D39, com as mesmas regras (§2b.2,
+   §2b.3, §4, §5 e emendas em vigor) e a mesma unidade do ponto. Se for da camada A e entrar na grade, com sorteio
+   próprio da rede guardada dela (estratificado por região), feito e registrado antes de qualquer comparação com essa
+   rede; se for da camada B ou C, pelo teste fonte a fonte do §2b.3. A rede guardada já sorteada não é sorteada de novo
+   e nunca entra na grade. É por essa rodada nova que os pontos pendentes do §5, passo 5, voltam quando houver mais
+   dados.
+3. Rede de verdade independente (D38, emenda 5, item 3.3) que chegar depois entra só como verdade, na rodada nova; até
+   lá, nos pontos e variáveis sem verdade independente, decide a validação cruzada com o aviso "sem verdade
+   independente", como já diz o D38, emenda 5, item 3.3 (nada muda no D38).
+4. A rodada nova pede os seus "pode" (o que roda, os resultados e, se o SAB_V2 já estiver gravado, o "pode gravar").
+   Esta emenda não aprova nem roda nada (R1).
+5. Não muda: a regra do §4, os passos do §5, o §6 (atualização anual, para os dados de cada ano novo), a emenda 1, a
+   emenda 2 fora da ordem do item 5, a emenda do §5 de 13/12 (a unidade do ponto segue o item 3 dela; esta emenda não a
+   fixa), o rascunho da emenda 3 e a condição de gravá-la depois dos downloads do §2b.1 (entrada de 12/12 02h34), a R1,
+   as escolhas 7A e 8A e a Emenda da ordem da fase 2 do D38.
+6. **Desvio declarado:** muda a ordem da emenda 2, item 5 (o passo 1, levantamento e download, deixa de ter de terminar
+   antes da execução) e o sorteio único da rede guardada do §2b.3 e do §3, passo 6. Escrita antes de a grade rodar e de
+   qualquer sorteio da rede guardada (o controle de admissão parcial da precipitação de 11/12, em
+   `pesquisa/resultados_d39/qc_2b2`, já foi visto e não trata da rede guardada nem da ordem).
