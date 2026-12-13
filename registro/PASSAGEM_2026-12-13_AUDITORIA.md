@@ -6,7 +6,7 @@ Só texto. Nada rodou, nada foi baixado, nada foi gravado no Earth Engine. Estad
 - Uma ação por mensagem; cada "pode" cita arquivo e ação e termina com "só isso; não vale para outros itens". Decisão = uma pergunta com o que muda e o que bloqueia; **RECOMENDADO** só na primeira opção, com o motivo; um bloco por opção; nunca valor de exemplo no texto pronto.
 - **Exceção decidida em 13/12 (`3986b362`):** decisões só de texto, que não mudam regra, margem ou classe, não rodam a fila, não gravam no Earth Engine e já estão cobertas por decisão em vigor, podem ir num único "pode", com cada item listado pelo nome. O decisor-sab apontou que isso **conflita com a regra 9 do `CLAUDE.md`** (linha 51), que não foi alterado: ver §4, passo 5.
 
-## 2. Commits de 13/12 (todos só texto, todos conferidos no GitHub; 45 commits desde 04h18 UTC)
+## 2. Commits de 13/12 (todos só texto, todos conferidos no GitHub; 40 commits entre 04h18 e 07h06 UTC)
 - 04h18–04h55 UTC: itens superados, três pendências, quadro das 20 variáveis, conflito do Sul, pendente dos "pode" amplos, R1 confirmada (`8f9d9536`…`bfa8d32c`).
 - 05h27–05h38 UTC: confirmadas uma a uma B10, 1a, 1b, 1c, 2a, 2b, 2c, 2d, 3a, 3b, 3c, 3d, 4a, 4b, 4c, 4d (`17d6d927`…`873846a5`).
 - `3f85ad40`: conferência semanal da gravação já corrigida pelo PR #51 (commit `896c7168` só na main; mesmos 3 arquivos no validacoes-2 por `0669d492`).
