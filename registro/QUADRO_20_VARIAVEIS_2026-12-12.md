@@ -125,7 +125,7 @@ Estado da fila (`estado_sab.py`, 12/12): nada rodando, nada falhou; pendentes se
 5. **Rótulo do B5.** O `nao_inferioridade.csv` (linhas 2–3) põe o B5 como "escoamento total", mas o B5 mede o escoamento subsuperficial contra o fluxo de base.
 6. **Transpiração no D37.** A linha 153 do protocolo dá o GLEAM como referência (T5); a linha 292 diz "sem fonte".
 7. **Temperatura do solo e da superfície.** O D38 §6 (linha 161) só prevê "sem correção se as referências discordarem no sinal". Na média do dia e da noite, MODIS e GLDAS têm o mesmo sinal (+). Só o MODIS de dia (−3,93 °C) discorda. A emenda 4 não fixou candidato. Ficam sem regra clara.
-8. **Margem em unidade física.** Não está fixada para a correção das variáveis do ar em 2026 (emenda 4, item 7): o §1.2 do D38 só tem |viés| em pontos e erro médio/RMSE em 5%.
+8. **Margem em unidade física.** Não está fixada para a correção das variáveis do ar em 2026 (emenda 4, item 7): o §1.2 do D38 não tem margem em unidade física para as variáveis do ar (só |viés| 3 pontos, KGE 0,05, NSE 0,05, r 0,02 e erro médio/RMSE 5%).
 9. **Radiação no D30.** O `RESUMO_RESULTADOS.md:31` diz que "o fator contínuo substitui" o fator por região. Não achei decisão que o adote; a A2 mantém Norte × 0,941.
 10. **Velocidade do vento na lista de abertas.** A lista de decisões abertas (linha 184, estado das 04h40) ainda mostra o vento (emenda 5, item 3.3) em aberto. A escolha 1b das 09h05 (linha 31) parece resolvê-lo. Precisa confirmar.
 11. **D23 pode mudar.** A tarefa `d23b_refazer` está pendente desde 04/12; o `BASES.md` (SAB × 6 bases em 2026) pode mudar.
