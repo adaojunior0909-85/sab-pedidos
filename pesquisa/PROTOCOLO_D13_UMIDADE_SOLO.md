@@ -52,7 +52,7 @@ Um método substitui o U0 se, no teste 2021–2025 contra o SMAP L3, na 0–5 cm
 4. no máximo 1% dos pixel-dias acima da porosidade.
 Se mais de um passar, fica o de menor ubRMSE no Brasil. A 0–100 cm segue o mesmo método da 0–5 cm (sem medida de
 satélite independente para a zona de raízes; o L4 é relatado). **Histórico (1961–2014):** o método escolhido não pode
-criar degrau em 2015 (conferido pelo D10, contra o GLDAS-2.0 e 2.1).
+criar degrau em 2015 (conferido pelo D10, contra o GLDAS-2.0 e 2.1). [Nota de 13/12/2026: na 0–100 cm do SAB_V2 isto não vale; ver o desvio declarado logo depois da emenda 2.]
 
 ## 5. Etapa C: a umidade na previsão GFS
 O balde da previsão é refeito para não travar: começa do último dia ERA5 (já corrigido pelo método escolhido), soma a
@@ -80,6 +80,13 @@ passam a ser **condições físicas obrigatórias** para a umidade entregue, em 
 A Etapa C passa a escolher, entre o balde novo e variantes dele, o que cumpre 1–3 com o menor erro contra o dia ERA5 que
 substitui a previsão (a exigência de melhorar 10% sai; o erro não pode piorar mais de 5%). Na Etapa B, se nenhum método
 de calibração passar na seção 4, fica o fator atual **sem o teto**, com o limite da porosidade, desde que cumpra 1–3.
+
+### Nota de 13/12/2026 (DESVIO DECLARADO, não é emenda nova): umidade volumétrica do solo de 0–100 cm no SAB_V2
+A escolha 1 do responsável (13/12/2026), confirmada como opção A do solo 0–100 cm, mantém a 0–100 cm **como está** no SAB_V2, sem correção e com aviso, **até o D40**. Isso é um **desvio declarado** da regra 5, e não uma emenda nova, porque foi feito depois de ver a etapa A. No SAB_V2 a 0–100 cm **não segue o método da 0–5 cm** e **não cumpre a emenda 2 nas condições 1 e 3**.
+- **Condição 1 (etapa A, U0, Brasil):** no teto 0–100 cm, ERA5 2026 1,33% (+0,33 ponto sobre o limite de 1%), histórico 2,44% (+1,44) e previsão GFS 5,51% (+4,51); parado com precipitação ≥ 10 mm na 0–100 cm, 19,09% (+14,09 pontos sobre o limite de 5%), 22,12% (+17,12) e 6,91% (+1,91).
+- **Condição 3:** não cumprida por construção (o limite continua o teto, não a porosidade). A fração acima da porosidade da 0–100 cm **não foi medida** (a etapa A mediu só a 0–5 cm).
+- **V1.8 e V1.9:** o efeito sobre a 0–100 cm não está confirmado.
+- Fontes: `pesquisa/resultados_d13/ETAPA_A.md` e `etapaA_auditoria.csv`.
 
 ## Emenda 3 (30/11/2026, antes de qualquer análise): censo de todos os pixels
 Pedido do responsável ("de 70 mil, só 2 mil não é pouco? não podemos deixar mais robusto nem que demore?"). Além dos
