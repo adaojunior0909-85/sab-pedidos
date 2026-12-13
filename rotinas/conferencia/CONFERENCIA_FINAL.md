@@ -1,6 +1,6 @@
 # Conferência final do SAB (1961 até a previsão)
 
-Atualizado em 12/12/2026 03:32 (Brasília) pela fila automática (`rotinas/conferencia/fila.py`). **Todas as tarefas terminaram.**
+Atualizado em 13/12/2026 02:15 (Brasília) pela fila automática (`rotinas/conferencia/fila.py`). **Todas as tarefas terminaram.**
 
 | Tarefa | Situação | Tentativas | Quando | Resultado |
 |---|---|---|---|---|
