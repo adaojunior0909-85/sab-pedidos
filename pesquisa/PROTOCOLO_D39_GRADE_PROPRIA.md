@@ -194,7 +194,7 @@ estações, não o tamanho do pixel; por isso a resolução de cada variável sa
    68,2 GB a 0,05° (904 × 782, o dobro de colunas e de linhas; geometria de 0,05° ainda não conferida). As 8 bandas: 136 GB a
    0,1° e 545 GB a 0,05°. Só Tmax, Tmin, DPV e ETo a 0,05°: cerca de 340 GB (os "cerca de 300 GB" de 11/12 × 1,138, mesma
    base); em inteiro de 16 bits com fator de escala, cerca de metade (no B9 de 14/12, 8 variáveis a 16 bits deram 0,309 do
-   float32 cru, em 3 dias; o formato do SAB_V2 não está decidido). A cota do projeto `clima-492922` segue no D39.
+   cru do próprio 16 bits (8.483.136 bytes), em 3 dias [corrigido em 14/12/2026: o texto dizia "do float32 cru"; contra o float32 cru, 16.966.272 bytes, é 0,155]; o formato do SAB_V2 não está decidido). A cota do projeto `clima-492922` segue no D39.
 
 ## Emenda 2 (11/12/2026, ~11h55 de Brasília): escopo do SAB_V2 base própria, fase 1 agora e fase 2 depois
 **Autorização do responsável (11/12, 11h41):** "Pode registrar e use o máximo das skills que temos no claude para

@@ -218,7 +218,7 @@ do pluviômetro (5 %).
 
 | Grade | Por banda, float32 | Por banda, 16 bits | 8 bandas, float32 | 8 bandas, 16 bits | 16 bandas, float32 | 16 bandas, 16 bits |
 |---|---|---|---|---|---|---|
-| 0,1° (394 × 394) | 14,97 GB | 7,48 GB | 119,7 GB | **59,9 GB** | 239,5 GB | 119,7 GB |
+| 0,1° (394 × 394) *(desatualizado em 14/12/2026: a grade real é 452 × 391, 176.732 pixels, +12,2%; ver `PROTOCOLO_D39_GRADE_PROPRIA.md`)* | 14,97 GB | 7,48 GB | 119,7 GB | **59,9 GB** | 239,5 GB | 119,7 GB |
 | 0,05° (788 × 788) | 59,87 GB | 29,94 GB | 479,0 GB | **239,5 GB** | 958,0 GB | 479,0 GB |
 
 | Cenário | float32 | 16 bits | Cabe em 250 GB sem compressão? |
@@ -392,7 +392,7 @@ resultado em `pesquisa/resultados_d39/COTA_EE.md`. Responde aos itens 2 e 3 do �
 - **As imagens das coleções contam como assets:** os 28.114 são os 13 assets da raiz, as 19 coleções dentro de pastas e 28.082 imagens (SAB_V1 sozinha tem 24.101).
   O limite de 10.000 do §1 não é o deste projeto.
 - **A cota conta o `sizeBytes`, e há sinal de compressão (H3 do §5):** a soma dos `sizeBytes` lidos (114,99 GB) é o uso da cota. A SAB_V1
-  (16 bandas float32, 394 × 394) ocupa 96,20 GB em 24.101 imagens, em média 3,99 MB por imagem, **40,2%** dos 9,94 MB
+  (16 bandas float32, 394 × 394) ocupa 96,20 GB em 24.101 imagens, em média 3,99 MB por imagem, **40,2%** *(desatualizado em 14/12/2026: medido na grade 394 × 394 da época; na grade real de 452 × 391 fica ~35,3%)* dos 9,94 MB
   crus, abaixo dos 45,7% da H2 (só pixels válidos), o que indica compressão. Medida só para float32; o 16 bits não foi medido.
 - **Consequências para o B9 (proposta, não decisão):**
   - uma imagem por dia em 1961–2026 (24.106) não cabe nos 21.886 assets livres; vários dias por imagem (por mês: 792
