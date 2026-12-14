@@ -1,6 +1,6 @@
 # Teste B9 (escolha 16A): 16 bits com escala no SAB_SIM
 
-Rodado em 14/12/2026 18:24 UTC. 3 dia(s) do SAB_V1 (2026_01_01 a 2026_01_03), 8 variáveis, grade inteira lida da origem (exportação e medições nela), numa imagem de 24 bandas. Leitura do SAB_V1 só leitura; grava só `SAB_SIM/TESTE_B9_*`, apagado no fim. Float32 de controle: não.
+Rodado em 14/12/2026 18:26 UTC. 3 dia(s) do SAB_V1 (2026_01_01 a 2026_01_03), 8 variáveis, grade inteira lida da origem (exportação e medições nela), numa imagem de 24 bandas. Leitura do SAB_V1 só leitura; grava só `SAB_SIM/TESTE_B9_*`, apagado no fim. Float32 de controle: não.
 
 ## Cota
 
