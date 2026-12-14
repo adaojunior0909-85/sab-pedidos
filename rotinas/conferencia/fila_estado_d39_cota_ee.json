@@ -1,7 +1,10 @@
 {
  "d39_cota_ee": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "14/12 06:10"
+  "inicio": "14/12 06:10",
+  "fim": "14/12 06:12",
+  "minutos": 3,
+  "codigo": 0
  }
 }
