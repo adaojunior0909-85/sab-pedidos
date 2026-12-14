@@ -584,6 +584,14 @@ TAREFAS += [
     {'id': 'd39_teste_bandas', 'nome': 'SAB_V2 (B9): teste de 248 bandas numa imagem em SAB_SIM/TESTE_BANDAS_V2_2026_01, apagada no fim',
      'cmd': PY + ['pesquisa/sab_v2/d39_teste_bandas.py'], 'min': 110, 'fora_motor_min': 90, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_d39/TESTE_BANDAS.md'},
+    # [14/12/2026, "pode conforme o recomendado" do responsável] SAB_V2 (B9, escolha 16A): teste de gravação de 1 a 3 dias a 16 bits
+    # com escala (grade inteira 394 x 394), lendo sizeBytes e a cota do Earth Engine antes, com o asset presente e depois de
+    # apagar. Grava só em SAB_SIM/TESTE_B9_16BITS e o APAGA no fim; lê o SAB_V1 (janeiro de 2026) só para ler. Só roda
+    # disparada pelo nome (so=d39_teste_b9), com o "pode gravar" próprio do responsável (regra 3); fora do encadeamento.json.
+    # Sem env: 3 dias e float32 desligado (a escolha do float32 fica para o "pode gravar"). Sem sem_vez: exporta, espera a vez.
+    {'id': 'd39_teste_b9', 'nome': 'SAB_V2 (B9, 16A): teste de 1 a 3 dias a 16 bits em SAB_SIM/TESTE_B9_16BITS, apagado no fim',
+     'cmd': PY + ['pesquisa/sab_v2/d39_teste_b9.py'], 'min': 110, 'fora_motor_min': 90, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_d39/TESTE_B9.md'},
     # [09/12, pedido do responsável] cobertura do CHIRPS em 2026 (diagnóstico do v19r_extrair; só leitura)
     {'id': 'chirps_cobertura', 'nome': 'Cobertura do CHIRPS em 2026: última data e imagens por mês (só leitura)',
      'cmd': PY + ['pesquisa/cascata/chirps_cobertura.py'], 'min': 15, 'so_disparo': True, 'sem_vez': True,
