@@ -187,10 +187,14 @@ estações, não o tamanho do pixel; por isso a resolução de cada variável sa
 4. **Regra:** (b) ou (c) só substituem (a) se melhorarem com significância (IC 95% inteiro do lado bom e p de Holm
    < 0,05), como no D38 §1. Empate ou piora: a variável fica a 0,1°. O satélite segue a mesma regra contra o
    melhor concorrente sem satélite.
-5. **Armazenamento (conferido em 11/12; float32, sem compressão; 1961–2026 = 24.106 dias):** 15,0 GB por banda a
-   0,1° (394 × 394) e 59,9 GB a 0,05° (788 × 788). As 8 bandas: 120 GB a 0,1° e 479 GB a 0,05°. Só Tmax, Tmin,
-   DPV e ETo a 0,05°: cerca de 300 GB; em inteiro de 16 bits com fator de escala, cerca de metade. O formato
-   final e a cota do projeto `clima-492922` seguem no B9; a cota não foi conferida.
+5. **Armazenamento (float32, sem compressão; 1961–2026 = 24.106 dias).** *[Corrigido em 14/12/2026, só a conta: a grade
+   lida do SAB_V1 é 452 × 391 = 176.732 pixels (+12,2%), não 394 × 394 = 155.236; a premissa de 11/12 estava errada. Texto de
+   11/12, para histórico: "15,0 GB por banda a 0,1° (394 × 394) e 59,9 GB a 0,05° (788 × 788). As 8 bandas: 120 GB a 0,1° e 479 GB a
+   0,05°. Só Tmax, Tmin, DPV e ETo a 0,05°: cerca de 300 GB".]* **Conta corrigida:** 17,0 GB por banda a 0,1° (452 × 391) e
+   68,2 GB a 0,05° (904 × 782, o dobro de colunas e de linhas; geometria de 0,05° ainda não conferida). As 8 bandas: 136 GB a
+   0,1° e 545 GB a 0,05°. Só Tmax, Tmin, DPV e ETo a 0,05°: cerca de 340 GB (os "cerca de 300 GB" de 11/12 × 1,138, mesma
+   base); em inteiro de 16 bits com fator de escala, cerca de metade (no B9 de 14/12, 8 variáveis a 16 bits deram 0,309 do
+   float32 cru, em 3 dias; o formato do SAB_V2 não está decidido). A cota do projeto `clima-492922` segue no D39.
 
 ## Emenda 2 (11/12/2026, ~11h55 de Brasília): escopo do SAB_V2 base própria, fase 1 agora e fase 2 depois
 **Autorização do responsável (11/12, 11h41):** "Pode registrar e use o máximo das skills que temos no claude para
