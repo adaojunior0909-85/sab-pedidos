@@ -41,9 +41,9 @@ Também falta o `REPROVADOS.csv` completo (§2b.4): hoje só existe o parcial de
 ## 3. Números de Durre et al. (2010, *J. Appl. Meteor. Climatol.* 49:1615) a conferir no artigo antes de gravar a emenda 3
 O rascunho os escreveu de memória e os marcou "[literatura, a conferir]". Se o artigo disser outro valor, vale o do artigo.
 1. **Precipitação diária máxima possível: 1.828,8 mm** (recorde mundial) como faixa que reprova (rascunho §4, linha 139). A verificação pelas vizinhas acima de 300 mm é proposta, não do artigo.
-2. **Máxima abaixo da mínima do dia anterior ou do seguinte em mais de 1 °C:** os dois valores reprovados (§5).
+2. **Dois testes de temperatura do Durre (2010), conferidos no artigo em 14/12/2026:** (a) consistência interna iterativa (Tabela 3 e apêndice A): máxima abaixo da mínima do mesmo dia, do anterior ou do seguinte em mais de 1 °C; em cada volta é reprovado o valor com mais inconsistências (§5); (b) amplitude defasada (Tabela 3): máxima do dia ≥ a maior mínima do dia anterior, do mesmo dia e do seguinte + 40 °C; são reprovadas a máxima do dia e as mínimas dos três dias.
 3. **Linha reta: ≥ 20 dias seguidos com o mesmo valor** (precipitação diferente de zero; temperatura máxima e mínima): o trecho inteiro reprovado (§6). Para umidade relativa, vento e radiação o limite de 20 dias é proposta, porque Durre não cobre essas variáveis.
-4. **Precipitação diária sem vizinha que a confirme em ±1 dia (a ≤ 75 km) e acima do percentil de corte:** o **percentil exato** e o raio de 75 km vêm do artigo (§6, ~linha 175).
+4. **Precipitação diária contra as vizinhas** (Durre 2010, apêndice C, conferido em 14/12/2026): raio de 75 km, 3 a 7 vizinhas, defasagens −1/0/+1 dia; limite = −45,72·ln(Δrank) + 269,24 mm; sem ranks vale 269,24 mm (não é percentil).
 Marcadas como [proposta] (escolhidas pelo responsável em 12/12 02h34, não do artigo): as demais faixas físicas, o limite de 5 desvios robustos nas vizinhas, o limite mensal ln 2, o status 3 e 4 da ANA fora da série. Rede: o NCEI (`ncei.noaa.gov`) **não está na lista permitida** da sessão; o artigo precisa vir do computador do responsável (PDF) ou de uma rede que o alcance.
 
 ## 4. Teste sintético a escrever (PROPOSTA de conteúdo; o protocolo só exige "teste sintético antes", D39:4 e D39:223)
