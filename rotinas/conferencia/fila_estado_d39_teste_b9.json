@@ -1,10 +1,6 @@
 {
  "d39_teste_b9": {
-  "situacao": "falhou",
-  "tentativas": 3,
-  "inicio": "14/12 15:26",
-  "fim": "14/12 15:27",
-  "minutos": 1,
-  "codigo": 1
+  "situacao": "pendente",
+  "tentativas": 0
  }
 }
