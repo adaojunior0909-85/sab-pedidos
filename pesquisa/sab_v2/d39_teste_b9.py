@@ -219,8 +219,16 @@ def montar(ee, dias, inteiro):
     return ee.Image.cat(orig), ee.Image.cat(cod).set(props), nomes, (ee.Image.cat(cortes) if cortes else None)
 
 
+def regiao_exportacao(borda, transform):
+    """[oeste, sul, leste, norte] da REGIÃO da exportação: 0,25 pixel para dentro de cada borda da grade lida (como no 0cb43d8).
+    Com a região exatamente sobre a borda, o Earth Engine gravou uma coluna a mais a leste (453 x 391, 14/12). O recuo de 1/4 de
+    pixel dá 452 x 391 tanto pela regra "toca o pixel" quanto pela "centro dentro". Só a exportação usa; medições na borda exata."""
+    tx, ty = abs(transform[0]) / 4, abs(transform[4]) / 4
+    return [borda[0] + tx, borda[1] + ty, borda[2] - tx, borda[3] - ty]
+
+
 def exportar(ee, img, destino, variante):
-    regiao = ee.Geometry.Rectangle(GRADE['borda'], 'EPSG:4326', False)
+    regiao = ee.Geometry.Rectangle(regiao_exportacao(GRADE['borda'], GRADE['transform']), 'EPSG:4326', False)
     t = ee.batch.Export.image.toAsset(image=img, description=f'TESTE_B9_{variante}', assetId=guarda(destino),
                                       region=regiao, crs='EPSG:4326', crsTransform=GRADE['transform'], maxPixels=1e9,
                                       pyramidingPolicy={'.default': 'mean'})

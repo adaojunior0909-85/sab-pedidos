@@ -188,7 +188,20 @@ for ruim, rot in ((dict(bands=[]), 'sem bandas'), ({'bands': [{'id': 'x', 'grid'
 confere(b9.grades_iguais(G_ORIG, b9.grade_de_asset(asset_grade(452, 391))) and not b9.grades_iguais(G_ORIG, b9.grade_de_asset(asset_grade(451, 391))),
         'grades_iguais compara dimensões')
 src_exp, src_conf, src_mont, src_diag = (inspect.getsource(f) for f in (b9.exportar, b9.conferir, b9.montar, b9.diagnostico))
-confere("GRADE['borda']" in src_exp and "GRADE['transform']" in src_exp and 'TRANSFORM' not in src_exp, 'exportar usa a borda e o transform da grade lida')
+confere("regiao_exportacao(GRADE['borda'], GRADE['transform'])" in src_exp and "GRADE['transform']" in src_exp and 'TRANSFORM' not in src_exp
+        and "Rectangle(GRADE['borda']" not in src_exp, 'exportar usa a região recuada (regiao_exportacao) e o transform da grade lida')
+# região recuada: 0,25 pixel para dentro de cada borda; 452 x 391 pelas regras "toca" e "centro dentro"
+import math
+reg = b9.regiao_exportacao(G_ORIG['borda'], G_ORIG['transform'])
+tx = 0.09999847412109375
+confere(all(abs(a - b) < 1e-9 for a, b in zip(reg, [oeste + tx / 4, sul + tx / 4, leste - tx / 4, norte - tx / 4])), 'região de exportação = borda recuada em 0,25 pixel nos 4 lados')
+confere(reg[0] > oeste and reg[1] > sul and reg[2] < leste and reg[3] < norte, 'região de exportação fica estritamente dentro da borda')
+cx0, cx1 = (reg[0] - oeste) / tx, (reg[2] - oeste) / tx
+cy0, cy1 = (norte - reg[3]) / tx, (norte - reg[1]) / tx
+toca = (math.ceil(cx1) - math.floor(cx0), math.ceil(cy1) - math.floor(cy0))
+centro = (math.floor(cx1 + .5) - math.floor(cx0 + .5), math.floor(cy1 + .5) - math.floor(cy0 + .5))
+confere(toca == (452, 391) and centro == (452, 391), f'região recuada dá 452 x 391 pela regra "toca" {toca} e pela "centro" {centro}')
+confere("GRADE['borda']" not in src_exp.replace("regiao_exportacao(GRADE['borda']", ''), 'exportar não usa a borda exata como região')
 confere("GRADE['borda']" in src_conf and "GRADE['transform']" in src_conf, 'conferir (reduceRegion) usa a borda e o transform da grade lida')
 confere('unmask' not in src_mont.split('"""', 2)[2], 'montar: sem unmask (a máscara da origem é mantida)')
 confere('ler_grade(ee, DIAS_USADOS[0])' in inspect.getsource(b9.main) and 'SAB_V1' in inspect.getsource(b9.ler_grade),
