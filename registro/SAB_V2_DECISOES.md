@@ -1,5 +1,10 @@
 # SAB_V2: o que já foi decidido, o que falta decidir e o que espera resultado (base de 07/12/2026, ~02h50 Brasília; atualizado todo dia. Nota de 12/12/2026: as seções antigas abaixo trazem a marca **SUPERADO** onde o que vale hoje está nas linhas datadas do topo e no `estado_sab.py`)
 
+**14/12/2026: DECISÃO DO RESPONSÁVEL: Emenda 8 do D38 (§5, B7), verdade independente e métricas sem margem como leitura, gravada no fim de `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md` (só texto; nada roda nem grava; nenhum código muda).**
+- Autorização: "Pode gravar a Emenda 8 do D38 (§5, B7: verdade independente e métricas sem margem como leitura) como está no rascunho 1 do decisor-sab de 14/12, itens 1 a 8" (responsável, 14/12/2026).
+- Resumo: verdade = GHCNh/REDEMET, SONDA/LABREN/BSRN, GHCN-Daily após pareamento; estações do BR-DWGD excluídas; INMET 2016–2025 só confirma; razão dos desvios, p01 e viés em °C só leitura (sem margem nova); ramo B agora, A depois do D39. Citação corrigida: §5 = L120-141.
+- NÃO decide: a Emenda 9 (degrau de árvores), que segue em rascunho; margens novas (alternativa não escolhida).
+
 **14/12/2026: DECISÃO DO RESPONSÁVEL: Emenda 10 do D38, provisório do SAB_V2 em 2027 (fator C3 da precipitação e k3), gravada no fim de `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md` (só texto; nada roda nem grava; nenhum código muda).**
 - Autorização: "Pode gravar a Emenda 10 do D38 (provisório do V2 em 2027) como está no rascunho 3 do decisor-sab de 14/12, itens 1 a 7" (responsável, 14/12/2026).
 - Resumo: método da V1.9 fica; janela = últimos 5 anos completos na referência (tabela RAZAO_C3 de 2026 repete em 2027 até haver BR-DWGD de 2026); k3 sem referência; ramo B até o D39, depois A; aviso ao usuário; reavaliação em janeiro de 2028.

@@ -603,3 +603,32 @@ Regra 5: fixada antes de rodar; nenhum dado de 2027 existe.
 - **Conflito declarado:** a `REGRA_ANO_CORRENTE_SAB_V2.md` (linha 75) diz que não há regra V1.8/V1.9 para 2027; esta
   emenda cria essa regra só para o SAB_V2. Ainda não existe script do SAB_V2 para 2027 (linha 74): a emenda é
   necessária, mas não basta para haver produto em 01/01/2027.
+
+## Emenda 8 (14/12/2026): §5 (B7), verdade independente e métricas sem margem como leitura
+Autorização: "Pode gravar a Emenda 8 do D38 (§5, B7: verdade independente e métricas sem margem como leitura) como está
+no rascunho 1 do decisor-sab de 14/12, itens 1 a 8" (responsável, 14/12/2026). Só texto; nenhum código muda; nada roda
+nem grava. Regra 5: fixada antes de rodar; nenhum candidato do §5 rodou (busca de "QDM" em resultados, logs e .py: vazia).
+Correção de citação: o §5 vai da linha 120 à 141.
+1. **Verdade.** No lugar das automáticas e convencionais do INMET (§5.2, L129-133), decide a verdade independente da
+   emenda 5 §3.3: GHCNh (7A), e REDEMET só onde faltar aeroporto, para as temperaturas máxima e mínima do ar, a umidade
+   relativa do ar e a velocidade do vento a 2 m (opção (a) do vento); SONDA, LABREN e BSRN para a radiação solar;
+   GHCN-Daily só depois do pareamento. Desvio declarado do §5.2 (REGRA_ANO_CORRENTE, linha 46).
+2. **Exclusão.** Fica fora toda estação que estiver na lista `brdwgd/` do Drive ou que o D39 §2b.2 item 2 parear com o
+   INMET (≤ 1 km e valores idênticos ou r ≥ 0,99). Enquanto a lista não abrir, vale o aviso "pode estar no BR-DWGD".
+3. **INMET.** De 2016 a 2025 entra só como "confirma", com o aviso "dentro do BR-DWGD" (favorece a referência). Em 2026
+   é independente só no tempo.
+4. **Teste 2016–2025 já usado.** A K21 v4 treinou em 1986–2015 e testou em 2016–2025. A frase "anos nunca vistos" do
+   §5.3 passa a levar esse aviso. O veredito exige não haver veto em 2026.
+5. **Razão dos desvios e p01.** Sem margem no §1.2: entram só como **leitura**, na classe 'sem_margem' do `d38.py`
+   (L143-147). Nenhuma margem nova é criada.
+6. **Viés em °C** das variáveis do ar: só leitura.
+7. **Cuidado para o código.** O viés em °C não pode receber o rótulo '|viés| (unidade)': no `d38.py`:34 esse rótulo
+   leva a margem de 0,005 da umidade do solo.
+8. **Referência.** Ramo B agora: quantis contra o BR-DWGD de 1986–2015. Ramo A depois do D39 aprovado: o mesmo desenho,
+   refeito contra o SAB-E, com o ajuste final no período comum mais longo; a troca só pela regra do §1.
+- **Não muda:** candidatos e variáveis (L123-128); ajuste 1986–2015, teste 2016–2025 e 2026 independente; blocos de 2°;
+  bootstrap em blocos com 2.000 sorteios e semente 20261206; Holm por 11 estratos (emenda 5, 7.2); margens do §1.2 e da
+  emenda 1; o §5.4.
+- **Conflitos declarados:** margem em °C para as variáveis do ar em 2026 contraria a escolha (3) de 13/12 e por isso
+  não entra; os 0,2 °C da 3d valem só para o D41. O §5.4 fala em PR no sab-motor, mas o SAB_V1 está travado: a
+  mudança vale só no SAB_V2. O p01 em % do vento perto de 0 m/s infla.
