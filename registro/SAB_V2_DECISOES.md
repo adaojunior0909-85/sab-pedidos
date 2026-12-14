@@ -1,5 +1,11 @@
 # SAB_V2: o que já foi decidido, o que falta decidir e o que espera resultado (base de 07/12/2026, ~02h50 Brasília; atualizado todo dia. Nota de 12/12/2026: as seções antigas abaixo trazem a marca **SUPERADO** onde o que vale hoje está nas linhas datadas do topo e no `estado_sab.py`)
 
+**14/12/2026: DECISÃO DO RESPONSÁVEL: Emenda 10 do D38, provisório do SAB_V2 em 2027 (fator C3 da precipitação e k3), gravada no fim de `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md` (só texto; nada roda nem grava; nenhum código muda).**
+- Autorização: "Pode gravar a Emenda 10 do D38 (provisório do V2 em 2027) como está no rascunho 3 do decisor-sab de 14/12, itens 1 a 7" (responsável, 14/12/2026).
+- Resumo: método da V1.9 fica; janela = últimos 5 anos completos na referência (tabela RAZAO_C3 de 2026 repete em 2027 até haver BR-DWGD de 2026); k3 sem referência; ramo B até o D39, depois A; aviso ao usuário; reavaliação em janeiro de 2028.
+- Conflito declarado: REGRA_ANO_CORRENTE linha 75 (sem regra para 2027) passa a ter regra só no SAB_V2. Não existe script do SAB_V2 para 2027: a emenda não basta para haver produto em 01/01/2027.
+- NÃO decide: as Emendas 8 e 9 (B7 e degrau de árvores), que seguem em rascunho e pedem 'pode' próprio.
+
 **14/12/2026: DECISÃO DO RESPONSÁVEL: escolha 16A (da lista de 13/12 noite): armazenamento B9, teste de gravação de 1 a 3 dias a 16 bits no SAB_SIM, relendo antes a cota do Earth Engine (só texto; nenhuma regra, margem ou classe muda; nada roda nem grava; nenhum código muda).**
 - Autorização: "Pode executar a opção recomendada" (responsável, 14/12/2026), sobre o texto proposto pelo decisor-sab.
 - Origem: escolha de 13/12 à noite, feita ao aceitar a recomendação do decisor-sab (`registro/PASSAGEM_2026-12-13_NOITE.md` §3). As palavras daquele momento não ficaram em arquivo; este "pode" é a confirmação.

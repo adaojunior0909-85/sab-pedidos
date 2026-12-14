@@ -578,3 +578,28 @@ emendas de desvio. Só texto; nenhum código muda; nada roda nem grava.
    aprova nem roda nenhuma etapa; cada uma pede o seu "pode").
 4. **Desvio declarado:** muda o item 11 da emenda 4 e a frase "A ordem do item 11 da emenda 4 não muda" do item 5.3 da
    emenda 5. Escrita depois do quadro do §1 e antes de qualquer caso da fase 2 rodar.
+
+## Emenda 10 (14/12/2026): provisório do SAB_V2 em 2027 (fator da precipitação e k3)
+Autorização: "Pode gravar a Emenda 10 do D38 (provisório do V2 em 2027) como está no rascunho 3 do decisor-sab de
+14/12, itens 1 a 7" (responsável, 14/12/2026). Só texto; nenhum código muda; nada roda nem grava no Earth Engine.
+Regra 5: fixada antes de rodar; nenhum dado de 2027 existe.
+1. **Fica fixo o método da V1.9 gravada:** fator C3 da precipitação por região × mês, limitado a [0,8; 1,5]
+   (`validar_correcao_era5.py`:12, :79, :134-139); Norte e Sudeste com fator 1; expoente: Sul 0, Nordeste 0,5,
+   Centro-Oeste 0,5 (`sim.py`:33-35); interpolação que preserva a média do mês (D28); transição suave de 1° (D26);
+   teto de 1,5 × o maior dia; radiação solar ≤ céu claro.
+2. **Tabela e janela.** A C3 usa a janela Y−5..Y−1. Para 2027 isso pede 2022–2026, mas no ramo B não existe BR-DWGD
+   de 2026. Regra: vale a janela dos **últimos 5 anos completos que existam na referência**. Até isso mudar, a tabela
+   RAZAO_C3 de 2026 (`d26_bordas.py`:15-21) fica igual em 2027.
+3. **k3.** Não precisa de referência: é Σ escoamento ÷ Σ precipitação do ERA5-Land do mês até o dia
+   (`v18_diario.py`:12-13). A E3 segue contra a precipitação entregue (12A).
+4. **Referência:** ramo B até o D39; depois, ramo A: C3 refeito contra o SAB-E 2022–2026 e trocado só pela regra do
+   §1 do D38.
+5. **Sem referência nova:** fica a tabela de 2026, com aviso.
+6. **Aviso ao usuário:** "Dias de 2027: provisório do SAB_V2, calibrado com a tabela de 2026 (BR-DWGD 2021–2025);
+   será trocado pelo definitivo."
+7. **Reavaliação:** em janeiro de 2028 (PERIODOS 3.4), com 2027 contra as automáticas do INMET e a ANA, pelo §1; antes
+   disso, se a referência ganhar o ano de 2026.
+- **Não muda:** a trava do SAB_V1 (31/12/2026); a F2w e o X7reg (B4); a matriz do GFS; nenhuma margem, métrica ou classe.
+- **Conflito declarado:** a `REGRA_ANO_CORRENTE_SAB_V2.md` (linha 75) diz que não há regra V1.8/V1.9 para 2027; esta
+  emenda cria essa regra só para o SAB_V2. Ainda não existe script do SAB_V2 para 2027 (linha 74): a emenda é
+  necessária, mas não basta para haver produto em 01/01/2027.
