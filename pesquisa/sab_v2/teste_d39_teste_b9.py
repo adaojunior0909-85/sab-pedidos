@@ -134,14 +134,30 @@ def tipo_real(n):   # como o Earth Engine devolve: 'INT' e o intervalo do tipo
 
 tipos = {n: tipo_real(n) for n in nomes}
 esc = {v[0]: v[3] for v in b9.VARS}
-bom = dict(n_bandas=8, nomes=nomes, tipos_por_banda=tipos, erro_por_var={k: e / 2 for k, e in esc.items()}, cortados=0, mascara_igual=True, px=(394, 394))
+# grade real do SAB_V1 (lida em 14/12 no Code Editor): 452 x 391, pixel 0,0999985°, oeste -74,0, norte 5,3
+AF = dict(scaleX=0.09999847412109375, scaleY=-0.09999847412109375, translateX=-74.0, translateY=5.300001621246338)
+def asset_grade(w, h, **mudar):
+    return {'bands': [{'id': 'x', 'grid': {'dimensions': {'width': w, 'height': h}, 'affineTransform': dict(AF, **mudar)}}]}
+G_ORIG = b9.grade_de_asset(asset_grade(452, 391))
+bom = dict(n_bandas=8, nomes=nomes, tipos_por_banda=tipos, erro_por_var={k: e / 2 for k, e in esc.items()}, cortados=0, mascara_igual=True,
+           grade_origem=G_ORIG, grade_gravada=b9.grade_de_asset(asset_grade(452, 391)))
 confere(b9.veredito(bom, 8, nomes, esc, True)[0], 'veredito: caso bom passa (tipo no formato real INT)')
 for campo, valor, rot in (('cortados', 3, 'pixels cortados'), ('mascara_igual', False, 'máscara diferente'),
                           ('n_bandas', 7, 'bandas faltando'), ('erro_por_var', {k: e for k, e in esc.items()}, 'erro de 1 escala')):
     ruim = dict(bom, **{campo: valor})
     confere(not b9.veredito(ruim, 8, nomes, esc, True)[0], f'veredito: {rot} reprova')
 confere(not b9.veredito(dict(bom, erro_por_var={}), 8, nomes, esc, True)[0], 'veredito: erro não medido reprova')
-confere(not b9.veredito(dict(bom, px=(395, 394)), 8, nomes, esc, True)[0], 'veredito: grade 395 x 394 reprova')
+confere(not b9.veredito(dict(bom, grade_gravada=b9.grade_de_asset(asset_grade(394, 393))), 8, nomes, esc, True)[0],
+        'veredito: grade gravada 394 x 393 (a do B9 que falhou) contra a origem 452 x 391 reprova')
+confere(not b9.veredito(dict(bom, grade_gravada=b9.grade_de_asset(asset_grade(452, 392))), 8, nomes, esc, True)[0], 'veredito: 1 linha a mais reprova')
+confere(not b9.veredito(dict(bom, grade_gravada=b9.grade_de_asset(asset_grade(452, 391, translateX=-73.9))), 8, nomes, esc, True)[0],
+        'veredito: mesma dimensão com canto deslocado de 1 pixel reprova (compara o affineTransform)')
+confere(not b9.veredito(dict(bom, grade_gravada=None), 8, nomes, esc, True)[0], 'veredito: grade gravada não lida reprova')
+confere(not b9.veredito(dict(bom, grade_origem=None), 8, nomes, esc, True)[0], 'veredito: grade da origem não lida reprova')
+confere(b9.veredito(dict(bom, grade_origem=b9.grade_de_asset(asset_grade(394, 394)), grade_gravada=b9.grade_de_asset(asset_grade(394, 394))),
+                    8, nomes, esc, True)[0], 'veredito: não há 394 x 394 fixo; vale a grade lida (qualquer tamanho igual passa)')
+confere('N_PIXELS' not in open(os.path.join(AQUI, 'd39_teste_b9.py'), encoding='utf-8').read().split('def veredito')[1].split('# ---- Earth Engine')[0],
+        'veredito: sem 394 fixo')
 troc = dict(tipos, pr_20260101=('INT', -32768, 32767), tasmax_20260101=('INT', 0, 65535))
 confere(not b9.veredito(dict(bom, tipos_por_banda=troc), 8, nomes, esc, True)[0], 'veredito: tipo trocado (int16 no lugar de uint16 e o inverso) reprova')
 confere(not b9.veredito(dict(bom, tipos_por_banda=dict(tipos, pr_20260101=('FLOAT', 0, 1))), 8, nomes, esc, True)[0], 'veredito: banda float reprova no 16 bits')
@@ -152,25 +168,81 @@ confere(b9.dec_br(117.05, 3) == '117,050' and b9.dec_br(1234.5, 3) == '1.234,500
 confere(b9.txt_cota(28603, 117.05e9) == '28.603 assets; 117,050 GB' and b9.txt_cota(28603, None) == '28.603 assets; bytes indisponíveis',
         'texto da cota: ordem certa e o número de assets não some se os bytes falham')
 
-# 9. grade: a região da exportação fica 0,25 pixel para dentro de cada borda da grade 394 x 394; as medições usam a BORDA exata
-t = abs(b9.TRANSFORM[0])
-larg = (b9.REGIAO[2] - b9.REGIAO[0]) / t
-alt = (b9.REGIAO[3] - b9.REGIAO[1]) / abs(b9.TRANSFORM[4])
-confere(abs(larg - 393.5) < 1e-6 and abs(alt - 393.5) < 1e-6, f'região = {larg:.4f} x {alt:.4f} pixels (393,5 = grade menos meio pixel)')
-oeste, norte = b9.TRANSFORM[2], b9.TRANSFORM[5]
-leste, sul = oeste + 394 * t, norte - 394 * abs(b9.TRANSFORM[4])
-confere(all(abs(d - t / 4) < 1e-9 for d in (b9.REGIAO[0] - oeste, b9.REGIAO[1] - sul, leste - b9.REGIAO[2], norte - b9.REGIAO[3])),
-        'região a 0,25 pixel de cada uma das 4 bordas')
-cx = [oeste + (i + 0.5) * t for i in range(394)]
-cy = [norte - (j + 0.5) * t for j in range(394)]
-confere(all(b9.REGIAO[0] < x < b9.REGIAO[2] for x in cx) and all(b9.REGIAO[1] < y < b9.REGIAO[3] for y in cy),
-        'os 394 x 394 centros de pixel estão estritamente dentro da região')
-confere(all(abs(a - b) < 1e-9 for a, b in zip(b9.BORDA, [oeste, sul, leste, norte])), 'BORDA = borda exata da grade 394 x 394')
-# a exportação usa REGIAO e as medições (conferir) usam BORDA
+# 9. grade lida da origem (3ª versão, 14/12): nada de 394 x 394 fixo; borda, transform e exportação saem da grade lida
 import inspect
-src_exp, src_conf = inspect.getsource(b9.exportar), inspect.getsource(b9.conferir)
-confere('Rectangle(REGIAO,' in src_exp and 'BORDA' not in src_exp, 'exportar usa REGIAO (0,25 pixel para dentro)')
-confere('Rectangle(BORDA,' in src_conf and 'REGIAO' not in src_conf, 'conferir (reduceRegion) usa a BORDA exata')
+src = open(os.path.join(AQUI, 'd39_teste_b9.py'), encoding='utf-8').read()
+confere(not re.search(r'\b394\b', re.sub(r'#.*', '', src)), 'código sem o número 394 (só comentários o citam)')
+confere(not hasattr(b9, 'N_PIXELS') and not hasattr(b9, 'TRANSFORM') and not hasattr(b9, 'BORDA'), 'sem N_PIXELS, TRANSFORM nem BORDA fixos no módulo')
+confere(G_ORIG['largura'] == 452 and G_ORIG['altura'] == 391, 'grade_de_asset lê 452 x 391')
+confere(G_ORIG['transform'] == [0.09999847412109375, 0.0, -74.0, 0.0, -0.09999847412109375, 5.300001621246338], 'grade_de_asset monta o transform [escalaX, 0, oeste, 0, escalaY, norte] (cisalhamento ausente = 0)')
+oeste, sul, leste, norte = G_ORIG['borda']
+confere(abs(oeste + 74.0) < 1e-12 and abs(norte - 5.300001621246338) < 1e-12 and abs((leste - oeste) / 0.09999847412109375 - 452) < 1e-9
+        and abs((norte - sul) / 0.09999847412109375 - 391) < 1e-9, f'borda = 452 x 391 pixels exatos ({leste:.4f}, {sul:.4f})')
+for ruim, rot in ((dict(bands=[]), 'sem bandas'), ({'bands': [{'id': 'x', 'grid': {'dimensions': {'width': 0, 'height': 5}, 'affineTransform': AF}}]}, 'largura 0'),
+                  ({'bands': [{'id': 'x', 'grid': {'dimensions': {'width': 5, 'height': 5}}}]}, 'sem affineTransform')):
+    try:
+        b9.grade_de_asset(ruim)
+        confere(False, f'grade_de_asset deveria recusar ({rot})')
+    except ValueError:
+        confere(True, f'grade_de_asset recusa asset {rot}')
+confere(b9.grades_iguais(G_ORIG, b9.grade_de_asset(asset_grade(452, 391))) and not b9.grades_iguais(G_ORIG, b9.grade_de_asset(asset_grade(451, 391))),
+        'grades_iguais compara dimensões')
+src_exp, src_conf, src_mont, src_diag = (inspect.getsource(f) for f in (b9.exportar, b9.conferir, b9.montar, b9.diagnostico))
+confere("GRADE['borda']" in src_exp and "GRADE['transform']" in src_exp and 'TRANSFORM' not in src_exp, 'exportar usa a borda e o transform da grade lida')
+confere("GRADE['borda']" in src_conf and "GRADE['transform']" in src_conf, 'conferir (reduceRegion) usa a borda e o transform da grade lida')
+confere('unmask' not in src_mont.split('"""', 2)[2], 'montar: sem unmask (a máscara da origem é mantida)')
+confere('ler_grade(ee, DIAS_USADOS[0])' in inspect.getsource(b9.main) and 'SAB_V1' in inspect.getsource(b9.ler_grade),
+        'main lê a grade de SAB_V1/SAB_<dia 1> antes de exportar')
+
+# 9b. diagnóstico: as 4 faixas de borda cobrem exatamente 1 pixel de cada lado da grade lida
+b9.GRADE = G_ORIG
+t = 0.09999847412109375
+lb = b9.linhas_borda()
+confere(set(lb) == {'oeste', 'leste', 'norte', 'sul'}, 'diagnóstico: 4 bordas (oeste, leste, norte, sul)')
+confere(abs((lb['oeste'][2] - lb['oeste'][0]) - t) < 1e-9 and abs((lb['norte'][3] - lb['norte'][1]) - t) < 1e-9
+        and abs((lb['leste'][2] - lb['leste'][0]) - t) < 1e-9 and abs((lb['sul'][3] - lb['sul'][1]) - t) < 1e-9, 'diagnóstico: cada faixa tem 1 pixel de espessura')
+confere(lb['oeste'][0] == oeste and lb['leste'][2] == leste and lb['norte'][3] == norte and lb['sul'][1] == sul, 'diagnóstico: cada faixa encosta na borda da grade lida')
+c_diag = dict(dif_mascara={'pr_20260101': (70797.0, 70798.0)},
+              soma_mascara={'pr_20260101': (70797.0, 70798.0), 'tasmax_20260101': (70797.0, 70797.0)},
+              diag={'grade_origem': ({'width': 452, 'height': 391}, G_ORIG['transform']),
+                    'grade_gravada': ({'width': 452, 'height': 391}, G_ORIG['transform']),
+                    'bordas': {'oeste': (10.0, 10.0), 'leste': (0.0, None), 'norte': (None, None), 'sul': (3.0, 2.5)}})
+txt = '\n'.join(b9.texto_diagnostico(c_diag))
+confere('Grade da origem' in txt and 'Grade da gravada' in txt and 'affineTransform' in txt, 'diagnóstico: LOG traz a grade (dimensões e affineTransform) da origem e da gravada')
+confere('1 banda(s)' in txt and 'pr_20260101 70797 → 70798 (+1)' in txt, 'diagnóstico: LOG traz as bandas que diferem pela parte inteira, com a diferença')
+confere('Soma de máscara de todas as bandas' in txt and 'tasmax_20260101 70797 → 70797 (+0)' in txt, 'diagnóstico: LOG traz a soma de máscara de TODAS as bandas (também as iguais)')
+confere(all(f'borda {l}' in txt for l in ('oeste', 'leste', 'norte', 'sul')), 'diagnóstico: LOG traz os pixels válidos nas 4 bordas')
+confere('0 banda(s)' in '\n'.join(b9.texto_diagnostico(dict(dif_mascara={}, diag={}))), 'diagnóstico: sem diferença, diz 0 bandas')
+confere('não lida' in '\n'.join(b9.texto_diagnostico(dict(dif_mascara={}, diag={'erro_grade': 'x', 'erro_bordas': 'y'}))),
+        'diagnóstico: erro ao ler vira texto, não derruba')
+
+# 9c. máscara comparada com int() (régua do commit 0cb43d8, regra 5) e LOG coerente com o critério
+confere(int(70797.9) != int(70798.0) and int(70797.6) == int(70797.0), 'máscara: int() como no 0cb43d8')
+confere('int(v0.get(n)' in src_conf and 'round(v0.get(n)' not in src_conf, 'conferir usa int() na máscara (não round())')
+confere('int(v[0]) != int(v[1])' in src_conf and 'round(v[0])' not in src_conf, 'conferir: dif_mascara usa o mesmo critério (int) de mascara_igual, sem contradição no LOG')
+confere('soma_mascara' in src_conf and 'diagnostico(' in src_conf, 'conferir devolve a soma de máscara de todas as bandas e o diagnóstico')
+
+# 9d. diagnostico() com Earth Engine falso que falha: nunca derruba, vira texto
+class EEQuebrado:
+    class EEException(Exception):
+        pass
+    data = None
+    def __getattr__(self, n):
+        raise RuntimeError('Earth Engine indisponível (falso)')
+d = b9.diagnostico(EEQuebrado(), 'x', asset_grade(452, 391), None, None, ['pr_20260101'], {})
+confere('erro_bordas' in d and 'Earth Engine indisponível' in d['erro_bordas'], 'diagnostico: Earth Engine falhando vira texto em erro_bordas (não levanta)')
+confere('grade_origem' in d and 'grade_gravada' in d, 'diagnostico: a grade (origem e gravada) sai mesmo com o Earth Engine falhando nas bordas')
+d2 = b9.diagnostico(EEQuebrado(), 'x', {'bands': []}, None, None, ['pr_20260101'], {})
+confere('erro_grade' in d2 and 'grade_origem' not in d2, 'diagnostico: asset gravado sem grade vira erro_grade (não levanta)')
+# ler_grade usa o caminho SAB_V1/SAB_<dia 1>
+pedidos = []
+class EELeitor:
+    class _D:
+        def getAsset(self, i):
+            pedidos.append(i)
+            return asset_grade(452, 391)
+    data = _D()
+confere(b9.ler_grade(EELeitor(), '2026_01_01')['largura'] == 452 and pedidos == [f'{b9.SAB_V1}/SAB_2026_01_01'], 'ler_grade lê SAB_V1/SAB_<dia 1>')
 
 # 10. main() com Earth Engine falso: ordem cota, grava, cota, apaga, cota; saída 1 na falha; só 16 bits sem B9_FLOAT32
 import io
@@ -178,16 +250,21 @@ import types
 import contextlib
 
 
+LER_GRADE_REAL = b9.ler_grade
+
+
 def rodar_main(estado_export, float32=False, ok_veredito=True):
     chamadas = []
     sys.modules['ee'] = types.ModuleType('ee')
     sys.modules['escoamento_camels'] = types.ModuleType('escoamento_camels')
     b9.cota = lambda ee: (chamadas.append('cota'), (28603, 117050000000))[1]
+    b9.ler_grade = lambda ee, dia: (chamadas.append('grade_' + dia), G_ORIG)[1]
     b9.montar = lambda ee, dias, inteiro: (chamadas.append('montar_' + ('16' if inteiro else '32')), ('o', 'i', [b9.nome_banda(v[0], dias[0]) for v in b9.VARS], None))[1]
     b9.exportar = lambda ee, img, destino, variante: (chamadas.append('grava_' + variante), {'state': estado_export, 'final': True})[1]
     b9.apagar = lambda ee, destino: (chamadas.append('apaga'), 'apagado e conferido')[1]
     nm = [b9.nome_banda(v[0], '2026_01_01') for v in b9.VARS]
     b9.conferir = lambda *a: dict(bom, nomes=nm, tipos_por_banda={n: tipo_real(n) for n in nm}, size=1000, n_validos=10,
+                                  px=(452, 391), dif_mascara={}, soma_mascara={nm[0]: (5.0, 5.0)}, diag=c_diag['diag'],
                                   cortados=0 if ok_veredito else 5,
                                   erro_por_var=bom['erro_por_var'] if a[5] else {k: 0.0 for k in esc})
     os.environ['B9_DIAS'] = '1'
@@ -203,9 +280,44 @@ def rodar_main(estado_export, float32=False, ok_veredito=True):
 
 
 ch, cod = rodar_main('COMPLETED')
-confere(cod == 0 and [c for c in ch if c != 'montar_16'] == ['cota', 'apaga', 'apaga', 'grava_16BITS', 'cota', 'apaga', 'cota'],
+confere(cod == 0 and [c for c in ch if c != 'montar_16'] == ['cota', 'grade_2026_01_01', 'apaga', 'apaga', 'grava_16BITS', 'cota', 'apaga', 'cota'],
         f'main: ordem cota, limpeza, grava, cota com asset, apaga, cota; saída 0 ({ch}, código {cod})')
 confere('grava_FLOAT32' not in ch, 'main: sem B9_FLOAT32 não grava float32')
+rel = open(b9.SAIDA, encoding='utf-8').read()
+confere('452 x 391' in rel and 'Grade da origem' in rel and 'Soma de máscara de todas as bandas' in rel and 'borda oeste' in rel,
+        'main: o TESTE_B9.md traz a grade lida, o diagnóstico (grade, soma de máscara de todas as bandas, bordas)')
+confere('PASSOU' in rel and 'NÃO PASSOU' not in rel, 'main: o veredito do caso bom é PASSOU (ignora diag e dif_mascara)')
+# o diagnóstico nunca reprova: dif_mascara não vazia com mascara_igual verdadeiro e o erro de leitura da grade não mudam o veredito
+ok_a = b9.veredito(dict(bom, dif_mascara={'x': (1, 2)}, diag={'erro_grade': 'x'}), 8, nomes, esc, True)[0]
+confere(ok_a, 'veredito ignora diag e dif_mascara (só mascara_igual decide)')
+# main com a grade que não lê: ler_grade REAL, Earth Engine falso cujo getAsset falha em SAB_V1/SAB_<dia 1>
+sys.modules['ee'] = types.ModuleType('ee')
+sys.modules['escoamento_camels'] = types.ModuleType('escoamento_camels')
+reg = []
+class _DQuebrada:
+    def getAsset(self, i):
+        reg.append('getAsset ' + i)
+        raise RuntimeError('asset não lido (falso)')
+sys.modules['ee'].data = _DQuebrada()
+b9.ler_grade = LER_GRADE_REAL
+b9.cota = lambda ee: (reg.append('cota'), (28603, 117050000000))[1]
+b9.montar = lambda *a: (reg.append('montar'), None)[1]
+b9.exportar = lambda *a: (reg.append('exportar'), None)[1]
+b9.apagar = lambda ee, d: (reg.append('apagar'), 'x')[1]
+b9.conferir = lambda *a: (reg.append('conferir'), None)[1]
+os.environ['B9_DIAS'] = '1'
+os.environ['B9_FLOAT32'] = '0'
+b9.SAIDA = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'TESTE_B9_sintetico_sem_grade.md')
+cod_sg = 0
+with contextlib.redirect_stdout(io.StringIO()):
+    try:
+        b9.main()
+    except SystemExit as e:
+        cod_sg = e.code
+confere(cod_sg == 1, 'main: sem conseguir ler a grade da origem sai com código 1')
+confere(reg.count('getAsset ' + f'{b9.SAB_V1}/SAB_2026_01_01') == 1, f'main: o ler_grade real pediu SAB_V1/SAB_<dia 1> ({reg})')
+confere(not any(x in reg for x in ('montar', 'exportar', 'apagar', 'conferir')), f'main: sem a grade, montar, exportar, apagar e conferir não foram chamados ({reg})')
+confere('ERRO geral' in open(b9.SAIDA, encoding='utf-8').read(), 'main: o relatório registra o erro de leitura da grade')
 ch, cod = rodar_main('FAILED')
 confere(cod == 1 and 'apaga' in ch, f'main: exportação FAILED sai com código 1 e ainda apaga (código {cod})')
 ch, cod = rodar_main('COMPLETED', ok_veredito=False)

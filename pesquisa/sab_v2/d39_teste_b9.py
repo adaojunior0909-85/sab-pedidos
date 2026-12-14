@@ -1,17 +1,22 @@
 # [14/12/2026] SAB_V2, B9, escolha 16A (responsável, 14/12/2026): teste de gravação de 1 a 3 dias a 16 bits com escala
 # no SAB_SIM, para medir o sizeBytes e a cota antes de escolher o formato (rodada única, etapa 1 da R1).
-# ESTE ARQUIVO SÓ FOI ESCRITO. Não foi rodado, não está na fila e não gravou nada. Rodar pede "pode gravar" próprio
-# (regra 3) e entrada na fila (outro "pode"). Escala, tipo e faixa vêm de pesquisa/resultados_d39/ESCALA_INTEIRO.md §3.1.
+# Tarefa `d39_teste_b9` da fila (so_disparo): rodar pede "pode gravar" próprio (regra 3) e disparo (outro "pode").
+# Já rodou em 14/12 (6 tentativas, NÃO PASSOU: grade 394 x 393 e máscara diferente; asset apagado, cota +0). A causa era a
+# premissa de grade: a grade real do SAB_V1 é 452 x 391 (não 394 x 394). Esta 3ª versão LÊ a grade de SAB_V1/SAB_<dia 1>
+# (dimensões e affineTransform) e usa essa mesma grade na exportação e nas medições. Escala, tipo e faixa vêm de
+# pesquisa/resultados_d39/ESCALA_INTEIRO.md §3.1.
 #
 # O que faz, em ordem:
+#   0. Lê a grade (dimensões e affineTransform) de SAB_V1/SAB_<dia 1>: é a grade da exportação e das medições.
 #   1. Lê a cota do projeto (getAssetRootQuota) ANTES.
 #   2. Apaga, se existir e for marcado deste teste, o asset de teste de uma rodada anterior que tenha sobrado.
-#   3. LÊ (só leitura) de 1 a B9_DIAS dias (padrão 3) do SAB_V1, as 8 variáveis da fase 1, na grade INTEIRA (394 x 394):
-#      o sizeBytes só diz algo sobre a cota se a área for a do SAB_V2.
+#   3. LÊ (só leitura) de 1 a B9_DIAS dias (padrão 3) do SAB_V1, as 8 variáveis da fase 1, na grade INTEIRA lida da origem
+#      (452 x 391): o sizeBytes só diz algo sobre a cota se a área for a do SAB_V2.
 #   4. Monta UMA imagem com (8 x dias) bandas, nome <curto>_AAAAMMDD, cada banda arredondada (round) e só depois
 #      cortada na faixa (clamp), em uint16 ou int16 com a escala do §3.1; guarda escala e unidade como propriedades.
-#   5. Grava como SAB_SIM/TESTE_B9_16BITS e confere: bandas, tipos, sizeBytes, erro de ida e volta (no máximo meia escala),
-#      pixels cortados pelo clamp (deve ser 0), máscara igual à da origem.
+#   5. Grava como SAB_SIM/TESTE_B9_16BITS e confere: bandas, tipos, grade gravada = grade lida da origem, sizeBytes, erro de
+#      ida e volta (no máximo meia escala), pixels cortados pelo clamp (deve ser 0), máscara igual à da origem. O LOG traz a
+#      soma de máscara de TODAS as bandas (origem → gravada) e os pixels válidos nas 4 bordas (diagnóstico; nunca reprova).
 #   6. Lê a cota DEPOIS e APAGA o asset de teste; confere que sumiu e lê a cota de novo.
 #   Só se B9_FLOAT32=1 (decisão do responsável, ainda aberta): repete 4 a 6 com as mesmas bandas em float32, como controle
 #   do tamanho (SAB_SIM/TESTE_B9_FLOAT32). Sem essa variável, só o 16 bits.
@@ -32,15 +37,39 @@ ASSET_16 = PREFIXO + '16BITS'
 ASSET_32 = PREFIXO + 'FLOAT32'
 MARCA = 'd39_teste_b9'
 SAIDA = os.path.join(RAIZ_REPO, 'pesquisa', 'resultados_d39', 'TESTE_B9.md')
-# grade do SAB (a mesma do d39_teste_bandas.py): 394 x 394 pixels de 0,1°
-TRANSFORM = [0.09999847412109375, 0, -73.9000015258789, 0, -0.09999847412109375, 5.400000095367432]
-N_PIXELS = 394
-# [14/12/2026, após a falha do 1º disparo: a grade gravada saiu 394 x 393] A região da EXPORTAÇÃO não pode cair sobre as bordas
-# exatas da grade (a última linha se perdeu) nem sobre o centro dos pixels de borda (empate). Fica 0,25 pixel para dentro de cada
-# lado. As MEDIÇÕES (reduceRegion) usam a BORDA exata da grade: região encolhida daria peso parcial aos pixels de borda.
-_T = 0.09999847412109375
-BORDA = [-73.9000015258789, 5.400000095367432 - _T * N_PIXELS, -73.9000015258789 + _T * N_PIXELS, 5.400000095367432]  # oeste, sul, leste, norte
-REGIAO = [BORDA[0] + _T / 4, BORDA[1] + _T / 4, BORDA[2] - _T / 4, BORDA[3] - _T / 4]
+# [14/12/2026, 3ª versão, correção de PREMISSA (regra 5: erro, cortes e demais critérios NÃO mudam)] A grade NÃO é fixa em
+# 394 x 394 (premissa errada das versões anteriores): lida do asset de origem em main(), por ler_grade(). Conferido em
+# 14/12 no Code Editor: SAB_V1 de 1961 a 2026 (195 imagens) tem a mesma grade, 452 x 391, pixel 0,0999985°, oeste -74,0, norte 5,3.
+GRADE = None   # dict(largura, altura, transform, borda); preenchido em main()
+
+
+def borda_da_grade(w, h, t):
+    """[oeste, sul, leste, norte] de uma grade de w x h pixels com affine t = [escalaX, cisX, oeste, cisY, escalaY, norte]."""
+    return [t[2], t[5] + h * t[4], t[2] + w * t[0], t[5]]
+
+
+def grade_de_asset(ass):
+    """Grade (dimensões e affineTransform) da 1ª banda de um asset lido por ee.data.getAsset. Função pura. Zero some do JSON
+    do Earth Engine, por isso cisalhamento e translação ausentes valem 0; sem dimensões ou escala, recusa."""
+    g = ((ass.get('bands') or [{}])[0].get('grid')) or {}
+    dim, af = g.get('dimensions') or {}, g.get('affineTransform') or {}
+    if not dim.get('width') or not dim.get('height') or not af.get('scaleX') or not af.get('scaleY'):
+        raise ValueError(f'grade não lida do asset: {g}')
+    w, h = int(dim['width']), int(dim['height'])
+    t = [float(af['scaleX']), float(af.get('shearX', 0)), float(af.get('translateX', 0)),
+         float(af.get('shearY', 0)), float(af['scaleY']), float(af.get('translateY', 0))]
+    return {'largura': w, 'altura': h, 'transform': t, 'borda': borda_da_grade(w, h, t)}
+
+
+def grades_iguais(a, b, tol=1e-9):
+    return (a['largura'], a['altura']) == (b['largura'], b['altura']) and \
+        all(abs(x - y) <= tol for x, y in zip(a['transform'], b['transform']))
+
+
+def ler_grade(ee, dia):
+    return grade_de_asset(ee.data.getAsset(f'{SAB_V1}/SAB_{dia}'))
+
+
 PRIMEIRO_DIA = '2026-01-01'       # SAB_V1 de 2026 (V1.9); 1 a 3 dias seguidos a partir daqui
 MAX_DIAS = 3
 # nome curto do V2, banda do SAB_V1, tipo, escala, faixa válida (ESCALA_INTEIRO.md §3.1)
@@ -105,8 +134,12 @@ def veredito(c, n_esperado, nomes_esperados, escalas, inteiro):
         motivos.append(f'bandas {c["n_bandas"]} de {n_esperado}')
     if c['nomes'] != nomes_esperados:
         motivos.append('nomes ou ordem diferentes')
-    if tuple(c.get('px', (N_PIXELS, N_PIXELS))) != (N_PIXELS, N_PIXELS):
-        motivos.append(f'grade {c["px"]} em vez de {N_PIXELS} x {N_PIXELS}')
+    go, gg = c.get('grade_origem'), c.get('grade_gravada')
+    if not go or not gg:
+        motivos.append('grade da origem ou da gravada não lida')
+    elif not grades_iguais(go, gg):
+        motivos.append(f'grade gravada {gg["largura"]} x {gg["altura"]} {gg["transform"]} diferente da lida da origem '
+                       f'{go["largura"]} x {go["altura"]} {go["transform"]}')
     if inteiro:
         # o Earth Engine devolve 'INT' em maiúsculas; uint16 tem máximo 65535, int16 tem máximo 32767
         for n, (tipo, lo, hi) in c['tipos_por_banda'].items():
@@ -157,7 +190,8 @@ def cota(ee):
 
 
 def montar(ee, dias, inteiro):
-    """Devolve (imagem original em float, imagem a gravar, nomes, bandas cortadas). Máscara mantida; nada de unmask()."""
+    """Devolve (imagem original em float, imagem a gravar, nomes, bandas cortadas). Sem unmask: a máscara da origem é mantida
+    e a região de exportação e de medição é a grade lida da própria origem."""
     orig, cod, nomes, cortes = [], [], [], []
     for dia in dias:
         img = ee.Image(f'{SAB_V1}/SAB_{dia}')
@@ -186,9 +220,9 @@ def montar(ee, dias, inteiro):
 
 
 def exportar(ee, img, destino, variante):
-    regiao = ee.Geometry.Rectangle(REGIAO, 'EPSG:4326', False)
+    regiao = ee.Geometry.Rectangle(GRADE['borda'], 'EPSG:4326', False)
     t = ee.batch.Export.image.toAsset(image=img, description=f'TESTE_B9_{variante}', assetId=guarda(destino),
-                                      region=regiao, crs='EPSG:4326', crsTransform=TRANSFORM, maxPixels=1e9,
+                                      region=regiao, crs='EPSG:4326', crsTransform=GRADE['transform'], maxPixels=1e9,
                                       pyramidingPolicy={'.default': 'mean'})
     t.start()
     inicio = time.time()
@@ -217,6 +251,61 @@ def exportar(ee, img, destino, variante):
     return {'state': f'{motivo}; cancelada sem estado final em 10 min', 'final': False}
 
 
+def linhas_borda(grade=None):
+    """Quatro faixas de 1 pixel, uma em cada borda da grade (oeste, leste, norte, sul): [oeste, sul, leste, norte]."""
+    g = grade or GRADE
+    w, s_, e, n = g['borda']
+    tx, ty = abs(g['transform'][0]), abs(g['transform'][4])
+    return {'oeste': [w, s_, w + tx, n], 'leste': [e - tx, s_, e, n], 'norte': [w, n - ty, e, n], 'sul': [w, s_, e, s_ + ty]}
+
+
+def diagnostico(ee, destino, a, orig, gravada, nomes, kw):
+    """Só para o LOG (nunca reprova): grade da origem e do asset gravado e pixels válidos nas 4 bordas, origem × gravada.
+    Qualquer erro vira texto; o diagnóstico não derruba o teste."""
+    d = {}
+    try:
+        for rot, g in (('origem', GRADE), ('gravada', grade_de_asset(a))):
+            d[f'grade_{rot}'] = ({'width': g['largura'], 'height': g['altura']}, g['transform'])
+    except Exception as e:  # noqa: BLE001
+        d['erro_grade'] = f'{type(e).__name__}: {e}'
+    try:
+        banda = nomes[0]
+        d['bordas'] = {}
+        for lado, ret in linhas_borda().items():
+            k2 = dict(kw, geometry=ee.Geometry.Rectangle(ret, 'EPSG:4326', False))
+            o = orig.select([banda]).mask().reduceRegion(ee.Reducer.sum(), **k2).getInfo().get(banda)
+            g_ = gravada.select([banda]).mask().reduceRegion(ee.Reducer.sum(), **k2).getInfo().get(banda)
+            d['bordas'][lado] = (o, g_)
+    except Exception as e:  # noqa: BLE001
+        d['erro_bordas'] = f'{type(e).__name__}: {e}'
+    return d
+
+
+def texto_diagnostico(c):
+    """Linhas do LOG com o diagnóstico (função pura, testada sem Earth Engine)."""
+    d = c.get('diag') or {}
+    L = []
+    for rot in ('origem', 'gravada'):
+        if f'grade_{rot}' in d:
+            dim, af = d[f'grade_{rot}']
+            L.append(f'- Grade da {rot}: dimensões {dim}; affineTransform {af}')
+    if 'erro_grade' in d:
+        L.append(f'- Grade: não lida ({d["erro_grade"]})')
+    dm = c.get('dif_mascara') or {}
+    L.append(f'- Máscara: {len(dm)} banda(s) com soma de pixels válidos diferente pela parte inteira (origem → gravada)' +
+             (': ' + ', '.join(f'{n} {o:g} → {g:g} ({g - o:+g})' for n, (o, g) in sorted(dm.items())) if dm else ''))
+    sm = c.get('soma_mascara') or {}
+    if sm:
+        L.append('- Soma de máscara de todas as bandas (origem → gravada, diferença): ' +
+                 '; '.join(f'{n} {o:g} → {g:g} ({g - o:+g})' for n, (o, g) in sorted(sm.items())))
+    for lado, (o, g) in (d.get('bordas') or {}).items():
+        L.append(f'- Pixels válidos na borda {lado} (1ª banda): origem {o if o is None else format(o, "g")} → gravada '
+                 f'{g if g is None else format(g, "g")}')
+    if 'erro_bordas' in d:
+        L.append(f'- Bordas: não lidas ({d["erro_bordas"]})')
+    return L
+
+
 def conferir(ee, destino, orig, cortes, nomes, inteiro):
     a = ee.data.getAsset(destino)
     bandas = a.get('bands') or []
@@ -229,8 +318,8 @@ def conferir(ee, destino, orig, cortes, nomes, inteiro):
     esc = {nome_banda(c, d): (e if inteiro else 1.0) for d in DIAS_USADOS for c, _, _, e, _, _ in VARS}
     escalas = ee.Image.constant([esc[n] for n in nomes]).rename(nomes)
     erro = gravada.select(nomes).toFloat().multiply(escalas).subtract(orig.select(nomes)).abs()
-    regiao = ee.Geometry.Rectangle(BORDA, 'EPSG:4326', False)
-    kw = dict(geometry=regiao, crs='EPSG:4326', crsTransform=TRANSFORM, maxPixels=1e9)
+    regiao = ee.Geometry.Rectangle(GRADE['borda'], 'EPSG:4326', False)
+    kw = dict(geometry=regiao, crs='EPSG:4326', crsTransform=GRADE['transform'], maxPixels=1e9)
     mx = erro.reduceRegion(ee.Reducer.max(), **kw).getInfo()
     por_var = {}
     for n, v in mx.items():
@@ -244,13 +333,20 @@ def conferir(ee, destino, orig, cortes, nomes, inteiro):
     # máscara: pixels válidos da origem e da gravada, banda a banda (soma de máscaras)
     v0 = orig.select(nomes).mask().reduceRegion(ee.Reducer.sum(), **kw).getInfo()
     v1 = gravada.select(nomes).mask().reduceRegion(ee.Reducer.sum(), **kw).getInfo()
-    mascara_igual = all(int(v0.get(n) or 0) == int(v1.get(n) or 0) for n in nomes)
+    mascara_igual = all(int(v0.get(n) or 0) == int(v1.get(n) or 0) for n in nomes)   # int(), como no commit 0cb43d8 (regra 5)
     n_validos = sum(int(v or 0) for v in v0.values())
-    dim = ((bandas[0].get('grid') or {}).get('dimensions') or {}) if bandas else {}
+    soma_mascara = {n: (v0.get(n) or 0, v1.get(n) or 0) for n in nomes}
+    dif_mascara = {n: v for n, v in soma_mascara.items() if int(v[0]) != int(v[1])}   # mesmo critério (int) de mascara_igual
+    try:
+        grade_gravada = grade_de_asset(a)
+    except ValueError:
+        grade_gravada = None
+    diag = diagnostico(ee, destino, a, orig, gravada, nomes, kw)
     return dict(n_bandas=len(bandas), nomes=[b.get('id') for b in bandas], tipos_por_banda=tipos,
                 size=int(a.get('sizeBytes', 0) or 0), erro_por_var=por_var, cortados=n_cortados,
-                mascara_igual=mascara_igual, n_validos=n_validos,
-                px=(int(dim.get('width', 0)), int(dim.get('height', 0))))
+                mascara_igual=mascara_igual, n_validos=n_validos, dif_mascara=dif_mascara, soma_mascara=soma_mascara,
+                diag=diag, grade_origem=GRADE, grade_gravada=grade_gravada,
+                px=(grade_gravada['largura'], grade_gravada['altura']) if grade_gravada else (0, 0))
 
 
 def n_br(n):
@@ -270,7 +366,7 @@ def txt_cota(a, b):
 
 
 def main():
-    global DIAS_USADOS
+    global DIAS_USADOS, GRADE
     import ee
     import escoamento_camels  # noqa: F401  (inicializa o Earth Engine no projeto do SAB)
     n_dias = int(os.environ.get('B9_DIAS', '3'))
@@ -278,7 +374,7 @@ def main():
     DIAS_USADOS = dias_do_teste(n_dias)
     md = ['# Teste B9 (escolha 16A): 16 bits com escala no SAB_SIM', '',
           f'Rodado em {time.strftime("%d/%m/%Y %H:%M UTC", time.gmtime())}. {n_dias} dia(s) do SAB_V1 ({DIAS_USADOS[0]} a '
-          f'{DIAS_USADOS[-1]}), 8 variáveis, grade inteira {N_PIXELS} x {N_PIXELS}, numa imagem de {8 * n_dias} bandas. '
+          f'{DIAS_USADOS[-1]}), 8 variáveis, grade inteira lida da origem (exportação e medições nela), numa imagem de {8 * n_dias} bandas. '
           f'Leitura do SAB_V1 só leitura; grava só `SAB_SIM/TESTE_B9_*`, apagado no fim. Float32 de controle: '
           f'{"sim" if com_float else "não"}.', '']
     sobrou = erro = False
@@ -287,6 +383,9 @@ def main():
     md += ['## Cota', '', f'- antes: {txt_cota(a0, b0)}']
     tamanhos = {}
     try:
+        GRADE = ler_grade(ee, DIAS_USADOS[0])   # sem a grade da origem nada é exportado
+        md.append(f'- grade lida de `SAB_V1/SAB_{DIAS_USADOS[0]}`: {GRADE["largura"]} x {GRADE["altura"]} pixels; '
+                  f'affineTransform {GRADE["transform"]}; borda [oeste, sul, leste, norte] {GRADE["borda"]}')
         for destino in (ASSET_16, ASSET_32):
             md.append(f'- limpeza prévia de `{destino.split("/")[-1]}`: {apagar(ee, destino)}')
         variantes = [('16BITS', True, ASSET_16)] + ([('FLOAT32', False, ASSET_32)] if com_float else [])
@@ -319,6 +418,7 @@ def main():
                            '- Maior erro de ida e volta por variável: ' +
                            ', '.join(f'{k} {v:.6f}' for k, v in sorted(c['erro_por_var'].items())),
                            f'- Pixels cortados pelo clamp: {c["cortados"]}; máscara igual à da origem: {"sim" if c["mascara_igual"] else "NÃO"}',
+                           *texto_diagnostico(c),
                            f'- Veredito: {"PASSOU" if ok else "NÃO PASSOU: " + "; ".join(motivos)}']
             except Exception as e:  # noqa: BLE001
                 erro = True
