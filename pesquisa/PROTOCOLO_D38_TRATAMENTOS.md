@@ -632,3 +632,34 @@ Correção de citação: o §5 vai da linha 120 à 141.
 - **Conflitos declarados:** margem em °C para as variáveis do ar em 2026 contraria a escolha (3) de 13/12 e por isso
   não entra; os 0,2 °C da 3d valem só para o D41. O §5.4 fala em PR no sab-motor, mas o SAB_V1 está travado: a
   mudança vale só no SAB_V2. O p01 em % do vento perto de 0 m/s infla.
+
+## Emenda 9 (14/12/2026): §5, 4º degrau, árvores com gradiente (gradient boosting)
+Autorização: "Pode gravar a Emenda 9 do D38 (§5: gradient boosting como 4º degrau) como está no rascunho 2 do
+decisor-sab de 14/12, itens 1 a 11" (responsável, 14/12/2026). Só texto; nenhum código muda; nada roda nem grava.
+Regra 5: fixada antes de rodar; nenhum candidato do §5 rodou. Depende da Emenda 8 (verdade independente).
+1. **Condição de entrada.** Roda só nos estratos de variável × estrato (Brasil, 5 regiões, 5 climas) em que nenhum dos
+   três candidatos (EQM, QDM, EQM com a média à parte) entra pela regra do §1 (entrar = melhora ou não inferior). Ordem
+   do mais simples ao mais complexo (D37 emenda 7, item B3).
+2. **Alvo.** Ramo B: BR-DWGD do pixel e do dia. Ramo A: SAB-E, depois do D39 aprovado. As estações entram só como
+   verdade de teste (a da Emenda 8), nunca como alvo de treino. O ramo C fica fora (2a).
+3. **Entradas:** a variável do ERA5-Land cru do dia; as outras variáveis do ERA5-Land do mesmo dia; seno e cosseno do
+   dia do ano; latitude, longitude e altitude; região e clima. Nada de dias futuros nem de dados das estações de teste.
+4. **Hiperparâmetros fixos (os do D12 M2, D12:37-38):** 300 árvores, profundidade 6, taxa 0,05, perda absoluta,
+   semente 20261130. Nenhum ajuste olhando o teste.
+5. **Partição sem vazamento:** blocos de 2° em 10 grupos sorteados com a semente 20261130 (como o D12 V1); a previsão
+   de cada bloco sai de um modelo treinado sem aquele bloco; ajuste 1986–2015, teste 2016–2025, 2026 independente.
+6. **Física, só limites:** temperatura mínima do ar ≤ temperatura máxima do ar; radiação solar ≤ céu claro; velocidade
+   do vento a 2 m ≥ 0; umidade relativa do ar entre 0 e 100%. A fração cortada é informada, sem régua.
+7. **Margens:** as do §1.2 e da emenda 1, mais os itens 5 e 6 da Emenda 8 (leitura).
+8. **Intervalo de confiança:** bootstrap em blocos, 2.000 sorteios, semente 20261206.
+9. **Holm:** a mesma família de 11 estratos (emenda 5, 7.2). Como leitura de sensibilidade, corrige-se também com ×4
+   candidatos e marca-se a decisão que mudar.
+10. **Avisos:** o teste 2016–2025 já foi usado na K21 v4 e também serviu para escolher o estrato; o veredito exige não
+    haver veto em 2026. Não estacionariedade: árvores não extrapolam; informar a fração dos dias de teste fora da faixa
+    de treino. Risco conhecido: o M2 do D12 piorou o Norte e o Nordeste atlântico e cortou 12% dos pixel-meses.
+11. **Se não passar:** naquele estrato fica a correção atual (média), com aviso, e o caso vai ao tratamento individual
+    por variável e região (§6 do D38; §5 do D39 na grade própria).
+- **Não muda:** os três candidatos e a ordem deles; as classes do §1; a família do Holm; a verdade (Emenda 8).
+- **Conflitos declarados:** treinar contra o BR-DWGD contraria "não depender dos dados dele", mas está coberto pela
+  transição 2a (ramo B). Não há artigo sobre gradient boosting citado no registro; só o precedente interno (D12 M2 e
+  D14 T2).

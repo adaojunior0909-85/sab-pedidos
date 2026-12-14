@@ -1,5 +1,10 @@
 # SAB_V2: o que já foi decidido, o que falta decidir e o que espera resultado (base de 07/12/2026, ~02h50 Brasília; atualizado todo dia. Nota de 12/12/2026: as seções antigas abaixo trazem a marca **SUPERADO** onde o que vale hoje está nas linhas datadas do topo e no `estado_sab.py`)
 
+**14/12/2026: DECISÃO DO RESPONSÁVEL: Emenda 9 do D38 (§5), 4º degrau de árvores com gradiente (gradient boosting), gravada no fim de `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md` (só texto; nada roda nem grava; nenhum código muda).**
+- Autorização: "Pode gravar a Emenda 9 do D38 (§5: gradient boosting como 4º degrau) como está no rascunho 2 do decisor-sab de 14/12, itens 1 a 11" (responsável, 14/12/2026).
+- Resumo: só roda nos estratos em que EQM, QDM e EQM com a média à parte falharem; hiperparâmetros fixos do D12 M2; blocos de 2°, ajuste 1986–2015, teste 2016–2025, 2026 independente; estações só como teste; limites só físicos; se não passar, tratamento individual.
+- NÃO decide: se o degrau roda (cada etapa pede 'pode' próprio); nenhum código.
+
 **14/12/2026: DECISÃO DO RESPONSÁVEL: Emenda 8 do D38 (§5, B7), verdade independente e métricas sem margem como leitura, gravada no fim de `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md` (só texto; nada roda nem grava; nenhum código muda).**
 - Autorização: "Pode gravar a Emenda 8 do D38 (§5, B7: verdade independente e métricas sem margem como leitura) como está no rascunho 1 do decisor-sab de 14/12, itens 1 a 8" (responsável, 14/12/2026).
 - Resumo: verdade = GHCNh/REDEMET, SONDA/LABREN/BSRN, GHCN-Daily após pareamento; estações do BR-DWGD excluídas; INMET 2016–2025 só confirma; razão dos desvios, p01 e viés em °C só leitura (sem margem nova); ramo B agora, A depois do D39. Citação corrigida: §5 = L120-141.
