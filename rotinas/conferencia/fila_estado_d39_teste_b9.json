@@ -1,7 +1,10 @@
 {
  "d39_teste_b9": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "14/12 15:41"
+  "inicio": "14/12 15:41",
+  "fim": "14/12 15:42",
+  "minutos": 1,
+  "codigo": 0
  }
 }
