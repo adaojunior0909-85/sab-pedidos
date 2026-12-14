@@ -1,5 +1,13 @@
 # Para continuar numa conversa nova (topo atualizado em 12/12/2026, ~14h10 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## ⚠️ 14/12/2026: limitação conhecida da capa: a janela do `capa_mapa.py` está deslocada 1 pixel da grade real do SAB_V1 (só texto; nada corrigido, nada roda)
+- Conferido só em leitura (14/12/2026), a pedido do responsável: a janela de `pesquisa/capa_mapa.py` (linha 24: 394 × 394, canto −73,9 / 5,4, igual ao `TRANSFORM` de `sab_pedido.py:105`) está deslocada 1 pixel, em cada eixo, da grade real do SAB_V1 (452 × 391, canto −74,0 / 5,3, lida pelo B9). Os pixels coincidem com os da grade real, sem erro de meio pixel.
+- O que fica de fora: a coluna oeste (−74,0 a −73,9, ponta do Acre; quantos pixels válidos ela teria não foi medido) e as ilhas oceânicas a leste (a janela vai até −34,5; a grade real, até −28,8; o continente cabe, pois as colunas válidas do mapa terminam em −34,8). No norte e no sul a janela cobre as 391 linhas reais.
+- Os valores dos pixels desenhados NÃO mudam: a grade é a mesma, só a janela aumentaria. Mapa de hoje: 72.042 pixels válidos.
+- Para corrigir (cada passo pede "pode" próprio): ajustar a janela do `capa_mapa.py`; rodar a fila `capa_mapa` (lê o Earth Engine); ajustar a `capa_normal_regioes.py` (mesmo canto, lê o mesmo `.npz`) e o `teste_capa.py` (214 conferências); regerar o `Formulario.html`; colar no Apps Script. Os PNG passariam de 788 × 788 para cerca de 904 × 782; não foi conferido como a página posiciona o PNG.
+- Fora do pedido, só observado: o `TRANSFORM` de `sab_pedido.py:105` (usado nos pedidos) tem o mesmo canto deslocado; como a grade coincide, os pedidos não ficam errados, mas não foi verificado se isso afeta pedidos na borda oeste.
+- Recomendação do decisor (não é decisão): o ganho no mapa é pequeno (uma coluna e ilhas); fica registrado como limitação conhecida, sem corrigir agora.
+
 ## ▶️ 13/12 noite: LEIA PRIMEIRO `registro/PASSAGEM_2026-12-13_NOITE.md` (só texto; escolhas 17A, 12A, 3A e vento gravadas; 5A, 6A, 7A, 8A, 13A e 16A feitas e ainda NÃO gravadas; ordem dos próximos pode e comando para outra conta)
 
 ## ▶️ 13/12 ~04h10: LEIA ANTES `registro/PASSAGEM_2026-12-13_AUDITORIA.md` (só texto; auditoria da manhã, escolha 4 do vento suspensa, correções ainda pendentes e texto pronto para colar em outra conta)
