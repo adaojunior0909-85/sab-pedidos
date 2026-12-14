@@ -152,10 +152,25 @@ confere(b9.dec_br(117.05, 3) == '117,050' and b9.dec_br(1234.5, 3) == '1.234,500
 confere(b9.txt_cota(28603, 117.05e9) == '28.603 assets; 117,050 GB' and b9.txt_cota(28603, None) == '28.603 assets; bytes indisponíveis',
         'texto da cota: ordem certa e o número de assets não some se os bytes falham')
 
-# 9. grade: a região cobre exatamente 394 x 394 pixels
-larg = (b9.REGIAO[2] - b9.REGIAO[0]) / abs(b9.TRANSFORM[0])
+# 9. grade: a região da exportação fica 0,25 pixel para dentro de cada borda da grade 394 x 394; as medições usam a BORDA exata
+t = abs(b9.TRANSFORM[0])
+larg = (b9.REGIAO[2] - b9.REGIAO[0]) / t
 alt = (b9.REGIAO[3] - b9.REGIAO[1]) / abs(b9.TRANSFORM[4])
-confere(abs(larg - 394) < 1e-6 and abs(alt - 394) < 1e-6, f'região = {larg:.4f} x {alt:.4f} pixels')
+confere(abs(larg - 393.5) < 1e-6 and abs(alt - 393.5) < 1e-6, f'região = {larg:.4f} x {alt:.4f} pixels (393,5 = grade menos meio pixel)')
+oeste, norte = b9.TRANSFORM[2], b9.TRANSFORM[5]
+leste, sul = oeste + 394 * t, norte - 394 * abs(b9.TRANSFORM[4])
+confere(all(abs(d - t / 4) < 1e-9 for d in (b9.REGIAO[0] - oeste, b9.REGIAO[1] - sul, leste - b9.REGIAO[2], norte - b9.REGIAO[3])),
+        'região a 0,25 pixel de cada uma das 4 bordas')
+cx = [oeste + (i + 0.5) * t for i in range(394)]
+cy = [norte - (j + 0.5) * t for j in range(394)]
+confere(all(b9.REGIAO[0] < x < b9.REGIAO[2] for x in cx) and all(b9.REGIAO[1] < y < b9.REGIAO[3] for y in cy),
+        'os 394 x 394 centros de pixel estão estritamente dentro da região')
+confere(all(abs(a - b) < 1e-9 for a, b in zip(b9.BORDA, [oeste, sul, leste, norte])), 'BORDA = borda exata da grade 394 x 394')
+# a exportação usa REGIAO e as medições (conferir) usam BORDA
+import inspect
+src_exp, src_conf = inspect.getsource(b9.exportar), inspect.getsource(b9.conferir)
+confere('Rectangle(REGIAO,' in src_exp and 'BORDA' not in src_exp, 'exportar usa REGIAO (0,25 pixel para dentro)')
+confere('Rectangle(BORDA,' in src_conf and 'REGIAO' not in src_conf, 'conferir (reduceRegion) usa a BORDA exata')
 
 # 10. main() com Earth Engine falso: ordem cota, grava, cota, apaga, cota; saída 1 na falha; só 16 bits sem B9_FLOAT32
 import io

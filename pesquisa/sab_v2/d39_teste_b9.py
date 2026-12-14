@@ -35,7 +35,12 @@ SAIDA = os.path.join(RAIZ_REPO, 'pesquisa', 'resultados_d39', 'TESTE_B9.md')
 # grade do SAB (a mesma do d39_teste_bandas.py): 394 x 394 pixels de 0,1°
 TRANSFORM = [0.09999847412109375, 0, -73.9000015258789, 0, -0.09999847412109375, 5.400000095367432]
 N_PIXELS = 394
-REGIAO = [-73.9000015258789, 5.400000095367432 - 0.09999847412109375 * N_PIXELS, -73.9000015258789 + 0.09999847412109375 * N_PIXELS, 5.400000095367432]
+# [14/12/2026, após a falha do 1º disparo: a grade gravada saiu 394 x 393] A região da EXPORTAÇÃO não pode cair sobre as bordas
+# exatas da grade (a última linha se perdeu) nem sobre o centro dos pixels de borda (empate). Fica 0,25 pixel para dentro de cada
+# lado. As MEDIÇÕES (reduceRegion) usam a BORDA exata da grade: região encolhida daria peso parcial aos pixels de borda.
+_T = 0.09999847412109375
+BORDA = [-73.9000015258789, 5.400000095367432 - _T * N_PIXELS, -73.9000015258789 + _T * N_PIXELS, 5.400000095367432]  # oeste, sul, leste, norte
+REGIAO = [BORDA[0] + _T / 4, BORDA[1] + _T / 4, BORDA[2] - _T / 4, BORDA[3] - _T / 4]
 PRIMEIRO_DIA = '2026-01-01'       # SAB_V1 de 2026 (V1.9); 1 a 3 dias seguidos a partir daqui
 MAX_DIAS = 3
 # nome curto do V2, banda do SAB_V1, tipo, escala, faixa válida (ESCALA_INTEIRO.md §3.1)
@@ -224,7 +229,7 @@ def conferir(ee, destino, orig, cortes, nomes, inteiro):
     esc = {nome_banda(c, d): (e if inteiro else 1.0) for d in DIAS_USADOS for c, _, _, e, _, _ in VARS}
     escalas = ee.Image.constant([esc[n] for n in nomes]).rename(nomes)
     erro = gravada.select(nomes).toFloat().multiply(escalas).subtract(orig.select(nomes)).abs()
-    regiao = ee.Geometry.Rectangle(REGIAO, 'EPSG:4326', False)
+    regiao = ee.Geometry.Rectangle(BORDA, 'EPSG:4326', False)
     kw = dict(geometry=regiao, crs='EPSG:4326', crsTransform=TRANSFORM, maxPixels=1e9)
     mx = erro.reduceRegion(ee.Reducer.max(), **kw).getInfo()
     por_var = {}
