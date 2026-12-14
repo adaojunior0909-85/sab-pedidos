@@ -96,6 +96,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 19 | Correções autorizadas por "pode" após as revisões 3ª a 10ª do decisor-sab, todas com ❌ (o texto dos ❌ da 3ª à 7ª não ficou em arquivo; o da 10ª: vetores datetime64 e timedelta64 viravam inteiro ao converter para objeto) | Corrigidos; cobertos pelos testes sintéticos 14 a 20 | **sem commit** até o item 21 |
 | 20 | 11ª revisão do decisor-sab do módulo (md5 a011acda95a3fe0bf92d7251f6a255c9) | Sem ❌; fuzz de 1002 combinações sem divergência | (nenhum) |
 | 21 | "Pode fazer um commit só no validacoes-2 com: (1) pesquisa/sab_v2/d38_fase2_comum.py ... (2) entrada no topo do SAB_V2_DECISOES.md; (3) linhas novas no DIARIO_SAB.md ..." (14/12) | Gravado: módulo, entrada no registro e este diário | commit de 14/12 (ver `git log`) |
+| 22 | 14/12/2026 ~20h: "Pode reabrir ... só a codificação do escoamento superficial (mrros): uint16, escala 0,02, deslocamento −10 (faixa −10 a 1.300,68 mm, erro 0,01 mm), sem ramo int16" (só texto). Fonte: `registro/SAB_V2_DECISOES.md` (topo e linha B9) | Gravado: escoamento superficial (mrros) do SAB_V2 reaberto e fixado em uint16, escala 0,02, deslocamento −10 | `f81caf7` |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
