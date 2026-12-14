@@ -1,6 +1,6 @@
 # D39: o que falta para a fase 1 poder rodar (lista de leitura, 13/12/2026)
 
-**Só texto.** Não grava nada no protocolo nem no registro; nada foi baixado nem rodado. Autorização: "Pode escrever, só como arquivo de texto em pesquisa/resultados_d39/ no validacoes-2 ... a lista exata do que falta para o D39 poder rodar" (13/12). Fontes: `PROTOCOLO_D39_GRADE_PROPRIA.md` (§2b.1, §3, emendas 1 e 2, nota de auditoria), `resultados_d39/RASCUNHO_EMENDA3_D39.md`, `registro/ESTADO_DOWNLOADS_2026-12-12.md` (17h43 de 12/12). **Não conferido hoje:** o estado atual dos downloads no Drive; os números de Durre et al. (2010) (a rede desta sessão não alcança `ncei.noaa.gov`, e ele não está na lista de hosts permitidos); o resultado de qualquer teste de resolução (não existe; ver §4).
+**Só texto.** Não grava nada no protocolo nem no registro; nada foi baixado nem rodado. Autorização: "Pode escrever, só como arquivo de texto em pesquisa/resultados_d39/ no validacoes-2 ... a lista exata do que falta para o D39 poder rodar" (13/12). Fontes: `PROTOCOLO_D39_GRADE_PROPRIA.md` (§2b.1, §3, emendas 1 e 2, nota de auditoria), `resultados_d39/RASCUNHO_EMENDA3_D39.md`, `registro/ESTADO_DOWNLOADS_2026-12-12.md` (17h43 de 12/12). **Não conferido hoje:** o estado atual dos downloads no Drive; o resultado de qualquer teste de resolução (não existe; ver §4). **Conferido em 14/12/2026:** os números de Durre et al. (2010), no artigo (PDF trazido pelo responsável; ver §3).
 
 ## 1. Ordem de dependência (cada passo pede "pode" próprio; o 5 só depois da aprovação do D39 na rodada única)
 1. Downloads e fichas das redes (§2b.1, seção 2 abaixo).
@@ -38,7 +38,7 @@
 
 Também falta o `REPROVADOS.csv` completo (§2b.4): hoje só existe o parcial de precipitação, `qc_2b2/REPROVADOS_PARCIAL.csv`, com os critérios (1) coordenada, (2) duplicatas e (5) tamanho mínimo provisório. Faltam as variáveis do ar.
 
-## 3. Números de Durre et al. (2010, *J. Appl. Meteor. Climatol.* 49:1615) a conferir no artigo antes de gravar a emenda 3
+## 3. Números de Durre et al. (2010, *J. Appl. Meteor. Climatol.* 49:1615) conferidos no artigo em 14/12/2026 (antes de gravar a emenda 3)
 O rascunho os escreveu de memória e os marcou "[literatura, a conferir]". Se o artigo disser outro valor, vale o do artigo.
 1. **Precipitação diária máxima possível: 1.828,8 mm** (recorde mundial) como faixa que reprova (rascunho §4, linha 139); **conferido no artigo em 14/12/2026 (Tabela 1)**. A verificação pelas vizinhas acima de 300 mm é proposta, não do artigo.
 2. **Dois testes de temperatura do Durre (2010), conferidos no artigo em 14/12/2026:** (a) consistência interna iterativa (Tabela 3 e apêndice A): máxima abaixo da mínima do mesmo dia, do anterior ou do seguinte em mais de 1 °C; em cada volta é reprovado o valor com mais inconsistências (§5); (b) amplitude defasada (Tabela 3): máxima do dia ≥ a maior mínima do dia anterior, do mesmo dia e do seguinte + 40 °C; são reprovadas a máxima do dia e as mínimas dos três dias.
