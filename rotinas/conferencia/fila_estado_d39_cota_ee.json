@@ -1,6 +1,7 @@
 {
  "d39_cota_ee": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 1,
+  "inicio": "14/12 06:10"
  }
 }
