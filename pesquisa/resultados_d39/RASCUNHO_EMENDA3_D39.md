@@ -201,6 +201,7 @@ A umidade relativa do ar também depende da pendência 2 do PADRAO_NOMES (uma de
   denominador como no item 7 do `DEFINICOES_PRE_DADOS.md` ([aplicado]).
 
 ## Geometria e entrega a 0,05° (D39 l.302-303) [proposta escolhida pelo responsável em 15/12/2026; antes dos dados]
+[Nota de 15/12/2026, sem apagar texto: por decisão do responsável de 15/12/2026 (~08h53; SAB_V2 primeiro todo a 0,1°), a seção inteira, itens (a) a (e) e as 4 notas de 15/12, passa para a etapa posterior do 0,05° e não vale para a etapa 2 da R1; ver `registro/SAB_V2_DECISOES.md` (topo).]
 - (a) Grade de 0,05° aninhada na grade lida do SAB_V1, EPSG:4326, mesma origem (oeste −74,0; norte 5,300001621246338),
   pixel igual à metade do pixel lido (0,049999237060546875°), 904 × 782 pixels; cada pixel de 0,1° é igual a 2 × 2 de
   0,05°.
