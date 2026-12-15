@@ -80,6 +80,7 @@ repositório e o sab-motor (V1.7b no ramo main, V1.8 no ramo claude/tender-maxwe
    **Resolvida em 11/12/2026 ~19h30** ("Pode registrar"): seção "Nomes das bandas do ativo", abaixo.
 2. Uma definição só de umidade relativa do ar para todos os períodos (hoje: média medida no BR-DWGD; calculada da
    temperatura e do ponto de orvalho médios no ERA5-Land; GFS na previsão).
+   **Resolvida em 15/12/2026, para a grade do D39** (escolha 6-1 do responsável, ~10h56 de Brasília, sem apagar texto; `registro/SAB_V2_DECISOES.md`, topo): a definição escolhida em 12/12/2026 02h34 (item 16 da Recomendação auditada, `pesquisa/resultados_d39/RASCUNHO_EMENDA3_D39.md` l.58): média diária como cada rede mede: convencional, a média diária do BDMEP (leituras de horário fixo); automática, média das 24 horas de 0–24 UTC; diferença entre redes declarada e testada na homogeneidade; decisão própria, fora da emenda 3 (`pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md` l.229-231, "a definição de UR e de vento da grade"). Não gravada no protocolo do D39. Sem decisão: o item 16 não trata da umidade relativa do ar calculada no ERA5-Land nem da do GFS na previsão, citadas acima.
 3. Uma definição só de velocidade do vento (hoje: média escalar × 0,75 no BR-DWGD; módulo do vetor médio × 0,748 no
    ERA5-Land).
 4. Temperaturas máxima e mínima do ar na previsão (hoje: média ± meia amplitude).
