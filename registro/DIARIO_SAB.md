@@ -71,6 +71,11 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 22:06 | `29ff91a` | decisão | D39: emenda das redes que chegarem depois (13/12/2026), segunda das 2 emendas de desvio da escolha 6A; entrada no registro (só texto) |
 | 22:19 | `3db19a1` | registro/código | D39: emenda da unidade do ponto (13/12/2026), pixel avaliado pelas estações de teste; entrada no registro (só texto) |
 
+### 15/12/2026 (a Parte 1 parou em 13/12; os commits de 14/12 e os de 15/12 anteriores a este ainda não estão aqui, ver `git log`)
+| Hora | Hash | Tipo | O que foi |
+|---|---|---|---|
+| ver `git log` | este commit (ver `git log`) | registro/código | Teste sintético da função de decodificação em pesquisa/sab_v2/teste_decodificacao_v2.py; entrada no registro; diário (sem a função) |
+
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
 | Ordem | Pedido ou "pode" (resumo fiel) | Resultado | Commit |
@@ -101,6 +106,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 24 | 15/12/2026 ~06h23: "Faça a opção recomendado" (opção A do decisor-sab ao "pode" de ~04h30, que não foi gravado por conflito no item 1): forma das 16 bandas na primeira gravação do SAB_V2; nenhum dia de 2027 até a etapa 2 da R1; Durre (1.828,8 mm e linha reta de 20 dias) marcado como conferido; PR #55 anotado como juntado (14/12/2026, 00h43 UTC, merge `e5b5ad46`) (só texto). Fonte: `registro/SAB_V2_DECISOES.md` (topo) | Gravado: entrada no topo do `registro/SAB_V2_DECISOES.md` (l.3 a 8), marcas no `RASCUNHO_EMENDA3_D39.md` (l.46, 139 e 157) e o PR #55 anotado neste diário (l.86, 105 e 111) | `a9b2359` |
 | 25 | 15/12/2026 ~06h29: "Seguir com o passo 2" (opção 2 do quadro único do decisor-sab de 15/12): o D40 não é condição do primeiro "pode gravar" do SAB_V2; o V2 vai ao ar na etapa 2 da R1 com as 8 bandas do ERA5-Land calibrado; o D40 tem rodada e "pode gravar" próprios depois (só texto). Fonte: `registro/SAB_V2_DECISOES.md` (topo e linha B17) | Gravado: entrada no topo do `registro/SAB_V2_DECISOES.md` (l.3 a 7) e nota datada na linha B17 (l.409), sem apagar texto | `cc07524` |
 | 26 | 15/12/2026 ~06h37: "Faça a opção recomendado" (opção 3 do quadro único do decisor-sab de 15/12): interface da função única de decodificação do SAB_V2 (módulo `pesquisa/sab_v2/decodificacao_v2.py`, TABELA, decodificar, bloco_js, ErroDecodificacao, adaptadores e metadados por dia como `<prop>_AAAAMMDD`); a função não é escrita (só texto). Fonte: `registro/SAB_V2_DECISOES.md` (topo) | Gravado: entrada no topo do `registro/SAB_V2_DECISOES.md` (l.3 a 8) | `82da6cf` |
+| 27 | 15/12/2026 ~06h56: "Faça a opção recomendado" (opção 1 da revisão do decisor-sab de 15/12): commit do teste sintético da função de decodificação em `pesquisa/sab_v2/teste_decodificacao_v2.py`, sem mudança, depois das correções dos itens 10 a 14 e da revisão sem ❌; entrada no topo do `registro/SAB_V2_DECISOES.md`; RESOLVIDO na nota do teste da entrada da interface. Fonte: `registro/SAB_V2_DECISOES.md` (topo) | Gravado: teste, entrada no registro e este diário | este commit (ver `git log`) |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
