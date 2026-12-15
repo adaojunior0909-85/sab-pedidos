@@ -308,3 +308,47 @@ existe nenhuma comparação da grade própria com o BR-DWGD (regra 5). Fixa regr
 9. **Não muda:** o §4, os passos do §5, as emendas 1 e 2, a Emenda do §5 (fora o item 3, que esta fecha), a Emenda das
    redes, o rascunho da emenda 3, as escolhas 1a, 1b, 5A e 12A, as decisões de 13/12 sobre os pontos que pioram
    (BR-DWGD com aviso e pendente; opções A e B fora do V2) e a R1. Não aprova nem roda nada.
+
+## Emenda da resolução da etapa 2 da R1 (15/12/2026, ~16h30 de Brasília)
+**Autorização do responsável (15/12/2026, ~16h27 de Brasília):** "Cancelar as 5 rodadas presas / Emenda do 0,1° no D39 /
+Nota no CLAUDE.md / Investigar o ECMWF" (quebras de linha marcadas com " / "), em resposta à pergunta "Quais dos 4 pedidos à
+parte do SAB você autoriza agora?", cujo texto pronto deste item era: "Pode gravar no D39 a emenda datada da decisão de 15/12
+(~08h53, SAB_V2 primeiro todo a 0,1°), mudando a emenda 2, item 1, e a emenda da unidade do ponto, itens 1 e 6, com a linha
+no topo do registro no mesmo commit, depois da revisão do decisor-sab sem ❌. Nada roda nem vai ao Earth Engine."
+**De onde vem:** a decisão do responsável de 15/12/2026, ~08h53 de Brasília, nas palavras dele: "Vamos primeiro padronizar o
+v2 tudo para 0.1 e posteriormente acharmos um modo de fazer todos os dados padrões a 0.05 se for viável." (topo do
+`registro/SAB_V2_DECISOES.md`, entrada "15/12/2026: DECISÃO DO RESPONSÁVEL: SAB_V2 primeiro todo a 0,1°", commit cb4a0807).
+Texto do `pesquisa/resultados_d39/RASCUNHO_EMENDA_RESOLUCAO_D39.md` (escolha 8-1, commit e8431a45), com uma mudança de
+redação no item 3 (a emenda 3 ainda é rascunho). Fixada antes de qualquer disparo da grade do D39 (regra 5): a grade não
+rodou e não existe comparação dela com o BR-DWGD (item 8 da Emenda da unidade do ponto); o teste de resolução da emenda 1
+não existe (`pesquisa/resultados_d39/FALTA_PARA_RODAR_2026-12-13.md` l.13). Visto depois de 13/12: só o `d39_teste_b9`
+(14/12; `pesquisa/resultados_d39/TESTE_B9.md`), que mede a grade e o erro de ida e volta em 16 bits, não a qualidade de
+nenhuma resolução. Só texto; nenhuma margem, métrica ou classe muda; nada roda nem grava.
+1. **Resolução na etapa 2 da R1:** todas as bandas do SAB_V2 saem a 0,1°, na grade lida do SAB_V1: 452 × 391 pixels,
+   transformação afim [0,09999847412109375; 0; −74,0; 0; −0,09999847412109375; 5,300001621246338] (lida de
+   `SAB_V1/SAB_2026_01_01`, `pesquisa/resultados_d39/TESTE_B9.md` l.8). Vale para as 8 bandas da grade própria (emenda 2,
+   item 1) e para as 8 do ERA5-Land calibrado (emenda 2, item 2).
+2. **Emenda 2, item 1 (l.209), "A resolução de cada banda sai do teste da emenda 1":** na etapa 2 da R1, a resolução de
+   cada banda é 0,1°, pelo item 1 desta emenda; o teste da emenda 1 fica para a etapa posterior (item 4).
+3. **Emenda da unidade do ponto:**
+   - item 1 (l.289), "na resolução que sair do teste da emenda 1": na etapa 2 da R1, o pixel de 0,1° da grade do item 1
+     desta emenda;
+   - item 6 (l.302-303): a primeira parte, "a família de Holm e os blocos da reamostragem no nível do pixel", continua a
+     ser fixada na emenda 3, antes do disparo, e vale no pixel de 0,1°; a segunda parte, "o que se entrega quando a
+     variável sai a 0,05° e o BR-DWGD é de 0,1°", passa para a etapa posterior, porque na etapa 2 nenhuma variável sai a
+     0,05°.
+4. **Emenda 1 (l.162-197) para a etapa posterior:** o teste de resolução 0,1° × 0,05° por variável, com os concorrentes
+   (a), (b) e (c), as covariáveis do item 2 dela e a regra do item 4 dela, fica gravado como está e não roda na etapa 2 da
+   R1. Quando a etapa posterior rodar, ela usa a regra da emenda 1 como foi fixada em 11/12/2026. Se a etapa posterior é
+   viável, quando roda e como grava ainda não está decidido; cada passo pede "pode" próprio do responsável (regra 0).
+5. **Regra 5 na etapa posterior:** quando o teste da emenda 1 rodar, os resultados da grade a 0,1° da etapa 2 já terão
+   sido vistos. Isso fica declarado agora, e a regra da emenda 1 não muda por causa deles.
+6. **Passam para a etapa posterior, sem apagar texto, como já decidido em 15/12/2026 ~08h53:** a seção "Geometria e
+   entrega a 0,05° (D39 l.302-303)" do `pesquisa/resultados_d39/RASCUNHO_EMENDA3_D39.md` (itens (a) a (e) e as 4 notas de
+   15/12); a decisão das duas coleções de 15/12 ~07h40; a nota do "mesmo pixel" da 12A a 0,05°; o rascunho do D43
+   (`pesquisa/resultados_d43/RASCUNHO_PROTOCOLO_D43.md`).
+7. **Não muda:** o §3, passo 5 (interpoladores e covariáveis, inclusive altitude, ERA5-Land e satélite), que vale a 0,1°;
+   o §4 e os passos do §5; a emenda 2 fora do item 1; a Emenda do §5; a Emenda das redes que chegarem depois; a Emenda da
+   unidade do ponto fora dos itens 1 e 6; o rascunho da emenda 3 (inclusive a seção "Holm e blocos no nível do pixel (D39
+   l.302-303)" e as escolhas do responsável registradas nela, que valem no pixel de 0,1°); as escolhas 1a, 1b, 5A e 12A
+   (a 12A a 0,1° não muda); a R1. Não aprova nem roda nada.
