@@ -210,6 +210,7 @@ A umidade relativa do ar também depende da pendência 2 do PADRAO_NOMES (uma de
   o contém, com aviso e motivo.
 - (e) Ficam em aberto, cada um com "pode" próprio: a referência de 0,1° desse passo em 2026; a E3 da escolha 12A, P − Qs
   e ETo − ETr quando a precipitação for de 0,05° e o escoamento de 0,1°; a leitura dos pedidos e do painel a 0,05°.
+  [Nota de 15/12/2026, sem apagar texto: em 2026, enquanto não houver BR-DWGD de 2026, a referência de 0,1° do §5 passo 5 é o pixel de 0,1° que contém o pixel de 0,05°, da fonte que a regra do ano corrente der em 2026 para os pontos pendentes do §5 (`registro/REGRA_ANO_CORRENTE_SAB_V2.md` §2.2, hoje PROPOSTA: provisório do ERA5-Land calibrado contra o BR-DWGD, com aviso; o BR-DWGD de 2026 entra quando sair, pela troca do ano corrente), sem interpolação, com aviso e motivo, e o pixel segue pendente. Seguem em aberto, cada um com "pode" próprio: o item 4 do §5 da regra do ano corrente; qual pixel fica em veto em 2026; a marca de fonte por pixel; a E3 da escolha 12A, P − Qs e ETo − ETr quando a precipitação for de 0,05° e o escoamento de 0,1°; a leitura dos pedidos e do painel a 0,05°.]
 
 ## 10. Para gravar (fora deste rascunho)
 1. Conferir no artigo de Durre et al. (2010) cada número marcado [literatura, a conferir].
