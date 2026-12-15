@@ -75,6 +75,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | Hora | Hash | Tipo | O que foi |
 |---|---|---|---|
 | ver `git log` | este commit (ver `git log`) | registro/código | Teste sintético da função de decodificação em pesquisa/sab_v2/teste_decodificacao_v2.py; entrada no registro; diário (sem a função) |
+| ver `git log` | este commit (ver `git log`) | registro/código | Função única de decodificação do SAB_V2 em pesquisa/sab_v2/decodificacao_v2.py (teste PASSOU, 117 OK); entrada no registro; notas datadas; diário (sem os adaptadores) |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -107,6 +108,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 25 | 15/12/2026 ~06h29: "Seguir com o passo 2" (opção 2 do quadro único do decisor-sab de 15/12): o D40 não é condição do primeiro "pode gravar" do SAB_V2; o V2 vai ao ar na etapa 2 da R1 com as 8 bandas do ERA5-Land calibrado; o D40 tem rodada e "pode gravar" próprios depois (só texto). Fonte: `registro/SAB_V2_DECISOES.md` (topo e linha B17) | Gravado: entrada no topo do `registro/SAB_V2_DECISOES.md` (l.3 a 7) e nota datada na linha B17 (l.409), sem apagar texto | `cc07524` |
 | 26 | 15/12/2026 ~06h37: "Faça a opção recomendado" (opção 3 do quadro único do decisor-sab de 15/12): interface da função única de decodificação do SAB_V2 (módulo `pesquisa/sab_v2/decodificacao_v2.py`, TABELA, decodificar, bloco_js, ErroDecodificacao, adaptadores e metadados por dia como `<prop>_AAAAMMDD`); a função não é escrita (só texto). Fonte: `registro/SAB_V2_DECISOES.md` (topo) | Gravado: entrada no topo do `registro/SAB_V2_DECISOES.md` (l.3 a 8) | `82da6cf` |
 | 27 | 15/12/2026 ~06h56: "Faça a opção recomendado" (opção 1 da revisão do decisor-sab de 15/12): commit do teste sintético da função de decodificação em `pesquisa/sab_v2/teste_decodificacao_v2.py`, sem mudança, depois das correções dos itens 10 a 14 e da revisão sem ❌; entrada no topo do `registro/SAB_V2_DECISOES.md`; RESOLVIDO na nota do teste da entrada da interface. Fonte: `registro/SAB_V2_DECISOES.md` (topo) | Gravado: teste, entrada no registro e este diário | este commit (ver `git log`) |
+| 28 | 15/12/2026 ~07h03, ~07h11 e ~07h16: três "Faça a opção recomendado" (opções 1 das revisões do decisor-sab de 15/12): escrever a função única de decodificação do SAB_V2 em `pesquisa/sab_v2/decodificacao_v2.py`, sem commit (a revisão deu 1 ❌: a matriz não era conferida); corrigir o ❌ (recusa da matriz que não é de inteiros com pelo menos uma dimensão ou tem valor fora da faixa do tipo declarado); commit da função depois da revisão sem ❌, com entrada no topo do `registro/SAB_V2_DECISOES.md` e notas datadas nas entradas da interface e do teste. Fonte: `registro/SAB_V2_DECISOES.md` (topo) | Gravado: função, entrada no registro, notas e este diário | este commit (ver `git log`) |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
