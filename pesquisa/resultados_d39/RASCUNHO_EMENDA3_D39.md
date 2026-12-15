@@ -272,6 +272,51 @@ O que já está fixado e não muda: "melhora" e "veto" exigem p ajustado por Hol
 
 Ordem: (M) e 4a juntos (mesmo código iterativo); 4b e 4c independentes; 4d por último.
 
+## Duplicatas das variáveis do ar (D39 §2b.2 item 2; rascunho, sem escolha)
+[Rascunho de 15/12/2026, sem escolha, sem decisão, modo seguir sozinho (regra 0b), sem 'pode' do responsável: só as opções, com a recomendação do decisor-sab marcada só como recomendação; a escolha de cada item é do responsável, com "pode" próprio, antes de rodar e sem ver os pares das variáveis do ar. Regra 5: nenhum par das variáveis do ar foi calculado (o controle parcial de 11/12 é só de precipitação, l.71-72 e `FALTA_PARA_RODAR_2026-12-13.md` l.39; o GHCNh não foi comparado com nada, registro/SAB_V2_DECISOES.md, entrada de 13/12/2026 da escolha 7A); já vistas: as variáveis do ar das automáticas no D37 M1 (l.87). Fontes: [protocolo] D39:59-60 (duplicatas: ≤ 1 km e valores idênticos ou r ≥ 0,99; fica a da fonte original, "o caso comum entre INMET, GHCN e ISD"), D39:61-62 (defasagem 0 × ±1 dia) e D39:69-70 (tamanho mínimo); escolhas do responsável de 13/12/2026 em `pesquisa/resultados_d39/ESPECIFICACAO_CRUZAMENTO_ESTACOES_2026-12-13.md` (ESP), l.32-38 ("onde esta seção e o resto do arquivo diferem, vale esta seção", l.32). Nada aqui muda o §1 (l.94-111), o §2 (l.112-117) nem o ESP.]
+
+Já escolhido pelo responsável em 13/12 (transcrito, sem opção):
+- 2B (ESP l.34): na temperatura máxima e mínima do ar, na umidade relativa do ar, na velocidade do vento a 2 m e na radiação solar, duplicata só com ≤ 1 km e valores idênticos; a ≤ 1 km e não idêntica, "co-localizado, instrumentos diferentes"; o r ≥ 0,99 não se usa.
+- Tolerância de "idêntico" (ESP l.37): metade do passo de resolução de cada fonte, com ≥ 365 dias em comum e ≥ 99% dos dias: temperatura máxima e mínima do ar 0,05 °C; umidade relativa do ar 0,5 ponto percentual; velocidade do vento a 2 m 0,05 m/s; radiação solar, metade do passo da unidade do arquivo. ⚠ Provisórios: os passos (0,1 °C, 1 ponto, 0,1 m/s) não vêm do repositório e não foram conferidos; a unidade da radiação solar também não (ESP l.37 e l.39).
+- Co-localizados numa coluna própria; por rede, duplicatas, inconclusivas, co-localizadas e novas (ESP l.38).
+- 3A (ESP l.35): código OMM e ICAO só para achar candidatos, nunca para decidir; ⚠ não conferido se os arquivos os trazem.
+- 4A (ESP l.36): GHCNh agregado na janela de 0–24 UTC das variáveis do ar, dia só com ≥ 22 horas, defasagem 0 e ±1 dia conferida. A janela de 0–24 UTC é escolha de 12/12 ainda não gravada no protocolo (l.22; `registro/PASSAGEM_2026-12-15_MANHA.md` l.37).
+- BR-DWGD só como marca; nenhuma estação sai por estar nele (ESP l.47).
+
+(DA1) Conflito, sem escolha. O D39:59 admite "valores idênticos ou r ≥ 0,99" para toda variável; a 2B (ESP l.34) tira o r ≥ 0,99 das variáveis do ar. O próprio ESP ainda traz r ≥ 0,99 sem distinguir a variável nas l.24 (§2, item 2) e l.68 (§5, item 3); dentro do ESP vale a l.34, pela l.32. Para a emenda 3 seguir a 2B, ela precisa trazer a 2B como mudança datada do D39:59 nas variáveis do ar, com a autorização de 13/12. Aplicar o r ≥ 0,99 nas variáveis do ar reabriria a 2B: não é opção deste rascunho; só o responsável a reabre.
+
+(DA2) Unidade da decisão do par.
+- DA2-1: por variável: cada variável com ≥ 365 dias em comum é um par próprio, com a tolerância dela; sai só a série da variável duplicada; a mesma estação pode ser duplicata numa variável e co-localizada noutra. Protege: não perde uma variável que só uma das fontes tem; segue a tolerância por variável (ESP l.37) e a marcação por variável do BR-DWGD (ESP l.45). Custo: o rastro (REPROVADOS.csv, D39:91-92) passa a ter uma linha por variável; uma estação pode juntar variáveis de fontes diferentes.
+- DA2-2: por estação, exigindo todas: o par é duplicata só se todas as variáveis com ≥ 365 dias em comum saírem idênticas; aí sai a estação da fonte não original, menos as variáveis que só ela tem. Protege: uma origem só por estação. Custo: uma variável agregada de outro jeito (efeito apontado na ESP l.37) deixa a estação inteira como co-localizada, e as variáveis copiadas entram duas vezes na grade.
+- DA2-3: por estação, bastando uma: a estação é duplicata se uma variável sair idêntica. Protege: pega a cópia mesmo com agregação diferente noutra variável. Custo: pode tirar variáveis que a outra fonte mede de outro jeito; ⚠ a 2B não diz qual variável decide, então é regra nova.
+- Recomendação do decisor-sab (só recomendação): DA2-1.
+
+(DA3) Dia com dado e dias em comum nas variáveis do ar (os itens 1 e 6 do §1, l.96 e l.102-104, só tratam da precipitação).
+- DA3-1: como os itens 1 e 6, por variável: valor diário da variável presente nas duas séries, mesma data nominal, defasagem 0, sem QC; nas séries horárias, dia só com ≥ 22 horas na janela de 0–24 UTC (GHCNh pela 4A, ESP l.36; INMET automática pelo mesmo critério, [proposta]); a fração de idênticos e o r em ±1 dia só como informação, como no item 10 (l.110). Protege: o molde já fixado para a precipitação e a 4A. Custo: ⚠ a janela das leituras das convencionais do INMET nas variáveis do ar não está conferida no repositório; se não for 0–24 UTC, a mesma estação pode sair co-localizada (efeito da ESP l.37).
+- DA3-2: como DA3-1, mas o par é decidido na defasagem (0 ou ±1 dia) com a maior fração de idênticos, quando ela chegar a 99%. Protege: reconhece a cópia lançada com a data deslocada. Custo: muda, só nas variáveis do ar, o item 10 (±1 dia só como informação) e a defasagem 0 dos itens 1 e 3; regra nova, a declarar na emenda.
+- Recomendação do decisor-sab (só recomendação): DA3-1.
+
+(DA4) Tamanho mínimo provisório nas variáveis do ar (o item 7 do §1, l.105-106, é da precipitação; ⚠ o D39:69-70 não diz se é por variável).
+- DA4-1: por variável: ≥ 1 ano civil com ≥ 80% dos dias com o valor da variável (≥ 292 em 365, ≥ 293 em 366), denominador sempre o ano civil inteiro, como no item 7. Protege: o molde já fixado. Custo: uma estação pode atender numa variável e não noutra.
+- DA4-2: por estação: atende se qualquer variável do ar atender. Protege: menos estações fora. Custo: entram variáveis com poucos dias.
+- Recomendação do decisor-sab (só recomendação): DA4-1.
+
+(DA5) Fonte original nas variáveis do ar (o §2, l.112-117, só trata da precipitação).
+- DA5-1: a rede que opera a estação é a original, como no §2: estação do INMET também no GHCN-Daily ou no GHCNh, a original é a do INMET e o registro do GHCN sai como duplicata; qualquer outro caso, a decidir pelo responsável. Protege: o molde do §2 e o "fica ... a da fonte original" (D39:59-60). Custo: ⚠ não conferido se os arquivos do GHCN trazem o operador ou o código OMM (ESP l.35); a operadora sai do cadastro do INMET a ≤ 1 km.
+- DA5-2: ordem fixa de fontes para qualquer par (INMET; depois as estaduais e as de pesquisa; por último as cópias internacionais). Protege: nenhum par fica a decidir. Custo: regra nova; pode ficar com a cópia quando quem opera é outra rede.
+- DA5-3: todo par das variáveis do ar a decidir pelo responsável, caso a caso. Protege: nada decidido por regra. Custo: o número de pares só se conhece depois de rodar; a rodada espera a escolha; os pares seriam vistos antes de escolher (como os 3 pares do §2, l.115-117).
+- Nota: pela 7A (registro, entrada de 13/12/2026 da escolha 7A), a REDEMET só entra se o aeroporto faltar no GHCNh; não se espera par REDEMET × GHCNh.
+- Recomendação do decisor-sab (só recomendação): DA5-1.
+
+(DA6) Velocidade do vento a 2 m: em que altura se compara. ⚠ A tolerância de 0,05 m/s (ESP l.37) vem com o nome do dicionário; a fonte não diz se a comparação é da velocidade medida ou da já levada a 2 m (item 17, l.59: eq. 47 da FAO-56, com a altura do metadado de cada estação; D39:108).
+- DA6-1: velocidade medida, antes da conversão, com a tolerância de metade do passo da fonte. Protege: reconhece a cópia mesmo quando as duas fontes trazem alturas de metadado diferentes. Custo: lê a ESP l.37 como tolerância da variável, não "a 2 m"; a emenda declara essa leitura.
+- DA6-2: velocidade já levada a 2 m (item 17), com 0,05 m/s. Protege: a leitura literal da ESP l.37. Custo: a mesma série com alturas de metadado diferentes nas duas fontes sai co-localizada; a duplicata passa a depender da conversão, ainda a conferir com estações (D39:108).
+- Recomendação do decisor-sab (só recomendação): DA6-1.
+
+⚠ Fora deste rascunho: duplicatas dentro da mesma fonte (QC:128; o D39:59 fala de "mais de uma fonte") valem para todas as variáveis e seguem sem regra.
+
+Ordem: DA2, DA3 e DA4 (DA3 e DA4 valem com qualquer opção do DA2); DA5 e DA6 independentes; a nota DA1 não pede escolha. Tudo antes do teste sintético (`registro/PASSAGEM_2026-12-15_MANHA.md` l.38, item 4).
+
 ## 10. Para gravar (fora deste rascunho)
 1. Conferir no artigo de Durre et al. (2010) cada número marcado [literatura, a conferir].
 2. ~~O responsável escolhe os números [proposta], a fonte original dos 3 pares, a janela do dia (item 3) e as definições
