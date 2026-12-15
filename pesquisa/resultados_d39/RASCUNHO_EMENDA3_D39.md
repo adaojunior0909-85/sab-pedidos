@@ -200,6 +200,17 @@ A umidade relativa do ar também depende da pendência 2 do PADRAO_NOMES (uma de
   do `DEFINICOES_PRE_DADOS.md` sem os dias reprovados pelos itens 4 a 8 e sem os status retirados no item 6 desta emenda;
   denominador como no item 7 do `DEFINICOES_PRE_DADOS.md` ([aplicado]).
 
+## Geometria e entrega a 0,05° (D39 l.302-303) [proposta escolhida pelo responsável em 15/12/2026; antes dos dados]
+- (a) Grade de 0,05° aninhada na grade lida do SAB_V1, EPSG:4326, mesma origem (oeste −74,0; norte 5,300001621246338),
+  pixel igual à metade do pixel lido (0,049999237060546875°), 904 × 782 pixels; cada pixel de 0,1° é igual a 2 × 2 de
+  0,05°.
+- (b) Máscara a 0,05° igual aos 4 filhos de cada pixel válido de 0,1°.
+- (c) A variável que sair a 0,05° pela emenda 1 é entregue só a 0,05°, sem cópia a 0,1°.
+- (d) O pixel de 0,05° que ficar em veto no §5 passo 5 recebe, sem interpolação, o valor do pixel de 0,1° do BR-DWGD que
+  o contém, com aviso e motivo.
+- (e) Ficam em aberto, cada um com "pode" próprio: a referência de 0,1° desse passo em 2026; a E3 da escolha 12A, P − Qs
+  e ETo − ETr quando a precipitação for de 0,05° e o escoamento de 0,1°; a leitura dos pedidos e do painel a 0,05°.
+
 ## 10. Para gravar (fora deste rascunho)
 1. Conferir no artigo de Durre et al. (2010) cada número marcado [literatura, a conferir].
 2. ~~O responsável escolhe os números [proposta], a fonte original dos 3 pares, a janela do dia (item 3) e as definições
