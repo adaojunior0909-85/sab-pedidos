@@ -24,7 +24,7 @@ as 17 escolhas são as da tabela "Recomendação auditada" abaixo, sem as altern
   do §3 deixa de existir);
 - item 3: INMET nos 3 pares, como decisão já vista e declarada;
 - item 11: vizinhas da mesma rede completadas com outras redes, como proposta nova declarada;
-- itens 16 e 17 (umidade relativa do ar e vento): escolhidos como decisões próprias, fora da emenda 3, como o D39:221-222 pede;
+- itens 16 e 17 (umidade relativa do ar e vento): escolhidos como decisões próprias, fora da emenda 3, como o D39:229-231 pede; [Nota de 15/12/2026, correção de citação, modo seguir sozinho (regra 0b), sem 'pode' do responsável: era "como o D39:221-222 pede".]
 - demais itens como na tabela.
 
 Continua valendo: nada entra em `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md` nem em `registro/SAB_V2_DECISOES.md` antes
@@ -50,13 +50,13 @@ abaixo onde as duas diferem. Escolha final de cada número continua com o respon
 | 8 | Acumulados (item 6) | Como no item 6. | Antes dos dados |
 | 9 | Zeros falsos (item 6) | Como no item 6. | Antes dos dados |
 | 10 | Unidades trocadas (item 6) | Como no item 6. | Antes dos dados |
-| 11 | Vizinhas (item 7) | Primeiro da mesma rede; com menos de 3, completar com outras redes, já com a defasagem corrigida. Estações a ≤ 1 km uma da outra não são vizinhas entre si. É proposta nova: muda o "mesmo do D38 §3" do D39:99 e o "com < 3, não julgada" (D38:77, D35:376). | Usou só as contagens de inventário (QC:50-53); declarar |
+| 11 | Vizinhas (item 7) | Primeiro da mesma rede; com menos de 3, completar com outras redes, já com a defasagem corrigida. Estações a ≤ 1 km uma da outra não são vizinhas entre si. É proposta nova: muda o "mesmo do D38 §3" do D39:100 e o "com < 3, não julgada" (D38:77, D35:376). | Usou só as contagens de inventário (QC:50-53); declarar [Nota de 15/12/2026, correção de citação, modo seguir sozinho (regra 0b), sem 'pode' do responsável: era "do D39:99".] |
 | 12 | Variáveis do ar diárias (item 7) | > 5 desvios robustos (MAD × 1,4826), por estação e mês do calendário, reprovado. | Antes dos dados |
 | 13 | Precipitação mensal (item 7) | \|ln(estação ÷ mediana das vizinhas)\| > ln 2, declarado como diferente do D38. | Antes dos dados |
 | 14 | Homogeneidade (item 8) | Como no item 8, com o vento em ln da razão, como o D10 (D10:49-50); vizinhas com quebra confirmada saem da referência antes de testar as outras. | Antes dos dados |
 | 15 | Altitude e ilhas (item 9) | Mesmo relevo do SAB; as 4 ilhas só para conferência (A302 e 332000 ficam fora da extensão da grade). | Ilhas já vistas |
-| 16 | Umidade relativa do ar (pendência 2 do PADRAO_NOMES) | Média diária como cada rede mede: convencional, a média diária do BDMEP (leituras de horário fixo); automática, média das 24 horas de 0–24 UTC; diferença entre redes declarada e testada na homogeneidade. Decisão própria, fora da emenda 3 (D39:221-222). | Sem influência de dado visto |
-| 17 | Vento (pendência 3 do PADRAO_NOMES) | Média escalar da velocidade medida, levada a 2 m pela eq. 47 da FAO-56 (0,748 a 10 m, tabela 2.9, conferido); altura do metadado de cada estação; sujeita à conferência com estações (D39:107). Decisão própria. | Sem influência de dado visto |
+| 16 | Umidade relativa do ar (pendência 2 do PADRAO_NOMES) | Média diária como cada rede mede: convencional, a média diária do BDMEP (leituras de horário fixo); automática, média das 24 horas de 0–24 UTC; diferença entre redes declarada e testada na homogeneidade. Decisão própria, fora da emenda 3 (D39:229-231). | Sem influência de dado visto [Nota de 15/12/2026, correção de citação, modo seguir sozinho (regra 0b), sem 'pode' do responsável: era "(D39:221-222)".] |
+| 17 | Vento (pendência 3 do PADRAO_NOMES) | Média escalar da velocidade medida, levada a 2 m pela eq. 47 da FAO-56 (0,748 a 10 m, tabela 2.9, conferido); altura do metadado de cada estação; sujeita à conferência com estações (D39:108). Decisão própria. | Sem influência de dado visto [Nota de 15/12/2026, correção de citação, modo seguir sozinho (regra 0b), sem 'pode' do responsável: era "(D39:107)".] |
 
 Não conferido: todos os números de Durre et al. (2010) (ncei.noaa.gov bloqueado; nenhum outro caminho tentado),
 inclusive as duas regras que a recomendação não citou (máxima abaixo da mínima do dia vizinho, item 5; teste diário da
@@ -117,7 +117,7 @@ As 10 do `DEFINICOES_PRE_DADOS.md`, sem mudança:
   por operadora não os resolve; a escolha é dele, caso a caso, e foi vista antes de qualquer regra.
 
 ## 3. Defasagem e janela do dia [vistos; escolha do responsável]
-- **Pendente, escolha dele** (D39:221, emenda 2, item 5.2): a janela do dia da grade. Referências:
+- **Pendente, escolha dele** (D39:229-230, emenda 2, item 5.2): a janela do dia da grade. Referências: [Nota de 15/12/2026, correção de citação, modo seguir sozinho (regra 0b), sem 'pode' do responsável: era "(D39:221, emenda 2, item 5.2)".]
   - o SAB usa 12 UTC de D−1 a 12 UTC de D até 2025 (BR-DWGD) e 00 a 24 UTC em 2026 (`entrega/JANELA_DA_PRECIPITACAO.md:8-9`);
   - a janela do BR-DWGD não está confirmada: 12 a 12 UTC (JANELA:8) ou 10 a 10 UTC nas automáticas
     (`registro/BRDWGD_COMO_FOI_FEITO_2026-12-07.md:21`); é a pendência 6 do `registro/PADRAO_NOMES_SAB_V2.md`;
@@ -141,16 +141,16 @@ As 10 do `DEFINICOES_PRE_DADOS.md`, sem mudança:
 | Temperatura mínima do ar | < −20 °C ou > 40 °C | < −10 °C | [proposta] |
 | Umidade relativa do ar | < 0% ou > 100% | < 5% | [proposta] |
 | Velocidade do vento a 2 m (média diária) | < 0 ou > 40 m s⁻¹ | > 15 m s⁻¹ | [proposta]; depende da definição de vento (pendência 3 do PADRAO_NOMES) |
-| Radiação solar | < 0 ou > radiação no topo da atmosfera (Ra, FAO-56) | > 1,1 × radiação de céu claro (Rso) | Ra: [protocolo] D39:98; 1,1 × Rso: [proposta] |
+| Radiação solar | < 0 ou > radiação no topo da atmosfera (Ra, FAO-56) | > 1,1 × radiação de céu claro (Rso) | Ra: [protocolo] D39:99; 1,1 × Rso: [proposta] [Nota de 15/12/2026, correção de citação, modo seguir sozinho (regra 0b), sem 'pode' do responsável: era "Ra: [protocolo] D39:98".] |
 
 A umidade relativa do ar também depende da pendência 2 do PADRAO_NOMES (uma definição só para todos os períodos).
 
 ## 5. Consistência interna [antes dos dados]
-- Temperatura mínima do ar > máxima no mesmo dia: inconsistente ([protocolo] D39:98); [proposta] os dois valores do dia
+- Temperatura mínima do ar > máxima no mesmo dia: inconsistente ([protocolo] D39:99); [proposta] os dois valores do dia [Nota de 15/12/2026, correção de citação, modo seguir sozinho (regra 0b), sem 'pode' do responsável: era "([protocolo] D39:98)".]
   são reprovados.
 - [literatura, a conferir] Máxima do dia abaixo da mínima do dia anterior ou do seguinte em mais de 1 °C: os dois
   reprovados.
-- Radiação solar > Ra: reprovada ([protocolo] D39:98).
+- Radiação solar > Ra: reprovada ([protocolo] D39:99). [Nota de 15/12/2026, correção de citação, modo seguir sozinho (regra 0b), sem 'pode' do responsável: era "([protocolo] D39:98)".]
 
 ## 6. Linha reta, status, acumulados, zeros falsos e unidades [antes dos dados]
 - **Linha reta:** ≥ 20 dias seguidos com o mesmo valor diferente de zero (precipitação) ou com o mesmo valor (temperatura
@@ -217,7 +217,7 @@ A umidade relativa do ar também depende da pendência 2 do PADRAO_NOMES (uma de
   [Nota de 15/12/2026 (rascunho), sem apagar texto: nos dias com ERA5-Land diário e sem o ERA5-Land mensal, o k3 do pixel de 0,1° usado a 0,05° é o do mês até o dia, como na D38 emenda 10 item 3 (`pesquisa/PROTOCOLO_D38_TRATAMENTOS.md` l.593-594; `rotinas/gravacao/v18_diario.py` l.12-13), no lugar da média de 1991–2020 do trecho da nota do "mesmo pixel" acima; nos dias sem ERA5-Land nenhum (previsão), o k3 substituto segue em aberto, com "pode" próprio, até o T3 do rascunho do D43 (`pesquisa/resultados_d43/RASCUNHO_PROTOCOLO_D43.md`).]
 
 ## Holm e blocos no nível do pixel (D39 l.302-303)
-[rascunho de 15/12/2026, sem escolha: só as opções; a escolha é do responsável, com "pode" próprio, antes do disparo e sem ver os dados ([protocolo] D39:302-303; registro/SAB_V2_DECISOES.md l.122).]
+[rascunho de 15/12/2026, sem escolha: só as opções; a escolha é do responsável, com "pode" próprio, antes do disparo e sem ver os dados ([protocolo] D39:302-303; registro/SAB_V2_DECISOES.md, entrada de 13/12/2026 "DECISÃO DO RESPONSÁVEL: unidade do ponto do D39 = o pixel da grade entregue da variável").] [Nota de 15/12/2026, correção de citação, modo seguir sozinho (regra 0b), sem 'pode' do responsável: era "registro/SAB_V2_DECISOES.md l.122".]
 Nível do pixel aqui: o pixel da grade entregue da variável ([protocolo] D39:289). Pela fala do responsável de 15/12/2026 (~08h53; registrada no topo do registro/SAB_V2_DECISOES.md, entrada "15/12/2026: DECISÃO DO RESPONSÁVEL: SAB_V2 primeiro todo a 0,1°"), o SAB_V2 sai primeiro todo a 0,1°, e é nesse pixel que as opções abaixo se aplicam. Se o 0,05° vier numa etapa posterior, as mesmas opções valem lá, com 4 pixels de 0,05° em cada pixel de 0,1° (item (a) da seção acima), o que pesa no custo do H1.
 O que já está fixado e não muda: "melhora" e "veto" exigem p ajustado por Holm < 0,05 ([protocolo] D37 emenda 4, item 3, l.206; D38 §1, l.35 e 44); o p sai do bootstrap (p = 2 × menor fração de sorteios de um lado do zero, com +1 no numerador e no denominador, D37 l.206-208); a unidade do ponto é o pixel, avaliado pelas estações de teste dentro dele ([protocolo] D39:286-303).
 
@@ -237,4 +237,4 @@ O que já está fixado e não muda: "melhora" e "veto" exigem p ajustado por Hol
 2. ~~O responsável escolhe os números [proposta], a fonte original dos 3 pares, a janela do dia (item 3) e as definições
    de umidade relativa do ar e de vento (pendências 2 e 3 do PADRAO_NOMES).~~ Escolhido em 12/12 02h34 ("Versão
    auditada"; seção "Escolha do responsável").
-3. Teste sintético antes do código (D39:4 e D39:223).
+3. Teste sintético antes do código (D39:4 e D39:232-233). [Nota de 15/12/2026, correção de citação, modo seguir sozinho (regra 0b), sem 'pode' do responsável: era "D39:223".]
