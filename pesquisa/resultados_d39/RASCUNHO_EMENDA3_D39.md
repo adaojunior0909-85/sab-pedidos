@@ -322,6 +322,7 @@ Já escolhido pelo responsável em 13/12 (transcrito, sem opção):
 - DA6-1: velocidade medida, antes da conversão, com a tolerância de metade do passo da fonte. Protege: reconhece a cópia mesmo quando as duas fontes trazem alturas de metadado diferentes. Custo: lê a ESP l.37 como tolerância da variável, não "a 2 m"; a emenda declara essa leitura.
 - DA6-2: velocidade já levada a 2 m (item 17), com 0,05 m/s. Protege: a leitura literal da ESP l.37. Custo: a mesma série com alturas de metadado diferentes nas duas fontes sai co-localizada; a duplicata passa a depender da conversão, ainda a conferir com estações (D39:108).
 - Recomendação do decisor-sab (só recomendação): DA6-1.
+- Escolha do responsável (15/12/2026, ~10h21 de Brasília): DA6-1 ("Item 10 (DA6), opção DA6-1 (RECOMENDADO)"; "Pode registrar cada escolha no rascunho da emenda 3 do D39, no topo do registro e no diário, [...] no validacoes-2. Só texto."): na velocidade do vento, a comparação de "idêntico" é da velocidade medida, antes da conversão para 2 m (item 17, l.59), com a tolerância de metade do passo da fonte; a emenda 3 declara essa leitura da ESP l.37. A emenda 3 ainda não está gravada no protocolo.
 
 ⚠ Fora deste rascunho: duplicatas dentro da mesma fonte (QC:128; o D39:59 fala de "mais de uma fonte") valem para todas as variáveis e seguem sem regra.
 
