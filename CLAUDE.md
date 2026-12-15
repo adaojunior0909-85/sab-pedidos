@@ -125,7 +125,7 @@ Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro)
   - **Desde 01/12 o responsável decide pelo quadro de evidências (D35), não por réguas de passar ou não passar.**
 - **Pendentes (atualizado em 06/12/2026):** a lista antiga de 30/11 foi cumprida ou superada (V1.8 gravada em 04/12;
   D23 emenda 1, D24, D22 B e "chuva" → "precipitação" feitos). O que falta está em `registro/FALTA_SAB_V2.md` (SAB_V2) e
-  no topo de `registro/CONTINUAR_AQUI.md` (V1.8 diária, V1.9, motor, painel 2026.12.6, D8, D15, D18).
+  no topo de `registro/CONTINUAR_AQUI.md` (V1.8 diária, V1.9, motor, painel 2026.12.6, D8, D15, D18). **[Nota de 15/12/2026: o estado de hoje está no `.claude/hooks/estado_sab.py` (estado gerado por programa) e no topo do `registro/SAB_V2_DECISOES.md`; a lista acima fica como histórico.]**
 
 ## Página de pedido: capa com mapas (aprovada pelo responsável em 30/11/2026)
 - Modelo: `entrega/base_07/automacao_email/apps_script/Formulario_modelo.html`. A `_previa` é uma cópia igual.
