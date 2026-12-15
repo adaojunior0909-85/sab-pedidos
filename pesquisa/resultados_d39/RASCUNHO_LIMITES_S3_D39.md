@@ -70,7 +70,7 @@ Falta: como a conversão é "conferida com as estações" e o que essa conferên
 - VC-5: sem altura, assume 10 m, com aviso. Protege: não perde estação. Custo: ⚠ que 10 m valha para todas as redes não está conferido (só o INMET, BRDWGD l.26); erro de altura vira viés.
 - VC-6: sem altura própria da estação, fica fora da velocidade do vento, mesmo que a rede documente a sua. Protege: só altura da própria estação. Custo: pode tirar redes inteiras.
 
-Fora das opções: trocar a eq. 47 pelo 0,75 fixo do autor (BRDWGD l.26) ou pelo módulo do vetor médio do ERA5-Land. Isso mudaria a escolha 7-1 (`registro/SAB_V2_DECISOES.md` l.7; `registro/PADRAO_NOMES_SAB_V2.md` l.84-86).
+Fora das opções: trocar a eq. 47 pelo 0,75 fixo do autor (BRDWGD l.26) ou pelo módulo do vetor médio do ERA5-Land. Isso mudaria a escolha 7-1 (`registro/SAB_V2_DECISOES.md` l.71 em d6d6f466 [correção de citação de 15/12/2026, ~16h36 de Brasília, "pode" do responsável: era l.7; cada linha nova no topo do registro empurra esta citação para baixo]; `registro/PADRAO_NOMES_SAB_V2.md` l.84-86).
 
 Recomendação do decisor-sab (só recomendação): VC-1 e VC-4. VC-1 lê o "conferida" sem número novo e mantém a 7-1; VC-4 usa a altura documentada e não inventa altura.
 
