@@ -1,4 +1,12 @@
-# Para continuar numa conversa nova (topo atualizado em 12/12/2026, ~14h10 de Brasília; seções abaixo do topo podem ser mais antigas)
+# Para continuar numa conversa nova (topo atualizado em 15/12/2026, ~03h30 de Brasília; seções abaixo do topo podem ser mais antigas)
+
+## ▶️ 15/12/2026 manhã: LEIA PRIMEIRO `registro/PASSAGEM_2026-12-15_MANHA.md` (só texto; passagem para outra conta)
+- Estado (15/12 06h31 UTC, `estado_sab.py`): `validacoes-2` em `9f4cd9e`; fila sem nada rodando e sem falha; pendentes desde 04/12 `d23b_refazer`, `k16`, `resolucao_modis`.
+- Decidido em 14/12 (só texto): B9 passou; formato do SAB_V2 = inteiro de 16 bits com escala por banda; mrros `uint16` 0,02 deslocamento −10; mrrob `int16` 0,02 deslocamento 0; contrato da função única de decodificação (a função não existe); resolução segue a emenda 1 do D39 (caso-base 0,1° em 452 × 391; 0,05° só com significância na etapa 2 da R1); quadro de cota como estimativa.
+- Emenda 3 do D39: continua rascunho, presa à condição de 12/12 02h34; impedimentos e ordem no §3 da passagem.
+- Próximo "pode": a escolher pelo responsável entre o teste sintético da função de decodificação (recomendado pelo decisor-sab desta conversa) e o rascunho da geometria e entrega a 0,05° (recomendado na conversa anterior); ver o §3 da passagem.
+- Correção: a conferência semanal não falha em 28/12 (só pode falhar a partir de 11/01/2027, se a defasagem do ERA5 passar de 10 dias; `regras_conferencia.py` l.26 e l.30). Linhas do PR #55 no `DIARIO_SAB.md`: hoje 86, 105 e 111.
+- O quadro das 20 variáveis e as métricas da conversa anterior não estão no repositório (só o de 12/12, `registro/QUADRO_20_VARIAVEIS_2026-12-12.md`).
 
 ## ⚠️ 14/12/2026: limitação conhecida da capa: a janela do `capa_mapa.py` está deslocada 1 pixel da grade real do SAB_V1 (só texto; nada corrigido, nada roda)
 - Conferido só em leitura (14/12/2026), a pedido do responsável: a janela de `pesquisa/capa_mapa.py` (linha 24: 394 × 394, canto −73,9 / 5,4, igual ao `TRANSFORM` de `sab_pedido.py:105`) está deslocada 1 pixel, em cada eixo, da grade real do SAB_V1 (452 × 391, canto −74,0 / 5,3, lida pelo B9). Os pixels coincidem com os da grade real, sem erro de meio pixel.
