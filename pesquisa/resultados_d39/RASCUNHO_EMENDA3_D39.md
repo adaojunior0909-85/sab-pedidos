@@ -43,7 +43,7 @@ abaixo onde as duas diferem. Escolha final de cada número continua com o respon
 | 1 | Janela do dia (item 3) | Só para a precipitação: 10 UTC de D−1 a 10 UTC de D, a hora da leitura da ANA (7h locais em UTC−3, lançada no dia da leitura; Cartilha do observador: pluviometria, ANA/SGB, 2024, p. 13 e 20; também `pesquisa/PROTOCOLO_D20_JANELA_DO_DIA.md:22`) e a das automáticas no BR-DWGD (`registro/BRDWGD_COMO_FOI_FEITO_2026-12-07.md:21`); convencionais do INMET (12 UTC) com deslocamento de 2 h declarado. Alternativa aceitável: 12–12 UTC, com as 2 h da ANA declaradas. Variáveis do ar em 0–24 UTC (BRDWGD:113-114). Declarar a troca de janela em 2026 (ERA5-Land em 00–24 UTC) e a mistura de janelas em P − Qs. | Justificar só por metadado; tirar do texto o item 0.4 como confirmação |
 | 2 | Deslocamento por estação (item 3) | Sem o limite de 0,10 no r. Cada rede com o deslocamento da sua convenção documentada; corrigir uma estação só se, com ≥ 2 vizinhas de outra rede, o deslocamento alternativo vencer em todas e o IC 95% (reamostragem em blocos anuais) da diferença de r excluir 0; por trecho. Teste sintético antes. | O 0,10 foi escolhido depois de ver os pares: fere a regra 5. Se for mantido, só como desvio declarado |
 | 3 | Fonte original dos 3 pares (item 2) | INMET nos 3 (82184 × 152003, 83225 × 1238029, 83867 × 2649021), por metadado; a série que sai não é vizinha da que fica. | Pares já vistos: decisão caso a caso declarada como desvio; efeito desprezível (r ≥ 0,99) |
-| 4 | Faixas físicas (item 4) | Como no item 4, mais radiação solar < 0,03 × Ra → verificação (decisão de 30/11, `pesquisa/PLANO_SAB_V2.md:119`). Recorde mundial de precipitação em 24 h: 1.825 mm (OMM, conferido); 1.828,8 mm fica "a conferir". | Antes dos dados |
+| 4 | Faixas físicas (item 4) | Como no item 4, mais radiação solar < 0,03 × Ra → verificação (decisão de 30/11, `pesquisa/PLANO_SAB_V2.md:119`). Recorde mundial de precipitação em 24 h: 1.825 mm (OMM, conferido); 1.828,8 mm conferido no artigo de Durre et al. (2010) em 14/12/2026, Tabela 1 (`FALTA_PARA_RODAR_2026-12-13.md` l.43; marcado em 15/12). | Antes dos dados |
 | 5 | Mínima acima da máxima (item 5) | Os dois valores do dia reprovados. | Antes dos dados |
 | 6 | Linha reta (item 6) | 20 dias iguais também na umidade relativa do ar, no vento e na radiação; no vento, contar também as sequências de zero. | Antes dos dados |
 | 7 | Status da ANA (item 6) | Só o status 1 no principal; sensibilidade com 1 e 2, como o D17 (`pesquisa/PROTOCOLO_D17_EXTREMOS_CHUVA.md:38-39`). | Decisão já gravada |
@@ -136,7 +136,7 @@ As 10 do `DEFINICOES_PRE_DADOS.md`, sem mudança:
 ## 4. Faixas físicas (diário) [antes dos dados]
 | Variável | Reprova (fora do possível) | Vai para verificação pelas vizinhas | Origem |
 |---|---|---|---|
-| Precipitação | < 0 mm ou > 1.828,8 mm | > 300 mm | reprova: recorde mundial, [literatura, a conferir]; verificação: [proposta], abaixo dos maiores totais diários medidos no Brasil |
+| Precipitação | < 0 mm ou > 1.828,8 mm | > 300 mm | reprova: recorde mundial, [literatura, conferido no artigo em 14/12/2026, Tabela 1]; verificação: [proposta], abaixo dos maiores totais diários medidos no Brasil |
 | Temperatura máxima do ar | < −20 °C ou > 50 °C | > 45 °C | [proposta], acima dos recordes do país |
 | Temperatura mínima do ar | < −20 °C ou > 40 °C | < −10 °C | [proposta] |
 | Umidade relativa do ar | < 0% ou > 100% | < 5% | [proposta] |
@@ -154,7 +154,7 @@ A umidade relativa do ar também depende da pendência 2 do PADRAO_NOMES (uma de
 
 ## 6. Linha reta, status, acumulados, zeros falsos e unidades [antes dos dados]
 - **Linha reta:** ≥ 20 dias seguidos com o mesmo valor diferente de zero (precipitação) ou com o mesmo valor (temperatura
-  máxima e mínima do ar): o trecho inteiro é reprovado [literatura, a conferir]. Na umidade relativa do ar, no vento e
+  máxima e mínima do ar): o trecho inteiro é reprovado [literatura, conferido no artigo em 14/12/2026, Tabela 1]. Na umidade relativa do ar, no vento e
   na radiação, o mesmo limite é [proposta] (Durre et al. não cobrem essas variáveis).
 - **Status da ANA:** [proposta] os status 3 (duvidoso) e 4 (acumulado de vários dias) saem da série diária; o D17 já
   usa só o status 1 ([protocolo] `pesquisa/PROTOCOLO_D17_EXTREMOS_CHUVA.md:38-39`). Se ficarem só os status 1 e 2,

@@ -83,7 +83,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 6 | "Pode gravar ... notas RESOLVIDO 7A, 0b, 8A" | Gravado | `f8cf554` |
 | 7 | "Pode gravar ... a escolha 13A" (emenda do §5 do D39) | Gravado | `ccae8ca` |
 | 8 | "Pode gravar ... a regra de coerência do bloco recomendado" | Gravado | `7b8c7aa` |
-| 9 | "Pode abrir um PR na main com só o .claude/agents/decisor-sab.md ... Eu junto" | PR #55 aberto (ele junta) | (PR #55, não é commit do validacoes-2) |
+| 9 | "Pode abrir um PR na main com só o .claude/agents/decisor-sab.md ... Eu junto" | PR #55 aberto (ele junta); **juntado em 14/12/2026, 00h43 UTC (merge `e5b5ad46`; anotado em 15/12)** | (PR #55, não é commit do validacoes-2) |
 | 10 | "Pode gravar ... a primeira das 2 emendas de desvio da escolha 6A" (ordem da fase 2 do D38) | Gravado | `f9f184d` |
 | 11 | "Pode gravar ... a segunda das 2 emendas" (redes que chegarem depois, D39) | Gravado | `29ff91a` |
 | 12 | "Pode gravar ... Emenda da unidade do ponto (13/12/2026)", opção A (D39) | Gravado | `3db19a1` |
@@ -102,13 +102,13 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
 - **Fila:** nada rodando, nada falhou. Pendentes desde 04/12: `d23b_refazer`, `k16`, `resolucao_modis` (disparar ou retirar, cada um com "pode").
-- **PR #55** (decisor-sab.md na main): aberto, aguarda o responsável juntar.
+- **PR #55** (decisor-sab.md na main): aberto, aguarda o responsável juntar. **RESOLVIDO: juntado em 14/12/2026, 00h43 UTC (merge `e5b5ad46`; anotado em 15/12).**
 - **`pesquisa/sab_v2/d38_fase2_comum.py`:** não rastreado, sem commit. Aguarda o "pode" da correção dos 3 ❌ da 2ª revisão (unidade do M7reg só no MAE/RMSE e afins; nome "Umidade volumétrica do solo"; contagem das estações suspeitas na análise "sem suspeitas") e nova revisão do decisor-sab. Depois, "pode" do commit (com a entrada no topo do SAB_V2_DECISOES.md). **RESOLVIDO em 14/12/2026:** 11ª revisão sem ❌ e módulo commitado (itens 19 a 21 da Parte 2).
 - **Pendências do módulo comum (14/12/2026):** o rótulo "sem dado" do grupo e a sensibilidade × 0,5 e × 2 ficam para o quadro refeito (emenda 4 item 12); a coluna "anos cobertos" (emenda 7 item 2) é da etapa da evapotranspiração real.
 - **Fase 2 do D38, 4 etapas restantes** (evapotranspiração, precipitação, solo com ajuste no d37_u.py, escoamento): cada uma com "pode" próprio.
 - **A confirmar na etapa do escoamento:** unidade do M7reg (mm/mês pela regra do B; o dicionário dá mm/dia para a grade diária).
 - **Outros "pode" não dados:** emenda só de texto do ar de 2026; ~~registro da escolha 16A; nova leitura da cota do EE (só leitura); "pode gravar" do B9 no SAB_SIM~~ **RESOLVIDO em 14/12/2026:** escolha 16A registrada, cota relida e B9 PASSOU na 4ª versão (`e24e2fb`, grade lida de 452 × 391, não 394 × 394; resultado no topo do `SAB_V2_DECISOES.md`; o formato do SAB_V2 segue sem decisão); correções de texto "0b"; atualização do topo do `CONTINUAR_AQUI.md` e da passagem; `rastro_pacotes` antes de 30/12/2026 (artefatos `grandes-*` vencem); este diário no git.
-- **Com o responsável:** juntar o PR #55; downloads da 8A (GHCNh, NASA POWER, INMET de dezembro, limpezas no Drive); trazer o PDF de Durre et al. (2010); confirmar as tarefas agendadas desta conta.
+- **Com o responsável:** ~~juntar o PR #55~~ (juntado em 14/12/2026, 00h43 UTC, merge `e5b5ad46`; anotado em 15/12); downloads da 8A (GHCNh, NASA POWER, INMET de dezembro, limpezas no Drive); trazer o PDF de Durre et al. (2010); confirmar as tarefas agendadas desta conta.
 - **14/12 de manhã, só leitura:** conferir se a rotina dos membros do GEFS/ECMWF (D42) rodou (0 execuções desde 12/12); conferência semanal de 14/12 às 14h29; ERA5 de dezembro em janeiro de 2027.
 - **Itens desatualizados na auditoria:** topo do `CONTINUAR_AQUI.md` (L3, L12), `PASSAGEM_2026-12-13_NOITE.md` §3, §4 e §6, `TAREFAS_AGENDADAS.md` §2, L262 e L263 do registro, cabeçalho do `COLETA_V17G.md`.
 - **Não auditados:** `sab-motor` e `sab-previsoes` (HTTP 403 na auditoria).
