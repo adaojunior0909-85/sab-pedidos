@@ -176,3 +176,44 @@ Nada aqui muda a emenda 3, a decisão de 15/12 ~08h53 nem a DECISÃO EM VIGOR.
 - `registro/PADRAO_NOMES_SAB_V2.md`: l.84-86.
 - `registro/ESTATISTICAS.md`: l.50.
 - `CLAUDE.md`: l.100-101.
+
+## 6. Os 4 pontos apontados no §4 (rede guardada): opções, sem escolha
+[Seção acrescentada em 15/12/2026 pela escolha 1-1 do responsável (~11h50 de Brasília; "Item 1 (pontos apontados da rede guardada), opção 1-1 (RECOMENDADO)"; "Pode, só texto, no validacoes-2, com conferência no GitHub, cada item num commit só e na ordem dos números. Nada grava no protocolo, roda ou vai ao Earth Engine."; resposta à terceira lista em lote de 15/12). Rascunho, sem escolha: cada sub-item abaixo é escolhido pelo responsável, item a item, com "pode" próprio, antes do sorteio e sem ver os dados (regra 5: a grade do D39 não rodou e não houve sorteio da rede guardada, D39 l.261-262 e l.306-307). Gravar no protocolo é o mesmo item posterior do §5, passo 2 (D39 l.229-231). Valem as marcas da l.7. Cada opção vale com qualquer opção da (RG-a) e da (RG-b). Preparado pelo decisor-sab em 15/12/2026; citações conferidas no validacoes-2 em 38e4092.]
+
+(RG-c) Unidade do sorteio (l.149)
+Contexto: estações a ≤ 1 km uma da outra que não são duplicatas ficam as duas na rede, contadas como "co-localizadas" (`ESPECIFICACAO_CRUZAMENTO_ESTACOES_2026-12-13.md` l.34 e l.38), e já não são vizinhas entre si (item 11 da emenda 3, `RASCUNHO_EMENDA3_D39.md` l.53). Se só uma delas for sorteada, a outra fica na grade, no mesmo pixel de 0,1° (≈ 11 km; mesma especificação, l.29).
+- RG-6: sorteio por sítio. Sítio = a estação da camada A com todas as da camada A a ≤ 1 km dela, ligadas em cadeia [proposta]; o sítio inteiro é sorteado junto, e a fração da (RG-a) conta sítios. Protege: nenhuma gêmea a ≤ 1 km de estação guardada fica na grade; a rede guardada não é validada contra quase o seu próprio dado. Custo: regra nova; sítio com várias estações tira mais estações da grade; a cadeia pode juntar estações a mais de 1 km entre si (⚠ quantos sítios assim existem não está conferido).
+- RG-7: sorteio por estação, como a (RG-a) conta; a gêmea a ≤ 1 km de uma estação guardada sai da grade e não entra na rede guardada (fica só de fora). Protege: a contagem por estação; nenhuma gêmea na grade. Custo: perde estações da grade sem ganhar validação; regra nova.
+- RG-8: sorteio por estação, sem regra para as gêmeas (a D39 l.80 como está). Protege: nenhuma regra nova. Custo: a estação guardada pode ter na grade uma gêmea a ≤ 1 km, no mesmo pixel; ali o erro da rede guardada sai otimista, o vazamento que a validação quer evitar (`FALTA_PARA_RODAR_2026-12-13.md` l.55).
+Recomendação do decisor-sab (só recomendação): RG-6. Fecha o vazamento pela gêmea e deixa a rede guardada inteira fora da grade (D39 l.80 e l.121).
+
+(RG-d) Estratos por tipo de estação (l.150)
+Contexto: a D39 l.80 e a l.121 estratificam só por região. O autor tem 15.116 pluviômetros e 1.252 estações meteorológicas (D39 l.93-94): as estações só de precipitação são a maioria, e um sorteio só por região pode guardar poucas estações com variáveis do ar numa região.
+- RG-9: estratos região × tipo (só precipitação; com alguma variável do ar), com a fração da (RG-a) em cada estrato; o arredondamento é fixado na emenda [proposta]. Protege: rede guardada para as variáveis do ar em todas as regiões; segue "estratificada por região" (é estrato dentro da região). Custo: mais um estrato; no Norte e no Centro-Oeste, onde faltam estações (D39 l.156-158), sai da grade uma parte das poucas estações do ar.
+- RG-10: só por região (a D39 l.80 como está); o número de estações do ar guardadas por região sai do sorteio e é só contado e publicado. Protege: o texto do protocolo, sem estrato novo. Custo: por acaso, uma região pode ficar com poucas ou nenhuma estação do ar guardada, e a validação dessas variáveis ali fica só com a validação cruzada.
+⚠ Estação do ar sem todas as variáveis (ex.: sem radiação solar) conta como "com alguma variável do ar"; estratificar por variável multiplicaria os estratos e fica fora das opções.
+Recomendação do decisor-sab (só recomendação): RG-9. Garante rede guardada para as variáveis do ar em cada região sem sair do "estratificada por região".
+
+(RG-e) A estação guardada como vizinha no QC e na homogeneidade (l.151)
+Contexto: o QC iterativo e a homogeneidade usam vizinhas (D39 l.100 e l.102-105). A D39 l.80 e a l.121 dizem que a rede guardada "nunca entra na grade", sem dizer se ela serve de vizinha. Para validar, a estação guardada precisa do QC aprovado (D39 l.71).
+- RG-11: não serve de vizinha de nenhuma estação da grade: nem no QC, nem na homogeneidade, nem como par na calibração de Angström (§1), nem na conferência da conversão do vento (§2) [proposta]; o QC da própria estação guardada usa as vizinhas da grade. Protege: nenhum valor guardado mexe no dado que forma a grade; leitura estrita do "nunca entra na grade". Custo: menos vizinhas e menos pares, sobretudo onde faltam estações (D39 l.156-158).
+- RG-12: serve de vizinha só no QC (que aprova ou reprova, sem corrigir), e não na homogeneidade, nem no Angström, nem na conferência do vento. Protege: mais vizinhas no QC. Custo: a estação guardada decide que dado das vizinhas sai da grade (vazamento pequeno, de seleção).
+- RG-13: serve de vizinha no QC e na homogeneidade como qualquer estação; só não entra na interpolação. Protege: o máximo de vizinhas. Custo: a homogeneização ajusta as estações da grade com a estação guardada na referência, e a grade fica puxada para ela; o erro da rede guardada sai otimista.
+⚠ Se a estação guardada é homogeneizada antes de validar não está fixado; fica fora deste item.
+Recomendação do decisor-sab (só recomendação): RG-11. É a única em que nada da rede guardada entra, por nenhum caminho, no dado da grade.
+
+(RG-f) SONDA, LABREN, BSRN e aeroportos no sorteio (l.152)
+Contexto (conferido em 15/12):
+- a camada A inclui SONDA e BSRN, que "entra se passar no §2b.2" (D39 l.76; ⚠ a l.152 cita "D39 l.75", que é o separador da tabela);
+- os aeroportos estão na camada B (D39 l.77): o sorteio é só da camada A (D39 l.80), e eles não entram nele em nenhuma opção abaixo;
+- o LABREN não aparece na tabela das camadas (D39 l.74-78) ⚠;
+- o D38 trata aeroportos, SONDA, LABREN e BSRN como verdade independente, "estações que nunca entram na grade" (D38 l.397-399); a emenda 5, item 10, do D38 só propõe mudar o D39 §2b.3, §3.6 e §7 nesse sentido e vale só se o D39 for aprovado na rodada única (D38 l.495-497);
+- o §1 deste rascunho já deixa fora das opções a calibração de Angström contra SONDA, LABREN ou BSRN (l.41-42), e a Emenda da unidade do ponto avalia o pixel também pelas estações de verdade independente (D39 l.292-294).
+- RG-14: SONDA, LABREN e BSRN ficam fora do sorteio e fora da grade, só como verdade independente da radiação solar (D38 l.397-399; D39 l.292-294); a fração da (RG-a) conta as outras estações da camada A. Protege: a verdade independente da radiação solar continua independente, como o §1 deste rascunho já supõe (l.41-42). Custo: desvio declarado da D39 l.76 ("entra se passar no §2b.2"), que antecipa na fase 1 a proposta da emenda 5, item 10, do D38; a grade perde as poucas estações com piranômetro de referência.
+- RG-15: seguem a D39 l.76: entram no sorteio como as outras da camada A; as sorteadas ficam na rede guardada, e as outras entram na grade se passarem no §2b.2. Protege: o texto da D39 l.76 e da l.80 como está. Custo: onde entrarem na grade, deixam de ser verdade independente, o que conflita com a D38 l.397-399 e com o §1 deste rascunho (l.41-42); o conflito com a emenda 5, item 10, do D38 fica para o responsável.
+⚠ Se os aeroportos (camada B) entram na grade pelo teste fonte a fonte (D39 l.77) ou ficam só como verdade independente (D38 l.397-399) é a mesma questão da emenda 5, item 10, do D38, fora deste item.
+Recomendação do decisor-sab (só recomendação): RG-14. Mantém a independência que o D38 e o §1 deste rascunho já supõem; o desvio da D39 l.76 fica declarado na emenda.
+
+Fora das opções (como no §4, l.154): sortear de novo, ou pôr estação da camada B ou C na rede guardada (D39 l.80 e l.269-270).
+
+Fontes desta seção (conferidas em 15/12/2026, validacoes-2 em 38e4092): `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md` l.71, 74-80, 93-94, 100, 102-105, 121, 156-158, 229-231, 261-262, 269-270, 292-294, 306-307; `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md` l.397-399, 495-497; `pesquisa/resultados_d39/ESPECIFICACAO_CRUZAMENTO_ESTACOES_2026-12-13.md` l.29, 34, 38; `pesquisa/resultados_d39/RASCUNHO_EMENDA3_D39.md` l.53; `pesquisa/resultados_d39/FALTA_PARA_RODAR_2026-12-13.md` l.55; este rascunho, l.7, 41-42, 139-145 e 148-154.
