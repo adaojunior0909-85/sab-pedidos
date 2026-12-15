@@ -9,10 +9,10 @@ PROPOSTA é para o responsável decidir antes de olhar qualquer dado (regra 5).
 ## 1. O problema
 
 - Se a precipitação ou a evapotranspiração de referência sair a 0,05° (D39 emenda 1), ela é entregue só a 0,05°, sem
-  cópia a 0,1° (`pesquisa/resultados_d39/RASCUNHO_EMENDA3_D39.md` l.208, item (c)).
+  cópia a 0,1° (`pesquisa/resultados_d39/RASCUNHO_EMENDA3_D39.md` l.209, item (c)). [Nota de 15/12/2026, correção de citação, modo seguir sozinho (regra 0b), sem 'pode' do responsável: era "`pesquisa/resultados_d39/RASCUNHO_EMENDA3_D39.md` l.208".]
 - O escoamento superficial e a evapotranspiração real seguem do ERA5-Land a 0,1° (D39 emenda 2 item 2,
-  `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md` l.214-217).
-- O rascunho de 15/12 (`RASCUNHO_EMENDA3_D39.md` l.214) aplica a E3 em cada pixel de 0,05° com o k3 do pixel de 0,1°
+  `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md` l.211-217). [Nota de 15/12/2026, correção de citação, modo seguir sozinho (regra 0b), sem 'pode' do responsável: era "`pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md` l.214-217".]
+- O rascunho de 15/12 (`RASCUNHO_EMENDA3_D39.md` l.215) aplica a E3 em cada pixel de 0,05° com o k3 do pixel de 0,1° [Nota de 15/12/2026, correção de citação, modo seguir sozinho (regra 0b), sem 'pode' do responsável: era "(`RASCUNHO_EMENDA3_D39.md` l.214)".]
   que o contém, calcula P − Qs e ETo − ETr no pixel de 0,05° e repete a evapotranspiração real do pai nos 4 filhos.
 - O descasamento tem duas partes, medidas em separado:
   - **(i) fonte:** o escoamento superficial e a evapotranspiração real do ERA5-Land foram calculados com a precipitação
@@ -49,7 +49,7 @@ Nenhum teste grava no Earth Engine. O SAB_SIM não é preciso. Os testes não es
 
 ## 4. Formas de reduzir o descasamento (só como teste)
 
-- **R1:** escoamento superficial do filho = precipitação do filho × k3 do pai. É o rascunho de 15/12 (l.214 do rascunho
+- **R1:** escoamento superficial do filho = precipitação do filho × k3 do pai. É o rascunho de 15/12 (l.215 do rascunho [Nota de 15/12/2026, correção de citação, modo seguir sozinho (regra 0b), sem 'pode' do responsável: era "(l.214 do rascunho".]
   da emenda 3 do D39). Não conflita com decisão em vigor.
 - **R2:** evapotranspiração real do filho = evapotranspiração real do pai × evapotranspiração de referência do filho ÷ média da evapotranspiração de referência dos 4 filhos.
   Conserva a média do pai e tira o viés do mínimo zero. Entregar conflita com o "sem interpolação" do rascunho de 15/12,
