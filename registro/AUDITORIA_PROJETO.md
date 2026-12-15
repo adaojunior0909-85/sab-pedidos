@@ -2,7 +2,7 @@
 
 Pedido do responsável (02/12/2026, 12h19, Brasília): toda alteração feita por esta conversa deixa aqui uma anotação,
 para a auditoria pela conta principal do Claude. Uma linha por ação, a mais recente em cima. Horários de Brasília.
-Leituras não alteram nada e não entram aqui, exceto quando geram um achado que precisa de conferência.
+Leituras não alteram nada e não entram aqui, exceto quando geram um achado que precisa de conferência. [Nota de 15/12/2026, item 15 da lista de 15/12 ~13h54, "pode" do responsável de 13h54 de Brasília: o registro/AUDITORIA_PROJETO.md parou em 12/12/2026 às 01h34 de Brasília (último commit que o muda: 0610040e, 04:34 UTC, que pôs a linha "12/12/2026 01h40" no fim do arquivo, l.304, e não no topo da tabela); o registro/DIARIO_SAB.md começa em 13/12; os 112 commits do validacoes-2 de 12/12 entre 04:35 e 23:59 UTC (01h35 e 20h59 de Brasília; contados pelo gh api em 15/12) não estão no AUDITORIA_PROJETO.md nem na Parte 1 do diário: a lista deles está só no git log, e as decisões e gravações desse dia, nas entradas de 12/12 do topo do registro/SAB_V2_DECISOES.md; nada apagado]
 
 | Data e hora | Ação | Onde | Autorização do responsável | Como conferir |
 |---|---|---|---|---|
