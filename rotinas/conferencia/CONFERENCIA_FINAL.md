@@ -1,6 +1,6 @@
 # Conferência final do SAB (1961 até a previsão)
 
-Atualizado em 15/12/2026 07:48 (Brasília) pela fila automática (`rotinas/conferencia/fila.py`). **Todas as tarefas terminaram.**
+Atualizado em 16/12/2026 18:49 (Brasília) pela fila automática (`rotinas/conferencia/fila.py`). **Todas as tarefas terminaram.**
 
 | Tarefa | Situação | Tentativas | Quando | Resultado |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@ Atualizado em 15/12/2026 07:48 (Brasília) pela fila automática (`rotinas/confe
 | As 16 variáveis: o método de 2026 aplicado a 2021-2025 (contra o BR-DWGD) | ✅ pronta | 1 | 25/11 04:43 | pesquisa/resultados_metodo_2026/RESULTADOS_A.md |
 | As 16 variáveis de 2026 contra o GLDAS-2.1 (NASA), régua 2022-2024 | ✅ pronta | 1 | 25/11 06:47 | pesquisa/resultados_metodo_2026/RESULTADOS_B.md |
 | K26 rodada 7 (1981-1990) | ✅ pronta | 1 | 25/11 18:25 | pasta rotinas/resultados/k26_rodada7/2026-11-25/; itens: A1 OK, A2 INFO, A3 ATENCAO, B ATENCAO, B_borda INFO, C FALHA, C_borda INFO, H OK |
-| K26 rodada 1 (2026 inteiro (inclui os dias de previsão GFS)) | ✅ pronta | 1 | 26/11 20:02 | pasta rotinas/resultados/k26_rodada1/2026-11-26/; itens: P INFO, A1 OK, A2 INFO, A3 ATENCAO, B ATENCAO, B_borda INFO, C FALHA, C_borda INFO, G FALHA, H OK |
+| K26 rodada 1 (2026 inteiro (inclui os dias de previsão GFS)) | ✅ pronta | 1 | 26/11 20:02 | pasta rotinas/resultados/k26_rodada1/2026-12-16/; itens: P INFO, A1 OK, A2 INFO, A3 ATENCAO, B OK, C FALHA, C_borda INFO, G FALHA, H ATENCAO, H_borda INFO |
 | K26 rodada 2 (2026: Rs = 0 cru do ERA5 e escoamento) | ✅ pronta | 6 | 29/11 20:30 | pasta rotinas/resultados/k26_rodada2/2026-11-29/; itens: R ATENCAO, Q INFO |
 | K26 rodada 3 (2026: vento) | ✅ pronta | 1 | 29/11 20:35 | pasta rotinas/resultados/k26_rodada3/2026-11-29/; itens: V ATENCAO |
 | K26 rodada 4 (2026: umidade do solo) | ✅ pronta | 1 | 29/11 20:48 | pasta rotinas/resultados/k26_rodada4/2026-11-29/; itens: S OK |
