@@ -304,6 +304,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | 90de62f | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: VV-1 em (P4), regra da verificação pelas vizinhas, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do e97ba1f); só texto, não grava no protocolo |
 | ver git log | 0fe14dc | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: RQ-1 em (P9), equação da Rso, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do 90de62f); só texto, não grava no protocolo |
 | ver git log | a6f5388 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: TR-1 em (P11), tolerância da radiação solar nas duplicatas, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do 0fe14dc); só texto, não grava no protocolo |
+| ver git log | 8c75e07 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: MH-1 em (P12), mínimo de horas do dia na grade, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do a6f5388); só texto, não grava no protocolo |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
