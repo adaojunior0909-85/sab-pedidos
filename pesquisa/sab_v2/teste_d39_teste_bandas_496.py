@@ -206,6 +206,113 @@ ff = t.faltas_na_origem(falta, dias)
 confere(len(ff) == 2 and 'SAB_2026_01_15: não existe' in ff and any('tfolha_C' in x for x in ff),
         'origem incompleta: aponta o dia que falta e a banda que falta')
 
+# 13. montar() com um "ee" falso que faz as contas em numpy e mede a profundidade da descrição da imagem
+#     [16/12 ~11h34] a 1ª rodada parou em RecursionError ao montar as 496 bandas: este bloco cobre isso.
+class FI:
+    """Imagem falsa: lista de (nome, array, tipo) e a profundidade da expressão que a gerou."""
+    def __init__(self, bandas, prof):
+        self.b, self.prof = bandas, prof
+
+    def _bin(self, outro, f, tipo=None):
+        if isinstance(outro, FI):
+            assert len(outro.b) == len(self.b), 'bandas em número diferente'
+            vs = [o[1] for o in outro.b]
+            p = max(self.prof, outro.prof)
+        else:
+            vs = [np.full_like(self.b[0][1], outro, dtype=float)] * len(self.b)
+            p = self.prof
+        return FI([(n, f(a, v), tipo or tp) for (n, a, tp), v in zip(self.b, vs)], p + 1)
+
+    def _un(self, f, tipo):
+        return FI([(n, f(a), tipo or tp) for n, a, tp in self.b], self.prof + 1)
+
+    def select(self, nomes, novos=None):
+        nomes = [nomes] if isinstance(nomes, str) else nomes
+        novos = [novos] if isinstance(novos, str) else novos
+        d = {n: (a, tp) for n, a, tp in self.b}
+        return FI([((novos or nomes)[k], d[n][0], d[n][1]) for k, n in enumerate(nomes)], self.prof + 1)
+
+    def rename(self, nomes):
+        nomes = [nomes] if isinstance(nomes, str) else nomes
+        assert len(nomes) == len(self.b)
+        return FI([(nomes[k], a, tp) for k, (_, a, tp) in enumerate(self.b)], self.prof + 1)
+
+    def toFloat(self): return self._un(lambda a: a.astype(float), 'float')
+    def toUint16(self): return self._un(lambda a: a.astype(float), 'uint16')
+    def toInt16(self): return self._un(lambda a: a.astype(float), 'int16')
+    def floor(self): return self._un(np.floor, None)
+    def subtract(self, o): return self._bin(o, lambda a, v: a - v)
+    def divide(self, o): return self._bin(o, lambda a, v: a / v)
+    def add(self, o): return self._bin(o, lambda a, v: a + v)
+    def max(self, o): return self._bin(o, np.maximum)
+    def min(self, o): return self._bin(o, np.minimum)
+    def lt(self, o): return self._bin(o, lambda a, v: (a < v).astype(float), 'bool')
+    def gt(self, o): return self._bin(o, lambda a, v: (a > v).astype(float), 'bool')
+    def Or(self, o): return self._bin(o, lambda a, v: ((a > 0) | (v > 0)).astype(float), 'bool')
+    def set(self, props): self.props = props; return self
+
+
+rng = np.random.default_rng(16)
+FORMA = (3, 4)
+ORIGEM = {}
+for d in dias:
+    for c in t.TODAS:
+        tb = dv.TABELA[c]
+        lo_, hi_ = t.LIMITES_INT[tb['tipo']]
+        base = rng.uniform(lo_ * tb['escala'] + tb['desloc'], hi_ * tb['escala'] + tb['desloc'], FORMA)
+        base[0, 0] = (hi_ + 50) * tb['escala'] + tb['desloc']        # acima do limite: tem de ser cortado
+        ORIGEM[(d, t.BANDA_V1[c])] = base
+
+
+class FakeImageMod:
+    def __call__(self, caminho):
+        dia = caminho.rsplit('SAB_', 1)[1]
+        return FI([(b, ORIGEM[(dia, b)], 'float') for b in t.BANDA_V1.values()], 0)
+
+    def constant(self, vals):
+        return FI([(f'constant_{k}', np.full(FORMA, float(v)), 'float') for k, v in enumerate(vals)], 0)
+
+    def cat(self, imgs):
+        # como o cliente real do Earth Engine: um addBands dentro do outro (foi isso que estourou a recursão)
+        r = imgs[0]
+        for i in imgs[1:]:
+            r = FI(r.b + i.b, max(r.prof, i.prof) + 1)
+        return r
+
+
+class FakeColl:
+    def __init__(self, imgs): self.imgs = imgs
+    def toBands(self):
+        return FI([(f'{k}_{n}', a, tp) for k, i in enumerate(self.imgs) for n, a, tp in i.b], max(i.prof for i in self.imgs) + 1)
+
+
+class FakeEE2:
+    Image = FakeImageMod()
+    class ImageCollection:
+        @staticmethod
+        def fromImages(imgs): return FakeColl(imgs)
+
+
+for var in ('A', 'B1', 'B2'):
+    cs = t.VARIANTES[var]
+    o, g, ns, k = t.montar(FakeEE2, cs, dias)
+    esperado = t.nomes_da_variante(cs, dias)
+    confere(ns == esperado and [x[0] for x in g.b] == esperado and [x[0] for x in o.b] == esperado
+            and [x[0] for x in k.b] == esperado, f'montar {var}: {len(esperado)} bandas, nomes e ordem iguais nas 3 imagens')
+    confere(all(tp == dv.TABELA[n.rsplit('_', 1)[0]]['tipo'] for n, _, tp in g.b), f'montar {var}: tipo de cada banda = TABELA')
+    confere(max(o.prof, g.prof, k.prof) <= 20, f'montar {var}: descrição rasa (profundidade {max(o.prof, g.prof, k.prof)}, limite 20)')
+    ok_val, ok_corte = True, True
+    for (n, a, _), (_, kc, _) in zip(g.b, k.b):
+        c, d = n.rsplit('_', 1)
+        x = ORIGEM[(f'{d[:4]}_{d[4:6]}_{d[6:]}', t.BANDA_V1[c])]
+        for (ii, jj), v in np.ndenumerate(x):
+            q, cortado = t.codificar(float(v), c)
+            ok_val &= a[ii, jj] == q
+            ok_corte &= bool(kc[ii, jj]) == cortado
+    confere(ok_val, f'montar {var}: cada valor gravado = codificar() (round e clamp)')
+    confere(ok_corte, f'montar {var}: bandas de corte marcam só os valores fora do limite')
+    confere(getattr(g, 'props', {}).get('teste') == t.MARCA, f'montar {var}: imagem leva a marca do teste')
+
 print()
 print(f'{len(falhas)} falha(s)' if falhas else 'TUDO OK')
 sys.exit(1 if falhas else 0)

@@ -245,25 +245,37 @@ def txt_cota(a, b):
 
 
 def montar(ee, curtos, dias):
-    """(original em float, imagem a gravar, nomes, bandas de corte). Sem unmask: a máscara da origem é mantida."""
+    """(original em float, imagem a gravar, nomes, bandas de corte). Sem unmask: a máscara da origem é mantida.
+    [16/12 ~11h34, "pode corrigir" do responsável] A 1ª rodada (09h26) parou em RecursionError: as 496 bandas eram
+    montadas uma a uma, cada uma com a sua cadeia de contas, e juntadas por ee.Image.cat (um addBands dentro do outro),
+    o que deixava a descrição da imagem funda demais. Agora cada dia é feito com as suas bandas de uma vez (escala,
+    deslocamento e limites como imagens de constantes, uma por banda) e os 31 dias são juntados numa só operação
+    (ImageCollection.toBands), na mesma ordem de nomes (dia a dia e, em cada dia, a ordem de `curtos`)."""
+    tabs = [TABELA[c] for c in curtos]
+    esc = ee.Image.constant([t['escala'] for t in tabs]).rename(curtos)
+    des = ee.Image.constant([t['desloc'] for t in tabs]).rename(curtos)
+    qlo = ee.Image.constant([LIMITES_INT[t['tipo']][0] for t in tabs]).rename(curtos)
+    qhi = ee.Image.constant([LIMITES_INT[t['tipo']][1] for t in tabs]).rename(curtos)
+    u16 = [c for c in curtos if TABELA[c]['tipo'] == 'uint16']
+    i16 = [c for c in curtos if TABELA[c]['tipo'] != 'uint16']
     orig, cod, cortes = [], [], []
     for dia in dias:
-        img = ee.Image(f'{SAB_V1}/SAB_{dia}')
-        for curto in curtos:
-            t = TABELA[curto]
-            nome = nome_banda(curto, dia)
-            x = img.select(BANDA_V1[curto]).toFloat()
-            orig.append(x.rename(nome))
-            qlo, qhi = LIMITES_INT[t['tipo']]
-            r = x.subtract(t['desloc']).divide(t['escala']).add(0.5).floor()      # round, depois clamp
-            cortes.append(r.lt(qlo).Or(r.gt(qhi)).rename(nome))
-            q = r.max(qlo).min(qhi)
-            cod.append((q.toUint16() if t['tipo'] == 'uint16' else q.toInt16()).rename(nome))
+        x = ee.Image(f'{SAB_V1}/SAB_{dia}').select([BANDA_V1[c] for c in curtos], curtos).toFloat()
+        r = x.subtract(des).divide(esc).add(0.5).floor()                    # round, depois clamp
+        q = r.max(qlo).min(qhi)
+        partes = ([q.select(u16).toUint16()] if u16 else []) + ([q.select(i16).toInt16()] if i16 else [])
+        orig.append(x)
+        cod.append(ee.Image.cat(partes).select(curtos))
+        cortes.append(r.lt(qlo).Or(r.gt(qhi)))
+    nomes = nomes_da_variante(curtos, dias)
     props = {'codificacao': 'int16/uint16 escalado', 'teste': MARCA, 'apagar_ao_final': 'sim'}
     for curto in curtos:
         t = TABELA[curto]
         props.update({f'escala_{curto}': t['escala'], f'desloc_{curto}': t['desloc'], f'units_{curto}': t['units']})
-    return ee.Image.cat(orig), ee.Image.cat(cod).set(props), nomes_da_variante(curtos, dias), ee.Image.cat(cortes)
+
+    def junta(imagens):
+        return ee.ImageCollection.fromImages(imagens).toBands().rename(nomes)
+    return junta(orig), junta(cod).set(props), nomes, junta(cortes)
 
 
 def exportar(ee, img, destino, variante):
