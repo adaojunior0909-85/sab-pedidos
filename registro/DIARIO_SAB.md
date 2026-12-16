@@ -355,6 +355,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | 2026443 | registro | Rascunho, sem decisão: opções da interface do teste sintético dos limites do §3 do D39 ((ac) (Q16), IF-1 a IF-4); item 1 de 3 do nº 161; só texto |
 | ver git log | 786ff79 | registro | Rascunho, sem decisão: opções da altitude da estação marcada pela AE-1 ou sem altitude ((Q17), AV-1 a AV-3 e AZ-1 a AZ-3) e nota no (ab); item 2 de 3 do nº 161; só texto |
 | ver git log | a672c84 | registro | Rascunho, sem decisão: opções da homogeneidade da emenda 3 ((Q18), VQ, MQ, XC, ZR, SN e EF); item 3 de 3 do nº 161; só texto |
+| ver git log | ebd18a9 | registro | Escolha do responsável: IF-1 em (ac) (Q16) no RASCUNHO_LIMITES_S3_D39.md, nota datada, sem apagar; item 1 de 3 do nº 162; só texto |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
