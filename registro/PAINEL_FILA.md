@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 16/12/2026 09:39, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 16/12/2026 11:54, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -112,7 +112,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | d39_relevo | `d39_relevo` | ✅ ok | 16/12 09:18 | / INMET convencional / ≤ 2 casas / (c) pixel 0,1°, SRTM 30 m / 275 / 349 / +7,0 / 34,4 / 397,1 / 56 (20,4%) / |
 | d39_teste_b9 | `d39_teste_b9` | ✅ ok | 14/12 15:42 | - diferença (depois − antes): +0 assets e +0,000 GB |
 | d39_teste_bandas | `d39_teste_bandas` | ✅ ok | 12/12 03:37 | - Asset de teste: apagado e conferido. |
-| d39_teste_bandas_496 | `d39_teste_bandas_496` | ❌ falhou | 16/12 09:26 | - Diferença (depois − antes): +0 assets e +0,000 GB |
+| d39_teste_bandas_496 | `d39_teste_bandas_496` | ⏳ rodando | — | - Diferença (depois − antes): +0 assets e +0,000 GB |
 | d9_auditoria | `d9_auditoria` | ✅ ok | 30/11 03:49 | Não. No ERA5-Land, o escoamento de cada pixel nasce só da chuva que cai **nele mesmo** (o que não infiltra ou transborda do solo). O modelo  |
 | d9_extrair | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | Anos prontos: 38 |
 | d9_metricas | `d9_extrair_d9_metricas` | ✅ ok | 30/11 04:28 | **E3 coef. do SAB × chuva**: elegível e com a maior mediana do KGE em 1981-2018 (0.35; E0 0.31). Entra na V1.8 (2026 e previsão) e no SAB_V2 |
@@ -204,4 +204,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v19s_tecnica | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 04:51 | **Resultado: PASSOU.** |
 | v19s_testes | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 05:03 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 3, que pioram 14; o pior: bacia urug |
 
-**Em aberto:** d23b_refazer (pendente), d39_teste_bandas_496 (falhou), k16 (pendente), resolucao_modis (pendente).
+**Em aberto:** d23b_refazer (pendente), d39_teste_bandas_496 (rodando), k16 (pendente), resolucao_modis (pendente).
