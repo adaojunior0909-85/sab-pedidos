@@ -1,6 +1,6 @@
 # Teste de 496 bandas numa imagem da grade inteira (SAB_V2)
 
-Rodado em 16/12/2026 12:25 UTC. Janeiro de 2026 lido do SAB_V1 (só leitura), 16 bandas guardadas x 31 dias, inteiro de 16 bits com a TABELA de `decodificacao_v2.py`. Grava só `SAB_SIM/TESTE_496_*`, apagado no fim. Plano B (B1 e B2, 248 bandas cada) só se a A for NÃO COUBE.
+Rodado em 16/12/2026 12:26 UTC. Janeiro de 2026 lido do SAB_V1 (só leitura), 16 bandas guardadas x 31 dias, inteiro de 16 bits com a TABELA de `decodificacao_v2.py`. Grava só `SAB_SIM/TESTE_496_*`, apagado no fim. Plano B (B1 e B2, 248 bandas cada) só se a A for NÃO COUBE.
 
 ## Cota e grade
 
