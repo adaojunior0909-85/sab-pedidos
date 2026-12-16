@@ -349,6 +349,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | a732cc7 | código | D39: código só de leitura pesquisa/sab_v2/d39_relevo.py, que mede o relevo do pixel de 0,1° (GMTED mea e be75, SRTM 90 m e 30 m) e o da estação (cadastro × SRTM 30 m no ponto, em 500 m e modelo do pixel), pendências 6 e 7 da auditoria; teste sintético passou; revisado pelo decisor-sab (2 ❌ da 1ª revisão corrigidos, 2ª sem ❌); nº 154; não roda, não grava no protocolo nem no Earth Engine |
 | ver git log | c65a5c6 | fila | Fila: tarefa d39_relevo na fila.py (só leitura no Earth Engine), so_disparo e sem_vez, fora do encadeamento.json; revisada pelo decisor-sab sem ❌; nº 155; não dispara, não grava no protocolo nem no Earth Engine |
 | ver git log | 6b49d02 | registro | Passagem de 16/12 (madrugada e manhã) em registro/PASSAGEM_2026-12-16_MANHA.md; nº 157; só texto |
+| ver git log | b436b1b | diário | Diário: linhas da Parte 1 de c6388d9, a732cc7, c65a5c6 e 6b49d02 e da Parte 2 nº 154 a 157 ("pode" de 16/12 ~08h25, ~08h38, ~08h40 e ~08h52), pelo "pode" de 16/12 ~09h18; só texto |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -511,6 +512,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 155 | 16/12/2026 ~08h38 (11:38:35 UTC): "Pode pôr na fila" (tarefa d39_relevo) | Gravado: tarefa d39_relevo na rotinas/conferencia/fila.py (so_disparo, sem_vez, min 90), fora do encadeamento.json; revisada pelo decisor-sab sem ❌; não disparou | c65a5c6 |
 | 156 | 16/12/2026 ~08h40 (11:40:50 UTC): "Pode disparar" (disparo da d39_relevo) | Disparo da fila com so=d39_relevo, rodada 49788190085 (11:40:57 UTC); só leitura no Earth Engine; nenhum commit desta conversa (os registros da rodada são dos robôs) | rodada 49788190085 |
 | 157 | 16/12/2026 ~08h52 (11:52:43 UTC): "Pode gravar a passagem desta conversa no validacoes-2 (só texto), com conferência no GitHub." | Gravado: registro/PASSAGEM_2026-12-16_MANHA.md (62 linhas, nada apagado) | 6b49d02 |
+| 158 | 16/12/2026 ~09h18 (12:18:45 UTC): "Pode, só texto, no validacoes-2, com conferência no GitHub: pôr no diário as linhas da Parte 1 de c6388d9, a732cc7, c65a5c6 e 6b49d02 e as da Parte 2 dos "pode" de 16/12 ~08h25 (escrever o código), ~08h38 (pôr na fila), ~08h40 (disparar) e ~08h52 (passagem). Nada grava no protocolo, roda ou vai ao Earth Engine." | Gravado: linhas da Parte 1 e nº 154 a 157 da Parte 2; nada apagado | b436b1b |
+| 159 | 16/12/2026 ~09h24 (12:24:42 UTC): "Pode, só texto, no validacoes-2, com conferência no GitHub: escrever no RASCUNHO_LIMITES_S3_D39.md as opções do relevo do pixel (pendência 6) e da estação (pendência 7), com os números do RELEVO.md e a revisão do decisor-sab, sem escolher, com linha no topo do registro e no diário. Nada grava no protocolo, roda ou vai ao Earth Engine." | Gravado: sub-itens (aa) (RP-1 a RP-4) e (ab) (AE-1 a AE-3) no fim do §8 do RASCUNHO_LIMITES_S3_D39.md, com os números do RELEVO.md e a recomendação do decisor-sab só como recomendação (RP-1 e AE-1); 1 ❌ da revisão corrigido antes do commit; linha RASCUNHO no topo do registro; linha da Parte 1 do b436b1b; nada escolhido; nada apagado | este commit |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
