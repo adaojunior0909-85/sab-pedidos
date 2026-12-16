@@ -318,6 +318,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | ea1c59c | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: BB-1 em (P18), bordas dos blocos de 1° da DB-3, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do 5d37a4c); só texto, não grava no protocolo |
 | ver git log | d528129 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: VG-1 em (P15), ajuste do variograma da LC-1, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do ea1c59c); só texto, não grava no protocolo |
 | ver git log | 49f4c59 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: NG-1 e MD-1 em (P16), normal das estações a 0,1° e mínimo de dias chuvosos da NA-1 e da FA-1, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do d528129); só texto, não grava no protocolo |
+| ver git log | d698f16 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: RB-1 em (P17), RMSE no Brasil na escolha de dentro da RC-1, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do 49f4c59); só texto, não grava no protocolo |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
