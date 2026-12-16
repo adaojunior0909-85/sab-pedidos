@@ -158,7 +158,7 @@ Recomendação do decisor-sab (só recomendação): RG-1 e RG-4. RG-1 tira pouco
 ## 5. Ordem e o que vem depois
 1. O responsável escolhe item a item (AN-a a AN-e, VC-a e VC-b, IN-a a IN-d, RG-a e RG-b), cada escolha com "pode" próprio ou pela lista em lote da regra 0b.
 2. Gravar a emenda dos limites do §3 no protocolo, com a linha no topo do registro no mesmo commit: "pode" próprio (D39 l.229-231).
-3. Teste sintético com as opções escolhidas, antes do código (`FALTA_PARA_RODAR_2026-12-13.md` l.53-55).
+3. Teste sintético com as opções escolhidas, antes do código (`FALTA_PARA_RODAR_2026-12-13.md` l.53-55). [Nota de 15/12/2026 (~23h59 de Brasília; 16/12 02:59 UTC), sem apagar texto, pela escolha OR-2 do responsável (§7, l.259; "pode" de 15/12 ~19h38, item (7)) e pelo "pode" do responsável de 15/12/2026 ~23h59 ("Pode escrever a nota A"): a ordem dos passos 2 e 3 fica trocada. O teste sintético dos limites vem antes de gravar a emenda dos limites e usa o texto deste rascunho com as escolhas do §7 [proposta]. Depois do teste, grava-se a emenda, com "pode" próprio. A emenda declara o desvio da ordem do D39 l.229-232, como a D39 l.281-282 já fez com a emenda 2, item 5, e como o `FALTA_PARA_RODAR_2026-12-13.md` (l.8-10) põe a emenda 3. Se o texto mudar depois do teste, o teste roda de novo (§8, (o), OR-2, l.412). Os passos 2 e 3 ficam como estavam, como histórico. A emenda dos limites ainda não está gravada no protocolo.]
 
 Nada aqui muda a emenda 3, a decisão de 15/12 ~08h53 nem a DECISÃO EM VIGOR.
 
