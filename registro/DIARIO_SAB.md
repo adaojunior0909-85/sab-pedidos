@@ -309,6 +309,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | 3fec405 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: MZ-1 em (Q2), média da estação nos zeros falsos, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do 73c2550); só texto, não grava no protocolo |
 | ver git log | 1319e3f | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: AF-1 em (Q3), dia vizinho sem dado na amplitude defasada, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do 3fec405); só texto, não grava no protocolo |
 | ver git log | 9512ba6 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: BU-1 em (Q4), bordas das unidades trocadas, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do 1319e3f); só texto, não grava no protocolo |
+| ver git log | b24d2c9 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: OC-1 em (Q5), ordem dos códigos no desempate da DF-1, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do 9512ba6); só texto, não grava no protocolo |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
