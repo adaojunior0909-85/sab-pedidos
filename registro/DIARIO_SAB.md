@@ -315,6 +315,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | b131d5e | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: TS-1 em (Q7), sítio com os dois tipos na RG-9, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do 5eff0ab); só texto, não grava no protocolo |
 | ver git log | 2b291c0 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: EG-1 em (Q8), estrato sem sítio na AR-3, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do b131d5e); só texto, não grava no protocolo |
 | ver git log | 5d37a4c | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: TX-1 em (P13), texto do SHA-256 e sítios guardados da RG-4 e da OS-2, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do 2b291c0); só texto, não grava no protocolo |
+| ver git log | ea1c59c | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: BB-1 em (P18), bordas dos blocos de 1° da DB-3, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do 5d37a4c); só texto, não grava no protocolo |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
