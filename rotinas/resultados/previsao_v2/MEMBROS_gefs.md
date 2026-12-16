@@ -7,3 +7,4 @@ Uma linha por emissão e modelo. O arquivo fica, para sempre, na release 'membro
 | 2026-12-13 | gefs | 31 | 64 | 2633 / 1660 | 0 | 35.5 | 66 s |
 | 2026-12-15 | gefs | 31 | 64 | 2633 / 1660 | 0 | 35.3 | 128 s |
 | 2026-12-14 | gefs | 31 | 64 | 2633 / 1660 | 0 | 35.4 | 34 s |
+| 2026-12-16 | gefs | 31 | 64 | 2633 / 1660 | 0 | 35.2 | 93 s |
