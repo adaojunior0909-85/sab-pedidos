@@ -1,10 +1,6 @@
 {
  "d39_teste_bandas_496": {
-  "tentativas": 3,
-  "situacao": "falhou",
-  "inicio": "16/12 09:26",
-  "fim": "16/12 09:26",
-  "minutos": 0,
-  "codigo": 1
+  "situacao": "pendente",
+  "tentativas": 0
  }
 }
