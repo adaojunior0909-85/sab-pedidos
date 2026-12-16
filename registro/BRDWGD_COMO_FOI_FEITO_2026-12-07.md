@@ -26,7 +26,7 @@ A **ETo é calculada** na grade, com as outras cinco variáveis já interpoladas
 | Velocidade do vento a 2 m | **Medida a 10 m e convertida** | **u2 = 0,75 × u10** (FAO-56); automáticas: média horária 0–24 UTC [SUP] | ADW · R 0,548 · RMSE 0,85 m/s (a pior) |
 | Evapotranspiração de referência (ETo) | **Calculada** | FAO-56 na grade; G = 0; T = (Tmax+Tmin)/2; ea pela umidade relativa média; albedo 0,23 [SUP][REL] | não é interpolada |
 
-O artigo de 2016 calculava a ETo **na estação** e depois interpolava. A partir de 2022 ela é calculada **na grade** [2016][SUP].
+O artigo de 2016 calculava a ETo **na estação** e depois interpolava. A partir de 2022 ela é calculada **na grade** [2016][SUP]. [Nota de 16/12/2026 sobre a coluna "Interpolação escolhida (v_3.2.4) [REL]" (l.19-27), sem decisão (pelo "pode" do responsável de 16/12/2026, ~07h55 de Brasília (10:55:29 UTC), "Pode corrigir as citações"): o relatório técnico v_3.2.4 não diz qual método escolheu (a p.4 só tem tabelas); a coluna é leitura do melhor resultado nas tabelas. O artigo de 2022 diz IDW com altitude na temperatura mínima do ar ("For Tmax and Tmin we used IDWElAdj", p.10; p.8), embora o ADW com altitude tenha o melhor ranking médio (1,429 contra 1,571, Tabela 5, p.9). Nada na tabela muda.]
 
 ## 2. Dados e estações
 
@@ -92,7 +92,7 @@ O artigo de 2016 calculava a ETo **na estação** e depois interpolava. A partir
 - **Métodos:** em 2016 foram testados 6 (média, spline, vizinho natural, IDW, ADW e krigagem). IDW e ADW foram os melhores, e só eles ficaram.
 - **Estações usadas:** as **5 mais próximas** em cada ponto.
 - **IDW:** potência 2.
-- **ADW:** distância de decaimento da correlação de ≈200 km para a precipitação e ≈800 km para as demais variáveis.
+- **ADW:** distância de decaimento da correlação de ≈200 km para a precipitação e ≈800 km para as demais variáveis. [Nota de 16/12/2026, sem decisão (pelo "pode" do responsável de 16/12/2026, ~07h55 de Brasília (10:55:29 UTC), "Pode corrigir as citações"): a distância de ≈200 km e ≈800 km só está no artigo de 2016 (Xavier, King e Scanlon, p.2648-2649, "around 200 km for pr [...] and 800 km for the other weather variables"); o de 2022 só dá o nome do método e remete a New et al. (2000) e Hofstra et al. (2008).]
 - **Temperaturas:** cada estação é levada à altitude do pixel com o **gradiente de 0,0060 °C/m**, calculado com 1.375 pares de estações próximas.
 - **Escolha do método:** por ranking de R, viés, RMSE, MAE, CRE, PC, CSI, CSIL e CSIH na validação cruzada (deixa uma estação de fora).
 - **Dia chuvoso:** precipitação > 0,5 mm.
