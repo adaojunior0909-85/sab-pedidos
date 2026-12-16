@@ -323,6 +323,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | 3acd6af | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: IT-1 em (P19), interface do módulo do QC e o que é rodar o teste antes do código, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do b02b1d7); só texto, não grava no protocolo |
 | ver git log | 94732a6 | decisão | Decisão do responsável de 16/12 ~04h14 ("AW-1: trago o PDF" e "Pode registrar"), item (1): AW-1 em (P14), fórmula e decaimento do ADW da referência, no rascunho dos limites do §3 do D39; linha DECISÃO DO RESPONSÁVEL no topo do registro; diário (Parte 1 do 3acd6af e nº 136); só texto, não grava no protocolo |
 | ver git log | e0c65d1 | decisão | Conferência do ADW de Xavier et al. 2016 e 2022 (eq. 6 a 9, m por variável) e opções dos pontos que os artigos não fixam, (Q11) a (Q15), no RASCUNHO_LIMITES_S3_D39.md, item (2) do "Pode registrar" do responsável de 16/12 04h14; linha NOTA DE CONFERÊNCIA no topo do registro; diário (Parte 1 do 94732a6); só texto, não grava no protocolo |
+| ver git log | 6dc12a1 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: GE-1 em (Q11), geometria do IDW e do ADW: distância e ângulo, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do e0c65d1); só texto, não grava no protocolo |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
