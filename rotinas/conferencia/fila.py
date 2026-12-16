@@ -601,6 +601,13 @@ TAREFAS += [
     {'id': 'd39_relevo', 'nome': 'D39: relevo do pixel de 0,1° e da estação (GMTED, SRTM 90 m e 30 m × cadastro do INMET; só leitura)',
      'cmd': PY + ['pesquisa/sab_v2/d39_relevo.py'], 'min': 90, 'so_disparo': True, 'sem_vez': True,
      'resultado': 'pesquisa/resultados_d39/RELEVO.md'},
+    # [16/12/2026 ~08h44, "Pode pôr na fila a tarefa d39_teste_bandas_496..." do responsável; script do "pode" de ~08h26,
+    # commit dc42f5d8] SAB_V2: 496 bandas (16 x 31 dias) numa imagem da grade inteira no SAB_SIM/TESTE_496_*, apagada no fim;
+    # plano B (2 x 248) só se a A for NÃO COUBE, na mesma rodada. Grava: só roda disparada pelo nome (so=d39_teste_bandas_496),
+    # com o "pode gravar" próprio do responsável (regra 3) e o "pode" do disparo; fora do encadeamento.json. Sem sem_vez.
+    {'id': 'd39_teste_bandas_496', 'nome': 'SAB_V2: teste de 496 bandas numa imagem da grade inteira em SAB_SIM/TESTE_496_*, apagado no fim',
+     'cmd': PY + ['pesquisa/sab_v2/d39_teste_bandas_496.py'], 'min': 200, 'fora_motor_min': 320, 'so_disparo': True,
+     'resultado': 'pesquisa/resultados_d39/TESTE_BANDAS_496.md'},
     # [09/12, pedido do responsável] cobertura do CHIRPS em 2026 (diagnóstico do v19r_extrair; só leitura)
     {'id': 'chirps_cobertura', 'nome': 'Cobertura do CHIRPS em 2026: última data e imagens por mês (só leitura)',
      'cmd': PY + ['pesquisa/cascata/chirps_cobertura.py'], 'min': 15, 'so_disparo': True, 'sem_vez': True,
