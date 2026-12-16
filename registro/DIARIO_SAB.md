@@ -302,6 +302,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | 19259e2 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: AM-1 em (P5), ação do teste mensal da precipitação, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do e9744f2); só texto, não grava no protocolo |
 | ver git log | e97ba1f | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: AA-1 em (P6), anomalia do teste diário das variáveis do ar, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do 19259e2); só texto, não grava no protocolo |
 | ver git log | 90de62f | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: VV-1 em (P4), regra da verificação pelas vizinhas, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do e97ba1f); só texto, não grava no protocolo |
+| ver git log | 0fe14dc | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: RQ-1 em (P9), equação da Rso, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do 90de62f); só texto, não grava no protocolo |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
