@@ -321,6 +321,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | d698f16 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: RB-1 em (P17), RMSE no Brasil na escolha de dentro da RC-1, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do 49f4c59); só texto, não grava no protocolo |
 | ver git log | b02b1d7 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: RA-1 em (Q10), regressão da AN-6, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do d698f16); só texto, não grava no protocolo |
 | ver git log | 3acd6af | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: IT-1 em (P19), interface do módulo do QC e o que é rodar o teste antes do código, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do b02b1d7); só texto, não grava no protocolo |
+| ver git log | 94732a6 | decisão | Decisão do responsável de 16/12 ~04h14 ("AW-1: trago o PDF" e "Pode registrar"), item (1): AW-1 em (P14), fórmula e decaimento do ADW da referência, no rascunho dos limites do §3 do D39; linha DECISÃO DO RESPONSÁVEL no topo do registro; diário (Parte 1 do 3acd6af e nº 136); só texto, não grava no protocolo |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
