@@ -1,7 +1,10 @@
 {
  "d39_teste_bandas_496": {
-  "situacao": "rodando",
+  "situacao": "ok",
   "tentativas": 1,
-  "inicio": "16/12 11:54"
+  "inicio": "16/12 11:54",
+  "fim": "16/12 11:58",
+  "minutos": 4,
+  "codigo": 0
  }
 }
