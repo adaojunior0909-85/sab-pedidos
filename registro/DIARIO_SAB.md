@@ -295,6 +295,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | 401ca40 | registro | Rascunho, sem decisão, "pode" do responsável de 16/12 ~00h22 ("Pode escrever as opções"): opções dos 29 pontos do teste sintético nos rascunhos da emenda 3 (P1-P12, P19, Q1-Q6, seção antes do §10) e dos limites do §3 do D39 (P13-P18, Q7-Q10, sub-itens (q)-(z) do §8), com a recomendação do decisor-sab marcada só como recomendação; P14 com ❌; linha RASCUNHO no topo do registro; diário (Parte 1 do be00a91 e nº 135); só texto, não grava no protocolo |
 | ver git log | 80bedb1 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: DS-1 em (P10), sorteios, semente e trecho do deslocamento por estação, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do 401ca40); só texto, não grava no protocolo |
 | ver git log | a60faed | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: CV-1 em (P7), completar as vizinhas com outras redes, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do 80bedb1); só texto, não grava no protocolo |
+| ver git log | 7692333 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: OT-1 em (P3), ordem dos testes e valor já reprovado, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do a60faed); só texto, não grava no protocolo |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
