@@ -1,10 +1,10 @@
 {
  "rotina": "previsao",
- "quando": "15/12/2026 11:40",
+ "quando": "16/12/2026 05:56",
  "situacao": "conferir",
  "resumo": [
-  "fotografia de 2026-12-15: 22 dias GFS (2026-12-08 a 2026-12-29) e a persistência (2026-12-07)",
-  "20 dia(s) previsto(s) conferido(s) nesta execução",
+  "fotografia de 2026-12-16: 23 dias GFS (2026-12-08 a 2026-12-30) e a persistência (2026-12-07)",
+  "0 dia(s) previsto(s) conferido(s) nesta execução",
   "Tmax (°C), prazo 1 d: MAE 1.38, ganho sobre a persistência +41%",
   "Tmax (°C), prazo 5 d: MAE 1.60, ganho sobre a persistência +36%",
   "Chuva (mm), prazo 1 d: MAE 4.84, ganho sobre a persistência +22%",

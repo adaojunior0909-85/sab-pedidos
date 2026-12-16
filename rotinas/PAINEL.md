@@ -1,13 +1,13 @@
 # Painel de controle das rotinas automáticas do SAB
 
-Atualizado em 15/12/2026 11:40 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
+Atualizado em 16/12/2026 05:56 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
 
 | Rotina | Quando roda | Última execução | Situação | Resumo |
 |---|---|---|---|---|
 | Conferência da gravação (o motor gravou?) | toda segunda-feira, 14h29 | 15/12/2026 10:25 | ✅ | 363 dias de 2026 (341 ERA5 até 2026-12-07, 22 GFS até 2026-12-29); dia 2026-12-15 gravado há 8 h; versões {'V1.7': 6, 'V1.9': 357}; histórico intocado |
 | RONI do mês (02_auditoria_roni_cpc.py) | todo dia 11, 10h23 | 12/12/2026 04:06 | ✅ | asset RONI_CPC_v6 regravado e conferido (922 estações) |
 | K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 26/11/2026 20:02 | 👀 | 345 dias de 2026 (até 2026-12-11); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK |
-| Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 15/12/2026 11:40 | 👀 | fotografia de 2026-12-15: 22 dias GFS (2026-12-08 a 2026-12-29) e a persistência (2026-12-07) |
+| Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 16/12/2026 05:56 | 👀 | fotografia de 2026-12-16: 23 dias GFS (2026-12-08 a 2026-12-30) e a persistência (2026-12-07) |
 | Conferência final (validações, escoamento e K26 de 1961 até a previsão) | de 2 em 2 horas, 10h17 a 20h17, até a fila acabar (depois desliga sozinha) | 15/12/2026 07:48 | 👀 | 17 de 17 tarefas prontas; TERMINOU: leia o CONFERENCIA_FINAL.md |
 | Piloto da previsão estendida (Tmin e Tmax) | dias 3 e 17, 08h17 | 04/12/2026 05:34 | ✅ | 2 emissão(ões); a última em 2026-12-01 |
 
@@ -43,10 +43,10 @@ Atualizado em 15/12/2026 11:40 (Brasília). Cada rotina roda sozinha no GitHub A
 
 ### Acerto da previsão GFS (1 a 15 dias)
 
-👀 15/12/2026 11:40 (Brasília)
+👀 16/12/2026 05:56 (Brasília)
 
-- fotografia de 2026-12-15: 22 dias GFS (2026-12-08 a 2026-12-29) e a persistência (2026-12-07)
-- 20 dia(s) previsto(s) conferido(s) nesta execução
+- fotografia de 2026-12-16: 23 dias GFS (2026-12-08 a 2026-12-30) e a persistência (2026-12-07)
+- 0 dia(s) previsto(s) conferido(s) nesta execução
 - Tmax (°C), prazo 1 d: MAE 1.38, ganho sobre a persistência +41%
 - Tmax (°C), prazo 5 d: MAE 1.60, ganho sobre a persistência +36%
 - Chuva (mm), prazo 1 d: MAE 4.84, ganho sobre a persistência +22%
