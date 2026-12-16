@@ -592,6 +592,15 @@ TAREFAS += [
     {'id': 'd39_teste_b9', 'nome': 'SAB_V2 (B9, 16A): teste de 1 a 3 dias a 16 bits em SAB_SIM/TESTE_B9_16BITS, apagado no fim',
      'cmd': PY + ['pesquisa/sab_v2/d39_teste_b9.py'], 'min': 110, 'fora_motor_min': 90, 'so_disparo': True,
      'resultado': 'pesquisa/resultados_d39/TESTE_B9.md'},
+    # [16/12/2026 ~08h38, "Pode pôr na fila" do responsável (cartão "Posso pôr na fila a tarefa que mede o relevo, sem
+    # disparar?")] D39, pendências 6 e 7 da auditoria de 16/12: mede o relevo do pixel de 0,1° (GMTED mea e be75, SRTM 90 m e
+    # 30 m) e o da estação (cadastro do INMET × SRTM 30 m no ponto, em 500 m e modelo do pixel). SÓ LEITURA no Earth Engine
+    # (getInfo; nada exporta nem grava), por isso sem_vez; baixa o "BDMEP conv.zip" do Drive do responsável (só leitura) para
+    # cache_d39_relevo/, fora das pastas que a fila sobe. Só roda disparada pelo nome (so=d39_relevo), com "pode" próprio;
+    # fora do encadeamento.json. Código revisado pelo decisor-sab (commit a732cc7).
+    {'id': 'd39_relevo', 'nome': 'D39: relevo do pixel de 0,1° e da estação (GMTED, SRTM 90 m e 30 m × cadastro do INMET; só leitura)',
+     'cmd': PY + ['pesquisa/sab_v2/d39_relevo.py'], 'min': 90, 'so_disparo': True, 'sem_vez': True,
+     'resultado': 'pesquisa/resultados_d39/RELEVO.md'},
     # [09/12, pedido do responsável] cobertura do CHIRPS em 2026 (diagnóstico do v19r_extrair; só leitura)
     {'id': 'chirps_cobertura', 'nome': 'Cobertura do CHIRPS em 2026: última data e imagens por mês (só leitura)',
      'cmd': PY + ['pesquisa/cascata/chirps_cobertura.py'], 'min': 15, 'so_disparo': True, 'sem_vez': True,
