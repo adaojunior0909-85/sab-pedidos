@@ -297,6 +297,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | a60faed | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: CV-1 em (P7), completar as vizinhas com outras redes, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do 80bedb1); só texto, não grava no protocolo |
 | ver git log | 7692333 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: OT-1 em (P3), ordem dos testes e valor já reprovado, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do a60faed); só texto, não grava no protocolo |
 | ver git log | caf9715 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: LR-1 em (P8), dia sem dado na linha reta, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do 7692333); só texto, não grava no protocolo |
+| ver git log | aa28254 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: GL-1 em (P1), grandeza do 4c-1 contra o limite, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do caf9715); só texto, não grava no protocolo |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
