@@ -313,6 +313,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | 86ad0ca | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: BP-1 em (Q6), estação na borda exata do pixel, no RASCUNHO_EMENDA3_D39.md; linha no topo do registro; diário (Parte 1 do b24d2c9); só texto, não grava no protocolo |
 | ver git log | 5eff0ab | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: RE-1 em (Q9), região de cada estação na SD-1, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do 86ad0ca); só texto, não grava no protocolo |
 | ver git log | b131d5e | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: TS-1 em (Q7), sítio com os dois tipos na RG-9, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do 5eff0ab); só texto, não grava no protocolo |
+| ver git log | 2b291c0 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: EG-1 em (Q8), estrato sem sítio na AR-3, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do b131d5e); só texto, não grava no protocolo |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
