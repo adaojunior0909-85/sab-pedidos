@@ -1,5 +1,7 @@
 # SAB_V2: o que já foi decidido, o que falta decidir e o que espera resultado (base de 07/12/2026, ~02h50 Brasília; atualizado todo dia. Nota de 12/12/2026: as seções antigas abaixo trazem a marca **SUPERADO** onde o que vale hoje está nas linhas datadas do topo e no `estado_sab.py`)
 
+**16/12/2026: ESCOLHA PELO PODE PERMANENTE: GL-1 em (P1), grandeza do 4c-1 contra o limite (RASCUNHO_EMENDA3_D39.md); só texto; sem gravar no protocolo.** O que muda: fica a opção recomendada pelo decisor-sab, pelo "pode" permanente de 16/12 ~00h11, e o teste sintético passa a ter um resultado esperado único neste ponto. O que não muda: nada grava no protocolo, roda ou vai ao Earth Engine.
+
 **16/12/2026: ESCOLHA PELO PODE PERMANENTE: LR-1 em (P8), dia sem dado na linha reta (RASCUNHO_EMENDA3_D39.md); só texto; sem gravar no protocolo.** O que muda: fica a opção recomendada pelo decisor-sab, pelo "pode" permanente de 16/12 ~00h11, e o teste sintético passa a ter um resultado esperado único neste ponto. O que não muda: nada grava no protocolo, roda ou vai ao Earth Engine.
 
 **16/12/2026: ESCOLHA PELO PODE PERMANENTE: OT-1 em (P3), ordem dos testes e valor já reprovado (RASCUNHO_EMENDA3_D39.md); só texto; sem gravar no protocolo.** O que muda: fica a opção recomendada pelo decisor-sab, pelo "pode" permanente de 16/12 ~00h11, e o teste sintético passa a ter um resultado esperado único neste ponto. O que não muda: nada grava no protocolo, roda ou vai ao Earth Engine.
