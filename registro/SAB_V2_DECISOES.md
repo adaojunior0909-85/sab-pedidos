@@ -1,5 +1,7 @@
 # SAB_V2: o que já foi decidido, o que falta decidir e o que espera resultado (base de 07/12/2026, ~02h50 Brasília; atualizado todo dia. Nota de 12/12/2026: as seções antigas abaixo trazem a marca **SUPERADO** onde o que vale hoje está nas linhas datadas do topo e no `estado_sab.py`)
 
+**16/12/2026: ESCOLHA PELO PODE PERMANENTE: EG-1 em (Q8), estrato sem sítio na AR-3 (RASCUNHO_LIMITES_S3_D39.md, (x)); só texto; sem gravar no protocolo.** O que muda: fica a opção recomendada pelo decisor-sab, pelo "pode" permanente de 16/12 ~00h11, e o teste sintético passa a ter um resultado esperado único neste ponto. O que não muda: nada grava no protocolo, roda ou vai ao Earth Engine.
+
 **16/12/2026: ESCOLHA PELO PODE PERMANENTE: TS-1 em (Q7), sítio com os dois tipos na RG-9 (RASCUNHO_LIMITES_S3_D39.md, (w)); só texto; sem gravar no protocolo.** O que muda: fica a opção recomendada pelo decisor-sab, pelo "pode" permanente de 16/12 ~00h11, e o teste sintético passa a ter um resultado esperado único neste ponto. O que não muda: nada grava no protocolo, roda ou vai ao Earth Engine.
 
 **16/12/2026: ESCOLHA PELO PODE PERMANENTE: RE-1 em (Q9), região de cada estação na SD-1 (RASCUNHO_LIMITES_S3_D39.md, (y)); só texto; sem gravar no protocolo.** O que muda: fica a opção recomendada pelo decisor-sab, pelo "pode" permanente de 16/12 ~00h11, e o teste sintético passa a ter um resultado esperado único neste ponto. O que não muda: nada grava no protocolo, roda ou vai ao Earth Engine.
