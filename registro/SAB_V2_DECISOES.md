@@ -1,5 +1,7 @@
 # SAB_V2: o que já foi decidido, o que falta decidir e o que espera resultado (base de 07/12/2026, ~02h50 Brasília; atualizado todo dia. Nota de 12/12/2026: as seções antigas abaixo trazem a marca **SUPERADO** onde o que vale hoje está nas linhas datadas do topo e no `estado_sab.py`)
 
+**16/12/2026: ESCOLHA PELO PODE PERMANENTE: IT-1 em (P19), interface do módulo do QC e o que é rodar o teste antes do código (RASCUNHO_EMENDA3_D39.md); só texto; sem gravar no protocolo.** O que muda: fica a opção recomendada pelo decisor-sab, pelo "pode" permanente de 16/12 ~00h11, e o teste sintético passa a ter um resultado esperado único neste ponto. O que não muda: nada grava no protocolo, roda ou vai ao Earth Engine.
+
 **16/12/2026: ESCOLHA PELO PODE PERMANENTE: RA-1 em (Q10), regressão da AN-6 (RASCUNHO_LIMITES_S3_D39.md, (z)); só texto; sem gravar no protocolo.** O que muda: fica a opção recomendada pelo decisor-sab, pelo "pode" permanente de 16/12 ~00h11, e o teste sintético passa a ter um resultado esperado único neste ponto. O que não muda: nada grava no protocolo, roda ou vai ao Earth Engine.
 
 **16/12/2026: ESCOLHA PELO PODE PERMANENTE: RB-1 em (P17), RMSE no Brasil na escolha de dentro da RC-1 (RASCUNHO_LIMITES_S3_D39.md, (u)); só texto; sem gravar no protocolo.** O que muda: fica a opção recomendada pelo decisor-sab, pelo "pode" permanente de 16/12 ~00h11, e o teste sintético passa a ter um resultado esperado único neste ponto. O que não muda: nada grava no protocolo, roda ou vai ao Earth Engine.
