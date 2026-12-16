@@ -114,6 +114,8 @@ essas unidades?".
 definição ficam nas propriedades da banda e no dicionário (as colunas do CSV e do .xlsx seguem a tabela das 20 variáveis
 acima). O tamanho em GB quase não depende do nome da banda (~7 KB de nomes por imagem mensal contra ~120 MB de dados).
 
+**Nota de 16/12/2026 (decisão do responsável de ~05h35, sem apagar o texto acima):** se 496 bandas não couberem numa imagem da grade inteira, o plano B da imagem mensal passa a ser duas imagens por mês, de até 248 bandas cada (as 8 variáveis da grade e as 8 do ERA5-Land calibrado, até 31 dias), com bandas `<nome curto>_AAAAMMDD`; a imagem diária `SAB_V2_AAAA_MM_DD` continua só para os dias sem fonte definitiva (decisão de 16/12 ~05h06, topo do `registro/SAB_V2_DECISOES.md`). Ficam com "pode" próprio: o nome das duas imagens e o teste de 496 e de 248 bandas na grade inteira no SAB_SIM. Nada roda nem grava.
+
 **Unidades.** As da tabela das 20 variáveis (FAO-56 e estações brasileiras). Em cada banda, nas propriedades: `units`
 (grafia UDUNITS: `mm d-1`, `degC`, `%`, `m s-1`, `MJ m-2 d-1`, `kPa`, `m3 m-3`), o `standard_name` CF quando existir, a
 unidade canônica CF/CMIP6 e o fator de conversão. Quando o formato for inteiro com escala (B9, decide-se na rodada
