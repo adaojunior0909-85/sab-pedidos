@@ -1,12 +1,12 @@
 # Painel de controle das rotinas automáticas do SAB
 
-Atualizado em 16/12/2026 05:56 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
+Atualizado em 16/12/2026 06:45 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
 
 | Rotina | Quando roda | Última execução | Situação | Resumo |
 |---|---|---|---|---|
 | Conferência da gravação (o motor gravou?) | toda segunda-feira, 14h29 | 15/12/2026 10:25 | ✅ | 363 dias de 2026 (341 ERA5 até 2026-12-07, 22 GFS até 2026-12-29); dia 2026-12-15 gravado há 8 h; versões {'V1.7': 6, 'V1.9': 357}; histórico intocado |
 | RONI do mês (02_auditoria_roni_cpc.py) | todo dia 11, 10h23 | 12/12/2026 04:06 | ✅ | asset RONI_CPC_v6 regravado e conferido (922 estações) |
-| K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 26/11/2026 20:02 | 👀 | 345 dias de 2026 (até 2026-12-11); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK |
+| K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 16/12/2026 06:45 | ⚠️ | 364 dias de 2026 (até 2026-12-30); itens: A1 OK, B OK, C FALHA, G FALHA, H ATENCAO |
 | Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 16/12/2026 05:56 | 👀 | fotografia de 2026-12-16: 23 dias GFS (2026-12-08 a 2026-12-30) e a persistência (2026-12-07) |
 | Conferência final (validações, escoamento e K26 de 1961 até a previsão) | de 2 em 2 horas, 10h17 a 20h17, até a fila acabar (depois desliga sozinha) | 15/12/2026 07:48 | 👀 | 17 de 17 tarefas prontas; TERMINOU: leia o CONFERENCIA_FINAL.md |
 | Piloto da previsão estendida (Tmin e Tmax) | dias 3 e 17, 08h17 | 04/12/2026 05:34 | ✅ | 2 emissão(ões); a última em 2026-12-01 |
@@ -31,15 +31,16 @@ Atualizado em 16/12/2026 05:56 (Brasília). Cada rotina roda sozinha no GitHub A
 
 ### K26, rodada 1 (2026 inteiro, só leitura)
 
-👀 26/11/2026 20:02 (Brasília)
+⚠️ 16/12/2026 06:45 (Brasília)
 
-- 345 dias de 2026 (até 2026-12-11); itens: A1 OK, B ATENCAO, C FALHA, G FALHA, H OK
-- Rs = 0 (pixels entregues, pixel-dias pesados pela máscara): 296 (antes 1150)
-- Rs abaixo de 3% de Ra: 280 (antes 827) · Rs acima do céu claro: 25 (antes 19)
-- ETo gravada diferente da recalculada (G): 40 (antes 693)
-- escoamento > chuva: 116731 (antes 116517) · escoamento > 200 mm: 3823 (antes 3823)
+- 364 dias de 2026 (até 2026-12-30); itens: A1 OK, B OK, C FALHA, G FALHA, H ATENCAO
+- Rs = 0 (pixels entregues, pixel-dias pesados pela máscara): 0 (antes 296)
+- Rs abaixo de 3% de Ra: 32 (antes 280) · Rs acima do céu claro: 25 (antes 25)
+- ETo gravada diferente da recalculada (G): 0 (antes 40)
+- escoamento > chuva: 0 (antes 116731) · escoamento > 200 mm: 214 (antes 3823)
 - C e G com FALHA são esperados (escoamento x chuva; Rs = 0 do litoral, que a leitura deixa vazio): o que importa é a tendência dos números entre uma execução e outra
-- Resultados: `rotinas/resultados/k26_rodada1/2026-11-26`
+- Resultados: `rotinas/resultados/k26_rodada1/2026-12-16`
+- **O que fazer:** Compare com a execução anterior (colunas da tabela); me mande a pasta do resultado.
 
 ### Acerto da previsão GFS (1 a 15 dias)
 

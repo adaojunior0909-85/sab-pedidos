@@ -1,0 +1,11 @@
+item;status;titulo;texto
+P;INFO;pixels da ETo divergente e do Rs acima do céu claro;"21 pixel(s) por data, 0 pixel-dias divergentes > 0.5 mm na janela de ±10 dias; destes, 0 batem com a ETo refeita com a elevação sem máscara (SRTM vazio = 0 m). Série dia a dia em K26_P_pixels.csv."
+A1;OK;dias gravados, sem buraco e sem repetição;"364 dias de 2026-01-01 a 2026-12-30; esperados 364; buracos 0; datas repetidas 0"
+A2;INFO;proveniência e versão do algoritmo;"ERA5 341 | GFS 23 || versões: V1.9=357, V1.7=7 || métodos: UR eqm; vento media"
+A3;ATENCAO;contagem por classe e confronto com a máscara do dia;"MÁSCARA DE QUALIDADE (é esta que vai ao artigo): A 70,633 | B 301 | C_interior 48 | C_borda 1,064 || total 72,046. DISCORDÂNCIA: em 2026-01-01..2026-12-30 há até 1,247 células classificadas sem valor no dia (e até 0 com valor e sem classe). As duas contagens medem coisas diferentes: a máscara é estática e o dia é um dia. Para o artigo use a máscara (72,046); cite o número do dia só se disser qual dia."
+B;OK;perfil das variáveis nos pixels entregues (A, B, C_interior);"16 variáveis x 12 meses; nenhum valor fora da faixa declarada"
+C;FALHA;invariantes físicas e limites absolutos nos pixels entregues (A, B, C_interior);"25,695,488 pixel-dias; violações: rs_gt_rso_motor 25, rs_lt_003ra 32, runoff_sup_gt_200 214; informativos, não são violação: i_runoff_total_gt_pr 5,785,629, i_sm5_muito_acima_sm100 150,325"
+C_borda;INFO;"invariantes na C_borda (fora das planilhas; só informação)";"FALHA: 75,348 pixel-dias; violações: rs_gt_rso_motor 18; informativos, não são violação: i_runoff_total_gt_pr 15,377, i_sm5_muito_acima_sm100 358"
+G;FALHA;ETo e VPD gravados conferem com as primárias (dias ERA5 e GFS);"1 pixel-dias divergem (tolerância ETo 0.01 mm, VPD 0.005 kPa); maior divergência ETo 0.0133 mm, VPD 0.0290 kPa; 0 dia(s) com algum pixel acima de 1 mm (classes ): a parte P procura a causa."
+H;ATENCAO;máscara igual nas 16 bandas nos pixels entregues (A, B, C_interior);2 banda(s) com pixels a menos: runoff_sup_mm (até 307 px, 0.433%), soil_moisture_0_5cm_m3_m3 (até 43 px, 0.061%). Uma banda com menos pixels que as outras é vazamento de máscara: o valor foi descartado em vez de preservado.
+H_borda;INFO;"máscara na C_borda (fora das planilhas; só informação)";runoff_sup_mm (até 234 px), soil_moisture_0_5cm_m3_m3 (até 147 px)

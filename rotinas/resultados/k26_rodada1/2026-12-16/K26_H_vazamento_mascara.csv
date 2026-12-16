@@ -1,0 +1,5 @@
+variavel;dias_com_falta;pior_dia;rota_pior;pixels_a_menos;pct_a_menos;grupo
+runoff_sup_mm;357;2026-01-01;ERA5;307;0,4325040151024203;entregue
+soil_moisture_0_5cm_m3_m3;357;2026-01-01;ERA5;43;0,06057873827167451;entregue
+runoff_sup_mm;357;2026-01-01;ERA5;234;21,992481203007518;C_borda
+soil_moisture_0_5cm_m3_m3;357;2026-01-01;ERA5;147;13,81578947368421;C_borda

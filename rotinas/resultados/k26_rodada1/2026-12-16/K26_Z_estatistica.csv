@@ -1,0 +1,11 @@
+tabela;metrica;variavel;classe;grupo;n_dias;media;mediana;desvio;ic95_inf;ic95_sup;outliers_15iqr;outliers_30iqr;limite_inf_tukey;limite_sup_tukey
+CD;pct_rs_gt_rso_motor;rs_gt_rso_motor;todas;ERA5;341;0,000178;0,0;0,000709;5,4e-05;0,000344;27;27;0,0;0,0
+CD;pct_rs_gt_rso_motor;rs_gt_rso_motor;todas;GFS;23;0,0;0,0;0,0;0,0;0,0;0;0;0,0;0,0
+CD;pct_i_runoff_total_gt_pr;i_runoff_total_gt_pr;todas;ERA5;341;23,922973;19,781353;15,690624;20,69231;27,805212;0;0;-32,433368;80,048447
+CD;pct_i_runoff_total_gt_pr;i_runoff_total_gt_pr;todas;GFS;23;1,560572;1,745787;0,918912;0,988995;2,131318;0;0;-1,548751;4,57563
+CD;pct_i_sm5_muito_acima_sm100;i_sm5_muito_acima_sm100;todas;ERA5;341;0,0;0,0;0,0;0,0;0,0;0;0;0,0;0,0
+CD;pct_i_sm5_muito_acima_sm100;i_sm5_muito_acima_sm100;todas;GFS;23;9,25357;10,44365;4,210387;6,426838;11,838719;0;0;-4,003941;20,790195
+CD;pct_rs_lt_003ra;rs_lt_003ra;todas;ERA5;341;5,4e-05;0,0;0,000855;0,0;0,000162;2;2;0,0;0,0
+CD;pct_rs_lt_003ra;rs_lt_003ra;todas;GFS;23;0,001167;0,0;0,005015;0,0;0,0035;2;2;0,0;0,0
+CD;pct_runoff_sup_gt_200;runoff_sup_gt_200;todas;ERA5;341;0,000886;0,0;0,004306;0,000406;0,001433;23;23;0,0;0,0
+CD;pct_runoff_sup_gt_200;runoff_sup_gt_200;todas;GFS;23;0,0;0,0;0,0;0,0;0,0;0;0;0,0;0,0
