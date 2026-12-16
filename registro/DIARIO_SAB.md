@@ -325,6 +325,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | e0c65d1 | decisão | Conferência do ADW de Xavier et al. 2016 e 2022 (eq. 6 a 9, m por variável) e opções dos pontos que os artigos não fixam, (Q11) a (Q15), no RASCUNHO_LIMITES_S3_D39.md, item (2) do "Pode registrar" do responsável de 16/12 04h14; linha NOTA DE CONFERÊNCIA no topo do registro; diário (Parte 1 do 94732a6); só texto, não grava no protocolo |
 | ver git log | 6dc12a1 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: GE-1 em (Q11), geometria do IDW e do ADW: distância e ângulo, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do e0c65d1); só texto, não grava no protocolo |
 | ver git log | 1aa2c5c | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: CH-1, MN-1, EV-1 e ZD-1 em (Q12), vizinhança: casco convexo, menos de 5 vizinhas, empate na quinta e distância zero, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do 6dc12a1); só texto, não grava no protocolo |
+| ver git log | 3fb3111 | decisão | Escolha pelo "pode" permanente do responsável de 16/12 ~00h11: MP-1 e DN-1 em (Q13), média ponderada e denominador da eq. 8, no RASCUNHO_LIMITES_S3_D39.md; linha no topo do registro; diário (Parte 1 do 1aa2c5c); só texto, não grava no protocolo |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
