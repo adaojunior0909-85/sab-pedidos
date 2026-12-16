@@ -1,7 +1,10 @@
 {
  "d39_relevo": {
   "tentativas": 1,
-  "situacao": "rodando",
-  "inicio": "16/12 08:41"
+  "situacao": "ok",
+  "inicio": "16/12 08:41",
+  "fim": "16/12 09:18",
+  "minutos": 37,
+  "codigo": 0
  }
 }
