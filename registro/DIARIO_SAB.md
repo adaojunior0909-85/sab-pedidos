@@ -352,6 +352,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | b436b1b | diário | Diário: linhas da Parte 1 de c6388d9, a732cc7, c65a5c6 e 6b49d02 e da Parte 2 nº 154 a 157 ("pode" de 16/12 ~08h25, ~08h38, ~08h40 e ~08h52), pelo "pode" de 16/12 ~09h18; só texto |
 | ver git log | f72bc00 | registro | Rascunho, sem decisão: opções do modelo de relevo do pixel de 0,1° ((aa), RP-1 a RP-4) e da conferência da altitude da estação ((ab), AE-1 a AE-3) no fim do §8 do RASCUNHO_LIMITES_S3_D39.md, com os números do RELEVO.md; recomendação do decisor-sab só como recomendação (RP-1 e AE-1); linha no topo do registro; diário (Parte 1 do b436b1b, nº 158 e 159); só texto |
 | ver git log | e181bc8 | registro | Escolha do responsável: RP-1 em (aa) e AE-1 em (ab) no RASCUNHO_LIMITES_S3_D39.md, com notas datadas, sem apagar; linha no topo do registro; nº 160; só texto |
+| ver git log | 2026443 | registro | Rascunho, sem decisão: opções da interface do teste sintético dos limites do §3 do D39 ((ac) (Q16), IF-1 a IF-4); item 1 de 3 do nº 161; só texto |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
