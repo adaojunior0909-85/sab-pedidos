@@ -1,5 +1,7 @@
 # SAB_V2: o que já foi decidido, o que falta decidir e o que espera resultado (base de 07/12/2026, ~02h50 Brasília; atualizado todo dia. Nota de 12/12/2026: as seções antigas abaixo trazem a marca **SUPERADO** onde o que vale hoje está nas linhas datadas do topo e no `estado_sab.py`)
 
+**16/12/2026: ESCOLHA PELO PODE PERMANENTE: MH-1 em (P12), mínimo de horas do dia na grade (RASCUNHO_EMENDA3_D39.md); só texto; sem gravar no protocolo.** O que muda: fica a opção recomendada pelo decisor-sab, pelo "pode" permanente de 16/12 ~00h11, e o teste sintético passa a ter um resultado esperado único neste ponto. O que não muda: nada grava no protocolo, roda ou vai ao Earth Engine.
+
 **16/12/2026: ESCOLHA PELO PODE PERMANENTE: TR-1 em (P11), tolerância da radiação solar nas duplicatas (RASCUNHO_EMENDA3_D39.md); só texto; sem gravar no protocolo.** O que muda: fica a opção recomendada pelo decisor-sab, pelo "pode" permanente de 16/12 ~00h11, e o teste sintético passa a ter um resultado esperado único neste ponto. O que não muda: nada grava no protocolo, roda ou vai ao Earth Engine.
 
 **16/12/2026: ESCOLHA PELO PODE PERMANENTE: RQ-1 em (P9), equação da Rso (RASCUNHO_EMENDA3_D39.md); só texto; sem gravar no protocolo.** O que muda: fica a opção recomendada pelo decisor-sab, pelo "pode" permanente de 16/12 ~00h11, e o teste sintético passa a ter um resultado esperado único neste ponto. O que não muda: nada grava no protocolo, roda ou vai ao Earth Engine.
