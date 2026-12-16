@@ -1,6 +1,7 @@
 {
  "d39_teste_bandas_496": {
-  "situacao": "pendente",
-  "tentativas": 0
+  "situacao": "rodando",
+  "tentativas": 0,
+  "inicio": "16/12 11:54"
  }
 }
