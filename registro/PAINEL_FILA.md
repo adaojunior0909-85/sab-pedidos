@@ -1,4 +1,4 @@
-# Painel da fila (atualizado sozinho a cada 3 h; último: 15/12/2026 21:36, Brasília)
+# Painel da fila (atualizado sozinho a cada 3 h; último: 16/12/2026 07:14, Brasília)
 
 Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pendente · ❌ falhou. Uma linha por tarefa (a marca mais recente).
 
@@ -165,7 +165,7 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | pos_e5_desligar | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:11 | código: commit cf033e99e432a2f0dac1c5bc93393a55549fe5e7 / earthengine-api 1.7.51 / Python 3.12.16 |
 | power | `power` | ✅ ok | 26/11 09:31 | pares: 124740 linhas, 1981–2025 |
 | rastro_drive | `rastro_drive` | ✅ ok | 06/12 22:12 | ✅ ZIPs do INMET no manifesto e na Release bruto-inmet |
-| rastro_pacotes | `rastro_pacotes` | ✅ ok | 11/12 13:44 | ✅ retrato guardado |
+| rastro_pacotes | `rastro_pacotes` | ⏳ rodando | — | ✅ retrato guardado |
 | registro_pos_e5 | `registro_pos_e5_pos_e5_desligar_pos_e5_decidir_v18e_ensaio_v18e_asset_v18e_testes` | ✅ ok | 03/12 05:11 | ✅ AUDITORIA_PROJETO.md e CONTINUAR_AQUI.md atualizados |
 | resolucao | `resolucao` | ✅ ok | 03/12 14:37 | modis_mod16_et 2021-12 UF amapa: 133 s |
 | resolucao_appeears | `resolucao_appeears` | ✅ ok | 05/12 02:28 | - AppEEARS − grade do SAB: mediana -0.12 %, mediana do /dif/ 0.21 %, maior /dif/ 3.37 % (270 estado-mês) |
@@ -202,4 +202,4 @@ Gerado por `rotinas/conferencia/encadear.py`. ✅ ok · ⏳ rodando · ⌛ pende
 | v19s_tecnica | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 04:51 | **Resultado: PASSOU.** |
 | v19s_testes | `v19s_ensaio_v19s_asset_v19s_tecnica_v19s_testes_v19s_decisao` | ✅ ok | 09/12 05:03 | - **escoamento (superficial + subsuperficial) × bacias** (corrigida nesta etapa): estratos que melhoram 3, que pioram 14; o pior: bacia urug |
 
-**Em aberto:** d23b_refazer (pendente), k16 (pendente), resolucao_modis (pendente).
+**Em aberto:** d23b_refazer (pendente), k16 (pendente), rastro_pacotes (rodando), resolucao_modis (pendente).
