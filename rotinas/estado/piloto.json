@@ -1,9 +1,9 @@
 {
  "rotina": "piloto",
- "quando": "04/12/2026 05:34",
+ "quando": "17/12/2026 15:26",
  "situacao": "ok",
  "resumo": [
-  "2 emissão(ões); a última em 2026-12-01",
+  "3 emissão(ões); a última em 2026-12-16",
   "conferência: ainda nenhuma (os períodos previstos ainda não terminaram ou o ERA5 não chegou)"
  ],
  "pasta": "pesquisa/piloto/",
