@@ -5,7 +5,8 @@
 # O que guarda, por emissão 00Z e por modelo (um arquivo .npz):
 #   - GEFS v12: controle + 30 perturbados, grade 0,5° (pgrb2ap5 do AWS noaa-gefs-pds), janelas de 6 h até 384 h (16 dias).
 #     A grade 0,5° vale para o horizonte inteiro; a 0,25° (pgrb2sp25) para em 240 h e criaria um degrau no dia 10.
-#   - ECMWF IFS ENS: 50 perturbados + controle, grade 0,25° (cópia oficial dos dados abertos no AWS ecmwf-forecasts),
+#   - ECMWF IFS ENS: 50 perturbados + controle, grade 0,25° (cópia oficial dos dados abertos no Google Cloud ecmwf-open-data;
+#     se um passo falhar lá, tenta a cópia do AWS ecmwf-forecasts; ver CORREÇÃO DE 16/12 abaixo),
 #     janelas de 6 h até 360 h (15 dias). Controle = 'cf' do próprio conjunto se o índice trouxer; senão o IFS determinístico
 #     ('oper'), igual ao controle desde o ciclo 50r1 (D42 §10).
 #   - Variáveis por janela (fim da janela = passo): P precipitação (mm), TX e TN máx./mín. do ar a 2 m (°C), U e V vento a 10 m
@@ -20,6 +21,13 @@
 #     REGRA_ANO_CORRENTE_SAB_V2.md); nenhum modelo dá o 10–10 exato;
 #   - redes: ficam de fora as convencionais do INMET, os pluviômetros convencionais da ANA, o CEMADEN e os METAR (PROPOSTA
 #     do D42 §7); o que não for guardado na hora se perde (o portal do ECMWF guarda de 2 a 4 dias).
+# CORREÇÃO DE 16/12/2026 (gravada em 16/12/2026 com o 'pode' do responsável): de 14 a 16/12 o AWS ecmwf-forecasts recusou pedidos com 503 SlowDown (até um
+# pedido só, feito à mão, recebia 503) e as três rodadas do ECMWF pararam no limite de 330 min do job sem gravar nada. Agora:
+#   - fonte principal do ECMWF = Google Cloud ecmwf-open-data (mesmos arquivos e índices); o AWS fica de reserva, passo a passo;
+#   - prazo (--prazo-min, padrão 270): depois dele não começa passo novo e fecha a emissão; se faltou passo por tempo, ela não é guardada, com as faltas contadas, antes do
+#     limite do job; nenhuma espera do pegar() passa do prazo + 20 min; emissão cortada pelo prazo NÃO é gravada (job
+#     vermelho) e as datas padrão passam a ser hoje, ontem e anteontem, para a rodada seguinte tentar de novo;
+#   - meta: 'fontes_ecmwf' (passos por fonte) e 'sem_tempo' (passos não tentados por falta de tempo).
 # Conferido no AWS em 12/12: mx2t6/mn2t6 a partir de 150 h, mx2t3/mn2t3 até 144 h, 'oper' até 360 h, 'enfo' sem 'cf'.
 # Gravação atômica (.tmp → .npz). Inteiros de 16 bits com escala fixa (ESCALA); -32768 = faltando.
 #     python rotinas/previsao/membros_v2.py --datas 2026-12-12 [--modelos gefs,ecmwf] [--membros N] [--passo-max H]
@@ -47,7 +55,16 @@ INV_ANA = os.path.join(PASTA, 'ana_telemetricas.csv')
 INMET = os.path.join(RAIZ, 'pesquisa', 'dados', 'd24', 'estacoes.csv')
 
 GEFS = 'https://noaa-gefs-pds.s3.amazonaws.com/gefs.{d:%Y%m%d}/00/atmos/pgrb2ap5/ge{m}.t00z.pgrb2a.0p50.f{f:03d}'
-ECMWF = 'https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/{d:%Y%m%d}/00z/ifs/0p25/{s}/{d:%Y%m%d}000000-{h}h-{s}-{t}'
+ECMWF_FONTES = {                                                     # mesma árvore de arquivos nas duas cópias oficiais
+    'gcs': 'https://storage.googleapis.com/ecmwf-open-data/{d:%Y%m%d}/00z/ifs/0p25/{s}/{d:%Y%m%d}000000-{h}h-{s}-{t}',
+    'aws': 'https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/{d:%Y%m%d}/00z/ifs/0p25/{s}/{d:%Y%m%d}000000-{h}h-{s}-{t}',
+}
+ECMWF = ECMWF_FONTES['gcs']
+PRAZO_DURO = [None]                                                  # hora (epoch) em que nenhuma espera continua
+
+
+class GradeMudou(Exception):
+    pass
 ESCALA = {'P': 0.1, 'TX': 0.01, 'TN': 0.01, 'UR': 0.1, 'T2': 0.01, 'D2': 0.01, 'U': 0.01, 'V': 0.01, 'RS': 0.1}
 FALTA = -32768
 MODELOS = {
@@ -76,9 +93,10 @@ def pegar(url, faixa=None, tent=8):
             erro = e
         except Exception as e:  # noqa: BLE001
             erro = e
-        if k == tent - 1:
+        espera = min(300, 5 * 2 ** k) * (0.5 + random.random())
+        if k == tent - 1 or (PRAZO_DURO[0] and time.time() + espera > PRAZO_DURO[0]):
             raise IOError(f'{url} {faixa or ""}: {erro}')
-        time.sleep(min(300, 5 * 2 ** k) * (0.5 + random.random()))
+        time.sleep(espera)
 
 
 def juntar(faixas):
@@ -215,9 +233,9 @@ def faixas_ecmwf(indice, so=None):
     return out
 
 
-def tarefa_ecmwf(d, h, pegar_, membros, recortar):
+def tarefa_ecmwf(d, h, pegar_, membros, recortar, base=ECMWF):
     so = ('mx2t3', 'mn2t3') if h % 6 else None                  # passos de 3 h: só as máx./mín. de 3 h
-    url = ECMWF.format(d=d, h=h, s='enfo', t='ef')
+    url = base.format(d=d, h=h, s='enfo', t='ef')
     ind = pegar_(url + '.index')
     if ind is None:
         return {}, None
@@ -227,7 +245,7 @@ def tarefa_ecmwf(d, h, pegar_, membros, recortar):
         fonte0 = None
     elif not any(f[2][0] == 0 for f in fx):     # controle do 'oper' (igual ao cf desde o 50r1)
         fonte0 = 'oper'
-        uo = ECMWF.format(d=d, h=h, s='oper', t='fc')
+        uo = base.format(d=d, h=h, s='oper', t='fc')
         io_ = pegar_(uo + '.index')
         cam = baixar_campos(uo + '.grib2', faixas_ecmwf(io_.decode(), so), pegar_) if io_ else {}
     else:
@@ -236,19 +254,35 @@ def tarefa_ecmwf(d, h, pegar_, membros, recortar):
     return {(m, h, v): recortar(b, v) for (m, v), b in cam.items()}, fonte0
 
 
+def tarefa_ecmwf_fontes(d, h, pegar_, membros, recortar, fontes=('gcs', 'aws')):
+    """O passo inteiro (índice e GRIB) de uma fonte só; se ela falhar ou não tiver o passo, tenta a seguinte."""
+    erro = None
+    for nome in fontes:
+        try:
+            r, f0 = tarefa_ecmwf(d, h, pegar_, membros, recortar, ECMWF_FONTES[nome])
+        except Exception as e:  # noqa: BLE001
+            if isinstance(e, GradeMudou):
+                raise
+            erro = e
+            print(f'::warning::ecmwf {d} {h} h: {nome} falhou ({e}); tentando a próxima fonte', flush=True)
+            continue
+        if r:
+            return r, f0, nome
+    if erro:
+        raise erro
+    return {}, None, None
+
+
 # ---------------------------------------------------------------- montagem do arquivo de uma emissão
-def emissao(d, modelo, est, pegar_=None, membros=None, passo_max=None, pasta=GRANDES):
+def emissao(d, modelo, est, pegar_=None, membros=None, passo_max=None, pasta=GRANDES, prazo=None):
     pegar_ = pegar_ or pegar
     cfg = MODELOS[modelo]
     mem = (membros or cfg['membros'])
     passos = [p for p in cfg['passos'] if not passo_max or p <= passo_max]
     nm, nw = len(mem), len(passos)
-    t0, fonte0, faltas, erros = time.time(), set(), [], []
+    t0, fonte0, faltas, erros, fontes, sem_tempo = time.time(), set(), [], [], {}, []
     est_ = {'grade': None, 'cel': None}
     trava = threading.Lock()
-
-    class GradeMudou(Exception):
-        pass
 
     def recortar(msg, v):                                            # dentro do fio: guarda só as células
         g, val = decodificar(msg)
@@ -261,6 +295,9 @@ def emissao(d, modelo, est, pegar_=None, membros=None, passo_max=None, pasta=GRA
         return val[c.cp if v == 'P' else c.ci].astype(np.float32)
 
     def protegido(fn, *a):
+        if prazo and time.time() > prazo:                            # passou do prazo: fecha a emissão; se faltou passo por tempo, ela não é guardada
+            sem_tempo.append(a[:3])
+            return {} if fn is tarefa_gefs else ({}, None, None)
         try:
             return fn(*a)
         except GradeMudou:
@@ -268,7 +305,7 @@ def emissao(d, modelo, est, pegar_=None, membros=None, passo_max=None, pasta=GRA
         except Exception as e:  # noqa: BLE001
             erros.append(f'{a[:2]}: {e}')
             print(f'::warning::{modelo} {a[:2]}: {e} (conta como faltando)', flush=True)
-            return {} if fn is tarefa_gefs else ({}, None)
+            return {} if fn is tarefa_gefs else ({}, None, None)
 
     bruto = {}                                                       # (membro, passo, var) → valores nas células
     if modelo == 'gefs':
@@ -279,11 +316,13 @@ def emissao(d, modelo, est, pegar_=None, membros=None, passo_max=None, pasta=GRA
     else:
         horas = sorted(set(passos) | {h for h in range(3, 142, 6) if h <= max(passos)})
         with ThreadPoolExecutor(cfg['fios']) as ex:
-            fut = [ex.submit(protegido, tarefa_ecmwf, d, h, pegar_, set(mem), recortar) for h in horas]
+            fut = [ex.submit(protegido, tarefa_ecmwf_fontes, d, h, pegar_, set(mem), recortar) for h in horas]
             for fu in as_completed(fut):
-                r, f0 = fu.result()
+                r, f0, fo = fu.result()
                 if f0:
                     fonte0.add(f0)
+                if fo:
+                    fontes[fo] = fontes.get(fo, 0) + 1
                 bruto.update(r)
     grade, cel = est_['grade'], est_['cel']
     if grade is None:
@@ -302,9 +341,9 @@ def emissao(d, modelo, est, pegar_=None, membros=None, passo_max=None, pasta=GRA
     meta = {'modelo': modelo, 'emissao': f'{d}T00Z', 'membros': [str(m) for m in mem], 'fim_janela_h': passos,
             'janela_h': 6, 'escala': {v: ESCALA[v] for v in vars_}, 'falta': FALTA,
             'grade': dict(zip(Grade.CHAVES, map(float, grade.k))), 'controle_ecmwf': sorted(fonte0),
-            'faltando': len(faltas), 'faltando_lista': faltas[:200], 'erros': erros[:50],
+            'fontes_ecmwf': fontes, 'sem_tempo': len(sem_tempo), 'faltando': len(faltas), 'faltando_lista': faltas[:200], 'erros': erros[:50],
             'ordem_vizinhos': grade.ordem(), 'tempo_s': round(time.time() - t0),
-            'protocolo': 'D42 §8 e §10 4d', 'fonte': GEFS if modelo == 'gefs' else ECMWF}
+            'protocolo': 'D42 §8 e §10 4d', 'fonte': GEFS if modelo == 'gefs' else ECMWF_FONTES}
     lp, op = grade.latlon(cel.cp)
     li, oi = grade.latlon(cel.ci)
     os.makedirs(pasta, exist_ok=True)
@@ -328,7 +367,8 @@ def publicada(d, modelo, pegar_=None, passo_max=None):
     h = max(p for p in MODELOS[modelo]['passos'] if not passo_max or p <= passo_max)
     if modelo == 'gefs':
         return pegar_(GEFS.format(d=d, m=MODELOS['gefs']['membros'][-1], f=h) + '.idx') is not None
-    return all(pegar_(ECMWF.format(d=d, h=h, s=s_, t=t) + '.index') is not None for s_, t in (('enfo', 'ef'), ('oper', 'fc')))
+    return any(all(pegar_(b.format(d=d, h=h, s=s_, t=t) + '.index') is not None for s_, t in (('enfo', 'ef'), ('oper', 'fc')))
+               for b in ECMWF_FONTES.values())
 
 
 def janela(bruto, modelo, m, p, v):
@@ -455,6 +495,16 @@ def sintetico():
     # --- ECMWF: acumulados, 3 h → 6 h; controle do 'oper' (sem 'cf') e do 'cf' (quando o conjunto traz)
     for com_cf in (False, True):
         ecmwf_sintetico(d, est, srv, falso, viz, la, ni, nj, tmp, com_cf)
+    # Google Cloud recusa (503) → o mesmo passo vem do AWS, sem falta
+    def gcs_fora(url, faixa=None):
+        if 'storage.googleapis.com' in url:
+            raise IOError('503 de teste')
+        return falso(url.replace(ECMWF_FONTES['aws'].split('{')[0], ECMWF_FONTES['gcs'].split('{')[0]), faixa)
+    _, meta_f = emissao(d, 'ecmwf', est, gcs_fora, membros=[0, 1, 2], passo_max=12, pasta=tmp + '_aws')
+    assert meta_f['faltando'] == 0 and meta_f['fontes_ecmwf'] == {'aws': 4}, (meta_f['faltando'], meta_f['fontes_ecmwf'])
+    assert meta_f['controle_ecmwf'] == ['cf']
+    # prazo já vencido: nenhum passo começa e nada é gravado (a próxima rodada tenta de novo)
+    assert emissao(d, 'ecmwf', est, falso, membros=[0, 1, 2], passo_max=12, pasta=tmp + '_prazo', prazo=time.time() - 1) is None
     # janela sem um pedaço → faltando, nunca inventa
     assert janela({(1, 12, 'P'): np.zeros(2)}, 'ecmwf', 1, 12, 'P') is None
     print('membros_v2 sintético: ok', flush=True)
@@ -500,9 +550,13 @@ def main():
     ap.add_argument('--membros', type=int, default=0)
     ap.add_argument('--passo-max', type=int, default=0)
     ap.add_argument('--pular', default='', help='arquivo com nomes de arquivos já guardados (um por linha)')
+    ap.add_argument('--prazo-min', type=float, default=float(os.environ.get('PRAZO_MIN', 270)),
+                    help='minutos a partir do início; depois disso não começa passo novo e fecha a emissão; se faltou passo por tempo, ela não é guardada')
     a = ap.parse_args()
+    prazo = time.time() + 60 * a.prazo_min
+    PRAZO_DURO[0] = prazo + 20 * 60
     hoje = datetime.now(timezone.utc).date()
-    datas = [date.fromisoformat(x) for x in a.datas.split(',') if x] or [hoje, hoje - timedelta(days=1)]
+    datas = [date.fromisoformat(x) for x in a.datas.split(',') if x] or [hoje, hoje - timedelta(days=1), hoje - timedelta(days=2)]
     pular = set(open(a.pular).read().split()) if a.pular and os.path.exists(a.pular) else set()
     est = estacoes()
     erro = 0
@@ -513,11 +567,14 @@ def main():
                 print(f'{nome} já guardado', flush=True)
                 continue
             mem = MODELOS[mod]['membros'][:a.membros] if a.membros else None
+            if time.time() > prazo:
+                print(f'::warning::{nome}: passou do prazo de {a.prazo_min:.0f} min; fica para a próxima rodada', flush=True)
+                continue
             try:
                 if d == hoje and not publicada(d, mod, passo_max=a.passo_max or None):
                     print(f'{nome}: a rodada de hoje ainda não saiu inteira; fica para amanhã', flush=True)
                     continue
-                r = emissao(d, mod, est, membros=mem, passo_max=a.passo_max or None)
+                r = emissao(d, mod, est, membros=mem, passo_max=a.passo_max or None, prazo=prazo)
             except Exception as e:  # noqa: BLE001
                 print(f'::error::{nome}: {e}', flush=True)
                 erro = 1
@@ -526,6 +583,11 @@ def main():
                 print(f'{nome}: emissão ainda não publicada', flush=True)
                 continue
             arq, meta = r
+            if meta['sem_tempo']:                                    # cortada pelo prazo: não guarda; tenta de novo depois
+                os.remove(arq)
+                print(f'::error::{nome}: {meta["sem_tempo"]} passos sem tempo; não guardada, fica para a próxima rodada', flush=True)
+                erro = 1
+                continue
             if meta['faltando'] and d == hoje:                       # hoje ainda pode estar saindo: tenta de novo amanhã
                 os.remove(arq)
                 print(f'{nome}: incompleta hoje ({meta["faltando"]} pedaços); fica para a rodada de amanhã', flush=True)
