@@ -368,6 +368,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | 3d813ba | registro | D39: registro da rodada do teste dos limites contra as funções vazias (IF-1 (c)); nº 170 |
 | ver git log | 2086c89 | rascunho | RASCUNHO D39, sem decisão: (Q19) onde ficam as duplicatas em relação a qc() (LD-1 a LD-3); nº 171 |
 | ver git log | 52ccda8 | rascunho | Escolha do responsável: LD-1 em (Q19), duplicatas numa etapa própria antes de qc(); nº 172 |
+| ver git log | bd6683b | rascunho | RASCUNHO D39, sem decisão: (Q20) interface da etapa das duplicatas (MF, DE, CE, FI, VM, SR, PM, OD, CN, TD, RT); nº 173 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -546,6 +547,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 171 | 16/12/2026, ~20h29 de Brasília (23:29:40 UTC): "Escrever as opções" (resposta à pergunta "Posso escrever no rascunho as opções de onde ficam as duplicatas?") | Escritas, sem escolher, as opções LD-1, LD-2 e LD-3 do (Q19) no RASCUNHO_EMENDA3_D39.md, com a recomendação do decisor-sab (LD-1) marcada só como recomendação; linha RASCUNHO no topo do registro | ver git log |
 | 172 | 16/12/2026, ~20h35 de Brasília (23:35:19 UTC): "LD-1, etapa própria antes" (resposta à pergunta "Onde ficam as duplicatas em relação ao controle de qualidade?") | Gravada a escolha da LD-1 em (Q19) no RASCUNHO_EMENDA3_D39.md, sem apagar; linha no topo do registro; código não mudou | ver git log |
 | 173 | 16/12/2026, ~20h37 de Brasília (23:37:06 UTC): "Escrever as opções" (resposta à pergunta "Posso escrever as opções da interface da etapa das duplicatas?") | Escritas em 17/12/2026, sem escolher, as opções do (Q20) (MF, DE, CE, FI, VM, SR, PM, OD, CN, TD e RT) no RASCUNHO_EMENDA3_D39.md, com a recomendação do decisor-sab marcada só como recomendação; linha RASCUNHO no topo do registro | ver git log |
+| 174 | 16/12/2026, ~22h43 de Brasília (01:43:12 UTC de 17/12): "As 11 recomendadas" (resposta à pergunta "Quais opções da interface da etapa das duplicatas você escolhe?") | Gravadas as escolhas MF-1, DE-1, CE-1, FI-1, VM-1, SR-1, PM-1, OD-2, CN-1, TD-1 e RT-1 em (Q20) no RASCUNHO_EMENDA3_D39.md, sem apagar; linha no topo do registro; código não mudou | ver git log |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
