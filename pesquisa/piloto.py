@@ -87,6 +87,8 @@ def extrair_sab(ano, ate, pontos):
                    ou(c.select('pr').count().toFloat()),
                    ee.Image.constant(gfs).toFloat(), ee.Image.constant(era).toFloat()]
         nomes += [f'pr_{q:02d}', f'tx_{q:02d}', f'tn_{q:02d}', f'n_{q:02d}', f'gfs_{q:02d}', f'era5_{q:02d}']
+    if not bandas:   # [virada do ano] nenhuma quinzena antes de 'ate' (emissão de 1º/jan): só id e ano de cada ponto
+        return pd.DataFrame({'id': pontos['id'].to_numpy(), 'ano': ano}), []
     img = ee.Image.cat(bandas).rename(nomes)
     linhas = []
     for i in range(0, len(pontos), 250):
@@ -127,8 +129,8 @@ def extrair_sab_r3(ano, ate, pontos):
             nomes.append(f'{cod}_{q:02d}')
         bandas.append(ou(c.select('RH').count().toFloat()))
         nomes.append(f'n_{q:02d}')
-    if not bandas:
-        return pd.DataFrame(columns=['id', 'ano']), []
+    if not bandas:   # [virada do ano] só id e ano de cada ponto (uma tabela sem linhas deixa 'ano' sem tipo no hindcast)
+        return pd.DataFrame({'id': pontos['id'].to_numpy(), 'ano': ano}), []
     img = ee.Image.cat(bandas).rename(nomes)
     linhas = []
     for i in range(0, len(pontos), 250):
@@ -180,8 +182,10 @@ def emitir(data_emissao):
     atualizar_sst(dados)
     pts = pd.read_csv(os.path.join(dados, 'pontos.csv'), dtype={'id': str})
     # o BR-DWGD termina em 2025: de 2026 até a emissão, as quinzenas vêm do SAB_V1, só com dias ANTES da emissão
+    sab_ano = {}
     for a_ in range(2026, ano + 1):
         sab, nomes = extrair_sab(a_, min(emissao, date(a_ + 1, 1, 1)), pts)
+        sab_ano[a_] = sab
         base = sab[['id', 'ano'] + [n for n in nomes if not n.startswith(('gfs_', 'era5_'))]]
         with gzip.open(os.path.join(dados, 'brdwgd', f'{a_}.csv.gz'), 'wt', newline='', encoding='utf-8') as f:
             base.to_csv(f, index=False)
@@ -190,9 +194,12 @@ def emitir(data_emissao):
             os.makedirs(os.path.join(dados, 'sab'), exist_ok=True)
             with gzip.open(os.path.join(dados, 'sab', f'{a_}.csv.gz'), 'wt', newline='', encoding='utf-8') as f:
                 r3.to_csv(f, index=False)
-    q1, q2 = (q - 1) % 24, (q - 2) % 24
-    gfs_pers = int(sum(np.nan_to_num(pd.to_numeric(sab.get(f'gfs_{x:02d}', pd.Series([0.0])), errors='coerce').max())
-                       for x in (q1, q2)))
+    # [virada do ano] as duas quinzenas da persistência, cada uma no seu ano (em janeiro, a de dezembro é do ano anterior)
+    gfs_pers = 0
+    for k in (1, 2):
+        tab = sab_ano.get(ano if q - k >= 0 else ano - 1, pd.DataFrame())
+        gfs_pers += int(np.nan_to_num(pd.to_numeric(tab.get(f'gfs_{(q - k) % 24:02d}', pd.Series([0.0])),
+                                                    errors='coerce').max()))
     # treino até 2025; o ano da emissão entra só como ano a prever (o alvo dele não existe ainda)
     hc.TREINO_FIM, hc.VALID_FIM_AJUSTE = 2025, 2014
     pts_c, anos, serie, caixas = hc.carregar(dados)
