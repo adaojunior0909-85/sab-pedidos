@@ -363,6 +363,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | 2350d8c | registro | Escolha do responsável: CL-1, BK-2, TS-1 e SX-1 (coleção, cópia de segurança, datas e system:* do SAB_V2); nº 164; só texto |
 | ver git log | c2f09d6 | registro | Código: adaptador do Earth Engine juntar_mes_ee.py e teste sintético (1180 OK), duas revisões do decisor-sab, a segunda sem ❌; nº 165; sem Earth Engine |
 | ver git log | 1396125 | código | D39: teste sintético do controle de qualidade da emenda 3 (IT-1, 52 casos) e qc_d39.py com a função vazia; nº 166; teste não rodado |
+| ver git log | 0c716ea | registro | Escolha do responsável: AD-1, apagar as diárias do SAB_V2 logo após conferir a mensal (cópia BK-2 conferida e mensal comparada pixel a pixel com as diárias); nº 167; só texto |
 | ver git log | b5ab77b | registro | D39: registro da rodada do teste do controle de qualidade contra a função vazia (IT-1 (c)); nº 168 |
 | ver git log | 72b4f9d | código | D39: teste sintético dos limites do §3 (IF-1, 27 casos) e limites_d39.py com as seis funções vazias; nº 169; teste não rodado |
 | ver git log | 3d813ba | registro | D39: registro da rodada do teste dos limites contra as funções vazias (IF-1 (c)); nº 170 |
@@ -373,6 +374,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | a423e21 | teste | D39: teste sintético da etapa das duplicatas escrito, não rodado (TD-1, MF-1, RT-1 em Q20); nº 175 |
 | ver git log | 0741651 | teste | D39: rodada do teste das duplicatas contra a função vazia (16 casos, 16 NotImplementedError); nº 176 |
 | ver git log | c61472a | código | SAB_V2: conferências antes de apagar as diárias (cópia BK-2 e mensal pixel a pixel) e o apagar, pela AD-1, em pesquisa/sab_v2/apagar_diarias_ee.py, com o teste sintético escrito antes (224 OK); decisor-sab: 2 ❌ na 1ª revisão, corrigidos, sem ❌ na 2ª; nº 178; sem Earth Engine, sem gravar, sem apagar |
+| ver git log | badfedc | teste | D39: rodada do teste do controle de qualidade com 47 casos contra a função vazia (47 NotImplementedError); nº 177 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
