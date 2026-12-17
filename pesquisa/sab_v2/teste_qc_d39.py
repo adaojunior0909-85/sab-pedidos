@@ -70,6 +70,9 @@
 # l.506; §1, l.94-110; 2B e DA2-1, l.302 e l.316). A IT-1 e a OT-1 põem o QC "depois das etapas do §2b.2 (coordenada,
 # duplicatas e janela do dia)" (l.392) e não dizem se as duplicatas ficam dentro de qc(); este teste supõe que sim,
 # porque a saída da IT-1 tem o código "duplicata". Se o responsável decidir que não, esses 5 casos saem do teste.
+# [Nota de 17/12/2026: pela LD-1 (Q19) e pela RT-1 (Q20), escolhas do responsável de 16/12 23:35:19 UTC e 17/12
+# 01:43:12 UTC, os casos DUP-1 a DUP-5 saíram deste teste e foram para pesquisa/sab_v2/teste_duplicatas_d39.py, com
+# a mesma saída esperada; este teste fica com 47 casos.]
 import calendar
 import copy
 import math
@@ -235,11 +238,10 @@ def A(est, var, dias):
 CASOS = []
 
 
-def caso(ident, pontos, diario, cadastro, esperado, avisos=(), sem_aviso=(), ignorar=(), extra=None,
-         grupo='principal'):
+def caso(ident, pontos, diario, cadastro, esperado, avisos=(), sem_aviso=(), ignorar=(), extra=None):
     CASOS.append({'id': ident, 'pontos': pontos, 'diario': diario, 'cadastro': cadastro, 'esperado': list(esperado),
                   'avisos': list(avisos), 'sem_aviso': list(sem_aviso),
-                  'ignorar': [(e, D(a), D(b)) for (e, a, b) in ignorar], 'extra': extra, 'grupo': grupo})
+                  'ignorar': [(e, D(a), D(b)) for (e, a, b) in ignorar], 'extra': extra})
 
 
 def marcado_por_preenchido(est, var, dia):
@@ -734,52 +736,6 @@ _caso_homog('HG-1', 1991, 20, 120, M('HG-1T', P, ('1991-01-01', '1999-12-31'), R
 _caso_homog('HG-2', 2001, 10, 60, [], ignorar=[])
 
 
-# ------------------------------------------------------------------ duplicatas (grupo condicional, ⚠ no cabeçalho)
-# Pares a 0,56 km (≤ 1 km), mesma rede (DF-1, l.367: as regras de duplicata valem dentro da mesma fonte).
-def _ano_ciclo(cod, var, base, ano=2001, n=365, rede=INMET_C, soma=0.0, so_dias_com_precipitacao=False):
-    vals = ciclo(base, n)
-    if var == P:
-        vals[0] = 0.0
-    if soma:
-        vals = [v + soma if (not so_dias_com_precipitacao or v > 0) else v for v in vals]
-    return serie(cod, rede, var, f'{ano}-01-01', vals)
-
-
-# DUP-1 (DF-1, l.367; §1 itens 2, 4 e 5, l.97-101): DP01 e DP02 iguais em 2001 (365 dias em comum, 100% idênticos);
-# DP02 tem também janeiro de 2002 (mais dias com dado): fica DP02; DP01 sai inteira ("duplicata").
-_d = _ano_ciclo('DP01', P, _c10) + _ano_ciclo('DP02', P, _c10) + serie('DP02', INMET_C, P, '2002-01-01', ciclo(_c10, 31))
-caso('DUP-1', 'DF-1, l.367; §1, l.97-101', _d,
-     [estacao('DP01', INMET_C, -20.0), estacao('DP02', INMET_C, -20.005)],
-     M('DP01', P, ('2001-01-01', '2001-12-31'), REPROVADO, 'duplicata'), grupo='condicional')
-# DUP-2 ((Q5) OC-1, l.506; DF-1): '15999' e '8000' iguais, mesmos 365 dias: empate; fica o menor código em texto byte a
-# byte ('1' < '8': '15999'); sai '8000' (pela ordem numérica, a OC-2 não escolhida, sairia '15999').
-_d = _ano_ciclo('15999', P, _c10) + _ano_ciclo('8000', P, _c10)
-caso('DUP-2', '(Q5) OC-1, l.506; DF-1, l.367', _d,
-     [estacao('15999', INMET_C, -20.0), estacao('8000', INMET_C, -20.005)],
-     M('8000', P, ('2001-01-01', '2001-12-31'), REPROVADO, 'duplicata'), grupo='condicional')
-# DUP-3 (§1 item 2, l.97; ⚠ do (DF), l.364): iguais em só 300 dias em comum (< 365): inconclusivo: as duas ficam.
-_d = _ano_ciclo('DI01', P, _c10, n=300) + _ano_ciclo('DI02', P, _c10, n=300)
-caso('DUP-3', '§1 item 2, l.97; (DF), l.364', _d,
-     [estacao('DI01', INMET_C, -20.0), estacao('DI02', INMET_C, -20.005)], [], grupo='condicional')
-# DUP-4 (§1 item 5, l.100-101; DF-1): DR02 = DR01 + 0,3 mm nos dias com precipitação: não idênticos (0,3 > 0,05 mm em ~70%
-# dos dias), mas r ≈ 0,9998 ≥ 0,99 (o acréscimo de 0,3 mm é pequeno diante do desvio padrão de ~5 mm, e quase alinhado
-# com a própria precipitação): duplicata; mesmos dias: fica o menor código, DR01; sai DR02.
-_d = _ano_ciclo('DR01', P, _c10) + _ano_ciclo('DR02', P, _c10, soma=0.3, so_dias_com_precipitacao=True)
-caso('DUP-4', '§1 item 5, l.100-101; DF-1, l.367; (Q5) OC-1, l.506', _d,
-     [estacao('DR01', INMET_C, -20.0), estacao('DR02', INMET_C, -20.005)],
-     M('DR02', P, ('2001-01-01', '2001-12-31'), REPROVADO, 'duplicata'), grupo='condicional')
-# DUP-5 (DA2-1, l.316; 2B, l.302; DF-1): temperatura máxima do ar idêntica nas duas (365 dias); temperatura mínima do ar
-# de DT02 = DT01 + 0,3 °C (não idêntica, tolerância 0,05; o r ≥ 0,99 não vale nas variáveis do ar): só a temperatura
-# máxima do ar de DT02 sai (empate de dias: fica DT01, o menor código); a mínima das duas fica (co-localizada).
-_txc = [28.1, 29.4, 30.2, 27.6, 31.0, 29.9, 28.8]
-_tnc = [16.2, 17.0, 15.4, 18.1, 16.8]
-_d = (_ano_ciclo('DT01', TX, _txc) + _ano_ciclo('DT02', TX, _txc)
-      + _ano_ciclo('DT01', TN, _tnc) + _ano_ciclo('DT02', TN, _tnc, soma=0.3))
-caso('DUP-5', 'DA2-1, l.316; 2B, l.302; DF-1, l.367', _d,
-     [estacao('DT01', INMET_C, -20.0), estacao('DT02', INMET_C, -20.005)],
-     M('DT02', TX, ('2001-01-01', '2001-12-31'), REPROVADO, 'duplicata'), grupo='condicional')
-
-
 # ================================================================================================ comparação
 def para_data(x):
     if isinstance(x, datetime):
@@ -862,11 +818,10 @@ def main():
         print(f'FALHOU  import qc_d39: {type(e).__name__}: {e}')
         print(f'\nRESULTADO: NÃO PASSOU (0 de {len(CASOS)} casos; módulo não importou)')
         return 1
-    print(f'Teste sintético do QC da emenda 3 do D39 (IT-1): {len(CASOS)} casos '
-          f'({sum(c["grupo"] == "condicional" for c in CASOS)} no grupo condicional das duplicatas)\n')
+    print(f'Teste sintético do QC da emenda 3 do D39 (IT-1): {len(CASOS)} casos\n')
     for c in CASOS:
         diario, cad, regras = copy.deepcopy(c['diario']), copy.deepcopy(c['cadastro']), copy.deepcopy(REGRAS)
-        rot = f'[{c["id"]}] {c["pontos"]}' + (' (grupo condicional)' if c['grupo'] == 'condicional' else '')
+        rot = f'[{c["id"]}] {c["pontos"]}'
         try:
             saida = qc(diario, cad, regras)
         except NotImplementedError as e:
