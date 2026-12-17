@@ -371,6 +371,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | bd6683b | rascunho | RASCUNHO D39, sem decisão: (Q20) interface da etapa das duplicatas (MF, DE, CE, FI, VM, SR, PM, OD, CN, TD, RT); nº 173 |
 | ver git log | a998f34 | decisão | Escolha do responsável: as 11 recomendadas em (Q20), interface da etapa das duplicatas; nº 174 |
 | ver git log | a423e21 | teste | D39: teste sintético da etapa das duplicatas escrito, não rodado (TD-1, MF-1, RT-1 em Q20); nº 175 |
+| ver git log | 0741651 | teste | D39: rodada do teste das duplicatas contra a função vazia (16 casos, 16 NotImplementedError); nº 176 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -552,6 +553,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 174 | 16/12/2026, ~22h43 de Brasília (01:43:12 UTC de 17/12): "As 11 recomendadas" (resposta à pergunta "Quais opções da interface da etapa das duplicatas você escolhe?") | Gravadas as escolhas MF-1, DE-1, CE-1, FI-1, VM-1, SR-1, PM-1, OD-2, CN-1, TD-1 e RT-1 em (Q20) no RASCUNHO_EMENDA3_D39.md, sem apagar; linha no topo do registro; código não mudou | ver git log |
 | 175 | 17/12/2026, ~03h09 de Brasília (06:09:09 UTC): "Escrever o teste" (resposta à pergunta "Posso escrever o teste da etapa das duplicatas e tirar os 5 casos do teste do controle de qualidade?") | Gravados o teste sintético da etapa das duplicatas do D39 (pesquisa/sab_v2/teste_duplicatas_d39.py, 16 casos, pela TD-1), o módulo pesquisa/sab_v2/duplicatas_d39.py só com a função vazia (MF-1) e, pela RT-1, a retirada dos casos DUP-1 a DUP-5 do pesquisa/sab_v2/teste_qc_d39.py (fica com 47 casos); revisão do decisor-sab sem ❌; nada rodou | ver git log |
 | 176 | 17/12/2026, ~03h26 de Brasília (06:26:04 UTC): "Pode, depois do commit do teste das duplicatas conferido no GitHub e sem ❌ do decisor-sab, rodar uma vez, no contêiner da conversa, o pesquisa/sab_v2/teste_duplicatas_d39.py contra o duplicatas_d39.py com a função vazia (TD-1), e registrar a rodada num commit só no validacoes-2 (...)" | Rodado uma vez em 06:31:06 UTC contra a função vazia (commit a423e21b): 16 casos, 16 falharam com NotImplementedError, código de saída 1, como previsto; nada escreve o código nem grava no protocolo | ver git log |
+| 177 | 17/12/2026, ~03h32 de Brasília (06:32:42 UTC): "Pode rodar de novo uma vez o pesquisa/sab_v2/teste_qc_d39.py, agora com 47 casos, contra o qc_d39.py com a função vazia, e registrar essa rodada (...)" | Rodado uma vez em 06:32:46 UTC contra a função vazia: 47 casos, 47 falharam com NotImplementedError, código de saída 1, como previsto; nada escreve o código nem grava no protocolo | ver git log |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
