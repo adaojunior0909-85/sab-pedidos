@@ -367,6 +367,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | 72b4f9d | código | D39: teste sintético dos limites do §3 (IF-1, 27 casos) e limites_d39.py com as seis funções vazias; nº 169; teste não rodado |
 | ver git log | 3d813ba | registro | D39: registro da rodada do teste dos limites contra as funções vazias (IF-1 (c)); nº 170 |
 | ver git log | 2086c89 | rascunho | RASCUNHO D39, sem decisão: (Q19) onde ficam as duplicatas em relação a qc() (LD-1 a LD-3); nº 171 |
+| ver git log | 52ccda8 | rascunho | Escolha do responsável: LD-1 em (Q19), duplicatas numa etapa própria antes de qc(); nº 172 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -544,6 +545,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 170 | 16/12/2026, ~20h18 de Brasília (23:18:23 UTC): "Rodar o teste" (resposta à pergunta "Posso rodar o teste dos limites contra as funções vazias?") | Rodado uma vez no contêiner, sem fila nem Earth Engine: 27 casos, 0 passaram, 27 falharam por NotImplementedError, código de saída 1 (esperado, IF-1 (c)); linha no topo do registro | ver git log |
 | 171 | 16/12/2026, ~20h29 de Brasília (23:29:40 UTC): "Escrever as opções" (resposta à pergunta "Posso escrever no rascunho as opções de onde ficam as duplicatas?") | Escritas, sem escolher, as opções LD-1, LD-2 e LD-3 do (Q19) no RASCUNHO_EMENDA3_D39.md, com a recomendação do decisor-sab (LD-1) marcada só como recomendação; linha RASCUNHO no topo do registro | ver git log |
 | 172 | 16/12/2026, ~20h35 de Brasília (23:35:19 UTC): "LD-1, etapa própria antes" (resposta à pergunta "Onde ficam as duplicatas em relação ao controle de qualidade?") | Gravada a escolha da LD-1 em (Q19) no RASCUNHO_EMENDA3_D39.md, sem apagar; linha no topo do registro; código não mudou | ver git log |
+| 173 | 16/12/2026, ~20h37 de Brasília (23:37:06 UTC): "Escrever as opções" (resposta à pergunta "Posso escrever as opções da interface da etapa das duplicatas?") | Escritas em 17/12/2026, sem escolher, as opções do (Q20) (MF, DE, CE, FI, VM, SR, PM, OD, CN, TD e RT) no RASCUNHO_EMENDA3_D39.md, com a recomendação do decisor-sab marcada só como recomendação; linha RASCUNHO no topo do registro | ver git log |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
