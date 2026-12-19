@@ -3,7 +3,7 @@
 # Escrito ANTES do código (regra 5 do CLAUDE.md; D39 l.4 e l.232-233; IF-1 em (ac) (Q16) do
 # pesquisa/resultados_d39/RASCUNHO_LIMITES_S3_D39.md, l.622, escolha do responsável na l.630; ordem da OR-2, l.259).
 # O teste é o "oráculo": cada caso traz dados plantados pequenos e a saída esperada ESCRITA À MÃO a partir do texto do
-# RASCUNHO_LIMITES_S3_D39.md com as escolhas do §7 (l.221-276) e dos sub-itens (a) a (ac) do §8. Nenhuma saída
+# RASCUNHO_LIMITES_S3_D39.md com as escolhas do §7 (l.221-276) e dos sub-itens (a) a (ac) do §8 e (ad) a (af) (atualização de 19/12/2026). Nenhuma saída
 # esperada é calculada por código igual ao que as funções farão: as contas estão escritas no comentário de cada caso;
 # os números com casas foram feitos à mão e só a aritmética foi conferida em calculadora; os SHA-256 da TX-1 foram
 # tirados com `printf '%s' "<texto>" | sha256sum` (a conta que a TX-1, l.458, diz que qualquer pessoa refaz por fora).
@@ -16,6 +16,14 @@
 # "pode" diz que NÃO roda o teste, não escreve o código, não grava no protocolo, não dispara a fila nem vai ao Earth
 # Engine. RODAR ESTE TESTE PEDE "PODE" PRÓPRIO DO RESPONSÁVEL. A primeira rodada é contra as funções vazias (IF-1, item
 # (c)): todos os casos falham com NotImplementedError, e essa rodada fica registrada.
+#
+# [19/12/2026] Atualização autorizada pelo "pode" do responsável de 19/12/2026 (atualizar este teste com os casos das
+# escolhas DT-1, VS-1 e PC-1 de 17/12/2026, ~03h51 de Brasília (06:51:21 UTC), itens (ad), (ae) e (af) do
+# RASCUNHO_LIMITES_S3_D39.md, com revisão do decisor-sab item por item e nova rodada contra as funções vazias; nada
+# grava no protocolo nem vai ao Earth Engine). Casos novos: INT-DT-TN-a e INT-DT-TN-b (DT-1, ADW com altitude da
+# temperatura mínima do ar, 800 km e m = 4), VEN-2 e VEN-3 (VS-1, IC 95% em blocos de 1 ano civil, número de sorteios
+# lido do regras) e a conferência do % no ANG-1 (PC-1: viés = estimado − medido; % sobre a média da radiação solar
+# medida nos dias conferidos da célula). Semente: continua só a de teste; nenhuma semente verdadeira foi escrita.
 #
 # Rodar (só com "pode"): python3 pesquisa/sab_v2/teste_limites_d39.py
 # Sai com código 0 só se todos os casos passarem; com código 1 se algum falhar (inclusive por NotImplementedError).
@@ -42,7 +50,8 @@
 #              Ra e N chegam prontos (FAO-56 fora da função; ⚠). Saída: {'células': [{'região', 'mês', 'a', 'b',
 #              'pares', 'dias', 'aviso'}] (as 60 células região × mês), 'conferência': [{'região', 'mês',
 #              'coeficiente' ('calibrado' ou 'genérico'), 'viés_MJ_m2_d', 'viés_pct', 'rmse_MJ_m2_d', 'rmse_pct'}]};
-#              viés = previsto − medido (⚠); o % não é comparado (a base do % não está fixada; ⚠).
+#              viés = estimado − medido (PC-1, escolha de 17/12/2026); 'viés_pct' e 'rmse_pct' = o valor em MJ m⁻² d⁻¹ ÷ a
+#              média da radiação solar medida nos dias conferidos da célula × 100 (PC-1); o teste compara os dois.
 #   vento(pares, cadastro, guardada, regras): pares = lista de dicionários, um por par × dia, com 'estação_2m',
 #              'estação_z', 'distância_km', 'data', 'velocidade_2m', 'velocidade_z' (m s⁻¹). Saída: {'regiões':
 #              [{'região', 'razão_medida', 'fator_eq47', 'ic_inferior', 'ic_superior', 'aviso'}] (as 5),
@@ -79,8 +88,10 @@
 #     na chamada; fica só no REGRAS['interpolação']['método_da_referência'].
 #   - AN-6, partes "Rs soma de 0–24 UTC" e "Ra e N pela FAO-56" (l.225): montagem dos pares, fora da função.
 #   - OR-2 (l.259): é a ordem do trabalho (este teste antes da emenda); não é saída.
-#   - ADW com altitude na temperatura mínima do ar (concorrente, nota da l.87): o decaimento não está fixado (a
-#     mínima saiu dos 800 km da CD-1); o valor esperado pede escolha própria.
+#   - (19/12/2026) o ADW com altitude na temperatura mínima do ar saiu daqui: a escolha DT-1 de 17/12/2026 fixou o
+#     decaimento em 800 km e m = 4 (Xavier et al. 2016, p.2648-2649); os casos INT-DT-TN-a e -b o conferem.
+#   - O número de sorteios e o valor da semente do IC 95% do vento (VS-1): a saída não os mostra; o teste confere só
+#     que o IC sai em blocos de 1 ano civil (VEN-2) e que o número de sorteios vem do `regras` (VEN-3).
 #
 # Semente: ver SEMENTE_REDE_GUARDADA_TESTE e SEMENTE_BOOTSTRAP_TESTE abaixo.
 import copy
@@ -175,15 +186,16 @@ REGRAS = {
         'altura_alvo_m': 2.0,
         'distância_máxima_do_par_km': 1.0,                     # VC-1 (l.228): mesma estação ou a ≤ 1 km
         'nível_do_ic': 0.95, 'bloco_do_bootstrap': 'ano civil',  # VC-1: blocos de 1 ano civil, como a PP1
-        'sorteios': 2000,                                      # ⚠ a VC-1 não fixa; 2.000 como a PP1 (EMENDA3 l.241)
+        'sorteios': 2000,                                      # VS-1 (escolha de 17/12/2026): 2.000, como a PP1
         'semente': SEMENTE_BOOTSTRAP_TESTE,                    # SÓ DE TESTE
         'altura_da_ficha_da_rede_m': {INMET_C: 10.0, INMET_A: 10.0},   # VC-4 (l.229): o INMET a 10 m (BRDWGD l.15, l.26)
     },
     'interpolação': {
         'vizinhas': 5,                                         # D39 l.111; CH-1, MN-1 e EV-1 (l.273)
         'potência_do_idw': 2,                                  # D39 l.111; IN-7 (i) (l.233)
-        'decaimento_km': {P: 200.0, RS: 800.0, UR: 800.0, VT: 800.0},   # CD-1 (l.275), sem a mínima (nota da l.87)
-        'expoente_m': {P: 1, VT: 1, RS: 6, TN: 4, UR: 4, TX: 6, ETO: 6},  # ME-1 (l.275); TN, TX e ETO sem uso
+        'decaimento_km': {P: 200.0, RS: 800.0, UR: 800.0, VT: 800.0,    # CD-1 (l.275)
+                          TN: 800.0},                            # DT-1 (17/12/2026): ADW com altitude da mínima
+        'expoente_m': {P: 1, VT: 1, RS: 6, TN: 4, UR: 4, TX: 6, ETO: 6},  # ME-1 (l.275); TN: DT-1; TX e ETO sem uso
         'gradiente_C_por_m': 0.0060,                           # IN-7 (i) (l.233); Xavier 2022, p.8
         'casas_decimais_da_coordenada': 6,                     # ZD-1 (l.273): distância zero nas 6 casas da BB-1
         'método_da_referência': {P: 'ADW', RS: 'ADW', UR: 'ADW', VT: 'ADW',      # IN-2 (l.230; nota da l.87)
@@ -477,7 +489,8 @@ def par_angstrom(conv, auto, regiao, anos, a, b, dist=0.3, falha_qc=()):
 
 def confere_angstrom(esp_celulas, esp_conf):
     """esp_celulas = {(região, mês): (a, b, pares ou None, dias ou None, genérico?)};
-    esp_conf = {(região, mês, coeficiente): (viés, rmse)} em MJ m⁻² d⁻¹."""
+    esp_conf = {(região, mês, coeficiente): (viés, rmse, viés %, rmse %)}: viés e RMSE em MJ m⁻² d⁻¹ e em % da média
+    medida (PC-1)."""
     def f(saida):
         probs = []
         cel = {(c['região'], int(c['mês'])): c for c in registros(saida['células'])}
@@ -499,13 +512,17 @@ def confere_angstrom(esp_celulas, esp_conf):
                 probs.append(f'AN-8: célula {k} com aviso {c.get("aviso")!r}; esperado '
                              f'{GENERICO + " (com aviso)" if gen else "sem aviso"}')
         conf = {(c['região'], int(c['mês']), c['coeficiente']): c for c in registros(saida['conferência'])}
-        for k, (vies, rmse) in esp_conf.items():
+        for k, (vies, rmse, vies_pct, rmse_pct) in esp_conf.items():
             c = conf.get(k)
             if c is None:
                 probs.append(f'AN-10: linha {k} não saiu')
-            elif not (perto(c['viés_MJ_m2_d'], vies) and perto(c['rmse_MJ_m2_d'], rmse)):
+                continue
+            if not (perto(c['viés_MJ_m2_d'], vies) and perto(c['rmse_MJ_m2_d'], rmse)):
                 probs.append(f'AN-10 {k}: viés {c["viés_MJ_m2_d"]}, RMSE {c["rmse_MJ_m2_d"]} MJ m⁻² d⁻¹; '
                              f'esperado viés {vies}, RMSE {rmse}')
+            if not (perto(c['viés_pct'], vies_pct) and perto(c['rmse_pct'], rmse_pct)):
+                probs.append(f'PC-1 {k}: viés {c["viés_pct"]} %, RMSE {c["rmse_pct"]} % da média medida; '
+                             f'esperado viés {vies_pct} %, RMSE {rmse_pct} %')
         return probs
     return f
 
@@ -522,7 +539,7 @@ def confere_angstrom(esp_celulas, esp_conf):
 #     comum < 365) e N5 com a automática guardada (RG-11) não entram → 2 pares válidos < 3 → genérico 0,25/0,50 com
 #     o aviso "Angström genérico" nos 12 meses (com qualquer um dos três aceito, seriam 3 pares e haveria calibração).
 #   Norte e Centro-Oeste: sem par → genérico, com aviso, pares = 0.
-#   AN-10, janeiro (viés = previsto − medido, em MJ m⁻² d⁻¹; Ra = 40):
+#   AN-10, janeiro (viés = estimado − medido, PC-1, em MJ m⁻² d⁻¹; Ra = 40):
 #     Sul calibrado: cada par de fora é previsto pelos outros 3, com a reta exata → viés 0, RMSE 0.
 #     Sul genérico: erro = (0,25 + 0,50 x − 0,30 − 0,45 x) × 40 = −2 + 2x → −1,6 nos 16 dias ímpares (x = 0,2) e −0,4
 #       nos 15 pares (x = 0,8): viés = (16 × −1,6 + 15 × −0,4) ÷ 31 = −31,6 ÷ 31 = −1,0193548;
@@ -537,6 +554,18 @@ def confere_angstrom(esp_celulas, esp_conf):
 #     Sudeste genérico: erro = (0,25 − a do par) × 40 → A +2,0, B −2,0, C −6,0, D −2,0:
 #       viés = (62 × 2 − 31 × 2 − 31 × 6 − 31 × 2) ÷ 155 = −186 ÷ 155 = −1,2;
 #       RMSE = √((62 × 4 + 31 × 4 + 31 × 36 + 31 × 4) ÷ 155) = √(1.612 ÷ 155) = √10,4 = 3,2249031.
+#   PC-1, o % (base = média da radiação solar medida nos dias conferidos da célula, janeiro; Rs = (a + b x) × 40;
+#     janeiro tem 16 dias ímpares (x = 0,2) e 15 pares (x = 0,8), então a média de x é (16 × 0,2 + 15 × 0,8) ÷ 31 =
+#     15,2 ÷ 31):
+#     Sul: a = 0,30 e b = 0,45 em todos os pares → média medida = (0,30 + 0,45 × 15,2 ÷ 31) × 40 = 645,6 ÷ 31 =
+#       20,825806 MJ m⁻² d⁻¹. Calibrado: 0 % e 0 %. Genérico: viés = −31,6 ÷ 31 → −31,6 ÷ 645,6 × 100 = −4,894672 %;
+#       RMSE = 1,1826706 ÷ 20,825806 × 100 = 5,678870 %.
+#     Sudeste: média medida = (média dos a pesada pelos dias, 0,28 + 0,50 × 15,2 ÷ 31) × 40 = 651,2 ÷ 31 =
+#       21,006452 MJ m⁻² d⁻¹. Calibrado: viés = 0,5333333 ÷ 21,006452 × 100 = 2,538903 %; RMSE = 4,3563491 ÷
+#       21,006452 × 100 = 20,738149 %. Genérico: viés = −1,2 ÷ 21,006452 × 100 = −5,712531 %; RMSE = 3,2249031 ÷
+#       21,006452 × 100 = 15,351965 %.
+#     Com a PC-2 (base = média ESTIMADA pelo genérico), o Sul genérico daria −1,0193548 ÷ (20,825806 − 1,019355) ×
+#       100 = −5,146 %, e este caso a rejeitaria.
 _pares = []
 for _i in range(1, 5):
     _pares += par_angstrom(f'S-C{_i}', f'S-A{_i}', SU, [2001], 0.30, 0.45)
@@ -561,10 +590,10 @@ for _m in range(1, 13):
     _cel[(CO, _m)] = (0.25, 0.50, 0, None, True)
 caso('ANG-1', 'angstrom', 'AN-1 l.223; AN-4 l.224; AN-6 l.225; AN-8 l.226; AN-10 l.227; RA-1 l.270 (l.586); RG-11 l.239',
      (_pares, _guardada, REGRAS),
-     confere_angstrom(_cel, {(SU, 1, 'calibrado'): (0.0, 0.0),
-                             (SU, 1, 'genérico'): (-1.0193548387, 1.1826705701),
-                             (SE, 1, 'calibrado'): (0.5333333333, 4.3563491341),
-                             (SE, 1, 'genérico'): (-1.2, 3.2249030993)}))
+     confere_angstrom(_cel, {(SU, 1, 'calibrado'): (0.0, 0.0, 0.0, 0.0),
+                             (SU, 1, 'genérico'): (-1.0193548387, 1.1826705701, -4.8946716233, 5.6788704574),
+                             (SE, 1, 'calibrado'): (0.5333333333, 4.3563491341, 2.5389025389, 20.7381485192),
+                             (SE, 1, 'genérico'): (-1.2, 3.2249030993, -5.7125307125, 15.3519649997)}))
 
 
 # ================================================================================================ vento
@@ -645,6 +674,57 @@ _guardada = {'estratos': [], 'guardados': [
 caso('VEN-1', 'vento', 'VC-1 l.228; VC-4 l.229; escolha 7-1 (l.57); RG-11 l.239', (_pares, _cad, _guardada, REGRAS),
      confere_vento({SE: (0.70, 0.747951), CO: (0.75, 0.747951), NE: (0.90, 0.920924), NO: None, SU: None},
                    {'VZ-NO', 'VX-1'}))
+
+
+def confere_vento_ic(razao, ic_inf, ic_sup, esp_fora=frozenset(), unico=False):
+    """Uma região (Sudeste) com par: razão medida, IC 95% e fora do vento. unico = o IC tem de sair com os dois lados
+    iguais (um só sorteio) e igual a um dos valores possíveis do sorteio em ic_inf (lista)."""
+    def f(saida):
+        probs = []
+        reg = {r['região']: r for r in registros(saida['regiões'])}
+        x = reg.get(SE)
+        if x is None:
+            return ['região SE não saiu']
+        if not perto(x['razão_medida'], razao):
+            probs.append(f'VC-1: razão medida {x["razão_medida"]}; esperado {razao}')
+        if unico:
+            if not perto(x['ic_inferior'], x['ic_superior']):
+                probs.append(f'VS-1: com 1 sorteio o IC devia ter os dois lados iguais; veio [{x["ic_inferior"]}, '
+                             f'{x["ic_superior"]}]')
+            if not any(perto(x['ic_inferior'], e) for e in ic_inf):
+                probs.append(f'VS-1: com 1 sorteio o IC devia cair em um de {ic_inf}; veio {x["ic_inferior"]}')
+        elif not (perto(x['ic_inferior'], ic_inf) and perto(x['ic_superior'], ic_sup)):
+            probs.append(f'VS-1: IC 95% [{x["ic_inferior"]}, {x["ic_superior"]}]; esperado [{ic_inf}, {ic_sup}]')
+        fora = set(saida['fora_do_vento'])
+        if fora != set(esp_fora):
+            probs.append(f'VC-4: fora da velocidade do vento {sorted(fora)}; esperado {sorted(esp_fora)}')
+        return probs
+    return f
+
+
+# VEN-2. VS-1 (escolha de 17/12/2026, item (ae)), VC-1 (l.228): IC 95% por reamostragem em blocos de 1 ano civil, com
+# 2.000 sorteios. Um par V2-SE × VZ-SE a 0,4 km em dois anos civis, 2001 com a razão 0,60 e 2002 com 0,80 (365 dias
+# cada; a velocidade a z em ciclo 2, 3, 4, 5 em cada ano, então os dois anos têm a mesma soma: 1.276 m s⁻¹; a razão
+# medida do conjunto é (0,60 + 0,80) ÷ 2 = 0,70). Cada sorteio escolhe 2 anos, com reposição: (2001, 2001) → 0,60
+# (probabilidade 1/4), (2001, 2002) ou (2002, 2001) → 0,70 (1/2) e (2002, 2002) → 0,80 (1/4). Com 2.000 sorteios, o
+# percentil 2,5% e o 97,5% caem em sorteios (2001, 2001) e (2002, 2002) (cerca de 500 de cada) e valem 0,60 e 0,80
+# em qualquer semente e em qualquer regra de interpolação do percentil: IC 95% = [0,60; 0,80]. Leitura declarada: IC
+# por percentil, como a DS-1 (D39 l.394); a VC-1 e a PP1 não fixam o método do IC (⚠). Reamostrar DIAS em vez
+# de anos daria um IC estreito em volta de 0,70 (e não o que a VC-1 pede). Fator da eq. 47 e região como no VEN-1.
+_cad2 = [estacao('V2-SE', INMET_A, -20.0, -44.0, uf='MG', regiao=SE, altura_do_vento_m=2.0),
+         estacao('VZ-SE', INMET_C, -20.003597, -44.0, uf='MG', regiao=SE, altura_do_vento_m=10.0)]
+_pares2 = par_vento('V2-SE', 'VZ-SE', 0.60, anos=(2001,)) + par_vento('V2-SE', 'VZ-SE', 0.80, anos=(2002,))
+_guardada2 = {'estratos': [], 'guardados': []}
+caso('VEN-2', 'vento', 'VS-1 (ae); VC-1 l.228: IC 95% em blocos de 1 ano civil, 2.000 sorteios',
+     (_pares2, _cad2, _guardada2, REGRAS), confere_vento_ic(0.70, 0.60, 0.80))
+
+# VEN-3. VS-1: o número de sorteios vem do `regras` (REGRAS['vento']['sorteios']), não de um número escrito no código.
+# Os mesmos dados do VEN-2 com 1 sorteio: o IC sai com os dois lados iguais (um só valor) e esse valor é um dos três
+# possíveis de um sorteio de 2 anos: 0,60, 0,70 ou 0,80 (qualquer semente).
+_regras3 = copy.deepcopy(REGRAS)
+_regras3['vento']['sorteios'] = 1
+caso('VEN-3', 'vento', 'VS-1 (ae); IF-1 (a) l.622 (nada embutido no código): sorteios lidos do regras (1 sorteio)',
+     (_pares2, _cad2, _guardada2, _regras3), confere_vento_ic(0.70, [0.60, 0.70, 0.80], None, unico=True))
 
 
 # ================================================================================================ interpolar
@@ -785,6 +865,24 @@ for _var in (TX, TN):
     interp(f'INT-AL-{_var}', f'IDW com altitude ({_var}): IN-2 l.230, nota da l.87; IN-7 (i) l.233; PQ-1 l.276',
            copy.deepcopy(_alt), [pt('p1', alt=1000.0), pt('p2', alt=500.0)], 'IDW com altitude', _var,
            {'p1': 22.4, 'p2': 25.4})
+
+
+# INT-DT. DT-1 (escolha de 17/12/2026, item (ad); Xavier et al. 2016, p.2648-2649): ADW com altitude na temperatura
+# mínima do ar, decaimento 800 km e m = 4, com o ajuste pela altitude da IN-7 (i) (0,0060 °C/m; valor da estação +
+# (altitude da estação − altitude do ponto) × 0,006). N a 100 km ao norte (D1) com 20,0 °C a 1.500 m e S a 200 km ao
+# sul (D2) com 10,0 °C a 1.000 m; θ(N, S) = 180° → a = 2 nas duas → W = 3 w; w = e^(−m x ÷ decaimento) = e^−0,5 =
+# 0,6065307 (N) e e^−1 = 0,3678794 (S); peso de N = 0,6065307 ÷ 0,9744101 = 0,6224593 e o de S = 0,3775407.
+#   ponto p a 1.000 m: N → 20 + (1.500 − 1.000) × 0,006 = 23,0; S fica em 10,0 → 10 + 13 × 0,6224593 = 18,091971 °C
+#     (sem o ajuste seria 16,224593 °C);
+#   ponto q a 500 m: N → 20 + 1.000 × 0,006 = 26,0; S → 10 + 500 × 0,006 = 13,0 → 13 + 13 × 0,6224593 =
+#     21,091971 °C.
+# Os mesmos pesos saem do decaimento de 200 km com m = 1 (a razão m ÷ decaimento é a mesma); com os valores da
+# radiação solar (800 km, m = 6) seria w = e^−0,75 e e^−1,5, e o resultado outro (peso de N = 0,6791787).
+_alt_dt = [v('N', D1, 0, 20.0, alt=1500.0), v('S', -D2, 0, 10.0, alt=1000.0)]
+interp('INT-DT-TN-a', 'DT-1 (ad); CD-1 e ME-1 l.275; IN-7 (i) l.233; ADW com altitude da mínima, ponto a 1.000 m',
+       copy.deepcopy(_alt_dt), [pt('p', alt=1000.0)], 'ADW com altitude', TN, {'p': 18.0919713056})
+interp('INT-DT-TN-b', 'DT-1 (ad); ajuste pela altitude nas duas estações, ponto a 500 m',
+       copy.deepcopy(_alt_dt), [pt('q', alt=500.0)], 'ADW com altitude', TN, {'q': 21.0919713056})
 
 
 # ================================================================================================ decidir
