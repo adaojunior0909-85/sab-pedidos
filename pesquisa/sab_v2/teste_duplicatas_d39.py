@@ -444,6 +444,52 @@ caso('VT-1', 'DA6-1, l.339 e l.342; VM-1, l.604; DA5-1, l.336', _d,
           alturas={(INMET_A, 'A903'): 10.0, (GHCNH, 'BRM00099003'): 2.0})],
      vento=_vento)
 
+# VT-2 (VM-1, RASCUNHO_EMENDA3_D39.md l.604: "A estação sem altura, que fica fora da velocidade do vento a 2 m (VC-4),
+# ainda tem o par decidido"; DA6-1, l.339 e l.342): A905 (INMET automática, anemômetro a 10 m, com a velocidade do
+# vento a 2 m no diario) × BRM00099006 (GHCNh SEM altura: altura_m vazia no vento_medido e NENHUMA linha de
+# velocidade do vento a 2 m no diario). Velocidade medida igual nas duas, 365 dias de 2012 (ciclo de VT-1). O par é
+# decidido pela velocidade medida: dias_comuns = 365, frac_identicos = 1, r = 1: DUPLICATA_IDENTICOS; original =
+# INMET (rede, DA5-1). Como a velocidade do vento a 2 m da BRM00099006 não existe no diario da etapa, não há série a
+# retirar: séries retiradas vazias ⚠ (a coluna reprovada_por_este_par fica sem uso neste caso, não é comparada).
+# A altura do lado do INMET entra no pareamento (10,0 m); a do lado sem altura fica vazia.
+_d = serie('A905', INMET_A, VT, '2012-01-01', ciclo([1.496, 2.618, 1.122, 2.992, 1.87], 365), horas=24)
+_vento = ([{'estação': 'A905', 'rede': INMET_A, 'data': date(2012, 1, 1) + timedelta(days=i),
+            'velocidade_medida': v, 'altura_m': 10.0} for i, v in enumerate(ciclo(_vm, 365))]
+          + [{'estação': 'BRM00099006', 'rede': GHCNH, 'data': date(2012, 1, 1) + timedelta(days=i),
+              'velocidade_medida': v, 'altura_m': None} for i, v in enumerate(ciclo(_vm, 365))])
+caso('VT-2', 'VM-1, l.604 (VC-4); DA6-1, l.339 e l.342; DA5-1, l.336', _d,
+     [estacao('A905', INMET_A, LAT0), estacao('BRM00099006', GHCNH, LAT1)],
+     [],
+     [PAR((INMET_A, 'A905'), (GHCNH, 'BRM00099006'), VT, dist_km=D_0005, dias_comuns=365, r=1.0,
+          frac_identicos=1.0, decisao='DUPLICATA_IDENTICOS', fonte_original=rot((INMET_A, 'A905')),
+          tolerancia=0.05, mesma_fonte=False, alturas={(INMET_A, 'A905'): 10.0})],
+     vento=_vento)
+
+# VT-3 (VM-1, RASCUNHO_EMENDA3_D39.md l.604; DF-1, l.367; VC-4, RASCUNHO_LIMITES_S3_D39.md l.69): par na MESMA fonte
+# (GHCNh). BRM00099008 (X1) tem altura (2,0 m) e a velocidade do vento a 2 m no diario, 365 dias de 2013.
+# BRM00099007 (X2) não tem altura e não tem nenhuma linha de velocidade do vento a 2 m no diario; no vento_medido tem
+# 400 dias (os mesmos 365 de X1 mais 35, de 2014-01-01 a 2014-02-04), velocidade medida igual à de X1 nos dias comuns.
+# O par é decidido pela velocidade medida: dias_comuns = 365, frac_identicos = 1, r = 1: DUPLICATA_IDENTICOS, mesma
+# fonte. No DF-1 fica a série com mais dias com dado: X2 tem 0 dias com dado da velocidade do vento a 2 m (a VC-4 a
+# deixa fora da variável) e X1 tem 365: fica X1. Mesmo que o desempate pelo menor código (OC-1) favorecesse X2
+# ('...007' < '...008'), a contagem de dias decide antes. Não há série de X2 a retirar e X1 não sai: séries retiradas
+# vazias; reprovada_por_este_par vazia. Contagens: o par conta 1 em duplicatas; X1 está em par e X2 não é série
+# da variável: novas = 0; sem estação INMET/ANA por perto: faixa_5_km = 0 e faixa_10_km = 0.
+_d = serie('BRM00099008', GHCNH, VT, '2013-01-01', ciclo([1.5, 2.2, 0.9, 3.1, 2.0], 365), horas=24)
+_vento = ([{'estação': 'BRM00099008', 'rede': GHCNH, 'data': date(2013, 1, 1) + timedelta(days=i),
+            'velocidade_medida': v, 'altura_m': 2.0} for i, v in enumerate(ciclo([1.5, 2.2, 0.9, 3.1, 2.0], 365))]
+          + [{'estação': 'BRM00099007', 'rede': GHCNH, 'data': date(2013, 1, 1) + timedelta(days=i),
+              'velocidade_medida': v, 'altura_m': None}
+             for i, v in enumerate(ciclo([1.5, 2.2, 0.9, 3.1, 2.0], 400))])
+caso('VT-3', 'VM-1, l.604; DF-1, l.367 (VC-4, RASCUNHO_LIMITES_S3_D39.md l.69); OC-1, l.506; CN-1, l.628', _d,
+     [estacao('BRM00099008', GHCNH, LAT0), estacao('BRM00099007', GHCNH, LAT1)],
+     [],
+     [PAR((GHCNH, 'BRM00099008'), (GHCNH, 'BRM00099007'), VT, dist_km=D_0005, dias_comuns=365, r=1.0,
+          frac_identicos=1.0, decisao='DUPLICATA_IDENTICOS', reprovada_por_este_par='', mesma_fonte=True,
+          alturas={(GHCNH, 'BRM00099008'): 2.0})],
+     contagens={(GHCNH, VT): {'duplicatas': 1, 'novas': 0, 'faixa_5_km': 0, 'faixa_10_km': 0}},
+     vento=_vento)
+
 # MH-1 (l.460 e l.464; DE-1, l.589; §1 item 2, l.97): A904 (INMET automática) × BRM00099004 (GHCNh), temperatura
 # máxima do ar igual nos 365 dias de 2013 (ciclo de 7 dias do DUP-5). No GHCNh, 2013-04-11 (dia 100 a partir de 0)
 # tem só 21 horas: sem dado. No INMET, 2013-07-20 (dia 200) tem 22 horas: tem dado. Dias em comum = 365 − 1 = 364 <
