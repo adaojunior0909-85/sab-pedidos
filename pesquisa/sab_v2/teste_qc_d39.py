@@ -23,7 +23,10 @@
 #              'status_ana' (inteiro; None fora da ANA convencional), 'horas_com_dado' (inteiro; None nas séries
 #              diárias por natureza, como as convencionais). Dia AUSENTE no arquivo da fonte = sem linha no diario.
 #   cadastro = lista de dicionários com 'estação', 'rede', 'latitude', 'longitude', 'altitude', 'UF', 'região',
-#              'trocas_de_metadado' (lista de (data, descrição); vazia em todos os casos daqui).
+#              'trocas_de_metadado' (lista de (data, descrição); vazia em todos os casos daqui) e, [19/12/2026] pela
+#              escolha GQ-1 de 17/12 (item (ag) do RASCUNHO_LIMITES_S3_D39.md), 'guardada' (bool: True = estação da rede
+#              guardada; escrita à mão em cada caso, False nos 47 casos de antes e nas estações dos 5 novos que não a pedem; em produção
+#              viria da rede_guardada(), antes de qc(); este teste não chama a rede_guardada()).
 #   regras   = o dicionário REGRAS abaixo, com cada número escrito por extenso e a linha do rascunho ao lado.
 #   saída    = lista de dicionários (ou tabela com .to_dict('records')) com 'estação', 'variável', 'data_inicial',
 #              'data_final', 'teste', 'ação' ("reprovado", "verificação", "sem dado" ou "aviso"), 'código' (do
@@ -61,6 +64,10 @@
 #     validação, não QC.
 #   - 4d-1 (l.283): marcação de texto no rascunho.
 #   - (P13) a (P18) e (Q7) a (Q16): estão no RASCUNHO_LIMITES_S3_D39.md (grade, interpolação, rede guardada).
+#     [19/12/2026, GQ-1/RG-11/HG-1: a RG-11 e a HG-1 DENTRO de qc() agora têm os casos GQ1-a a GQ1-e (abaixo). Seguem
+#     FORA deste teste: (i) o passo que preenche 'guardada' a partir da rede_guardada() antes de qc() (a função está
+#     vazia e é do teste dos limites); (ii) a RG-11 no Angström (§1) e na conversão do vento (§2), que não estão em
+#     qc(); (iii) o sorteio da rede guardada e a semente própria dela (SE-1; ainda não escrita).]
 #   - (Q18) ZR-1 (mês de 0 mm fora da série), MQ-1 nas bordas de 12 × 14 meses, SN-1 e EF-1 nas bordas de α = 0,01:
 #     dependem do sorteio e de contas que não se decidem à mão; entram só pelo caso de efeito grande (HG-1) e de efeito
 #     nulo por regra (HG-2), como pede a nota da l.560 ("os casos com degrau grande ou nulo dão o mesmo resultado com
@@ -73,6 +80,12 @@
 # [Nota de 17/12/2026: pela LD-1 (Q19) e pela RT-1 (Q20), escolhas do responsável de 16/12 23:35:19 UTC e 17/12
 # 01:43:12 UTC, os casos DUP-1 a DUP-5 saíram deste teste e foram para pesquisa/sab_v2/teste_duplicatas_d39.py, com
 # a mesma saída esperada; este teste fica com 47 casos.]
+# [Nota de 19/12/2026, "pode" do responsável de 19/12/2026: acrescentados, pela escolha GQ-1 de 17/12/2026 ~03h51 de
+# Brasília (06:51:21 UTC) (RASCUNHO_LIMITES_S3_D39.md, item (ag)), os casos GQ1-a a GQ1-e (RG-11, l.239, e HG-1, l.253);
+# este teste fica com 52 casos (não são os 52 da rodada de D39 l.555, que tinha os DUP-1 a DUP-5 e não os GQ1). Os 47 de antes não mudaram de saída esperada; só ganharam 'guardada': False no cadastro.
+# O protocolo (emenda 3 gravada, D39 l.549) ainda lista o cadastro da IT-1 sem 'guardada', e cita o SHA-256 do teste
+# de 17/12 (l.558-559): a correção fica para a emenda dos limites. A assinatura qc(diario, cadastro, regras) não muda.
+# Nenhuma semente verdadeira foi escrita (a da rede guardada não existe; a do bootstrap do D39 é 20261217 e não está aqui).]
 import calendar
 import copy
 import math
@@ -202,9 +215,9 @@ def ciclo(lista, n):
     return [lista[i % len(lista)] for i in range(n)]
 
 
-def estacao(cod, rede, lat, lon=LON0, alt=800.0, uf='MG', regiao='Sudeste'):
+def estacao(cod, rede, lat, lon=LON0, alt=800.0, uf='MG', regiao='Sudeste', guardada=False):
     return {'estação': cod, 'rede': rede, 'latitude': lat, 'longitude': lon, 'altitude': alt,
-            'UF': uf, 'região': regiao, 'trocas_de_metadado': []}
+            'UF': uf, 'região': regiao, 'trocas_de_metadado': [], 'guardada': guardada}
 
 
 def pesos_do_mes(ano, mes):
@@ -484,12 +497,13 @@ def _trio(cod, rede, vals, status=None):
 
 
 def _caso4c(ident, pontos, est_vals, esperado, avisos=(), sem_aviso=(), extra=None):
-    """est_vals: lista de (código, rede, latitude, [09, 10, 11/03]); a primeira é o alvo."""
+    """est_vals: lista de (código, rede, latitude, [09, 10, 11/03]) ou, com o 5º item True, estação da rede guardada
+    (GQ-1); a primeira é o alvo."""
     diario, cad = [], []
-    for cod, rede, lat, vals in est_vals:
+    for cod, rede, lat, vals, *resto in est_vals:
         st = 1 if rede == ANA_C else None
         diario += _trio(cod, rede, vals, st)
-        cad.append(estacao(cod, rede, lat))
+        cad.append(estacao(cod, rede, lat, guardada=bool(resto and resto[0])))
     caso(ident, pontos, diario, cad, esperado, avisos=avisos, sem_aviso=sem_aviso, extra=extra)
 
 
@@ -734,6 +748,74 @@ def _caso_homog(ident, ano0, anos, k_degrau, esperado, ignorar):
 _caso_homog('HG-1', 1991, 20, 120, M('HG-1T', P, ('1991-01-01', '1999-12-31'), REPROVADO, 'homogeneidade'),
             ignorar=[('HG-1T', '2000-01-01', '2001-12-31')])
 _caso_homog('HG-2', 2001, 10, 60, [], ignorar=[])
+
+
+# ================================================================================================ GQ-1: rede guardada
+# [19/12/2026] Escolha GQ-1 de 17/12/2026 (item (ag) do RASCUNHO_LIMITES_S3_D39.md): a chave 'guardada' no cadastro diz
+# quais estações são da rede guardada. Casos escritos à mão ANTES do código. Leituras declaradas (⚠ vão ao responsável):
+#  (1) RG-11 (l.239): "a estação guardada não serve de vizinha de nenhuma estação da grade: nem no QC, nem na
+#      homogeneidade"; "o QC da própria estação guardada usa as vizinhas da grade". Lida assim: a guardada nunca conta
+#      como vizinha (GQ1-a, GQ1-e), nem de outra guardada (GQ1-c, leitura declarada: o texto diz "as vizinhas da grade",
+#      não "as vizinhas guardadas"); ela própria é testada pelo QC (GQ1-b).
+#  (2) HG-1 (l.253): "a estação da rede guardada não é homogeneizada antes de validar: passa só pelo QC e entra na
+#      validação com a série inteira". Lida assim: nenhuma marca "homogeneidade" na guardada (GQ1-d).
+#  (3) GQ1-e: a homogeneidade pede as vizinhas do item 8 (D39 l.497 e l.517: com menos de 3,
+#      não julgada). Leitura declarada: vale também na homogeneidade (o rascunho diz "vizinhas do item 8", D39 l.517).
+#  O caso G-1 (acima) é o contraste de GQ1-a: os mesmos dados com as 3 vizinhas da grade reprovam o alvo.
+# GQ1-a: alvo da grade de 300,0 mm em 10/03/2002; 2 vizinhas da grade (até 20,0 mm) e 1 guardada (até 18,0 mm): só 2
+#   vizinhas da grade: o alvo não é testado (4c-1, l.176; NV-1): nada reprovado. Se a guardada contasse, seriam 3 e a
+#   diferença 300 − 20 = 280 > 269,24 reprovaria o alvo (como no G-1). A guardada C (18,0 mm no dia), testada com as 3 da grade
+#   (alvo, A, B), fica: 18 está entre o menor e o maior valor das vizinhas, então a grandeza é 0 mm (GL-1, D39 l.503-504),
+#   abaixo de 269,24 mm.
+_caso4c('GQ1-a', 'GQ-1 (ag); RG-11, l.239; 4c-1, l.176; (P2) NV-1, l.389',
+        [('GQ1aT', INMET_C, -20.0, [5.0, 300.0, 5.0]), ('GQ1aA', INMET_C, -20.1, _peq[0]),
+         ('GQ1aB', INMET_C, -20.2, _peq[1]), ('GQ1aC', INMET_C, -20.3, _peq[2], True)], [])
+# GQ1-b: o QC da própria guardada: ela tem 300,0 mm em 10/03/2002 e 3 vizinhas da grade (até 20,0 mm): diferença
+#   300 − 20 = 280 > 269,24: reprovada ("vizinhas"). As da grade (cada uma só com 2 vizinhas da grade, porque a guardada
+#   não conta) não são testadas e ficam. É o controle positivo do QC da guardada: não distingue a RG-11 (com a guardada
+#   contando, A, B e C teriam grandeza 0 e a saída seria a mesma); só pega um código que pule o QC da guardada.
+_caso4c('GQ1-b', 'GQ-1 (ag); RG-11, l.239 (o QC da guardada usa as vizinhas da grade); 4c-1, l.176',
+        [('GQ1bT', INMET_C, -20.0, [5.0, 300.0, 5.0], True), ('GQ1bA', INMET_C, -20.1, _peq[0]),
+         ('GQ1bB', INMET_C, -20.2, _peq[1]), ('GQ1bC', INMET_C, -20.3, _peq[2])],
+        M('GQ1bT', P, '2002-03-10', REPROVADO, 'vizinhas'))
+# GQ1-c (leitura declarada (1)): a guardada de 300,0 mm tem 2 vizinhas da grade e 1 outra guardada: só 2 da grade:
+#   não é testada: nada reprovado. (Se a outra guardada contasse, seriam 3 e a diferença 280 reprovaria.)
+_caso4c('GQ1-c', 'GQ-1 (ag); RG-11, l.239 ("as vizinhas da grade"), leitura declarada; 4c-1, l.176',
+        [('GQ1cT', INMET_C, -20.0, [5.0, 300.0, 5.0], True), ('GQ1cA', INMET_C, -20.1, _peq[0]),
+         ('GQ1cB', INMET_C, -20.2, _peq[1]), ('GQ1cC', INMET_C, -20.3, _peq[2], True)], [])
+
+
+def _caso_homog_g(ident, ano0, anos, k_degrau, guardada_alvo, n_grade, n_guard, pontos, esperado):
+    """Como _caso_homog (mesmos dados e mesma conta do alvo e das vizinhas), com 'guardada' à mão: o alvo, e as
+    vizinhas i = 1..n_grade da grade e n_grade+1..n_grade+n_guard guardadas."""
+    t = f'{ident}T'
+    viz = [(f'{ident}N{i}', 0.01 * i, -20.0 - 0.1 * i, i > n_grade) for i in range(1, n_grade + n_guard + 1)]
+    diario = []
+    cad = [estacao(t, INMET_C, -20.0, guardada=guardada_alvo)] + [estacao(c, INMET_C, lat, guardada=g)
+                                                                  for c, _a, lat, g in viz]
+    for ano in range(ano0, ano0 + anos):
+        for mes in range(1, 13):
+            k = 12 * (ano - ano0) + (mes - 1)
+            p = _PADRAO[k % 5]
+            clima = _CLIMA[mes - 1]
+            diario += mes_diario(t, INMET_C, ano, mes, clima * 1.5 * math.exp(0.1 * p + (0.1 if k >= k_degrau else 0.0)))
+            for c, a, _lat, _g in viz:
+                diario += mes_diario(c, INMET_C, ano, mes, clima * math.exp(a * p))
+    caso(ident, pontos, diario, cad, esperado)
+
+
+# GQ1-d (HG-1, l.253): os mesmos dados do HG-1 (degrau de +0,1 no ln da razão em janeiro de 2001, 4 vizinhas da grade),
+#   mas o alvo é da rede guardada: não é homogeneizada: nenhuma marca "homogeneidade" nele. No HG-1 ele sai reprovado
+#   de 1991-01-01 a 1999-12-31. As 4 vizinhas (da grade) ficam com 3 vizinhas da grade cada (o alvo guardada não conta) e
+#   sem degrau: nada. O QC do alvo guardada com as vizinhas da grade: razões mensais ≤ e^0,58 < 2: fica.
+_caso_homog_g('GQ1-d', 1991, 20, 120, True, 4, 0,
+              'GQ-1 (ag); HG-1, l.253 (a guardada não é homogeneizada); (Q18) VQ-1, MQ-1, XC-1, SN-1, EF-1, l.562', [])
+# GQ1-e (leitura declarada (3)): o alvo da grade, com o mesmo degrau do HG-1, tem 2 vizinhas da grade e 3 guardadas (as
+#   guardadas seguem o mesmo padrão sem degrau): só 2 vizinhas da grade: não julgado: nada reprovado. Se as guardadas
+#   contassem, seriam 5 vizinhas e o alvo sairia reprovado como no HG-1. As guardadas não são homogeneizadas (HG-1).
+#   As 2 vizinhas da grade também ficam sem marca (cada uma com 1 outra da grade mais o alvo = 2: não julgada).
+_caso_homog_g('GQ1-e', 1991, 20, 120, False, 2, 3, 'GQ-1 (ag); RG-11, l.239 (a guardada não entra na homogeneidade); '
+              'D39 l.497 e l.517 (vizinhas do item 8, mínimo 3)', [])
 
 
 # ================================================================================================ comparação
