@@ -450,7 +450,13 @@ caso('VT-1', 'DA6-1, l.339 e l.342; VM-1, l.604; DA5-1, l.336', _d,
 # velocidade do vento a 2 m no diario). Velocidade medida igual nas duas, 365 dias de 2012 (ciclo de VT-1). O par é
 # decidido pela velocidade medida: dias_comuns = 365, frac_identicos = 1, r = 1: DUPLICATA_IDENTICOS; original =
 # INMET (rede, DA5-1). Como a velocidade do vento a 2 m da BRM00099006 não existe no diario da etapa, não há série a
-# retirar: séries retiradas vazias ⚠ (a coluna reprovada_por_este_par fica sem uso neste caso, não é comparada).
+# retirar: séries retiradas vazias; reprovada_por_este_par vazia (nada sai). Contagens da linha GHCNh × velocidade do
+# vento a 2 m: duplicatas 1, novas 0, faixa_5_km 0, faixa_10_km 0 ⚠ (leitura do VT-3, l.476 antes deste reforço e
+# l.483 depois: o par conta 1 em duplicatas; a estação sem a variável no diario não é série dela, não entra em novas
+# nem nas faixas; o CN-1, l.628, não diz se a rede de um par sem série no diario ganha linha, e este teste declara que
+# ganha, com o par contado). [20/12/2026, "pode" do responsável de 19/12/2026 17:58:20 UTC, refeito em 20/12 porque a
+# mudança de 19/12 ficou sem commit: reforço de reprovada_por_este_par e das contagens, depois do commit e96d632; a
+# rodada de 17:50 UTC daquele commit veio antes da nota do SHA pedida na l.675 do PROTOCOLO_D39.]
 # A altura do lado do INMET entra no pareamento (10,0 m); a do lado sem altura fica vazia.
 _d = serie('A905', INMET_A, VT, '2012-01-01', ciclo([1.496, 2.618, 1.122, 2.992, 1.87], 365), horas=24)
 _vento = ([{'estação': 'A905', 'rede': INMET_A, 'data': date(2012, 1, 1) + timedelta(days=i),
@@ -462,7 +468,8 @@ caso('VT-2', 'VM-1, l.604 (VC-4); DA6-1, l.339 e l.342; DA5-1, l.336', _d,
      [],
      [PAR((INMET_A, 'A905'), (GHCNH, 'BRM00099006'), VT, dist_km=D_0005, dias_comuns=365, r=1.0,
           frac_identicos=1.0, decisao='DUPLICATA_IDENTICOS', fonte_original=rot((INMET_A, 'A905')),
-          tolerancia=0.05, mesma_fonte=False, alturas={(INMET_A, 'A905'): 10.0})],
+          tolerancia=0.05, mesma_fonte=False, alturas={(INMET_A, 'A905'): 10.0}, reprovada_por_este_par='')],
+     contagens={(GHCNH, VT): {'duplicatas': 1, 'novas': 0, 'faixa_5_km': 0, 'faixa_10_km': 0}},
      vento=_vento)
 
 # VT-3 (VM-1, RASCUNHO_EMENDA3_D39.md l.604; DF-1, l.367; VC-4, RASCUNHO_LIMITES_S3_D39.md l.69): par na MESMA fonte
