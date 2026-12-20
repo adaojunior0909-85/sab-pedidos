@@ -1,42 +1,695 @@
-"""Controle de qualidade das estações da grade própria do SAB (D39, emenda 3): MÓDULO VAZIO.
+"""Controle de qualidade das estações da grade própria do SAB (D39, emenda 3).
 
-[16/12/2026] Só a interface, sem nenhuma lógica. A função levanta NotImplementedError.
+[20/12/2026] Código escrito pelo "pode" do responsável de 20/12/2026 11:42:32 UTC ("Escrever e rodar o QC", em resposta
+ao texto pronto recomendado): escrever este módulo a partir da função vazia do HEAD (SHA-256 90381660…1026, l.559 do
+pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md), pelo item 12 da Emenda 3 (IT-1) e pelos itens da Emenda 3 e da Emenda dos
+limites que o teste cobre, com cada número vindo do `regras`, nada embutido; rodar uma vez só o teste
+pesquisa/sab_v2/teste_qc_d39.py de SHA-256 f3519d13…917a (52 casos, l.672). O commit pede "pode" próprio.
 
-O que a função fará (quando o código for escrito, com "pode" próprio do responsável):
-aplicar às séries diárias das estações o controle de qualidade da emenda 3 do D39, como está no
-pesquisa/resultados_d39/RASCUNHO_EMENDA3_D39.md com as escolhas do responsável (§1 a §9, a tabela
-"Recomendação auditada" e os pontos (P1) a (P12), (P19), (Q1) a (Q6), (Q17) e (Q18)), na ordem fixa da
-OT-1 em (P3) (l.391-396): faixas físicas (§4); consistência interna (§5: IG-1, teste iterativo da M-3 e
-da 4a-2 com a V-1, amplitude defasada da 4b-1 e da AD-1, radiação solar > Ra, M-igual); status da ANA,
-linha reta (LR-A) e acumulados (§6); QC com vizinhas (§7: precipitação diária pelo 4c-1, variáveis do ar
-diárias, unidades trocadas, precipitação mensal, zeros falsos, e a verificação dos valores marcados pela
-VV-1); homogeneidade (§8, Q18). O valor já reprovado não entra nos testes seguintes.
+Regras seguidas (PROTOCOLO_D39, Emenda 3; linhas do protocolo):
+  - item 4, OT-1 e VV-1 (l.443-450): estação por estação, (1) faixas físicas, (2) consistência interna, (3) status da
+    ANA, linha reta e acumulados, (4) QC com vizinhas (precipitação diária, variáveis do ar diárias, unidades trocadas,
+    precipitação mensal, zeros falsos), (5) homogeneidade; o valor reprovado (ou "sem dado") não entra em nenhum teste
+    seguinte; o marcado segue até a verificação; nos acumulados, "sem dado" é só a ausência no arquivo. A verificação
+    pelas vizinhas é o teste do item 8 da mesma variável: o que ele reprova sai com o código "vizinhas" e a coluna
+    "marcado por"; o que não pode ser testado fica, com o aviso "não verificado".
+  - item 5 (l.451-461): faixas da tabela, com RQ-1 (Rso = (0,75 + 2×10⁻⁵·z)·Ra) e VB-1 (valor > 300 mm vai para
+    verificação, inclusive entre 1.310,68 e 1.828,8 mm). Ra pela FAO-56 (eq. 21, com a eq. 23 a 25).
+  - item 6 (l.462-474): IG-1 (as duas iguais a 0 °C no dia; ≥ 10 dias no mês com a máxima igual à mínima); M-igual
+    (a igualdade que sobra vai para verificação, fora do teste iterativo); teste iterativo M-3, 4a-2 e V-1 (em cada
+    volta, todos os valores com o maior número de inconsistências, empates incluídos); amplitude defasada 4b-1 e AD-1,
+    com AF-1 (só os dias presentes; o valor do dia e pelo menos um dos três do outro lado); radiação solar > Ra já sai
+    na faixa.
+  - item 7 (l.475-494): LR-A e escolha 6 (20 valores iguais seguidos; falta e reprovado pulados; na precipitação os zeros
+    pulados; no vento os zeros contam); escolha 7 (só o status 1 da ANA no principal; os outros viram "sem dado");
+    PC-1 (valor depois de ≥ 2 dias ausentes no arquivo e acima do percentil 99, interpolação linear, dos dias com
+    precipitação > 0,5 mm, sem os reprovados; com < 100 desses dias, o teste não se aplica); MZ-1 (zeros falsos: mês
+    todo em 0 mm, média do mês do calendário ≥ 100 mm em ≥ 5 anos válidos, ≥ 3 vizinhas a ≤ 150 km com ≥ 50 mm cada:
+    o mês vira "sem dado"); BU-1 (unidades trocadas: razão dentro de um fator 1,5 de 10, 1/10 ou 1/25,4, bordas dentro,
+    em ≥ 12 meses consecutivos válidos na mesma faixa: o trecho vai para verificação).
+  - item 8 (l.495-525): CV-1 (mesma rede primeiro, da mais próxima à mais distante, até o máximo; com menos de 3,
+    completam as de outras redes; a ≤ 1 km não entram; com menos de 3, não julgada; iterativo, um valor por vez, o de
+    maior desvio); 4c-1 com DZ-1, DB-1, RK-1, VS-1, GL-1 e NV-1; AA-1 (variáveis do ar diárias); AM-1 (mensal).
+  - item 9 (l.526-542): Pettitt e SNHT com α do `regras`, n efetivo pela autocorrelação de ordem 1 (EF-1), candidata
+    quando os dois concordam a ± 12 meses (MQ-1, data = média arredondada); série mensal contra a mediana das vizinhas
+    do item 8 (diferença nas temperaturas e na umidade; ln da razão na precipitação, na radiação solar e no vento;
+    ZR-1); ≥ 72 meses válidos de cada lado e segmentação binária até 3 níveis (VQ-1); vizinhas com quebra confirmada
+    saem da referência; confirmada = aparece também com a outra combinação (XC-1) ou coincide com troca do metadado;
+    sai o trecho anterior à última quebra confirmada; SNHT pelo valor crítico de 1.000 séries de ruído branco com o n
+    efetivo arredondado (SN-1), semente do `regras`. Leitura do código do D10 (pesquisa/d10/d10_etapa2.py), como o
+    protocolo declara.
+  - Emenda dos limites: RG-11 (l.634: a estação guardada não serve de vizinha de nenhuma estação, nem no QC, nem na
+    homogeneidade; o QC da própria guardada usa as vizinhas da grade), HG-1 (l.638: a guardada não é homogeneizada) e
+    GQ-1 (l.644: chave `guardada` no cadastro).
 
-Interface fixada pela IT-1 em (P19) (RASCUNHO_EMENDA3_D39.md l.466-472; escolha do responsável de
-16/12/2026 ~00h48 de Brasília, l.472). Como no precedente da decodificação, o teste
-pesquisa/sab_v2/teste_qc_d39.py foi escrito ANTES deste código e é o oráculo: este módulo só entra com
-todos os casos do teste passando e com a revisão item por item do decisor-sab (regra 9 do CLAUDE.md).
+Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
+  ⚠ estação = (rede, código); a saída traz o código na coluna 'estação' (como a IT-1 fixa).
+  ⚠ códigos fora da lista da D39 l.92 (faixa, linha reta, acumulado, vizinhas, homogeneidade, metadado, duplicata,
+    defasagem): "consistência interna" (item 6), "horas do dia" (MH-1), "status da ANA" (escolha 7) e "zeros falsos"
+    (MZ-1); nas verificações, o código é o nome do teste que marcou.
+  ⚠ MH-1: o dia horário com < 22 horas vira "sem dado" antes das faixas (é da agregação do dia).
+  ⚠ status da ANA: a linha com status preenchido e fora dos aceitos vira "sem dado" no passo (3); status vazio não muda.
+  ⚠ PC-1: só conta a falta que vem depois de uma linha presente da série (o começo da série não é "depois de ausentes").
+  ⚠ rank (RK-1): janela de 29 dias centrada na mesma data do calendário em todos os anos da estação; o rank do valor
+    entra com ele no conjunto; o total 0 não tem rank (alvo de 0 mm vai ao limite de 269,24 mm; vizinha com 0 mm não
+    conta como vizinha com rank). Pela VS-1 (l.294), o Δrank só é calculado com o alvo com rank e com o mínimo do
+    `regras` (3) de vizinhas com rank em cada um dos dias −1, 0 e +1; senão, o limite é 269,24 mm. O Δrank é a
+    distância do rank do alvo ao intervalo [menor, maior] dos ranks das vizinhas (DZ-1), e vale 1 abaixo de 1 (DB-1).
+    Quando a grandeza não passa do limite com Δrank = 100 (o maior possível), o rank não é calculado.
+  ⚠ 4c-1: o "maior desvio" que sai primeiro é o maior excesso da diferença sobre o limite.
+  ⚠ IG-1: os dias com a máxima e a mínima as duas a 0 °C saem antes da contagem dos 10 dias iguais do mês.
+  ⚠ AA-1: desvio = |d − mediana de d| ÷ (1,4826 × MAD); o maior desvio sai primeiro.
+  ⚠ AM-1, BU-1, MZ-1 e homogeneidade: vizinhas da CV-1 com o mês válido; o mês de 0 mm (na estação ou na mediana) não
+    entra na razão.
+  ⚠ verificação (VV-1): um valor marcado conta como testado quando um teste do item 8 da mesma variável o julgou (na
+    precipitação, o diário ou o mensal; nas variáveis do ar, o AA-1).
+  ⚠ homogeneidade: a concordância e a média das datas usam o mês (MQ-1); o lado mínimo conta meses válidos (VQ-1);
+    a busca segue o d10_etapa2.py; a série de cada combinação perde o ciclo do ano (a média de cada mês do calendário é
+    tirada antes do Pettitt e do SNHT, como o d10_etapa2.py l.184; E3 l.187); na XC-1 (E3 l.546), a outra combinação
+    tira das candidatas, em cada mês, a vizinha mais próxima da combinação principal, e a seguinte da fila entra, até 5;
+    a exclusão das vizinhas com quebra é feita por rodadas até não mudar (no máximo 10).
+
+SEM Earth Engine, sem rede, sem gravar nada. A função não muda a entrada.
 """
+import math
+import statistics
+from datetime import date, timedelta
+
+import numpy as np
+
+PRECIPITACAO = 'precipitação'
+TMAX = 'temperatura máxima do ar'
+TMIN = 'temperatura mínima do ar'
+UMIDADE = 'umidade relativa do ar'
+VENTO = 'velocidade do vento a 2 m'
+RADIACAO = 'radiação solar'
+EM_RAZAO = (PRECIPITACAO, RADIACAO, VENTO)          # escolha 14: ln da razão; as outras, em diferença
+
+REPROVADO, VERIFICACAO, SEM_DADO, AVISO = 'reprovado', 'verificação', 'sem dado', 'aviso'
+
+
+def _data(x):
+    return x if isinstance(x, date) else date.fromisoformat(str(x)[:10])
+
+
+def _mes(d):
+    return d.year * 12 + d.month - 1
+
+
+def _dias_do_mes(t):
+    a, m = divmod(t, 12)
+    ini = date(a, m + 1, 1)
+    fim = date(a + (m + 1) // 12, (m + 1) % 12 + 1, 1)
+    return [ini + timedelta(days=i) for i in range((fim - ini).days)]
+
+
+def _ra(lat, d, gsc):
+    """Radiação no topo da atmosfera, FAO-56 eq. 21 (com as eq. 23, 24 e 25), MJ m⁻² d⁻¹."""
+    j = d.timetuple().tm_yday
+    phi = math.radians(lat)
+    dr = 1 + 0.033 * math.cos(2 * math.pi * j / 365)
+    dec = 0.409 * math.sin(2 * math.pi * j / 365 - 1.39)
+    ws = math.acos(max(-1.0, min(1.0, -math.tan(phi) * math.tan(dec))))
+    return 24 * 60 / math.pi * gsc * dr * (ws * math.sin(phi) * math.sin(dec)
+                                           + math.cos(phi) * math.cos(dec) * math.sin(ws))
+
+
+def _haversine(a, b, raio):
+    p1, p2 = math.radians(a[0]), math.radians(b[0])
+    dp, dl = p2 - p1, math.radians(b[1] - a[1])
+    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * raio * math.asin(min(1.0, math.sqrt(h)))
+
+
+def _percentil_linear(vs, p):
+    vs = sorted(vs)
+    h = (len(vs) - 1) * p / 100.0
+    lo = int(math.floor(h))
+    hi = min(lo + 1, len(vs) - 1)
+    return vs[lo] + (h - lo) * (vs[hi] - vs[lo])
+
+
+# ---------------------------------------------------------------- homogeneidade (leitura do d10_etapa2.py)
+def _n_efetivo(y, r1_min, r1_max, ne_min):
+    y = np.asarray(y, float)
+    if len(y) < 3:
+        return float(len(y))
+    r1 = np.corrcoef(y[:-1], y[1:])[0, 1]
+    r1 = r1_min if not np.isfinite(r1) else min(max(r1, r1_min), r1_max)
+    return max(len(y) * (1 - r1) / (1 + r1), float(ne_min))
+
+
+def _pettitt(y, hr):
+    y = np.asarray(y, float)
+    n = len(y)
+    s = np.sign(y[:, None] - y[None, :])
+    u = np.cumsum(s.sum(axis=1))[:-1]          # = s[:k+1, k+1:].sum(), porque s[:k+1, :k+1] soma 0
+    k = int(np.argmax(np.abs(u)))
+    K = abs(u[k])
+    ne = _n_efetivo(y, hr['r1_mínimo'], hr['r1_máximo'], hr['n_efetivo_mínimo'])
+    ke = K * (ne / n) ** hr['expoente_do_pettitt']
+    p = min(1.0, 2 * math.exp(-6 * ke ** 2 / (ne ** 3 + ne ** 2)))
+    return k + 1, p
+
+
+def _snht(y, hr, semente, cache):
+    y = np.asarray(y, float)
+    n = len(y)
+    z = (y - y.mean()) / (y.std(ddof=1) or 1.0)
+    cs = np.cumsum(z)
+    k = np.arange(1, n)
+    T = k * (cs[:-1] / k) ** 2 + (n - k) * ((cs[-1] - cs[:-1]) / (n - k)) ** 2
+    kk = int(np.argmax(T))
+    ne = _n_efetivo(y, hr['r1_mínimo'], hr['r1_máximo'], hr['n_efetivo_mínimo'])
+    ne_i = int(round(ne))
+    if ne_i not in cache:                     # SN-1: valor crítico por ruído branco com o n efetivo arredondado
+        rng = np.random.default_rng(semente)
+        sims = []
+        for _ in range(int(hr['simulações_do_snht'])):
+            w = rng.standard_normal(ne_i)
+            zw = (w - w.mean()) / w.std(ddof=1)
+            c = np.cumsum(zw)
+            kw = np.arange(1, ne_i)
+            sims.append((kw * (c[:-1] / kw) ** 2 + (ne_i - kw) * ((c[-1] - c[:-1]) / (ne_i - kw)) ** 2).max())
+        cache[ne_i] = np.array(sims)
+    return kk + 1, float((cache[ne_i] >= T[kk]).mean())
+
+
+def _quebras(serie, hr, semente, cache):
+    """VQ-1 e MQ-1: segmentação binária até os níveis do `regras`; quebra onde Pettitt e SNHT têm p < α e concordam
+    a ± janela meses; data = média arredondada das duas; ≥ mínimo de meses válidos de cada lado. Devolve meses."""
+    alfa, janela = hr['alfa'], hr['concordância_pettitt_snht_meses']
+    min_lado, prof = hr['meses_válidos_mínimos_de_cada_lado'], hr['níveis_da_segmentação']
+    meses = sorted(serie)
+    out = []
+
+    def busca(ms, nivel):
+        if nivel > prof or len(ms) < 2 * min_lado:
+            return
+        y = [serie[m] for m in ms]
+        kp, pp = _pettitt(y, hr)
+        ks, ps = _snht(y, hr, semente, cache)
+        if pp < alfa and ps < alfa and abs(ms[kp] - ms[ks]) <= janela:
+            mq = int(round((ms[kp] + ms[ks]) / 2))
+            k = next(i for i, m in enumerate(ms) if m >= mq)
+            if k < min_lado or len(ms) - k < min_lado:
+                return
+            out.append(ms[k])
+            busca(ms[:k], nivel + 1)
+            busca(ms[k:], nivel + 1)
+    busca(meses, 1)
+    return sorted(out)
 
 
 def qc(diario, cadastro, regras):
-    """Controle de qualidade da emenda 3 do D39 (IT-1, RASCUNHO_EMENDA3_D39.md l.467).
+    """Controle de qualidade da emenda 3 do D39 (IT-1, PROTOCOLO_D39 l.547-553).
 
-    Entrada (IT-1, item (a)):
-      diario   -- a tabela longa (estação, rede, data, variável, valor, status da ANA, horas com dado),
-                  já na janela do dia da variável.
-      cadastro -- (estação, rede, latitude, longitude, altitude, UF, região, trocas de metadado com data).
-      regras   -- um dicionário com cada número do RASCUNHO_EMENDA3_D39.md e das escolhas do responsável;
-                  nada embutido no código.
-
-    Saída (IT-1, item (a)):
-      a tabela de marcas (estação, variável, data inicial, data final, teste, ação "reprovado",
-      "verificação", "sem dado" ou "aviso", código do REPROVADOS.csv da D39 l.91-92, marcado por),
-      na ordem do (P3).
-
-    Formato das linhas e nomes das colunas usados pelo teste: ver o cabeçalho de
-    pesquisa/sab_v2/teste_qc_d39.py (leitura declarada; a IT-1 não fixa o tipo do contêiner).
+    Entrada: diario (tabela longa: estação, rede, data, variável, valor, status_ana, horas_com_dado), cadastro
+    (estação, rede, latitude, longitude, altitude, UF, região, trocas_de_metadado, guardada) e regras (cada número).
+    Saída: lista de marcas (estação, variável, data_inicial, data_final, teste, ação, código, marcado_por), uma por dia.
     """
-    raise NotImplementedError(
-        'qc_d39.qc ainda não foi escrita: o teste sintético (IT-1) vem antes do código; '
-        'escrever o código pede "pode" próprio do responsável.')
+    if hasattr(diario, 'to_dict'):
+        diario = diario.to_dict('records')
+    if hasattr(cadastro, 'to_dict'):
+        cadastro = cadastro.to_dict('records')
+    raio_terra = regras['raio_da_terra_km']
+    marcas = []
+
+    # ---- cadastro e diário
+    cad = {(str(e['rede']), str(e['estação'])): e for e in cadastro}
+    linhas = {}                                   # (rede, estação, variável) -> {data: linha}
+    for lin in diario:
+        k = (str(lin['rede']), str(lin['estação']), str(lin['variável']))
+        linhas.setdefault(k, {})[_data(lin['data'])] = lin
+    val = {k: {d: float(l['valor']) for d, l in ls.items()
+               if l['valor'] is not None and not (isinstance(l['valor'], float) and math.isnan(l['valor']))}
+           for k, ls in linhas.items()}
+    verif = {}                                    # (série, data) -> teste que marcou
+    testado = set()                               # (série, data) julgados por um teste do item 8
+
+    def marca(k, d, acao, teste, codigo, por=''):
+        marcas.append({'estação': k[1], 'variável': k[2], 'data_inicial': d, 'data_final': d, 'teste': teste,
+                       'ação': acao, 'código': codigo, 'marcado_por': por})
+
+    def tira(k, d, acao, teste, codigo):
+        if d in val.get(k, {}):
+            del val[k][d]
+            marca(k, d, acao, teste, codigo, verif.get((k, d), '') if teste == 'vizinhas' else '')
+
+    def marca_verificacao(k, d, teste):
+        if d in val.get(k, {}) and (k, d) not in verif:
+            verif[(k, d)] = teste
+            marca(k, d, VERIFICACAO, teste, teste)
+
+    def guardada(st):
+        return bool(cad.get(st, {}).get('guardada'))
+
+    def coord(st):
+        return float(cad[st]['latitude']), float(cad[st]['longitude'])
+
+    # ---- vizinhas (CV-1, escolha 11; RG-11): candidatas por raio, sem as ≤ 1 km e sem as guardadas
+    rv = regras['vizinhas']
+    estacoes = sorted({(k[0], k[1]) for k in linhas if (k[0], k[1]) in cad})
+    dist = {}
+    for a in estacoes:
+        for b in estacoes:
+            if a < b:
+                dist[(a, b)] = dist[(b, a)] = _haversine(coord(a), coord(b), raio_terra)
+    cand_cache = {}
+
+    def candidatas(st, raio):
+        ch = (st, raio)
+        if ch not in cand_cache:
+            cs = [(dist[(st, o)], o) for o in estacoes
+                  if o != st and not guardada(o) and rv['distância_mínima_km'] < dist[(st, o)] <= raio]
+            cand_cache[ch] = [o for _d, o in sorted(cs)]
+        return cand_cache[ch]
+
+    def escolhe(st, disponiveis, maximo, minimo):
+        mesma = [o for o in disponiveis if o[0] == st[0]][:maximo]
+        if len(mesma) < minimo:
+            mesma += [o for o in disponiveis if o[0] != st[0]][:maximo - len(mesma)]
+        return mesma
+
+    def vizinhas(st, raio, maximo, minimo, tem, sem=()):
+        disp = [o for o in candidatas(st, raio) if o not in sem and tem(o)]
+        return escolhe(st, disp, maximo, minimo)
+
+    series_var = lambda var: sorted(k for k in val if k[2] == var and (k[0], k[1]) in cad)  # noqa: E731
+
+    # ================================================================ (0) horas do dia (MH-1)
+    for k, ls in linhas.items():
+        for d, l in sorted(ls.items()):
+            h = l.get('horas_com_dado')
+            if h is not None and h < regras['horas_mínimas_do_dia']:
+                tira(k, d, SEM_DADO, 'horas do dia', 'horas do dia')
+
+    # ================================================================ (1) faixas físicas (item 5)
+    rf = regras['faixa']
+    for k in sorted(val):
+        var = k[2]
+        if var not in rf:
+            continue
+        f = rf[var]
+        st = (k[0], k[1])
+        for d in sorted(val[k]):
+            v = val[k][d]
+            reprova, verifica = False, False
+            if 'reprova_abaixo_de' in f and v < f['reprova_abaixo_de']:
+                reprova = True
+            if 'reprova_acima_de' in f and v > f['reprova_acima_de']:
+                reprova = True
+            if 'verificação_acima_de' in f and v > f['verificação_acima_de']:
+                verifica = True
+            if 'verificação_abaixo_de' in f and v < f['verificação_abaixo_de']:
+                verifica = True
+            if any(c in f for c in ('reprova_acima_de_fração_de_Ra', 'verificação_acima_de_fração_de_Rso',
+                                    'verificação_abaixo_de_fração_de_Ra')):
+                lat = float(cad[st]['latitude'])
+                z = float(cad[st]['altitude'])
+                ra = _ra(lat, d, regras['Ra_constante_solar_MJ_m2_min'])
+                rso = (regras['Rso_coeficiente'] + regras['Rso_por_metro_de_altitude'] * z) * ra
+                if 'reprova_acima_de_fração_de_Ra' in f and v > f['reprova_acima_de_fração_de_Ra'] * ra:
+                    reprova = True
+                if 'verificação_acima_de_fração_de_Rso' in f and v > f['verificação_acima_de_fração_de_Rso'] * rso:
+                    verifica = True
+                if 'verificação_abaixo_de_fração_de_Ra' in f and v < f['verificação_abaixo_de_fração_de_Ra'] * ra:
+                    verifica = True
+            if reprova:
+                tira(k, d, REPROVADO, 'faixa', 'faixa')
+            elif verifica:
+                marca_verificacao(k, d, 'faixa')
+
+    # ================================================================ (2) consistência interna (item 6)
+    rc = regras['consistência']
+    cons = ('consistência interna', 'consistência interna')
+    for st in estacoes:
+        kx, kn = (st[0], st[1], TMAX), (st[0], st[1], TMIN)
+        if kx not in val or kn not in val:
+            continue
+        X, N = val[kx], val[kn]
+        # IG-1: as duas iguais a 0 °C no mesmo dia
+        for d in sorted(set(X) & set(N)):
+            if X[d] == rc['máxima_e_mínima_iguais_a_C'] and N[d] == rc['máxima_e_mínima_iguais_a_C']:
+                tira(kx, d, REPROVADO, *cons)
+                tira(kn, d, REPROVADO, *cons)
+        # IG-1: ≥ 10 dias no mês com a máxima igual à mínima: todas as do mês reprovadas
+        iguais = {}
+        for d in sorted(set(X) & set(N)):
+            if X[d] == N[d]:
+                iguais.setdefault(_mes(d), []).append(d)
+        for t, ds in sorted(iguais.items()):
+            if len(ds) >= rc['dias_iguais_no_mês_que_reprovam_o_mês']:
+                for d in _dias_do_mes(t):
+                    tira(kx, d, REPROVADO, *cons)
+                    tira(kn, d, REPROVADO, *cons)
+        # M-igual: a igualdade que sobrar vai para verificação, fora do teste iterativo
+        for d in sorted(set(X) & set(N)):
+            if X[d] == N[d]:
+                marca_verificacao(kx, d, 'consistência interna')
+                marca_verificacao(kn, d, 'consistência interna')
+        # teste iterativo (M-3, 4a-2, V-1)
+        um = timedelta(days=1)
+        while True:
+            cont = {}
+            for d in X:
+                if d in N and N[d] > X[d] + rc['mínima_acima_da_máxima_no_mesmo_dia_tolerância_C']:
+                    cont[(kx, d)] = cont.get((kx, d), 0) + 1
+                    cont[(kn, d)] = cont.get((kn, d), 0) + 1
+                for dd in (d - um, d + um):
+                    if dd in N and N[dd] - X[d] > rc['máxima_abaixo_da_mínima_do_dia_vizinho_tolerância_C']:
+                        cont[(kx, d)] = cont.get((kx, d), 0) + 1
+                        cont[(kn, dd)] = cont.get((kn, dd), 0) + 1
+            if not cont:
+                break
+            mx = max(cont.values())
+            for (k, d), c in sorted(cont.items()):
+                if c == mx:
+                    tira(k, d, REPROVADO, *cons)
+        # amplitude defasada (4b-1, AD-1, AF-1)
+        lim = rc['amplitude_defasada_C']
+        rep = set()
+        for d in sorted(X):
+            ns = [(d + timedelta(days=i), N[d + timedelta(days=i)]) for i in (-1, 0, 1) if d + timedelta(days=i) in N]
+            if ns and X[d] >= max(v for _dd, v in ns) + lim:
+                rep.add((kx, d))
+                rep |= {(kn, dd) for dd, _v in ns}
+        for d in sorted(N):
+            xs = [(d + timedelta(days=i), X[d + timedelta(days=i)]) for i in (-1, 0, 1) if d + timedelta(days=i) in X]
+            if xs and N[d] <= min(v for _dd, v in xs) - lim:
+                rep.add((kn, d))
+                rep |= {(kx, dd) for dd, _v in xs}
+        for k, d in sorted(rep):
+            tira(k, d, REPROVADO, *cons)
+
+    # ================================================================ (3) status da ANA, linha reta, acumulados (item 7)
+    aceitos = set(regras['status_ana_aceitos_no_principal'])
+    for k, ls in sorted(linhas.items()):
+        for d, l in sorted(ls.items()):
+            s = l.get('status_ana')
+            if s is not None and s not in aceitos:
+                tira(k, d, SEM_DADO, 'status da ANA', 'status da ANA')
+    n_lr = regras['linha_reta_valores_iguais_seguidos']
+    for k in sorted(val):
+        seq = [(d, v) for d, v in sorted(val[k].items()) if not (k[2] == PRECIPITACAO and v == 0.0)]
+        i = 0
+        while i < len(seq):
+            j = i
+            while j + 1 < len(seq) and seq[j + 1][1] == seq[i][1]:
+                j += 1
+            if j - i + 1 >= n_lr:
+                for d, _v in seq[i:j + 1]:
+                    tira(k, d, REPROVADO, 'linha reta', 'linha reta')
+            i = j + 1
+    ra = regras['acumulado']
+    for k in series_var(PRECIPITACAO):
+        chuvas = [v for v in val[k].values() if v > ra['dia_com_precipitação_acima_de_mm']]
+        if len(chuvas) < ra['dias_com_precipitação_mínimo']:
+            continue
+        p99 = _percentil_linear(chuvas, ra['percentil'])
+        presentes = sorted(linhas[k])
+        primeiro = presentes[0]
+        for d in sorted(val[k]):
+            n_aus = ra['dias_ausentes_logo_antes_mínimo']
+            antes = [d - timedelta(days=i) for i in range(1, n_aus + 1)]
+            if all(a not in linhas[k] for a in antes) and antes[-1] > primeiro and val[k][d] > p99:
+                if any(x < antes[-1] for x in presentes):
+                    marca_verificacao(k, d, 'acumulado')
+
+    # ================================================================ (4) QC com vizinhas (item 8)
+    # ---- precipitação diária, 4c-1 (DZ-1, DB-1, RK-1, VS-1, GL-1, NV-1)
+    rp = regras['precipitação_diária_contra_vizinhas']
+    meia = rp['janela_do_rank_dias'] // 2
+    lim_min = rp['coeficiente_do_ln_mm'] * math.log(100.0) + rp['constante_mm']
+
+    def rank(k, d, v):
+        xs = []
+        for x, w in val[k].items():
+            if w <= 0:
+                continue
+            for a in (x.year - 1, x.year, x.year + 1):
+                try:
+                    c = d.replace(year=a)
+                except ValueError:
+                    c = d.replace(year=a, day=28)
+                if abs((x - c).days) <= meia:
+                    xs.append(w)
+                    break
+        if v <= 0 or len(xs) < rp['valores_mínimos_para_rank']:       # RK-1: o total 0 não tem rank
+            return None
+        menores = sum(1 for w in xs if w < v)
+        iguais = sum(1 for w in xs if w == v)
+        return 100.0 * (menores + (iguais + 1) / 2.0) / len(xs) if iguais else 100.0 * (menores + 0.5) / len(xs)
+
+    def chave(st, var):
+        return (st[0], st[1], var)
+
+    while True:
+        falhas = []
+        for k in series_var(PRECIPITACAO):
+            st = (k[0], k[1])
+            for d in sorted(val[k]):
+                t = val[k][d]
+                conj, ok = [], True
+                for dd in (d - timedelta(days=1), d, d + timedelta(days=1)):
+                    nb = vizinhas(st, rp['raio_km'], rp['máximo'], rp['mínimo_por_dia'],
+                                  lambda o, dd=dd: dd in val.get(chave(o, PRECIPITACAO), {}))
+                    if len(nb) < rp['mínimo_por_dia']:
+                        ok = False
+                        break
+                    conj += [(o, dd, val[chave(o, PRECIPITACAO)][dd]) for o in nb]
+                if not ok:
+                    continue
+                testado.add((k, d))
+                vs = [v for _o, _dd, v in conj]
+                g = 0.0 if min(vs) <= t <= max(vs) else min(abs(t - v) for v in vs)
+                if g <= lim_min:
+                    continue
+                limite = rp['constante_mm']
+                rt = rank(k, d, t)
+                if rt is not None:
+                    por_dia = {}
+                    for o, dd, v in conj:
+                        r = rank(chave(o, PRECIPITACAO), dd, v)
+                        if r is not None:
+                            por_dia.setdefault(dd, []).append(r)
+                    rv_ = [r for rs in por_dia.values() for r in rs]
+                    # VS-1: o mínimo de vizinhas com rank em cada um dos 3 dias; senão, o limite fica na constante
+                    if len(por_dia) == 3 and all(len(rs) >= rp['mínimo_por_dia'] for rs in por_dia.values()):
+                        lo, hi = min(rv_), max(rv_)
+                        dr = 0.0 if lo <= rt <= hi else min(abs(rt - lo), abs(rt - hi))
+                        dr = max(dr, rp['delta_rank_mínimo'])
+                        limite = rp['coeficiente_do_ln_mm'] * math.log(dr) + rp['constante_mm']
+                if g > limite:
+                    falhas.append((g - limite, g, k, d))
+        if not falhas:
+            break
+        _e, _g, k, d = max(falhas, key=lambda x: (x[0], x[1], x[2], x[3]))
+        tira(k, d, REPROVADO, 'vizinhas', 'vizinhas')
+
+    # ---- variáveis do ar diárias, AA-1
+    rar = regras['ar_diário']
+    for var in (TMAX, TMIN, UMIDADE, VENTO, RADIACAO):
+        while True:
+            ks = series_var(var)
+            if not ks:
+                break
+            med = {}
+            for k in ks:
+                pm = {}
+                for d, v in val[k].items():
+                    pm.setdefault(d.month, []).append(v)
+                med[k] = {m: statistics.median(vs) for m, vs in pm.items()}
+
+            def anom(k, d):
+                return val[k][d] - med[k][d.month]
+            falhas = []
+            for k in ks:
+                st = (k[0], k[1])
+                grupos = {}
+                for d in sorted(val[k]):
+                    nb = vizinhas(st, rv['raio_km'], rv['máximo'], rv['mínimo'],
+                                  lambda o, d=d: d in val.get(chave(o, var), {}))
+                    if len(nb) < rv['mínimo']:
+                        continue
+                    dv = anom(k, d) - statistics.median([anom(chave(o, var), d) for o in nb])
+                    grupos.setdefault(d.month, []).append((d, dv))
+                for _m, gs in grupos.items():
+                    if len(gs) < rar['valores_mínimos_no_mês_do_calendário']:
+                        continue
+                    md = statistics.median([x for _d, x in gs])
+                    mad = statistics.median([abs(x - md) for _d, x in gs])
+                    if mad <= 0:
+                        continue
+                    for d, x in gs:
+                        testado.add((k, d))
+                        z = abs(x - md) / (rar['fator_do_MAD'] * mad)
+                        if z > rar['desvios_robustos']:
+                            falhas.append((z, k, d))
+            if not falhas:
+                break
+            _z, k, d = max(falhas)
+            tira(k, d, REPROVADO, 'vizinhas', 'vizinhas')
+
+    # ---- totais mensais da precipitação (mês válido pelo D6: todos os dias presentes e não reprovados)
+    def mensais(var=PRECIPITACAO):
+        out = {}
+        for k in series_var(var):
+            pm = {}
+            for d, v in val[k].items():
+                pm.setdefault(_mes(d), []).append(v)
+            for t, vs in pm.items():
+                n = len(_dias_do_mes(t))
+                if var == PRECIPITACAO:
+                    if len(vs) == n:
+                        out.setdefault(k, {})[t] = sum(vs)
+                elif len(vs) >= regras['mês_válido_dias_mínimos_variáveis_do_ar']:
+                    out.setdefault(k, {})[t] = sum(vs) / len(vs)
+        return out
+
+    def viz_mes(st, t, tot, var=PRECIPITACAO, sem=(), raio=None):
+        return vizinhas(st, raio or rv['raio_km'], rv['máximo'], rv['mínimo'],
+                        lambda o: t in tot.get(chave(o, var), {}), sem)
+
+    # ---- unidades trocadas, BU-1 (o trecho vai para verificação)
+    ru = regras['unidades_trocadas']
+    tot = mensais()
+    for k in sorted(tot):
+        st = (k[0], k[1])
+        faixa_mes = {}
+        for t in sorted(tot[k]):
+            nb = viz_mes(st, t, tot)
+            if len(nb) < rv['mínimo'] or tot[k][t] == 0:
+                continue
+            md = statistics.median([tot[chave(o, PRECIPITACAO)][t] for o in nb])
+            if md == 0:
+                continue
+            r = tot[k][t] / md
+            for c in ru['razões_centrais']:
+                if c / ru['fator_de_tolerância'] <= r <= c * ru['fator_de_tolerância']:
+                    faixa_mes[t] = c
+                    break
+        corrida = []
+        for t in sorted(faixa_mes) + [None]:
+            if corrida and (t is None or t != corrida[-1] + 1 or faixa_mes[t] != faixa_mes[corrida[-1]]):
+                if len(corrida) >= ru['meses_seguidos']:
+                    for tt in corrida:
+                        for d in _dias_do_mes(tt):
+                            marca_verificacao(k, d, 'unidades trocadas')
+                corrida = []
+            if t is not None:
+                corrida.append(t)
+
+    # ---- precipitação mensal, AM-1 (iterativo por mês)
+    lim_ln = regras['mensal_limite_do_ln']
+    while True:
+        tot = mensais()
+        falhas = []
+        for k in sorted(tot):
+            st = (k[0], k[1])
+            for t, v in tot[k].items():
+                if v == 0:
+                    continue
+                nb = viz_mes(st, t, tot)
+                if len(nb) < rv['mínimo']:
+                    continue
+                md = statistics.median([tot[chave(o, PRECIPITACAO)][t] for o in nb])
+                if md <= 0:
+                    continue
+                for d in _dias_do_mes(t):
+                    testado.add((k, d))
+                dev = abs(math.log(v / md))
+                if dev > lim_ln:
+                    falhas.append((dev, k, t))
+        if not falhas:
+            break
+        _dev, k, t = max(falhas)
+        for d in _dias_do_mes(t):
+            tira(k, d, REPROVADO, 'vizinhas', 'vizinhas')
+
+    # ---- zeros falsos, MZ-1 (o mês vira "sem dado")
+    rz = regras['zeros_falsos']
+    tot = mensais()
+    zerar = []
+    for k in sorted(tot):
+        st = (k[0], k[1])
+        for t, v in sorted(tot[k].items()):
+            if v != 0:
+                continue
+            outros = [x for tt, x in tot[k].items() if tt % 12 == t % 12 and tt != t]
+            if len(outros) < rz['anos_válidos_mínimo'] or sum(outros) / len(outros) < rz['média_do_mês_da_estação_mínima_mm']:
+                continue
+            nb = viz_mes(st, t, tot, raio=rz['raio_km'])
+            fortes = [o for o in nb if tot[chave(o, PRECIPITACAO)][t] >= rz['soma_mínima_de_cada_vizinha_mm']]
+            if len(fortes) >= rz['vizinhas_mínimo']:
+                zerar.append((k, t))
+    for k, t in zerar:
+        for d in _dias_do_mes(t):
+            tira(k, d, SEM_DADO, 'zeros falsos', 'zeros falsos')
+
+    # ---- VV-1: o marcado que nenhum teste do item 8 julgou fica, com o aviso "não verificado"
+    for (k, d), teste in sorted(verif.items()):
+        if d in val.get(k, {}) and (k, d) not in testado:
+            marca(k, d, AVISO, 'não verificado', teste)
+
+    # ================================================================ (5) homogeneidade (item 9)
+    hr = regras['homogeneidade']
+    cache = {}
+    for var in (PRECIPITACAO, TMAX, TMIN, UMIDADE, VENTO, RADIACAO):
+        tot = mensais(var)
+        ks = [k for k in sorted(tot) if not guardada((k[0], k[1]))]       # HG-1: a guardada não é homogeneizada
+        if not ks:
+            continue
+
+        def serie_ref(k, excl, combinacao):
+            st = (k[0], k[1])
+            s = {}
+            for t, v in tot[k].items():
+                disp = [o for o in candidatas(st, rv['raio_km'])
+                        if o not in excl and t in tot.get(chave(o, var), {})]
+                nb = escolhe(st, disp, hr['vizinhas_máximo'], rv['mínimo'])
+                if combinacao == 2 and nb:
+                    # XC-1: sem a vizinha mais próxima da combinação principal; a seguinte da fila entra
+                    perto = min(nb, key=lambda o: (dist[(st, o)], o))
+                    nb = escolhe(st, [o for o in disp if o != perto], hr['vizinhas_máximo'], rv['mínimo'])
+                if len(nb) < rv['mínimo']:
+                    continue
+                ref = statistics.median([tot[chave(o, var)][t] for o in nb])
+                if var in EM_RAZAO:
+                    if v <= 0 or ref <= 0:                                # ZR-1
+                        continue
+                    s[t] = math.log(v / ref)
+                else:
+                    s[t] = v - ref
+            # sem o ciclo do ano (E3 l.187; d10_etapa2.py l.184): tira a média de cada mês do calendário
+            por_mes = {}
+            for t, x in s.items():
+                por_mes.setdefault(t % 12, []).append(x)
+            media = {m: sum(xs) / len(xs) for m, xs in por_mes.items()}
+            return {t: x - media[t % 12] for t, x in s.items()}
+
+        def confirmadas(k, excl):
+            q1 = _quebras(serie_ref(k, excl, 1), hr, regras['semente'], cache)
+            if not q1:
+                return []
+            q2 = _quebras(serie_ref(k, excl, 2), hr, regras['semente'], cache)
+            trocas = [_mes(_data(x[0] if isinstance(x, (tuple, list)) else x))
+                      for x in cad[(k[0], k[1])].get('trocas_de_metadado') or []]
+            w = hr['confirmação_meses']
+            return [q for q in q1 if any(abs(q - o) <= w for o in q2) or any(abs(q - o) <= w for o in trocas)]
+
+        excl, res = set(), {}
+        for _rodada in range(10):
+            res = {k: confirmadas(k, excl - {(k[0], k[1])}) for k in ks}
+            novo = {(k[0], k[1]) for k, q in res.items() if q}
+            if novo == excl:
+                break
+            excl = novo
+        for k, q in sorted(res.items()):
+            if q:
+                ini = _dias_do_mes(max(q))[0]
+                for d in sorted(val[k]):
+                    if d < ini:
+                        tira(k, d, REPROVADO, 'homogeneidade', 'homogeneidade')
+
+    return marcas
