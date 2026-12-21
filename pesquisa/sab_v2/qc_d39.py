@@ -70,7 +70,27 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
     a exclusão das vizinhas com quebra é feita por rodadas até não mudar (no máximo 10).
 
 SEM Earth Engine, sem rede, sem gravar nada. A função não muda a entrada.
+
+[21/12/2026] Versão escalável, escrita pelo "pode" do responsável de 21/12/2026 05:13:09 UTC, item 3, palavras dele:
+"escrever e rodar, sem commit, a versão do qc_d39.py que aguente cerca de 22 mil estações, com teste antes, e trazer
+a revisão do decisor-sab." Parte da versão do commit 213de8e (SHA-256 51cac0a5…de8c9). Regra 5: nenhum critério,
+margem, número, ordem ou leitura ⚠ acima muda; muda só o caminho das contas, e a saída tem de ser a mesma lista de
+marcas, na mesma ordem (teste pesquisa/sab_v2/teste_qc_d39_escala.py, escrito antes, que compara com a do 213de8e).
+O que muda no caminho:
+  - vizinhas: em vez das distâncias de todos os pares (22 mil estações dão 242 milhões de pares), um índice de células
+    em 3D (`_indice_vizinhas`) acha só os pares até o maior raio do `regras`; a distância de cada par continua a mesma
+    conta (_haversine, com o par (a, b) em a < b) e as candidatas saem na mesma ordem (distância, estação), separadas
+    em mesma rede e outras redes; a escolha da CV-1 lê a fila só até completar o máximo (mesmo resultado de escolhe);
+  - voltas iterativas (4c-1, AA-1, AM-1): em vez de refazer o país inteiro depois de cada valor reprovado, refaz só o
+    que aquele valor pode mudar (a própria série e as estações que a têm como candidata, nos dias, meses do
+    calendário ou janelas do rank que ele toca); o maior desvio sai de uma fila de prioridade com o mesmo desempate;
+  - rank (RK-1): a janela de 29 dias é montada com numpy (mesma regra de datas, inclusive o 29/2 → 28/2), com cache
+    que se apaga a cada mudança da série;
+  - zeros falsos: a média dos outros anos do mesmo mês do calendário soma os mesmos valores na mesma ordem;
+  - homogeneidade: o resultado de cada estação é guardado entre as rodadas da exclusão e só é refeito quando muda o
+    conjunto das suas candidatas excluídas.
 """
+import heapq
 import math
 import statistics
 from datetime import date, timedelta
@@ -119,6 +139,88 @@ def _haversine(a, b, raio):
     dp, dl = p2 - p1, math.radians(b[1] - a[1])
     h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
     return 2 * raio * math.asin(min(1.0, math.sqrt(h)))
+
+
+class _Desc:
+    """Item da fila de prioridade em ordem decrescente de t: o maior t sai primeiro (o max() da versão 213de8e)."""
+    __slots__ = ('t', 'x')
+
+    def __init__(self, t, x=None):
+        self.t, self.x = t, x
+
+    def __lt__(self, o):
+        return self.t > o.t
+
+
+class _Mais:
+    """Conjunto `base` com mais um elemento, sem copiar `base` (para a XC-1)."""
+    __slots__ = ('base', 'um')
+
+    def __init__(self, base, um):
+        self.base, self.um = base, um
+
+    def __contains__(self, o):
+        return o == self.um or o in self.base
+
+
+_ORD_2000 = date(2000, 1, 1).toordinal()
+
+
+def _pos_cal(d):
+    """Posição do dia no calendário de um ano bissexto (0 a 365); só para achar os dias que uma janela pode tocar."""
+    return date(2000, d.month, d.day).toordinal() - _ORD_2000
+
+
+def _dist_cal(a, b):
+    x = abs(a - b)
+    return min(x, 366 - x)
+
+
+def _indice_vizinhas(estacoes, coords, guardadas, raio_max, dist_min, raio_terra):
+    """Candidatas de cada estação até raio_max: as mesmas da versão 213de8e (todos os pares), sem a conta de todos os
+    pares. Devolve dois dicionários estação -> lista de (distância, estação), em ordem (distância, estação): um só com
+    a mesma rede, outro com as outras. Entram as estações a mais de dist_min e até raio_max, fora as guardadas
+    (RG-11). `estacoes` tem de vir em ordem (a distância do par é sempre _haversine(a, b) com a < b, como antes)."""
+    n = len(estacoes)
+    mesma = {s: [] for s in estacoes}
+    outra = {s: [] for s in estacoes}
+    if n == 0:
+        return mesma, outra
+    lat = np.radians(np.array([c[0] for c in coords], float))
+    lon = np.radians(np.array([c[1] for c in coords], float))
+    xyz = np.stack([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)], axis=1)
+    ang = min(raio_max / raio_terra, math.pi)
+    lado = 2.0 * math.sin(ang / 2.0) * (1.0 + 1e-6) + 1e-9       # corda do raio, com folga (o filtro é o haversine)
+    cel = np.floor(xyz / lado).astype(np.int64)
+    grupos = {}
+    for i in range(n):
+        grupos.setdefault((int(cel[i, 0]), int(cel[i, 1]), int(cel[i, 2])), []).append(i)
+    grupos = {c: np.array(v, np.int64) for c, v in grupos.items()}
+    lado2 = lado * lado
+    for (cx, cy, cz), membros in grupos.items():
+        perto = [grupos[(cx + a, cy + b, cz + c)] for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1)
+                 if (cx + a, cy + b, cz + c) in grupos]
+        perto = np.concatenate(perto)
+        for i in membros:
+            js = perto[perto > i]
+            if len(js) == 0:
+                continue
+            dif = xyz[js] - xyz[i]
+            js = js[(dif * dif).sum(axis=1) <= lado2]
+            a = estacoes[i]
+            for j in js:
+                j = int(j)
+                b = estacoes[j]
+                d = _haversine(coords[i], coords[j], raio_terra)           # i < j  ⇔  a < b
+                if dist_min < d <= raio_max:
+                    if not guardadas[j]:
+                        (mesma if b[0] == a[0] else outra)[a].append((d, b))
+                    if not guardadas[i]:
+                        (mesma if a[0] == b[0] else outra)[b].append((d, a))
+    for s in estacoes:
+        mesma[s].sort()
+        outra[s].sort()
+    return mesma, outra
 
 
 def _percentil_linear(vs, p):
@@ -226,6 +328,7 @@ def qc(diario, cadastro, regras):
            for k, ls in linhas.items()}
     verif = {}                                    # (série, data) -> teste que marcou
     testado = set()                               # (série, data) julgados por um teste do item 8
+    versao = {}                                   # série -> nº de valores tirados (apaga os caches do rank)
 
     def marca(k, d, acao, teste, codigo, por=''):
         marcas.append({'estação': k[1], 'variável': k[2], 'data_inicial': d, 'data_final': d, 'teste': teste,
@@ -234,6 +337,7 @@ def qc(diario, cadastro, regras):
     def tira(k, d, acao, teste, codigo):
         if d in val.get(k, {}):
             del val[k][d]
+            versao[k] = versao.get(k, 0) + 1
             marca(k, d, acao, teste, codigo, verif.get((k, d), '') if teste == 'vizinhas' else '')
 
     def marca_verificacao(k, d, teste):
@@ -250,19 +354,25 @@ def qc(diario, cadastro, regras):
     # ---- vizinhas (CV-1, escolha 11; RG-11): candidatas por raio, sem as ≤ 1 km e sem as guardadas
     rv = regras['vizinhas']
     estacoes = sorted({(k[0], k[1]) for k in linhas if (k[0], k[1]) in cad})
-    dist = {}
-    for a in estacoes:
-        for b in estacoes:
-            if a < b:
-                dist[(a, b)] = dist[(b, a)] = _haversine(coord(a), coord(b), raio_terra)
+    # [21/12/2026] índice até o maior raio que a função usa (4c-1, CV-1 e MZ-1, com o mesmo "raio or" do viz_mes)
+    raio_idx = max(regras['precipitação_diária_contra_vizinhas']['raio_km'], rv['raio_km'],
+                   regras['zeros_falsos']['raio_km'] or rv['raio_km'])
+    mesma_rede, outra_rede = _indice_vizinhas(estacoes, [coord(s) for s in estacoes],
+                                              [guardada(s) for s in estacoes], raio_idx,
+                                              rv['distância_mínima_km'], raio_terra)
     cand_cache = {}
+
+    def distancia(a, b):
+        return _haversine(coord(a), coord(b), raio_terra) if a < b else _haversine(coord(b), coord(a), raio_terra)
 
     def candidatas(st, raio):
         ch = (st, raio)
         if ch not in cand_cache:
-            cs = [(dist[(st, o)], o) for o in estacoes
-                  if o != st and not guardada(o) and rv['distância_mínima_km'] < dist[(st, o)] <= raio]
-            cand_cache[ch] = [o for _d, o in sorted(cs)]
+            if raio <= raio_idx:
+                cand_cache[ch] = [o for _d, o in sorted(mesma_rede[st] + outra_rede[st]) if _d <= raio]
+            else:                                 # raio fora do índice: a conta da versão 213de8e, com todos os pares
+                cs = [(distancia(st, o), o) for o in estacoes if o != st and not guardada(o)]
+                cand_cache[ch] = [o for _d, o in sorted(cs) if rv['distância_mínima_km'] < _d <= raio]
         return cand_cache[ch]
 
     def escolhe(st, disponiveis, maximo, minimo):
@@ -272,8 +382,45 @@ def qc(diario, cadastro, regras):
         return mesma
 
     def vizinhas(st, raio, maximo, minimo, tem, sem=()):
-        disp = [o for o in candidatas(st, raio) if o not in sem and tem(o)]
-        return escolhe(st, disp, maximo, minimo)
+        if raio > raio_idx or not isinstance(maximo, int) or maximo < 0:
+            disp = [o for o in candidatas(st, raio) if o not in sem and tem(o)]
+            return escolhe(st, disp, maximo, minimo)
+        # o mesmo que escolhe(st, [o for o in candidatas(st, raio) if o not in sem and tem(o)], maximo, minimo),
+        # lendo a fila de cada rede só até completar
+        mesma = []
+        if maximo > 0:
+            for _d, o in mesma_rede[st]:
+                if _d > raio:
+                    break
+                if o in sem or not tem(o):
+                    continue
+                mesma.append(o)
+                if len(mesma) >= maximo:
+                    break
+        if len(mesma) < minimo:
+            falta = maximo - len(mesma)
+            if falta > 0:
+                for _d, o in outra_rede[st]:
+                    if _d > raio:
+                        break
+                    if o in sem or not tem(o):
+                        continue
+                    mesma.append(o)
+                    falta -= 1
+                    if falta <= 0:
+                        break
+        return mesma
+
+    def reversas(raio):
+        """Para cada estação o, as estações que têm o como candidata até `raio` (as que o valor de o pode mudar)."""
+        rev = {s: [] for s in estacoes}
+        for s in estacoes:
+            for lista in (mesma_rede[s], outra_rede[s]):
+                for _d, o in lista:
+                    if _d > raio:
+                        break
+                    rev[o].append(s)
+        return rev
 
     series_var = lambda var: sorted(k for k in val if k[2] == var and (k[0], k[1]) in cad)  # noqa: E731
 
@@ -422,114 +569,227 @@ def qc(diario, cadastro, regras):
     meia = rp['janela_do_rank_dias'] // 2
     lim_min = rp['coeficiente_do_ln_mm'] * math.log(100.0) + rp['constante_mm']
 
-    def rank(k, d, v):
-        xs = []
-        for x, w in val[k].items():
-            if w <= 0:
-                continue
-            for a in (x.year - 1, x.year, x.year + 1):
+    # [21/12/2026] rank com a janela montada em numpy (a mesma regra de datas da versão 213de8e: x entra quando dista
+    # até `meia` dias da data do calendário de d em x.year − 1, x.year ou x.year + 1; 29/2 vira 28/2 no ano comum; o
+    # valor ≤ 0 não entra), com cache por série que se apaga quando a série perde um valor
+    cache_serie, cache_janela = {}, {}
+
+    def _serie_arr(k):
+        v_ = versao.get(k, 0)
+        e = cache_serie.get(k)
+        if e is None or e[0] != v_:
+            if len(cache_serie) >= 1024:
+                cache_serie.clear()
+            n = len(val[k])
+            ords = np.fromiter((x.toordinal() for x in val[k]), np.int64, n)
+            anos = np.fromiter((x.year for x in val[k]), np.int64, n)
+            ws = np.fromiter(val[k].values(), float, n)
+            pos = ~(ws <= 0)
+            e = (v_, ords[pos], anos[pos], ws[pos])
+            cache_serie[k] = e
+        return e
+
+    def janela(k, m, dia):
+        e = _serie_arr(k)
+        ch = (k, m, dia)
+        j = cache_janela.get(ch)
+        if j is not None and j[0] == e[0]:
+            return j[1]
+        _v, ords, anos, ws = e
+        if len(ws):
+            a0 = int(anos.min()) - 1
+            cs = []
+            for a in range(a0, int(anos.max()) + 2):
                 try:
-                    c = d.replace(year=a)
+                    c = date(a, m, dia)
                 except ValueError:
-                    c = d.replace(year=a, day=28)
-                if abs((x - c).days) <= meia:
-                    xs.append(w)
-                    break
-        if v <= 0 or len(xs) < rp['valores_mínimos_para_rank']:       # RK-1: o total 0 não tem rank
+                    c = date(a, m, 28)
+                cs.append(c.toordinal())
+            cs = np.array(cs, np.int64)
+            i = anos - a0
+            dentro = ((np.abs(ords - cs[i - 1]) <= meia) | (np.abs(ords - cs[i]) <= meia)
+                      | (np.abs(ords - cs[i + 1]) <= meia))
+            xs = ws[dentro]
+        else:
+            xs = ws
+        if len(cache_janela) >= 4096:
+            cache_janela.clear()
+        cache_janela[ch] = (e[0], xs)
+        return xs
+
+    def rank(k, d, v):
+        xs = janela(k, d.month, d.day)
+        n = len(xs)
+        if v <= 0 or n < rp['valores_mínimos_para_rank']:       # RK-1: o total 0 não tem rank
             return None
-        menores = sum(1 for w in xs if w < v)
-        iguais = sum(1 for w in xs if w == v)
-        return 100.0 * (menores + (iguais + 1) / 2.0) / len(xs) if iguais else 100.0 * (menores + 0.5) / len(xs)
+        menores = int(np.count_nonzero(xs < v))
+        iguais = int(np.count_nonzero(xs == v))
+        return 100.0 * (menores + (iguais + 1) / 2.0) / n if iguais else 100.0 * (menores + 0.5) / n
 
     def chave(st, var):
         return (st[0], st[1], var)
 
+    def avalia_4c(k, d):
+        """Um valor no 4c-1, como na volta da versão 213de8e. Devolve (julgado, g acima do limite mínimo, falha)."""
+        st = (k[0], k[1])
+        t = val[k][d]
+        conj = []
+        for dd in (d - timedelta(days=1), d, d + timedelta(days=1)):
+            nb = vizinhas(st, rp['raio_km'], rp['máximo'], rp['mínimo_por_dia'],
+                          lambda o, dd=dd: dd in val.get(chave(o, PRECIPITACAO), {}))
+            if len(nb) < rp['mínimo_por_dia']:
+                return False, False, None
+            conj += [(o, dd, val[chave(o, PRECIPITACAO)][dd]) for o in nb]
+        vs = [v for _o, _dd, v in conj]
+        g = 0.0 if min(vs) <= t <= max(vs) else min(abs(t - v) for v in vs)
+        if g <= lim_min:
+            return True, False, None
+        limite = rp['constante_mm']
+        rt = rank(k, d, t)
+        if rt is not None:
+            por_dia = {}
+            for o, dd, v in conj:
+                r = rank(chave(o, PRECIPITACAO), dd, v)
+                if r is not None:
+                    por_dia.setdefault(dd, []).append(r)
+            rv_ = [r for rs in por_dia.values() for r in rs]
+            # VS-1: o mínimo de vizinhas com rank em cada um dos 3 dias; senão, o limite fica na constante
+            if len(por_dia) == 3 and all(len(rs) >= rp['mínimo_por_dia'] for rs in por_dia.values()):
+                lo, hi = min(rv_), max(rv_)
+                dr = 0.0 if lo <= rt <= hi else min(abs(rt - lo), abs(rt - hi))
+                dr = max(dr, rp['delta_rank_mínimo'])
+                limite = rp['coeficiente_do_ln_mm'] * math.log(dr) + rp['constante_mm']
+        if g > limite:
+            return True, True, (g - limite, g)
+        return True, True, None
+
+    # a volta: o maior excesso sai (desempate por g, série e data, como o max() da versão 213de8e); depois de cada
+    # valor tirado, só se refaz o que ele pode mudar: na própria série, os dias com g acima do limite mínimo cuja
+    # janela do rank pode conter a data; nas estações que a têm como candidata até o raio do 4c-1, os dias d − 1, d e
+    # d + 1 (a escolha das vizinhas muda) e os dias com g acima do limite mínimo perto da data no calendário (o rank
+    # dela muda). Margem do calendário: meia janela + 4 dias (folga para o 29/2 e a virada do ano).
+    ks_p = series_var(PRECIPITACAO)
+    kset_p = set(ks_p)
+    falha_4c, acima, fila = {}, {k: set() for k in ks_p}, []
+
+    def reavalia_4c(k, d):
+        julgado, alto, f = avalia_4c(k, d)
+        if julgado:
+            testado.add((k, d))
+        if alto:
+            acima[k].add(d)
+        else:
+            acima[k].discard(d)
+        if f is None:
+            falha_4c.pop((k, d), None)
+        else:
+            falha_4c[(k, d)] = f
+            heapq.heappush(fila, _Desc((f[0], f[1], k, d)))
+
+    for k in ks_p:
+        for d in sorted(val[k]):
+            reavalia_4c(k, d)
+    rev_p = reversas(rp['raio_km'])
+    margem_cal = meia + 4
+    um_dia = timedelta(days=1)
     while True:
-        falhas = []
-        for k in series_var(PRECIPITACAO):
-            st = (k[0], k[1])
-            for d in sorted(val[k]):
-                t = val[k][d]
-                conj, ok = [], True
-                for dd in (d - timedelta(days=1), d, d + timedelta(days=1)):
-                    nb = vizinhas(st, rp['raio_km'], rp['máximo'], rp['mínimo_por_dia'],
-                                  lambda o, dd=dd: dd in val.get(chave(o, PRECIPITACAO), {}))
-                    if len(nb) < rp['mínimo_por_dia']:
-                        ok = False
-                        break
-                    conj += [(o, dd, val[chave(o, PRECIPITACAO)][dd]) for o in nb]
-                if not ok:
-                    continue
-                testado.add((k, d))
-                vs = [v for _o, _dd, v in conj]
-                g = 0.0 if min(vs) <= t <= max(vs) else min(abs(t - v) for v in vs)
-                if g <= lim_min:
-                    continue
-                limite = rp['constante_mm']
-                rt = rank(k, d, t)
-                if rt is not None:
-                    por_dia = {}
-                    for o, dd, v in conj:
-                        r = rank(chave(o, PRECIPITACAO), dd, v)
-                        if r is not None:
-                            por_dia.setdefault(dd, []).append(r)
-                    rv_ = [r for rs in por_dia.values() for r in rs]
-                    # VS-1: o mínimo de vizinhas com rank em cada um dos 3 dias; senão, o limite fica na constante
-                    if len(por_dia) == 3 and all(len(rs) >= rp['mínimo_por_dia'] for rs in por_dia.values()):
-                        lo, hi = min(rv_), max(rv_)
-                        dr = 0.0 if lo <= rt <= hi else min(abs(rt - lo), abs(rt - hi))
-                        dr = max(dr, rp['delta_rank_mínimo'])
-                        limite = rp['coeficiente_do_ln_mm'] * math.log(dr) + rp['constante_mm']
-                if g > limite:
-                    falhas.append((g - limite, g, k, d))
-        if not falhas:
+        while fila and falha_4c.get((fila[0].t[2], fila[0].t[3])) != (fila[0].t[0], fila[0].t[1]):
+            heapq.heappop(fila)
+        if not fila:
             break
-        _e, _g, k, d = max(falhas, key=lambda x: (x[0], x[1], x[2], x[3]))
+        _e, _g, k, d = heapq.heappop(fila).t
         tira(k, d, REPROVADO, 'vizinhas', 'vizinhas')
+        falha_4c.pop((k, d), None)
+        acima[k].discard(d)
+        pd = _pos_cal(d)
+        for x in [x for x in acima[k] if _dist_cal(_pos_cal(x), pd) <= margem_cal]:
+            reavalia_4c(k, x)
+        for s in rev_p.get((k[0], k[1]), ()):
+            ks_ = chave(s, PRECIPITACAO)
+            if ks_ not in kset_p:
+                continue
+            alvo = {x for x in (d - um_dia, d, d + um_dia) if x in val[ks_]}
+            alvo |= {x for x in acima[ks_] if _dist_cal(_pos_cal(x), pd) <= margem_cal}
+            for x in sorted(alvo):
+                reavalia_4c(ks_, x)
 
     # ---- variáveis do ar diárias, AA-1
     rar = regras['ar_diário']
+    # [21/12/2026] cada grupo (série, mês do calendário) do AA-1 depende só dos valores daquele mês do calendário (a
+    # mediana do mês, as vizinhas e as anomalias delas nos mesmos dias); depois de cada valor tirado, refaz-se o grupo
+    # da série e os das estações que a têm como candidata até o raio da CV-1, no mesmo mês do calendário; o maior
+    # desvio sai da fila de prioridade, com o desempate do max() da versão 213de8e (desvio, série, data)
+    rev_v = reversas(rv['raio_km'])
     for var in (TMAX, TMIN, UMIDADE, VENTO, RADIACAO):
-        while True:
-            ks = series_var(var)
-            if not ks:
-                break
-            med = {}
-            for k in ks:
-                pm = {}
-                for d, v in val[k].items():
-                    pm.setdefault(d.month, []).append(v)
-                med[k] = {m: statistics.median(vs) for m, vs in pm.items()}
+        ks = series_var(var)
+        if not ks:
+            continue
+        kset = set(ks)
+        dias_mes = {k: {} for k in ks}
+        for k in ks:
+            for d in val[k]:
+                dias_mes[k].setdefault(d.month, set()).add(d)
+        med = {k: {} for k in ks}
 
-            def anom(k, d):
-                return val[k][d] - med[k][d.month]
-            falhas = []
-            for k in ks:
-                st = (k[0], k[1])
-                grupos = {}
-                for d in sorted(val[k]):
-                    nb = vizinhas(st, rv['raio_km'], rv['máximo'], rv['mínimo'],
-                                  lambda o, d=d: d in val.get(chave(o, var), {}))
-                    if len(nb) < rv['mínimo']:
-                        continue
-                    dv = anom(k, d) - statistics.median([anom(chave(o, var), d) for o in nb])
-                    grupos.setdefault(d.month, []).append((d, dv))
-                for _m, gs in grupos.items():
-                    if len(gs) < rar['valores_mínimos_no_mês_do_calendário']:
-                        continue
-                    md = statistics.median([x for _d, x in gs])
-                    mad = statistics.median([abs(x - md) for _d, x in gs])
-                    if mad <= 0:
-                        continue
+        def atualiza_med(k, m):
+            vs = [v for d, v in val[k].items() if d.month == m]        # na ordem da série, como antes
+            if vs:
+                med[k][m] = statistics.median(vs)
+            else:
+                med[k].pop(m, None)
+        for k in ks:
+            pm = {}
+            for d, v in val[k].items():
+                pm.setdefault(d.month, []).append(v)
+            med[k] = {m: statistics.median(vs) for m, vs in pm.items()}
+
+        def anom(k, d):
+            return val[k][d] - med[k][d.month]
+        versao_grupo, fila = {}, []
+
+        def avalia_grupo(k, m):
+            st = (k[0], k[1])
+            gs = []
+            for d in sorted(dias_mes[k].get(m, ())):
+                nb = vizinhas(st, rv['raio_km'], rv['máximo'], rv['mínimo'],
+                              lambda o, d=d: d in val.get(chave(o, var), {}))
+                if len(nb) < rv['mínimo']:
+                    continue
+                dv = anom(k, d) - statistics.median([anom(chave(o, var), d) for o in nb])
+                gs.append((d, dv))
+            pior = None
+            if len(gs) >= rar['valores_mínimos_no_mês_do_calendário']:
+                md = statistics.median([x for _d, x in gs])
+                mad = statistics.median([abs(x - md) for _d, x in gs])
+                if mad > 0:
                     for d, x in gs:
                         testado.add((k, d))
                         z = abs(x - md) / (rar['fator_do_MAD'] * mad)
-                        if z > rar['desvios_robustos']:
-                            falhas.append((z, k, d))
-            if not falhas:
+                        if z > rar['desvios_robustos'] and (pior is None or (z, k, d) > pior):
+                            pior = (z, k, d)
+            g = (k, m)
+            versao_grupo[g] = versao_grupo.get(g, 0) + 1
+            if pior is not None:
+                heapq.heappush(fila, _Desc(pior, (g, versao_grupo[g])))
+
+        for k in ks:
+            for m in sorted(dias_mes[k]):
+                avalia_grupo(k, m)
+        while True:
+            while fila and versao_grupo[fila[0].x[0]] != fila[0].x[1]:
+                heapq.heappop(fila)
+            if not fila:
                 break
-            _z, k, d = max(falhas)
+            _z, k, d = heapq.heappop(fila).t
             tira(k, d, REPROVADO, 'vizinhas', 'vizinhas')
+            m0 = d.month
+            dias_mes[k][m0].discard(d)
+            atualiza_med(k, m0)
+            avalia_grupo(k, m0)
+            for s in rev_v.get((k[0], k[1]), ()):
+                ks_ = chave(s, var)
+                if ks_ in kset and m0 in dias_mes[ks_]:
+                    avalia_grupo(ks_, m0)
 
     # ---- totais mensais da precipitação (mês válido pelo D6: todos os dias presentes e não reprovados)
     def mensais(var=PRECIPITACAO):
@@ -582,30 +842,49 @@ def qc(diario, cadastro, regras):
 
     # ---- precipitação mensal, AM-1 (iterativo por mês)
     lim_ln = regras['mensal_limite_do_ln']
+    # [21/12/2026] os totais são calculados uma vez; o mês reprovado sai dos totais (é o que o mensais() de cada volta
+    # da versão 213de8e dava, porque os outros meses não mudam); depois de cada mês tirado, refaz-se o mesmo mês nas
+    # estações que têm a série como candidata até o raio da CV-1; o maior desvio sai da fila de prioridade, com o
+    # desempate do max() da versão 213de8e (desvio, série, mês)
+    tot = mensais()
+    falha_m, fila = {}, []
+
+    def avalia_mes(k, t):
+        falha_m.pop((k, t), None)
+        v = tot[k][t]
+        if v == 0:
+            return
+        st = (k[0], k[1])
+        nb = viz_mes(st, t, tot)
+        if len(nb) < rv['mínimo']:
+            return
+        md = statistics.median([tot[chave(o, PRECIPITACAO)][t] for o in nb])
+        if md <= 0:
+            return
+        for d in _dias_do_mes(t):
+            testado.add((k, d))
+        dev = abs(math.log(v / md))
+        if dev > lim_ln:
+            falha_m[(k, t)] = dev
+            heapq.heappush(fila, _Desc((dev, k, t)))
+
+    for k in sorted(tot):
+        for t in list(tot[k]):
+            avalia_mes(k, t)
     while True:
-        tot = mensais()
-        falhas = []
-        for k in sorted(tot):
-            st = (k[0], k[1])
-            for t, v in tot[k].items():
-                if v == 0:
-                    continue
-                nb = viz_mes(st, t, tot)
-                if len(nb) < rv['mínimo']:
-                    continue
-                md = statistics.median([tot[chave(o, PRECIPITACAO)][t] for o in nb])
-                if md <= 0:
-                    continue
-                for d in _dias_do_mes(t):
-                    testado.add((k, d))
-                dev = abs(math.log(v / md))
-                if dev > lim_ln:
-                    falhas.append((dev, k, t))
-        if not falhas:
+        while fila and falha_m.get((fila[0].t[1], fila[0].t[2])) != fila[0].t[0]:
+            heapq.heappop(fila)
+        if not fila:
             break
-        _dev, k, t = max(falhas)
+        _dev, k, t = heapq.heappop(fila).t
         for d in _dias_do_mes(t):
             tira(k, d, REPROVADO, 'vizinhas', 'vizinhas')
+        del tot[k][t]
+        falha_m.pop((k, t), None)
+        for s in rev_v.get((k[0], k[1]), ()):
+            ks_ = chave(s, PRECIPITACAO)
+            if t in tot.get(ks_, {}):
+                avalia_mes(ks_, t)
 
     # ---- zeros falsos, MZ-1 (o mês vira "sem dado")
     rz = regras['zeros_falsos']
@@ -613,10 +892,13 @@ def qc(diario, cadastro, regras):
     zerar = []
     for k in sorted(tot):
         st = (k[0], k[1])
+        por_cal = {}                              # [21/12/2026] mês do calendário -> (mês, total), na ordem de tot[k]
+        for tt, x in tot[k].items():
+            por_cal.setdefault(tt % 12, []).append((tt, x))
         for t, v in sorted(tot[k].items()):
             if v != 0:
                 continue
-            outros = [x for tt, x in tot[k].items() if tt % 12 == t % 12 and tt != t]
+            outros = [x for tt, x in por_cal[t % 12] if tt != t]
             if len(outros) < rz['anos_válidos_mínimo'] or sum(outros) / len(outros) < rz['média_do_mês_da_estação_mínima_mm']:
                 continue
             nb = viz_mes(st, t, tot, raio=rz['raio_km'])
@@ -644,14 +926,19 @@ def qc(diario, cadastro, regras):
         def serie_ref(k, excl, combinacao):
             st = (k[0], k[1])
             s = {}
+            # [21/12/2026] a mesma escolha de antes (escolhe sobre as candidatas fora de excl com o mês válido), lida
+            # pela fila só até completar; a distância da XC-1 é a mesma do índice
+            dist_st = None
             for t, v in tot[k].items():
-                disp = [o for o in candidatas(st, rv['raio_km'])
-                        if o not in excl and t in tot.get(chave(o, var), {})]
-                nb = escolhe(st, disp, hr['vizinhas_máximo'], rv['mínimo'])
+                def tem(o, t=t):
+                    return t in tot.get(chave(o, var), {})
+                nb = vizinhas(st, rv['raio_km'], hr['vizinhas_máximo'], rv['mínimo'], tem, excl)
                 if combinacao == 2 and nb:
                     # XC-1: sem a vizinha mais próxima da combinação principal; a seguinte da fila entra
-                    perto = min(nb, key=lambda o: (dist[(st, o)], o))
-                    nb = escolhe(st, [o for o in disp if o != perto], hr['vizinhas_máximo'], rv['mínimo'])
+                    if dist_st is None:
+                        dist_st = {o: _d for _d, o in mesma_rede[st] + outra_rede[st]}
+                    perto = min(nb, key=lambda o: (dist_st[o] if o in dist_st else distancia(st, o), o))
+                    nb = vizinhas(st, rv['raio_km'], hr['vizinhas_máximo'], rv['mínimo'], tem, _Mais(excl, perto))
                 if len(nb) < rv['mínimo']:
                     continue
                 ref = statistics.median([tot[chave(o, var)][t] for o in nb])
@@ -678,9 +965,22 @@ def qc(diario, cadastro, regras):
             w = hr['confirmação_meses']
             return [q for q in q1 if any(abs(q - o) <= w for o in q2) or any(abs(q - o) <= w for o in trocas)]
 
+        # [21/12/2026] o resultado de cada estação só depende de quais das suas candidatas (até o raio da CV-1) estão
+        # excluídas; fica guardado entre as rodadas e só é refeito quando esse conjunto muda
+        cand_hom, ja = {}, {}
+
+        def confirmadas_guardado(k, excl):
+            st = (k[0], k[1])
+            if st not in cand_hom:
+                cand_hom[st] = candidatas(st, rv['raio_km'])
+            ch = (k, frozenset(o for o in cand_hom[st] if o in excl))
+            if ch not in ja:
+                ja[ch] = confirmadas(k, excl)
+            return ja[ch]
+
         excl, res = set(), {}
         for _rodada in range(10):
-            res = {k: confirmadas(k, excl - {(k[0], k[1])}) for k in ks}
+            res = {k: confirmadas_guardado(k, excl) for k in ks}       # a própria estação nunca é candidata dela
             novo = {(k[0], k[1]) for k, q in res.items() if q}
             if novo == excl:
                 break
