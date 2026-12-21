@@ -85,7 +85,7 @@ privadas e cidadãs.
 | Cópia guardada | Release `pacotes-2026-12-11`, pacote `v19r_2026-12-11.tar.gz` (5.991 arquivos de `grandes/v19r/`, entre eles `ana_t/*.json` e `ana_lista.csv`; SHA-256 `f35dc410c2bca24c…`, igual ao do manifesto), guardado em 11/12/2026; antes estava só em artefato | `pesquisa/rastro/PACOTES_2026-12-11.md`; `manifesto_pacotes.jsonl` |
 | Data do download | 09/12/2026 06h41 | LOG `v19r_baixar.txt` |
 | Licença | **não registrada no repositório** | — |
-| Camada | A | §2b.3 |
+| Camada | A [nota de correção, 21/12/2026, escolha do responsável de 23:41:05 UTC: não vale para todas; a camada é a da operadora de cada estação, na tabela `pesquisa/resultados_d39/CAMADAS_D39_recomendada_2026-12-21.csv` (SHA-256 `9354cd72…6b50`): A 1.924 estações, B 3.240, C 26 e 5 de teste fora; a 01547112, de teste, sai pelo código] | §2b.3 |
 | Variáveis | precipitação (de 15 em 15 min ou de hora em hora → dia) | FONTES_E_DOWNLOADS |
 | Período | 01/01 a 30/11/2026 | FONTES_E_DOWNLOADS |
 | Estações | 5.208 consultadas; 2.991 com precipitação em 2026; 2.985 usadas na V19R | LOG `v19r_baixar.txt`; `V19R_DADOS.md` |
