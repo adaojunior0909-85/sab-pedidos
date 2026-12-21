@@ -1,5 +1,9 @@
 # Para continuar numa conversa nova (topo atualizado em 15/12/2026, ~03h30 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## ▶️ 21/12/2026 (~12h30 de Brasília): radiação do Norte × 0,941 fora da primeira gravação do SAB_V2 (só texto)
+- Decisão do responsável de 21/12 15:22:28 UTC, item (a) de cinco (topo do `registro/SAB_V2_DECISOES.md`, diário nº 201): o × 0,941 não entra na primeira gravação (1961–2025), nem na grade própria nem onde o BR-DWGD fica de reserva, como no V1.8 gravado (λ = 0); fica para a versão seguinte, junto com a fase 2 do D38. Nota datada na linha da radiação da tabela A2.
+- Próximo, cada um em passo próprio, pela mesma mensagem: (b) FAO-56 (17,27 e 237,3) em todo o SAB_V2; (c) commit do qc_d39.py para ~22 mil estações; (d) teste dos 5 casos novos da leitura (4 ❌ e 1 ⚠), sem commit; (e) cabeçalhos dos 5 módulos do item 5 e caso de latitude, sem commit.
+
 ## ▶️ 21/12/2026 (~12h de Brasília): primeira gravação do SAB_V2 só de 1961–2025 (só texto)
 - Decisão do responsável de 21/12 05:13:09 UTC, item (2) (topo do `registro/SAB_V2_DECISOES.md`, diário nº 200): a primeira gravação cobre só 1961–2025; 2026 entra depois, em gravação própria, pelas regras já gravadas (cada mês uma vez e, até todos os dias do mês terem a fonte definitiva, em imagens diárias (decisão de 16/12, registro l.128-130), regra do ano corrente, rodada nova do D39, "pode gravar" próprio). Até lá, 2026 fica no SAB_V1 (V1.9). Nenhum dia de 2027 até o "pode gravar" da etapa 2.
 - Itens (3) a (6) da madrugada de 21/12: código escrito e rodado em clones, sem commit; cada commit pede "pode" próprio depois da revisão do decisor-sab.
