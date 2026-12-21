@@ -194,3 +194,12 @@ Só a parte com número já fixado, na precipitação diária das quatro redes j
 **Fica fora desta execução:** do pacote `d17`, o que não é série de posto (`d17/sab`, `d17/era5`, `d17/d17_posto_mes.pkl`, `d17/sem_dados.txt`); do pacote `v19r`, o que não é a telemetria baixada (`v19r/ext`, `v19r/ana_p.csv.gz`, `v19r/chirps.json`, `v19r/pontos.csv`); o `INMET_automaticas_2026.zip` da Release; o que está no Drive e não é das 8 redes da §4 (o `BDMEP.zip` das automáticas diárias, o ZIP de 2026 até 31/10 e as cópias anuais dos ZIPs das automáticas); a vazão (§1.5), que não entra na grade da fase 1; e, pela rodada nova, o CEMADEN do pedido 01217.009278/2026-17 (os 133 postos do CEMADEN que já estão na Hidroweb ficam), as estaduais fora da Hidroweb, o SGB/CPRM, a Embrapa Agritempo, o Simepar, o LABREN, o AmeriFlux/FLUXNET, a REDEMET e qualquer dado depois das datas acima (por exemplo, as automáticas e a telemetria de dezembro).
 
 **O que isto não é:** não aprova o D39 (B14), não sorteia a rede guardada (RG-4, semente 20261219), não aplica o §2b.2 nem cria o `REPROVADOS.csv`. Nada foi baixado, rodado na fila ou gravado no Earth Engine; o protocolo e o código não mudaram.
+
+## 6. Cadastros fora da lista congelada (21/12/2026)
+**Decisão do responsável de 21/12/2026 20:37:43 UTC, item (A), escolha (5)** (topo do `registro/SAB_V2_DECISOES.md`): o cadastro da ANA convencional vem do inventário da Hidroweb, que não está na lista congelada (§5). A leitura confere o SHA-256 antes de ler (`cadastros_fora_da_lista` do `pesquisa/sab_v2/leitura_d39.py`).
+
+| Rede | Arquivo | Bytes | Linhas | SHA-256 | Guardado em |
+|---|---|---|---|---|---|
+| ANA convencional (Hidroweb) | `pesquisa/dados/d17/inventario.csv` | 1.659.759 | 20.848 (cabeçalho e 20.847 postos) | `8dd8750244238e16fa71d6cdbfb87743ebb83a265edc2c311660ca3a0c72f680` | este repositório, commit 0741651 (17/12/2026) |
+
+Colunas: código, UF, região, latitude, longitude, responsável, operadora, início, fim, candidato, coluna e linha; sem altitude (§1.3). A lista congelada (§5) não muda.
