@@ -1,5 +1,9 @@
 # Para continuar numa conversa nova (topo atualizado em 15/12/2026, ~03h30 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## ▶️ 21/12/2026 (~12h35 de Brasília): FAO-56 (17,27 e 237,3) em todo o SAB_V2 (só texto)
+- Decisão do responsável de 21/12 15:22:28 UTC, item (b) (topo do `registro/SAB_V2_DECISOES.md`, diário nº 202): a pressão de vapor de saturação do SAB_V2 é a da FAO-56 em tudo (grade própria, pontos de reserva do BR-DWGD e gravação de 2026); pendência 5 do `registro/PADRAO_NOMES_SAB_V2.md` resolvida. O SAB_V1 segue com a equação do motor.
+- Item (a) no commit 0d795ca. Próximo, pela mesma mensagem: (c) commit do qc_d39.py para ~22 mil estações; (d) e (e) sem commit.
+
 ## ▶️ 21/12/2026 (~12h30 de Brasília): radiação do Norte × 0,941 fora da primeira gravação do SAB_V2 (só texto)
 - Decisão do responsável de 21/12 15:22:28 UTC, item (a) de cinco (topo do `registro/SAB_V2_DECISOES.md`, diário nº 201): o × 0,941 não entra na primeira gravação (1961–2025), nem na grade própria nem onde o BR-DWGD fica de reserva, como no V1.8 gravado (λ = 0); fica para a versão seguinte, junto com a fase 2 do D38. Nota datada na linha da radiação da tabela A2.
 - Próximo, cada um em passo próprio, pela mesma mensagem: (b) FAO-56 (17,27 e 237,3) em todo o SAB_V2; (c) commit do qc_d39.py para ~22 mil estações; (d) teste dos 5 casos novos da leitura (4 ❌ e 1 ⚠), sem commit; (e) cabeçalhos dos 5 módulos do item 5 e caso de latitude, sem commit.

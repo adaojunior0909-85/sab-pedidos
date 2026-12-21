@@ -87,6 +87,7 @@ repositório e o sab-motor (V1.7b no ramo main, V1.8 no ramo claude/tender-maxwe
 4. Temperaturas máxima e mínima do ar na previsão (hoje: média ± meia amplitude).
 5. Equação da pressão de vapor de saturação: FAO-56 (17,27 e 237,3) em todo o SAB_V2, no lugar da de Alduchov e
    Eskridge (17,625 e 243,04) do motor; diferença de −0,04% a −0,23% em e° entre 10 e 40 °C.
+   **Resolvida em 21/12/2026** (decisão do responsável de 15:22:28 UTC, 12h22 de Brasília, item (b); `registro/SAB_V2_DECISOES.md`, topo; sem apagar texto): a FAO-56 (17,27 e 237,3) em todo o SAB_V2, na grade própria, nos pontos em que o BR-DWGD fica de reserva e na gravação de 2026. O SAB_V1 segue com a equação do motor.
 6. Janela da precipitação do BR-DWGD: 12–12 UTC (entrega/JANELA_DA_PRECIPITACAO.md) ou 10–10 UTC nas automáticas
    (registro/BRDWGD_COMO_FOI_FEITO_2026-12-07.md); conferir na publicação original.
 7. "Chuva" nos documentos antigos: ficam como registro do que foi feito; os novos usam só "precipitação".
