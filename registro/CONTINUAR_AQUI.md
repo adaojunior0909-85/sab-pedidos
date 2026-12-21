@@ -1,5 +1,9 @@
 # Para continuar numa conversa nova (topo atualizado em 15/12/2026, ~03h30 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## ▶️ 21/12/2026 (~02h de Brasília): B14 APROVADO (fase 1 do D39); próximo é o código de leitura dos dados reais (só texto)
+- Decisão do responsável de 21/12 04:59:43 UTC (topo do `registro/SAB_V2_DECISOES.md`, diário nº 198): B14 aprovado como item da etapa 1 da rodada única, sobre a lista congelada (FONTES.md §5, 29c1136), com a regra já fixada do D38.
+- Próximo, cada um com "pode" próprio: o código de leitura dos dados reais da lista congelada e de montagem das entradas, com teste antes (o qc_d39.py ainda não escala para ~22 mil estações); o sorteio da rede guardada com a semente 20261219 (RG-4); a tarefa na fila; os outros itens da etapa 1 da R1 (fase 2 do D38 com o B7, B8 com a S1, M7reg), que seguem sem aprovação; a cota do B9; depois, a etapa 2 e o "pode gravar".
+
 ## ▶️ 20/12/2026 (~20h55 de Brasília): lista das redes da fase 1 do D39 CONGELADA; próximo é o B14 (só texto)
 - Decisões do responsável de 20/12 23:51:30 UTC (topo do `registro/SAB_V2_DECISOES.md`, diário nº 197): CEMADEN fora, pela rodada nova (escolha 5-a), só o do pedido 01217.009278/2026-17; os 133 postos do CEMADEN já na Hidroweb ficam (21/12 00:03:51 UTC); telemétricas da ANA pela Release `pacotes-2026-12-11`; automáticas do INMET de 2026 pelo ZIP do Drive até 30/11/2026.
 - Lista congelada (D39 l.263-265): `pesquisa/resultados_d39/FONTES.md` §5 e `pesquisa/resultados_d39/LISTA_CONGELADA_FASE1_D39.csv.gz` (12 linhas de 11 fontes, 25.120 arquivos com SHA-256; CHIRPS, listas da VZ-1, relevo e grades do Earth Engine seguem as suas próprias regras). SHA-256 das 8 redes do Drive: FONTES.md §4 (commit 02a2ad4).
