@@ -1,0 +1,811 @@
+"""Leitura da lista congelada da fase 1 do D39 e montagem das entradas das etapas (etapa 7 da varredura de 21/12/2026).
+
+[21/12/2026] Código escrito pelo "pode" do responsável de 21/12/2026 05:14:50 UTC, item (6): "escrever o código de
+leitura dos dados da lista congelada e de montagem das entradas (etapa 7), rodando só com dados sintéticos", sem
+commit, com teste antes (pesquisa/sab_v2/teste_leitura_d39.py, escrito e rodado contra a função vazia antes deste
+código). O sorteio da rede guardada fica de fora. Sem fila, sem Earth Engine, sem rede, sem baixar nada.
+
+[21/12/2026, nota datada] Corrigido pelo "pode" do responsável de 21/12/2026 17:03:32 UTC, item (1): "sem commit,
+corrigir o pesquisa/sab_v2/leitura_d39.py para passar os 21 casos do teste_leitura_d39.py e atualizar o cabeçalho".
+Fecha os 4 ❌ e o ⚠ da revisão do decisor-sab do item (6), pelos casos LEI-1 a LEI-7 do teste (escritos antes, item (d)
+de 15:22:28 UTC): (❌1) arquivo com um CSV de dados ruim sai inteiro; (❌2) as automáticas são lidas por estação,
+juntando os ZIPs, com a regra da hora repetida valendo também entre arquivos; (❌3) trocas_de_metadado preenchido;
+(❌4) m_flag do GHCN-Daily pelo 'ghcnd_m_flag'; (⚠) no BDMEP, só os dados_*_D_*.csv.
+
+[21/12/2026, nota datada] Ajustado pelo "pode" do responsável de 21/12/2026 21:06:30 UTC, item (2): "sem commit, com
+teste antes: ajustar o pesquisa/sab_v2/leitura_d39.py para a Emenda da radiação solar das automáticas e para as
+escolhas já registradas (nomes das redes, q_flag e m_flag, código OMM vazio)". Casos RAD-1 a RAD-3 e ESC-1 do
+teste_leitura_d39.py, escritos antes. (1) Radiação solar das automáticas pela Emenda da radiação solar das
+automáticas (fim do pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md, commit ca0ad09), como no D6 (pesquisa/decisiva_d6.py
+l.100-101). (2) regras_leitura_registradas(): as escolhas (4), (7) e (8) do registro/SAB_V2_DECISOES.md (commit
+68f942a); a (11), código OMM e ICAO vazios, já era o que o cadastro fazia e saiu de 'dependem_de_escolha'.
+
+O que faz (montar):
+  1. recebe a lista congelada (ler_lista: pesquisa/resultados_d39/LISTA_CONGELADA_FASE1_D39.csv.gz; FONTES.md §5;
+     D39 l.263-265) e a pasta onde cada arquivo está como raiz/<coluna arquivo>;
+  2. separa os arquivos das redes com leitor e com nome no `regras_leitura`; os das outras vão para 'não_lidos', com o
+     motivo, sem calcular o SHA-256 (só o GHCNh tem 53 GB);
+  3. confere o SHA-256 de TODOS os arquivos que vai ler (e dos cadastros fora da lista que receber) ANTES de ler
+     qualquer um; com ao_divergir='parar' (padrão), o primeiro que não bate (ou falta) levanta ErroSHA256 e nada é lido;
+     com 'registrar', o arquivo vai para 'recusados' (esperado e obtido) e não é lido;
+  4. lê cada arquivo pelo formato da rede e monta as entradas de duplicatas() (duplicatas_d39.py), de qc() (qc_d39.py,
+     menos a janela do dia: ver "não cobre") e dos limites (limites_d39.py: as duas chaves a mais do cadastro).
+
+Saída (dicionário):
+  'diario'        DE-1 (RASCUNHO_EMENDA3_D39.md l.589; D39 l.434): estação, rede, data (datetime.date, a data NOMINAL do
+                  arquivo, antes da janela do dia e do deslocamento da DS-1), variável (nome do dicionário do SAB),
+                  valor (unidade do SAB: mm, °C, %, m/s, MJ m⁻² d⁻¹), status_ana (só na ANA convencional),
+                  horas_com_dado (só nas horárias). Dia ausente no arquivo = sem linha. Nas horárias, uma linha por dia
+                  com ≥ 1 hora com dado na variável: as 22 horas (MH-1) são aplicadas por duplicatas() e qc()
+                  (duplicatas_d39.py l.206-208; qc_d39.py l.281-285), não aqui.
+  'cadastro'      IT-1 (estação, rede, latitude, longitude, altitude, UF, região, trocas_de_metadado, guardada) + CE-1
+                  (operadora, código_OMM, código_ICAO) + as chaves dos limites (dias_com_valor_por_ano, sem QC, TS-1;
+                  altura_do_vento_m, do metadado da estação, VC-4). 'guardada' sai None: quem a preenche é a
+                  rede_guardada(), antes de qc() (GQ-1), fora desta etapa. 'região' pela RE-1 (limites_d39._regioes).
+  'fichas'        FI-1: rede, variável, unidade do valor diário no arquivo, passo (do `regras_leitura`; None sem ficha).
+  'vento_medido'  VM-1: estação, rede, data, velocidade_medida (m/s, como no arquivo, antes da eq. 47), altura_m (do
+                  metadado da estação; None se não houver).
+  'insolação'     estação, rede, data, insolação_h: a insolação das convencionais do INMET, na data nominal (matéria-
+                  prima dos pares da AN-6; os pares não são montados aqui).
+  'lidos', 'recusados', 'não_lidos', 'dependem_de_escolha', 'avisos': o rastro de cada arquivo e de cada ponto.
+
+Regras seguidas (fonte entre parênteses):
+  - dia das duplicatas (DE-1; §1 item 6 do RASCUNHO_EMENDA3_D39.md l.102-104; DA3-1 l.322; 4A l.306): INMET
+    convencional, ANA convencional e GHCN-Daily, o dia do arquivo; INMET automáticas, precipitação de 12 a 12 UTC como
+    no cache do M1 (d24_automaticas.dia_12_12: dia D = horas de 12 a 23 UTC de D e de 0 a 11 UTC de D+1, juntando os
+    ZIPs anuais), variáveis do ar de 0 a 24 UTC (rótulos 00 a 23 da data, como D6.diario); ANA telemétrica, o dia
+    presente no JSON (já com ≥ 22 horas, v19r.diario_ana).
+  - valor do dia nas horárias (MH-1, D39 l.396-399; escolhas 16 e 17 do RASCUNHO_EMENDA3_D39.md l.58-59): soma na
+    precipitação e na radiação solar (kJ m⁻² → MJ m⁻² d⁻¹, ÷ 1.000), máxima das máximas horárias, mínima das mínimas
+    horárias, média das 24 horas da umidade relativa do ar e média escalar da velocidade medida.
+  - [21/12/2026] radiação solar das automáticas (Emenda da radiação solar das automáticas, PROTOCOLO_D39, fim do
+    arquivo; D6, decisiva_d6.py l.100-101): o dia (0 a 24 UTC, rótulos 00 a 23) tem valor só com as 12 horas de 10 a
+    21 UTC com valor; as horas sem valor fora de 10–21 UTC contam como 0; o valor é a soma ÷ 1.000; horas_com_dado =
+    24 (as 24 horas têm valor: medido ou 0 pela emenda), para que a MH-1 das outras variáveis (≥ 22 horas, aplicada
+    em duplicatas() e qc()) não tire o dia; um aviso por estação dá as horas contadas como 0 e em quantos dias.
+  - [21/12/2026] regras_leitura_registradas(): as escolhas do responsável que entram pelo regras_leitura (nomes das
+    redes, (4); ghcnd_q_flag e ghcnd_m_flag 'descartar', (7) e (8); registro/SAB_V2_DECISOES.md, commit 68f942a). O
+    chamador acrescenta o que ainda não está registrado (altura do anemômetro da ficha, passo da ficha, cadastros fora
+    da lista); montar() continua sem nada embutido.
+  - velocidade do vento a 2 m (escolha 17; escolha 7-1; VC-4, D39 l.594): eq. 47 da FAO-56, u2 = uz·4,87/ln(67,8z−5,42),
+    com a altura do metadado da estação ou, sem ela, a da ficha da rede (`regras_leitura`); sem nenhuma, a estação fica
+    fora da velocidade do vento a 2 m (a velocidade medida entra no vento_medido assim mesmo, VM-1).
+  - nenhuma faixa física, nenhum filtro de qualidade: valores fora do físico ficam para qc() (D39 item 5). Só os
+    códigos de ausência do arquivo viram ausência ('', 'null', '-9999'; na Hidroweb, -1 do .npz).
+  - [21/12/2026] arquivo ruim (❌1): cada arquivo da lista (cada ZIP) é conferido inteiro antes de entrar; se um CSV de
+    dados (ou uma linha) dele estiver fora do formato, o arquivo inteiro vai para 'não_lidos' com o motivo e nada dele
+    entra no diário, no cadastro, no vento medido nem na insolação. No ZIP do BDMEP, só os membros dados_*_D_*.csv
+    são de dados; os outros .csv vão para os avisos e não derrubam o ZIP.
+  - [21/12/2026] GHCN-Daily: q_flag ('ghcnd_q_flag') e m_flag ('ghcnd_m_flag') pelo regras_leitura ('manter' ou
+    'descartar'); sem uma das duas escolhas, a rede não é lida e o ponto vai para 'dependem_de_escolha'.
+
+Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
+  ⚠ nome da rede no diário: vem do `regras_leitura` ('nome_da_rede'), nada embutido; os nomes dos testes são
+    'INMET convencional', 'INMET automática', 'ANA convencional', 'ANA telemétrica', 'GHCN-Daily'.
+  ⚠ linha repetida com valores diferentes nas séries diárias (dois arquivos para a mesma estação e dia): o dia sai sem
+    valor, com aviso; nenhum dos dois é escolhido; com o mesmo valor, conta uma vez.
+  ⚠ [21/12/2026] automáticas: a mesma hora em dois lugares (no mesmo arquivo ou em arquivos diferentes) com os mesmos
+    valores conta uma vez; com valores diferentes em qualquer variável, a hora sai sem dado em todas as variáveis, com
+    aviso (a regra da hora repetida no mesmo arquivo, estendida aos arquivos diferentes; caso LEI-4).
+  ⚠ [21/12/2026] metadado diferente entre os CSVs da mesma automática (latitude, longitude, altitude ou UF): vai para
+    trocas_de_metadado como (primeira data do arquivo com o metadado novo, texto com o que mudou), no formato
+    (data, descrição) do teste_qc_d39.py l.26; o cadastro fica com o metadado do arquivo mais recente.
+  ⚠ [21/12/2026] a troca de metadado é comparada sem tolerância: qualquer diferença de casas em latitude, longitude
+    ou altitude entre os CSVs vira troca; uma quebra que coincide com uma troca fica confirmada no QC (qc_d39.py
+    l.676-679; PROTOCOLO_D39 l.520) e a DS-1 divide a série nas trocas (l.392). Contar as trocas nos dados reais antes
+    da rodada; a tolerância, se houver, é escolha do responsável.
+  ⚠ [21/12/2026] hora vazia num arquivo e com valor em outro conta como valores diferentes: a hora sai em todas as
+    variáveis (pesa onde dois ZIPs cobrem o mesmo período, como o de 2026 do Drive e um anual de 2026).
+  ⚠ [21/12/2026] CSV das automáticas sem nenhuma hora: a estação entra no cadastro e o metadado dele entra na
+    comparação sem registrar troca; linha sem ';' (IndexError) ainda para a leitura inteira, como antes.
+  ⚠ [21/12/2026] as automáticas são lidas duas vezes (conferência do ZIP e leitura por estação) e o diário inteiro fica
+    na memória, como antes; o tempo e a memória com os dados reais não foram medidos.
+  - código_OMM e código_ICAO vazios em todas as redes lidas (CE-1: "vazios quando a fonte não os traz"; escolha (11)
+    do responsável, 68f942a): o BDMEP traz "Codigo Estacao" e as automáticas "CODIGO (WMO)" com o código do INMET (ex.:
+    A001), que não entram como código OMM.
+  ⚠ [21/12/2026] radiação solar das automáticas: a emenda fala das horas "em branco" fora de 10–21 UTC; a leitura conta
+    como 0 também a hora sem linha no CSV e a hora tirada por estar repetida com valores diferentes (como o D6, cuja
+    soma pula toda hora sem valor); o aviso separa as horas em branco das outras. A hora fora de 10–21 UTC com valor
+    entra na soma (como no D6).
+  ⚠ [21/12/2026] radiação solar das automáticas: horas_com_dado = 24 em todo dia com valor, mesmo com horas contadas
+    como 0; o número dessas horas fica só no aviso por estação.
+  ⚠ ANA telemétrica: horas_com_dado sai None (o JSON só guarda o dia já com ≥ 22 horas, sem a contagem).
+  ⚠ cadastro de uma estação sai mesmo sem nenhum dia com valor (dias_com_valor_por_ano = {}).
+
+SEM Earth Engine, sem rede, sem gravar nada. Biblioteca padrão do Python e numpy (só para o .npz da Hidroweb).
+A função não muda a entrada.
+"""
+import csv
+import fnmatch
+import gzip
+import hashlib
+import json
+import math
+import os
+import sys
+import unicodedata
+import zipfile
+from datetime import date, timedelta
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+if AQUI not in sys.path:
+    sys.path.insert(0, AQUI)
+
+P = 'precipitação'
+TX = 'temperatura máxima do ar'
+TN = 'temperatura mínima do ar'
+UR = 'umidade relativa do ar'
+VT = 'velocidade do vento a 2 m'
+RS = 'radiação solar'
+
+COLUNAS_LISTA = ('rede', 'guardado_em', 'pacote', 'arquivo', 'bytes', 'sha256', 'fonte_do_sha256')
+
+# leitor de cada rede da lista congelada (pelo nome na coluna 'rede')
+LEITORES = {
+    'INMET convencionais': 'inmet_convencional',
+    'INMET automáticas 2000-2025': 'inmet_automatica',
+    'INMET automáticas 2026 até 30/11': 'inmet_automatica',
+    'ANA Hidroweb (pluviômetros)': 'ana_convencional',
+    'ANA telemétricas 2026': 'ana_telemetrica',
+    'GHCN-Daily': 'ghcn_daily',
+}
+
+# redes da lista sem leitor nesta etapa, com o motivo (depende de escolha do responsável ou de formato não conferido)
+NAO_LIDAS = {
+    'GHCNh': 'sem leitor: horárias sem máxima e mínima da hora (a MH-1 fala em máxima das máximas), vários relatórios '
+             'por hora, códigos de qualidade e precipitação nas duplicatas não fixados (depende de escolha do '
+             'responsável); formato dos .psv não conferido no repositório',
+    'SONDA': 'sem leitor: papel da rede nas entradas desta etapa (grade, validação ou verdade independente, D38 '
+             'emenda 5 item 3.3) e janela do dia da radiação solar não fixados para a leitura (depende de escolha do '
+             'responsável)',
+    'BSRN': 'sem leitor: como o SONDA (papel e janela da radiação solar não fixados para a leitura)',
+    'Torres LBA': 'sem leitor: papel das torres e agregação das séries de fluxo não fixados para a leitura (depende de '
+                  'escolha do responsável)',
+    'BR-DWGD (estações)': 'sem leitor: os .npz do BR-DWGD (pr.npz com 1,35 GB) ainda não foram abertos (ids, faltas, '
+                          'colunas, memória; varredura de 21/12, etapa 7) e o papel deles nas entradas não está fixado',
+    'NASA POWER': 'sem leitor: produto em grade, não estação; papel nas entradas desta etapa não fixado',
+}
+
+# FI-1: unidade do valor diário no arquivo, por leitor
+UNIDADES = {
+    'inmet_convencional': {P: 'mm', TX: '°C', TN: '°C', UR: '%', VT: 'm s-1'},
+    'inmet_automatica': {P: 'mm', TX: '°C', TN: '°C', UR: '%', VT: 'm s-1', RS: 'kJ m-2'},
+    'ana_convencional': {P: 'mm'},
+    'ana_telemetrica': {P: 'mm'},
+    'ghcn_daily': {P: '0,1 mm', TX: '0,1 °C', TN: '0,1 °C'},
+}
+
+AUSENTES = ('', 'null', 'NULL', '-9999', '-9999.0', '-9999,0')
+
+# [21/12/2026] escolhas do responsável que entram pelo regras_leitura (registro/SAB_V2_DECISOES.md, item (A) do bloco
+# de 21/12, commit 68f942a): (4) nomes das redes no diário; (7) q_flag e (8) m_flag do GHCN-Daily: descartar
+_REGISTRADAS = {
+    'nome_da_rede': {
+        'INMET convencionais': 'INMET convencional',
+        'INMET automáticas 2000-2025': 'INMET automática',
+        'INMET automáticas 2026 até 30/11': 'INMET automática',
+        'ANA Hidroweb (pluviômetros)': 'ANA convencional',
+        'ANA telemétricas 2026': 'ANA telemétrica',
+        'GHCN-Daily': 'GHCN-Daily',
+    },
+    'ghcnd_q_flag': 'descartar',
+    'ghcnd_m_flag': 'descartar',
+}
+
+# [21/12/2026] Emenda da radiação solar das automáticas: horas que precisam de valor
+HORAS_RAD_OBRIGATORIAS = tuple(range(10, 22))
+
+
+def regras_leitura_registradas():
+    """Cópia nova das escolhas registradas do regras_leitura (nomes das redes, q_flag e m_flag). O chamador
+    acrescenta 'altura_do_anemômetro_da_ficha_m', 'passo_da_ficha' e 'cadastros_fora_da_lista'."""
+    return json.loads(json.dumps(_REGISTRADAS))
+
+
+class ErroSHA256(Exception):
+    """SHA-256 de um arquivo não bate com a lista congelada (ou o arquivo falta)."""
+
+
+class DependeDeEscolha(Exception):
+    """Ponto que o protocolo não fixa: a leitura não escolhe."""
+
+
+class FormatoInesperado(Exception):
+    """O arquivo não tem o formato que o leitor da rede espera."""
+
+
+# ------------------------------------------------------------------------------------------------ utilidades
+def sha256_arquivo(caminho):
+    h = hashlib.sha256()
+    with open(caminho, 'rb') as f:
+        for bloco in iter(lambda: f.read(1 << 20), b''):
+            h.update(bloco)
+    return h.hexdigest()
+
+
+def ler_lista(caminho):
+    """A lista congelada (.csv ou .csv.gz) como lista de dicionários, com as 7 colunas."""
+    abre = gzip.open if caminho.endswith('.gz') else open
+    with abre(caminho, 'rt', encoding='utf-8', newline='') as f:
+        linhas = list(csv.DictReader(f))
+    if linhas and set(linhas[0]) != set(COLUNAS_LISTA):
+        raise FormatoInesperado(f'colunas da lista: {sorted(linhas[0])}')
+    return linhas
+
+
+def cobertura(redes):
+    """Para cada rede: 'lida' (tem leitor) ou o motivo de não ser lida."""
+    return {r: ('lida' if r in LEITORES else NAO_LIDAS.get(r, 'sem leitor: rede fora da lista conhecida'))
+            for r in redes}
+
+
+def _norm(txt):
+    t = unicodedata.normalize('NFKD', str(txt))
+    return ''.join(c for c in t if not unicodedata.combining(c)).upper().strip()
+
+
+def _num(s):
+    s = ('' if s is None else str(s)).strip()
+    if s in AUSENTES:
+        return None
+    try:
+        v = float(s.replace(',', '.'))
+    except ValueError:
+        return None
+    return None if v == -9999 else v
+
+
+def _data(s):
+    s = s.strip()
+    for sep in ('-', '/'):
+        p = s.split(sep)
+        if len(p) == 3 and all(x.isdigit() for x in p):
+            if len(p[0]) == 4:
+                return date(int(p[0]), int(p[1]), int(p[2]))
+            if len(p[2]) == 4:
+                return date(int(p[2]), int(p[1]), int(p[0]))
+    if len(s) == 8 and s.isdigit():
+        return date(int(s[:4]), int(s[4:6]), int(s[6:]))
+    raise FormatoInesperado(f'data {s!r}')
+
+
+def _u2(v, z):
+    """Eq. 47 da FAO-56 (escolha 7-1): velocidade a 2 m a partir da medida a z metros."""
+    return v * 4.87 / math.log(67.8 * z - 5.42)
+
+
+def _ordem(x):
+    return tuple(str(v).encode('utf-8') for v in x)
+
+
+# ------------------------------------------------------------------------------------------------ acumulador
+class _Acumulador:
+    def __init__(self, regras_leitura):
+        self.rl = regras_leitura
+        self.dia = {}                 # (estação, rede, data, variável) -> (valor, status, horas)
+        self.conflito = set()
+        self.vento = {}               # (estação, rede, data) -> (velocidade_medida, altura_m)
+        self.insol = {}
+        self.meta = {}                # (rede, estação) -> dados do cadastro
+        self.meta_fim = {}            # (rede, estação) -> última data do arquivo que deu o metadado
+        self.auto = []                # INMET automática: índice dos CSVs dos ZIPs conferidos ([21/12/2026])
+        self.trocas = {}              # (rede, estação) -> [(data, o que mudou)] ([21/12/2026], ❌3)
+        self.leitores_rede = {}       # rede do diário -> leitor
+        self.ana_t_lista = None       # cadastro das telemétricas (ana_lista.csv)
+        self.estacoes = {}            # leitor -> {(rede, estação)} lidas (ANA e GHCN)
+        self.avisos = []
+        self.dependem = []
+
+    def depende(self, item, rede='', onde=''):
+        x = {'item': item, 'rede': rede or '', 'onde': onde}
+        if x not in self.dependem:
+            self.dependem.append(x)
+
+    def aviso(self, texto):
+        if texto not in self.avisos:
+            self.avisos.append(texto)
+
+    def add(self, est, rede, d, var, valor, status=None, horas=None):
+        k = (est, rede, d, var)
+        if k in self.conflito:
+            return
+        novo = (float(valor), status, horas)
+        velho = self.dia.get(k)
+        if velho is not None:
+            if abs(velho[0] - novo[0]) <= 1e-9 and velho[1:] == novo[1:]:
+                return
+            del self.dia[k]
+            self.conflito.add(k)
+            self.aviso(f'linha repetida com valores diferentes: {rede}:{est} {var} {d}; o dia sai sem valor (⚠)')
+            return
+        self.dia[k] = novo
+
+    def vento_medido(self, est, rede, d, v, altura_estacao, horas=None):
+        k = (est, rede, d)
+        if k in self.vento:
+            if abs(self.vento[k][0] - v) > 1e-9:
+                self.aviso(f'velocidade medida repetida com valores diferentes: {rede}:{est} {d}')
+            return
+        self.vento[k] = (v, altura_estacao)
+        z = altura_estacao if altura_estacao is not None else \
+            (self.rl.get('altura_do_anemômetro_da_ficha_m') or {}).get(rede)
+        if z is None:
+            self.depende('altura do anemômetro: sem altura no metadado da estação nem na ficha da rede (VC-4); a '
+                         'estação fica fora da velocidade do vento a 2 m', rede)
+            return
+        self.add(est, rede, d, VT, _u2(v, float(z)), horas=horas)
+
+    def metadado(self, rede, est, dados, fim):
+        k = (rede, est)
+        if k in self.meta and self.meta[k] != dados:
+            self.aviso(f'metadado diferente entre arquivos da mesma estação {rede}:{est} (⚠ fica o do arquivo mais '
+                       'recente)')
+            if fim is not None and self.meta_fim.get(k) is not None and fim < self.meta_fim[k]:
+                return
+        self.meta[k] = dados
+        self.meta_fim[k] = fim
+
+
+# ------------------------------------------------------------------------------------------------ leitores
+def _membros_csv(caminho, padrao=None, ac=None):
+    """Membros .csv do ZIP, em ordem. Com `padrao` (fnmatch, sem diferença de maiúsculas), os que não casam vão para
+    os avisos e não são lidos ([21/12/2026] ⚠ da revisão do item 6: BDMEP só dados_*_D_*.csv)."""
+    with zipfile.ZipFile(caminho) as z:
+        for nome in sorted(z.namelist()):
+            if not nome.lower().endswith('.csv'):
+                continue
+            if padrao and not fnmatch.fnmatch(os.path.basename(nome).lower(), padrao.lower()):
+                if ac is not None:
+                    ac.aviso(f'{os.path.basename(caminho)}: {nome} fora do padrão {padrao}; não lido (⚠)')
+                continue
+            yield nome, z.read(nome).decode('latin1')
+
+
+def _meta_cad(lat, lon, alt, uf, operadora=''):
+    return {'latitude': lat, 'longitude': lon, 'altitude': alt, 'UF': uf, 'operadora': operadora,
+            'código_OMM': '', 'código_ICAO': '', 'altura_do_vento_m': None}
+
+
+_PADRAO_BDMEP = 'dados_*_D_*.csv'
+
+
+def _bdmep_csv(nome, texto):
+    """Um CSV do BDMEP → (estação, metadado, última data, [(data, variável, valor)]); FormatoInesperado se ruim."""
+    nomes = {'PRECIPITACAO': P, 'TEMPERATURA MAXIMA': TX, 'TEMPERATURA MINIMA': TN,
+             'UMIDADE RELATIVA DO AR, MEDIA': UR, 'VENTO, VELOCIDADE MEDIA': 'vento', 'INSOLACAO': 'insolação'}
+    linhas = texto.splitlines()
+    k = next((i for i, l in enumerate(linhas) if l.startswith('Data Medicao')), None)
+    if k is None:
+        raise FormatoInesperado(f'{nome}: sem a linha "Data Medicao"')
+    meta = {}
+    for l in linhas[:k]:
+        if ':' in l:
+            a, b = l.split(':', 1)
+            meta[_norm(a)] = b.strip().rstrip(';').strip()
+    est = meta.get('CODIGO ESTACAO')
+    if not est:
+        raise FormatoInesperado(f'{nome}: sem "Codigo Estacao"')
+    col = {}
+    for i, c in enumerate(linhas[k].split(';')):
+        cn = _norm(c)
+        for chave, var in nomes.items():
+            if cn.startswith(chave) and var not in col.values():
+                col[i] = var
+                break
+    fim, vals = None, []
+    for l in linhas[k + 1:]:
+        if not l.strip():
+            continue
+        x = l.split(';')
+        d = _data(x[0])
+        fim = d if fim is None or d > fim else fim
+        for i, var in col.items():
+            v = _num(x[i]) if i < len(x) else None
+            if v is not None:
+                vals.append((d, var, v))
+    m = _meta_cad(_num(meta.get('LATITUDE')), _num(meta.get('LONGITUDE')), _num(meta.get('ALTITUDE')), None)
+    return est, m, fim, vals
+
+
+def _inmet_convencional(caminho, rede, ac):
+    """BDMEP (decisiva_d6c_dados.ler): 'Chave: valor' no cabeçalho, depois 'Data Medicao;...', separador ';'.
+    [21/12/2026] ❌1: todo o ZIP é conferido antes; um CSV de dados ruim tira o ZIP inteiro (nada dele entra)."""
+    n = 0
+    for nome, texto in _membros_csv(caminho, _PADRAO_BDMEP, ac):      # 1ª passada: só confere
+        _bdmep_csv(nome, texto)
+        n += 1
+    if n == 0:
+        raise FormatoInesperado('ZIP sem CSV de dados')
+    for nome, texto in _membros_csv(caminho, _PADRAO_BDMEP):           # 2ª passada: lê
+        est, m, fim, vals = _bdmep_csv(nome, texto)
+        for d, var, v in vals:
+            if var == 'vento':
+                ac.vento_medido(est, rede, d, v, None)
+            elif var == 'insolação':
+                ac.insol[(est, rede, d)] = v
+            else:
+                ac.add(est, rede, d, var, v)
+        ac.metadado(rede, est, m, fim)
+
+
+# colunas das automáticas do INMET (posição, como decisiva_d6.ler_estacao l.76-77, e o começo do nome conferido)
+_COL_AUTO = {2: ('PRECIPITA', 'chuva'), 6: ('RADIACAO GLOBAL', 'rad'), 9: ('TEMPERATURA MAXIMA NA HORA', 'tmax'),
+             10: ('TEMPERATURA MINIMA NA HORA', 'tmin'), 15: ('UMIDADE RELATIVA DO AR, HORARIA', 'ur'),
+             18: ('VENTO, VELOCIDADE HORARIA', 'vento')}
+
+
+def _auto_csv(nome, texto):
+    """Um CSV das automáticas → (estação, metadado, {(data, hora): valores}, horas repetidas com valores diferentes no
+    mesmo arquivo); FormatoInesperado se ruim."""
+    linhas = texto.splitlines()
+    if len(linhas) < 9:
+        raise FormatoInesperado(f'{nome}: menos de 9 linhas')
+    meta = {}
+    for l in linhas[:8]:
+        if ':' in l:
+            a, b = l.split(':', 1)
+            meta[_norm(a)] = b.lstrip(';').strip().rstrip(';').strip()
+    est = meta.get('CODIGO (WMO)')
+    if not est:
+        raise FormatoInesperado(f'{nome}: sem "CODIGO (WMO)"')
+    cab = [_norm(c) for c in linhas[8].split(';')]
+    for i, (comeco, _) in _COL_AUTO.items():
+        if i >= len(cab) or not cab[i].startswith(comeco):
+            raise FormatoInesperado(f'{nome}: coluna {i} não é "{comeco}"')
+    horas, ruins = {}, set()
+    for l in linhas[9:]:
+        if not l.strip():
+            continue
+        x = l.split(';')
+        d = _data(x[0])
+        hs = x[1].strip()
+        if not hs[:2].isdigit():
+            raise FormatoInesperado(f'{nome}: hora {hs!r}')
+        vals = {var: (_num(x[i]) if i < len(x) else None) for i, (_, var) in _COL_AUTO.items()}
+        k = (d, int(hs[:2]))
+        if k in horas and horas[k] != vals:
+            ruins.add(k)
+        horas[k] = vals
+    m = _meta_cad(_num(meta.get('LATITUDE')), _num(meta.get('LONGITUDE')), _num(meta.get('ALTITUDE')),
+                  meta.get('UF') or None)
+    return est, m, horas, ruins
+
+
+def _inmet_automatica(caminho, rede, ac):
+    """[21/12/2026] Só confere o ZIP inteiro (❌1: um CSV ruim tira o ZIP) e guarda o índice (ZIP, membro, estação,
+    metadado, primeira e última data); as horas são lidas por estação, juntando os ZIPs, em _automaticas_por_estacao()."""
+    indice = []
+    for nome, texto in _membros_csv(caminho):
+        est, m, horas, _ = _auto_csv(nome, texto)
+        d0 = min(k[0] for k in horas) if horas else None
+        d1 = max(k[0] for k in horas) if horas else None
+        indice.append({'zip': caminho, 'membro': nome, 'estação': est, 'rede': rede, 'meta': m, 'd0': d0, 'd1': d1})
+    if not indice:
+        raise FormatoInesperado('ZIP sem CSV')
+    ac.auto.extend(indice)
+
+
+_NOMES_META = {'latitude': 'latitude', 'longitude': 'longitude', 'altitude': 'altitude', 'UF': 'UF'}
+
+
+def _automaticas_por_estacao(ac):
+    """Lê as horas de cada estação das automáticas juntando todos os seus CSVs (dos ZIPs que passaram na conferência):
+    ❌2: a mesma hora com os mesmos valores conta uma vez; com valores diferentes (no mesmo arquivo ou entre arquivos),
+    a hora sai sem dado em todas as variáveis, com aviso; ❌3: a troca de metadado entre arquivos vai para
+    trocas_de_metadado como (primeira data do arquivo com o metadado novo, o que mudou); o cadastro fica com o metadado
+    do arquivo mais recente."""
+    grupos = {}
+    for x in ac.auto:
+        grupos.setdefault((x['rede'], x['estação']), []).append(x)
+    for (rede, est), xs in sorted(grupos.items(), key=lambda kv: _ordem(kv[0])):
+        xs.sort(key=lambda x: (x['d0'] is None, x['d0'] or date.min, _ordem((x['zip'], x['membro']))))
+        horas, ruins, repetidas = {}, set(), False
+        meta_ant = None
+        trocas = []
+        for x in xs:
+            with zipfile.ZipFile(x['zip']) as z:
+                _, m, h, r = _auto_csv(x['membro'], z.read(x['membro']).decode('latin1'))
+            for k in r:
+                ac.aviso(f'hora repetida com valores diferentes no mesmo arquivo: {rede}:{est} {k[0]} {k[1]:02d} UTC; '
+                         'a hora sai sem dado (⚠)')
+            ruins |= r
+            for k, vals in h.items():
+                if k in horas:
+                    repetidas = True
+                    if horas[k] != vals:
+                        ruins.add(k)
+                        ac.aviso(f'hora repetida com valores diferentes entre arquivos: {rede}:{est} {k[0]} '
+                                 f'{k[1]:02d} UTC; a hora sai sem dado (⚠)')
+                else:
+                    horas[k] = vals
+            if meta_ant is not None and m != meta_ant and x['d0'] is not None:
+                mud = [f'{_NOMES_META[c]}: {meta_ant[c]} → {m[c]}' for c in _NOMES_META if m[c] != meta_ant[c]]
+                trocas.append((x['d0'], 'metadado do arquivo: ' + '; '.join(mud)))
+                ac.aviso(f'metadado diferente entre arquivos da mesma estação {rede}:{est}; troca registrada em '
+                         'trocas_de_metadado; fica o do arquivo mais recente (⚠)')
+            meta_ant = m
+        if repetidas:
+            ac.aviso(f'horas repetidas entre arquivos na estação {rede}:{est}: as iguais contam uma vez (⚠)')
+        for k in ruins:
+            horas.pop(k, None)
+        mais_recente = max(xs, key=lambda x: (x['d1'] or date.min, _ordem((x['zip'], x['membro']))))
+        ac.metadado(rede, est, mais_recente['meta'], mais_recente['d1'])
+        if trocas:
+            ac.trocas[(rede, est)] = trocas
+        # variáveis do ar e radiação solar: dia de 0 a 24 UTC (rótulos 00 a 23 da data)
+        por_dia, p12 = {}, {}
+        for (d, hh), vals in horas.items():
+            por_dia.setdefault(d, []).append(vals)
+            if vals['chuva'] is not None:          # precipitação: dia 12–12 UTC (cache do M1)
+                dia = d if hh >= 12 else d - timedelta(days=1)
+                s = p12.setdefault(dia, [0.0, 0])
+                s[0] += vals['chuva']
+                s[1] += 1
+        zeros_branco = zeros_outros = dias_rad = 0
+        for d, vs in sorted(por_dia.items()):
+            def col(c):
+                return [v[c] for v in vs if v[c] is not None]
+            tmax, tmin, ur, ve = col('tmax'), col('tmin'), col('ur'), col('vento')
+            # [21/12/2026] Emenda da radiação solar das automáticas: as 12 horas de 10 a 21 UTC com valor; as horas
+            # sem valor fora disso contam como 0 (D6, decisiva_d6.py l.100-101)
+            rad = None
+            if all((d, hh) in horas and horas[(d, hh)]['rad'] is not None for hh in HORAS_RAD_OBRIGATORIAS):
+                rad = [horas[(d, hh)]['rad'] for hh in range(24)
+                       if (d, hh) in horas and horas[(d, hh)]['rad'] is not None]
+                for hh in range(24):
+                    if (d, hh) in horas and horas[(d, hh)]['rad'] is not None:
+                        continue
+                    if (d, hh) in horas:
+                        zeros_branco += 1
+                    else:
+                        zeros_outros += 1
+                dias_rad += 1
+            if tmax:
+                ac.add(est, rede, d, TX, max(tmax), horas=len(tmax))
+            if tmin:
+                ac.add(est, rede, d, TN, min(tmin), horas=len(tmin))
+            if ur:
+                ac.add(est, rede, d, UR, sum(ur) / len(ur), horas=len(ur))
+            if rad is not None:
+                ac.add(est, rede, d, RS, sum(rad) / 1000.0, horas=24)
+            if ve:
+                ac.vento_medido(est, rede, d, sum(ve) / len(ve), None, horas=len(ve))
+        for dia, (s, n) in sorted(p12.items()):
+            ac.add(est, rede, dia, P, s, horas=n)
+        if zeros_branco + zeros_outros:
+            ac.aviso(f'radiação solar das automáticas {rede}:{est}: {zeros_branco + zeros_outros} horas sem valor fora '
+                     f'de 10–21 UTC contadas como 0 em {dias_rad} dia(s) com valor ({zeros_branco} em branco, '
+                     f'{zeros_outros} sem linha ou com hora repetida diferente) (Emenda da radiação solar das '
+                     'automáticas, 21/12/2026)')
+
+
+def _ana_convencional(caminho, rede, ac):
+    """Hidroweb (d17_postos.serie): val em décimos de mm (-1 = sem valor), st = status, de 01/01/1961 a 31/12/2026."""
+    import numpy as np
+    dia0 = date(1961, 1, 1).toordinal()
+    ndias = date(2026, 12, 31).toordinal() - dia0 + 1
+    with np.load(caminho, allow_pickle=False) as z:
+        if 'val' not in z or 'st' not in z:
+            raise FormatoInesperado('npz sem val ou st')
+        val, st = z['val'], z['st']
+    if len(val) != ndias or len(st) != ndias:
+        raise FormatoInesperado(f'npz com {len(val)} dias (esperado {ndias})')
+    est = os.path.basename(caminho)[:-4]
+    for i in np.flatnonzero(val >= 0):
+        ac.add(est, rede, date.fromordinal(dia0 + int(i)), P, int(val[i]) / 10.0, status=int(st[i]))
+    ac.estacoes.setdefault('ana_convencional', set()).add((rede, est))
+
+
+def _ana_telemetrica(caminho, rede, ac):
+    nome = os.path.basename(caminho)
+    if nome == 'ana_lista.csv':
+        with open(caminho, encoding='utf-8', newline='') as f:
+            ac.ana_t_lista = {x['codigo']: x for x in csv.DictReader(f)}
+        return
+    if not nome.endswith('.json'):
+        raise FormatoInesperado(f'arquivo {nome}')
+    with open(caminho, encoding='utf-8') as f:
+        d = json.load(f)
+    if not isinstance(d, dict):
+        raise FormatoInesperado('JSON não é um dicionário data → valor')
+    est = nome[:-5]
+    vals = [(_data(k), float(v)) for k, v in d.items() if v is not None]    # [21/12/2026] confere tudo antes (❌1)
+    for dd, v in vals:
+        ac.add(est, rede, dd, P, v)
+    ac.estacoes.setdefault('ana_telemetrica', set()).add((rede, est))
+
+
+def _ghcn_daily(caminho, rede, ac):
+    """by_station do GHCN-Daily (ID,AAAAMMDD,ELEMENTO,VALOR,M,Q,S,HORA; valores em décimos).
+    [21/12/2026] ❌4: o m_flag (M) segue o 'ghcnd_m_flag' do regras_leitura, como o q_flag; ❌1: o arquivo é conferido
+    inteiro antes de entrar."""
+    pol = ac.rl.get('ghcnd_q_flag')
+    if pol not in ('manter', 'descartar'):
+        raise DependeDeEscolha('ghcnd_q_flag: o que fazer com os valores com q_flag do GHCN-Daily (manter ou '
+                               'descartar) não está fixado')
+    pol_m = ac.rl.get('ghcnd_m_flag')
+    if pol_m not in ('manter', 'descartar'):
+        raise DependeDeEscolha('ghcnd_m_flag: o que fazer com os valores com m_flag do GHCN-Daily (manter ou '
+                               'descartar; por exemplo P, faltante presumido zero) não está fixado')
+    elems = {'PRCP': P, 'TMAX': TX, 'TMIN': TN}
+    vals = []
+    with gzip.open(caminho, 'rt', encoding='utf-8', newline='') as f:
+        for x in csv.reader(f):
+            if not x or x[0] == 'ID':
+                continue
+            if len(x) < 6:
+                raise FormatoInesperado(f'linha com {len(x)} campos')
+            if x[2] not in elems:
+                continue
+            v = _num(x[3])
+            if v is None or (x[5].strip() and pol == 'descartar') or (x[4].strip() and pol_m == 'descartar'):
+                continue
+            vals.append((x[0], _data(x[1]), elems[x[2]], v / 10.0))
+    for est, d, var, v in vals:
+        ac.add(est, rede, d, var, v)
+        ac.estacoes.setdefault('ghcn_daily', set()).add((rede, est))
+
+
+_FUNCOES = {'inmet_convencional': _inmet_convencional, 'inmet_automatica': _inmet_automatica,
+            'ana_convencional': _ana_convencional, 'ana_telemetrica': _ana_telemetrica, 'ghcn_daily': _ghcn_daily}
+
+
+def ler_arquivo(linha, caminho, rede, ac):
+    """Lê um arquivo já conferido pelo SHA-256, pelo leitor da rede da lista."""
+    leitor = LEITORES[linha['rede']]
+    ac.leitores_rede.setdefault(rede, leitor)
+    _FUNCOES[leitor](caminho, rede, ac)
+
+
+# ------------------------------------------------------------------------------------------------ montagem
+def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar'):
+    """Confere o SHA-256 e lê os arquivos da lista congelada que estão em `raiz` (raiz/<coluna arquivo>); monta as
+    entradas. `regras_leitura` (o que o protocolo não fixa ou a ficha ainda não traz; vem do responsável):
+      'nome_da_rede' {rede da lista: rede no diário}; 'altura_do_anemômetro_da_ficha_m' {rede: m} (VC-4);
+      'passo_da_ficha' {(rede, variável): passo} (FI-1); 'ghcnd_q_flag' ('manter' ou 'descartar');
+      'ghcnd_m_flag' ('manter' ou 'descartar'; [21/12/2026]);
+      'cadastros_fora_da_lista' {rede: {'caminho', 'sha256'}} (inventário da Hidroweb).
+    `regras`: o da IT-1 (usa 'horas_mínimas_do_dia', 'raio_da_terra_km' e 'uf')."""
+    if ao_divergir not in ('parar', 'registrar'):
+        raise ValueError("ao_divergir deve ser 'parar' ou 'registrar'")
+    rl = regras_leitura or {}
+    nomes = rl.get('nome_da_rede') or {}
+    ac = _Acumulador(rl)
+    recusados, nao_lidos, lidos = [], [], []
+
+    # (1) quais arquivos serão lidos
+    a_ler = []
+    for linha in lista:
+        r = linha['rede']
+        if r not in LEITORES:
+            nao_lidos.append({'arquivo': linha['arquivo'], 'rede': r, 'motivo': cobertura([r])[r]})
+        elif r not in nomes:
+            nao_lidos.append({'arquivo': linha['arquivo'], 'rede': r,
+                              'motivo': 'depende de escolha do responsável: nome da rede no diário (nome_da_rede)'})
+            ac.depende('nome_da_rede: nome da rede no diário', r)
+        else:
+            a_ler.append(linha)
+
+    # (2) SHA-256 de todos os que serão lidos, e dos cadastros fora da lista, antes de ler qualquer um
+    def confere(arquivo, rede, caminho, esperado):
+        obtido = sha256_arquivo(caminho) if os.path.isfile(caminho) else None
+        if obtido is not None and obtido == str(esperado).strip().lower():
+            return True
+        rec = {'arquivo': arquivo, 'rede': rede, 'sha256_esperado': esperado, 'sha256_obtido': obtido,
+               'motivo': 'arquivo ausente' if obtido is None else 'SHA-256 não bate'}
+        if ao_divergir == 'parar':
+            raise ErroSHA256(f'{arquivo} ({rede}): {rec["motivo"]}; esperado {esperado}, obtido {obtido}')
+        recusados.append(rec)
+        return False
+
+    conferidos = [(linha, os.path.join(raiz, linha['arquivo'])) for linha in a_ler]
+    conferidos = [(linha, cam) for linha, cam in conferidos
+                  if confere(linha['arquivo'], linha['rede'], cam, linha['sha256'])]
+    fora = {}
+    for rede, x in (rl.get('cadastros_fora_da_lista') or {}).items():
+        if confere(x['caminho'], rede, x['caminho'], x['sha256']):
+            fora[rede] = x['caminho']
+        else:
+            ac.depende(f'cadastro de {rede}: o arquivo fora da lista foi recusado pelo SHA-256', rede)
+
+    # (3) leitura
+    for linha, cam in conferidos:
+        rede = nomes[linha['rede']]
+        try:
+            ler_arquivo(linha, cam, rede, ac)
+        except DependeDeEscolha as e:
+            nao_lidos.append({'arquivo': linha['arquivo'], 'rede': linha['rede'],
+                              'motivo': f'depende de escolha do responsável: {e}'})
+            ac.depende(str(e), rede)
+            continue
+        except FormatoInesperado as e:
+            nao_lidos.append({'arquivo': linha['arquivo'], 'rede': linha['rede'], 'motivo': f'formato inesperado: {e}'})
+            continue
+        lidos.append({'arquivo': linha['arquivo'], 'rede': linha['rede'], 'sha256': linha['sha256']})
+
+    # automáticas: horas de cada estação juntando os ZIPs conferidos (depois de todos os ZIPs; [21/12/2026] ❌1-❌3)
+    _automaticas_por_estacao(ac)
+
+    # (4) cadastro
+    cad = {k: dict(m) for k, m in ac.meta.items()}
+    for rede, est in sorted(ac.estacoes.get('ana_convencional', ()), key=_ordem):
+        if rede not in fora:
+            ac.depende('cadastro da ANA convencional: o inventário (pesquisa/dados/d17/inventario.csv) não está na '
+                       'lista congelada; entra só com o caminho e o SHA-256 em cadastros_fora_da_lista', rede)
+            continue
+        if not hasattr(ac, 'inventario'):
+            with open(fora[rede], encoding='utf-8', newline='') as f:
+                ac.inventario = {str(x['codigo']).strip(): x for x in csv.DictReader(f)}
+            ac.depende('altitude da ANA convencional: o inventário não traz altitude (modelo de relevo, fora desta '
+                       'etapa)', rede)
+        x = ac.inventario.get(est)
+        if x is None:
+            ac.aviso(f'{rede}:{est} sem linha no inventário; fica fora do cadastro')
+            continue
+        cad[(rede, est)] = _meta_cad(_num(x.get('lat')), _num(x.get('lon')), None, x.get('uf') or None,
+                                     x.get('operadora') or '')
+    for rede, est in sorted(ac.estacoes.get('ana_telemetrica', ()), key=_ordem):
+        if ac.ana_t_lista is None:
+            ac.depende('cadastro da ANA telemétrica: o ana_lista.csv não foi lido', rede)
+            continue
+        x = ac.ana_t_lista.get(est)
+        if x is None:
+            ac.aviso(f'{rede}:{est} sem linha no ana_lista.csv; fica fora do cadastro')
+            continue
+        cad[(rede, est)] = _meta_cad(_num(x.get('lat')), _num(x.get('lon')), _num(x.get('alt')), x.get('uf') or None,
+                                     x.get('operadora') or '')
+    for rede in sorted({r for r, _ in ac.estacoes.get('ghcn_daily', ())}):
+        ac.depende('cadastro do GHCN-Daily: as coordenadas não estão nos arquivos da lista congelada (o '
+                   'ghcnd-stations.txt não está nela); as séries ficam sem cadastro', rede)
+
+    horas_min = (regras or {}).get('horas_mínimas_do_dia')
+    if horas_min is None:
+        ac.aviso('sem regras["horas_mínimas_do_dia"]: dias_com_valor_por_ano conta só as séries diárias')
+    dias = {}
+    for (est, rede, d, var), (v, st, h) in ac.dia.items():
+        if h is not None and (horas_min is None or h < horas_min):
+            continue
+        x = dias.setdefault((rede, est), {}).setdefault(var, {})
+        x[d.year] = x.get(d.year, 0) + 1
+    cadastro = []
+    for (rede, est), m in sorted(cad.items(), key=lambda kv: _ordem(kv[0])):
+        cadastro.append({'estação': est, 'rede': rede, 'latitude': m['latitude'], 'longitude': m['longitude'],
+                         'altitude': m['altitude'], 'UF': m['UF'], 'região': None, 'trocas_de_metadado': list(ac.trocas.get((rede, est), [])),
+                         'operadora': m['operadora'], 'código_OMM': m['código_OMM'], 'código_ICAO': m['código_ICAO'],
+                         'guardada': None, 'dias_com_valor_por_ano': dias.get((rede, est), {}),
+                         'altura_do_vento_m': m['altura_do_vento_m']})
+    if regras and 'uf' in regras and 'raio_da_terra_km' in regras:
+        import limites_d39                              # RE-1 (D39 l.640): pela UF; sem UF, a da estação mais próxima
+        com_coord = [c for c in cadastro if c['latitude'] is not None and c['longitude'] is not None]
+        unicos = len({c['estação'] for c in com_coord}) == len(com_coord)
+        if not unicos:
+            ac.aviso('códigos repetidos entre redes: o desempate da RE-1 usa "(rede, código)" no lugar do código (⚠)')
+        reg = limites_d39._regioes([dict(c, estação=(c['estação'] if unicos else (c['rede'], c['estação'])))
+                                    for c in com_coord], regras)
+        for c in com_coord:
+            c['região'] = reg.get(c['estação'] if unicos else (c['rede'], c['estação']))
+    else:
+        ac.depende('região do cadastro: sem regras["uf"] e regras["raio_da_terra_km"] (RE-1) a região fica vazia')
+
+    # (5) diário, fichas, vento medido, insolação
+    def chave(kv):
+        (est, rede, d), resto = kv[0][:3], kv[0][3:]
+        return _ordem((rede, est) + tuple(resto) + (d.isoformat(),))
+    diario = [{'estação': est, 'rede': rede, 'data': d, 'variável': var, 'valor': v, 'status_ana': st,
+               'horas_com_dado': h} for (est, rede, d, var), (v, st, h) in sorted(ac.dia.items(), key=chave)]
+    passos = rl.get('passo_da_ficha') or {}
+    fichas = [{'rede': rede, 'variável': var, 'unidade': UNIDADES[ac.leitores_rede[rede]].get(var),
+               'passo': passos.get((rede, var))}
+              for rede, var in sorted({(l['rede'], l['variável']) for l in diario}, key=_ordem)]
+    vento = [{'estação': est, 'rede': rede, 'data': d, 'velocidade_medida': v, 'altura_m': z}
+             for (est, rede, d), (v, z) in sorted(ac.vento.items(), key=chave)]
+    insol = [{'estação': est, 'rede': rede, 'data': d, 'insolação_h': v}
+             for (est, rede, d), v in sorted(ac.insol.items(), key=chave)]
+    if any(c['UF'] is None for c in cadastro):
+        ac.aviso('estações sem UF no arquivo (BDMEP): região pela estação com UF mais próxima (RE-1); a coordenada '
+                 '(§2b.2 item 1, ≤ 50 km do Brasil) não é desta etapa')
+    ac.depende('janela do dia de qc() (escolha 1) e deslocamento DS-1: etapa seguinte; nas automáticas falta fixar o '
+               'rótulo da hora (fim ou começo da hora acumulada) e na ANA telemétrica o JSON já vem agregado por data')
+    return {'diario': diario, 'cadastro': cadastro, 'fichas': fichas, 'vento_medido': vento, 'insolação': insol,
+            'lidos': lidos, 'recusados': recusados, 'não_lidos': nao_lidos, 'dependem_de_escolha': ac.dependem,
+            'avisos': ac.avisos}

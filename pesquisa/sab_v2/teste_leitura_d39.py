@@ -1,0 +1,964 @@
+# [21/12/2026] Teste sintético da leitura da lista congelada da fase 1 do D39 e da montagem das entradas das etapas
+# (etapa 7 da varredura de 21/12/2026). Escrito ANTES do código (regra 5 do CLAUDE.md), pelo "pode" do responsável de
+# 21/12/2026 05:14:50 UTC, item (6): "escrever o código de leitura dos dados da lista congelada e de montagem das
+# entradas (etapa 7), rodando só com dados sintéticos", sem commit, com teste antes. O sorteio da rede guardada fica de
+# fora. SEM Earth Engine, sem rede, sem dado real (só a lista congelada do repositório é aberta, para conferir as
+# colunas e as redes), sem gravar nada fora de um diretório temporário. Só a biblioteca padrão do Python e o numpy
+# (para escrever o .npz da Hidroweb, no formato do pesquisa/chuva/d17_postos.py l.86-155).
+#
+# Rodar: cd / && python3 -I -B <caminho>/pesquisa/sab_v2/teste_leitura_d39.py
+# Sai com código 0 só se todos os casos passarem; com código 1 se algum falhar (inclusive por NotImplementedError).
+#
+# O que o teste fixa (o oráculo, escrito à mão a partir dos arquivos sintéticos abaixo):
+#   - o SHA-256 de cada arquivo da lista é conferido ANTES de qualquer leitura; com ao_divergir='parar', um SHA-256
+#     errado (ou arquivo ausente) levanta ErroSHA256 e nada é lido; com 'registrar', o arquivo é recusado (lista
+#     'recusados', com o esperado e o obtido) e o resto é lido;
+#   - a saída tem o `diario` do DE-1 (data nominal do arquivo, antes da janela do dia; RASCUNHO_EMENDA3_D39.md l.589),
+#     o `cadastro` da IT-1 + CE-1 + as duas chaves dos limites (teste_limites_d39.py l.35-39), as `fichas` da FI-1, o
+#     `vento_medido` da VM-1, a tabela da insolação das convencionais (matéria-prima da AN-6) e as listas 'lidos',
+#     'recusados', 'não_lidos' e 'dependem_de_escolha';
+#   - nas séries horárias (INMET automáticas), uma linha por dia com ≥ 1 hora com dado, com 'horas_com_dado'; quem
+#     aplica as 22 horas (MH-1) são duplicatas() e qc() (duplicatas_d39.py l.206-208; qc_d39.py l.281-285);
+#     precipitação de 12 a 12 UTC (§1 item 6, l.102-104; d24_automaticas.dia_12_12, dia D = 12 UTC de D até 11 UTC de
+#     D+1), juntando as horas de dois ZIPs anuais; variáveis do ar de 0 a 24 UTC (DA3-1; 4A; D6.diario, rótulos 00 a
+#     23 da data); máxima das máximas, mínima das mínimas, média da umidade relativa do ar e da velocidade medida,
+#     soma da radiação solar em kJ m⁻² levada a MJ m⁻² d⁻¹ (MH-1; escolhas 16 e 17);
+#   - velocidade do vento a 2 m pela eq. 47 da FAO-56 com a altura da estação ou, sem ela, a da ficha da rede (VC-4);
+#     sem nenhuma, a estação fica fora da velocidade do vento a 2 m (mas a velocidade medida entra no vento_medido);
+#   - o que o protocolo não fixa não é escolhido pelo código: sem a escolha no `regras_leitura`, a rede (ou a parte)
+#     não é lida e o ponto sai em 'dependem_de_escolha'. Os valores do REGRAS_LEITURA abaixo são SÓ DE TESTE.
+#
+# [21/12/2026, nota datada] Casos LEI-1 a LEI-7 acrescentados pelo "pode" do responsável de 21/12/2026 15:22:28 UTC,
+# item (d), depois da revisão do decisor-sab do item (6) (4 ❌ e 1 ⚠), ANTES de qualquer correção do código (regra 5):
+#   (❌1) CSV ruim no meio do ZIP não deixa dado do ZIP no diário nem no cadastro, e o motivo sai em não_lidos
+#         (LEI-1 no ZIP do BDMEP; LEI-2 num ZIP anual das automáticas, inclusive a precipitação de 12 a 12 UTC);
+#   (❌2) hora repetida com valores iguais conta uma vez em todas as variáveis, inclusive na precipitação de 12 a 12
+#         UTC (LEI-3, cópia do ZIP); com valores diferentes, fica sem valor (LEI-4: a hora sai sem dado em todas as
+#         variáveis, como a regra da hora repetida no mesmo arquivo já declarada no leitura_d39.py);
+#   (❌3) troca de metadado entre ZIPs vai para trocas_de_metadado como (data do primeiro arquivo com o metadado novo,
+#         o que mudou), no formato (data, descrição) do teste_qc_d39.py l.26 (LEI-5);
+#   (❌4) m_flag do GHCN-Daily pelo regras_leitura ('ghcnd_m_flag'); sem a escolha, a rede não é lida e o ponto vai
+#         para dependem_de_escolha (LEI-6; 'manter' e 'descartar' SÓ DE TESTE, como o 'ghcnd_q_flag');
+#   (⚠)  CSV do BDMEP fora do padrão dados_*_D_*.csv vai para avisos e não derruba o ZIP (LEI-7).
+# Contra o código atual (b001bc1a…), os casos novos devem falhar. Sem dado real, sem fila, sem Earth Engine.
+#
+# [21/12/2026, nota datada] Casos RAD-1 a RAD-3 e ESC-1 acrescentados pelo "pode" do responsável de 21/12/2026
+# 21:06:30 UTC, item (2): "sem commit, com teste antes: ajustar o pesquisa/sab_v2/leitura_d39.py para a Emenda da
+# radiação solar das automáticas e para as escolhas já registradas (nomes das redes, q_flag e m_flag, código OMM vazio)",
+# ANTES do código (regra 5). Fontes: a Emenda da radiação solar das automáticas no fim do
+# pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md (commit ca0ad09): o dia tem valor só com todas as horas de 10 a 21 UTC com
+# valor; as horas em branco fora de 10–21 UTC contam como 0, como no D6 (pesquisa/decisiva_d6.py l.100-101); a soma
+# continua (MH-1); a leitura avisa o número de horas assim contadas; e as escolhas (4), (7), (8) e (11) do
+# registro/SAB_V2_DECISOES.md (commit 68f942a). O esperado da radiação no esperado_diario() muda com a emenda:
+# 30/12/2000 (sem a hora de 21 UTC) e 01/01/2001 (radiação vazia) saem sem valor; 31/12/2000 = 24,0 MJ m⁻², com
+# horas_com_dado = 24 (12 horas com valor e 12 em branco contadas como 0). Contra o código 2700a17e…, os casos que
+# dependem da emenda e da escolha (11) devem falhar. Depois da primeira rodada com o código novo, o esperado do CAD-1
+# também mudou pela emenda (a radiação de 31/12/2000 passa a ter 24 horas e entra em dias_com_valor_por_ano, RS:
+# {2000: 1}); faltou escrevê-lo antes, junto com o esperado_diario().
+import copy
+import csv
+import gzip
+import hashlib
+import io
+import json
+import math
+import os
+import shutil
+import sys
+import tempfile
+import traceback
+import zipfile
+from datetime import date
+
+import numpy as np
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ_REPO = os.path.dirname(os.path.dirname(AQUI))
+sys.path.insert(0, AQUI)
+
+P = 'precipitação'
+TX = 'temperatura máxima do ar'
+TN = 'temperatura mínima do ar'
+UR = 'umidade relativa do ar'
+VT = 'velocidade do vento a 2 m'
+RS = 'radiação solar'
+INMET_C = 'INMET convencional'
+INMET_A = 'INMET automática'
+ANA_C = 'ANA convencional'
+ANA_T = 'ANA telemétrica'
+GHCN_D = 'GHCN-Daily'
+NO, NE, CO, SE, SU = 'Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul'
+
+REGRAS = {                                   # as chaves do `regras` da IT-1 que a montagem lê (mesmos valores dos testes)
+    'raio_da_terra_km': 6371.0,
+    'horas_mínimas_do_dia': 22,
+    'uf': {
+        'siglas': {'AC': 'ACRE', 'AL': 'ALAGOAS', 'AP': 'AMAPA', 'AM': 'AMAZONAS', 'BA': 'BAHIA', 'CE': 'CEARA',
+                   'DF': 'DISTRITO FEDERAL', 'ES': 'ESPIRITO SANTO', 'GO': 'GOIAS', 'MA': 'MARANHAO',
+                   'MT': 'MATO GROSSO', 'MS': 'MATO GROSSO DO SUL', 'MG': 'MINAS GERAIS', 'PA': 'PARA',
+                   'PB': 'PARAIBA', 'PR': 'PARANA', 'PE': 'PERNAMBUCO', 'PI': 'PIAUI', 'RJ': 'RIO DE JANEIRO',
+                   'RN': 'RIO GRANDE DO NORTE', 'RS': 'RIO GRANDE DO SUL', 'RO': 'RONDONIA', 'RR': 'RORAIMA',
+                   'SC': 'SANTA CATARINA', 'SP': 'SAO PAULO', 'SE': 'SERGIPE', 'TO': 'TOCANTINS'},
+        'UF_REG': {'ACRE': NO, 'AMAPA': NO, 'AMAZONAS': NO, 'PARA': NO, 'RONDONIA': NO, 'RORAIMA': NO,
+                   'TOCANTINS': NO, 'ALAGOAS': NE, 'BAHIA': NE, 'CEARA': NE, 'MARANHAO': NE, 'PARAIBA': NE,
+                   'PERNAMBUCO': NE, 'PIAUI': NE, 'RIO GRANDE DO NORTE': NE, 'SERGIPE': NE,
+                   'DISTRITO FEDERAL': CO, 'GOIAS': CO, 'MATO GROSSO': CO, 'MATO GROSSO DO SUL': CO,
+                   'ESPIRITO SANTO': SE, 'MINAS GERAIS': SE, 'RIO DE JANEIRO': SE, 'SAO PAULO': SE,
+                   'PARANA': SU, 'RIO GRANDE DO SUL': SU, 'SANTA CATARINA': SU},
+    },
+}
+
+# SÓ DE TESTE: cada valor abaixo é uma escolha que o protocolo não fixa (ou um dado da ficha da fonte que o FONTES.md
+# ainda não traz) e que, em produção, vem do responsável. O teste só confere que o código usa o que recebe.
+REGRAS_LEITURA = {
+    'nome_da_rede': {'INMET convencionais': INMET_C, 'INMET automáticas 2000-2025': INMET_A,
+                     'INMET automáticas 2026 até 30/11': INMET_A, 'ANA Hidroweb (pluviômetros)': ANA_C,
+                     'ANA telemétricas 2026': ANA_T, 'GHCN-Daily': GHCN_D},
+    'altura_do_anemômetro_da_ficha_m': {INMET_C: 10.0, INMET_A: 10.0},
+    'passo_da_ficha': {},
+    'ghcnd_q_flag': 'descartar',
+    'ghcnd_m_flag': 'descartar',             # [21/12/2026] item (d), ❌4: SÓ DE TESTE
+}
+
+
+def sha(caminho):
+    h = hashlib.sha256()
+    with open(caminho, 'rb') as f:
+        h.update(f.read())
+    return h.hexdigest()
+
+
+def u2(v, z):
+    """Eq. 47 da FAO-56: u2 = uz · 4,87 / ln(67,8 z − 5,42)."""
+    return v * 4.87 / math.log(67.8 * z - 5.42)
+
+
+# ------------------------------------------------------------------------------------------------ arquivos sintéticos
+def conv_csv():
+    cab = ['Nome: TESTE CONV', 'Codigo Estacao: 83997', 'Latitude: -30.5', 'Longitude: -53.25', 'Altitude: 120.5',
+           'Situacao: Operante', 'Data Inicial: 1961-01-01', 'Data Final: 2026-11-30',
+           'Periodicidade da Medicao: Diaria',
+           'Data Medicao;EVAPORACAO DO PICHE, DIARIA(mm);INSOLACAO TOTAL, DIARIO(h);PRECIPITACAO TOTAL, DIARIO(mm);'
+           'TEMPERATURA MAXIMA, DIARIA(°C);TEMPERATURA MEDIA COMPENSADA, DIARIA(°C);TEMPERATURA MINIMA, DIARIA(°C);'
+           'UMIDADE RELATIVA DO AR, MEDIA DIARIA(%);UMIDADE RELATIVA DO AR, MINIMA DIARIA(%);'
+           'VENTO, VELOCIDADE MEDIA DIARIA (m/s);']
+    lin = ['1961-01-01;null;8.5;12.3;30.1;24;18.2;75.5;null;2;',
+           '1961-01-02;1.2;null;0;null;23;17.9;null;null;null;',
+           '1961-01-03;null;null;null;null;null;null;null;null;null;']
+    return ('\n'.join(cab + lin) + '\n').encode('latin1')
+
+
+def auto_csv(formato_novo, horas):
+    """horas: lista de (data, hora, chuva, rad, tmax, tmin, ur, vento), '' = vazio; 19 colunas como no INMET."""
+    cab = ['REGIAO:;CO', 'UF:;DF', 'ESTACAO:;BRASILIA', 'CODIGO (WMO):;A001', 'LATITUDE:;-15,78944444',
+           'LONGITUDE:;-47,92583332', 'ALTITUDE:;1160,96', 'DATA DE FUNDACAO:;07/05/00',
+           'Data;Hora UTC;PRECIPITAÇÃO TOTAL, HORÁRIO (mm);PRESSAO ATMOSFERICA AO NIVEL DA ESTACAO, HORARIA (mB);'
+           'PRESSÃO ATMOSFERICA MAX.NA HORA ANT. (AUT) (mB);PRESSÃO ATMOSFERICA MIN. NA HORA ANT. (AUT) (mB);'
+           'RADIACAO GLOBAL (Kj/m²);TEMPERATURA DO AR - BULBO SECO, HORARIA (°C);TEMPERATURA DO PONTO DE ORVALHO (°C);'
+           'TEMPERATURA MÁXIMA NA HORA ANT. (AUT) (°C);TEMPERATURA MÍNIMA NA HORA ANT. (AUT) (°C);'
+           'TEMPERATURA ORVALHO MAX. NA HORA ANT. (AUT) (°C);TEMPERATURA ORVALHO MIN. NA HORA ANT. (AUT) (°C);'
+           'UMIDADE REL. MAX. NA HORA ANT. (AUT) (%);UMIDADE REL. MIN. NA HORA ANT. (AUT) (%);'
+           'UMIDADE RELATIVA DO AR, HORARIA (%);VENTO, DIREÇÃO HORARIA (gr) (° (gr));VENTO, RAJADA MAXIMA (m/s);'
+           'VENTO, VELOCIDADE HORARIA (m/s);']
+    out = []
+    for d, h, ch, rad, tmax, tmin, ur, ve in horas:
+        if formato_novo:
+            dt, hr = d.strftime('%Y/%m/%d'), f'{h:02d}00 UTC'
+        else:
+            dt, hr = d.isoformat(), f'{h:02d}:00'
+        f = lambda x: '' if x == '' else str(x).replace('.', ',')  # noqa: E731
+        col = [dt, hr, f(ch), '900,1', '', '', f(rad), '22,0', '15,0', f(tmax), f(tmin), '', '', '', '', f(ur), '90',
+               '5,0', f(ve)]
+        out.append(';'.join(col) + ';')
+    return ('\n'.join(cab + out) + '\n').encode('latin1')
+
+
+def horas_auto():
+    d29, d30, d31 = date(2000, 12, 29), date(2000, 12, 30), date(2000, 12, 31)
+    a = []
+    # 2000-12-30: só as horas 0 a 20 (21 horas); chuva 0; tmax = 20 + h; tmin = 10 + h; ur 50; vento 1; rad 1000 kJ de
+    # 10 a 20 UTC (11 horas), vazia nas outras
+    for h in range(21):
+        a.append((d30, h, 0.0, 1000 if 10 <= h <= 20 else '', 20.0 + h, 10.0 + h, 50, 1.0))
+    # 2000-12-31: 24 horas; chuva 1,0 de 0 a 11 UTC (vai para o dia 12–12 de 30/12) e 0,2 de 12 a 23 UTC; tmax 30 às
+    # 15 h e 25 nas outras; tmin 15 às 6 h e 20 nas outras; ur 60 nas horas pares e 80 nas ímpares, -9999 às 23 h;
+    # vento 4 às 0 h e 2 nas outras; rad 2000 kJ de 10 a 21 UTC (12 horas), vazia nas outras
+    for h in range(24):
+        a.append((d31, h, 1.0 if h < 12 else 0.2, 2000 if 10 <= h <= 21 else '', 30.0 if h == 15 else 25.0,
+                  15.0 if h == 6 else 20.0, -9999 if h == 23 else (60 if h % 2 == 0 else 80), 4.0 if h == 0 else 2.0))
+    b = []
+    d1 = date(2001, 1, 1)
+    # 2001-01-01 (outro ZIP, formato novo): 24 horas; chuva 0,5 de 0 a 11 UTC (vai para o dia 12–12 de 31/12) e 0 de
+    # 12 a 23 UTC; tmax 28,5; tmin 18,5; ur 90; vento 3; rad vazia
+    for h in range(24):
+        b.append((d1, h, 0.5 if h < 12 else 0.0, '', 28.5, 18.5, 90, 3.0))
+    return a, b, d29, d30, d31, d1
+
+
+def zip_com(caminho, nome_interno, conteudo):
+    with zipfile.ZipFile(caminho, 'w') as z:
+        z.writestr(nome_interno, conteudo)
+
+
+def montar_arquivos(raiz):
+    """Escreve os arquivos sintéticos em `raiz`, com os mesmos nomes da lista congelada, e devolve a mini lista."""
+    lista = []
+
+    def add(rede, pacote, arquivo, fonte):
+        cam = os.path.join(raiz, arquivo)
+        lista.append({'rede': rede, 'guardado_em': 'sintético', 'pacote': pacote, 'arquivo': arquivo,
+                      'bytes': str(os.path.getsize(cam)), 'sha256': sha(cam), 'fonte_do_sha256': fonte})
+
+    zip_com(os.path.join(raiz, 'INMET_BDMEP_convencionais.zip'), 'dados_83997_D_1961-01-01_2026-11-30.csv',
+            conv_csv())
+    add('INMET convencionais', '', 'INMET_BDMEP_convencionais.zip', 'manifesto_inmet.jsonl')
+    a, b, *_ = horas_auto()
+    zip_com(os.path.join(raiz, 'INMET_automaticas_2000.zip'),
+            '2000/INMET_CO_DF_A001_BRASILIA_07-05-2000_A_31-12-2000.CSV', auto_csv(False, a))
+    add('INMET automáticas 2000-2025', '', 'INMET_automaticas_2000.zip', 'manifesto_inmet.jsonl')
+    zip_com(os.path.join(raiz, 'INMET_automaticas_2001.zip'),
+            'INMET_CO_DF_A001_BRASILIA_01-01-2001_A_31-12-2001.CSV', auto_csv(True, b))
+    add('INMET automáticas 2000-2025', '', 'INMET_automaticas_2001.zip', 'manifesto_inmet.jsonl')
+    # Hidroweb (d17_postos.py l.86-155): val em décimos de mm (-1 = sem valor), st = status, de 01/01/1961 a 31/12/2026
+    dia0 = date(1961, 1, 1).toordinal()
+    n = date(2026, 12, 31).toordinal() - dia0 + 1
+    val, st = np.full(n, -1, np.int16), np.zeros(n, np.int8)
+    for d, v, s in ((date(1961, 1, 1), 123, 1), (date(1961, 1, 2), 0, 2), (date(1961, 1, 3), 10, 0),
+                    (date(2026, 11, 30), 55, 1)):
+        val[d.toordinal() - dia0], st[d.toordinal() - dia0] = v, s
+    os.makedirs(os.path.join(raiz, 'd17', 'postos'))
+    np.savez_compressed(os.path.join(raiz, 'd17', 'postos', '1036003.npz'), val=val, st=st,
+                        meses=np.array([[1961, 1, 2]], np.int16))
+    add('ANA Hidroweb (pluviômetros)', 'd17_2026-12-07.tar.gz', 'd17/postos/1036003.npz',
+        'pacotes_2026-12-07_arquivos.csv.gz')
+    os.makedirs(os.path.join(raiz, 'v19r', 'ana_t'))
+    with open(os.path.join(raiz, 'v19r', 'ana_lista.csv'), 'w', encoding='utf-8') as f:
+        f.write('codigo,nome,uf,regiao,lat,lon,alt,origem,operadora\n'
+                '00047008,POSTO X,PA,Norte,-1.2,-48.3,15.0,ANA,INMET\n'
+                '00048007,POSTO Y,AM,Norte,-3.1,-60.0,,ANA,CPRM\n')
+    add('ANA telemétricas 2026', 'v19r_2026-12-11.tar.gz', 'v19r/ana_lista.csv', 'pacotes_2026-12-11_arquivos.csv.gz')
+    with open(os.path.join(raiz, 'v19r', 'ana_t', '00047008.json'), 'w') as f:
+        json.dump({'2026-01-05': 3.4, '2026-01-06': 0.0}, f)
+    add('ANA telemétricas 2026', 'v19r_2026-12-11.tar.gz', 'v19r/ana_t/00047008.json',
+        'pacotes_2026-12-11_arquivos.csv.gz')
+    with open(os.path.join(raiz, 'v19r', 'ana_t', '00048007.json'), 'w') as f:
+        f.write('{}')
+    add('ANA telemétricas 2026', 'v19r_2026-12-11.tar.gz', 'v19r/ana_t/00048007.json',
+        'pacotes_2026-12-11_arquivos.csv.gz')
+    os.makedirs(os.path.join(raiz, 'ghcnd'))
+    with gzip.open(os.path.join(raiz, 'ghcnd', 'BR000047002.csv.gz'), 'wt') as f:
+        f.write('BR000047002,19610101,PRCP,123,,,X,\nBR000047002,19610101,TMAX,301,,,X,\n'
+                'BR000047002,19610101,TMIN,-12,,G,X,\nBR000047002,19610102,PRCP,-9999,,,X,\n'
+                'BR000047002,19610102,SNOW,0,,,X,\nBR000047002,19610102,TMIN,105,,,X,\n')
+    add('GHCN-Daily', '', 'ghcnd/BR000047002.csv.gz', 'sha256_redes_D39_20261220T225620Z.csv')
+    os.makedirs(os.path.join(raiz, 'sonda'))
+    with open(os.path.join(raiz, 'sonda', 'BRB_2004_SD.zip'), 'wb') as f:
+        f.write(b'qualquer')
+    add('SONDA', '', 'sonda/BRB_2004_SD.zip', 'sha256_redes_D39_20261220T225620Z.csv')
+    # inventário da Hidroweb (fora da lista congelada; pesquisa/dados/d17/inventario.csv, mesmo cabeçalho)
+    inv = os.path.join(raiz, 'fora', 'inventario.csv')
+    os.makedirs(os.path.dirname(inv))
+    with open(inv, 'w', encoding='utf-8') as f:
+        f.write('codigo,uf,regiao,lat,lon,responsavel,operadora,inicio,fim,candidato,col,lin\n'
+                '1036003,PARANÁ,Sul,-25.5,-52.1,COPEL,INMET,1970,,True,1,1\n'
+                '1036004,PARANÁ,Sul,-25.6,-52.2,ANA,ANA,1970,,True,1,1\n')
+    return lista, inv
+
+
+# ------------------------------------------------------------------------------------------------ esperado (à mão)
+def esperado_diario():
+    _, _, d29, d30, d31, d1 = horas_auto()
+    f10 = u2(1.0, 10.0)
+    E = {}
+
+    def e(est, rede, d, var, v, st=None, h=None):
+        E[(est, rede, d, var)] = (v, st, h)
+
+    # INMET convencional (data nominal do BDMEP; sem horas)
+    e('83997', INMET_C, date(1961, 1, 1), P, 12.3)
+    e('83997', INMET_C, date(1961, 1, 1), TX, 30.1)
+    e('83997', INMET_C, date(1961, 1, 1), TN, 18.2)
+    e('83997', INMET_C, date(1961, 1, 1), UR, 75.5)
+    e('83997', INMET_C, date(1961, 1, 1), VT, 2.0 * f10)
+    e('83997', INMET_C, date(1961, 1, 2), P, 0.0)
+    e('83997', INMET_C, date(1961, 1, 2), TN, 17.9)
+    # INMET automática: precipitação de 12 a 12 UTC (dia D = 12 UTC de D até 11 UTC de D+1)
+    e('A001', INMET_A, d29, P, 0.0, h=12)                    # 0 a 11 UTC de 30/12: 12 horas, chuva 0
+    e('A001', INMET_A, d30, P, 12 * 1.0, h=21)               # 12–20 UTC de 30/12 (9 h, 0) + 0–11 UTC de 31/12 (12 h, 1,0)
+    e('A001', INMET_A, d31, P, 12 * 0.2 + 12 * 0.5, h=24)    # 12–23 UTC de 31/12 (0,2) + 0–11 UTC de 01/01 (0,5), 2 ZIPs
+    e('A001', INMET_A, d1, P, 0.0, h=12)                     # 12–23 UTC de 01/01 (sem o dia seguinte)
+    # variáveis do ar, de 0 a 24 UTC
+    e('A001', INMET_A, d30, TX, 40.0, h=21)
+    e('A001', INMET_A, d30, TN, 10.0, h=21)
+    e('A001', INMET_A, d30, UR, 50.0, h=21)
+    e('A001', INMET_A, d30, VT, 1.0 * f10, h=21)
+    # [21/12/2026] Emenda da radiação: 30/12 sem a hora de 21 UTC → sem valor de radiação
+    e('A001', INMET_A, d31, TX, 30.0, h=24)
+    e('A001', INMET_A, d31, TN, 15.0, h=24)
+    e('A001', INMET_A, d31, UR, (12 * 60 + 11 * 80) / 23, h=23)
+    e('A001', INMET_A, d31, VT, (4.0 + 23 * 2.0) / 24 * f10, h=24)
+    e('A001', INMET_A, d31, RS, 12 * 2000 / 1000, h=24)      # [21/12/2026] 10–21 UTC com valor + 12 em branco = 0
+    e('A001', INMET_A, d1, TX, 28.5, h=24)
+    e('A001', INMET_A, d1, TN, 18.5, h=24)
+    e('A001', INMET_A, d1, UR, 90.0, h=24)
+    e('A001', INMET_A, d1, VT, 3.0 * f10, h=24)
+    # ANA convencional (status de cada dia, qualquer status)
+    e('1036003', ANA_C, date(1961, 1, 1), P, 12.3, st=1)
+    e('1036003', ANA_C, date(1961, 1, 2), P, 0.0, st=2)
+    e('1036003', ANA_C, date(1961, 1, 3), P, 1.0, st=0)
+    e('1036003', ANA_C, date(2026, 11, 30), P, 5.5, st=1)
+    # ANA telemétrica (dia presente no JSON)
+    e('00047008', ANA_T, date(2026, 1, 5), P, 3.4)
+    e('00047008', ANA_T, date(2026, 1, 6), P, 0.0)
+    # GHCN-Daily (décimos; TMIN com q_flag G descartado pela escolha SÓ DE TESTE; SNOW fora)
+    e('BR000047002', GHCN_D, date(1961, 1, 1), P, 12.3)
+    e('BR000047002', GHCN_D, date(1961, 1, 1), TX, 30.1)
+    e('BR000047002', GHCN_D, date(1961, 1, 2), TN, 10.5)
+    return E
+
+
+def esperado_vento():
+    _, _, d29, d30, d31, d1 = horas_auto()
+    return {('83997', INMET_C, date(1961, 1, 1)): 2.0,
+            ('A001', INMET_A, d30): 1.0, ('A001', INMET_A, d31): (4.0 + 23 * 2.0) / 24, ('A001', INMET_A, d1): 3.0}
+
+
+# ------------------------------------------------------------------------------------------------ casos
+FALHAS = []
+
+
+def confere(cond, msg):
+    if not cond:
+        raise AssertionError(msg)
+
+
+def perto(a, b, tol=1e-9):
+    return a is not None and b is not None and abs(float(a) - float(b)) <= tol
+
+
+def caso(nome):
+    def deco(fn):
+        def roda():
+            try:
+                fn()
+                print(f'  ok    {nome}')
+            except Exception as e:  # noqa: BLE001
+                FALHAS.append(nome)
+                print(f'  FALHA {nome}: {type(e).__name__}: {str(e)[:300]}')
+                if not isinstance(e, (AssertionError, NotImplementedError)):
+                    traceback.print_exc(limit=3)
+        roda.__name__ = fn.__name__
+        CASOS.append(roda)
+        return roda
+    return deco
+
+
+CASOS = []
+
+
+def preparar():
+    raiz = tempfile.mkdtemp(prefix='teste_leitura_d39_')
+    lista, inv = montar_arquivos(raiz)
+    return raiz, lista, inv
+
+
+def regras_leitura_com(inv, **mais):
+    rl = copy.deepcopy(REGRAS_LEITURA)
+    rl['cadastros_fora_da_lista'] = {ANA_C: {'caminho': inv, 'sha256': sha(inv)}}
+    rl.update(mais)
+    return rl
+
+
+def montar(lista, raiz, rl, **kw):
+    import leitura_d39 as L
+    return L.montar(lista, raiz, rl, regras=REGRAS, **kw)
+
+
+@caso('LC-1 lista congelada do repositório: 25.120 linhas, 7 colunas, 12 redes; cada rede lida ou listada como não lida')
+def lc1():
+    import leitura_d39 as L
+    lst = L.ler_lista(os.path.join(RAIZ_REPO, 'pesquisa', 'resultados_d39', 'LISTA_CONGELADA_FASE1_D39.csv.gz'))
+    confere(len(lst) == 25120, f'{len(lst)} linhas')
+    confere(set(lst[0]) == {'rede', 'guardado_em', 'pacote', 'arquivo', 'bytes', 'sha256', 'fonte_do_sha256'},
+            f'colunas {sorted(lst[0])}')
+    redes = {x['rede'] for x in lst}
+    confere(len(redes) == 12, f'{len(redes)} redes')
+    cob = L.cobertura(redes)
+    confere(set(cob) == redes, 'cobertura não cobre todas as redes')
+    for r in ('INMET convencionais', 'INMET automáticas 2000-2025', 'INMET automáticas 2026 até 30/11',
+              'ANA Hidroweb (pluviômetros)', 'ANA telemétricas 2026', 'GHCN-Daily'):
+        confere(cob[r] == 'lida', f'{r}: {cob[r]}')
+    for r in ('GHCNh', 'SONDA', 'BSRN', 'Torres LBA', 'BR-DWGD (estações)', 'NASA POWER'):
+        confere(cob[r] != 'lida' and cob[r], f'{r}: {cob[r]}')
+
+
+@caso('SHA-1 SHA-256 errado com ao_divergir="parar": ErroSHA256 antes de ler qualquer arquivo')
+def sha1():
+    import leitura_d39 as L
+    raiz, lista, inv = preparar()
+    try:
+        ruim = copy.deepcopy(lista)
+        ruim[-2]['sha256'] = '0' * 64                       # o GHCN-Daily (penúltimo)
+        lidos = []
+        orig = L.ler_arquivo
+
+        def espia(*a, **k):
+            lidos.append(a)
+            return orig(*a, **k)
+        L.ler_arquivo = espia
+        try:
+            montar(ruim, raiz, regras_leitura_com(inv))
+            confere(False, 'não levantou ErroSHA256')
+        except L.ErroSHA256 as e:
+            confere('BR000047002' in str(e), f'mensagem sem o arquivo: {e}')
+        finally:
+            L.ler_arquivo = orig
+        confere(lidos == [], f'{len(lidos)} arquivos lidos antes da recusa')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('SHA-2 SHA-256 errado com ao_divergir="registrar": só aquele arquivo recusado, com esperado e obtido; o resto lido')
+def sha2():
+    raiz, lista, inv = preparar()
+    try:
+        ruim = copy.deepcopy(lista)
+        k = next(i for i, x in enumerate(ruim) if x['arquivo'] == 'v19r/ana_t/00047008.json')
+        certo = ruim[k]['sha256']
+        ruim[k]['sha256'] = 'f' * 64
+        s = montar(ruim, raiz, regras_leitura_com(inv), ao_divergir='registrar')
+        rec = s['recusados']
+        confere(len(rec) == 1 and rec[0]['arquivo'] == 'v19r/ana_t/00047008.json', f'recusados {rec}')
+        confere(rec[0]['sha256_esperado'] == 'f' * 64 and rec[0]['sha256_obtido'] == certo, f'{rec[0]}')
+        confere(not any(l['rede'] == ANA_T for l in s['diario']), 'leu o arquivo recusado')
+        confere(any(l['rede'] == INMET_C for l in s['diario']), 'não leu os outros')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('SHA-3 arquivo ausente: recusado ("parar" levanta; "registrar" lista)')
+def sha3():
+    import leitura_d39 as L
+    raiz, lista, inv = preparar()
+    try:
+        os.remove(os.path.join(raiz, 'v19r', 'ana_t', '00048007.json'))
+        try:
+            montar(lista, raiz, regras_leitura_com(inv))
+            confere(False, 'não levantou')
+        except L.ErroSHA256:
+            pass
+        s = montar(lista, raiz, regras_leitura_com(inv), ao_divergir='registrar')
+        confere([r['arquivo'] for r in s['recusados']] == ['v19r/ana_t/00048007.json'], f'{s["recusados"]}')
+        confere(s['recusados'][0]['sha256_obtido'] is None, 'obtido deveria ser None')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('SHA-4 cadastro fora da lista com SHA-256 errado: recusado e a falta do cadastro listada; a série é lida')
+def sha4():
+    raiz, lista, inv = preparar()
+    try:
+        rl = regras_leitura_com(inv)
+        rl['cadastros_fora_da_lista'][ANA_C]['sha256'] = '1' * 64
+        s = montar(lista, raiz, rl, ao_divergir='registrar')
+        confere(any(r['arquivo'] == inv for r in s['recusados']), f'{s["recusados"]}')
+        confere(not any(c['rede'] == ANA_C for c in s['cadastro']), 'cadastro da ANA convencional montado')
+        confere(any(l['rede'] == ANA_C for l in s['diario']), 'série da ANA convencional não lida')
+        confere(any(d['rede'] == ANA_C and 'cadastro' in d['item'] for d in s['dependem_de_escolha']),
+                f'{s["dependem_de_escolha"]}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('DIA-1 diário (DE-1): o conjunto de linhas, valores, status e horas, igual ao esperado (nada a mais, nada a menos)')
+def dia1():
+    raiz, lista, inv = preparar()
+    try:
+        ent = copy.deepcopy(lista)
+        s = montar(ent, raiz, regras_leitura_com(inv))
+        confere(ent == lista, 'a lista de entrada foi alterada')
+        confere(s['recusados'] == [], f'{s["recusados"]}')
+        E = esperado_diario()
+        got = {}
+        for l in s['diario']:
+            confere(set(l) == {'estação', 'rede', 'data', 'variável', 'valor', 'status_ana', 'horas_com_dado'},
+                    f'colunas {sorted(l)}')
+            confere(type(l['data']) is date, f'data {l["data"]!r}')
+            k = (l['estação'], l['rede'], l['data'], l['variável'])
+            confere(k not in got, f'linha repetida {k}')
+            got[k] = (l['valor'], l['status_ana'], l['horas_com_dado'])
+        falta = sorted(set(E) - set(got), key=str)
+        sobra = sorted(set(got) - set(E), key=str)
+        confere(not falta and not sobra, f'faltam {falta[:5]}; sobram {sobra[:5]}')
+        for k, (v, st, h) in E.items():
+            gv, gst, gh = got[k]
+            confere(perto(gv, v, 1e-6), f'{k}: valor {gv} ≠ {v}')
+            confere(gst == st and gh == h, f'{k}: status/horas {gst}/{gh} ≠ {st}/{h}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('VEN-1 vento_medido (VM-1): velocidade medida antes da eq. 47 e altura do metadado da estação (vazia)')
+def ven1():
+    raiz, lista, inv = preparar()
+    try:
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        E = esperado_vento()
+        got = {}
+        for l in s['vento_medido']:
+            confere(set(l) == {'estação', 'rede', 'data', 'velocidade_medida', 'altura_m'}, f'colunas {sorted(l)}')
+            got[(l['estação'], l['rede'], l['data'])] = l
+        confere(set(got) == set(E), f'{sorted(got, key=str)}')
+        for k, v in E.items():
+            confere(perto(got[k]['velocidade_medida'], v, 1e-9), f'{k}: {got[k]}')
+            confere(got[k]['altura_m'] is None, f'{k}: altura {got[k]["altura_m"]}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('VEN-2 sem altura da estação nem da ficha (VC-4): fora da velocidade do vento a 2 m, mas no vento_medido')
+def ven2():
+    raiz, lista, inv = preparar()
+    try:
+        s = montar(lista, raiz, regras_leitura_com(inv, **{'altura_do_anemômetro_da_ficha_m': {INMET_C: 10.0}}))
+        confere(not any(l['rede'] == INMET_A and l['variável'] == VT for l in s['diario']), 'vento a 2 m da automática')
+        confere(any(l['rede'] == INMET_A for l in s['vento_medido']), 'vento medido da automática sumiu')
+        confere(any(l['rede'] == INMET_C and l['variável'] == VT for l in s['diario']), 'vento a 2 m da convencional')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('CAD-1 cadastro (IT-1 + CE-1 + guardada vazia + dias_com_valor_por_ano + altura_do_vento_m)')
+def cad1():
+    raiz, lista, inv = preparar()
+    try:
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        cad = {(c['rede'], c['estação']): c for c in s['cadastro']}
+        chaves = {'estação', 'rede', 'latitude', 'longitude', 'altitude', 'UF', 'região', 'trocas_de_metadado',
+                  'operadora', 'código_OMM', 'código_ICAO', 'guardada', 'dias_com_valor_por_ano', 'altura_do_vento_m'}
+        for c in s['cadastro']:
+            confere(set(c) == chaves, f'colunas {sorted(c)}')
+            confere(c['guardada'] is None and c['trocas_de_metadado'] == [], f'{c}')
+        confere(set(cad) == {(INMET_C, '83997'), (INMET_A, 'A001'), (ANA_C, '1036003'), (ANA_T, '00047008'),
+                             (ANA_T, '00048007')}, f'{sorted(cad)}')
+        a = cad[(INMET_A, 'A001')]
+        confere(perto(a['latitude'], -15.78944444) and perto(a['longitude'], -47.92583332)
+                and perto(a['altitude'], 1160.96), f'{a}')
+        confere(a['UF'] == 'DF' and a['região'] == CO and a['operadora'] == '' and a['código_OMM'] == ''
+                and a['código_ICAO'] == '' and a['altura_do_vento_m'] is None, f'{a}')
+        confere(a['dias_com_valor_por_ano'] == {P: {2000: 1}, TX: {2000: 1, 2001: 1}, TN: {2000: 1, 2001: 1},
+                                                 UR: {2000: 1, 2001: 1}, VT: {2000: 1, 2001: 1},
+                                                 RS: {2000: 1}},   # [21/12/2026] Emenda da radiação: 31/12 com 24 horas
+                f'{a["dias_com_valor_por_ano"]}')
+        c = cad[(INMET_C, '83997')]
+        confere(perto(c['latitude'], -30.5) and perto(c['longitude'], -53.25) and perto(c['altitude'], 120.5)
+                and c['UF'] is None, f'{c}')
+        confere(c['região'] == SU, f'RE-1 pela estação com UF mais próxima: {c["região"]}')   # mais perto: 1036003 (PR)
+        confere(c['dias_com_valor_por_ano'] == {P: {1961: 2}, TX: {1961: 1}, TN: {1961: 2}, UR: {1961: 1},
+                                                 VT: {1961: 1}}, f'{c["dias_com_valor_por_ano"]}')
+        h = cad[(ANA_C, '1036003')]
+        confere(h['UF'] == 'PARANÁ' and h['região'] == SU and h['operadora'] == 'INMET' and h['altitude'] is None
+                and perto(h['latitude'], -25.5), f'{h}')
+        confere(h['dias_com_valor_por_ano'] == {P: {1961: 3, 2026: 1}}, f'{h["dias_com_valor_por_ano"]}')
+        t = cad[(ANA_T, '00047008')]
+        confere(t['UF'] == 'PA' and t['região'] == NO and t['operadora'] == 'INMET' and perto(t['altitude'], 15.0), f'{t}')
+        confere(cad[(ANA_T, '00048007')]['dias_com_valor_por_ano'] == {} and cad[(ANA_T, '00048007')]['altitude'] is None,
+                f'{cad[(ANA_T, "00048007")]}')
+        confere(any(d['rede'] == GHCN_D and 'cadastro' in d['item'] for d in s['dependem_de_escolha']),
+                'falta do cadastro do GHCN-Daily não listada')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('FIC-1 fichas (FI-1): unidade do valor diário no arquivo e passo da ficha (vazio sem ficha)')
+def fic1():
+    raiz, lista, inv = preparar()
+    try:
+        rl = regras_leitura_com(inv, passo_da_ficha={(INMET_A, RS): 1.0})
+        s = montar(lista, raiz, rl)
+        f = {(x['rede'], x['variável']): (x['unidade'], x['passo']) for x in s['fichas']}
+        for x in s['fichas']:
+            confere(set(x) == {'rede', 'variável', 'unidade', 'passo'}, f'colunas {sorted(x)}')
+        confere(f[(INMET_A, RS)] == ('kJ m-2', 1.0), f'{f.get((INMET_A, RS))}')
+        confere(f[(INMET_C, P)] == ('mm', None) and f[(ANA_C, P)] == ('mm', None), f'{f}')
+        confere(f[(INMET_A, VT)] == ('m s-1', None), f'{f.get((INMET_A, VT))}')
+        confere(f[(GHCN_D, P)] == ('0,1 mm', None), f'{f.get((GHCN_D, P))}')
+        confere(set(r for r, _ in f) == {INMET_C, INMET_A, ANA_C, ANA_T, GHCN_D}, f'{sorted(f)}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('INS-1 insolação das convencionais (matéria-prima da AN-6), na data nominal')
+def ins1():
+    raiz, lista, inv = preparar()
+    try:
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        got = [(x['estação'], x['rede'], x['data'], x['insolação_h']) for x in s['insolação']]
+        confere(got == [('83997', INMET_C, date(1961, 1, 1), 8.5)], f'{got}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('DEP-1 sem a escolha da q_flag do GHCN-Daily: a rede não é lida e o ponto vai para dependem_de_escolha')
+def dep1():
+    raiz, lista, inv = preparar()
+    try:
+        rl = regras_leitura_com(inv)
+        del rl['ghcnd_q_flag']
+        s = montar(lista, raiz, rl)
+        confere(not any(l['rede'] == GHCN_D for l in s['diario']), 'leu o GHCN-Daily')
+        confere(any(n['arquivo'] == 'ghcnd/BR000047002.csv.gz' for n in s['não_lidos']), f'{s["não_lidos"]}')
+        confere(any('ghcnd_q_flag' in d['item'] for d in s['dependem_de_escolha']), f'{s["dependem_de_escolha"]}')
+        rl['ghcnd_q_flag'] = 'manter'
+        s = montar(lista, raiz, rl)
+        confere(any(l['rede'] == GHCN_D and l['variável'] == TN and l['data'] == date(1961, 1, 1)
+                    and perto(l['valor'], -1.2) for l in s['diario']), 'q_flag "manter" não manteve o TMIN')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('DEP-2 rede sem nome no regras_leitura e rede sem leitor (SONDA): não lidas, com o motivo; nada inventado')
+def dep2():
+    raiz, lista, inv = preparar()
+    try:
+        rl = regras_leitura_com(inv)
+        del rl['nome_da_rede']['ANA telemétricas 2026']
+        s = montar(lista, raiz, rl)
+        nl = {n['arquivo']: n['motivo'] for n in s['não_lidos']}
+        confere('sonda/BRB_2004_SD.zip' in nl and nl['sonda/BRB_2004_SD.zip'], f'{nl}')
+        confere('v19r/ana_t/00047008.json' in nl, f'{nl}')
+        confere(not any(l['rede'] == ANA_T for l in s['diario']), 'leu a rede sem nome')
+        lid = {x['arquivo'] for x in s['lidos']}
+        confere('INMET_BDMEP_convencionais.zip' in lid and 'sonda/BRB_2004_SD.zip' not in lid, f'{lid}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('ENC-1 a saída entra em duplicatas() sem erro (diário, cadastro, fichas e vento_medido montados)')
+def enc1():
+    import duplicatas_d39 as D
+    raiz, lista, inv = preparar()
+    try:
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        rd = {'duplicatas': {'distância_máxima_km': 1.0, 'dias_em_comum_mínimo': 365, 'fração_de_idênticos_mínima': 0.99,
+                             'r_mínimo_só_precipitação': 0.99,
+                             'tolerância_de_idêntico': {P: 0.05, TX: 0.05, TN: 0.05, UR: 0.5, VT: 0.05},
+                             'folga_de_arredondamento': 1e-6, 'texto_da_operadora_INMET': 'INMET',
+                             'pares_da_escolha_3': [], 'redes_do_INMET': [INMET_C, INMET_A],
+                             'redes_da_ANA': [ANA_C, ANA_T], 'redes_do_GHCN': [GHCN_D, 'GHCNh'],
+                             'faixas_informativas_km': [5.0, 10.0], 'fator_para_MJ_m2_d': {'kJ m-2': 0.001, 'MJ m-2': 1.0}},
+              'raio_da_terra_km': 6371.0, 'horas_mínimas_do_dia': 22}
+        out = D.duplicatas(s['diario'], s['cadastro'], s['fichas'], s['vento_medido'], rd)
+        out = out if isinstance(out, dict) else dict(zip(('séries_retiradas', 'pareamento', 'contagens'), out))
+        confere(out['séries_retiradas'] == [] and out['pareamento'] == [], f'{out}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+# ------------------------------------------------------------------------------------------------ [21/12/2026] item (d)
+def regrava(raiz, lista, arquivo, conteudo):
+    """Troca o conteúdo de um arquivo da mini lista e atualiza o SHA-256 e os bytes da linha."""
+    cam = os.path.join(raiz, arquivo)
+    with open(cam, 'wb') as f:
+        f.write(conteudo)
+    for l in lista:
+        if l['arquivo'] == arquivo:
+            l['sha256'], l['bytes'] = sha(cam), str(os.path.getsize(cam))
+
+
+def acrescenta(raiz, lista, rede, arquivo, conteudo):
+    cam = os.path.join(raiz, arquivo)
+    with open(cam, 'wb') as f:
+        f.write(conteudo)
+    lista.append({'rede': rede, 'guardado_em': 'sintético', 'pacote': '', 'arquivo': arquivo,
+                  'bytes': str(os.path.getsize(cam)), 'sha256': sha(cam), 'fonte_do_sha256': 'sintético'})
+
+
+def zip_bytes(membros):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, 'w') as z:
+        for nome, conteudo in membros:
+            z.writestr(nome, conteudo)
+    return b.getvalue()
+
+
+def diario_de(s):
+    got = {}
+    for l in s['diario']:
+        k = (l['estação'], l['rede'], l['data'], l['variável'])
+        confere(k not in got, f'linha repetida {k}')
+        got[k] = (l['valor'], l['status_ana'], l['horas_com_dado'])
+    return got
+
+
+def confere_diario(got, E):
+    falta = sorted(set(E) - set(got), key=str)
+    sobra = sorted(set(got) - set(E), key=str)
+    confere(not falta and not sobra, f'faltam {falta[:6]}; sobram {sobra[:6]}')
+    for k, (v, st, h) in E.items():
+        gv, gst, gh = got[k]
+        confere(perto(gv, v, 1e-6), f'{k}: valor {gv} ≠ {v}')
+        confere(gst == st and gh == h, f'{k}: status/horas {gst}/{gh} ≠ {st}/{h}')
+
+
+BDMEP = 'INMET_BDMEP_convencionais.zip'
+AUTO01 = 'INMET_automaticas_2001.zip'
+NOME01 = 'INMET_CO_DF_A001_BRASILIA_01-01-2001_A_31-12-2001.CSV'
+CSV_RUIM_BDMEP = ('Nome: RUIM\nCodigo Estacao: 83998\nLatitude: -10\nLongitude: -50\n'
+                  'sem a linha do cabeçalho dos dados\n1961-01-01;1;2;3;\n').encode('latin1')
+
+
+@caso('LEI-1 (❌1) CSV ruim no meio do ZIP do BDMEP: nada do ZIP no diário, no cadastro, no vento nem na insolação; '
+      'o ZIP sai em não_lidos com o motivo')
+def lei1():
+    raiz, lista, inv = preparar()
+    try:
+        bom = conv_csv()
+        outro = bom.replace(b'Codigo Estacao: 83997', b'Codigo Estacao: 83999')
+        regrava(raiz, lista, BDMEP, zip_bytes([('dados_83997_D_1961-01-01_2026-11-30.csv', bom),
+                                               ('dados_83998_D_1961-01-01_2026-11-30.csv', CSV_RUIM_BDMEP),
+                                               ('dados_83999_D_1961-01-01_2026-11-30.csv', outro)]))
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        nl = {n['arquivo']: n['motivo'] for n in s['não_lidos']}
+        confere(BDMEP in nl and nl[BDMEP], f'ZIP fora de não_lidos: {nl}')
+        confere(BDMEP not in {x['arquivo'] for x in s['lidos']}, 'ZIP em lidos')
+        confere(not any(l['rede'] == INMET_C for l in s['diario']), 'dado do ZIP ficou no diário')
+        confere(not any(c['rede'] == INMET_C for c in s['cadastro']), 'estação do ZIP ficou no cadastro')
+        confere(not any(l['rede'] == INMET_C for l in s['vento_medido']), 'vento do ZIP ficou')
+        confere(not any(l['rede'] == INMET_C for l in s['insolação']), 'insolação do ZIP ficou')
+        confere_diario(diario_de(s), {k: v for k, v in esperado_diario().items() if k[1] != INMET_C})
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('LEI-2 (❌1) CSV ruim no meio de um ZIP anual das automáticas: nada do ZIP no diário, inclusive na '
+      'precipitação de 12 a 12 UTC; o ZIP sai em não_lidos')
+def lei2():
+    raiz, lista, inv = preparar()
+    try:
+        _, b, d29, d30, d31, d1 = horas_auto()
+        ruim = 'REGIAO:;CO\nUF:;DF\nESTACAO:;OUTRA\nCODIGO (WMO):;A002\n'.encode('latin1')
+        regrava(raiz, lista, AUTO01, zip_bytes([(NOME01, auto_csv(True, b)),
+                                                ('INMET_CO_DF_A002_OUTRA_01-01-2001_A_31-12-2001.CSV', ruim)]))
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        nl = {n['arquivo']: n['motivo'] for n in s['não_lidos']}
+        confere(AUTO01 in nl and nl[AUTO01], f'ZIP fora de não_lidos: {nl}')
+        E = {k: v for k, v in esperado_diario().items() if not (k[1] == INMET_A and k[2] == d1)}
+        E[('A001', INMET_A, d31, P)] = (12 * 0.2, None, 12)        # só 12–23 UTC de 31/12, do ZIP de 2000
+        confere_diario(diario_de(s), E)
+        confere(not any(l['rede'] == INMET_A and l['data'] == d1 for l in s['vento_medido']), 'vento do ZIP ficou')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('LEI-3 (❌2) ZIP anual repetido com as mesmas horas e os mesmos valores: conta uma vez em todas as '
+      'variáveis, inclusive na precipitação de 12 a 12 UTC')
+def lei3():
+    raiz, lista, inv = preparar()
+    try:
+        _, b, *_ = horas_auto()
+        acrescenta(raiz, lista, 'INMET automáticas 2000-2025', 'INMET_automaticas_2001_copia.zip',
+                   zip_bytes([(NOME01, auto_csv(True, b))]))
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        confere('INMET_automaticas_2001_copia.zip' in {x['arquivo'] for x in s['lidos']}, 'cópia não lida')
+        confere_diario(diario_de(s), esperado_diario())
+        Ev = esperado_vento()
+        gv = {(l['estação'], l['rede'], l['data']): l['velocidade_medida'] for l in s['vento_medido']}
+        confere(set(gv) == set(Ev) and all(perto(gv[k], v) for k, v in Ev.items()), f'{gv}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('LEI-4 (❌2) a mesma hora em dois ZIPs com valores diferentes: a hora sai sem dado em todas as variáveis; o '
+      'resto do dia fica, inclusive na precipitação de 12 a 12 UTC')
+def lei4():
+    raiz, lista, inv = preparar()
+    try:
+        _, b, d29, d30, d31, d1 = horas_auto()
+        b2 = [(d, h, (0.7 if h == 5 else ch), rad, tx, tn, ur, ve) for d, h, ch, rad, tx, tn, ur, ve in b]
+        acrescenta(raiz, lista, 'INMET automáticas 2000-2025', 'INMET_automaticas_2001_outra.zip',
+                   zip_bytes([(NOME01, auto_csv(True, b2))]))
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        E = esperado_diario()
+        f10 = u2(1.0, 10.0)
+        E[('A001', INMET_A, d31, P)] = (12 * 0.2 + 11 * 0.5, None, 23)   # 5 UTC de 01/01 fora
+        E[('A001', INMET_A, d1, TX)] = (28.5, None, 23)
+        E[('A001', INMET_A, d1, TN)] = (18.5, None, 23)
+        E[('A001', INMET_A, d1, UR)] = (90.0, None, 23)
+        E[('A001', INMET_A, d1, VT)] = (3.0 * f10, None, 23)
+        confere_diario(diario_de(s), E)
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('LEI-5 (❌3) latitude diferente no ZIP de 2001: trocas_de_metadado = [(data do primeiro arquivo com o '
+      'metadado novo, o que mudou)]')
+def lei5():
+    raiz, lista, inv = preparar()
+    try:
+        _, b, d29, d30, d31, d1 = horas_auto()
+        novo = auto_csv(True, b).replace(b'LATITUDE:;-15,78944444', b'LATITUDE:;-15,80000000')
+        confere(novo != auto_csv(True, b), 'troca da latitude não aplicada no arquivo sintético')
+        regrava(raiz, lista, AUTO01, zip_bytes([(NOME01, novo)]))
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        cad = {(c['rede'], c['estação']): c for c in s['cadastro']}
+        t = cad[(INMET_A, 'A001')]['trocas_de_metadado']
+        confere(isinstance(t, list) and len(t) == 1, f'trocas {t}')
+        confere(len(t[0]) == 2 and t[0][0] == d1 and type(t[0][0]) is date, f'data da troca {t}')
+        confere(isinstance(t[0][1], str) and 'latitude' in t[0][1].lower(), f'o que mudou {t}')
+        confere(cad[(INMET_C, '83997')]['trocas_de_metadado'] == [], 'troca inventada no BDMEP')
+        confere_diario(diario_de(s), esperado_diario())
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('LEI-6 (❌4) m_flag do GHCN-Daily: sem "ghcnd_m_flag" a rede não é lida e o ponto vai para '
+      'dependem_de_escolha; "descartar" tira e "manter" mantém os valores com m_flag')
+def lei6():
+    raiz, lista, inv = preparar()
+    try:
+        arq = 'ghcnd/BR000047002.csv.gz'
+        txt = ('BR000047002,19610101,PRCP,123,,,X,\nBR000047002,19610101,TMAX,301,,,X,\n'
+               'BR000047002,19610101,TMIN,-12,,G,X,\nBR000047002,19610102,PRCP,-9999,,,X,\n'
+               'BR000047002,19610102,SNOW,0,,,X,\nBR000047002,19610102,TMIN,105,,,X,\n'
+               'BR000047002,19610103,PRCP,0,P,,X,\nBR000047002,19610104,TMAX,250,L,,X,\n')
+        regrava(raiz, lista, arq, gzip.compress(txt.encode('utf-8'), mtime=0))
+        base = {k: v for k, v in esperado_diario().items() if k[1] == GHCN_D}
+        rl = regras_leitura_com(inv)
+        del rl['ghcnd_m_flag']
+        s = montar(lista, raiz, rl)
+        nl = {n['arquivo']: n['motivo'] for n in s['não_lidos']}
+        confere(arq in nl and 'ghcnd_m_flag' in nl[arq], f'não_lidos {nl}')
+        confere(any('ghcnd_m_flag' in d['item'] for d in s['dependem_de_escolha']), f'{s["dependem_de_escolha"]}')
+        confere(not any(l['rede'] == GHCN_D for l in s['diario']), 'leu o GHCN-Daily sem a escolha do m_flag')
+        s = montar(lista, raiz, regras_leitura_com(inv, ghcnd_m_flag='descartar'))
+        confere_diario({k: v for k, v in diario_de(s).items() if k[1] == GHCN_D}, base)
+        s = montar(lista, raiz, regras_leitura_com(inv, ghcnd_m_flag='manter'))
+        E = dict(base)
+        E[('BR000047002', GHCN_D, date(1961, 1, 3), P)] = (0.0, None, None)
+        E[('BR000047002', GHCN_D, date(1961, 1, 4), TX)] = (25.0, None, None)
+        confere_diario({k: v for k, v in diario_de(s).items() if k[1] == GHCN_D}, E)
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('LEI-7 (⚠) CSV do BDMEP fora do padrão dados_*_D_*.csv: vai para avisos e não derruba o ZIP')
+def lei7():
+    raiz, lista, inv = preparar()
+    try:
+        regrava(raiz, lista, BDMEP, zip_bytes([('dados_83997_D_1961-01-01_2026-11-30.csv', conv_csv()),
+                                               ('leiame.csv', 'texto qualquer;sem dados\n'.encode('latin1'))]))
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        confere(BDMEP in {x['arquivo'] for x in s['lidos']}, f'ZIP não lido: {s["não_lidos"]}')
+        confere(BDMEP not in {n['arquivo'] for n in s['não_lidos']}, 'ZIP em não_lidos')
+        confere(any('leiame.csv' in a for a in s['avisos']), f'avisos {s["avisos"]}')
+        confere_diario(diario_de(s), esperado_diario())
+    finally:
+        shutil.rmtree(raiz)
+
+
+# ------------------------------------------------------------------------------------------------ [21/12/2026] item (2)
+AUTO00 = 'INMET_automaticas_2000.zip'
+NOME00 = '2000/INMET_CO_DF_A001_BRASILIA_07-05-2000_A_31-12-2000.CSV'
+
+
+@caso('RAD-1 (Emenda da radiação) dia com as 12 horas de 10 a 21 UTC com valor e as outras em branco: soma, '
+      'horas_com_dado = 24, aviso com 12 horas contadas como 0; dia sem uma hora de 10–21 UTC fica sem valor; o '
+      'ponto da radiação saiu de dependem_de_escolha')
+def rad1():
+    raiz, lista, inv = preparar()
+    try:
+        _, _, d29, d30, d31, d1 = horas_auto()
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        g = diario_de(s)
+        confere(('A001', INMET_A, d31, RS) in g, 'sem a radiação de 31/12')
+        v, st, h = g[('A001', INMET_A, d31, RS)]
+        confere(perto(v, 24.0) and h == 24, f'radiação de 31/12: {v} com {h} horas')
+        confere(('A001', INMET_A, d30, RS) not in g, '30/12 (sem a hora de 21 UTC) saiu com radiação')
+        confere(('A001', INMET_A, d1, RS) not in g, '01/01 (radiação vazia) saiu com radiação')
+        av = [a for a in s['avisos'] if 'Emenda da radiação' in a]
+        confere(len(av) == 1 and 'A001' in av[0] and '12 horas' in av[0] and '1 dia' in av[0], f'avisos {av}')
+        confere(not any('radiação solar das automáticas' in d['item'] for d in s['dependem_de_escolha']),
+                f'{s["dependem_de_escolha"]}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('RAD-2 (Emenda da radiação) radiação em branco às 15 UTC de 31/12: o dia sai sem radiação; as outras '
+      'variáveis do dia ficam')
+def rad2():
+    raiz, lista, inv = preparar()
+    try:
+        a, _, d29, d30, d31, d1 = horas_auto()
+        a2 = [(d, h, ch, ('' if (d == d31 and h == 15) else rad), tx, tn, ur, ve) for d, h, ch, rad, tx, tn, ur, ve in a]
+        regrava(raiz, lista, AUTO00, zip_bytes([(NOME00, auto_csv(False, a2))]))
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        E = esperado_diario()
+        del E[('A001', INMET_A, d31, RS)]
+        confere_diario(diario_de(s), E)
+        confere(not any('Emenda da radiação' in a for a in s['avisos']), f'{s["avisos"]}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('RAD-3 (Emenda da radiação) 31/12 sem a linha das 23 UTC: a radiação fica (24,0, horas_com_dado = 24); o '
+      'aviso separa 11 horas em branco e 1 sem linha')
+def rad3():
+    raiz, lista, inv = preparar()
+    try:
+        a, _, d29, d30, d31, d1 = horas_auto()
+        a2 = [x for x in a if not (x[0] == d31 and x[1] == 23)]
+        regrava(raiz, lista, AUTO00, zip_bytes([(NOME00, auto_csv(False, a2))]))
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        g = diario_de(s)
+        confere(('A001', INMET_A, d31, RS) in g, 'sem a radiação de 31/12')
+        v, st, h = g[('A001', INMET_A, d31, RS)]
+        confere(perto(v, 24.0) and h == 24, f'radiação de 31/12: {v} com {h} horas')
+        av = [a for a in s['avisos'] if 'Emenda da radiação' in a]
+        confere(len(av) == 1 and '12 horas' in av[0] and '11 em branco' in av[0] and '1 sem linha' in av[0],
+                f'avisos {av}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('ESC-1 escolhas registradas (68f942a): regras_leitura_registradas() traz os nomes das redes (4), q_flag e '
+      'm_flag "descartar" (7, 8); com elas a leitura lê as 5 redes; código OMM e ICAO vazios (11) e fora de '
+      'dependem_de_escolha')
+def esc1():
+    import leitura_d39 as L
+    r = L.regras_leitura_registradas()
+    confere(r['nome_da_rede'] == {'INMET convencionais': 'INMET convencional',
+                                  'INMET automáticas 2000-2025': 'INMET automática',
+                                  'INMET automáticas 2026 até 30/11': 'INMET automática',
+                                  'ANA Hidroweb (pluviômetros)': 'ANA convencional',
+                                  'ANA telemétricas 2026': 'ANA telemétrica',
+                                  'GHCN-Daily': 'GHCN-Daily'}, f'nome_da_rede {r["nome_da_rede"]}')
+    confere(r['ghcnd_q_flag'] == 'descartar' and r['ghcnd_m_flag'] == 'descartar', f'{r}')
+    r['nome_da_rede'].clear()
+    confere(L.regras_leitura_registradas()['nome_da_rede'], 'a cópia devolvida não é independente')
+    raiz, lista, inv = preparar()
+    try:
+        rl = L.regras_leitura_registradas()
+        rl['altura_do_anemômetro_da_ficha_m'] = dict(REGRAS_LEITURA['altura_do_anemômetro_da_ficha_m'])
+        rl['passo_da_ficha'] = {}
+        rl['cadastros_fora_da_lista'] = {ANA_C: {'caminho': inv, 'sha256': sha(inv)}}
+        s = montar(lista, raiz, rl)
+        confere({l['rede'] for l in s['diario']} == {INMET_C, INMET_A, ANA_C, ANA_T, GHCN_D},
+                f'redes {sorted({l["rede"] for l in s["diario"]})}')
+        confere_diario(diario_de(s), esperado_diario())
+        confere(all(c['código_OMM'] == '' and c['código_ICAO'] == '' for c in s['cadastro']), 'OMM/ICAO não vazios')
+        confere(not any('código_OMM' in d['item'] for d in s['dependem_de_escolha']), f'{s["dependem_de_escolha"]}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+def main():
+    print('teste_leitura_d39: casos sintéticos')
+    for c in CASOS:
+        c()
+    print(f'{len(CASOS) - len(FALHAS)} de {len(CASOS)} casos passaram')
+    sys.exit(1 if FALHAS else 0)
+
+
+if __name__ == '__main__':
+    main()
