@@ -203,3 +203,13 @@ Só a parte com número já fixado, na precipitação diária das quatro redes j
 | ANA convencional (Hidroweb) | `pesquisa/dados/d17/inventario.csv` | 1.659.759 | 20.848 (cabeçalho e 20.847 postos) | `8dd8750244238e16fa71d6cdbfb87743ebb83a265edc2c311660ca3a0c72f680` | este repositório, commit 0741651 (17/12/2026) |
 
 Colunas: código, UF, região, latitude, longitude, responsável, operadora, início, fim, candidato, coluna e linha; sem altitude (§1.3). A lista congelada (§5) não muda.
+
+## 7. Cadastro do GHCN-Daily e divisa do país: arquivos baixados pelo Colab (21/12/2026)
+Baixados pelo responsável numa célula do Colab (item (G) do bloco aprovado em 21/12/2026 20:37:43 UTC), porque a rede desta sessão recusa `www.ncei.noaa.gov` e `geoftp.ibge.gov.br`. Guardados no Drive da conta do Colab do responsável, pasta `MyDrive/SAB_downloads_D39`; não estão no repositório nem na lista congelada (§5), que não muda. O uso de cada um (cadastro do GHCN-Daily na leitura, escolha 6; divisa do país no §2b.2, escolha 18) segue com "pode" próprio.
+
+| Arquivo | Endereço | Bytes | SHA-256 | Conteúdo | Baixado em |
+|---|---|---|---|---|---|
+| `ghcnd-stations.txt` (NOAA, lista de estações do GHCN-Daily) | https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt | 11.441.526 | `c0269123866a93632092b211a78aa8263a48ebcf8636e361b80351d1b6822056` | 133.041 linhas | 21/12/2026 20:55 UTC |
+| `BR_Pais_2024.zip` (IBGE, malha do país de 2024) | https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2024/Brasil/BR_Pais_2024.zip | 7.000.265 | `e84c4d4ab199e646b5a180e0f5b7a991fe4c3d424dff8ae3dcf4495992c128d5` | membros: `BR_Pais_2024.cpg` (5 bytes), `.dbf` (121), `.prj` (151), `.shp` (9.676.932), `.shx` (108) | 21/12/2026 20:55 UTC |
+
+Fonte destes números: o RESUMO da célula, colado pelo responsável na conversa em 21/12/2026 20:56:45 UTC (17h56 de Brasília). Os arquivos não foram abertos nesta sessão.
