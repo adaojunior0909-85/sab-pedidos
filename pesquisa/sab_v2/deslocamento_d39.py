@@ -1,0 +1,257 @@
+"""Deslocamento por estação do D39 na precipitação (escolha 2, DS-1): da convenção de cada rede à correção por trecho.
+
+[21/12/2026] Item (2) da autorização do responsável de 21/12/2026 21:46:23 UTC: "DS-1: só na precipitação, com a tabela
+rede × deslocamento; registro e diário". Escrito depois do teste pesquisa/sab_v2/teste_deslocamento_d39.py (9 casos,
+rodado antes contra a função vazia).
+
+Protocolo (PROTOCOLO_D39_GRADE_PROPRIA.md):
+  - escolha 2 (l.389-391): cada rede com o deslocamento da sua convenção documentada; uma estação só é corrigida com
+    ≥ 2 vizinhas de outra rede, o deslocamento alternativo vencendo em todas e o IC 95% da diferença de r excluindo 0;
+    por trecho;
+  - DS-1 (l.392-396): alternativas −1 e +1 dia; trecho = cada parte da série entre trocas registradas no metadado (sem
+    troca, a série inteira); por vizinha de outra rede com ≥ 365 dias em comum no trecho, em ≥ 2 anos civis, IC 95%
+    percentil de 2.000 sorteios dos anos civis com a semente 20261217 (SE-1); corrige para a alternativa com o IC
+    inteiro acima de 0 em todas as vizinhas válidas, com ≥ 2; com menos de 2, fica o deslocamento da rede; alternativas
+    opostas tiram o trecho com o código "defasagem";
+  - "Notas datadas de 21/12/2026 sobre a DS-1" (fim do protocolo): item 1, só na precipitação (as variáveis do ar
+    seguem a escolha 1, sem deslocamento); item 2, a tabela rede × deslocamento (rede sem documento: 0 e aviso);
+    item 3, as telemétricas da ANA com 0 e aviso, corrigidas pela própria DS-1.
+Cada número vem do `regras` (IT-1, l.547-550): regras['deslocamento'] ('tabela' {rede: deslocamento} ou {rede:
+{'deslocamento', 'aviso'}}, [21/12/2026, depois da 1ª revisão] para as linhas com aviso do item 2 das notas, 'alternativas',
+'dias_em_comum_mínimos', 'anos_civis_mínimos', 'vizinhas_mínimas', 'sorteios', 'nível_do_ic', 'semente', 'raio_km',
+'distância_mínima_km', 'máximo_de_vizinhas') e regras['raio_da_terra_km']; nada embutido.
+
+Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
+  ⚠ quais vizinhas: a DS-1 não diz o raio nem quantas; aqui vêm do `regras` ('raio_km', 'distância_mínima_km',
+    'máximo_de_vizinhas'): de outra rede, a mais de 'distância_mínima_km' e até 'raio_km' (haversine com o raio do
+    `regras`), da mais próxima à mais distante (empate pela OC-1), até 'máximo_de_vizinhas' válidas. OS VALORES
+    PRECISAM SER FIXADOS PELO RESPONSÁVEL antes da rodada; o teste usa os da CV-1 na precipitação diária (7 a ≤ 75 km,
+    sem as a ≤ 1 km; l.494-496), só como teste.
+  ⚠ "deslocamento k": o valor lançado na data L vai para a data L + k; as alternativas são as da rede ± 1 dia; a
+    vizinha entra com o deslocamento da rede dela e com a série inteira (sem os trechos dela).
+  ⚠ dias em comum: os ≥ 365 dias e os ≥ 2 anos civis contam as datas em que a estação (com o deslocamento da rede) e
+    a vizinha têm valor no trecho; a diferença de r de cada alternativa usa as datas em que a vizinha, a estação com o
+    deslocamento da rede e a estação com a alternativa têm valor; os anos civis sorteados são os dessas datas.
+  ⚠ [21/12/2026, depois da 1ª revisão] 'máximo_de_vizinhas' None = todas as vizinhas válidas (a DS-1 diz "todas");
+    'distância_mínima_km' 0 deixa entrar a vizinha a 0 km.
+  ⚠ decisão do trecho: com ≥ 2 vizinhas válidas, corrige quando uma só alternativa tem o IC inteiro acima de 0 em
+    todas; sai como "defasagem" quando as vizinhas apontam alternativas diferentes, cada uma com o IC inteiro acima de 0
+    (o "alternativas opostas" da DS-1, como no rascunho, RASCUNHO_EMENDA3_D39.md (P10)); se só algumas vizinhas apontam
+    a mesma alternativa, fica o deslocamento da rede; o caso que o texto não cobre, todas as vizinhas com as duas
+    alternativas acima de 0, sai como "defasagem".
+  ⚠ nos sorteios, o r sai das somas por ano civil (n, Σx, Σy, Σx², Σy², Σxy), que dão o mesmo r dos pares
+    sorteados a menos do arredondamento; variância ≤ 10⁻¹² da soma dos quadrados conta como 0 (r indefinido).
+  ⚠ r de Pearson; vizinha com r indefinido (variância 0) na amostra inteira não vale; sorteio com r indefinido não
+    entra no percentil (contado no aviso); IC percentil linear entre os sorteios ordenados, como limites_d39._percentil.
+  ⚠ trecho pelas trocas de metadado da própria estação, nas datas lançadas (antes do deslocamento); troca = data do
+    primeiro dia com o metadado novo.
+  ⚠ sorteios: random.Random(semente) novo por estação × trecho × vizinha × alternativa, na ordem (rede, código) pela
+    OC-1, para que o resultado não dependa da ordem da entrada.
+  ⚠ só a precipitação muda; as linhas das outras variáveis saem iguais e na mesma ordem.
+Só a biblioteca padrão. Sem Earth Engine, sem rede, sem gravar nada. A função não muda a entrada.
+"""
+import math
+import random
+from datetime import timedelta
+
+PRECIPITACAO = 'precipitação'
+
+
+def _sem_dado(v):
+    return v is None or (isinstance(v, float) and math.isnan(v))
+
+
+def _oc1(c):
+    return tuple(str(x).encode('utf-8') for x in c)
+
+
+def _haversine(a, b, raio):
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * raio * math.asin(min(1.0, math.sqrt(h)))
+
+
+def _percentil(xs, q):
+    s = sorted(xs)
+    if len(s) == 1:
+        return s[0]
+    h = (len(s) - 1) * q
+    i = int(math.floor(h))
+    if i + 1 >= len(s):
+        return s[-1]
+    return s[i] + (h - i) * (s[i + 1] - s[i])
+
+
+def _r(pares):
+    n = len(pares)
+    if n < 2:
+        return None
+    mx = math.fsum(p[0] for p in pares) / n
+    my = math.fsum(p[1] for p in pares) / n
+    sxx = math.fsum((p[0] - mx) ** 2 for p in pares)
+    syy = math.fsum((p[1] - my) ** 2 for p in pares)
+    if sxx == 0 or syy == 0:
+        return None
+    return math.fsum((p[0] - mx) * (p[1] - my) for p in pares) / math.sqrt(sxx * syy)
+
+
+def _somas(pares):
+    """Somas de um conjunto de pares (x, y): n, Σx, Σy, Σx², Σy², Σxy."""
+    n = len(pares)
+    return [n, math.fsum(p[0] for p in pares), math.fsum(p[1] for p in pares), math.fsum(p[0] * p[0] for p in pares),
+            math.fsum(p[1] * p[1] for p in pares), math.fsum(p[0] * p[1] for p in pares)]
+
+
+def _r_somas(sm):
+    """r de Pearson a partir das somas (mesmo valor que o r dos pares, a menos do arredondamento)."""
+    n, sx, sy, sxx, syy, sxy = sm
+    if n < 2:
+        return None
+    vx, vy = sxx - sx * sx / n, syy - sy * sy / n
+    if vx <= 1e-12 * max(1.0, sxx) or vy <= 1e-12 * max(1.0, syy):
+        return None
+    return (sxy - sx * sy / n) / math.sqrt(vx * vy)
+
+
+def deslocamento(diario, cadastro, regras):
+    """Saída: {'diario', 'trechos', 'marcas', 'avisos'} (ver o teste para o formato)."""
+    rd = regras['deslocamento']
+    tabela = rd['tabela']
+    alternativas = list(rd['alternativas'])
+    dias_min, anos_min = int(rd['dias_em_comum_mínimos']), int(rd['anos_civis_mínimos'])
+    viz_min, n_sort = int(rd['vizinhas_mínimas']), int(rd['sorteios'])
+    alfa = 1.0 - float(rd['nível_do_ic'])
+    semente = rd['semente']
+    raio, dmin = float(rd['raio_km']), float(rd['distância_mínima_km'])
+    maximo = None if rd['máximo_de_vizinhas'] is None else int(rd['máximo_de_vizinhas'])
+    raio_terra = float(regras['raio_da_terra_km'])
+    avisos = []
+
+    serie = {}                                       # (rede, estação) -> {data lançada: valor}
+    for l in diario:
+        if l['variável'] != PRECIPITACAO or _sem_dado(l['valor']):
+            continue
+        k = (l['rede'], l['estação'])
+        if l['data'] in serie.setdefault(k, {}):
+            raise ValueError(f'linha repetida: {k} {l["data"]}')
+        serie[k][l['data']] = float(l['valor'])
+    cad = {(c['rede'], c['estação']): c for c in cadastro}
+    faltam = sorted(set(serie) - set(cad), key=_oc1)
+    if faltam:
+        raise ValueError(f'estações sem cadastro: {faltam}')
+
+    def k_rede(rede):
+        x = tabela.get(rede, 0)
+        return int(x['deslocamento']) if isinstance(x, dict) else int(x)
+
+    for rede in sorted({k[0] for k in serie}, key=lambda r: str(r).encode('utf-8')):
+        if rede not in tabela:
+            avisos.append(f'rede {rede} sem linha na tabela rede × deslocamento: deslocamento 0 (aviso)')
+        elif isinstance(tabela[rede], dict) and tabela[rede].get('aviso'):
+            avisos.append(f'rede {rede}: deslocamento {k_rede(rede)} da tabela, com aviso: {tabela[rede]["aviso"]}')
+
+    def movida(k, desl, datas=None):
+        s = serie[k]
+        ds = s if datas is None else datas
+        return {d + timedelta(days=desl): s[d] for d in ds}
+
+    viz_base = {k: movida(k, k_rede(k[0])) for k in serie}
+    trechos, marcas = [], []
+    corr = {}                                        # (rede, estação) -> [(início, fim, deslocamento ou None)]
+    for k in sorted(serie, key=_oc1):
+        c = cad[k]
+        datas = sorted(serie[k])
+        trocas = sorted({t[0] for t in (c.get('trocas_de_metadado') or []) if datas[0] < t[0] <= datas[-1]})
+        cortes = [datas[0]] + trocas
+        kr = k_rede(k[0])
+        cand = []
+        for o in serie:
+            if o[0] == k[0]:
+                continue
+            dist = _haversine((c['latitude'], c['longitude']), (cad[o]['latitude'], cad[o]['longitude']), raio_terra)
+            if (dist > dmin if dmin > 0 else True) and dist <= raio:
+                cand.append((dist, _oc1(o), o))
+        cand.sort()
+        for i, ini in enumerate(cortes):
+            fim = (cortes[i + 1] - timedelta(days=1)) if i + 1 < len(cortes) else datas[-1]
+            dt = [d for d in datas if ini <= d <= fim]
+            if not dt:
+                continue
+            base = movida(k, kr, dt)
+            alts = {a: movida(k, kr + a, dt) for a in alternativas}
+            validas = []
+            for _dist, _o1, o in cand:
+                if maximo is not None and len(validas) >= maximo:
+                    break
+                n = viz_base[o]
+                comum = [d for d in base if d in n]
+                if len(comum) < dias_min or len({d.year for d in comum}) < anos_min:
+                    continue
+                if _r([(base[d], n[d]) for d in comum]) is None:
+                    continue
+                validas.append(o)
+            aponta = []                              # por vizinha válida: alternativas com o IC inteiro acima de 0
+            for o in validas:
+                n = viz_base[o]
+                ok = set()
+                for a in alternativas:
+                    al = alts[a]
+                    ds = [d for d in base if d in n and d in al]
+                    por_ano = {}
+                    for d in ds:
+                        por_ano.setdefault(d.year, []).append(d)
+                    anos = sorted(por_ano)
+                    r_b = _r([(base[d], n[d]) for d in ds])
+                    r_a = _r([(al[d], n[d]) for d in ds])
+                    if r_b is None or r_a is None:
+                        continue
+                    rng = random.Random(f'{semente}|{k[0]}|{k[1]}|{ini.isoformat()}|{o[0]}|{o[1]}|{a}')
+                    sb = {ano: _somas([(base[d], n[d]) for d in por_ano[ano]]) for ano in anos}
+                    sa = {ano: _somas([(al[d], n[d]) for d in por_ano[ano]]) for ano in anos}
+                    difs, sem_r = [], 0
+                    for _ in range(n_sort):
+                        ss = [rng.choice(anos) for _x in anos]
+                        rb = _r_somas([sum(sb[ano][j] for ano in ss) for j in range(6)])
+                        ra = _r_somas([sum(sa[ano][j] for ano in ss) for j in range(6)])
+                        if rb is None or ra is None:
+                            sem_r += 1
+                            continue
+                        difs.append(ra - rb)
+                    if sem_r:
+                        avisos.append(f'{k[0]}:{k[1]} trecho {ini}: {sem_r} sorteios com r indefinido (vizinha '
+                                      f'{o[0]}:{o[1]}, alternativa {a:+d})')
+                    if difs and _percentil(difs, alfa / 2) > 0:
+                        ok.add(a)
+                aponta.append(ok)
+            todas = set(alternativas).intersection(*aponta) if aponta else set()
+            alguma = set().union(*aponta) if aponta else set()
+            if len(validas) < viz_min or not alguma:
+                res, desl = 'rede', kr
+            elif len(todas) == 1:
+                res, desl = 'corrigido', kr + next(iter(todas))
+            elif len(alguma) == 1:
+                res, desl = 'rede', kr
+            else:
+                res, desl = 'defasagem', None
+                marcas.append({'estação': k[1], 'rede': k[0], 'início': ini, 'fim': fim, 'código': 'defasagem'})
+            trechos.append({'estação': k[1], 'rede': k[0], 'início': ini, 'fim': fim, 'deslocamento_da_rede': kr,
+                            'deslocamento': desl, 'resultado': res, 'vizinhas_válidas': len(validas)})
+            corr.setdefault(k, []).append((ini, fim, desl))
+
+    def desl_de(k, d):
+        for ini, fim, desl in corr.get(k, ()):
+            if ini <= d <= fim:
+                return desl
+        return k_rede(k[0])
+
+    saida = []
+    for l in diario:
+        if l['variável'] != PRECIPITACAO:
+            saida.append(dict(l))
+            continue
+        k = (l['rede'], l['estação'])
+        desl = desl_de(k, l['data']) if k in serie else k_rede(k[0])
+        if desl is None:
+            continue
+        saida.append(dict(l, data=l['data'] + timedelta(days=desl)))
+    return {'diario': saida, 'trechos': trechos, 'marcas': marcas, 'avisos': avisos}
