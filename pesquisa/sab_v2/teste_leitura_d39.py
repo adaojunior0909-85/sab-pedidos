@@ -66,6 +66,14 @@
 # com latitude, longitude e altitude do arquivo, UF vazia (o STATE só vale para EUA e Canadá) e região pela RE-1 (a
 # estação com UF mais próxima); código OMM vazio mesmo com o WMO ID no arquivo (escolha 11, 68f942a: "código OMM e
 # código ICAO vazios"); dias_com_valor_por_ano pelos dados do caso: P {1961: 1}, TX {1961: 1}, TN {1961: 1}.
+#
+# [21/12/2026, nota datada] Caso GHC-5 acrescentado pelo "pode" do responsável de 21/12/2026
+# 23:02:35 UTC, que retoma o bloco de 22:59:19 UTC, item (2): "leitura_d39, com teste antes: o ghcnd-stations.txt da
+# lista congelada não é lido como série do GHCN-Daily; registro e diário", ANTES do código (regra 5). A lista congelada
+# tem a linha ghcnd/ghcnd-stations.txt na rede GHCN-Daily (FONTES.md §7, nota de correção de citação); o leitor do
+# GHCN-Daily abria esse arquivo como série .csv.gz e parava com erro de gzip. Esperado à mão: o arquivo é conferido pelo
+# SHA-256 como os outros, não entra no diário, não vai para não_lidos e gera um aviso.
+# Revisão do decisor-sab e commit pelo "pode" de 21/12/2026 23:09:41 UTC, item (2).
 import copy
 import csv
 import gzip
@@ -1065,6 +1073,30 @@ def ghc4():
                 f'{s["dependem_de_escolha"]}')
         confere(not any(c['rede'] == GHCN_D for c in s['cadastro']), 'cadastro do GHCN-Daily sem o arquivo')
         confere_diario(diario_de(s), esperado_diario())
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('GHC-5 a linha ghcnd/ghcnd-stations.txt da lista congelada (rede GHCN-Daily) não é lida como série: SHA-256 '
+      'conferido, nada no diário, fora de não_lidos, com aviso; as séries do GHCN-Daily seguem iguais  [21/12/2026, '
+      '23:02:35 UTC, item (2)]')
+def ghc5():
+    raiz, lista, inv = preparar()
+    try:
+        cam = os.path.join(raiz, 'ghcnd', 'ghcnd-stations.txt')
+        with open(cam, 'w', encoding='utf-8') as f:
+            f.write(linha_ghcnd('BR000047002', -25.4, -52.0, 812.5) + '\n')
+        lista = lista + [{'rede': 'GHCN-Daily', 'guardado_em': 'sintético', 'pacote': '',
+                          'arquivo': 'ghcnd/ghcnd-stations.txt', 'bytes': str(os.path.getsize(cam)),
+                          'sha256': sha(cam), 'fonte_do_sha256': 'sha256_redes_D39_20261220T225620Z.csv'}]
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        confere(not any(n['arquivo'] == 'ghcnd/ghcnd-stations.txt' for n in s['não_lidos']), f'{s["não_lidos"]}')
+        confere(any('ghcnd-stations.txt' in a for a in s['avisos']), f'sem aviso: {s["avisos"]}')
+        confere_diario(diario_de(s), esperado_diario())
+        ruim = [dict(l) for l in lista]
+        ruim[-1]['sha256'] = '3' * 64
+        s = montar(ruim, raiz, regras_leitura_com(inv), ao_divergir='registrar')
+        confere(any(r['arquivo'] == 'ghcnd/ghcnd-stations.txt' for r in s['recusados']), f'{s["recusados"]}')
     finally:
         shutil.rmtree(raiz)
 

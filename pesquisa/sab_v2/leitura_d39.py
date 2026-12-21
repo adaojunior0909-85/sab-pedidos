@@ -29,6 +29,13 @@ cadastros_fora_da_lista['GHCN-Daily'] = {'caminho', 'sha256'} (SHA-256 gravado e
 §7), conferido antes de ler qualquer arquivo; lido pelas colunas fixas do readme da NOAA (ID 1-11, LATITUDE 13-20,
 LONGITUDE 22-30, ELEVATION 32-37, -999.9 = ausente). Só as estações com série lida entram no cadastro.
 
+[21/12/2026, nota datada] Pelo "pode" do responsável de 21/12/2026 23:02:35 UTC, que
+retoma o bloco de 22:59:19 UTC, item (2): "leitura_d39, com teste antes: o ghcnd-stations.txt da lista congelada não é
+lido como série do GHCN-Daily". A lista congelada tem a linha ghcnd/ghcnd-stations.txt na rede GHCN-Daily (FONTES.md
+§7, nota de correção de citação); ela é conferida pelo SHA-256 como as outras, mas o leitor do GHCN-Daily não a abre
+como série: vai para os avisos (caso GHC-5 do teste, escrito antes). O cadastro continua vindo de
+cadastros_fora_da_lista (escolha (c)). Revisão do decisor-sab e commit pelo "pode" de 21/12/2026 23:09:41 UTC, item (2).
+
 O que faz (montar):
   1. recebe a lista congelada (ler_lista: pesquisa/resultados_d39/LISTA_CONGELADA_FASE1_D39.csv.gz; FONTES.md §5;
      D39 l.263-265) e a pasta onde cada arquivo está como raiz/<coluna arquivo>;
@@ -639,6 +646,10 @@ def _ghcn_daily(caminho, rede, ac):
     """by_station do GHCN-Daily (ID,AAAAMMDD,ELEMENTO,VALOR,M,Q,S,HORA; valores em décimos).
     [21/12/2026] ❌4: o m_flag (M) segue o 'ghcnd_m_flag' do regras_leitura, como o q_flag; ❌1: o arquivo é conferido
     inteiro antes de entrar."""
+    if os.path.basename(caminho) == 'ghcnd-stations.txt':          # [21/12/2026, 23:02:35 UTC, item (2)]
+        ac.aviso('GHCN-Daily: ghcnd/ghcnd-stations.txt da lista congelada é o cadastro, não uma série; não lido '
+                 'como série (o cadastro vem de cadastros_fora_da_lista)')
+        return
     pol = ac.rl.get('ghcnd_q_flag')
     if pol not in ('manter', 'descartar'):
         raise DependeDeEscolha('ghcnd_q_flag: o que fazer com os valores com q_flag do GHCN-Daily (manter ou '
@@ -793,8 +804,8 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar'):
                                      x.get('operadora') or '')
     for rede in sorted({r for r, _ in ac.estacoes.get('ghcn_daily', ())}):
         if rede not in fora:
-            ac.depende('cadastro do GHCN-Daily: as coordenadas não estão nos arquivos da lista congelada (o '
-                       'ghcnd-stations.txt não está nela); entra só com o caminho e o SHA-256 em '
+            ac.depende('cadastro do GHCN-Daily: as coordenadas não estão nas séries, e o ghcnd-stations.txt da '
+                       'lista congelada não é lido daqui; entra só com o caminho e o SHA-256 em '
                        'cadastros_fora_da_lista; as séries ficam sem cadastro', rede)
             continue
         estacoes = {e for r, e in ac.estacoes['ghcn_daily'] if r == rede}      # [21/12/2026, item (3)]
