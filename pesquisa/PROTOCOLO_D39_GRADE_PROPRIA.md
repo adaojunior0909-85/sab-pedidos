@@ -214,7 +214,7 @@ D39 continua nela (B14).
    de 0–100 cm. Precipitação não escoada (P − Qs) e déficit de evapotranspiração (ETo − ETr) são calculados na
    exportação; o escoamento total (Qs + Qsb) é calculado no painel e, se entrar no CSV, na exportação. O dicionário
    avisa que P − Qs e ETo − ETr juntam duas origens: P e ETo da grade própria, Qs e ETr do ERA5-Land, que os calculou
-   com a precipitação dele mesmo.
+   com a precipitação dele mesmo. [nota de 21/12/2026, decisão do responsável de 21/12/2026 05:13:09 UTC (R1 reaberta só neste ponto): na primeira gravação do SAB_V2 essas 8 bandas seguem do ERA5-Land calibrado só com as correções já decididas; o que os itens 5, 8 e 9 da emenda 4 do D38 previam para elas (T2m e T2λ, U0bc, M7reg e M0 relidos) é fase 2 do D38 e fica, com o M7reg e o B8, para uma versão seguinte, com rodada, quadro e "pode gravar" próprios; lista das correções que ficam na "Emenda de desvio: fase 2 do D38, M7reg e B8 fora da primeira gravação do SAB_V2 (21/12/2026)", item 3, no fim do `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md`; sem apagar texto]
 3. **Fase 2:** as 11 variáveis de solo, água e superfície (as 8 bandas do item 2, mais P − Qs, escoamento total e
    ETo − ETr) passam a sair de um modelo próprio de balanço de água e energia, forçado pela grade da fase 1. Ela só
    começa depois da fase 1 aprovada e com protocolo próprio, registrado antes de olhar qualquer dado (regra 5). Esse

@@ -168,7 +168,7 @@ B5, D1). Tarefa da fila: `d38_quadro`. Resultado: `pesquisa/resultados_d38/NAO_I
 1. Agora (sem Earth Engine): `d38_quadro` (§1 e §2) e `d38_qc` (§3).
 2. Esperar o D37 inteiro (A0, P1/P2, M1, U, T5, S1/S2, B5, D1, M7reg).
 3. `d38_quadro` de novo, com tudo.
-4. Fase 2: §4, §5 e §6, cada um com emenda e teste sintético antes.
+4. Fase 2: §4, §5 e §6, cada um com emenda e teste sintético antes. [nota de 21/12/2026: na primeira gravação do SAB_V2, §4.1–§4.3, §5 e §6 saem e ficam para uma versão seguinte; o §4.4 segue pela nota 1b; ver a Emenda de desvio de 21/12 no fim deste arquivo; sem apagar texto]
 5. Com tudo decidido: formato do SAB_V2 (B9), montagem, ensaio no SAB_SIM, conferência e pedido do **"pode gravar"**.
 
 ## Emenda 1 (09/12/2026, ~09h30 Brasília), fixada antes do `d38_quadro_final` e de qualquer número novo
@@ -302,7 +302,7 @@ os números do §1 já são conhecidos e só são citados; nenhum candidato novo
     *(Remissão de 13/12/2026: a ordem deste item foi alterada pela "Emenda da ordem da fase 2", no fim deste arquivo.)*
 
 12. **Decisão:** o quadro do D38 é refeito com a fase 2 e o responsável decide o SAB_V2 de uma vez (decisão de 07/12).
-    Gravar continua pedindo o "pode gravar".
+    Gravar continua pedindo o "pode gravar". [nota de 21/12/2026, decisão do responsável de 21/12/2026 05:13:09 UTC (R1 reaberta só neste ponto): a primeira gravação do SAB_V2 não espera a fase 2; a fase 2 (com o B7), o M7reg e o B8 ficam para uma versão seguinte, com rodada, quadro e "pode gravar" próprios, e este item vale para essa versão; ver a "Emenda de desvio: fase 2 do D38, M7reg e B8 fora da primeira gravação do SAB_V2 (21/12/2026)", no fim deste arquivo; sem apagar texto]
 
 13. **Desvios a registrar:** esta emenda vem depois do quadro final do D38; o C2 já foi lido no P2; as metades de
     conferência do P2, das bacias e do SMAP já foram vistas no D37. Por isso o teste final usa unidades novas onde elas
@@ -663,3 +663,62 @@ Regra 5: fixada antes de rodar; nenhum candidato do §5 rodou. Depende da Emenda
 - **Conflitos declarados:** treinar contra o BR-DWGD contraria "não depender dos dados dele", mas está coberto pela
   transição 2a (ramo B). Não há artigo sobre gradient boosting citado no registro; só o precedente interno (D12 M2 e
   D14 T2).
+
+## Emenda de desvio: fase 2 do D38, M7reg e B8 fora da primeira gravação do SAB_V2 (21/12/2026)
+Palavras do responsável (21/12/2026 05:13:09 UTC, 02h13 de Brasília), item (1) de uma mensagem com três itens (texto
+inteiro no topo do `registro/SAB_V2_DECISOES.md`): "Pode, cada item em commit próprio no validacoes-2, com revisão do
+decisor-sab antes de cada um e conferência no GitHub: (1) reabro a R1 só neste ponto: a fase 2 do D38 (com o B7), o
+M7reg e o B8 saem da primeira gravação do SAB_V2 e ficam para uma versão seguinte, com rodada, quadro e "pode gravar"
+próprios, como o D40 em 15/12; as 8 bandas de solo, água e superfície seguem do ERA5-Land calibrado só com as correções
+já decididas; com emenda curta de desvio no fim do PROTOCOLO_D38, notas datadas onde citam a fase 2, registro,
+CONTINUAR_AQUI e diário; [...]". Só texto; nenhum código muda; nada roda nem grava. Linhas citadas: as do commit 3e07c15.
+
+**Regra 5.** Escrita antes de qualquer resultado da fase 2: nenhum caso dela rodou (conferido em 21/12/2026 no
+3e07c15: a fila, `rotinas/conferencia/fila.py` l.713-719, só tem `d38_quadro`, `d38_quadro_final` e `d38_qc`, e os LOGs
+do D38 em `rotinas/conferencia/logs/` são só desses três; os `m7reg_*` são a grade no SAB_SIM de 07/12, só leitura pela
+emenda 5, item 6.3). Não é regra nova: só tira itens da primeira gravação.
+
+1. **Sai da primeira gravação e fica para uma versão seguinte, com rodada, quadro e "pode gravar" próprios:**
+   (a) a fase 2: §4.1–§4.3 (l.96-115), §5 com o B7 (l.120-141 e Emendas 8 e 9, l.607-665) e §6 (l.143-165), com o que
+   fixaram para ela a emenda 4 (itens 1 e 3 a 11, l.234-302), a emenda 5 (§3.2, l.383-386; a correção por região × mês
+   das variáveis do ar de 2026 em diante, §3.3, l.395-396, e desvio 6, l.488-490; §4, l.438-449; §5.3, l.457-458; §7.2,
+   l.475-477), a emenda 6 (item 4, a releitura de 2026 da fase 2, l.519-520) e a Emenda da ordem da fase 2 (l.566-580); da emenda 5 §3.3 sai só a correção por região × mês das variáveis do ar de 2026 em diante, e a verdade independente (escolhas 7A e 8A) fica com o D39;
+   (b) o M7reg (§6, linha do escoamento, l.159; emenda 4, item 9, l.291-292; emenda 5, §6, l.461-469);
+   (c) o B8 (divisão do escoamento total corrigido em superficial e subsuperficial; linha B8 do registro).
+   Esse texto fica gravado como está e vale para a versão seguinte. Precedente: o D40 saiu do primeiro "pode gravar" em
+   15/12/2026 (`registro/SAB_V2_DECISOES.md`, entrada de 15/12 ~06h29, l.407-411, e linha B17, l.814).
+2. **Mudam por isso** (só quanto à primeira gravação): §7, itens 4 e 5 (l.171-172); emenda 4, item 12, "decide o SAB_V2
+   de uma vez" (l.304-305): o quadro da primeira gravação não espera a fase 2.
+3. **Fica: as 8 bandas de solo, água e superfície** (D39, emenda 2, item 2, `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`
+   l.211-217) seguem do ERA5-Land calibrado só com as correções já decididas (registro, l. do 3e07c15):
+   - evapotranspiração real: corte na de referência só em 2026 e T2 só em 1961–1979 e 2020–2025, com aviso (tabela A2,
+     l.707; seis escolhas de 13/12, item 6, l.515; `pesquisa/resultados_d38/NAO_INFERIORIDADE.md` l.45-48); em
+     1981–2000 e 2001–2018 ("tratar individualmente") fica sem o T2, com aviso; 1980 e 2019 também ficam sem o T2, como os outros anos fora de 1961–1979 e 2020–2025 (escolha 6);
+   - transpiração da vegetação: sem correção (emenda 4, item 2, l.244-246);
+   - escoamento superficial: E3 (tabela A2, l.708), contra a precipitação entregue no V2 (escolha 12A, l.505);
+   - escoamento subsuperficial: R2 (tabela A2, l.709);
+   - temperatura do solo de 0–7 cm e temperatura da superfície: sem correção, com aviso do viés (seis escolhas, item 2,
+     l.515);
+   - umidade volumétrica do solo de 0–5 cm: U0b (tabela A2, l.711), onde não há veto no §1 (linha B1, l.797;
+     `NAO_INFERIORIDADE.md` l.38-39);
+   - umidade volumétrica do solo de 0–100 cm: sem correção, com aviso, até o D40 (escolha 3A, l.503).
+   Sem o M7reg, a linha do escoamento total da tabela A2 (l.710) não entra; o escoamento total é a soma das duas bandas,
+   como no D39, emenda 2, item 2. Não foi achada outra correção decidida para essas 8 bandas.
+4. **Fica: estrato com veto sem correção, com aviso** (§1.1, item 4, l.43; e item 6, l.46, para o veto no Brasil); o
+   tratamento individual (§6) vai para a versão seguinte.
+5. **Fica: as 8 bandas da grade** pela fase 1 do D39 (B14 aprovado em 21/12/2026), com a regra do D38 §1 e do D39 §4 e o
+   que o D39 já usa da emenda 5, §3.3 (verdade independente, notas 7A e 8A). Onde a grade própria piorar: D39 §5, passos
+   1 a 4, e, se ainda piorar, fica o BR-DWGD com aviso e o ponto pendente (D39 §5, passo 5, l.137-138). Na precipitação,
+   isso vale no lugar do tratamento do BR-DWGD pelo item 3 da emenda 4 (C1 a C3): fica o BR-DWGD como está, com aviso e o
+   ponto pendente (decisão 1a de 13/12, l.553, com nota de 21/12). Na velocidade do vento a 2 m, os 3 degraus que
+   melhoram entram como decidido em 07/12 (§4.4, l.116-117; B3, l.799), só onde o BR-DWGD fica de reserva (nota 1b,
+   l.800); os 2 do §4.3 ficam sem correção, com aviso. No ERA5-Land calibrado fica a correção atual (média), sem EQM,
+   QDM nem árvores com gradiente (§5.1, l.123; §5.4, l.140).
+6. **Não muda:** nenhuma margem, métrica, classe ou regra de veto (§1, §1.2 e emendas 1 a 10); o B14 aprovado; a etapa 2
+   da R1 (aprovar os resultados pelas regras já fixadas e o "pode gravar"); o D40 (B17); a Emenda 10; a trava do
+   SAB_V1. O período da primeira gravação é o item (2) da mesma mensagem, registrado em commit próprio; até lá segue
+   1961–2026.
+7. **Desvio declarado:** muda a etapa 1 da R1 confirmada em 13/12 (registro, l.557) quanto a estes três itens, o §7
+   (itens 4 e 5) e o item 12 da emenda 4. Escrita depois do quadro final do §1 (12/12/2026 08h47) e antes de qualquer
+   caso da fase 2. Efeito conhecido: os casos "tratar individualmente" do §1 ficam sem correção nova na primeira
+   gravação. Já tinham sido vistos o `pesquisa/resultados_sab_v2/M7REG_SIM.md` (07/12; pela emenda 5, item 6.3, não decide) e o `pesquisa/resultados_d37/B5.md`.
