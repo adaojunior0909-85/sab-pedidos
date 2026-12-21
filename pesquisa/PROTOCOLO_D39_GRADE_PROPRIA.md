@@ -722,3 +722,5 @@ Notas acrescentadas no fim do protocolo, sem apagar nem mudar nenhuma linha acim
 | GHCN-Daily | dia como a rede de origem informa | 0 | sem documento no repositório: aviso |
 
 As redes sem leitor nesta etapa (GHCNh, SONDA, BSRN, torres LBA, BR-DWGD, NASA POWER) e as que entram depois pela rodada nova não estão na tabela; entram com a mesma regra (sem documento: 0 e aviso).
+
+3. **Fuso das telemétricas da ANA** (decisão do responsável de 21/12/2026, 21:06:30 UTC, 18h06 de Brasília, item (1): "Pode, no validacoes-2, cada item separado, com revisão do decisor-sab antes de cada um, sem fila e sem Earth Engine: (1) só texto, commit próprio: as telemétricas da ANA ficam com deslocamento 0 e aviso, e a DS-1 corrige cada estação pelas vizinhas; [...]"): a linha da ANA telemétrica 2026 da tabela do item 2 fica como está (deslocamento 0 e aviso: o fuso do DataHora do serviço não está documentado no repositório); cada estação é corrigida, se for o caso, pela própria DS-1 (vizinhas de outra rede, l.392-396). Os dados de 15 minutos não são baixados de novo, e a lista congelada (FONTES.md §5) não muda.
