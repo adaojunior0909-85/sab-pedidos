@@ -99,7 +99,13 @@ def _ordem_saida(chave):
 
 
 def _vazio(v):
-    return v is None or (isinstance(v, float) and math.isnan(v))
+    """Ausente: None, float NaN e [21/12/2026] o texto '' ou 'nan' (CSV lido como texto ou .astype(str)), sem diferença
+    de maiúsculas e de espaços nas pontas (risco do \"nan\", etapa 5 da varredura de 21/12/2026)."""
+    if v is None:
+        return True
+    if isinstance(v, float):
+        return math.isnan(v)
+    return isinstance(v, str) and v.strip().lower() in ('', 'nan')
 
 
 def _haversine(lat1, lon1, lat2, lon2, raio):
@@ -204,7 +210,7 @@ def duplicatas(diario, cadastro, fichas, vento_medido, regras):
         if _vazio(v):
             continue
         h = lin.get('horas_com_dado')
-        if h is not None and h < horas_min:
+        if not _vazio(h) and h < horas_min:                                       # [21/12/2026] _vazio
             continue
         if k[2] == PRECIPITACAO and k[0] == redes_ana[0] and float(v) < 0:
             continue                                  # ANA convencional: valor ≥ 0 com qualquer status (§1 item 6)
@@ -234,7 +240,7 @@ def duplicatas(diario, cadastro, fichas, vento_medido, regras):
 
     def passo_mj(e, var):
         unidade, passo = ficha.get((e[0], var), (None, None))
-        if passo is not None:
+        if not _vazio(passo):                                                       # [21/12/2026] _vazio
             if unidade not in fator_mj:
                 raise ValueError(f'TR-1: unidade {unidade!r} da ficha de {e[0]} sem fator para MJ m-2 d-1 no regras')
             return float(passo) * fator_mj[unidade]
@@ -284,8 +290,8 @@ def duplicatas(diario, cadastro, fichas, vento_medido, regras):
     def mesmo_codigo(a, b):
         """3A (ESP l.35): código OMM ou ICAO igual e não vazio nas duas."""
         for c in ('código_OMM', 'código_ICAO'):
-            x, y = str(cad[a].get(c) or '').strip(), str(cad[b].get(c) or '').strip()
-            if x and x == y:
+            x, y = cad[a].get(c), cad[b].get(c)                                     # [21/12/2026] _vazio
+            if not _vazio(x) and not _vazio(y) and str(x).strip() == str(y).strip():
                 return True
         return False
 

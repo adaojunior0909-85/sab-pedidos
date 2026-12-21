@@ -41,7 +41,7 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
   ⚠ interpolar: a vizinha a distância zero é a de mesmas coordenadas arredondadas às casas do `regras`; no IDW e no ADW
     com altitude, o ajuste vale também para ela; com uma só vizinha, o ADW usa a = 0.
   ⚠ decidir: o RMSE de cada estação, no concorrente e na referência, só nos pares (estação, data) que os dois têm
-    (D39 l.186, "nos mesmos pontos e dias para os concorrentes"); estação sem dia em comum fica fora; o p usa (sorteios ≥ 0 + 1) e (sorteios ≤ 0 + 1)
+    (D39 l.186, "nos mesmos pontos e dias para os concorrentes"); estação sem dia em comum fica fora; [21/12/2026] concorrente sem nenhum dia em comum com a referência (escolha do responsável de 21/12/2026 17:03:32 UTC): entra na família de Holm com p = 1, diferença e IC vazios (None), veredito 'referência' e a chave 'aviso'; o p usa (sorteios ≥ 0 + 1) e (sorteios ≤ 0 + 1)
     sobre (sorteios + 1), o menor dos dois vezes 2, no máximo 1; o veredito 'troca' pede o IC superior < 0 e o p de
     Holm < alfa; o bloco de 2° é (⌊latitude ÷ 2⌋, ⌊longitude ÷ 2⌋) em decimal exato com as casas da BB-1.
 """
@@ -60,6 +60,17 @@ def _registros(x):
     if hasattr(x, 'to_dict'):
         x = x.to_dict('records')
     return [dict(r) for r in x]
+
+
+def _vazio(v):
+    """[21/12/2026] Ausente: None, float NaN (o vazio de uma tabela do pandas) e o texto '' ou 'nan' (de um CSV lido como
+    texto ou de um .astype(str)), sem diferença de maiúsculas e de espaços nas pontas. Só a grafia do ausente; nenhuma
+    regra muda (risco do "nan", etapa 5 da varredura de 21/12/2026)."""
+    if v is None:
+        return True
+    if isinstance(v, float):
+        return math.isnan(v)
+    return isinstance(v, str) and v.strip().lower() in ('', 'nan')
 
 
 def _oc1(codigos):
@@ -176,7 +187,8 @@ def rede_guardada(cadastro, regras):
     def tem_ar(e):                                                                              # TS-1 (DA4-1)
         for var in rg['variáveis_do_ar']:
             anos_ok = 0
-            for ano, dias in ((e.get('dias_com_valor_por_ano') or {}).get(var) or {}).items():
+            dv = e.get('dias_com_valor_por_ano')                                    # [21/12/2026] _vazio
+            for ano, dias in (({} if _vazio(dv) else dv or {}).get(var) or {}).items():
                 ano = int(ano)
                 n_ano = (date(ano + 1, 1, 1) - date(ano, 1, 1)).days
                 minimo = tm['dias_em_ano_de_366'] if n_ano == 366 else tm['dias_em_ano_de_365']
@@ -323,7 +335,7 @@ def vento(pares, cadastro, guardada, regras):
 
     def altura(c):                                                                              # VC-4
         e = cad.get(c, {})
-        if e.get('altura_do_vento_m') is not None:
+        if not _vazio(e.get('altura_do_vento_m')):                                  # [21/12/2026] _vazio
             return float(e['altura_do_vento_m'])
         return rv['altura_da_ficha_da_rede_m'].get(e.get('rede'))
     fora_do_vento = _oc1([c for c in cad if altura(c) is None])
@@ -380,7 +392,7 @@ def interpolar(valores, pontos, metodo, parametros, regras):
     casas = ri['casas_decimais_da_coordenada']
     com_altitude = metodo.endswith('com altitude')
     adw = metodo.startswith('ADW')
-    vs = [dict(v) for v in _registros(valores) if v.get('valor') is not None]
+    vs = [dict(v) for v in _registros(valores) if not _vazio(v.get('valor'))]          # [21/12/2026] _vazio
     out = []
     for p in _registros(pontos):
         pp = (float(p['latitude']), float(p['longitude']))
@@ -425,6 +437,8 @@ def decidir(erros, regras):
     casas = regras['dobras']['casas_decimais_da_coordenada']
     serie, pos = {}, {}
     for e in _registros(erros):
+        if _vazio(e['erro']):                                                         # [21/12/2026] par ausente
+            continue
         k = (e['variável'], e['método'], e['estação'])
         serie.setdefault(k, {})[e['data']] = float(e['erro'])
         pos[(e['variável'], e['estação'])] = (e['latitude'], e['longitude'])
@@ -448,6 +462,11 @@ def decidir(erros, regras):
                 dias = [d for d in sc if d in sr]                                               # D39 l.186: mesmos dias
                 if dias:
                     dif[st] = rmse([sc[d] for d in dias]) - rmse([sr[d] for d in dias])
+            if not dif:     # [21/12/2026] escolha do responsável (17:03:32 UTC, item (2)): sem nenhum dia em comum
+                linhas.append({'variável': var, 'concorrente': c, 'diferença': None, 'ic_inferior': None,
+                               'ic_superior': None, 'p': 1.0,
+                               'aviso': 'sem nenhum dia em comum com a referência: entra na família de Holm com p = 1'})
+                continue
             blocos = {}
             for st in sorted(dif):                                                              # IH-1: blocos de 2°
                 la, lo = pos[(var, st)]
@@ -472,6 +491,7 @@ def decidir(erros, regras):
             mx = max(mx, min(1.0, (len(linhas) - j) * linhas[i]['p']))
             linhas[i]['p_holm'] = mx
         for x in linhas:
-            x['veredito'] = 'troca' if (x['ic_superior'] < 0 and x['p_holm'] < rd['alfa_do_holm']) else 'referência'
+            x['veredito'] = 'troca' if (x['ic_superior'] is not None and x['ic_superior'] < 0
+                                        and x['p_holm'] < rd['alfa_do_holm']) else 'referência'
         out += linhas
     return out

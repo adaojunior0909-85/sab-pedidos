@@ -49,6 +49,8 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
     (MZ-1); nas verificações, o código é o nome do teste que marcou.
   ⚠ MH-1: o dia horário com < 22 horas vira "sem dado" antes das faixas (é da agregação do dia).
   ⚠ status da ANA: a linha com status preenchido e fora dos aceitos vira "sem dado" no passo (3); status vazio não muda.
+  ⚠ [21/12/2026] ausente (status, valor, horas, guardada, trocas de metadado) = None, float NaN ou o texto '' ou 'nan'
+    (_vazio), como o None; o status '1' em texto não é tratado (o contrato da IT-1 é inteiro).
   ⚠ PC-1: só conta a falta que vem depois de uma linha presente da série (o começo da série não é "depois de ausentes").
   ⚠ rank (RK-1): janela de 29 dias centrada na mesma data do calendário em todos os anos da estação; o rank do valor
     entra com ele no conjunto; o total 0 não tem rank (alvo de 0 mm vai ao limite de 269,24 mm; vizinha com 0 mm não
@@ -106,6 +108,17 @@ RADIACAO = 'radiação solar'
 EM_RAZAO = (PRECIPITACAO, RADIACAO, VENTO)          # escolha 14: ln da razão; as outras, em diferença
 
 REPROVADO, VERIFICACAO, SEM_DADO, AVISO = 'reprovado', 'verificação', 'sem dado', 'aviso'
+
+
+def _vazio(v):
+    """[21/12/2026] Ausente: None, float NaN (o vazio de uma tabela do pandas) e o texto '' ou 'nan' (de um CSV lido como
+    texto ou de um .astype(str)), sem diferença de maiúsculas e de espaços nas pontas. Só a grafia do ausente; nenhuma
+    regra muda (risco do "nan", etapa 5 da varredura de 21/12/2026)."""
+    if v is None:
+        return True
+    if isinstance(v, float):
+        return math.isnan(v)
+    return isinstance(v, str) and v.strip().lower() in ('', 'nan')
 
 
 def _data(x):
@@ -324,7 +337,7 @@ def qc(diario, cadastro, regras):
         k = (str(lin['rede']), str(lin['estação']), str(lin['variável']))
         linhas.setdefault(k, {})[_data(lin['data'])] = lin
     val = {k: {d: float(l['valor']) for d, l in ls.items()
-               if l['valor'] is not None and not (isinstance(l['valor'], float) and math.isnan(l['valor']))}
+               if not _vazio(l['valor'])}                                  # [21/12/2026] _vazio
            for k, ls in linhas.items()}
     verif = {}                                    # (série, data) -> teste que marcou
     testado = set()                               # (série, data) julgados por um teste do item 8
@@ -346,7 +359,8 @@ def qc(diario, cadastro, regras):
             marca(k, d, VERIFICACAO, teste, teste)
 
     def guardada(st):
-        return bool(cad.get(st, {}).get('guardada'))
+        g = cad.get(st, {}).get('guardada')
+        return not _vazio(g) and bool(g)                   # [21/12/2026] NaN, '' e 'nan' = não guardada, como None
 
     def coord(st):
         return float(cad[st]['latitude']), float(cad[st]['longitude'])
@@ -428,7 +442,7 @@ def qc(diario, cadastro, regras):
     for k, ls in linhas.items():
         for d, l in sorted(ls.items()):
             h = l.get('horas_com_dado')
-            if h is not None and h < regras['horas_mínimas_do_dia']:
+            if not _vazio(h) and h < regras['horas_mínimas_do_dia']:                    # [21/12/2026] _vazio
                 tira(k, d, SEM_DADO, 'horas do dia', 'horas do dia')
 
     # ================================================================ (1) faixas físicas (item 5)
@@ -534,7 +548,7 @@ def qc(diario, cadastro, regras):
     for k, ls in sorted(linhas.items()):
         for d, l in sorted(ls.items()):
             s = l.get('status_ana')
-            if s is not None and s not in aceitos:
+            if not _vazio(s) and s not in aceitos:                                    # [21/12/2026] _vazio
                 tira(k, d, SEM_DADO, 'status da ANA', 'status da ANA')
     n_lr = regras['linha_reta_valores_iguais_seguidos']
     for k in sorted(val):
@@ -960,8 +974,9 @@ def qc(diario, cadastro, regras):
             if not q1:
                 return []
             q2 = _quebras(serie_ref(k, excl, 2), hr, regras['semente'], cache)
+            tm = cad[(k[0], k[1])].get('trocas_de_metadado')                               # [21/12/2026] _vazio
             trocas = [_mes(_data(x[0] if isinstance(x, (tuple, list)) else x))
-                      for x in cad[(k[0], k[1])].get('trocas_de_metadado') or []]
+                      for x in ([] if _vazio(tm) else tm or [])]
             w = hr['confirmação_meses']
             return [q for q in q1 if any(abs(q - o) <= w for o in q2) or any(abs(q - o) <= w for o in trocas)]
 
