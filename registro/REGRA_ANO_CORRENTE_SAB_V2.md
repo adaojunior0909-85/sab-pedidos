@@ -64,7 +64,7 @@ Cada imagem guarda fonte e versão (`D37:174-175`); dias substituídos vão para
 O ramo vale **por variável** (e por ponto, via D39 §5). Exemplo: nos pontos em que a precipitação ficar no BR-DWGD tratado (escolha 1a de 12/12, na nota de vigência do B13 (`registro/SAB_V2_DECISOES.md`, linha do B13): só onde a grade própria piorar), a precipitação do ano corrente segue o ramo B, e as variáveis do ar seguem o ramo A.
 
 ### 2.6 O ano de 2026
-- O V2 ainda não existe: o script que monta o V2 está planejado como "1961–2026" e "nada disso existe ainda" (`registro/SAB_V2_DECISOES.md:213-214`).
+- O V2 ainda não existe: o script que monta o V2 está planejado como "1961–2026" e "nada disso existe ainda" (`registro/SAB_V2_DECISOES.md:213-214`). [nota de 21/12/2026, item (2) da decisão de 21/12 05:13:09 UTC (topo do registro/SAB_V2_DECISOES.md): a primeira gravação do SAB_V2 cobre só 1961–2025; 2026 entra depois, em gravação própria, pelas regras já gravadas; sem apagar texto]
 - A avaliação de 2026 é refeita em janeiro de 2027, com o ano fechado (`D37:440`). O responsável disse esperar o ano completo "somente em janeiro de 2027" (`D37:426`); é expectativa, não regra.
 - Ramo A: 2026 entra no V2 com a calibração refeita contra o SAB-E. O definitivo sai quando houver estações de 2026 para a grade do ano; quando esses dados saem **não está registrado** (o D39 §6 diz só "quando os dados de um ano saem").
 - Ramo B: 2026 fica como no V1 até o BR-DWGD de 2026, que está "sem data".

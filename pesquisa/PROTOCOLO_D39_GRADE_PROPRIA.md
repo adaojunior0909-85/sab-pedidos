@@ -187,7 +187,7 @@ estações, não o tamanho do pixel; por isso a resolução de cada variável sa
 4. **Regra:** (b) ou (c) só substituem (a) se melhorarem com significância (IC 95% inteiro do lado bom e p de Holm
    < 0,05), como no D38 §1. Empate ou piora: a variável fica a 0,1°. O satélite segue a mesma regra contra o
    melhor concorrente sem satélite.
-5. **Armazenamento (float32, sem compressão; 1961–2026 = 24.106 dias).** *[Corrigido em 14/12/2026, só a conta: a grade
+5. **Armazenamento (float32, sem compressão; 1961–2026 = 24.106 dias).** [nota de 21/12/2026: a primeira gravação do SAB_V2 cobre só 1961–2025 = 23.741 dias (decisão de 21/12 05:13:09 UTC, item (2), topo do registro/SAB_V2_DECISOES.md); 2026 entra depois em gravação própria; sem apagar texto] *[Corrigido em 14/12/2026, só a conta: a grade
    lida do SAB_V1 é 452 × 391 = 176.732 pixels (+12,2%), não 394 × 394 = 155.236; a premissa de 11/12 estava errada. Texto de
    11/12, para histórico: "15,0 GB por banda a 0,1° (394 × 394) e 59,9 GB a 0,05° (788 × 788). As 8 bandas: 120 GB a 0,1° e 479 GB a
    0,05°. Só Tmax, Tmin, DPV e ETo a 0,05°: cerca de 300 GB".]* **Conta corrigida:** 17,0 GB por banda a 0,1° (452 × 391) e

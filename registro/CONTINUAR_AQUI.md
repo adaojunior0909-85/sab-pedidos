@@ -1,9 +1,13 @@
 # Para continuar numa conversa nova (topo atualizado em 15/12/2026, ~03h30 de Brasília; seções abaixo do topo podem ser mais antigas)
 
+## ▶️ 21/12/2026 (~12h de Brasília): primeira gravação do SAB_V2 só de 1961–2025 (só texto)
+- Decisão do responsável de 21/12 05:13:09 UTC, item (2) (topo do `registro/SAB_V2_DECISOES.md`, diário nº 200): a primeira gravação cobre só 1961–2025; 2026 entra depois, em gravação própria, pelas regras já gravadas (cada mês uma vez e, até todos os dias do mês terem a fonte definitiva, em imagens diárias (decisão de 16/12, registro l.128-130), regra do ano corrente, rodada nova do D39, "pode gravar" próprio). Até lá, 2026 fica no SAB_V1 (V1.9). Nenhum dia de 2027 até o "pode gravar" da etapa 2.
+- Itens (3) a (6) da madrugada de 21/12: código escrito e rodado em clones, sem commit; cada commit pede "pode" próprio depois da revisão do decisor-sab.
+
 ## ▶️ 21/12/2026 (~02h15 de Brasília): R1 reaberta só num ponto: fase 2 do D38 (com o B7), M7reg e B8 fora da primeira gravação do SAB_V2 (só texto)
 - Decisão do responsável de 21/12 05:13:09 UTC, item (1) de três (topo do `registro/SAB_V2_DECISOES.md`, diário nº 199): a fase 2 do D38 (com o B7), o M7reg e o B8 ficam para uma versão seguinte, com rodada, quadro e "pode gravar" próprios, como o D40 em 15/12. Emenda de desvio no fim do `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md` (o que sai, o que fica e o precedente); notas datadas no D38 (emenda 4, item 12), no D39 (emenda 2, item 2) e no registro.
 - Na primeira gravação: as 8 bandas de solo, água e superfície seguem do ERA5-Land calibrado só com as correções já decididas (lista no item 3 da emenda de desvio); estrato com veto fica sem correção, com aviso; onde a grade própria piorar, fica o BR-DWGD com aviso e o ponto pendente (D39 §5), inclusive na precipitação. Da etapa 1 da R1 fica só o D39 fase 1 (B14).
-- Próximo, cada um em commit próprio: item (2) (primeira gravação só 1961–2025; até ser registrado, segue 1961–2026); item (3) (qc_d39.py para ~22 mil estações, sem commit); depois o código de leitura dos dados reais, o sorteio da rede guardada (RG-4), a tarefa na fila, a cota do B9, a etapa 2 e o "pode gravar".
+- Próximo, cada um em commit próprio: item (2) (primeira gravação só 1961–2025; até ser registrado, segue 1961–2026) [nota de 21/12/2026: registrado no commit do nº 200; sem apagar texto]; item (3) (qc_d39.py para ~22 mil estações, sem commit); depois o código de leitura dos dados reais, o sorteio da rede guardada (RG-4), a tarefa na fila, a cota do B9, a etapa 2 e o "pode gravar".
 
 ## ▶️ 21/12/2026 (~02h de Brasília): B14 APROVADO (fase 1 do D39); próximo é o código de leitura dos dados reais (só texto)
 - Decisão do responsável de 21/12 04:59:43 UTC (topo do `registro/SAB_V2_DECISOES.md`, diário nº 198): B14 aprovado como item da etapa 1 da rodada única, sobre a lista congelada (FONTES.md §5, 29c1136), com a regra já fixada do D38.

@@ -717,7 +717,7 @@ emenda 5, item 6.3). Não é regra nova: só tira itens da primeira gravação.
 6. **Não muda:** nenhuma margem, métrica, classe ou regra de veto (§1, §1.2 e emendas 1 a 10); o B14 aprovado; a etapa 2
    da R1 (aprovar os resultados pelas regras já fixadas e o "pode gravar"); o D40 (B17); a Emenda 10; a trava do
    SAB_V1. O período da primeira gravação é o item (2) da mesma mensagem, registrado em commit próprio; até lá segue
-   1961–2026.
+   1961–2026. [nota de 21/12/2026, item (2) da decisão de 21/12 05:13:09 UTC (topo do registro/SAB_V2_DECISOES.md): a primeira gravação do SAB_V2 cobre só 1961–2025; 2026 entra depois, em gravação própria, pelas regras já gravadas; sem apagar texto]
 7. **Desvio declarado:** muda a etapa 1 da R1 confirmada em 13/12 (registro, l.557) quanto a estes três itens, o §7
    (itens 4 e 5) e o item 12 da emenda 4. Escrita depois do quadro final do §1 (12/12/2026 08h47) e antes de qualquer
    caso da fase 2. Efeito conhecido: os casos "tratar individualmente" do §1 ficam sem correção nova na primeira
