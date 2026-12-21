@@ -74,6 +74,15 @@
 # GHCN-Daily abria esse arquivo como série .csv.gz e parava com erro de gzip. Esperado à mão: o arquivo é conferido pelo
 # SHA-256 como os outros, não entra no diário, não vai para não_lidos e gera um aviso.
 # Revisão do decisor-sab e commit pelo "pode" de 21/12/2026 23:09:41 UTC, item (2).
+#
+# [21/12/2026, nota datada] Casos JAN-1 a JAN-3 acrescentados pelo "pode" do responsável de 21/12/2026 23:18:49 UTC,
+# item (6): "Passar ao código a escolha (b) de 21/12: nas automáticas do INMET, o rótulo da hora marca o fim do
+# intervalo; teste antes, registro e diário" (escolha (b): registro/SAB_V2_DECISOES.md, commit 9bfc88d), ANTES do código
+# (regra 5). A hora rotulada H UTC cobre de H−1 a H UTC. Na janela da escolha 1 (D39 l.386-388): precipitação de 10 UTC
+# de D−1 a 10 UTC de D = rótulos 11 a 23 de D−1 e 00 a 10 de D; variáveis do ar e radiação solar de 0 a 24 UTC =
+# rótulos 01 a 23 de D e 00 de D+1. Radiação solar: a Emenda da radiação (rótulos 10 a 21 com valor, como no D6; fora
+# disso, sem valor conta como 0). Saída nova 'janela_das_automáticas', no formato do 'diario'; o 'diario' nominal (DE-1:
+# precipitação de 12 a 12 UTC, ar pelos rótulos 00 a 23) não muda e segue só para as duplicatas. Esperado à mão.
 import copy
 import csv
 import gzip
@@ -1097,6 +1106,117 @@ def ghc5():
         ruim[-1]['sha256'] = '3' * 64
         s = montar(ruim, raiz, regras_leitura_com(inv), ao_divergir='registrar')
         confere(any(r['arquivo'] == 'ghcnd/ghcnd-stations.txt' for r in s['recusados']), f'{s["recusados"]}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+def esperado_janela():
+    """Janela da escolha 1 com o rótulo no fim do intervalo, à mão, para as horas de horas_auto()."""
+    _, _, d29, d30, d31, d1 = horas_auto()
+    f10 = u2(1.0, 10.0)
+    E = {}
+
+    def e(d, var, v, h):
+        E[('A001', INMET_A, d, var)] = (v, None, h)
+    e(d30, P, 0.0, 11)                                   # rótulos 00–10 de 30/12 (não há 29/12)
+    e(d31, P, 11 * 1.0, 21)                              # 11–20 de 30/12 (10 h, 0) + 00–10 de 31/12 (11 h, 1,0)
+    e(d1, P, 1.0 + 12 * 0.2 + 11 * 0.5, 24)              # 11 (1,0) e 12–23 (0,2) de 31/12 + 00–10 de 01/01 (0,5)
+    e(date(2001, 1, 2), P, 0.5, 13)                      # 11 (0,5) e 12–23 (0) de 01/01
+    e(d29, TX, 20.0, 1)                                  # rótulo 00 de 30/12 = 23 a 24 UTC de 29/12
+    e(d29, TN, 10.0, 1)
+    e(d29, UR, 50.0, 1)
+    e(d29, VT, 1.0 * f10, 1)
+    e(d30, TX, 40.0, 21)                                 # rótulos 01–20 de 30/12 e 00 de 31/12
+    e(d30, TN, 11.0, 21)                                 # o rótulo 00 de 30/12 (10 °C) é de 29/12
+    e(d30, UR, (20 * 50 + 60) / 21, 21)
+    e(d30, VT, (20 * 1.0 + 4.0) / 21 * f10, 21)          # o vento 4 do rótulo 00 de 31/12 é de 30/12
+    e(d31, TX, 30.0, 24)                                 # rótulos 01–23 de 31/12 e 00 de 01/01
+    e(d31, TN, 15.0, 24)
+    e(d31, UR, (11 * 80 + 11 * 60 + 90) / 23, 23)
+    e(d31, VT, (23 * 2.0 + 3.0) / 24 * f10, 24)
+    e(d31, RS, 24.0, 24)                                 # rótulos 10–21 com 2.000 kJ; 30/12 sem o rótulo 21: sem valor
+    e(d1, TX, 28.5, 23)                                  # rótulos 01–23 de 01/01 (não há 02/01)
+    e(d1, TN, 18.5, 23)
+    e(d1, UR, 90.0, 23)
+    e(d1, VT, 3.0 * f10, 23)
+    return E
+
+
+@caso('JAN-1 (escolha (b): rótulo = fim do intervalo) janela das automáticas à mão: precipitação de 10 UTC de D−1 a 10 '
+      'UTC de D (rótulos 11–23 e 00–10); ar e radiação de 0 a 24 UTC (rótulos 01–23 e 00 do dia seguinte), juntando '
+      'dois ZIPs; o diário nominal não muda  [21/12/2026, 23:18:49 UTC, item (6)]')
+def jan1():
+    raiz, lista, inv = preparar()
+    try:
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        for l in s['janela_das_automáticas']:
+            confere(set(l) == {'estação', 'rede', 'data', 'variável', 'valor', 'status_ana', 'horas_com_dado'},
+                    f'colunas da janela: {sorted(l)}')
+        confere_diario(diario_de({'diario': s['janela_das_automáticas']}), esperado_janela())
+        confere_diario(diario_de(s), esperado_diario())
+        # [depois da revisão] Emenda da radiação, item 1: aviso com as horas contadas como 0 (31/12: 24 − 12 = 12)
+        confere(any('janela da escolha 1: 12 horas' in a and 'em 1 dia(s)' in a for a in s['avisos']), f'{s["avisos"]}')
+        confere(not any('rótulo' in d['item'] for d in s['dependem_de_escolha']),
+                f'o rótulo segue em aberto: {s["dependem_de_escolha"]}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('JAN-2 a janela é a de janela_d39.diario_de_horarias() com início = rótulo − 1 hora (dias com ≥ 22 horas; '
+      'precipitação e variáveis do ar), com falhas de horas  [21/12/2026, 23:18:49 UTC, item (6)]')
+def jan2():
+    import datetime as dt
+    import janela_d39
+    raiz, lista, inv = preparar()
+    try:
+        hs = []
+        d0 = date(2001, 3, 1)
+        for i in range(24 * 6):                          # 6 dias; faltam 1 hora no 2º, 2 no 3º e 3 no 4º
+            d, h = d0 + dt.timedelta(days=i // 24), i % 24
+            if (i // 24, h) in {(1, 5), (2, 5), (2, 13), (3, 2), (3, 3), (3, 4)}:
+                continue
+            hs.append((d, h, ((i * 7) % 11) / 10, '', 20.0 + (i * 5) % 13, 10.0 + (i * 3) % 7, 40 + (i * 11) % 37,
+                       1.0 + (i * 2) % 5))
+        zip_com(os.path.join(raiz, 'INMET_automaticas_2001.zip'),
+                'INMET_CO_DF_A001_BRASILIA_01-01-2001_A_31-12-2001.CSV', auto_csv(True, hs))
+        ls = [dict(l) for l in lista if l['arquivo'] == 'INMET_automaticas_2001.zip']
+        ls[0]['sha256'] = sha(os.path.join(raiz, ls[0]['arquivo']))
+        s = montar(ls, raiz, regras_leitura_com(inv))
+        fv = u2(1.0, 10.0)
+        horarias = []
+        for d, h, ch, _, tx, tn, ur, ve in hs:
+            ini = dt.datetime(d.year, d.month, d.day, h) - dt.timedelta(hours=1)
+            for var, v in ((P, ch), (TX, tx), (TN, tn), (UR, ur), (VT, ve * fv)):
+                horarias.append({'estação': 'A001', 'variável': var, 'início': ini, 'valor': float(v)})
+        reg = {'janela_do_dia': {P: (-14, 10), TX: (0, 24), TN: (0, 24), UR: (0, 24), VT: (0, 24)},
+               'horas_mínimas_do_dia': 22,
+               'agregação_do_dia': {P: 'soma', TX: 'máxima', TN: 'mínima', UR: 'média', VT: 'média'}}
+        esp = {('A001', INMET_A, l['data'], l['variável']): (l['valor'], None, l['horas'])
+               for l in janela_d39.diario_de_horarias(horarias, reg)}
+        got = {k: v for k, v in diario_de({'diario': s['janela_das_automáticas']}).items() if v[2] >= 22}
+        confere(len(esp) >= 15, f'poucos dias no esperado: {len(esp)}')
+        confere_diario(got, esp)
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('JAN-3 sem automáticas na lista, a janela sai vazia; a hora repetida com valores diferentes também sai da janela '
+      ' [21/12/2026, 23:18:49 UTC, item (6)]')
+def jan3():
+    raiz, lista, inv = preparar()
+    try:
+        s = montar([l for l in lista if not l['rede'].startswith('INMET automáticas')], raiz, regras_leitura_com(inv))
+        confere(s['janela_das_automáticas'] == [], f'{s["janela_das_automáticas"][:2]}')
+        a, *_ = horas_auto()
+        d31 = date(2000, 12, 31)
+        a = a + [(d31, 5, 9.0, '', 25.0, 20.0, 80, 2.0)]                   # 05 UTC de novo, com outra chuva
+        zip_com(os.path.join(raiz, 'INMET_automaticas_2000.zip'),
+                '2000/INMET_CO_DF_A001_BRASILIA_07-05-2000_A_31-12-2000.CSV', auto_csv(False, a))
+        ls = [dict(l) for l in lista if l['arquivo'] == 'INMET_automaticas_2000.zip']
+        ls[0]['sha256'] = sha(os.path.join(raiz, ls[0]['arquivo']))
+        g = diario_de({'diario': montar(ls, raiz, regras_leitura_com(inv))['janela_das_automáticas']})
+        v = g[('A001', INMET_A, d31, P)]
+        confere(abs(v[0] - 10.0) < 1e-9 and v[2] == 20, f'31/12: {v} (esperado 10,0 mm em 20 horas)')
     finally:
         shutil.rmtree(raiz)
 

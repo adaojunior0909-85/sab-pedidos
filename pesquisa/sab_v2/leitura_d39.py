@@ -36,6 +36,13 @@ lido como série do GHCN-Daily". A lista congelada tem a linha ghcnd/ghcnd-stati
 como série: vai para os avisos (caso GHC-5 do teste, escrito antes). O cadastro continua vindo de
 cadastros_fora_da_lista (escolha (c)). Revisão do decisor-sab e commit pelo "pode" de 21/12/2026 23:09:41 UTC, item (2).
 
+[21/12/2026, nota datada] Pelo "pode" do responsável de 21/12/2026 23:18:49 UTC, item (6): "Passar ao código a escolha
+(b) de 21/12: nas automáticas do INMET, o rótulo da hora marca o fim do intervalo; teste antes, registro e diário"
+(registro/SAB_V2_DECISOES.md, commit 9bfc88d). A hora rotulada H UTC cobre de H−1 a H UTC. A saída nova
+'janela_das_automáticas' traz o valor diário das automáticas na janela da escolha 1 (D39 l.386-388); o 'diario' (dia
+nominal, DE-1) não muda e serve às duplicatas; a troca de um pelo outro, depois das duplicatas, é do
+encadeamento_d39.py. Casos JAN-1 a JAN-3 do teste, escritos antes.
+
 O que faz (montar):
   1. recebe a lista congelada (ler_lista: pesquisa/resultados_d39/LISTA_CONGELADA_FASE1_D39.csv.gz; FONTES.md §5;
      D39 l.263-265) e a pasta onde cada arquivo está como raiz/<coluna arquivo>;
@@ -45,7 +52,7 @@ O que faz (montar):
      qualquer um; com ao_divergir='parar' (padrão), o primeiro que não bate (ou falta) levanta ErroSHA256 e nada é lido;
      com 'registrar', o arquivo vai para 'recusados' (esperado e obtido) e não é lido;
   4. lê cada arquivo pelo formato da rede e monta as entradas de duplicatas() (duplicatas_d39.py), de qc() (qc_d39.py,
-     menos a janela do dia: ver "não cobre") e dos limites (limites_d39.py: as duas chaves a mais do cadastro).
+     menos a janela do dia, que só sai para as automáticas, em 'janela_das_automáticas') e dos limites (limites_d39.py: as duas chaves a mais do cadastro).
 
 Saída (dicionário):
   'diario'        DE-1 (RASCUNHO_EMENDA3_D39.md l.589; D39 l.434): estação, rede, data (datetime.date, a data NOMINAL do
@@ -53,7 +60,11 @@ Saída (dicionário):
                   valor (unidade do SAB: mm, °C, %, m/s, MJ m⁻² d⁻¹), status_ana (só na ANA convencional),
                   horas_com_dado (só nas horárias). Dia ausente no arquivo = sem linha. Nas horárias, uma linha por dia
                   com ≥ 1 hora com dado na variável: as 22 horas (MH-1) são aplicadas por duplicatas() e qc()
-                  (duplicatas_d39.py l.206-208; qc_d39.py l.281-285), não aqui.
+                  (duplicatas_d39.py l.206-208; qc_d39.py l.281-285), não aqui; na janela das automáticas, pelo
+                  encadeamento, antes do deslocamento.
+  'janela_das_automáticas' [21/12/2026, item (6)] as automáticas do INMET na janela da escolha 1, no formato do 'diario':
+                  precipitação de 10 UTC de D−1 a 10 UTC de D (rótulos 11 a 23 de D−1 e 00 a 10 de D); variáveis do ar
+                  e radiação solar de 0 a 24 UTC (rótulos 01 a 23 de D e 00 de D+1). Lista vazia sem automáticas.
   'cadastro'      IT-1 (estação, rede, latitude, longitude, altitude, UF, região, trocas_de_metadado, guardada) + CE-1
                   (operadora, código_OMM, código_ICAO) + as chaves dos limites (dias_com_valor_por_ano, sem QC, TS-1;
                   altura_do_vento_m, do metadado da estação, VC-4). 'guardada' sai None: quem a preenche é a
@@ -122,9 +133,12 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
     região sai pela RE-1, a estação com UF mais próxima) e a operadora também; o código OMM fica vazio mesmo com o WMO
     ID na coluna 81-85, pela escolha (11) como registrada ("código OMM e código ICAO vazios", 68f942a); usar o WMO ID
     é escolha do responsável. A altitude é a do arquivo (ELEVATION, m), sem conferir contra o modelo de relevo.
-  ⚠ [21/12/2026, item (3)] o ponto final de 'dependem_de_escolha' ainda diz que nas automáticas falta fixar o rótulo
-    da hora: a escolha (b) de 22:27:00 UTC (fim do intervalo, 9bfc88d) está no registro, mas passá-la à janela do dia
-    é passo com "pode" próprio (a janela não é desta etapa).
+  ⚠ [21/12/2026, item (6)] o rótulo no fim do intervalo (escolha (b), 9bfc88d) vale para todas as colunas lidas das
+    automáticas: a escolha fala da "hora rotulada", sem separar variável; nas colunas sem "NA HORA ANT." (umidade
+    relativa do ar e velocidade do vento horárias) o INMET não diz se o valor é da hora ou do instante. Na radiação
+    solar da janela, as 12 horas exigidas pela Emenda da radiação são os rótulos 10 a 21, como no D6 (decisiva_d6.py
+    l.100-101), e as horas sem valor fora deles contam como 0, com aviso próprio da janela.
+    dias_com_valor_por_ano (TS-1) segue contado no 'diario' nominal.
   ⚠ [21/12/2026] as automáticas são lidas duas vezes (conferência do ZIP e leitura por estação) e o diário inteiro fica
     na memória, como antes; o tempo e a memória com os dados reais não foram medidos.
   - código_OMM e código_ICAO vazios em todas as redes lidas (CE-1: "vazios quando a fonte não os traz"; escolha (11)
@@ -316,6 +330,7 @@ class _Acumulador:
         self.meta = {}                # (rede, estação) -> dados do cadastro
         self.meta_fim = {}            # (rede, estação) -> última data do arquivo que deu o metadado
         self.auto = []                # INMET automática: índice dos CSVs dos ZIPs conferidos ([21/12/2026])
+        self.janela = {}              # janela da escolha 1 das automáticas, chave como a de self.dia ([21/12/2026])
         self.trocas = {}              # (rede, estação) -> [(data, o que mudou)] ([21/12/2026], ❌3)
         self.leitores_rede = {}       # rede do diário -> leitor
         self.ana_t_lista = None       # cadastro das telemétricas (ana_lista.csv)
@@ -354,13 +369,18 @@ class _Acumulador:
                 self.aviso(f'velocidade medida repetida com valores diferentes: {rede}:{est} {d}')
             return
         self.vento[k] = (v, altura_estacao)
-        z = altura_estacao if altura_estacao is not None else \
-            (self.rl.get('altura_do_anemômetro_da_ficha_m') or {}).get(rede)
+        z = self.altura_do_vento(rede, altura_estacao)
         if z is None:
             self.depende('altura do anemômetro: sem altura no metadado da estação nem na ficha da rede (VC-4); a '
                          'estação fica fora da velocidade do vento a 2 m', rede)
             return
         self.add(est, rede, d, VT, _u2(v, float(z)), horas=horas)
+
+    def altura_do_vento(self, rede, altura_estacao):
+        """A altura da estação ou, sem ela, a da ficha da rede (VC-4); None sem nenhuma."""
+        if altura_estacao is not None:
+            return altura_estacao
+        return (self.rl.get('altura_do_anemômetro_da_ficha_m') or {}).get(rede)
 
     def metadado(self, rede, est, dados, fim):
         k = (rede, est)
@@ -515,6 +535,44 @@ def _inmet_automatica(caminho, rede, ac):
 _NOMES_META = {'latitude': 'latitude', 'longitude': 'longitude', 'altitude': 'altitude', 'UF': 'UF'}
 
 
+def _janela_da_estacao(horas, est, rede, ac):
+    """[21/12/2026, item (6)] Valor diário de uma automática na janela da escolha 1 (D39 l.386-388), com o rótulo da
+    hora no fim do intervalo (escolha (b), 9bfc88d): a hora rotulada H de um dia cobre de H−1 a H UTC. Precipitação:
+    10 UTC de D−1 a 10 UTC de D = rótulos 11 a 23 de D−1 e 00 a 10 de D. Variáveis do ar e radiação solar: 0 a 24 UTC de
+    D = rótulos 01 a 23 de D e 00 de D+1. Agregação da MH-1 (soma, máxima, mínima, média); as 22 horas são
+    aplicadas pelo encadeamento, antes do deslocamento."""
+    um = timedelta(days=1)
+    chuva, ar = {}, {}
+    for (d, hh), vals in horas.items():
+        if vals['chuva'] is not None:
+            chuva.setdefault(d + um if hh > 10 else d, []).append(vals['chuva'])
+        ar.setdefault(d if hh >= 1 else d - um, {})[hh] = vals       # cada rótulo aparece uma vez no dia
+    for d, vs in chuva.items():
+        ac.janela[(est, rede, d, P)] = (math.fsum(vs), None, len(vs))
+    z = ac.altura_do_vento(rede, None)
+    zeros = dias_rad = 0
+    for d, por_h in ar.items():
+        def col(c):
+            return [v[c] for _, v in sorted(por_h.items()) if v[c] is not None]
+        tmax, tmin, ur, ve = col('tmax'), col('tmin'), col('ur'), col('vento')
+        if tmax:
+            ac.janela[(est, rede, d, TX)] = (max(tmax), None, len(tmax))
+        if tmin:
+            ac.janela[(est, rede, d, TN)] = (min(tmin), None, len(tmin))
+        if ur:
+            ac.janela[(est, rede, d, UR)] = (math.fsum(ur) / len(ur), None, len(ur))
+        if ve and z is not None:                                     # sem altura, o ponto já está em 'dependem' (VC-4)
+            ac.janela[(est, rede, d, VT)] = (_u2(math.fsum(ve) / len(ve), float(z)), None, len(ve))
+        if all(hh in por_h and por_h[hh]['rad'] is not None for hh in HORAS_RAD_OBRIGATORIAS):
+            rad = col('rad')
+            ac.janela[(est, rede, d, RS)] = (math.fsum(rad) / 1000.0, None, 24)
+            zeros += 24 - len(rad)
+            dias_rad += 1
+    if zeros:                                                        # Emenda da radiação, item 1: o aviso com as horas
+        ac.aviso(f'radiação solar das automáticas {rede}:{est}, janela da escolha 1: {zeros} horas sem valor fora dos '
+                 f'rótulos 10–21 contadas como 0 em {dias_rad} dia(s) com valor')
+
+
 def _automaticas_por_estacao(ac):
     """Lê as horas de cada estação das automáticas juntando todos os seus CSVs (dos ZIPs que passaram na conferência):
     ❌2: a mesma hora com os mesmos valores conta uma vez; com valores diferentes (no mesmo arquivo ou entre arquivos),
@@ -599,6 +657,7 @@ def _automaticas_por_estacao(ac):
                 ac.vento_medido(est, rede, d, sum(ve) / len(ve), None, horas=len(ve))
         for dia, (s, n) in sorted(p12.items()):
             ac.add(est, rede, dia, P, s, horas=n)
+        _janela_da_estacao(horas, est, rede, ac)                    # [21/12/2026, item (6)] janela da escolha 1
         if zeros_branco + zeros_outros:
             ac.aviso(f'radiação solar das automáticas {rede}:{est}: {zeros_branco + zeros_outros} horas sem valor fora '
                      f'de 10–21 UTC contadas como 0 em {dias_rad} dia(s) com valor ({zeros_branco} em branco, '
@@ -852,6 +911,8 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar'):
         return _ordem((rede, est) + tuple(resto) + (d.isoformat(),))
     diario = [{'estação': est, 'rede': rede, 'data': d, 'variável': var, 'valor': v, 'status_ana': st,
                'horas_com_dado': h} for (est, rede, d, var), (v, st, h) in sorted(ac.dia.items(), key=chave)]
+    janela = [{'estação': est, 'rede': rede, 'data': d, 'variável': var, 'valor': v, 'status_ana': st,
+               'horas_com_dado': h} for (est, rede, d, var), (v, st, h) in sorted(ac.janela.items(), key=chave)]
     passos = rl.get('passo_da_ficha') or {}
     fichas = [{'rede': rede, 'variável': var, 'unidade': UNIDADES[ac.leitores_rede[rede]].get(var),
                'passo': passos.get((rede, var))}
@@ -863,8 +924,8 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar'):
     if any(c['UF'] is None for c in cadastro):
         ac.aviso('estações sem UF no arquivo (BDMEP): região pela estação com UF mais próxima (RE-1); a coordenada '
                  '(§2b.2 item 1, ≤ 50 km do Brasil) não é desta etapa')
-    ac.depende('janela do dia de qc() (escolha 1) e deslocamento DS-1: etapa seguinte; nas automáticas falta fixar o '
-               'rótulo da hora (fim ou começo da hora acumulada) e na ANA telemétrica o JSON já vem agregado por data')
-    return {'diario': diario, 'cadastro': cadastro, 'fichas': fichas, 'vento_medido': vento, 'insolação': insol,
+    ac.depende('janela do dia de qc() (escolha 1) e deslocamento DS-1: etapa seguinte; a janela das automáticas sai em '
+               "'janela_das_automáticas' (escolha (b), 9bfc88d); na ANA telemétrica o JSON já vem agregado por data")
+    return {'diario': diario, 'janela_das_automáticas': janela, 'cadastro': cadastro, 'fichas': fichas, 'vento_medido': vento, 'insolação': insol,
             'lidos': lidos, 'recusados': recusados, 'não_lidos': nao_lidos, 'dependem_de_escolha': ac.dependem,
             'avisos': ac.avisos}

@@ -14,8 +14,16 @@
 # guardada nunca entra; dobras com a guardada dada); VA-1 e IN-2 (validação por concorrente e decidir()).
 # [21/12/2026, nota datada] EN-5 reescrito depois da revisão do decisor-sab (1 ❌: com "rede|código" já nas duplicatas,
 # os pares da escolha 3 do regras, com os códigos crus, deixariam de casar e parariam na OD-2), ANTES da correção.
+# [21/12/2026, nota datada] EN-6 refeito e EN-7 e EN-8 novos pelo "pode" do responsável de 21/12/2026 23:18:49 UTC, item
+# (6) (escolha (b), 9bfc88d: nas automáticas do INMET, o rótulo da hora marca o fim do intervalo), ANTES do código
+# (regra 5): com a escolha fixada, a janela das automáticas deixa de ser dependência. As duplicatas seguem com o diário
+# nominal (DE-1); depois delas, as linhas das automáticas são trocadas pelas de entradas['janela_das_automáticas']
+# (leitura_d39.py); sem essa entrada, a rodada para (⚠ da revisão de 21/12: "tem de virar parada").
+# [21/12/2026, nota datada] EN-9 acrescentado e EN-6 com a janela vazia depois da revisão do decisor-sab do item (6) (1
+# ❌: a MH-1, D39 l.397-399, só era aplicada no qc, depois do deslocamento, e o dia com menos de 22 horas entrava na
+# DS-1), ANTES da correção do código.
 # Contrato (leitura declarada, ⚠): fase1(entradas, regras, etapas=None) com entradas = {'diario', 'cadastro',
-#   'fichas', 'vento_medido', 'coordenadas' [{'estação', 'rede', 'dentro_do_brasil', 'distância_à_divisa_km'}],
+#   'fichas', 'vento_medido', 'janela_das_automáticas' (leitura_d39.py; no formato do 'diario'), 'coordenadas' [{'estação', 'rede', 'dentro_do_brasil', 'distância_à_divisa_km'}],
 #   'guardada' (no formato da saída de rede_guardada(): {'guardados': [{'estações': [...]}]})}; regras['concorrentes']
 #   = [{'variável', 'nome', 'método', 'candidatos'}] (a referência com nome 'referência'); etapas = {nome: função} para
 #   trocar 'coordenada', 'duplicatas', 'deslocamento', 'qc', 'tamanho_mínimo', 'dobras', 'validação' e 'decidir'.
@@ -23,14 +31,14 @@
 import copy
 import os
 import sys
-from datetime import date
+from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 P, TX = 'precipitação', 'temperatura máxima do ar'
 D = date(2001, 1, 1)
 ORDEM = []
-REGRAS = {'tamanho_mínimo': {'ações_que_tiram_o_dia': ['reprovado', 'retirado']},
+REGRAS = {'horas_mínimas_do_dia': 22, 'tamanho_mínimo': {'ações_que_tiram_o_dia': ['reprovado', 'retirado']},
           'concorrentes': [{'variável': P, 'nome': 'referência', 'método': 'IDW', 'candidatos': [{}]},
                            {'variável': P, 'nome': 'ADW', 'método': 'ADW', 'candidatos': [{}]}]}
 
@@ -172,18 +180,86 @@ def en5(M):
     assert any('repetidos' in a for a in s['avisos']), s['avisos']
 
 
-@caso('EN-6', 'a entrada não muda; a janela das automáticas fica nas dependências')
-def en6(M):
+def com_automatica(janela=True):
     ent = entradas()
-    ent['diario'].append(lin('A001', 'INMET automática', P, D, 0.0))
+    ent['diario'] += [lin('A001', 'INMET automática', P, D, 5.0), lin('A001', 'INMET automática', TX, D, 31.0)]
     ent['cadastro'].append({'estação': 'A001', 'rede': 'INMET automática', 'latitude': -9.0, 'longitude': -50.0,
                             'trocas_de_metadado': []})
     ent['coordenadas'].append({'estação': 'A001', 'rede': 'INMET automática', 'dentro_do_brasil': True,
                                'distância_à_divisa_km': 0.0})
+    if janela:
+        ent['janela_das_automáticas'] = [lin('A001', 'INMET automática', P, D + timedelta(days=1), 7.0),
+                                         lin('A001', 'INMET automática', TX, D, 32.0)]
+    return ent
+
+
+def guarda_linhas(e):
+    """Etapas de teste que guardam as linhas das automáticas que duplicatas e deslocamento recebem."""
+    visto = {}
+    for nome in ('duplicatas', 'deslocamento'):
+        def f(diario, *a, _nome=nome, _f=e[nome]):
+            visto[_nome] = sorted((l['variável'], l['data'], l['valor']) for l in diario
+                                  if l['rede'] == 'INMET automática')
+            return _f(diario, *a)
+        e[nome] = f
+    return visto
+
+
+@caso('EN-6', 'automáticas no diário sem a janela da escolha 1 na entrada: a rodada para depois das duplicatas e antes '
+              'do deslocamento  [21/12/2026, 23:18:49 UTC, item (6)]')
+def en6(M):
+    for j in ('ausente', None, []):
+        ORDEM.clear()
+        ent = com_automatica(janela=False)
+        if j != 'ausente':
+            ent['janela_das_automáticas'] = j
+        s = M.fase1(ent, REGRAS, etapas())
+        assert s['estado'] == 'parado' and 'automáticas' in s['parada'], s
+        assert nomes() == ['coordenada', 'duplicatas'], nomes()
+
+
+@caso('EN-7', 'a janela entra depois das duplicatas: elas veem o diário nominal, e o deslocamento, a janela da escolha 1; '
+              'sem dependência da janela; a entrada não muda  [21/12/2026, 23:18:49 UTC, item (6)]')
+def en7(M):
+    ent = com_automatica()
     copia = copy.deepcopy(ent)
-    s = M.fase1(ent, REGRAS, etapas())
+    e = etapas()
+    visto = guarda_linhas(e)
+    s = M.fase1(ent, REGRAS, e)
     assert ent == copia, 'a entrada mudou'
-    assert any('automáticas' in d for d in s['dependências']), s['dependências']
+    assert s['estado'] == 'completo', s
+    assert visto['duplicatas'] == [(P, D, 5.0), (TX, D, 31.0)], visto
+    assert visto['deslocamento'] == [(P, D + timedelta(days=1), 7.0), (TX, D, 32.0)], visto
+    assert ORDEM[2][1] == ['A001', 'S1', 'S2', 'S3'], ORDEM[2]              # as outras redes seguem
+    assert not any('automáticas' in d for d in s['dependências']), s['dependências']
+
+
+@caso('EN-8', 'a série das automáticas retirada pelas duplicatas sai inteira também da janela (SR-1: a série inteira '
+              'daquela variável); automática fora do Brasil não volta pela janela  [21/12/2026, 23:18:49 UTC, item (6)]')
+def en8(M):
+    e = etapas(retirar=[('A001', 'INMET automática', P)])
+    visto = guarda_linhas(e)
+    s = M.fase1(com_automatica(), REGRAS, e)
+    assert s['estado'] == 'completo' and visto['deslocamento'] == [(TX, D, 32.0)], visto
+    ent = com_automatica()
+    ent['coordenadas'][-1].update({'dentro_do_brasil': False, 'distância_à_divisa_km': 90.0})
+    e = etapas()
+    visto = guarda_linhas(e)
+    s = M.fase1(ent, REGRAS, e)
+    assert s['estado'] == 'completo' and visto['deslocamento'] == [], visto
+
+
+@caso('EN-9', 'MH-1 na janela das automáticas antes do deslocamento: o valor com 21 horas sai, com aviso; o com 22 fica '
+              ' [21/12/2026, 23:18:49 UTC, item (6), depois da revisão]')
+def en9(M):
+    ent = com_automatica()
+    ent['janela_das_automáticas'][0]['horas_com_dado'] = 21
+    ent['janela_das_automáticas'][1]['horas_com_dado'] = 22
+    e = etapas()
+    visto = guarda_linhas(e)
+    s = M.fase1(ent, REGRAS, e)
+    assert s['estado'] == 'completo' and visto['deslocamento'] == [(TX, D, 32.0)], visto
+    assert any('menos de 22 horas' in a and a.startswith('janela das automáticas: 1 ') for a in s['avisos']), s['avisos']
 
 
 def main():
