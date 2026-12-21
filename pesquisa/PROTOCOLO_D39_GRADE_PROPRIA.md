@@ -393,7 +393,7 @@ limites, na IH-1 e na VS-1 do sub-item (ae) da L.
      registradas no metadado (sem troca, a série inteira); por vizinha de outra rede com ≥ 365 dias em comum no trecho, em
      ≥ 2 anos civis, IC 95% percentil de 2.000 sorteios dos anos civis com a semente 20261217 (leitura declarada da SE-1);
      corrige para a alternativa com o IC inteiro acima de 0 em todas as vizinhas válidas, com ≥ 2; com menos de 2, fica o
-     deslocamento da rede; alternativas opostas tiram o trecho com o código "defasagem" (o "descartada" da l.62);
+     deslocamento da rede; alternativas opostas tiram o trecho com o código "defasagem" (o "descartada" da l.62); [nota de 21/12/2026: a DS-1 vale só para a precipitação; ver as "Notas datadas de 21/12/2026 sobre a DS-1", no fim do protocolo; sem apagar texto]
    - MH-1 (E3 l.459-464, 8c75e073) [proposta]: nas séries horárias, o dia só tem valor com ≥ 22 horas com dado na janela da
      variável; o valor do dia é a soma (precipitação, radiação solar), a máxima das máximas e a mínima das mínimas horárias
      (temperatura máxima do ar, temperatura mínima do ar) e a média (demais).
@@ -705,3 +705,8 @@ Fecha, para a radiação solar das estações automáticas do INMET, a MH-1 da E
 2. O valor do dia continua sendo a soma (MH-1), com as unidades da leitura.
 3. Não muda: a MH-1 nas outras variáveis e nas outras redes horárias; a janela de 0–24 UTC das variáveis do ar e da radiação; o resto da Emenda 3, a Emenda dos limites e a nota de 20/12.
 4. ⚠ Declarado, sem número novo: o intervalo de 10 a 21 UTC veio da estação A001 (D6, Emenda 1, l.78-79); no oeste do país, um branco às 22 UTC pode ser falta de verdade.
+
+## Notas datadas de 21/12/2026 sobre a DS-1 (l.392-396)
+Notas acrescentadas no fim do protocolo, sem apagar nem mudar nenhuma linha acima, a não ser a nota curta na l.396. Regra 5: nenhuma correlação de deslocamento foi calculada com os dados reais da lista congelada (a fase 1 do D39 não rodou).
+
+1. **Só na precipitação** (decisão do responsável de 21/12/2026, 20:54:36 UTC, 17h54 de Brasília, item (3): "Pode, no validacoes-2, cada item separado, com revisão do decisor-sab antes de cada um, sem fila e sem Earth Engine: [...] (3) só texto, commit próprio: na DS-1, a correlação do deslocamento usa só a precipitação diária, e o deslocamento só se aplica a ela; [...]"): a correlação do deslocamento por estação (DS-1, escolha 2) usa só a precipitação diária, e o deslocamento só se aplica a ela; as variáveis do ar seguem a escolha 1 (0 a 24 UTC; l.386-388), sem deslocamento. Fecha o ponto da DS-1 e da escolha 2 (E3 l.44) que não dizia em que variável se mede o r.
