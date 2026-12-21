@@ -27,6 +27,17 @@ Leituras declaradas (⚠, atualizações pelas decisões depois de 13/12; nenhum
     nos itens do código e do teste sintético do D39.
   ⚠ o prazo do CEMADEN (21/12) foi decidido em 29c1136 (o CEMADEN do pedido entra pela rodada nova) e fica informativo;
     a trava de 31/12 vale só para o SAB_V1 e fica informativa.
+[21/12/2026, nota datada] Pelo "pode" do responsável de 21/12/2026 22:27:00 UTC, item (1): "pre_gravacao_v2: a marca
+"[RESOLVIDO…]" na mesma linha do título conta como resolvido; a nota que só cita um PENDENTE não conta; o teste de
+resolução vira informativo, pela Emenda da resolução de 15/12, item 2; registro e diário (com 4335b7c na Parte 1)."
+Escrito depois dos casos PG-4 (reescrito), PG-12, PG-13 e PG-14 do teste. O que muda:
+  - a linha do registro com a marca em negrito "**[RESOLVID" (logo depois do título ou no fim, como as marcas de 13/12)
+    conta como resolvida, para o PENDENTE e para a escolha 4 SUSPENSA; "RESOLVIDA" solto no corpo, sem a marca, não;
+  - cabeçalho "DATA: NOTA" (ou "DATA HHhMM: NOTA") não conta como PENDENTE, mesmo citando um;
+  - o teste de resolução 0,1° × 0,05° fica informativo: na etapa 2 da R1 todas as bandas saem a 0,1° e o teste da emenda 1
+    fica para a etapa posterior (Emenda da resolução da etapa 2 da R1, 15/12/2026, itens 2 e 4; PROTOCOLO_D39 l.331-332).
+  ⚠ a marca é procurada na linha inteira: uma entrada que copiasse em negrito a marca de outra também contaria como
+    resolvida (não há hoje no registro; o decisor-sab confere o sentido).
 Limites (o script não confere): o Drive, a cota do Earth Engine, os números de Durre et al. (2010) e o SENTIDO de uma
 decisão (isso é do decisor-sab). O código é procurado POR NOME de arquivo em pesquisa/sab_v2/ (e, nos itens (2) e
 (3), pelo conteúdo do d38.py e dos d39_*.py); arquivo com outro nome não é visto.
@@ -46,6 +57,10 @@ RAIZ_REAL = os.path.abspath(os.path.join(AQUI, '..', '..'))
 OK, NAO, INFO = 'ok', 'não', 'info'
 SIMBOLO = {OK: '✅', NAO: '❌', INFO: 'ℹ'}
 C34 = 'fora da primeira gravação do SAB_V2 (decisão de 21/12/2026, c34a0fd)'
+RESOLU = ('etapa posterior: na etapa 2 da R1 todas as bandas saem a 0,1° (Emenda da resolução da etapa 2 da R1, '
+          '15/12/2026, itens 2 e 4)')
+MARCA = '**[RESOLVID'                                                    # [21/12/2026, 22:27:00 UTC, item (1)]
+NOTA = re.compile(r'^\*\*[0-9/]{10}(?: [0-9]{1,2}h[0-9]{2})?: NOTA\b')
 
 
 def _quando_estado_sab():
@@ -103,8 +118,8 @@ def quadro(raiz, agora=None):
     a = sorted(set(achar([r'^d39.*sintet', r'^teste_.*_d39\.py$']) +                             # correção 3 e ⚠
                    contem(r'^d39_.*\.py$', ['def sintetico', 'SINTETICO'])))
     item(OK if a else NAO, 'Teste sintético do D39', ', '.join(a) or 'nenhum arquivo com esse nome ou conteúdo')
-    a = achar([r'^d39.*resolu'])                                                                    # correção 4
-    item(OK if a else NAO, 'Teste de resolução 0,1° × 0,05° (emenda 1 do D39)', ', '.join(a) or 'nenhum arquivo')
+    a = achar([r'^d39.*resolu'])                                                  # correção 4; informativo em 21/12
+    item(INFO, 'Teste de resolução 0,1° × 0,05° (emenda 1 do D39)', f'{RESOLU}; achados: {", ".join(a) or "nenhum"}')
 
     # 2. fila (correção 5: fila_estado*.json e quando() do estado_sab.py)
     estado = {}
@@ -146,14 +161,16 @@ def quadro(raiz, agora=None):
                 continue
             fim = l.find('**', 2)
             cab = l[:fim + 2] if fim > 0 else l
-            if 'PENDENTE' in cab and 'RESOLVID' not in cab and 'resolve o PENDENTE' not in l[:400]:
+            resolvida = 'RESOLVID' in cab or MARCA in l                    # [21/12/2026] marca em negrito na linha
+            if ('PENDENTE' in cab and not resolvida and 'resolve o PENDENTE' not in l[:400]
+                    and not NOTA.match(cab)):                               # [21/12/2026] NOTA que só cita não conta
                 abertas.append(cab[:150])
-            if 'escolha 4 SUSPENSA' in cab and 'RESOLVID' not in cab:
+            if 'escolha 4 SUSPENSA' in cab and not resolvida:
                 suspensa = True
         item(NAO if abertas else OK, 'Registro: sem PENDENTE do responsável aberto',
              f'{len(abertas)} aberta(s): ' + ' | '.join(abertas) if abertas else 'nenhuma')
         item(NAO if suspensa else OK, 'Escolha 4 (vento) sem suspensão em aberto',
-             'escolha 4 SUSPENSA sem "RESOLVID" no cabeçalho' if suspensa else 'sem suspensão aberta')
+             'escolha 4 SUSPENSA sem "RESOLVID" no cabeçalho nem a marca "**[RESOLVID" na linha' if suspensa else 'sem suspensão aberta')
         # [21/12/2026, 1ª revisão] contradição do vento, como no rascunho (aprovada em 13/12), sobre a suspensão acima
         contra = [i + 1 for i, l in enumerate(reg.split('\n'))
                   if 'velocidade do vento a 2 m' in l and 'RESOLVIDA' in l and 'ITEM 4 SUSPENSO' not in l

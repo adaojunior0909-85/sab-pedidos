@@ -20,6 +20,13 @@
 # vento, aprovada em 13/12, tinha saído sem ser declarada), ANTES da correção do código.
 # Depois do código, o PG-8 passou a procurar o item por "Escolha 4" (e não por "vento", que agora casa com dois itens);
 # a conferência do PG-8 não mudou.
+# [21/12/2026, nota datada] Pelo "pode" do responsável de 21/12/2026 22:27:00 UTC, item (1): "pre_gravacao_v2: a marca
+# "[RESOLVIDO…]" na mesma linha do título conta como resolvido; a nota que só cita um PENDENTE não conta; o teste de
+# resolução vira informativo, pela Emenda da resolução de 15/12, item 2; registro e diário (com 4335b7c na Parte 1)."
+# Escritos ANTES do código: o PG-4 passa a esperar o item da resolução informativo (Emenda da resolução da etapa 2 da
+# R1, PROTOCOLO_D39 l.331-332 e item 4); PG-12 (marca em negrito "**[RESOLVID…]**" na linha, logo depois do título
+# ou no fim; "RESOLVIDA" solto no corpo não conta); PG-13 (cabeçalho "DATA: NOTA" que só cita um PENDENTE não conta);
+# PG-14 (escolha 4 SUSPENSA com a marca em negrito no fim da linha: sem suspensão e sem contradição).
 # Contrato (⚠): quadro(raiz, agora) -> [(estado, título, evidência)], estado 'ok', 'não' ou 'info'.
 import json
 import os
@@ -96,10 +103,15 @@ def pg3(M):
     assert achar(roda(M, {'pesquisa/sab_v2/qc_d39.py': ''}), 'Código do D39')[0] == 'ok'
 
 
-@caso('PG-4', '(4) resolução: "resolucao_modis.py" não conta; "d39_resolucao.py" conta')
+@caso('PG-4', '(4) resolução: informativa pela Emenda da resolução de 15/12 (item 2); "resolucao_modis.py" não casa; '
+              '"d39_resolucao.py" aparece na evidência  [21/12/2026, 22:27:00 UTC, item (1)]')
 def pg4(M):
-    assert achar(roda(M, {'pesquisa/sab_v2/resolucao_modis.py': ''}), 'resolução')[0] == 'não'
-    assert achar(roda(M, {'pesquisa/sab_v2/d39_resolucao.py': ''}), 'resolução')[0] == 'ok'
+    r = achar(roda(M, {'pesquisa/sab_v2/resolucao_modis.py': ''}), 'resolução')
+    assert r[0] == 'info' and 'Emenda da resolução' in r[2] and 'resolucao_modis.py' not in r[2], r
+    r = achar(roda(M, {'pesquisa/sab_v2/d39_resolucao.py': ''}), 'resolução')
+    assert r[0] == 'info' and 'd39_resolucao.py' in r[2], r
+    ok, nao = M.totais(roda(M, {}))
+    assert ok + nao == sum(1 for x in roda(M, {}) if x[0] != 'info'), (ok, nao)
 
 
 @caso('PG-5', '(5) fila: lê fila_estado.json; a entrada mais recente vale (com ano); liberada à mão (pendente sem horário) é a mais nova')
@@ -165,6 +177,42 @@ def pg11(M):
     r = achar(q, 'contradição')
     assert r[0] == 'não' and 'linha' in r[2], r
     assert achar(roda(M, {'registro/SAB_V2_DECISOES.md': REG_BASE + contra}), 'contradição')[0] == 'ok'
+
+
+@caso('PG-12', 'PENDENTE com a marca em negrito "**[RESOLVID…]**" na mesma linha (logo depois do título ou no fim) conta '
+               'como resolvido; "RESOLVIDA" solto no corpo, sem a marca, não  [21/12/2026, 22:27:00 UTC, item (1)]')
+def pg12(M):
+    depois = ('**13/12/2026: PENDENTE do responsável: opções A e B (só texto).** **[RESOLVIDO em 13/12/2026 por a decisão '
+              'de 13/12; marca acrescentada em 13/12, sem apagar texto.]** Autorização: "Pode registrar como PENDENTE".\n')
+    fim = ('**13/12/2026: PENDENTE do responsável: outra coisa (só texto).** Autorização: "Pode". Até a resposta valem os '
+           'textos anteriores. **[RESOLVIDA em 13/12/2026 pela opção (a); ver a entrada de topo.]**\n')
+    for linha in (depois, fim):
+        assert achar(roda(M, {'registro/SAB_V2_DECISOES.md': REG_BASE + linha}), 'PENDENTE')[0] == 'ok', linha
+    solto = ('**12/12/2026 03h33: SAB_V2, o que adiantar (proposta; PENDENTE de resposta).** Nota: esta entrada fica '
+             'RESOLVIDA, respondida pela escolha 6A.\n')
+    r = achar(roda(M, {'registro/SAB_V2_DECISOES.md': REG_BASE + solto}), 'PENDENTE')
+    assert r[0] == 'não' and '03h33' in r[2], r
+
+
+@caso('PG-13', 'cabeçalho de NOTA ("DATA: NOTA, sem decisão") que só cita um PENDENTE não conta como PENDENTE aberto  '
+               '[21/12/2026, 22:27:00 UTC, item (1)]')
+def pg13(M):
+    nota = ('**15/12/2026: NOTA, sem decisão (item 17): na entrada de 13/12, o conflito do Sul que ela dá como PENDENTE foi '
+            'resolvido no mesmo dia** Palavras do responsável: "Pode".\n')
+    assert achar(roda(M, {'registro/SAB_V2_DECISOES.md': REG_BASE + nota}), 'PENDENTE')[0] == 'ok'
+    nao_nota = '**15/12/2026: PENDENTE do responsável: NOTA de rodapé a decidir**\n'
+    assert achar(roda(M, {'registro/SAB_V2_DECISOES.md': REG_BASE + nao_nota}), 'PENDENTE')[0] == 'não'
+
+
+@caso('PG-14', 'escolha 4 SUSPENSA com a marca em negrito "**[RESOLVIDA…]**" no fim da linha: sem suspensão aberta e sem '
+               'contradição do vento  [21/12/2026, 22:27:00 UTC, item (1)]')
+def pg14(M):
+    susp = ('**13/12/2026: PENDENTE do responsável: vento; escolha 4 SUSPENSA até a resposta (só texto).** Autorização: '
+            '"Pode". **[RESOLVIDA em 13/12/2026 pela opção (a) do vento; ver a entrada de topo.]**\n')
+    contra = 'Nota: a velocidade do vento a 2 m ficou RESOLVIDA pela escolha 4.\n'
+    q = roda(M, {'registro/SAB_V2_DECISOES.md': REG_BASE + susp + contra})
+    assert achar(q, 'Escolha 4')[0] == 'ok' and achar(q, 'contradição')[0] == 'ok', q
+    assert achar(q, 'PENDENTE')[0] == 'ok', q
 
 
 def main():
