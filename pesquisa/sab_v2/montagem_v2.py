@@ -1,0 +1,116 @@
+"""Montagem do SAB_V2 de 1961–2025 em memória: campos diários em ponto flutuante → imagem diária SAB_V2_AAAA_MM_DD
+(16 bandas, inteiro de 16 bits com escala) → imagem mensal SAB_V2_AAAA_MM (juntar_mes_v2.juntar_mes).
+
+[21/12/2026] Item (5) da autorização do responsável de 21/12/2026 21:46:23 UTC: "Script que monta o SAB_V2 de 1961–2025
+com as 16 bandas e os nomes já decididos, rodando só com dados sintéticos; registro e diário". Escrito depois do teste
+pesquisa/sab_v2/teste_montagem_v2.py (6 casos, rodado antes contra as funções vazias).
+
+Fontes (registro/SAB_V2_DECISOES.md e os módulos já commitados):
+  - TABELA de pesquisa/sab_v2/decodificacao_v2.py (contrato de 14/12 e interface de 15/12): as 16 bandas, os tipos, as
+    escalas, os deslocamentos, as unidades e os ausentes reservados; nomes curtos do registro/PADRAO_NOMES_SAB_V2.md;
+  - forma das imagens (15/12 e 16/12): diária SAB_V2_AAAA_MM_DD e mensal SAB_V2_AAAA_MM com bandas <curto>_AAAAMMDD
+    (496 bandas couberam, TESTE_BANDAS_496.md); FD-1 (fonte e versao na diária; valores do D37 l.176); CI-1 e PP-2 na
+    junção do mês, por juntar_mes_v2.juntar_mes, sem recodificar;
+  - codificação (ESCALA_INTEIRO.md §1, passos 1 a 3; contrato de 14/12, item 6): inteiro = arredondado((valor −
+    deslocamento) ÷ escala), NaN = ausente reservado;
+  - VB-1 (15/12): se algum pixel passar do máximo da banda, a gravação para (ErroMontagem);
+  - FD-1 e a R1 de 21/12 (c34a0fd): as 8 bandas da grade do D39 e as 8 de solo, água e superfície do ERA5-Land
+    calibrado vêm de duas fontes separadas; primeira gravação só de 1961–2025 (decisão de 21/12, 1065e27).
+
+Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
+  ⚠ quais 8 bandas são da grade: pr, tasmax, tasmin, hurs, u2, rsds, vpd e eto (as variáveis do ar e a precipitação, que
+    a grade do D39 calcula); as outras 8 da TABELA são as de solo, água e superfície.
+  ⚠ arredondamento: metade para longe do zero; o ESCALA_INTEIRO.md l.23 diz só round(), e o desempate no Earth Engine
+    não foi conferido (ESCALA l.311).
+  ⚠ [21/12/2026, depois da 1ª revisão] só NaN é ausência; +inf e −inf param a montagem pela VB-1.
+  ⚠ VB-1 fala da precipitação; aqui vale para as 16 bandas: valor fora da faixa do tipo (sem o ausente reservado) para
+    a montagem, sem grampear (o ESCALA §6 propunha grampear e contar, com a contagem devendo ser 0).
+  ⚠ a fonte de cada dia e a versão vêm de quem chama (fonte_do_dia, versao); esta função só confere a fonte na lista do
+    D37 l.176. A versão e o system:time_start não estão decididos.
+  ⚠ a forma da grade vem de quem chama (452 × 391 na gravação, Emenda da resolução, l.327-328); o teste usa 2 × 3.
+  ⚠ não grava no Earth Engine nem cria arquivo: o adaptador do Earth Engine, a gravação, a cópia BK-2 e apagar as
+    diárias têm "pode" próprio.
+Biblioteca padrão e numpy. Sem Earth Engine, sem rede, sem gravar nada. As funções não mudam a entrada.
+"""
+import calendar
+from datetime import date
+
+import numpy as np
+
+from decodificacao_v2 import CODIFICACAO, TABELA, Imagem
+from juntar_mes_v2 import VALORES_FONTE, ErroJuntar, juntar_mes
+
+__all__ = ['ErroMontagem', 'BANDAS_GRADE', 'BANDAS_ERA5', 'codificar_dia', 'montar_mes']
+
+ANO_INICIAL, ANO_FINAL = 1961, 2025
+BANDAS_GRADE = ('pr', 'tasmax', 'tasmin', 'hurs', 'u2', 'rsds', 'vpd', 'eto')
+BANDAS_ERA5 = tuple(c for c in TABELA if c not in BANDAS_GRADE)
+
+
+class ErroMontagem(Exception):
+    """Recusa da montagem: entrada fora do contrato ou valor que não cabe na banda (VB-1)."""
+
+
+def _confere_ano(ano):
+    if not ANO_INICIAL <= ano <= ANO_FINAL:
+        raise ErroMontagem(f'ano {ano}: a primeira gravação do SAB_V2 cobre só {ANO_INICIAL}–{ANO_FINAL}')
+
+
+def _arredonda(x):
+    return np.sign(x) * np.floor(np.abs(x) + 0.5)
+
+
+def codificar_dia(campos, data, fonte, versao, forma):
+    """campos {curto: matriz float da forma `forma`, NaN = sem dado} → Imagem diária SAB_V2_AAAA_MM_DD."""
+    _confere_ano(data.year)
+    if fonte not in VALORES_FONTE:
+        raise ErroMontagem(f'fonte {fonte!r} fora de {VALORES_FONTE} (D37 l.176)')
+    if not isinstance(versao, str) or not versao.strip():
+        raise ErroMontagem('versao vazia ou não é texto')
+    falta, sobra = sorted(set(TABELA) - set(campos)), sorted(set(campos) - set(TABELA))
+    if falta or sobra:
+        raise ErroMontagem(f'bandas: faltam {falta}, sobram {sobra} (as 16 da TABELA)')
+    data_txt = f'{data.year:04d}{data.month:02d}{data.day:02d}'
+    props = {'codificacao': CODIFICACAO, 'fonte': fonte, 'versao': versao}
+    bandas, fora = {}, []
+    for c, t in TABELA.items():
+        v = np.array(campos[c], dtype=np.float64, copy=True)
+        if v.shape != tuple(forma):
+            raise ErroMontagem(f'{c}: forma {v.shape}, esperado {tuple(forma)}')
+        sem = np.isnan(v)                       # [21/12/2026, 1ª revisão] só NaN é ausência; ±inf cai na VB-1
+        with np.errstate(invalid='ignore'):
+            q = _arredonda((np.where(sem, 0.0, v) - t['desloc']) / t['escala'])
+        lim = np.iinfo(t['tipo'])
+        lo = lim.min + 1 if t['ausente'] == lim.min else lim.min          # o ausente reservado não é valor
+        hi = lim.max - 1 if t['ausente'] == lim.max else lim.max
+        ruim = ~sem & ((q < lo) | (q > hi))
+        if ruim.any():
+            fora.append(f'{c}: {int(ruim.sum())} pixel(s) fora de {lo * t["escala"] + t["desloc"]:g} a '
+                        f'{hi * t["escala"] + t["desloc"]:g} {t["units"]} (extremos {np.min(v[ruim]):g} e '
+                        f'{np.max(v[ruim]):g})')
+            continue
+        q = np.where(sem, t['ausente'], q).astype(t['tipo'])
+        bandas[f'{c}_{data_txt}'] = (t['tipo'], np.ma.MaskedArray(q, mask=sem))
+        props[f'escala_{c}'], props[f'desloc_{c}'], props[f'units_{c}'] = t['escala'], t['desloc'], t['units']
+    if fora:
+        raise ErroMontagem(f'VB-1: a gravação para em {data.isoformat()}: ' + '; '.join(fora))
+    return Imagem(id=f'SAB_V2_{data.year:04d}_{data.month:02d}_{data.day:02d}', props=props, bandas=bandas)
+
+
+def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminho_pendentes, forma):
+    """campos_grade(data) → as 8 bandas da grade; campos_era5(data) → as 8 do ERA5-Land calibrado; fonte_do_dia(data)
+    → valor do D37 l.176. Devolve a Imagem mensal SAB_V2_AAAA_MM, juntada por juntar_mes_v2.juntar_mes."""
+    _confere_ano(ano)
+    diarias = []
+    for dia in range(1, calendar.monthrange(ano, mes)[1] + 1):
+        d = date(ano, mes, dia)
+        g, e = dict(campos_grade(d)), dict(campos_era5(d))
+        if set(g) != set(BANDAS_GRADE):
+            raise ErroMontagem(f'{d}: a fonte da grade deu {sorted(g)}, esperado {sorted(BANDAS_GRADE)}')
+        if set(e) != set(BANDAS_ERA5):
+            raise ErroMontagem(f'{d}: a fonte do ERA5-Land deu {sorted(e)}, esperado {sorted(BANDAS_ERA5)}')
+        diarias.append(codificar_dia({**g, **e}, d, fonte_do_dia(d), versao, forma))
+    try:
+        return juntar_mes(diarias, ano, mes, caminho_pendentes)
+    except ErroJuntar as ex:
+        raise ErroMontagem(f'{ano:04d}-{mes:02d}: {ex}') from None

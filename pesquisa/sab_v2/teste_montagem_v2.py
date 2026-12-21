@@ -1,0 +1,199 @@
+# [21/12/2026] Teste sintético da montagem do SAB_V2 de 1961–2025 (16 bandas, inteiro de 16 bits com escala, imagem
+# diária e mensal), escrito ANTES do código (regra 5), pelo "pode" do responsável de 21/12/2026 21:46:23 UTC, item (5):
+# "Script que monta o SAB_V2 de 1961–2025 com as 16 bandas e os nomes já decididos, rodando só com dados sintéticos;
+# registro e diário". Sem Earth Engine, sem rede, sem gravar nada fora de um diretório temporário.
+#
+# Rodar: cd / && python3 -I -B <caminho>/pesquisa/sab_v2/teste_montagem_v2.py  (saída 0 só se todos passarem)
+#
+# O que se confere (registro/SAB_V2_DECISOES.md e os módulos já commitados):
+#   - 16 bandas, nomes curtos, tipos, escalas, deslocamentos, unidades e ausentes da TABELA de decodificacao_v2.py
+#     (registro/PADRAO_NOMES_SAB_V2.md, "Nomes das bandas do ativo"; ESCALA_INTEIRO.md §3 com as reaberturas de 14/12);
+#   - imagem diária SAB_V2_AAAA_MM_DD com bandas <curto>_AAAAMMDD e as propriedades codificacao, escala_, desloc_,
+#     units_, fonte e versao (FD-1, 16/12); a mensal SAB_V2_AAAA_MM sai de juntar_mes_v2.juntar_mes (CI-1, PP-2);
+#   - a codificação: inteiro = arredondado((valor − deslocamento) ÷ escala); NaN vira o ausente reservado; valor que não
+#     cabe na faixa do tipo para a montagem (VB-1, 15/12: "se algum pixel passar do máximo da banda, a gravação para");
+#   - as 8 bandas da grade do D39 (pr, tasmax, tasmin, hurs, u2, rsds, vpd, eto) e as 8 do ERA5-Land calibrado
+#     (mrros, mrrob, tsl, ts, evspsbl, tran, sm05, sm100) vêm de duas fontes separadas (FD-1; R1 de 21/12, c34a0fd);
+#   - só 1961–2025 (decisão de 21/12, 1065e27); a forma da grade vem de quem chama (452 × 391 na gravação; aqui, 2 × 3).
+# Contrato (leitura declarada, ⚠): codificar_dia(campos, data, fonte, versao, forma) -> Imagem; montar_mes(ano, mes,
+#   campos_grade, campos_era5, fonte_do_dia, versao, caminho_pendentes, forma) -> Imagem mensal; ErroMontagem.
+#   ⚠ arredondamento: metade para longe do zero; o ESCALA_INTEIRO.md l.23 diz só round(), e o desempate no Earth
+#   Engine não foi conferido (ESCALA l.311).
+# [21/12/2026, nota datada] +inf e −inf acrescentados ao MO-2 depois da revisão do decisor-sab (1 ❌: o infinito virava
+# ausente sem parar a montagem), ANTES da correção do código; e a frase do arredondamento acima corrigida.
+import copy
+import math
+import os
+import shutil
+import sys
+import tempfile
+from datetime import date, timedelta
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+FORMA = (2, 3)
+GRADE = ('pr', 'tasmax', 'tasmin', 'hurs', 'u2', 'rsds', 'vpd', 'eto')
+ERA5 = ('mrros', 'mrrob', 'tsl', 'ts', 'evspsbl', 'tran', 'sm05', 'sm100')
+BASE = {'pr': 12.34, 'tasmax': 31.2, 'tasmin': 18.7, 'hurs': 77.7, 'u2': 2.31, 'rsds': 21.5, 'vpd': 1.234, 'eto': 4.56,
+        'mrros': 0.8, 'mrrob': -0.5, 'tsl': 24.3, 'ts': 27.9, 'evspsbl': 3.21, 'tran': 1.23, 'sm05': 0.3123,
+        'sm100': 0.2789}
+
+
+def campos(nomes, d, mexe=None):
+    out = {}
+    for i, c in enumerate(nomes):
+        a = np.full(FORMA, BASE[c] + 0.001 * (d.day % 7), dtype=np.float64)
+        a[0, 0] = np.nan                                   # um pixel sem dado
+        out[c] = a
+    if mexe:
+        mexe(out, d)
+    return out
+
+
+CASOS = []
+
+
+def caso(ident, pontos):
+    def deco(fn):
+        CASOS.append((ident, pontos, fn))
+        return fn
+    return deco
+
+
+def levanta(fn, *a, contem=''):
+    import montagem_v2 as M
+    try:
+        fn(*a)
+    except M.ErroMontagem as e:
+        assert contem in str(e), f'mensagem sem {contem!r}: {e}'
+        return
+    raise AssertionError('não levantou ErroMontagem')
+
+
+@caso('MO-1', 'diária: id, 16 bandas <curto>_AAAAMMDD, propriedades; decodificada volta a menos de meia escala; NaN = ausente')
+def mo1(M, D):
+    d = date(2001, 1, 5)
+    c = {**campos(GRADE, d), **campos(ERA5, d)}
+    img = M.codificar_dia(c, d, 'definitiva', 'v2.0', FORMA)
+    assert img.id == 'SAB_V2_2001_01_05', img.id
+    assert set(img.bandas) == {f'{x}_20010105' for x in D.TABELA}, sorted(img.bandas)
+    assert img.props['fonte'] == 'definitiva' and img.props['versao'] == 'v2.0', img.props
+    assert img.props['codificacao'] == D.CODIFICACAO, img.props
+    for x, t in D.TABELA.items():
+        assert img.props[f'escala_{x}'] == t['escala'] and img.props[f'units_{x}'] == t['units'], x
+        tipo, m = img.bandas[f'{x}_20010105']
+        assert tipo == t['tipo'] and np.ma.getdata(m).dtype == np.dtype(t['tipo']), (x, tipo)
+        assert int(np.ma.getdata(m)[0, 0]) == t['ausente'] and np.ma.getmaskarray(m)[0, 0], x
+    dec = D.decodificar(img)
+    for x, t in D.TABELA.items():
+        v = np.ma.getdata(dec.bandas[f'{x}_20010105'][1])
+        assert np.isnan(v[0, 0]), x
+        assert np.nanmax(np.abs(v - c[x])) <= t['escala'] / 2 + 1e-12, (x, np.nanmax(np.abs(v - c[x])))
+
+
+@caso('MO-2', 'VB-1: valor que não cabe na faixa da banda para a montagem (pr 1.311 mm; pr −1; tasmax 400 °C; '
+              '+inf e −inf, que não são ausência)')
+def mo2(M, D):
+    d = date(2001, 1, 5)
+    for banda, valor in (('pr', 1311.0), ('pr', -1.0), ('tasmax', 400.0), ('pr', math.inf), ('tasmax', -math.inf)):
+        c = {**campos(GRADE, d), **campos(ERA5, d)}
+        c[banda][1, 2] = valor
+        levanta(M.codificar_dia, c, d, 'definitiva', 'v2.0', FORMA, contem=banda)
+    c = {**campos(GRADE, d), **campos(ERA5, d)}
+    c['pr'][1, 2] = 1310.68                                # o máximo da banda entra
+    img = M.codificar_dia(c, d, 'definitiva', 'v2.0', FORMA)
+    assert int(np.ma.getdata(img.bandas['pr_20010105'][1])[1, 2]) == 65534, 'máximo da banda'
+
+
+@caso('MO-3', 'faltou ou sobrou banda, forma errada, fonte fora do D37, ou banda na fonte errada: ErroMontagem')
+def mo3(M, D):
+    d = date(2001, 1, 5)
+    c = {**campos(GRADE, d), **campos(ERA5, d)}
+    del c['sm100']
+    levanta(M.codificar_dia, c, d, 'definitiva', 'v2.0', FORMA, contem='sm100')
+    c = {**campos(GRADE, d), **campos(ERA5, d), 'pmqs': np.zeros(FORMA)}
+    levanta(M.codificar_dia, c, d, 'definitiva', 'v2.0', FORMA, contem='pmqs')
+    c = {**campos(GRADE, d), **campos(ERA5, d)}
+    c['eto'] = np.zeros((3, 3))
+    levanta(M.codificar_dia, c, d, 'definitiva', 'v2.0', FORMA, contem='eto')
+    c = {**campos(GRADE, d), **campos(ERA5, d)}
+    levanta(M.codificar_dia, c, d, 'oficial', 'v2.0', FORMA, contem='fonte')
+    raiz = tempfile.mkdtemp()
+    try:
+        pend = os.path.join(raiz, 'PONTOS_PENDENTES_2001.csv')
+        open(pend, 'w').close()
+        troca = lambda nomes: (lambda d_: campos(nomes, d_))        # noqa: E731
+        levanta(M.montar_mes, 2001, 2, troca(GRADE[:-1] + ('sm05',)), troca(ERA5), lambda d_: 'definitiva', 'v2.0',
+                pend, FORMA, contem='grade')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('MO-4', 'mensal de fevereiro de 2001: 28 × 16 = 448 bandas, fonte_ de cada dia, decodificada volta a menos de meia escala')
+def mo4(M, D):
+    raiz = tempfile.mkdtemp()
+    try:
+        pend = os.path.join(raiz, 'PONTOS_PENDENTES_2001.csv')
+        with open(pend, 'w') as f:
+            f.write('pr,-10.05,-50.05\n')
+        img = M.montar_mes(2001, 2, lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_),
+                           lambda d_: 'definitiva', 'v2.0', pend, FORMA)
+        assert img.id == 'SAB_V2_2001_02' and len(img.bandas) == 28 * 16, (img.id, len(img.bandas))
+        assert img.props['fonte_20010214'] == 'definitiva' and img.props['versao_20010228'] == 'v2.0', img.props
+        dec = D.decodificar(img)
+        for x, t in D.TABELA.items():
+            v = np.ma.getdata(dec.bandas[f'{x}_20010214'][1])
+            esp = BASE[x] + 0.001 * (14 % 7)
+            assert abs(v[1, 1] - esp) <= t['escala'] / 2 + 1e-12, (x, v[1, 1], esp)
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('MO-5', 'só 1961–2025: 2026 e 1960 são recusados')
+def mo5(M, D):
+    for ano in (2026, 1960):
+        levanta(M.montar_mes, ano, 1, lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_),
+                lambda d_: 'definitiva', 'v2.0', 'PONTOS_PENDENTES_%d.csv' % ano, FORMA, contem='1961')
+    levanta(M.codificar_dia, {**campos(GRADE, date(2026, 1, 1)), **campos(ERA5, date(2026, 1, 1))}, date(2026, 1, 1),
+            'definitiva', 'v2.0', FORMA, contem='1961')
+
+
+@caso('MO-6', 'arredondamento metade para longe do zero (pr 0,01 mm = 0,5 passo → 1); a entrada não muda')
+def mo6(M, D):
+    d = date(2001, 1, 5)
+    c = {**campos(GRADE, d), **campos(ERA5, d)}
+    c['pr'][1, 0] = 0.01
+    c['mrrob'][1, 0] = -0.01                               # int16, escala 0,02: −0,5 passo → −1
+    ent = copy.deepcopy(c)
+    img = M.codificar_dia(c, d, 'definitiva', 'v2.0', FORMA)
+    assert int(np.ma.getdata(img.bandas['pr_20010105'][1])[1, 0]) == 1, 'pr'
+    assert int(np.ma.getdata(img.bandas['mrrob_20010105'][1])[1, 0]) == -1, 'mrrob'
+    assert all(np.array_equal(c[k], ent[k], equal_nan=True) for k in c), 'a entrada mudou'
+
+
+def main():
+    try:
+        import montagem_v2 as M                  # noqa: E402
+        import decodificacao_v2 as D             # noqa: E402
+    except (Exception, SystemExit) as ex:
+        print(f'FALHOU  import montagem_v2: {type(ex).__name__}: {ex}')
+        print(f'\nRESULTADO: NÃO PASSOU (0 de {len(CASOS)} casos; módulo não importou)')
+        return 1
+    print(f'Teste sintético da montagem do SAB_V2: {len(CASOS)} casos\n')
+    falhas = []
+    for ident, pontos, fn in CASOS:
+        try:
+            fn(M, D)
+            print(f'PASSOU  [{ident}] {pontos}')
+        except Exception as ex:                  # noqa: BLE001
+            falhas.append(ident)
+            print(f'FALHOU  [{ident}] {pontos}\n        {type(ex).__name__}: {str(ex)[:300]}')
+    print(f'\nCasos: {len(CASOS)}; passaram: {len(CASOS) - len(falhas)}; falharam: {len(falhas)}')
+    print(f'RESULTADO: {"PASSOU" if not falhas else f"NÃO PASSOU ({len(falhas)} caso(s))"}')
+    return 1 if falhas else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
