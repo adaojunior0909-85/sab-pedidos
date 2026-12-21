@@ -1,9 +1,9 @@
 {
  "rotina": "gravacao",
- "quando": "15/12/2026 10:25",
+ "quando": "21/12/2026 20:44",
  "situacao": "ok",
  "resumo": [
-  "363 dias de 2026 (341 ERA5 até 2026-12-07, 22 GFS até 2026-12-29); dia 2026-12-15 gravado há 8 h; versões {'V1.7': 6, 'V1.9': 357}; histórico intocado"
+  "365 dias de 2026 (346 ERA5 até 2026-12-12, 19 GFS até 2026-12-31); dia 2026-12-21 gravado há 19 h; versões {'V1.7': 7, 'V1.9': 358}; histórico intocado"
  ],
  "pasta": "",
  "detalhes": {}

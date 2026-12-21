@@ -1,10 +1,10 @@
 # Painel de controle das rotinas automáticas do SAB
 
-Atualizado em 20/12/2026 19:20 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
+Atualizado em 21/12/2026 20:44 (Brasília). Cada rotina roda sozinha no GitHub Actions deste repositório e escreve aqui o último resultado. ✅ tudo certo · 👀 conferir os números · ⚠️ atenção · ❌ falhou · ⏳ ainda não rodou.
 
 | Rotina | Quando roda | Última execução | Situação | Resumo |
 |---|---|---|---|---|
-| Conferência da gravação (o motor gravou?) | toda segunda-feira, 14h29 | 15/12/2026 10:25 | ✅ | 363 dias de 2026 (341 ERA5 até 2026-12-07, 22 GFS até 2026-12-29); dia 2026-12-15 gravado há 8 h; versões {'V1.7': 6, 'V1.9': 357}; histórico intocado |
+| Conferência da gravação (o motor gravou?) | toda segunda-feira, 14h29 | 21/12/2026 20:44 | ✅ | 365 dias de 2026 (346 ERA5 até 2026-12-12, 19 GFS até 2026-12-31); dia 2026-12-21 gravado há 19 h; versões {'V1.7': 7, 'V1.9': 358}; histórico intocado |
 | RONI do mês (02_auditoria_roni_cpc.py) | todo dia 11, 10h23 | 12/12/2026 04:06 | ✅ | asset RONI_CPC_v6 regravado e conferido (922 estações) |
 | K26, rodada 1 (2026 inteiro, só leitura) | todo dia 15, 15h41 | 16/12/2026 06:45 | ⚠️ | 364 dias de 2026 (até 2026-12-30); itens: A1 OK, B OK, C FALHA, G FALHA, H ATENCAO |
 | Acerto da previsão GFS (1 a 15 dias) | todo dia, 16h13 | 20/12/2026 19:20 | 👀 | fotografia de 2026-12-20: 19 dias GFS (2026-12-13 a 2026-12-31) e a persistência (2026-12-12) |
@@ -15,9 +15,9 @@ Atualizado em 20/12/2026 19:20 (Brasília). Cada rotina roda sozinha no GitHub A
 
 ### Conferência da gravação (o motor gravou?)
 
-✅ 15/12/2026 10:25 (Brasília)
+✅ 21/12/2026 20:44 (Brasília)
 
-- 363 dias de 2026 (341 ERA5 até 2026-12-07, 22 GFS até 2026-12-29); dia 2026-12-15 gravado há 8 h; versões {'V1.7': 6, 'V1.9': 357}; histórico intocado
+- 365 dias de 2026 (346 ERA5 até 2026-12-12, 19 GFS até 2026-12-31); dia 2026-12-21 gravado há 19 h; versões {'V1.7': 7, 'V1.9': 358}; histórico intocado
 
 ### RONI do mês (02_auditoria_roni_cpc.py)
 
