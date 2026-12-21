@@ -1,0 +1,192 @@
+# [21/12/2026] Teste sintético do quadro de pré-requisitos da gravação do SAB_V2 (pre_gravacao_v2.py), escrito ANTES do
+# código (regra 5), pelo "pode" do responsável de 21/12/2026 21:46:23 UTC, item (6): "pre_gravacao_v2: aplicar as
+# correções 1 a 11 da revisão de 13/12 ao rascunho e, com nova revisão do decisor-sab sem ❌, commitar como código;
+# registro e diário". Cada caso monta um repositório falso num diretório temporário; nada lê o repositório de verdade.
+#
+# Rodar: cd / && python3 -I -B <caminho>/pesquisa/sab_v2/teste_pre_gravacao_v2.py  (saída 0 só se todos passarem)
+#
+# As correções 1 a 11 (registro/PASSAGEM_2026-12-13_AUDITORIA.md §9): (1) padrões do script de montagem; (2) fase 2
+# do D38 só [^d38_fase2, ^d38_f2] e o modo "fase2" no d38.py; (3) teste sintético do D39 [^d39.*sintet] e
+# def sintetico/SINTETICO nos d39_*.py; (4) resolução [^d39.*resolu]; (5) glob fila_estado*.json e o quando() do
+# estado_sab.py; (6) avisar arquivos ilegíveis; (7) item informativo fora do total; (8) ler o registro inteiro e tratar
+# cabeçalho com "RESOLVID" como resolvido; (9) vento suspenso só enquanto o cabeçalho "escolha 4 SUSPENSA" não tiver
+# "RESOLVID"; (10) regra 9: 'juntadas num único' e 'só de texto' na mesma linha; (11) rastro_pacotes "antes de"
+# 10/01/2027 (❌ com 0 dia ou menos).
+# Atualizações pelas decisões depois de 13/12 (leitura declarada, ⚠): fase 2 do D38, M7reg e B8 fora da primeira
+# gravação (c34a0fd): os itens da fase 2 e das tarefas m7reg_* e d38_quadro_final viram informativos; o código e os
+# testes do D39 de 20 e 21/12 têm nomes <etapa>_d39.py e teste_<etapa>_d39.py e também contam; o prazo do CEMADEN
+# (21/12) foi decidido em 29c1136 e vira informativo.
+# [21/12/2026, nota datada] PG-11 acrescentado depois da revisão do decisor-sab (1 ❌: a checagem da contradição do
+# vento, aprovada em 13/12, tinha saído sem ser declarada), ANTES da correção do código.
+# Depois do código, o PG-8 passou a procurar o item por "Escolha 4" (e não por "vento", que agora casa com dois itens);
+# a conferência do PG-8 não mudou.
+# Contrato (⚠): quadro(raiz, agora) -> [(estado, título, evidência)], estado 'ok', 'não' ou 'info'.
+import json
+import os
+import shutil
+import sys
+import tempfile
+from datetime import datetime
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+AGORA = datetime(2026, 12, 21, 22, 0)
+CLAUDE_OK = ('9. Sempre que precisar ... As autorizações de vários passos podem ser juntadas num único "pode" quando '
+             'forem só de texto.\n')
+REG_BASE = '# Registro\n\n**13/12/2026: PENDENTE do responsável: algo antigo (RESOLVIDO em 13/12/2026)**\n'
+
+
+def repo(arquivos):
+    raiz = tempfile.mkdtemp(prefix='teste_pre_grav_')
+    base = {'CLAUDE.md': CLAUDE_OK, 'registro/SAB_V2_DECISOES.md': REG_BASE,
+            'rotinas/conferencia/fila_estado.json': '{}', 'pesquisa/sab_v2/pre_gravacao_v2.py': '# o próprio'}
+    base.update(arquivos)
+    for rel, txt in base.items():
+        if txt is None:
+            continue
+        cam = os.path.join(raiz, rel)
+        os.makedirs(os.path.dirname(cam), exist_ok=True)
+        with open(cam, 'w', encoding='utf-8') as f:
+            f.write(txt)
+    return raiz
+
+
+def achar(q, pedaco):
+    xs = [x for x in q if pedaco in x[1]]
+    assert len(xs) == 1, f'{pedaco!r}: {len(xs)} itens: {[x[1] for x in q]}'
+    return xs[0]
+
+
+CASOS = []
+
+
+def caso(ident, pontos):
+    def deco(fn):
+        CASOS.append((ident, pontos, fn))
+        return fn
+    return deco
+
+
+def roda(M, arquivos):
+    raiz = repo(arquivos)
+    try:
+        return M.quadro(raiz, AGORA)
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('PG-1', '(1) montagem: "monta_x.py" não conta; "montagem_v2.py" conta')
+def pg1(M):
+    assert achar(roda(M, {'pesquisa/sab_v2/monta_x.py': ''}), 'montagem')[0] == 'não'
+    assert achar(roda(M, {'pesquisa/sab_v2/montagem_v2.py': ''}), 'montagem')[0] == 'ok'
+
+
+@caso('PG-2', '(2) fase 2 do D38: informativa (fora da primeira gravação, c34a0fd); "x_fase2.py" não casa; o modo fase2 do d38.py aparece')
+def pg2(M):
+    s = achar(roda(M, {'pesquisa/sab_v2/x_fase2.py': '', 'pesquisa/sab_v2/d38.py': "MODO = 'fase2'\n"}), 'fase 2')
+    assert s[0] == 'info' and 'c34a0fd' in s[2] and 'x_fase2.py' not in s[2] and 'd38.py' in s[2], s
+
+
+@caso('PG-3', '(3) teste sintético do D39: "sintetizar.py" não conta; "d39_sintetico.py", "def sintetico" num d39_*.py ou teste_*_d39.py contam')
+def pg3(M):
+    assert achar(roda(M, {'pesquisa/sab_v2/sintetizar.py': ''}), 'Teste sintético do D39')[0] == 'não'
+    for arq in ({'pesquisa/sab_v2/d39_sintetico.py': ''}, {'pesquisa/sab_v2/d39_x.py': 'def sintetico():\n'},
+                {'pesquisa/sab_v2/teste_qc_d39.py': ''}):
+        assert achar(roda(M, arq), 'Teste sintético do D39')[0] == 'ok', arq
+    assert achar(roda(M, {'pesquisa/sab_v2/qc_d39.py': ''}), 'Código do D39')[0] == 'ok'
+
+
+@caso('PG-4', '(4) resolução: "resolucao_modis.py" não conta; "d39_resolucao.py" conta')
+def pg4(M):
+    assert achar(roda(M, {'pesquisa/sab_v2/resolucao_modis.py': ''}), 'resolução')[0] == 'não'
+    assert achar(roda(M, {'pesquisa/sab_v2/d39_resolucao.py': ''}), 'resolução')[0] == 'ok'
+
+
+@caso('PG-5', '(5) fila: lê fila_estado.json; a entrada mais recente vale (com ano); liberada à mão (pendente sem horário) é a mais nova')
+def pg5(M):
+    a = {'t1': {'situacao': 'falhou', 'fim': '20/12 10:00'}, 't2': {'situacao': 'rodando', 'inicio': '01/12 10:00'}}
+    b = {'t1': {'situacao': 'ok', 'fim': '21/12 09:00'}, 't2': {'situacao': 'pendente', 'tentativas': 0}}
+    q = roda(M, {'rotinas/conferencia/fila_estado.json': json.dumps(a),
+                 'rotinas/conferencia/fila_estado_x.json': json.dumps(b)})
+    assert achar(q, 'nada falhou')[0] == 'ok' and achar(q, 'nada rodando')[0] == 'ok', q
+    assert 't2' in achar(q, 'pendentes')[2], q
+
+
+@caso('PG-6', '(6) arquivo ilegível vira ❌ com o nome; (7) item informativo fora do total')
+def pg6(M):
+    q = roda(M, {'rotinas/conferencia/fila_estado_ruim.json': '{não é json'})
+    r = achar(q, 'ilegíveis')
+    assert r[0] == 'não' and 'fila_estado_ruim.json' in r[2], r
+    assert any(x[0] == 'info' for x in q)
+    ok, nao = M.totais(q)
+    assert ok + nao == sum(1 for x in q if x[0] != 'info'), (ok, nao)
+
+
+@caso('PG-7', '(8) registro inteiro: PENDENTE aberto depois da linha 80 aparece; com "RESOLVID" no cabeçalho, não')
+def pg7(M):
+    reg = REG_BASE + '\n' * 100 + '**14/12/2026: PENDENTE do responsável: novo aberto**\n'
+    assert achar(roda(M, {'registro/SAB_V2_DECISOES.md': reg}), 'PENDENTE')[0] == 'não'
+    assert achar(roda(M, {'registro/SAB_V2_DECISOES.md': REG_BASE}), 'PENDENTE')[0] == 'ok'
+
+
+@caso('PG-8', '(9) vento: suspenso só enquanto o cabeçalho "escolha 4 SUSPENSA" não tem "RESOLVID"')
+def pg8(M):
+    s = REG_BASE + '**13/12/2026: PENDENTE do responsável: vento; escolha 4 SUSPENSA até a resposta**\n'
+    assert achar(roda(M, {'registro/SAB_V2_DECISOES.md': s}), 'Escolha 4')[0] == 'não'
+    r = REG_BASE + '**13/12/2026: PENDENTE do responsável: vento; escolha 4 SUSPENSA (RESOLVIDO em 15/12/2026)**\n'
+    assert achar(roda(M, {'registro/SAB_V2_DECISOES.md': r}), 'Escolha 4')[0] == 'ok'
+
+
+@caso('PG-9', '(10) regra 9: só com "juntadas num único" e "só de texto" na mesma linha')
+def pg9(M):
+    assert achar(roda(M, {}), 'Regra 9')[0] == 'ok'
+    assert achar(roda(M, {'CLAUDE.md': '9. Um pode por ação; juntar é texto único.\n'}), 'Regra 9')[0] == 'não'
+
+
+@caso('PG-10', '(11) rastro_pacotes "antes de" 10/01/2027: com 0 dia ou menos, ❌; CEMADEN e M7reg informativos')
+def pg10(M):
+    import pre_gravacao_v2 as P
+    raiz = repo({})
+    try:
+        assert achar(P.quadro(raiz, datetime(2027, 1, 10, 9, 0)), 'rastro_pacotes')[0] == 'não'
+        assert achar(P.quadro(raiz, datetime(2027, 1, 9, 9, 0)), 'rastro_pacotes')[0] == 'ok'
+        q = P.quadro(raiz, AGORA)
+        assert achar(q, 'CEMADEN')[0] == 'info' and achar(q, 'm7reg_asset')[0] == 'info', q
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('PG-11', 'contradição do vento (item do rascunho aprovado em 13/12): linha que marca a velocidade do vento a 2 m como '
+               'RESOLVIDA com a escolha 4 suspensa dá ❌; sem a suspensão, ✅')
+def pg11(M):
+    susp = '**13/12/2026: PENDENTE do responsável: vento; escolha 4 SUSPENSA até a resposta**\n'
+    contra = 'Nota: a velocidade do vento a 2 m ficou RESOLVIDA pela escolha 4.\n'
+    q = roda(M, {'registro/SAB_V2_DECISOES.md': REG_BASE + susp + contra})
+    r = achar(q, 'contradição')
+    assert r[0] == 'não' and 'linha' in r[2], r
+    assert achar(roda(M, {'registro/SAB_V2_DECISOES.md': REG_BASE + contra}), 'contradição')[0] == 'ok'
+
+
+def main():
+    try:
+        import pre_gravacao_v2 as M              # noqa: E402
+    except (Exception, SystemExit) as ex:
+        print(f'FALHOU  import pre_gravacao_v2: {type(ex).__name__}: {ex}')
+        print(f'\nRESULTADO: NÃO PASSOU (0 de {len(CASOS)} casos; módulo não importou)')
+        return 1
+    print(f'Teste sintético do pre_gravacao_v2: {len(CASOS)} casos\n')
+    falhas = []
+    for ident, pontos, fn in CASOS:
+        try:
+            fn(M)
+            print(f'PASSOU  [{ident}] {pontos}')
+        except Exception as ex:                  # noqa: BLE001
+            falhas.append(ident)
+            print(f'FALHOU  [{ident}] {pontos}\n        {type(ex).__name__}: {str(ex)[:300]}')
+    print(f'\nCasos: {len(CASOS)}; passaram: {len(CASOS) - len(falhas)}; falharam: {len(falhas)}')
+    print(f'RESULTADO: {"PASSOU" if not falhas else f"NÃO PASSOU ({len(falhas)} caso(s))"}')
+    return 1 if falhas else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
