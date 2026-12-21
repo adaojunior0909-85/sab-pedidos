@@ -25,7 +25,16 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
   ⚠ cada (estação, dia) é previsto numa chamada própria de prever(), com o treino daquele alvo (a GD-1 muda o treino
     por alvo); é lento em dados reais e só a forma está conferida aqui.
   ⚠ "uma estação de fora" com mais de um candidato: ValueError (o protocolo só fixa a escolha de dentro para os blocos,
-    VA-1; depende de escolha do responsável).
+    VA-1; depende de escolha do responsável). [Superado pela nota datada abaixo; sem apagar texto.]
+
+[21/12/2026, nota datada] Ajustado pela escolha (E) do responsável (registro/SAB_V2_DECISOES.md, entrada de 21/12,
+item (E); commit e6d085a) e pelo "pode" de 21/12/2026 21:26:23 UTC ("Ajustar o cv"), com os casos CV10 e CV11 do
+teste_cv_d39.py escritos antes: em "uma estação de fora" com mais de um candidato, cada estação é prevista pelas outras
+da grade (sem o próprio sítio, GD-1) com o candidato que a validação de dentro escolheu (RC-1, RB-1) na dobra de fora
+de blocos de 1° que contém a estação (VA-1), sem validação de dentro nova por estação; a estação nunca entra na escolha
+do candidato com que é prevista. 'escolhas' e 'candidato_da_grade' saem como no modo 'blocos'.
+  ⚠ leitura declarada da escolha (E): "a validação de dentro" é a da dobra de blocos que contém a estação, e não a
+    escolha com todas as estações (o valor da grade).
 Só a biblioteca padrão (e limites_d39.interpolar quando prever é None). Sem Earth Engine, sem rede, sem gravar nada.
 A função não muda a entrada.
 """
@@ -120,12 +129,17 @@ def validacao_cruzada(diario, cadastro, dobras, variavel, nome, metodo, candidat
             erros.update(preve(alvos, base, candidatos[k]))
         grade = escolhe(grupos) if len(candidatos) > 1 else 0
     elif modo == 'uma estação':
-        if len(candidatos) > 1:
-            raise ValueError('"uma estação de fora" com mais de um candidato: não fixado no protocolo (VA-1 só nos '
-                             'blocos); depende de escolha do responsável')
+        # [21/12/2026] escolha (E): o candidato da validação de dentro da dobra de blocos que contém a estação
+        k_dobra = {}
+        for g in grupos:
+            if len(candidatos) > 1:
+                k_dobra[g] = escolhe([h for h in grupos if h != g])
+                escolhas.append({'dobra': g, 'candidato': k_dobra[g]})
+            else:
+                k_dobra[g] = 0
         for st in sorted(grupo, key=_oc1):
-            erros.update(preve([st], [x for x in grupo if x != st], candidatos[0]))
-        grade = 0
+            erros.update(preve([st], [x for x in grupo if x != st], candidatos[k_dobra[grupo[st]]]))
+        grade = escolhe(grupos) if len(candidatos) > 1 else 0
     else:
         raise ValueError(f'modo desconhecido: {modo!r}')
     linhas = []

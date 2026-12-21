@@ -23,7 +23,16 @@
 #   no formato de limites_d39.interpolar (None = interpolar). Saída {'erros': [...] em ordem de (estação, data),
 #   'escolhas': [{'dobra', 'candidato'}], 'candidato_da_grade'} (candidato = posição na lista).
 #   ⚠ "uma estação de fora" com mais de um candidato: o protocolo só fixa a escolha de dentro para os blocos (VA-1);
-#   aqui é ValueError (depende de escolha do responsável).
+#   aqui é ValueError (depende de escolha do responsável). [Superado pela nota datada abaixo; sem apagar texto.]
+#
+# [21/12/2026, nota datada] Pela escolha (E) do responsável (registro/SAB_V2_DECISOES.md, entrada de 21/12, item (E);
+# commit e6d085a) e pelo "pode" de 21/12/2026 21:26:23 UTC ("Ajustar o cv", em resposta ao bloco: "(1) sem commit,
+# com teste antes: ajustar o pesquisa/sab_v2/cv_d39.py para a escolha (E) de 21/12 (uma estação de fora é prevista com
+# o candidato da validação de dentro da dobra de blocos que a contém) [...]"), escrito ANTES do código: em "uma estação
+# de fora" com mais de um candidato, cada estação é prevista (pelas outras da grade, sem o próprio sítio) com o
+# candidato que a validação de dentro escolheu na dobra de fora de blocos que contém a estação, como no modo 'blocos'
+# (escolhas e candidato_da_grade iguais aos do modo 'blocos'); a estação nunca entra na escolha do candidato com que é
+# prevista. O CV10 (que esperava ValueError) passa a conferir isso (CV10 e CV11, contas à mão abaixo).
 import copy
 import os
 import sys
@@ -167,11 +176,37 @@ caso('CV8', 'VA-1: a de dentro não usa o grupo de fora; a da grade usa todos',
 # CV9: previsão None (sem vizinha, MN-1) → sem linha de erro.
 caso('CV9', 'previsão None não vira erro', args(diario(VAL), prever=nada), confere([], [], 0))
 
-# CV10: "uma estação de fora" com mais de um candidato → ValueError (não fixado no protocolo).
-caso('CV10', '"uma estação de fora" com candidatos → ValueError (depende de escolha)',
-     args(diario(VAL), candidatos=({'soma': 0.0}, {'soma': 1.0}), modo='uma estação'),
-     lambda s: [f'esperado ValueError; saiu {s!r}'], levanta=ValueError)
+# CV10: [21/12/2026, escolha (E)] "uma estação de fora" com os candidatos do CV8 (soma 0 e −2): as dobras escolhem o
+# candidato 0 (contas do CV8) e a grade o 1; cada estação é prevista com o candidato da sua dobra (0), e não com o da
+# grade: erros como no CV4; escolhas e candidato_da_grade como no CV8.
+caso('CV10', '"uma estação de fora" com candidatos: cada estação com o candidato da sua dobra de blocos (escolha (E))',
+     args(diario(VAL), candidatos=({'soma': 0.0}, {'soma': -2.0}), modo='uma estação'),
+     confere([e('S1', D1, 6.0), e('S2', D1, 3.6), e('S3', D1, 1.2), e('S4', D1, -1.2), e('S5', D1, -3.6),
+              e('S6', D1, -6.0)],
+             [{'dobra': 0, 'candidato': 0}, {'dobra': 1, 'candidato': 0}, {'dobra': 2, 'candidato': 0}], 1,
+             sem_no_treino=('S7',)))
 
+# CV11: [21/12/2026, escolha (E)] dobras com candidatos diferentes. Valores S1 = S2 = 0 (grupo 0), S3 = S4 = 10
+# (grupo 1), S5 = 10 e S6 = 30 (grupo 2); candidatos soma 0 e soma −5.
+# Dobra 0 de fora, de dentro (grupos 1 e 2): h=1, treino S5, S6 (20): S3, S4 = 10 + s; h=2, treino S3, S4 (10): S5 =
+# s, S6 = −20 + s. s=0: {10, 10, 0, 20} → mediana 10; s=−5: {5, 5, 5, 25} → 5: candidato 1.
+# Dobra 1 de fora (grupos 0 e 2): h=0, treino S5, S6 (20): S1, S2 = 20 + s; h=2, treino S1, S2 (0): S5 = −10 + s, S6 =
+# −30 + s. s=0: {20, 20, 10, 30} → 20; s=−5: {15, 15, 15, 35} → 15: candidato 1.
+# Dobra 2 de fora (grupos 0 e 1): h=0, treino S3, S4 (10): S1, S2 = 10 + s; h=1, treino S1, S2 (0): S3, S4 = −10 + s.
+# s=0: {10, 10, 10, 10} → 10; s=−5: {5, 5, 15, 15} → 10: empate, candidato 0 (RB-1).
+# Grade (grupos 0, 1, 2): h=0, treino S3..S6 (15): S1, S2 = 15 + s; h=1, treino S1, S2, S5, S6 (10): S3, S4 = s;
+# h=2, treino S1..S4 (5): S5 = −5 + s, S6 = −25 + s. s=0: {15, 15, 0, 0, 5, 25} → 10; s=−5: {10, 10, 5, 5, 10, 30}
+# → 10: empate, candidato 0.
+# Uma estação de fora, cada uma pelas outras 5 com o candidato da sua dobra: S1 e S2 (dobra 0, s = −5): média 12 →
+# 7 − 0 = 7; S3 e S4 (dobra 1, s = −5): média 10 → 5 − 10 = −5; S5 (dobra 2, s = 0): média 10 → 10 − 10 = 0; S6
+# (dobra 2, s = 0): média 6 → 6 − 30 = −24.
+VAL11 = {'S1': 0.0, 'S2': 0.0, 'S3': 10.0, 'S4': 10.0, 'S5': 10.0, 'S6': 30.0, 'S7': 1000.0}
+caso('CV11', '"uma estação de fora": dobras com candidatos diferentes; cada estação com o da sua dobra (escolha (E))',
+     args(diario(VAL11), candidatos=({'soma': 0.0}, {'soma': -5.0}), modo='uma estação'),
+     confere([e('S1', D1, 7.0), e('S2', D1, 7.0), e('S3', D1, -5.0), e('S4', D1, -5.0), e('S5', D1, 0.0),
+              e('S6', D1, -24.0)],
+             [{'dobra': 0, 'candidato': 1}, {'dobra': 1, 'candidato': 1}, {'dobra': 2, 'candidato': 0}], 0,
+             sem_no_treino=('S7',)))
 
 def main():
     falhas, nao_impl, passou = [], 0, 0
