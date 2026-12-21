@@ -55,6 +55,17 @@
 # dependem da emenda e da escolha (11) devem falhar. Depois da primeira rodada com o código novo, o esperado do CAD-1
 # também mudou pela emenda (a radiação de 31/12/2000 passa a ter 24 horas e entra em dias_com_valor_por_ano, RS:
 # {2000: 1}); faltou escrevê-lo antes, junto com o esperado_diario().
+#
+# [21/12/2026, nota datada] Casos GHC-1 a GHC-4 acrescentados pelo "pode" do responsável de 21/12/2026 22:27:00 UTC,
+# item (3): "leitura_d39: ler o cadastro do GHCN-Daily pelo ghcnd-stations.txt (FONTES.md §7) como cadastro fora da
+# lista congelada, com o SHA-256 conferido, como o inventário da ANA; teste sintético; registro e diário", com a escolha
+# (c) da mesma mensagem (o ghcnd-stations.txt da NOAA entra como cadastro do GHCN-Daily fora da lista congelada; topo do
+# registro/SAB_V2_DECISOES.md, commit 9bfc88d), ANTES do código (regra 5). O ghcnd-stations.txt sintético segue as
+# colunas fixas do readme da NOAA (ID 1-11, LATITUDE 13-20, LONGITUDE 22-30, ELEVATION 32-37 com -999.9 ausente, STATE
+# 39-40, NAME 42-71, GSN 73-75, HCN/CRN 77-79, WMO ID 81-85). Esperado à mão: a estação BR000047002 entra no cadastro
+# com latitude, longitude e altitude do arquivo, UF vazia (o STATE só vale para EUA e Canadá) e região pela RE-1 (a
+# estação com UF mais próxima); código OMM vazio mesmo com o WMO ID no arquivo (escolha 11, 68f942a: "código OMM e
+# código ICAO vazios"); dias_com_valor_por_ano pelos dados do caso: P {1961: 1}, TX {1961: 1}, TN {1961: 1}.
 import copy
 import csv
 import gzip
@@ -948,6 +959,112 @@ def esc1():
         confere_diario(diario_de(s), esperado_diario())
         confere(all(c['código_OMM'] == '' and c['código_ICAO'] == '' for c in s['cadastro']), 'OMM/ICAO não vazios')
         confere(not any('código_OMM' in d['item'] for d in s['dependem_de_escolha']), f'{s["dependem_de_escolha"]}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+def linha_ghcnd(ident, lat, lon, elev, state='', nome='', gsn='', hcn='', wmo=''):
+    """Uma linha do ghcnd-stations.txt nas colunas fixas do readme da NOAA ([21/12/2026], casos GHC)."""
+    return f'{ident:<11} {lat:>8.4f} {lon:>9.4f} {elev:>6.1f} {state:<2} {nome:<30} {gsn:<3} {hcn:<3} {wmo:<5}'
+
+
+def ghcnd_stations(raiz, linhas):
+    cam = os.path.join(raiz, 'fora', 'ghcnd-stations.txt')
+    with open(cam, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(linhas) + '\n')
+    return cam
+
+
+@caso('GHC-1 cadastro do GHCN-Daily pelo ghcnd-stations.txt (fora da lista, SHA-256 conferido): latitude, longitude, '
+      'altitude, UF vazia, região pela RE-1, OMM vazio (escolha 11), dias_com_valor_por_ano; só as estações lidas; '
+      'a falta do cadastro do GHCN-Daily sai de dependem_de_escolha  [21/12/2026, 22:27:00 UTC, item (3)]')
+def ghc1():
+    raiz, lista, inv = preparar()
+    try:
+        cam = ghcnd_stations(raiz, [
+            linha_ghcnd('AE000041196', 25.333, 55.517, 34.0, nome='SHARJAH INTER. AIRP', gsn='GSN', wmo='41196'),
+            linha_ghcnd('BR000047002', -25.4, -52.0, 812.5, nome='ESTACAO TESTE', gsn='GSN', wmo='83811'),
+            linha_ghcnd('BR000099999', -10.0, -50.0, -999.9, nome='SEM SERIE')])
+        rl = regras_leitura_com(inv)
+        rl['cadastros_fora_da_lista'][GHCN_D] = {'caminho': cam, 'sha256': sha(cam)}
+        s = montar(lista, raiz, rl)
+        cad = {(c['rede'], c['estação']): c for c in s['cadastro']}
+        confere((GHCN_D, 'BR000047002') in cad, f'{sorted(cad)}')
+        confere(not any(r == GHCN_D and e != 'BR000047002' for r, e in cad), f'{sorted(cad)}')
+        g = cad.get((GHCN_D, 'BR000047002'), {})
+        confere(perto(g.get('latitude'), -25.4) and perto(g.get('longitude'), -52.0) and perto(g.get('altitude'), 812.5),
+                f'{g}')
+        confere(g.get('UF') is None and g.get('região') == SU and g.get('operadora') == '' and g.get('código_OMM') == ''
+                and g.get('código_ICAO') == '' and g.get('guardada') is None
+                and g.get('trocas_de_metadado') == [] and g.get('altura_do_vento_m') is None, f'{g}')
+        confere(g.get('dias_com_valor_por_ano') == {P: {1961: 1}, TX: {1961: 1}, TN: {1961: 1}},
+                f'{g.get("dias_com_valor_por_ano")}')
+        confere(not any(d['rede'] == GHCN_D and 'cadastro' in d['item'] for d in s['dependem_de_escolha']),
+                f'{s["dependem_de_escolha"]}')
+        confere(any(c['rede'] == ANA_C for c in s['cadastro']), 'cadastro da ANA convencional sumiu')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('GHC-2 ghcnd-stations.txt com SHA-256 errado: "parar" levanta ErroSHA256 antes de ler; "registrar" recusa, a '
+      'série é lida e a falta do cadastro do GHCN-Daily fica listada  [21/12/2026, 22:27:00 UTC, item (3)]')
+def ghc2():
+    import leitura_d39 as L
+    raiz, lista, inv = preparar()
+    try:
+        cam = ghcnd_stations(raiz, [linha_ghcnd('BR000047002', -25.4, -52.0, 812.5)])
+        rl = regras_leitura_com(inv)
+        rl['cadastros_fora_da_lista'][GHCN_D] = {'caminho': cam, 'sha256': '2' * 64}
+        try:
+            montar(lista, raiz, rl)
+            confere(False, 'não levantou ErroSHA256')
+        except L.ErroSHA256:
+            pass
+        s = montar(lista, raiz, rl, ao_divergir='registrar')
+        confere(any(r['arquivo'] == cam for r in s['recusados']), f'{s["recusados"]}')
+        confere(not any(c['rede'] == GHCN_D for c in s['cadastro']), 'cadastro do GHCN-Daily montado')
+        confere(any(l['rede'] == GHCN_D for l in s['diario']), 'série do GHCN-Daily não lida')
+        confere(any(d['rede'] == GHCN_D and 'cadastro' in d['item'] for d in s['dependem_de_escolha']),
+                f'{s["dependem_de_escolha"]}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('GHC-3 estação sem linha no ghcnd-stations.txt, ou com latitude ilegível: aviso e fora do cadastro; altitude '
+      '-999.9 vira vazia  [21/12/2026, 22:27:00 UTC, item (3)]')
+def ghc3():
+    raiz, lista, inv = preparar()
+    try:
+        for linhas, ficha in (([linha_ghcnd('BR000011111', -25.4, -52.0, 812.5)], 'sem linha'),
+                              ([linha_ghcnd('BR000047002', -25.4, -52.0, 812.5).replace(' -25.4000', '      abc')],
+                               'ilegível')):
+            cam = ghcnd_stations(raiz, linhas)
+            rl = regras_leitura_com(inv)
+            rl['cadastros_fora_da_lista'][GHCN_D] = {'caminho': cam, 'sha256': sha(cam)}
+            s = montar(lista, raiz, rl)
+            confere(not any(c['rede'] == GHCN_D for c in s['cadastro']), f'{ficha}: cadastro do GHCN-Daily montado')
+            confere(any('BR000047002' in a for a in s['avisos']), f'{ficha}: sem aviso {s["avisos"]}')
+            confere(any(l['rede'] == GHCN_D for l in s['diario']), f'{ficha}: série não lida')
+        cam = ghcnd_stations(raiz, [linha_ghcnd('BR000047002', -25.4, -52.0, -999.9)])
+        rl = regras_leitura_com(inv)
+        rl['cadastros_fora_da_lista'][GHCN_D] = {'caminho': cam, 'sha256': sha(cam)}
+        s = montar(lista, raiz, rl)
+        g = [c for c in s['cadastro'] if c['rede'] == GHCN_D]
+        confere(len(g) == 1 and g[0]['altitude'] is None and perto(g[0]['latitude'], -25.4), f'{g}')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('GHC-4 o ghcnd-stations.txt sem o caminho no regras_leitura: a falta do cadastro do GHCN-Daily segue listada '
+      '(como hoje); o arquivo de cadastro não entra no diário  [21/12/2026, 22:27:00 UTC, item (3)]')
+def ghc4():
+    raiz, lista, inv = preparar()
+    try:
+        s = montar(lista, raiz, regras_leitura_com(inv))
+        confere(any(d['rede'] == GHCN_D and 'cadastro' in d['item'] for d in s['dependem_de_escolha']),
+                f'{s["dependem_de_escolha"]}')
+        confere(not any(c['rede'] == GHCN_D for c in s['cadastro']), 'cadastro do GHCN-Daily sem o arquivo')
+        confere_diario(diario_de(s), esperado_diario())
     finally:
         shutil.rmtree(raiz)
 

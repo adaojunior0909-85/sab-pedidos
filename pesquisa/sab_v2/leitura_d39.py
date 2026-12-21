@@ -20,6 +20,15 @@ automáticas (fim do pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md, commit ca0ad09), c
 l.100-101). (2) regras_leitura_registradas(): as escolhas (4), (7) e (8) do registro/SAB_V2_DECISOES.md (commit
 68f942a); a (11), código OMM e ICAO vazios, já era o que o cadastro fazia e saiu de 'dependem_de_escolha'.
 
+[21/12/2026, nota datada] Cadastro do GHCN-Daily pelo "pode" do responsável de 21/12/2026 22:27:00 UTC, item (3):
+"leitura_d39: ler o cadastro do GHCN-Daily pelo ghcnd-stations.txt (FONTES.md §7) como cadastro fora da lista
+congelada, com o SHA-256 conferido, como o inventário da ANA; teste sintético; registro e diário", com a escolha (c) da
+mesma mensagem (registro/SAB_V2_DECISOES.md, commit 9bfc88d). Casos GHC-1 a GHC-4 do teste_leitura_d39.py, escritos
+antes. O ghcnd-stations.txt entra como o inventário da ANA: pelo chamador, em
+cadastros_fora_da_lista['GHCN-Daily'] = {'caminho', 'sha256'} (SHA-256 gravado em pesquisa/resultados_d39/FONTES.md
+§7), conferido antes de ler qualquer arquivo; lido pelas colunas fixas do readme da NOAA (ID 1-11, LATITUDE 13-20,
+LONGITUDE 22-30, ELEVATION 32-37, -999.9 = ausente). Só as estações com série lida entram no cadastro.
+
 O que faz (montar):
   1. recebe a lista congelada (ler_lista: pesquisa/resultados_d39/LISTA_CONGELADA_FASE1_D39.csv.gz; FONTES.md §5;
      D39 l.263-265) e a pasta onde cada arquivo está como raiz/<coluna arquivo>;
@@ -78,6 +87,10 @@ Regras seguidas (fonte entre parênteses):
     são de dados; os outros .csv vão para os avisos e não derrubam o ZIP.
   - [21/12/2026] GHCN-Daily: q_flag ('ghcnd_q_flag') e m_flag ('ghcnd_m_flag') pelo regras_leitura ('manter' ou
     'descartar'); sem uma das duas escolhas, a rede não é lida e o ponto vai para 'dependem_de_escolha'.
+  - [21/12/2026, 22:27:00 UTC, item (3)] cadastro do GHCN-Daily (escolha (c), 9bfc88d): latitude, longitude e
+    altitude do ghcnd-stations.txt; sem o arquivo em cadastros_fora_da_lista, ou com o SHA-256 recusado, as séries
+    ficam sem cadastro e o ponto vai para 'dependem_de_escolha' (como antes); estação sem linha, ou com latitude ou
+    longitude ilegível, vai para os avisos e fica fora do cadastro.
 
 Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
   ⚠ nome da rede no diário: vem do `regras_leitura` ('nome_da_rede'), nada embutido; os nomes dos testes são
@@ -98,6 +111,13 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
     variáveis (pesa onde dois ZIPs cobrem o mesmo período, como o de 2026 do Drive e um anual de 2026).
   ⚠ [21/12/2026] CSV das automáticas sem nenhuma hora: a estação entra no cadastro e o metadado dele entra na
     comparação sem registrar troca; linha sem ';' (IndexError) ainda para a leitura inteira, como antes.
+  ⚠ [21/12/2026, item (3)] GHCN-Daily: a UF fica vazia (o STATE do ghcnd-stations.txt só vale para EUA e Canadá; a
+    região sai pela RE-1, a estação com UF mais próxima) e a operadora também; o código OMM fica vazio mesmo com o WMO
+    ID na coluna 81-85, pela escolha (11) como registrada ("código OMM e código ICAO vazios", 68f942a); usar o WMO ID
+    é escolha do responsável. A altitude é a do arquivo (ELEVATION, m), sem conferir contra o modelo de relevo.
+  ⚠ [21/12/2026, item (3)] o ponto final de 'dependem_de_escolha' ainda diz que nas automáticas falta fixar o rótulo
+    da hora: a escolha (b) de 22:27:00 UTC (fim do intervalo, 9bfc88d) está no registro, mas passá-la à janela do dia
+    é passo com "pode" próprio (a janela não é desta etapa).
   ⚠ [21/12/2026] as automáticas são lidas duas vezes (conferência do ZIP e leitura por estação) e o diário inteiro fica
     na memória, como antes; o tempo e a memória com os dados reais não foram medidos.
   - código_OMM e código_ICAO vazios em todas as redes lidas (CE-1: "vazios quando a fonte não os traz"; escolha (11)
@@ -646,6 +666,22 @@ def _ghcn_daily(caminho, rede, ac):
         ac.estacoes.setdefault('ghcn_daily', set()).add((rede, est))
 
 
+def _ghcnd_stations(caminho, estacoes, ac):
+    """[21/12/2026, item (3)] ghcnd-stations.txt (colunas fixas do readme da NOAA): {ID: (lat, lon, alt)} só das
+    `estacoes`; ELEVATION -999.9 = ausente; linha com latitude ou longitude ilegível fica de fora (o chamador avisa)."""
+    out = {}
+    with open(caminho, encoding='utf-8', errors='replace') as f:
+        for linha in f:
+            ident = linha[0:11].strip()
+            if ident not in estacoes:
+                continue
+            lat, lon, alt = _num(linha[12:20]), _num(linha[21:30]), _num(linha[31:37])
+            if lat is None or lon is None:
+                continue
+            out[ident] = (lat, lon, None if alt is None or alt <= -999 else alt)
+    return out
+
+
 _FUNCOES = {'inmet_convencional': _inmet_convencional, 'inmet_automatica': _inmet_automatica,
             'ana_convencional': _ana_convencional, 'ana_telemetrica': _ana_telemetrica, 'ghcn_daily': _ghcn_daily}
 
@@ -664,7 +700,8 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar'):
       'nome_da_rede' {rede da lista: rede no diário}; 'altura_do_anemômetro_da_ficha_m' {rede: m} (VC-4);
       'passo_da_ficha' {(rede, variável): passo} (FI-1); 'ghcnd_q_flag' ('manter' ou 'descartar');
       'ghcnd_m_flag' ('manter' ou 'descartar'; [21/12/2026]);
-      'cadastros_fora_da_lista' {rede: {'caminho', 'sha256'}} (inventário da Hidroweb).
+      'cadastros_fora_da_lista' {rede: {'caminho', 'sha256'}} (inventário da Hidroweb; [21/12/2026] ghcnd-stations.txt
+      do GHCN-Daily).
     `regras`: o da IT-1 (usa 'horas_mínimas_do_dia', 'raio_da_terra_km' e 'uf')."""
     if ao_divergir not in ('parar', 'registrar'):
         raise ValueError("ao_divergir deve ser 'parar' ou 'registrar'")
@@ -755,8 +792,19 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar'):
         cad[(rede, est)] = _meta_cad(_num(x.get('lat')), _num(x.get('lon')), _num(x.get('alt')), x.get('uf') or None,
                                      x.get('operadora') or '')
     for rede in sorted({r for r, _ in ac.estacoes.get('ghcn_daily', ())}):
-        ac.depende('cadastro do GHCN-Daily: as coordenadas não estão nos arquivos da lista congelada (o '
-                   'ghcnd-stations.txt não está nela); as séries ficam sem cadastro', rede)
+        if rede not in fora:
+            ac.depende('cadastro do GHCN-Daily: as coordenadas não estão nos arquivos da lista congelada (o '
+                       'ghcnd-stations.txt não está nela); entra só com o caminho e o SHA-256 em '
+                       'cadastros_fora_da_lista; as séries ficam sem cadastro', rede)
+            continue
+        estacoes = {e for r, e in ac.estacoes['ghcn_daily'] if r == rede}      # [21/12/2026, item (3)]
+        lidas = _ghcnd_stations(fora[rede], estacoes, ac)
+        for est in sorted(estacoes):
+            x = lidas.get(est)
+            if x is None:
+                ac.aviso(f'{rede}:{est} sem linha legível no ghcnd-stations.txt; fica fora do cadastro')
+                continue
+            cad[(rede, est)] = _meta_cad(x[0], x[1], x[2], None, '')
 
     horas_min = (regras or {}).get('horas_mínimas_do_dia')
     if horas_min is None:
