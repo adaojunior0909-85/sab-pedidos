@@ -327,8 +327,6 @@ def qc(diario, cadastro, regras):
         diario = diario.to_dict('records')
     if hasattr(cadastro, 'to_dict'):
         cadastro = cadastro.to_dict('records')
-    raio_terra = regras['raio_da_terra_km']
-    marcas = []
 
     # ---- cadastro e diário
     cad = {(str(e['rede']), str(e['estação'])): e for e in cadastro}
@@ -339,8 +337,19 @@ def qc(diario, cadastro, regras):
     val = {k: {d: float(l['valor']) for d, l in ls.items()
                if not _vazio(l['valor'])}                                  # [21/12/2026] _vazio
            for k, ls in linhas.items()}
+    return _nucleo(cad, linhas, val, regras, [], set())
+
+
+def _nucleo(cad, linhas, val, regras, marcas, testado):
+    """[22/12/2026, item (25)] As contas do QC, separadas da montagem dos dados para o qc_volume_d39.py usar as mesmas linhas
+    de código com as séries em arranjos. Nenhuma conta mudou.
+      cad     -- {(rede, estação): linha do cadastro};
+      linhas  -- {(rede, estação, variável): {data: linha do diário}} (aqui só se leem as datas, 'status_ana' e
+                 'horas_com_dado');
+      val     -- {(rede, estação, variável): {data: valor}}, só com os valores presentes; perde os que o QC tira;
+      marcas  -- onde as marcas entram (append), na ordem; testado -- os (série, data) julgados por um teste do item 8."""
+    raio_terra = regras['raio_da_terra_km']
     verif = {}                                    # (série, data) -> teste que marcou
-    testado = set()                               # (série, data) julgados por um teste do item 8
     versao = {}                                   # série -> nº de valores tirados (apaga os caches do rank)
 
     def marca(k, d, acao, teste, codigo, por=''):
