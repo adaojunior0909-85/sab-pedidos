@@ -165,6 +165,20 @@ Continua valendo: a precipitação no piloto (PS) pede mudança de código com "
 (`pesquisa/PROTOCOLO_D44_REGRA_DE_ACEITE.md`) e os 7 pontos de 3.4 seguem sem escolha; as referências não conferidas de
 5 continuam não conferidas; o protocolo D44, fora a AC-4, não está gravado.
 
+### 3.10 Escolhas do responsável de 22/12/2026 sobre o α do FDR e as duas anotações de 3.9 (só texto, no rascunho)
+
+Palavras do responsável (22/12/2026, 18:38:06 UTC, 15h38 de Brasília): "Pode, pelo "pode" permanente de 16/12 (só texto), no validacoes-2: escrever no RASCUNHO_PROTOCOLO_D44.md as escolhas OP-10A (α do FDR = 0,05), OP-11A (hindcast aprova contra o BR-DWGD, estações como evidência) e OP-12A (FDR das células e Holm da AC-4 em famílias separadas), como estão no RASCUNHO_OPCOES_ABERTAS_D44.md, com linha no topo do registro e no diário, um commit só na vez da coordenação, com conferência no GitHub. Nada grava no protocolo, nenhum código muda, nada baixa, roda ou vai ao Earth Engine."
+
+- **α do FDR na RG-2 (3.5):** OP-10A, α = 0,05.
+- **Verdade do hindcast × estações da AC-4 (anotação de 3.9):** OP-11A: o hindcast aprova a célula contra o
+  BR-DWGD/SAB, como em 18/11, e uma conferência contra estações com controle de qualidade entra como evidência no
+  quadro (D35); para frente, decide a AC-4 (estações). ⚠ Ressalva do D23: o BR-DWGD usa as mesmas estações.
+- **FDR das células × Holm da AC-4 (anotação de 3.9):** OP-12A: duas famílias separadas; o FDR conta a lista fechada
+  de fontes × métodos × células do hindcast (ponto 5 de 3.4), e o Holm da AC-4 conta as variáveis × alvos do piloto
+  para frente (OP-1A, gravada no protocolo).
+- Opções e motivos em `pesquisa/resultados_d44/RASCUNHO_OPCOES_ABERTAS_D44.md`. O resto do D44, fora a AC-4, segue
+  rascunho; nada aqui grava no protocolo.
+
 ## 4. Ordem das dependências
 
 1. Este rascunho (só texto).
