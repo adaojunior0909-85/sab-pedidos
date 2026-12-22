@@ -243,3 +243,18 @@ Registrados pelo "pode" do responsável de 21/12/2026 23:25:00 UTC (20h25 de Bra
 - só para consulta: o padrão de nome dos arquivos NetCDF (da v 3.0) e o fluxo de geração (Figura S12).
 
 ⚠ O SAB_V1 usa a versão mais nova do autor (v_3.2.4, até 31/12/2025), com 15.116 pluviômetros, mais que os do artigo; os `.npz` das estações (Drive, pasta `brdwgd`, §5) também vão até 31/12/2025. Os números acima são os dos artigos.
+
+## 9. Cópia em Release de duas redes que estavam só no Drive: `pacotes-2026-12-22` (item (31), 22/12/2026)
+Registrada pelo "pode" do responsável de 22/12/2026 17:19:41 UTC (14h19 de Brasília): "Pode, só texto, no validacoes-2, num commit só, com revisão do decisor-sab antes e conferência no GitHub: registrar no pesquisa/resultados_d39/FONTES.md, no topo do SAB_V2_DECISOES e no diário a Release pacotes-2026-12-22 (item (31)), com os três arquivos, o tamanho e o SHA-256 de cada um, conferidos contra o que o GitHub mostra. A lista congelada, o protocolo e o código não mudam; sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Release `pacotes-2026-12-22` do `sab-pedidos`, publicada em 22/12/2026 17:14:23 UTC (marca no commit `134ece3`), pela célula do Colab que o responsável rodou (cópia de duas das redes da §5 que estavam só no Drive, as automáticas do INMET de 2026 até 30/11 e o GHCN-Daily; as outras redes do Drive não entraram; decisão R-2 b de 22/12/2026 11:16:35 UTC e item (C) de 14:17:25 UTC).
+
+| Arquivo da Release | Bytes | SHA-256 |
+|---|---|---|
+| `redes_drive_2026-12-22.tar.gz` | 259.806.444 | `18f2f93b26f5b964a99e79d252cb670926fa6ce49c162c258945fca3db1485b6` |
+| `MANIFESTO_redes_drive_2026-12-22.csv` | 646.827 | `2ef5a84f35fd11fb3fd7b27e6f72d8419a77abe73bddee09aa884626f269b42e` |
+| `CITACAO_redes_drive_2026-12-22.txt` | 1.565 | `0377cc37cbd7c4b84a5a9088c06e3bdd702287c6bff98d0b57b1fa7b3f52c361` |
+
+**Conferido em 22/12/2026, só leitura, baixando os três arquivos:** tamanho e SHA-256 iguais ao `digest` que o GitHub mostra e ao resumo da célula; o manifesto é igual, linha por linha (nome, rede, bytes e SHA-256), às linhas das duas redes na lista congelada (`LISTA_CONGELADA_FASE1_D39.csv.gz`, commit `29c1136`, SHA-256 `6421dae441353a3b…`); os 5.991 membros do pacote têm os nomes, os tamanhos e os SHA-256 do manifesto: INMET automáticas 2026 até 30/11 (1 arquivo, 90.261.887 bytes) e GHCN-Daily (5.990 arquivos, 221.547.089 bytes). Nenhum arquivo do BR-DWGD entrou (o ZIP do INMET tem uma estação chamada "Porto Xavier", que não é o BR-DWGD).
+
+**Não muda:** a lista congelada da §5 (a origem continua sendo o Drive), o protocolo e o código. Nada aqui é o "pode gravar" do V2.
