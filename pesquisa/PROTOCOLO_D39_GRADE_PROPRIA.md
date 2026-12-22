@@ -821,3 +821,12 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ Custo declarado: fora do |viés|, uma piora numa região ou clima em r, KGE, NSE, MAE ou RMSE vira só aviso; o `d38.py` (l.222-225) veta estrato em qualquer métrica, e esta é leitura declarada do D38 §1.1, item 3.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: interpolador do teste das camadas B e C (item (D), E1-A)
+**Autorização do responsável** (22/12/2026, 15:30:17 UTC, 12h30 de Brasília): "Item (D), E1, opção E1-A. Decido: no teste das camadas B e C do D39, as duas grades (só a camada A, e a camada A mais a fonte) usam o método de referência da IN-2 da variável. O teste das camadas vem antes da escolha do método, que depois usa a camada A mais as fontes aprovadas." e "Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário. Sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou).
+
+- ⚠ Custo declarado: o ganho de uma fonte pode ser outro com o método final. A rede guardada passa a decidir as camadas (já vinha da (15-4)) e deixa de ser intocada na conferência final.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
