@@ -32,9 +32,11 @@
 - ⚠ Qual é a primeira emissão que conta, e se M2 e M3 das emissões de 16/11 e 01/12/2026 contam: o item (7) só exclui o Q1 delas.
 - ⚠ No veto (item (5)), contra qual referência é o IC (1/3, C1 ou qualquer das duas) e se ele vale por variável × alvo.
 - ⚠ Como ligar cada estação ao ponto previsto e que peso cada uma tem ao juntar as células.
-- ⚠ Qual previsão é julgada (a do piloto de hoje ou a das fontes novas do D44) e o tamanho da família de Holm enquanto a precipitação não estiver no piloto (`pesquisa/piloto.py` não a prevê).
+- ⚠ Qual previsão é julgada (a do piloto de hoje ou a das fontes novas do D44) e o tamanho da família de Holm enquanto a precipitação não estiver no piloto (`pesquisa/piloto.py` não a prevê). **[Fixado em 22/12/2026 (OP-1A), ver "Pontos fixados depois".]**
 - Prazo: o Q1 da emissão de 16/12/2026 vai de 01 a 15/01/2027. Pela regra 5, tudo isto precisa estar gravado antes de olhar qualquer dado de estação desse período.
 
 ## Pontos fixados depois (escolhas do responsável, datadas)
 
 - **OP-0A, 22/12/2026 (17:48:08 UTC, 14h48 de Brasília; nº 282 do diário):** OP-0A: a semente do bootstrap do item (3) é 20261222 (data da decisão da AC-4), a mesma para todas as variáveis e alvos. Palavras do responsável: "Pode gravar no pesquisa/PROTOCOLO_D44_REGRA_DE_ACEITE.md, item OP-0, a opção OP-0A (semente 20261222), como está no RASCUNHO_OPCOES_ABERTAS_D44.md, com linha no topo do registro e no diário, um commit só na vez da coordenação, com conferência no GitHub. Só texto: nenhum código muda, nada baixa, roda nem vai ao Earth Engine." Opções e motivo em `pesquisa/resultados_d44/RASCUNHO_OPCOES_ABERTAS_D44.md`.
+
+- **OP-1A, 22/12/2026 (17:50:56 UTC, 14h50 de Brasília; nº 283 do diário):** OP-1A (parte 1 do OP-1): a família de Holm do item (2) tem tamanho fixo 9 (precipitação, temperatura máxima e temperatura mínima do ar × Q1, M2 e M3) desde o início; a precipitação conta com p = 1 enquanto não estiver no piloto. As 16 variáveis da rodada 3 que o piloto já prevê ficam fora desta família. Palavras do responsável: "Pode gravar no pesquisa/PROTOCOLO_D44_REGRA_DE_ACEITE.md, item OP-1, parte 1, a opção OP-1A (família fixa de 9, precipitação com p = 1 até entrar no piloto), como está no RASCUNHO_OPCOES_ABERTAS_D44.md, com linha no topo do registro e no diário, um commit só na vez da coordenação, com conferência no GitHub. Só texto: nenhum código muda, nada baixa, roda nem vai ao Earth Engine." Opções e motivo em `pesquisa/resultados_d44/RASCUNHO_OPCOES_ABERTAS_D44.md`.
