@@ -33,6 +33,9 @@ Regras seguidas (PROTOCOLO_D39, Emenda 3, item 2 e item 3; linhas do protocolo):
   - Item 3, fonte original (l.438-442): INMET × ANA com operadora INMET na ANA, fica a do INMET; ANA convencional ×
     telemétrica, duplicata = "a decidir"; escolha 3 (3 pares do `regras`, fica o INMET); DA5-1: nas variáveis do ar,
     INMET × GHCN-Daily ou GHCNh, fica a do INMET; qualquer outro caso, "A_DECIDIR" (OD-2).
+  - [22/12/2026, item (24) do "pode" de 10:13:33 UTC] regra (1-1) (emenda de 22/12/2026, item 1): na precipitação, INMET
+    ou ANA (convencional ou não) × GHCN-Daily, fica a da rede de origem (INMET ou ANA) e sai a do GHCN-Daily. A rede da
+    cópia vem de regras['duplicatas']['redes_de_cópia_na_precipitação']; sem a chave, o par sai "A_DECIDIR", como antes.
 
 Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
   ⚠ "mesma fonte" (DF-1) = mesma rede, como no cabeçalho do teste (l.71); por isso INMET convencional × INMET automática
@@ -192,6 +195,7 @@ def duplicatas(diario, cadastro, fichas, vento_medido, regras):
     redes_inmet = set(rd['redes_do_INMET'])
     redes_ana = list(rd['redes_da_ANA'])            # [convencional, telemétrica], nessa ordem (⚠ leitura do `regras`)
     redes_ghcn = set(rd['redes_do_GHCN'])
+    copias_p = set(rd.get('redes_de_cópia_na_precipitação') or [])                    # [22/12/2026] regra (1-1)
     faixas = sorted(rd['faixas_informativas_km'])
     fator_mj = rd['fator_para_MJ_m2_d']
     escolha3 = {frozenset([tuple(a), tuple(b)]): tuple(a) for a, b in rd['pares_da_escolha_3']}
@@ -271,6 +275,10 @@ def duplicatas(diario, cadastro, fichas, vento_medido, regras):
             for x, y in ((a, b), (b, a)):
                 if x[0] in redes_inmet and y[0] in redes_ghcn:
                     return x, 'DA5-1: nas variáveis do ar, fica a da rede que opera (INMET)'
+        else:                                                              # [22/12/2026] regra (1-1)
+            for x, y in ((a, b), (b, a)):
+                if (x[0] in redes_inmet or x[0] in redes_ana) and y[0] in copias_p:
+                    return x, '(1-1), emenda de 22/12/2026: na precipitação, fica a da rede de origem'
         return None, 'qualquer outro caso: a decidir pelo responsável (OD-2)'
 
     # ---- participantes por variável (⚠ leitura: no vento, também quem só está no vento_medido)
