@@ -976,3 +976,16 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ O código não muda aqui: `pesquisa/sab_v2/admissao_d39.py` trata o 0 como valor. Ajustar pede código com teste e "pode" próprio, antes da rodada.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: altitude do cadastro entre 0 e 3 m em relevo alto (ALT-3A)
+**Autorização do responsável** (22/12/2026, 17:42:54 UTC, 14h42 de Brasília): "Altitude, ALT-3A. Decido: no D39, altitude do cadastro maior que 0 e menor que 3 m, com o SRTM no ponto maior que 100 m, conta como sem altitude: a estação usa o SRTM, com o aviso "altitude do modelo". Isto completa a AV-1 e a AZ-1 (D39 l.530-532) só neste ponto. Registrar que o limite foi escolhido depois de ver as altitudes, antes de qualquer rodada da grade. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário. Sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou. Declarado: os limites de 3 m e de 100 m foram escolhidos depois de vista a leitura das altitudes no SRTM, de 22/12/2026 (o arquivo e o SHA-256 da nota ALT-1A, acima), antes de qualquer rodada da grade.
+
+- Completa o item 10 da Emenda 3 (AV-1/AZ-1, l.530-532) só neste ponto. A estação com altitude do cadastro maior que 0 e menor que 3 m e SRTM acima de 100 m segue a regra da AZ-1: SRTM no ponto, com o aviso "altitude do modelo", inclusive na Rso do item 5. Ela não leva a marca da AV-1.
+- Nessa leitura, fora os postos do BR-DWGD, são 7 convencionais do INMET, de 1,06 a 1,64 m no cadastro e 876 a 1.327 m no SRTM: 83380, 83605, 83638, 83641, 83733, 83834 e 83873. No BR-DWGD, só o posto 535024 (os postos do BR-DWGD não são rede de estações da grade).
+- Ficam fora, por terem de 3 a 5 m no cadastro (SRTM acima de 100 m), 5 estações parecidas (fora os postos do BR-DWGD), que seguem com o aviso da AV-1: GHCN-Daily BR00E3-1520 (4 m × 747 m), BR00E2-0420 (5 m × 551 m), BR00E1-0040 (3 m × 265 m) e BR00E2-1240 (5 m × 261 m), e a automática do INMET S712 (5 m × 392 m). O texto de escolha mostrado ao responsável citava só 3 delas (BR00E3-1520, BR00E2-0420 e S712).
+- O 0 no cadastro segue a nota ALT-2A.
+- ⚠ O código não muda aqui: `pesquisa/sab_v2/admissao_d39.py` usa o valor do cadastro. Ajustar pede código com teste e "pode" próprio, antes da rodada.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
