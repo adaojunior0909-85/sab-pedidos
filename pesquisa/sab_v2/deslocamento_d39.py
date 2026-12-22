@@ -22,6 +22,9 @@ registro/SAB_V2_DECISOES.md, commit 9bfc88d). regras_deslocamento_registradas() 
 três números da escolha, os outros da DS-1 e a tabela das notas de 21/12, com os avisos dela
 (o da INMET automática já pela escolha (b) de 21/12, 9bfc88d); deslocamento() continua sem
 nada embutido. Casos DS-11 e DS-12 do teste, escritos antes.
+[22/12/2026, nota datada] Pelo "pode" do responsável de 22/12/2026 11:16:35 UTC, item (27) ("a estação guardada não serve
+de vizinha na DS-1"): RG-11 (D39 l.634), "a estação guardada não serve de vizinha de nenhuma estação da grade". A marca é
+a chave 'guardada' do cadastro (GQ-1, l.644), que o encadeamento_d39.py preenche antes desta etapa. Casos DS-13 e DS-14.
 Cada número vem do `regras` (IT-1, l.547-550): regras['deslocamento'] ('tabela' {rede: deslocamento} ou {rede:
 {'deslocamento', 'aviso'}}, [21/12/2026, depois da 1ª revisão] para as linhas com aviso do item 2 das notas, 'alternativas',
 'dias_em_comum_mínimos', 'anos_civis_mínimos', 'vizinhas_mínimas', 'sorteios', 'nível_do_ic', 'semente', 'raio_km',
@@ -54,6 +57,9 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
   ⚠ sorteios: random.Random(semente) novo por estação × trecho × vizinha × alternativa, na ordem (rede, código) pela
     OC-1, para que o resultado não dependa da ordem da entrada.
   ⚠ só a precipitação muda; as linhas das outras variáveis saem iguais e na mesma ordem.
+  ⚠ [22/12/2026] a guardada também não é vizinha de outra guardada, como no qc_d39.py (l.42); a própria guardada é corrigida
+    pelas vizinhas da grade. 'guardada' None, NaN, '' ou 'nan', ou sem a chave = não guardada, sem aviso: quem confere que a
+    rede guardada veio é o encadeamento.
 Só a biblioteca padrão. Sem Earth Engine, sem rede, sem gravar nada. A função não muda a entrada.
 """
 import math
@@ -88,6 +94,12 @@ def regras_deslocamento_registradas():
 
 def _sem_dado(v):
     return v is None or (isinstance(v, float) and math.isnan(v))
+
+
+def _guardada(c):
+    """A marca do cadastro (GQ-1), com o ausente do qc_d39.py: None, NaN, '' e 'nan' = não guardada."""
+    g = c.get('guardada')
+    return not (_sem_dado(g) or (isinstance(g, str) and g.strip().lower() in ('', 'nan'))) and bool(g)
 
 
 def _oc1(c):
@@ -195,7 +207,7 @@ def deslocamento(diario, cadastro, regras):
         kr = k_rede(k[0])
         cand = []
         for o in serie:
-            if o[0] == k[0]:
+            if o[0] == k[0] or _guardada(cad[o]):                     # RG-11 ([22/12/2026], item (27))
                 continue
             dist = _haversine((c['latitude'], c['longitude']), (cad[o]['latitude'], cad[o]['longitude']), raio_terra)
             if (dist > dmin if dmin > 0 else True) and dist <= raio:

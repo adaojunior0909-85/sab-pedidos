@@ -12,6 +12,8 @@ Ordem e regras (PROTOCOLO_D39_GRADE_PROPRIA.md):
   - [22/12/2026, item (23) do "pode" de 10:13:33 UTC] as estações de teste (escolha (e) de 21/12 23:41:05 UTC: 5 pela
     tabela das camadas, a 01547112 pelo código; regras['estações_de_teste']) saem antes de tudo; sem essa chave, a
     rodada para; a guardada tem de ter linha no cadastro e não pode ser de teste, senão a rodada para;
+  - [22/12/2026, item (27) do "pode" de 11:16:35 UTC] sem a rede guardada na entrada, ou com ela vazia, a rodada para antes
+    de tudo; e o aviso das estações de teste sai também quando nenhuma é achada;
   - itens 2 e 3 da Emenda 3 (l.400-442) e OD-2 (l.435): duplicatas (duplicatas_d39.duplicatas); com par "A_DECIDIR",
     a rodada para antes de qc(); as séries retiradas (SR-1, l.611) saem do diário, nas datas da linha;
   - [22/12/2026, item (23)] RG-6 (l.632: "nenhuma gêmea a ≤ 1 km de estação guardada fica na grade"): depois das
@@ -23,7 +25,8 @@ Ordem e regras (PROTOCOLO_D39_GRADE_PROPRIA.md):
     retirada pelas duplicatas sai inteira (SR-1); com automáticas no diário e sem essa entrada, a rodada para; o valor
     com menos de regras['horas_mínimas_do_dia'] horas na janela sai aqui, antes do deslocamento (MH-1, l.397-399);
   - janela do dia e deslocamento (escolha 1, escolha 2, DS-1 e as notas de 21/12; deslocamento_d39.deslocamento): só a
-    precipitação muda; os trechos "defasagem" saem;
+    precipitação muda; os trechos "defasagem" saem; [22/12/2026, item (27)] a guardada chega marcada no cadastro
+    ('guardada', GQ-1), porque não é vizinha na DS-1 (RG-11, l.634);
   - itens 4 a 9 (qc_d39.qc), com a rede guardada marcada no cadastro ('guardada'), e item 10 (tamanho mínimo,
     admissao_d39.tamanho_minimo): os dias com as ações de regras['tamanho_mínimo']['ações_que_tiram_o_dia'] saem, e
     a (estação, variável) que não atinge o tamanho mínimo fica fora da grade;
@@ -149,7 +152,7 @@ def fase1(entradas, regras, etapas=None):
     rede_de = {str(c['estação']): c['rede'] for c in ent['cadastro']}
     por_chave = {(c['rede'], str(c['estação'])): c for c in ent['cadastro']}
     guard, guard_chaves, sem_linha = set(), set(), []                          # [22/12/2026, item (23)]
-    for g in (ent.get('guardada') or {}).get('guardados', []):
+    for g in (ent.get('guardada') or {}).get('guardados') or []:
         for x in g['estações']:
             if '|' in str(x):
                 rede_x, est_x = str(x).split('|', 1)
@@ -164,11 +167,15 @@ def fase1(entradas, regras, etapas=None):
                 guard_chaves.add(k)
             else:
                 sem_linha.append(str(x))
+    if not guard and not sem_linha:                                            # [22/12/2026, item (27)]
+        out['parada'] = ("rede guardada ausente ou vazia em entradas['guardada']: sem ela, estações do sorteio (RG-4) "
+                         'entrariam na grade')
+        return out
     if sem_linha:                                                              # [22/12/2026, item (23)]
         out['parada'] = (f'guardada: {len(sem_linha)} estação(ões) sem linha no cadastro; ela ou uma gêmea poderia entrar '
                          f'na grade: {", ".join(sorted(sem_linha)[:20])}')
         return out
-    guardada = {'guardados': [{'estações': sorted(guard)}]} if guard else {'guardados': []}
+    guardada = {'guardados': [{'estações': sorted(guard)}]}
 
     # ---- [22/12/2026, item (23)] estações de teste (escolha (e) de 21/12): fora de tudo
     rt = regras.get('estações_de_teste')
@@ -191,6 +198,9 @@ def fase1(entradas, regras, etapas=None):
         ent['cadastro'] = [c for c in ent['cadastro'] if (c['rede'], str(c['estação'])) not in teste]
         ent['diario'] = [l for l in ent['diario'] if (l['rede'], str(l['estação'])) not in teste]
         ent['vento_medido'] = [v for v in (ent.get('vento_medido') or []) if (v['rede'], str(v['estação'])) not in teste]
+    else:                                                                      # [22/12/2026, item (27)]
+        out['avisos'].append("estações de teste: nenhuma das de regras['estações_de_teste'] está no cadastro; confira os "
+                             'códigos e as operadoras')
 
     # ---- 1. coordenada (§2b.2 item 1), pela chave (rede, código)
     coords = {(c['rede'], c['estação']): c for c in ent.get('coordenadas') or []}
@@ -249,6 +259,8 @@ def fase1(entradas, regras, etapas=None):
             out['avisos'].append(f'janela das automáticas: {len(novas) - len(cheias)} valor(es) diário(s) com menos de '
                                  f'{minimo} horas com dado saem antes do deslocamento (MH-1)')
         diario += cheias
+    for c in cadastro:                                                         # GQ-1 e RG-11 ([22/12/2026], item (27))
+        c['guardada'] = (c['rede'], str(c['estação'])) in guard_chaves
     des = E['deslocamento'](diario, cadastro, regras)
     out['etapas']['deslocamento'] = des
     out['avisos'].extend(des.get('avisos') or [])
@@ -261,9 +273,7 @@ def fase1(entradas, regras, etapas=None):
     for c in cadastro:
         c['estação'] = ident(c['rede'], c['estação'])
 
-    # ---- 4. qc, com a guardada marcada, e 5. tamanho mínimo
-    for c in cadastro:
-        c['guardada'] = c['estação'] in guard
+    # ---- 4. qc, com a guardada marcada (acima, antes do deslocamento), e 5. tamanho mínimo
     marcas = E['qc'](diario, cadastro, regras)
     out['etapas']['qc'] = marcas
     tiram = set(regras['tamanho_mínimo']['ações_que_tiram_o_dia'])

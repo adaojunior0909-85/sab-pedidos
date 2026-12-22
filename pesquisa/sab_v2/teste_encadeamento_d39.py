@@ -29,6 +29,10 @@
 # chaves novas; os casos EN-1 a EN-9 não mudaram no que conferem.
 # [22/12/2026, nota datada] EN-17 acrescentado depois da revisão do decisor-sab do item (23) (1 ❌: nenhum caso pegava a
 # volta da gêmea pela janela das automáticas); o código já passava e não mudou por causa dele.
+# [22/12/2026, nota datada] EN-18 a EN-21 novos pelo "pode" do responsável de 22/12/2026 11:16:35 UTC, item (27) ("a
+# correção da decisão 16 (a estação guardada não serve de vizinha na DS-1; a rodada para se a rede guardada vier ausente ou
+# vazia; aviso quando nenhuma estação de teste for achada)"), ANTES do código (regra 5). RG-11 (l.634) e GQ-1 (l.644). Os
+# casos EN-1 a EN-17 não mudaram; o `deslocamento` das etapas de teste passou a guardar as estações com a marca.
 #   Chaves novas: regras['estações_de_teste'] = {'códigos': [(rede, código)], 'operadoras': {rede: [nomes]}};
 #   regras['rede_guardada']['distância_máxima_do_sítio_km'] e regras['raio_da_terra_km'] (as mesmas dos limites). Saída:
 #   etapas['estações_de_teste'] e etapas['gêmeas_da_guardada'].
@@ -91,7 +95,8 @@ def etapas(a_decidir=False, retirar=None, reprovar=None, fora_do_tamanho=None):
         return {'séries_retiradas': ret, 'pareamento': par, 'contagens': []}
 
     def deslocamento(diario, cadastro, regras):
-        ORDEM.append(('deslocamento', sorted({l['estação'] for l in diario})))
+        ORDEM.append(('deslocamento', sorted({l['estação'] for l in diario}),
+                      sorted((c['rede'], c['estação']) for c in cadastro if c.get('guardada'))))
         return {'diario': [dict(l) for l in diario], 'trechos': [], 'marcas': [], 'avisos': ['aviso do deslocamento']}
 
     def qc(diario, cadastro, regras):
@@ -398,6 +403,66 @@ def en17(M):
     assert s['estado'] == 'completo', s
     assert ORDEM[2][1] == ['A002', 'S1', 'S2', 'S3'] and ORDEM[3][1] == ['A002', 'S1', 'S2', 'S3'], ORDEM
     assert [x['estação'] for x in s['etapas']['gêmeas_da_guardada']] == ['G5', 'A001'], s['etapas']
+
+
+@caso('EN-18', 'a rede guardada ausente ou vazia para a rodada antes de tudo  [22/12/2026, item (27)]')
+def en18(M):
+    for g in ('ausente', None, {}, {'guardados': []}, {'guardados': None}, {'guardados': [{'estações': []}]}):
+        ORDEM.clear()
+        ent = entradas()
+        ent.pop('guardada')
+        if g != 'ausente':
+            ent['guardada'] = g
+        s = M.fase1(ent, REGRAS, etapas())
+        assert s['estado'] == 'parado' and 'rede guardada' in s['parada'], (g, s)
+        assert nomes() == [], (g, nomes())
+
+
+@caso('EN-19', 'nenhuma estação de teste no cadastro: a rodada segue, com aviso; com alguma, sai só o aviso das achadas  '
+               '[22/12/2026, item (27)]')
+def en19(M):
+    s = M.fase1(entradas(), REGRAS, etapas())
+    av = [a for a in s['avisos'] if 'estações de teste' in a]
+    assert s['estado'] == 'completo' and len(av) == 1 and 'nenhuma' in av[0], s['avisos']
+    assert s['etapas']['estações_de_teste'] == [], s['etapas']
+    ent = entradas()
+    acrescenta(ent, '01547112', 'ANA telemétrica', -15.0, -47.0)
+    av = [a for a in M.fase1(ent, REGRAS, etapas())['avisos'] if 'estações de teste' in a]
+    assert len(av) == 1 and 'nenhuma' not in av[0], av
+
+
+@caso('EN-20', 'RG-11: a guardada chega marcada ao deslocamento, também com código repetido entre redes (só a da rede certa)  '
+               '[22/12/2026, item (27)]')
+def en20(M):
+    M.fase1(entradas(), REGRAS, etapas())
+    assert ORDEM[2][0] == 'deslocamento' and ORDEM[2][2] == [('GHCN-Daily', 'S3')], ORDEM[2]
+    ORDEM.clear()
+    ent = entradas(codigos_repetidos=True)
+    ent['guardada'] = {'guardados': [{'estações': ['INMET convencional|S1']}]}
+    M.fase1(ent, REGRAS, etapas())
+    assert ORDEM[2][2] == [('INMET convencional', 'S1')], ORDEM[2]
+    assert ORDEM[3][3] == ['INMET convencional|S1'], ORDEM[3]
+
+
+@caso('EN-21', 'RG-11 com o deslocamento de verdade (deslocamento_d39.py): X tem duas vizinhas de outra rede; com uma delas '
+               'guardada, X fica com o deslocamento da rede; com outra estação guardada, é corrigida  [22/12/2026, item (27)]')
+def en21(M):
+    import deslocamento_d39 as DS
+    import teste_deslocamento_d39 as TD
+    regras = dict(REGRAS, deslocamento=dict(TD.REGRAS['deslocamento'], sorteios=200))
+    cads = [TD.cad('X', TD.A, -10.0), TD.cad('N1', TD.B, -10.1), TD.cad('N2', TD.C, -10.2), TD.cad('Z', TD.A, -20.0)]
+    di = [dict(l, status_ana=None, horas_com_dado=None)
+          for l in (TD.serie('X', TD.A, TD.D0, TD.D1, TD.X_ADIANTADO) + TD.serie('N1', TD.B, TD.D0, TD.D1, TD.padrao)
+                    + TD.serie('N2', TD.C, TD.D0, TD.D1, TD.padrao) + TD.serie('Z', TD.A, TD.D0, TD.D1, TD.padrao))]
+    for g, res, n in (('N2', 'rede', 1), ('Z', 'corrigido', 2)):
+        ORDEM.clear()
+        ent = {'diario': di, 'cadastro': cads, 'fichas': [], 'vento_medido': [],
+               'coordenadas': [{'estação': c['estação'], 'rede': c['rede'], 'dentro_do_brasil': True,
+                                'distância_à_divisa_km': 0.0} for c in cads],
+               'guardada': {'guardados': [{'estações': [g]}]}}
+        s = M.fase1(ent, regras, dict(etapas(), deslocamento=DS.deslocamento))
+        t = [x for x in s['etapas']['deslocamento']['trechos'] if x['estação'] == 'X'][0]
+        assert (t['resultado'], t['vizinhas_válidas']) == (res, n), (g, t)
 
 
 def main():

@@ -33,6 +33,12 @@
 # registro e diário" (escolha (a): registro/SAB_V2_DECISOES.md, commit 9bfc88d), ANTES do código (regra 5). Com a
 # escolha, o raio, o mínimo e o máximo deixam de ser só de teste: saem de regras_deslocamento_registradas(), com os
 # outros números da DS-1 e a tabela rede × deslocamento das notas de 21/12 (fim do protocolo).
+#
+# [22/12/2026, nota datada] Casos DS-13 e DS-14 acrescentados pelo "pode" do responsável de 22/12/2026 11:16:35 UTC, item
+# (27): "Código, com teste antes: a correção da decisão 16 (a estação guardada não serve de vizinha na DS-1; a rodada para
+# se a rede guardada vier ausente ou vazia; aviso quando nenhuma estação de teste for achada)", ANTES do código (regra 5).
+# RG-11 (l.634): "a estação guardada não serve de vizinha de nenhuma estação da grade"; a marca vem do cadastro, na chave
+# 'guardada' (GQ-1, l.644), como no qc_d39.py.
 import copy
 import os
 import sys
@@ -270,6 +276,38 @@ def ds12(M):
         rb = {'raio_da_terra_km': 6371.0, 'deslocamento': dict(r['deslocamento'], **{chave: valor})}
         t = trecho(M.deslocamento(di, ca, rb), 'X')
         assert t['vizinhas_válidas'] == n, (chave, t)
+
+
+@caso('DS-13', 'RG-11: a estação com guardada = True no cadastro não é vizinha (sobra 1, fica o da rede); sem a marca (None, '
+               'False, NaN, texto vazio, "nan" ou sem a chave) é vizinha como antes  [22/12/2026, item (27)]')
+def ds13(M):
+    di = serie('X', A, D0, D1, X_ADIANTADO) + serie('N1', B, D0, D1, padrao) + serie('N2', C, D0, D1, padrao)
+    for marca, res, n in ((True, 'rede', 1), (False, 'corrigido', 2), (None, 'corrigido', 2), (float('nan'), 'corrigido', 2),
+                          ('', 'corrigido', 2), ('nan', 'corrigido', 2), ('sem a chave', 'corrigido', 2)):
+        ca = [cad('X', A, -10.0), cad('N1', B, -10.1), dict(cad('N2', C, -10.2), guardada=marca)]
+        if marca == 'sem a chave':
+            ca[2].pop('guardada')
+        t = trecho(M.deslocamento(di, ca, REGRAS), 'X')
+        assert (t['resultado'], t['vizinhas_válidas']) == (res, n), (marca, t)
+
+
+@caso('DS-14', 'RG-11: a guardada não ocupa lugar entre as vizinhas (máximo de 2, só de teste); a própria guardada é corrigida pelas vizinhas da grade, e '
+               'não por outra guardada  [22/12/2026, item (27)]')
+def ds14(M):
+    r = copy.deepcopy(REGRAS)
+    r['deslocamento'].update({'máximo_de_vizinhas': 2, 'sorteios': 200})
+    # G, a mais próxima, é guardada: sem ela, as 2 vizinhas são N1 e N2, e X é corrigida
+    di = (serie('X', A, D0, D1, X_ADIANTADO) + serie('G', B, D0, D1, X_ADIANTADO) + serie('N1', B, D0, D1, padrao)
+          + serie('N2', C, D0, D1, padrao))
+    ca = [cad('X', A, -10.0), dict(cad('G', B, -10.05), guardada=True), cad('N1', B, -10.1), cad('N2', C, -10.2)]
+    t = trecho(M.deslocamento(di, ca, r), 'X')
+    assert (t['resultado'], t['deslocamento'], t['vizinhas_válidas']) == ('corrigido', 1, 2), t
+    # X guardada, com duas vizinhas da grade: corrigida; com uma das duas também guardada: fica o da rede
+    di = serie('X', A, D0, D1, X_ADIANTADO) + serie('N1', B, D0, D1, padrao) + serie('N2', C, D0, D1, padrao)
+    for g2, res, n in ((False, 'corrigido', 2), (True, 'rede', 1)):
+        ca = [dict(cad('X', A, -10.0), guardada=True), cad('N1', B, -10.1), dict(cad('N2', C, -10.2), guardada=g2)]
+        t = trecho(M.deslocamento(di, ca, REGRAS), 'X')
+        assert (t['resultado'], t['vizinhas_válidas']) == (res, n), (g2, t)
 
 
 def main():
