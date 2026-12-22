@@ -63,7 +63,7 @@ Abreviações: REG = `registro/SAB_V2_DECISOES.md`; D39 = `pesquisa/PROTOCOLO_D3
 ## 5. Item (9): o que ainda está aberto das pendências antigas
 | Pendência | Situação | O que trava |
 |---|---|---|
-| PDF de Xavier et al. (2022) | fechada: a referência foi conferida em 16/12, e em 21/12 ele mandou o PDF e o suplemento (falta só o registro no FONTES, já autorizado) | nada |
+| PDF de Xavier et al. (2022) | fechada: a referência foi conferida em 16/12, e em 21/12 ele mandou o PDF e o suplemento (falta só o registro no FONTES, já autorizado; [nota de 22/12/2026: registrado no FONTES §8, nº 234]) | nada |
 | Fila parada desde 04/12: `d23b_refazer`, `k16`, `resolucao_modis` | aberta: rodar ou retirar, uma por vez. Recomendação: retirar a `resolucao_modis` (o AppEEARS já cobriu, `pesquisa/resultados_resolucao/APPEEARS.md`); as outras duas podem esperar | nada na primeira gravação |
 | Nota (c) de 16/12 ("BR-DWGD calibrado" não aparece no registro) | aberta. Recomendação: "BR-DWGD como está, com aviso"; na velocidade do vento a 2 m, com os 3 degraus já decididos (D38, emenda de desvio, item 5) | a redação e o valor de `fonte`, antes de gravar |
 | Nota (e) de 16/12 (cada mês gravado uma vez × imagens diárias) | aberta no papel; com 1961–2025 primeiro, só vale para 2026 em diante | nada na primeira gravação |
