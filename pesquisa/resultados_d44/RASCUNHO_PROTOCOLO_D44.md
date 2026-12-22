@@ -133,6 +133,38 @@ RECOMENDAÇÃO é só recomendação do decisor-sab: quem escolhe é o responsá
 - **Fase 1, sem conta:** F1, F2, F6, F4. **Fase 2, com conta:** F3, F5.
 - RECOMENDAÇÃO: as duas fases, com PE-1 e ENS-F, e a PS.
 
+### 3.9 Escolhas do responsável de 22/12/2026 (só texto, no rascunho; nada gravado no protocolo)
+
+Palavras do responsável (22/12/2026, 17:00:55 UTC, 14h00 de Brasília): "Pode, pelo "pode" permanente de 16/12 (só texto),
+no validacoes-2: escrever no RASCUNHO_PROTOCOLO_D44.md as escolhas recomendadas pelo decisor-sab: AL-1 decide e AL-2
+fica como evidência; todos os métodos, com MM-I decidindo e MM-P como evidência; PE-1; RG-2 como classificação dentro do
+quadro D35; as duas fases com a PS. A regra de aceite é a AC-4 já gravada e não muda. Deixar em aberto o α do FDR e
+anotar, sem escolher, a verificação do hindcast pelo SAB × estações na AC-4 e o FDR das células × Holm da AC-4. (...)"
+
+- **Alvos (3.1):** AL-1 decide; AL-2 fica como evidência.
+- **Métodos (3.2):** todos (B0, B1, QM, MOS, EMOS/NGR, ELR, MM-I, MM-P, HB e ENS-F); MM-I decide e MM-P fica como
+  evidência.
+- **Verificação (3.3):** PE-1.
+- **Régua (3.5):** RG-2, como classificação dentro do quadro de evidências (D35). O α do FDR (0,05 ou 0,10) fica em
+  aberto, sem escolha.
+- **Regra de aceite (3.6):** a AC-4 decidida às 14:17:25 UTC de 22/12/2026 e gravada em
+  `pesquisa/PROTOCOLO_D44_REGRA_DE_ACEITE.md` (commit decd9578) não muda. AC-1, AC-2 e AC-3 ficam só como histórico.
+- **Fases (3.8) e PS (3.7):** as duas fases, com a PS.
+
+Anotados, sem escolha (a fixar antes de rodar, regra 5):
+
+- ⚠ **Verdade no hindcast × na AC-4:** a PE-1 não diz contra o que o hindcast é verificado (em 18/11 foi o BR-DWGD,
+  `pesquisa/PROTOCOLO.md` l.16-17), e a AC-4 (item
+  (6)) julga o piloto para frente contra estações com controle de qualidade, com o SAB_V1 e o SAB_V2 só como leitura.
+  Falta dizer se o hindcast também é conferido contra estações e qual das duas verificações aprova a célula (ver o
+  ponto 7 de 3.4, a ressalva do D23).
+- ⚠ **FDR das células × Holm da AC-4:** o FDR da RG-2 conta as células do hindcast (ponto 5 de 3.4); o Holm da AC-4
+  (item (2)) conta variável × alvo no piloto para frente. São famílias diferentes; falta fixar a lista de cada uma.
+
+Continua valendo: a precipitação no piloto (PS) pede mudança de código com "pode" próprio; os pontos em aberto da AC-4
+(`pesquisa/PROTOCOLO_D44_REGRA_DE_ACEITE.md`) e os 7 pontos de 3.4 seguem sem escolha; as referências não conferidas de
+5 continuam não conferidas; o protocolo D44, fora a AC-4, não está gravado.
+
 ## 4. Ordem das dependências
 
 1. Este rascunho (só texto).
