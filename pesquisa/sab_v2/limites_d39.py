@@ -235,7 +235,13 @@ def dobras(cadastro, guardada, regras):
     """
     rd = regras['dobras']
     fora = _guardadas(guardada)
-    redes_fora = regras['rede_guardada']['redes_fora_do_sorteio']
+    # [22/12/2026] item (E): "fora da grade" é chave própria (uma rede pode sair só do sorteio, como o GHCN-Daily, escolha
+    # (A1), D39 l.774); sem ela, vale a lista do sorteio, como antes (RG-14: SONDA, LABREN e BSRN fora dos dois)
+    # ⚠ estar na grade não é ter passado: a camada B só entra se passar no teste dela (D39 l.77 e l.741); na grade só da
+    # camada A, a rede da camada B vai em 'redes_fora_da_grade'. A chave é por rede, não por camada
+    redes_fora = rd.get('redes_fora_da_grade')
+    if redes_fora is None:
+        redes_fora = regras['rede_guardada']['redes_fora_do_sorteio']
     grade = [dict(e) for e in cadastro if e['estação'] not in fora and e.get('rede') not in redes_fora]   # RG-11, RG-14
     casas = rd['casas_decimais_da_coordenada']
     grupo = {}
