@@ -857,3 +857,12 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ Custo declarado: como o mês da precipitação só é válido com todos os dias (l.612), cada emenda com data vazia tira aquele mês da normal e da homogeneidade. Até o código, o `normais_d39.py` (l.60) segue parando com "linha repetida".
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: estação guardada corrigida pela DS-1 (decisão 17, 17-A)
+**Autorização do responsável** (22/12/2026, 15:30:17 UTC, 12h30 de Brasília): "Decisão 17, opção 17-A. Decido: na precipitação, a estação guardada também é corrigida pela DS-1, com as vizinhas da grade, e nunca é vizinha de ninguém. Isto completa a HG-1 (D39 l.638) só neste ponto: "passa só pelo QC, como medida" vale para os valores e para a homogeneização; o acerto da data segue o §2b.2, item 3 (l.61-62). O quadro conta quantas guardadas foram corrigidas ou perderam trecho, e a validação sem a correção sai ao lado, só como leitura." e "Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário. O código que faltar vem depois, com "pode" próprio e teste antes. Sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou).
+
+- ⚠ A correção escolhe o dia que mais concorda com as vizinhas da grade própria; por isso a validação sem a correção sai ao lado. O código de hoje já corrige a guardada (item (27), registro); a contagem no quadro e a leitura sem a correção ainda não têm código.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
