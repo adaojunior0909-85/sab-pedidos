@@ -724,3 +724,54 @@ Notas acrescentadas no fim do protocolo, sem apagar nem mudar nenhuma linha acim
 As redes sem leitor nesta etapa (GHCNh, SONDA, BSRN, torres LBA, BR-DWGD, NASA POWER) e as que entram depois pela rodada nova não estão na tabela; entram com a mesma regra (sem documento: 0 e aviso).
 
 3. **Fuso das telemétricas da ANA** (decisão do responsável de 21/12/2026, 21:06:30 UTC, 18h06 de Brasília, item (1): "Pode, no validacoes-2, cada item separado, com revisão do decisor-sab antes de cada um, sem fila e sem Earth Engine: (1) só texto, commit próprio: as telemétricas da ANA ficam com deslocamento 0 e aviso, e a DS-1 corrige cada estação pelas vizinhas; [...]"): a linha da ANA telemétrica 2026 da tabela do item 2 fica como está (deslocamento 0 e aviso: o fuso do DataHora do serviço não está documentado no repositório); cada estação é corrigida, se for o caso, pela própria DS-1 (vizinhas de outra rede, l.392-396). Os dados de 15 minutos não são baixados de novo, e a lista congelada (FONTES.md §5) não muda.
+
+## Emenda da precipitação repetida, das camadas B e C, das tolerâncias do ar e do metadado (22/12/2026)
+**Autorização do responsável** (22/12/2026, 10:13:33 UTC, 07h13 de Brasília): "Pode, o bloco inteiro", em resposta à pergunta da tarefa "Devo seguir com o bloco de decisões recomendado?", feita junto com o bloco pronto, que diz: "Decido, com as opções recomendadas [...]: (1-1) na precipitação repetida entre redes, fica a série da rede de origem (INMET ou ANA) e sai a cópia do GHCN-Daily; outro par sem regra segue parando a rodada; (2-1) "fonte", no teste das camadas B e C (D39 l.77-78), é a rede da lista congelada × camada, cada uma sozinha contra a grade só da camada A, com o |viés| como métrica principal e uma família de Holm por variável; a camada C continua precisando melhorar com significância; as telemétricas ficam para 2026; (3-1) a tolerância das variáveis do ar é metade do passo de cada fonte (com passos diferentes, metade do maior), com o passo contado antes, só em leitura, nos dados reais; (6-1) as trocas de metadado das automáticas são contadas antes, só em leitura, e eu escolho a tolerância antes de rodar a fase 1; [...] (20) Só texto: no fim do PROTOCOLO_D39, emenda datada com a (1-1), a (2-1), a (3-1) e a (6-1), e notas datadas com a (5-1), a (8-1) e as decisões de 20 e 21/12 que ainda não estiverem lá, sem mudar o que já está escrito, com registro e diário." O bloco inteiro está no `registro/SAB_V2_DECISOES.md` (entrada de 22/12/2026, item (19)).
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta emenda afeta foi visto (a fase 1 do D39 não rodou; as duplicatas só rodaram com dados sintéticos). Declarado: o controle de admissão parcial da precipitação de 11/12 (`pesquisa/resultados_d39/qc_2b2/`, com o `PAREAMENTOS.csv` da ANA e do INMET, sem o GHCN-Daily) já tinha sido visto (l.283-284).
+
+1. **Precipitação repetida entre redes** (completa o item 3 da Emenda 3, l.438-442, e a l.59-60). No par duplicado da precipitação entre o GHCN-Daily e o INMET (convencional ou automática) ou a ANA (convencional ou telemétrica), fica a série do INMET ou da ANA, que é a rede de origem, e sai a do GHCN-Daily, com o código "duplicata" e o pareamento registrado. As regras já escritas não mudam: INMET × ANA com operadora INMET, ANA convencional × telemétrica, os 3 pares da escolha 3 e a DA5-1 nas variáveis do ar. Qualquer outro par sem regra segue "A_DECIDIR", e a rodada para (OD-2, l.435).
+   - Custo declarado: perdem-se os dias que só a cópia do GHCN-Daily tem (não contado).
+   - ⚠ A cópia lançada com um dia de diferença não é pega, porque a decisão usa a defasagem 0; olhar as colunas r_info de ±1 dia do pareamento.
+
+2. **"Fonte" no teste das camadas B e C** (l.77-78). Fonte é a rede da lista congelada × a camada (tabela de camadas de 21/12, nota 2 abaixo). Na primeira gravação (1961–2025), as fontes testadas são três: GHCN-Daily (camada B), Hidroweb da camada B e Hidroweb da camada C. As telemétricas da ANA das camadas B e C só têm 2026 e ficam para a gravação de 2026.
+   - Cada fonte é testada sozinha: a grade da camada A mais a fonte, contra a grade só da camada A, na validação cruzada e na rede guardada (l.77), pela regra do §4 (l.125-131), que é a do D38 §1.
+   - A métrica principal é o |viés|.
+   - Uma família de Holm por variável.
+   - Camada B: entra se não piorar (melhora ou não inferior, com aviso). Camada C: só entra se melhorar com significância; do contrário, serve só de conferência.
+   - Regra nova declarada: antes desta emenda, o protocolo não dizia o que é "fonte", nem a métrica principal, nem a família de Holm deste teste. **Leitura declarada, que não está nas palavras do responsável:** (i) entram na família todas as comparações deste teste para a variável; (ii) ela é separada da família da HF-1 (l.602) e da do §4; (iii) as outras métricas seguem com o veto do D38 §1.1 e as margens do §4, como na comparação com o BR-DWGD (diário nº 207); (iv) as três fontes da primeira gravação são as da opção (2-1) na `registro/PASSAGEM_2026-12-21_NOITE.md` §4, item 2.
+   - ⚠ Apontado, sem escolha: se a fonte que passa entra no país inteiro ou só nas regiões e períodos em que passou; se as fontes aprovadas sozinhas são conferidas juntas no fim; o que vale quando a fonte fica dentro da margem com a estimativa do lado ruim (§4 l.129 × D38 §1.1, itens 2 e 6); e o que vale quando a validação cruzada e a rede guardada discordam.
+
+3. **Tolerância das variáveis do ar nas duplicatas** (l.413). Vale metade do passo de cada fonte e, com passos diferentes, metade do maior dos dois, como na TR-1 (l.422). O passo é contado antes, só em leitura, nos dados reais da lista congelada; os números entram por nota datada, com "pode" próprio, antes da rodada das duplicatas. Até lá, 0,05 °C, 0,5 ponto percentual e 0,05 m/s seguem provisórios e não valem para a rodada.
+
+4. **Trocas de metadado das automáticas do INMET** (l.392-393 e l.520). As trocas de latitude, longitude e altitude entre os arquivos da mesma automática são contadas antes, só em leitura, com o tamanho de cada uma. O responsável escolhe a tolerância depois da contagem e antes de rodar a fase 1, e ela entra por nota datada, com "pode" próprio. A contagem mostra só o metadado, e nenhum efeito na grade nem na validação. Sem a escolha, a fase 1 não roda.
+
+5. **Não muda:** as linhas acima desta emenda, os testes e os SHA-256 fixados, a lista congelada (`pesquisa/resultados_d39/FONTES.md` §5), as margens, a semente e a regra do sorteio, e o código. Os números que ainda faltam (itens 3 e 4) e o código dos itens 1 e 2 vêm em passos próprios. Nada aqui é o "pode gravar" do V2.
+
+## Notas datadas de 22/12/2026: decisões de 20 a 22/12 que valem para a fase 1
+Autorizadas pelas mesmas palavras (22/12/2026, 10:13:33 UTC, 07h13 de Brasília; item (20) do bloco acima). Acrescentadas sem apagar nem mudar nenhuma linha acima. O texto inteiro, com as palavras do responsável, está no `registro/SAB_V2_DECISOES.md`; as decisões de 20 e 21/12 têm lá o número do diário indicado.
+
+1. **Duas decisões de 22/12:**
+   - **Séries curtas (5-1):** a série com o QC aprovado entra na validação com qualquer tamanho, como a l.71 já diz, em passo próprio; para a grade, segue o mínimo da l.70.
+   - **Telemétricas da ANA na DS-1 (8-1):** a DS-1 pede pelo menos 365 dias em comum em pelo menos 2 anos civis (l.392-394), e a lista congelada só tem 334 dias de 2026. Por isso, o deslocamento delas fica 0, com aviso; a correção pela DS-1 (nota 3 de 21/12, última linha das notas sobre a DS-1) não acontece com estes dados.
+
+2. **Decisões de 20 e 21/12 que ainda não estavam neste protocolo:**
+
+| Decisão | O que vale | Completa | Diário |
+|---|---|---|---|
+| Lista congelada (20/12, 23:51:30 UTC) | as redes, os arquivos e os SHA-256 da rodada são os do `pesquisa/resultados_d39/FONTES.md` §5 (commit 29c1136); CEMADEN do pedido só pela rodada nova; os 133 postos do CEMADEN que já estão na Hidroweb ficam (21/12, 00:03:51 UTC) | l.263-265 | nº 197 |
+| B14 (21/12, 04:59:43 UTC) | fase 1 aprovada como item da etapa 1 da rodada única | l.234 | nº 198 |
+| Radiação solar do Norte × 0,941 (21/12, 15:22:28 UTC) | não entra na primeira gravação, nem na grade nem nos pontos em que fica o BR-DWGD | §4 e §5 | nº 201 |
+| Pressão de vapor de saturação (21/12, 15:22:28 UTC) | FAO-56 (17,27 e 237,3) em tudo | l.29 | nº 202 |
+| Concorrente sem nenhum dia em comum com a referência (21/12, 17:03:32 UTC) | entra na família de Holm com p = 1, diferença e IC vazios, veredito "referência" e aviso | l.598 e l.602 | nº 204 |
+| Leitura (21/12, 20:37:43 UTC) | nomes das redes; cadastro da ANA convencional pelo `inventario.csv`; valor com q_flag ou m_flag do GHCN-Daily não entra; código OMM e ICAO vazios (o OMM do GHCN-Daily confirmado vazio em 22/12, (7-1)) | itens 1 e 2 da Emenda 3 | nº 205 |
+| Normal da NA-1 (21/12, 20:37:43 e 20:54:36 UTC) | média; na precipitação, a de todos os dias chuvosos dos anos válidos juntos | l.612-613 | nº 206 e 212 |
+| Grade nova × BR-DWGD (21/12, 20:37:43 UTC) | a métrica principal é o \|viés\|; o RMSE é secundário | l.125-131 | nº 207 |
+| "Uma estação de fora" com mais de um candidato (21/12, 20:37:43 UTC) | vale o candidato escolhido pela validação de dentro na dobra de blocos que contém a estação | l.605-606 | nº 208 |
+| Vizinhas da DS-1 (21/12, 22:27:00 UTC) | até 7, a até 75 km, sem as a até 1 km, só de outra rede | l.392-396 | nº 223 |
+| Rótulo da hora das automáticas (21/12, 22:27:00 UTC) | marca o fim do intervalo; ⚠ sem documento do INMET no repositório | l.386 e l.397-399 | nº 223 |
+| Cadastro do GHCN-Daily e malha da divisa (21/12, 22:27:00 UTC) | `ghcnd-stations.txt` da NOAA e `BR_Pais_2024` do IBGE (`FONTES.md` §7) | l.57 | nº 223 |
+| Sorteio da rede guardada, antes de sortear (21/12, 22:59:19 UTC) | GHCN-Daily fora do sorteio, como camada B; as ilhas da l.533 saem antes; "rede\|código" só nos códigos repetidos entre redes; distância ao contorno inteiro do país, com a costa | l.80, l.57, l.533 e l.637 | nº 227 |
+| Camadas do sorteio (21/12, 23:41:05 UTC) | tabela `pesquisa/resultados_d39/CAMADAS_D39_recomendada_2026-12-21.csv` (SHA-256 `9354cd721564ca17f46cda3cff64fcbbda11ba64e8a7f85280b8d8bb94856b50`); SUDENE e DNOCS na A; Defesa Civil na B; antes do sorteio sai a estação da A sem nenhum dia com valor em nenhuma variável, contado na leitura, sem QC; as 6 de teste fora do sorteio e da grade | l.73-80 e l.635 | nº 230 |
+
+O período da primeira gravação (1961–2025) e a saída da fase 2 do D38, do M7reg e do B8 (21/12, 05:13:09 UTC) já têm nota datada na l.190 e na l.217 (diário nº 200 e 199, nessa ordem).
