@@ -1032,3 +1032,53 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 6. **Registro e código.** Cada par fica registrado e contado: a estação do GHCN-Daily, a do INMET, a distância e os dias retirados por variável. O código vem em passo próprio, com o teste antes e "pode" próprio, antes da etapa das duplicatas com os dados reais e do teste das camadas B e C. ⚠ O código não muda aqui: `pesquisa/sab_v2/leitura_d39.py` não guarda a marca de fonte (l.745-774) nem o número da OMM (l.780-792). As 181, 53 e 128 estações servem de conferência do código.
 
 **Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: estação do GHCN-Daily com o código de um posto da ANA (COD-1)
+**Autorização do responsável** (22/12/2026, 23:05:06 UTC, 20h05 de Brasília): "voce recomenda isso? Estações do GHCN-Daily com o código de um posto da ANA, opção COD-1. Decido: a estação do GHCN-Daily cujo código, sem o "BR" e sem os zeros à esquerda, é igual ao código de um posto convencional da ANA com série na lista congelada é tratada como o mesmo posto, a qualquer distância. Na precipitação, fica a série da ANA e sai a do GHCN-Daily inteira, da grade e da validação, sem comparar valores. Nas que são também da OM-1, sai também a precipitação que a OM-1 deixou. Na precipitação, a coordenada que vale é a da ANA. As temperaturas não mudam com esta regra. A estação do GHCN-Daily com código da ANA sem série na lista continua, pelas regras já escritas. Isto muda, só nestes pares, a duplicata da precipitação só a até 1 km e pelos valores (D39 l.59-60 e l.404-409), a precipitação que a nota da OM-1 (item 2) deixou nas 47 em comum e a 3A (l.414-415, o código só acha candidatos), e leva a (1-1) a qualquer distância. Cada par fica registrado e contado, com a distância e os dias retirados. Os 9 postos a mais de 1 km em que a coordenada da ANA cai fora do quadrado do próprio código, e a do GHCN-Daily dentro, ficam só listados, até eu decidir. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com a contagem (2.405 estações; 392 a mais de 1 km, 136 até 2 km, 181 até 10 km e 75 acima, até 119 km; 232 com o posto da ANA guardado, 32 delas a mais de 1 km) e o custo em dias e anos, e registrar no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Só texto: sem código, sem fila e sem Earth Engine. O código desta regra vem depois, com teste antes e "pode" próprio, e pode ser no mesmo commit do código da OM-1. Não é o meu "pode gravar" do V2. se sim pode" (resposta do Claude no chat, 23:05:10 UTC: "Sim, recomendo a COD-1, então o seu "pode" vale e já vai para gravação.") O "pode" dependia da resposta à pergunta dele; a resposta foi sim, e a COD-1 já era a recomendada no texto da escolha.
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou). Já visto, declarado: o código, o nome e a coordenada no cadastro, com o responsável e a operadora; a camada, a admissão e a lista da rede guardada, só para contar; as datas com dado das 2.405 séries do GHCN-Daily e dos postos da ANA de mesmo código; a marca de fonte de cada valor do GHCN-Daily; o status de cada dia da ANA; as datas de temperatura das 13 estações do item 4; e as datas de precipitação da convencional do INMET em Propriá (83097). Nenhum valor foi comparado e nenhuma duplicata foi contada.
+
+1. **Contagem.** O código do GHCN-Daily é `BR00` e 7 algarismos (2.385 estações) ou `BR0000` e 5 algarismos (20).
+
+| | a até 1 km | a mais de 1 km | total |
+|---|---|---|---|
+| estações do GHCN-Daily com o código de um posto convencional da ANA com série na lista congelada | 2.013 | 392 (136 entre 1 e 2 km; 181 entre 2 e 10 km; 75 acima, até 119 km) | 2.405 |
+| com o posto da ANA na rede guardada | 200 | 32 | 232 |
+| também na OM-1 | 12 | 35 | 47 |
+| nome que bate (igual ou parecido), onde há nome para comparar | 1.573 de 1.580 | 320 de 328 | 1.893 de 1.908 |
+
+   Nenhuma estação do GHCN-Daily está na rede guardada. Os 2.405 postos da ANA estão admitidos: 2.347 na camada A, 57 na B e 1 na C.
+
+2. **Regra (COD-1).** Nas 2.405, a qualquer distância, a precipitação do GHCN-Daily sai inteira, da grade e da validação, e fica a série da ANA, com a coordenada da ANA. Nas 47 que são também da OM-1, sai também a precipitação que a OM-1 deixou.
+
+   **Leitura declarada:** o código se compara sem o "BR" e sem os zeros à esquerda, só nas duas formas do item 1. Como na OM-1, a retirada vem antes das comparações da etapa das duplicatas: o que sai não é comparado, não serve de vizinha e não segue para a DS-1, o QC e a homogeneidade (l.401-403 e l.443-444).
+
+3. **O que muda e o que segue.** Só nestes pares, a COD-1 muda a definição de duplicata da precipitação (l.59-60 e l.404-409: a até 1 km, com valores idênticos ou r ≥ 0,99), a 3A (l.414-415: o código só acha candidatos) e o item 2 da nota da OM-1 (a precipitação de outra fonte que ficava nas 47), e leva a (1-1) a qualquer distância. As temperaturas máxima e mínima do ar não mudam com esta regra: a OM-1 cuida das que têm o número de uma convencional do INMET. A estação do GHCN-Daily com código da ANA sem série na lista (170) e as de código de outras redes seguem as regras já escritas.
+
+4. **Custo na cobertura, de 1961 a 2025** (só datas; sem os valores com q_flag ou m_flag; na ANA, dias com qualquer status, salvo onde diz status 1).
+
+| | 392 a mais de 1 km | 2.405 |
+|---|---|---|
+| dias de precipitação que saem | 2.989.858 | 19.333.533 |
+| dias que a ANA não tem | 31.657 (1,1%) | 93.860 (0,5%) |
+| anos civis com 80% dos dias que a ANA não tem | 53, em 10 estações | 212, em 48 estações |
+| dias que a ANA não tem, contando nela só o status 1 | 36.940 (1,2%) | 133.423 (0,7%) |
+| anos civis com 80% dos dias que a ANA não tem, contando nela só o status 1 | 59 | 296 |
+
+   - Dos 19.333.533 dias, 10.227 (marca S) já saem pela OM-1. Saem também 3.302.587 dias de antes de 1961, em 603 estações, que a grade não usa.
+   - Em 13 das 2.405 há temperatura fora da OM-1 (62.225 dias), que fica, com a coordenada do GHCN-Daily.
+   - No teste do GHCN-Daily como fonte (camada B), a precipitação fica com as outras 3.584 das 5.989 estações, menos o que a OM-1 tira.
+   - Propriá (BR001036026) e Joaquim Távora (BR002349030) somam 32 dos 53 anos. Em Propriá, a série da ANA na lista para em 31/12/1973, e a convencional do INMET (83097), a 3,1 km da estação do GHCN-Daily e a 1,0 km do posto da ANA, tem 6.804 dos 6.881 dias seguintes.
+   - Em 58 das 2.405 (57 na camada B e 1 na C; 17 a mais de 1 km; nenhuma com o posto na rede guardada), o posto da ANA só entra na grade se a fonte dele passar no teste da camada; a cópia do GHCN-Daily sai mesmo assim (505.182 dias).
+
+5. **Por que o código basta, e o que não está provado** (só cadastro e datas).
+   - 10.210 dos 10.408 postos da ANA com série (98,1%) caem no quadrado de 1° do próprio código. Em 339 das 392, as que têm pelo menos 30 dias sem dado para comparar, os dias sem dado das duas séries coincidem, na mediana, em 99,5%; com o posto mais próximo de outro código (367 pares, entre os 2.405), em 2,3%.
+   - Em 364 das 392, o nome bate ou os dias sem dado coincidem em pelo menos 90%. Em 28 nenhuma das duas provas confirma; em 25 delas a ANA tem pelo menos 98% dos dias do GHCN-Daily. As outras três são Propriá (4.747 de 11.628 dias, 41%), Curitiba, BR002549075 (5.990 de 6.644, 90%), e DNOS-8.DRS, BR002054014 (3.823 de 4.189, 91%).
+   - A NOAA também junta as séries pelo código da rede (Menne et al., 2012, https://ncei.noaa.gov/pub/data/ghcn/daily/papers/menne-durre-etalsubmitted.pdf). ⚠ No mesmo artigo, duas séries que casam a mais de 40 km ficam as duas de fora. Aqui são 15 pares; a ANA tem pelo menos 99,6% dos dias de cada um (no pior, BR000651002, 4.995 de 5.011 dias), e a da ANA fica. Entre os 12 com nome para comparar, só o BR002451052 tem nome diferente (Cândido de Abreu na NOAA, Pitanga na ANA; 51 km; posto na rede guardada); a ANA tem todos os 3.471 dias dele.
+   - ⚠ Não conferido: o documento da ANA que explica o código (o site não abre daqui) e o nome em 64 das 392.
+
+6. **Nove postos da ANA com a coordenada em dúvida, só listados** (a mais de 1 km da cópia; a da ANA cai fora do quadrado do código e a do GHCN-Daily, dentro; entre parênteses, a distância até a borda): Santa Edwiges 1556007 (92 km), Mineração Ponte Massangana 1063001 (27 km, na rede guardada), Porto Velho 2152000 (22 km), Projeto Rio Formoso 1249002 (18 km), Santa Rosa 2056007 (3,5 km), Passo São Borja 2856006 (2,0 km), São Mateus do Maranhão 344011 (0,9 km), Seringal Guarany 969001 (0,7 km) e Camapuã 1954004 (0,3 km). Até o responsável decidir, vale a coordenada da ANA.
+
+7. **Registro e código.** Cada par fica registrado e contado: a estação do GHCN-Daily, o posto da ANA, a distância e os dias retirados. O código vem em passo próprio, com o teste antes e "pode" próprio, e pode ser no mesmo commit do código da OM-1, antes da etapa das duplicatas com os dados reais e do teste das camadas B e C. As 2.405 e as 392 estações, os 19.323.306 dias que saem de 1961 a 2025 depois da OM-1 e os 22.625.893 com os de antes de 1961 servem de conferência do código.
+
+**Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
