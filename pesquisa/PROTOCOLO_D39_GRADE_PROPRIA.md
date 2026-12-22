@@ -798,3 +798,16 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
    - ⚠ Apontado, sem escolha, a fechar antes da rodada: (i) quais são os períodos deste teste (este protocolo não os fixa); (ii) o que é "melhor resultado" quando as fontes juntas não passam; (iii) a família de Holm da leitura (i) do item 2 da emenda: com 2.000 sorteios, o menor p possível é 2 ÷ 2.001, cerca de 0,001, e numa família com mais de 50 comparações nenhuma fonte pode melhorar com significância nem levar veto.
 
 4. **Não muda:** as linhas acima desta nota, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, a regra do sorteio e o código. O código dos itens 1 e 3 vem em passos próprios. A (R-2 b), dos arquivos na Release, e a (E-1), do bucket, estão no registro. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: períodos, "melhor resultado" e família de Holm do teste das camadas B e C (completa a nota anterior de 22/12/2026)
+**Autorização do responsável** (22/12/2026, 14:17:25 UTC, 11h17 de Brasília): "Decido, para o teste das camadas B e C do D39: (i) o período que decide é um só, 1961–2025; outros recortes são só leitura; (ii) "melhor resultado", quando as fontes juntas não passam, é a maior queda do |viés| no Brasil na validação cruzada, entre as que já passaram sozinhas nas duas validações; (iii) a família de Holm segue uma por variável, com todas as comparações do teste, e este teste usa 10.000 sorteios no lugar de 2.000, com a mesma semente 20261217." e "(B) Só texto: gravar as três escolhas do teste B e C em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou, e o teste das camadas B e C não tem código). Fecha os três pontos apontados, sem escolha, no item 3 da nota anterior de 22/12/2026:
+
+1. **Período que decide:** um só, 1961–2025. Outros recortes são só leitura.
+2. **"Melhor resultado",** quando as fontes aprovadas sozinhas não passam juntas: a maior queda do |viés| no Brasil na validação cruzada, entre as que já passaram sozinhas nas duas validações.
+3. **Família de Holm:** segue uma por variável, com todas as comparações do teste. **Este teste usa 10.000 sorteios** no lugar de 2.000, com a mesma semente 20261217. Os demais testes do protocolo seguem com os seus.
+
+**Não muda:** as linhas acima desta nota, os testes e os SHA-256 fixados, a lista congelada, as margens, a regra do sorteio, o sorteio gravado e o código. O código do teste (item (30)) vem em passo próprio, com o teste sintético antes. Nada aqui é o "pode gravar" do V2.
+
+⚠ Apontado, sem escolha, a fechar antes do código: (i) a família por variável só permite melhorar ou vetar se o número de comparações ficar em 250 ou menos (com 10.000 sorteios o menor p é 2 ÷ 10.001): só no |viés| são 66 na precipitação (3 fontes × 11 estratos × 2 validações); com as seis métricas que têm margem seriam 396, e nenhuma fonte poderia melhorar com significância nem levar veto; (ii) com um período só, o veto da (15-1) fica só por região.
