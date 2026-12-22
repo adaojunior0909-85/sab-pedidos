@@ -830,3 +830,12 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ Custo declarado: o ganho de uma fonte pode ser outro com o método final. A rede guardada passa a decidir as camadas (já vinha da (15-4)) e deixa de ser intocada na conferência final.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: conferência das fontes juntas no teste das camadas B e C (item (D), E3-A)
+**Autorização do responsável** (22/12/2026, 15:30:17 UTC, 12h30 de Brasília): "Item (D), E3, opção E3-A. Decido: na conferência das fontes juntas (15-2) do D39, se houver fonte da camada C, o conjunto precisa melhorar com significância no |viés| do Brasil nas duas validações. Se só houver fontes da camada B, basta melhorar ou ser não inferior pelo D38 §1.1, itens 1 e 2, com a estimativa do lado bom, nas duas validações. Os vetos valem como nas fontes sozinhas. Se as juntas não passarem, entra só a de melhor resultado, como já decidi." e "Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário. Sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou).
+
+- Completa a (15-2) e é compatível com a (15-3): a estimativa do lado ruim não entra. Custo declarado: o conjunto com fonte da camada C passa menos.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
