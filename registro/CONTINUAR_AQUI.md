@@ -3,7 +3,7 @@
 ## 🧭 PASSAGEM PARA OUTRA CONTA (21/12/2026, ~21h20 de Brasília): COMECE AQUI (este topo basta; o detalhe está em `registro/PASSAGEM_2026-12-21_NOITE.md`)
 **Tudo o que está abaixo desta seção é mais antigo e fica como histórico.** Pedido do responsável (21/12/2026, 23:52:24 UTC, 20h52 de Brasília): "Preciso que analise tudo que fizemos e atualize todo repositório para caso acabar o limite semanal eu possa continuar em outra conta, então audite tudo e atualize".
 
-**Onde estamos.** Ramo `validacoes-2`; último commit de trabalho antes desta passagem: `2d93875` (22/12 00:04:16 UTC, nº 231, de outra conversa: teste da virada do piloto e PR #56); o último do D39 é o `67f01fe` (21/12 23:55:48 UTC, nº 230); os mais novos saem de `git log -5 --oneline`. O SAB_V2 ainda não tem nenhum dado gravado. O código da fase 1 do D39 (grade própria das estações) está escrito e testado só com dados sintéticos; esse código não rodou com os dados reais (o controle parcial de 11/12 foi outro programa, em `pesquisa/resultados_d39/qc_2b2/`). Nada está rodando nem falhou na fila (`estado_sab.py`, 21/12 23:56 UTC; pendentes antigas: `d23b_refazer`, `k16`, `resolucao_modis`).
+**Onde estamos.** Ramo `validacoes-2`; último commit de trabalho antes desta passagem: `2d93875` (22/12 00:04:16 UTC, nº 231, de outra conversa: teste da virada do piloto e PR #56); o último do D39 antes dela é o `67f01fe` (21/12 23:55:48 UTC, nº 230). **Depois da passagem:** nº 233 (item (7), 22/12). Os mais novos saem de `git log -5 --oneline`. O SAB_V2 ainda não tem nenhum dado gravado. O código da fase 1 do D39 (grade própria das estações) está escrito e testado só com dados sintéticos; esse código não rodou com os dados reais (o controle parcial de 11/12 foi outro programa, em `pesquisa/resultados_d39/qc_2b2/`). Nada está rodando nem falhou na fila (`estado_sab.py`, 21/12 23:56 UTC; pendentes antigas: `d23b_refazer`, `k16`, `resolucao_modis`).
 
 **Itens das mensagens dele de 21/12 (23:09:41, 23:18:49, 23:25:00, 23:25:54 e 23:41:05 UTC):**
 
@@ -12,7 +12,7 @@
 | (1) (2) (6) (4) | escolhas do sorteio; leitura sem o ghcnd-stations.txt; rótulo da hora das automáticas; tabela das camadas | no GitHub: `095c6d9`, `b2ac3a1`, `370fc50`, `67f01fe` (nº 227 a 230) |
 | (3) | 36 nomes sem camada | entregue; decidido em 21/12 23:41:05 UTC |
 | (5) | célula do Colab do sorteio da rede guardada, versão 5 | pronta e revisada, **sem commit** (pedido dele); entregue para ele rodar; SHA-256 `26666ab2414238203898f2b8c129d4abbfb4c5abcb7d23b378771eec83232306`; está no ZIP |
-| (7) | vizinhas da DS-1 no código (até 7, até 75 km, sem as a até 1 km) | escrito e testado (12 de 12), **sem revisão e sem commit**; está no ZIP (`deslocamento_d39.py` `ad36d8359282f3eead1b53145b026d9a34f021d7e7cd3d71e8c1a2f0cf029387`; `teste_deslocamento_d39.py` `784aadf255317481b4db5d36a6a47b7965f66c5f0795d940cdf7f5f5bd316a67`) |
+| (7) | vizinhas da DS-1 no código (até 7, até 75 km, sem as a até 1 km) | no GitHub em 22/12 (nº 233; `git log`) |
 | artigos | Xavier et al. (2015), (2022) e suplemento no `FONTES.md`, sem os PDFs | não começado |
 | (8) (9) | opções da camada B na grade e do código OMM; pendências antigas | respondidos na passagem de 21/12, §4 e §5; as escolhas são dele |
 | (10) | célula do CHIRPS e das listas da VZ-1 | não começado |
@@ -31,7 +31,7 @@ Pedido dele de 22/12/2026, 00:08:49 UTC (21/12, 21h08 de Brasília): "Atualize o
 | 1. Rodar a célula do sorteio (item (5), versão 5) e colar o RESUMO e os dois arquivos. **Situação em 21/12, 21h07: célula entregue, resultado ainda não recebido** | ele, no Colab (lê do Drive dele; não roda no GitHub) | 2 |
 | 2. Conferir e gravar a rede guardada no repositório, com o SHA-256, antes de qualquer comparação (item (17)) | Claude | 5 e toda a fase 1 |
 | 3. Escolher as decisões em aberto 1 a 6 da lista abaixo (a 4 não trava a rodada) | ele, por escolha; nas decisões 3 e 6, se escolher contar antes, o Claude escreve a célula só de leitura e ele roda no Colab | 5, 7 e 8 |
-| 4. Terminar o que não depende do sorteio: item (7) (vizinhas da DS-1), artigos, (10) a (14), com teste e revisão, e os commits do (16) | Claude; ele roda no Colab as células da cota (11) e do CHIRPS (10) e, se for por Colab, a da altitude (12) | 5, 6, 7 e 10 |
+| 4. Terminar o que não depende do sorteio: item (7) (vizinhas da DS-1; feito, nº 233), artigos, (10) a (14), com teste e revisão, e os commits do (16) | Claude; ele roda no Colab as células da cota (11) e do CHIRPS (10) e, se for por Colab, a da altitude (12) | 5, 6, 7 e 10 |
 | 5. Completar o código da fase 1: tirar da grade as gêmeas a até 1 km das guardadas (RG-6) e as 6 estações de teste; teste fonte a fonte das camadas B e C; altitude, ilhas, satélite, normais na grade, Angström, vento e "uma estação de fora" no encadeamento; a grade diária das 8 bandas, o REPROVADOS.csv e o quadro contra o BR-DWGD (hoje sem código); arquivo único com os números da rodada | Claude, com "pode" dele para cada peça | 7 |
 | 6. Nota datada no fim do D39 com as decisões de 20 e 21/12 | Claude, com "pode" dele | 7 |
 | 7. Medir memória e tempo com os dados reais e pôr a fase 1 na fila, por partes | Claude, com "pode" dele para a fila | 8 |
@@ -41,7 +41,7 @@ Pedido dele de 22/12/2026, 00:08:49 UTC (21/12, 21h08 de Brasília): "Atualize o
 | 11. Auditoria profunda e, na etapa 2 da R1, a aprovação dos resultados pelas regras já fixadas (D38 §1 e D39 §4) | Claude audita; ele aprova | 12 |
 | 12. **"Pode gravar" do V2** | só ele | a gravação de 1961–2025 (a cópia BK-2 e apagar diárias, se houver diárias, pedem "pode" próprio) |
 
-**Enquanto o sorteio não vem,** o Claude segue com o item (7), os artigos, o (10) e o (11) a (14), nesta ordem, cada um com a revisão do decisor-sab.
+**Enquanto o sorteio não vem,** o Claude segue com os artigos, o (10) e o (11) a (14), nesta ordem, cada um com a revisão do decisor-sab.
 
 **Limites que ele deu e que continuam valendo:** sem fila; nada rodado no Earth Engine; revisão do decisor-sab antes de cada commit e nenhum commit com ❌; commit próprio, conferido no GitHub; escolha dele em aberto faz parar aquele item, não os outros; os PDFs não entram no repositório, que é público; e, palavras dele, "Nada aqui é o meu "pode gravar" do V2." Os "pode" acima ficam como registro do que ele autorizou em 21/12: numa conta nova, mostre o plano e peça a confirmação dele antes do primeiro commit (regra 0).
 
@@ -56,11 +56,11 @@ Pedido dele de 22/12/2026, 00:08:49 UTC (21/12, 21h08 de Brasília): "Atualize o
 8. Não trava: a DS-1 pede 365 dias em comum em 2 anos civis, e as telemétricas da ANA só têm 334 dias de 2026; o deslocamento delas fica sempre 0, com aviso.
 9. Trava a gravação, não a fase 1: o T2 na grade em 1961–1979 e 2020–2025 (não existe) e a nota (c) de 16/12. (A nota datada no fim do D39 é o passo 6 da tabela, antes da rodada.)
 
-**O que não está no GitHub** está no ZIP `SAB_passagem_outra_conta_2026-12-21.zip`, entregue a ele em 21/12, com LEIA-ME e SHA256SUMS.txt: a célula do sorteio, o código do item (7), as células do BR-DWGD, os relatórios de 20 e 21/12 e as notas de trabalho.
+**O que não está no GitHub** está no ZIP `SAB_passagem_outra_conta_2026-12-21.zip`, entregue a ele em 21/12, com LEIA-ME e SHA256SUMS.txt: a célula do sorteio, o código do item (7) (já superado pelo do repositório), as células do BR-DWGD, os relatórios de 20 e 21/12 e as notas de trabalho.
 
 ### Mensagem para colar na conta nova (copie inteira)
 ```
-Continue o SAB V2 no repositório adaojunior0909-85/sab-pedidos, ramo validacoes-2. Rode "git fetch origin validacoes-2 && git checkout validacoes-2", leia o CLAUDE.md, a seção "PASSAGEM PARA OUTRA CONTA" no topo do registro/CONTINUAR_AQUI.md e a registro/PASSAGEM_2026-12-21_NOITE.md, e rode "python3 .claude/hooks/estado_sab.py". Anexei o ZIP SAB_passagem_outra_conta_2026-12-21.zip (célula do sorteio e código do item (7)); confira os SHA-256 do SHA256SUMS.txt. Se ele não estiver aqui, me peça. A conta antiga não mexe mais no repositório. Só leia nesta primeira resposta. Me diga, em português e curto: o último commit, o que está feito, o que falta e as decisões que dependem de mim. Se eu mandar o RESUMO do sorteio, confira e me mostre antes de gravar. Não rode a fila, não use o Earth Engine e não faça commit sem o meu "pode" nesta conversa. Nada disso é o meu "pode gravar" do V2.
+Continue o SAB V2 no repositório adaojunior0909-85/sab-pedidos, ramo validacoes-2. Rode "git fetch origin validacoes-2 && git checkout validacoes-2", leia o CLAUDE.md, a seção "PASSAGEM PARA OUTRA CONTA" no topo do registro/CONTINUAR_AQUI.md e a registro/PASSAGEM_2026-12-21_NOITE.md, e rode "python3 .claude/hooks/estado_sab.py". Anexei o ZIP SAB_passagem_outra_conta_2026-12-21.zip (célula do sorteio; o código do item (7) que está nele já foi superado pelo do repositório, não use); confira os SHA-256 do SHA256SUMS.txt. Se ele não estiver aqui, me peça. A conta antiga não mexe mais no repositório. Só leia nesta primeira resposta. Me diga, em português e curto: o último commit, o que está feito, o que falta e as decisões que dependem de mim. Se eu mandar o RESUMO do sorteio, confira e me mostre antes de gravar. Não rode a fila, não use o Earth Engine e não faça commit sem o meu "pode" nesta conversa. Nada disso é o meu "pode gravar" do V2.
 ```
 
 ## ▶️ 21/12/2026 (~12h35 de Brasília): FAO-56 (17,27 e 237,3) em todo o SAB_V2 (só texto)

@@ -27,6 +27,12 @@
 # aviso em linhas com deslocamento 0, e o código só avisava a rede fora da tabela), ANTES da correção do código: a
 # linha da tabela aceita {'deslocamento', 'aviso'}; 'máximo_de_vizinhas' None = todas; 'distância_mínima_km' 0 deixa
 # entrar a vizinha a 0 km (⚠ da mesma revisão).
+#
+# [21/12/2026, nota datada] Casos DS-11 e DS-12 acrescentados pelo "pode" do responsável de 21/12/2026 23:18:49 UTC, item
+# (7): "Passar ao código a escolha (a) de 21/12: vizinhas da DS-1 = até 7, a até 75 km, sem as a até 1 km; teste antes,
+# registro e diário" (escolha (a): registro/SAB_V2_DECISOES.md, commit 9bfc88d), ANTES do código (regra 5). Com a
+# escolha, o raio, o mínimo e o máximo deixam de ser só de teste: saem de regras_deslocamento_registradas(), com os
+# outros números da DS-1 e a tabela rede × deslocamento das notas de 21/12 (fim do protocolo).
 import copy
 import os
 import sys
@@ -214,6 +220,56 @@ def ds10(M):
     t = trecho(s, 'X')
     assert t['resultado'] == 'corrigido' and t['deslocamento'] == 1 and t['vizinhas_válidas'] == 2, t
     assert trecho(s, 'N2')['deslocamento_da_rede'] == 0, trecho(s, 'N2')
+
+
+@caso('DS-11', 'regras_deslocamento_registradas(): os números registrados da DS-1 (l.392-396, notas de 21/12 e escolha '
+               '(a), 9bfc88d) e a tabela das 5 redes, com aviso em cada linha que o protocolo põe com aviso; cópia nova a '
+               'cada chamada  [21/12/2026, 23:18:49 UTC, item (7)]')
+def ds11(M):
+    r = M.regras_deslocamento_registradas()
+    nums = {k: v for k, v in r.items() if k != 'tabela'}
+    assert nums == {'alternativas': [-1, 1], 'dias_em_comum_mínimos': 365, 'anos_civis_mínimos': 2,
+                    'vizinhas_mínimas': 2, 'sorteios': 2000, 'nível_do_ic': 0.95, 'semente': 20261217,
+                    'raio_km': 75.0, 'distância_mínima_km': 1.0, 'máximo_de_vizinhas': 7}, nums
+    assert set(r['tabela']) == {'ANA convencional', 'INMET convencional', 'INMET automática', 'ANA telemétrica',
+                                'GHCN-Daily'}, sorted(r['tabela'])
+    for rede, x in r['tabela'].items():                          # as 5 linhas têm deslocamento 0 e um ⚠ ou aviso
+        assert x['deslocamento'] == 0 and x['aviso'].strip(), (rede, x)
+    r['tabela'].clear()
+    r['alternativas'].append(9)
+    assert len(M.regras_deslocamento_registradas()['tabela']) == 5, 'a cópia não é nova'
+    assert M.regras_deslocamento_registradas()['alternativas'] == [-1, 1], 'a cópia não é nova'
+
+
+@caso('DS-12', 'com as regras registradas: 9 vizinhas de outra rede a até 75 km dão 7 válidas (as mais próximas); a que '
+               'está a até 1 km e a que passa de 75 km não contam  [21/12/2026, 23:18:49 UTC, item (7)]')
+def ds12(M):
+    r = {'raio_da_terra_km': 6371.0, 'deslocamento': dict(M.regras_deslocamento_registradas(), sorteios=50)}
+    fim = date(2002, 12, 31)
+    di, ca = serie('X', A, D0, fim, padrao), [cad('X', A, -10.0)]
+    # a 0,005° (~0,6 km) e a 0,70° (~77,8 km), fora; de 0,05° a 0,45°, 9 dentro: só as 7 mais próximas são adiantadas; se
+    # qualquer outra entrar no lugar de uma delas, o trecho deixa de ser corrigido
+    for i, dlat in enumerate([0.005, 0.70] + [0.05 * k for k in range(1, 10)]):
+        f = padrao if dlat in (0.005, 0.70) or i >= 9 else X_ADIANTADO
+        di += serie(f'N{i:02d}', B, D0, fim, f)
+        ca.append(cad(f'N{i:02d}', B, -10.0 - dlat))
+    di += serie('N99', B, D0, D0 + 99 * UM, padrao)              # a 0,02°, com 100 dias: não vale e não conta nas 7
+    ca.append(cad('N99', B, -10.02))
+    t = trecho(M.deslocamento(di, ca, r), 'X')
+    assert t['vizinhas_válidas'] == 7 and t['resultado'] == 'corrigido' and t['deslocamento'] == -1, t
+    # com só duas vizinhas válidas dentro do raio, as duas adiantadas em relação a X: corrige
+    di = serie('X', A, D0, fim, X_ADIANTADO) + serie('N1', B, D0, fim, padrao) + serie('N2', C, D0, fim, padrao)
+    for lat2, res, n in ((-10.67, 'corrigido', 2), (-10.68, 'rede', 1), (-10.009, 'corrigido', 2), (-10.0089, 'rede', 1)):
+        ca = [cad('X', A, -10.0), cad('N1', B, -10.1), cad('N2', C, lat2)]
+        t = trecho(M.deslocamento(di, ca, r), 'X')
+        assert (t['resultado'], t['vizinhas_válidas']) == (res, n), (lat2, t)
+    # borda exata: a vizinha à distância igual ao raio entra; à distância igual ao mínimo, não
+    ca = [cad('X', A, -10.0), cad('N1', B, -10.1), cad('N2', C, -10.2)]
+    d1, d2 = (M._haversine((-10.0, -50.0), (la, -50.0), r['raio_da_terra_km']) for la in (-10.1, -10.2))
+    for chave, valor, n in (('raio_km', d2, 2), ('distância_mínima_km', d1, 1)):
+        rb = {'raio_da_terra_km': 6371.0, 'deslocamento': dict(r['deslocamento'], **{chave: valor})}
+        t = trecho(M.deslocamento(di, ca, rb), 'X')
+        assert t['vizinhas_válidas'] == n, (chave, t)
 
 
 def main():

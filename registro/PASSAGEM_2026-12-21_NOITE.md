@@ -29,7 +29,7 @@ Abreviações: REG = `registro/SAB_V2_DECISOES.md`; D39 = `pesquisa/PROTOCOLO_D3
 **C. Antes de rodar a fase 1 com os dados reais (não começado, salvo indicação):**
 1. Tirar da grade as estações gêmeas a até 1 km das guardadas (RG-6, D39 l.632) e as 6 estações de teste: passo novo no encadeamento, com teste antes.
 2. Decisões do §4, itens 1 a 6.
-3. Vizinhas da DS-1 no código (item (7): escrito, sem revisão e sem commit); o teste fonte a fonte das camadas B e C (D39 l.77-78) também não tem código.
+3. Vizinhas da DS-1 no código (item (7): escrito, sem revisão e sem commit); o teste fonte a fonte das camadas B e C (D39 l.77-78) também não tem código. [nota de 22/12/2026: o item (7) foi revisado e está no repositório, nº 233; o código do ZIP está superado]
 4. Altitude SRTM das estações (item (12)); altitude do pixel, ilhas, normais na grade, Angström, vento, satélite e "uma estação de fora" ainda fora do encadeamento.
 5. CHIRPS: listas mensais com SHA-256 (VZ-1, D39 l.615) e a data da última imagem (PS-1, l.614) (item (10)).
 6. Arquivo único com os números do `regras` da rodada real: hoje os valores ficam nos testes e na célula do sorteio.
@@ -70,6 +70,6 @@ Abreviações: REG = `registro/SAB_V2_DECISOES.md`; D39 = `pesquisa/PROTOCOLO_D3
 | Tolerâncias das variáveis do ar | aberta (§4, item 3) | a etapa das duplicatas com dados reais |
 
 ## 6. O que só existe fora do repositório
-- No ZIP `SAB_passagem_outra_conta_2026-12-21.zip`, entregue a ele: a célula do sorteio (versão 5), o código do item (7) sem revisão, as células do BR-DWGD e as já usadas, os relatórios de 20 e 21/12 (a varredura de 21/12 é a que o REG cita como "etapas"; o §3 acima fica no lugar dela) e as notas de trabalho.
+- No ZIP `SAB_passagem_outra_conta_2026-12-21.zip`, entregue a ele: a célula do sorteio (versão 5), o código do item (7) sem revisão, as células do BR-DWGD e as já usadas, os relatórios de 20 e 21/12 (a varredura de 21/12 é a que o REG cita como "etapas"; o §3 acima fica no lugar dela) e as notas de trabalho. [nota de 22/12/2026: o item (7) foi revisado e está no repositório, nº 233; o código do ZIP está superado]
 - Com ele: os PDFs de Xavier et al. (não vão ao repositório, que é público) e o de Durre et al. (2010).
 - No Drive dele: `MyDrive/SAB_downloads_D39` (ghcnd-stations.txt e BR_Pais_2024.zip) e as redes da pasta "SAB INMET"; os SHA-256 estão no FONTES §4 e §7.

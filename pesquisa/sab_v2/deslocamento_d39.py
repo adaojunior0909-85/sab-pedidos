@@ -16,17 +16,23 @@ Protocolo (PROTOCOLO_D39_GRADE_PROPRIA.md):
   - "Notas datadas de 21/12/2026 sobre a DS-1" (fim do protocolo): item 1, só na precipitação (as variáveis do ar
     seguem a escolha 1, sem deslocamento); item 2, a tabela rede × deslocamento (rede sem documento: 0 e aviso);
     item 3, as telemétricas da ANA com 0 e aviso, corrigidas pela própria DS-1.
+[21/12/2026, nota datada] Pelo "pode" do responsável de 21/12/2026 23:18:49 UTC, item (7): "Passar ao código a escolha
+(a) de 21/12: vizinhas da DS-1 = até 7, a até 75 km, sem as a até 1 km; teste antes, registro e diário" (escolha (a):
+registro/SAB_V2_DECISOES.md, commit 9bfc88d). regras_deslocamento_registradas() devolve o regras['deslocamento'] com os
+três números da escolha, os outros da DS-1 e a tabela das notas de 21/12, com os avisos dela
+(o da INMET automática já pela escolha (b) de 21/12, 9bfc88d); deslocamento() continua sem
+nada embutido. Casos DS-11 e DS-12 do teste, escritos antes.
 Cada número vem do `regras` (IT-1, l.547-550): regras['deslocamento'] ('tabela' {rede: deslocamento} ou {rede:
 {'deslocamento', 'aviso'}}, [21/12/2026, depois da 1ª revisão] para as linhas com aviso do item 2 das notas, 'alternativas',
 'dias_em_comum_mínimos', 'anos_civis_mínimos', 'vizinhas_mínimas', 'sorteios', 'nível_do_ic', 'semente', 'raio_km',
 'distância_mínima_km', 'máximo_de_vizinhas') e regras['raio_da_terra_km']; nada embutido.
 
 Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
-  ⚠ quais vizinhas: a DS-1 não diz o raio nem quantas; aqui vêm do `regras` ('raio_km', 'distância_mínima_km',
-    'máximo_de_vizinhas'): de outra rede, a mais de 'distância_mínima_km' e até 'raio_km' (haversine com o raio do
-    `regras`), da mais próxima à mais distante (empate pela OC-1), até 'máximo_de_vizinhas' válidas. OS VALORES
-    PRECISAM SER FIXADOS PELO RESPONSÁVEL antes da rodada; o teste usa os da CV-1 na precipitação diária (7 a ≤ 75 km,
-    sem as a ≤ 1 km; l.494-496), só como teste.
+  ⚠ quais vizinhas: a DS-1 não diz o raio nem quantas; fixados pela escolha (a) de 21/12 (9bfc88d): até 7, a até 75
+    km, sem as a até 1 km (os números da CV-1 na precipitação diária, l.494-496, sem a ordem "mesma rede primeiro");
+    vêm do `regras` ('raio_km', 'distância_mínima_km', 'máximo_de_vizinhas'): de outra rede, a mais de
+    'distância_mínima_km' e até 'raio_km' (haversine com o raio do `regras`), da mais próxima à mais distante
+    (empate pela OC-1), até 'máximo_de_vizinhas' válidas.
   ⚠ "deslocamento k": o valor lançado na data L vai para a data L + k; as alternativas são as da rede ± 1 dia; a
     vizinha entra com o deslocamento da rede dela e com a série inteira (sem os trechos dela).
   ⚠ dias em comum: os ≥ 365 dias e os ≥ 2 anos civis contam as datas em que a estação (com o deslocamento da rede) e
@@ -55,6 +61,29 @@ import random
 from datetime import timedelta
 
 PRECIPITACAO = 'precipitação'
+
+
+def regras_deslocamento_registradas():
+    """Cópia nova do regras['deslocamento'] registrado: os números da DS-1 (D39 l.392-396), as vizinhas da escolha (a) de
+    21/12/2026 (9bfc88d) e a tabela rede × deslocamento das notas de 21/12 (fim do protocolo, itens 2 e 3)."""
+    def linha(aviso):
+        return {'deslocamento': 0, 'aviso': aviso}
+    return {
+        'tabela': {
+            'ANA convencional': linha('a Cartilha da ANA documenta os observadores da ANA; as estaduais e os 133 postos '
+                                      'do CEMADEN hospedados na Hidroweb entram com 0 e aviso'),
+            'INMET convencional': linha('leitura às 12 UTC, com as 2 h de diferença declaradas; sem documento de '
+                                        'metadado do INMET no repositório'),
+            'INMET automática': linha('rótulo da hora no fim do intervalo pela escolha (b) de 21/12/2026 (9bfc88d), sem '
+                                      'documento do INMET que confirme'),
+            'ANA telemétrica': linha('o fuso do DataHora não está documentado no repositório, e a janela é de 0 a 24 h do '
+                                     'relógio do serviço, não de 10 a 10 UTC'),
+            'GHCN-Daily': linha('sem documento no repositório'),
+        },
+        'alternativas': [-1, 1], 'dias_em_comum_mínimos': 365, 'anos_civis_mínimos': 2, 'vizinhas_mínimas': 2,
+        'sorteios': 2000, 'nível_do_ic': 0.95, 'semente': 20261217,                       # DS-1; SE-1
+        'raio_km': 75.0, 'distância_mínima_km': 1.0, 'máximo_de_vizinhas': 7,             # escolha (a), 9bfc88d
+    }
 
 
 def _sem_dado(v):
