@@ -938,3 +938,15 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ Custo declarado: onde há poucas estações da camada A, o controle das fontes B e C fica com menos vizinhas no teste, até ser refeito na grade final.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: períodos da comparação com o BR-DWGD e do teste do pixel (PER-A)
+**Autorização do responsável** (22/12/2026, 17:31:25 UTC, 14h31 de Brasília): "Períodos do §4 do D39, opção PER-A. Decido: na comparação da grade própria com o BR-DWGD (§4) e no teste do pixel (PP1), os períodos da primeira gravação são dois, 1961–1990 e 1991–2025, como no P2 do D37. Outros recortes são só leitura. O degrau entre 1990 e 1991, onde a fonte mudar de um período para o outro, sai contado no quadro, com aviso. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário. Sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou).
+
+- Completa o §4 (l.125-131), que julga por região, variável e período sem fixar quais, e o PP1: responde ao aviso de que os períodos precisavam ser fixados antes da rodada. O teste das camadas B e C segue no período 1961–2025.
+- "Como no P2 do D37" refere-se ao texto original do D37 (l.51-52); a emenda 1 do D37 (l.93-94) depois passou o P2 a outros períodos. Vale o que está escrito por extenso: 1961–1990 e 1991–2025.
+- ⚠ Custo declarado: a fonte escolhida pode mudar de um período para o outro, com degrau em 1990/1991.
+- ⚠ Apontados, sem escolha, a fechar antes da rodada: como contar o degrau no quadro e se a família de Holm do §4 junta os dois períodos.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
