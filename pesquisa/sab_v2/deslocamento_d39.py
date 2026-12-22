@@ -154,8 +154,16 @@ def _r_somas(sm):
     return (sxy - sx * sy / n) / math.sqrt(vx * vy)
 
 
-def deslocamento(diario, cadastro, regras):
-    """Saída: {'diario', 'trechos', 'marcas', 'avisos'} (ver o teste para o formato)."""
+def deslocamento_da_rede(rede, tabela):
+    """O deslocamento da tabela rede × deslocamento; rede sem linha, 0."""
+    x = tabela.get(rede, 0)
+    return int(x['deslocamento']) if isinstance(x, dict) else int(x)
+
+
+def deslocamento(diario, cadastro, regras, alvos=None):
+    """Saída: {'diario', 'trechos', 'marcas', 'avisos'} (ver o teste para o formato).
+    [22/12/2026, item (29)] `alvos`: conjunto de (rede, estação); com ele, só essas são julgadas e saem no 'diario', e as outras
+    só servem de vizinhas (a versão de volume chama por grupo). Sem ele, todas, como antes."""
     rd = regras['deslocamento']
     tabela = rd['tabela']
     alternativas = list(rd['alternativas'])
@@ -182,8 +190,7 @@ def deslocamento(diario, cadastro, regras):
         raise ValueError(f'estações sem cadastro: {faltam}')
 
     def k_rede(rede):
-        x = tabela.get(rede, 0)
-        return int(x['deslocamento']) if isinstance(x, dict) else int(x)
+        return deslocamento_da_rede(rede, tabela)
 
     for rede in sorted({k[0] for k in serie}, key=lambda r: str(r).encode('utf-8')):
         if rede not in tabela:
@@ -199,7 +206,7 @@ def deslocamento(diario, cadastro, regras):
     viz_base = {k: movida(k, k_rede(k[0])) for k in serie}
     trechos, marcas = [], []
     corr = {}                                        # (rede, estação) -> [(início, fim, deslocamento ou None)]
-    for k in sorted(serie, key=_oc1):
+    for k in sorted(serie if alvos is None else set(serie) & set(alvos), key=_oc1):
         c = cad[k]
         datas = sorted(serie[k])
         trocas = sorted({t[0] for t in (c.get('trocas_de_metadado') or []) if datas[0] < t[0] <= datas[-1]})
@@ -291,6 +298,8 @@ def deslocamento(diario, cadastro, regras):
             saida.append(dict(l))
             continue
         k = (l['rede'], l['estação'])
+        if alvos is not None and k not in alvos:
+            continue
         desl = desl_de(k, l['data']) if k in serie else k_rede(k[0])
         if desl is None:
             continue

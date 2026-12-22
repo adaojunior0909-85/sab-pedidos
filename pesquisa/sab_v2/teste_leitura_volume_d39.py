@@ -1,0 +1,293 @@
+# [22/12/2026] Teste da leitura por partes, em arranjos, da lista congelada do D39 (leitura_volume_d39.py), escrito ANTES do
+# código (regra 5), pelo "pode" do responsável de 22/12/2026 11:16:35 UTC, item (29): "ligar as quatro versões de volume no
+# encadeamento, com a leitura por partes, aceito só com a mesma saída do encadeamento de hoje em dados sintéticos". O
+# leitura_d39.montar de hoje é o gabarito: as mesmas linhas (diário, janela das automáticas, vento medido e insolação), na mesma
+# ordem e com os mesmos números, o mesmo cadastro, as mesmas fichas e o mesmo rastro (lidos, recusados, não lidos, pontos que
+# dependem de escolha e avisos; estes sem olhar a ordem, porque cada parte dá os seus).
+#
+# Contrato (leitura declarada, ⚠): ler(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', arquivos_por_parte=300,
+#   processos=1) → 'séries' e 'janela_das_automáticas' no formato do compacto_d39.compactar, 'vento' no do compactar_vento,
+#   'insolação' {(rede, estação): Insolacao(dia, valor)} e as outras chaves do montar(). dividir(lista, arquivos_por_parte) → as
+#   partes; juntar(partes, regras) → a saída única. Tabela(colunas) faz o papel dos dicionários do leitor.
+# Sementes SÓ DE TESTE. Sem Earth Engine, sem rede, sem dado real; grava só em pasta temporária, que apaga.
+#
+# Rodar: cd / && python3 -I -B <caminho>/pesquisa/sab_v2/teste_leitura_volume_d39.py  (saída 0 só se tudo passar)
+import copy
+import gzip
+import json
+import os
+import random
+import shutil
+import sys
+from datetime import date, timedelta
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import compacto_d39 as K                                                              # noqa: E402
+import leitura_d39 as REF                                                             # noqa: E402
+import teste_leitura_d39 as T                                                         # noqa: E402
+
+SEMENTE = 161803398                                   # só de teste
+RUINS = []
+
+
+def diz(ident, p):
+    print(f'{"FALHOU" if p else "PASSOU"}  [{ident}]' + (f'\n        {str(p)[:600]}' if p else ''), flush=True)
+    if p:
+        RUINS.append(ident)
+
+
+def tenta(ident, f):
+    try:
+        p = f()
+    except Exception as e:                                                            # noqa: BLE001
+        p = f'{type(e).__name__}: {e}'
+    diz(ident, p)
+
+
+def em_linhas(s):
+    """A saída por partes no formato do montar()."""
+    out = {k: v for k, v in s.items() if k not in ('séries', 'janela_das_automáticas', 'vento', 'insolação')}
+    out['diario'] = [l for k, x in s['séries'].items() for l in K.linhas_da_serie(k, x)]
+    out['janela_das_automáticas'] = [l for k, x in s['janela_das_automáticas'].items() for l in K.linhas_da_serie(k, x)]
+    out['vento_medido'] = [l for k, x in s['vento'].items() for l in K.linhas_do_vento(k, x)]
+    out['insolação'] = [{'estação': e, 'rede': r, 'data': date.fromordinal(d), 'insolação_h': v}
+                        for (r, e), x in s['insolação'].items() for d, v in zip(x.dia.tolist(), x.valor.tolist())]
+    return out
+
+
+def diferenca(esp, obt):
+    if set(esp) != set(obt):
+        return f'chaves: {sorted(set(esp) ^ set(obt))}'
+    for k in esp:
+        a, b = esp[k], obt[k]
+        if k in ('avisos', 'dependem_de_escolha'):
+            a, b = sorted(map(str, a)), sorted(map(str, b))
+        if a != b:
+            i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+            return f'{k}: {len(b)} em vez de {len(a)}; o {i}: {a[i:i + 1]} x {b[i:i + 1]}'
+    return None
+
+
+def confere(ident, lista, raiz, rl, regras=T.REGRAS, exige=None, **kw):
+    def f():
+        import leitura_volume_d39 as V
+        ent = copy.deepcopy((lista, rl, regras))
+        esp = REF.montar(lista, raiz, rl, regras=regras, **kw)
+        for por, proc in ((1, 1), (3, 1), (300, 1), (2, 3)):
+            obt = V.ler(lista, raiz, rl, regras=regras, arquivos_por_parte=por, processos=proc, **kw)
+            p = diferenca(esp, em_linhas(obt))
+            if p:
+                return f'{por} arquivo(s) por parte, {proc} processo(s): {p}'
+        if (lista, rl, regras) != ent:
+            return 'a entrada mudou'
+        return exige(esp) if exige else None
+    tenta(ident, f)
+
+
+def grande(raiz, lista, inv):
+    """Mais arquivos de cada rede, com repetição, conflito, arquivo ruim e troca de metadado."""
+    rng = random.Random(SEMENTE)
+    dia0 = date(1961, 1, 1).toordinal()
+    n = date(2026, 12, 31).toordinal() - dia0 + 1
+    with open(inv, 'a', encoding='utf-8') as f:
+        for i in range(9):
+            val, st = np.full(n, -1, np.int16), np.zeros(n, np.int8)
+            q = np.random.default_rng(SEMENTE + i).choice(n, 300, replace=False)
+            val[q], st[q] = np.arange(300), q % 4
+            arq = f'd17/postos/20{i:05d}.npz'
+            np.savez_compressed(os.path.join(raiz, arq), val=val, st=st)
+            with open(os.path.join(raiz, arq), 'rb') as g:
+                T.acrescenta(raiz, lista, 'ANA Hidroweb (pluviômetros)', arq, g.read())
+            if i != 4:                                                                # um sem linha no inventário
+                f.write(f'20{i:05d},{"BAHIA" if i % 2 else ""},Nordeste,{-11 - i / 7},{-41.5 - i / 3},ANA,ANA,1970,,True,1,1\n')
+    T.acrescenta(raiz, lista, 'ANA Hidroweb (pluviômetros)', 'd17/postos/ruim.npz', open(os.path.join(raiz, lista[0]['arquivo']),
+                                                                                       'rb').read()[:0] + _npz_curto())
+    os.makedirs(os.path.join(raiz, 'outra', 'postos'))                               # o mesmo posto noutra pasta, com um dia a mais
+    val, st = np.full(n, -1, np.int16), np.zeros(n, np.int8)
+    val[:5], st[:5] = [123, 0, 11, 7, 8], [1, 2, 0, 1, 1]                             # 03/01/1961: 1,1 em vez de 1,0
+    np.savez_compressed(os.path.join(raiz, 'outra', 'postos', '1036003.npz'), val=val, st=st)
+    T.acrescenta(raiz, lista, 'ANA Hidroweb (pluviômetros)', 'outra/postos/1036003.npz',
+                 open(os.path.join(raiz, 'outra', 'postos', '1036003.npz'), 'rb').read())
+    for i in range(7):
+        T.acrescenta(raiz, lista, 'ANA telemétricas 2026', f'v19r/ana_t/7{i}.json',
+                     json.dumps({f'2026-02-{d:02d}': round(rng.uniform(0, 9), 1) for d in range(1, 9)}).encode()
+                     if i != 3 else b'[1, 2]')
+    for i in range(8):
+        linhas = ''.join(f'BR0000{i:05d},{(date(1990, 1, 1) + timedelta(days=d)):%Y%m%d},{e},{rng.randrange(400)},'
+                         f'{rng.choice(["", "", "", "P"])},{rng.choice(["", "", "", "G"])},X,\n'
+                         for d in range(20) for e in ('PRCP', 'TMAX', 'TMIN') if rng.random() > 0.2)
+        T.acrescenta(raiz, lista, 'GHCN-Daily', f'ghcnd/BR0000{i:05d}.csv.gz', gzip.compress(linhas.encode()))
+    cab = T.conv_csv().decode('latin1').split('\n')
+    k = next(i for i, l in enumerate(cab) if l.startswith('Data Medicao'))
+
+    def bd(cod, ini, quantos, muda=None):
+        c = [l.replace('83997', cod) for l in cab[:k + 1]]
+        if muda:
+            c = [l.replace('Latitude: -30.5', f'Latitude: {muda}') for l in c]
+        for d in range(quantos):
+            v = [str(round(rng.uniform(0, 30), 1)) if rng.random() > 0.2 else 'null' for _ in range(9)]
+            c.append(';'.join([(ini + timedelta(days=d)).isoformat()] + v) + ';')
+        return '\n'.join(c).encode('latin1')
+    a = bd('83001', date(1970, 1, 1), 40)
+    membros = [('dados_83001_D_a.csv', a), ('dados_83001_D_b.csv', a),                 # a mesma série duas vezes
+               ('dados_83002_D_a.csv', bd('83002', date(1970, 1, 1), 40)),
+               ('dados_83002_D_b.csv', bd('83002', date(1970, 1, 20), 40, '-29.0')),   # valores e metadado diferentes
+               ('dados_83003_M_a.csv', b'mensal')]
+    T.regrava(raiz, lista, T.BDMEP, T.zip_bytes([('dados_83997_D_x.csv', T.conv_csv())] + membros))
+    _, b, *_ = T.horas_auto()
+    for ano, troca in ((2002, None), (2003, b'ALTITUDE:;1200,00'), (2004, b'ALTITUDE:;1204,00')):
+        m = []
+        for e in ('A001', 'A002', 'A003'):
+            hs = [(date(ano, 1, 1) + timedelta(days=q),) + x[1:2] + (round(rng.uniform(0, 5), 1),) + x[3:]
+                  for q in range(3) for x in b if rng.random() > 0.03]
+            c = T.auto_csv(True, hs).replace(b'CODIGO (WMO):;A001', b'CODIGO (WMO):;' + e.encode())
+            m.append((T.NOME01.replace('A001', e).replace('2001', str(ano)), c.replace(b'ALTITUDE:;1160,96', troca) if troca else c))
+        rede = 'INMET automáticas 2026 até 30/11' if ano == 2004 else 'INMET automáticas 2000-2025'
+        T.acrescenta(raiz, lista, rede, f'INMET_automaticas_{ano}.zip', T.zip_bytes(m))
+        if ano == 2002:                                                               # o mesmo ano outra vez, com horas diferentes
+            m[0] = (m[0][0], m[0][1].replace(b';28,5;', b';29,5;', 3))
+            T.acrescenta(raiz, lista, rede, 'INMET_automaticas_2002_b.zip', T.zip_bytes(m))
+
+
+def _npz_curto():
+    import io
+    b = io.BytesIO()
+    np.savez_compressed(b, val=np.zeros(5, np.int16), st=np.zeros(5, np.int8))
+    return b.getvalue()
+
+
+def com_ghcnd(raiz, inv, **mais):
+    cam = T.ghcnd_stations(raiz, [T.linha_ghcnd('BR000047002', -25.4, -52.0, 812.5)]
+                           + [T.linha_ghcnd(f'BR0000{i:05d}', -5.0 - i, -45.0 - i / 9, -999.9 if i == 2 else 30.0 * i)
+                              for i in range(7)])
+    rl = T.regras_leitura_com(inv, **mais)
+    rl['cadastros_fora_da_lista'][T.GHCN_D] = {'caminho': cam, 'sha256': T.sha(cam)}
+    return rl
+
+
+def parte_iguais():
+    raiz, lista, inv = T.preparar()
+    try:
+        confere('L1 os arquivos do teste de hoje', lista, raiz, com_ghcnd(raiz, inv))
+        confere('L2 sem o ghcnd-stations.txt, sem as escolhas da q_flag e da altura do anemômetro', lista, raiz,
+                T.regras_leitura_com(inv, ghcnd_q_flag=None, **{'altura_do_anemômetro_da_ficha_m': {}}))
+        confere('L3 sem `regras`: a região e a contagem dos dias', lista, raiz, com_ghcnd(raiz, inv), regras=None)
+        confere('L4 sem nomes de rede: nada lido', lista, raiz, {'nome_da_rede': {}})
+        confere('L5 lista vazia', [], raiz, com_ghcnd(raiz, inv))
+        grande(raiz, lista, inv)
+
+        def tem(s):
+            av = ' '.join(s['avisos'])
+            faltam = [x for x in ('linha repetida com valores diferentes', 'hora repetida', 'horas repetidas', 'troca registrada',
+                                  'metadado diferente entre arquivos da mesma estação INMET convencional', 'sem linha no inventário',
+                                  'velocidade medida repetida', 'sem UF') if x not in av]
+            return f'o caso não exerce: {faltam}' if faltam or len(s['não_lidos']) < 3 or len(s['diario']) < 3000 else None
+        rl = com_ghcnd(raiz, inv, **{'tolerância_da_troca_de_metadado': {'distância_km': 1.0, 'altitude_m': 10.0}})
+        confere('L6 muitos arquivos, com repetição, conflito, arquivo ruim e troca de metadado', lista, raiz, rl, exige=tem)
+        confere('L7 valores com q_flag e m_flag mantidos, passo na ficha, sem tolerância', lista, raiz,
+                com_ghcnd(raiz, inv, ghcnd_q_flag='manter', ghcnd_m_flag='manter', passo_da_ficha={(T.INMET_A, T.RS): 1.0}))
+        emb = copy.deepcopy(lista)
+        random.Random(SEMENTE).shuffle(emb)
+        confere('L8 a lista noutra ordem', emb, raiz, rl)
+        ruim = copy.deepcopy(lista)
+        for i in (0, 4, 9, 15, 30):
+            ruim[i]['sha256'] = '0' * 64
+        ruim.append(dict(ruim[-1], arquivo='nao_existe.csv.gz', rede='GHCN-Daily'))
+        rl2 = copy.deepcopy(rl)
+        rl2['cadastros_fora_da_lista'][T.GHCN_D]['sha256'] = '1' * 64
+        confere('L9 SHA-256 errado, com "registrar": os mesmos recusados', ruim, raiz, rl2, ao_divergir='registrar')
+
+        def para():
+            import leitura_volume_d39 as V
+            for proc in (1, 3):
+                try:
+                    V.ler(ruim, raiz, rl, regras=T.REGRAS, arquivos_por_parte=2, processos=proc)
+                    return 'não parou'
+                except REF.ErroSHA256:
+                    pass
+        tenta('L10 SHA-256 errado, com "parar": ErroSHA256, com um ou mais processos', para)
+
+        def divide():
+            import leitura_volume_d39 as V
+            ps = V.dividir(lista, 2)
+            if sorted(l['arquivo'] for p in ps for l in p) != sorted(l['arquivo'] for l in lista):
+                return 'as partes não têm os arquivos da lista, uma vez cada'
+            onde = {l['arquivo']: i for i, p in enumerate(ps) for l in p}
+            if len({i for a, i in onde.items() if 'automaticas' in a}) != 1 or onde['outra/postos/1036003.npz'] != \
+                    onde['d17/postos/1036003.npz'] or len({i for a, i in onde.items() if a.startswith('v19r')}) != 1:
+                return f'estação em mais de uma parte: {onde}'
+            return None if len(ps) >= 12 else f'{len(ps)} partes'
+        tenta('L11 divisão: cada arquivo uma vez; as automáticas, as telemétricas e o mesmo posto na mesma parte', divide)
+
+        def junta():
+            import leitura_volume_d39 as V
+            p = V.ler([l for l in lista if l['rede'] == 'GHCN-Daily'], raiz, rl, regras=T.REGRAS)
+            try:
+                V.juntar([p, p], T.REGRAS)
+            except ValueError:
+                return None
+            return 'a mesma estação em duas partes passou'
+        tenta('L12 a mesma estação em duas partes: ValueError, sem escolher', junta)
+    finally:
+        shutil.rmtree(raiz)
+
+
+def parte_tabela():
+    def f():
+        import leitura_volume_d39 as V
+        rng = random.Random(SEMENTE)
+        t, d = V.Tabela(), {}
+        for _ in range(30000):
+            k = (rng.choice('ABC'), 'R', date(rng.choice([1899, 1960, 2000, 2001]), 1, 1) + timedelta(days=rng.randrange(366)),
+                 rng.choice('xy'))
+            q = rng.random()
+            if q < 0.6:
+                v = (rng.uniform(-9, 9), rng.choice([None, 0, 1, 7]), rng.choice([None, 0, 24]))
+                t[k] = v
+                d[k] = v
+            elif k in d and q < 0.8:
+                del d[k]
+                del t[k]
+            if (k in t) != (k in d) or t.get(k) != d.get(k):
+                return f'{k}: {t.get(k)} x {d.get(k)}'
+        if len(t) != len(d) or dict(t.items()) != d:
+            return 'items() ou len() diferente'
+        try:
+            del t[('Z', 'R', date(2000, 1, 1), 'x')]
+            return 'apagou o que não existe'
+        except KeyError:
+            pass
+        s = t.series(K.Serie)
+        esp = K.compactar([{'estação': k[0], 'rede': k[1], 'data': k[2], 'variável': k[3], 'valor': v[0], 'status_ana': v[1],
+                            'horas_com_dado': v[2]} for k, v in d.items()])
+        if set(s) != set(esp) or any(a.tobytes() != b.tobytes() or a.dtype != b.dtype for k in s for a, b in zip(s[k], esp[k])):
+            return 'series() diferente do compactar()'
+        return None if list(s) == sorted(s, key=lambda k: tuple(x.encode() for x in k)) else 'ordem das séries'
+    tenta('T1 a Tabela se comporta como o dicionário e dá as mesmas séries do compactar()', f)
+
+    def g():
+        import tracemalloc
+        import leitura_volume_d39 as V
+        dias = [date(1981, 1, 1) + timedelta(days=i) for i in range(20 * 365)]
+        tracemalloc.start()
+        t = V.Tabela()
+        for d in dias:
+            t[('A', 'R', d, 'x')] = (1.5, 1, None)
+        porlinha = tracemalloc.get_traced_memory()[0] / len(dias)
+        tracemalloc.stop()
+        print(f'        {porlinha:.1f} bytes por linha')
+        return None if porlinha < 20 else f'{porlinha:.1f} bytes por linha'
+    tenta('T2 memória: menos de 20 bytes por linha', g)
+
+
+def main():
+    parte_tabela()
+    parte_iguais()
+    print(f'RESULTADO: {"PASSOU" if not RUINS else f"NÃO PASSOU: {len(RUINS)} caso(s)"}')
+    return 1 if RUINS else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

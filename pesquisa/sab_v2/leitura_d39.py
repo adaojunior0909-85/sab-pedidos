@@ -43,6 +43,9 @@ cadastros_fora_da_lista (escolha (c)). Revisão do decisor-sab e commit pelo "po
 nominal, DE-1) não muda e serve às duplicatas; a troca de um pelo outro, depois das duplicatas, é do
 encadeamento_d39.py. Casos JAN-1 a JAN-3 do teste, escritos antes.
 
+[22/12/2026, nota datada] Pelo "pode" do responsável de 22/12/2026 11:16:35 UTC, item (29): o montar() aceita `tabela` (onde as
+linhas ficam) e a região saiu para _regiao_do_cadastro(), para o leitura_volume_d39.py; sem `tabela`, nada muda.
+
 O que faz (montar):
   1. recebe a lista congelada (ler_lista: pesquisa/resultados_d39/LISTA_CONGELADA_FASE1_D39.csv.gz; FONTES.md §5;
      D39 l.263-265) e a pasta onde cada arquivo está como raiz/<coluna arquivo>;
@@ -333,16 +336,16 @@ def _ordem(x):
 
 # ------------------------------------------------------------------------------------------------ acumulador
 class _Acumulador:
-    def __init__(self, regras_leitura):
+    def __init__(self, regras_leitura, tabela=dict):
         self.rl = regras_leitura
-        self.dia = {}                 # (estação, rede, data, variável) -> (valor, status, horas)
+        self.dia = tabela()                 # (estação, rede, data, variável) -> (valor, status, horas)
         self.conflito = set()
-        self.vento = {}               # (estação, rede, data) -> (velocidade_medida, altura_m)
-        self.insol = {}
+        self.vento = tabela()         # (estação, rede, data) -> (velocidade_medida, altura_m)
+        self.insol = tabela()
         self.meta = {}                # (rede, estação) -> dados do cadastro
         self.meta_fim = {}            # (rede, estação) -> última data do arquivo que deu o metadado
         self.auto = []                # INMET automática: índice dos CSVs dos ZIPs conferidos ([21/12/2026])
-        self.janela = {}              # janela da escolha 1 das automáticas, chave como a de self.dia ([21/12/2026])
+        self.janela = tabela()        # janela da escolha 1 das automáticas, chave como a de self.dia ([21/12/2026])
         self.trocas = {}              # (rede, estação) -> [(data, o que mudou)] ([21/12/2026], ❌3)
         self.trocas_menores = {}      # o mesmo, das que não passam da tolerância (6-2) ([22/12/2026], item (28))
         self.raio = None              # raio da Terra (km) do `regras`, para a distância da troca ([22/12/2026])
@@ -802,7 +805,24 @@ def ler_arquivo(linha, caminho, rede, ac):
 
 
 # ------------------------------------------------------------------------------------------------ montagem
-def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar'):
+def _regiao_do_cadastro(cadastro, regras, ac):
+    """Preenche a 'região' do cadastro inteiro (RE-1). [22/12/2026, item (29)] Separada do montar() para a leitura por partes
+    usar as mesmas linhas depois de juntar; nada mudou nela."""
+    if regras and 'uf' in regras and 'raio_da_terra_km' in regras:
+        import limites_d39                              # RE-1 (D39 l.640): pela UF; sem UF, a da estação mais próxima
+        com_coord = [c for c in cadastro if c['latitude'] is not None and c['longitude'] is not None]
+        unicos = len({c['estação'] for c in com_coord}) == len(com_coord)
+        if not unicos:
+            ac.aviso('códigos repetidos entre redes: o desempate da RE-1 usa "(rede, código)" no lugar do código (⚠)')
+        reg = limites_d39._regioes([dict(c, estação=(c['estação'] if unicos else (c['rede'], c['estação'])))
+                                    for c in com_coord], regras)
+        for c in com_coord:
+            c['região'] = reg.get(c['estação'] if unicos else (c['rede'], c['estação']))
+    else:
+        ac.depende('região do cadastro: sem regras["uf"] e regras["raio_da_terra_km"] (RE-1) a região fica vazia')
+
+
+def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', tabela=dict):
     """Confere o SHA-256 e lê os arquivos da lista congelada que estão em `raiz` (raiz/<coluna arquivo>); monta as
     entradas. `regras_leitura` (o que o protocolo não fixa ou a ficha ainda não traz; vem do responsável):
       'nome_da_rede' {rede da lista: rede no diário}; 'altura_do_anemômetro_da_ficha_m' {rede: m} (VC-4);
@@ -811,12 +831,15 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar'):
       'tolerância_da_troca_de_metadado' {'distância_km', 'altitude_m'} (6-2; [22/12/2026]);
       'cadastros_fora_da_lista' {rede: {'caminho', 'sha256'}} (inventário da Hidroweb; [21/12/2026] ghcnd-stations.txt
       do GHCN-Daily).
-    `regras`: o da IT-1 (usa 'horas_mínimas_do_dia', 'raio_da_terra_km' e 'uf')."""
+    `regras`: o da IT-1 (usa 'horas_mínimas_do_dia', 'raio_da_terra_km' e 'uf').
+    `tabela`: [22/12/2026, item (29)] onde as linhas ficam enquanto são lidas: dict (a saída acima) ou a Tabela do
+      leitura_volume_d39.py; com ela, 'diario', 'janela_das_automáticas', 'vento_medido' e 'insolação' saem como as próprias
+      tabelas, sem virar listas."""
     if ao_divergir not in ('parar', 'registrar'):
         raise ValueError("ao_divergir deve ser 'parar' ou 'registrar'")
     rl = regras_leitura or {}
     nomes = rl.get('nome_da_rede') or {}
-    ac = _Acumulador(rl)
+    ac = _Acumulador(rl, tabela)
     ac.raio = (regras or {}).get('raio_da_terra_km')
     recusados, nao_lidos, lidos = [], [], []
 
@@ -933,34 +956,32 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar'):
                          'operadora': m['operadora'], 'código_OMM': m['código_OMM'], 'código_ICAO': m['código_ICAO'],
                          'guardada': None, 'dias_com_valor_por_ano': dias.get((rede, est), {}),
                          'altura_do_vento_m': m['altura_do_vento_m']})
-    if regras and 'uf' in regras and 'raio_da_terra_km' in regras:
-        import limites_d39                              # RE-1 (D39 l.640): pela UF; sem UF, a da estação mais próxima
-        com_coord = [c for c in cadastro if c['latitude'] is not None and c['longitude'] is not None]
-        unicos = len({c['estação'] for c in com_coord}) == len(com_coord)
-        if not unicos:
-            ac.aviso('códigos repetidos entre redes: o desempate da RE-1 usa "(rede, código)" no lugar do código (⚠)')
-        reg = limites_d39._regioes([dict(c, estação=(c['estação'] if unicos else (c['rede'], c['estação'])))
-                                    for c in com_coord], regras)
-        for c in com_coord:
-            c['região'] = reg.get(c['estação'] if unicos else (c['rede'], c['estação']))
-    else:
-        ac.depende('região do cadastro: sem regras["uf"] e regras["raio_da_terra_km"] (RE-1) a região fica vazia')
+    _regiao_do_cadastro(cadastro, regras, ac)
 
     # (5) diário, fichas, vento medido, insolação
+    if tabela is not dict:                                                     # [22/12/2026, item (29)]
+        pares_da_ficha = {(rede, var) for rede, _est, var in ac.dia.chaves()}
+    else:
+        pares_da_ficha = {(rede, var) for _est, rede, _d, var in ac.dia}
+
     def chave(kv):
         (est, rede, d), resto = kv[0][:3], kv[0][3:]
         return _ordem((rede, est) + tuple(resto) + (d.isoformat(),))
-    diario = [{'estação': est, 'rede': rede, 'data': d, 'variável': var, 'valor': v, 'status_ana': st,
+    diario = ac.dia if tabela is not dict else [
+              {'estação': est, 'rede': rede, 'data': d, 'variável': var, 'valor': v, 'status_ana': st,
                'horas_com_dado': h} for (est, rede, d, var), (v, st, h) in sorted(ac.dia.items(), key=chave)]
-    janela = [{'estação': est, 'rede': rede, 'data': d, 'variável': var, 'valor': v, 'status_ana': st,
+    janela = ac.janela if tabela is not dict else [
+              {'estação': est, 'rede': rede, 'data': d, 'variável': var, 'valor': v, 'status_ana': st,
                'horas_com_dado': h} for (est, rede, d, var), (v, st, h) in sorted(ac.janela.items(), key=chave)]
     passos = rl.get('passo_da_ficha') or {}
     fichas = [{'rede': rede, 'variável': var, 'unidade': UNIDADES[ac.leitores_rede[rede]].get(var),
                'passo': passos.get((rede, var))}
-              for rede, var in sorted({(l['rede'], l['variável']) for l in diario}, key=_ordem)]
-    vento = [{'estação': est, 'rede': rede, 'data': d, 'velocidade_medida': v, 'altura_m': z}
+              for rede, var in sorted(pares_da_ficha, key=_ordem)]
+    vento = ac.vento if tabela is not dict else [
+             {'estação': est, 'rede': rede, 'data': d, 'velocidade_medida': v, 'altura_m': z}
              for (est, rede, d), (v, z) in sorted(ac.vento.items(), key=chave)]
-    insol = [{'estação': est, 'rede': rede, 'data': d, 'insolação_h': v}
+    insol = ac.insol if tabela is not dict else [
+             {'estação': est, 'rede': rede, 'data': d, 'insolação_h': v}
              for (est, rede, d), v in sorted(ac.insol.items(), key=chave)]
     if any(c['UF'] is None for c in cadastro):
         ac.aviso('estações sem UF no arquivo (BDMEP): região pela estação com UF mais próxima (RE-1); a coordenada '

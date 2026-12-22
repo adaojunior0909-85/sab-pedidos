@@ -35,6 +35,9 @@ Ordem e regras (PROTOCOLO_D39_GRADE_PROPRIA.md):
   - VA-1 e IN-2: validação cruzada por concorrente de regras['concorrentes'] (cv_d39.validacao_cruzada, blocos) e
     decisão (limites_d39.decidir), com a referência de nome 'referência'.
 
+[22/12/2026, item (29) do "pode" de 11:16:35 UTC] abertura() e tira_gemeas() saíram do corpo do fase1() para o
+encadeamento_volume_d39.py usar as mesmas linhas de código; nenhuma conta mudou.
+
 Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
   ⚠ estação: coordenada, duplicatas e deslocamento usam (rede, código), com os códigos crus (os pares da escolha 3
     do `regras` seguem casando); do qc em diante, quando o mesmo código aparece em mais de uma rede, a estação passa a
@@ -125,21 +128,14 @@ def _gemeas(cadastro, guardadas, limite_km, raio):
     return sorted(out, key=lambda x: (x['rede'], x['estação']))
 
 
-def fase1(entradas, regras, etapas=None):
-    """Saída: {'estado': 'completo' ou 'parado', 'parada': motivo ou None, 'etapas': {nome: saída}, 'avisos': [...],
-    'dependências': [...]}."""
-    E = dict(etapas) if etapas else _padrao()
-    if etapas:
-        faltam = [k for k in ('coordenada', 'duplicatas', 'deslocamento', 'qc', 'tamanho_mínimo', 'dobras',
-                              'validação', 'decidir') if k not in E]
-        if faltam:
-            E.update({k: v for k, v in _padrao().items() if k in faltam})
-    ent = copy.deepcopy(entradas)
-    out = {'estado': 'parado', 'parada': None, 'etapas': {}, 'avisos': [], 'dependências': []}
-
+def abertura(cadastro, coordenadas, guardada, regras, coordenada, out):
+    """O que o encadeamento decide só com o cadastro, antes das duplicatas: o nome único das estações, a rede guardada, as estações
+    de teste e a coordenada. [22/12/2026, item (29)] Separado do fase1() para o encadeamento_volume_d39.py usar as mesmas linhas de
+    código; nenhuma conta mudou. Devolve None quando a rodada para (o motivo em out['parada']); senão, {'cadastro' (só as que
+    ficam), 'ficam' {(rede, estação)}, 'guardada' (com o nome único), 'guard_chaves', 'por_chave', 'ident' (nome único)}."""
     # ---- estação única: "rede|código" quando o código se repete entre redes
     redes_por_cod = {}
-    for c in ent['cadastro']:
+    for c in cadastro:
         redes_por_cod.setdefault(str(c['estação']), set()).add(c['rede'])
     repetidos = {k for k, v in redes_por_cod.items() if len(v) > 1}
     if repetidos:
@@ -149,10 +145,10 @@ def fase1(entradas, regras, etapas=None):
     def ident(rede, est):
         return f'{rede}|{est}' if repetidos else est
 
-    rede_de = {str(c['estação']): c['rede'] for c in ent['cadastro']}
-    por_chave = {(c['rede'], str(c['estação'])): c for c in ent['cadastro']}
+    rede_de = {str(c['estação']): c['rede'] for c in cadastro}
+    por_chave = {(c['rede'], str(c['estação'])): c for c in cadastro}
     guard, guard_chaves, sem_linha = set(), set(), []                          # [22/12/2026, item (23)]
-    for g in (ent.get('guardada') or {}).get('guardados') or []:
+    for g in (guardada or {}).get('guardados') or []:
         for x in g['estações']:
             if '|' in str(x):
                 rede_x, est_x = str(x).split('|', 1)
@@ -170,11 +166,11 @@ def fase1(entradas, regras, etapas=None):
     if not guard and not sem_linha:                                            # [22/12/2026, item (27)]
         out['parada'] = ("rede guardada ausente ou vazia em entradas['guardada']: sem ela, estações do sorteio (RG-4) "
                          'entrariam na grade')
-        return out
+        return None
     if sem_linha:                                                              # [22/12/2026, item (23)]
         out['parada'] = (f'guardada: {len(sem_linha)} estação(ões) sem linha no cadastro; ela ou uma gêmea poderia entrar '
                          f'na grade: {", ".join(sorted(sem_linha)[:20])}')
-        return out
+        return None
     guardada = {'guardados': [{'estações': sorted(guard)}]}
 
     # ---- [22/12/2026, item (23)] estações de teste (escolha (e) de 21/12): fora de tudo
@@ -182,7 +178,7 @@ def fase1(entradas, regras, etapas=None):
     if not rt:
         out['parada'] = ("estações de teste: falta regras['estações_de_teste'] (escolha (e) de 21/12: 5 pela tabela das "
                          'camadas, a 01547112 pelo código)')
-        return out
+        return None
     cods_teste = {(r, str(e)) for r, e in rt['códigos']}
     ops_teste = {(r, str(o).strip()) for r, os_ in rt['operadoras'].items() for o in os_}
     teste = {k for k, c in por_chave.items()
@@ -190,31 +186,62 @@ def fase1(entradas, regras, etapas=None):
     if teste & guard_chaves:
         out['parada'] = ('estação de teste na rede guardada (a escolha (e) a tira do sorteio): '
                          + ', '.join(f'{r}:{e}' for r, e in sorted(teste & guard_chaves)))
-        return out
+        return None
     out['etapas']['estações_de_teste'] = sorted(teste)
     if teste:
         out['avisos'].append(f'estações de teste: {len(teste)} no cadastro, fora de tudo ('
                              + ', '.join(f'{r}:{e}' for r, e in sorted(teste)) + ')')
-        ent['cadastro'] = [c for c in ent['cadastro'] if (c['rede'], str(c['estação'])) not in teste]
-        ent['diario'] = [l for l in ent['diario'] if (l['rede'], str(l['estação'])) not in teste]
-        ent['vento_medido'] = [v for v in (ent.get('vento_medido') or []) if (v['rede'], str(v['estação'])) not in teste]
+        cadastro = [c for c in cadastro if (c['rede'], str(c['estação'])) not in teste]
     else:                                                                      # [22/12/2026, item (27)]
         out['avisos'].append("estações de teste: nenhuma das de regras['estações_de_teste'] está no cadastro; confira os "
                              'códigos e as operadoras')
 
     # ---- 1. coordenada (§2b.2 item 1), pela chave (rede, código)
-    coords = {(c['rede'], c['estação']): c for c in ent.get('coordenadas') or []}
-    sem = sorted({(c['rede'], c['estação']) for c in ent['cadastro']} - set(coords))
+    coords = {(c['rede'], c['estação']): c for c in coordenadas or []}
+    sem = sorted({(c['rede'], c['estação']) for c in cadastro} - set(coords))
     if sem:
         out['parada'] = (f'coordenada: {len(sem)} estação(ões) sem a conferência de "dentro do Brasil" e da distância '
                          f'à divisa: {", ".join(f"{r}:{e}" for r, e in sem[:20])}')
-        return out
-    chaves = [(c['rede'], c['estação']) for c in ent['cadastro']]
-    adm = E['coordenada']([coords[k] for k in chaves], regras)
+        return None
+    chaves = [(c['rede'], c['estação']) for c in cadastro]
+    adm = coordenada([coords[k] for k in chaves], regras)
     out['etapas']['coordenada'] = adm
     ficam = {k for k, a in zip(chaves, adm) if a['admitida']}
+    cadastro = [c for c in cadastro if (c['rede'], c['estação']) in ficam]
+    return {'cadastro': cadastro, 'ficam': ficam, 'guardada': guardada, 'guard_chaves': guard_chaves, 'por_chave': por_chave,
+            'ident': ident}
+
+
+def tira_gemeas(ab, regras, out):
+    """[22/12/2026, item (23)] RG-6: as gêmeas a até 1 km das guardadas saem da grade (de ab['ficam'] e ab['cadastro'])."""
+    gem = _gemeas(ab['cadastro'], {k: ab['por_chave'][k] for k in ab['guard_chaves']},
+                  regras['rede_guardada']['distância_máxima_do_sítio_km'], regras['raio_da_terra_km'])
+    out['etapas']['gêmeas_da_guardada'] = gem
+    if gem:
+        fora_g = {(g['rede'], g['estação']) for g in gem}
+        out['avisos'].append(f'gêmeas da rede guardada (RG-6): {len(gem)} estação(ões) a até '
+                             f'{regras["rede_guardada"]["distância_máxima_do_sítio_km"]:g} km de uma guardada saem da grade')
+        ab['ficam'] -= {k for k in ab['ficam'] if (k[0], str(k[1])) in fora_g}
+        ab['cadastro'] = [c for c in ab['cadastro'] if (c['rede'], c['estação']) in ab['ficam']]
+
+
+def fase1(entradas, regras, etapas=None):
+    """Saída: {'estado': 'completo' ou 'parado', 'parada': motivo ou None, 'etapas': {nome: saída}, 'avisos': [...],
+    'dependências': [...]}."""
+    E = dict(etapas) if etapas else _padrao()
+    if etapas:
+        faltam = [k for k in ('coordenada', 'duplicatas', 'deslocamento', 'qc', 'tamanho_mínimo', 'dobras',
+                              'validação', 'decidir') if k not in E]
+        if faltam:
+            E.update({k: v for k, v in _padrao().items() if k in faltam})
+    ent = copy.deepcopy(entradas)
+    out = {'estado': 'parado', 'parada': None, 'etapas': {}, 'avisos': [], 'dependências': []}
+
+    ab = abertura(ent['cadastro'], ent.get('coordenadas'), ent.get('guardada'), regras, E['coordenada'], out)
+    if ab is None:
+        return out
+    ficam, cadastro, guardada, guard_chaves, ident = (ab[k] for k in ('ficam', 'cadastro', 'guardada', 'guard_chaves', 'ident'))
     diario = [l for l in ent['diario'] if (l['rede'], l['estação']) in ficam]
-    cadastro = [c for c in ent['cadastro'] if (c['rede'], c['estação']) in ficam]
     vento = [v for v in (ent.get('vento_medido') or []) if (v['rede'], v['estação']) in ficam]
 
     # ---- 2. duplicatas e OD-2
@@ -231,16 +258,10 @@ def fase1(entradas, regras, etapas=None):
     diario = [l for l in diario if (l['estação'], l['rede'], l['variável'], l['data']) not in tira]
 
     # ---- [22/12/2026, item (23)] RG-6: as gêmeas a até 1 km das guardadas saem da grade
-    gem = _gemeas(cadastro, {k: por_chave[k] for k in guard_chaves},
-                  regras['rede_guardada']['distância_máxima_do_sítio_km'], regras['raio_da_terra_km'])
-    out['etapas']['gêmeas_da_guardada'] = gem
-    if gem:
-        fora_g = {(g['rede'], g['estação']) for g in gem}
-        out['avisos'].append(f'gêmeas da rede guardada (RG-6): {len(gem)} estação(ões) a até '
-                             f'{regras["rede_guardada"]["distância_máxima_do_sítio_km"]:g} km de uma guardada saem da grade')
-        ficam -= {k for k in ficam if (k[0], str(k[1])) in fora_g}
+    tira_gemeas(ab, regras, out)
+    if out['etapas']['gêmeas_da_guardada']:
+        ficam, cadastro = ab['ficam'], ab['cadastro']
         diario = [l for l in diario if (l['rede'], l['estação']) in ficam]
-        cadastro = [c for c in cadastro if (c['rede'], c['estação']) in ficam]
 
     # ---- 3. janela do dia: as automáticas pela janela da escolha 1 ([21/12/2026, item (6)]) e o deslocamento
     if any(l['rede'] == AUTOMATICAS for l in diario):

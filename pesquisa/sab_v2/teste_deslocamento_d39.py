@@ -310,6 +310,18 @@ def ds14(M):
         assert (t['resultado'], t['vizinhas_válidas']) == (res, n), (g2, t)
 
 
+@caso('DS-15', 'com `alvos`: só as pedidas são julgadas e saem no diário, com a mesma saída da rodada inteira  [22/12/2026, item (29)]')
+def ds15(M):
+    di = serie('X', A, D0, D1, X_ADIANTADO) + serie('N1', B, D0, D1, padrao) + serie('N2', C, D0, D1, padrao)
+    di += serie('X', A, D0, D0, padrao, var='temperatura máxima do ar')
+    ca = [cad('X', A, -10.0), cad('N1', B, -10.1), cad('N2', C, -10.2)]
+    toda, so = M.deslocamento(di, ca, REGRAS), M.deslocamento(di, ca, REGRAS, alvos={(A, 'X')})
+    assert so['trechos'] == [t for t in toda['trechos'] if t['estação'] == 'X'] and so['trechos'][0]['resultado'] == 'corrigido', so
+    assert so['diario'] == [l for l in toda['diario'] if l['variável'] != P or l['estação'] == 'X'], len(so['diario'])
+    nada = M.deslocamento(di, ca, REGRAS, alvos=set())
+    assert nada['trechos'] == [] and nada['avisos'] == toda['avisos'], nada['trechos']
+
+
 def main():
     try:
         import deslocamento_d39 as M             # noqa: E402
