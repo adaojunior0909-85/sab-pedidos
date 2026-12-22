@@ -1,5 +1,8 @@
 /**
- * SAB: ENVIO DOS DADOS POR E-MAIL (Apps Script da planilha de respostas do formulário). Versão 2026.12.11
+ * SAB: ENVIO DOS DADOS POR E-MAIL (Apps Script da planilha de respostas do formulário). Versão 2026.12.22
+ * [2026.12.22] FIM DO BANCO EM 31/12/2026 (opção F-1, "pode" do responsável de 22/12/2026): a data final de qualquer
+ *   pedido (formulário, página ou painel) vai no máximo até CONFIG.LIMITES.fimBanco; com a data inicial depois dele, o
+ *   pedido é recusado com "O SAB vai só até 31/12/2026; não há dados para o período pedido."
  * [2026.12.11] O MOTOR SAB PASSA A SER DISPARADO DAQUI, TODO DIA ENTRE 01h00 E 02h00 DE BRASÍLIA (autorizado pelo
  *   responsável em 10/12/2026, 23h51). Desde 15/11 o GitHub atrasa o agendamento do motor (cron das 23h07) de 7 a 22 h.
  *   dispararMotorDiario (gatilho diário das 01h, criado UMA vez por criarGatilhoMotor) chama o workflow motor_05b.yml
@@ -171,6 +174,7 @@ const CONFIG = {
        RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima',
        SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins'},
   LIMITES: {estados: 6, municipios: 30, pontos: 200, areas: 10, vertices: 150, diasPrevisao: 15,
+            fimBanco: '2026-12-31',  // [2026.12.22] último dia do banco SAB_V1 (trava do motor)
             linhasXlsx: 3000000},   // acima de 3 milhões de linhas, o pedido vai só em CSV (tempo da conversão)
   // Os mesmos cenários do filtro ENSO do painel (rótulo -> sufixo usado no código e no nome dos arquivos)
   ENSO: [['Sem filtro (todos os meses)', ''],
@@ -405,7 +409,7 @@ function processarLinha_(aba, linha, vForm) {
       assinatura_());
     return {ok: false, id: id, status: 'recusado', mensagem: motivo};
   }
-  if (pedido.gerado || !v.codigo) {
+  if (pedido.gerado || !v.codigo || pedido.codigo !== v.codigo) {   // [2026.12.22] ou se a data foi cortada
     marcar_(aba, linha, col, {codigo: pedido.codigo, resumo: pedido.resumo || v.resumo});
     v.codigo = pedido.codigo;
     v.resumo = pedido.resumo || v.resumo;
@@ -467,6 +471,9 @@ function doGet(e) {
 // até a 2026.11.15, sem mudança de regra; só passou a ser uma função para a página usar o mesmo caminho. Devolve
 // {titulo, texto, ok, id}. Erro inesperado (não um pedido inválido) avisa o responsável por e-mail.
 function registrarPedidoDireto_(d, origem) {
+  // [2026.12.22] corta antes de conferir pedido repetido, para a página recarregada comparar o mesmo código
+  const cortado = limitarDatasDoCodigo_(d.codigo, d.resumo);
+  if (cortado.codigo !== d.codigo) d = Object.assign({}, d, {codigo: cortado.codigo, resumo: cortado.resumo});
   const codigo = d.codigo, email = d.email;
   let reg, aba, col;
   try {
@@ -1240,6 +1247,24 @@ function usoDrive_() {
   return limite > 0 ? DriveApp.getStorageUsed() / limite : 0;
 }
 
+// [2026.12.22] data final de um código pronto (painel) no máximo até o fim do banco; o resumo diz quando cortou
+function limitarDatasDoCodigo_(codigo, resumo) {
+  const fimBanco = CONFIG.LIMITES.fimBanco;
+  let cortou = false;
+  const novo = String(codigo).replace(/((^|;)\s*fim\s*=\s*)(\d{4}-\d{2}-\d{2})/i, function (t, p, q, d) {
+    if (d <= fimBanco) return t;
+    cortou = true;
+    return p + fimBanco;
+  });
+  const nota = cortou ? ' (data final ajustada para ' + dataBR_(fimBanco) + ', fim do banco SAB)' : '';
+  return {codigo: novo, resumo: (resumo || '') + nota};
+}
+
+// [2026.12.22] texto aprovado pelo responsável (opção F-1) para pedido todo depois do fim do banco
+function semDados_(fimBanco) {
+  return 'O SAB vai só até ' + dataBR_(fimBanco) + '; não há dados para o período pedido.';
+}
+
 // ------------------------------------------------------------------ pedido escolhido no formulário
 // Respostas do formulário -> {codigo, resumo, gerado}. Um pedido que já traz o código (painel) passa direto.
 function montarCodigo_(v, agora) {
@@ -1253,7 +1278,11 @@ function montarCodigo_(v, agora) {
       throw new Error('O pedido do Brasil inteiro foi desativado (grande demais para o Earth Engine). Peça por estados, ' +
                       'até ' + L.estados + ' por pedido.');
     }
-    return {codigo: v.codigo, resumo: v.resumo || '', gerado: false};
+    // [2026.12.22] o banco vai só até fimBanco: datas do código do painel também são limitadas
+    const iniP = (v.codigo.match(/(^|;)\s*ini\s*=\s*(\d{4}-\d{2}-\d{2})/i) || [])[2];
+    if (iniP && iniP > L.fimBanco) throw new Error(semDados_(L.fimBanco));
+    const cortado = limitarDatasDoCodigo_(v.codigo, v.resumo);
+    return {codigo: cortado.codigo, resumo: cortado.resumo, gerado: false};
   }
   if (v.origem === CONFIG.ORIGEM.painel) {
     throw new Error('Você marcou que o pedido veio do painel, mas o código do pedido está vazio. Gere o pedido de novo ' +
@@ -1270,13 +1299,22 @@ function montarCodigo_(v, agora) {
 
   // período
   const hoje = Utilities.formatDate(agora, FUSO, 'yyyy-MM-dd');
-  const limite = Utilities.formatDate(new Date(agora.getTime() + L.diasPrevisao * 864e5), FUSO, 'yyyy-MM-dd');
+  let limite = Utilities.formatDate(new Date(agora.getTime() + L.diasPrevisao * 864e5), FUSO, 'yyyy-MM-dd');
+  const noBanco = limite > L.fimBanco;                  // [2026.12.22] a previsão não passa do fim do banco
+  if (noBanco) limite = L.fimBanco;
+  const semPrevisao = hoje > L.fimBanco;
   const ini = dataISO_(v.dataIni, 'inicial');
   let fim = /^sim/i.test(v.previsao) ? limite : dataISO_(v.dataFim, 'final');
   const notas = [];
-  if (/^sim/i.test(v.previsao)) notas.push('com a previsão até ' + dataBR_(limite));
+  if (/^sim/i.test(v.previsao)) {
+    notas.push(semPrevisao ? 'dados até ' + dataBR_(limite) + ', fim do banco SAB' : 'com a previsão até ' + dataBR_(limite));
+  }
   if (ini < '1961-01-01') throw new Error('A data inicial é anterior a 01/01/1961, início do banco SAB.');
-  if (fim > limite) { fim = limite; notas.push('data final ajustada para ' + dataBR_(limite) + ', fim da previsão'); }
+  if (ini > L.fimBanco) throw new Error(semDados_(L.fimBanco));
+  if (fim > limite) {
+    fim = limite;
+    notas.push('data final ajustada para ' + dataBR_(limite) + (noBanco ? ', fim do banco SAB' : ', fim da previsão'));
+  }
   if (fim < ini) throw new Error('A data final (' + dataBR_(fim) + ') é anterior à inicial (' + dataBR_(ini) + ').');
   if (ini > hoje) throw new Error('A data inicial (' + dataBR_(ini) + ') é depois de hoje.');
 

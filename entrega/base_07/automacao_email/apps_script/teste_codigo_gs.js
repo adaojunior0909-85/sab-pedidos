@@ -696,5 +696,38 @@ ctx.aoEnviarFormulario(responder(COD, 'nova@x.com'));
 ctx.aoEnviarFormulario(responder(COD, 'dono@gmail.com'));
 confere(P(2).ID_Pedido === 'SAB-0001' && PT(2).ID_Pedido === 'TESTE-0001', 'numeração recomeça em SAB-0001 e TESTE-0001');
 
+console.log('[2026.12.22: pedido do painel com data depois do fim do banco SAB]');
+AGORA = new Date('2026-12-22T12:00:00-03:00').getTime();
+const expirar = () => [R(), RT()].forEach((g) => g.slice(1).forEach((r) => { if (['enviado', 'em_preparo', 'convertendo', 'na_fila'].indexOf(r[iS]) !== -1) r[iS] = 'expirado'; }));
+const resumoDe = (o) => String(Object.keys(o).filter((k) => /resumo/i.test(k)).map((k) => o[k])[0] || '');
+expirar(); acion = []; emails = [];
+const COD_F = 'v=1;res=D;tipo=E;uf=Paraná;ini=2026-12-01;fim=2027-01-05;var=pr';
+const COD_F2 = COD_F.replace('2027-01-05', '2026-12-31');
+const AJUSTE = /31\/12\/2026, fim do banco SAB/;
+const nF = R().length;
+pg = ctx.doGet({parameter: {codigo: COD_F, resumo: 'Paraná, dez/2026', nome: 'Fim', email: 'fim@x.com', aceite: '1'}});
+const LFim = ultimo();
+confere(LFim['Código do pedido'] === COD_F2 && AJUSTE.test(resumoDe(LFim)), 'planilha: código até 31/12/2026 e o resumo diz o ajuste');
+confere(acion.length === 1 && acion[0].corpo.client_payload.codigo === COD_F2, 'o GitHub recebe o código até 31/12/2026');
+confere(emails.some((e) => e.to === 'fim@x.com' && AJUSTE.test(e.body)), 'o e-mail de confirmação diz o ajuste');
+pg = ctx.doGet({parameter: {codigo: COD_F, resumo: 'Paraná, dez/2026', nome: 'Fim', email: 'fim@x.com', aceite: '1'}});
+confere(/já foi registrado/.test(pg.html) && R().length === nF + 1 && acion.length === 1, 'recarregar a página não duplica');
+expirar();
+pg = ctx.doGet({parameter: {codigo: COD_F.replace('2026-12-01', '2027-01-01'), nome: 'Ano', email: 'ano@x.com', aceite: '1'}});
+confere(/O SAB vai só até 31\/12\/2026; não há dados/.test(pg.html) && ultimo().Status === 'recusado' && acion.length === 1,
+        'início em 2027: recusado com a mensagem aprovada, sem acionar o GitHub');
+expirar();
+travaLivre = false;
+const nT = R().length;
+ctx.doGet({parameter: {codigo: COD_F, resumo: 'x', nome: 'Ocu', email: 'ocu@x.com', aceite: '1'}});
+pg = ctx.doGet({parameter: {codigo: COD_F, resumo: 'x', nome: 'Ocu', email: 'ocu@x.com', aceite: '1'}});
+confere(R().length === nT + 1 && ultimo()['Código do pedido'] === COD_F2, 'sistema ocupado: guarda cortado e não duplica');
+travaLivre = true;
+horas(0.1); ctx.verificarPedidos();
+expirar(); acion = [];
+ctx.aoEnviarFormulario(responder(COD_F, 'forms@x.com'));
+confere(comEmail('forms@x.com')[0]['Código do pedido'] === COD_F2 && acion.length === 1 && acion[0].corpo.client_payload.codigo === COD_F2,
+        'código do painel colado no Forms: planilha e GitHub até 31/12/2026');
+
 console.log('\n' + (falhas ? falhas + ' FALHA(S)' : 'SIMULAÇÃO DO APPS SCRIPT OK'));
 process.exit(falhas ? 1 : 0);
