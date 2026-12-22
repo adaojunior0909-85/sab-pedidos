@@ -928,3 +928,13 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
    - **Mesmo número da OMM a mais de 1 km:** 49 estações do GHCN-Daily trazem no código o mesmo número de uma convencional do INMET, e 44 delas ficam a mais de 1 km dela (37 até 10 km; 7 acima, até 131 km), entre elas 4 das 5 do item 2. Podem ser cópias com a coordenada diferente, que a regra de 1 km não acha com o código OMM vazio ((7-1), l.767, que segue em vigor). Três são de estações guardadas (82723, 82915 e 83618). Se houver regra para isso, ela é escolha do responsável e vem antes da etapa das duplicatas com os dados reais e do teste das camadas B e C (regra 5).
 
 **Não muda:** as linhas acima desta nota, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: vizinhas no teste das camadas B e C (item (D), E4-A)
+**Autorização do responsável** (22/12/2026, 17:29:25 UTC, 14h29 de Brasília): "Item (D), E4, opção E4-A. Decido: no teste das camadas B e C do D39, o QC, a DS-1 e a homogeneidade são feitos uma vez só, e só as estações da camada A que estão na grade servem de vizinhas, também para conferir as estações das fontes B e C. As fontes B e C não são vizinhas de ninguém no teste. O valor medido é o mesmo nas duas grades. Depois do teste, as fontes aprovadas passam a servir de vizinhas na grade final, e o QC, a DS-1 e a homogeneidade são refeitos com elas. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário. Sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou; o teste das camadas só rodou com dados sintéticos).
+
+- Vale dentro das regras das vizinhas já escritas (no QC e na homogeneidade, l.493-524; na DS-1, até 7, a até 75 km, sem as a até 1 km, só de outra rede, l.392-396 e l.771): a E4-A só diz de quais estações elas saem no teste.
+- ⚠ Custo declarado: onde há poucas estações da camada A, o controle das fontes B e C fica com menos vizinhas no teste, até ser refeito na grade final.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
