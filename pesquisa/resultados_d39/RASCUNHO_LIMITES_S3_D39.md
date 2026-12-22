@@ -1,5 +1,7 @@
 # RASCUNHO dos limites do §3 do D39 que faltam: Angström, conversão do vento, interpolação e rede guardada
 
+> [nota de 21/12/2026, auditoria para a passagem de conta] este rascunho já foi gravado no `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md` (Emenda dos limites do §3) e tem código e teste; vale o texto do protocolo.
+
 **Situação: rascunho, sem escolha e sem gravar no protocolo, criado pela escolha 11-1 do responsável em 15/12/2026 ~10h56 de Brasília.**
 Palavras do responsável (15/12/2026, ~10h56 de Brasília, resposta à segunda lista em lote de 15/12; quebras de linha marcadas com " / "): "[...] / Item 11 (rascunhos de Angström, conversão do vento, interpolação e rede guardada), opção 11-1 (RECOMENDADO) / Pode, só texto, no validacoes-2, com conferência no GitHub. Nada grava no protocolo, roda ou vai ao Earth Engine."
 Escolher cada opção é do responsável, item a item, com "pode" próprio. Gravar a emenda dos limites no `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md` e no topo do `registro/SAB_V2_DECISOES.md` é item posterior, com "pode" próprio (regras 0 e 9; D39 l.227-231). Nada aqui roda, grava no Earth Engine ou muda código. Preparado pelo decisor-sab em 15/12/2026; citações conferidas no validacoes-2 em 6e7f9e4.

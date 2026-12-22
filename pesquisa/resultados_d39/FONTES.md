@@ -49,7 +49,7 @@ privadas e cidadãs.
 | Licença | **não registrada no repositório** (a conferir nos termos do INMET) | — |
 | Camada | A | §2b.3 |
 | Variáveis | horário → diário: temperatura máxima e mínima do ar, umidade relativa do ar, DPV, radiação solar, vento a 2 m, ETo, precipitação, pressão de vapor real | `pesquisa/sab_v2/d37_m1.py` l.1–9 |
-| Período | 2000 a 31/10/2026 | `pesquisa/resultados_cascata/V19R_DADOS.md` ("2026 até 31/10") |
+| Período | 2000 a 31/10/2026 [nota de 21/12/2026: na lista congelada (§5), até 30/11/2026, com o ZIP de 2026 do Drive] | `pesquisa/resultados_cascata/V19R_DADOS.md` ("2026 até 31/10") |
 | Estações | 687 no cadastro com altitude; 686 com par no D37 M1; 633 com dado em 2026 | `pesquisa/dados/d24/estacoes.csv`; `pesquisa/resultados_d37/M1.md` l.5; LOG `d37_m1_dados.txt` |
 | Cache diário | `grandes/d37_m1/estacoes/<ano>.csv.gz`, feito em 07/12/2026 18h23; guardado em 11/12/2026 na Release `pacotes-2026-12-11`, pacote `d37_m1_2026-12-11.tar.gz` (108 arquivos: 27 `estacoes/<ano>.csv.gz`, de 2000 a 2026, e 81 `sab/<ano>_0N.npz`; SHA-256 `88078375a6ad8b8d…`, igual ao do manifesto); antes estava só em artefato, fora da `pacotes-2026-12-07` | LOG `d37_m1_dados.txt`; `pesquisa/rastro/PACOTES_2026-12-11.md`; `manifesto_pacotes.jsonl` |
 | Controle já feito | M1: faixas físicas e ≥ 10 dias iguais (ex.: radiação fora de 0–45: 1.726 valores retirados). D38 §3: só os totais de precipitação de 2026 | `M1.md` l.5; `pesquisa/resultados_d38/QC_ESTACOES.md` |
@@ -66,7 +66,7 @@ privadas e cidadãs.
 | Cópia guardada | Release `pacotes-2026-12-07`, pacote `d17_2026-12-07.tar.gz` (10.408 séries `d17/postos/<código>.npz`) | `pesquisa/rastro/PACOTES_2026-12-07.md`; lista da Release |
 | Data do download | 30/11/2026 11h44 | LOG `d17_postos.txt` |
 | Licença | **não registrada no repositório** (a conferir nos termos da ANA) | — |
-| Camada | A (ANA e redes estaduais oficiais hospedadas); B (setor elétrico) | §2b.3 |
+| Camada | A (ANA e redes estaduais oficiais hospedadas); B (setor elétrico) [nota de 21/12/2026: vale a tabela `pesquisa/resultados_d39/CAMADAS_D39_recomendada_2026-12-21.csv`, por responsável: A 9.006 estações, B 1.345 e C 57; escolha de 23:41:05 UTC] | §2b.3 |
 | Variáveis | só precipitação diária, com o status de cada dia (real, estimado, duvidoso, acumulado) e o nível de consistência | `d17_postos.py` |
 | Período | 1961–2026 (2026 parcial, com atraso de meses) | FONTES_E_DOWNLOADS |
 | Estações | 20.847 no inventário; 16.652 candidatos consultados; 10.408 com série | `pesquisa/dados/d17/inventario.csv`; LOG `d17_postos.txt`; lista da Release |
@@ -205,7 +205,7 @@ Só a parte com número já fixado, na precipitação diária das quatro redes j
 Colunas: código, UF, região, latitude, longitude, responsável, operadora, início, fim, candidato, coluna e linha; sem altitude (§1.3). A lista congelada (§5) não muda.
 
 ## 7. Cadastro do GHCN-Daily e divisa do país: arquivos baixados pelo Colab (21/12/2026)
-Baixados pelo responsável numa célula do Colab (item (G) do bloco aprovado em 21/12/2026 20:37:43 UTC), porque a rede desta sessão recusa `www.ncei.noaa.gov` e `geoftp.ibge.gov.br`. Guardados no Drive da conta do Colab do responsável, pasta `MyDrive/SAB_downloads_D39`; não estão no repositório nem na lista congelada (§5), que não muda. O uso de cada um (cadastro do GHCN-Daily na leitura, escolha 6; divisa do país no §2b.2, escolha 18) segue com "pode" próprio.
+Baixados pelo responsável numa célula do Colab (item (G) do bloco aprovado em 21/12/2026 20:37:43 UTC), porque a rede desta sessão recusa `www.ncei.noaa.gov` e `geoftp.ibge.gov.br`. Guardados no Drive da conta do Colab do responsável, pasta `MyDrive/SAB_downloads_D39`; não estão no repositório nem na lista congelada (§5), que não muda. O uso de cada um (cadastro do GHCN-Daily na leitura, escolha 6; divisa do país no §2b.2, escolha 18) segue com "pode" próprio. [nota de 21/12/2026: o uso dos dois foi decidido em 21/12, escolhas (c) e (d), commit 9bfc88d, e (D1), commit 095c6d9; nesta linha, o texto anterior fica como histórico]
 
 | Arquivo | Endereço | Bytes | SHA-256 | Conteúdo | Baixado em |
 |---|---|---|---|---|---|

@@ -1,5 +1,7 @@
 # D39: o que falta para a fase 1 poder rodar (lista de leitura, 13/12/2026)
 
+> [nota de 21/12/2026, auditoria para a passagem de conta] lista de 13/12, superada; a de hoje está no §3 da `registro/PASSAGEM_2026-12-21_NOITE.md`.
+
 **Só texto.** Não grava nada no protocolo nem no registro; nada foi baixado nem rodado. Autorização: "Pode escrever, só como arquivo de texto em pesquisa/resultados_d39/ no validacoes-2 ... a lista exata do que falta para o D39 poder rodar" (13/12). Fontes: `PROTOCOLO_D39_GRADE_PROPRIA.md` (§2b.1, §3, emendas 1 e 2, nota de auditoria), `resultados_d39/RASCUNHO_EMENDA3_D39.md`, `registro/ESTADO_DOWNLOADS_2026-12-12.md` (17h43 de 12/12). **Não conferido hoje:** o estado atual dos downloads no Drive; o resultado de qualquer teste de resolução (não existe; ver §4). **Conferido em 14/12/2026:** os números de Durre et al. (2010), no artigo (PDF trazido pelo responsável; ver §3).
 
 ## 1. Ordem de dependência (cada passo pede "pode" próprio; o 5 só depois da aprovação do D39 na rodada única)

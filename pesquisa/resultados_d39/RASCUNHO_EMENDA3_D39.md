@@ -1,5 +1,7 @@
 # RASCUNHO da emenda 3 do D39: limites numéricos do controle de qualidade (§2b.2 e §3, passos 1 e 2)
 
+> [nota de 21/12/2026, auditoria para a passagem de conta] este rascunho já foi gravado no `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md` (Emenda 3) e tem código e teste; vale o texto do protocolo.
+
 **Situação: rascunho, não gravado no protocolo.** Pedido no item 7 do "Pode tudo, se pedir cadastro não pare…" do
 responsável (11/12/2026, 16h00 de Brasília): redigir o texto. Gravar a emenda em `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`
 e no topo do `registro/SAB_V2_DECISOES.md` precisa de outro "pode" dele (regras 0 e 9), depois dos downloads do §2b.1.

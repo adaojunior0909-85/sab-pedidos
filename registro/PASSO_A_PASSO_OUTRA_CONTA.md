@@ -32,6 +32,9 @@ Só se quiser que o Claude procure arquivos novos na pasta "SAB INMET". Os arqui
 5. Cole a mensagem abaixo e envie.
 
 ### Mensagem de começo (copie inteira)
+
+**[nota de 21/12/2026, auditoria para a passagem de conta]** a mensagem abaixo é antiga. Use a do topo do `registro/CONTINUAR_AQUI.md` ("Mensagem para colar na conta nova"). Na Parte 4, a mensagem que adota o M2 no escoamento e a que recria os lembretes também estão superadas, e a "Se algo falhou" não vale como "pode" para corrigir nem disparar; na Parte 5, onde se lê "pacote V1.8", vale o SAB_V2: nada é gravado sem o "pode gravar".
+
 > Leia o CLAUDE.md e o registro/CONTINUAR_AQUI.md do branch validacoes-2 (seção "PASSAGEM PARA OUTRA CONTA") e me
 > mostre os resultados da cascata (pesquisa/resultados_cascata/VEREDITOS.md), do D36 (pesquisa/resultados_d36/FATOR_CLIMA.md)
 > e do histórico (pesquisa/resultados_cascata/HISTORICO.md), em resumo, com valores e diferenças. Se algum ainda estiver

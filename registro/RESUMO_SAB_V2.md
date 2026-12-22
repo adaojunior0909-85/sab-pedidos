@@ -1,5 +1,7 @@
 # Resumo do teste de aprovação do SAB_V2 (D37) (07/12/2026 09:03, Brasília)
 
+> [nota de 21/12/2026, auditoria para a passagem de conta] resumo do D37, de 07/12; o M7reg e a fase 2 do D38 ficaram fora da primeira gravação do SAB_V2 (decisão de 21/12, diário nº 199). O estado de hoje está na `registro/PASSAGEM_2026-12-21_NOITE.md`; a não inferioridade, em `pesquisa/resultados_d38/NAO_INFERIORIDADE.md`.
+
 Protocolo: `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (regras e emenda 1 fixadas antes de rodar). "Atual" = SAB_V1 como é entregue hoje; "SAB_V2" = com o pacote de correções. Em cada célula: atual → SAB_V2 (diferença; situação no Brasil pelo quadro do D35), mediana por estação, posto, bacia ou ponto, sempre fora da amostra de ajuste. Só leitura: nada foi gravado no Earth Engine. Todas as métricas (viés na unidade e %, MAE, RMSE, ubRMSE, r, r², KGE, NSE, detecção, alarme falso, erro do p99), por região e clima: `pesquisa/resultados_d37/`.
 
 ## Matriz: métrica principal de cada variável, do histórico até a previsão
