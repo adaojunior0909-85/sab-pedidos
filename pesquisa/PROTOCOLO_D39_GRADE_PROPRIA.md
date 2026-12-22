@@ -775,3 +775,26 @@ Autorizadas pelas mesmas palavras (22/12/2026, 10:13:33 UTC, 07h13 de Brasília;
 | Camadas do sorteio (21/12, 23:41:05 UTC) | tabela `pesquisa/resultados_d39/CAMADAS_D39_recomendada_2026-12-21.csv` (SHA-256 `9354cd721564ca17f46cda3cff64fcbbda11ba64e8a7f85280b8d8bb94856b50`); SUDENE e DNOCS na A; Defesa Civil na B; antes do sorteio sai a estação da A sem nenhum dia com valor em nenhuma variável, contado na leitura, sem QC; as 6 de teste fora do sorteio e da grade | l.73-80 e l.635 | nº 230 |
 
 O período da primeira gravação (1961–2025) e a saída da fase 2 do D38, do M7reg e do B8 (21/12, 05:13:09 UTC) já têm nota datada na l.190 e na l.217 (diário nº 200 e 199, nessa ordem).
+
+## Nota datada de 22/12/2026: trocas de metadado, tolerâncias do ar e regra das camadas B e C (completa a emenda de 22/12/2026)
+**Autorização do responsável** (22/12/2026, 11:16:35 UTC, 08h16 de Brasília): "Pode, o bloco inteiro", em resposta à pergunta do canal sab "Pode seguir com o bloco inteiro?", sobre o bloco que ele colou às 11:16:14 UTC, que diz: "Decido, com as opções recomendadas: (6-2) a troca de metadado das automáticas só conta quando passa de 1 km ou de 10 m de altitude; as menores seguem anotadas no cadastro, sem dividir a série nem confirmar quebra; (3-2) as tolerâncias das duplicatas do ar ficam em 0,05 °C, 0,5 ponto percentual e 0,05 m/s, metade do passo contado no INMET até 2025, desde que a contagem de 2026 e do GHCN-Daily não mostre passo maior; se mostrar, vale metade dele; (15-1) a fonte das camadas B e C que passar no Brasil entra no país todo, menos nas regiões e nos períodos em que tiver veto; (15-2) as fontes aprovadas sozinhas são conferidas juntas no fim, pela mesma regra; se juntas não passarem, entra só a de melhor resultado; (15-3) a fonte com a estimativa do lado ruim não entra, mesmo dentro da margem (D38 §1.1, itens 2 e 6); (15-4) a fonte precisa passar na validação cruzada e na rede guardada; se as duas discordarem, não entra; [...]" O bloco inteiro está no `registro/SAB_V2_DECISOES.md` (entrada de 22/12/2026, item (26)).
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou). Já visto, declarado: a contagem dos passos e das trocas de metadado do INMET até 2025 (22/12/2026, 10:33 UTC, só leitura, sem as automáticas de 2026 e sem o GHCN-Daily), que é a contagem que os itens 3 e 4 da emenda de 22/12/2026 mandavam fazer antes.
+
+1. **Trocas de metadado das automáticas do INMET** (fecha o item 4 da emenda de 22/12/2026; l.392-393 e l.520). A troca conta quando a estação muda mais de 1 km ou mais de 10 m de altitude. A troca menor segue anotada no cadastro, sem dividir a série na DS-1 e sem confirmar quebra na homogeneidade.
+   - Contagem: 1.043 trocas em 563 de 648 estações; contam 297, em 268 estações.
+   - **Leitura declarada, a da contagem que ele viu:** a distância é a haversine com raio de 6.371,0 km; "passa de" é maior, e não igual; cada arquivo é comparado com o anterior da mesma estação, e mudanças pequenas seguidas não se somam; a troca só da UF não conta; com latitude, longitude ou altitude faltando num dos lados, a troca conta (nenhum caso na contagem).
+
+2. **Tolerâncias das variáveis do ar nas duplicatas** (fecha, com condição, o item 3 da emenda de 22/12/2026; l.413). 0,05 °C nas temperaturas máxima e mínima do ar, 0,5 ponto percentual na umidade relativa do ar e 0,05 m/s na velocidade do vento medida.
+   - Passos contados: 0,1 °C nas convencionais e nas automáticas; 0,1 ponto percentual nas convencionais e 1 nas automáticas; 0,1 m/s nas duas. O número é metade do maior.
+   - **Condição:** a contagem das automáticas de 2026 e do GHCN-Daily. Se ela mostrar passo maior, vale metade dele. Até ela sair, a etapa das duplicatas não roda com os dados reais.
+   - A radiação solar segue a TR-1 (l.422).
+
+3. **Regra das camadas B e C** (fecha os quatro pontos apontados no item 2 da emenda de 22/12/2026; l.77-78):
+   - **Onde entra:** a fonte que passar no Brasil entra no país todo, menos nas regiões e nos períodos em que tiver veto.
+   - **Juntas no fim:** as fontes aprovadas sozinhas são conferidas juntas, pela mesma regra. Se juntas não passarem, entra só a de melhor resultado.
+   - **Estimativa do lado ruim:** a fonte não entra, mesmo dentro da margem (D38 §1.1, itens 2 e 6).
+   - **Duas validações:** a fonte precisa passar na validação cruzada e na rede guardada. Se as duas discordarem, não entra.
+   - ⚠ Apontado, sem escolha, a fechar antes da rodada: (i) quais são os períodos deste teste (este protocolo não os fixa); (ii) o que é "melhor resultado" quando as fontes juntas não passam; (iii) a família de Holm da leitura (i) do item 2 da emenda: com 2.000 sorteios, o menor p possível é 2 ÷ 2.001, cerca de 0,001, e numa família com mais de 50 comparações nenhuma fonte pode melhorar com significância nem levar veto.
+
+4. **Não muda:** as linhas acima desta nota, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, a regra do sorteio e o código. O código dos itens 1 e 3 vem em passos próprios. A (R-2 b), dos arquivos na Release, e a (E-1), do bucket, estão no registro. Nada aqui é o "pode gravar" do V2.
