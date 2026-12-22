@@ -848,3 +848,12 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ Hoje o `decidir()` do `limites_d39.py` compara todo concorrente só com a referência; o código desta regra vem pelo item (E), com teste antes.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: duas leituras na mesma data depois da DS-1 (decisão 18, 18-A)
+**Autorização do responsável** (22/12/2026, 15:30:17 UTC, 12h30 de Brasília): "Decisão 18, opção 18-A. Decido: quando a DS-1 (só na precipitação) puser duas leituras na mesma data, a data fica sem valor, com aviso e contagem por estação." e "Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário. O código vem depois, com "pode" próprio e teste antes. Sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou).
+
+- ⚠ Custo declarado: como o mês da precipitação só é válido com todos os dias (l.612), cada emenda com data vazia tira aquele mês da normal e da homogeneidade. Até o código, o `normais_d39.py` (l.60) segue parando com "linha repetida".
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
