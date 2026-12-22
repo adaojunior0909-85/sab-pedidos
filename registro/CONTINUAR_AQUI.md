@@ -50,7 +50,7 @@
 **Resultado da contagem de 2026 e do GHCN-Daily (item (21); RESUMO dele de 22/12, 16:59:21 UTC; nº 274):**
 - Passo da rede: 0,1 °C nas temperaturas máxima e mínima do ar (automáticas até 30/11 e GHCN-Daily), 1 ponto percentual na umidade relativa do ar e 0,1 m/s na velocidade do vento medida (só as automáticas). Ele escolheu a (3-3): ficam 0,05 °C, 0,5 ponto percentual e 0,05 m/s, e a condição da (3-2) está cumprida.
 - Trocas de metadado de 2000 a 2026: 1.063 em 565 de 704 automáticas; contam 308, em 273 estações.
-- **Falta ele escolher, antes da etapa das duplicatas com os dados reais:** o que fazer com as 44 estações do GHCN-Daily que têm o mesmo número da OMM de uma convencional do INMET, a mais de 1 km dela. Também apontadas, sem escolha, as cópias em graus inteiros (nota no fim do `PROTOCOLO_D39`).
+- **Falta ele escolher, antes da etapa das duplicatas com os dados reais:** o que fazer com as 44 estações do GHCN-Daily que têm o mesmo número da OMM de uma convencional do INMET, a mais de 1 km dela [nota de 22/12/2026, nº 281: escolhida a OM-1, fica a do INMET e sai a do GHCN-Daily; a contagem completa é 181 estações, 153 a mais de 1 km; **falta o código da regra**, com teste antes e "pode" próprio]. Também apontadas, sem escolha, as cópias em graus inteiros (nota no fim do `PROTOCOLO_D39`).
 
 **Licenças (item (22)):** o INMET de 2026 e o GHCN-Daily podem ir para a Release, com a citação de cada fonte. As estações do BR-DWGD não, porque não foi achada licença. As fontes estão no topo do `registro/SAB_V2_DECISOES.md` (entrada do item (26)).
 
@@ -87,7 +87,7 @@ Pedido dele de 22/12/2026, 00:08:49 UTC (21/12, 21h08 de Brasília): "Atualize o
 4. Papel das torres LBA e do NASA POWER, e a agregação e a janela do dia do GHCNh, SONDA e BSRN (sem leitor). O papel desses três já está decidido: só verdade independente, fora da grade. Não trava a rodada.
 5. Série curta: a D39 l.71 aceita qualquer tamanho para a validação; o encadeamento tira. **[DECIDIDO em 22/12/2026, 10:13:33 UTC: (5-1), entram na validação, em passo próprio.]**
 6. Tolerância das trocas de metadado das automáticas do INMET (hoje, nenhuma). **[DECIDIDO em 22/12/2026, 10:13:33 UTC: (6-1), contar antes; a tolerância ele escolhe depois; e em 22/12/2026, 11:16:35 UTC: (6-2), só conta acima de 1 km ou de 10 m; no código desde o nº 251.]**
-7. Não trava: código OMM do GHCN-Daily (recomendado: manter vazio). **[DECIDIDO em 22/12/2026, 10:13:33 UTC: (7-1), vazio.]**
+7. Não trava: código OMM do GHCN-Daily (recomendado: manter vazio). **[DECIDIDO em 22/12/2026, 10:13:33 UTC: (7-1), vazio.]** [nota de 22/12/2026, nº 281: segue vazio; o número da OMM é usado só na regra OM-1]
 8. Não trava: a DS-1 pede 365 dias em comum em 2 anos civis, e as telemétricas da ANA só têm 334 dias de 2026; o deslocamento delas fica sempre 0, com aviso. **[DECIDIDO em 22/12/2026, 10:13:33 UTC: (8-1), aceito.]**
 9. Trava a gravação, não a fase 1: o T2 na grade em 1961–1979 e 2020–2025 (não existe) e a nota (c) de 16/12. (A nota datada no fim do D39 é o passo 6 da tabela, antes da rodada.)
 10. **R-1, como fazer a fase 1 caber** (22/12, `ROTEIRO_FASE1_D39.md` §6): (a) RECOMENDADO, quatro versões de volume com a mesma saída das funções de hoje; (b) cortar por região; (c) validar uma amostra dos dias (muda o protocolo). Trava a rodada. **[DECIDIDO em 22/12/2026, 10:13:33 UTC: (a).]**

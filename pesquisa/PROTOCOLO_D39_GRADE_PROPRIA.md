@@ -989,3 +989,46 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ O código não muda aqui: `pesquisa/sab_v2/admissao_d39.py` usa o valor do cadastro. Ajustar pede código com teste e "pode" próprio, antes da rodada.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: mesmo número da OMM no GHCN-Daily e no INMET (OM-1), com a contagem corrigida
+**Autorização do responsável** (22/12/2026, 17:44:21 UTC, 14h44 de Brasília): "Mesmo número da OMM no GHCN-Daily e no INMET, opção OM-1. Decido: a estação do GHCN-Daily que tem, na lista de estações da NOAA (ghcnd-stations.txt), o mesmo número da OMM de uma convencional do INMET é tratada como a mesma estação, a qualquer distância. Fica a série do INMET e sai a do GHCN-Daily, da grade e da validação: a temperatura máxima e a temperatura mínima do ar inteiras; a precipitação inteira, quando o código da estação termina com o próprio número da OMM; e só os valores com a marca de fonte S, na precipitação das outras. Nessas outras, a precipitação de outra fonte fica e segue as regras já escritas. Isto muda, só nestes pares, as minhas escolhas 2B e 3A de 13/12 (D39 l.410-415): aqui o número decide, sem comparar valores. Cada par fica registrado e contado. O número é usado só nesta regra; o código OMM do cadastro continua vazio, como na (7-1). Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com a contagem corrigida no lugar da que está na nota da (3-3) (181 estações com o mesmo número; 153 a mais de 1 km, 136 até 10 km e 17 acima, até 223 km; 12 com a do INMET guardada; e as 5 de passo de 0,2 °C entre elas), e registrar no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Só texto: sem código, sem fila e sem Earth Engine. O código desta regra vem depois, com teste antes e "pode" próprio. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou). Já visto, declarado: o número, o nome e a coordenada das estações no cadastro; as datas com dado, até 2025, das séries do GHCN-Daily e das convencionais do INMET com o mesmo número; as datas com dado das 174 séries do GHCN-Daily com temperatura; e a marca de fonte de cada valor do GHCN-Daily. Nenhum valor foi comparado e nenhuma duplicata foi contada.
+
+1. **Contagem corrigida** (vale no lugar da que está no item 5 da nota da (3-3), acima). Aquela contou só as estações com o código começado por BRM; esta usa a coluna do número da OMM do `ghcnd-stations.txt` (posições 81 a 85), que está na lista congelada.
+
+| | Nota da (3-3) | Contagem completa |
+|---|---|---|
+| estações do GHCN-Daily com o mesmo número de uma convencional do INMET | 49 | 181 |
+| a mais de 1 km dela | 44 | 153 |
+| dessas, entre 1 e 10 km | 37 | 136 |
+| dessas, acima de 10 km | 7, até 131 km | 17, até 223 km |
+| com a do INMET guardada, a mais de 1 km | 3 | 12 |
+| entre as 5 de passo próprio de 0,2 °C | 4 | as 5 (a BR002047016 tem o número 83630, de Franca, a 6,5 km) |
+
+   As tolerâncias da (3-3) não mudam. A temperatura dessas 5 estações, que pela nota da (3-3) (l.918) podia entrar só na validação, agora sai também dela.
+
+2. **Regra (OM-1).** Das 181 estações do GHCN-Daily, a qualquer distância, saem da grade e da validação:
+   - a temperatura máxima e a temperatura mínima do ar, inteiras;
+   - a precipitação inteira das 53 em que o código termina com o próprio número da OMM;
+   - na precipitação das outras 128, só os valores com a marca de fonte S. A precipitação de outra fonte fica e segue as regras já escritas (a (1-1) e a l.404-409).
+
+   A marca S é a dos valores tirados das mensagens meteorológicas de hora em hora; a NOAA avisa que eles podem diferir bastante do dado diário, principalmente na precipitação (readme do GHCN-Daily, https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt).
+
+   **Leitura declarada:** o número da OMM da convencional é o código dela no INMET (5 algarismos). A retirada vem antes das comparações da etapa das duplicatas: só o que fica é comparado e segue para a DS-1, o QC e a homogeneidade, e o que sai não serve de vizinha (l.401-403 e l.443-444).
+
+3. **O que muda e o que segue.** Só nestes pares, a OM-1 muda a 2B (duplicata do ar só a até 1 km e com valores idênticos, l.410-412) e a 3A (o código OMM só acha candidatos, l.414-415), também nos 28 a até 1 km. Na precipitação que sai pelo item 2, muda também, só nestes pares, a definição de duplicata da l.59-60 e das l.404-409 (a até 1 km, com valores idênticos ou r ≥ 0,99). É a mesma ideia da DA5-1 (l.441-442) e da (1-1): fica a rede que opera. A (7-1) segue: o código OMM do cadastro continua vazio, e o número é usado só aqui. A regra vale para as convencionais do INMET; as automáticas não trazem o número da OMM no cadastro.
+
+4. **Efeito na cobertura, até 2025** (só datas; sem os valores com q_flag ou m_flag). Sai algo de 145 das 181 estações, 130 delas a mais de 1 km; as outras 36 só têm precipitação de outra fonte.
+   - O INMET não tem 3.199 dos 61.123 dias de temperatura máxima do ar que saem, 4.266 dos 94.480 de temperatura mínima do ar e 4.015 dos 77.064 de precipitação.
+   - Somando as estações, deixam de existir no GHCN-Daily 24 anos civis com 80% dos dias na temperatura mínima do ar (em 10 estações) e 18 na precipitação (em 10 estações); o INMET tem todos. Na temperatura máxima do ar, nenhum.
+   - No GHCN-Daily inteiro, 22 estações têm ano civil com 80% dos dias de temperatura; 10 são destas e saem.
+
+5. ⚠ **Custos e exceções declarados:**
+   - Em três estações, a cópia pode ser de outro aparelho com o mesmo número: BRM00083587 (nome do aeroporto de Confins, a 33 km da de Belo Horizonte), BRM00083698 (nome do aeroporto de Campos, a 5,9 km) e BRM00083967 (Canoas, a 12 km da de Porto Alegre). Elas também saem.
+   - Em duas, o número está num pluviômetro de outro lugar: BR00E4-0560 (Sorocaba, com o número de Tremembé, a 202 km) e BR001746006 (Ponte da BR-040, com o de João Pinheiro, a 20 km). Delas nada sai, porque só têm precipitação de outra fonte.
+   - Em 4 das 53, 5.643 dias de precipitação têm a marca I (coleção internacional) e também saem.
+
+6. **Registro e código.** Cada par fica registrado e contado: a estação do GHCN-Daily, a do INMET, a distância e os dias retirados por variável. O código vem em passo próprio, com o teste antes e "pode" próprio, antes da etapa das duplicatas com os dados reais e do teste das camadas B e C. ⚠ O código não muda aqui: `pesquisa/sab_v2/leitura_d39.py` não guarda a marca de fonte (l.745-774) nem o número da OMM (l.780-792). As 181, 53 e 128 estações servem de conferência do código.
+
+**Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
