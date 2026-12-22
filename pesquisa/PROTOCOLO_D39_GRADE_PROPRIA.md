@@ -950,3 +950,16 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ Apontados, sem escolha, a fechar antes da rodada: como contar o degrau no quadro e se a família de Holm do §4 junta os dois períodos.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: estação sem valor no SRTM (ALT-1A)
+**Autorização do responsável** (22/12/2026, 17:42:11 UTC, 14h42 de Brasília): "Altitude, ALT-1A. Decido: no D39, a estação sem valor no SRTM no ponto segue com a altitude do cadastro, com o aviso "altitude não verificada"; se também não tiver altitude no cadastro, a rodada para e me mostra. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário. Sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou. Declarado: a escolha foi feita depois de vista a leitura das altitudes no SRTM, que o responsável rodou em 22/12/2026 (`ALTITUDE_SRTM_estacoes.csv`, 37.092 estações e postos, SHA-256 `c23ab2cca6e943ad7aa483c7a626535477ccf781c8fa23ce7453f250ee661277`; ainda fora do FONTES).
+
+- Completa o item 10 da Emenda 3 (l.528-534), que trata da estação sem altitude no cadastro (AZ-1) e da diferença maior que 100 m (AV-1), e não da estação sem valor no SRTM.
+- A altitude do cadastro segue em todas as contas, como na estação marcada pela AV-1, inclusive na Rso.
+- Sem altitude também no cadastro, a rodada para e mostra ao responsável (nenhum caso nessa leitura).
+- Casos sem valor no SRTM nessa leitura (4): a automática do INMET A302 (São Pedro e São Paulo, 15 m no cadastro; fica fora da grade, só para conferência, l.533-534); a C891 (latitude −84; sai pela coordenada); e, no BR-DWGD, o 836001 e o A302 (os postos do BR-DWGD não são rede de estações da grade).
+- ⚠ O código não muda aqui: `pesquisa/sab_v2/admissao_d39.py` para com erro quando falta o valor do SRTM. Ajustar pede código com teste e "pode" próprio, antes da rodada.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
