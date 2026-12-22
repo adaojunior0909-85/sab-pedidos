@@ -839,3 +839,12 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - Completa a (15-2) e é compatível com a (15-3): a estimativa do lado ruim não entra. Custo declarado: o conjunto com fonte da camada C passa menos.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: comparação do satélite na precipitação (IN-8 e HF-1, MS-1)
+**Autorização do responsável** (22/12/2026, 15:30:17 UTC, 12h30 de Brasília): "Decido, no D39, a comparação do satélite na precipitação (IN-8 e HF-1): opção MS-1. O satélite é comparado uma vez, com o método sem satélite de menor diferença de RMSE no Brasil pela conta da IH-1, na série inteira da validação cruzada. A referência conta, com diferença 0, e o método vale mesmo sem ter passado. No empate fica a referência e, entre concorrentes, a ordem da lista. A comparação usa os dias em comum dos dois, sem os estação × mês marcados da VZ-1. O satélite só entra com o IC 95% inteiro do lado bom e p de Holm menor que 0,05. A família da precipitação tem os concorrentes sem satélite contra a referência, mais essa comparação. Satélite sem nenhum dia para comparar entra na família com p = 1 e não entra na grade. A comparação dele com a referência sai só como leitura." e "Pode, no validacoes-2, num commit só de texto, com revisão do decisor-sab antes e conferência no GitHub: gravar esta decisão em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário. Depois, o código segue pelo item (E) que já autorizei, com teste antes. Sem fila e sem Earth Engine. Nada aqui é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou).
+
+- ⚠ Hoje o `decidir()` do `limites_d39.py` compara todo concorrente só com a referência; o código desta regra vem pelo item (E), com teste antes.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
