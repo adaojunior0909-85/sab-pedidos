@@ -963,3 +963,16 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ O código não muda aqui: `pesquisa/sab_v2/admissao_d39.py` para com erro quando falta o valor do SRTM. Ajustar pede código com teste e "pode" próprio, antes da rodada.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: altitude 0 no cadastro (ALT-2A)
+**Autorização do responsável** (22/12/2026, 17:42:31 UTC, 14h42 de Brasília): "Altitude, ALT-2A. Decido: no D39, altitude 0 no cadastro conta como sem altitude quando o SRTM no ponto for maior que 100 m: a estação usa o SRTM, com o aviso "altitude do modelo". Com o SRTM até 100 m, o 0 fica. Isto completa a AV-1 e a AZ-1 (D39 l.530-532) só neste ponto. Registrar que o limite foi escolhido depois de ver as altitudes, antes de qualquer rodada da grade. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário. Sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou. Declarado: o limite de 100 m para o 0 foi escolhido depois de vista a leitura das altitudes no SRTM, de 22/12/2026 (o arquivo e o SHA-256 da nota ALT-1A, acima), antes de qualquer rodada da grade.
+
+- Completa o item 10 da Emenda 3 (AV-1/AZ-1, l.530-532) só neste ponto. A estação com 0 no cadastro e SRTM acima de 100 m segue a regra da AZ-1: SRTM no ponto, com o aviso "altitude do modelo", inclusive na Rso do item 5. Ela não leva a marca da AV-1.
+- O limite de 100 m é o mesmo da verificação da altitude (l.58; AE-1).
+- Contagem nessa leitura, fora os postos do BR-DWGD: 2.530 estações com 0 m no cadastro; 1.928 com SRTM acima de 100 m (1.283 telemétricas da ANA, 638 do GHCN-Daily, 4 convencionais e 3 automáticas do INMET). As outras 602 ficam com o 0.
+- Estação sem valor no SRTM segue a nota ALT-1A (nenhuma estação da grade com 0 nessa situação nessa leitura).
+- ⚠ O código não muda aqui: `pesquisa/sab_v2/admissao_d39.py` trata o 0 como valor. Ajustar pede código com teste e "pode" próprio, antes da rodada.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
