@@ -811,3 +811,13 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 **Não muda:** as linhas acima desta nota, os testes e os SHA-256 fixados, a lista congelada, as margens, a regra do sorteio, o sorteio gravado e o código. O código do teste (item (30)) vem em passo próprio, com o teste sintético antes. Nada aqui é o "pode gravar" do V2.
 
 ⚠ Apontado, sem escolha, a fechar antes do código: (i) a família por variável só permite melhorar ou vetar se o número de comparações ficar em 250 ou menos (com 10.000 sorteios o menor p é 2 ÷ 10.001): só no |viés| são 66 na precipitação (3 fontes × 11 estratos × 2 validações); com as seis métricas que têm margem seriam 396, e nenhuma fonte poderia melhorar com significância nem levar veto; (ii) com um período só, o veto da (15-1) fica só por região.
+
+## Nota datada de 22/12/2026: família de Holm do teste das camadas B e C (item (D), E2-A)
+**Autorização do responsável** (22/12/2026, 15:30:17 UTC, 12h30 de Brasília): "Item (D), E2, opção E2-A. Decido, para o teste das camadas B e C do D39, mantendo a minha decisão (iii) de 22/12 (uma família de Holm por variável, com todas as comparações do teste, e 10.000 sorteios): as comparações deste teste são, para cada fonte e cada validação, o |viés| nos 11 estratos (Brasil, 5 regiões e 5 climas) e r, KGE, NSE, MAE e RMSE só no Brasil, onde têm veto pelo D38 §1.1. A família tem tamanho fixo: 128 na precipitação (três fontes e as juntas, nas duas validações) e 32 em cada temperatura (uma fonte, nas duas validações). Comparação não feita entra com p = 1. As fontes sozinhas são decididas com p = 1 no lugar das juntas, sem refazer depois. As outras métricas por região e clima saem só como leitura, com aviso." e "Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário. Sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou).
+
+- Fecha o ⚠ (i) da nota de 22/12/2026 sobre períodos, "melhor resultado" e família: 128 e 32 cabem no limite de 250 comparações (menor p com 10.000 sorteios = 2 ÷ 10.001).
+- ⚠ Custo declarado: fora do |viés|, uma piora numa região ou clima em r, KGE, NSE, MAE ou RMSE vira só aviso; o `d38.py` (l.222-225) veta estrato em qualquer métrica, e esta é leitura declarada do D38 §1.1, item 3.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
