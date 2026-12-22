@@ -121,6 +121,25 @@ const visivel = (el) => { for (; el; el = el.parentElement) if (el.hidden) retur
   confere(!/marcar a previsão/.test((() => { j01.d.getElementById('data-ini').value = '2026-01-01';
     j01.d.getElementById('data-fim').value = ''; j01.d.getElementById('pedido').dispatchEvent(new j01.w.Event('submit', {cancelable: true}));
     return j01.d.getElementById('falta').textContent; })()), 'depois da virada não manda marcar a caixa escondida: ' + j01.d.getElementById('falta').textContent);
+  // [2026.12.22b] "pode" de 22/12/2026 15:55:38 UTC: aviso centralizado; subtítulo e etapa 2 trocam em 01/01/2027
+  console.log('[aviso centralizado na largura da faixa de números]');
+  const regra = (html.match(/\.hero \.aviso-banco\s*\{([^}]*)\}/) || [])[1] || '';
+  confere(/(^|;|\s)width:\s*100%;/.test(regra) && /max-width:\s*760px;/.test(regra) && /justify-self:\s*center;/.test(regra),
+    'regra do aviso: width 100%, max-width 760px e justify-self center: ' + regra.trim());
+  confere((html.match(/\.aviso-banco\s*\{/g) || []).length === 1, 'uma regra só para o aviso (nada o desalinha depois)');
+  confere(fs.readFileSync(path.join(__dirname, 'Formulario_modelo_previa.html'), 'utf8') ===
+    fs.readFileSync(path.join(__dirname, 'Formulario_modelo.html'), 'utf8'), 'a _previa é igual ao modelo');
+  console.log('[subtítulo e frase da etapa 2]');
+  const mostrado = (el) => Array.from(el.childNodes).map((n) => n.nodeType === 3 ? n.textContent : (n.hidden ? '' : mostrado(n))).join('');
+  const frases = (p) => [mostrado(p.d.querySelector('p.sub')).trim(), mostrado(p.d.querySelector('#t-periodo ~ p')).trim()];
+  const SUB1 = 'Dados agrometeorológicos diários em grade de 0,1° (cerca de 11 km) para todo o Brasil, de 1961 até a previsão dos próximos 15 dias.';
+  const SUB2 = 'Dados agrometeorológicos diários em grade de 0,1° (cerca de 11 km) para todo o Brasil, de 1961 a 2026.';
+  for (const [nome, p, sub, etapa] of [['22/12', d22, SUB1, 'De 1961 até a previsão dos próximos dias.'],
+    ['31/12 23h30', d31, SUB1, 'De 1961 até a previsão dos próximos dias.'], ['01/01 00h30', j01, SUB2, 'De 1961 a 2026.']]) {
+    const [s, e] = frases(p);
+    confere(s === sub, nome + ': subtítulo: ' + s);
+    confere(e === etapa, nome + ': etapa 2: ' + e);
+  }
   console.log('[textos das versões]');
   const txt = d22.d.body.textContent;
   confere(!/versão em uso \(V1\.7\)/.test(txt) && !/ainda não gravada/.test(txt) && !/ainda não tem a correção por região/.test(txt),

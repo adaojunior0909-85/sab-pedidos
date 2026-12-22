@@ -344,7 +344,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .consentimento:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
 .aviso { display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 12px 14px; background: var(--sol-soft); font-size: 0.85rem; }
 .aviso .ico { color: var(--sol); margin-top: 1px; }
-.hero .aviso-banco { color: var(--ink); text-align: left; max-width: 760px; }   /* [2026.12.22] sobre o topo escuro */
+.hero .aviso-banco { color: var(--ink); text-align: left; width: 100%; max-width: 760px; justify-self: center; }   /* [2026.12.22] sobre o topo escuro; centralizado, na largura da faixa de números */
 
 /* lateral: resumo e envio */
 .resumo { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--sombra); overflow: hidden; }
@@ -437,7 +437,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
     <div class="hero-texto">
       <span class="marca"><span class="selo">SAB</span>Pedido de dados por e&#8209;mail</span>
       <h1>Sistema Agrometeorológico Brasileiro</h1>
-      <p class="sub">Dados agrometeorológicos diários em grade de 0,1° (cerca de 11 km) para todo o Brasil, de 1961 até a previsão dos próximos 15 dias.</p>
+      <p class="sub"><span data-banco="antes">Dados agrometeorológicos diários em grade de 0,1° (cerca de 11 km) para todo o Brasil, de 1961 até a previsão dos próximos 15 dias.</span><span data-banco="depois" hidden>Dados agrometeorológicos diários em grade de 0,1° (cerca de 11 km) para todo o Brasil, de 1961 a 2026.</span></p>
       <!-- [2026.12.22] aviso da previsão (opção F-1 aprovada pelo responsável); a troca pela data está no script -->
       <div class="aviso aviso-banco" role="note"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>
         <span data-banco="antes">Atenção: o banco SAB atual vai só até 31/12/2026. Por isso a previsão do tempo vai, no máximo, até essa data. Pedidos com data final em 2027 trazem os dados só até 31/12/2026. Os dados de 1961 a 2026 continuam disponíveis para pedido.</span>
@@ -572,7 +572,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
     <section class="bloco" aria-labelledby="t-periodo">
       <div class="cab">
         <span class="passo" id="p2"><span class="n">2</span><svg class="ico"><use href="#i-check"/></svg></span>
-        <div><span class="etapa">Etapa 2 de 4</span><h2 id="t-periodo">Período e resolução</h2><p>De 1961 até a previsão dos próximos dias.</p></div>
+        <div><span class="etapa">Etapa 2 de 4</span><h2 id="t-periodo">Período e resolução</h2><p><span data-banco="antes">De 1961 até a previsão dos próximos dias.</span><span data-banco="depois" hidden>De 1961 a 2026.</span></p></div>
       </div>
       <div class="linha">
         <label class="campo" for="data-ini">Data inicial <input type="date" id="data-ini" min="1961-01-01"></label>
