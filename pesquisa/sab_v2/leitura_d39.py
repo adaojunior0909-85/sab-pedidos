@@ -69,6 +69,7 @@ Saída (dicionário):
                   (operadora, código_OMM, código_ICAO) + as chaves dos limites (dias_com_valor_por_ano, sem QC, TS-1;
                   altura_do_vento_m, do metadado da estação, VC-4). 'guardada' sai None: quem a preenche é a
                   rede_guardada(), antes de qc() (GQ-1), fora desta etapa. 'região' pela RE-1 (limites_d39._regioes).
+                  [22/12/2026] mais trocas_de_metadado_menores, no formato de trocas_de_metadado, só como anotação.
   'fichas'        FI-1: rede, variável, unidade do valor diário no arquivo, passo (do `regras_leitura`; None sem ficha).
   'vento_medido'  VM-1: estação, rede, data, velocidade_medida (m/s, como no arquivo, antes da eq. 47), altura_m (do
                   metadado da estação; None se não houver).
@@ -124,7 +125,16 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
   ⚠ [21/12/2026] a troca de metadado é comparada sem tolerância: qualquer diferença de casas em latitude, longitude
     ou altitude entre os CSVs vira troca; uma quebra que coincide com uma troca fica confirmada no QC (qc_d39.py
     l.676-679; PROTOCOLO_D39 l.520) e a DS-1 divide a série nas trocas (l.392). Contar as trocas nos dados reais antes
-    da rodada; a tolerância, se houver, é escolha do responsável.
+    da rodada; a tolerância, se houver, é escolha do responsável. [Superado pela nota de 22/12/2026, abaixo; sem apagar
+    texto.]
+  ⚠ [22/12/2026, item (28) do "pode" de 11:16:35 UTC] tolerância (6-2): a troca só conta (vai para trocas_de_metadado) quando
+    passa de regras_leitura['tolerância_da_troca_de_metadado'], 1 km ('distância_km', haversine com o raio do `regras`) ou 10
+    m ('altitude_m'); a menor vai para a chave trocas_de_metadado_menores do cadastro, que nenhuma outra etapa lê: não divide
+    a série na DS-1 (l.392) nem confirma quebra (l.520). Leitura declarada no item 1 da nota de 22/12/2026 do D39: cada
+    arquivo contra o anterior, sem somar mudanças pequenas; a troca só da UF não conta; com latitude, longitude ou altitude
+    faltando num só dos lados, a troca conta. A diferença de altitude é comparada com 6 casas, para o erro do ponto flutuante
+    não fazer 10 m passar de 10 m. Sem a tolerância, ou sem o raio, toda diferença conta, como antes, e o ponto vai para
+    'dependem_de_escolha'.
   ⚠ [21/12/2026] hora vazia num arquivo e com valor em outro conta como valores diferentes: a hora sai em todas as
     variáveis (pesa onde dois ZIPs cobrem o mesmo período, como o de 2026 do Drive e um anual de 2026).
   ⚠ [21/12/2026] CSV das automáticas sem nenhuma hora: a estação entra no cadastro e o metadado dele entra na
@@ -231,6 +241,8 @@ _REGISTRADAS = {
     },
     'ghcnd_q_flag': 'descartar',
     'ghcnd_m_flag': 'descartar',
+    # [22/12/2026, item (28)] escolha (6-2) de 22/12/2026 11:16:35 UTC (PROTOCOLO_D39, nota datada de 22/12/2026, item 1)
+    'tolerância_da_troca_de_metadado': {'distância_km': 1.0, 'altitude_m': 10.0},
 }
 
 # [21/12/2026] Emenda da radiação solar das automáticas: horas que precisam de valor
@@ -238,8 +250,8 @@ HORAS_RAD_OBRIGATORIAS = tuple(range(10, 22))
 
 
 def regras_leitura_registradas():
-    """Cópia nova das escolhas registradas do regras_leitura (nomes das redes, q_flag e m_flag). O chamador
-    acrescenta 'altura_do_anemômetro_da_ficha_m', 'passo_da_ficha' e 'cadastros_fora_da_lista'."""
+    """Cópia nova das escolhas registradas do regras_leitura (nomes das redes, q_flag e m_flag; [22/12/2026] a tolerância
+    da troca de metadado). O chamador acrescenta 'altura_do_anemômetro_da_ficha_m', 'passo_da_ficha' e 'cadastros_fora_da_lista'."""
     return json.loads(json.dumps(_REGISTRADAS))
 
 
@@ -332,6 +344,8 @@ class _Acumulador:
         self.auto = []                # INMET automática: índice dos CSVs dos ZIPs conferidos ([21/12/2026])
         self.janela = {}              # janela da escolha 1 das automáticas, chave como a de self.dia ([21/12/2026])
         self.trocas = {}              # (rede, estação) -> [(data, o que mudou)] ([21/12/2026], ❌3)
+        self.trocas_menores = {}      # o mesmo, das que não passam da tolerância (6-2) ([22/12/2026], item (28))
+        self.raio = None              # raio da Terra (km) do `regras`, para a distância da troca ([22/12/2026])
         self.leitores_rede = {}       # rede do diário -> leitor
         self.ana_t_lista = None       # cadastro das telemétricas (ana_lista.csv)
         self.estacoes = {}            # leitor -> {(rede, estação)} lidas (ANA e GHCN)
@@ -535,6 +549,18 @@ def _inmet_automatica(caminho, rede, ac):
 _NOMES_META = {'latitude': 'latitude', 'longitude': 'longitude', 'altitude': 'altitude', 'UF': 'UF'}
 
 
+def _troca_conta(antes, depois, tol, raio):
+    """(6-2) → (conta?, tamanho em texto): passa de tol['distância_km'] ou de tol['altitude_m']."""
+    from limites_d39 import _haversine
+    p, q = ((m['latitude'], m['longitude']) for m in (antes, depois))
+    za, zb = antes['altitude'], depois['altitude']
+    km = 0.0 if p == q else None if None in p + q else _haversine(p, q, raio)
+    m = 0.0 if za == zb else None if None in (za, zb) else round(abs(zb - za), 6)
+    texto = ('distância sem valor em um dos lados' if km is None else f'{km:.3f} km') + ' e ' + (
+        'altitude sem valor em um dos lados' if m is None else f'{m:g} m')
+    return km is None or m is None or km > tol['distância_km'] or m > tol['altitude_m'], texto
+
+
 def _janela_da_estacao(horas, est, rede, ac):
     """[21/12/2026, item (6)] Valor diário de uma automática na janela da escolha 1 (D39 l.386-388), com o rótulo da
     hora no fim do intervalo (escolha (b), 9bfc88d): a hora rotulada H de um dia cobre de H−1 a H UTC. Precipitação:
@@ -586,7 +612,8 @@ def _automaticas_por_estacao(ac):
         xs.sort(key=lambda x: (x['d0'] is None, x['d0'] or date.min, _ordem((x['zip'], x['membro']))))
         horas, ruins, repetidas = {}, set(), False
         meta_ant = None
-        trocas = []
+        trocas, menores = [], []
+        tol = ac.rl.get('tolerância_da_troca_de_metadado')                      # (6-2) ([22/12/2026], item (28))
         for x in xs:
             with zipfile.ZipFile(x['zip']) as z:
                 _, m, h, r = _auto_csv(x['membro'], z.read(x['membro']).decode('latin1'))
@@ -605,9 +632,18 @@ def _automaticas_por_estacao(ac):
                     horas[k] = vals
             if meta_ant is not None and m != meta_ant and x['d0'] is not None:
                 mud = [f'{_NOMES_META[c]}: {meta_ant[c]} → {m[c]}' for c in _NOMES_META if m[c] != meta_ant[c]]
-                trocas.append((x['d0'], 'metadado do arquivo: ' + '; '.join(mud)))
+                texto, lista, onde = 'metadado do arquivo: ' + '; '.join(mud), trocas, 'trocas_de_metadado'
+                if tol is None or ac.raio is None:
+                    ac.depende('troca de metadado das automáticas: sem a tolerância no regras_leitura '
+                               '(tolerância_da_troca_de_metadado) ou sem regras["raio_da_terra_km"], toda diferença conta', rede)
+                else:
+                    conta, tamanho = _troca_conta(meta_ant, m, tol, ac.raio)
+                    texto += f' ({tamanho})'
+                    if not conta:
+                        lista, onde = menores, 'trocas_de_metadado_menores (não passa da tolerância)'
+                lista.append((x['d0'], texto))
                 ac.aviso(f'metadado diferente entre arquivos da mesma estação {rede}:{est}; troca registrada em '
-                         'trocas_de_metadado; fica o do arquivo mais recente (⚠)')
+                         f'{onde}; fica o do arquivo mais recente (⚠)')
             meta_ant = m
         if repetidas:
             ac.aviso(f'horas repetidas entre arquivos na estação {rede}:{est}: as iguais contam uma vez (⚠)')
@@ -617,6 +653,8 @@ def _automaticas_por_estacao(ac):
         ac.metadado(rede, est, mais_recente['meta'], mais_recente['d1'])
         if trocas:
             ac.trocas[(rede, est)] = trocas
+        if menores:
+            ac.trocas_menores[(rede, est)] = menores
         # variáveis do ar e radiação solar: dia de 0 a 24 UTC (rótulos 00 a 23 da data)
         por_dia, p12 = {}, {}
         for (d, hh), vals in horas.items():
@@ -770,6 +808,7 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar'):
       'nome_da_rede' {rede da lista: rede no diário}; 'altura_do_anemômetro_da_ficha_m' {rede: m} (VC-4);
       'passo_da_ficha' {(rede, variável): passo} (FI-1); 'ghcnd_q_flag' ('manter' ou 'descartar');
       'ghcnd_m_flag' ('manter' ou 'descartar'; [21/12/2026]);
+      'tolerância_da_troca_de_metadado' {'distância_km', 'altitude_m'} (6-2; [22/12/2026]);
       'cadastros_fora_da_lista' {rede: {'caminho', 'sha256'}} (inventário da Hidroweb; [21/12/2026] ghcnd-stations.txt
       do GHCN-Daily).
     `regras`: o da IT-1 (usa 'horas_mínimas_do_dia', 'raio_da_terra_km' e 'uf')."""
@@ -778,6 +817,7 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar'):
     rl = regras_leitura or {}
     nomes = rl.get('nome_da_rede') or {}
     ac = _Acumulador(rl)
+    ac.raio = (regras or {}).get('raio_da_terra_km')
     recusados, nao_lidos, lidos = [], [], []
 
     # (1) quais arquivos serão lidos
@@ -889,6 +929,7 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar'):
     for (rede, est), m in sorted(cad.items(), key=lambda kv: _ordem(kv[0])):
         cadastro.append({'estação': est, 'rede': rede, 'latitude': m['latitude'], 'longitude': m['longitude'],
                          'altitude': m['altitude'], 'UF': m['UF'], 'região': None, 'trocas_de_metadado': list(ac.trocas.get((rede, est), [])),
+                         'trocas_de_metadado_menores': list(ac.trocas_menores.get((rede, est), [])),
                          'operadora': m['operadora'], 'código_OMM': m['código_OMM'], 'código_ICAO': m['código_ICAO'],
                          'guardada': None, 'dias_com_valor_por_ano': dias.get((rede, est), {}),
                          'altura_do_vento_m': m['altura_do_vento_m']})

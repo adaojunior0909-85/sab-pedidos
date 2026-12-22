@@ -83,6 +83,16 @@
 # rótulos 01 a 23 de D e 00 de D+1. Radiação solar: a Emenda da radiação (rótulos 10 a 21 com valor, como no D6; fora
 # disso, sem valor conta como 0). Saída nova 'janela_das_automáticas', no formato do 'diario'; o 'diario' nominal (DE-1:
 # precipitação de 12 a 12 UTC, ar pelos rótulos 00 a 23) não muda e segue só para as duplicatas. Esperado à mão.
+#
+# [22/12/2026, nota datada] Casos MET-1 a MET-5 acrescentados pelo "pode" do responsável de 22/12/2026 11:16:35 UTC, item
+# (28): "Código, com teste antes: a tolerância (6-2) na leitura das automáticas", ANTES do código (regra 5). (6-2): "a
+# troca de metadado das automáticas só conta quando passa de 1 km ou de 10 m de altitude; as menores seguem anotadas no
+# cadastro, sem dividir a série nem confirmar quebra"; leitura declarada na nota datada de 22/12/2026 no fim do
+# PROTOCOLO_D39, item 1. A tolerância vem de regras_leitura['tolerância_da_troca_de_metadado'] = {'distância_km',
+# 'altitude_m'} e o raio, do `regras`. A troca que conta fica em 'trocas_de_metadado', como antes; a menor, na chave nova
+# 'trocas_de_metadado_menores' do cadastro (por isso o CAD-1 ganhou essa chave na lista das colunas; o resto dele não
+# muda). Esperado à mão: 1° de latitude = 111,195 km com o raio de 6.371,0 km. Depois da revisão do decisor-sab (sem ❌),
+# entraram a longitude no MET-1 e no MET-3 e o par 6,10 → 16,10 m no MET-2; o código já passava e não mudou por causa deles.
 import copy
 import csv
 import gzip
@@ -563,10 +573,11 @@ def cad1():
         s = montar(lista, raiz, regras_leitura_com(inv))
         cad = {(c['rede'], c['estação']): c for c in s['cadastro']}
         chaves = {'estação', 'rede', 'latitude', 'longitude', 'altitude', 'UF', 'região', 'trocas_de_metadado',
-                  'operadora', 'código_OMM', 'código_ICAO', 'guardada', 'dias_com_valor_por_ano', 'altura_do_vento_m'}
+                  'operadora', 'código_OMM', 'código_ICAO', 'guardada', 'dias_com_valor_por_ano', 'altura_do_vento_m',
+                  'trocas_de_metadado_menores'}                                    # [22/12/2026] item (28)
         for c in s['cadastro']:
             confere(set(c) == chaves, f'colunas {sorted(c)}')
-            confere(c['guardada'] is None and c['trocas_de_metadado'] == [], f'{c}')
+            confere(c['guardada'] is None and c['trocas_de_metadado'] == [] and c['trocas_de_metadado_menores'] == [], f'{c}')
         confere(set(cad) == {(INMET_C, '83997'), (INMET_A, 'A001'), (ANA_C, '1036003'), (ANA_T, '00047008'),
                              (ANA_T, '00048007')}, f'{sorted(cad)}')
         a = cad[(INMET_A, 'A001')]
@@ -1219,6 +1230,106 @@ def jan3():
         confere(abs(v[0] - 10.0) < 1e-9 and v[2] == 20, f'31/12: {v} (esperado 10,0 mm em 20 horas)')
     finally:
         shutil.rmtree(raiz)
+
+
+TOL = {'distância_km': 1.0, 'altitude_m': 10.0}
+
+
+def le_trocas(arquivos, regras=None, **mais):
+    """arquivos: [(ano, {campo: texto novo no cabeçalho})], cada um num ZIP próprio, com 24 horas em 1º de janeiro; o ZIP de 2000 é
+    o do preparar(), com o metadado de sempre. Devolve (trocas que contam, trocas menores, a saída) da A001."""
+    import leitura_d39 as L
+    raiz, lista, inv = preparar()
+    try:
+        _, b, *_ = horas_auto()
+        velho = {'latitude': b'LATITUDE:;-15,78944444', 'longitude': b'LONGITUDE:;-47,92583332', 'altitude': b'ALTITUDE:;1160,96', 'UF': b'UF:;DF'}
+        for ano, muda in arquivos:
+            csv_ = auto_csv(True, [(date(ano, 1, 1),) + x[1:] for x in b])
+            for campo, texto in muda.items():
+                novo = velho[campo].split(b':;')[0] + b':;' + texto.encode('latin1')
+                confere(csv_.count(velho[campo]) == 1, f'cabeçalho sintético sem {campo}')
+                csv_ = csv_.replace(velho[campo], novo)
+            conteudo = zip_bytes([(NOME01.replace('2001', str(ano)), csv_)])
+            if ano == 2001:
+                regrava(raiz, lista, AUTO01, conteudo)
+            else:
+                acrescenta(raiz, lista, 'INMET automáticas 2000-2025', f'INMET_automaticas_{ano}.zip', conteudo)
+        s = L.montar(lista, raiz, regras_leitura_com(inv, **mais), regras=REGRAS if regras is None else regras)
+        c = [c for c in s['cadastro'] if (c['rede'], c['estação']) == (INMET_A, 'A001')][0]
+        return c['trocas_de_metadado'], c['trocas_de_metadado_menores'], s
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('MET-1 (6-2): só conta a troca que passa de 1 km ou de 10 m; igual a 10 m não passa; a menor fica anotada, com a data, o '
+      'que mudou e o tamanho  [22/12/2026, item (28)]')
+def met1():
+    d1 = date(2001, 1, 1)
+    # 0,0089° = 0,990 km; 0,0091° = 1,012 km; altitude 1160,96 ± 10,00 e ± 10,01; em longitude, 1° = 111,195 × cos(15,789°) =
+    # 107,0 km: 0,005° = 0,535 km e 0,02° = 2,140 km
+    for muda, conta in (({'latitude': '-15,79834444'}, False), ({'latitude': '-15,79854444'}, True),
+                        ({'latitude': '-15,78034444'}, True), ({'altitude': '1170,96'}, False),
+                        ({'altitude': '1150,96'}, False), ({'altitude': '1170,97'}, True), ({'altitude': '1150,95'}, True),
+                        ({'latitude': '-15,79834444', 'altitude': '1170,96'}, False),
+                        ({'latitude': '-15,78954444', 'altitude': '1171,00'}, True), ({'UF': 'GO'}, False),
+                        ({'longitude': '-47,93083332'}, False), ({'longitude': '-47,94583332'}, True)):
+        t, men, s = le_trocas([(2001, muda)], **{'tolerância_da_troca_de_metadado': TOL})
+        x, vazio = (t, men) if conta else (men, t)
+        confere(len(x) == 1 and vazio == [], f'{muda}: contam {t}; menores {men}')
+        confere(len(x[0]) == 2 and x[0][0] == d1 and type(x[0][0]) is date, f'{muda}: {x}')
+        confere(all(c in x[0][1] for c in muda), f'{muda}: o que mudou: {x}')
+        confere('km' in x[0][1] and ' m' in x[0][1], f'{muda}: sem o tamanho: {x}')
+        confere(not any('tolerância' in d['item'] for d in s['dependem_de_escolha']), f'{s["dependem_de_escolha"]}')
+        confere_diario(diario_de(s), esperado_diario())                      # nenhum valor do diário muda
+
+
+@caso('MET-2 (6-2): cada arquivo é comparado com o anterior, e mudanças pequenas seguidas não se somam; numa série com as duas, '
+      'cada troca vai para a sua lista  [22/12/2026, item (28)]')
+def met2():
+    # 2001: +6 m; 2002: +12 m (6 m do anterior); 2003: +30 m (18 m do anterior); 2004: igual ao de 2003
+    t, men, _ = le_trocas([(2001, {'altitude': '1166,96'}), (2002, {'altitude': '1172,96'}), (2003, {'altitude': '1190,96'}),
+                           (2004, {'altitude': '1190,96'})], **{'tolerância_da_troca_de_metadado': TOL})
+    confere([x[0] for x in t] == [date(2003, 1, 1)], f'contam {t}')
+    confere([x[0] for x in men] == [date(2001, 1, 1), date(2002, 1, 1)], f'menores {men}')
+    # 16,10 − 6,10 dá 10,000000000000002 no ponto flutuante: são 10 m, e não passa
+    t, men, _ = le_trocas([(2001, {'altitude': '6,10'}), (2002, {'altitude': '16,10'})], **{'tolerância_da_troca_de_metadado': TOL})
+    confere([x[0] for x in t] == [date(2001, 1, 1)] and [x[0] for x in men] == [date(2002, 1, 1)], f'{t}; {men}')
+
+
+@caso('MET-3 (6-2): com a altitude, a latitude ou a longitude faltando num dos lados, a troca conta  [22/12/2026, item (28)]')
+def met3():
+    for muda in ({'altitude': ''}, {'latitude': ''}, {'longitude': ''}):
+        t, men, _ = le_trocas([(2001, muda), (2002, {})], **{'tolerância_da_troca_de_metadado': TOL})
+        confere([x[0] for x in t] == [date(2001, 1, 1), date(2002, 1, 1)] and men == [], f'{muda}: {t}; {men}')
+
+
+@caso('MET-4: sem a tolerância no regras_leitura, ou sem o raio no regras, toda diferença conta, como antes, e o ponto vai para '
+      'dependem_de_escolha  [22/12/2026, item (28)]')
+def met4():
+    for mais, regras in (({}, None), ({'tolerância_da_troca_de_metadado': TOL},
+                                      {k: v for k, v in REGRAS.items() if k != 'raio_da_terra_km'})):
+        t, men, s = le_trocas([(2001, {'latitude': '-15,78944445'})], regras=regras, **mais)
+        confere(len(t) == 1 and men == [], f'contam {t}; menores {men}')
+        confere(any('troca de metadado' in d['item'] and d['rede'] == INMET_A for d in s['dependem_de_escolha']),
+                f'{s["dependem_de_escolha"]}')
+
+
+@caso('MET-5 (6-2): regras_leitura_registradas() traz 1 km e 10 m, em cópia nova; a troca menor não divide a série na DS-1 '
+      '(deslocamento_d39.py), e a que conta divide  [22/12/2026, item (28)]')
+def met5():
+    import deslocamento_d39 as DS
+    import leitura_d39 as L
+    r = L.regras_leitura_registradas()
+    confere(r['tolerância_da_troca_de_metadado'] == TOL, f'{r}')
+    r['tolerância_da_troca_de_metadado']['altitude_m'] = 99
+    confere(L.regras_leitura_registradas()['tolerância_da_troca_de_metadado'] == TOL, 'a cópia não é independente')
+    for alt, n in (('1165,96', 1), ('1190,96', 2)):
+        _, _, s = le_trocas([(2001, {'altitude': alt})], **{'tolerância_da_troca_de_metadado': TOL})
+        di = [l for l in s['janela_das_automáticas'] if l['variável'] == P]
+        confere({l['data'].year for l in di} == {2000, 2001}, f'{di}')
+        ts = DS.deslocamento(di, s['cadastro'], {'raio_da_terra_km': 6371.0,
+                                                 'deslocamento': DS.regras_deslocamento_registradas()})['trechos']
+        confere(len(ts) == n, f'altitude {alt}: {ts}')
 
 
 def main():
