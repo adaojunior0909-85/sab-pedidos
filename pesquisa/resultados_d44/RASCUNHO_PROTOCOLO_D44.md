@@ -121,6 +121,8 @@ RECOMENDAÇÃO é só recomendação do decisor-sab: quem escolhe é o responsá
 - **Prazo:** a AC precisa ser fixada no protocolo antes de abrir qualquer conferência do piloto (regra 5). A primeira
   conferência possível (Q1 da emissão de 01/12) fica para o começo de janeiro de 2027: fixar até 31/12/2026.
 
+**[Nota de 22/12/2026: a regra de aceite foi decidida pelo responsável às 14:17:25 UTC: AC-4, com as estações como verdade, e está gravada em `pesquisa/PROTOCOLO_D44_REGRA_DE_ACEITE.md`. As opções AC-1, AC-2 e AC-3 e a recomendação acima ficam só como histórico. A primeira conferência possível é a da emissão de 16/11 (alvo Q1 de 01 a 15/12), e não a de 01/12. O resto deste rascunho segue rascunho.]**
+
 ### 3.7 PS: precipitação em sombra no piloto
 
 - Os métodos de 18/11 nas 20 células, só guardados e conferidos, sem produto. Custo quase zero (o `piloto.py` já lê
