@@ -210,6 +210,7 @@ footer a { color: var(--accent); }
 .numero { padding: 10px 6px; display: grid; gap: 1px; text-align: center; justify-items: center; }   /* número centralizado sobre a sua legenda */
 .numero b { font-family: var(--f-titulo); font-weight: 700; font-size: 1.55rem; line-height: 1.15; color: #ffffff; font-variant-numeric: tabular-nums; }
 .numero span { font-size: 0.8rem; color: #c9dbe8; }
+.numeros.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }   /* [2026.12.22] sem o "+15 dias": 3 números */
 /* as duas portas do SAB: pedido por e-mail (aqui) e painel interativo (mapas e gráficos) */
 .caminhos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
 .caminho { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 12px 16px; border-radius: 14px;
@@ -578,7 +579,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
         <label class="campo" for="data-ini">Data inicial <input type="date" id="data-ini" min="1961-01-01"></label>
         <label class="campo" for="data-fim">Data final <input type="date" id="data-fim" min="1961-01-01"></label>
       </div>
-      <div class="caixa-ajuda"><svg class="ico"><use href="#i-info"/></svg><p class="ajuda"><b>Qualidade de cada período:</b> 1961–2025 é o histórico (BR-DWGD), a parte mais confiável; 2026 é preliminar (ERA5-Land calibrado) e ainda pode receber correções; os próximos dias são previsão (GFS) e erram mais quanto mais distantes.</p></div>
+      <div class="caixa-ajuda"><svg class="ico"><use href="#i-info"/></svg><p class="ajuda"><b>Qualidade de cada período:</b> 1961–2025 é o histórico (BR-DWGD), a parte mais confiável; 2026 é preliminar (ERA5-Land calibrado) e ainda pode receber correções; <span data-banco="antes">os próximos dias são previsão (GFS) e erram mais quanto mais distantes.</span><span data-banco="depois" hidden>os últimos dias de dezembro de 2026 podem aparecer como previsão (GFS) até chegar a reanálise.</span></p></div>
       <label class="consentimento" style="align-items:center"><input type="checkbox" id="previsao"><span><b>Incluir a previsão do tempo</b><br><span class="muted" id="t-prev">Vai até o último dia da previsão (15 dias à frente); a data final fica de fora.</span></span></label>
       <div class="secao">
         <span class="rotulo">Resolução</span>
@@ -596,7 +597,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
           <i style="background:#c9cfcc"></i><i style="background:#f0b8a4"></i><i style="background:#e58a6c"></i><i style="background:#cf5a3c"></i><i style="background:#a8321d"></i>
         </div>
         <div class="escala-leg" aria-hidden="true"><span>La Niña muito forte</span><span>Neutro</span><span>El Niño muito forte</span></div>
-        <p class="ajuda">Todo arquivo traz, em cada dia, as colunas do El Niño / La Niña (índice RONI do CPC/NOAA). Com um fenômeno escolhido, o arquivo traz só os meses do passado em que ele ocorreu; os dias de previsão entram sempre.</p>
+        <p class="ajuda">Todo arquivo traz, em cada dia, as colunas do El Niño / La Niña (índice RONI do CPC/NOAA). Com um fenômeno escolhido, o arquivo traz só os meses do passado em que ele ocorreu; <span data-banco="antes">os dias de previsão entram sempre.</span><span data-banco="depois" hidden>dias que ainda estiverem como previsão, no fim de 2026, entram sempre.</span></p>
       </div>
     </section>
 
@@ -659,7 +660,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
       <ul>
         <li><b>1961–2025:</b> BR-DWGD (Xavier et al., 2022), complementado pelo ERA5-Land (Muñoz-Sabater et al., 2021).</li>
         <li><b>2026:</b> ERA5-Land (Muñoz-Sabater et al., 2021), calibrado pelo SAB.</li>
-        <li><b>Previsão (até 15 dias):</b> GFS (NOAA/NCEP).</li>
+        <li><b><span data-banco="antes">Previsão (até 15 dias)</span><span data-banco="depois" hidden>Fim de 2026, até chegar a reanálise</span>:</b> GFS (NOAA/NCEP).</li>
         <li><b>El Niño / La Niña:</b> Índice Oceânico Niño Relativo, RONI (CPC/NOAA; L’Heureux et al., 2024).</li>
       </ul>
     </div>
@@ -671,7 +672,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
       <h2 class="metodo-tit" id="metodo-tit">Metodologia e fontes</h2>
       <div class="metodo-grade">
         <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-camadas"/></svg><b>Bases de dados</b></div>
-          <p>1961–2025: BR-DWGD (Xavier et al., 2022), complementado pelo ERA5-Land (Muñoz-Sabater et al., 2021), em grade de 0,1°. 2026: ERA5-Land calibrado pelo SAB. Próximos dias: previsão do GFS (NOAA/NCEP).</p></div>
+          <p>1961–2025: BR-DWGD (Xavier et al., 2022), complementado pelo ERA5-Land (Muñoz-Sabater et al., 2021), em grade de 0,1°. 2026: ERA5-Land calibrado pelo SAB<span data-banco="antes">. Próximos dias: previsão do GFS (NOAA/NCEP).</span><span data-banco="depois" hidden>; os últimos dias de dezembro podem ser previsão do GFS (NOAA/NCEP) até chegar a reanálise.</span></p></div>
         <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><b>Climatologia</b></div>
           <p>Média de 1961–2025 (65 anos) nos mesmos dias do ano, ponto a ponto. Não é a normal climatológica da OMM, que usa 30 anos.</p></div>
         <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-poligono"/></svg><b>Regiões e anomalia</b></div>
@@ -679,7 +680,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
         <div class="metodo-item"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-termo"/></svg><b>El Niño / La Niña</b></div>
           <p>Índice Oceânico Niño Relativo, RONI (CPC/NOAA; L’Heureux et al., 2024), com as classes do CPC: fraco a partir de ±0,5 °C, moderado de ±1,0, forte de ±1,5 e muito forte de ±2,0 °C. Média de El Niño forte (composto): média, nos mesmos dias do ano, dos anos de 1961–2025 com RONI ≥ +1,5 °C no mês central do período; mostra o que costuma acontecer num El Niño forte.</p></div>
         <div class="metodo-item gee"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-lupa"/></svg><b>Dados no Google Earth Engine</b></div>
-          <p>A grade diária completa do SAB (0,1°, de 1961 até a previsão) está no Google Earth Engine, no asset <code>projects/clima-492922/assets/SAB_V1</code>. <a href="https://code.earthengine.google.com/?asset=projects/clima-492922/assets/SAB_V1" target="_blank" rel="noopener">Abrir no Earth Engine</a>. Abrir no Earth Engine pede uma conta Google cadastrada no Earth Engine (gratuita para uso acadêmico e não comercial); sem conta, use o <a href="https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab" target="_blank" rel="noopener">painel interativo</a>. Para citar: DOI <a href="https://doi.org/10.5281/zenodo.24022219" target="_blank" rel="noopener">10.5281/zenodo.24022219</a>.</p></div>
+          <p>A grade diária completa do SAB (0,1°, de 1961 <span data-banco="antes">até a previsão</span><span data-banco="depois" hidden>a 2026</span>) está no Google Earth Engine, no asset <code>projects/clima-492922/assets/SAB_V1</code>. <a href="https://code.earthengine.google.com/?asset=projects/clima-492922/assets/SAB_V1" target="_blank" rel="noopener">Abrir no Earth Engine</a>. Abrir no Earth Engine pede uma conta Google cadastrada no Earth Engine (gratuita para uso acadêmico e não comercial); sem conta, use o <a href="https://clima-492922.projects.earthengine.app/view/adao-alves-rodrigues-junior-sab" target="_blank" rel="noopener">painel interativo</a>. Para citar: DOI <a href="https://doi.org/10.5281/zenodo.24022219" target="_blank" rel="noopener">10.5281/zenodo.24022219</a>.</p></div>
         <div class="metodo-item validacao"><div class="guia-cab"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><b>Validação</b></div>
           <div class="val-rolar"><table class="val val-unica"><colgroup><col style="width:17%"><col style="width:16%"><col style="width:17%"><col style="width:18%"><col style="width:13%"><col></colgroup>
             <thead><tr><th>Variável</th><th>1961–2025, diário</th><th>1961–2025, mensal</th><th>2026 com a V1.7</th><th>2026 com a V1.8</th><th>Referência</th></tr></thead>
@@ -699,7 +700,7 @@ footer b { font-family: var(--f-titulo); font-weight: 650; font-size: 1rem; colo
               <tr><th scope="row">Umidade volumétrica do solo 0–100 cm</th><td>—</td><td>r anom. 0,70</td><td>—</td><td>—</td><td>TerraClimate (modelo)</td></tr>
               <tr><th scope="row">Temperatura de superfície (folha) e do solo</th><td>—</td><td>r anom. 0,80</td><td>Nível: −0,8 °C (GLDAS) e +1,6 °C (MODIS)</td><td>—</td><td>Satélite MODIS (mede em outro horário)</td></tr>
               <tr><th scope="row">Amplitude térmica, precipitação efetiva, transpiração e déficit hídrico</th><td colspan="5">Seguem as variáveis de onde são calculadas.</td></tr>
-              <tr><th scope="row">Previsão de 1 a 15 dias</th><td colspan="5">Em conferência desde 22/11/2026 (D8): os números entram aqui quando houver dias suficientes.</td></tr>
+              <tr data-banco="antes"><th scope="row">Previsão de 1 a 15 dias</th><td colspan="5">Em conferência desde 22/11/2026 (D8): os números entram aqui quando houver dias suficientes.</td></tr>
             </tbody>
           </table></div>
           <p>Em 1961–2025 as estações do INMET entram na base BR-DWGD, então a comparação mostra o melhor caso; 2026 é a comparação independente. A V1.8, correção de 2026 gravada em 04/12/2026 (métricas de 03/12/2026), leva a precipitação de 116,7 para 123,6 mm/mês contra 124,4 mm/mês das estações automáticas do INMET (viés de −6,2% para −0,6%), o vento a 2 m de 1,37 para 1,27 m/s contra 1,14 m/s (+21,0% para +11,3%), a evapotranspiração de referência de 4,19 para 4,15 mm/dia contra 4,01 mm/dia (+4,5% para +3,4%) e o escoamento de 154,7 para 208,5 mm contra 247,6 mm (−37,5% para −15,8%; KGE de 0,21 para 0,43). Em 12/12/2026 foi gravada a V1.9, a versão em uso; a tabela ainda não traz os números dela. Viés: SAB − referência; r: correlação (1 = acompanha perfeitamente); r anom.: correlação sem o ciclo do ano; KGE: índice de Kling-Gupta para rios (1 = perfeito). Detalhes: <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d23/RESULTADOS.md" target="_blank" rel="noopener">estações do INMET (D23)</a> · <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/resultados_d23/BASES.md" target="_blank" rel="noopener">outras bases</a> · <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/registro/VALORES_ATUAIS_E_V18.md" target="_blank" rel="noopener">2026 e V1.8</a> · <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/registro/ESTATISTICAS.md" target="_blank" rel="noopener">estatísticas completas</a> · <a href="https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/registro/VALIDACOES_SAB.md" target="_blank" rel="noopener">inventário com a origem de cada número</a>.</p></div>
@@ -738,6 +739,7 @@ var SEM_PREVISAO = HOJE_BRASILIA > FIM_BANCO;
     caixa.closest('label')].forEach(function (e) { e.hidden = true; });
   caixa.checked = false;
   document.getElementById('data-fim').disabled = false;
+  document.querySelector('.numeros').classList.add('tres');
 })();
 // mapa da capa: alterna entre precipitação, temperatura máxima e mínima do ar (médias 1961–2025 do SAB, 0,1°) e,
 // quando o resumo diário carrega do GitHub, mostra também a anomalia dos últimos 30 dias e dos próximos dias.
@@ -992,7 +994,7 @@ var SEM_PREVISAO = HOJE_BRASILIA > FIM_BANCO;
       h += '<small>* Média de El Niño forte (composto): média de ' + E.anos.join(', ').replace(/, (\d+)$/, ' e $1') + ', anos com RONI ≥ +1,5 °C em '
         + MESX[(E.mes_central || 1) - 1] + ' (mês central do período).</small>';
     }
-    h += '<small>' + (prev ? '' : 'Os dias depois de ' + dm(J.fim) + ' ainda são previsão. ')
+    h += '<small>' + (prev || SEM_PREVISAO ? '' : 'Os dias depois de ' + dm(J.fim) + ' ainda são previsão. ')
       + 'Dados de 2026 preliminares' + (prev ? '; a previsão erra mais.' : '.') + '</small>';
     caixa.innerHTML = h;
     caixa.hidden = false;

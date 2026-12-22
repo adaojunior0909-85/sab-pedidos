@@ -1,3 +1,4 @@
+// [2026.12.22c] Textos de 2027 nas demais partes da página, escritos antes da mudança.
 // [2026.12.22] Aviso da previsão, opção F-1 ("pode" do responsável de 22/12/2026 15:28:10 UTC): o banco vai só até
 // 31/12/2026. Testa o Codigo.gs (montarCodigo_) e a página Formulario.html (já montada), antes e depois da virada de
 // 01/01/2027 no horário de Brasília. Rodar: node teste_aviso_2027.js
@@ -140,6 +141,34 @@ const visivel = (el) => { for (; el; el = el.parentElement) if (el.hidden) retur
     confere(s === sub, nome + ': subtítulo: ' + s);
     confere(e === etapa, nome + ': etapa 2: ' + e);
   }
+  // [2026.12.22c] "pode" de 22/12/2026 23:03 UTC (com a confirmação "pode"): frases que citavam previsão, a partir de 01/01/2027
+  console.log('[textos de 2027 nas demais partes da página]');
+  const visto = (el) => Array.from(el.childNodes).map((n) => n.nodeType === 3 ? n.textContent
+    : (n.nodeType !== 1 || n.hidden || /^(SCRIPT|STYLE|TEMPLATE)$/.test(n.tagName) ? '' : visto(n))).join('');
+  const TROCAS = [
+    ['1', 'os próximos dias são previsão (GFS) e erram mais quanto mais distantes', 'ainda pode receber correções; os últimos dias de dezembro de 2026 podem aparecer como previsão (GFS) até chegar a reanálise.'],
+    ['2', 'os dias de previsão entram sempre', 'em que ele ocorreu; dias que ainda estiverem como previsão, no fim de 2026, entram sempre.'],
+    ['3', 'Previsão (até 15 dias): GFS (NOAA/NCEP).', 'Fim de 2026, até chegar a reanálise: GFS (NOAA/NCEP).'],
+    ['4', 'calibrado pelo SAB. Próximos dias: previsão do GFS (NOAA/NCEP).', 'calibrado pelo SAB; os últimos dias de dezembro podem ser previsão do GFS (NOAA/NCEP) até chegar a reanálise.'],
+    ['5', 'de 1961 até a previsão) está no Google Earth Engine', '(0,1°, de 1961 a 2026) está no Google Earth Engine'],
+    ['6', 'Previsão de 1 a 15 dias', null],
+    ['7', 'ainda são previsão', null]];
+  for (const p of [d22, d31, j01]) {
+    p.d.querySelector('.mapa-periodo[data-p="ultimos30"]').click();
+  }
+  await new Promise((ok) => setTimeout(ok, 100));
+  for (const [nome, p, depois] of [['22/12', d22, false], ['31/12 23h30', d31, false], ['01/01 00h30', j01, true]]) {
+    const t = visto(p.d.body).replace(/\s+/g, ' ');
+    confere(t.indexOf('Total dos últimos 30 dias') !== -1, nome + ': tabela dos últimos 30 dias desenhada');
+    for (const [n, velho, novo] of TROCAS) {
+      confere((t.indexOf(velho) !== -1) === !depois, nome + ': (' + n + ') texto antigo ' + (depois ? 'some' : 'aparece'));
+      if (novo) confere((t.indexOf(novo) !== -1) === depois, nome + ': (' + n + ') texto novo ' + (depois ? 'aparece' : 'escondido'));
+    }
+    confere(p.d.querySelector('.numeros').classList.contains('tres') === depois, nome + ': (8) faixa em ' + (depois ? '3' : '4') + ' colunas');
+    confere(p.erros.length === 0, nome + ': sem erro no script: ' + p.erros.join('; '));
+  }
+  confere(/\.numeros\.tres\s*\{\s*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);\s*\}/.test(html),
+    '(8) regra de 3 colunas (mais forte que a de 2 colunas do celular)');
   console.log('[textos das versões]');
   const txt = d22.d.body.textContent;
   confere(!/versão em uso \(V1\.7\)/.test(txt) && !/ainda não gravada/.test(txt) && !/ainda não tem a correção por região/.test(txt),
