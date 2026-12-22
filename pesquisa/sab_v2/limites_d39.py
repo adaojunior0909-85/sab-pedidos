@@ -10,7 +10,12 @@ pesquisa/resultados_d39/RASCUNHO_LIMITES_S3_D39.md:
   - conferência da conversão do vento para 2 m: VC-1, VC-4 e VS-1 (a conversão é a da escolha 7-1, eq. 47 da FAO-56);
   - interpolação: IDW e ADW como o autor, com GE-1, CH-1, MN-1, EV-1, ZD-1, MP-1, DN-1, CD-1, ME-1, PQ-1, DT-1 e o IDW
     com altitude nas temperaturas máxima e mínima do ar;
-  - regra de decisão: IN-2, IN-4, HF-1 e IH-1.
+  - regra de decisão: IN-2, IN-4, HF-1 e IH-1;
+  - [22/12/2026] satélite na precipitação: MS-1 (nota datada no fim do PROTOCOLO_D39; IN-8, HF-1) com a VZ-1 (a), pelo
+    "pode" de 22/12/2026 14:17:25 UTC, item (E); teste pesquisa/sab_v2/teste_satelite_ms1_d39.py. Chave
+    regras['decisão']['satélite'] = {'variável', 'método'} (não é a regras['satélite'] da PS-1/VZ-1 do satelite_d39); sem
+    ela, o satélite é comparado como concorrente comum. A ordem do empate é a de regras['concorrentes'] (§3, passo 5).
+    O encadeamento ainda não passa os marcados nem essa chave: é passo próprio.
 Mesmo `cadastro` e mesmo `regras` da IT-1; cada número e cada semente vêm do `regras`, nada embutido. O teste
 pesquisa/sab_v2/teste_limites_d39.py (SHA-256 3349bc18…, 31 casos, l.673) é o oráculo e o formato das entradas e das
 saídas segue o cabeçalho dele. Só a biblioteca padrão do Python. SEM Earth Engine, sem rede, sem gravar nada. Nenhuma
@@ -434,70 +439,148 @@ def interpolar(valores, pontos, metodo, parametros, regras):
 
 
 # ================================================================================================ decidir
-def decidir(erros, regras):
-    """Regra de decisão da troca da referência (IN-2, IN-4, HF-1 e IH-1; D37 l.200-208).
+def _ih1(dif, pos, casas, rd):
+    """IH-1: diferença mediana por estação, IC 95% e p por blocos de 2° (mesma semente em cada comparação)."""
+    rng = random.Random(rd['semente'])
+    alfa = 1.0 - rd['nível_do_ic']
+    um = rd['soma_no_numerador_e_no_denominador_do_p']
+    blocos = {}
+    for st in sorted(dif):                                                              # IH-1: blocos de 2°
+        la, lo = pos(st)
+        b = (_piso(la, casas, rd['bloco_graus']), _piso(lo, casas, rd['bloco_graus']))
+        blocos.setdefault(b, []).append(dif[st])
+    chaves = sorted(blocos)
+    obs = statistics.median([x for b in chaves for x in blocos[b]])
+    meds = []
+    for _ in range(rd['sorteios']):
+        ss = [rng.choice(chaves) for _b in chaves]
+        meds.append(statistics.median([x for b in ss for x in blocos[b]]))
+    n = len(meds)
+    acima = (sum(1 for x in meds if x >= 0) + um) / (n + um)
+    abaixo = (sum(1 for x in meds if x <= 0) + um) / (n + um)
+    p = min(1.0, 2.0 * min(acima, abaixo))
+    return {'diferença': obs, 'ic_inferior': _percentil(meds, alfa / 2), 'ic_superior': _percentil(meds, 1 - alfa / 2), 'p': p}
 
-    Saída: [{'variável', 'concorrente', 'diferença', 'ic_inferior', 'ic_superior', 'p', 'p_holm', 'veredito'}].
+
+def _satelite(regras, conc_por_var, marcados):
+    """(variável, método) do satélite (MS-1), ou (None, None) sem a chave; confere o uso."""
+    sat = regras['decisão'].get('satélite')
+    if sat is None:
+        if marcados is not None:
+            raise ValueError("marcados da VZ-1 sem a chave 'satélite' nas regras")
+        return None, None
+    var, met = sat['variável'], sat['método']
+    if marcados is None:
+        raise ValueError('satélite sem os estação × mês marcados da VZ-1 (lista vazia, se não houver)')
+    if not any(x['variável'] == var and x['nome'] == met for x in regras['concorrentes']):
+        raise ValueError(f'satélite {met} fora de regras["concorrentes"] da {var}')
+    for v, conc in conc_por_var.items():
+        if v != var and met in conc:
+            raise ValueError(f'{met} é o satélite e só vale na {var}: apareceu em {v}')
+    return var, met
+
+
+def _nucleo(conc_por_var, dif, pos, regras, marcados):
+    """A decisão, com a conta por estação vinda de fora: dif(var, a, b) = {estação: RMSE(a) − RMSE(b)} nos dias em comum
+    (sem os marcados da VZ-1 quando `a` é o satélite); pos(var, estação) = (latitude, longitude).
+
+    [22/12/2026] MS-1 (nota datada no fim do PROTOCOLO_D39): o satélite é comparado uma vez, com o método sem satélite de
+    menor diferença de RMSE no Brasil pela conta da IH-1 (a referência conta, com 0; vale mesmo sem ter passado; empate:
+    a referência e depois a ordem de regras['concorrentes']); entra só com o IC inteiro do lado bom e p de Holm < alfa;
+    a família da precipitação tem os concorrentes sem satélite contra a referência mais essa comparação; satélite sem
+    dia para comparar entra com p = 1; a comparação dele com a referência sai só como leitura.
     """
     rd = regras['decisão']
     casas = regras['dobras']['casas_decimais_da_coordenada']
+    var_sat, met_sat = _satelite(regras, conc_por_var, marcados)
+    vazio = {'diferença': None, 'ic_inferior': None, 'ic_superior': None, 'p': 1.0}
+    out = []
+    for var in sorted(conc_por_var):
+        def conta(a, b, var=var):
+            d = dif(var, a, b)
+            return _ih1(d, lambda st: pos(var, st), casas, rd) if d else None
+        satelite = var == var_sat
+        linhas, medianas = [], {}
+        for c in sorted(conc_por_var[var]):
+            if satelite and c == met_sat:
+                continue
+            r = conta(c, 'referência')
+            if r is None:  # [21/12/2026] escolha do responsável (17:03:32 UTC, item (2)): sem nenhum dia em comum
+                linhas.append({'variável': var, 'concorrente': c, **vazio,
+                               'aviso': 'sem nenhum dia em comum com a referência: entra na família de Holm com p = 1'})
+                continue
+            medianas[c] = r['diferença']
+            linhas.append({'variável': var, 'concorrente': c, **r})
+        leitura = None
+        if satelite:
+            ordem = [x['nome'] for x in regras['concorrentes'] if x['variável'] == var]
+            fora = [c for c in conc_por_var[var] if c != met_sat and c not in ordem]
+            if fora:
+                raise ValueError(f'concorrente fora de regras["concorrentes"]: {fora}')
+            adv, melhor = 'referência', 0.0
+            for c in ordem:
+                if c in medianas and medianas[c] < melhor:
+                    adv, melhor = c, medianas[c]
+            r = conta(met_sat, adv)
+            linha = {'variável': var, 'concorrente': met_sat, 'adversário': adv, **(r or vazio)}
+            if r is None:
+                linha['aviso'] = 'satélite sem nenhum dia para comparar: entra na família de Holm com p = 1'
+            linhas.append(linha)
+            leitura = {'variável': var, 'concorrente': met_sat, 'adversário': 'referência',
+                       **(conta(met_sat, 'referência') or vazio), 'p_holm': None, 'veredito': 'só leitura',
+                       'leitura': True}
+        ordem_p = sorted(range(len(linhas)), key=lambda i: linhas[i]['p'])                      # Holm na família HF-1
+        mx = 0.0
+        for j, i in enumerate(ordem_p):
+            mx = max(mx, min(1.0, (len(linhas) - j) * linhas[i]['p']))
+            linhas[i]['p_holm'] = mx
+        for x in linhas:
+            troca = x['ic_superior'] is not None and x['ic_superior'] < 0 and x['p_holm'] < rd['alfa_do_holm']
+            x['veredito'] = 'troca' if troca else ('sem troca' if 'adversário' in x else 'referência')
+        out += linhas
+        if leitura:
+            out.append(leitura)
+    return out
+
+
+def decidir(erros, regras, marcados=None):
+    """Regra de decisão da troca da referência (IN-2, IN-4, HF-1, IH-1 e MS-1; D37 l.200-208).
+
+    Saída: [{'variável', 'concorrente', 'diferença', 'ic_inferior', 'ic_superior', 'p', 'p_holm', 'veredito'}].
+    Com regras['decisão']['satélite'] = {'variável', 'método'}: `marcados` = [(estação, (ano, mês))] da VZ-1, que saem das
+    linhas do satélite; a linha dele leva 'adversário' e veredito 'troca' ou 'sem troca', e a comparação com a referência
+    vem numa linha a mais com 'leitura': True (fora da família).
+    """
+    registros = [e for e in _registros(erros) if not _vazio(e['erro'])]                 # [21/12/2026] par ausente
+    conc_por_var = {}
+    for e in registros:
+        conc = conc_por_var.setdefault(e['variável'], set())
+        if e['método'] != 'referência':
+            conc.add(e['método'])
+    var_sat, met_sat = _satelite(regras, conc_por_var, marcados)
+    if met_sat is not None:
+        from satelite_d39 import tira_marcados  # VZ-1; importado aqui para o módulo carregar pelo caminho (teste_nan, -I)
+        do_sat = [e for e in registros if e['variável'] == var_sat and e['método'] == met_sat]
+        registros = [e for e in registros if not (e['variável'] == var_sat and e['método'] == met_sat)]
+        registros += tira_marcados(do_sat, marcados)['linhas']
     serie, pos = {}, {}
-    for e in _registros(erros):
-        if _vazio(e['erro']):                                                         # [21/12/2026] par ausente
-            continue
+    for e in registros:
         k = (e['variável'], e['método'], e['estação'])
         serie.setdefault(k, {})[e['data']] = float(e['erro'])
         pos[(e['variável'], e['estação'])] = (e['latitude'], e['longitude'])
 
     def rmse(xs):                                                                               # IN-2: RMSE
         return math.sqrt(sum(x * x for x in xs) / len(xs))
-    variaveis = sorted({k[0] for k in serie})
-    out = []
-    alfa = 1.0 - rd['nível_do_ic']
-    um = rd['soma_no_numerador_e_no_denominador_do_p']
-    for var in variaveis:
-        conc = sorted({k[1] for k in serie if k[0] == var and k[1] != 'referência'})
-        linhas = []
-        for c in conc:
-            rng = random.Random(rd['semente'])
-            dif = {}
-            for (v, mt, st), sc in serie.items():
-                sr = serie.get((var, 'referência', st))
-                if v != var or mt != c or not sr:
-                    continue
-                dias = [d for d in sc if d in sr]                                               # D39 l.186: mesmos dias
-                if dias:
-                    dif[st] = rmse([sc[d] for d in dias]) - rmse([sr[d] for d in dias])
-            if not dif:     # [21/12/2026] escolha do responsável (17:03:32 UTC, item (2)): sem nenhum dia em comum
-                linhas.append({'variável': var, 'concorrente': c, 'diferença': None, 'ic_inferior': None,
-                               'ic_superior': None, 'p': 1.0,
-                               'aviso': 'sem nenhum dia em comum com a referência: entra na família de Holm com p = 1'})
+
+    def dif(var, a, b):
+        out = {}
+        for (v, mt, st), sa in serie.items():
+            sb = serie.get((var, b, st))
+            if v != var or mt != a or not sb:
                 continue
-            blocos = {}
-            for st in sorted(dif):                                                              # IH-1: blocos de 2°
-                la, lo = pos[(var, st)]
-                b = (_piso(la, casas, rd['bloco_graus']), _piso(lo, casas, rd['bloco_graus']))
-                blocos.setdefault(b, []).append(dif[st])
-            chaves = sorted(blocos)
-            obs = statistics.median([x for b in chaves for x in blocos[b]])
-            meds = []
-            for _ in range(rd['sorteios']):
-                ss = [rng.choice(chaves) for _b in chaves]
-                meds.append(statistics.median([x for b in ss for x in blocos[b]]))
-            n = len(meds)
-            acima = (sum(1 for x in meds if x >= 0) + um) / (n + um)
-            abaixo = (sum(1 for x in meds if x <= 0) + um) / (n + um)
-            p = min(1.0, 2.0 * min(acima, abaixo))
-            linhas.append({'variável': var, 'concorrente': c, 'diferença': obs,
-                           'ic_inferior': _percentil(meds, alfa / 2), 'ic_superior': _percentil(meds, 1 - alfa / 2),
-                           'p': p})
-        ordem = sorted(range(len(linhas)), key=lambda i: linhas[i]['p'])                        # Holm na família HF-1
-        mx = 0.0
-        for j, i in enumerate(ordem):
-            mx = max(mx, min(1.0, (len(linhas) - j) * linhas[i]['p']))
-            linhas[i]['p_holm'] = mx
-        for x in linhas:
-            x['veredito'] = 'troca' if (x['ic_superior'] is not None and x['ic_superior'] < 0
-                                        and x['p_holm'] < rd['alfa_do_holm']) else 'referência'
-        out += linhas
-    return out
+            dias = [d for d in sa if d in sb]                                                  # D39 l.186: mesmos dias
+            if dias:
+                out[st] = rmse([sa[d] for d in dias]) - rmse([sb[d] for d in dias])
+        return out
+
+    return _nucleo(conc_por_var, dif, lambda var, st: pos[(var, st)], regras, marcados)
