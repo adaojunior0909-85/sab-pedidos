@@ -876,3 +876,12 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ Apontado, sem escolha: os períodos do §4 não estão fixados neste protocolo; fixar antes da rodada.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: uma só troca por variável (IN-4, 4-A)
+**Autorização do responsável** (22/12/2026, 15:30:17 UTC, 12h30 de Brasília): "IN-4, uma só troca por variável, opção 4-A. Decido: no D39, se mais de um concorrente sem satélite passar pela IN-2, entra na grade o de maior queda do RMSE no Brasil, medida pela estatística da IH-1 (l.611); no empate, a ordem do §3, passo 5. A família da HF-1 não muda. A rede guardada segue como conferência independente, sem mudar a escolha. O satélite segue a regra própria dele, que decido à parte." e "Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário. O código vem depois, com "pode" próprio e teste antes. Sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou).
+
+- A regra do satélite é a MS-1, desta mesma data. Custo declarado: o ganho do escolhido sai um pouco otimista; a rede guardada é a conferência da escolha do método, com a ressalva da E1-A (ela já decidiu as camadas).
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
