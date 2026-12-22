@@ -12,6 +12,11 @@
 # Sementes SÓ DE TESTE. Sem Earth Engine, sem rede, sem dado real; grava só em pasta temporária, que apaga.
 #
 # Rodar: cd / && python3 -I -B <caminho>/pesquisa/sab_v2/teste_leitura_volume_d39.py  (saída 0 só se tudo passar)
+#
+# [22/12/2026, nota datada] Casos R1 a R5 acrescentados pelo "pode" do responsável de 22/12/2026 23:14:11 UTC ("Código da OM-1
+# e da COD-1 (estações repetidas do GHCN-Daily)"), ANTES do código (regra 5). As regras novas entram nas regras de teste pelo
+# T.regras_leitura_com() (REGRAS_LEITURA do teste_leitura_d39.py). O gabarito continua o montar(): a estação do GHCN-Daily e a
+# que fica (INMET ou ANA) caem em partes diferentes, e a tabela 'repetidas_do_ghcnd' tem de sair igual.
 import copy
 import gzip
 import json
@@ -158,10 +163,10 @@ def _npz_curto():
     return b.getvalue()
 
 
-def com_ghcnd(raiz, inv, **mais):
+def com_ghcnd(raiz, inv, linhas=(), **mais):
     cam = T.ghcnd_stations(raiz, [T.linha_ghcnd('BR000047002', -25.4, -52.0, 812.5)]
                            + [T.linha_ghcnd(f'BR0000{i:05d}', -5.0 - i, -45.0 - i / 9, -999.9 if i == 2 else 30.0 * i)
-                              for i in range(7)])
+                              for i in range(7)] + list(linhas))
     rl = T.regras_leitura_com(inv, **mais)
     rl['cadastros_fora_da_lista'][T.GHCN_D] = {'caminho': cam, 'sha256': T.sha(cam)}
     return rl
@@ -234,6 +239,89 @@ def parte_iguais():
         shutil.rmtree(raiz)
 
 
+# [22/12/2026] OM-1 e COD-1: (estação do GHCN-Daily, latitude, longitude, número da OMM). 83001 e 83002 são convencionais do
+# INMET do grande() (a 83003 só tem o arquivo mensal); 2000001, 2000005 e 2000004 são postos dele (o 2000004, sem inventário).
+REPETIDAS = [('BRM00083001', -30.6, -53.25, '83001'), ('BR0D5-0001A', -29.0, -53.25, '83002'), ('BR0D5-0002A', -29.0, -53.0, '83003'),
+             ('BR002000001', -11.2, -41.8, ''), ('BR002000004', -12.0, -43.0, ''), ('BR002000005', -11.7, -43.2, '83997'),
+             ('BR002000009', -12.0, -44.0, '')]
+PARES = [('BR002000001', 'COD-1', '2000001'), ('BR002000004', 'COD-1', '2000004'), ('BR002000005', 'OM-1', '83997'),
+         ('BR002000005', 'COD-1', '2000005'), ('BR0D5-0001A', 'OM-1', '83002'), ('BRM00083001', 'OM-1', '83001')]
+
+
+def repetidas(raiz, lista, inv, **mais):
+    for ident, *_ in REPETIDAS:
+        T.acrescenta(raiz, lista, 'GHCN-Daily', f'ghcnd/{ident}.csv.gz', T.ghcnd_csv(ident, T.SERIE_REP))
+    return com_ghcnd(raiz, inv, [T.linha_ghcnd(i, la, lo, 100.0, wmo=w) for i, la, lo, w in REPETIDAS],
+                     **{'tolerância_da_troca_de_metadado': {'distância_km': 1.0, 'altitude_m': 10.0}, **mais})
+
+
+def parte_repetidas():
+    raiz, lista, inv = T.preparar()
+    try:
+        grande(raiz, lista, inv)
+        rl = repetidas(raiz, lista, inv)
+
+        def tabela(s):
+            got = [(x['estação'], x['regra'], x['estação_do_par']) for x in s['repetidas_do_ghcnd']]
+            sem = [x['estação'] for x in s['repetidas_do_ghcnd'] if x['distância_km'] is None]
+            if got != PARES or sem != ['BR002000004']:
+                return f'{got}; sem distância: {sem}'
+            dias = {e: {v for (d, v) in T.linhas_de(s, e)} for e, *_ in REPETIDAS}
+            esp = {e: set() if e in ('BRM00083001', 'BR002000005') else {T.TX, T.TN} for e, *_ in REPETIDAS}
+            esp['BR0D5-0001A'], esp['BR0D5-0002A'], esp['BR002000009'] = {T.P}, {T.P, T.TX, T.TN}, {T.P, T.TX, T.TN}
+            return None if dias == esp else f'{dias}'
+        confere('R1 OM-1 e COD-1: a estação e o par em partes diferentes; a mesma tabela e as mesmas linhas', lista, raiz, rl, exige=tabela)
+        emb = copy.deepcopy(lista)
+        random.Random(SEMENTE).shuffle(emb)
+        confere('R2 o mesmo com a lista noutra ordem', emb, raiz, rl, exige=tabela)
+        rl2 = copy.deepcopy(rl)
+        rl2['cadastros_fora_da_lista'][T.GHCN_D]['sha256'] = '1' * 64
+        confere('R3 ghcnd-stations.txt recusado, com "registrar": só a COD-1, sem distância', lista, raiz, rl2, ao_divergir='registrar',
+                exige=lambda s: None if [(x['estação'], x['regra'], x['distância_km']) for x in s['repetidas_do_ghcnd']]
+                == [(e, r, None) for e, r, _ in PARES if r == 'COD-1'] else str(s['repetidas_do_ghcnd']))
+
+        def junta():
+            import leitura_volume_d39 as V
+            so = [l for l in lista if l['arquivo'] in ('ghcnd/BRM00083001.csv.gz', T.BDMEP)]
+            ps = [V._le_parte((q, raiz, rl, T.REGRAS, 'parar', REF.repetidas_do_ghcnd(so, raiz, rl))) for q in V.dividir(so)]
+            g = next(q for q in ps if q['repetidas_do_ghcnd'])
+            if g['séries'] or g['cadastro']:
+                return 'a estação que perdeu tudo ficou nas séries ou no cadastro'
+            try:
+                V.juntar([g, g], T.REGRAS)
+            except ValueError:
+                return None
+            return 'a mesma estação repetida em duas partes passou'
+        tenta('R4 a mesma estação repetida em duas partes, sem nenhuma série: ValueError, sem escolher', junta)
+
+        def rodada():
+            import encadeamento_d39 as E
+            import encadeamento_volume_d39 as EV
+            import leitura_volume_d39 as V
+            import teste_encadeamento_volume_d39 as TE
+            r = copy.deepcopy(TE.REGRAS)
+            r['tamanho_mínimo']['dias_mínimos_no_ano'] = {365: 3, 366: 3}
+            r['concorrentes'][2]['método'], r['concorrentes'][3]['método'] = 'IDW', 'ADW'
+            a, b = REF.montar(lista, raiz, rl, regras=r), V.ler(lista, raiz, rl, regras=r, arquivos_por_parte=3, processos=2)
+            for x in (a, b):
+                x['coordenadas'] = [{'estação': c['estação'], 'rede': c['rede'], 'dentro_do_brasil': True, 'distância_à_divisa_km': 0.0}
+                                    for c in x['cadastro']]
+                x['guardada'] = {'guardados': [{'estações': ['2000002']}]}
+            esp, obt = E.fase1(a, r), EV.fase1(b, r, processos=2)
+            p = TE.diferenca(esp, TE.em_linhas(obt))
+            if p or esp['estado'] != 'completo':
+                return p or esp['parada']
+            usadas = {(c['rede'], c['estação'], v) for c in b['cadastro'] for v in c['dias_com_valor_por_ano']}
+            for e, v in (('BRM00083001', None), ('BR002000005', None), ('BR002000001', T.P)):
+                if any(k[1] == e and v in (None, k[2]) for k in list(b['séries']) + list(usadas)):
+                    return f'{e} ainda entra'
+            fora = ('BRM00083001', 'BR002000005')
+            return next((f'{e} aparece na etapa {n}' for n, et in obt['etapas'].items() for e in fora if e in repr(et)), None)
+        tenta('R5 da leitura por partes até a decisão: a estação que saiu não é vizinha nem par, e a rodada não para', rodada)
+    finally:
+        shutil.rmtree(raiz)
+
+
 def parte_tabela():
     def f():
         import leitura_volume_d39 as V
@@ -285,6 +373,7 @@ def parte_tabela():
 def main():
     parte_tabela()
     parte_iguais()
+    parte_repetidas()
     print(f'RESULTADO: {"PASSOU" if not RUINS else f"NÃO PASSOU: {len(RUINS)} caso(s)"}')
     return 1 if RUINS else 0
 

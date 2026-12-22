@@ -93,6 +93,21 @@
 # 'trocas_de_metadado_menores' do cadastro (por isso o CAD-1 ganhou essa chave na lista das colunas; o resto dele não
 # muda). Esperado à mão: 1° de latitude = 111,195 km com o raio de 6.371,0 km. Depois da revisão do decisor-sab (sem ❌),
 # entraram a longitude no MET-1 e no MET-3 e o par 6,10 → 16,10 m no MET-2; o código já passava e não mudou por causa deles.
+#
+# [22/12/2026, nota datada] Casos REP-1 a REP-16 acrescentados pelo "pode" do responsável de 22/12/2026 23:14:11 UTC:
+# "Código da OM-1 e da COD-1 (estações repetidas do GHCN-Daily)", ANTES do código (regra 5). Fontes: as notas datadas de
+# 22/12/2026 da OM-1 (nº 281) e da COD-1 (nº 313) no fim do PROTOCOLO_D39. OM-1: a estação do GHCN-Daily com o número da
+# OMM (posições 81-85 do ghcnd-stations.txt) igual ao código de uma convencional do INMET perde a temperatura máxima e a
+# mínima do ar inteiras e a precipitação inteira, se o código dela termina com o número, ou só os valores com a marca de
+# fonte S, se não termina. COD-1: a estação com o código (`BR00` e 7 algarismos, ou `BR0000` e 5, sem os zeros à
+# esquerda) de um posto convencional da ANA com série na lista perde a precipitação inteira. As duas valem a qualquer
+# distância. O que sai não entra no diário; cada par sai na chave nova 'repetidas_do_ghcnd' da saída do montar(), com a
+# distância e os dias retirados por variável e ano. As duas escolhas entram pelo regras_leitura
+# ('ghcnd_mesmo_número_da_OMM' e 'ghcnd_mesmo_código_da_ANA'), como as da q_flag e da m_flag; por isso o REGRAS_LEITURA
+# abaixo ganhou as duas chaves (sem elas, o GHCN-Daily não é lido), sem mudar o que os casos de antes cobram. Depois do
+# código, entraram mais conferências na REP-6 (`BR011036003`), na REP-8 (a marca diferente em dois arquivos e os dias de antes
+# de 1961), na REP-9 (uma chave só em "manter") e na REP-13 (o posto sem inventário e a falta do raio da Terra), cada uma vista
+# falhar com um erro posto de propósito no código.
 import copy
 import csv
 import gzip
@@ -156,6 +171,8 @@ REGRAS_LEITURA = {
     'passo_da_ficha': {},
     'ghcnd_q_flag': 'descartar',
     'ghcnd_m_flag': 'descartar',             # [21/12/2026] item (d), ❌4: SÓ DE TESTE
+    'ghcnd_mesmo_número_da_OMM': 'retirar',  # [22/12/2026] OM-1 e COD-1: sem as duas chaves, o GHCN-Daily não é lido; nenhum
+    'ghcnd_mesmo_código_da_ANA': 'retirar',  # dos casos de antes tem estação repetida, e o que eles cobram não muda
 }
 
 
@@ -1330,6 +1347,301 @@ def met5():
         ts = DS.deslocamento(di, s['cadastro'], {'raio_da_terra_km': 6371.0,
                                                  'deslocamento': DS.regras_deslocamento_registradas()})['trechos']
         confere(len(ts) == n, f'altitude {alt}: {ts}')
+
+
+# ------------------------------------------------------------------------------------------------ [22/12/2026] OM-1 e COD-1
+REGRAS_DUP = {'duplicatas': {'distância_máxima_km': 1.0, 'dias_em_comum_mínimo': 365, 'fração_de_idênticos_mínima': 0.99,
+                        'r_mínimo_só_precipitação': 0.99,
+                        'tolerância_de_idêntico': {P: 0.05, TX: 0.05, TN: 0.05, UR: 0.5, VT: 0.05},
+                        'folga_de_arredondamento': 1e-6, 'texto_da_operadora_INMET': 'INMET',
+                        'pares_da_escolha_3': [], 'redes_do_INMET': [INMET_C, INMET_A],
+                        'redes_da_ANA': [ANA_C, ANA_T], 'redes_do_GHCN': [GHCN_D, 'GHCNh'],
+                        'faixas_informativas_km': [5.0, 10.0], 'fator_para_MJ_m2_d': {'kJ m-2': 0.001, 'MJ m-2': 1.0}},
+         'raio_da_terra_km': 6371.0, 'horas_mínimas_do_dia': 22}
+
+
+# A convencional do INMET dos arquivos sintéticos é a 83997 (-30,5; -53,25); o posto da ANA com série, o 1036003
+# (-25,5; -52,1). 1° de latitude = 111,195 km com o raio de 6.371,0 km.
+def ghcnd_csv(ident, linhas):
+    """linhas: (data AAAAMMDD, elemento, valor em décimos, marca de fonte[, m_flag, q_flag])."""
+    return gzip.compress(''.join(f'{ident},{d},{e},{v},{(x + ["", ""])[0]},{(x + ["", ""])[1]},{s},\n'
+                                 for d, e, v, s, *x in linhas).encode('utf-8'), mtime=0)
+
+
+def le_repetidas(series, estacoes, postos=(), nomes_ghcnd=None, prepara=None, sem_estacoes=False, **mais):
+    """series {ID: linhas}; estacoes [(ID, lat, lon, número da OMM)]; postos [(código, lat, lon)] da ANA com série na lista.
+    Devolve a saída do montar()."""
+    raiz, lista, inv = preparar()
+    try:
+        n = date(2026, 12, 31).toordinal() - date(1961, 1, 1).toordinal() + 1
+        for cod, lat, lon in postos:
+            val = np.full(n, -1, np.int16)
+            val[:3] = [10, 20, 30]
+            b = io.BytesIO()
+            np.savez_compressed(b, val=val, st=np.ones(n, np.int8))
+            acrescenta(raiz, lista, 'ANA Hidroweb (pluviômetros)', f'd17/postos/{cod}.npz', b.getvalue())
+            with open(inv, 'a', encoding='utf-8') as f:
+                f.write(f'{cod},BAHIA,Nordeste,{lat},{lon},ANA,ANA,1970,,True,1,1\n')
+        for ident, linhas in series.items():
+            acrescenta(raiz, lista, 'GHCN-Daily', f'ghcnd/{ident}.csv.gz', ghcnd_csv(ident, linhas))
+        rl = regras_leitura_com(inv, **mais)
+        if not sem_estacoes:
+            cam = ghcnd_stations(raiz, [linha_ghcnd(i, la, lo, 100.0, nome='X', wmo=w) for i, la, lo, w in estacoes])
+            rl['cadastros_fora_da_lista'][GHCN_D] = {'caminho': cam, 'sha256': sha(cam)}
+        kw = (prepara(raiz, lista, rl) if prepara else None) or {}
+        import leitura_d39 as L
+        return L.montar(lista, raiz, rl, **{'regras': REGRAS, **kw})
+    finally:
+        shutil.rmtree(raiz)
+
+
+def linhas_de(s, ident):
+    return {(l['data'].isoformat(), l['variável']): round(l['valor'], 6) for l in s['diario'] if l['estação'] == ident}
+
+
+def repetida(s, ident, regra):
+    x = [r for r in s['repetidas_do_ghcnd'] if r['estação'] == ident and r['regra'] == regra]
+    confere(len(x) == 1, f'{ident} {regra}: {len(x)} linha(s) em {s["repetidas_do_ghcnd"]}')
+    return x[0]
+
+
+def do_cadastro(s, ident):
+    return [c for c in s['cadastro'] if c['estação'] == ident]
+
+
+SERIE_REP = [('19800101', 'PRCP', 11, 'I'), ('19800102', 'PRCP', 12, 'S'), ('19810103', 'PRCP', 13, 'S'), ('19810104', 'PRCP', 14, 'I'),
+             ('19800101', 'TMAX', 301, 'I'), ('19800102', 'TMAX', 302, 'S'), ('19810101', 'TMIN', 101, 'I'), ('19810102', 'TMIN', 102, 'S')]
+
+
+@caso('REP-1 (OM-1) código terminado com o número da OMM de uma convencional do INMET: saem a precipitação e as temperaturas '
+      'inteiras, com qualquer marca de fonte; a estação sai do cadastro e fica na tabela, com o par, a distância e os dias por '
+      'variável e ano; o código OMM do cadastro segue vazio  [22/12/2026]')
+def rep1():
+    s = le_repetidas({'BRM00083997': SERIE_REP}, [('BRM00083997', -30.5 + 5 / 111.19492664455873, -53.25, '83997')])
+    confere(linhas_de(s, 'BRM00083997') == {}, f'{linhas_de(s, "BRM00083997")}')
+    confere(do_cadastro(s, 'BRM00083997') == [], 'a estação sem nenhum dia ficou no cadastro')
+    x = repetida(s, 'BRM00083997', 'OM-1')
+    confere(set(x) == {'estação', 'rede', 'latitude', 'longitude', 'regra', 'rede_do_par', 'estação_do_par', 'distância_km',
+                       'precipitação_que_sai', 'dias_retirados'}, f'colunas {sorted(x)}')
+    confere(x['rede'] == GHCN_D and x['rede_do_par'] == INMET_C and x['estação_do_par'] == '83997'
+            and x['precipitação_que_sai'] == 'inteira', f'{x}')
+    confere(perto(x['distância_km'], 5.0, 0.01), f'{x["distância_km"]}')             # a latitude do arquivo tem 4 casas
+    confere(x['dias_retirados'] == {P: {1980: 2, 1981: 2}, TX: {1980: 2}, TN: {1981: 2}}, f'{x["dias_retirados"]}')
+    confere(len(s['repetidas_do_ghcnd']) == 1, f'{s["repetidas_do_ghcnd"]}')
+    confere(all(c['código_OMM'] == '' for c in s['cadastro']), 'código OMM preenchido')
+    confere(any('OM-1' in a and '1 estação' in a and '8 dia' in a for a in s['avisos']), f'sem o aviso da contagem: {s["avisos"]}')
+    confere(linhas_de(s, 'BR000047002'), 'a outra estação do GHCN-Daily sumiu')
+
+
+@caso('REP-2 (OM-1) código que não termina com o número: saem as temperaturas inteiras e só a precipitação com a marca S; a de '
+      'outra fonte fica igual, a estação fica no cadastro e os dias por ano são os que restaram  [22/12/2026]')
+def rep2():
+    s = le_repetidas({'BR0D5-0001A': SERIE_REP}, [('BR0D5-0001A', -30.6, -53.25, '83997')])
+    confere(linhas_de(s, 'BR0D5-0001A') == {('1980-01-01', P): 1.1, ('1981-01-04', P): 1.4}, f'{linhas_de(s, "BR0D5-0001A")}')
+    c = do_cadastro(s, 'BR0D5-0001A')
+    confere(len(c) == 1 and c[0]['dias_com_valor_por_ano'] == {P: {1980: 1, 1981: 1}} and c[0]['código_OMM'] == '', f'{c}')
+    x = repetida(s, 'BR0D5-0001A', 'OM-1')
+    confere(x['precipitação_que_sai'] == 'marca de fonte S', f'{x}')
+    confere(x['dias_retirados'] == {P: {1980: 1, 1981: 1}, TX: {1980: 2}, TN: {1981: 2}}, f'{x["dias_retirados"]}')
+
+
+@caso('REP-3 a distância não muda o resultado: a 0,5 km, a 5 km e a 200 km saem os mesmos dias, nas duas regras  [22/12/2026]')
+def rep3():
+    for km in (0.5, 5.0, 200.0):
+        g = km / 111.19492664455873
+        s = le_repetidas({'BRM00083997': SERIE_REP, 'BR001036003': SERIE_REP},
+                         [('BRM00083997', -30.5 + g, -53.25, '83997'), ('BR001036003', -25.5 + g, -52.1, '')])
+        confere(linhas_de(s, 'BRM00083997') == {}, f'{km} km: OM-1')
+        confere(set(v for _d, v in linhas_de(s, 'BR001036003')) == {TX, TN}, f'{km} km: COD-1')
+        for i, r in (('BRM00083997', 'OM-1'), ('BR001036003', 'COD-1')):
+            confere(perto(repetida(s, i, r)['distância_km'], km, 0.01), f'{km} km: {repetida(s, i, r)}')
+
+
+@caso('REP-4 (OM-1) número da OMM vazio, de uma estação que não é convencional do INMET ou só de uma automática: nada sai e '
+      'nenhum par é registrado  [22/12/2026]')
+def rep4():
+    ids = [('BR0D5-0002A', ''), ('BRM00082000', '82000'), ('BR0D5-0003A', 'A001')]
+    s = le_repetidas({i: SERIE_REP for i, _w in ids}, [(i, -30.5, -53.25, w) for i, w in ids])
+    for i, _w in ids:
+        confere(len(linhas_de(s, i)) == 8, f'{i}: {linhas_de(s, i)}')
+    confere(s['repetidas_do_ghcnd'] == [], f'{s["repetidas_do_ghcnd"]}')
+
+
+@caso('REP-5 (COD-1) código de um posto da ANA com série na lista, com 7 e com 5 algarismos: a precipitação sai inteira, as '
+      'temperaturas ficam com a coordenada do GHCN-Daily, e o par sai na tabela  [22/12/2026]')
+def rep5():
+    s = le_repetidas({'BR001036003': SERIE_REP, 'BR000048001': SERIE_REP},
+                     [('BR001036003', -25.6, -52.1, ''), ('BR000048001', -0.5, -48.0, '')], postos=[('48001', -0.6, -48.0)])
+    for i, posto, lat in (('BR001036003', '1036003', -25.6), ('BR000048001', '48001', -0.5)):
+        confere(linhas_de(s, i) == {('1980-01-01', TX): 30.1, ('1980-01-02', TX): 30.2, ('1981-01-01', TN): 10.1,
+                                    ('1981-01-02', TN): 10.2}, f'{i}: {linhas_de(s, i)}')
+        c = do_cadastro(s, i)
+        confere(len(c) == 1 and perto(c[0]['latitude'], lat) and set(c[0]['dias_com_valor_por_ano']) == {TX, TN}, f'{c}')
+        x = repetida(s, i, 'COD-1')
+        confere(x['rede_do_par'] == ANA_C and x['estação_do_par'] == posto and x['precipitação_que_sai'] == 'inteira'
+                and x['dias_retirados'] == {P: {1980: 2, 1981: 2}} and perto(x['distância_km'], 11.119, 0.01), f'{x}')
+    confere(linhas_de(s, '1036003') and linhas_de(s, '48001'), 'a série da ANA sumiu')
+
+
+@caso('REP-6 (COD-1) código no inventário da ANA sem série na lista, código com letra, `BR0` e 8 algarismos ou só com zeros: nada '
+      'sai e nenhum par é registrado  [22/12/2026]')
+def rep6():
+    ids = ['BR001036004', 'BR0D1036003', 'BR011036005', 'BR011036003', 'BR000000000']
+    s = le_repetidas({i: SERIE_REP for i in ids}, [(i, -25.5, -52.1, '') for i in ids],
+                     postos=[('11036005', -25.5, -52.1), ('0000000', -25.5, -52.1)])
+    for i in ids:
+        confere(len(linhas_de(s, i)) == 8, f'{i}: {linhas_de(s, i)}')
+    confere(s['repetidas_do_ghcnd'] == [], f'{s["repetidas_do_ghcnd"]}')
+
+
+@caso('REP-7 as duas regras na mesma estação: a OM-1 leva as temperaturas e a marca S, e a COD-1, o resto da precipitação; cada '
+      'dia retirado conta uma vez só  [22/12/2026]')
+def rep7():
+    s = le_repetidas({'BR001036003': SERIE_REP}, [('BR001036003', -25.6, -52.1, '83997')])
+    confere(linhas_de(s, 'BR001036003') == {} and do_cadastro(s, 'BR001036003') == [], f'{linhas_de(s, "BR001036003")}')
+    confere(repetida(s, 'BR001036003', 'OM-1')['dias_retirados'] == {P: {1980: 1, 1981: 1}, TX: {1980: 2}, TN: {1981: 2}},
+            f'{s["repetidas_do_ghcnd"]}')
+    confere(repetida(s, 'BR001036003', 'COD-1')['dias_retirados'] == {P: {1980: 1, 1981: 1}}, f'{s["repetidas_do_ghcnd"]}')
+
+
+@caso('REP-8 o valor que já não entra (q_flag, m_flag, -9999) não conta como retirado; o par sem nada retirado também sai na '
+      'tabela; o mesmo dia em dois arquivos conta uma vez  [22/12/2026]')
+def rep8():
+    ruins = [('19800101', 'PRCP', 11, 'S', 'P', ''), ('19800102', 'PRCP', 12, 'S', '', 'G'), ('19800103', 'PRCP', -9999, 'S'),
+             ('19800104', 'PRCP', 14, 'I')]
+    s = le_repetidas({'BR0D5-0001A': ruins}, [('BR0D5-0001A', -30.6, -53.25, '83997')])
+    confere(repetida(s, 'BR0D5-0001A', 'OM-1')['dias_retirados'] == {}, f'{s["repetidas_do_ghcnd"]}')
+    confere(linhas_de(s, 'BR0D5-0001A') == {('1980-01-04', P): 1.4}, f'{linhas_de(s, "BR0D5-0001A")}')
+
+    def outra_pasta(raiz, lista, rl):
+        os.makedirs(os.path.join(raiz, 'outra'))
+        acrescenta(raiz, lista, 'GHCN-Daily', 'outra/BR001036003.csv.gz',
+                   ghcnd_csv('BR001036003', SERIE_REP + [('19820101', 'PRCP', 9, 'I')]))
+    s = le_repetidas({'BR001036003': SERIE_REP}, [('BR001036003', -25.6, -52.1, '')], prepara=outra_pasta)
+    confere(repetida(s, 'BR001036003', 'COD-1')['dias_retirados'] == {P: {1980: 2, 1981: 2, 1982: 1}}, f'{s["repetidas_do_ghcnd"]}')
+
+    def outra_marca(raiz, lista, rl):                         # as duas regras: o dia com a marca S num arquivo é da OM-1
+        os.makedirs(os.path.join(raiz, 'outra'))
+        acrescenta(raiz, lista, 'GHCN-Daily', 'outra/BR001036003.csv.gz', ghcnd_csv('BR001036003', [('19800102', 'PRCP', 12, 'I')]))
+    s = le_repetidas({'BR001036003': SERIE_REP}, [('BR001036003', -25.6, -52.1, '83997')], prepara=outra_marca)
+    confere([repetida(s, 'BR001036003', x)['dias_retirados'][P] for x in ('OM-1', 'COD-1')] == [{1980: 1, 1981: 1}] * 2,
+            f'{s["repetidas_do_ghcnd"]}')
+    s = le_repetidas({'BR001036003': [('19591231', 'PRCP', 5, 'I'), ('19601231', 'PRCP', 6, 'I')] + SERIE_REP},
+                     [('BR001036003', -25.6, -52.1, '')])                                 # os dias de antes de 1961 também saem
+    confere(repetida(s, 'BR001036003', 'COD-1')['dias_retirados'] == {P: {1959: 1, 1960: 1, 1980: 2, 1981: 2}}
+            and set(v for _d, v in linhas_de(s, 'BR001036003')) == {TX, TN}, f'{s["repetidas_do_ghcnd"]}')
+
+
+@caso('REP-9 com as duas escolhas em "manter" nada sai; com uma só, sai só o da outra; em "retirar", todas as outras séries, linhas do cadastro, vento medido e '
+      'insolação saem iguais, valor por valor  [22/12/2026]')
+def rep9():
+    ent = ({'BRM00083997': SERIE_REP, 'BR001036003': SERIE_REP, 'BR0D5-0002A': SERIE_REP},
+           [('BRM00083997', -30.4, -53.25, '83997'), ('BR001036003', -25.6, -52.1, ''), ('BR0D5-0002A', -20.0, -45.0, '')])
+    a = le_repetidas(*ent, **{'ghcnd_mesmo_número_da_OMM': 'manter', 'ghcnd_mesmo_código_da_ANA': 'manter'})
+    b = le_repetidas(*ent)
+    confere(all(len(linhas_de(a, i)) == 8 for i in ent[0]) and a['repetidas_do_ghcnd'] == [], '"manter" tirou alguma linha')
+    fora = ('BRM00083997', 'BR001036003')
+    for k in ('diario', 'cadastro', 'vento_medido', 'insolação', 'janela_das_automáticas'):
+        x, y = ([l for l in s[k] if l['estação'] not in fora] for s in (a, b))
+        confere(x == y and x, f'{k} mudou nas outras estações')
+    for chave, fica, sai in (('ghcnd_mesmo_número_da_OMM', 'BRM00083997', 'BR001036003'),
+                             ('ghcnd_mesmo_código_da_ANA', 'BR001036003', 'BRM00083997')):
+        s = le_repetidas(*ent, **{chave: 'manter'})
+        confere(len(linhas_de(s, fica)) == 8 and [x['estação'] for x in s['repetidas_do_ghcnd']] == [sai]
+                and len(linhas_de(s, sai)) == (4 if sai == 'BR001036003' else 0), f'{chave}: {s["repetidas_do_ghcnd"]}')
+
+
+@caso('REP-10 sem uma das duas escolhas no regras_leitura, o GHCN-Daily não é lido e o ponto vai para dependem_de_escolha  '
+      '[22/12/2026]')
+def rep10():
+    for chave in ('ghcnd_mesmo_número_da_OMM', 'ghcnd_mesmo_código_da_ANA'):
+        s = le_repetidas({'BRM00083997': SERIE_REP}, [('BRM00083997', -30.4, -53.25, '83997')],
+                         prepara=lambda raiz, lista, rl: rl.pop(chave) and None)
+        confere(not any(l['rede'] == GHCN_D for l in s['diario']), f'leu o GHCN-Daily sem {chave}')
+        confere(any(chave in d['item'] for d in s['dependem_de_escolha']), f'{s["dependem_de_escolha"]}')
+        confere(any(chave in n['motivo'] for n in s['não_lidos']), f'{s["não_lidos"]}')
+
+
+@caso('REP-11 sem o ghcnd-stations.txt, ou com ele ou o ZIP das convencionais recusado pelo SHA-256: a série é lida como antes, a '
+      'OM-1 não é aplicada e o ponto vai para dependem_de_escolha; a COD-1, que só usa os códigos, vale  [22/12/2026]')
+def rep11():
+    def recusa_estacoes(raiz, lista, rl):
+        rl['cadastros_fora_da_lista'][GHCN_D]['sha256'] = '2' * 64
+        return {'ao_divergir': 'registrar'}
+
+    def recusa_zip(raiz, lista, rl):
+        next(l for l in lista if l['arquivo'] == BDMEP)['sha256'] = '3' * 64
+        return {'ao_divergir': 'registrar'}
+    for kw in ({'sem_estacoes': True}, {'prepara': recusa_estacoes}, {'prepara': recusa_zip}):
+        s = le_repetidas({'BRM00083997': SERIE_REP, 'BR001036003': SERIE_REP},
+                         [('BRM00083997', -30.4, -53.25, '83997'), ('BR001036003', -25.6, -52.1, '')], **kw)
+        confere(len(linhas_de(s, 'BRM00083997')) == 8, f'{kw}: {linhas_de(s, "BRM00083997")}')
+        confere(any('OM-1' in d['item'] and d['rede'] == GHCN_D for d in s['dependem_de_escolha']), f'{kw}: {s["dependem_de_escolha"]}')
+        confere([(x['estação'], x['regra']) for x in s['repetidas_do_ghcnd']] == [('BR001036003', 'COD-1')], f'{kw}: {s["repetidas_do_ghcnd"]}')
+        confere(set(v for _d, v in linhas_de(s, 'BR001036003')) == {TX, TN}, f'{kw}: {linhas_de(s, "BR001036003")}')
+
+
+@caso('REP-12 lista sem posto da ANA: a COD-1 não é aplicada e o ponto vai para dependem_de_escolha  [22/12/2026]')
+def rep12():
+    def sem_ana(raiz, lista, rl):
+        lista[:] = [l for l in lista if l['rede'] != 'ANA Hidroweb (pluviômetros)']
+    s = le_repetidas({'BR001036003': SERIE_REP}, [('BR001036003', -25.6, -52.1, '')], prepara=sem_ana)
+    confere(len(linhas_de(s, 'BR001036003')) == 8 and s['repetidas_do_ghcnd'] == [], f'{s["repetidas_do_ghcnd"]}')
+    confere(any('COD-1' in d['item'] and d['rede'] == GHCN_D for d in s['dependem_de_escolha']), f'{s["dependem_de_escolha"]}')
+
+
+@caso('REP-13 a série que devia ficar não foi lida (ZIP das convencionais com um CSV ruim; posto sem linha no inventário): sai um '
+      'aviso com o par, sem a distância; sem o raio da Terra no `regras`, a distância também sai vazia, com aviso  [22/12/2026]')
+def rep13():
+    def zip_ruim(raiz, lista, rl):
+        regrava(raiz, lista, BDMEP, zip_bytes([('dados_83997_D_x.csv', conv_csv()), ('dados_83998_D_x.csv', CSV_RUIM_BDMEP)]))
+    s = le_repetidas({'BRM00083997': SERIE_REP}, [('BRM00083997', -30.4, -53.25, '83997')], prepara=zip_ruim)
+    confere(repetida(s, 'BRM00083997', 'OM-1')['distância_km'] is None, f'{s["repetidas_do_ghcnd"]}')
+    confere(any('OM-1' in a and '83997' in a and 'BRM00083997' in a and 'fora do cadastro' in a for a in s['avisos']), f'{s["avisos"]}')
+
+    def sem_inventario(raiz, lista, rl):
+        acrescenta(raiz, lista, 'ANA Hidroweb (pluviômetros)', 'd17/postos/1036009.npz',
+                   open(os.path.join(raiz, 'd17/postos/1036003.npz'), 'rb').read())
+    s = le_repetidas({'BR001036009': SERIE_REP}, [('BR001036009', -25.6, -52.1, '')], prepara=sem_inventario)
+    x = repetida(s, 'BR001036009', 'COD-1')
+    confere(x['distância_km'] is None and x['dias_retirados'] == {P: {1980: 2, 1981: 2}}, f'{x}')
+    confere(any('COD-1' in a and 'BR001036009' in a and 'fora do cadastro' in a for a in s['avisos']), f'{s["avisos"]}')
+    s = le_repetidas({'BRM00083997': SERIE_REP}, [('BRM00083997', -30.4, -53.25, '83997')], prepara=lambda *a: {'regras': None})
+    confere(repetida(s, 'BRM00083997', 'OM-1')['distância_km'] is None and any('OM-1' in a and 'raio da Terra' in a for a in s['avisos']),
+            f'{s["avisos"]}')
+
+
+@caso('REP-14 regras_leitura_registradas() traz as duas escolhas em "retirar" (nº 281 e nº 313)  [22/12/2026]')
+def rep14():
+    import leitura_d39 as L
+    r = L.regras_leitura_registradas()
+    confere(r['ghcnd_mesmo_número_da_OMM'] == 'retirar' and r['ghcnd_mesmo_código_da_ANA'] == 'retirar', f'{r}')
+
+
+@caso('REP-16 estação repetida com uma linha sem o campo da marca de fonte: o arquivo não é lido (formato inesperado), sem adivinhar '
+      'a fonte; na estação sem repetição, a linha vale como antes  [22/12/2026]')
+def rep16():
+    curta = gzip.compress(b'BR0D5-0001A,19800101,PRCP,11,,\n', mtime=0)
+
+    def troca(raiz, lista, rl):
+        for i in ('BR0D5-0001A', 'BR0D5-0002A'):
+            regrava(raiz, lista, f'ghcnd/{i}.csv.gz', gzip.compress(gzip.decompress(curta).replace(b'BR0D5-0001A', i.encode()), mtime=0))
+    s = le_repetidas({'BR0D5-0001A': SERIE_REP, 'BR0D5-0002A': SERIE_REP},
+                     [('BR0D5-0001A', -30.6, -53.25, '83997'), ('BR0D5-0002A', -30.6, -53.25, '')], prepara=troca)
+    confere([n['arquivo'] for n in s['não_lidos'] if 'marca de fonte' in n['motivo']] == ['ghcnd/BR0D5-0001A.csv.gz'], f'{s["não_lidos"]}')
+    confere(linhas_de(s, 'BR0D5-0001A') == {} and linhas_de(s, 'BR0D5-0002A') == {('1980-01-01', P): 1.1}, 'linhas')
+
+
+@caso('REP-15 a saída entra em duplicatas() sem o par repetido: a mesma série no GHCN-Daily e no posto da ANA a 5 km não é '
+      'comparada nem retirada de novo, e o que sai não aparece no pareamento  [22/12/2026]')
+def rep15():
+    import duplicatas_d39 as D
+    s = le_repetidas({'BR001036003': SERIE_REP, 'BRM00083997': SERIE_REP},
+                     [('BR001036003', -25.5, -52.1, ''), ('BRM00083997', -30.5, -53.25, '83997')])
+    out = D.duplicatas(s['diario'], s['cadastro'], s['fichas'], s['vento_medido'], REGRAS_DUP)
+    pares = [p for p in out['pareamento'] if any(str(v) in ('BR001036003', 'BRM00083997') for v in p.values())
+             and p.get('variável', P) == P]
+    confere(out['séries_retiradas'] == [] and pares == [], f'{out["séries_retiradas"]} {pares}')
 
 
 def main():

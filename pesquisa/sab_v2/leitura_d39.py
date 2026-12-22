@@ -46,6 +46,13 @@ encadeamento_d39.py. Casos JAN-1 a JAN-3 do teste, escritos antes.
 [22/12/2026, nota datada] Pelo "pode" do responsável de 22/12/2026 11:16:35 UTC, item (29): o montar() aceita `tabela` (onde as
 linhas ficam) e a região saiu para _regiao_do_cadastro(), para o leitura_volume_d39.py; sem `tabela`, nada muda.
 
+[22/12/2026, nota datada] Estações repetidas do GHCN-Daily, pelo "pode" do responsável de 22/12/2026 23:14:11 UTC ("Código da
+OM-1 e da COD-1 (estações repetidas do GHCN-Daily)"): "tira do GHCN-Daily, na leitura e antes das duplicatas, o que as notas
+da OM-1 e da COD-1 no PROTOCOLO_D39 mandam tirar, e registra cada par com a distância e os dias retirados". Casos REP-1 a
+REP-16 do teste_leitura_d39.py e R1 a R5 do teste_leitura_volume_d39.py, escritos antes. As duas regras estão abaixo, em
+"Regras seguidas"; entram pelo regras_leitura, como o q_flag, e estão em regras_leitura_registradas(). O duplicatas_d39.py não
+muda.
+
 O que faz (montar):
   1. recebe a lista congelada (ler_lista: pesquisa/resultados_d39/LISTA_CONGELADA_FASE1_D39.csv.gz; FONTES.md §5;
      D39 l.263-265) e a pasta onde cada arquivo está como raiz/<coluna arquivo>;
@@ -78,6 +85,10 @@ Saída (dicionário):
                   metadado da estação; None se não houver).
   'insolação'     estação, rede, data, insolação_h: a insolação das convencionais do INMET, na data nominal (matéria-
                   prima dos pares da AN-6; os pares não são montados aqui).
+  'repetidas_do_ghcnd' [22/12/2026] uma linha por estação do GHCN-Daily e regra (OM-1 ou COD-1), mesmo sem nada retirado e
+                  mesmo quando a estação perde tudo e sai do cadastro: estação, rede, latitude, longitude (as do GHCN-Daily),
+                  regra, rede_do_par, estação_do_par (a que fica), distância_km (None sem uma das coordenadas; vai para os
+                  avisos), precipitação_que_sai ('inteira' ou 'marca de fonte S') e dias_retirados {variável: {ano: dias}}.
   'lidos', 'recusados', 'não_lidos', 'dependem_de_escolha', 'avisos': o rastro de cada arquivo e de cada ponto.
 
 Regras seguidas (fonte entre parênteses):
@@ -113,10 +124,25 @@ Regras seguidas (fonte entre parênteses):
     altitude do ghcnd-stations.txt; sem o arquivo em cadastros_fora_da_lista, ou com o SHA-256 recusado, as séries
     ficam sem cadastro e o ponto vai para 'dependem_de_escolha' (como antes); estação sem linha, ou com latitude ou
     longitude ilegível, vai para os avisos e fica fora do cadastro.
+  - [22/12/2026] OM-1 (PROTOCOLO_D39, nota datada de 22/12/2026, nº 281; 'ghcnd_mesmo_número_da_OMM': 'retirar'): a estação do
+    GHCN-Daily com o número da OMM (posições 81-85 do ghcnd-stations.txt) igual ao código de uma convencional do INMET, a
+    qualquer distância, perde a temperatura máxima e a mínima do ar inteiras; a precipitação sai inteira se o código da
+    estação termina com o número e, se não termina, só nos valores com a marca de fonte S (7º campo da série).
+  - [22/12/2026] COD-1 (a mesma emenda, nota do nº 313; 'ghcnd_mesmo_código_da_ANA': 'retirar'): a estação do GHCN-Daily com o
+    código `BR00` e 7 algarismos (o que inclui `BR0000` e 5) que, sem os zeros à esquerda, é o de um posto convencional da ANA
+    com série na lista, também sem os zeros à esquerda, perde a precipitação inteira, a qualquer distância; as temperaturas não
+    mudam por ela. Nas estações das duas regras, a OM-1 vem primeiro e cada dia retirado conta uma vez.
+    Com 'manter', a regra não é aplicada; sem uma das duas chaves, a rede não é lida, como no q_flag. As duas saem antes de o
+    valor entrar no diário, isto é, antes das duplicatas; o que o q_flag, o m_flag ou o -9999 já tiravam não conta.
 
 Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
   ⚠ nome da rede no diário: vem do `regras_leitura` ('nome_da_rede'), nada embutido; os nomes dos testes são
     'INMET convencional', 'INMET automática', 'ANA convencional', 'ANA telemétrica', 'GHCN-Daily'.
+  ⚠ [22/12/2026] OM-1 e COD-1: os códigos das convencionais do INMET são os dos nomes dados_<código>_D_*.csv do ZIP, e os dos
+    postos, os dos nomes dos arquivos da lista (o par conta mesmo que a série que fica não seja lida; vai para os avisos). Sem o
+    ghcnd-stations.txt ou sem o ZIP (ausente ou recusado pelo SHA-256), a OM-1 não é aplicada; sem nenhum posto na lista, a
+    COD-1 não é aplicada; o ponto vai para 'dependem_de_escolha'. Linha sem o campo da marca de fonte numa estação repetida:
+    o arquivo não é lido.
   ⚠ linha repetida com valores diferentes nas séries diárias (dois arquivos para a mesma estação e dia): o dia sai sem
     valor, com aviso; nenhum dos dois é escolhido; com o mesmo valor, conta uma vez.
   ⚠ [21/12/2026] automáticas: a mesma hora em dois lugares (no mesmo arquivo ou em arquivos diferentes) com os mesmos
@@ -146,6 +172,7 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
     região sai pela RE-1, a estação com UF mais próxima) e a operadora também; o código OMM fica vazio mesmo com o WMO
     ID na coluna 81-85, pela escolha (11) como registrada ("código OMM e código ICAO vazios", 68f942a); usar o WMO ID
     é escolha do responsável. A altitude é a do arquivo (ELEVATION, m), sem conferir contra o modelo de relevo.
+    [22/12/2026: escolhido na OM-1, só para achar a estação repetida; o código OMM do cadastro segue vazio.]
   ⚠ [21/12/2026, item (6)] o rótulo no fim do intervalo (escolha (b), 9bfc88d) vale para todas as colunas lidas das
     automáticas: a escolha fala da "hora rotulada", sem separar variável; nas colunas sem "NA HORA ANT." (umidade
     relativa do ar e velocidade do vento horárias) o INMET não diz se o valor é da hora ou do instante. Na radiação
@@ -176,6 +203,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import sys
 import unicodedata
 import zipfile
@@ -246,6 +274,9 @@ _REGISTRADAS = {
     'ghcnd_m_flag': 'descartar',
     # [22/12/2026, item (28)] escolha (6-2) de 22/12/2026 11:16:35 UTC (PROTOCOLO_D39, nota datada de 22/12/2026, item 1)
     'tolerância_da_troca_de_metadado': {'distância_km': 1.0, 'altitude_m': 10.0},
+    # [22/12/2026] OM-1 (17:44:21 UTC, nº 281) e COD-1 (23:05:06 UTC, nº 313): notas datadas no fim do PROTOCOLO_D39
+    'ghcnd_mesmo_número_da_OMM': 'retirar',
+    'ghcnd_mesmo_código_da_ANA': 'retirar',
 }
 
 # [21/12/2026] Emenda da radiação solar das automáticas: horas que precisam de valor
@@ -254,7 +285,7 @@ HORAS_RAD_OBRIGATORIAS = tuple(range(10, 22))
 
 def regras_leitura_registradas():
     """Cópia nova das escolhas registradas do regras_leitura (nomes das redes, q_flag e m_flag; [22/12/2026] a tolerância
-    da troca de metadado). O chamador acrescenta 'altura_do_anemômetro_da_ficha_m', 'passo_da_ficha' e 'cadastros_fora_da_lista'."""
+    da troca de metadado, a OM-1 e a COD-1). O chamador acrescenta 'altura_do_anemômetro_da_ficha_m', 'passo_da_ficha' e 'cadastros_fora_da_lista'."""
     return json.loads(json.dumps(_REGISTRADAS))
 
 
@@ -352,6 +383,9 @@ class _Acumulador:
         self.leitores_rede = {}       # rede do diário -> leitor
         self.ana_t_lista = None       # cadastro das telemétricas (ana_lista.csv)
         self.estacoes = {}            # leitor -> {(rede, estação)} lidas (ANA e GHCN)
+        self.repetidas = {}           # o que repetidas_do_ghcnd() deu ([22/12/2026])
+        self.pares = {}               # (rede, estação do GHCN-Daily) -> [(regra, par)] ([22/12/2026])
+        self.retiradas = tabela()     # chave como a de self.dia -> posição da regra em REGRAS_DAS_REPETIDAS ([22/12/2026])
         self.avisos = []
         self.dependem = []
 
@@ -408,6 +442,125 @@ class _Acumulador:
                 return
         self.meta[k] = dados
         self.meta_fim[k] = fim
+
+
+# ------------------------------------------------------------------------------------------------ repetidas do GHCN-Daily
+# [22/12/2026] OM-1 e COD-1; regra: (chave do regras_leitura, rede da lista do par, o que é o par, para o aviso)
+REGRAS_DAS_REPETIDAS = {
+    'OM-1': ('ghcnd_mesmo_número_da_OMM', 'INMET convencionais', 'com o número da OMM de uma convencional do INMET'),
+    'COD-1': ('ghcnd_mesmo_código_da_ANA', 'ANA Hidroweb (pluviômetros)', 'com o código de um posto convencional da ANA'),
+}
+_CODIGO_DA_ANA = re.compile(r'BR00([0-9]{7})')
+_NOME_BDMEP = re.compile(r'dados_([^_]+)_D_.*\.csv', re.IGNORECASE)
+
+
+def repetidas_do_ghcnd(lista, raiz, regras_leitura):
+    """O que as duas regras precisam saber da lista inteira antes de ler o GHCN-Daily: 'número_da_OMM' {estação do GHCN-Daily:
+    número, igual ao código de uma convencional do INMET}, 'postos_da_ANA' {código sem os zeros à esquerda: código do posto com
+    série na lista} e 'dependem' [o que faltou]. Confere o SHA-256 do que abre; não lê nenhuma série."""
+    rl = regras_leitura or {}
+    nomes = rl.get('nome_da_rede') or {}
+    out = {'número_da_OMM': {}, 'postos_da_ANA': {}, 'dependem': []}
+    da_rede = {leitor: [l for l in lista if LEITORES.get(l['rede']) == leitor and l['rede'] in nomes]
+               for leitor in ('ghcn_daily', 'inmet_convencional', 'ana_convencional')}
+    if not da_rede['ghcn_daily']:
+        return out
+    if rl.get('ghcnd_mesmo_número_da_OMM') == 'retirar':
+        zips = [(os.path.join(raiz, l['arquivo']), l['sha256']) for l in da_rede['inmet_convencional']]
+        x = (rl.get('cadastros_fora_da_lista') or {}).get(nomes[da_rede['ghcn_daily'][0]['rede']])
+        estacoes = [(x['caminho'], x['sha256'])] if x else []
+        faltam = [nome for nome, arquivos in (('o ghcnd-stations.txt', estacoes), ('o ZIP das convencionais do INMET', zips))
+                  if not arquivos or not all(os.path.isfile(c) and sha256_arquivo(c) == str(s).strip().lower() for c, s in arquivos)]
+        if faltam:
+            out['dependem'].append(f'OM-1: sem {" e ".join(faltam)} (ausente ou recusado pelo SHA-256), as estações do GHCN-Daily com '
+                                   'o número da OMM de uma convencional do INMET não são conhecidas, e nada saiu por ela')
+        else:
+            convencionais = set()
+            for caminho, _s in zips:
+                with zipfile.ZipFile(caminho) as z:
+                    achados = (_NOME_BDMEP.fullmatch(os.path.basename(n)) for n in z.namelist())
+                    convencionais |= {m.group(1) for m in achados if m}
+            with open(estacoes[0][0], encoding='utf-8', errors='replace') as f:
+                for linha in f:
+                    if linha[80:85].strip() in convencionais:
+                        out['número_da_OMM'][linha[0:11].strip()] = linha[80:85].strip()
+    if rl.get('ghcnd_mesmo_código_da_ANA') == 'retirar':
+        for cod in sorted((os.path.basename(l['arquivo'])[:-4] for l in da_rede['ana_convencional']), reverse=True):
+            if cod.lstrip('0'):
+                out['postos_da_ANA'][cod.lstrip('0')] = cod
+        if not da_rede['ana_convencional']:
+            out['dependem'].append('COD-1: sem nenhum posto convencional da ANA na lista, as estações do GHCN-Daily com o código de '
+                                   'um deles não são conhecidas, e nada saiu por ela')
+    return out
+
+
+def _pares_da_repetida(est, repetidas):
+    """[(regra, código da estação que fica)] de uma estação do GHCN-Daily, a OM-1 primeiro."""
+    m = _CODIGO_DA_ANA.fullmatch(est)
+    pares = (('OM-1', repetidas['número_da_OMM'].get(est)),
+             ('COD-1', repetidas['postos_da_ANA'].get(m.group(1).lstrip('0')) if m else None))
+    return [(regra, par) for regra, par in pares if par]
+
+
+def _precipitacao_que_sai(regra, est, par):
+    return 'inteira' if regra == 'COD-1' or est.endswith(par) else 'marca de fonte S'
+
+
+def _regra_que_tira(pares, est, var, marca):
+    """A primeira regra que tira o valor, ou None."""
+    for regra, par in pares:
+        if var == P:
+            if _precipitacao_que_sai(regra, est, par) == 'inteira' or marca == 'S':
+                return regra
+        elif regra == 'OM-1' and var in (TX, TN):
+            return regra
+    return None
+
+
+def _tabela_das_repetidas(ac, nomes, fora):
+    """A chave 'repetidas_do_ghcnd' da saída, ainda sem a distância, que depende do cadastro das outras redes."""
+    dias = {}
+    for (est, rede, d, var), i in ac.retiradas.items():
+        x = dias.setdefault((rede, est, int(i)), {}).setdefault(var, {})
+        x[d.year] = x.get(d.year, 0) + 1
+    coord = {rede: _ghcnd_stations(fora[rede], {e for r, e in ac.pares if r == rede}, ac)
+             for rede in {r for r, _e in ac.pares} if rede in fora}
+    out = []
+    for (rede, est), pares in sorted(ac.pares.items(), key=lambda kv: _ordem(kv[0])):
+        lat, lon, _alt = coord.get(rede, {}).get(est, (None, None, None))
+        for regra, par in pares:
+            i = list(REGRAS_DAS_REPETIDAS).index(regra)
+            out.append({'estação': est, 'rede': rede, 'latitude': lat, 'longitude': lon, 'regra': regra,
+                        'rede_do_par': nomes[REGRAS_DAS_REPETIDAS[regra][1]], 'estação_do_par': par, 'distância_km': None,
+                        'precipitação_que_sai': _precipitacao_que_sai(regra, est, par),
+                        'dias_retirados': {v: dict(sorted(a.items())) for v, a in sorted(dias.get((rede, est, i), {}).items())}})
+    return out
+
+
+def _distancia_das_repetidas(repetidas, cadastro, raio, ac):
+    """Preenche a distância de cada par e põe a contagem nos avisos. Separada do montar() para a leitura por partes usar as
+    mesmas linhas depois de juntar, com o cadastro de todas as redes."""
+    from limites_d39 import _haversine
+    onde = {(c['rede'], c['estação']): (c['latitude'], c['longitude']) for c in cadastro}
+    for x in repetidas:
+        aqui, la = (x['latitude'], x['longitude']), onde.get((x['rede_do_par'], x['estação_do_par']))
+        if la is None:
+            ac.aviso(f'{x["regra"]}: {x["rede"]}:{x["estação"]} repete {x["rede_do_par"]}:{x["estação_do_par"]}, que está fora do '
+                     'cadastro lido; a distância sai vazia, e o que a regra tira saiu do mesmo jeito (⚠)')
+        elif raio is None or None in aqui + la:
+            ac.aviso(f'{x["regra"]}: sem o raio da Terra ou sem a coordenada de uma das duas estações, há par do GHCN-Daily sem a '
+                     'distância; o que a regra tira saiu do mesmo jeito (⚠)')
+        else:
+            x['distância_km'] = 0.0 if aqui == la else _haversine(aqui, la, raio)
+    for regra, (_chave, _rede, texto) in REGRAS_DAS_REPETIDAS.items():
+        dela = [x for x in repetidas if x['regra'] == regra]
+        dias = {}
+        for x in dela:
+            for var, anos in x['dias_retirados'].items():
+                dias[var] = dias.get(var, 0) + sum(anos.values())
+        if dela:
+            ac.aviso(f'{regra}: {len(dela)} {"estação" if len(dela) == 1 else "estações"} do GHCN-Daily {texto}; {sum(dias.values())} '
+                     f'dias retirados ({", ".join(f"{n} de {v}" for v, n in sorted(dias.items())) or "nenhum"})')
 
 
 # ------------------------------------------------------------------------------------------------ leitores
@@ -758,20 +911,35 @@ def _ghcn_daily(caminho, rede, ac):
     if pol_m not in ('manter', 'descartar'):
         raise DependeDeEscolha('ghcnd_m_flag: o que fazer com os valores com m_flag do GHCN-Daily (manter ou '
                                'descartar; por exemplo P, faltante presumido zero) não está fixado')
+    for regra, (chave, _rede, texto) in REGRAS_DAS_REPETIDAS.items():                 # [22/12/2026]
+        if ac.rl.get(chave) not in ('manter', 'retirar'):
+            raise DependeDeEscolha(f'{chave}: o que fazer com as estações do GHCN-Daily {texto} (manter ou retirar, {regra}) não está '
+                                   'fixado')
     elems = {'PRCP': P, 'TMAX': TX, 'TMIN': TN}
-    vals = []
+    vals, saem, pares = [], [], {}
     with gzip.open(caminho, 'rt', encoding='utf-8', newline='') as f:
         for x in csv.reader(f):
             if not x or x[0] == 'ID':
                 continue
             if len(x) < 6:
                 raise FormatoInesperado(f'linha com {len(x)} campos')
+            if x[0] not in pares:                                                     # [22/12/2026] OM-1 e COD-1
+                pares[x[0]] = _pares_da_repetida(x[0], ac.repetidas)
+            if pares[x[0]] and len(x) < 7:
+                raise FormatoInesperado('linha sem o campo da marca de fonte numa estação repetida (OM-1 e COD-1)')
             if x[2] not in elems:
                 continue
             v = _num(x[3])
             if v is None or (x[5].strip() and pol == 'descartar') or (x[4].strip() and pol_m == 'descartar'):
                 continue
+            regra = _regra_que_tira(pares[x[0]], x[0], elems[x[2]], x[6].strip()) if pares[x[0]] else None
+            if regra:
+                saem.append(((x[0], rede, _data(x[1]), elems[x[2]]), list(REGRAS_DAS_REPETIDAS).index(regra)))
+                continue
             vals.append((x[0], _data(x[1]), elems[x[2]], v / 10.0))
+    ac.pares.update({(rede, est): p for est, p in pares.items() if p})
+    for k, i in saem:                                                                 # cada dia conta uma vez, na primeira regra
+        ac.retiradas[k] = min(i, ac.retiradas.get(k, i))
     for est, d, var, v in vals:
         ac.add(est, rede, d, var, v)
         ac.estacoes.setdefault('ghcn_daily', set()).add((rede, est))
@@ -822,19 +990,22 @@ def _regiao_do_cadastro(cadastro, regras, ac):
         ac.depende('região do cadastro: sem regras["uf"] e regras["raio_da_terra_km"] (RE-1) a região fica vazia')
 
 
-def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', tabela=dict):
+def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', tabela=dict, repetidas=None):
     """Confere o SHA-256 e lê os arquivos da lista congelada que estão em `raiz` (raiz/<coluna arquivo>); monta as
     entradas. `regras_leitura` (o que o protocolo não fixa ou a ficha ainda não traz; vem do responsável):
       'nome_da_rede' {rede da lista: rede no diário}; 'altura_do_anemômetro_da_ficha_m' {rede: m} (VC-4);
       'passo_da_ficha' {(rede, variável): passo} (FI-1); 'ghcnd_q_flag' ('manter' ou 'descartar');
       'ghcnd_m_flag' ('manter' ou 'descartar'; [21/12/2026]);
       'tolerância_da_troca_de_metadado' {'distância_km', 'altitude_m'} (6-2; [22/12/2026]);
+      'ghcnd_mesmo_número_da_OMM' e 'ghcnd_mesmo_código_da_ANA' ('manter' ou 'retirar'; OM-1 e COD-1; [22/12/2026]);
       'cadastros_fora_da_lista' {rede: {'caminho', 'sha256'}} (inventário da Hidroweb; [21/12/2026] ghcnd-stations.txt
       do GHCN-Daily).
     `regras`: o da IT-1 (usa 'horas_mínimas_do_dia', 'raio_da_terra_km' e 'uf').
     `tabela`: [22/12/2026, item (29)] onde as linhas ficam enquanto são lidas: dict (a saída acima) ou a Tabela do
       leitura_volume_d39.py; com ela, 'diario', 'janela_das_automáticas', 'vento_medido' e 'insolação' saem como as próprias
-      tabelas, sem virar listas."""
+      tabelas, sem virar listas.
+    `repetidas`: [22/12/2026] só para a leitura por partes: o repetidas_do_ghcnd() da lista inteira, quando `lista` é uma parte;
+      a distância dos pares e a contagem nos avisos ficam para o juntar(), que tem o cadastro de todas as redes."""
     if ao_divergir not in ('parar', 'registrar'):
         raise ValueError("ao_divergir deve ser 'parar' ou 'registrar'")
     rl = regras_leitura or {}
@@ -877,6 +1048,10 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', tabela
             fora[rede] = x['caminho']
         else:
             ac.depende(f'cadastro de {rede}: o arquivo fora da lista foi recusado pelo SHA-256', rede)
+
+    ac.repetidas = repetidas_do_ghcnd(lista, raiz, rl) if repetidas is None else repetidas        # [22/12/2026] OM-1 e COD-1
+    for item in ac.repetidas['dependem']:
+        ac.depende(item, nomes['GHCN-Daily'])
 
     # (3) leitura
     for linha, cam in conferidos:
@@ -957,6 +1132,9 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', tabela
                          'guardada': None, 'dias_com_valor_por_ano': dias.get((rede, est), {}),
                          'altura_do_vento_m': m['altura_do_vento_m']})
     _regiao_do_cadastro(cadastro, regras, ac)
+    tabela_das_repetidas = _tabela_das_repetidas(ac, nomes, fora)                                 # [22/12/2026] OM-1 e COD-1
+    if repetidas is None:
+        _distancia_das_repetidas(tabela_das_repetidas, cadastro, ac.raio, ac)
 
     # (5) diário, fichas, vento medido, insolação
     if tabela is not dict:                                                     # [22/12/2026, item (29)]
@@ -989,5 +1167,6 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', tabela
     ac.depende('janela do dia de qc() (escolha 1) e deslocamento DS-1: etapa seguinte; a janela das automáticas sai em '
                "'janela_das_automáticas' (escolha (b), 9bfc88d); na ANA telemétrica o JSON já vem agregado por data")
     return {'diario': diario, 'janela_das_automáticas': janela, 'cadastro': cadastro, 'fichas': fichas, 'vento_medido': vento, 'insolação': insol,
+            'repetidas_do_ghcnd': tabela_das_repetidas,
             'lidos': lidos, 'recusados': recusados, 'não_lidos': nao_lidos, 'dependem_de_escolha': ac.dependem,
             'avisos': ac.avisos}

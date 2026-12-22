@@ -14,6 +14,11 @@ dicionários (parâmetro `tabela`). O que muda:
   3. juntar(): soma as partes, na ordem do montar() (rede, estação, variável, data), e refaz só o que depende do cadastro
      inteiro, a região (RE-1), pela mesma função do leitura_d39.py. A mesma estação em duas partes é ValueError.
 
+[22/12/2026, nota datada] OM-1 e COD-1 (estações repetidas do GHCN-Daily), pelo "pode" do responsável de 22/12/2026 23:14:11 UTC;
+casos R1 a R5 do teste, escritos antes. A estação do GHCN-Daily e a que fica (INMET ou ANA) caem em partes diferentes: ler() calcula
+uma vez, com a lista inteira, quais são (REF.repetidas_do_ghcnd) e passa a todas as partes, e juntar() soma a tabela
+'repetidas_do_ghcnd' e preenche a distância com o cadastro de todas as redes, pela mesma função do leitura_d39.py.
+
 Tabela: as linhas de uma estação e variável, em blocos de um ano: a presença (1 byte), o valor (8), o status (2) e as horas (2),
 com lugar para os 366 dias; uma série sem faltas ocupa cerca de 14 bytes por linha, contra 640 da leitura em listas (medida do
 ROTEIRO_FASE1_D39.md, §2).
@@ -160,8 +165,8 @@ def dividir(lista, arquivos_por_parte=300):
 
 
 def _le_parte(tarefa):
-    lista, raiz, regras_leitura, regras, ao_divergir = tarefa
-    s = REF.montar(lista, raiz, regras_leitura, regras=regras, ao_divergir=ao_divergir, tabela=Tabela)
+    lista, raiz, regras_leitura, regras, ao_divergir, repetidas = tarefa
+    s = REF.montar(lista, raiz, regras_leitura, regras=regras, ao_divergir=ao_divergir, tabela=Tabela, repetidas=repetidas)
     s['séries'] = s.pop('diario').series(K.Serie)
     s['janela_das_automáticas'] = s['janela_das_automáticas'].series(K.Serie)
     s['vento'] = s.pop('vento_medido').series(K.Vento)
@@ -206,8 +211,14 @@ def juntar(partes, regras=None):
             raise ValueError(f"cadastro: {a['rede']}:{a['estação']} está em duas partes")
     rastro = _Rastro(partes)
     REF._regiao_do_cadastro(cadastro, regras, rastro)                         # RE-1, com o cadastro de todas as redes
+    repetidas = [dict(x) for p in partes for x in p['repetidas_do_ghcnd']]    # [22/12/2026] OM-1 e COD-1
+    repetidas.sort(key=lambda x: REF._ordem((x['rede'], x['estação'], list(REF.REGRAS_DAS_REPETIDAS).index(x['regra']))))
+    for a, b in zip(repetidas, repetidas[1:]):
+        if (a['rede'], a['estação'], a['regra']) == (b['rede'], b['estação'], b['regra']):
+            raise ValueError(f"repetidas_do_ghcnd: {a['rede']}:{a['estação']} está em duas partes")
+    REF._distancia_das_repetidas(repetidas, cadastro, (regras or {}).get('raio_da_terra_km'), rastro)
     fichas = {(f['rede'], f['variável']): f for p in partes for f in p['fichas']}
-    out.update({'cadastro': cadastro, 'fichas': [fichas[k] for k in sorted(fichas, key=REF._ordem)],
+    out.update({'cadastro': cadastro, 'repetidas_do_ghcnd': repetidas, 'fichas': [fichas[k] for k in sorted(fichas, key=REF._ordem)],
                 'avisos': rastro.avisos, 'dependem_de_escolha': rastro.dependem})
     out['lidos'], out['não_lidos'] = ([x for p in partes for x in p[c]] for c in ('lidos', 'não_lidos'))
     out['recusados'] = []
@@ -219,7 +230,8 @@ def juntar(partes, regras=None):
 
 def ler(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', arquivos_por_parte=300, processos=1):
     """O leitura_d39.montar por partes; ver o cabeçalho."""
-    tarefas = [(p, raiz, regras_leitura, regras, ao_divergir) for p in dividir(lista, arquivos_por_parte) or [[]]]
+    repetidas = REF.repetidas_do_ghcnd(lista, raiz, regras_leitura)           # [22/12/2026] OM-1 e COD-1
+    tarefas = [(p, raiz, regras_leitura, regras, ao_divergir, repetidas) for p in dividir(lista, arquivos_por_parte) or [[]]]
     if processos <= 1:
         partes = [_le_parte(t) for t in tarefas]
     else:
