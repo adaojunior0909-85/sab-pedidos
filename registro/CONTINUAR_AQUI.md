@@ -3,7 +3,7 @@
 ## 🧭 PASSAGEM PARA OUTRA CONTA (21/12/2026, ~21h20 de Brasília): COMECE AQUI (este topo basta; o detalhe está em `registro/PASSAGEM_2026-12-21_NOITE.md`)
 **Tudo o que está abaixo desta seção é mais antigo e fica como histórico.** Pedido do responsável (21/12/2026, 23:52:24 UTC, 20h52 de Brasília): "Preciso que analise tudo que fizemos e atualize todo repositório para caso acabar o limite semanal eu possa continuar em outra conta, então audite tudo e atualize".
 
-**Onde estamos.** Ramo `validacoes-2`; último commit de trabalho antes desta passagem: `2d93875` (22/12 00:04:16 UTC, nº 231, de outra conversa: teste da virada do piloto e PR #56); o último do D39 antes dela é o `67f01fe` (21/12 23:55:48 UTC, nº 230). **Depois da passagem (22/12):** nº 233 (item (7)), nº 234 (artigos do BR-DWGD) e nº 235 (item (10)). Os mais novos saem de `git log -5 --oneline`. O SAB_V2 ainda não tem nenhum dado gravado. O código da fase 1 do D39 (grade própria das estações) está escrito e testado só com dados sintéticos; esse código não rodou com os dados reais (o controle parcial de 11/12 foi outro programa, em `pesquisa/resultados_d39/qc_2b2/`). Nada está rodando nem falhou na fila (`estado_sab.py`, 21/12 23:56 UTC; pendentes antigas: `d23b_refazer`, `k16`, `resolucao_modis`).
+**Onde estamos.** Ramo `validacoes-2`; último commit de trabalho antes desta passagem: `2d93875` (22/12 00:04:16 UTC, nº 231, de outra conversa: teste da virada do piloto e PR #56); o último do D39 antes dela é o `67f01fe` (21/12 23:55:48 UTC, nº 230). **Depois da passagem (22/12):** nº 233 (item (7)), nº 234 (artigos do BR-DWGD) e nº 235 a 236 (itens (10) a (11)). Os mais novos saem de `git log -5 --oneline`. O SAB_V2 ainda não tem nenhum dado gravado. O código da fase 1 do D39 (grade própria das estações) está escrito e testado só com dados sintéticos; esse código não rodou com os dados reais (o controle parcial de 11/12 foi outro programa, em `pesquisa/resultados_d39/qc_2b2/`). Nada está rodando nem falhou na fila (`estado_sab.py`, 21/12 23:56 UTC; pendentes antigas: `d23b_refazer`, `k16`, `resolucao_modis`).
 
 **Itens das mensagens dele de 21/12 (23:09:41, 23:18:49, 23:25:00, 23:25:54 e 23:41:05 UTC):**
 
@@ -16,7 +16,8 @@
 | artigos | Xavier et al. (2015), (2022) e suplemento no `FONTES.md` §8, sem os PDFs | no GitHub em 22/12 (nº 234) |
 | (8) (9) | opções da camada B na grade e do código OMM; pendências antigas | respondidos na passagem de 21/12, §4 e §5; as escolhas são dele |
 | (10) | célula do CHIRPS e das listas da VZ-1 (`pesquisa/colab/celula_chirps_vz1.py`) | no GitHub em 22/12 (nº 235); ele roda no Colab; pode parar no robots.txt do site |
-| (11) a (15) | cota do Earth Engine; altitude SRTM; roteiro da fase 1; adaptador do Earth Engine com trava; bloco único | escritos, commit a seguir |
+| (11) | célula da cota do Earth Engine (`pesquisa/colab/celula_cota_ee.py`) | no GitHub em 22/12 (nº 236); ele roda no Colab |
+| (12) a (15) | altitude SRTM; roteiro da fase 1; adaptador do Earth Engine com trava; bloco único | escritos, commit a seguir |
 | (16) | commit de (10) a (14), o adaptador com a trava ligada | depende dos itens acima |
 | (17) | conferir e gravar o sorteio no repositório, com o SHA-256, antes de qualquer comparação (RG-4) | espera ele rodar a célula do item (5) e colar o RESUMO |
 | (18) | esta passagem, a Parte 1 do diário e o bloco do que depende dele | feito agora; refazer no fim |
