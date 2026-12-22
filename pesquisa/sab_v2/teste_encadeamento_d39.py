@@ -22,6 +22,16 @@
 # [21/12/2026, nota datada] EN-9 acrescentado e EN-6 com a janela vazia depois da revisão do decisor-sab do item (6) (1
 # ❌: a MH-1, D39 l.397-399, só era aplicada no qc, depois do deslocamento, e o dia com menos de 22 horas entrava na
 # DS-1), ANTES da correção do código.
+# [22/12/2026, nota datada] EN-10 a EN-16 novos pelo "pode" do responsável de 22/12/2026 10:13:33 UTC, item (23)
+# ("Código, com teste antes: tirar da grade as gêmeas a até 1 km das guardadas (RG-6) e as 6 estações de teste"), ANTES
+# do código (regra 5). RG-6 (l.632: "nenhuma gêmea a ≤ 1 km de estação guardada fica na grade") e escolha (e) de 21/12
+# 23:41:05 UTC (5 estações de teste pela tabela das camadas, a 01547112 pelo código). O REGRAS e as entradas ganharam as
+# chaves novas; os casos EN-1 a EN-9 não mudaram no que conferem.
+# [22/12/2026, nota datada] EN-17 acrescentado depois da revisão do decisor-sab do item (23) (1 ❌: nenhum caso pegava a
+# volta da gêmea pela janela das automáticas); o código já passava e não mudou por causa dele.
+#   Chaves novas: regras['estações_de_teste'] = {'códigos': [(rede, código)], 'operadoras': {rede: [nomes]}};
+#   regras['rede_guardada']['distância_máxima_do_sítio_km'] e regras['raio_da_terra_km'] (as mesmas dos limites). Saída:
+#   etapas['estações_de_teste'] e etapas['gêmeas_da_guardada'].
 # Contrato (leitura declarada, ⚠): fase1(entradas, regras, etapas=None) com entradas = {'diario', 'cadastro',
 #   'fichas', 'vento_medido', 'janela_das_automáticas' (leitura_d39.py; no formato do 'diario'), 'coordenadas' [{'estação', 'rede', 'dentro_do_brasil', 'distância_à_divisa_km'}],
 #   'guardada' (no formato da saída de rede_guardada(): {'guardados': [{'estações': [...]}]})}; regras['concorrentes']
@@ -39,6 +49,9 @@ P, TX = 'precipitação', 'temperatura máxima do ar'
 D = date(2001, 1, 1)
 ORDEM = []
 REGRAS = {'horas_mínimas_do_dia': 22, 'tamanho_mínimo': {'ações_que_tiram_o_dia': ['reprovado', 'retirado']},
+          'estações_de_teste': {'códigos': [('ANA telemétrica', '01547112')],
+                                'operadoras': {'ANA telemétrica': ['Entidade_Teste']}},
+          'rede_guardada': {'distância_máxima_do_sítio_km': 1.0}, 'raio_da_terra_km': 6371.0,
           'concorrentes': [{'variável': P, 'nome': 'referência', 'método': 'IDW', 'candidatos': [{}]},
                            {'variável': P, 'nome': 'ADW', 'método': 'ADW', 'candidatos': [{}]}]}
 
@@ -260,6 +273,131 @@ def en9(M):
     s = M.fase1(ent, REGRAS, e)
     assert s['estado'] == 'completo' and visto['deslocamento'] == [(TX, D, 32.0)], visto
     assert any('menos de 22 horas' in a and a.startswith('janela das automáticas: 1 ') for a in s['avisos']), s['avisos']
+
+
+def acrescenta(ent, est, rede, lat, lon, operadora='', coord=True, var=P):
+    ent['diario'].append(lin(est, rede, var, D, 9.0))
+    ent['cadastro'].append({'estação': est, 'rede': rede, 'latitude': lat, 'longitude': lon, 'operadora': operadora,
+                            'trocas_de_metadado': []})
+    if coord:
+        ent['coordenadas'].append({'estação': est, 'rede': rede, 'dentro_do_brasil': True, 'distância_à_divisa_km': 0.0})
+
+
+@caso('EN-10', 'as estações de teste (pelo código e pela operadora) saem antes de tudo, mesmo sem coordenada conferida; o '
+               'mesmo código noutra rede fica  [22/12/2026, item (23)]')
+def en10(M):
+    ent = entradas()
+    acrescenta(ent, '01547112', 'ANA telemétrica', -15.0, -47.0, 'ADASA-DF', coord=False)
+    acrescenta(ent, 'T1', 'ANA telemétrica', -16.0, -47.0, ' Entidade_Teste ', coord=False)
+    acrescenta(ent, 'T2', 'ANA telemétrica', -17.0, -47.0, 'ADASA-DF')
+    acrescenta(ent, 'T1', 'ANA convencional', -18.0, -47.0, 'Entidade_Teste')
+    copia = copy.deepcopy(ent)
+    s = M.fase1(ent, REGRAS, etapas())
+    assert ent == copia, 'a entrada mudou'
+    assert s['estado'] == 'completo', s
+    assert ORDEM[0][1] == ['S1', 'S2', 'S3', 'S4', 'T1', 'T2'], ORDEM[0]
+    assert ORDEM[1][1] == ['S1', 'S2', 'S3', 'T1', 'T2'], ORDEM[1]
+    assert s['etapas']['estações_de_teste'] == [('ANA telemétrica', '01547112'), ('ANA telemétrica', 'T1')], s['etapas']
+    assert any('estações de teste' in a and ' 2 ' in a for a in s['avisos']), s['avisos']
+
+
+@caso('EN-11', "sem regras['estações_de_teste'], a rodada para antes de tudo  [22/12/2026, item (23)]")
+def en11(M):
+    s = M.fase1(entradas(), {k: v for k, v in REGRAS.items() if k != 'estações_de_teste'}, etapas())
+    assert s['estado'] == 'parado' and 'estações de teste' in s['parada'], s
+    assert nomes() == [], nomes()
+
+
+@caso('EN-12', 'RG-6: a gêmea a até 1 km da guardada (S3, −12; −50), de qualquer rede, sai da grade; as duplicatas ainda a '
+               'veem; a de 1,2 km fica; a guardada segue no qc e nas dobras  [22/12/2026, item (23)]')
+def en12(M):
+    # 1° de latitude = 111,195 km (raio de 6.371,0 km): 0,0089° = 0,990 km; 0,0108° = 1,201 km.
+    # 1° de longitude a −12° = 111,195 × cos(12°) = 108,765 km: 0,0091° = 0,990 km.
+    ent = entradas()
+    acrescenta(ent, 'G1', 'ANA convencional', -12.0089, -50.0)
+    acrescenta(ent, 'G2', 'ANA telemétrica', -12.0, -50.0091)
+    acrescenta(ent, 'G3', 'INMET convencional', -12.0108, -50.0, var=TX)
+    acrescenta(ent, 'G4', 'ANA convencional', -12.0178, -50.0)               # a 0,990 km da G1, a 1,979 km da S3
+    s = M.fase1(ent, REGRAS, etapas())
+    assert s['estado'] == 'completo', s
+    assert ORDEM[1][1] == ['G1', 'G2', 'G3', 'G4', 'S1', 'S2', 'S3'], ORDEM[1]
+    assert ORDEM[2][1] == ['G3', 'G4', 'S1', 'S2', 'S3'], ORDEM[2]
+    assert ORDEM[3][1] == ['G3', 'G4', 'S1', 'S2', 'S3'] and ORDEM[3][3] == ['S3'], ORDEM[3]
+    assert ORDEM[3][2] == ['G3', 'G4', 'S1', 'S2', 'S3'], ORDEM[3]           # fora também do cadastro do qc
+    assert ORDEM[5][1] == ['G3', 'G4', 'S1', 'S2', 'S3'], ORDEM[5]
+    assert ORDEM[6][4] == ['G3', 'G4', 'S1', 'S2'], ORDEM[6]
+    g = s['etapas']['gêmeas_da_guardada']
+    assert [(x['rede'], x['estação'], x['guardada']) for x in g] == [
+        ('ANA convencional', 'G1', 'GHCN-Daily|S3'), ('ANA telemétrica', 'G2', 'GHCN-Daily|S3')], g
+    assert abs(g[0]['dist_km'] - 0.9896) < 0.001 and abs(g[1]['dist_km'] - 0.9898) < 0.001, g
+    assert any('gêmeas' in a and ' 2 ' in a for a in s['avisos']), s['avisos']
+
+
+@caso('EN-13', 'RG-6 com código repetido entre redes: sai só a gêmea, e não a estação de mesmo código longe; duas '
+               'guardadas a até 1 km uma da outra (mesmo sítio) não saem  [22/12/2026, item (23)]')
+def en13(M):
+    ent = entradas(codigos_repetidos=True)                                   # S1 na ANA (−10) e no INMET (−11)
+    acrescenta(ent, 'S3', 'ANA convencional', -12.005, -50.0)                # gêmea da GHCN-Daily|S3
+    acrescenta(ent, 'V1', 'INMET convencional', -12.003, -50.0)              # do mesmo sítio, também guardada
+    ent['guardada'] = {'guardados': [{'estações': ['GHCN-Daily|S3', 'V1']}]}
+    s = M.fase1(ent, REGRAS, etapas())
+    assert s['estado'] == 'completo', s
+    assert ORDEM[3][1] == ['ANA convencional|S1', 'GHCN-Daily|S3', 'INMET convencional|S1',
+                           'INMET convencional|V1'], ORDEM[3]
+    assert ORDEM[3][3] == ['GHCN-Daily|S3', 'INMET convencional|V1'], ORDEM[3]
+    assert [(x['rede'], x['estação']) for x in s['etapas']['gêmeas_da_guardada']] == [('ANA convencional', 'S3')], s
+
+
+@caso('EN-14', 'guardada sem linha no cadastro (ou "rede|código" que não existe): a rodada para antes de tudo; sem isso, a '
+               'guardada ou a gêmea dela poderia entrar na grade em silêncio  [22/12/2026, item (23)]')
+def en14(M):
+    for x in ('S9', 'INMET convencional|S9', 'GHCN-Daily|S1'):
+        ORDEM.clear()
+        ent = entradas()
+        ent['guardada'] = {'guardados': [{'estações': ['S3', x]}]}
+        s = M.fase1(ent, REGRAS, etapas())
+        assert s['estado'] == 'parado' and 'guardada' in s['parada'] and x in s['parada'], (x, s)
+        assert nomes() == [], nomes()
+
+
+@caso('EN-15', 'guardada que é estação de teste: a rodada para antes de tudo (a escolha (e) a tira do sorteio)  '
+               '[22/12/2026, item (23)]')
+def en15(M):
+    ent = entradas()
+    acrescenta(ent, '01547112', 'ANA telemétrica', -15.0, -47.0)
+    ent['guardada'] = {'guardados': [{'estações': ['01547112']}]}
+    s = M.fase1(ent, REGRAS, etapas())
+    assert s['estado'] == 'parado' and 'teste' in s['parada'] and '01547112' in s['parada'], s
+    assert nomes() == [], nomes()
+
+
+@caso('EN-16', '"rede|código" na guardada sem código repetido no cadastro: vale como a estação, vai marcada ao qc e não é '
+               'validada; a janela das automáticas da gêmea também sai  [22/12/2026, item (23)]')
+def en16(M):
+    ent = com_automatica()
+    ent['cadastro'][-1].update({'latitude': -12.001, 'longitude': -50.0})    # A001, gêmea da S3
+    ent['guardada'] = {'guardados': [{'estações': ['GHCN-Daily|S3']}]}
+    e = etapas()
+    visto = guarda_linhas(e)
+    s = M.fase1(ent, REGRAS, e)
+    assert s['estado'] == 'completo', s
+    assert visto['duplicatas'] == [(P, D, 5.0), (TX, D, 31.0)] and visto['deslocamento'] == [], visto
+    assert ORDEM[3][3] == ['S3'] and ORDEM[6][4] == ['S1', 'S2'], ORDEM
+
+
+@caso('EN-17', 'a automática gêmea da guardada não volta à grade pela janela quando há outra automática longe; gêmea do outro '
+               'lado da faixa de latitude também sai  [22/12/2026, item (23), depois da revisão]')
+def en17(M):
+    ent = com_automatica()
+    ent['cadastro'][-1].update({'latitude': -12.001, 'longitude': -50.0})    # A001, gêmea da S3
+    ent['guardada'] = {'guardados': [{'estações': ['GHCN-Daily|S3']}]}
+    acrescenta(ent, 'A002', 'INMET automática', -20.0, -50.0)
+    ent['janela_das_automáticas'].append(dict(ent['janela_das_automáticas'][0], **{'estação': 'A002'}))
+    acrescenta(ent, 'G5', 'ANA convencional', -11.9911, -50.0)               # 0,990 km ao norte da S3
+    s = M.fase1(ent, REGRAS, etapas())
+    assert s['estado'] == 'completo', s
+    assert ORDEM[2][1] == ['A002', 'S1', 'S2', 'S3'] and ORDEM[3][1] == ['A002', 'S1', 'S2', 'S3'], ORDEM
+    assert [x['estação'] for x in s['etapas']['gêmeas_da_guardada']] == ['G5', 'A001'], s['etapas']
 
 
 def main():

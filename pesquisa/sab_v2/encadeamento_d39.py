@@ -9,8 +9,14 @@ pesquisa/sab_v2/teste_encadeamento_d39.py (6 casos, rodado antes contra a funç�
 Ordem e regras (PROTOCOLO_D39_GRADE_PROPRIA.md):
   - §2b.2 item 1 (l.56-58): a estação entra se está dentro do Brasil ou a até 50 km da divisa (admissao_d39.coordenada);
     estação sem essa conferência faz a rodada parar (a geometria da divisa do IBGE não é desta função);
+  - [22/12/2026, item (23) do "pode" de 10:13:33 UTC] as estações de teste (escolha (e) de 21/12 23:41:05 UTC: 5 pela
+    tabela das camadas, a 01547112 pelo código; regras['estações_de_teste']) saem antes de tudo; sem essa chave, a
+    rodada para; a guardada tem de ter linha no cadastro e não pode ser de teste, senão a rodada para;
   - itens 2 e 3 da Emenda 3 (l.400-442) e OD-2 (l.435): duplicatas (duplicatas_d39.duplicatas); com par "A_DECIDIR",
     a rodada para antes de qc(); as séries retiradas (SR-1, l.611) saem do diário, nas datas da linha;
+  - [22/12/2026, item (23)] RG-6 (l.632: "nenhuma gêmea a ≤ 1 km de estação guardada fica na grade"): depois das
+    duplicatas, a estação de qualquer rede a até regras['rede_guardada']['distância_máxima_do_sítio_km'] de uma guardada
+    sai do diário e do cadastro, em todas as variáveis;
   - [21/12/2026, item (6) do "pode" de 23:18:49 UTC] janela das automáticas do INMET (escolha 1, l.386-388, com a escolha
     (b) de 21/12, 9bfc88d: o rótulo da hora marca o fim do intervalo): depois das duplicatas, que usam o diário nominal
     (DE-1), as linhas das automáticas são trocadas pelas de entradas['janela_das_automáticas'] (leitura_d39.py); a série
@@ -36,6 +42,14 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
     (dobras['grupo']); a validação com as séries curtas, se for o caso, fica para passo próprio.
   ⚠ guardada: com código repetido entre redes, a estação guardada vem como "rede|código"; o código sozinho dá
     ValueError (entrada ambígua).
+  ⚠ [22/12/2026, item (23)] gêmea = a menos ou igual a 1 km (haversine) de uma estação guardada, sem cadeia: a cadeia da
+    RG-6 só liga estações da camada A, e essas já estão no sítio guardado. Vale para qualquer rede e camada.
+  ⚠ [22/12/2026, item (23)] a gêmea sai depois das duplicatas (o pareamento e a parada da OD-2 seguem contando com ela) e
+    antes do deslocamento: não está na grade e também não é vizinha no QC nem na DS-1 (a RG-11, l.634, só fala da
+    guardada; "o QC da própria estação guardada usa as vizinhas da grade", e a gêmea não é da grade).
+  ⚠ [22/12/2026, item (23)] a operadora da estação de teste é comparada como texto, sem os espaços das pontas; a de teste
+    da lista que não está no cadastro não para a rodada (as achadas saem no aviso, com a contagem).
+  ⚠ [22/12/2026, item (23)] "rede|código" na guardada vale também sem código repetido no cadastro.
   ⚠ [21/12/2026, item (6)] janela das automáticas: a dependência que ficava aqui (rótulo da hora, escolha 9) está
     fechada pela escolha (b); 'dependências' segue na saída, vazia por esta causa. O dia D da janela da precipitação
     termina às 10 UTC de D, e o dia D do diário nominal começa no rótulo das 12 UTC de D (11 UTC, com o rótulo no fim
@@ -49,6 +63,7 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
 Só a biblioteca padrão (e os módulos do D39). Sem Earth Engine, sem rede, sem gravar nada. A função não muda a entrada.
 """
 import copy
+import math
 from datetime import timedelta
 
 PRECIPITACAO = 'precipitação'
@@ -76,6 +91,37 @@ def _dias(ini, fim):
         d += timedelta(days=1)
 
 
+def _haversine(a, b, raio):
+    """Distância haversine em km (a mesma do §1 item 8, l.408, e da RG-6)."""
+    p1, p2 = math.radians(a[0]), math.radians(b[0])
+    dl = math.radians(b[1] - a[1])
+    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * raio * math.asin(min(1.0, math.sqrt(h)))
+
+
+def _gemeas(cadastro, guardadas, limite_km, raio):
+    """RG-6 (l.632): as estações, fora as guardadas, a ≤ limite de uma guardada, com a guardada mais próxima. Por faixas
+    de latitude da largura do limite, para não medir todos os pares."""
+    pos = {k: (float(c['latitude']), float(c['longitude'])) for k, c in guardadas.items()}
+    larg = math.degrees(limite_km / raio) * 1.001                              # a folga só aumenta a faixa de busca
+    faixas = {}
+    for k, (la, _) in pos.items():
+        faixas.setdefault(math.floor(la / larg), []).append(k)
+    out = []
+    for c in cadastro:
+        k = (c['rede'], str(c['estação']))
+        if k in pos:
+            continue
+        p = (float(c['latitude']), float(c['longitude']))
+        f = math.floor(p[0] / larg)
+        ds = [(_haversine(p, pos[g], raio), g) for i in (f - 1, f, f + 1) for g in faixas.get(i, [])]
+        ds = [x for x in ds if x[0] <= limite_km]
+        if ds:
+            d, g = min(ds)
+            out.append({'rede': k[0], 'estação': k[1], 'guardada': f'{g[0]}|{g[1]}', 'dist_km': d})
+    return sorted(out, key=lambda x: (x['rede'], x['estação']))
+
+
 def fase1(entradas, regras, etapas=None):
     """Saída: {'estado': 'completo' ou 'parado', 'parada': motivo ou None, 'etapas': {nome: saída}, 'avisos': [...],
     'dependências': [...]}."""
@@ -101,16 +147,50 @@ def fase1(entradas, regras, etapas=None):
         return f'{rede}|{est}' if repetidos else est
 
     rede_de = {str(c['estação']): c['rede'] for c in ent['cadastro']}
-    guard = set()
+    por_chave = {(c['rede'], str(c['estação'])): c for c in ent['cadastro']}
+    guard, guard_chaves, sem_linha = set(), set(), []                          # [22/12/2026, item (23)]
     for g in (ent.get('guardada') or {}).get('guardados', []):
         for x in g['estações']:
             if '|' in str(x):
-                guard.add(x)
+                rede_x, est_x = str(x).split('|', 1)
+                k = (rede_x, est_x)
+                guard.add(ident(rede_x, est_x))
             elif str(x) in repetidos:
                 raise ValueError(f'guardada: o código {x} se repete entre redes; dê a estação como "rede|código"')
             else:
-                guard.add(ident(rede_de.get(str(x), ''), x) if str(x) in rede_de else x)
+                k = (rede_de.get(str(x)), str(x))
+                guard.add(ident(k[0], str(x)))
+            if k in por_chave:
+                guard_chaves.add(k)
+            else:
+                sem_linha.append(str(x))
+    if sem_linha:                                                              # [22/12/2026, item (23)]
+        out['parada'] = (f'guardada: {len(sem_linha)} estação(ões) sem linha no cadastro; ela ou uma gêmea poderia entrar '
+                         f'na grade: {", ".join(sorted(sem_linha)[:20])}')
+        return out
     guardada = {'guardados': [{'estações': sorted(guard)}]} if guard else {'guardados': []}
+
+    # ---- [22/12/2026, item (23)] estações de teste (escolha (e) de 21/12): fora de tudo
+    rt = regras.get('estações_de_teste')
+    if not rt:
+        out['parada'] = ("estações de teste: falta regras['estações_de_teste'] (escolha (e) de 21/12: 5 pela tabela das "
+                         'camadas, a 01547112 pelo código)')
+        return out
+    cods_teste = {(r, str(e)) for r, e in rt['códigos']}
+    ops_teste = {(r, str(o).strip()) for r, os_ in rt['operadoras'].items() for o in os_}
+    teste = {k for k, c in por_chave.items()
+             if k in cods_teste or (k[0], str(c.get('operadora') or '').strip()) in ops_teste}
+    if teste & guard_chaves:
+        out['parada'] = ('estação de teste na rede guardada (a escolha (e) a tira do sorteio): '
+                         + ', '.join(f'{r}:{e}' for r, e in sorted(teste & guard_chaves)))
+        return out
+    out['etapas']['estações_de_teste'] = sorted(teste)
+    if teste:
+        out['avisos'].append(f'estações de teste: {len(teste)} no cadastro, fora de tudo ('
+                             + ', '.join(f'{r}:{e}' for r, e in sorted(teste)) + ')')
+        ent['cadastro'] = [c for c in ent['cadastro'] if (c['rede'], str(c['estação'])) not in teste]
+        ent['diario'] = [l for l in ent['diario'] if (l['rede'], str(l['estação'])) not in teste]
+        ent['vento_medido'] = [v for v in (ent.get('vento_medido') or []) if (v['rede'], str(v['estação'])) not in teste]
 
     # ---- 1. coordenada (§2b.2 item 1), pela chave (rede, código)
     coords = {(c['rede'], c['estação']): c for c in ent.get('coordenadas') or []}
@@ -139,6 +219,18 @@ def fase1(entradas, regras, etapas=None):
         for d in _dias(r['data_inicial'], r['data_final']):
             tira.add((r['estação'], r['rede'], r['variável'], d))
     diario = [l for l in diario if (l['estação'], l['rede'], l['variável'], l['data']) not in tira]
+
+    # ---- [22/12/2026, item (23)] RG-6: as gêmeas a até 1 km das guardadas saem da grade
+    gem = _gemeas(cadastro, {k: por_chave[k] for k in guard_chaves},
+                  regras['rede_guardada']['distância_máxima_do_sítio_km'], regras['raio_da_terra_km'])
+    out['etapas']['gêmeas_da_guardada'] = gem
+    if gem:
+        fora_g = {(g['rede'], g['estação']) for g in gem}
+        out['avisos'].append(f'gêmeas da rede guardada (RG-6): {len(gem)} estação(ões) a até '
+                             f'{regras["rede_guardada"]["distância_máxima_do_sítio_km"]:g} km de uma guardada saem da grade')
+        ficam -= {k for k in ficam if (k[0], str(k[1])) in fora_g}
+        diario = [l for l in diario if (l['rede'], l['estação']) in ficam]
+        cadastro = [c for c in cadastro if (c['rede'], c['estação']) in ficam]
 
     # ---- 3. janela do dia: as automáticas pela janela da escolha 1 ([21/12/2026, item (6)]) e o deslocamento
     if any(l['rede'] == AUTOMATICAS for l in diario):
