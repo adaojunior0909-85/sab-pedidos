@@ -885,3 +885,13 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - A regra do satélite é a MS-1, desta mesma data. Custo declarado: o ganho do escolhido sai um pouco otimista; a rede guardada é a conferência da escolha do método, com a ressalva da E1-A (ela já decidiu as camadas).
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: veto num clima no teste das camadas B e C (item (D), E5-A)
+**Autorização do responsável** (22/12/2026, 17:03:41 UTC, 14h03 de Brasília): "Item (D), E5, opção E5-A. Decido: no teste das camadas B e C do D39, a fonte com veto do |viés| num clima, em qualquer uma das duas validações, não entra nas estações daquele clima, em nenhuma região, como já vale para a região (15-1) e pelo D38 §1.1, itens 3 e 4. Vale igual para as fontes juntas. Região com menos de 10 estações não decide e segue o clima; clima com menos de 10 não decide e segue o Brasil; os dois ficam com aviso e com o número de estações, por validação. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário. Sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou; o código do teste das camadas existe sem commit e só rodou com dados sintéticos).
+
+- Completa a (15-1) e responde ao ⚠ (ii) da nota de 22/12/2026 sobre períodos, "melhor resultado" e família: o veto passa a valer também por clima.
+- ⚠ Custo declarado: a fonte perde as estações do clima vetado mesmo nas regiões em que melhorou.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
