@@ -866,3 +866,13 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ A correção escolhe o dia que mais concorda com as vizinhas da grade própria; por isso a validação sem a correção sai ao lado. O código de hoje já corrige a guardada (item (27), registro); a contagem no quadro e a leitura sem a correção ainda não têm código.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: mínimo de anos do teste do pixel (PP1, PP-10)
+**Autorização do responsável** (22/12/2026, 15:30:17 UTC, 12h30 de Brasília): "PP1, opção PP-10. Decido: no teste do pixel do D39 (PP1, l.541-544), o pixel só tem veredito próprio com pelo menos 10 anos civis no período da célula, no lugar de 1. Conta o ano civil com pelo menos 80% dos dias com dado ao mesmo tempo na estação, na grade própria e no BR-DWGD. Abaixo disso, fica "sem verificação própria", como nas l.297-298, e o quadro conta esses pixels." e "Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com registro no topo do SAB_V2_DECISOES e no diário. Sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou).
+
+- Muda a PP1 (l.541-544) só no mínimo e na contagem do ano. Custo declarado: em simulação com H0 verdadeira (bootstrap percentil por ano), o lado do veto sai falso em cerca de 4,6% (o certo seria 2,5%), e o pixel fica com o BR-DWGD.
+- ⚠ Apontado, sem escolha: os períodos do §4 não estão fixados neste protocolo; fixar antes da rodada.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
