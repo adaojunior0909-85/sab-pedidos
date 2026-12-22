@@ -3,6 +3,8 @@ tamanho mínimo para a grade (item 10 da Emenda 3; DA4-1).
 
 [21/12/2026] Item (5) da autorização do responsável de 21/12/2026 05:14:50 UTC; sem commit. Escrito depois do teste
 pesquisa/sab_v2/teste_admissao_d39.py (11 casos, rodado antes contra as funções vazias).
+[22/12/2026] "Pode" do responsável de 22/12/2026 18:51:46 UTC (altitudes, código): ALT-1A, ALT-2A e ALT-3A, com os
+casos AL3 e AL5 a AL8 do teste escritos antes (15 casos).
 
 Protocolo (PROTOCOLO_D39_GRADE_PROPRIA.md):
   - §2b.2 item 1 (l.56-58) e Emenda 3, item 2 (l.408): dentro do Brasil ou a até 50 km da divisa;
@@ -10,6 +12,11 @@ Protocolo (PROTOCOLO_D39_GRADE_PROPRIA.md):
     verificação (l.58); AV-1 e AZ-1 (Emenda 3, item 10, l.528-533): a marcada leva "altitude não verificada", sem troca
     nem reprovação automática, e segue com a altitude do cadastro; sem altitude no cadastro, o SRTM no ponto, com o
     aviso "altitude do modelo";
+  - notas de 22/12/2026 no fim do protocolo, que completam a AV-1 e a AZ-1:
+      ALT-1A: sem SRTM no ponto, segue com a altitude do cadastro e "altitude não verificada"; sem altitude também no
+      cadastro, a rodada para (ValueError);
+      ALT-2A: 0 no cadastro com SRTM acima do limite (100 m) conta como sem altitude (SRTM, "altitude do modelo");
+      ALT-3A: cadastro maior que 0 e menor que 3 m com SRTM acima de 100 m conta como sem altitude (idem);
   - escolha 15 (l.533-534): as ilhas A302, 332000, A422 e 1738001 ficam fora da grade continental, só para conferência;
   - tamanho mínimo (l.534-536; §2b.2 item 5, l.69-71; DA4-1, l.417-420): ≥ 1 ano civil com ≥ 80% dos dias (≥ 292 em
     365 e ≥ 293 em 366), sem os dias reprovados (itens 5 a 9) e sem os status retirados (item 7), denominador o ano
@@ -19,8 +26,9 @@ Cada número vem do `regras` (IT-1, l.547-550); nada embutido.
 Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
   ⚠ a distância à divisa e o "dentro do Brasil" chegam prontos (a geometria da divisa do IBGE não é desta função).
   ⚠ "mais de 100 m" = |altitude do cadastro − SRTM| > 100 m.
-  ⚠ altitude None ou NaN no cadastro = sem altitude; estação sem SRTM no ponto: ValueError (a conferência da l.58 não
-    se faz; entrada fora do contrato).
+  ⚠ altitude None ou NaN no cadastro = sem altitude; SRTM None ou NaN = sem SRTM no ponto.
+  ⚠ ALT-1A: a saída marca 'verificação' True (a altitude não foi conferida), como na estação marcada pela AV-1.
+  ⚠ ALT-2A e ALT-3A: "acima de 100 m" = SRTM > 100 m; a estação trocada não leva a marca da AV-1.
   ⚠ coordenada e tamanho mínimo saem como booleanos, sem código do REPROVADOS.csv (o texto não fixa a ação nem o código
     da estação que não atinge o mínimo; teste_qc_d39.py l.53).
   ⚠ tamanho mínimo: as marcas de qc() com ação "reprovado" ou "sem dado" (lista no `regras`) tiram todos os dias de
@@ -48,23 +56,33 @@ def coordenada(estacoes, regras):
 
 def altitude(cadastro, srtm, regras):
     """cadastro [{'estação', 'altitude'}], srtm {estação: altitude do SRTM no ponto (m)} →
-    [{'estação', 'altitude', 'verificação', 'aviso'}] (AE-1, AV-1, AZ-1)."""
+    [{'estação', 'altitude', 'verificação', 'aviso'}] (AE-1, AV-1, AZ-1; ALT-1A, ALT-2A, ALT-3A)."""
     lim = float(regras['diferença_máxima_de_altitude_m'])
+    zero_srtm = float(regras['altitude_zero_sem_altitude_se_srtm_acima_de_m'])          # ALT-2A
+    baixa = float(regras['altitude_baixa_menor_que_m'])                                  # ALT-3A
+    baixa_srtm = float(regras['altitude_baixa_sem_altitude_se_srtm_acima_de_m'])         # ALT-3A
+
+    def linha(st, z, verificar, aviso):
+        return {'estação': st, 'altitude': float(z), 'verificação': verificar, 'aviso': aviso}
+
     out = []
     for e in cadastro:
         st = e['estação']
-        z_srtm = srtm.get(st)
-        if _falta(z_srtm):
-            raise ValueError(f'estação sem SRTM no ponto: {st}')
-        z = e.get('altitude')
-        if _falta(z):                                                       # AZ-1
-            out.append({'estação': st, 'altitude': float(z_srtm), 'verificação': False,
-                        'aviso': 'altitude do modelo'})
+        z, z_srtm = e.get('altitude'), srtm.get(st)
+        if _falta(z_srtm):                                                  # ALT-1A
+            if _falta(z):
+                raise ValueError(f'estação sem altitude no cadastro e sem SRTM no ponto: {st}; a rodada para')
+            out.append(linha(st, z, True, 'altitude não verificada'))
+            continue
+        sem = (_falta(z)                                                    # AZ-1
+               or (float(z) == 0.0 and float(z_srtm) > zero_srtm)           # ALT-2A
+               or (0.0 < float(z) < baixa and float(z_srtm) > baixa_srtm))  # ALT-3A
+        if sem:
+            out.append(linha(st, z_srtm, False, 'altitude do modelo'))
         elif abs(float(z) - float(z_srtm)) > lim:                           # l.58, AE-1, AV-1
-            out.append({'estação': st, 'altitude': float(z), 'verificação': True,
-                        'aviso': 'altitude não verificada'})
+            out.append(linha(st, z, True, 'altitude não verificada'))
         else:
-            out.append({'estação': st, 'altitude': float(z), 'verificação': False, 'aviso': ''})
+            out.append(linha(st, z, False, ''))
     return out
 
 

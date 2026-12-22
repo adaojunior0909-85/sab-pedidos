@@ -2,6 +2,8 @@
 # mínimo), escrito ANTES do código (regra 5).
 #
 # [21/12/2026] Item (5) da autorização do responsável de 21/12/2026 05:14:50 UTC; sem commit; só dados sintéticos.
+# [22/12/2026] "Pode" do responsável de 22/12/2026 18:51:46 UTC (altitudes, código): casos AL3 e AL5 a AL8, das notas
+# ALT-1A, ALT-2A e ALT-3A do fim do protocolo, escritos antes do código (regra 5).
 #
 # O que se confere (PROTOCOLO_D39_GRADE_PROPRIA.md):
 #   - §2b.2 item 1 (l.56-58): coordenada dentro do Brasil ou a até 50 km da divisa (≤ 50 km entra; Emenda 3, item 2,
@@ -19,8 +21,9 @@
 #   - cada número vem do `regras` (IT-1, l.548-549); a entrada não muda.
 # Leituras declaradas (⚠): "mais de 100 m" = diferença absoluta > 100 m (100 m exatos não vão); a saída da coordenada e
 # do tamanho mínimo não tem código do REPROVADOS.csv (o texto não fixa a ação nem o código da estação que não atinge o
-# mínimo; teste_qc_d39.py l.53), só o booleano; estação sem SRTM no ponto, ou sem altitude no cadastro e sem SRTM:
-# ValueError (a conferência da l.58 não se faz; entrada fora do contrato).
+# mínimo; teste_qc_d39.py l.53), só o booleano. Estação sem SRTM no ponto: ALT-1A (segue com a altitude do cadastro e
+# "altitude não verificada"; ⚠ a saída marca 'verificação' True, como na estação da AV-1); sem altitude também no
+# cadastro: ValueError (a rodada para).
 # Fora deste teste: a distância à divisa do IBGE e o "dentro do Brasil" (geometria e versão da divisa não fixadas; E3
 # l.108-109 diz que foi aplicado contra a máscara de 0,1° do SAB e que a divisa do IBGE está pendente); a leitura do
 # SRTM no Earth Engine.
@@ -37,6 +40,9 @@ REGRAS = {
     'distância_máxima_fora_do_brasil_km': 50.0,                 # §2b.2 item 1 (l.57)
     'diferença_máxima_de_altitude_m': 100.0,                    # §2b.2 item 1 (l.58); AE-1
     'ilhas_fora_da_grade': ['A302', '332000', 'A422', '1738001'],   # escolha 15 (l.533)
+    'altitude_zero_sem_altitude_se_srtm_acima_de_m': 100.0,     # ALT-2A (22/12/2026)
+    'altitude_baixa_menor_que_m': 3.0,                          # ALT-3A (22/12/2026)
+    'altitude_baixa_sem_altitude_se_srtm_acima_de_m': 100.0,    # ALT-3A (22/12/2026)
     'tamanho_mínimo': {
         'dias_mínimos_no_ano': {365: 292, 366: 293},            # DA4-1 (l.420): ≥ 80% do ano civil inteiro
         'anos_civis_mínimos': 1,                                # l.534-535
@@ -95,11 +101,38 @@ caso('AL1', 'AE-1, AV-1 e AZ-1: >100 m vai para verificação e fica a do cadast
 caso('AL2', 'AZ-1: altitude NaN no cadastro conta como sem altitude', 'altitude',
      [[{'estação': 'H6', 'altitude': float('nan')}], {'H6': 15.0}, REGRAS],
      igual([{'estação': 'H6', 'altitude': 15.0, 'verificação': False, 'aviso': 'altitude do modelo'}]))
-caso('AL3', 'entrada: estação sem SRTM no ponto → ValueError', 'altitude',
-     [[{'estação': 'H7', 'altitude': 100.0}], {}, REGRAS], erro, levanta=ValueError)
+def al(st, z, verif, aviso):
+    return {'estação': st, 'altitude': z, 'verificação': verif, 'aviso': aviso}
+
+
+NV, MOD = 'altitude não verificada', 'altitude do modelo'
+caso('AL3', 'ALT-1A: sem SRTM no ponto, segue com a do cadastro e "não verificada" (inclusive 0 e 1,5 m)', 'altitude',
+     [[{'estação': 'H7', 'altitude': 100.0}, {'estação': 'H8', 'altitude': 0.0}, {'estação': 'H9', 'altitude': 1.5}],
+      {'H8': float('nan')}, REGRAS],
+     igual([al('H7', 100.0, True, NV), al('H8', 0.0, True, NV), al('H9', 1.5, True, NV)]))
 caso('AL4', 'IT-1: o limite vem do regras (40 m → H5, com 50 m, vai)', 'altitude',
      [[CAD[4]], SRTM, dict(REGRAS, **{'diferença_máxima_de_altitude_m': 40.0})],
      igual([{'estação': 'H5', 'altitude': 900.0, 'verificação': True, 'aviso': 'altitude não verificada'}]))
+
+caso('AL5', 'ALT-1A: sem SRTM e sem altitude no cadastro → ValueError (a rodada para)', 'altitude',
+     [[{'estação': 'H10', 'altitude': None}], {}, REGRAS], erro, levanta=ValueError)
+caso('AL6', 'ALT-2A: 0 com SRTM > 100 m usa o SRTM ("do modelo"); até 100 m o 0 fica', 'altitude',
+     [[{'estação': c, 'altitude': 0.0} for c in ('Z1', 'Z2', 'Z3', 'Z4')],
+      {'Z1': 100.0, 'Z2': 100.5, 'Z3': 5.0, 'Z4': 1100.0}, REGRAS],
+     igual([al('Z1', 0.0, False, ''), al('Z2', 100.5, False, MOD), al('Z3', 0.0, False, ''),
+            al('Z4', 1100.0, False, MOD)]))
+caso('AL7', 'ALT-3A: 0 < cadastro < 3 m com SRTM > 100 m usa o SRTM; 3 m e negativo seguem a AV-1', 'altitude',
+     [[{'estação': 'B1', 'altitude': 1.15}, {'estação': 'B2', 'altitude': 2.99}, {'estação': 'B3', 'altitude': 3.0},
+       {'estação': 'B4', 'altitude': 2.0}, {'estação': 'B5', 'altitude': -5.0}],
+      {'B1': 1136.0, 'B2': 100.5, 'B3': 265.0, 'B4': 100.0, 'B5': 200.0}, REGRAS],
+     igual([al('B1', 1136.0, False, MOD), al('B2', 100.5, False, MOD), al('B3', 3.0, True, NV),
+            al('B4', 2.0, False, ''), al('B5', -5.0, True, NV)]))
+caso('AL8', 'IT-1: os limites da ALT-2A e da ALT-3A vêm do regras', 'altitude',
+     [[{'estação': 'B1', 'altitude': 1.15}, {'estação': 'Z2', 'altitude': 0.0}, {'estação': 'B7', 'altitude': 0.5}],
+      {'B1': 1136.0, 'Z2': 100.5, 'B7': 300.0},
+      dict(REGRAS, **{'altitude_baixa_menor_que_m': 1.0, 'altitude_zero_sem_altitude_se_srtm_acima_de_m': 200.0,
+                      'altitude_baixa_sem_altitude_se_srtm_acima_de_m': 500.0})],
+     igual([al('B1', 1.15, True, NV), al('Z2', 0.0, True, NV), al('B7', 0.5, True, NV)]))
 
 # ------------------------------------------------------------------------------------------------ ilhas
 caso('IL1', 'escolha 15: as ilhas do cadastro ficam fora da grade continental (ordem OC-1); "A3020" não é ilha',
