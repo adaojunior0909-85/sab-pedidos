@@ -24,7 +24,7 @@
 
 ## Em aberto, sem escolha, a fixar antes da primeira conferência que conte
 
-- A semente do bootstrap (item (3)).
+- A semente do bootstrap (item (3)). **[Fixado em 22/12/2026 (OP-0A), ver "Pontos fixados depois".]**
 - As redes de estações, o controle de qualidade e os limites dos tercis de cada estação (item (6)).
 - ⚠ Como o p de cada variável × alvo sai das duas comparações do item (2) antes do Holm.
 - ⚠ Como a climatologia com tendência (C1) vira probabilidade por tercil: o piloto guarda só a climatologia C0 e as probabilidades do método.
@@ -34,3 +34,7 @@
 - ⚠ Como ligar cada estação ao ponto previsto e que peso cada uma tem ao juntar as células.
 - ⚠ Qual previsão é julgada (a do piloto de hoje ou a das fontes novas do D44) e o tamanho da família de Holm enquanto a precipitação não estiver no piloto (`pesquisa/piloto.py` não a prevê).
 - Prazo: o Q1 da emissão de 16/12/2026 vai de 01 a 15/01/2027. Pela regra 5, tudo isto precisa estar gravado antes de olhar qualquer dado de estação desse período.
+
+## Pontos fixados depois (escolhas do responsável, datadas)
+
+- **OP-0A, 22/12/2026 (17:48:08 UTC, 14h48 de Brasília; nº 282 do diário):** OP-0A: a semente do bootstrap do item (3) é 20261222 (data da decisão da AC-4), a mesma para todas as variáveis e alvos. Palavras do responsável: "Pode gravar no pesquisa/PROTOCOLO_D44_REGRA_DE_ACEITE.md, item OP-0, a opção OP-0A (semente 20261222), como está no RASCUNHO_OPCOES_ABERTAS_D44.md, com linha no topo do registro e no diário, um commit só na vez da coordenação, com conferência no GitHub. Só texto: nenhum código muda, nada baixa, roda nem vai ao Earth Engine." Opções e motivo em `pesquisa/resultados_d44/RASCUNHO_OPCOES_ABERTAS_D44.md`.
