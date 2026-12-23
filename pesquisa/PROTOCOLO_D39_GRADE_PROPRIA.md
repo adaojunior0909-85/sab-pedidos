@@ -1370,3 +1370,15 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 6. **Código:** a VZ-1 está em `satelite_d39.marcados_chirps` (≤ 1 km); a união das listas e a célula de arredondamento precisam estar no código, com teste e "pode" dele, antes do primeiro disparo com o satélite.
 
 **Não muda:** as linhas acima desta nota, a PS-1, o período, os testes, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: nota (c) de 16/12, como descrever o BR-DWGD no SAB_V2 e o valor de `fonte`, decidido pela recomendação
+**Autorização do responsável** (23/12/2026, 04:55:37 UTC, 01h55 de Brasília): a mesma exceção da nota anterior ("quando algo esperar uma escolha minha, inclusive as que ainda faltam, aplique a opção recomendada [...] e siga").
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. **Decidido pela recomendação; ele pode trocar antes da gravação.**
+
+1. **O que estava em aberto** (`registro/PASSAGEM_2026-12-21_NOITE.md` l.68, nota (c)): a redação de onde fica o BR-DWGD e o valor de `fonte` nesses pontos, antes de gravar. Já estava decidido, e não muda: `fonte` é uma por dia, com os valores do D37 l.176, e vale para as 8 bandas da grade (FD-1, 16/12 ~16h05); os pontos pendentes do D39 §5 entram provisórios, com aviso (16/12 ~07h53), listados em `PONTOS_PENDENTES_AAAA.csv`, com o SHA-256 em `sha256_pendentes` (PP-2).
+2. **Redação:** onde o SAB_V2 entrega o BR-DWGD, o texto da ficha, do dicionário e do aviso é "BR-DWGD como está, com aviso" (D38, emenda de desvio, item 5; decisão 1a de 13/12), com três exceções já decididas, ditas no texto: velocidade do vento a 2 m, "com os 3 degraus" (D38 §4.4; decisão 1b; VD-1); déficit de pressão de vapor, "recalculado pela FAO-56" (BRD-1); evapotranspiração de referência, "recalculada pela FAO-56 com as variáveis do BR-DWGD" (ET-1). A palavra "calibrado" não se usa para o BR-DWGD.
+3. **`fonte`:** nos dias de 1961 a 2025, `definitiva`, sem valor novo. Leitura declarada: vale para as 8 bandas da grade e para os pixels fora dos pontos pendentes; nos pendentes, o BR-DWGD segue provisório, com aviso, e quem os identifica é a lista da PP-2. As 8 bandas de solo, água e superfície seguem do ERA5-Land calibrado, dito na ficha.
+4. **Fica em aberto:** o valor de `versao` (um rótulo que não está em nenhuma regra gravada; não é inventado aqui) — escolha dele antes do "pode gravar".
+
+**Não muda:** as linhas acima desta nota, o D37, o D38, o código, os testes, a lista congelada, as margens e as sementes. Nada aqui é o "pode gravar" do V2.
