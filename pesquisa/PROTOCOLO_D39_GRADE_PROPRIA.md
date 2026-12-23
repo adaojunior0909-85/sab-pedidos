@@ -1525,3 +1525,15 @@ Ficam confirmadas as três primeiras leituras declaradas na nota da LA-3 (l.1393
 Efeito: quando a lista se repete, a estação só perde dias se a quebra for a mesma em todas as voltas do ciclo; se as 10 voltas acabarem sem repetir nem estabilizar, não perde nenhum; com duas listas seguidas iguais, nada muda. A estação que fica com aviso será contada no quadro. Custo: uma quebra verdadeira que só apareça em parte das voltas fica na grade, com aviso.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: Fernando de Noronha fora da grade continental, só para conferência (NO-1), decisão do responsável
+**Autorização do responsável** (23/12/2026, 21:48:12 UTC, 18h48 de Brasília): "Decido as duas pela recomendação, cada uma no seu commit, no validacoes-2: (1) Fernando de Noronha no D39, opção NO-1: a estação BR000082400 do GHCN-Daily (camada B) fica fora da grade continental, só para conferência, como as ilhas da l.533 do PROTOCOLO_D39 (A302, 332000, A422 e 1738001). Pode: nota datada no fim do PROTOCOLO_D39; a estação na lista 'ilhas_fora_da_grade' e a linha dela em FONTES do regras_producao_d39.py; os testes teste_admissao_d39.py e teste_regras_producao_d39.py. Exceção, só para isto, à proibição de mudar os módulos da lista da QV-4, até 31/12/2026, sem misturar com o commit da SB-1. [...] Nas duas: teste antes quando houver código, revisão do decisor-sab, registro no SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI, e conferência no GitHub. Só dados sintéticos, sem fila, sem Earth Engine, sem apagar, nada na main. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto.
+
+1. **Regra (NO-1).** A BR000082400 (GHCN-Daily, camada B, −3,85 e −32,417, Fernando de Noronha) fica fora da grade continental, em todas as variáveis, só para conferência. A lista da escolha 15 (l.533-534) passa a ter cinco estações: A302, 332000, A422, 1738001 e BR000082400.
+2. **O que faltava:** o posto da ANA no mesmo ponto (332000; −3,85 e −32,4167) já estava na lista; a do GHCN-Daily, da camada B, não.
+3. **O que não muda:** a estação segue na leitura, no pareamento e na lista de admissão gravada; o sorteio não muda, porque ela não está na rede guardada; o pixel dela já ficava fora da grade pela MB-1.
+4. **Código e teste.** regras_producao_d39.py (a lista e a linha em FONTES); teste_admissao_d39.py e teste_regras_producao_d39.py. Como os outros quatro códigos, ela é tirada pela função ilhas do admissao_d39.py, que não muda.
+
+**Não muda:** as linhas acima desta nota, salvo a lista da l.533 no ponto que ela diz, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.

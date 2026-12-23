@@ -14,6 +14,7 @@
 #     "altitude não verificada", sem troca nem reprovação automática, e segue com a altitude do cadastro; sem altitude no
 #     cadastro, o SRTM no ponto, com o aviso "altitude do modelo"; a função recebe pronto o SRTM no ponto;
 #   - escolha 15 (l.533-534): as ilhas A302, 332000, A422 e 1738001 ficam fora da grade continental, só para conferência;
+#     NO-1 (nota de 23/12/2026): também a BR000082400 do GHCN-Daily, Fernando de Noronha;
 #   - tamanho mínimo para a grade (l.534-536; §2b.2 item 5, l.69-71; DA4-1, l.417-420): ≥ 1 ano civil com ≥ 80% dos
 #     dias (≥ 292 em 365 e ≥ 293 em 366), sem os dias reprovados pelos itens 5 a 9 e sem os status retirados no item 7,
 #     denominador o ano civil inteiro, por variável; a função recebe o diário e as marcas de qc() (ação "reprovado" e
@@ -39,7 +40,7 @@ P, TX = 'precipitação', 'temperatura máxima do ar'
 REGRAS = {
     'distância_máxima_fora_do_brasil_km': 50.0,                 # §2b.2 item 1 (l.57)
     'diferença_máxima_de_altitude_m': 100.0,                    # §2b.2 item 1 (l.58); AE-1
-    'ilhas_fora_da_grade': ['A302', '332000', 'A422', '1738001'],   # escolha 15 (l.533)
+    'ilhas_fora_da_grade': ['A302', '332000', 'A422', '1738001', 'BR000082400'],   # escolha 15 (l.533) e NO-1 (23/12/2026)
     'altitude_zero_sem_altitude_se_srtm_acima_de_m': 100.0,     # ALT-2A (22/12/2026)
     'altitude_baixa_menor_que_m': 3.0,                          # ALT-3A (22/12/2026)
     'altitude_baixa_sem_altitude_se_srtm_acima_de_m': 100.0,    # ALT-3A (22/12/2026)
@@ -138,6 +139,9 @@ caso('AL8', 'IT-1: os limites da ALT-2A e da ALT-3A vêm do regras', 'altitude',
 caso('IL1', 'escolha 15: as ilhas do cadastro ficam fora da grade continental (ordem OC-1); "A3020" não é ilha',
      'ilhas', [[{'estação': c} for c in ('X1', 'A302', '332000', 'A3020', '1738001')], REGRAS],
      igual(['1738001', '332000', 'A302']))
+caso('IL2', 'NO-1: a BR000082400 do GHCN-Daily, Fernando de Noronha, também fica fora; a BR000082401 não',
+     'ilhas', [[{'estação': c} for c in ('BR000082400', 'A302', 'BR000082401')], REGRAS],
+     igual(['A302', 'BR000082400']))
 
 
 # ------------------------------------------------------------------------------------------------ tamanho mínimo

@@ -289,6 +289,7 @@ def comparar(a, b, p, n, dif):
 # a SB-1 (emenda de 23/12/2026) mudou a escolha 7; o teste_qc_d39.py, com SHA-256 fixado, segue com o status 1
 confere('6.0 SB-1: status aceitos no principal 0 e 1, e o código do dia sem status é 0', R['status_ana_aceitos_no_principal'] == [0, 1]
         and R['status_ana_sem_status'] == 0 and importlib.import_module('teste_qc_d39').REGRAS['status_ana_aceitos_no_principal'] == [1])
+confere('6.0 NO-1: as quatro ilhas da escolha 15 e a BR000082400', R['ilhas_fora_da_grade'] == ['A302', '332000', 'A422', '1738001', 'BR000082400'])
 for nome, minimo in (('qc', 74), ('limites', 110), ('duplicatas', 18), ('janela', 12), ('admissao', 9),
                      ('camadas', 10), ('normais', 5), ('pixel', 6)):
     T = importlib.import_module(f'teste_{nome}_d39')

@@ -78,7 +78,7 @@ _REGRAS = {
     # ---------------------------------------------------------------- admissão
     'distância_máxima_fora_do_brasil_km': 50.0,
     'diferença_máxima_de_altitude_m': 100.0,
-    'ilhas_fora_da_grade': ['A302', '332000', 'A422', '1738001'],
+    'ilhas_fora_da_grade': ['A302', '332000', 'A422', '1738001', 'BR000082400'],                    # a última: NO-1
     'altitude_zero_sem_altitude_se_srtm_acima_de_m': 100.0,
     'altitude_baixa_menor_que_m': 3.0,
     'altitude_baixa_sem_altitude_se_srtm_acima_de_m': 100.0,
@@ -260,6 +260,7 @@ FONTES = [
     ('distância_máxima_fora_do_brasil_km', _P, 408, 'mais de 50 km'),
     ('diferença_máxima_de_altitude_m', _P, 529, 'mais de 100 m'),
     ('ilhas_fora_da_grade', _P, 533, 'A302, 332000, A422 e 1738001'),
+    ('ilhas_fora_da_grade', _P, 1534, 'A302, 332000, A422, 1738001 e BR000082400'),
     ('altitude_zero_sem_altitude_se_srtm_acima_de_m', _P, 970, '100 m para o 0'),
     ('altitude_baixa_menor_que_m', _P, 985, 'menor que 3 m'),
     ('altitude_baixa_sem_altitude_se_srtm_acima_de_m', _P, 985, 'SRTM acima de 100 m'),
