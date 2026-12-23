@@ -53,6 +53,13 @@ REP-16 do teste_leitura_d39.py e R1 a R5 do teste_leitura_volume_d39.py, escrito
 "Regras seguidas"; entram pelo regras_leitura, como o q_flag, e estão em regras_leitura_registradas(). O duplicatas_d39.py não
 muda.
 
+[23/12/2026, nota datada] Coordenadas corrigidas, pelo "pode" do responsável de 23/12/2026 04:25:30 UTC ("Código das
+coordenadas corrigidas (Água Clara, 83615, LAT-4, e Itambacuri, 83490, LON-1)"): as notas datadas da LAT-4 (22/12, nº 316) e da
+LON-1 (23/12, nº 324) no fim do PROTOCOLO_D39. Casos COR-1 a COR-13 do teste_leitura_d39.py e K1 a K4 do
+teste_leitura_volume_d39.py, escritos antes. No cadastro, antes da região e da distância dos pares, a 83615 passa a −20,45 e
+−52,8833 e a 83490 a −18,0167 e −41,70; a altitude do INMET não muda. Só quando o arquivo traz a coordenada original; com
+outra, não corrige e avisa.
+
 O que faz (montar):
   1. recebe a lista congelada (ler_lista: pesquisa/resultados_d39/LISTA_CONGELADA_FASE1_D39.csv.gz; FONTES.md §5;
      D39 l.263-265) e a pasta onde cada arquivo está como raiz/<coluna arquivo>;
@@ -89,6 +96,8 @@ Saída (dicionário):
                   mesmo quando a estação perde tudo e sai do cadastro: estação, rede, latitude, longitude (as do GHCN-Daily),
                   regra, rede_do_par, estação_do_par (a que fica), distância_km (None sem uma das coordenadas; vai para os
                   avisos), precipitação_que_sai ('inteira' ou 'marca de fonte S') e dias_retirados {variável: {ano: dias}}.
+  'coordenadas_corrigidas' [23/12/2026] uma linha por estação corrigida: estação, rede, latitude_original,
+                  longitude_original, latitude, longitude, distância_km (None sem o raio da Terra), marca "coordenada corrigida".
   'lidos', 'recusados', 'não_lidos', 'dependem_de_escolha', 'avisos': o rastro de cada arquivo e de cada ponto.
 
 Regras seguidas (fonte entre parênteses):
@@ -277,6 +286,13 @@ _REGISTRADAS = {
     # [22/12/2026] OM-1 (17:44:21 UTC, nº 281) e COD-1 (23:05:06 UTC, nº 313): notas datadas no fim do PROTOCOLO_D39
     'ghcnd_mesmo_número_da_OMM': 'retirar',
     'ghcnd_mesmo_código_da_ANA': 'retirar',
+    # [23/12/2026] LAT-4 (22/12, nº 316) e LON-1 (23/12, nº 324): coordenada corrigida, notas datadas no fim do PROTOCOLO_D39
+    'coordenadas_corrigidas': [
+        {'rede': 'INMET convencionais', 'código': '83615', 'arquivo': {'latitude': -22.45, 'longitude': -52.97},
+         'vale': {'latitude': -20.45, 'longitude': -52.8833}},
+        {'rede': 'INMET convencionais', 'código': '83490', 'arquivo': {'latitude': -18.02, 'longitude': -41.02},
+         'vale': {'latitude': -18.0167, 'longitude': -41.70}},
+    ],
 }
 
 # [21/12/2026] Emenda da radiação solar das automáticas: horas que precisam de valor
@@ -285,7 +301,7 @@ HORAS_RAD_OBRIGATORIAS = tuple(range(10, 22))
 
 def regras_leitura_registradas():
     """Cópia nova das escolhas registradas do regras_leitura (nomes das redes, q_flag e m_flag; [22/12/2026] a tolerância
-    da troca de metadado, a OM-1 e a COD-1). O chamador acrescenta 'altura_do_anemômetro_da_ficha_m', 'passo_da_ficha' e 'cadastros_fora_da_lista'."""
+    da troca de metadado, a OM-1 e a COD-1; [23/12/2026] as coordenadas corrigidas). O chamador acrescenta 'altura_do_anemômetro_da_ficha_m', 'passo_da_ficha' e 'cadastros_fora_da_lista'."""
     return json.loads(json.dumps(_REGISTRADAS))
 
 
@@ -972,6 +988,44 @@ def ler_arquivo(linha, caminho, rede, ac):
     _FUNCOES[leitor](caminho, rede, ac)
 
 
+# ------------------------------------------------------------------------------------------------ coordenadas corrigidas
+def _corrige_coordenadas(cad, nomes, rl, raio, ac):
+    """[23/12/2026] Troca, no cadastro montado {(rede, código): metadado}, a latitude e a longitude das estações do
+    regras_leitura['coordenadas_corrigidas'] (LAT-4 e LON-1), só quando o arquivo traz a coordenada original; devolve a tabela
+    'coordenadas_corrigidas', com o original ao lado."""
+    correcoes = rl.get('coordenadas_corrigidas')
+    if correcoes is None:
+        rede = nomes.get('INMET convencionais')
+        if any(r == rede for r, _e in cad):
+            ac.depende('coordenadas_corrigidas: sem a chave no regras_leitura, as coordenadas corrigidas (LAT-4 e LON-1) não '
+                       'são aplicadas', rede)
+        return []
+    out = []
+    for x in correcoes:
+        rede, est = nomes.get(x['rede']), x['código']
+        m = cad.get((rede, est))
+        if m is None:
+            continue
+        lat0, lon0, velho = m['latitude'], m['longitude'], x['arquivo']
+        if lat0 is None or lon0 is None or abs(lat0 - velho['latitude']) > 1e-9 or abs(lon0 - velho['longitude']) > 1e-9:
+            ac.aviso(f'coordenada não corrigida: {rede}:{est} veio com ({lat0}; {lon0}) no arquivo, e a correção é para '
+                     f'({velho["latitude"]}; {velho["longitude"]})')
+            continue
+        lat, lon = x['vale']['latitude'], x['vale']['longitude']
+        m['latitude'], m['longitude'] = lat, lon
+        km = None
+        if raio is None:
+            ac.aviso(f'{rede}:{est}: sem o raio da Terra, a distância da coordenada corrigida sai vazia')
+        else:
+            from limites_d39 import _haversine
+            km = _haversine((lat0, lon0), (lat, lon), raio)
+        ac.aviso(f'coordenada corrigida: {rede}:{est} passa de ({lat0}; {lon0}) para ({lat}; {lon}); o original fica na tabela '
+                 'coordenadas_corrigidas')
+        out.append({'estação': est, 'rede': rede, 'latitude_original': lat0, 'longitude_original': lon0, 'latitude': lat,
+                    'longitude': lon, 'distância_km': km, 'marca': 'coordenada corrigida'})
+    return sorted(out, key=lambda x: _ordem((x['rede'], x['estação'])))
+
+
 # ------------------------------------------------------------------------------------------------ montagem
 def _regiao_do_cadastro(cadastro, regras, ac):
     """Preenche a 'região' do cadastro inteiro (RE-1). [22/12/2026, item (29)] Separada do montar() para a leitura por partes
@@ -998,6 +1052,8 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', tabela
       'ghcnd_m_flag' ('manter' ou 'descartar'; [21/12/2026]);
       'tolerância_da_troca_de_metadado' {'distância_km', 'altitude_m'} (6-2; [22/12/2026]);
       'ghcnd_mesmo_número_da_OMM' e 'ghcnd_mesmo_código_da_ANA' ('manter' ou 'retirar'; OM-1 e COD-1; [22/12/2026]);
+      'coordenadas_corrigidas' [{'rede' (da lista), 'código', 'arquivo' {latitude, longitude}, 'vale' {latitude,
+      longitude}}] (LAT-4 e LON-1; [23/12/2026]);
       'cadastros_fora_da_lista' {rede: {'caminho', 'sha256'}} (inventário da Hidroweb; [21/12/2026] ghcnd-stations.txt
       do GHCN-Daily).
     `regras`: o da IT-1 (usa 'horas_mínimas_do_dia', 'raio_da_terra_km' e 'uf').
@@ -1114,6 +1170,9 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', tabela
                 continue
             cad[(rede, est)] = _meta_cad(x[0], x[1], x[2], None, '')
 
+    # [23/12/2026] antes da região e da distância dos pares da OM-1 e da COD-1
+    corrigidas = _corrige_coordenadas(cad, nomes, rl, ac.raio, ac)
+
     horas_min = (regras or {}).get('horas_mínimas_do_dia')
     if horas_min is None:
         ac.aviso('sem regras["horas_mínimas_do_dia"]: dias_com_valor_por_ano conta só as séries diárias')
@@ -1167,6 +1226,6 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', tabela
     ac.depende('janela do dia de qc() (escolha 1) e deslocamento DS-1: etapa seguinte; a janela das automáticas sai em '
                "'janela_das_automáticas' (escolha (b), 9bfc88d); na ANA telemétrica o JSON já vem agregado por data")
     return {'diario': diario, 'janela_das_automáticas': janela, 'cadastro': cadastro, 'fichas': fichas, 'vento_medido': vento, 'insolação': insol,
-            'repetidas_do_ghcnd': tabela_das_repetidas,
+            'repetidas_do_ghcnd': tabela_das_repetidas, 'coordenadas_corrigidas': corrigidas,
             'lidos': lidos, 'recusados': recusados, 'não_lidos': nao_lidos, 'dependem_de_escolha': ac.dependem,
             'avisos': ac.avisos}

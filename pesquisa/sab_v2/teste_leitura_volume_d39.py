@@ -17,6 +17,11 @@
 # e da COD-1 (estações repetidas do GHCN-Daily)"), ANTES do código (regra 5). As regras novas entram nas regras de teste pelo
 # T.regras_leitura_com() (REGRAS_LEITURA do teste_leitura_d39.py). O gabarito continua o montar(): a estação do GHCN-Daily e a
 # que fica (INMET ou ANA) caem em partes diferentes, e a tabela 'repetidas_do_ghcnd' tem de sair igual.
+#
+# [23/12/2026, nota datada] Casos K1 a K4 acrescentados pelo "pode" do responsável de 23/12/2026 04:25:30 UTC ("Código das
+# coordenadas corrigidas (Água Clara, 83615, LAT-4, e Itambacuri, 83490, LON-1)"), ANTES do código (regra 5). A chave nova
+# 'coordenadas_corrigidas' entra nas regras de teste pelo T.regras_leitura_com() (REGRAS_LEITURA do teste_leitura_d39.py). O
+# gabarito continua o montar(): a 83615, o posto 2052001 e a BR002052002 caem em partes diferentes.
 import copy
 import gzip
 import json
@@ -24,6 +29,7 @@ import os
 import random
 import shutil
 import sys
+import zipfile
 from datetime import date, timedelta
 
 import numpy as np
@@ -322,6 +328,76 @@ def parte_repetidas():
         shutil.rmtree(raiz)
 
 
+# [23/12/2026] coordenadas corrigidas: LAT-4 (83615) e LON-1 (83490), com os postos 2052001 e 1841014 e a BR002052002
+def corrigidas(raiz, lista, inv, **mais):
+    d0 = date(1961, 1, 1).toordinal()
+    n = date(2026, 12, 31).toordinal() - d0 + 1
+    with zipfile.ZipFile(os.path.join(raiz, T.BDMEP)) as z:
+        membros = [(m, z.read(m)) for m in z.namelist()]
+    T.regrava(raiz, lista, T.BDMEP, T.zip_bytes(membros + [(f'dados_{c}_D_x.csv', T.bdmep_est(c, la, lo, al, T.CHUVA_COR))
+                                                           for c, la, lo, al in (T.AGUA, T.ITAM)]))
+    for cod, lat, lon, uf, op in T.POSTOS_COR:
+        val, st = np.full(n, -1, np.int16), np.zeros(n, np.int8)
+        for d, v in T.CHUVA_COR:
+            val[d.toordinal() - d0], st[d.toordinal() - d0] = round(v * 10), 1
+        np.savez_compressed(os.path.join(raiz, 'd17', 'postos', f'{cod}.npz'), val=val, st=st)
+        with open(os.path.join(raiz, 'd17', 'postos', f'{cod}.npz'), 'rb') as g:
+            T.acrescenta(raiz, lista, 'ANA Hidroweb (pluviômetros)', f'd17/postos/{cod}.npz', g.read())
+        with open(inv, 'a', encoding='utf-8') as f:
+            f.write(f'{cod},{uf},X,{lat},{lon},{op},{op},1970,,True,1,1\n')
+    T.acrescenta(raiz, lista, 'GHCN-Daily', 'ghcnd/BR002052002.csv.gz', T.ghcnd_csv('BR002052002', T.SERIE_REP))
+    return com_ghcnd(raiz, inv, [T.linha_ghcnd('BR002052002', -20.45, -52.883, 100.0, wmo='83615')], **mais)
+
+
+def parte_coordenadas():
+    raiz, lista, inv = T.preparar()
+    try:
+        grande(raiz, lista, inv)
+        rl = corrigidas(raiz, lista, inv, **{'tolerância_da_troca_de_metadado': {'distância_km': 1.0, 'altitude_m': 10.0}})
+
+        def tabela(s):
+            got = [(x['estação'], x['latitude'], x['longitude'], round(x['distância_km'], 1)) for x in s['coordenadas_corrigidas']]
+            if got != [('83490', -18.0167, -41.70, 71.9), ('83615', -20.45, -52.8833, 222.6)]:
+                return f'{got}'
+            par = next(x for x in s['repetidas_do_ghcnd'] if x['estação'] == 'BR002052002')
+            return None if round(par['distância_km'], 2) == 0.03 else f'{par}'
+        confere('K1 coordenadas corrigidas: a estação e o par em partes diferentes; a mesma tabela e as mesmas linhas',
+                lista, raiz, rl, exige=tabela)
+        emb = copy.deepcopy(lista)
+        random.Random(SEMENTE).shuffle(emb)
+        confere('K2 o mesmo com a lista noutra ordem', emb, raiz, rl, exige=tabela)
+        rl2 = copy.deepcopy(rl)
+        rl2.pop('coordenadas_corrigidas')
+        confere('K3 sem a chave: nada corrigido e o mesmo rastro', lista, raiz, rl2,
+                exige=lambda s: None if s['coordenadas_corrigidas'] == [] and
+                any('coordenadas_corrigidas' in d['item'] for d in s['dependem_de_escolha']) else 'corrigiu ou sem o depende')
+
+        def rodada():
+            import encadeamento_d39 as E
+            import encadeamento_volume_d39 as EV
+            import leitura_volume_d39 as V
+            import teste_encadeamento_volume_d39 as TE
+            r = copy.deepcopy(TE.REGRAS)
+            r['tamanho_mínimo']['dias_mínimos_no_ano'] = {365: 3, 366: 3}
+            r['concorrentes'][2]['método'], r['concorrentes'][3]['método'] = 'IDW', 'ADW'
+            a, b = REF.montar(lista, raiz, rl, regras=r), V.ler(lista, raiz, rl, regras=r, arquivos_por_parte=3, processos=2)
+            for x in (a, b):
+                x['coordenadas'] = [{'estação': c['estação'], 'rede': c['rede'], 'dentro_do_brasil': True,
+                                     'distância_à_divisa_km': 0.0} for c in x['cadastro']]
+                x['guardada'] = {'guardados': [{'estações': ['2000002']}]}
+            esp, obt = E.fase1(a, r), EV.fase1(b, r, processos=2)
+            p = TE.diferenca(esp, TE.em_linhas(obt))
+            if p or esp['estado'] != 'completo':
+                return p or esp['parada']
+            ret = {(x['rede'], x['estação']) for x in esp['etapas']['duplicatas']['séries_retiradas']}
+            faltam = [(T.ANA_C, c) for c in ('2052001', '1841014') if (T.ANA_C, c) not in ret]
+            return f'o posto repetido não saiu: {faltam}; {ret}' if faltam else None
+        tenta('K4 da leitura por partes até a decisão: os postos 2052001 e 1841014 saem como duplicata (não são vizinhas) e a '
+              'rodada não para', rodada)
+    finally:
+        shutil.rmtree(raiz)
+
+
 def parte_tabela():
     def f():
         import leitura_volume_d39 as V
@@ -374,6 +450,7 @@ def main():
     parte_tabela()
     parte_iguais()
     parte_repetidas()
+    parte_coordenadas()
     print(f'RESULTADO: {"PASSOU" if not RUINS else f"NÃO PASSOU: {len(RUINS)} caso(s)"}')
     return 1 if RUINS else 0
 

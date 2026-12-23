@@ -196,6 +196,14 @@ confere('2.5 o ghcnd-stations.txt sai da pasta de dados passada',
         RL['cadastros_fora_da_lista']['GHCN-Daily']['caminho'] == os.path.join('/dados', 'ghcnd/ghcnd-stations.txt'),
         RL['cadastros_fora_da_lista']['GHCN-Daily'])
 
+# [23/12/2026] coordenadas corrigidas, pelo "pode" do responsável de 23/12/2026 04:25:30 UTC: valores das notas da LAT-4 e LON-1
+confere('2.6 coordenadas corrigidas: 83615 (LAT-4) e 83490 (LON-1), e nenhuma a mais',
+        [(x['rede'], x['código'], x['arquivo'], x['vale']) for x in RL.get('coordenadas_corrigidas', [])]
+        == [('INMET convencionais', '83615', {'latitude': -22.45, 'longitude': -52.97},
+             {'latitude': -20.45, 'longitude': -52.8833}),
+            ('INMET convencionais', '83490', {'latitude': -18.02, 'longitude': -41.02},
+             {'latitude': -18.0167, 'longitude': -41.70})], RL.get('coordenadas_corrigidas'))
+
 # ------------------------------------------------------------------------------------------------ 3. iguais ao sorteio
 with open(SORTEIO, encoding='utf-8') as f:
     sorteio = json.load(f)

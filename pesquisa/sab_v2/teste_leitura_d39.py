@@ -108,6 +108,15 @@
 # código, entraram mais conferências na REP-6 (`BR011036003`), na REP-8 (a marca diferente em dois arquivos e os dias de antes
 # de 1961), na REP-9 (uma chave só em "manter") e na REP-13 (o posto sem inventário e a falta do raio da Terra), cada uma vista
 # falhar com um erro posto de propósito no código.
+#
+# [23/12/2026, nota datada] Casos COR-1 a COR-13 acrescentados pelo "pode" do responsável de 23/12/2026 04:25:30 UTC ("Código
+# das coordenadas corrigidas (Água Clara, 83615, LAT-4, e Itambacuri, 83490, LON-1)"), ANTES do código (regra 5). Fontes: as
+# notas datadas da LAT-4 (22/12, nº 316) e da LON-1 (23/12, nº 324) no fim do PROTOCOLO_D39. Na leitura, a 83615 passa a
+# −20,45 e −52,8833 e a 83490 a −18,0167 e −41,70 (latitude e longitude), com a altitude do INMET; a original sai na tabela
+# nova 'coordenadas_corrigidas', com a marca "coordenada corrigida" e a distância, e com um aviso; se o arquivo do INMET vier
+# com outra coordenada, não corrige e avisa. A correção entra pelo regras_leitura ('coordenadas_corrigidas'); sem a chave,
+# nada é corrigido e o ponto vai para dependem_de_escolha. Por isso o REGRAS_LEITURA abaixo ganhou a chave com as duas
+# correções decididas (nenhum dos casos de antes tem essas estações, e o que eles cobram não muda).
 import copy
 import csv
 import gzip
@@ -121,7 +130,7 @@ import sys
 import tempfile
 import traceback
 import zipfile
-from datetime import date
+from datetime import date, timedelta
 
 import numpy as np
 
@@ -173,6 +182,12 @@ REGRAS_LEITURA = {
     'ghcnd_m_flag': 'descartar',             # [21/12/2026] item (d), ❌4: SÓ DE TESTE
     'ghcnd_mesmo_número_da_OMM': 'retirar',  # [22/12/2026] OM-1 e COD-1: sem as duas chaves, o GHCN-Daily não é lido; nenhum
     'ghcnd_mesmo_código_da_ANA': 'retirar',  # dos casos de antes tem estação repetida, e o que eles cobram não muda
+    'coordenadas_corrigidas': [              # [23/12/2026] LAT-4 e LON-1; nenhum caso de antes tem essas estações
+        {'rede': 'INMET convencionais', 'código': '83615', 'arquivo': {'latitude': -22.45, 'longitude': -52.97},
+         'vale': {'latitude': -20.45, 'longitude': -52.8833}},
+        {'rede': 'INMET convencionais', 'código': '83490', 'arquivo': {'latitude': -18.02, 'longitude': -41.02},
+         'vale': {'latitude': -18.0167, 'longitude': -41.70}},
+    ],
 }
 
 
@@ -1642,6 +1657,229 @@ def rep15():
     pares = [p for p in out['pareamento'] if any(str(v) in ('BR001036003', 'BRM00083997') for v in p.values())
              and p.get('variável', P) == P]
     confere(out['séries_retiradas'] == [] and pares == [], f'{out["séries_retiradas"]} {pares}')
+
+
+# ------------------------------------------------------------------------------------------------ coordenadas corrigidas
+# [23/12/2026] LAT-4 (Água Clara, 83615) e LON-1 (Itambacuri, 83490). Séries inventadas; as coordenadas são as das notas.
+CHAVES_COR = {'estação', 'rede', 'latitude_original', 'longitude_original', 'latitude', 'longitude', 'distância_km', 'marca'}
+CHUVA_COR = [(date(1975, 1, 1) + timedelta(days=i), (i * 7) % 53 / 10) for i in range(400)]
+
+
+def bdmep_est(cod, lat, lon, alt, valores):
+    cab = ['Nome: X', f'Codigo Estacao: {cod}', f'Latitude: {lat}', f'Longitude: {lon}', f'Altitude: {alt}',
+           'Situacao: Desativada', 'Data Medicao;PRECIPITACAO TOTAL, DIARIO(mm);']
+    return ('\n'.join(cab + [f'{d.isoformat()};{v};' for d, v in valores]) + '\n').encode('latin1')
+
+
+AGUA = ('83615', '-22.45', '-52.97', '316')
+ITAM = ('83490', '-18.02', '-41.02', '285')
+POSTOS_COR = [('2052001', -20.45, -52.8833, 'MATO GROSSO DO SUL', 'INMET'),
+              ('1841014', -18.0167, -41.70, 'MINAS GERAIS', 'INMET'),
+              ('2252000', -22.50, -52.90, 'SÃO PAULO', 'DAEE')]     # vizinha do ponto antigo da 83615
+
+
+def le_coords(conv=(AGUA, ITAM), postos=POSTOS_COR, chuva_postos=CHUVA_COR, ghcnd=None, auto=None, prepara=None,
+              so_montar=True, **mais):
+    """conv [(código, latitude, longitude, altitude)] no ZIP do BDMEP (mais a 83997 de hoje), todas com CHUVA_COR; postos da
+    ANA [(código, lat, lon, UF, operadora)]; ghcnd {ID: (lat, lon, número da OMM)}; auto (código, 'lat', 'lon')."""
+    raiz, lista, inv = preparar()
+    try:
+        regrava(raiz, lista, BDMEP, zip_bytes([('dados_83997_D_x.csv', conv_csv())]
+                                              + [(f'dados_{c}_D_x.csv', bdmep_est(c, la, lo, al, CHUVA_COR))
+                                                 for c, la, lo, al in conv]))
+        d0 = date(1961, 1, 1).toordinal()
+        n = date(2026, 12, 31).toordinal() - d0 + 1
+        for cod, lat, lon, uf, op in postos:
+            val, st = np.full(n, -1, np.int16), np.zeros(n, np.int8)
+            for d, v in chuva_postos:
+                val[d.toordinal() - d0], st[d.toordinal() - d0] = round(v * 10), 1
+            b = io.BytesIO()
+            np.savez_compressed(b, val=val, st=st)
+            acrescenta(raiz, lista, 'ANA Hidroweb (pluviômetros)', f'd17/postos/{cod}.npz', b.getvalue())
+            with open(inv, 'a', encoding='utf-8') as f:
+                f.write(f'{cod},{uf},X,{lat},{lon},{op},{op},1970,,True,1,1\n')
+        if auto:
+            cod, lat, lon = auto
+            _, b, *_ = horas_auto()
+            c = (auto_csv(True, b).replace(b'CODIGO (WMO):;A001', f'CODIGO (WMO):;{cod}'.encode())
+                 .replace(b'-15,78944444', lat.encode()).replace(b'-47,92583332', lon.encode()))
+            acrescenta(raiz, lista, 'INMET automáticas 2000-2025', 'INMET_automaticas_x.zip', zip_bytes([(NOME01, c)]))
+        rl = regras_leitura_com(inv, **mais)
+        if ghcnd:
+            for ident, _ in ghcnd.items():
+                acrescenta(raiz, lista, 'GHCN-Daily', f'ghcnd/{ident}.csv.gz', ghcnd_csv(ident, SERIE_REP))
+            cam = ghcnd_stations(raiz, [linha_ghcnd(i, la, lo, 100.0, wmo=w) for i, (la, lo, w) in ghcnd.items()])
+            rl['cadastros_fora_da_lista'][GHCN_D] = {'caminho': cam, 'sha256': sha(cam)}
+        kw = (prepara(raiz, lista, rl) if prepara else None) or {}
+        import leitura_d39 as L
+        return L.montar(lista, raiz, rl, **{'regras': REGRAS, **kw})
+    finally:
+        shutil.rmtree(raiz)
+
+
+def cad_de(s, rede, est):
+    x = [c for c in s['cadastro'] if c['rede'] == rede and c['estação'] == est]
+    confere(len(x) == 1, f'{rede}:{est} {x}')
+    return x[0]
+
+
+def corrigida(s, est):
+    x = [r for r in s.get('coordenadas_corrigidas', []) if r['estação'] == est]
+    confere(len(x) == 1, f'{est}: {s.get("coordenadas_corrigidas")}')
+    return x[0]
+
+
+@caso('COR-1 (LAT-4) a 83615 sai com a latitude −20,45 E a longitude −52,8833; a altitude segue 316 m  [23/12/2026]')
+def cor1():
+    c = cad_de(le_coords(), INMET_C, '83615')
+    confere(perto(c['latitude'], -20.45), f'latitude {c["latitude"]}')
+    confere(perto(c['longitude'], -52.8833), f'longitude {c["longitude"]}')
+    confere(perto(c['altitude'], 316.0), f'altitude {c["altitude"]}')
+
+
+@caso('COR-2 a tabela traz os dois valores originais, os dois novos, a marca "coordenada corrigida" e a distância (222,6 km na '
+      '83615; 71,9 km na 83490), e sai um aviso por estação  [23/12/2026]')
+def cor2():
+    s = le_coords()
+    for est, lat0, lon0, lat, lon, km in (('83615', -22.45, -52.97, -20.45, -52.8833, 222.6),
+                                          ('83490', -18.02, -41.02, -18.0167, -41.70, 71.9)):
+        x = corrigida(s, est)
+        confere(set(x) == CHAVES_COR, f'colunas {sorted(x)}')
+        confere(x['rede'] == INMET_C and perto(x['latitude_original'], lat0) and perto(x['longitude_original'], lon0)
+                and perto(x['latitude'], lat) and perto(x['longitude'], lon) and x['marca'] == 'coordenada corrigida', f'{x}')
+        confere(perto(x['distância_km'], km, 0.05), f'{est}: {x["distância_km"]}')
+        confere(sum(est in a and 'coordenada corrigida' in a for a in s['avisos']) == 1, f'{est}: {s["avisos"]}')
+    confere(len(s['coordenadas_corrigidas']) == 2, f'{s["coordenadas_corrigidas"]}')
+
+
+def pares_de(s, a, b):
+    import duplicatas_d39 as D
+    out = D.duplicatas(s['diario'], s['cadastro'], s['fichas'], s['vento_medido'], REGRAS_DUP)
+    par = [p for p in out['pareamento'] if {p['codigo_a'], p['codigo_b']} == {a, b} and p['variavel'] == P]
+    return out, par
+
+
+@caso('COR-3 par 83615 × 2052001 e par 83490 × 1841014 a até 1 km: entram nas duplicatas; séries iguais, INMET operadora e ≥ 365 '
+      'dias dão "duplicata" e fica a do INMET; com 300 dias, inconclusivo; com a coordenada antiga, o par não era comparado  '
+      '[23/12/2026]')
+def cor3():
+    for conv, posto in (('83615', '2052001'), ('83490', '1841014')):
+        out, par = pares_de(le_coords(), conv, posto)
+        confere(len(par) == 1 and par[0]['dist_km'] <= 1.0 and par[0]['decisao'] == 'DUPLICATA_IDENTICOS', f'{conv}: {par}')
+        confere([(r['rede'], r['estação']) for r in out['séries_retiradas'] if r['estação'] in (conv, posto)]
+                == [(ANA_C, posto)], f'{conv}: {out["séries_retiradas"]}')
+        _, par = pares_de(le_coords(chuva_postos=CHUVA_COR[:300]), conv, posto)
+        confere(len(par) == 1 and par[0]['decisao'] == 'INCONCLUSIVO', f'{conv} com 300 dias: {par}')
+        _, par = pares_de(le_coords(coordenadas_corrigidas=[]), conv, posto)
+        confere(par == [], f'{conv} sem correção: {par}')
+
+
+@caso('COR-4 a automática A756 também fica a até 1 km da 83615 (0,99 km)  [23/12/2026]')
+def cor4():
+    from limites_d39 import _haversine
+    s = le_coords(auto=('A756', '-20,4444', '-52,8758'))
+    a, c = cad_de(s, INMET_A, 'A756'), cad_de(s, INMET_C, '83615')
+    d = _haversine((a['latitude'], a['longitude']), (c['latitude'], c['longitude']), 6371.0)
+    confere(perto(d, 0.99, 0.01), f'{d}')
+
+
+@caso('COR-5 na tabela da OM-1, o par 83615 × BR002052002 sai com 0,03 km  [23/12/2026]')
+def cor5():
+    s = le_coords(ghcnd={'BR002052002': (-20.45, -52.883, '83615')})
+    x = repetida(s, 'BR002052002', 'OM-1')
+    confere(x['estação_do_par'] == '83615' and perto(x['distância_km'], 0.03, 0.005), f'{x}')
+
+
+@caso('COR-6 a região da 83615 passa a ser a da vizinha certa, Centro-Oeste (no ponto antigo era a da vizinha de SP); a da 83490 '
+      'segue Sudeste  [23/12/2026]')
+def cor6():
+    s = le_coords()
+    confere(cad_de(s, INMET_C, '83615')['região'] == CO, f'{cad_de(s, INMET_C, "83615")}')
+    confere(cad_de(s, INMET_C, '83490')['região'] == SE, f'{cad_de(s, INMET_C, "83490")}')
+    antigo = le_coords(coordenadas_corrigidas=[])
+    confere(cad_de(antigo, INMET_C, '83615')['região'] == SE, 'o caso não exerce a troca de região')
+
+
+@caso('COR-7 nenhuma outra estação muda: nem outra com a mesma coordenada antiga, nem o código 83615 em outra rede; as séries e '
+      'os dias por ano saem iguais  [23/12/2026]')
+def cor7():
+    conv = (AGUA, ITAM, ('83616', '-22.45', '-52.97', '316'))
+    postos = POSTOS_COR + [('83615', -22.45, -52.97, 'SÃO PAULO', 'DAEE')]
+    a, b = le_coords(conv, postos, coordenadas_corrigidas=[]), le_coords(conv, postos)
+    for k in ('diario', 'janela_das_automáticas', 'vento_medido', 'insolação', 'fichas'):
+        confere(a[k] == b[k], f'{k} mudou')
+    confere(perto(cad_de(b, INMET_C, '83615')['latitude'], -20.45), 'o caso não exerce a correção')
+    fora = {(INMET_C, '83615'), (INMET_C, '83490')}
+    for x, y in zip(a['cadastro'], b['cadastro']):
+        if (x['rede'], x['estação']) in fora:
+            x, y = (dict(c, latitude=None, longitude=None, região=None) for c in (x, y))
+        confere(x == y, f'{x} x {y}')
+    confere(len(a['cadastro']) == len(b['cadastro']), 'linhas do cadastro')
+    confere(perto(cad_de(b, ANA_C, '83615')['latitude'], -22.45) and perto(cad_de(b, INMET_C, '83616')['latitude'], -22.45),
+            'outra estação corrigida')
+
+
+@caso('COR-8 arquivo do INMET com outra latitude, outra longitude ou sem coordenada: não corrige e avisa; o mesmo número escrito '
+      'de outro jeito (−22,450) corrige  [23/12/2026]')
+def cor8():
+    for lat, lon in (('-22.46', '-52.97'), ('-22.45', '-52.98'), ('null', '-52.97'), ('-22.45', '')):
+        for conv, est in (((('83615', lat, lon, '316'),), '83615'),):
+            s = le_coords(conv)
+            c = cad_de(s, INMET_C, est)
+            confere(c['latitude'] != -20.45 and c['longitude'] != -52.8833, f'{lat};{lon}: corrigiu {c}')
+            confere(s['coordenadas_corrigidas'] == [], f'{lat};{lon}: {s["coordenadas_corrigidas"]}')
+            confere(any(est in a and 'não corrigida' in a for a in s['avisos']), f'{lat};{lon}: {s["avisos"]}')
+    s = le_coords((('83490', '-18.02', '-41.03', '285'),))
+    confere(perto(cad_de(s, INMET_C, '83490')['longitude'], -41.03) and s['coordenadas_corrigidas'] == []
+            and any('83490' in a and 'não corrigida' in a for a in s['avisos']), f'{s["avisos"]}')
+    s = le_coords((('83615', '-22,450', '-52,970', '316'),))
+    confere(perto(cad_de(s, INMET_C, '83615')['latitude'], -20.45), 'não corrigiu o mesmo número')
+
+
+@caso('COR-9 estação da correção fora do arquivo: a tabela sai sem linha para ela, sem aviso de erro, e nada para  [23/12/2026]')
+def cor9():
+    s = le_coords((AGUA,))
+    confere([x['estação'] for x in s['coordenadas_corrigidas']] == ['83615'], f'{s["coordenadas_corrigidas"]}')
+    confere(not any('83490' in a for a in s['avisos']), f'{s["avisos"]}')
+
+
+@caso('COR-10 sem a chave no regras_leitura: nada é corrigido e o ponto vai para dependem_de_escolha  [23/12/2026]')
+def cor10():
+    s = le_coords(prepara=lambda raiz, lista, rl: rl.pop('coordenadas_corrigidas') and None)
+    confere(perto(cad_de(s, INMET_C, '83615')['latitude'], -22.45) and s['coordenadas_corrigidas'] == [], 'corrigiu')
+    confere(any('coordenadas_corrigidas' in d['item'] and d['rede'] == INMET_C for d in s['dependem_de_escolha']),
+            f'{s["dependem_de_escolha"]}')
+    confere(not any('coordenadas_corrigidas' in d['item'] for d in le_coords()['dependem_de_escolha']), 'depende com a chave')
+
+
+@caso('COR-11 regras_leitura_registradas() traz as duas correções decididas, com os valores das notas, e nenhuma a mais; a '
+      'cópia é independente  [23/12/2026]')
+def cor11():
+    import leitura_d39 as L
+    r = L.regras_leitura_registradas()['coordenadas_corrigidas']
+    confere(r == REGRAS_LEITURA['coordenadas_corrigidas'], f'{r}')
+    r[0]['vale']['latitude'] = 0.0
+    confere(L.regras_leitura_registradas()['coordenadas_corrigidas'][0]['vale']['latitude'] == -20.45, 'cópia dependente')
+
+
+@caso('COR-12 (LON-1) a 83490 sai com a latitude −18,0167 E a longitude −41,70; a altitude segue 285 m; o 1841014 fica a 0 km  '
+      '[23/12/2026]')
+def cor12():
+    s = le_coords()
+    c = cad_de(s, INMET_C, '83490')
+    confere(perto(c['latitude'], -18.0167), f'latitude {c["latitude"]}')
+    confere(perto(c['longitude'], -41.70), f'longitude {c["longitude"]}')
+    confere(perto(c['altitude'], 285.0), f'altitude {c["altitude"]}')
+    p = cad_de(s, ANA_C, '1841014')
+    confere((p['latitude'], p['longitude']) == (c['latitude'], c['longitude']), f'{p}')
+
+
+@caso('COR-13 sem o raio da Terra no `regras`: corrige do mesmo jeito, e a distância sai vazia, com aviso  [23/12/2026]')
+def cor13():
+    s = le_coords((AGUA,), prepara=lambda *a: {'regras': None})
+    x = corrigida(s, '83615')
+    confere(perto(x['latitude'], -20.45) and x['distância_km'] is None, f'{x}')
+    confere(any('83615' in a and 'raio da Terra' in a for a in s['avisos']), f'{s["avisos"]}')
 
 
 def main():

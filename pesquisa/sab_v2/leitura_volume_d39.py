@@ -19,6 +19,10 @@ casos R1 a R5 do teste, escritos antes. A estação do GHCN-Daily e a que fica (
 uma vez, com a lista inteira, quais são (REF.repetidas_do_ghcnd) e passa a todas as partes, e juntar() soma a tabela
 'repetidas_do_ghcnd' e preenche a distância com o cadastro de todas as redes, pela mesma função do leitura_d39.py.
 
+[23/12/2026, nota datada] Coordenadas corrigidas (LAT-4 e LON-1), pelo "pode" do responsável de 23/12/2026 04:25:30 UTC; casos
+K1 a K4 do teste, escritos antes. Cada parte já vem com a coordenada corrigida pelo leitura_d39.montar; juntar() só soma a
+tabela 'coordenadas_corrigidas'.
+
 Tabela: as linhas de uma estação e variável, em blocos de um ano: a presença (1 byte), o valor (8), o status (2) e as horas (2),
 com lugar para os 366 dias; uma série sem faltas ocupa cerca de 14 bytes por linha, contra 640 da leitura em listas (medida do
 ROTEIRO_FASE1_D39.md, §2).
@@ -217,8 +221,13 @@ def juntar(partes, regras=None):
         if (a['rede'], a['estação'], a['regra']) == (b['rede'], b['estação'], b['regra']):
             raise ValueError(f"repetidas_do_ghcnd: {a['rede']}:{a['estação']} está em duas partes")
     REF._distancia_das_repetidas(repetidas, cadastro, (regras or {}).get('raio_da_terra_km'), rastro)
+    corrigidas = [dict(x) for p in partes for x in p['coordenadas_corrigidas']]      # [23/12/2026] LAT-4 e LON-1
+    corrigidas.sort(key=lambda x: REF._ordem((x['rede'], x['estação'])))
+    for a, b in zip(corrigidas, corrigidas[1:]):
+        if (a['rede'], a['estação']) == (b['rede'], b['estação']):
+            raise ValueError(f"coordenadas_corrigidas: {a['rede']}:{a['estação']} está em duas partes")
     fichas = {(f['rede'], f['variável']): f for p in partes for f in p['fichas']}
-    out.update({'cadastro': cadastro, 'repetidas_do_ghcnd': repetidas, 'fichas': [fichas[k] for k in sorted(fichas, key=REF._ordem)],
+    out.update({'cadastro': cadastro, 'repetidas_do_ghcnd': repetidas, 'coordenadas_corrigidas': corrigidas, 'fichas': [fichas[k] for k in sorted(fichas, key=REF._ordem)],
                 'avisos': rastro.avisos, 'dependem_de_escolha': rastro.dependem})
     out['lidos'], out['não_lidos'] = ([x for p in partes for x in p[c]] for c in ('lidos', 'não_lidos'))
     out['recusados'] = []
