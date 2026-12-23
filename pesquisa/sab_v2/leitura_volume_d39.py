@@ -23,6 +23,10 @@ uma vez, com a lista inteira, quais são (REF.repetidas_do_ghcnd) e passa a toda
 K1 a K4 do teste, escritos antes. Cada parte já vem com a coordenada corrigida pelo leitura_d39.montar; juntar() só soma a
 tabela 'coordenadas_corrigidas'.
 
+[23/12/2026, nota datada] AI-1 (postos da ANA operados pelo INMET, nº 323), pelo comando do responsável de 23/12/2026 10:33:19
+UTC; casos M1 a M5 do teste, escritos antes. A retirada é em juntar(), com o cadastro e as séries de todas as partes, pelas
+mesmas funções do leitura_d39.py.
+
 Tabela: as linhas de uma estação e variável, em blocos de um ano: a presença (1 byte), o valor (8), o status (2) e as horas (2),
 com lugar para os 366 dias; uma série sem faltas ocupa cerca de 14 bytes por linha, contra 640 da leitura em listas (medida do
 ROTEIRO_FASE1_D39.md, §2).
@@ -198,8 +202,43 @@ class _Rastro:
             self.dependem.append(x)
 
 
-def juntar(partes, regras=None):
-    """As saídas de várias partes numa só."""
+def _tira_dos_postos_do_inmet(séries, cadastro, regras_leitura, raio, rastro):
+    """[23/12/2026] AI-1 na leitura por partes: o posto e a convencional caem em partes diferentes; tira das séries já juntas,
+    pelas mesmas funções de par e de linha do leitura_d39.py, e refaz os dias por ano do posto."""
+    nomes = (regras_leitura or {}).get('nome_da_rede') or {}
+    ana, inmet = nomes.get('ANA Hidroweb (pluviômetros)'), nomes.get('INMET convencionais')
+    pares = REF.postos_do_inmet(cadastro, nomes, regras_leitura, raio, rastro)
+    if not pares:
+        return []
+    do_cadastro = {(c['rede'], c['estação']): c for c in cadastro}
+    for est, linha in pares.items():
+        chave = (ana, est, REF.P)
+        x, conv = séries.get(chave), séries.get((inmet, linha['convencional'], REF.P))
+        dias = {} if x is None else {date.fromordinal(d): not np.isnan(v) for d, v in zip(x.dia.tolist(), x.valor.tolist())}
+        da_conv = set() if conv is None else {date.fromordinal(d) for d, v in zip(conv.dia.tolist(), conv.valor.tolist())
+                                              if not np.isnan(v)}
+        fora = REF.fecha_linha_do_posto(linha, dias, da_conv)
+        if not fora:
+            continue
+        fica = ~np.isin(x.dia, [d.toordinal() for d in fora])
+        anos = {}
+        for d in x.dia[fica].tolist():
+            a = date.fromordinal(d).year
+            anos[a] = anos.get(a, 0) + 1
+        por_ano = dict(do_cadastro[(ana, est)]['dias_com_valor_por_ano'])
+        if fica.any():
+            séries[chave], por_ano[REF.P] = K.Serie(*(a[fica] for a in x)), anos
+        else:
+            del séries[chave]
+            por_ano.pop(REF.P, None)
+        do_cadastro[(ana, est)]['dias_com_valor_por_ano'] = por_ano
+    linhas = [pares[e] for e in sorted(pares, key=REF._ordem)]
+    REF.avisa_postos_do_inmet(linhas, rastro)
+    return linhas
+
+
+def juntar(partes, regras=None, regras_leitura=None):
+    """As saídas de várias partes numa só. [23/12/2026] regras_leitura: para a AI-1, que só se faz com tudo junto."""
     out = {}
     for c in ('séries', 'janela_das_automáticas', 'vento', 'insolação'):
         todas = {}
@@ -226,8 +265,11 @@ def juntar(partes, regras=None):
     for a, b in zip(corrigidas, corrigidas[1:]):
         if (a['rede'], a['estação']) == (b['rede'], b['estação']):
             raise ValueError(f"coordenadas_corrigidas: {a['rede']}:{a['estação']} está em duas partes")
-    fichas = {(f['rede'], f['variável']): f for p in partes for f in p['fichas']}
-    out.update({'cadastro': cadastro, 'repetidas_do_ghcnd': repetidas, 'coordenadas_corrigidas': corrigidas, 'fichas': [fichas[k] for k in sorted(fichas, key=REF._ordem)],
+    do_inmet = _tira_dos_postos_do_inmet(out['séries'], cadastro, regras_leitura, (regras or {}).get('raio_da_terra_km'), rastro)
+    com_serie = {(rede, var) for rede, _est, var in out['séries']}
+    fichas = {(f['rede'], f['variável']): f for p in partes for f in p['fichas'] if (f['rede'], f['variável']) in com_serie}
+    out.update({'cadastro': cadastro, 'repetidas_do_ghcnd': repetidas, 'coordenadas_corrigidas': corrigidas,
+                'postos_da_ANA_do_INMET': do_inmet, 'fichas': [fichas[k] for k in sorted(fichas, key=REF._ordem)],
                 'avisos': rastro.avisos, 'dependem_de_escolha': rastro.dependem})
     out['lidos'], out['não_lidos'] = ([x for p in partes for x in p[c]] for c in ('lidos', 'não_lidos'))
     out['recusados'] = []
@@ -246,7 +288,7 @@ def ler(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', arquivos_
     else:
         with multiprocessing.get_context('fork').Pool(processos) as p:
             partes = p.map(_le_parte, tarefas, chunksize=1)
-    out = juntar(partes, regras)
+    out = juntar(partes, regras, regras_leitura)
     lugar = {}
     for i, linha in enumerate(lista):
         lugar.setdefault((linha['rede'], linha['arquivo']), i)

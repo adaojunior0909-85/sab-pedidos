@@ -376,8 +376,8 @@ def t_nao_lido_derivado():
     pasta = tempfile.mkdtemp(prefix='fase1_')
     real = LV.juntar
     try:
-        def juntar(partes, regras=None):
-            out = real(partes, regras)
+        def juntar(partes, regras=None, regras_leitura=None):     # [23/12/2026] juntar() ganhou o regras_leitura (AI-1)
+            out = real(partes, regras, regras_leitura)
             out['não_lidos'] = out['não_lidos'] + [{'arquivo': os.path.join(pasta, 'derivados/x/g0.zip'),
                                                     'rede': 'INMET convencionais', 'motivo': 'teste'}]
             return out
@@ -403,7 +403,39 @@ def t_fase1_ate_dobras():
     confere('até_dobras: devolve o cadastro e os marcados', b.get('cadastro') and 'marcados' in b)
 
 
-for t in (t_p0, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_nao_lido_derivado):
+# [23/12/2026] AI-1 (nº 323): a P0 aplica a regra com tudo junto, e a tabela segue para o encadeamento
+def t_ai1():
+    raiz, lista, inv = T.preparar()
+    pasta = tempfile.mkdtemp(prefix='fase1_')
+    try:
+        TV.grande(raiz, lista, inv)
+        TV.do_inmet(raiz, lista, inv)
+        rl = TV.corrigidas(raiz, lista, inv)
+        esp = LV.ler(lista, raiz, rl, regras=T.REGRAS)
+        obt = PG.p0(lista, raiz, rl, T.REGRAS, pasta, partes_bdmep=3, partes_automáticas=2)
+        x = {r['posto']: r['dias_retirados'] for r in obt['postos_da_ANA_do_INMET']}
+        confere('AI-1: a P0 retira os dias e traz a tabela', x.get('2052003') == 400 and x.get('2052004') == 400, x)
+        p = TV.diferenca(sem_avisos(TV.em_linhas(esp)), sem_avisos(TV.em_linhas(obt)))
+        confere('AI-1: P0 dividida por estação = leitura inteira, com postos retirados', not p, p)
+    finally:
+        shutil.rmtree(raiz)
+        shutil.rmtree(pasta)
+    leitura, extras, _ev = leitura_e_extras()
+    extras = dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura))
+    tabela = [{'rede': 'ANA convencional', 'posto': 'X', 'dias_retirados': 1, 'dias_que_ficam': 0}]
+    visto, real = [], PG.V.fase1
+    PG.V.fase1 = lambda entradas, *a, **k: (visto.append(entradas.get('postos_da_ANA_do_INMET')),
+                                            {'estado': 'parado', 'parada': 'só a conferência'})[1]
+    pasta = tempfile.mkdtemp(prefix='fase1_')
+    try:
+        rodar(dict(leitura, postos_da_ANA_do_INMET=tabela), extras, TF.REGRAS, pasta)
+    finally:
+        PG.V.fase1 = real
+        shutil.rmtree(pasta)
+    confere('AI-1: a tabela da leitura chega ao encadeamento', visto == [tabela], visto)
+
+
+for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_nao_lido_derivado):
     try:
         t()
     except Exception as e:  # noqa: BLE001

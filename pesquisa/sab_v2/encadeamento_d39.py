@@ -128,11 +128,12 @@ def _gemeas(cadastro, guardadas, limite_km, raio):
     return sorted(out, key=lambda x: (x['rede'], x['estação']))
 
 
-def abertura(cadastro, coordenadas, guardada, regras, coordenada, out):
+def abertura(cadastro, coordenadas, guardada, regras, coordenada, out, do_inmet=None):
     """O que o encadeamento decide só com o cadastro, antes das duplicatas: o nome único das estações, a rede guardada, as estações
     de teste e a coordenada. [22/12/2026, item (29)] Separado do fase1() para o encadeamento_volume_d39.py usar as mesmas linhas de
     código; nenhuma conta mudou. Devolve None quando a rodada para (o motivo em out['parada']); senão, {'cadastro' (só as que
-    ficam), 'ficam' {(rede, estação)}, 'guardada' (com o nome único), 'guard_chaves', 'por_chave', 'ident' (nome único)}."""
+    ficam), 'ficam' {(rede, estação)}, 'guardada' (com o nome único), 'guard_chaves', 'por_chave', 'ident' (nome único)}.
+    [23/12/2026] do_inmet: a tabela 'postos_da_ANA_do_INMET' da leitura (AI-1)."""
     # ---- estação única: "rede|código" quando o código se repete entre redes
     redes_por_cod = {}
     for c in cadastro:
@@ -171,6 +172,15 @@ def abertura(cadastro, coordenadas, guardada, regras, coordenada, out):
         out['parada'] = (f'guardada: {len(sem_linha)} estação(ões) sem linha no cadastro; ela ou uma gêmea poderia entrar '
                          f'na grade: {", ".join(sorted(sem_linha)[:20])}')
         return None
+    # [23/12/2026] AI-1 (nº 323): o posto guardado que ficou sem nenhum dia sai da rede guardada, sem sortear outro
+    vazios = sorted(guard_chaves & {(x['rede'], str(x['posto'])) for x in do_inmet or []
+                                    if x['dias_retirados'] and not x['dias_que_ficam']})
+    if vazios:
+        guard -= {ident(*k) for k in vazios}
+        guard_chaves -= set(vazios)
+        out['etapas']['guardadas_sem_dia_pela_AI-1'] = vazios
+        out['avisos'].append(f'AI-1: {len(vazios)} posto(s) guardado(s) sem nenhum dia saem da rede guardada, sem sortear '
+                             'outro (o arquivo do sorteio não muda): ' + ', '.join(f'{r}:{e}' for r, e in vazios))
     guardada = {'guardados': [{'estações': sorted(guard)}]}
 
     # ---- [22/12/2026, item (23)] estações de teste (escolha (e) de 21/12): fora de tudo
@@ -237,7 +247,8 @@ def fase1(entradas, regras, etapas=None):
     ent = copy.deepcopy(entradas)
     out = {'estado': 'parado', 'parada': None, 'etapas': {}, 'avisos': [], 'dependências': []}
 
-    ab = abertura(ent['cadastro'], ent.get('coordenadas'), ent.get('guardada'), regras, E['coordenada'], out)
+    ab = abertura(ent['cadastro'], ent.get('coordenadas'), ent.get('guardada'), regras, E['coordenada'], out,
+                  ent.get('postos_da_ANA_do_INMET'))
     if ab is None:
         return out
     ficam, cadastro, guardada, guard_chaves, ident = (ab[k] for k in ('ficam', 'cadastro', 'guardada', 'guard_chaves', 'ident'))

@@ -343,7 +343,7 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
     com estado 'dobras' e, a mais, out['limpo'], out['cadastro'] e out['marcados']."""
     out = {'estado': 'parado', 'parada': None, 'etapas': {}, 'avisos': [], 'dependências': []}
     ab = REF.abertura(copy.deepcopy(entradas['cadastro']), entradas.get('coordenadas'), entradas.get('guardada'), regras,
-                      ADM.coordenada, out)
+                      ADM.coordenada, out, entradas.get('postos_da_ANA_do_INMET'))
     if ab is None:
         return out
     series = {k: s for k, s in entradas['séries'].items() if k[:2] in ab['ficam'] and len(s.dia)}

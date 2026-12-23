@@ -293,6 +293,9 @@ _REGISTRADAS = {
         {'rede': 'INMET convencionais', 'código': '83490', 'arquivo': {'latitude': -18.02, 'longitude': -41.02},
          'vale': {'latitude': -18.0167, 'longitude': -41.70}},
     ],
+    # [23/12/2026] AI-1 (04:16:11 UTC, nº 323): nota datada no fim do PROTOCOLO_D39. Par de um posto convencional da ANA com
+    # essa operadora e a convencional do INMET mais próxima: acima de 'distância_acima_de_km' e até 'distância_até_km'
+    'postos_da_ANA_operados_pelo_INMET': {'distância_acima_de_km': 1.0, 'distância_até_km': 10.0, 'operadora': 'INMET'},
 }
 
 # [21/12/2026] Emenda da radiação solar das automáticas: horas que precisam de valor
@@ -301,7 +304,7 @@ HORAS_RAD_OBRIGATORIAS = tuple(range(10, 22))
 
 def regras_leitura_registradas():
     """Cópia nova das escolhas registradas do regras_leitura (nomes das redes, q_flag e m_flag; [22/12/2026] a tolerância
-    da troca de metadado, a OM-1 e a COD-1; [23/12/2026] as coordenadas corrigidas). O chamador acrescenta 'altura_do_anemômetro_da_ficha_m', 'passo_da_ficha' e 'cadastros_fora_da_lista'."""
+    da troca de metadado, a OM-1 e a COD-1; [23/12/2026] as coordenadas corrigidas e a AI-1). O chamador acrescenta 'altura_do_anemômetro_da_ficha_m', 'passo_da_ficha' e 'cadastros_fora_da_lista'."""
     return json.loads(json.dumps(_REGISTRADAS))
 
 
@@ -1026,6 +1029,103 @@ def _corrige_coordenadas(cad, nomes, rl, raio, ac):
     return sorted(out, key=lambda x: _ordem((x['rede'], x['estação'])))
 
 
+# ------------------------------------------------------------------------------------------------ postos do INMET (AI-1)
+FAIXAS_DOS_POSTOS = ('até 1 km', 'de 1 a 10 km', 'mais de 10 km', 'empate')
+
+
+def postos_do_inmet(cadastro, nomes, rl, raio, ac):
+    """[23/12/2026] AI-1: para cada posto convencional da ANA com a operadora da regra, a convencional do INMET mais próxima
+    (haversine com o raio do `regras`) e a faixa. `cadastro` é a lista montada. Devolve {posto: linha}, com os dias ainda por
+    contar (fecha_linha_do_posto); {} sem posto operado ou quando falta entrada (o ponto vai para "depende de escolha")."""
+    ana, inmet = nomes.get('ANA Hidroweb (pluviômetros)'), nomes.get('INMET convencionais')
+    regra = (rl or {}).get('postos_da_ANA_operados_pelo_INMET')
+    postos = [c for c in cadastro if c['rede'] == ana]
+    if regra is None:
+        if postos:
+            ac.depende('AI-1: sem a chave postos_da_ANA_operados_pelo_INMET no regras_leitura, nenhum dia é retirado dos '
+                       'postos da ANA operados pelo INMET', ana)
+        return {}
+    operados = [c for c in postos if str(c.get('operadora') or '').strip() == regra['operadora']]
+    if not operados:
+        return {}
+    conv = [c for c in cadastro if c['rede'] == inmet]
+    falta = ('sem o raio da Terra no `regras`' if raio is None else
+             'sem as convencionais do INMET no cadastro' if not conv else
+             'há convencional do INMET sem coordenada' if any(c['latitude'] is None or c['longitude'] is None
+                                                              for c in conv) else None)
+    if falta:
+        ac.depende(f'AI-1: {falta}; nenhum dia é retirado dos postos da ANA operados pelo INMET', ana)
+        return {}
+    from limites_d39 import _haversine
+    out = {}
+    for c in operados:
+        if c['latitude'] is None or c['longitude'] is None:
+            ac.depende(f'AI-1: posto {c["estação"]} sem coordenada no inventário; nenhum dia dele é retirado', ana)
+            continue
+        aqui = (c['latitude'], c['longitude'])
+        dist = [(0.0 if aqui == (k['latitude'], k['longitude']) else _haversine(aqui, (k['latitude'], k['longitude']), raio),
+                 k['estação']) for k in conv]
+        km = min(d for d, _ in dist)
+        perto = sorted((e for d, e in dist if d == km), key=_ordem)
+        faixa = ('até 1 km' if km <= regra['distância_acima_de_km'] else
+                 'de 1 a 10 km' if km <= regra['distância_até_km'] else 'mais de 10 km')
+        est = perto[0]
+        if len(perto) > 1:
+            if faixa == 'de 1 a 10 km':
+                faixa, est = 'empate', None
+                ac.depende(f'AI-1: posto {c["estação"]} à mesma distância de {", ".join(perto)}; nenhum dia dele é retirado',
+                           ana)
+        out[c['estação']] = {'rede': ana, 'posto': c['estação'], 'rede_do_par': inmet, 'convencional': est, 'distância_km': km, 'faixa': faixa,
+                             'dias_retirados_por_ano': {}, 'dias_retirados': 0, 'dias_que_ficam': 0}
+    return out
+
+
+def fecha_linha_do_posto(linha, dias_do_posto, dias_da_convencional):
+    """Preenche os dias da linha e devolve os dias (com valor no posto ou não) a retirar: os que a convencional tem com
+    valor, só na faixa de 1 a 10 km. `dias_do_posto` = {data: tem valor}."""
+    fora = {d for d in dias_do_posto if d in dias_da_convencional} if linha['faixa'] == 'de 1 a 10 km' else set()
+    por_ano = {}
+    for d in sorted(fora):
+        if dias_do_posto[d]:
+            por_ano[d.year] = por_ano.get(d.year, 0) + 1
+    linha.update(dias_retirados_por_ano=por_ano, dias_retirados=sum(por_ano.values()),
+                 dias_que_ficam=sum(1 for d, tem in dias_do_posto.items() if tem and d not in fora))
+    return fora
+
+
+def avisa_postos_do_inmet(linhas, ac):
+    if linhas:
+        n = {f: sum(1 for x in linhas if x['faixa'] == f) for f in FAIXAS_DOS_POSTOS}
+        ac.aviso(f'AI-1: {len(linhas)} postos da ANA operados pelo INMET; da convencional mais próxima, '
+                 + ', '.join(f'{n[f]} a {f}' if f != 'empate' else f'{n[f]} com empate' for f in FAIXAS_DOS_POSTOS if n[f])
+                 + f'; {sum(x["dias_retirados"] for x in linhas)} dias retirados dos postos, {sum(1 for x in linhas if x["dias_retirados"] and not x["dias_que_ficam"])} deles sem nenhum dia')
+
+
+def _tira_dos_postos_do_inmet(cad, nomes, rl, raio, ac):
+    """AI-1 na leitura inteira: tira de ac.dia os dias dos postos; devolve a tabela 'postos_da_ANA_do_INMET'."""
+    ana, inmet = nomes.get('ANA Hidroweb (pluviômetros)'), nomes.get('INMET convencionais')
+    cadastro = [{'rede': r, 'estação': e, **m} for (r, e), m in cad.items()]
+    pares = postos_do_inmet(cadastro, nomes, rl, raio, ac)
+    if not pares:
+        return []
+    dos_postos, das_conv = {}, {}
+    querem = {x['convencional'] for x in pares.values()}
+    for (est, rede, d, var), (v, _st, _h) in ac.dia.items():
+        if var != P:
+            continue
+        tem = v is not None and v == v
+        if rede == ana and est in pares:
+            dos_postos.setdefault(est, {})[d] = tem
+        elif rede == inmet and est in querem and tem:
+            das_conv.setdefault(est, set()).add(d)
+    for est, linha in pares.items():
+        for d in fecha_linha_do_posto(linha, dos_postos.get(est, {}), das_conv.get(linha['convencional'], set())):
+            del ac.dia[(est, ana, d, P)]
+    linhas = [pares[e] for e in sorted(pares, key=_ordem)]
+    avisa_postos_do_inmet(linhas, ac)
+    return linhas
+
+
 # ------------------------------------------------------------------------------------------------ montagem
 def _regiao_do_cadastro(cadastro, regras, ac):
     """Preenche a 'região' do cadastro inteiro (RE-1). [22/12/2026, item (29)] Separada do montar() para a leitura por partes
@@ -1173,6 +1273,14 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', tabela
     # [23/12/2026] antes da região e da distância dos pares da OM-1 e da COD-1
     corrigidas = _corrige_coordenadas(cad, nomes, rl, ac.raio, ac)
 
+    # [23/12/2026] AI-1: depois da OM-1, da COD-1 e das coordenadas corrigidas, antes da contagem de dias e das duplicatas. Na
+    # leitura por partes (repetidas dadas), o posto e a convencional caem em partes diferentes: a retirada é no juntar()
+    rede_ana = nomes.get('ANA Hidroweb (pluviômetros)')
+    if rl.get('postos_da_ANA_operados_pelo_INMET') is not None and rede_ana not in fora and ac.estacoes.get('ana_convencional'):
+        ac.depende('AI-1: sem o inventário da ANA, os postos operados pelo INMET não são conhecidos, e nenhum dia deles é '
+                   'retirado', rede_ana)
+    do_inmet = _tira_dos_postos_do_inmet(cad, nomes, rl, ac.raio, ac) if repetidas is None else []
+
     horas_min = (regras or {}).get('horas_mínimas_do_dia')
     if horas_min is None:
         ac.aviso('sem regras["horas_mínimas_do_dia"]: dias_com_valor_por_ano conta só as séries diárias')
@@ -1227,5 +1335,6 @@ def montar(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', tabela
                "'janela_das_automáticas' (escolha (b), 9bfc88d); na ANA telemétrica o JSON já vem agregado por data")
     return {'diario': diario, 'janela_das_automáticas': janela, 'cadastro': cadastro, 'fichas': fichas, 'vento_medido': vento, 'insolação': insol,
             'repetidas_do_ghcnd': tabela_das_repetidas, 'coordenadas_corrigidas': corrigidas,
+            'postos_da_ANA_do_INMET': do_inmet,
             'lidos': lidos, 'recusados': recusados, 'não_lidos': nao_lidos, 'dependem_de_escolha': ac.dependem,
             'avisos': ac.avisos}

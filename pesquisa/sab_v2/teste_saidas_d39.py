@@ -45,7 +45,13 @@ def prepara():
         {'estação': 'G8', 'rede': 'GHCN-Daily', 'regra': 'OM-1', 'rede_do_par': ana, 'estação_do_par': 'E00',
          'dias_retirados': {P: {2003: 4}}},
         {'estação': 'G9', 'rede': 'GHCN-Daily', 'regra': 'COD-1', 'rede_do_par': ana, 'estação_do_par': 'E01',
-         'dias_retirados': {P: {2003: 10, 2004: 3}, TX: {2003: 2}}}]}
+         'dias_retirados': {P: {2003: 10, 2004: 3}, TX: {2003: 2}}}],
+               # [23/12/2026] AI-1: a tabela da leitura; só os dias retirados viram linha
+               'postos_da_ANA_do_INMET': [
+        {'rede': ana, 'posto': 'E03', 'rede_do_par': 'INMET convencional', 'convencional': 'E00', 'distância_km': 4.0,
+         'faixa': 'de 1 a 10 km', 'dias_retirados_por_ano': {2003: 6, 2004: 2}, 'dias_retirados': 8, 'dias_que_ficam': 1},
+        {'rede': ana, 'posto': 'E04', 'rede_do_par': 'INMET convencional', 'convencional': 'E00', 'distância_km': 0.4,
+         'faixa': 'até 1 km', 'dias_retirados_por_ano': {}, 'dias_retirados': 0, 'dias_que_ficam': 9}]}
     return ent, ev, fase, leitura
 
 
@@ -73,6 +79,11 @@ def t_reprovados(ent, ev, fase, leitura):
     cod = linhas_de(rows, 'leitura', 'G9')
     confere('COD-1: uma linha por variável e ano, com os dias', sorted((r['variável'], r['dias']) for r in cod)
             == [(P, 3), (P, 10), (TX, 2)] and all(r['código'] == 'duplicata' and 'COD-1' in r['motivo'] for r in cod), cod)
+    ai = [r for r in linhas_de(rows, 'leitura') if 'AI-1' in r['motivo']]
+    confere('AI-1: uma linha por ano, duplicata, com o par; posto sem dia retirado não entra',
+            sorted((r['estação'], r['variável'], r['dias'], r['código']) for r in ai)
+            == [('E03', P, 2, 'duplicata'), ('E03', P, 6, 'duplicata')]
+            and all('INMET convencional:E00' in r['motivo'] for r in ai), ai)
     dup = fase['etapas']['duplicatas']['séries_retiradas']
     d_rows = linhas_de(rows, 'duplicatas')
     confere('duplicatas: as séries retiradas, uma linha cada', len(d_rows) == len(dup) > 0

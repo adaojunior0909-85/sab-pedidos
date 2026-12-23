@@ -188,6 +188,8 @@ REGRAS_LEITURA = {
         {'rede': 'INMET convencionais', 'código': '83490', 'arquivo': {'latitude': -18.02, 'longitude': -41.02},
          'vale': {'latitude': -18.0167, 'longitude': -41.70}},
     ],
+    # [23/12/2026] AI-1 (nº 323), chave nova nas regras de teste; nenhum caso de antes tem posto do INMET de 1 a 10 km
+    'postos_da_ANA_operados_pelo_INMET': {'distância_acima_de_km': 1.0, 'distância_até_km': 10.0, 'operadora': 'INMET'},
 }
 
 
@@ -1880,6 +1882,225 @@ def cor13():
     x = corrigida(s, '83615')
     confere(perto(x['latitude'], -20.45) and x['distância_km'] is None, f'{x}')
     confere(any('83615' in a and 'raio da Terra' in a for a in s['avisos']), f'{s["avisos"]}')
+
+
+# ------------------------------------------------------------------------------------------------ AI-1
+# [23/12/2026] postos da ANA operados pelo INMET que repetem a convencional (nota datada de 23/12/2026, nº 323). Dados e
+# coordenadas inventados. A 0,045° de latitude do ponto, o posto fica a 5 km.
+CHAVE_AI = 'postos_da_ANA_operados_pelo_INMET'
+AI = {'distância_acima_de_km': 1.0, 'distância_até_km': 10.0, 'operadora': 'INMET'}
+D0 = date(1980, 12, 29)
+DIAS6 = [D0 + timedelta(days=i) for i in range(6)]                       # 3 em 1980 e 3 em 1981
+CONV_AI = list(zip(DIAS6[:4], [3.0, 0.0, 'null', 7.5]))                  # DIAS6[4:] não aparecem no arquivo
+POSTO_AI = list(zip(DIAS6, [9.9, 1.0, 2.0, 7.5, 4.0, 5.0]))              # valores diferentes: o que conta é a data
+PONTO = (-20.0, -50.0)
+
+
+def km_entre(a, b):
+    from limites_d39 import _haversine
+    return _haversine(a, b, REGRAS['raio_da_terra_km'])
+
+
+def conv_ai(cod, lat, lon, valores=CONV_AI):
+    return (cod, lat, lon, valores)
+
+
+def posto_ai(cod, lat, lon=-50.0, valores=POSTO_AI, operadora='INMET', uf='MATO GROSSO DO SUL'):
+    return (cod, lat, lon, uf, operadora, valores)
+
+
+def le_ai(conv, postos, ghcnd=None, prepara=None, sem_inventario=False, **mais):
+    """conv [(código, lat, lon, [(data, mm ou 'null')])]; postos [(código, lat, lon, UF, operadora, [(data, mm)])]; ghcnd
+    {ID: (lat, lon, número da OMM, linhas)}. A 83997 de hoje (em −30,5 e −53,25) vai junto."""
+    raiz, lista, inv = preparar()
+    try:
+        regrava(raiz, lista, BDMEP, zip_bytes([('dados_83997_D_x.csv', conv_csv())]
+                                              + [(f'dados_{c}_D_x.csv', bdmep_est(c, la, lo, 300, v))
+                                                 for c, la, lo, v in conv]))
+        d0 = date(1961, 1, 1).toordinal()
+        n = date(2026, 12, 31).toordinal() - d0 + 1
+        for cod, lat, lon, uf, op, valores in postos:
+            val, st = np.full(n, -1, np.int16), np.zeros(n, np.int8)
+            for d, v in valores:
+                val[d.toordinal() - d0], st[d.toordinal() - d0] = round(v * 10), 2
+            b = io.BytesIO()
+            np.savez_compressed(b, val=val, st=st)
+            acrescenta(raiz, lista, 'ANA Hidroweb (pluviômetros)', f'd17/postos/{cod}.npz', b.getvalue())
+            with open(inv, 'a', encoding='utf-8') as f:
+                f.write(f'{cod},{uf},X,{lat},{lon},{op},{op},1970,,True,1,1\n')
+        rl = regras_leitura_com(inv, **mais)
+        if sem_inventario:
+            del rl['cadastros_fora_da_lista'][ANA_C]
+        if ghcnd:
+            for ident, (_la, _lo, _w, linhas) in ghcnd.items():
+                acrescenta(raiz, lista, 'GHCN-Daily', f'ghcnd/{ident}.csv.gz', ghcnd_csv(ident, linhas))
+            cam = ghcnd_stations(raiz, [linha_ghcnd(i, la, lo, 100.0, wmo=w) for i, (la, lo, w, _) in ghcnd.items()])
+            rl['cadastros_fora_da_lista'][GHCN_D] = {'caminho': cam, 'sha256': sha(cam)}
+        kw = (prepara(raiz, lista, rl) if prepara else None) or {}
+        import leitura_d39 as L
+        return L.montar(lista, raiz, rl, **{'regras': REGRAS, **kw})
+    finally:
+        shutil.rmtree(raiz)
+
+
+def precip(s, rede, est):
+    """{data: (valor, status)} das linhas de precipitação da estação no diário."""
+    return {l['data']: (l['valor'], l['status_ana']) for l in s['diario']
+            if l['rede'] == rede and str(l['estação']) == est and l['variável'] == P}
+
+
+def linha_ai(s, posto):
+    x = [r for r in s.get('postos_da_ANA_do_INMET', []) if r['posto'] == posto]
+    confere(len(x) == 1, f'{posto}: {s.get("postos_da_ANA_do_INMET")}')
+    return x[0]
+
+
+def ficam_de(s, posto):
+    return sorted(precip(s, ANA_C, posto))
+
+
+def depende_ai(s):
+    return [d for d in s['dependem_de_escolha'] if 'AI-1' in d['item']]
+
+
+@caso('AI-1 posto do INMET a 5 km: saem só os dias em que a convencional tem valor (o zero conta; dia vazio ou ausente, não; '
+      'valor diferente, sai do mesmo jeito), e os outros ficam com o mesmo valor e status  [23/12/2026]')
+def ai1():
+    s = le_ai([conv_ai('83001', *PONTO)], [posto_ai('2050001', -20.045)])
+    antes = le_ai([conv_ai('83001', *PONTO)], [posto_ai('2050001', -20.045)], **{CHAVE_AI: None})
+    q = precip(antes, ANA_C, '2050001')
+    confere(sorted(q) == DIAS6, f'{sorted(q)}')
+    fica = precip(s, ANA_C, '2050001')
+    confere(sorted(fica) == [DIAS6[2], DIAS6[4], DIAS6[5]], f'{sorted(fica)}')
+    confere(all(fica[d] == q[d] for d in fica), f'{fica} {q}')
+
+
+@caso('AI-2 a faixa decide: até 1 km nada sai; de 1 a 10 km sai; acima de 10 km nada sai; e os limites são exatos (1 km ainda '
+      'é das regras antigas, 10 km ainda é da AI-1)  [23/12/2026]')
+def ai2():
+    for dlat, faixa, sai in ((0.0089, 'até 1 km', False), (0.0091, 'de 1 a 10 km', True), (0.0899, 'de 1 a 10 km', True),
+                             (0.0900, 'mais de 10 km', False)):
+        s = le_ai([conv_ai('83001', *PONTO)], [posto_ai('2050001', -20.0 - dlat)])
+        x = linha_ai(s, '2050001')
+        km = km_entre((-20.0 - dlat, -50.0), PONTO)
+        confere(x['faixa'] == faixa and perto(x['distância_km'], km) and (len(ficam_de(s, '2050001')) < 6) == sai,
+                f'{dlat}: {km} {x} {ficam_de(s, "2050001")}')
+    km = km_entre((-20.045, -50.0), PONTO)
+    for regra, faixa, sai in (({**AI, 'distância_acima_de_km': km}, 'até 1 km', False),
+                              ({**AI, 'distância_até_km': km}, 'de 1 a 10 km', True)):
+        s = le_ai([conv_ai('83001', *PONTO)], [posto_ai('2050001', -20.045)], **{CHAVE_AI: regra})
+        confere(linha_ai(s, '2050001')['faixa'] == faixa and (len(ficam_de(s, '2050001')) < 6) == sai, f'{regra} {s["postos_da_ANA_do_INMET"]}')
+
+
+@caso('AI-3 só vale a convencional mais próxima: com uma a até 1 km e outra a 5 km, nada sai; com a mais próxima (a 3 km) sem '
+      'nenhum dia de precipitação, a tabela registra o par com zero dia e a segunda não é usada  [23/12/2026]')
+def ai3():
+    s = le_ai([conv_ai('83001', -20.045, -50.0), conv_ai('83002', -20.0005, -50.0)], [posto_ai('2050001', -20.0)])
+    x = linha_ai(s, '2050001')
+    confere(x['convencional'] == '83002' and x['faixa'] == 'até 1 km' and ficam_de(s, '2050001') == DIAS6, f'{x}')
+    vazia = [(d, 'null') for d in DIAS6]
+    s = le_ai([conv_ai('83001', -20.045, -50.0), conv_ai('83002', -20.027, -50.0, vazia)], [posto_ai('2050001', -20.0)])
+    x = linha_ai(s, '2050001')
+    confere(x['convencional'] == '83002' and x['faixa'] == 'de 1 a 10 km' and x['dias_retirados'] == 0
+            and ficam_de(s, '2050001') == DIAS6, f'{x}')
+
+
+@caso('AI-4 empate exato de distância entre duas convencionais, de 1 a 10 km: nada sai, e o ponto vai para "depende de '
+      'escolha"  [23/12/2026]')
+def ai4():
+    s = le_ai([conv_ai('83001', -20.045, -50.0), conv_ai('83002', -20.045, -50.0)], [posto_ai('2050001', -20.0)])
+    x = linha_ai(s, '2050001')
+    confere(x['faixa'] == 'empate' and x['convencional'] is None and x['dias_retirados'] == 0
+            and ficam_de(s, '2050001') == DIAS6 and depende_ai(s), f'{x} {s["dependem_de_escolha"]}')
+
+
+@caso('AI-5 outra operadora e automática do INMET por perto: nada sai, e a tabela só traz postos do INMET  [23/12/2026]')
+def ai5():
+    s = le_ai([conv_ai('83001', *PONTO)], [posto_ai('2050001', -20.045, operadora='ANA'),
+                                           posto_ai('2050002', -20.045, operadora='DAEE')])
+    na_tabela = {r['posto'] for r in s['postos_da_ANA_do_INMET']}            # o 1036003 das fontes de teste é do INMET
+    confere(ficam_de(s, '2050001') == DIAS6 and ficam_de(s, '2050002') == DIAS6 and not na_tabela & {'2050001', '2050002'},
+            f'{s["postos_da_ANA_do_INMET"]}')
+    s = le_ai([], [posto_ai('2050001', -15.8, -47.93)],
+              prepara=lambda raiz, lista, rl: acrescenta_auto(raiz, lista, 'A001', '-15,78944444', '-47,92583332'))
+    x = linha_ai(s, '2050001')
+    confere(x['convencional'] == '83997' and x['faixa'] == 'mais de 10 km' and x['dias_retirados'] == 0, f'{x}')
+
+
+def acrescenta_auto(raiz, lista, cod, lat, lon):
+    _, b, *_ = horas_auto()
+    c = (auto_csv(True, b).replace(b'CODIGO (WMO):;A001', f'CODIGO (WMO):;{cod}'.encode())
+         .replace(b'-15,78944444', lat.encode()).replace(b'-47,92583332', lon.encode()))
+    acrescenta(raiz, lista, 'INMET automáticas 2000-2025', 'INMET_automaticas_x.zip', zip_bytes([(NOME01, c)]))
+
+
+@caso('AI-6 a distância usa a coordenada corrigida: o posto a 5 km do ponto novo da 83615 perde os dias (com a antiga, ficaria '
+      'a mais de 10 km)  [23/12/2026]')
+def ai6():
+    s = le_ai([conv_ai('83615', '-22.45', '-52.97')], [posto_ai('2052001', -20.495, -52.8833)])
+    x = linha_ai(s, '2052001')
+    confere(x['convencional'] == '83615' and x['faixa'] == 'de 1 a 10 km' and x['dias_retirados'] == 3, f'{x}')
+    confere(perto(x['distância_km'], km_entre((-20.495, -52.8833), (-20.45, -52.8833))), f'{x}')
+
+
+@caso('AI-7 o que a COD-1 tirou do GHCN-Daily não volta quando o posto perde os dias  [23/12/2026]')
+def ai7():
+    linhas = [(f'{d:%Y%m%d}', 'PRCP', 99, '', '', 'S') for d in DIAS6]
+    s = le_ai([conv_ai('83001', *PONTO, [(d, 1.0) for d in DIAS6])], [posto_ai('2050001', -20.045)],
+              ghcnd={'BR002050001': (-20.045, -50.0, '', linhas)})
+    confere(ficam_de(s, '2050001') == [] and not precip(s, GHCN_D, 'BR002050001'),
+            f'{ficam_de(s, "2050001")} {precip(s, GHCN_D, "BR002050001")}')
+    confere([r['estação'] for r in s['repetidas_do_ghcnd']] == ['BR002050001'], f'{s["repetidas_do_ghcnd"]}')
+
+
+@caso('AI-8 dois postos com a mesma convencional: cada um perde os seus dias, na sua linha; tabela conferida à mão (distância, '
+      'faixa, dias por ano e dias que ficam); e os dias por ano do cadastro saem sem os retirados  [23/12/2026]')
+def ai8():
+    s = le_ai([conv_ai('83001', *PONTO)], [posto_ai('2050001', -20.045), posto_ai('2050002', -19.955, valores=POSTO_AI[:2])])
+    a, b = linha_ai(s, '2050001'), linha_ai(s, '2050002')
+    confere(a['convencional'] == b['convencional'] == '83001' and a['faixa'] == b['faixa'] == 'de 1 a 10 km', f'{a} {b}')
+    confere(a['dias_retirados_por_ano'] == {1980: 2, 1981: 1} and a['dias_retirados'] == 3 and a['dias_que_ficam'] == 3, f'{a}')
+    confere(b['dias_retirados_por_ano'] == {1980: 2} and b['dias_retirados'] == 2 and b['dias_que_ficam'] == 0, f'{b}')
+    confere(cad_de(s, ANA_C, '2050001')['dias_com_valor_por_ano'] == {P: {1980: 1, 1981: 2}},
+            f'{cad_de(s, ANA_C, "2050001")["dias_com_valor_por_ano"]}')
+    c = cad_de(s, ANA_C, '2050002')                                      # perde tudo: fica no cadastro, sem série
+    confere(c['dias_com_valor_por_ano'] == {} and ficam_de(s, '2050002') == [], f'{c}')
+    confere(any('AI-1' in x and '5 dias' in x for x in s['avisos']), f'{s["avisos"]}')
+
+
+@caso('AI-9 as outras séries saem iguais, valor por valor: a convencional, o posto de outra operadora e o resto  [23/12/2026]')
+def ai9():
+    ent = ([conv_ai('83001', *PONTO)], [posto_ai('2050001', -20.045), posto_ai('2050002', -20.045, operadora='ANA')])
+    s, a = le_ai(*ent), le_ai(*ent, **{CHAVE_AI: None})
+    fora = lambda x: [l for l in x['diario'] if not (l['rede'] == ANA_C and l['estação'] == '2050001')]
+    confere(fora(s) == fora(a), 'mudou outra série')
+    confere(s['insolação'] == a['insolação'] and s['vento_medido'] == a['vento_medido'], 'mudou vento ou insolação')
+
+
+@caso('AI-10 sem a chave, sem o raio da Terra, sem as convencionais ou sem o inventário da ANA: nada sai, e o ponto vai para '
+      '"depende de escolha"  [23/12/2026]')
+def ai10():
+    conv, postos = [conv_ai('83001', *PONTO)], [posto_ai('2050001', -20.045)]
+
+    def sem_chave(raiz, lista, rl):
+        rl.pop(CHAVE_AI)
+    for nome, s in (('chave', le_ai(conv, postos, prepara=sem_chave)),
+                    ('raio', le_ai(conv, postos, prepara=lambda *a: {'regras': None})),
+                    ('convencional', le_ai([], postos, prepara=lambda raiz, lista, rl:
+                                           regrava(raiz, lista, BDMEP, zip_bytes([]))))):
+        confere(ficam_de(s, '2050001') == DIAS6 and depende_ai(s), f'{nome}: {s["dependem_de_escolha"]}')
+    s = le_ai(conv, postos, sem_inventario=True)
+    confere(ficam_de(s, '2050001') == DIAS6 and depende_ai(s), f'inventário: {s["dependem_de_escolha"]}')
+    confere(not depende_ai(le_ai(conv, postos)), 'depende com tudo presente')
+
+
+@caso('AI-11 regras_leitura_registradas() traz a AI-1 com 1 e 10 km e a operadora "INMET", em cópia independente  [23/12/2026]')
+def ai11():
+    import leitura_d39 as L
+    r = L.regras_leitura_registradas()
+    confere(r.get(CHAVE_AI) == AI, f'{r.get(CHAVE_AI)}')
+    r[CHAVE_AI]['distância_até_km'] = 0
+    confere(L.regras_leitura_registradas()[CHAVE_AI] == AI, 'cópia dependente')
 
 
 def main():

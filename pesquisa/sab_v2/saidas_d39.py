@@ -167,6 +167,10 @@ def reprovados(leitura, fase, coordenadas, regras, pelas_camadas=None):
             for ano, n in anos.items():
                 out.append(_linha(x['rede'], x['estação'], var, 'leitura', 'duplicata',
                                   f"{x['regra']}: repete {x['rede_do_par']}:{x['estação_do_par']}; ano {ano}", dias=int(n)))
+    for x in leitura.get('postos_da_ANA_do_INMET', []):                  # [23/12/2026] AI-1: os dias retirados do posto
+        for ano, n in x['dias_retirados_por_ano'].items():
+            out.append(_linha(x['rede'], x['posto'], P, 'leitura', 'duplicata',
+                              f"AI-1: repete {x['rede_do_par']}:{x['convencional']}; ano {ano}", dias=int(n)))
     series = {(k[0], str(k[1]), k[2]): s for k, s in leitura['séries'].items()}
     for x in et['duplicatas']['séries_retiradas']:
         s = series.get((x['rede'], str(x['estação']), x['variável']))

@@ -261,6 +261,15 @@ def parte_a():
     ent = rede(SEMENTE + 9, dias=420)
     confere('A4 dois candidatos, variável sem dado, tabela de deslocamento com ±1 e redes sem linha', ent, r,
             lambda s: None if s['estado'] == 'completo' and any('sem linha na tabela' in a for a in s['avisos']) else 'não exerce')
+    # [23/12/2026] AI-1: a tabela da leitura tira da rede guardada o posto sem nenhum dia (V1), e não o que ficou com dia (E01)
+    ent = rede(SEMENTE + 3, dias=420)
+    ent['guardada'] = {'guardados': [{'estações': ['G1', 'V1', 'E01']}]}
+    ent['postos_da_ANA_do_INMET'] = [{'rede': ANA_C, 'posto': c, 'convencional': 'E00', 'distância_km': 5.0,
+                                      'faixa': 'de 1 a 10 km', 'dias_retirados_por_ano': {2003: 5}, 'dias_retirados': 5,
+                                      'dias_que_ficam': n} for c, n in (('V1', 0), ('E01', 3))]
+    confere('A5 AI-1: a mesma saída, com o posto guardado sem nenhum dia fora da rede guardada', ent, REGRAS,
+            lambda s: None if s['estado'] == 'completo' and s['etapas'].get('guardadas_sem_dia_pela_AI-1') == [(ANA_C, 'V1')]
+            else f'{s["estado"]} {s["etapas"].get("guardadas_sem_dia_pela_AI-1")}')
 
 
 def parte_b():

@@ -203,6 +203,10 @@ confere('2.6 coordenadas corrigidas: 83615 (LAT-4) e 83490 (LON-1), e nenhuma a 
              {'latitude': -20.45, 'longitude': -52.8833}),
             ('INMET convencionais', '83490', {'latitude': -18.02, 'longitude': -41.02},
              {'latitude': -18.0167, 'longitude': -41.70})], RL.get('coordenadas_corrigidas'))
+# [23/12/2026] AI-1 (nº 323), pelo comando do responsável de 23/12/2026 10:33:19 UTC
+confere('2.7 AI-1: mais de 1 km e até 10 km, operadora "INMET"', RL.get('postos_da_ANA_operados_pelo_INMET')
+        == {'distância_acima_de_km': 1.0, 'distância_até_km': 10.0, 'operadora': 'INMET'},
+        RL.get('postos_da_ANA_operados_pelo_INMET'))
 
 # ------------------------------------------------------------------------------------------------ 3. iguais ao sorteio
 with open(SORTEIO, encoding='utf-8') as f:

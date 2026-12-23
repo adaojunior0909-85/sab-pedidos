@@ -465,6 +465,62 @@ def en21(M):
         assert (t['resultado'], t['vizinhas_válidas']) == (res, n), (g, t)
 
 
+# [23/12/2026] AI-1 (nº 323): o posto da ANA guardado que ficou sem nenhum dia sai da rede guardada, sem sortear outro.
+def posto_ai(cod, faixa, tirados, ficam):
+    return {'rede': 'ANA convencional', 'posto': cod, 'convencional': 'C1', 'distância_km': 5.0, 'faixa': faixa,
+            'dias_retirados_por_ano': {1981: tirados} if tirados else {}, 'dias_retirados': tirados, 'dias_que_ficam': ficam}
+
+
+def ent_ai():
+    """G e H, dois postos guardados no mesmo sítio; G perdeu todos os dias, H ficou com 1. W é gêmea (≤ 1 km) só de G; V, só
+    de H. K (guardado, sem dado desde sempre) e L (a até 1 km da convencional) continuam guardados."""
+    ent = entradas()
+    acrescenta(ent, 'G', 'ANA convencional', -13.0, -50.0, var=TX)
+    ent['diario'] = [l for l in ent['diario'] if l['estação'] != 'G']                     # perdeu tudo na leitura
+    acrescenta(ent, 'H', 'ANA convencional', -13.0150, -50.0)
+    acrescenta(ent, 'W', 'GHCN-Daily', -12.9925, -50.0)                                  # 0,83 km de G, 2,5 km de H
+    acrescenta(ent, 'V', 'GHCN-Daily', -13.0225, -50.0)                                  # 0,83 km de H, 2,5 km de G
+    acrescenta(ent, 'K', 'ANA convencional', -14.0, -50.0, var=TX)
+    ent['diario'] = [l for l in ent['diario'] if l['estação'] != 'K']
+    acrescenta(ent, 'L', 'ANA convencional', -15.0, -50.0)
+    ent['guardada'] = {'guardados': [{'estações': ['S3', 'G', 'H']}, {'estações': ['K']}, {'estações': ['L']}]}
+    ent['postos_da_ANA_do_INMET'] = [posto_ai('G', 'de 1 a 10 km', 3, 0), posto_ai('H', 'de 1 a 10 km', 2, 1),
+                                     posto_ai('K', 'de 1 a 10 km', 0, 0), posto_ai('L', 'até 1 km', 0, 1),
+                                     posto_ai('S1', 'de 1 a 10 km', 1, 0)]               # não guardado: nada muda
+    return ent
+
+
+@caso('EN-22', 'AI-1: o posto guardado sem nenhum dia sai da rede guardada, com aviso e lista, e a rodada não para; o com algum '
+               'dia, o sem dado desde sempre e o a até 1 km continuam guardados; a gêmea do que saiu segue na grade e a do que '
+               'ficou segue fora  [23/12/2026]')
+def en22(M):
+    s = M.fase1(ent_ai(), REGRAS, etapas())
+    assert s['estado'] == 'completo', s
+    assert s['etapas']['guardadas_sem_dia_pela_AI-1'] == [('ANA convencional', 'G')], s['etapas']
+    assert ORDEM[3][3] == ['H', 'K', 'L', 'S3'], ORDEM[3]
+    assert ORDEM[5][2] == {'guardados': [{'estações': ['H', 'K', 'L', 'S3']}]}, ORDEM[5]
+    assert [x['estação'] for x in s['etapas']['gêmeas_da_guardada']] == ['V'], s['etapas']['gêmeas_da_guardada']
+    assert 'W' in ORDEM[3][2] and 'G' in ORDEM[3][2], ORDEM[3]                # o posto segue no cadastro, sem série
+    assert any('AI-1' in a and 'ANA convencional:G' in a for a in s['avisos']), s['avisos']
+
+
+@caso('EN-23', 'AI-1 com código repetido entre redes e guardada em "rede|código"; e sem a tabela, ou sem posto guardado vazio, '
+               'a saída é a de hoje  [23/12/2026]')
+def en23(M):
+    ent = ent_ai()
+    acrescenta(ent, 'G', 'INMET convencional', -22.0, -50.0)
+    ent['guardada'] = {'guardados': [{'estações': ['S3', 'ANA convencional|G', 'H']}]}
+    s = M.fase1(ent, REGRAS, etapas())
+    assert s['etapas']['guardadas_sem_dia_pela_AI-1'] == [('ANA convencional', 'G')], s
+    assert ORDEM[3][3] == ['ANA convencional|H', 'GHCN-Daily|S3'], ORDEM[3]
+    ORDEM.clear()
+    a = M.fase1(entradas(), REGRAS, etapas())
+    ent = entradas()
+    ent['postos_da_ANA_do_INMET'] = [posto_ai('S1', 'de 1 a 10 km', 1, 0)]
+    b = M.fase1(ent, REGRAS, etapas())
+    assert a == b and 'guardadas_sem_dia_pela_AI-1' not in a['etapas'], (a, b)
+
+
 def main():
     try:
         import encadeamento_d39 as M             # noqa: E402

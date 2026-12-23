@@ -264,7 +264,7 @@ def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_autom
         k = chave('P0', sem_pasta, regras_leitura, regras, repetidas)
         partes.append(parte(pasta, nome, k, lambda linhas=linhas: LV._le_parte(
             (linhas, raiz, regras_leitura, regras, 'parar', repetidas))))
-    out = LV.juntar(partes, regras)
+    out = LV.juntar(partes, regras, regras_leitura)
     soltos = [x for x in out['não_lidos'] if os.path.isabs(x['arquivo'])]
     if soltos:
         raise ValueError(f'ZIP derivado não lido pelo leitor (a estação sairia calada): {soltos[:3]}')
@@ -353,7 +353,8 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
     if isinstance(x, _Parada):
         return para('camadas', x.motivo)
     leitura, pelas_camadas = x
-    entradas = {k: leitura.get(k) for k in ('cadastro', 'séries', 'vento', 'janela_das_automáticas')}
+    entradas = {k: leitura.get(k) for k in ('cadastro', 'séries', 'vento', 'janela_das_automáticas',
+                                            'postos_da_ANA_do_INMET')}                         # [23/12/2026] a tabela da AI-1
     entradas.update({k: v for k, v in extras.items() if k not in ('camadas', 'camada_da_estação', 'covariaveis_estacao')})
     k1 = chave('P1-P6', entradas, regras, pelas_camadas)
 

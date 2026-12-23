@@ -398,6 +398,79 @@ def parte_coordenadas():
         shutil.rmtree(raiz)
 
 
+# [23/12/2026] AI-1 (nº 323): o posto e a convencional caem em partes diferentes; a retirada é no juntar()
+def do_inmet(raiz, lista, inv):
+    """Ao lado das coordenadas corrigidas: 2052003 (a 5 km do ponto novo da 83615, mesmas datas: perde tudo), 2052004 (idem,
+    com 30 dias a mais: sobram) e 1841099 (a 5 km do ponto novo da 83490, 2 das 9 datas em comum)."""
+    d0 = date(1961, 1, 1).toordinal()
+    n = date(2026, 12, 31).toordinal() - d0 + 1
+    mais = [(date(1990, 1, 1) + timedelta(days=i), 1.0) for i in range(30)]
+    for cod, lat, lon, dias in (('2052003', -20.495, -52.8833, T.CHUVA_COR), ('2052004', -20.405, -52.8833, T.CHUVA_COR + mais),
+                                ('1841099', -18.0617, -41.70, T.CHUVA_COR[:2] + mais[:7])):
+        val, st = np.full(n, -1, np.int16), np.zeros(n, np.int8)
+        for d, v in dias:
+            val[d.toordinal() - d0], st[d.toordinal() - d0] = round(v * 10), 1
+        np.savez_compressed(os.path.join(raiz, 'd17', 'postos', f'{cod}.npz'), val=val, st=st)
+        with open(os.path.join(raiz, 'd17', 'postos', f'{cod}.npz'), 'rb') as g:
+            T.acrescenta(raiz, lista, 'ANA Hidroweb (pluviômetros)', f'd17/postos/{cod}.npz', g.read())
+        with open(inv, 'a', encoding='utf-8') as f:
+            f.write(f'{cod},MATO GROSSO DO SUL,X,{lat},{lon},INMET,INMET,1970,,True,1,1\n')
+
+
+def parte_do_inmet():
+    raiz, lista, inv = T.preparar()
+    try:
+        grande(raiz, lista, inv)
+        do_inmet(raiz, lista, inv)
+        rl = corrigidas(raiz, lista, inv, **{'tolerância_da_troca_de_metadado': {'distância_km': 1.0, 'altitude_m': 10.0}})
+
+        def tabela(s):
+            x = {r['posto']: (r['faixa'], r['dias_retirados'], r['dias_que_ficam']) for r in s['postos_da_ANA_do_INMET']}
+            esp = {'2052003': ('de 1 a 10 km', 400, 0), '2052004': ('de 1 a 10 km', 400, 30), '1841099': ('de 1 a 10 km', 2, 7),
+                   '2052001': ('até 1 km', 0, 400), '1841014': ('até 1 km', 0, 400)}
+            falta = {k: (v, x.get(k)) for k, v in esp.items() if x.get(k) != v}
+            if falta:
+                return f'{falta}'
+            tem = [l for l in s['diario'] if l['rede'] == T.ANA_C and l['estação'] == '2052003']
+            return None if not tem else f'{len(tem)} linhas do 2052003'
+        confere('M1 AI-1: a mesma tabela, as mesmas linhas e os mesmos dias por ano, com o posto e a convencional em partes '
+                'diferentes', lista, raiz, rl, exige=tabela)
+        emb = copy.deepcopy(lista)
+        random.Random(SEMENTE).shuffle(emb)
+        confere('M2 o mesmo com a lista noutra ordem', emb, raiz, rl, exige=tabela)
+        rl2 = copy.deepcopy(rl)
+        rl2.pop('postos_da_ANA_operados_pelo_INMET')
+        confere('M3 sem a chave: nada retirado e o mesmo rastro', lista, raiz, rl2,
+                exige=lambda s: None if s['postos_da_ANA_do_INMET'] == [] and
+                any('AI-1' in d['item'] for d in s['dependem_de_escolha']) else 'retirou ou sem o depende')
+        confere('M4 sem o raio da Terra no `regras`: o mesmo rastro', lista, raiz, rl, regras=None,
+                exige=lambda s: None if s['postos_da_ANA_do_INMET'] == [] and
+                any('AI-1' in d['item'] for d in s['dependem_de_escolha']) else 'retirou ou sem o depende')
+
+        def rodada():
+            import encadeamento_d39 as E
+            import encadeamento_volume_d39 as EV
+            import leitura_volume_d39 as V
+            import teste_encadeamento_volume_d39 as TE
+            r = copy.deepcopy(TE.REGRAS)
+            r['tamanho_mínimo']['dias_mínimos_no_ano'] = {365: 3, 366: 3}
+            r['concorrentes'][2]['método'], r['concorrentes'][3]['método'] = 'IDW', 'ADW'
+            a, b = REF.montar(lista, raiz, rl, regras=r), V.ler(lista, raiz, rl, regras=r, arquivos_por_parte=3, processos=2)
+            for x in (a, b):
+                x['coordenadas'] = [{'estação': c['estação'], 'rede': c['rede'], 'dentro_do_brasil': True,
+                                     'distância_à_divisa_km': 0.0} for c in x['cadastro']]
+                x['guardada'] = {'guardados': [{'estações': ['2000002', '2052003', '2052004']}]}
+            esp, obt = E.fase1(a, r), EV.fase1(b, r, processos=2)
+            p = TE.diferenca(esp, TE.em_linhas(obt))
+            if p or esp['estado'] != 'completo':
+                return p or esp['parada']
+            got = esp['etapas'].get('guardadas_sem_dia_pela_AI-1')
+            return None if got == [(T.ANA_C, '2052003')] else f'{got}'
+        tenta('M5 da leitura por partes até a decisão: o guardado que perdeu tudo sai da rede guardada e a rodada não para', rodada)
+    finally:
+        shutil.rmtree(raiz)
+
+
 def parte_tabela():
     def f():
         import leitura_volume_d39 as V
@@ -451,6 +524,7 @@ def main():
     parte_iguais()
     parte_repetidas()
     parte_coordenadas()
+    parte_do_inmet()
     print(f'RESULTADO: {"PASSOU" if not RUINS else f"NÃO PASSOU: {len(RUINS)} caso(s)"}')
     return 1 if RUINS else 0
 

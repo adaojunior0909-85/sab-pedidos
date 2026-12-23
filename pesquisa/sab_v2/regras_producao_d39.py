@@ -17,13 +17,13 @@ trata quando faltam.
 Ficam fora daqui, porque nenhum módulo pede (entram quando o código deles for escrito): PP-10 e PP1 (10 anos, 80% dos
 dias, 2.000 sorteios, blocos de 1 ano), PER-A (1961–1990 e 1991–2025), o período 1961–2025 das camadas, LC-1, VG-1 e
 BRD-1. Seguem escritos no próprio código: as horas obrigatórias da radiação solar (leitura_d39.py, 10 a 21 UTC), a eq.
-47 na leitura (leitura_d39.py l.377) e o N mínimo e as margens do d38.py.
+47 na leitura (leitura_d39.py l.380) e o N mínimo e as margens do d38.py.
 
 Leituras declaradas (⚠):
   ⚠ janela_do_dia em horas a partir das 00 UTC do dia D: precipitação (−14, 10); as outras, (0, 24).
   ⚠ Ra_constante_solar 0,0820 é a da FAO-56 (eq. 21), a mesma do d37_t5.py; o protocolo cita a FAO-56 sem o número.
   ⚠ os três números da eq. 47 da FAO-56 (4,87; 67,8; 5,42): o protocolo cita a equação; os números são os do código
-    gravado (leitura_d39.py l.377).
+    gravado (leitura_d39.py l.380).
   ⚠ 'dias_iguais_no_mês...', 'homogeneidade.vizinhas_máximo' (XC-1, "até 5") e as siglas do IBGE seguem a letra do texto.
   ⚠ operadoras de teste com o nome da tabela das camadas; o ana_lista.csv não está no repositório para conferir. Se
     nenhuma estação casar, o encadeamento avisa.
@@ -360,11 +360,11 @@ FONTES = [
     ('angstrom.pares_mínimos_por_célula', _P, 587, 'menos de 3 pares'),
     ('angstrom.meses', _P, 584, '12 meses'),
     ('vento.eq47_numerador', _P, 593, 'eq. 47'),
-    ('vento.eq47_numerador', 'pesquisa/sab_v2/leitura_d39.py', 377, '4.87'),
+    ('vento.eq47_numerador', 'pesquisa/sab_v2/leitura_d39.py', 380, '4.87'),
     ('vento.eq47_coeficiente_da_altura', _P, 593, 'eq. 47'),
-    ('vento.eq47_coeficiente_da_altura', 'pesquisa/sab_v2/leitura_d39.py', 377, '67.8'),
+    ('vento.eq47_coeficiente_da_altura', 'pesquisa/sab_v2/leitura_d39.py', 380, '67.8'),
     ('vento.eq47_subtraendo', _P, 593, 'eq. 47'),
-    ('vento.eq47_subtraendo', 'pesquisa/sab_v2/leitura_d39.py', 377, '5.42'),
+    ('vento.eq47_subtraendo', 'pesquisa/sab_v2/leitura_d39.py', 380, '5.42'),
     ('vento.altura_alvo_m', _P, 593, '2 m'),
     ('vento.distância_máxima_do_par_km', _P, 593, '≤ 1 km'),
     ('vento.nível_do_ic', _P, 593, 'IC 95%'),
@@ -446,7 +446,8 @@ def regras():
 def regras_leitura(raiz_dados):
     """Cópia nova do `regras_leitura`: as escolhas registradas, a altura do anemômetro do INMET (VC-4) e os dois
     cadastros fora da lista (inventário da ANA, do repositório; ghcnd-stations.txt, da pasta de dados). Entre as escolhas
-    registradas vão as coordenadas corrigidas (LAT-4 e LON-1, notas datadas no fim do PROTOCOLO_D39)."""
+    registradas vão as coordenadas corrigidas (LAT-4 e LON-1) e a AI-1 (postos da ANA operados pelo INMET), notas datadas
+    no fim do PROTOCOLO_D39."""
     repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     rl = regras_leitura_registradas()
     rl['altura_do_anemômetro_da_ficha_m'] = {INMET_C: 10.0, INMET_A: 10.0}
