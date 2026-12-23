@@ -25,6 +25,8 @@ nada embutido. Casos DS-11 e DS-12 do teste, escritos antes.
 [22/12/2026, nota datada] Pelo "pode" do responsável de 22/12/2026 11:16:35 UTC, item (27) ("a estação guardada não serve
 de vizinha na DS-1"): RG-11 (D39 l.634), "a estação guardada não serve de vizinha de nenhuma estação da grade". A marca é
 a chave 'guardada' do cadastro (GQ-1, l.644), que o encadeamento_d39.py preenche antes desta etapa. Casos DS-13 e DS-14.
+[23/12/2026, nota datada] E4-A: a estação com 'não_é_vizinha' no cadastro também não serve de vizinha; ela é corrigida como as
+outras e não vira guardada. Caso DS-29.
 [22/12/2026, nota datada] Pelo "pode" do responsável de 22/12/2026 23:14:11 UTC ("Código da 18-A (duas leituras de precipitação
 na mesma data depois da DS-1)"): decisão 18, 18-A (nota datada de 22/12/2026 no fim do protocolo): "quando a DS-1 (só na
 precipitação) puser duas leituras na mesma data, a data fica sem valor, com aviso e contagem por estação". Acontece na emenda de
@@ -108,7 +110,11 @@ def _sem_dado(v):
 
 def _guardada(c):
     """A marca do cadastro (GQ-1), com o ausente do qc_d39.py: None, NaN, '' e 'nan' = não guardada."""
-    g = c.get('guardada')
+    return _marca(c, 'guardada')
+
+
+def _marca(c, chave):
+    g = c.get(chave)
     return not (_sem_dado(g) or (isinstance(g, str) and g.strip().lower() in ('', 'nan'))) and bool(g)
 
 
@@ -256,7 +262,8 @@ def deslocamento(diario, cadastro, regras, alvos=None):
         kr = k_rede(k[0])
         cand = []
         for o in serie:
-            if o[0] == k[0] or _guardada(cad[o]):                     # RG-11 ([22/12/2026], item (27))
+            # RG-11 ([22/12/2026], item (27)); [23/12/2026] a marca 'não_é_vizinha' (E4-A)
+            if o[0] == k[0] or _guardada(cad[o]) or _marca(cad[o], 'não_é_vizinha'):
                 continue
             dist = _haversine((c['latitude'], c['longitude']), (cad[o]['latitude'], cad[o]['longitude']), raio_terra)
             if (dist > dmin if dmin > 0 else True) and dist <= raio:

@@ -320,7 +320,8 @@ def qc(diario, cadastro, regras):
     """Controle de qualidade da emenda 3 do D39 (IT-1, PROTOCOLO_D39 l.547-553).
 
     Entrada: diario (tabela longa: estação, rede, data, variável, valor, status_ana, horas_com_dado), cadastro
-    (estação, rede, latitude, longitude, altitude, UF, região, trocas_de_metadado, guardada) e regras (cada número).
+    (estação, rede, latitude, longitude, altitude, UF, região, trocas_de_metadado, guardada e, se houver, 'não_é_vizinha'
+    (E4-A, [23/12/2026]): não serve de vizinha de ninguém e é julgada como as outras) e regras (cada número).
     Saída: lista de marcas (estação, variável, data_inicial, data_final, teste, ação, código, marcado_por), uma por dia.
     """
     if hasattr(diario, 'to_dict'):
@@ -371,17 +372,23 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
         g = cad.get(st, {}).get('guardada')
         return not _vazio(g) and bool(g)                   # [21/12/2026] NaN, '' e 'nan' = não guardada, como None
 
+    def fora_das_vizinhas(st):
+        # [23/12/2026] RG-11 (a guardada) ou a marca 'não_é_vizinha' (E4-A, nota de 22/12/2026): não serve de vizinha de
+        # ninguém. A marcada, diferente da guardada, é julgada e homogeneizada como as outras.
+        m = cad.get(st, {}).get('não_é_vizinha')
+        return guardada(st) or (not _vazio(m) and bool(m))
+
     def coord(st):
         return float(cad[st]['latitude']), float(cad[st]['longitude'])
 
-    # ---- vizinhas (CV-1, escolha 11; RG-11): candidatas por raio, sem as ≤ 1 km e sem as guardadas
+    # ---- vizinhas (CV-1, escolha 11; RG-11): candidatas por raio, sem as ≤ 1 km, sem as guardadas e sem as marcadas
     rv = regras['vizinhas']
     estacoes = sorted({(k[0], k[1]) for k in linhas if (k[0], k[1]) in cad})
     # [21/12/2026] índice até o maior raio que a função usa (4c-1, CV-1 e MZ-1, com o mesmo "raio or" do viz_mes)
     raio_idx = max(regras['precipitação_diária_contra_vizinhas']['raio_km'], rv['raio_km'],
                    regras['zeros_falsos']['raio_km'] or rv['raio_km'])
     mesma_rede, outra_rede = _indice_vizinhas(estacoes, [coord(s) for s in estacoes],
-                                              [guardada(s) for s in estacoes], raio_idx,
+                                              [fora_das_vizinhas(s) for s in estacoes], raio_idx,
                                               rv['distância_mínima_km'], raio_terra)
     cand_cache = {}
 
@@ -394,7 +401,7 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
             if raio <= raio_idx:
                 cand_cache[ch] = [o for _d, o in sorted(mesma_rede[st] + outra_rede[st]) if _d <= raio]
             else:                                 # raio fora do índice: a conta da versão 213de8e, com todos os pares
-                cs = [(distancia(st, o), o) for o in estacoes if o != st and not guardada(o)]
+                cs = [(distancia(st, o), o) for o in estacoes if o != st and not fora_das_vizinhas(o)]
                 cand_cache[ch] = [o for _d, o in sorted(cs) if rv['distância_mínima_km'] < _d <= raio]
         return cand_cache[ch]
 

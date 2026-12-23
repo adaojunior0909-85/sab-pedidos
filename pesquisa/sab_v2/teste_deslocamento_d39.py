@@ -505,6 +505,21 @@ def ds28(M):
     assert s['datas_repetidas'] == [] and not any('18-A' in a for a in s['avisos']), s['datas_repetidas']
 
 
+# [23/12/2026] marca 'não_é_vizinha' (E4-A), pelo comando do responsável de 23/12/2026 10:33:19 UTC
+@caso('DS-29', 'E4-A: a marcada não é vizinha na DS-1 (mesmos dados do DS-13; marca vazia = sem marca); ela própria é '
+               'corrigida pelas vizinhas, e não é guardada  [23/12/2026]')
+def ds29(M):
+    di = serie('X', A, D0, D1, X_ADIANTADO) + serie('N1', B, D0, D1, padrao) + serie('N2', C, D0, D1, padrao)
+    for marca, res, n in ((True, 'rede', 1), (False, 'corrigido', 2), (None, 'corrigido', 2), (float('nan'), 'corrigido', 2),
+                          ('', 'corrigido', 2), ('nan', 'corrigido', 2)):
+        ca = [cad('X', A, -10.0), cad('N1', B, -10.1), dict(cad('N2', C, -10.2), **{'não_é_vizinha': marca})]
+        t = trecho(M.deslocamento(di, ca, REGRAS), 'X')
+        assert (t['resultado'], t['vizinhas_válidas']) == (res, n), (marca, t)
+    ca = [dict(cad('X', A, -10.0), **{'não_é_vizinha': True}), cad('N1', B, -10.1), cad('N2', C, -10.2)]
+    t = trecho(M.deslocamento(di, ca, REGRAS), 'X')
+    assert (t['resultado'], t['vizinhas_válidas']) == ('corrigido', 2), t
+
+
 def main():
     try:
         import deslocamento_d39 as M             # noqa: E402
