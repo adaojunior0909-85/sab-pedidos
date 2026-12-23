@@ -1,0 +1,45 @@
+# Testes sintéticos do pesquisa/sab_v2 ("pode" do responsável de 23/12/2026, item A do comando único).
+# Sem credencial, sem Earth Engine, sem dado real e sem a fila: só lê o repositório e roda os teste_*.py.
+name: testes sintéticos SAB_V2
+
+on:
+  push:
+    branches: [validacoes-2]
+    paths: ['pesquisa/sab_v2/**', '.github/workflows/testes_sab_v2.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements.txt -r pesquisa/requirements.txt rasterio
+      - name: Rodar todos os testes, menos o grande
+        run: |
+          falhas=""
+          for t in pesquisa/sab_v2/teste_*.py; do
+            [ "$t" = pesquisa/sab_v2/teste_qc_d39_escala.py ] && continue
+            echo "::group::$t"
+            python3 -B "$t" || { falhas="$falhas $t"; echo "::error::falhou: $t"; }
+            echo "::endgroup::"
+          done
+          echo "Falhas:${falhas:- nenhuma}"
+          [ -z "$falhas" ]
+
+  escala:
+    # O caso B3 não passa desde o nº 356 (mudança decidida na LA-3); adaptar o teste é decisão do responsável.
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements.txt -r pesquisa/requirements.txt rasterio
+      - run: python3 -I -B "$GITHUB_WORKSPACE/pesquisa/sab_v2/teste_qc_d39_escala.py"
