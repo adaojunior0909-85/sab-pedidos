@@ -185,7 +185,7 @@ class _Rede:
             self.alt, self.regiao = x[:, 0], regiao
             self.dias = np.arange(self.d0, self.d0 + nd)
             self.reg = GD._Regressao(self.medida.v, self.medida.tem, x, regiao, self.dias, self.medida.grupo)
-        self.kr, self.cov = {}, covariaveis
+        self.kr, self.cov = None, covariaveis
         self.series_desvio = {('anomalia', st, variavel): s for st, s in desvio.items()}
         self.cad, self.dobras = cad, dobras
         self._beta, self._vgn, self._brasil = {}, {}, {}
@@ -224,10 +224,20 @@ class _Rede:
 
     # ---- krigagem
     def _krig(self, cand):
-        k = (cand['modelo'], cand['vizinhas'], tuple(cand['covariáveis']))
-        if k not in self.kr:
-            self.kr[k] = KR._Rede(self.series_desvio, self.cad, self.dobras, self.variavel, [cand], self.cov, self.regras)
-        return self.kr[k]
+        """Uma rede só, com as covariáveis de todos os candidatos da krigagem (memória, item (4) da fila de 23/12/2026)."""
+        covs = tuple(cand['covariáveis'])
+        if self.kr is None or covs not in self.kr._valido:
+            cands = [p['krigagem'] for p in self.params.values() if p.get('krigagem') is not None] + [cand]
+            self.kr = KR._Rede(self.series_desvio, self.cad, self.dobras, self.variavel, cands, self.cov, self.regras)
+        return self.kr
+
+    def prepara(self, processos):
+        """A rede da krigagem, as regressões e os variogramas das dobras, antes de dividir as estações entre os processos."""
+        grupos = sorted(set(self.grupo.tolist()))
+        covs = {g: tuple(p['krigagem']['covariáveis']) for g, p in self.params.items()}
+        quais = [(frozenset([h]), covs[None]) for h in grupos]
+        quais += [(frozenset([h, g]), covs[g]) for h in grupos for g in grupos if g != h]
+        self._krig(self.params[None]['krigagem']).prepara(quais, processos)
 
     def _fila(self, i, fora):
         pode = ~np.isin(self.grupo, list(fora))
@@ -266,14 +276,10 @@ class _Rede:
         xtx, xty, conta, beta = r.regressoes(fora, covs)
         tira = [j for j in self.sitio[i].tolist() if self.grupo[j] not in fora]                   # GD-1
         if tira:
-            v = r.valido[covs][tira]
-            x1 = np.where(v[..., None], r.x[covs][tira], 0.0)
-            xtx = xtx - np.einsum('jdp,jdq->dpq', x1, x1)
-            xty = xty - np.einsum('jdp,jd->dp', x1, np.where(v, r.y[tira], 0.0))
-            beta = KR._resolve(xtx, xty, conta - v.sum(axis=0), x1.shape[2])
-        x, y = r.x[covs], r.y
+            beta = r.sem(tira, xtx, xty, conta, covs)
+        xi = r.x(covs, [i], dias)[0]
         out = np.full(len(cols), np.nan)
-        ok = np.flatnonzero(~np.isnan(x[i, dias]).any(axis=1) & ~np.isnan(beta[dias]).any(axis=1))
+        ok = np.flatnonzero(~np.isnan(xi).any(axis=1) & ~np.isnan(beta[dias]).any(axis=1))
         if not len(ok):
             return out
         d = dias[ok]
@@ -283,7 +289,7 @@ class _Rede:
         for j in self._fila(i, fora):
             if not len(falta):
                 break
-            tem = falta[r.valido[covs][j, d[falta]]]
+            tem = falta[r.valido(covs, [j], d[falta])[0]]
             idx[cnt[tem], tem] = j
             cnt[tem] += 1
             falta = falta[cnt[falta] < cand['vizinhas']]
@@ -298,9 +304,9 @@ class _Rede:
             ds = d[quais]
             vg = r.variograma(frozenset(fora_vg), covs, cand['modelo'], int(u[-1, g]))
             w = KR._pesos([self.ponto[j] for j in quem], self.ponto[i], vg, self.regras['raio_da_terra_km'])
-            yv = w @ y[np.ix_(quem, ds)]
-            xv = np.einsum('j,jdp->dp', w, x[np.ix_(quem, ds)])
-            out[ok[quais]] = yv + np.einsum('dp,dp->d', x[i, ds] - xv, beta[ds])
+            yv = w @ r.y(quem, ds)
+            xv = np.einsum('j,jdp->dp', w, r.x(covs, quem, ds))
+            out[ok[quais]] = yv + np.einsum('dp,dp->d', xi[ok[quais]] - xv, beta[ds])
         return out
 
     # ---- a previsão de uma estação
@@ -380,6 +386,8 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regr
         grupos = sorted(set(grupo.values()))
         escolhas, k_dobra, grade = [], {g: 0 for g in grupos}, 0
         if len(candidatos) > 1:                                                         # VA-1, RC-1 e RB-1
+            if any(c['interpolador'] == 'krigagem' for c in candidatos):
+                _REDE.prepara(processos)
             dentro = CV._roda(_de_dentro, range(len(_REDE.ests)), processos)
 
             def escolhe(g):

@@ -37,6 +37,12 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
   ⚠ a previsão fica nos limites físicos: precipitação, velocidade do vento e radiação solar ≥ 0; umidade relativa do ar de 0
     a 100 [decidido pela recomendação];
   ⚠ menos de 3 classes com pares, ou estação prevista sem nenhum candidato: ValueError (não fixado).
+
+[23/12/2026] Item (4) da fila de código do responsável (23/12/2026, 16h18 de Brasília): "Krigagem que caiba na memória, com a
+mesma saída da de hoje nos testes." Só a memória muda (teste_krigagem_volume_d39.py compara com o código de antes, número por
+número): cada variável fica uma vez só, do primeiro ao último dia de cada estação; a regressão e a padronização são feitas em
+blocos de DIAS_POR_BLOCO dias, e o variograma em blocos de PARES_POR_BLOCO pares, sem mudar a ordem de nenhuma soma. As
+regressões e os variogramas das dobras são preparados antes de dividir as estações entre os processos.
 Só numpy e os módulos do D39. Sem Earth Engine, sem rede, sem gravar nada. A entrada não muda.
 """
 import itertools
@@ -53,6 +59,8 @@ P = 'precipitação'
 NAO_NEGATIVAS = (P, 'velocidade do vento a 2 m', 'radiação solar')
 UMIDADE = 'umidade relativa do ar'
 EPOCA = date(1970, 1, 1).toordinal()
+DIAS_POR_BLOCO = 256                          # só o tamanho do pedaço de cada conta; não muda nenhum resultado
+PARES_POR_BLOCO = 5000
 
 
 def candidatos(regras, variavel, satélite=False):
@@ -139,7 +147,9 @@ def _meses(dias):
 
 
 def _empirico(z, pos, meses, variavel, regras, lote=200):
-    """{mês: (centros, semivariância, pares)} dos resíduos padronizados z (estação × dia, NaN = sem)."""
+    """{mês: (centros, semivariância, pares)} dos resíduos padronizados z (estação × dia, NaN = sem; ou a função que dá as
+    colunas pedidas)."""
+    colunas = z if callable(z) else (lambda quais: z[:, quais])
     rk, raio = regras['krigagem'], regras['raio_da_terra_km']
     nc = rk['classes']
     limite = rk['alcance_máximo_em_decaimentos'] * regras['interpolação']['decaimento_km'][variavel]
@@ -152,11 +162,13 @@ def _empirico(z, pos, meses, variavel, regras, lote=200):
         cols = np.flatnonzero(meses == m)
         soma, cont = np.zeros(len(h)), np.zeros(len(h))
         for a in range(0, len(cols), lote):
-            zz = z[:, cols[a:a + lote]]
-            d = zz[i] - zz[j]
-            tem = ~np.isnan(d)
-            soma += 0.5 * np.where(tem, d * d, 0.0).sum(axis=1)
-            cont += tem.sum(axis=1)
+            zz = colunas(cols[a:a + lote])
+            for b in range(0, len(h), PARES_POR_BLOCO):
+                f = slice(b, b + PARES_POR_BLOCO)
+                d = zz[i[f]] - zz[j[f]]
+                tem = ~np.isnan(d)
+                soma[f] += 0.5 * np.where(tem, d * d, 0.0).sum(axis=1)
+                cont[f] += tem.sum(axis=1)
         s = np.bincount(classe, soma, minlength=nc)
         c = np.bincount(classe, cont, minlength=nc)
         if c.sum():
@@ -174,16 +186,26 @@ def _resolve(xtx, xty, conta, p):
     return beta
 
 
-def _padroniza(y, x1, valido, beta):
-    """Resíduos do treino padronizados pelo desvio padrão do dia (estação × dia; NaN fora)."""
+def _residuo(y, x1, valido, beta):
+    """Resíduos do treino (estação × dia; NaN fora)."""
     r = y - np.einsum('jdp,dp->jd', x1, beta)
-    r = np.where(valido & ~np.isnan(r), r, np.nan)
+    return np.where(valido & ~np.isnan(r), r, np.nan)
+
+
+def _desvio(r, y, valido):
+    """O desvio padrão dos resíduos de cada dia; NaN no dia que fica fora do variograma."""
     n = (~np.isnan(r)).sum(axis=0)
     media = np.divide(np.nansum(r, axis=0), n, out=np.zeros(len(n)), where=n > 0)
     var = np.divide(np.nansum((r - media) ** 2, axis=0), n - 1, out=np.zeros(len(n)), where=n > 1)
     sd = np.sqrt(var)
     escala = np.abs(np.where(valido, y, 0.0)).max(axis=0)
-    return np.divide(r, sd, out=np.full(r.shape, np.nan), where=(sd > 1e-9 * np.maximum(escala, 1.0)) & ~np.isnan(r))
+    return np.where(sd > 1e-9 * np.maximum(escala, 1.0), sd, np.nan)
+
+
+def _padroniza(y, x1, valido, beta):
+    """Resíduos do treino padronizados pelo desvio padrão do dia (estação × dia; NaN fora)."""
+    r = _residuo(y, x1, valido, beta)
+    return r / _desvio(r, y, valido)
 
 
 def regressao(y, x):
@@ -270,39 +292,108 @@ class _Rede:
         self.dias = np.arange(self.d0, self.d0 + nd)
         self.mes = _meses(self.dias) if nd else np.zeros(0, int)
 
-        def quadro(s):
-            v = np.full(nd, np.nan)
-            dentro = (s.dia >= self.d0) & (s.dia < self.d0 + nd)
-            v[s.dia[dentro] - self.d0] = s.valor[dentro]
+        # cada estação ocupa um trecho seguido, do primeiro ao último dia dela; o lugar 0 é o "sem valor"
+        n = len(self.ests)
+        self.ini, self.fim = np.zeros(n, np.int64), np.zeros(n, np.int64)
+        for st, s in minhas.items():
+            if len(s.dia):
+                self.ini[pos[st]], self.fim[pos[st]] = int(s.dia[0]) - self.d0, int(s.dia[-1]) - self.d0 + 1
+        self.base = 1 + np.concatenate([[0], np.cumsum(self.fim - self.ini)[:-1]]).astype(np.int64) - self.ini if n else self.ini
+        total = 1 + int((self.fim - self.ini).sum())
+
+        def junta(series_):
+            v = np.full(total, np.nan)
+            for st, s in series_.items():
+                i = pos.get(st)
+                if i is not None:
+                    dia = s.dia.astype(np.int64) - self.d0
+                    dentro = (dia >= self.ini[i]) & (dia < self.fim[i])
+                    v[self.base[i] + dia[dentro]] = s.valor[dentro]
             return v
-        self.y = np.array([quadro(minhas[st]) if st in minhas else np.full(nd, np.nan) for st in self.ests])
-        cov = {n: {st: quadro(s) for st, s in (covariaveis or {}).get(n, {}).items() if st in pos}
-               for n in {c for cand in candidatos for c in cand['covariáveis'] if c != 'altitude'}}
-        alt = {st: cad[st].get('altitude') for st in self.ests}
-        self.x = {c: _monta(self.ests, alt, cov, c, nd) for c in {cand['covariáveis'] for cand in candidatos}}
-        self.valido = {c: ~np.isnan(self.y) & ~np.isnan(x).any(axis=2) for c, x in self.x.items()}
+        self._y = junta(minhas)
+        self._cov = {c: junta((covariaveis or {}).get(c, {}))
+                     for c in sorted({c for cand in candidatos for c in cand['covariáveis'] if c != 'altitude'})}
+        z = [cad[st].get('altitude') for st in self.ests]
+        self.alt = np.array([np.nan if a is None else float(a) for a in z], float)
+        self._valido = {}
+        for covs in {tuple(cand['covariáveis']) for cand in candidatos}:
+            v = ~np.isnan(self._y)
+            for c in covs:
+                if c == 'altitude':
+                    for i in np.flatnonzero(np.isnan(self.alt)).tolist():
+                        v[self.base[i] + self.ini[i]:self.base[i] + self.fim[i]] = False
+                else:
+                    v &= ~np.isnan(self._cov[c])
+            self._valido[covs] = v
         self._reg, self._vg, self._fit = {}, {}, {}
+
+    # ---- os valores: js × ds (lista de estações e lista de dias)
+    def _onde(self, js, ds):
+        js, ds = np.asarray(js, np.int64)[:, None], np.asarray(ds, np.int64)[None, :]
+        return np.where((ds >= self.ini[js]) & (ds < self.fim[js]), self.base[js] + ds, 0)
+
+    def y(self, js, ds):
+        return self._y[self._onde(js, ds)]
+
+    def valido(self, covs, js, ds):
+        return self._valido[covs][self._onde(js, ds)]
+
+    def x(self, covs, js, ds):
+        """(estação, dia, p): intercepto e covariáveis; NaN onde falta (e fora do trecho da estação)."""
+        onde = self._onde(js, ds)
+        out = np.empty(onde.shape + (len(covs) + 1,))
+        out[..., 0] = 1.0
+        for k, c in enumerate(covs):
+            out[..., k + 1] = self.alt[np.asarray(js, np.int64)][:, None] if c == 'altitude' else self._cov[c][onde]
+        return out
+
+    def _bloco(self, covs, js, ds):
+        """(y, x1, válido) com zero onde não vale."""
+        v = self.valido(covs, js, ds)
+        return np.where(v, self.y(js, ds), 0.0), np.where(v[..., None], self.x(covs, js, ds), 0.0), v
+
+    def _pedacos(self):
+        """Os dias em pedaços; nunca um dia sozinho, porque o numpy soma um vetor em outra ordem."""
+        nd = len(self.dias)
+        k = max(1, min(math.ceil(nd / max(DIAS_POR_BLOCO, 2)), nd // 2))
+        cortes = [round(a * nd / k) for a in range(k + 1)]
+        return [np.arange(a, b) for a, b in zip(cortes, cortes[1:])] if nd else []
+
+    def _treino(self, fora):
+        return np.flatnonzero(~np.isin(self.grupo, list(fora)))
 
     def regressoes(self, fora, covs):
         """(XtX, Xty, contagem, β) por dia do treino sem os grupos `fora`."""
         k = (fora, covs)
         if k not in self._reg:
-            m = ~np.isin(self.grupo, list(fora))
-            x1 = np.where(self.valido[covs][m][..., None], self.x[covs][m], 0.0)
-            y = np.where(self.valido[covs][m], self.y[m], 0.0)
-            xtx, xty = np.einsum('jdp,jdq->dpq', x1, x1), np.einsum('jdp,jd->dp', x1, y)
-            conta = self.valido[covs][m].sum(axis=0)
-            self._reg[k] = (xtx, xty, conta, _resolve(xtx, xty, conta, x1.shape[2]))
+            js, nd, p = self._treino(fora), len(self.dias), len(covs) + 1
+            xtx, xty, conta = np.zeros((nd, p, p)), np.zeros((nd, p)), np.zeros(nd, int)
+            for ds in self._pedacos():
+                y, x1, v = self._bloco(covs, js, ds)
+                xtx[ds], xty[ds] = np.einsum('jdp,jdq->dpq', x1, x1), np.einsum('jdp,jd->dp', x1, y)
+                conta[ds] = v.sum(axis=0)
+            self._reg[k] = (xtx, xty, conta, _resolve(xtx, xty, conta, p))
         return self._reg[k]
+
+    def _empirico(self, fora, covs):
+        """O variograma empírico de cada mês, com o treino sem os grupos `fora`."""
+        js, beta = self._treino(fora), self.regressoes(fora, covs)[3]
+        if not len(js):
+            return {}
+        sd = np.full(len(self.dias), np.nan)
+        for ds in self._pedacos():
+            y, x1, v = self._bloco(covs, js, ds)
+            sd[ds] = _desvio(_residuo(y, x1, v, beta[ds]), y, v)
+
+        def colunas(ds):
+            y, x1, v = self._bloco(covs, js, ds)
+            return _residuo(y, x1, v, beta[ds]) / sd[ds]
+        return _empirico(colunas, [self.ponto[i] for i in js.tolist()], self.mes, self.variavel, self.regras)
 
     def variograma(self, fora, covs, modelo, mes):
         k = (fora, covs)
         if k not in self._vg:
-            m = ~np.isin(self.grupo, list(fora))
-            beta = self.regressoes(fora, covs)[3]
-            val = self.valido[covs][m]
-            z = _padroniza(np.where(val, self.y[m], 0.0), np.where(val[..., None], self.x[covs][m], 0.0), val, beta)
-            self._vg[k] = _empirico(z, [self.ponto[i] for i in np.flatnonzero(m)], self.mes, self.variavel, self.regras)
+            self._vg[k] = self._empirico(fora, covs)
         chave = (fora, covs, modelo, mes)
         if chave not in self._fit:
             if mes not in self._vg[k]:
@@ -310,6 +401,25 @@ class _Rede:
             h, g, n = self._vg[k][mes]
             self._fit[chave] = (modelo,) + ajusta(h, g, n, modelo, h[0], h[-1])
         return self._fit[chave]
+
+    def sem(self, tira, xtx, xty, conta, covs):
+        """GD-1: o β de cada dia sem as estações `tira`."""
+        y, x1, v = self._bloco(covs, tira, np.arange(len(self.dias)))
+        xtx = xtx - np.einsum('jdp,jdq->dpq', x1, x1)
+        xty = xty - np.einsum('jdp,jd->dp', x1, y)
+        return _resolve(xtx, xty, conta - v.sum(axis=0), x1.shape[2])
+
+    def prepara(self, quais, processos=1):
+        """Regressões e variogramas empíricos de cada (grupos de fora, covariáveis), antes de dividir as estações entre os
+        processos: cada um é feito uma vez só. O que faltar é feito na hora, com o mesmo resultado."""
+        global _PREPARA
+        ks = [k for k in dict.fromkeys(quais) if k not in self._vg]
+        _PREPARA = self
+        try:
+            for k, (reg, vg) in zip(ks, CV._roda(_uma_dobra, ks, processos)):
+                self._reg[k], self._vg[k] = reg, vg
+        finally:
+            _PREPARA = None
 
     def erros(self, i, fora_treino, fora_vg, cands):
         """[(dias, erros)] da estação i para cada candidato, treinado sem os grupos `fora_treino` e sem o sítio dela, com o
@@ -330,19 +440,15 @@ class _Rede:
             if covs not in por_cov:
                 xtx, xty, conta, beta = self.regressoes(frozenset(fora_treino), covs)
                 if tira:
-                    v = self.valido[covs][tira]
-                    x1 = np.where(v[..., None], self.x[covs][tira], 0.0)
-                    xtx = xtx - np.einsum('jdp,jdq->dpq', x1, x1)
-                    xty = xty - np.einsum('jdp,jd->dp', x1, np.where(v, self.y[tira], 0.0))
-                    beta = _resolve(xtx, xty, conta - v.sum(axis=0), x1.shape[2])
-                dias = np.flatnonzero(self.valido[covs][i] & ~np.isnan(beta).any(axis=1))
+                    beta = self.sem(tira, xtx, xty, conta, covs)
+                dias = np.flatnonzero(self.valido(covs, [i], np.arange(len(self.dias)))[0] & ~np.isnan(beta).any(axis=1))
                 idx = np.full((kmax, len(dias)), -1)
                 cnt = np.zeros(len(dias), int)
                 falta = np.arange(len(dias))
                 for j in ordem:
                     if not len(falta):
                         break
-                    tem = falta[self.valido[covs][j, dias[falta]]]
+                    tem = falta[self.valido(covs, [j], dias[falta])[0]]
                     idx[cnt[tem], tem] = j
                     cnt[tem] += 1
                     falta = falta[cnt[falta] < kmax]
@@ -355,8 +461,8 @@ class _Rede:
         if not len(dias):
             return np.zeros(0, np.int32), np.zeros(0)
         covs = cand['covariáveis']
-        x, y = self.x[covs], self.y
         mes = self.mes[dias]
+        xi, yi = self.x(covs, [i], dias)[0], self.y([i], dias)[0]
         chave = np.vstack([idx, mes[None, :]])
         u, inv = np.unique(chave, axis=1, return_inverse=True)
         inv = np.asarray(inv).reshape(-1)
@@ -366,18 +472,25 @@ class _Rede:
             quem = [j for j in u[:-1, g].tolist() if j >= 0]
             vg = self.variograma(fora_vg, covs, cand['modelo'], int(u[-1, g]))
             w = _pesos([self.ponto[j] for j in quem], self.ponto[i], vg, raio)
-            ds = dias[inv == g]
-            yv = w @ y[np.ix_(quem, ds)]
-            xv = np.einsum('j,jdp->dp', w, x[np.ix_(quem, ds)])
-            pred[inv == g] = yv + np.einsum('dp,dp->d', x[i, ds] - xv, beta[ds])
+            quais = np.flatnonzero(inv == g)
+            ds = dias[quais]
+            yv = w @ self.y(quem, ds)
+            xv = np.einsum('j,jdp->dp', w, self.x(covs, quem, ds))
+            pred[quais] = yv + np.einsum('dp,dp->d', xi[quais] - xv, beta[ds])
         if self.variavel in NAO_NEGATIVAS:
             pred = np.maximum(pred, 0.0)
         elif self.variavel == UMIDADE:
             pred = np.clip(pred, 0.0, 100.0)
-        return (dias + self.d0).astype(np.int32), pred - y[i, dias]
+        return (dias + self.d0).astype(np.int32), pred - yi
 
 
 _REDE = None
+_PREPARA = None
+
+
+def _uma_dobra(k):
+    vg = _PREPARA._empirico(*k)
+    return _PREPARA._reg[k], vg
 
 
 def _de_dentro(i):
@@ -415,6 +528,11 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regr
     try:
         grupos = sorted(set(grupo.values()))
         escolhas, k_dobra, grade = [], {g: 0 for g in grupos}, 0
+        if modo == 'uma estação':
+            for covs in _REDE._valido:
+                _REDE.regressoes(frozenset(), covs)
+        pares = itertools.combinations(grupos, 2) if len(candidatos) > 1 else ()
+        _REDE.prepara([(frozenset(f), covs) for f in [(g,) for g in grupos] + list(pares) for covs in _REDE._valido], processos)
         if len(candidatos) > 1:                                                         # VA-1, RC-1 e RB-1
             dentro = CV._roda(_de_dentro, range(len(_REDE.ests)), processos)
 

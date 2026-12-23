@@ -736,6 +736,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | Teste grande do QC (B3) adaptado à homogeneidade que alterna (LA-3); nº 364 |
 | ver git log | 0aff796 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | Satélite como concorrente no programa e o teste da quebra de 1981 (SH-1); nº 365 |
+| ver git log | 479b0b9 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | Krigagem que cabe na memória, com a mesma saída; nº 366 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1106,6 +1108,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 363 | 23/12/2026 16h18 | "(1) Duplicata entre camadas, opção DC-1: [...]" (texto inteiro no topo do registro/SAB_V2_DECISOES.md) | item (1) da fila de código | código, testes, protocolo e registro |
 | 364 | 23/12/2026 16h18, 16h53 e 16h57 | "(2) Adaptar o teste grande B3 à homogeneidade que alterna (LA-3), sem mudar a regra nem o módulo." (fila inteira na entrada do nº 363) e "Pode começar" | item (2) da fila de código | teste e registro |
 | 365 | 23/12/2026 16h18, 16h53 e 16h57 | "(3) Satélite como concorrente no programa e o teste da quebra de 1981." (fila inteira na entrada do nº 363) e "Pode começar" | item (3) da fila de código | código, teste e registro |
+| 366 | 23/12/2026 16h18, 16h53 e 16h57 | "(4) Krigagem que caiba na memória, com a mesma saída da de hoje nos testes." (fila inteira na entrada do nº 363) e "Pode começar" | item (4) da fila de código | código, teste e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
