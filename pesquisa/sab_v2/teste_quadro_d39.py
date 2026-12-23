@@ -326,6 +326,45 @@ def t_satelite():
             and r['B'][1].tolist() == [0, 0, 0], r)
 
 
+def t_homogeneidade():
+    cad = [{'estação': f'E{i}', 'região': 'Sul' if i < 3 else 'Norte'} for i in range(5)] + [{'estação': 'C1', 'região': 'Norte'}]
+    marca = lambda st, var, cod: {'estação': st, 'variável': var, 'código': cod}                                 # noqa: E731
+    fase = {'cadastro': cad, 'limpo': {('R', f'E{i}', P): serie([D(2000)], [1.0]) for i in range(4)},
+            'séries_curtas': {('R', st, P): serie([D(2000)], [1.0]) for st in ('E4', 'C1')}, 'etapas': {'qc': [marca('E0', P, 'homogeneidade não concluída'), marca('E1', P, 'homogeneidade'), marca('E4', P, 'homogeneidade não concluída')]}}
+    r = {(x['variável'], x['região']): x for x in Q.homogeneidade(fase)}
+    confere('LA-3: as estações com o aviso, por variável e região, com % do total, que inclui as séries curtas', [tuple(r[(P, g)].values())[2:] for g in
+            ('Brasil', 'Sul', 'Norte')] == [(6, 2, 33.33), (3, 1, 33.33), (3, 1, 33.33)] and r[(TX, 'Brasil')]['estações'] == 0, r)
+    import qc_volume_d39 as V
+    m = V.Marcas()
+    for x in fase['etapas']['qc']:
+        m.append(dict(x, teste='homogeneidade', ação='aviso', marcado_por='', data_inicial=date(2000, 1, 1), data_final=date(2000, 1, 1)))
+    confere('também com as marcas em colunas do encadeamento', Q.homogeneidade(dict(fase, etapas={'qc': m})) == list(r.values()))
+
+
+def t_autor():
+    n = 400
+    dias = np.arange(D(1990, 6, 1), D(1990, 6, 1) + n)
+    rng = np.random.default_rng(4)
+    o = np.maximum(0, rng.normal(2, 5, n))
+    b, s = np.full(Q.D1 - Q.D0 + 1, np.nan), o + rng.normal(0, 1, n)
+    b[dias - Q.D0] = o * 1.2
+    b[dias[0] - Q.D0] = np.nan                                                               # um dia sem BR-DWGD: sai das duas
+    conj = {Q.DECIDE: {'pr': {'A': (dias, o, s), 'FORA': (dias, o, s)}, 'tasmax': {'A': (dias, o, s)}}, Q.GUARDADA: {'pr': {'A': (dias, o, s)}}}
+    todas = Q.metricas_do_autor(conj, {c: {(0, 0): b + (1.0 if c == 'tasmax' else 0.0)} for c in Q.VARIAVEIS}, {'A': (0, 0)}, np.array([['Sul']], object))
+    r = {(x['período'], x['região'], x['grade']): x for x in todas if x['variável'] == P and x['conjunto'] == Q.DECIDE}
+    t = {(x['período'], x['região'], x['grade']): x for x in todas if x['variável'] == TX}
+    confere('todos os conjuntos e variáveis; o BR-DWGD é o da variável; PC e CSI só na precipitação', len(todas) == 24 and {x['conjunto'] for x in todas} == set(conj)
+            and quase(t[('1961–1990', 'Sul', 'BR-DWGD')]['viés'] - r[('1961–1990', 'Sul', 'BR-DWGD')]['viés'], 1.0) and all(x['PC'] is None and x['CSI'] is None for x in t.values())
+            and r[('1961–1990', 'Sul', 'BR-DWGD')]['PC'] is not None and set(todas[0]) == set(Q.COLUNAS_AUTOR), len(todas))
+    q = Q.ANO[dias - Q.D0] <= 1990
+    q[0] = False
+    quer = Q.MA.metricas(o[q], s[q], P)
+    x = r[('1961–1990', 'Sul', 'grade própria')]
+    confere('§3, passo 6: as métricas do autor das duas grades, nos mesmos dias, por período e região', len(r) == 8 and all(quase(x[k], quer[k]) for k in quer if quer[k] is not None)
+            and x['dias'] == q.sum() == r[('1961–1990', 'Brasil', 'BR-DWGD')]['dias'] and quase(r[('1961–1990', 'Sul', 'BR-DWGD')]['viés %'], 20.0) and x['estações'] == 1, x)
+    confere('CS-1: o CSIL vazio, com o aviso junto da tabela', x['CSIL'] is None and x['aviso'] == 'CSIL sem definição na fonte (CS-1)', x['aviso'])
+
+
 # ------------------------------------------------------------------------------------------------ de ponta a ponta
 def t_rodar():
     rg = copy.deepcopy(R)
@@ -436,7 +475,8 @@ def t_rodar():
         confere('17-A: a contagem e o aviso de que não há verdade independente', rel['guardadas_na_data']['guardadas'] == 3 and 'verdade independente' in rel['avisos'][0])
         confere('sem a grade inteira, a DG-2 só conta, com aviso', any('DG-2' in x for x in rel['avisos']) and len(r['degrau_1990']) == 8 * 12, rel['avisos'])
         arq = {f: list(csv.DictReader(open(os.path.join(pasta, f), encoding='utf-8'))) for f in sorted(os.listdir(pasta))}
-        confere('os 6 CSV, com as colunas', sorted(arq) == ['QUADRO_AVISOS.csv', 'QUADRO_CELULAS.csv', 'QUADRO_CONTAGENS.csv', 'QUADRO_DEGRAU_1990.csv', 'QUADRO_FINAL.csv', 'QUADRO_PIXELS.csv'] and
+        confere('os 8 CSV, com as colunas', sorted(arq) == ['QUADRO_AVISOS.csv', 'QUADRO_CELULAS.csv', 'QUADRO_CONTAGENS.csv', 'QUADRO_DEGRAU_1990.csv', 'QUADRO_FINAL.csv', 'QUADRO_HOMOGENEIDADE.csv', 'QUADRO_METRICAS_AUTOR.csv',
+                'QUADRO_PIXELS.csv'] and
                 tuple(arq['QUADRO_FINAL.csv'][0]) == Q.COLUNAS and len(arq['QUADRO_FINAL.csv']) == len(r['linhas']) and len(arq['QUADRO_CONTAGENS.csv']) == 8 * 2 * 11
                 and len(arq['QUADRO_CELULAS.csv']) == 8 * 2 * 11 and arq['QUADRO_PIXELS.csv'], {k: len(x) for k, x in arq.items()})
         sens = [x for x in r['linhas'] if x['papel'] == 'sensibilidade']
@@ -465,7 +505,7 @@ def t_rodar():
         shutil.rmtree(pasta)
 
 
-for t in (t_metricas, t_pares, t_marcados, t_unidades, t_celulas, t_julgar, t_pixel, t_contagens, t_degrau, t_satelite, t_rodar):
+for t in (t_metricas, t_pares, t_marcados, t_unidades, t_celulas, t_julgar, t_pixel, t_contagens, t_degrau, t_satelite, t_homogeneidade, t_autor, t_rodar):
     try:
         t()
     except Exception as e:  # noqa: BLE001

@@ -16,6 +16,8 @@ Regras (PROTOCOLO_D39_GRADE_PROPRIA.md):
     com a porcentagem do total de pixels da grade naquela variável × região × período; sem régua;
   - o degrau de 1990/1991 (DG-2), com o BR-DWGD como seria entregue (VD-1 e ET-1);
   - VZ-1(b): se o satélite entrar na grade, os estação × mês marcados saem da precipitação, nas duas grades, com a contagem;
+  - §3, passo 6: as métricas do autor das duas grades, por região, variável e período, só como leitura; LA-3: as estações com o aviso
+    "homogeneidade não concluída", por variável e região;
   - 17-A: quantas guardadas foram corrigidas na data e, ao lado, a validação sem a correção, só como leitura.
 
 Leituras declaradas (⚠, para a revisão; onde for escolha, "decidido pela recomendação"):
@@ -51,7 +53,9 @@ import climas_d39 as CL
 import grade_d39 as GR
 import grade_meses_d39 as GM
 import pixel_d39 as PX
+import metricas_autor_d39 as MA
 import ponto_d39 as PO
+import qc_d39 as QC
 import satelite_1981_d39 as S8
 import satelite_d39 as SAT
 from d38 import N_MIN, classificar
@@ -77,6 +81,8 @@ COLUNAS_PIXEL = ('variável', 'unidade', 'período', 'linha', 'coluna', 'região
                  'grade_própria', 'diferença', 'ic_inferior', 'ic_superior', 'p', 'p_bh', 'classe')
 COLUNAS_CONTA = ('variável', 'período', 'tipo_de_estrato', 'estrato', 'pixels', 'ficam_no_BR-DWGD', 'ficam_no_BR-DWGD_%', 'avaliados', 'avaliados_%',
                  'sem_verificação_própria', 'sem_verificação_própria_%', 'com_estação_e_menos_de_10_anos')
+
+COLUNAS_AUTOR = ('variável', 'período', 'região', 'conjunto', 'grade', 'estações', 'dias') + MA.NOMES + ('aviso',)
 
 
 # ------------------------------------------------------------------------------------------------ métricas por somas
@@ -458,6 +464,53 @@ def quadro(conjuntos, br, pixel_de, onde, regiao, clima, regras):
     return out
 
 
+def homogeneidade(fase):
+    """Por variável e região: estações com dia aprovado no controle de qualidade (na grade, guardadas ou de série curta), e quantas levam o aviso
+    "homogeneidade não concluída" (LA-3: "o quadro conta essas estações por variável e região"), em número e %."""
+    regiao = {c['estação']: c.get('região') for c in fase['cadastro']}
+    marcas = fase['etapas'].get('qc') or ()
+    avisadas = {(m['variável'], m['estação']) for m in (marcas.linhas() if hasattr(marcas, 'linhas') else marcas)
+                if m['código'] == QC.AVISO_HOMOGENEIDADE}
+    tem = {(k[2], k[1]) for d in (fase['limpo'], fase.get('séries_curtas') or {}) for k, s in d.items() if len(s.dia)} | avisadas
+    out = []
+    for var in GR.CURTOS:
+        for reg in ['Brasil', *sorted({regiao[st] for _v, st in tem if regiao.get(st)})]:
+            delas = [x for x in tem if x[0] == var and reg in ('Brasil', regiao.get(x[1]))]
+            n = sum(x in avisadas for x in delas)
+            out.append({'variável': var, 'região': reg, 'estações': len(delas), 'homogeneidade_não_concluída': n,
+                        'homogeneidade_não_concluída_%': round(100 * n / len(delas), 2) if delas else None})
+    return out
+
+
+def metricas_do_autor(conjuntos, br, pixel_de, regiao):
+    """As métricas do autor (§3, passo 6), das duas grades nos mesmos pontos e dias, por variável, período e região: só leitura."""
+    out = []
+    for curto in VARIAVEIS:
+        for conj, x in conjuntos.items():
+            partes = {}
+            for st, (dias, o, s) in x.get(curto, {}).items():
+                p = pixel_de.get(st)
+                if p is None:
+                    continue
+                b = np.asarray(br[curto][p], float)[dias - D0]
+                for per, a, z in PERIODOS:
+                    q = (ANO[dias - D0] >= a) & (ANO[dias - D0] <= z) & np.isfinite(b)
+                    if q.any():
+                        t = (o[q], s[q], b[q])
+                        for reg in ('Brasil', regiao[p]):
+                            partes.setdefault((per, reg), []).append(t)
+            for per, _a, _z in PERIODOS:
+                for reg in ['Brasil', *sorted({r for _p, r in partes} - {'Brasil'})]:
+                    xs = partes.get((per, reg))
+                    if not xs:
+                        continue
+                    o, s, b = (np.concatenate([y[i] for y in xs]) for i in range(3))
+                    for grade, v in (('BR-DWGD', b), ('grade própria', s)):
+                        out.append({'variável': NOME[curto], 'período': per, 'região': reg, 'conjunto': conj, 'grade': grade, 'estações': len(xs), 'dias': len(o),
+                                    **MA.metricas(o, v, NOME[curto]), 'aviso': MA.AVISO_CSIL})
+    return out
+
+
 def _com_satelite(sem, sat):
     """Os erros do método sem satélite, trocados pelos do satélite nos dias desde 1981 em que ele prevê (PS-1)."""
     out, nada = {}, (np.zeros(0, np.int64), np.zeros(0))
@@ -550,6 +603,8 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
     la, lo = GR.centros(np.array(pix), regras)
     onde = {p: {'latitude': float(a), 'longitude': float(b), 'região': regiao[p], 'clima': clima[p]} for p, a, b in zip(pix, la, lo)}
     q = quadro(conjuntos, br, pixel_de, onde, regiao, clima, regras)
+    q['homogeneidade'] = homogeneidade(fase)
+    q['métricas_do_autor'] = metricas_do_autor(conjuntos, br, pixel_de, regiao)
     q['degrau_1990'] = []
     completa = len({x['mês'] for x in meses_da_grade or ()}) == len(GM.MESES)
     if not completa:
@@ -570,6 +625,8 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
     q['avisos'].append({'assunto': 'pixels sem BR-DWGD', 'conjunto': '', 'contagem': rel['BR-DWGD']['pixels_sem_BR-DWGD'], 'valor': ''})
     for nome, colunas, linhas in (('QUADRO_AVISOS', ('assunto', 'conjunto', 'contagem', 'valor'), q['avisos']), ('QUADRO_FINAL', COLUNAS, q['linhas']), ('QUADRO_CELULAS', COLUNAS_CELULA, q['células']),
                                   ('QUADRO_PIXELS', COLUNAS_PIXEL, q['pixels']), ('QUADRO_CONTAGENS', COLUNAS_CONTA, q['contagens']),
+                                  ('QUADRO_HOMOGENEIDADE', tuple(q['homogeneidade'][0]), q['homogeneidade']),
+                                  ('QUADRO_METRICAS_AUTOR', COLUNAS_AUTOR, q['métricas_do_autor']),
                                   ('QUADRO_DEGRAU_1990', tuple(q['degrau_1990'][0]), q['degrau_1990'])):
         with open(os.path.join(pasta, nome + '.csv'), 'w', encoding='utf-8', newline='') as f:
             w = csv.DictWriter(f, colunas, lineterminator='\n')

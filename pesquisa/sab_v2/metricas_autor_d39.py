@@ -23,6 +23,7 @@ import numpy as np
 P = 'precipitação'
 CHUVOSO_ACIMA_MM = 0.5                                                                       # D39 l.119
 PERCENTIL_ALTO = 95.0                                                                        # D39 l.119
+AVISO_CSIL = 'CSIL sem definição na fonte (CS-1)'                                              # [23/12/2026] vai junto da tabela
 NOMES = ('R', 'viés', 'viés %', 'RMSE', 'MAE', 'CRE', 'PC', 'CSI', 'CSIL', 'CSIH')
 
 
