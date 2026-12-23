@@ -1,0 +1,138 @@
+"""Teste do controle da radiação solar estimada (qc_rs_estimada_d39.py; OQ-1, passo 4), escrito ANTES do código (regra 5).
+Dados sintéticos. Rodar: cd / && python3 -I -B <caminho>/pesquisa/sab_v2/teste_qc_rs_estimada_d39.py"""
+import math
+import os
+import sys
+from datetime import date
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import grade_d39 as GR                 # noqa: E402
+import leitura_volume_d39 as LV        # noqa: E402
+import qc_d39 as QC                    # noqa: E402
+import qc_rs_estimada_d39 as Q4        # noqa: E402
+import regras_producao_d39 as REG      # noqa: E402
+
+OK, FALHAS = [0], [0]
+C, A = 'INMET convencional', 'INMET automática'
+RS = 'radiação solar'
+
+
+def confere(nome, cond, extra=''):
+    if cond:
+        OK[0] += 1
+    else:
+        FALHAS[0] += 1
+        print('FALHOU:', nome, str(extra)[:600])
+
+
+RG = REG.regras()
+D0 = date(1990, 1, 1).toordinal()
+ND = date(2006, 1, 1).toordinal() - D0                                       # 16 anos
+DIAS = np.arange(D0, D0 + ND, dtype=np.int32)
+
+
+def monta(nc, na):
+    rng = np.random.default_rng(11)
+    ra = np.array([GR.ra(-20.0, date.fromordinal(int(d)).timetuple().tm_yday) for d in DIAS])
+    base = 0.5 + rng.normal(0, 0.04, ND)                                      # fração de Ra, como nas medidas
+    cad, c_rs, a_rs = [], {}, {}
+    i = 0
+    for rede, quantos, destino, letra in ((C, nc, c_rs, '8'), (A, na, a_rs, 'A')):
+        for k in range(quantos):
+            est = f'{letra}{k:03d}'
+            cad.append({'estação': est, 'rede': rede, 'latitude': -20.0 + 0.1 * i, 'longitude': -50.0 + 0.05 * i,
+                        'altitude': 500.0, 'região': RG['regiões'][0], 'UF': None, 'guardada': False,
+                        'trocas_de_metadado': []})
+            mensal = np.array([date.fromordinal(int(d)).year * 12 + date.fromordinal(int(d)).month for d in DIAS])
+            fator = np.exp(rng.normal(0, 0.12, mensal.max() - mensal.min() + 1))[mensal - mensal.min()]
+            destino[(rede, est)] = ra * (base + rng.normal(0, 0.02, ND)) * fator
+            i += 1
+    return cad, c_rs, a_rs
+
+
+def series(d):
+    return {k: LV.Insolacao(DIAS, v.copy()) for k, v in d.items()}
+
+
+def diario(*grupos):
+    return [{'estação': est, 'rede': rede, 'data': date.fromordinal(int(d)), 'variável': RS, 'valor': float(v),
+             'status_ana': '', 'horas_com_dado': None}
+            for g in grupos for (rede, est), vals in g.items() for d, v in zip(DIAS, vals) if not math.isnan(v)]
+
+
+def chaves(marcas, ests=None):
+    return sorted((m['estação'], str(m['data_inicial']), m['teste'], m['ação']) for m in marcas
+                  if ests is None or m['estação'] in ests)
+
+
+def t_igual_ao_qc():
+    cad, c_rs, a_rs = monta(9, 0)
+    k = (C, '8000')
+    c_rs[k][DIAS < date(1998, 1, 1).toordinal()] *= 0.75                       # quebra
+    c_rs[k][5000] = 60.0                                                      # acima de Ra
+    c_rs[(C, '8001')][100:125] = 17.0                                         # linha reta
+    c_rs[(C, '8002')][3000] = 0.5                                             # vizinhas
+    esp = QC.qc(diario(c_rs), cad, RG)
+    out = Q4.controla(series(c_rs), {}, cad, RG)
+    confere('a quebra é achada pelo qc_d39 neste caso', any(m['teste'] == 'homogeneidade' for m in esp))
+    confere('sem piranômetro, o mesmo que o qc_d39', chaves(out['marcas']) == chaves(esp),
+            (len(out['marcas']), len(esp), set(chaves(out['marcas'])) ^ set(chaves(esp))))
+    fora = {(m['estação'], m['data_inicial']) for m in esp if m['ação'] in RG['tamanho_mínimo']['ações_que_tiram_o_dia']}
+    s = out['aprovada'][k]
+    confere('a aprovada sem os dias tirados', len(s.dia) == ND - sum(1 for e, _d in fora if e == '8000'),
+            (len(s.dia), ND))
+
+
+def t_piranometro_so_vizinha():
+    cad, c_rs, a_rs = monta(2, 4)
+    a_rs[(A, 'A000')][2000] = 60.0                                            # ruim no piranômetro: fica
+    a_rs[(A, 'A001')][DIAS < date(1998, 1, 1).toordinal()] *= 0.75            # quebra no piranômetro: não julgada
+    c_rs[(C, '8000')][4000] = 55.0                                            # acima de Ra na estimada
+    antes = {k: v.copy() for k, v in a_rs.items()}
+    out = Q4.controla(series(c_rs), series(a_rs), cad, RG)
+    confere('só marcas das estimadas', {m['estação'] for m in out['marcas']} <= {'8000', '8001'},
+            {m['estação'] for m in out['marcas']})
+    confere('a estimada acima de Ra sai', (('8000', str(date.fromordinal(D0 + 4000)))
+                                          in {(e, d) for e, d, _t, _a in chaves(out['marcas'])}), chaves(out['marcas'])[:5])
+    confere('só devolve as estimadas', sorted(out['aprovada']) == [(C, '8000'), (C, '8001')])
+    confere('a entrada não muda', all(np.array_equal(a_rs[k], antes[k]) for k in a_rs))
+    # o piranômetro com um valor ruim continua vizinha com o valor dele
+    esp = QC.qc(diario(c_rs, a_rs), cad, RG)
+    confere('o qc_d39 julgaria os piranômetros (o teste prova que aqui não)', any(m['estação'].startswith('A') for m in esp))
+
+
+def t_com_piranometros():
+    cad, c_rs, a_rs = monta(2, 6)
+    c_rs[(C, '8000')][DIAS < date(1998, 1, 1).toordinal()] *= 0.75             # quebra numa estimada
+    esp = QC.qc(diario(c_rs, a_rs), cad, RG)
+    out = Q4.controla(series(c_rs), series(a_rs), cad, RG)
+    confere('o caso tem homogeneidade na estimada', any(m['teste'] == 'homogeneidade' and m['estação'] == '8000' for m in esp))
+    confere('com piranômetros, as marcas das estimadas iguais às do qc_d39 (nada tirado dos piranômetros no qc)',
+            chaves(out['marcas']) == chaves(esp, {'8000', '8001'}),
+            (len(out['marcas']), len(chaves(esp, {'8000', '8001'}))))
+
+
+def t_codigo_repetido():
+    cad, c_rs, a_rs = monta(1, 1)
+    a_rs = {(A, '8000'): a_rs[(A, 'A000')]}
+    cad[1]['estação'] = '8000'
+    try:
+        Q4.controla(series(c_rs), series(a_rs), cad, RG)
+    except ValueError as e:
+        confere('código igual nas duas redes é erro', '8000' in str(e), e)
+        return
+    confere('código igual nas duas redes é erro', False, 'sem erro')
+
+
+for t in (t_igual_ao_qc, t_piranometro_so_vizinha, t_com_piranometros, t_codigo_repetido):
+    try:
+        t()
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        FALHAS[0] += 1
+        print('FALHOU (exceção) em', t.__name__, repr(e))
+        traceback.print_exc()
+print(f'{OK[0]} conferências ok, {FALHAS[0]} falhas')
+sys.exit(1 if FALHAS[0] else 0)
