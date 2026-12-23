@@ -1162,3 +1162,14 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ Visto antes: a auditoria geral de 30/11 (300 pontos, dia 15 de cada mês) deu o SAB_V1 igual ao BR-DWGD (±0,01) nas 7 variáveis do autor.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: cópias em graus inteiros no GHCN-Daily (GI-1)
+**Autorização do responsável** (22/12/2026, 23:37:47 UTC, 20h37 de Brasília): "Cópias em graus inteiros no GHCN-Daily, opção GI-1. Decido: não há regra própria; a regra das duplicatas do ar segue como está, e o quadro leva o aviso de que uma cópia arredondada para grau inteiro pode não ser reconhecida. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39 e registrar no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Só texto: sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou); o que já se conhecia está declarado abaixo.
+
+- Fecha, sem regra nova, o aviso "Graus inteiros" da nota de 22/12/2026 sobre as tolerâncias do ar (item 5).
+- ⚠ Visto antes, na Release pacotes-2026-12-22, sem comparar valores entre estações: depois da OM-1, 13 estações do GHCN-Daily com temperatura ficam a até 1 km de uma do INMET, 9 delas com mais de 20% em grau inteiro (máxima e mínima juntas), e nenhuma das 13 tem um ano civil com 80% dos dias.
+- ⚠ Custo declarado: uma cópia pode entrar na validação das séries curtas.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
