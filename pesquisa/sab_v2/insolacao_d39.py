@@ -16,7 +16,7 @@ Leituras declaradas (⚠), "decidido pela recomendação" (exceção de 23/12), 
   (2) estação sem latitude no cadastro: não há N; a insolação dela não é aprovada, sem linha no REPROVADOS (a estação sem
       coordenada já sai por 'metadado'), e ela vai no resumo 'sem_latitude'.
 ⚠ A conferência do dia da insolação (AN-6), que para a rodada, é da etapa dos pares (OQ-1, angstrom_d39); a conferência em si
-segue sem código.
+segue sem código. [23/12/2026, nota datada: está no radiacao_d39.confere_dia.]
 Só numpy. Não lê arquivo, não grava nada; a entrada não muda.
 """
 import math

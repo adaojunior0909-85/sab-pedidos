@@ -42,8 +42,9 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
   ⚠ [23/12/2026] as covariáveis são lidas depois das dobras, só nas estações e dias observados e só se algum candidato as
     pede; a data da última imagem do CHIRPS é a regras['satélite']['fim'] (PS-1), sem ela a rodada para; o relatório do leitor
     sai em r['covariaveis'] (dias sem produto e distâncias), e a fonte do Earth Engine é dada por quem chama;
-  ⚠ radiação solar sem P7 e P8 até o passo (4) da OQ-1 (testes da Emenda 3 na estimada) e a conferência do dia da insolação
-    (Angström, AN-6) terem código; os controles da insolação (BI-1) e os pares (angstrom_d39) ainda não estão ligados aqui;
+  ⚠ [23/12/2026, item (5) da fila] radiação solar: a das convencionais é estimada no encadeamento (OQ-1, radiacao_d39); sem
+    nenhuma série estimada (falta leitura['insolação'], ou nada nela passou), a radiação solar para na P7, e não segue só com os
+    piranômetros;
   ⚠ a leitura das séries curtas (5-1, CT-1) é só leitura e ainda não tem código: não para a rodada;
   ⚠ o "código" do manifesto é o SHA-256 dos módulos .py do D39 (sem os testes), no lugar do commit;
   ⚠ a P1-P6 é uma parte só: se cair no meio dela, é refeita inteira.
@@ -74,6 +75,7 @@ import krigagem_d39 as KR
 import leitor_covariaveis_d39 as LC
 import leitura_d39 as REF
 import leitura_volume_d39 as LV
+import radiacao_d39 as RA
 import satelite_1981_d39 as S8
 
 P, TX, TN = 'precipitação', 'temperatura máxima do ar', 'temperatura mínima do ar'
@@ -88,8 +90,7 @@ OBRIGATÓRIOS = {P: ('krigagem', 'anomalia', 'duas etapas', 'satélite'),
                 TN: ('krigagem', 'anomalia', 'gradiente', 'ADW com altitude'),
                 UR: ('krigagem', 'anomalia', 'gradiente'), VT: ('krigagem', 'anomalia', 'gradiente'),
                 RS: ('krigagem', 'anomalia', 'gradiente')}
-SEM_CÓDIGO = {RS: ('faltam o passo (4) da OQ-1 na radiação solar estimada e a conferência do dia da insolação (Angström, AN-6); '
-                   'ainda sem código')}
+SEM_CÓDIGO = {}                                                   # [23/12/2026] a radiação solar das convencionais tem código (OQ-1)
 MODOS = ('blocos', 'uma estação')
 
 
@@ -463,12 +464,18 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
         return para('camadas', x.motivo)
     leitura, pelas_camadas = x
     entradas = {k: leitura.get(k) for k in ('cadastro', 'séries', 'vento', 'janela_das_automáticas',
-                                            'postos_da_ANA_do_INMET')}                         # [23/12/2026] a tabela da AI-1
+                                            'postos_da_ANA_do_INMET', 'insolação')}            # [23/12/2026] AI-1 e OQ-1
     entradas.update({k: v for k, v in extras.items() if k not in FORA_DAS_ENTRADAS})
     k1 = chave('P1-P6', entradas, regras, pelas_camadas)
 
     def p1_p6():
         out = V.fase1(entradas, regras, processos, estações_por_grupo, completa=True, até_dobras=True)
+        dia = out.get('etapas', {}).get('radiação_estimada', {}).get('dia_da_insolação')
+        if dia is not None:                                          # BI-1: "a rodada para e me mostra"; sai também quando não para
+            with open(os.path.join(pasta, 'CONFERENCIA_DIA_INSOLACAO.csv'), 'w', encoding='utf-8', newline='') as f:
+                w = csv.DictWriter(f, RA.COLUNAS, lineterminator='\n')
+                w.writeheader()
+                w.writerows(dia)
         if out['estado'] != 'dobras':
             return _Parada(out['parada'])
         out['pelas_camadas'] = pelas_camadas
@@ -491,6 +498,10 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
     for var in variáveis:
         if var in SEM_CÓDIGO:
             para('P7', f'{var}: {SEM_CÓDIGO[var]}; sem validação nem decisão dela')
+            continue
+        if var == RS and not fase['etapas'].get('radiação_estimada', {}).get('séries'):
+            para('P7', f"{var}: nenhuma série estimada das convencionais (OQ-1): falta leitura['insolação'], ou nada nela passou; "
+                       'nem validação nem decisão dela')
             continue
         meus = [c for c in conc if c['variável'] == var]
         falta = [n for n in ('referência',) + OBRIGATÓRIOS.get(var, ()) if n not in {c['nome'] for c in meus}]

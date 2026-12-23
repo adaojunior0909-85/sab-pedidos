@@ -192,9 +192,7 @@ def t_p1_a_p8():
         confere('retomada: nada é refeito', len(manifesto(pasta)) == n2, manifesto(pasta)[n2:])
         confere('sem paradas', not r['paradas'], r['paradas'])
         confere('sem sobra de nome de concorrente', all(q for q in r['quadros'].values()), nomes)
-        # radiação solar para (Angström sem código)
         PG.SEM_CÓDIGO = sem_cod
-        confere('radiação solar tem parada própria', 'radiação solar' in sem_cod and 'Angström' in sem_cod['radiação solar'])
         # sem 'concorrentes' nas regras: para na P7
         rg = {k: v for k, v in TF.REGRAS.items() if k != 'concorrentes'}
         r, _t = rodar(leitura, extras, rg, pasta)
@@ -626,6 +624,45 @@ def t_fase1_ate_dobras():
     confere('até_dobras: devolve o cadastro e os marcados', b.get('cadastro') and 'marcados' in b)
 
 
+def t_radiacao_no_programa():
+    """[23/12/2026] Item (5) da fila de código: a radiação solar das convencionais no programa (OQ-1) e a parada da BI-1."""
+    import teste_radiacao_d39 as TR
+    RS = 'radiação solar'
+    ev, regras = TR.entrada()
+    leitura = {k: ev.get(k) for k in ('cadastro', 'séries', 'vento', 'janela_das_automáticas', 'insolação')}
+    extras = {k: v for k, v in ev.items() if k not in leitura}
+    extras = dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura))
+    regras['interpolação'] = copy.deepcopy(RG.regras()['interpolação'])
+    regras['concorrentes'] = [{'variável': RS, 'nome': n, 'método': m, 'candidatos': [{'variável': RS}]}
+                              for n, m in (('referência', 'ADW'), ('outro', 'IDW'))]
+    real, pasta = PG.OBRIGATÓRIOS, tempfile.mkdtemp(prefix='fase1_')
+    try:
+        PG.OBRIGATÓRIOS = {RS: ()}
+        confere('nenhuma variável sem código', PG.SEM_CÓDIGO == {}, PG.SEM_CÓDIGO)
+        r, _t = rodar(leitura, extras, regras, pasta)
+        ests = {st for st in PG.carrega(pasta, f'P7 {RS} referência blocos')['erros'].por_estacao}
+        confere('radiação solar: validada com as convencionais estimadas e com os piranômetros', {s[-2:] for s in ests}
+                == {f'{x}{i}' for x in 'CA' for i in range(4)} and RS in r['quadros'], (ests, r['paradas']))
+        with open(os.path.join(pasta, 'CONFERENCIA_DIA_INSOLACAO.csv'), encoding='utf-8') as f:
+            confere('a tabela da conferência do dia sai num CSV', len(f.read().splitlines()) == 6)
+        r, _t = rodar({k: v for k, v in leitura.items() if k != 'insolação'}, extras, regras, pasta)
+        confere('sem a insolação da leitura: a radiação solar para', r['parou_em'] == 'P7' and 'insolação' in r['paradas'][0]
+                and RS not in r['quadros'], r['paradas'])
+        vazia = {k: s._replace(valor=np.full(len(s.valor), np.nan)) for k, s in leitura['insolação'].items()}
+        r, _t = rodar(dict(leitura, insolação=vazia), extras, regras, pasta)
+        with open(os.path.join(pasta, 'CONFERENCIA_DIA_INSOLACAO.csv'), encoding='utf-8') as f:
+            confere('insolação sem nenhum valor: a radiação solar para na P7, e a tabela sai vazia', r['parou_em'] == 'P7'
+                    and RS not in r['quadros'] and len(f.read().splitlines()) == 1, r['paradas'])
+        um = {k: s._replace(dia=s.dia + 1) for k, s in leitura['insolação'].items()}
+        r, _t = rodar(dict(leitura, insolação=um), extras, regras, pasta)
+        with open(os.path.join(pasta, 'CONFERENCIA_DIA_INSOLACAO.csv'), encoding='utf-8') as f:
+            confere('insolação fora da data nominal: a rodada inteira para e mostra (BI-1)', r['parou_em'] == 'P1-P6'
+                    and 'AN-6' in r['paradas'][0] and f.read().splitlines()[1].endswith(',-1'), r['paradas'])
+    finally:
+        PG.OBRIGATÓRIOS = real
+        shutil.rmtree(pasta)
+
+
 # [23/12/2026] AI-1 (nº 323): a P0 aplica a regra com tudo junto, e a tabela segue para o encadeamento
 def t_ai1():
     raiz, lista, inv = T.preparar()
@@ -658,7 +695,7 @@ def t_ai1():
     confere('AI-1: a tabela da leitura chega ao encadeamento', visto == [tabela], visto)
 
 
-for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_nao_lido_derivado):
+for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
     try:
         t()
     except Exception as e:  # noqa: BLE001

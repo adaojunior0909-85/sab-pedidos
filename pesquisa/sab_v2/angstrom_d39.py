@@ -24,6 +24,8 @@ Leituras declaradas (⚠), "decidido pela recomendação" (exceção de 23/12), 
 ⚠ O passo (4) (testes da Emenda 3 na estimada, com os piranômetros só como vizinhas, sem serem julgados de novo) ainda não tem
 código; será feito em módulo novo, sem mudar o qc_d39. Sem ele, a radiação solar segue sem P7 e P8 no programa (SEM_CÓDIGO).
 A conferência do dia da insolação (AN-6, l.683: não conferida) não tem código: quem chamar só passa 'data nominal' depois dela.
+[23/12/2026, nota datada: os dois já têm código, o passo (4) no qc_rs_estimada_d39 (nº 351) e a conferência do dia no radiacao_d39
+(item (5) da fila), que liga tudo no encadeamento.]
 Só numpy e módulos do D39. Não lê arquivo, não grava nada; a entrada não muda.
 """
 from datetime import date

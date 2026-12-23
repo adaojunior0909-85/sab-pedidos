@@ -39,6 +39,9 @@ pesquisa/sab_v2/teste_etapas_fase1_d39.py, escrito antes. Sem completa (padrão)
 antes. O programa da fase 1 tem de chamar com completa=True. Entradas a mais: 'srtm' {(rede, estação crua): altitude do SRTM
 no ponto, ou None} e, com o satélite nas regras, 'listas_chirps' (formato do satelite_d39); sem elas, a rodada para. Ficam de
 fora, até a escolha no código: o Angström, o controle da radiação solar das convencionais e a validação das séries curtas (5-1).
+[23/12/2026] Item (5) da fila de código: com completa=True e entradas['insolação'] {(rede, estação): Insolacao} (a que a leitura
+entrega), a radiação solar das convencionais entra depois do QC e antes do tamanho mínimo (OQ-1, radiacao_d39.py); se a conferência
+do dia da insolação não der a data nominal, a rodada para (BI-1), com a tabela em etapas['radiação_estimada'].
 Leituras declaradas desta parte (⚠):
   ⚠ altitude: decidida (admissao_d39.altitude) depois das estações de teste e da coordenada, antes das duplicatas; o QC e a
     validação usam a altitude decidida. O srtm tem de ter linha de toda estação que fica (valor None = sem SRTM no ponto);
@@ -77,6 +80,7 @@ import encadeamento_d39 as REF
 import limites_d39 as LIM
 import normais_d39 as NA
 import qc_volume_d39 as QC
+import radiacao_d39 as RA
 import satelite_d39 as SAT
 
 P = REF.PRECIPITACAO
@@ -451,6 +455,26 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
         out['guardadas_sem_correção'] = {k: _ultima_linha(_filtra(s, ~np.isnan(s.valor))) for k, s in sem.items()}
     fora = _dias_fora(marcas, tiram)
     series = {k: _filtra(s, ~np.isin(s.dia, fora[k[1:]])) if k[1:] in fora else s for k, s in series.items()}
+    if completa and entradas.get('insolação') is not None:                                  # [23/12/2026] OQ-1, passos (2) a (4)
+        fica = {(r, str(e)) for r, e in ficam}
+        insol = {(k[0], ab['ident'](k[0], k[1])): s for k, s in entradas['insolação'].items() if (k[0], str(k[1])) in fica}
+        est = RA.liga(insol, series, cadastro, regras)
+        cru = {(c['rede'], ab['ident'](c['rede'], c['estação'])): str(c['estação']) for c in entradas['cadastro']}
+        for x in est['reprovados']:                                                        # o REPROVADOS.csv usa o código cru
+            x['estação'] = cru[(x['rede'], x['estação'])]
+        out['etapas']['radiação_estimada'] = {k: v for k, v in est.items() if k != 'marcas'}
+        if est['parada']:
+            return _para(out, est['parada'])
+        for m in est['marcas']:
+            marcas.append(m)
+        for nome in ('sem_latitude', 'sem_região'):
+            if est['resumo'].get(nome):
+                out['avisos'].append(f'radiação solar estimada: {len(est["resumo"][nome])} convencional(is) {nome.replace("_", " ")}, '
+                                     'sem estimativa')
+        genericas = sum(1 for c in est['células'] if c['aviso'])
+        if genericas:
+            out['avisos'].append(f'Angström genérico em {genericas} de {len(est["células"])} células de região × mês (AN-8)')
+        series.update(est['séries'])
     tam = _tamanho_minimo(series, regras)
     out['etapas']['tamanho_mínimo'] = tam
     entra = {(t['estação'], t['variável']) for t in tam if t['entra_na_grade']}

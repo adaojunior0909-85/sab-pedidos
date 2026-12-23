@@ -33,6 +33,8 @@ Leituras declaradas (⚠; as escolhas seguem a recomendação, "decidido pela re
   ⚠ ganho sobre o autor: pluviômetros = estações da grade com precipitação; estações meteorológicas = estações da grade com
     alguma variável do ar ou a radiação solar; o total é de 1961–2025 e do Brasil todo, com o valor e a %.
   ⚠ o que o teste das camadas deixa fora (pelas_camadas) sai do "depois", do ganho e da grade das fichas.
+  ⚠ [23/12/2026] radiação solar das convencionais (OQ-1): a insolação reprovada (BI-1) entra com a variável 'insolação'; os dias da
+    estimada que o controle tira entram pelas marcas do QC. No "antes" da contagem ela não aparece, porque não é uma série lida.
   ⚠ efeito com e sem a fonte: o |viés| % do Brasil, nas duas validações, da tabela do camadas_d39 (só fontes B e C; o D39
     não testa a camada A com e sem ela). Sem o teste, "não calculado".
 Só a biblioteca padrão, numpy e os módulos do D39. Sem Earth Engine, sem rede. Grava só os arquivos pedidos por gravar_csv.
@@ -45,6 +47,7 @@ import numpy as np
 
 import admissao_d39 as ADM
 import encadeamento_volume_d39 as V
+import regras_producao_d39 as REG
 
 COLUNAS = ['rede', 'estação', 'variável', 'data_inicial', 'data_final', 'dias', 'etapa', 'código', 'motivo']
 P = 'precipitação'
@@ -195,9 +198,11 @@ def reprovados(leitura, fase, coordenadas, regras, pelas_camadas=None):
     for x in des.get('datas_repetidas', []):
         out.append(_linha(x['rede'], x['estação'], P, 'DS-1', 'defasagem', 'data repetida depois da DS-1 (18-A)',
                           dias=x['datas_sem_valor']))
+    out += [dict(x) for x in et.get('radiação_estimada', {}).get('reprovados', [])]           # [23/12/2026] BI-1, a insolação
     out += _do_qc(et['qc'], regras, nomes)
     tiram = V._dias_fora(et['qc'], set(regras['tamanho_mínimo']['ações_que_tiram_o_dia']))
     depois_da_ds = {(k[0], str(k[1]), k[2]): s for k, s in et['deslocamento']['séries'].items()}
+    depois_da_ds.update(et.get('radiação_estimada', {}).get('séries', {}))                  # [23/12/2026] OQ-1
     for t in et['tamanho_mínimo']:
         if not t['entra_na_grade']:
             rede, est = nomes[t['estação']]
@@ -328,6 +333,11 @@ def fichas(leitura, fase, linhas_reprovadas, regras, camada=None, textos=None, e
                 f"- Estações: {len(x['estações'])} no cadastro, {len(x['grade'])} na grade",
                 '- Dados: ' + ('; '.join(f"{v}: {x['lidos'].get(v, 0)} dias lidos, {x['na_grade'].get(v, 0)} na grade"
                                          for v in variaveis) or 'nenhum')]
+        genericas = [c for c in fase['etapas'].get('radiação_estimada', {}).get('células', []) if c['aviso']]
+        if rede == REG.INMET_C and genericas:                                              # AN-8: o aviso vai na ficha
+            out.append(f"- Angström genérico ({_br(genericas[0]['a'])} e {_br(genericas[0]['b'])}) na radiação solar estimada, "
+                       'por falta de pares: '
+                       + ', '.join(f"{c['região']} mês {c['mês']}" for c in genericas))
         if x['saídas']:
             out.append('- Saídas por motivo (linhas, dias com valor, estações): ' + '; '.join(
                 f'{c}: {n} linhas, {d} dias, {len(e)} estações' for c, (n, d, e) in sorted(x['saídas'].items())))
