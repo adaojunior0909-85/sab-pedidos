@@ -276,6 +276,8 @@ Registrada pelo "pode" do responsável de 22/12/2026, 18:51:46 UTC, 15h51 de Bra
 
 Conferido no Drive e no manifesto antes do registro: 682 listas na pasta SAB_CHIRPS (551 global sem mês faltando, 131 extra), todas legíveis e sem linha sem coordenada; 46 listas extra sem estação na janela do SAB, nenhuma global. **Pendentes, sem decisão:** a data da última imagem do CHIRPS (PS-1), a precisão das coordenadas das listas e o uso das listas global e extra juntas. Guardar a célula usada é opcional e pede outro "pode".
 
+**[Nota de 23/12/2026, decidido pela recomendação (rever), LP-N]** As listas não são publicadas, nem inteiras nem em parte: a autorização do CHC fala em baixar, não em republicar. Elas ficam no Drive do responsável, e a rodada recebe só as marcas prontas (rede, estação, ano e mês), feitas numa célula do Colab com o código do repositório. A nota inteira está no fim do pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md. Autorização: modo automático do responsável (23/12/2026, 21:27:51 UTC, 18h27 de Brasília; texto inteiro no registro/SAB_V2_DECISOES.md, nº 369).
+
 ## 11. Arquivo das altitudes SRTM das estações: `ALTITUDE_SRTM_estacoes.csv`
 Registrado pelo "pode" do responsável de 22/12/2026, 23:32:41 UTC, 20h32 de Brasília (nº 317 do diário).
 

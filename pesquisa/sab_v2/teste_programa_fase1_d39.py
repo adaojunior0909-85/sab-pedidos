@@ -612,6 +612,30 @@ def t_satelite_no_programa():
         fase = PG.carrega(pasta, 'P1-P6')
         confere('satélite: os marcados da VZ-1 vão até a decisão', fase['marcados'] and
                 not any(m == (2003, 1) for _e, m in fase['marcados']), (fase['marcados'] or [])[:3])
+        # [23/12/2026] LP-N: as marcas prontas, feitas do cadastro que a própria rodada grava
+        cam = os.path.join(pasta, 'CADASTRO_PRECIPITACAO.csv')
+        confere('LP-N: a rodada grava o cadastro da precipitação, com o SHA-256 na resposta', hashlib.sha256(open(cam, 'rb').read()).hexdigest() ==
+                r['cadastro_das_marcas'])
+        listas = os.path.join(pasta, 'listas')
+        os.makedirs(listas)
+        with open(os.path.join(listas, 'global.stationsUsed.2003.01.csv'), 'w') as f:
+            f.write('latitude,longitude\n-33.0,-60.0\n')
+        rg2 = dict(regras, satélite=dict(regras['satélite'], fim=date(2010, 12, 31)))
+        ficha = dict(PG.MC.fazer(cam, listas, rg2, '2010-12-31', listas), caminho=os.path.join(listas, PG.MC.ARQUIVO))
+        ex2 = {k: v for k, v in dict(ex, arquivo_marcas_chirps=ficha).items() if k != 'listas_chirps'}
+        a, _t = rodar(leitura, dict(ex, listas_chirps={'2003-01': [{'latitude': -33.0, 'longitude': -60.0}]}), rg2, tempfile.mkdtemp(prefix='fase1_'))
+        pb = tempfile.mkdtemp(prefix='fase1_')
+        b, _t = rodar(leitura, ex2, rg2, pb)
+        fb = PG.carrega(pb, 'P1-P6')
+        confere('LP-N: as marcas prontas dão a mesma decisão das listas', repr(a['quadros'].get(P)) == repr(b['quadros'].get(P)) and b['quadros'].get(P) and
+                a['paradas'] == b['paradas'] and b['marcas_chirps'] == ficha['linhas'] and fb['marcados'] and fb['marcas_chirps'], (a['paradas'], b['paradas']))
+        c, _t = rodar(leitura, ex2, dict(rg2, satélite=dict(rg2['satélite'], fim=date(2010, 11, 30))), tempfile.mkdtemp(prefix='fase1_'))
+        confere('LP-N: marcas de outra data final param', c['parou_em'] == 'marcas do CHIRPS' and 'fim' in c['paradas'][0], c['paradas'])
+        outra = dict(leitura, cadastro=[dict(x, latitude=x['latitude'] + 0.01) for x in leitura['cadastro']])
+        c, _t = rodar(outra, ex2, rg2, tempfile.mkdtemp(prefix='fase1_'))
+        confere('LP-N: cadastro diferente do das marcas para', c['parou_em'] == 'marcas do CHIRPS' and 'cadastro' in c['paradas'][0], c['paradas'])
+        c, _t = rodar(leitura, dict(ex2, listas_chirps={}), rg2, tempfile.mkdtemp(prefix='fase1_'))
+        confere('LP-N: marcas e listas juntas param', c['parou_em'] == 'marcas do CHIRPS' and 'só uma' in c['paradas'][0], c['paradas'])
         confere('satélite que não passou: sem teste da quebra de 1981',
                 'satélite, quebra de 1981' not in r['quadros'] and r['escolhidos'][P]['satélite'] is None, r['escolhidos'])
 

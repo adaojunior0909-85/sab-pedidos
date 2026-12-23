@@ -61,6 +61,12 @@ def _na_celula(p, x, rs):
     return h is not None and all(abs(a - round(b, casas)) <= h + 1e-9 for a, b in zip(p, (la, lo)))
 
 
+def perto(p, x, rs, raio):
+    """VZ-1 e VP-2: a estação p (lat, lon) está a ≤ 1 km da localização x da lista, ou na célula de arredondamento dela?"""
+    return (_haversine(p, (float(x['latitude']), float(x['longitude'])), raio) <= float(rs['distância_máxima_km'])
+            or _na_celula(p, x, rs))
+
+
 def unir_listas(globais, extras):
     """LG-1: {'AAAA-MM': lista ou None} global e extra → a lista de cada mês."""
     out = {}
@@ -74,7 +80,6 @@ def marcados_chirps(estacoes_meses, cadastro, listas, regras):
     """[{'estação', 'mês': (ano, mês)}] → [(estação, (ano, mês))] marcados, em ordem de (estação, mês)."""
     rs = regras['satélite']
     ini, fim = rs['início'], rs['fim']
-    lim = float(rs['distância_máxima_km'])
     raio = float(regras['raio_da_terra_km'])
     pos = {c['estação']: (float(c['latitude']), float(c['longitude'])) for c in cadastro}
     out = set()
@@ -89,8 +94,7 @@ def marcados_chirps(estacoes_meses, cadastro, listas, regras):
             out.add((st, (ano, mes)))
             continue
         p = pos[st]
-        if any(_haversine(p, (float(x['latitude']), float(x['longitude'])), raio) <= lim or _na_celula(p, x, rs)
-               for x in lista):
+        if any(perto(p, x, rs, raio) for x in lista):
             out.add((st, (ano, mes)))
     return sorted(out, key=lambda t: (str(t[0]).encode('utf-8'), t[1]))
 

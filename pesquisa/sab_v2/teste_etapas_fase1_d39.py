@@ -24,6 +24,7 @@ import encadeamento_volume_d39 as V                                             
 import limites_d39 as LIM                                                             # noqa: E402
 import normais_d39 as NA                                                              # noqa: E402
 import qc_volume_d39 as QC                                                            # noqa: E402
+import marcas_chirps_d39 as MC  # noqa: E402
 import satelite_d39 as SAT                                                            # noqa: E402
 import teste_encadeamento_volume_d39 as TE                                            # noqa: E402
 
@@ -321,6 +322,26 @@ def t_satelite():
     confere('satélite: E02 sempre marcada e 2003-03 marca todas', all((e, am) in set(m) for e, am in ems
                                                                      if e == 'E02' or am == (2003, 3))
             and not any(e == 'E00' and am == (2003, 4) for e, am in m))
+    # [23/12/2026] LP-N: com as marcas prontas, de toda estação com precipitação e em todos os meses, a mesma decisão
+    leit = volume(ent)
+    todas = MC.marcas([c for c in leit['cadastro'] if any(k[:2] == (c['rede'], c['estação']) and k[2] == P for k in leit['séries'])], listas, r)
+    o = V.fase1(volume(ent) | {'marcas_chirps': todas}, r, completa=True)
+    confere('satélite: as marcas prontas dão os mesmos marcados e a mesma decisão', o['etapas']['satélite']['marcados'] == m and
+            repr(o['etapas']['decidir']) == repr(out['etapas']['decidir']) and len(todas) > len(m), (o['parada'], len(todas), len(m)))
+    confere('e seguem todas para o quadro, também as das guardadas', o.get('marcas_chirps') == {(k[1], am) for k, am in todas} and
+            {k[1] for k, _am in todas} - set(o['etapas']['dobras']['grupo']), len(todas))
+    fora = [(('GHCN-Daily', 'E00'), (2003, 4))]                              # o mesmo código, numa rede que as camadas já tiraram do cadastro
+    o = V.fase1(volume(ent) | {'marcas_chirps': todas + fora}, r, completa=True, até_dobras=True)
+    confere('LP-N: a marca de estação de fora do cadastro não cai na de mesmo código de outra rede', o['marcados'] == m and
+            ('E00', (2003, 4)) not in o['marcas_chirps'], len(o['marcados']))
+    dois = volume(ent)
+    dois['cadastro'].append(dict(next(c for c in dois['cadastro'] if c['estação'] == 'E00'), rede='ANA telemétrica', latitude=-9.0, longitude=-60.0))
+    dois['coordenadas'].append({'estação': 'E00', 'rede': 'ANA telemétrica', 'dentro_do_brasil': True, 'distância_à_divisa_km': 0.0})
+    dois['srtm'][('ANA telemétrica', 'E00')] = 100.0
+    a = V.fase1(copy.deepcopy(dois) | {'listas_chirps': listas}, r, completa=True, até_dobras=True)
+    b = V.fase1(copy.deepcopy(dois) | {'marcas_chirps': todas + fora}, r, completa=True, até_dobras=True)
+    confere('LP-N: com código repetido entre redes ("rede|código"), os mesmos marcados', a['marcados'] and a['marcados'] == b['marcados'] and
+            all('|' in e for e, _am in a['marcados']), (a['parada'], b['parada']))
     r2 = copy.deepcopy(r)
     del r2['satélite']['fim']
     o = V.fase1(volume(ent) | {'listas_chirps': listas}, r2, completa=True)

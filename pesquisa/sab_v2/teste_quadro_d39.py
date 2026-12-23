@@ -465,6 +465,14 @@ def t_rodar():
         v = rel['VZ-1(b)']
         confere('VZ-1(b): o mês marcado sai das duas grades, em cada conjunto, com a contagem', v[Q.DECIDE] == v['cruzada por blocos'] ==
                 {'estação_mês': 1, 'pares': 31} and v['rede guardada'] == {'estação_mês': 0, 'pares': 0}, v)
+        fase['marcas_chirps'] = {('E01', (2000, 1)), ('E01', (1979, 5)), ('OUTRA', (2000, 1))}
+        r2 = faz(listas=None)
+        confere('VZ-1(b), LP-N: com as marcas prontas no lugar das listas, o mesmo quadro', r2['relatório']['VZ-1(b)'][Q.DECIDE] ==
+                {'estação_mês': 2, 'pares': 62} and r2['relatório']['VZ-1(b)']['rede guardada'] == v['rede guardada'], r2['relatório']['VZ-1(b)'])
+        fase['marcas_chirps'] = {('E01', (2000, 1))}
+        r2 = faz(listas=None)
+        confere('VZ-1(b), LP-N: as mesmas marcas, as mesmas linhas', r2['linhas'] == r['linhas'] and r2['relatório']['VZ-1(b)'] == v)
+        del fase['marcas_chirps']
         g = [x for x in r['células'] if 'sem rede guardada' in x['avisos']]
         confere('EG-1: estrato sem pixel com estação guardada, com aviso', {x['estrato'] for x in g} >= {'Norte', 'Nordeste'} and not {'Brasil', 'Sul'} & {x['estrato'] for x in g})
         u = {(x['variável'], x['métrica']): x['unidade'] for x in r['linhas']}

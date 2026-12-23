@@ -774,6 +774,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | contagens que faltavam no quadro: homogeneidade não concluída (LA-3), métricas do autor das duas grades e o aviso do CSIL (CS-1); nº 383 |
 | ver git log | 59418418 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | altitudes do SRTM: só as linhas do cadastro e o leitor delas (AL-F), pela recomendação (rever); nota no FONTES.md §11 e código; nº 384 |
+| ver git log | bb5fb7aa | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | as listas do CHIRPS não são publicadas: a rodada recebe as marcas prontas (LP-N), pela recomendação (rever); notas, código e célula do Colab; nº 385 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1163,6 +1165,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 382 | 23/12/2026 16h53 e 18h27 | ponto b) da lista de decisões ("Fonte da camada B sem nenhuma estação numa variável sai "entra com aviso"") e o modo automático (entrada do nº 369) | ponto b) | nota no protocolo, código, testes e registro |
 | 383 | 23/12/2026 18h27 | o modo automático (entrada do nº 369), item (3), o código que as decisões pedem | LA-3, §3, passo 6, e CS-1 | código, teste e registro |
 | 384 | 23/12/2026 16h53 e 18h27 | ponto i) da lista de decisões ("O CSV de altitude do SRTM inclui postos do BR-DWGD") e o modo automático (entrada do nº 369) | ponto i) | nota no FONTES.md, código, teste e registro |
+| 385 | 23/12/2026 16h53 e 18h27 | ponto j) da lista de decisões (listas de estações do CHIRPS na fila) e o modo automático (entrada do nº 369) | ponto j) | notas no PROTOCOLO_D39 e no FONTES.md, código, célula, testes e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

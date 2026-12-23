@@ -571,8 +571,11 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
         for x in conjuntos.values():
             for st, (dias, _o, _s) in x.get('pr', {}).items():
                 quem |= {(st, m) for m in np.unique(S8._meses(dias)).tolist()}
-        marcados = SAT.marcados_chirps([{'estação': st, 'mês': (m // 12, m % 12 + 1)} for st, m in sorted(quem, key=str)], fase['cadastro'],
-                                       listas_chirps or {}, regras)
+        pedidos = [{'estação': st, 'mês': (m // 12, m % 12 + 1)} for st, m in sorted(quem, key=str)]
+        if fase.get('marcas_chirps') is not None:                                              # [23/12/2026] LP-N: as marcas prontas
+            marcados = [(x['estação'], x['mês']) for x in pedidos if (x['estação'], x['mês']) in fase['marcas_chirps']]
+        else:
+            marcados = SAT.marcados_chirps(pedidos, fase['cadastro'], listas_chirps or {}, regras)
         rel['VZ-1(b)'] = {}
         for nome, x in conjuntos.items():
             if x.get('pr'):

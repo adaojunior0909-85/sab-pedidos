@@ -80,6 +80,7 @@ import grade_meses_d39 as GM
 import gradiente_d39 as GD
 import krigagem_d39 as KR
 import leitor_covariaveis_d39 as LC
+import marcas_chirps_d39 as MC
 import leitura_d39 as REF
 import leitura_volume_d39 as LV
 import quadro_d39 as QF
@@ -314,7 +315,7 @@ def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_autom
 # ------------------------------------------------------------------------------------------------ P1 a P8
 # o que é do programa e não vai para o encadeamento (a fonte do Earth Engine nem se guarda em arquivo)
 FORA_DAS_ENTRADAS = ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas', 'fonte_covariaveis',
-                     'pasta_listas_chirps', 'camada_no_teste', 'grade', 'quadro', 'arquivo_srtm')
+                     'pasta_listas_chirps', 'camada_no_teste', 'grade', 'quadro', 'arquivo_srtm', 'arquivo_marcas_chirps')
 
 
 def _covariaveis(fase, conc, regras, fonte, pasta):
@@ -454,7 +455,7 @@ def _ja_feita():
 
 def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_por_grupo=50):
     """P1 a P8 a partir da leitura (cadastro, séries, vento, janela_das_automáticas) e das entradas a mais (srtm ou arquivo_srtm {'caminho', 'sha256'}, coordenadas,
-    guardada, fichas, listas_chirps ou pasta_listas_chirps, camadas, covariaveis_estacao ou fonte_covariaveis, 'grade', para a P10, e
+    guardada, fichas, arquivo_marcas_chirps (LP-N) ou, só fora da fila, listas_chirps ou pasta_listas_chirps, camadas, covariaveis_estacao ou fonte_covariaveis, 'grade', para a P10, e
     'quadro', para a P12). Devolve {'parou_em', 'paradas', 'quadros', 'escolhidos', 'leituras', 'grade', 'quadro_final'}."""
     r = {'parou_em': None, 'paradas': [], 'quadros': {}, 'escolhidos': {}, 'leituras': {}, 'grade': None,
          'quadro_final': None}
@@ -471,6 +472,22 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
         except (ValueError, OSError) as e:
             return para('listas do CHIRPS', str(e))
         extras = dict(extras, listas_chirps=listas)
+    sat = (regras.get('decisão') or {}).get('satélite')
+    if sat is not None:                                                                                # LP-N: o cadastro para a célula do Colab
+        try:
+            r['cadastro_das_marcas'] = MC.grava_cadastro(leitura, os.path.join(pasta, 'CADASTRO_PRECIPITACAO.csv'), sat['variável'])
+        except ValueError as e:
+            return para('marcas do CHIRPS', str(e))
+    if extras.get('arquivo_marcas_chirps') is not None:                                                # LP-N: a ficha, com o 'caminho' do CSV
+        try:
+            if extras.get('listas_chirps') is not None:
+                raise ValueError('marcas do CHIRPS: vieram as marcas prontas e as listas; use só uma das duas')
+            if sat is None:
+                raise ValueError("marcas do CHIRPS: vieram marcas, mas falta regras['decisão']['satélite'] (MS-1)")
+            extras = dict(extras, marcas_chirps=MC.ler(extras['arquivo_marcas_chirps'], leitura, regras, sat['variável']))
+        except (ValueError, OSError, KeyError) as e:
+            return para('marcas do CHIRPS', str(e))
+        r['marcas_chirps'] = len(extras['marcas_chirps'])
     if extras.get('arquivo_srtm') is not None:                                                         # AL-F: {'caminho', 'sha256'}
         try:
             if extras.get('srtm') is not None:

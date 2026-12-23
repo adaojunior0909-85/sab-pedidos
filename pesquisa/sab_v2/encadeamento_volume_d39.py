@@ -37,7 +37,7 @@ rodada liga também a altitude (SRTM), as ilhas, a conferência da conversão do
 satélite (VZ-1) e a validação "uma estação de fora", com as funções e as regras já gravadas; teste
 pesquisa/sab_v2/teste_etapas_fase1_d39.py, escrito antes. Sem completa (padrão), a saída é a do encadeamento_d39.fase1, como
 antes. O programa da fase 1 tem de chamar com completa=True. Entradas a mais: 'srtm' {(rede, estação crua): altitude do SRTM
-no ponto, ou None} e, com o satélite nas regras, 'listas_chirps' (formato do satelite_d39); sem elas, a rodada para. Ficam de
+no ponto, ou None} e, com o satélite nas regras, 'listas_chirps' (formato do satelite_d39) ou 'marcas_chirps' (LP-N); sem elas, a rodada para. Ficam de
 fora, até a escolha no código: o Angström, o controle da radiação solar das convencionais e a validação das séries curtas (5-1).
 [23/12/2026] Item (5) da fila de código: com completa=True e entradas['insolação'] {(rede, estação): Insolacao} (a que a leitura
 entrega), a radiação solar das convencionais entra depois do QC e antes do tamanho mínimo (OQ-1, radiacao_d39.py); se a conferência
@@ -330,14 +330,17 @@ def _normais(limpo, grade, regras):
     return out
 
 
-def _marcados(limpo, grade, cadastro, listas, sat, regras):
-    """VZ-1: estação × mês do satélite nas séries limpas da grade, pelo satelite_d39.marcados_chirps."""
+def _marcados(limpo, grade, cadastro, listas, prontas, sat, regras):
+    """VZ-1: estação × mês do satélite nas séries limpas da grade, pelo satelite_d39.marcados_chirps, ou pelas marcas prontas
+    (LP-N, [23/12/2026]: marcas_chirps_d39, {(estação, (ano, mês))}, já com o nome único)."""
     estacoes_meses = []
     for (_r, est, var), s in sorted(limpo.items(), key=lambda x: str(x[0][1]).encode('utf-8')):
         if var != sat['variável'] or est not in grade:
             continue
         for m in np.unique((s.dia.astype(np.int64) - EPOCA).astype('datetime64[D]').astype('datetime64[M]').astype(int)).tolist():
             estacoes_meses.append({'estação': est, 'mês': (1970 + m // 12, m % 12 + 1)})
+    if prontas is not None:
+        return sorted({(x['estação'], x['mês']) for x in estacoes_meses} & prontas, key=lambda t: (str(t[0]).encode('utf-8'), t[1]))
     return SAT.marcados_chirps(estacoes_meses, cadastro, listas, regras)
 
 
@@ -359,8 +362,9 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
         if srtm is None:
             return _para(out, "altitude: falta entradas['srtm'] ({(rede, estação): altitude do SRTM no ponto, ou None}); a "
                               'rodada completa para')
-        if sat is not None and entradas.get('listas_chirps') is None:
-            return _para(out, "satélite (VZ-1): falta entradas['listas_chirps'] com as listas mensais do CHIRPS; a rodada para")
+        if sat is not None and entradas.get('listas_chirps') is None and entradas.get('marcas_chirps') is None:
+            return _para(out, "satélite (VZ-1): falta entradas['marcas_chirps'] (LP-N) ou entradas['listas_chirps'], as listas mensais do "
+                              'CHIRPS; a rodada para')
         if sat is not None and (regras.get('satélite') or {}).get('fim') is None:
             return _para(out, "satélite (VZ-1): falta regras['satélite']['fim'] (PS-1, D39 l.614); a rodada para")
         if not _altitude(ab, srtm, regras, out):
@@ -509,7 +513,10 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
         out['etapas']['vento'] = LIM.vento(_pares_de_vento(vento_unico, series, cadastro, regras), cadastro, ab['guardada'], regras)
         out['etapas']['normais'] = _normais(limpo, grade, regras)
         if sat is not None:
-            marcados = _marcados(limpo, grade, cadastro, entradas['listas_chirps'], sat, regras)
+            prontas = entradas.get('marcas_chirps')
+            if prontas is not None:                                       # [23/12/2026] LP-N; o quadro (P12) usa as mesmas, também nas guardadas
+                prontas = out['marcas_chirps'] = {(ab['ident'](*k), tuple(am)) for k, am in prontas if k in ab['por_chave']}
+            marcados = _marcados(limpo, grade, cadastro, entradas.get('listas_chirps'), prontas, sat, regras)
             out['etapas']['satélite'] = {'marcados': marcados}
 
     if até_dobras:                                                       # [23/12/2026] a P7 e a P8 são do programa da rodada
