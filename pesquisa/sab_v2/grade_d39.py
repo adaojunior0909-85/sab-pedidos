@@ -1,0 +1,454 @@
+"""Grade diária do D39: as 8 bandas de um mês, a 0,1° (452 × 391, regras['pixel']), a partir das séries limpas das estações
+da grade e do método escolhido para cada variável.
+
+[23/12/2026] "Pode" do responsável de 23/12/2026 04:44:35 UTC ("Grade diária"): "escrever o código que gera a grade diária de
+452 × 391 das 8 bandas a partir das séries limpas e do método escolhido (IDW, ADW, com ou sem altitude, krigagem e os outros
+concorrentes do §3, passo 5, quando tiverem código), com o déficit de pressão de vapor e a evapotranspiração de referência
+calculados na grade pela FAO-56, um arquivo por mês." Escrito depois do teste pesquisa/sab_v2/teste_grade_d39.py (rodado
+antes contra o módulo vazio).
+
+Regras (PROTOCOLO_D39_GRADE_PROPRIA.md):
+  - precipitação, temperaturas máxima e mínima do ar, umidade relativa do ar, velocidade do vento a 2 m e radiação solar
+    interpoladas; déficit de pressão de vapor e evapotranspiração de referência calculados na grade pela FAO-56 (l.28-29;
+    emenda 2, item 1); a mesma função serve à ET-1 (nota de 23/12/2026) nos pixels que ficam com o BR-DWGD;
+  - IDW e ADW, com ou sem altitude, com as contas do limites_d39.interpolar (CH-1, EV-1, ZD-1, MN-1, IN-7); krigagem com as
+    do krigagem_d39 (LC-1 (v) e VG-1), o variograma de cada mês do calendário com as estações da grade em todos os anos;
+  - a rede guardada nunca entra na grade (§3, passo 6): estação marcada como guardada é erro;
+  - FAO-56: es (eq. 11 e 12), ea pela umidade relativa média do ar (eq. 19), Ra (eq. 21), Rso (eq. 37), Rnl (eq. 39, com
+    Rs/Rso limitado a 1,0), G = 0 no passo diário (eq. 42), ETo (eq. 6), pressão pela altitude (eq. 7) e γ (eq. 8).
+
+Entrada: `series` {(rede, estação, variável): compacto_d39.Serie} das estações da grade; `metodos` {variável: {'método',
+'candidato'}} para as seis; `altitude_pixel` (linhas × colunas, do altitude_pixel_d39) e `mascara` (True = pixel do Brasil).
+Na krigagem: `variogramas` {variável: variogramas_da_grade(...)}, `covariaveis_estacao` {nome: {estação: Serie}} e
+`covariaveis_pixel` {nome: (dias do mês × linhas × colunas)}, na data do dia D (JD-1 e LP-1 são do leitor).
+Saída: {'ano', 'mês', 'dias', 'bandas': {nome curto: (dias × linhas × colunas), float32, NaN = sem valor}, 'contagens',
+'métodos', 'estações'}; salvar_mes grava um arquivo grade_d39_AAAA_MM.npz e devolve o SHA-256.
+
+Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela exceção de 23/12; para a revisão):
+  ⚠ o valor interpolado não é ajustado: mínima maior que a máxima, radiação solar acima da de céu claro e umidade relativa
+    do ar fora de 0 a 100 ficam como saíram e são contadas; na krigagem valem os limites físicos do krigagem_d39 (nº 342), sem
+    contagem [decidido pela recomendação];
+  ⚠ evapotranspiração de referência negativa vai a 0 e é contada, como no motor do SAB; a banda do V2 não guarda negativo
+    [decidido pela recomendação]; os outros cortes do motor (Rnl ≥ 0) não são usados, porque não estão na FAO-56;
+  ⚠ o valor no pixel é o do centro dele; o pixel fora da máscara, sem vizinha com dado, sem altitude (onde ela entra) ou sem
+    covariável no dia fica NaN e é contado;
+  ⚠ só entram na busca as estações com algum valor no mês; a busca começa pelas 64 mais próximas de cada pixel e passa a
+    todas quando elas não bastam (mesma saída);
+  ⚠ as séries entram como estão (unidades e altura do vento do pipeline: mm, °C, %, m s⁻¹ a 2 m e MJ m⁻² d⁻¹);
+  ⚠ interpolação da anomalia, ajuste pela altitude por região e precipitação em duas etapas ainda não têm código: erro.
+Só numpy, scipy (cKDTree, para as vizinhas) e os módulos do D39. Sem Earth Engine, sem rede. Só salvar_mes grava.
+"""
+import hashlib
+import json
+import math
+import os
+from datetime import date
+
+import numpy as np
+from scipy.spatial import cKDTree
+
+import krigagem_d39 as KR
+import limites_d39 as LIM
+
+P, TX, TN = 'precipitação', 'temperatura máxima do ar', 'temperatura mínima do ar'
+UR, VT, RS = 'umidade relativa do ar', 'velocidade do vento a 2 m', 'radiação solar'
+CURTOS = {P: 'pr', TX: 'tasmax', TN: 'tasmin', UR: 'hurs', VT: 'u2', RS: 'rsds'}
+METODOS = ('IDW', 'IDW com altitude', 'ADW', 'ADW com altitude', 'krigagem')
+CANDIDATAS = 64
+
+
+# ------------------------------------------------------------------------------------------------ FAO-56
+def es(t):
+    """Pressão de vapor de saturação (kPa), FAO-56, eq. 11."""
+    return 0.6108 * np.exp(17.27 * t / (t + 237.3))
+
+
+def ra(latitude, dia_do_ano):
+    """Radiação extraterrestre (MJ m⁻² d⁻¹), FAO-56, eq. 21 a 25."""
+    fi = np.radians(latitude)
+    dr = 1 + 0.033 * math.cos(2 * math.pi * dia_do_ano / 365)
+    delta = 0.409 * math.sin(2 * math.pi * dia_do_ano / 365 - 1.39)
+    ws = np.arccos(np.clip(-np.tan(fi) * math.tan(delta), -1.0, 1.0))
+    return 24 * 60 / math.pi * 0.0820 * dr * (ws * np.sin(fi) * math.sin(delta) + np.cos(fi) * math.cos(delta) * np.sin(ws))
+
+
+def rso(latitude, altitude, dia_do_ano):
+    """Radiação de céu claro, FAO-56, eq. 37."""
+    return (0.75 + 2e-5 * altitude) * ra(latitude, dia_do_ano)
+
+
+def eto_com_ea(tmax, tmin, ea, u2, rs, latitude, altitude, dia_do_ano):
+    """ETo FAO-56 Penman-Monteith diária (eq. 6), sem corte do resultado."""
+    tm = (tmax + tmin) / 2
+    esm = (es(tmax) + es(tmin)) / 2
+    delta = 4098 * es(tm) / (tm + 237.3) ** 2
+    gama = 0.000665 * 101.3 * ((293 - 0.0065 * altitude) / 293) ** 5.26
+    claro = rso(latitude, altitude, dia_do_ano)
+    razao = np.minimum(rs / claro, 1.0)
+    rnl = 4.903e-9 * ((tmax + 273.16) ** 4 + (tmin + 273.16) ** 4) / 2 * (0.34 - 0.14 * np.sqrt(ea)) * (1.35 * razao - 0.35)
+    rn = 0.77 * rs - rnl
+    return (0.408 * delta * rn + gama * 900 / (tm + 273) * u2 * (esm - ea)) / (delta + gama * (1 + 0.34 * u2))
+
+
+def derivadas(tmax, tmin, ur, u2, rs, latitude, altitude, dia_do_ano):
+    """(déficit de pressão de vapor, ETo sem corte), com ea pela umidade relativa média do ar (FAO-56, eq. 12 e 19)."""
+    esm = (es(tmax) + es(tmin)) / 2
+    ea = ur / 100 * esm
+    return esm - ea, eto_com_ea(tmax, tmin, ea, u2, rs, latitude, altitude, dia_do_ano)
+
+
+# ------------------------------------------------------------------------------------------------ geometria
+def _haversine(la1, lo1, la2, lo2, raio):
+    """Como o limites_d39._haversine, em arranjos (graus)."""
+    la1, lo1, la2, lo2 = (np.radians(x) for x in (la1, lo1, la2, lo2))
+    h = np.sin((la2 - la1) / 2) ** 2 + np.cos(la1) * np.cos(la2) * np.sin((lo2 - lo1) / 2) ** 2
+    return 2 * raio * np.arcsin(np.minimum(1.0, np.sqrt(h)))
+
+
+def _azimute(la1, lo1, la2, lo2):
+    """Como o limites_d39._azimute, em arranjos (graus)."""
+    la1, lo1, la2, lo2 = (np.radians(x) for x in (la1, lo1, la2, lo2))
+    d = lo2 - lo1
+    return np.arctan2(np.sin(d) * np.cos(la2), np.cos(la1) * np.sin(la2) - np.sin(la1) * np.cos(la2) * np.cos(d))
+
+
+def _oc1(c):
+    return str(c).encode('utf-8')
+
+
+class _Estacoes:
+    """As estações com valor de uma variável no mês, em ordem de código, com o quadro (estação × dia)."""
+
+    def __init__(self, series, cad, variavel, dias, valido_extra=None):
+        minhas = {}
+        for (_r, st, var), s in series.items():
+            if var != variavel:
+                continue
+            if st in minhas:
+                raise ValueError(f'a estação {st} tem {var} em duas redes')
+            minhas[st] = s
+        d0, nd = dias[0], len(dias)
+        nomes, linhas = [], []
+        for st in sorted(minhas, key=_oc1):
+            s = minhas[st]
+            dentro = (s.dia >= d0) & (s.dia < d0 + nd)
+            v = np.full(nd, np.nan)
+            v[s.dia[dentro] - d0] = s.valor[dentro]
+            if np.isnan(v).all():
+                continue
+            if st not in cad:
+                raise ValueError(f'estação sem cadastro: {st}')
+            if cad[st].get('guardada'):
+                raise ValueError(f'a estação {st} é da rede guardada e não entra na grade')
+            nomes.append(st)
+            linhas.append(v)
+        self.nomes, self.v = nomes, np.array(linhas).reshape(len(nomes), nd)
+        self.lat = np.array([float(cad[st]['latitude']) for st in nomes])
+        self.lon = np.array([float(cad[st]['longitude']) for st in nomes])
+        self.alt = np.array([np.nan if cad[st].get('altitude') is None else float(cad[st]['altitude']) for st in nomes])
+        self.valido = ~np.isnan(self.v)
+
+    def arvore(self):
+        self.tree = cKDTree(_xyz(self.lat, self.lon))
+
+
+def _xyz(lat, lon):
+    la, lo = np.radians(lat), np.radians(lon)
+    return np.stack([np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)], axis=1)
+
+
+def _escolhe(est, plat, plon, n, k, raio):
+    """Para cada pixel, as k estações mais próximas em ordem de (distância, código) e, em cada dia, as n primeiras com valor:
+    (cand p×k, dist p×k, sel p×n×dias (posições em cand), cnt p×dias, incompleto p)."""
+    total = len(est.nomes)
+    if k >= total:
+        cand = np.broadcast_to(np.arange(total), (len(plat), total))
+    else:
+        cand = est.tree.query(_xyz(plat, plon), k=k)[1].reshape(len(plat), k)
+    dist = _haversine(plat[:, None], plon[:, None], est.lat[cand], est.lon[cand], raio)
+    ordem = np.lexsort((cand, dist))
+    cand, dist = np.take_along_axis(cand, ordem, 1), np.take_along_axis(dist, ordem, 1)
+    tem = est.valido[cand]                                                   # p × k × dias
+    sel = np.argsort(~tem, axis=1, kind='stable')[:, :n]                     # p × n × dias
+    soma = tem.sum(axis=1)
+    cnt = np.minimum(soma, sel.shape[1])
+    if cand.shape[1] >= total:
+        incompleto = np.zeros(len(plat), bool)
+    else:
+        usada = np.arange(sel.shape[1])[None, :, None] < cnt[:, None, :]
+        d_sel = dist[np.arange(len(plat))[:, None, None], sel]
+        incompleto = (soma < n).any(axis=1) | (usada & (d_sel >= dist[:, -1][:, None, None] * (1 - 1e-12))).any(axis=(1, 2))
+    return cand, dist, sel, cnt, incompleto
+
+
+def _por_lotes(est, plat, plon, n, candidatas, lote, raio, conta):
+    """Aplica conta(indices, cand, dist, sel, cnt) por lotes de pixels, refazendo com todas as estações os que precisarem."""
+    total = len(est.nomes)
+    for a in range(0, len(plat), lote):
+        ids = np.arange(a, min(a + lote, len(plat)))
+        cand, dist, sel, cnt, incompleto = _escolhe(est, plat[ids], plon[ids], n, min(candidatas, total), raio)
+        ok = ~incompleto
+        if ok.any():
+            conta(ids[ok], cand[ok], dist[ok], sel[ok], cnt[ok])
+        ruins = ids[incompleto]
+        passo = max(1, 2_000_000 // max(total * est.v.shape[1], 1))
+        for b in range(0, len(ruins), passo):
+            r = ruins[b:b + passo]
+            conta(r, *_escolhe(est, plat[r], plon[r], n, total, raio)[:4])
+
+
+def _vizinhas(cand, dist, sel, cnt):
+    """(estação p×n×dias, distância p×n×dias, usada p×n×dias)."""
+    p = np.arange(len(cand))[:, None, None]
+    return cand[p, sel], dist[p, sel], np.arange(sel.shape[1])[None, :, None] < cnt[:, None, :]
+
+
+# ------------------------------------------------------------------------------------------------ IDW e ADW
+def _interpola(est, plat, plon, palt, variavel, metodo, regras, candidatas, lote):
+    ri, raio = regras['interpolação'], regras['raio_da_terra_km']
+    com_alt, adw = metodo.endswith('com altitude'), metodo.startswith('ADW')
+    if com_alt and np.isnan(est.alt).any():
+        raise ValueError(f'{variavel}: estação sem altitude no método com altitude: '
+                         f'{[s for s, a in zip(est.nomes, est.alt) if math.isnan(a)][:5]}')
+    nd = est.v.shape[1]
+    out = np.full((len(plat), nd), np.nan)
+    g = ri['gradiente_C_por_m']
+
+    def conta(ids, cand, dist, sel, cnt):
+        quem, d, usada = _vizinhas(cand, dist, sel, cnt)
+        z = est.v[quem, np.arange(nd)[None, None, :]]
+        if com_alt:
+            z = z + (est.alt[quem] - palt[ids][:, None, None]) * g
+        z = np.where(usada, z, 0.0)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            if not adw:
+                w = np.where(usada & (d > 0), 1.0 / d ** ri['potência_do_idw'], 0.0)
+            else:
+                dec, m = ri['decaimento_km'][variavel], ri['expoente_m'][variavel]
+                w0 = np.where(usada, np.exp(-m * d / dec), 0.0)
+                az = _azimute(plat[ids][:, None], plon[ids][:, None], est.lat[cand], est.lon[cand])
+                az = az[np.arange(len(ids))[:, None, None], sel]
+                num = np.zeros_like(w0)
+                for k in range(w0.shape[1]):
+                    num[:, k] = (w0 * (1 - np.cos(az[:, k:k + 1] - az))).sum(axis=1)
+                den = w0.sum(axis=1, keepdims=True) - w0
+                w = w0 * (1 + np.where(den > 0, num / np.where(den > 0, den, 1.0), 0.0))
+            tot = w.sum(axis=1)
+            out[ids] = np.where(tot > 0, (w * z).sum(axis=1) / np.where(tot > 0, tot, 1.0), np.nan)
+
+    _por_lotes(est, plat, plon, ri['vizinhas'], candidatas, lote, raio, conta)
+    casas = ri['casas_decimais_da_coordenada']                                          # ZD-1: estação no ponto
+    onde = {}
+    for j in range(len(est.nomes)):
+        onde.setdefault((round(float(est.lat[j]), casas), round(float(est.lon[j]), casas)), []).append(j)
+    for i in range(len(plat)):
+        iguais = onde.get((round(float(plat[i]), casas), round(float(plon[i]), casas)))
+        if not iguais:
+            continue
+        z = est.v[iguais]
+        if com_alt:
+            z = z + ((est.alt[iguais] - palt[i]) * g)[:, None]
+        ha = est.valido[iguais]
+        n = ha.sum(axis=0)
+        media = np.where(ha, z, 0.0).sum(axis=0) / np.where(n > 0, n, 1)
+        out[i] = np.where(n > 0, media, out[i])
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ krigagem
+def variogramas_da_grade(series, cadastro, variavel, candidato, regras, covariaveis_estacao):
+    """{mês do calendário: (modelo, pepita, patamar, alcance)} com as estações da grade em todos os anos (VG-1)."""
+    cad = {c['estação']: c for c in cadastro}
+    ests = sorted({st for (_r, st, v) in series if v == variavel}, key=_oc1)
+    for st in ests:
+        if cad[st].get('guardada'):
+            raise ValueError(f'a estação {st} é da rede guardada e não entra na grade')
+    rede = KR._Rede(series, cad, {'grupo': {st: 0 for st in ests}}, variavel, [candidato], covariaveis_estacao, regras)
+    covs, modelo = tuple(candidato['covariáveis']), candidato['modelo']
+    fora = frozenset()
+    rede.variograma(fora, covs, modelo, int(rede.mes[0]))
+    return {m: rede.variograma(fora, covs, modelo, m) for m in sorted(rede._vg[(fora, covs)])}
+
+
+def _quadro_cov(serie, d0, nd):
+    v = np.full(nd, np.nan)
+    if serie is not None:
+        dentro = (serie.dia >= d0) & (serie.dia < d0 + nd)
+        v[serie.dia[dentro] - d0] = serie.valor[dentro]
+    return v
+
+
+def _krigagem(est, plat, plon, palt, pix, variavel, cand, variograma, cov_est, cov_pix, dias, regras, candidatas, lote):
+    raio = regras['raio_da_terra_km']
+    covs, nd = tuple(cand['covariáveis']), len(dias)
+    nst = len(est.nomes)
+    modelo, c0, c, a = variograma
+    cov_q = {}
+    for n in covs:
+        if n == 'altitude':
+            continue
+        if n not in (cov_est or {}) or n not in (cov_pix or {}):
+            raise ValueError(f'{variavel}: falta a covariável {n} nas estações ou nos pixels')
+        cov_q[n] = {st: _quadro_cov(cov_est[n].get(st), dias[0], nd) for st in est.nomes}
+    alt = {st: (None if math.isnan(v) else v) for st, v in zip(est.nomes, est.alt)}
+    x = KR._monta(est.nomes, alt, cov_q, covs, nd)                                      # estação × dia × p
+    est.valido = est.valido & ~np.isnan(x).any(axis=2)
+    x = np.where(est.valido[..., None], x, 0.0)
+    y = np.where(est.valido, est.v, 0.0)
+    beta = KR._resolve(np.einsum('jdp,jdq->dpq', x, x), np.einsum('jdp,jd->dp', x, y), est.valido.sum(axis=0), x.shape[2])
+    x0 = np.ones((len(plat), nd, len(covs) + 1))
+    for k, n in enumerate(covs):
+        if n == 'altitude':
+            x0[:, :, k + 1] = palt[:, None]
+        else:
+            g = np.asarray(cov_pix[n], float)
+            x0[:, :, k + 1] = g[:, pix[:, 0], pix[:, 1]].T
+    out = np.full((len(plat), nd), np.nan)
+    if not nst:
+        return out
+    nv = cand['vizinhas']
+
+    def pesos(chaves, ids):
+        """Pesos (soma 1) de cada linha (pixel local, n vizinhas com -1 onde falta)."""
+        w = np.zeros((len(chaves), chaves.shape[1] - 1))
+        k_de = (chaves[:, 1:] >= 0).sum(axis=1)
+        for k in np.unique(k_de).tolist():
+            if not k:
+                continue
+            quem = np.flatnonzero(k_de == k)
+            viz = chaves[quem, 1:k + 1]
+            px = ids[chaves[quem, 0]]
+            la = np.column_stack([est.lat[viz], plat[px]])
+            lo = np.column_stack([est.lon[viz], plon[px]])
+            d = _haversine(la[:, :, None], lo[:, :, None], la[:, None, :], lo[:, None, :], raio)
+            gm = np.where(d > 0, c0 + c * KR._forma(d, a, modelo), 0.0)
+            m = np.ones((len(quem), k + 1, k + 1))
+            m[:, :k, :k] = gm[:, :k, :k]
+            m[:, k, k] = 0.0
+            b = np.ones((len(quem), k + 1))
+            b[:, :k] = gm[:, :k, k]
+            repetida = ((d[:, :k, :k] == 0) & ~np.eye(k, dtype=bool)).any(axis=(1, 2))
+            sol = np.empty((len(quem), k + 1))
+            faz = np.flatnonzero(~repetida)
+            try:
+                if len(faz):
+                    sol[faz] = np.linalg.solve(m[faz], b[faz][..., None])[..., 0]
+            except np.linalg.LinAlgError:
+                repetida = np.ones(len(quem), bool)
+            for i in np.flatnonzero(repetida):
+                sol[i] = np.linalg.lstsq(m[i], b[i], rcond=None)[0]
+            w[quem, :k] = sol[:, :k]
+        return w
+
+    def conta(ids, cd, dist, sel, cnt):
+        viz = np.where(np.arange(sel.shape[1])[None, :, None] < cnt[:, None, :],
+                       cd[np.arange(len(ids))[:, None, None], sel], -1)                  # p × n × dias
+        qp, qd = np.nonzero(cnt > 0)
+        if not len(qp):
+            return
+        chave = np.column_stack([qp, viz[qp, :, qd]])
+        unicas, inv = np.unique(chave, axis=0, return_inverse=True)
+        inv = np.asarray(inv).reshape(-1)
+        wq = pesos(unicas, ids)[inv]
+        nq = chave[:, 1:]
+        usa = nq >= 0
+        j = np.where(usa, nq, 0)
+        yv = (wq * np.where(usa, y[j, qd[:, None]], 0.0)).sum(axis=1)
+        xv = np.einsum('qn,qnp->qp', wq, np.where(usa[..., None], x[j, qd[:, None]], 0.0))
+        out[ids[qp], qd] = yv + np.einsum('qp,qp->q', x0[ids[qp], qd] - xv, beta[qd])
+
+    _por_lotes(est, plat, plon, nv, candidatas, lote, raio, conta)
+    if variavel in KR.NAO_NEGATIVAS:
+        out = np.where(out < 0, 0.0, out)
+    elif variavel == UR:
+        out = np.clip(out, 0.0, 100.0)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ o mês
+def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, regras, variogramas=None,
+                 covariaveis_estacao=None, covariaveis_pixel=None, candidatas=CANDIDATAS, lote=4000):
+    """As 8 bandas do mês `ano`-`mes` (ver o texto do módulo)."""
+    rp = regras['pixel']
+    forma = (int(rp['linhas']), int(rp['colunas']))
+    altitude_pixel, mascara = np.asarray(altitude_pixel, float), np.asarray(mascara, bool)
+    for nome, x in (('altitude_pixel', altitude_pixel), ('mascara', mascara)):
+        if x.shape != forma:
+            raise ValueError(f'{nome}: forma {x.shape}, esperada {forma}')
+    for var in CURTOS:
+        if var not in metodos:
+            raise ValueError(f'falta o método da {var}')
+        if metodos[var]['método'] not in METODOS:
+            raise ValueError(f'{var}: método {metodos[var]["método"]!r} sem código na grade')
+    d0 = date(ano, mes, 1).toordinal()
+    nd = date(ano + mes // 12, mes % 12 + 1, 1).toordinal() - d0
+    dias = np.arange(d0, d0 + nd)
+    cad = {c['estação']: c for c in cadastro}
+    pix = np.argwhere(mascara)
+    passo = float(rp['passo'])
+    plat = float(rp['origem_norte']) - (pix[:, 0] + 0.5) * passo
+    plon = float(rp['origem_oeste']) + (pix[:, 1] + 0.5) * passo
+    palt = altitude_pixel[pix[:, 0], pix[:, 1]]
+
+    campo, contagens, estacoes = {}, {}, {}
+    for var, curto in CURTOS.items():
+        met = metodos[var]['método']
+        est = _Estacoes(series, cad, var, dias)
+        estacoes[curto] = len(est.nomes)
+        if met == 'krigagem':
+            vg = (variogramas or {}).get(var, {}).get(mes)
+            if vg is None:
+                raise ValueError(f'{var}: falta o variograma do mês {mes}')
+        if not est.nomes:
+            campo[curto] = np.full((len(pix), nd), np.nan)
+            continue
+        est.arvore()
+        if met == 'krigagem':
+            campo[curto] = _krigagem(est, plat, plon, palt, pix, var, metodos[var]['candidato'], vg, covariaveis_estacao,
+                                     covariaveis_pixel, dias, regras, candidatas, lote)
+        else:
+            campo[curto] = _interpola(est, plat, plon, palt, var, met, regras, candidatas, lote)
+
+    jano = [date.fromordinal(int(d)).timetuple().tm_yday for d in dias]
+    vpd = np.full((len(pix), nd), np.nan)
+    eto = np.full((len(pix), nd), np.nan)
+    acima = 0
+    for t, j in enumerate(jano):
+        vpd[:, t], eto[:, t] = derivadas(campo['tasmax'][:, t], campo['tasmin'][:, t], campo['hurs'][:, t], campo['u2'][:, t],
+                                         campo['rsds'][:, t], plat, palt, j)
+        with np.errstate(invalid='ignore'):
+            acima += int((campo['rsds'][:, t] > rso(plat, palt, j)).sum())
+    with np.errstate(invalid='ignore'):
+        negativa = eto < 0
+        contagens['mínima_maior_que_a_máxima'] = int((campo['tasmin'] > campo['tasmax']).sum())
+        contagens['radiação_acima_do_céu_claro'] = acima
+        contagens['umidade_fora_de_0_a_100'] = int(((campo['hurs'] < -1e-9) | (campo['hurs'] > 100 + 1e-9)).sum())     # folga da conta em float
+        contagens['eto_negativa_levada_a_zero'] = int(negativa.sum())
+    campo['vpd'], campo['eto'] = vpd, np.where(negativa, 0.0, eto)
+    contagens['pixel_dia_sem_valor'] = {k: int(np.isnan(v).sum()) for k, v in campo.items()}
+
+    bandas = {}
+    for k, v in campo.items():
+        b = np.full((nd,) + forma, np.nan, np.float32)
+        b[:, pix[:, 0], pix[:, 1]] = v.T
+        bandas[k] = b
+    return {'ano': ano, 'mês': mes, 'dias': dias.astype(np.int32), 'bandas': bandas, 'contagens': contagens,
+            'métodos': {v: metodos[v] for v in CURTOS}, 'estações': estacoes}
+
+
+def salvar_mes(saida, pasta):
+    """Grava grade_d39_AAAA_MM.npz (as 8 bandas, os dias e os metadados em JSON); devolve (caminho, SHA-256). Não regrava."""
+    caminho = os.path.join(pasta, f"grade_d39_{saida['ano']:04d}_{saida['mês']:02d}.npz")
+    if os.path.exists(caminho):
+        raise ValueError(f'{caminho} já existe: não regravo')
+    meta = {k: saida[k] for k in ('ano', 'mês', 'contagens', 'métodos', 'estações')}
+    parcial = caminho + '.parcial'
+    with open(parcial, 'wb') as f:
+        np.savez_compressed(f, dias=saida['dias'], metadados=json.dumps(meta, ensure_ascii=False, sort_keys=True),
+                            **saida['bandas'])
+    os.replace(parcial, caminho)
+    h = hashlib.sha256()
+    with open(caminho, 'rb') as f:
+        for pedaco in iter(lambda: f.read(1 << 20), b''):
+            h.update(pedaco)
+    return caminho, h.hexdigest()
