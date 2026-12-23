@@ -1,0 +1,412 @@
+"""Teste do programa da fase 1 do D39 (programa_fase1_d39.py), escrito ANTES do código (regra 5). Dados sintéticos: os arquivos
+do teste_leitura_d39.py / teste_leitura_volume_d39.py (P0) e a rede do teste_etapas_fase1_d39.py (P1 a P8).
+Sem Earth Engine, sem rede, sem dado real; grava só em pastas temporárias, apagadas ao fim.
+Rodar: cd / && python3 -I -B <caminho>/pesquisa/sab_v2/teste_programa_fase1_d39.py"""
+import contextlib
+import copy
+import csv
+import io
+import os
+import pickle
+import shutil
+import sys
+import tempfile
+import zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import compacto_d39 as K                                                              # noqa: E402
+import decidir_volume_d39 as DEC                                                      # noqa: E402
+import encadeamento_volume_d39 as V                                                   # noqa: E402
+import leitura_d39 as REF                                                             # noqa: E402
+import leitura_volume_d39 as LV                                                       # noqa: E402
+import programa_fase1_d39 as PG                                                       # noqa: E402
+import teste_etapas_fase1_d39 as TF                                                   # noqa: E402
+import teste_leitura_d39 as T                                                         # noqa: E402
+import teste_leitura_volume_d39 as TV                                                 # noqa: E402
+import regras_producao_d39 as RG                                                      # noqa: E402
+import numpy as np                                                                    # noqa: E402
+CP = K
+
+FALHAS, OK = [], []
+
+
+def confere(nome, cond, extra=''):
+    (OK if cond else FALHAS).append(nome)
+    if not cond:
+        print('FALHOU:', nome, str(extra)[:700])
+
+
+def sem_avisos(d):
+    return {k: v for k, v in d.items() if k != 'avisos'}
+
+
+def arquivos_grandes():
+    raiz, lista, inv = T.preparar()
+    TV.grande(raiz, lista, inv)
+    return raiz, lista, TV.com_ghcnd(raiz, inv)
+
+
+def manifesto(pasta):
+    with open(os.path.join(pasta, PG.MANIFESTO), encoding='utf-8', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+# ---------------------------------------------------------------------------------------------- P0
+def t_p0():
+    raiz, lista, rl = arquivos_grandes()
+    pasta = tempfile.mkdtemp(prefix='fase1_')
+    try:
+        ent = copy.deepcopy((lista, rl))
+        esp = LV.ler(lista, raiz, rl, regras=T.REGRAS)
+        obt = PG.p0(lista, raiz, rl, T.REGRAS, pasta, partes_bdmep=3, partes_automáticas=2)
+        p = TV.diferenca(sem_avisos(TV.em_linhas(esp)), sem_avisos(TV.em_linhas(obt)))
+        confere('P0 dividida por estação = leitura inteira', not p, p)
+        confere('P0: a entrada não muda', (lista, rl) == ent)
+        deriv = [x for x in manifesto(pasta) if x['parte'].startswith('P0 leitura')]
+        confere('P0: várias partes, cada uma no manifesto com o SHA-256', len(deriv) >= 5
+                and all(len(x['sha256']) == 64 for x in deriv), [x['parte'] for x in deriv])
+        zips = [os.path.join(a, n) for a, _d, ns in os.walk(os.path.join(pasta, 'derivados')) for n in ns]
+        bd = [z for z in zips if 'BDMEP' in z]
+        confere('P0: o ZIP do BDMEP foi dividido em 3', len(bd) == 3, zips)
+        estacoes = []
+        for z in bd:
+            with zipfile.ZipFile(z) as f:
+                estacoes.append({n.split('_')[1] for n in f.namelist() if n.startswith('dados_') and '_D_' in n})
+        confere('P0: cada estação do BDMEP numa parte só', not (estacoes[0] & estacoes[1] or estacoes[0] & estacoes[2]
+                                                                or estacoes[1] & estacoes[2]), estacoes)
+        # retomada: roda de novo e nada é refeito
+        n = len(manifesto(pasta))
+        chamadas = []
+        real = REF.montar
+        REF.montar = lambda *a, **k: (chamadas.append(1), real(*a, **k))[1]
+        try:
+            de_novo = PG.p0(lista, raiz, rl, T.REGRAS, pasta, partes_bdmep=3, partes_automáticas=2)
+        finally:
+            REF.montar = real
+        confere('P0 retomada: nenhuma parte relida e nada novo no manifesto', not chamadas and len(manifesto(pasta)) == n,
+                (len(chamadas), len(manifesto(pasta)) - n))
+        confere('P0 retomada: a mesma saída', not TV.diferenca(sem_avisos(TV.em_linhas(obt)), sem_avisos(TV.em_linhas(de_novo))))
+        # uma saída estragada é refeita
+        alvo = next(x for x in manifesto(pasta) if x['parte'].startswith('P0 leitura'))
+        with open(os.path.join(pasta, alvo['arquivo']), 'ab') as f:
+            f.write(b'x')
+        PG.p0(lista, raiz, rl, T.REGRAS, pasta, partes_bdmep=3, partes_automáticas=2)
+        confere('P0: saída com SHA-256 errado é refeita', len(manifesto(pasta)) == n + 1
+                and manifesto(pasta)[-1]['parte'] == alvo['parte'], manifesto(pasta)[n:])
+        # mudou o código: tudo refeito
+        real_cod = PG.codigo_sha
+        PG.codigo_sha = lambda: 'outro código'
+        try:
+            PG.p0(lista, raiz, rl, T.REGRAS, pasta, partes_bdmep=3, partes_automáticas=2)
+        finally:
+            PG.codigo_sha = real_cod
+        confere('P0: código diferente refaz as partes', len(manifesto(pasta)) >= n + 1 + len(deriv), len(manifesto(pasta)) - n)
+        # arquivo original mudado: para
+        with open(os.path.join(raiz, lista[0]['arquivo']), 'ab') as f:
+            f.write(b'x')
+        try:
+            PG.p0(lista, raiz, rl, T.REGRAS, pasta, partes_bdmep=3, partes_automáticas=2)
+            confere('P0: arquivo original com SHA-256 errado para', False, 'sem erro')
+        except REF.ErroSHA256:
+            confere('P0: arquivo original com SHA-256 errado para', True)
+    finally:
+        shutil.rmtree(raiz)
+        shutil.rmtree(pasta)
+
+
+# ---------------------------------------------------------------------------------------------- P1 a P8
+def leitura_e_extras():
+    ent = TF.base()
+    ev = TF.volume(ent)
+    leitura = {'cadastro': ev['cadastro'], 'séries': ev['séries'], 'vento': ev.get('vento'),
+               'janela_das_automáticas': ev.get('janela_das_automáticas')}
+    extras = {k: v for k, v in ev.items() if k not in leitura}
+    return leitura, extras, ev
+
+
+def camadas_de(leitura):
+    """{(rede, estação): camada}: GHCN-Daily 'B' e o resto 'A' (como a tabela, nos casos do teste)."""
+    return {(c['rede'], c['estação']): 'B' if c['rede'] == 'GHCN-Daily' else 'A' for c in leitura['cadastro']}
+
+
+def entrada(fonte):
+    return {'fonte': fonte, 'situação': 'entra', 'regiões_fora': [], 'climas_fora': []}
+
+
+def aprova_tudo(leitura):
+    """A decisão das camadas que aprova toda fonte de camada B em toda parte (as séries ficam as mesmas)."""
+    b = sorted({k[:2] for k in leitura['séries'] if k[0] == 'GHCN-Daily'})
+    variáveis = sorted({k[2] for k in leitura['séries'] if k[0] == 'GHCN-Daily'})
+    for c in leitura['cadastro']:
+        c['região'] = c.get('região') or 'Sul'
+    return {'decisão': [{'variável': v, 'situação': 'uma só aprovada', 'entram': [entrada('GHCN-Daily · B')]}
+                        for v in variáveis], 'climas': {x: 'Cfa' for x in b}}
+
+
+def rodar(leitura, extras, regras, pasta, **kw):
+    saida = io.StringIO()
+    with contextlib.redirect_stdout(saida):
+        r = PG.depois_da_leitura(leitura, extras, regras, pasta, **kw)
+    return r, saida.getvalue()
+
+
+def t_p1_a_p8():
+    leitura, extras, ev = leitura_e_extras()
+    inteira = V.fase1(copy.deepcopy(ev), TF.REGRAS, completa=True)
+    confere('gabarito: o encadeamento completa', inteira['estado'] == 'completo', inteira['parada'])
+    extras = dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura))
+    pasta = tempfile.mkdtemp(prefix='fase1_')
+    nomes = sorted({c['nome'] for c in TF.REGRAS['concorrentes']} - {'referência'})
+    obrig = {v: tuple(c['nome'] for c in TF.REGRAS['concorrentes'] if c['variável'] == v and c['nome'] != 'referência')
+             for v in {c['variável'] for c in TF.REGRAS['concorrentes']}}
+    real, sem_cod = PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO
+    try:
+        # com a lista do protocolo, a P8 para e diz o que falta; a P7c roda
+        r, texto = rodar(leitura, extras, TF.REGRAS, pasta)
+        confere('P8: para quando falta concorrente do protocolo', r['quadros'] == {} and
+                any('falta' in p and 'krigagem' in p for p in r['paradas']), r['paradas'])
+        confere('P7: variável com concorrente faltando não é calculada nem gravada (antes de qualquer resultado)',
+                not any(x['parte'].startswith('P7') for x in manifesto(pasta)), [x['parte'] for x in manifesto(pasta)])
+        confere('P7: a parada diz o que falta', any('falta' in p for p in r['paradas']))
+        confere('nada de RMSE nem de erros na tela', 'RMSE' not in texto and 'erro' not in texto.lower().replace('erros de fora', ''),
+                texto)
+        # com a lista trocada só no teste, a P8 dá o mesmo quadro do encadeamento inteiro
+        PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO = obrig, {}
+        n = len(manifesto(pasta))
+        r, _t = rodar(leitura, extras, TF.REGRAS, pasta)
+        esperado = inteira['etapas']['decidir']
+        obtido = [x for q in r['quadros'].values() for x in q]
+        chave = lambda x: (x['variável'], x.get('concorrente', ''))                    # noqa: E731
+        confere('P8 = DEC.decidir do encadeamento inteiro', sorted(obtido, key=chave) == sorted(esperado, key=chave),
+                (obtido[:2], esperado[:2], r['paradas']))
+        novas = manifesto(pasta)[n:]
+        confere('com todos os concorrentes, a P7 roda e a P1-P6 não é refeita',
+                any(x['parte'].startswith('P7') for x in novas) and not any(x['parte'] == 'P1-P6' for x in novas),
+                [x['parte'] for x in novas])
+        n2 = len(manifesto(pasta))
+        rodar(leitura, extras, TF.REGRAS, pasta)
+        confere('retomada: nada é refeito', len(manifesto(pasta)) == n2, manifesto(pasta)[n2:])
+        confere('sem paradas', not r['paradas'], r['paradas'])
+        confere('sem sobra de nome de concorrente', all(q for q in r['quadros'].values()), nomes)
+        # radiação solar para (Angström sem código)
+        PG.SEM_CÓDIGO = sem_cod
+        confere('radiação solar tem parada própria', 'radiação solar' in sem_cod and 'Angström' in sem_cod['radiação solar'])
+        # sem 'concorrentes' nas regras: para na P7
+        rg = {k: v for k, v in TF.REGRAS.items() if k != 'concorrentes'}
+        r, _t = rodar(leitura, extras, rg, pasta)
+        confere('sem as listas de concorrentes, para antes da P7', r['parou_em'] == 'P7' and 'concorrentes' in r['paradas'][0],
+                r)
+    finally:
+        PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO = real, sem_cod
+        shutil.rmtree(pasta)
+
+
+def t_paradas():
+    leitura, extras, ev = leitura_e_extras()
+    aprovadas = aprova_tudo(leitura)
+    camadas = camadas_de(leitura)
+    extras = dict(extras, camada_da_estação=camadas)
+    pasta = tempfile.mkdtemp(prefix='fase1_')
+    try:
+        # camada B presente e sem o teste das camadas: para antes da P1
+        g = next(k for k in leitura['séries'] if k[2] == 'precipitação')
+        cad_g = next(c for c in leitura['cadastro'] if c['estação'] == g[1])
+        l2 = dict(leitura)
+        l2['cadastro'] = leitura['cadastro'] + [dict(cad_g, rede='GHCN-Daily', estação='Z9', latitude=cad_g['latitude'] + 0.3)]
+        l2['séries'] = dict(leitura['séries'])
+        l2['séries'][('GHCN-Daily', 'Z9', 'precipitação')] = leitura['séries'][g]
+        e2 = dict(extras)
+        e2['srtm'] = dict(extras['srtm'], **{})
+        e2['srtm'][('GHCN-Daily', 'Z9')] = 100.0
+        e2['camada_da_estação'] = camadas | {('GHCN-Daily', 'Z9'): 'B'}
+        e2['coordenadas'] = list(extras['coordenadas']) + [{'estação': 'Z9', 'rede': 'GHCN-Daily', 'dentro_do_brasil': True,
+                                                            'distância_à_divisa_km': 0.0}]
+        r, _t = rodar(l2, e2, TF.REGRAS, pasta)
+        confere('camada B sem o teste: para antes da P1 (E1-A, E4-A)', r['parou_em'] == 'camadas' and 'E1-A' in r['paradas'][0],
+                r)
+        # com a decisão das camadas: fonte que não entra sai antes da P1; a saída é a de sem ela
+        e3 = dict(e2, camadas={'decisão': [{'variável': 'precipitação', 'situação': 'nenhuma', 'entram': []}], 'climas': {}})
+        r, _t = rodar(l2, e3, {k: v for k, v in TF.REGRAS.items() if k != 'concorrentes'}, pasta)
+        confere('com a decisão das camadas, roda a P1-P6 e para nas listas', r['parou_em'] == 'P7', r)
+        fase = PG.carrega(pasta, 'P1-P6')
+        confere('a fonte recusada não entra', not any(k[0] == 'GHCN-Daily' for k in fase['limpo']), sorted(fase['limpo'])[:3])
+        confere('e fica listada para o REPROVADOS', fase['pelas_camadas'] == [{'rede': 'GHCN-Daily', 'estação': k[1],
+                'variável': k[2], 'fonte': 'GHCN-Daily · B'} for k in sorted(l2['séries']) if k[0] == 'GHCN-Daily'],
+                fase['pelas_camadas'])
+        for c in l2['cadastro']:
+            c['região'] = c.get('região') or 'Sul'
+        entra = {'variável': 'precipitação', 'situação': 'uma só aprovada',
+                 'entram': [{'fonte': 'GHCN-Daily', 'situação': 'entra', 'regiões_fora': [], 'climas_fora': []}]}
+        climas = {k[:2]: 'Cfa' for k in l2['séries'] if k[0] == 'GHCN-Daily'}
+        entra = dict(entra, entram=[entrada('GHCN-Daily · B')])
+        e4 = dict(e2, camadas={'decisão': [entra], 'climas': climas})
+        r, _t = rodar(l2, e4, {k: v for k, v in TF.REGRAS.items() if k != 'concorrentes'}, pasta)
+        fase = PG.carrega(pasta, 'P1-P6')
+        confere('a fonte aprovada entra', any(k[0] == 'Z9' or k[1] == 'Z9' for k in fase['limpo']) or
+                any(k[1] == 'Z9' for k in fase['etapas']['deslocamento']['séries']), r['paradas'])
+        e5 = dict(e2, camadas={'decisão': [entra], 'climas': {}})
+        r, _t = rodar(l2, e5, TF.REGRAS, pasta)
+        confere('fonte aprovada sem o clima da estação: para', r['parou_em'] == 'camadas' and 'clima' in r['paradas'][0], r)
+        # sem o srtm: a parada do encadeamento vem na saída e nada é gravado para a P1-P6
+        pasta2 = tempfile.mkdtemp(prefix='fase1_')
+        try:
+            r, _t = rodar(leitura, {k: v for k, v in dict(extras, camadas=aprovadas).items() if k != 'srtm'}, TF.REGRAS,
+                          pasta2)
+            confere('parada do encadeamento sai na resposta', r['parou_em'] == 'P1-P6' and 'srtm' in r['paradas'][0], r)
+            confere('parada não é gravada como parte feita', not os.path.exists(os.path.join(pasta2, PG.MANIFESTO))
+                    or not any(x['parte'] == 'P1-P6' for x in manifesto(pasta2)))
+        finally:
+            shutil.rmtree(pasta2)
+    finally:
+        shutil.rmtree(pasta)
+
+
+def t_fontes():
+    """As fontes do teste das camadas são rede × camada (D39 l.737): GHCN-Daily B, Hidroweb B e Hidroweb C; as telemétricas
+    B e C ficam para a gravação de 2026."""
+    leitura, extras, ev = leitura_e_extras()
+    aprova_tudo(leitura)                                                            # só para preencher as regiões
+    g = next(k for k in leitura['séries'] if k[2] == 'precipitação' and k[0] != 'GHCN-Daily')
+    cad_g = next(c for c in leitura['cadastro'] if c['estação'] == g[1])
+    novas = [('ANA convencional', 'Z8', 'B'), ('ANA convencional', 'Z7', 'C'), ('ANA telemétrica', 'Z6', 'B'),
+             ('ANA convencional', 'Z5', 'A')]
+    l2 = dict(leitura, cadastro=list(leitura['cadastro']), séries=dict(leitura['séries']))
+    for rede, cod, _cam in novas:
+        l2['cadastro'].append(dict(cad_g, rede=rede, estação=cod))
+        l2['séries'][(rede, cod, 'precipitação')] = leitura['séries'][g]
+    camada = camadas_de(l2) | {(r, c): m for r, c, m in novas}
+
+    def resultado(decisão, mapa=None):
+        x = PG._camadas(copy.deepcopy(l2), dict({'camada_da_estação': camada if mapa is None else mapa},
+                                                 **({'camadas': decisão} if decisão else {})))
+        return x.motivo if isinstance(x, PG._Parada) else x
+    b_de_ghcn = aprova_tudo(copy.deepcopy(leitura))
+    r = resultado(None)
+    confere('Hidroweb B e C sem decisão: para', isinstance(r, str) and 'E1-A' in r, r)
+    climas = b_de_ghcn['climas'] | {('ANA convencional', 'Z8'): 'Cfa', ('ANA convencional', 'Z7'): 'Cfa'}
+    decisão = {'decisão': [{'variável': 'precipitação', 'situação': 'entram juntas',
+                            'entram': [entrada('GHCN-Daily · B'), entrada('ANA convencional · B')]}], 'climas': climas}
+    r = resultado(decisão)
+    confere('com a decisão, devolve a leitura', not isinstance(r, str), r)
+    lei, fora = r
+    ficam = {k[1] for k in lei['séries']}
+    confere('Hidroweb A e B aprovada ficam; C recusada e telemétrica B saem',
+            {'Z5', 'Z8'} <= ficam and not {'Z7', 'Z6'} & ficam, sorted(ficam)[-8:])
+    confere('e as que saem ficam listadas com a fonte', sorted((x['estação'], x['fonte']) for x in fora)
+            == [('Z6', 'ANA telemétrica · B'), ('Z7', 'ANA convencional · C')], fora)
+    confere('e saem do cadastro', not {'Z7', 'Z6'} & {c['estação'] for c in lei['cadastro']})
+    r = resultado(decisão, {k: v for k, v in camada.items() if k != ('ANA convencional', 'Z5')})
+    confere('estação sem camada: para', isinstance(r, str) and 'camada' in r and 'Z5' in r, r)
+    r = resultado(decisão, camada | {('ANA convencional', 'Z5'): 'FORA'})
+    confere('camada FORA em estação que não é de teste: para', isinstance(r, str) and 'FORA' in r, r)
+    r = resultado({'decisão': [], 'climas': climas})
+    confere('variável de fonte B sem decisão: para', isinstance(r, str) and 'precipitação' in r, r)
+    r = resultado({'decisão': [{'variável': 'precipitação', 'situação': 'uma só aprovada',
+                                'entram': [entrada('Hidroweb')]}], 'climas': climas})
+    confere('nome de fonte desconhecido na decisão: para', isinstance(r, str) and 'Hidroweb' in r, r)
+    r = PG._camadas(copy.deepcopy(leitura), {})
+    confere('sem a camada de cada estação: para', isinstance(r, PG._Parada) and 'camada_da_estação' in r.motivo)
+
+
+def t_lista_e_chaves():
+    """A lista de obrigatórios (GR-1), a MS-1 e a retomada quando muda uma covariável."""
+    esperada = {'precipitação': ('krigagem', 'anomalia', 'duas etapas', 'satélite'),
+                'temperatura máxima do ar': ('krigagem', 'anomalia', 'gradiente'),
+                'temperatura mínima do ar': ('krigagem', 'anomalia', 'gradiente', 'ADW com altitude'),
+                'umidade relativa do ar': ('krigagem', 'anomalia', 'gradiente'),
+                'velocidade do vento a 2 m': ('krigagem', 'anomalia', 'gradiente'),
+                'radiação solar': ('krigagem', 'anomalia', 'gradiente')}
+    confere('concorrentes obrigatórios por variável (GR-1 nas cinco variáveis do ar)', PG.OBRIGATÓRIOS == esperada,
+            PG.OBRIGATÓRIOS)
+    leitura, extras, ev = leitura_e_extras()
+    extras = dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura))
+    P = 'precipitação'
+    cand = {'variável': P, 'modelo': 'exponencial', 'vizinhas': 8, 'covariáveis': ('altitude', 'ERA5-Land')}
+    regras = copy.deepcopy(TF.REGRAS)
+    regras['krigagem'] = copy.deepcopy(RG.regras()['krigagem'])
+    base = [c for c in regras['concorrentes'] if c['variável'] == P]
+    regras['concorrentes'] = base + [{'variável': P, 'nome': 'krigagem', 'método': 'krigagem', 'candidatos': [cand]}]
+    dias = sorted({int(d) for s in leitura['séries'].values() for d in s.dia.tolist()})
+    cov = {'ERA5-Land': {c['estação']: CP.Serie(np.array(dias, np.int32), np.random.default_rng(i).normal(3, 1, len(dias)),
+                                                np.zeros(len(dias), np.int16), np.zeros(len(dias), np.int16))
+                         for i, c in enumerate(leitura['cadastro'])}}
+    real, sem = PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO
+    pasta = tempfile.mkdtemp(prefix='fase1_')
+    try:
+        PG.OBRIGATÓRIOS = {P: tuple(c['nome'] for c in regras['concorrentes'] if c['nome'] != 'referência')}
+        r, _t = rodar(leitura, extras, regras, pasta)
+        confere('krigagem sem as covariáveis: para antes da P7 da precipitação', any('covariaveis' in p for p in r['paradas'])
+                and not any(x['parte'].startswith('P7 precipitação') for x in manifesto(pasta)), r['paradas'])
+        for vazia in ({}, {'CHIRPS': {}}, {'ERA5-Land': {}}):
+            r, _t = rodar(leitura, dict(extras, covariaveis_estacao=vazia), regras, pasta)
+            confere(f'covariável sem dado {vazia}: para antes da P7 da precipitação', P not in r['quadros']
+                    and any(P in p and 'covariável' in p for p in r['paradas'])
+                    and not any(x['parte'].startswith('P7 precipitação') for x in manifesto(pasta)), r['paradas'])
+        r, _t = rodar(leitura, dict(extras, covariaveis_estacao=cov), regras, pasta)
+        confere('com as covariáveis, P7 e P8 da precipitação', P in r['quadros'], r['paradas'])
+        so_p = PG.OBRIGATÓRIOS
+        PG.OBRIGATÓRIOS = dict(so_p, **{'temperatura máxima do ar': ('krigagem',)})
+        r, _t = rodar(leitura, dict(extras, covariaveis_estacao=cov), regras, pasta)
+        PG.OBRIGATÓRIOS = so_p
+        confere('variável obrigatória sem nenhum concorrente nas regras também é avisada',
+                any(p.startswith('temperatura máxima do ar') and 'falta' in p for p in r['paradas']), r['paradas'])
+        n = len(manifesto(pasta))
+        cov2 = {'ERA5-Land': {st: s._replace(valor=s.valor * 1.5 + np.arange(len(s.valor)) % 3)
+                              for st, s in cov['ERA5-Land'].items()}}
+        rodar(leitura, dict(extras, covariaveis_estacao=cov2), regras, pasta)
+        novas = [x['parte'] for x in manifesto(pasta)[n:]]
+        confere('mudou a covariável: a P7 da krigagem e a P8 são refeitas', any('krigagem' in x for x in novas)
+                and any(x.startswith('P8 precipitação') for x in novas), novas)
+        sat = regras['concorrentes'] + [dict(base[-1], nome='satélite')]
+        PG.OBRIGATÓRIOS = {P: tuple(c['nome'] for c in sat if c['nome'] != 'referência')}
+        r, _t = rodar(leitura, dict(extras, covariaveis_estacao=cov), dict(regras, concorrentes=sat), pasta)
+        confere("satélite sem regras['decisão']['satélite'] (MS-1): a precipitação para", P not in r['quadros']
+                and any('MS-1' in p for p in r['paradas']), r['paradas'])
+    finally:
+        PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO = real, sem
+        shutil.rmtree(pasta)
+
+
+def t_nao_lido_derivado():
+    raiz, lista, rl = arquivos_grandes()
+    pasta = tempfile.mkdtemp(prefix='fase1_')
+    real = LV.juntar
+    try:
+        def juntar(partes, regras=None):
+            out = real(partes, regras)
+            out['não_lidos'] = out['não_lidos'] + [{'arquivo': os.path.join(pasta, 'derivados/x/g0.zip'),
+                                                    'rede': 'INMET convencionais', 'motivo': 'teste'}]
+            return out
+        LV.juntar = juntar
+        try:
+            PG.p0(lista, raiz, rl, T.REGRAS, pasta, partes_bdmep=3, partes_automáticas=2)
+            confere('ZIP derivado não lido para a rodada', False, 'sem erro')
+        except ValueError as e:
+            confere('ZIP derivado não lido para a rodada', 'derivado' in str(e), e)
+    finally:
+        LV.juntar = real
+        shutil.rmtree(raiz)
+        shutil.rmtree(pasta)
+
+
+def t_fase1_ate_dobras():
+    ent = TF.base()
+    a = V.fase1(TF.volume(ent), TF.REGRAS, completa=True)
+    b = V.fase1(TF.volume(ent), TF.REGRAS, completa=True, até_dobras=True)
+    confere('até_dobras: para depois das dobras', b['estado'] == 'dobras' and 'validação' not in b['etapas'], b['estado'])
+    confere('até_dobras: as mesmas dobras e séries', a['etapas']['dobras'] == b['etapas']['dobras']
+            and set(b['limpo']) == set(a['séries_da_grade']) | {k for k in b['limpo'] if k[1] not in a['etapas']['dobras']['grupo']})
+    confere('até_dobras: devolve o cadastro e os marcados', b.get('cadastro') and 'marcados' in b)
+
+
+for t in (t_p0, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_nao_lido_derivado):
+    try:
+        t()
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        FALHAS.append(t.__name__)
+        print('FALHOU (exceção) em', t.__name__, repr(e))
+        traceback.print_exc()
+print(f'{len(OK)} conferências ok, {len(FALHAS)} falhas')
+sys.exit(1 if FALHAS else 0)

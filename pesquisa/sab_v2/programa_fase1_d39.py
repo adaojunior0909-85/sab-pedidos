@@ -1,0 +1,423 @@
+"""Programa da fase 1 do D39: roda as partes P0 a P8 do pesquisa/resultados_d39/ROTEIRO_FASE1_D39.md com as peças já gravadas,
+grava cada parte com o SHA-256 no MANIFESTO_FASE1.csv, retoma de onde parou e para nas paradas do protocolo.
+
+[23/12/2026] "Pode" do responsável de 23/12/2026 04:46:11 UTC ("Programa da fase 1"): "escrever o programa que roda as partes
+P0 a P8 do ROTEIRO_FASE1_D39.md, com o manifesto com SHA-256 e a retomada, a divisão do ZIP do BDMEP e o passo final das
+automáticas (31/12 e 01/01), usando as peças já gravadas e parando nas paradas do protocolo; as camadas B e C vêm antes da
+escolha do método (E1-A), e o controle, a DS-1 e a homogeneidade são refeitos com as fontes aprovadas (E4-A). O programa só
+mostra os erros de fora (P7c) e só roda a decisão (P8) de uma variável com todos os concorrentes que o protocolo manda para
+ela; se faltar algum, para. Tirar um concorrente pede emenda minha, antes de qualquer resultado. Criar a tarefa na fila e rodar
+pedem outro "pode" meu." Escrito depois do teste pesquisa/sab_v2/teste_programa_fase1_d39.py (rodado antes contra o módulo vazio).
+
+Partes (nomes no manifesto):
+  P0 leitura ...: a lista congelada dividida por estação (BDMEP e automáticas em ZIPs derivados, uma estação inteira em cada
+                  parte, o que já fecha os dias 31/12 e 01/01 dentro da própria leitura) e pelo leitura_volume_d39.dividir;
+  P1-P6:          encadeamento_volume_d39.fase1(completa=True, até_dobras=True), numa parte só;
+  P7 ...:         validação cruzada por variável, concorrente e modo ('blocos' e 'uma estação'), com o cv_volume_d39 ou o
+                  krigagem_d39; só numa variável com todos os concorrentes; grava o erro de fora (P7c) e a escolha dos
+                  candidatos; o erro de dentro não é gravado;
+  P8 ...:         decidir_volume_d39.decidir, por variável, só com todos os concorrentes do protocolo.
+
+Paradas: estação sem camada; fonte de camada B ou C sem a decisão do teste das camadas (E1-A; o cálculo das métricas não
+tem código); parada do encadeamento (OD-2, altitude, guardada e outras); regras sem 'concorrentes'; variável sem um passo do
+protocolo com código (SEM_CÓDIGO); concorrente do protocolo ou covariável faltando, antes de qualquer erro da variável
+(OBRIGATÓRIOS); satélite sem a MS-1 nas regras; arquivo da lista com SHA-256 diferente ou ZIP derivado que o leitor não leu.
+
+Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela exceção de 23/12; para a revisão):
+  ⚠ a divisão é por estação, e não por ano: a saída é a da leitura inteira, e o passo final das automáticas não é preciso
+    [decidido pela recomendação];
+  ⚠ fontes do teste das camadas (D39 l.737): rede × camada: GHCN-Daily B, ANA convencional (Hidroweb) B e C, com os nomes
+    'GHCN-Daily · B', 'ANA convencional · B' e 'ANA convencional · C'; as telemétricas B e C ficam para a gravação de 2026 e
+    saem. A camada de cada estação vem de extras['camada_da_estação'] = {(rede, estação): 'A', 'B', 'C' ou 'FORA' (só nas
+    estações de teste)}, montada pela tabela CAMADAS_D39; a decisão, de extras['camadas'] = {'decisão': a saída 'juntas' do
+    camadas_d39.decidir_juntas, 'climas': {(rede, estação): clima}};
+  ⚠ concorrentes obrigatórios (D39 §3, passo 5; LC-1; DT-1; IN-8/PS-1; GR-1): krigagem e anomalia nas seis; gradiente nas
+    cinco variáveis do ar; ADW com altitude na mínima; duas etapas e satélite na precipitação. Os nomes em
+    regras['concorrentes'] têm de ser estes [os nomes, decidido pela recomendação];
+  ⚠ um CSV ruim num ZIP do BDMEP ou das automáticas para a rodada (a leitura inteira poria o ZIP em 'não_lidos' e seguiria);
+  ⚠ radiação solar sem P7 e P8 até o Angström (AN-6) e o controle da insolação das convencionais (BI-1, OQ-1) terem código;
+  ⚠ a leitura das séries curtas (5-1, CT-1) é só leitura e ainda não tem código: não para a rodada;
+  ⚠ o "código" do manifesto é o SHA-256 dos módulos .py do D39 (sem os testes), no lugar do commit;
+  ⚠ a P1-P6 é uma parte só: se cair no meio dela, é refeita inteira.
+Só a biblioteca padrão, numpy e os módulos do D39. Sem Earth Engine e sem rede. Grava só na pasta dada.
+"""
+import csv
+import fnmatch
+import hashlib
+import os
+import pickle
+import resource
+import time
+import zipfile
+from datetime import datetime, timezone
+
+import numpy as np
+
+import camadas_d39 as CAM
+import cv_volume_d39 as CV
+import decidir_volume_d39 as DEC
+import encadeamento_volume_d39 as V
+import krigagem_d39 as KR
+import leitura_d39 as REF
+import leitura_volume_d39 as LV
+
+P, TX, TN = 'precipitação', 'temperatura máxima do ar', 'temperatura mínima do ar'
+UR, VT, RS = 'umidade relativa do ar', 'velocidade do vento a 2 m', 'radiação solar'
+MANIFESTO = 'MANIFESTO_FASE1.csv'
+COLUNAS = ('parte', 'chave', 'arquivo', 'sha256', 'segundos', 'pico_MB', 'quando')
+FONTES_DAS_CAMADAS = {('GHCN-Daily', 'B'): 'GHCN-Daily · B', ('ANA convencional', 'B'): 'ANA convencional · B',
+                      ('ANA convencional', 'C'): 'ANA convencional · C'}                  # D39 l.737
+SÓ_DEPOIS = ('ANA telemétrica',)                                  # camadas B e C: ficam para a gravação de 2026 (D39 l.737)
+OBRIGATÓRIOS = {P: ('krigagem', 'anomalia', 'duas etapas', 'satélite'),
+                TX: ('krigagem', 'anomalia', 'gradiente'),
+                TN: ('krigagem', 'anomalia', 'gradiente', 'ADW com altitude'),
+                UR: ('krigagem', 'anomalia', 'gradiente'), VT: ('krigagem', 'anomalia', 'gradiente'),
+                RS: ('krigagem', 'anomalia', 'gradiente')}
+SEM_CÓDIGO = {RS: 'o Angström (AN-6) e o controle da insolação das convencionais (BI-1, OQ-1) ainda não têm código'}
+MODOS = ('blocos', 'uma estação')
+
+
+class _Parada:
+    def __init__(self, motivo):
+        self.motivo = motivo
+
+
+# ------------------------------------------------------------------------------------------------ manifesto
+def codigo_sha():
+    """SHA-256 dos módulos do D39 (sem os testes)."""
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    h = hashlib.sha256()
+    for n in sorted(os.listdir(aqui)):
+        if n.endswith('.py') and not n.startswith('teste_'):
+            with open(os.path.join(aqui, n), 'rb') as f:
+                h.update(n.encode() + b'\0' + f.read() + b'\0')
+    return h.hexdigest()
+
+
+def _canon(x, h):
+    """Alimenta o hash com `x` numa forma que não depende da ordem de dicionários e conjuntos."""
+    if isinstance(x, dict):
+        h.update(b'{')
+        for k in sorted(x, key=repr):
+            _canon(k, h)
+            _canon(x[k], h)
+        h.update(b'}')
+    elif isinstance(x, (set, frozenset)):
+        h.update(b'<')
+        for v in sorted(x, key=repr):
+            _canon(v, h)
+        h.update(b'>')
+    elif isinstance(x, (list, tuple)):
+        h.update(b'[')
+        for v in x:
+            _canon(v, h)
+        h.update(b']')
+    elif isinstance(x, np.ndarray):
+        h.update(f'a{x.dtype.str}{x.shape}'.encode())
+        h.update(np.ascontiguousarray(x).tobytes() if x.dtype != object else repr(x.tolist()).encode())
+    else:
+        h.update(f'{type(x).__name__}:{x!r};'.encode())
+
+
+def chave(*partes):
+    h = hashlib.sha256(codigo_sha().encode())
+    for x in partes:
+        _canon(x, h)
+    return h.hexdigest()
+
+
+def _sha(caminho):
+    return REF.sha256_arquivo(caminho)
+
+
+def _ultima(pasta, nome):
+    cam = os.path.join(pasta, MANIFESTO)
+    if not os.path.exists(cam):
+        return None
+    with open(cam, encoding='utf-8', newline='') as f:
+        linhas = [x for x in csv.DictReader(f) if x['parte'] == nome]
+    return linhas[-1] if linhas else None
+
+
+def _conferido(pasta, linha):
+    cam = os.path.join(pasta, linha['arquivo'])
+    return os.path.exists(cam) and _sha(cam) == linha['sha256']
+
+
+def carrega(pasta, nome):
+    """A saída gravada de uma parte, depois de conferida pelo SHA-256."""
+    linha = _ultima(pasta, nome)
+    if linha is None or not _conferido(pasta, linha):
+        raise ValueError(f'parte {nome}: não está gravada ou o SHA-256 não bate')
+    with open(os.path.join(pasta, linha['arquivo']), 'rb') as f:
+        return pickle.load(f)
+
+
+def parte(pasta, nome, chave_, fazer):
+    """Pula a parte que está no manifesto com a mesma chave e o SHA-256 certo; senão, faz, grava num nome temporário, depois no
+    final, e acrescenta a linha. Uma parada não é gravada."""
+    linha = _ultima(pasta, nome)
+    if linha is not None and linha['chave'] == chave_ and _conferido(pasta, linha):
+        print(f'{nome}: já feita', flush=True)
+        return carrega(pasta, nome)
+    t = time.time()
+    saida = fazer()
+    if isinstance(saida, _Parada):
+        return saida
+    arquivo = 'partes/' + ''.join(c if c.isalnum() else '_' for c in nome) + '_' + chave_[:12] + '.pkl'
+    cam = os.path.join(pasta, arquivo)
+    os.makedirs(os.path.dirname(cam), exist_ok=True)
+    with open(cam + '.parcial', 'wb') as f:
+        pickle.dump(saida, f, protocol=pickle.HIGHEST_PROTOCOL)
+    os.replace(cam + '.parcial', cam)
+    man = os.path.join(pasta, MANIFESTO)
+    novo = not os.path.exists(man)
+    with open(man, 'a', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, COLUNAS)
+        if novo:
+            w.writeheader()
+        w.writerow({'parte': nome, 'chave': chave_, 'arquivo': arquivo, 'sha256': _sha(cam),
+                    'segundos': round(time.time() - t, 1),
+                    'pico_MB': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024,
+                    'quando': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
+    print(f'{nome}: feita', flush=True)
+    return saida
+
+
+# ------------------------------------------------------------------------------------------------ P0
+def _estacao_bdmep(nome, dados):
+    if not fnmatch.fnmatch(os.path.basename(nome).lower(), REF._PADRAO_BDMEP.lower()):
+        return None
+    return REF._bdmep_csv(nome, dados.decode('latin1'))[0]
+
+
+def _estacao_automática(nome, dados):
+    return REF._auto_csv(nome, dados.decode('latin1'))[0]
+
+
+def _divide_por_estação(linhas, raiz, pasta, n, estação_de, rótulo):
+    """Os ZIPs de `linhas` viram, para cada um de até n grupos de estações, um ZIP derivado por ZIP original, com os mesmos
+    membros e bytes, na mesma ordem. Todo CSV é lido antes: um arquivo ruim para a rodada."""
+    índice = []                                                                       # (linha, membro, estação ou None)
+    for i, l in enumerate(linhas):
+        with zipfile.ZipFile(os.path.join(raiz, l['arquivo'])) as z:
+            nomes = [x for x in sorted(z.namelist()) if x.lower().endswith('.csv')]
+            if not nomes:
+                raise REF.FormatoInesperado(f'{l["arquivo"]}: ZIP sem CSV')
+            índice += [(i, x, estação_de(x, z.read(x))) for x in nomes]
+    estações = sorted({e for _i, _x, e in índice if e is not None})
+    n = max(1, min(n, len(estações)))
+    tam = -(-len(estações) // n) or 1
+    grupo = {e: k // tam for k, e in enumerate(estações)}
+    grupos = [[] for _ in range(max(grupo.values(), default=0) + 1)]
+    for i, l in enumerate(linhas):
+        for g in range(len(grupos)):
+            membros = [x for j, x, e in índice if j == i and grupo.get(e, 0) == g]
+            if not membros:
+                continue
+            destino = os.path.abspath(os.path.join(pasta, 'derivados', f'{rótulo}_{l["sha256"][:16]}_{i}', f'g{g}.zip'))
+            os.makedirs(os.path.dirname(destino), exist_ok=True)
+            with zipfile.ZipFile(os.path.join(raiz, l['arquivo'])) as z, zipfile.ZipFile(destino, 'w') as s:
+                for x in membros:
+                    info = zipfile.ZipInfo(x, date_time=(1980, 1, 1, 0, 0, 0))
+                    info.compress_type = zipfile.ZIP_DEFLATED
+                    s.writestr(info, z.read(x))
+            grupos[g].append(dict(l, arquivo=destino, sha256=_sha(destino), bytes=str(os.path.getsize(destino))))
+    return [x for x in grupos if x]
+
+
+def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_automáticas=27):
+    """A saída do leitura_volume_d39.ler, parte por parte gravada e retomável, com o BDMEP e as automáticas divididos por
+    estação. Todo arquivo da lista é conferido pelo SHA-256 a cada rodada; arquivo que diverge para (ErroSHA256)."""
+    nomes = (regras_leitura or {}).get('nome_da_rede') or {}
+    conferir = [(l['arquivo'], os.path.join(raiz, l['arquivo']), l['sha256']) for l in lista
+                if l['rede'] in REF.LEITORES and l['rede'] in nomes]
+    conferir += [(x['caminho'], x['caminho'], x['sha256'])
+                 for x in ((regras_leitura or {}).get('cadastros_fora_da_lista') or {}).values()]
+    for arquivo, cam, esperado in conferir:
+        if not os.path.isfile(cam) or _sha(cam) != str(esperado).strip().lower():
+            raise REF.ErroSHA256(f'{arquivo}: ausente ou com SHA-256 diferente do da lista')
+    repetidas = REF.repetidas_do_ghcnd(lista, raiz, regras_leitura)
+
+    def leitor(l):
+        return REF.LEITORES.get(l['rede']) if l['rede'] in nomes else None
+    bd = [l for l in lista if leitor(l) == 'inmet_convencional']
+    auto = [l for l in lista if leitor(l) == 'inmet_automatica']
+    resto = [l for l in lista if leitor(l) not in ('inmet_convencional', 'inmet_automatica')]
+    trabalhos = []
+    if bd:
+        g = _divide_por_estação(bd, raiz, pasta, partes_bdmep, _estacao_bdmep, 'BDMEP')
+        trabalhos += [(f'P0 leitura BDMEP {k + 1}', x) for k, x in enumerate(g)]
+    if auto:
+        g = _divide_por_estação(auto, raiz, pasta, partes_automáticas, _estacao_automática, 'automaticas')
+        trabalhos += [(f'P0 leitura automaticas {k + 1}', x) for k, x in enumerate(g)]
+    trabalhos += [(f'P0 leitura outras {k + 1}', x) for k, x in enumerate(LV.dividir(resto) if resto else [])]
+
+    partes = []
+    for nome, linhas in trabalhos or [('P0 leitura outras 1', [])]:
+        sem_pasta = [dict(l, arquivo=os.path.basename(os.path.dirname(l['arquivo'])) + '/' + os.path.basename(l['arquivo']))
+                     if os.path.isabs(l['arquivo']) else l for l in linhas]
+        k = chave('P0', sem_pasta, regras_leitura, regras, repetidas)
+        partes.append(parte(pasta, nome, k, lambda linhas=linhas: LV._le_parte(
+            (linhas, raiz, regras_leitura, regras, 'parar', repetidas))))
+    out = LV.juntar(partes, regras)
+    soltos = [x for x in out['não_lidos'] if os.path.isabs(x['arquivo'])]
+    if soltos:
+        raise ValueError(f'ZIP derivado não lido pelo leitor (a estação sairia calada): {soltos[:3]}')
+    out['lidos'] = [{'arquivo': l['arquivo'], 'rede': l['rede'], 'sha256': l['sha256']}            # os originais, e não os derivados
+                    for l in bd + auto] + [x for x in out['lidos'] if not os.path.isabs(x['arquivo'])]
+    lugar = {}
+    for i, l in enumerate(lista):
+        lugar.setdefault((l['rede'], l['arquivo']), i)
+    for c in ('lidos', 'recusados', 'não_lidos'):                                           # a ordem do leitura_volume_d39.ler
+        out[c].sort(key=lambda x: (c == 'não_lidos' and x['rede'] in REF.LEITORES and x['rede'] in nomes,
+                                   lugar.get((x['rede'], x['arquivo']), len(lista))))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ P1 a P8
+def _camadas(leitura, extras, regras_teste=None):
+    """Tira as fontes das camadas B e C que o teste das camadas não aprovou (E1-A, E4-A): (leitura, pelas_camadas) ou _Parada."""
+    mapa = extras.get('camada_da_estação')
+    if mapa is None:
+        return _Parada("camadas: falta extras['camada_da_estação'] {(rede, estação): 'A', 'B', 'C'}, pela tabela das camadas")
+    rt = regras_teste or {}
+    códigos = {(r, str(e)) for r, e in rt.get('códigos', [])}
+    operadoras = {(r, str(o).strip()) for r, os_ in rt.get('operadoras', {}).items() for o in os_}
+    camada, teste = {}, set()
+    for c in leitura['cadastro']:
+        k = (c['rede'], str(c['estação']))
+        camada[k] = mapa.get((c['rede'], c['estação']), mapa.get(k))
+        if k in códigos or (c['rede'], str(c.get('operadora') or '').strip()) in operadoras:
+            teste.add(k)                                                     # o encadeamento tira antes de tudo
+    erradas = sorted(f'{r} {e}: {camada[(r, e)]}' for r, e in camada
+                     if (r, e) not in teste and camada[(r, e)] not in ('A', 'B', 'C'))
+    if erradas:
+        return _Parada(f'camadas: {len(erradas)} estação(ões) sem camada A, B ou C (FORA só nas de teste): {erradas[:5]}')
+    de_fora = {k for k, m in camada.items() if m in ('B', 'C') and k not in teste}
+    séries = {k: s for k, s in leitura['séries'].items() if (k[0], str(k[1])) not in de_fora}
+    região = {(c['rede'], str(c['estação'])): c.get('região') for c in leitura['cadastro']}
+    decisão = extras.get('camadas')
+    por_var = {x['variável']: {e['fonte']: e for e in x['entram']} for x in (decisão or {}).get('decisão', [])}
+    estranhas = sorted({f for x in por_var.values() for f in x} - set(FONTES_DAS_CAMADAS.values()))
+    if estranhas:
+        return _Parada(f'camadas: fonte desconhecida na decisão: {estranhas}')
+    fica, fora, precisa = {}, [], []
+    for k in sorted(k for k in leitura['séries'] if (k[0], str(k[1])) in de_fora):
+        rede, est, var = k
+        m = camada[(rede, str(est))]
+        if rede not in SÓ_DEPOIS:
+            fonte = FONTES_DAS_CAMADAS.get((rede, m))
+            if fonte is None:
+                return _Parada(f'camadas: a rede {rede} na camada {m} não é fonte do teste (D39 l.737)')
+            if decisão is None:
+                precisa.append((rede, est))
+                continue
+            if var not in por_var:
+                return _Parada(f'camadas: a decisão não traz a variável {var}, da fonte {fonte}')
+            entrada = por_var[var].get(fonte)
+            if entrada is not None:
+                clima = decisão['climas'].get((rede, est))
+                if clima is None or região.get((rede, str(est))) is None:
+                    return _Parada(f'camadas: falta o clima ou a região da estação {rede} {est}')
+                if CAM.entra_na_grade(entrada, região[(rede, str(est))], clima):
+                    fica[k] = leitura['séries'][k]
+                    continue
+        fora.append({'rede': rede, 'estação': est, 'variável': var, 'fonte': f'{rede} · {m}'})
+    if precisa:
+        return _Parada(f'camadas B e C: há {len(set(precisa))} estação(ões) de camada B ou C e falta a decisão do teste das '
+                       'camadas, que vem antes da escolha do método (E1-A, E4-A); o cálculo das métricas do teste não tem código')
+    séries.update(fica)
+    com_série = {(k[0], str(k[1])) for k in séries}
+    cad = [c for c in leitura['cadastro']
+           if (c['rede'], str(c['estação'])) not in de_fora or (c['rede'], str(c['estação'])) in com_série]
+    return dict(leitura, séries=séries, cadastro=cad), fora
+
+
+def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_por_grupo=50):
+    """P1 a P8 a partir da leitura (cadastro, séries, vento, janela_das_automáticas) e das entradas a mais (srtm, coordenadas,
+    guardada, fichas, listas_chirps, camadas, covariaveis_estacao). Devolve {'parou_em', 'paradas', 'quadros'}."""
+    r = {'parou_em': None, 'paradas': [], 'quadros': {}}
+
+    def para(onde, motivo):
+        r['parou_em'] = r['parou_em'] or onde
+        r['paradas'].append(motivo)
+        print(f'PARADA em {onde}: {motivo}', flush=True)
+        return r
+
+    x = _camadas(leitura, extras, regras.get('estações_de_teste'))
+    if isinstance(x, _Parada):
+        return para('camadas', x.motivo)
+    leitura, pelas_camadas = x
+    entradas = {k: leitura.get(k) for k in ('cadastro', 'séries', 'vento', 'janela_das_automáticas')}
+    entradas.update({k: v for k, v in extras.items() if k not in ('camadas', 'camada_da_estação', 'covariaveis_estacao')})
+    k1 = chave('P1-P6', entradas, regras, pelas_camadas)
+
+    def p1_p6():
+        out = V.fase1(entradas, regras, processos, estações_por_grupo, completa=True, até_dobras=True)
+        if out['estado'] != 'dobras':
+            return _Parada(out['parada'])
+        out['pelas_camadas'] = pelas_camadas
+        return out
+    fase = parte(pasta, 'P1-P6', k1, p1_p6)
+    if isinstance(fase, _Parada):
+        return para('P1-P6', fase.motivo)
+
+    conc = regras.get('concorrentes')
+    if not conc:
+        return para('P7', "faltam as listas de concorrentes (regras['concorrentes'])")
+    variáveis = sorted({c['variável'] for c in conc} | set(OBRIGATÓRIOS))     # a que falta inteira também é avisada
+    erros = {}
+    cov = extras.get('covariaveis_estacao')
+    for var in variáveis:
+        if var in SEM_CÓDIGO:
+            para('P7', f'{var}: {SEM_CÓDIGO[var]}; sem validação nem decisão dela')
+            continue
+        meus = [c for c in conc if c['variável'] == var]
+        falta = [n for n in ('referência',) + OBRIGATÓRIOS.get(var, ()) if n not in {c['nome'] for c in meus}]
+        if falta:                                                              # antes de qualquer erro da variável
+            para('P7', f'{var}: falta(m) concorrente(s) do protocolo: {", ".join(falta)}; nem validação nem decisão dela')
+            continue
+        kr = [c for c in meus if c['método'] == 'krigagem']
+        if kr and cov is None:
+            para('P7', f'{var}: a krigagem precisa de covariaveis_estacao, e o leitor delas não existe')
+            continue
+        vazias = sorted({n for c in kr for cand in c['candidatos'] for n in cand['covariáveis']
+                         if n != 'altitude' and not any(len(s.dia) for s in cov.get(n, {}).values())})
+        if vazias:
+            para('P7', f'{var}: covariável sem dado em covariaveis_estacao: {", ".join(vazias)}; nem validação nem decisão dela')
+            continue
+        ms1 = {'variável': P, 'método': 'satélite'}
+        if any(c['nome'] == 'satélite' for c in meus) and (var != P or regras['decisão'].get('satélite') != ms1):
+            para('P7', f"{var}: o satélite precisa de regras['decisão']['satélite'] = {ms1} (MS-1)")
+            continue
+        for c in meus:
+            usa_cov = cov if c['método'] == 'krigagem' else None
+            k7 = chave('P7', k1, c, MODOS, usa_cov)
+            for modo in MODOS:
+                def p7(var=var, c=c, modo=modo, usa_cov=usa_cov):
+                    if c['método'] == 'krigagem':
+                        return KR.validacao_cruzada(fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], var, c['nome'],
+                                                    c['candidatos'], regras, usa_cov, modo, processos)
+                    return CV.validacao_cruzada(fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], var, c['nome'],
+                                                c['método'], c['candidatos'], regras, modo, processos)
+                nome = f'P7 {var} {c["nome"]} {modo}'
+                saida = parte(pasta, nome, chave(k7, modo), p7)
+                if modo == 'blocos':
+                    erros.setdefault(var, []).append((c['nome'], saida['erros'], k7))
+
+    for var in variáveis:
+        if var not in erros:                                                   # parou antes da P7
+            continue
+        k = chave('P8', [ke for _n, _e, ke in erros[var]], regras, fase['marcados'])
+        r['quadros'][var] = parte(pasta, f'P8 {var}', k,
+                                  lambda var=var: DEC.decidir([e for _n, e, _k in erros[var]], regras, marcados=fase['marcados']))
+    return r
+
+
+def rodar(lista, raiz, regras_leitura, regras, extras, pasta, processos=1, partes_bdmep=26, partes_automáticas=27):
+    """P0 a P8. `extras`: camada_da_estação, srtm, coordenadas, guardada (e, quando houver, fichas, listas_chirps, camadas,
+    covariaveis_estacao)."""
+    os.makedirs(pasta, exist_ok=True)
+    leitura = p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep, partes_automáticas)
+    return depois_da_leitura(leitura, extras, regras, pasta, processos)

@@ -337,9 +337,10 @@ def _marcados(limpo, grade, cadastro, listas, sat, regras):
 
 
 # ------------------------------------------------------------------------------------------------ encadeamento
-def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False):
+def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False, até_dobras=False):
     """A saída do encadeamento_d39.fase1 (etapas de hoje), com as séries, as marcas e os erros em arranjos; com completa=True,
-    também as etapas do "pode" de 23/12/2026 (cabeçalho)."""
+    também as etapas do "pode" de 23/12/2026 (cabeçalho). Com até_dobras=True (programa_fase1_d39.py), para antes da etapa 7,
+    com estado 'dobras' e, a mais, out['limpo'], out['cadastro'] e out['marcados']."""
     out = {'estado': 'parado', 'parada': None, 'etapas': {}, 'avisos': [], 'dependências': []}
     ab = REF.abertura(copy.deepcopy(entradas['cadastro']), entradas.get('coordenadas'), entradas.get('guardada'), regras,
                       ADM.coordenada, out)
@@ -443,6 +444,10 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
         if sat is not None:
             marcados = _marcados(limpo, grade, cadastro, entradas['listas_chirps'], sat, regras)
             out['etapas']['satélite'] = {'marcados': marcados}
+
+    if até_dobras:                                                       # [23/12/2026] a P7 e a P8 são do programa da rodada
+        out.update({'estado': 'dobras', 'limpo': limpo, 'cadastro': cadastro, 'marcados': marcados})
+        return out
 
     # ---- 7. validação por concorrente e decisão
     erros, val, uma = [], [], []
