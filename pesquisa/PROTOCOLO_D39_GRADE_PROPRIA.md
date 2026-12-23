@@ -1405,3 +1405,12 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 3. **Leitura sem a correção da data (17-A):** o controle de qualidade é refeito com as guardadas sem a correção, e só as marcas delas valem nessa leitura. Sai só na rede guardada, ao lado, e não pesa na decisão.
 
 **Não muda:** as linhas acima desta nota, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota de 23/12/2026 (nº 360; 15:45 UTC, 12h45 de Brasília): camada e clima de cada estação no teste das camadas B e C
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. **Decidido pelo responsável** (mensagem de 23/12/2026, 12h45 de Brasília).
+
+1. **Clima:** "o clima da estação é o do pixel do mapa de aridez do D35 (pesquisa/cascata/estratos.py) que contém a coordenada dela; se esse pixel não tem valor ou a estação cai fora do mapa, vale o pixel com valor mais próximo (haversine, raio de 6.371,0 km), sem limite de distância, e a estação sai numa lista com a distância em km."
+2. **Camada:** "A camada de cada estação é a já gravada em pesquisa/resultados_d39/admissao_20261222T105857Z.csv, com o SHA-256 conferido; estação sem camada para a rodada." (SHA-256 `b8be5a238fb09855e822aaecf959ba809c3071f0ea63b575da17e56a844d6cbe`.)
+
+Leituras do código (⚠, para o responsável rever antes da rodada): a coordenada é a do cadastro da leitura; a estação sem coordenada fica sem clima, e o programa para nela; a distância vai até o centro do pixel; no empate, vale o primeiro pixel na ordem de linha e coluna. Código: `pesquisa/sab_v2/climas_d39.py`. Nada aqui é o "pode gravar" do V2.

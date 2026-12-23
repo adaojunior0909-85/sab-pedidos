@@ -29,7 +29,7 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
   ⚠ fontes do teste das camadas (D39 l.737): rede × camada: GHCN-Daily B, ANA convencional (Hidroweb) B e C, com os nomes
     'GHCN-Daily · B', 'ANA convencional · B' e 'ANA convencional · C'; as telemétricas B e C ficam para a gravação de 2026 e
     saem. A camada de cada estação vem de extras['camada_da_estação'] = {(rede, estação): 'A', 'B', 'C' ou 'FORA' (só nas
-    estações de teste)}, montada pela tabela CAMADAS_D39; a decisão, de extras['camadas'] = {'decisão': a saída 'juntas' do
+    estações de teste)}, montada pela tabela CAMADAS_D39 (no rodar(), a da lista do sorteio, pelo climas_d39); a decisão, de extras['camadas'] = {'decisão': a saída 'juntas' do
     camadas_d39.decidir_juntas, 'climas': {(rede, estação): clima}};
   ⚠ concorrentes obrigatórios (D39 §3, passo 5; LC-1; DT-1; IN-8/PS-1; GR-1): krigagem e anomalia nas seis; gradiente nas
     cinco variáveis do ar; ADW com altitude na mínima; duas etapas e satélite na precipitação. Os nomes em
@@ -56,6 +56,7 @@ import numpy as np
 
 import camadas_d39 as CAM
 import camadas_metricas_d39 as CM
+import climas_d39 as CL
 import cv_volume_d39 as CV
 import decidir_volume_d39 as DEC
 import duas_etapas_d39 as DE
@@ -89,10 +90,12 @@ class _Parada:
 
 # ------------------------------------------------------------------------------------------------ manifesto
 def arquivos_do_codigo():
-    """{nome: caminho} dos módulos que a rodada usa: os do D39 (sem os testes) e o das métricas, de pesquisa/cascata."""
+    """{nome: caminho} dos módulos que a rodada usa: os do D39 (sem os testes) e o das métricas e o do mapa de clima, de
+    pesquisa/cascata."""
     aqui = os.path.dirname(os.path.abspath(__file__))
     out = {n: os.path.join(aqui, n) for n in os.listdir(aqui) if n.endswith('.py') and not n.startswith('teste_')}
     out['metricas.py'] = os.path.join(aqui, '..', 'cascata', 'metricas.py')
+    out['estratos.py'] = os.path.join(aqui, '..', 'cascata', 'estratos.py')
     return out
 
 
@@ -472,8 +475,12 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
 
 
 def rodar(lista, raiz, regras_leitura, regras, extras, pasta, processos=1, partes_bdmep=26, partes_automáticas=27):
-    """P0 a P8. `extras`: camada_da_estação, srtm, coordenadas, guardada (e, quando houver, fichas, listas_chirps, camadas,
-    climas, covariaveis_estacao {variável: {nome: {estação: Serie}}})."""
+    """P0 a P8. `extras`: srtm, coordenadas, guardada (e, quando houver, fichas, listas_chirps, camadas, covariaveis_estacao
+    {variável: {nome: {estação: Serie}}}). A camada e o clima de cada estação vêm do climas_d39 (arquivos fixados), e não de
+    quem chama; as estações sem valor no próprio pixel saem em r['clima_fora_do_pixel'] e num CSV na pasta."""
     os.makedirs(pasta, exist_ok=True)
     leitura = p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep, partes_automáticas)
-    return depois_da_leitura(leitura, extras, regras, pasta, processos)
+    extras, fora = CL.completar(leitura['cadastro'], extras, pasta)
+    r = depois_da_leitura(leitura, extras, regras, pasta, processos)
+    r['clima_fora_do_pixel'] = fora
+    return r
