@@ -342,6 +342,11 @@ def t_fontes():
     confere('camada FORA em estação que não é de teste: para', isinstance(r, str) and 'FORA' in r, r)
     r = resultado({'decisão': [], 'climas': climas})
     confere('variável de fonte B sem decisão: para', isinstance(r, str) and 'precipitação' in r, r)
+    r = resultado({'decisão': [{'variável': 'precipitação', 'situação': 'uma só aprovada', 'entram': [entrada('GHCN-Daily · B')]}],
+                   'sozinhas': [{'variável': 'precipitação', 'fonte': 'ANA convencional · B', 'camada': 'B', 'situação': 'sem estação', 'motivos': []}],
+                   'climas': climas})
+    confere('NS-1 (ix): a série da fonte sem estação não vai à rodada principal', not isinstance(r, str) and not any(k[1] == 'Z8' for k in r[0]['séries'])
+            and 'Z8' in {x['estação'] for x in r[1]} and any(k[0] == 'GHCN-Daily' for k in r[0]['séries']), r if isinstance(r, str) else r[1])
     r = resultado({'decisão': [{'variável': 'precipitação', 'situação': 'uma só aprovada',
                                 'entram': [entrada('Hidroweb')]}], 'climas': climas})
     confere('nome de fonte desconhecido na decisão: para', isinstance(r, str) and 'Hidroweb' in r, r)

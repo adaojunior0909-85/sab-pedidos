@@ -23,6 +23,8 @@ PROTOCOLO_D38_TRATAMENTOS.md §1.1):
   - (15-2) e (E3-A) as fontes aprovadas sozinhas são conferidas juntas; com fonte da camada C, o conjunto precisa
     melhorar no |viés| do Brasil nas duas validações; se não passar, entra só a de maior queda do |viés| no Brasil
     na validação cruzada.
+  - (NS-1, 23/12/2026, decidido pela recomendação, rever) fonte sem nenhuma estação com dado na grade numa variável sai "sem estação": não
+    entra, não conta como aprovada nem chama as juntas, e segue na família de Holm com p = 1.
 
 Entrada (lista de dicionários):
   metricas: {'variável', 'validação' ('cruzada' ou 'guardada'), 'conjunto' (nome da fonte, ou 'juntas'), 'estação',
@@ -64,6 +66,10 @@ OUTRAS = ['r', 'KGE', 'NSE', 'MAE', 'RMSE']
 VALIDACOES = ['cruzada', 'guardada']
 JUNTAS = 'juntas'
 LOTE = 250
+
+
+SEM_ESTACAO = 'sem estação'                                                  # [23/12/2026] NS-1
+NÃO_ENTRAM = ('não entra', SEM_ESTACAO)
 
 
 def _estratos(regras):
@@ -253,8 +259,8 @@ def _julgar(linhas, classes_que_passam, regras):
             'avisos': avisos}
 
 
-def decidir_fontes(metricas, estacoes, fontes, regras):
-    """Cada fonte sozinha. Saída: {'tabela': [...], 'fontes': [{'variável', 'fonte', 'camada', 'situação', ...}]}."""
+def decidir_fontes(metricas, estacoes, fontes, regras, sem_estação=()):
+    """Cada fonte sozinha. `sem_estação`: {(variável, fonte)} sem nenhuma estação com dado na grade (NS-1). Saída: {'tabela': [...], 'fontes': [{'variável', 'fonte', 'camada', 'situação', ...}]}."""
     conjuntos = {f['fonte']: list(f['variáveis']) for f in fontes}
     for f in fontes:
         if f['camada'] not in ('B', 'C'):
@@ -268,9 +274,17 @@ def decidir_fontes(metricas, estacoes, fontes, regras):
         novas = []
         for f in da_var:
             novas += _linhas_do_conjunto(idx, var, f['fonte'], estacoes, regras, cache)
+        for x in novas:                                                 # NS-1: segue na família de Holm, com p = 1
+            if (var, x['fonte']) in sem_estação:
+                x['p'] = 1.0
         _holm_e_classes(novas, [], regras['tamanho_da_família'][var])
         tabela += novas
         for f in da_var:
+            if (var, f['fonte']) in sem_estação:
+                saida.append({'variável': var, 'fonte': f['fonte'], 'camada': f['camada'], 'situação': SEM_ESTACAO,
+                              'motivos': ['nenhuma estação com dado na grade depois do controle de qualidade'], 'regiões_fora': [],
+                              'climas_fora': [], 'avisos': []})
+                continue
             passam = ('melhora', 'nao_inferior') if f['camada'] == 'B' else ('melhora',)
             d = _julgar([x for x in novas if x['fonte'] == f['fonte']], passam, regras)
             saida.append({'variável': var, 'fonte': f['fonte'], 'camada': f['camada'], **d})
@@ -287,7 +301,7 @@ def decidir_juntas(metricas, estacoes, sozinhas, regras):
     if regras != sozinhas['regras']:
         raise ValueError('as juntas precisam do mesmo `regras` das fontes sozinhas')
     variaveis = list(dict.fromkeys(d['variável'] for d in sozinhas['fontes']))
-    aprov = {v: [d for d in sozinhas['fontes'] if d['variável'] == v and d['situação'] != 'não entra']
+    aprov = {v: [d for d in sozinhas['fontes'] if d['variável'] == v and d['situação'] not in NÃO_ENTRAM]
              for v in variaveis}
     conjuntos = {JUNTAS: [v for v in variaveis if len(aprov[v]) >= 2]}
     idx = _indexar([x for x in metricas if x['variável'] in conjuntos[JUNTAS]], estacoes, conjuntos, regras)
@@ -328,6 +342,6 @@ def decidir_juntas(metricas, estacoes, sozinhas, regras):
 
 def entra_na_grade(decisao, regiao, clima):
     """A estação (região, clima) da fonte vai para a grade? `decisao` = item de 'fontes' ou de 'entram'."""
-    if decisao['situação'] == 'não entra':
+    if decisao['situação'] in NÃO_ENTRAM:
         return False
     return not (regiao in decisao['regiões_fora'] or clima in decisao['climas_fora'])

@@ -138,7 +138,7 @@ def linhas(limpo, cadastro, dobras, guardadas, camada, clima, conjuntos, ref, re
 
 def testar(fase, camada, clima, fontes_das_camadas, regras, processos=1, lidas=None):
     """O teste das camadas com a saída do encadeamento (até as dobras, B e C marcadas 'não_é_vizinha'):
-    {'decisão', 'climas', 'tabela', 'leitura_sem_correção', 'guardadas'}. `fontes_das_camadas`: {(rede, camada): nome};
+    {'decisão', 'climas', 'tabela', 'sozinhas' (a situação de cada fonte por variável), 'leitura_sem_correção', 'guardadas'}. `fontes_das_camadas`: {(rede, camada): nome};
     `lidas`: as variáveis lidas das estações B e C (a que perder todas as séries no controle continua no teste, E2-A)."""
     cadastro, limpo, dobras = fase['cadastro'], fase['limpo'], fase['etapas']['dobras']
     guardadas = {c['estação'] for c in cadastro if c.get('guardada')}
@@ -170,10 +170,12 @@ def testar(fase, camada, clima, fontes_das_camadas, regras, processos=1, lidas=N
         return linhas(limpo, cadastro, dobras, guardadas, camada, clima, conjuntos, refs[var], regras, processos, **kw)
 
     metr = [x for v, nomes in por_var.items() for x in roda(v, {f: membros[f] for f in nomes})]
-    sozinhas = CAM.decidir_fontes(metr, info, fontes, regras)
+    na_grade = {(v, _chave(cad[e]['rede'], e)) for v in por_var for e in _periodo(limpo, v) if e in dobras['grupo']}      # em 1961–2025
+    vazias = {(v, f) for v, nomes in por_var.items() for f in nomes if not any((v, k) in na_grade for k in membros[f])}      # NS-1
+    sozinhas = CAM.decidir_fontes(metr, info, fontes, regras, vazias)
     juntas_m = []
     for v in por_var:
-        aprov = [d for d in sozinhas['fontes'] if d['variável'] == v and d['situação'] != 'não entra']
+        aprov = [d for d in sozinhas['fontes'] if d['variável'] == v and d['situação'] not in CAM.NÃO_ENTRAM]
         if len(aprov) >= 2:                                       # cada fonte só onde ela entrou sozinha
             def entra(c, aprov=aprov):
                 k = _chave(c['rede'], c['estação'])
@@ -191,4 +193,5 @@ def testar(fase, camada, clima, fontes_das_camadas, regras, processos=1, lidas=N
         if trocas:                                                # 17-A: ao lado, só leitura
             leitura += roda(v, {f: membros[f] for f in nomes}, trocas=trocas, só_guardada=True)
     return {'decisão': juntas['juntas'], 'climas': dict(clima), 'tabela': sozinhas['tabela'] + juntas['tabela'],
+            'sozinhas': [{x: d[x] for x in ('variável', 'fonte', 'camada', 'situação', 'motivos')} for d in sozinhas['fontes']],
             'leitura_sem_correção': leitura, 'guardadas': fase['etapas'].get('guardadas_na_data')}

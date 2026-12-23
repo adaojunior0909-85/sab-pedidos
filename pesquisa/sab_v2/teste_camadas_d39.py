@@ -124,6 +124,28 @@ def principal():
         confere('1 classe nao_inferior', x['classe'] == 'nao_inferior' and x['p'] == 1.0 and x['n'] == 50, x)
     caso('1', c1)
 
+    def ns1():   # NS-1: fonte sem nenhuma estação na variável
+        m = (metricas(est, 'GHCN-Daily', zero) + metricas(est, 'Hidroweb B', cte(vies=-1.0)) + metricas(est, 'Hidroweb C', zero))
+        sem = {(PREC, 'GHCN-Daily'), (PREC, 'Hidroweb C')}
+        a, r = C.decidir_fontes(m, est, FONTES, REGRAS), C.decidir_fontes(m, est, FONTES, REGRAS, sem)
+        confere('NS-1 (i) fonte B sem estação: "sem estação", e não "entra com aviso"', fonte_de(a, 'GHCN-Daily')['situação'] == 'entra com aviso'
+                and fonte_de(r, 'GHCN-Daily')['situação'] == 'sem estação')
+        confere('NS-1 (iv) fonte C também', fonte_de(r, 'Hidroweb C')['situação'] == 'sem estação')
+        ph = lambda x: [y['p_holm'] for y in x['tabela'] if y['fonte'] == 'Hidroweb B' and y['papel'] == 'decide']     # noqa: E731
+        confere('NS-1 (iii) o p de Holm das outras é o de antes, e o dela é 1', ph(a) == ph(r) and all(
+            y['p'] == 1.0 for y in r['tabela'] if y['fonte'] == 'GHCN-Daily') and len(r['tabela']) == len(a['tabela']))
+        j = C.decidir_juntas([], est, r, REGRAS)['juntas']
+        confere('NS-1 (ii) as juntas não são chamadas, e entra a aprovada sozinha', [(x['situação'], [e['fonte'] for e in x['entram']]) for x in j] ==
+                [('uma só aprovada', ['Hidroweb B'])], j)
+        confere('NS-1 (vi) não vai para a grade', not any(C.entra_na_grade(fonte_de(r, f), reg, c) for f in ('GHCN-Daily', 'Hidroweb C')
+                                                              for reg in REGIOES for c in CLIMAS) and C.entra_na_grade(fonte_de(r, 'Hidroweb B'), 'Sul', CLIMAS[0]))
+        confere('NS-1 (v) sem dizer nada, tudo como antes', C.decidir_fontes(m, est, FONTES, REGRAS, ()) == a)
+        mexe = C.decidir_fontes(metricas(est, 'GHCN-Daily', cte(vies=-1.0)) + metricas(est, 'Hidroweb B', cte(vies=-1.0)) + metricas(est, 'Hidroweb C', zero), est,
+                                FONTES, REGRAS, {(PREC, 'GHCN-Daily')})
+        confere('NS-1: p = 1 mesmo se a linha dela trouxer diferença', all(y['p'] == 1.0 for y in mexe['tabela'] if y['fonte'] == 'GHCN-Daily')
+                and fonte_de(mexe, 'GHCN-Daily')['situação'] == 'sem estação')
+    caso('NS-1', ns1)
+
     def c2():   # melhora de 1 ponto em toda estação: B e C entram sem aviso
         r = tres(cte(vies=-1.0), zero, cte(vies=-1.0))
         confere('2 B melhora entra', fonte_de(r, 'GHCN-Daily')['situação'] == 'entra')

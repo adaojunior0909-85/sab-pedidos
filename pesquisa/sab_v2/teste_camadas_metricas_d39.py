@@ -8,7 +8,7 @@ import camadas_metricas_d39 as CM
 import compacto_d39 as K
 import regras_producao_d39 as R
 
-P = R.P
+P, TX = R.P, "temperatura máxima do ar"
 falhas = n = 0
 
 
@@ -60,13 +60,31 @@ S = CM.linhas(limpo, cadastro, dob, {'G1', 'G2'}, camada, clima, {'GHCN-Daily ·
 s = {x['estação']: x for x in S}
 confere('CM9 leitura sem a correção: só guardadas, com a série trocada', sorted(s) == ['G1', 'G2'] and s['G1']['A+']['MAE'] > 30, S)
 vistos = {}
-CM.CAM.decidir_fontes = lambda m, i, fontes, r: (vistos.setdefault('fontes', fontes), {'fontes': [], 'tabela': []})[1]
+reais = CM.CAM.decidir_fontes, CM.CAM.decidir_juntas
+CM.CAM.decidir_fontes = lambda m, i, fontes, r, vazias: (vistos.update(fontes=fontes, vazias=vazias), {'fontes': [], 'tabela': []})[1]
 CM.CAM.decidir_juntas = lambda m, i, s, r: {'tabela': [], 'juntas': []}
 fase = {'cadastro': cadastro, 'limpo': limpo, 'etapas': {'dobras': dob, 'guardadas_na_data': {'guardadas': 2}}}
 TAB = {('GHCN-Daily', 'B'): 'GHCN-Daily · B', ('ANA convencional', 'C'): 'ANA convencional · C'}
 t = CM.testar(fase, camada, clima, TAB, dict(REGRAS, concorrentes=[REF]))
 confere('CM10 a contagem da 17-A chega ao quadro', t['guardadas'] == {'guardadas': 2}, t['guardadas'])
 confere('CM11 fonte sem série continua na família (E2-A)', [f['fonte'] for f in vistos['fontes']] == list(TAB.values()), vistos)
+confere('CM11b NS-1: a fonte sem estação com dado na grade é dita; a que tem uma, não', vistos['vazias'] == {(P, 'ANA convencional · C')}, vistos['vazias'])
+fora = dict(fase, etapas=dict(fase['etapas'], dobras={'grupo': {'A1': 0, 'A2': 1}, 'sítios': []}))
+CM.testar(fora, camada, clima, TAB, dict(REGRAS, concorrentes=[REF]))
+confere('CM11c NS-1: com série, mas fora da grade, é sem estação', vistos['vazias'] == {(P, f) for f in TAB.values()}, vistos['vazias'])
+d26 = date(2026, 3, 1).toordinal()
+so_2026 = dict(limpo)
+so_2026[('GHCN-Daily', 'B1', P)] = limpo[('GHCN-Daily', 'B1', P)]._replace(dia=np.arange(d26, d26 + len(limpo[('GHCN-Daily', 'B1', P)].dia), dtype=np.int32))
+CM.testar(dict(fase, limpo=so_2026), camada, clima, TAB, dict(REGRAS, concorrentes=[REF]))
+confere('CM11e NS-1: a fonte que só tem dias de 2026 é sem estação', vistos['vazias'] == {(P, f) for f in TAB.values()}, vistos['vazias'])
+CM.testar(fase, camada, clima, TAB, dict(REGRAS, concorrentes=[REF, dict(REF, variável=TX)]), lidas={TX})
+confere('CM11f NS-1: com estação na precipitação e nenhuma na temperatura máxima, é sem estação só nesta', vistos['vazias'] ==
+        {(P, 'ANA convencional · C'), (TX, 'GHCN-Daily · B')}, vistos['vazias'])
+CM.CAM.decidir_fontes, CM.CAM.decidir_juntas = reais
+TRES = {**TAB, ('ANA convencional', 'B'): 'ANA convencional · B'}                                    # as três fontes do protocolo (família de 128)
+t = CM.testar(fora, camada, {k: REGRAS['climas'][0] for k in clima}, TRES, dict(REGRAS, concorrentes=[REF]))
+confere('CM11d NS-1: a situação de cada fonte sai do teste, e nada entra', {(x['fonte'], x['situação']) for x in t['sozinhas']} == {(f, 'sem estação') for f in TRES.values()}
+        and all(not x['entram'] for x in t['decisão']), (t['sozinhas'], t['decisão']))
 confere('CM12 falta de clima é apontada antes', 'clima' in (CM.falta(cadastro, {}, dict(REGRAS, concorrentes=[REF])) or ''))
 confere('CM13 falta de referência é apontada antes', 'referência' in (CM.falta(cadastro, {k: REGRAS['climas'][0] for k in clima},
                                                                           dict(REGRAS, concorrentes=[])) or ''))

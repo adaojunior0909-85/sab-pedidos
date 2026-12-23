@@ -1581,3 +1581,16 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima.
 5. **CS-1 (CSIL, §3, passo 6, l.119).** O protocolo cita o CSIL (extremos baixos) sem definição, e ela não foi achada no artigo de 2017; os de 2016 e 2022 não abriram pela internet, mas os PDFs dos dois estão com o responsável (FONTES.md §8, nº 234), e a definição deve ser lida neles. Até lá a coluna sai vazia, sem número inventado; o aviso "sem definição na fonte" ainda não tem código e vai junto da tabela num passo próprio. O CSIL não decide nada. Opção não seguida: usar o percentil 5 por simetria com o CSIH.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: fonte sem nenhuma estação na variável, no teste das camadas B e C (NS-1), decidido pela recomendação (rever)
+**Autorização do responsável** (23/12/2026, 21:27:51 UTC, 18h27 de Brasília), no modo automático (texto inteiro no registro/SAB_V2_DECISOES.md, nº 369): "(2) Nos pontos a) a f), i) e j) da lista de decisões, e nos que surgirem na fila, seguir a opção recomendada pelo decisor-sab sem me perguntar: gravar cada uma como decisão minha, com nota datada no protocolo quando for o caso, e com a marca "decidido pela recomendação (rever)"." As letras são as da lista da mensagem dele de 23/12/2026, 19:53 UTC, 16h53 de Brasília. Ele não escolheu este ponto um a um.
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima.
+
+1. Quando a fonte das camadas B ou C não tem nenhuma estação com dado na grade numa variável, depois do controle de qualidade, as duas grades são a mesma e a diferença é 0. Hoje isso sai "entra com aviso" na camada B.
+2. **Regra:** essa fonte sai "sem estação": não entra, não é contada como aprovada, não chama a conferência das fontes juntas e não vai para a rodada principal. Ela continua na família de Holm, com p = 1, e o tamanho fixo da família (E2-A) não muda.
+3. Efeito: em geral a grade fica igual, e muda só o que o quadro diz. A grade pode mudar em dois casos: onde uma estação dela, que no teste saiu como duplicata da camada A (DC-1), tiraria a da camada A na rodada principal (DF-1); e onde uma estação dela, mesmo fora da grade, serviria de vizinha no controle refeito com as fontes aprovadas (E4-A).
+
+4. **Código e teste.** camadas_d39.py e camadas_metricas_d39.py (nenhum dos dois está na lista da QV-4); testar() passa a devolver em 'sozinhas' a situação de cada fonte por variável. Leitura declarada: "com dado na grade" é ter série limpa com algum dia de 1961–2025 e estar nas dobras. Testes: teste_camadas_d39.py, teste_camadas_metricas_d39.py e teste_programa_fase1_d39.py.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. Nada aqui é o "pode gravar" do V2.
