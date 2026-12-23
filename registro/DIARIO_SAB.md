@@ -764,6 +764,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | par sem regra entre a camada A e a B ou C na rodada principal: mantida a OD-2 (parar e mostrar), pela recomendação (rever); só texto; nº 378 |
 | ver git log | e63c2dd | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | T2 da evapotranspiração real fora da primeira gravação do SAB_V2 (T2-F), decisão do responsável, em nota no fim do PROTOCOLO_D38; só texto; nº 379 |
+| ver git log | 52bc983 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | rótulo versao = "V2.0" na primeira gravação do SAB_V2 (VR-1), pela recomendação (rever); só texto; nº 380 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1148,6 +1150,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 377 | 23/12/2026 16h53 e 18h27 | ponto d) da lista de decisões ("Rever o decidido pela recomendação (nº 341 a 353 e 358) e as leituras dos nº 356 (antes de 31/12) e 360") e o modo automático (entrada do nº 369) | ponto d), parte 2 | nota no protocolo e registro |
 | 378 | 23/12/2026 16h53 e 18h27 | ponto a) da lista de decisões ("Rodada principal, par da camada A com B ou C sem regra ("A_DECIDIR"): recomendado manter a OD-2") e o modo automático (entrada do nº 369) | ponto a) | registro |
 | 379 | 23/12/2026 18h48 | (2) T2 da evapotranspiração real, opção T2-F: fica fora da primeira gravação do SAB_V2 (1961–2025), com aviso do viés, e vai para a versão seguinte. Reabro, só neste ponto, a minha escolha 6 de 13/12 e o item 3 da Emenda de desvio de 21/12. Pode, só texto, gravar a nota como está no item 5 do arquivo TEXTOS_PARA_GRAVAR_2026-12-23.md, dizendo que a decisão é minha. | T2-F | nota no protocolo e registro |
+| 380 | 23/12/2026 16h53 e 18h27 | ponto f) da lista de decisões ("Rótulo da versão") e o modo automático (entrada do nº 369) | ponto f) | nota no protocolo e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

@@ -1556,3 +1556,15 @@ Ficam confirmadas, como estão no código, as escolhas que esses registros marca
 **Volta para ele antes do "pode gravar":** a contagem do nº 343, se houver pixel-dia com a temperatura mínima do ar maior que a máxima. O valor não é ajustado aqui, e esses pixels-dia também entram no déficit de pressão de vapor e na evapotranspiração de referência; o que fazer com eles não está decidido.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: valor de `versao` na primeira gravação do SAB_V2 (VR-1), decidido pela recomendação (rever)
+**Autorização do responsável** (23/12/2026, 21:27:51 UTC, 18h27 de Brasília), no modo automático (texto inteiro no registro/SAB_V2_DECISOES.md, nº 369): "(2) Nos pontos a) a f), i) e j) da lista de decisões, e nos que surgirem na fila, seguir a opção recomendada pelo decisor-sab sem me perguntar: gravar cada uma como decisão minha, com nota datada no protocolo quando for o caso, e com a marca "decidido pela recomendação (rever)"." As letras são as da lista da mensagem dele de 23/12/2026, 19:53 UTC, 16h53 de Brasília. Ele não escolheu este ponto um a um.
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima.
+
+1. **Regra:** `versao` = "V2.0", igual em todos os dias de 1961 a 2025 da primeira gravação (e em `versao_AAAAMMDD` da imagem mensal, FD-1).
+2. **Motivo:** segue o rótulo que o projeto já usa no algoritmo do SAB_V1 ("V1.7", "V1.8", "V1.9"). A origem do dado fica em `fonte`.
+3. **Atenção no dicionário:** no SAB_V1, `versao` guarda a origem do dia (por exemplo, "provisoria_gfs...") e o algoritmo fica em `versao_algoritmo`; no SAB_V2, `versao` é a versão e `fonte` é a origem.
+4. O rótulo das gravações seguintes (2026, fase 2) não é decidido aqui.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. Nada aqui é o "pode gravar" do V2.
