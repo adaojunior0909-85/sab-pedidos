@@ -1461,3 +1461,17 @@ Autorização do responsável em 23/12/2026, 21:27:51 UTC (18h27 de Brasília), 
 4. **Código.** pesquisa/sab_v2/mascara_d39.py e grade_meses_d39.py.
 
 **Não muda:** as linhas acima desta nota, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
+
+## Nota de 23/12/2026 (nº 370): leitura do BR-DWGD, os degraus do vento e os pixels sem BR-DWGD (BR-1 a BR-5), decidido pela recomendação (rever)
+
+Autorização do responsável em 23/12/2026, 21:27:51 UTC (18h27 de Brasília), no modo automático (texto inteiro no topo do registro/SAB_V2_DECISOES.md, nº 369): "(2) Nos pontos [...] que surgirem na fila, seguir a opção recomendada pelo decisor-sab sem me perguntar: gravar cada uma como decisão minha, com nota datada no protocolo quando for o caso, e com a marca "decidido pela recomendação (rever)"." Ele não escolheu estes pontos um a um. Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto.
+
+1. **BR-1 (valor só de um lado, na BRD-1).** No pixel que tem BR-DWGD (classe A da SAB_MASCARA_QUALIDADE), o dia em que só o SAB_V1 ou só a coleção do autor tem o valor não tem diferença a medir: é contado, sai vazio e não para a rodada. O dia sem a imagem de um dos dois é contado à parte. Opção não seguida: parar a rodada.
+2. **BR-2 (ajustes dos degraus, na VD-1).** A correção do D10 §7 é a gravada em `pesquisa/resultados_d10/etapa2_correcao_cv.csv` (SHA-256 `0dafde2d549623ae01ce0b65638bc126603f2490dee66d09b391257da6d10818`): 12 ajustes em logaritmo natural, um por mês do calendário; valor corrigido = valor × exp(−ajuste), do mês da data em diante. ⚠ Foram calibrados com metade das estações, a outra metade conferiu. Opção não seguida: recalibrar com todas.
+3. **BR-3 (Sul desde 01/2006).** Os ajustes de 10/1969 e de 01/2006 se somam, porque cada um é relativo ao nível logo antes da sua data. ⚠ A soma chega a −25% em agosto e não foi validada em conjunto. Opção não seguida: só o último.
+4. **BR-4 (pixels sem BR-DWGD).** Nas classes C e fora da máscara, o valor do SAB_V1 é o ERA5-Land calibrado, e não o BR-DWGD: o BR-DWGD ali é vazio, no quadro e no teste do pixel.
+5. **BR-5 (pixel do Brasil sem BR-DWGD).** Fica com a grade própria, com o aviso "sem verificação própria" (l.297-298), também onde a célula tiver veto e houver estação de teste, porque não há BR-DWGD para comparar nem para ficar de reserva.
+6. **Não fixado, a decidir antes da montagem:** o que as 8 bandas da grade entregam nos pixels fora da MB-1.
+7. **Código.** pesquisa/sab_v2/brdwgd_d39.py. Teste antes: teste_brdwgd_d39.py.
+
+**Não muda:** as linhas acima desta nota, a BRD-1, a VD-1 e a ET-1, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
