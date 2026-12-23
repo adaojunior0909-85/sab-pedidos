@@ -1309,3 +1309,15 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 4. **Não conferido:** quantos pares a até 1 km existem por região.
 
 **Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: erros das séries curtas (5-1) (CT-1)
+**Autorização do responsável** (23/12/2026, 04:33:25 UTC, 01h33 de Brasília): "Erros das séries curtas (5-1) no D39, opção CT-1. Decido: série curta é a estação × variável, fora da rede guardada, com dias aprovados no controle de qualidade, mas sem nenhum ano civil com pelo menos 80% dos dias (l.534-536). Ela não entra na interpolação da grade; como vizinha no controle de qualidade, vale o que já está escrito. Depois da escolha do método, a grade final prevê o valor dela no ponto da estação, nos dias aprovados dela, do mesmo modo que na rede guardada. As métricas do §3, passo 6, saem à parte, só como leitura, por variável, região e período (1961–1990 e 1991–2025), com todos os dias das séries curtas juntos e o número de estações e de dias. Elas não pesam no teste das camadas B e C, na escolha do método (IN-2 e MS-1), na regra do §4 nem no teste do pixel (§5). A estação guardada com série curta continua na rede guardada. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39 e registrar no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Só texto: sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto.
+
+1. **O que estava em aberto.** Para a grade, pelo menos 1 ano civil com 80% dos dias; para a validação, qualquer tamanho com o controle aprovado (l.69-71, l.534-536; nota 5-1, l.755). O protocolo não dizia se os erros dela pesam na decisão (IH-1, l.611; §4, l.286-297) ou só são mostrados.
+2. **Literatura (22/12).** Nas buscas, não se achou regra para o tamanho mínimo de uma estação de teste; dois conjuntos em grade abertos não põem mínimo (https://essd.copernicus.org/articles/13/435/2021/essd-13-435-2021.xml; https://repositorio.aemet.es/bitstream/20.500.11765/12685/1/Merino%20et%20al_IJC_2021.pdf).
+3. **Custo declarado da opção.** Onde há poucas estações (Norte, Centro-Oeste), essa informação não pesa. Prever a série curta com a grade final no ponto da estação é proposta junto da opção. As alternativas CT-2 e CT-3 estão no ESCOLHA_SERIES_CURTAS.md e não foram as escolhidas. ⚠ Dias de 2026 ficam para a gravação de 2026.
+4. **Não conferido:** quantas séries curtas existem por região (a fase 1 não rodou).
+
+**Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
