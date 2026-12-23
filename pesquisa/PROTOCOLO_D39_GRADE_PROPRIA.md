@@ -1082,3 +1082,49 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 7. **Registro e código.** Cada par fica registrado e contado: a estação do GHCN-Daily, o posto da ANA, a distância e os dias retirados. O código vem em passo próprio, com o teste antes e "pode" próprio, e pode ser no mesmo commit do código da OM-1, antes da etapa das duplicatas com os dados reais e do teste das camadas B e C. As 2.405 e as 392 estações, os 19.323.306 dias que saem de 1961 a 2025 depois da OM-1 e os 22.625.893 com os de antes de 1961 servem de conferência do código.
 
 **Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: coordenada da convencional do INMET em Água Clara (83615) (LAT-4)
+**Autorização do responsável** (22/12/2026, 23:40:52 UTC, 20h40 de Brasília): "Coordenada da convencional do INMET em Água Clara (83615), opção LAT-4. Decido: no D39, a estação 83615 passa de −22,45 e −52,97 para −20,45 e −52,8833 (20°27' S, 52°53' O). É a coordenada do posto 2052001 da ANA (responsável e operadora INMET, 1975 a 1998), que pelas datas é, com quase toda a certeza, a mesma estação, e da lista de estações ISD da NOAA (número 836150). A altitude (316 m) fica como o INMET dá. O valor original fica registrado ao lado, com a marca "coordenada corrigida". O arquivo do INMET, a lista congelada e o sorteio da rede guardada não mudam. As regras OM-1 e COD-1 não mudam; só a distância do par 83615 × BR002052002 passa de 223 para 0,03 km, e a contagem da OM-1 fica em 181 estações: 29 a até 1 km e 152 a mais de 1 km, sendo 136 até 10 km e 16 acima, até 202 km. O posto 2052001 e a automática A756 passam a ficar a até 1 km da 83615 e seguem as regras já escritas das duplicatas e das vizinhas, sem regra nova. A correção vale só para esta estação. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com as fontes conferidas (posto 2052001 da ANA, lista ISD da NOAA, automática A756, posto 2052002 da ANA e a cidade), o que joga contra a longitude nova e o que não deu para conferir, e registrar no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Só texto: sem código, sem fila e sem Earth Engine. O código desta correção vem depois, com teste antes e "pode" próprio. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou). Já visto, declarado: coordenada, nome, operador e altitude nos cadastros; o relevo nos pontos; as datas com precipitação da 83615, do posto 2052001 e dos postos convencionais da ANA até 75 km dos dois pontos; as datas com dado da 83615 nas outras variáveis; as marcas de fonte da BR002052002; o status dos dias da ANA; e a camada, a admissão e a lista da rede guardada. Nenhum valor foi comparado. A opção foi escolhida depois de uma auditoria independente, que trocou a recomendação anterior (LAT-1, só a latitude).
+
+1. **Correção (LAT-4).** Só na estação 83615:
+
+| | arquivo do INMET (original, guardado) | vale no D39 |
+|---|---|---|
+| latitude | −22,45 (22°27' S) | −20,45 (20°27' S) |
+| longitude | −52,97 (52°58' O) | −52,8833 (52°53' O) |
+| altitude | 316 m | 316 m (não muda) |
+| marca | | "coordenada corrigida" |
+
+   Entre os dois pontos são 222,6 km. O ponto novo fica em Mato Grosso do Sul, e a região, dada pela estação mais próxima com o estado conhecido (l.640), passa a Centro-Oeste.
+
+2. **Fontes conferidas.**
+
+| Fonte | Latitude | Longitude | Altitude | Distância do ponto novo |
+|---|---|---|---|---|
+| ANA, posto 2052001, responsável e operadora INMET, 1975 a 1998 (`pesquisa/dados/d17/inventario.csv`, l.11462) | −20,45 | −52,8833 | não traz | 0 km |
+| NOAA, lista ISD, 836150, AGUA CLARA (https://www.ncei.noaa.gov/pub/data/noaa/isd-history.txt, lida em 22/12/2026) | −20,450 | −52,883 | 365 m | 0,03 km |
+| INMET, automática A756, Água Clara | −20,4444 | −52,8758 | 323,63 m | 0,99 km |
+| ANA, posto 2052002, Água Clara | −20,4453 | −52,9019 | não traz | 2,0 km |
+| Cidade de Água Clara (Wikipédia, sem dizer a origem) | −20,4478 | −52,8778 | não usada | 0,6 km |
+
+   - Os dois cadastros da estação (ANA e NOAA) concordam no minuto e devem vir de uma origem só: contam como um documento. A automática e o posto 2052002 têm cadastro e coordenada próprios; a origem da coordenada da cidade não foi conferida.
+   - **O posto 2052001 é, com quase toda a certeza, a própria 83615:** mesmo operador; em 1975, as duas séries de precipitação têm todos os dias de 01/01 a 31/08 e param no mesmo dia; de setembro de 1975 a julho de 1993, só têm dado nos mesmos três meses (outubro e novembro de 1985 e janeiro de 1993); 396 dos 455 dias do posto existem na 83615. Só datas.
+   - **Literatura:** erros de digitação de 1°, 2° ou até 10° na coordenada aparecem em muitos arquivos de estações; a coordenada reconhecida como errada é corrigida, e só a estação que não pode ser corrigida fica fora (Schneider et al., 2014, seções 4.1 e 4.2.1, https://link.springer.com/article/10.1007/s00704-013-0860-x). Com coordenadas divergentes, consultam-se fontes geográficas externas, e o dado original fica guardado (Becker et al., 2013, seção 3, https://essd.copernicus.org/articles/5/71/2013/essd-5-71-2013.pdf).
+
+3. **Grau de certeza.** A latitude tem certeza muito alta. A longitude é provável, não provada.
+   - ⚠ **O que joga contra a longitude nova:** os 365 m da lista da NOAA combinam com o relevo de −20,45 e −52,97 (385 m, modelo Copernicus de 90 m), e não com o do ponto novo (296 m, SRTM). E a NOAA sozinha não bastaria: nas outras 180 estações da OM-1, a coordenada da lista do GHCN-Daily, também da NOAA, fica a 9 km ou mais da do INMET em 18 (11 delas com código de posto de outra rede).
+   - **O que pesa a favor:** a automática A756, medida à parte, fica a 0,99 km do ponto novo e a 9,8 km da longitude antiga; só 27 de 257 convencionais ficam a 9,8 km ou mais da automática de mesmo nome. Os 316 m do INMET ficam a 20 m do relevo do ponto novo e a 69 m do outro.
+   - **Não conferido:** nenhum documento do INMET (o catálogo não abre daqui); a lista da OMM (OSCAR, que não permite leitura automática); a origem da coordenada da cidade. A coordenada nova é arredondada ao minuto, e o posto 2052005, da CESP, usa a mesma: pode ser o ponto da cidade, com 1 a 2 km de folga.
+
+4. **Consequências nas regras já escritas, sem regra nova.**
+   - **OM-1:** a contagem do item 1 daquela nota passa a 181 estações, 29 a até 1 km e 152 a mais de 1 km (136 até 10 km e 16 acima, até 202 km); eram 28 e 153 (136 e 17, até 223 km). No item 3 dela, onde está "nos 28 a até 1 km", passam a ser 29. O par 83615 × BR002052002 passa de 223 para 0,03 km. Não mudam as 53 e 128, as 12 com a do INMET guardada, as 145 de que sai algo nem os dias: a BR002052002 só tem precipitação com a marca I.
+   - **COD-1:** não muda. A precipitação da BR002052002 já sai por ela.
+   - **Duplicatas e vizinhas:** o posto 2052001 fica no mesmo ponto da 83615 e a A756, a 0,99 km. Eles não servem de vizinhas dela (l.497; na DS-1, l.771). O par 83615 × 2052001 tem 396 dias em comum e entra na comparação; se os valores confirmarem a duplicata, fica a série do INMET (l.404-409 e l.438). O 2052001 não entra na grade em nenhum caso, porque não tem ano civil com 80% dos dias (l.534-536). A 83615 e a A756 não têm dia em comum (1998 e 2010) e não formam par da AN-4 (l.585).
+   - **Admissão e sorteio:** a 83615 segue admitida, camada A. O `admissao_20261222T105857Z.csv` guarda a coordenada antiga. O sorteio não se refaz: nem a 83615, nem o 2052001, nem a A756, nem o 2052002 estão na rede guardada. Com a coordenada nova, a 83615, o 2052001 e a A756 seriam um sítio só pela RG-6 (l.632); fica o que está gravado.
+   - **Altitude:** o relevo no ponto novo é 296 m (SRTM, lido em 22/12 no posto 2052001, mesmo ponto), 20 m abaixo do cadastro; segue sem a marca da AV-1. A leitura de 22/12 da própria 83615 usou o ponto antigo (245 m).
+
+5. **Código.** Vem em passo próprio, com o teste antes e "pode" próprio, depois do código da OM-1 e da COD-1: troca a latitude e a longitude só da 83615, guarda o original ao lado, com a marca, e a tabela dos pares da OM-1 sai com a distância nova. Proposta, a confirmar no "pode" do código: se o arquivo do INMET vier com outro valor, não corrigir e avisar.
+
+**Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, o arquivo do INMET, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
