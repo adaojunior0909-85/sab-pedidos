@@ -299,7 +299,7 @@ def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_autom
 # ------------------------------------------------------------------------------------------------ P1 a P8
 # o que é do programa e não vai para o encadeamento (a fonte do Earth Engine nem se guarda em arquivo)
 FORA_DAS_ENTRADAS = ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas', 'fonte_covariaveis',
-                     'pasta_listas_chirps')
+                     'pasta_listas_chirps', 'camada_no_teste')
 
 
 def _covariaveis(fase, conc, regras, fonte, pasta):
@@ -347,6 +347,7 @@ def _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por
     entradas = {k: leitura.get(k) for k in ('séries', 'vento', 'janela_das_automáticas', 'postos_da_ANA_do_INMET')}
     entradas.update({k: v for k, v in extras.items()
                      if k not in FORA_DAS_ENTRADAS}, cadastro=cadastro)
+    entradas['camada_no_teste'] = camada                                            # DC-1: só nesta rodada
     clima = {(r, str(e)): c for (r, e), c in extras['climas'].items()}
 
     de_teste = set(map(tuple, ((r, str(e)) for r, e in (regras.get('estações_de_teste') or {}).get('códigos', []))))
@@ -363,7 +364,8 @@ def _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por
             return _Parada(fase['parada'])
         fontes = {k: f for k, f in FONTES_DAS_CAMADAS.items()}
         lidas = {k[2] for k in leitura['séries'] if camada.get((k[0], str(k[1]))) in ('B', 'C') and k[0] not in SÓ_DEPOIS}
-        return CM.testar(fase, camada, clima, fontes, regras, processos, lidas)
+        return dict(CM.testar(fase, camada, clima, fontes, regras, processos, lidas),
+                    duplicatas_entre_camadas=fase['etapas']['duplicatas']['entre_camadas'])      # DC-1
     return parte(pasta, 'camadas', chave('camadas', entradas, regras, camada, clima), roda)
 
 

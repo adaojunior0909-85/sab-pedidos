@@ -71,6 +71,7 @@ import compacto_d39 as K
 import cv_volume_d39 as CV
 import decidir_volume_d39 as DEC
 import deslocamento_d39 as DS
+import duplicatas_camadas_d39 as DC
 import duplicatas_volume_d39 as DUP
 import encadeamento_d39 as REF
 import limites_d39 as LIM
@@ -363,6 +364,8 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
 
     # ---- 2. duplicatas e OD-2
     dup = DUP.duplicatas(series, ab['cadastro'], entradas.get('fichas') or [], vento, regras)
+    if entradas.get('camada_no_teste') is not None:          # [23/12/2026] DC-1: só na rodada do teste das camadas
+        dup = DC.preferir_camada_a(dup, series, entradas['camada_no_teste'])
     out['etapas']['duplicatas'] = dup
     n_dec = sum(1 for p in dup['pareamento'] if p.get('fonte_original') == REF.A_DECIDIR)
     if n_dec:

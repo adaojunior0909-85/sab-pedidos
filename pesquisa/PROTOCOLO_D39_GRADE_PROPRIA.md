@@ -1440,3 +1440,13 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 5. **Custo:** nenhuma das seis opções tem artigo conferido no repositório.
 
 **Não muda:** as linhas acima desta nota, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
+
+## Nota de 23/12/2026 (nº 363): duplicata entre camadas no teste das camadas B e C (DC-1)
+
+Decisão do responsável em 23/12/2026, 19:18 UTC (16h18 de Brasília), item (1) da fila de código: "Duplicata entre camadas, opção DC-1: só no teste das camadas B e C, quando uma estação da camada A e outra da B ou C forem duplicatas, fica a da camada A, mesmo com menos dias; o número de casos sai no quadro; fora desse teste a DF-1 fica como está." Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou.
+
+1. **Regra (DC-1).** Vale só na rodada do teste das camadas, para todo par decidido como duplicata com um lado na camada A e o outro na B ou C: fica a série da camada A e sai a outra, qualquer que seja a regra que decidiria o par fora do teste (por exemplo, DF-1, DA5-1, (1-1), a da fonte original ou "A_DECIDIR"). Os pares A com A, B com B, B com C e C com C não mudam.
+2. **Contagem.** O quadro das camadas traz os pares A com B ou C duplicados, quantos a DC-1 mudou e a lista deles.
+3. **Código.** pesquisa/sab_v2/duplicatas_camadas_d39.py (novo), encadeamento_volume_d39.py e programa_fase1_d39.py. A etapa das duplicatas (duplicatas_d39.py e duplicatas_volume_d39.py, da lista da QV-4) não muda. Teste antes: teste_duplicatas_camadas_d39.py.
+
+**Não muda:** as linhas acima desta nota, salvo, só no teste das camadas e só no ponto que ela diz, a DF-1, as outras regras da fonte original (item 3 da Emenda 3) e a OD-2, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.

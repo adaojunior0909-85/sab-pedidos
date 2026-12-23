@@ -247,6 +247,9 @@ def t_paradas():
         confere('camadas: o programa faz o teste com os climas', t is not None and
                 [d['variável'] for d in t['decisão']] == ['precipitação'] and r['parou_em'] != 'camadas',
                 (r['parou_em'], r['paradas']))
+        confere('camadas: o quadro traz o número de casos da DC-1',
+                t is not None and t['duplicatas_entre_camadas']['pares'] == 1 and t['duplicatas_entre_camadas']['mudados'] == 0,
+                t and t.get('duplicatas_entre_camadas'))
         confere('camadas: só as estações da camada A são alvos da cruzada, e a fonte é comparada',
                 t is not None and any(x['fonte'] == 'GHCN-Daily · B' and x['n'] > 0 for x in t['tabela']), t and t['tabela'][:2])
         # variável da fonte que perde a série no tamanho mínimo: sai "nenhuma", sem parar as camadas (E2-A)
