@@ -143,10 +143,24 @@ def parte_d():
     tenta('DENSIDADE REAL', f)
 
 
+# [23/12/2026] LA-3: dois grupos longe um do outro em que a lista das quebras alterna; mesmas marcas nas duas versões, com o
+# aviso "homogeneidade não concluída" em LA0..LA3 dos dois e nenhum dia tirado pela homogeneidade
+def parte_e():
+    def f():
+        c = next(c for c in T.CASOS if c['id'] == 'LA-1')
+        diario = c['diario'] + [dict(l, estação='M' + l['estação']) for l in c['diario']]
+        cad = c['cadastro'] + [dict(x, estação='M' + x['estação'], latitude=x['latitude'] - 8.0) for x in c['cadastro']]
+        p, esp, _a, _b = iguais(diario, cad, T.REGRAS)
+        hom = sorted((m['estação'], m['ação'], m['código']) for m in esp if m['teste'] == 'homogeneidade')
+        esperado = sorted((f'{g}LA{i}', T.AVISO, 'homogeneidade não concluída') for g in ('', 'M') for i in range(4))
+        return p or (None if hom == esperado else f'{hom[:6]}')
+    tenta('LA-3 ALTERNA', f)
+
+
 def main():
-    pedidas = sys.argv[1:] or ['a', 'b1', 'b2', 'b3', 'c', 'd']
+    pedidas = sys.argv[1:] or ['a', 'b1', 'b2', 'b3', 'c', 'd', 'e']
     for x in pedidas:
-        parte_a() if x == 'a' else parte_c() if x == 'c' else parte_d() if x == 'd' else parte_b(x)
+        {'a': parte_a, 'c': parte_c, 'd': parte_d, 'e': parte_e}.get(x, lambda: parte_b(x))()
     print(f'RESULTADO ({" ".join(pedidas)}): {"PASSOU" if not RUINS else f"NÃO PASSOU: {len(RUINS)} caso(s)"}')
     return 1 if RUINS else 0
 

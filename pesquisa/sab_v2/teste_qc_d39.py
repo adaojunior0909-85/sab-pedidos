@@ -818,6 +818,69 @@ _caso_homog_g('GQ1-e', 1991, 20, 120, False, 2, 3, 'GQ-1 (ag); RG-11, l.239 (a g
               'D39 l.497 e l.517 (vizinhas do item 8, mínimo 3)', [])
 
 
+# [23/12/2026] homogeneidade que alterna (LA-3, nota datada de 23/12/2026), pelo comando do responsável de 23/12/2026
+# 10:33:19 UTC. LA-1: 5 estações, degraus em LA0 e LA3 em janeiro de 1999; a lista das quebras alterna entre {LA0, LA1,
+# LA2, LA3} e vazia. Antes, depois de 10 voltas, nada saía e nada era avisado; agora ninguém perde dia e LA0 a LA3 levam o
+# aviso "homogeneidade não concluída" sobre a série; LA4 (fora das listas) não leva nada.
+def _caso_alterna():
+    degrau = {3: (96, 0.3), 0: (96, 0.15)}
+    diario, cad = [], []
+    for i in range(5):
+        c = f'LA{i}'
+        cad.append(estacao(c, INMET_C, -20.0 - 0.1 * i))
+        for ano in range(1991, 2011):
+            for mes in range(1, 13):
+                k = 12 * (ano - 1991) + mes - 1
+                kb, d = degrau.get(i, (10 ** 9, 0.0))
+                diario += mes_diario(c, INMET_C, ano, mes, _CLIMA[mes - 1]
+                                     * math.exp(0.01 * i * _PADRAO[k % 5] + (d if k >= kb else 0.0)))
+
+    def confere_aviso(marcas):
+        probs = []
+        for i in range(4):
+            for d in ('1991-01-01', '2000-06-15', '2010-12-31'):
+                m = marcas.get((f'LA{i}', P, D(d), AVISO))
+                if not m or m['códigos'] != {'homogeneidade não concluída'}:
+                    probs.append(f'LA{i} {d}: {m}')
+        if any(k[0] == 'LA4' for k in marcas):
+            probs.append('marca em LA4')
+        return probs
+    caso('LA-1', 'LA-3: a lista alterna; ninguém perde dia; aviso "homogeneidade não concluída"', diario, cad, [],
+         extra=confere_aviso)
+
+
+_caso_alterna()
+
+
+def testa_laco():
+    """[23/12/2026] LA-3: o laço do item 9 com listas inventadas. `regra`: {excluídas -> {estação: quebras}}. Devolve os
+    problemas."""
+    from qc_d39 import _laco_homogeneidade
+    X, Y, A, B, Z = (('R', n, 'v') for n in 'XYABZ')
+    e = lambda *ks: frozenset((k[0], k[1]) for k in ks)                                     # noqa: E731
+
+    def roda(regra, ks=(X, Y)):
+        return _laco_homogeneidade(list(ks), lambda k, excl: regra.get(frozenset(excl), {}).get(k, []))
+    casos = [
+        ('estável: nada muda', roda({e(): {X: [5]}, e(X): {X: [5]}}), ({X: 5}, [])),
+        ('nenhuma quebra', roda({}), ({}, [])),
+        ('para com duas listas seguidas iguais depois de mudar', roda({e(): {X: [5]}, e(X): {X: [5], Y: [8]},
+                                                                      e(X, Y): {X: [6], Y: [8]}}), ({X: 6, Y: 8}, [])),
+        ('alterna com vazia: só aviso', roda({e(): {X: [5]}, e(X): {}}), ({}, [X])),
+        ('todas as voltas, mesma data: reprovada; só em algumas: aviso',
+         roda({e(): {X: [5], Y: [3]}, e(X, Y): {X: [5]}, e(X): {X: [2, 5], Y: [3]}}), ({X: 5}, [Y])),
+        ('todas as voltas, data diferente: aviso',
+         roda({e(): {X: [5], Y: [3]}, e(X, Y): {X: [5]}, e(X): {X: [7], Y: [3]}}), ({}, [X, Y])),
+        ('o que só aparece antes das voltas que se repetem não leva nada',
+         roda({e(): {Z: [1]}, e(Z): {A: [2]}, e(A): {B: [3]}, e(B): {A: [2]}}, (Z, A, B)), ({}, [A, B])),
+    ]
+    nomes = [('R', f'S{i:02d}', 'v') for i in range(12)]
+    cresce = {e(*nomes[:n]): {k: [n] for k in nomes[:n + 1]} for n in range(12)}
+    casos.append(('10 voltas sem repetir nem parar: a última não perde dia, leva aviso', roda(cresce, nomes),
+                  ({}, nomes[:10])))
+    return [f'{nome}: {got} em vez de {esp}' for nome, got, esp in casos if (got[0], sorted(got[1])) != esp]
+
+
 # ================================================================================================ comparação
 def para_data(x):
     if isinstance(x, datetime):
@@ -901,6 +964,14 @@ def main():
         print(f'\nRESULTADO: NÃO PASSOU (0 de {len(CASOS)} casos; módulo não importou)')
         return 1
     print(f'Teste sintético do QC da emenda 3 do D39 (IT-1): {len(CASOS)} casos\n')
+    try:                                                              # [23/12/2026] LA-3
+        ruins = testa_laco()
+    except (Exception, SystemExit) as e:
+        ruins = [f'{type(e).__name__}: {e}']
+    print(('PASSOU' if not ruins else 'FALHOU') + '  [LA-laço] o laço do item 9 com listas inventadas'
+          + ''.join(f'\n        {x}' for x in ruins))
+    if ruins:
+        falhas.append('LA-laço')
     for c in CASOS:
         diario, cad, regras = copy.deepcopy(c['diario']), copy.deepcopy(c['cadastro']), copy.deepcopy(REGRAS)
         rot = f'[{c["id"]}] {c["pontos"]}'

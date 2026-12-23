@@ -108,6 +108,7 @@ RADIACAO = 'radiação solar'
 EM_RAZAO = (PRECIPITACAO, RADIACAO, VENTO)          # escolha 14: ln da razão; as outras, em diferença
 
 REPROVADO, VERIFICACAO, SEM_DADO, AVISO = 'reprovado', 'verificação', 'sem dado', 'aviso'
+AVISO_HOMOGENEIDADE = 'homogeneidade não concluída'                       # [23/12/2026] LA-3
 
 
 def _vazio(v):
@@ -339,6 +340,37 @@ def qc(diario, cadastro, regras):
                if not _vazio(l['valor'])}                                  # [21/12/2026] _vazio
            for k, ls in linhas.items()}
     return _nucleo(cad, linhas, val, regras, [], set())
+
+
+def _laco_homogeneidade(ks, confirmadas, rodadas=10):
+    """[23/12/2026] O laço do item 9, pela LA-3 (nota datada de 23/12/2026 no fim do PROTOCOLO_D39). `ks`: as séries a
+    julgar, (rede, estação, variável); `confirmadas(k, excluídas)`: os meses das quebras confirmadas, com as estações
+    excluídas {(rede, estação)} fora das vizinhas. Devolve ({série: mês da quebra que reprova}, [séries com o aviso
+    "homogeneidade não concluída"]).
+    Duas listas seguidas iguais: reprova como antes. Lista igual à de uma volta anterior que não é a última: para; quem tem
+    quebra em todas as voltas que se repetem, com a mesma data (a última quebra, que é a que reprova), é reprovado; quem tem
+    só em algumas, ou com data diferente, não perde dia e leva o aviso. Fim das voltas sem repetir nem parar: quem tem quebra
+    na última não perde dia e leva o aviso."""
+    excl, listas, res = set(), [], {}
+    for _rodada in range(rodadas):
+        res = {k: confirmadas(k, excl) for k in ks}                # a própria estação nunca é candidata dela
+        novo = {(k[0], k[1]) for k, q in res.items() if q}
+        if novo == excl:
+            return {k: max(q) for k, q in res.items() if q}, []
+        antes = [i for i, (lista, _r) in enumerate(listas) if lista == novo]
+        if antes:
+            ciclo = [r for _l, r in listas[antes[-1] + 1:]] + [res]
+            reprova, avisa = {}, []
+            for k in ks:
+                datas = {max(r[k]) if r[k] else None for r in ciclo}
+                if len(datas) == 1 and None not in datas:
+                    reprova[k] = datas.pop()
+                elif datas != {None}:
+                    avisa.append(k)
+            return reprova, sorted(avisa)
+        listas.append((novo, res))
+        excl = novo
+    return {}, sorted(k for k, q in res.items() if q)
 
 
 def _nucleo(cad, linhas, val, regras, marcas, testado):
@@ -1009,18 +1041,15 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
                 ja[ch] = confirmadas(k, excl)
             return ja[ch]
 
-        excl, res = set(), {}
-        for _rodada in range(10):
-            res = {k: confirmadas_guardado(k, excl) for k in ks}       # a própria estação nunca é candidata dela
-            novo = {(k[0], k[1]) for k, q in res.items() if q}
-            if novo == excl:
-                break
-            excl = novo
-        for k, q in sorted(res.items()):
-            if q:
-                ini = _dias_do_mes(max(q))[0]
-                for d in sorted(val[k]):
-                    if d < ini:
-                        tira(k, d, REPROVADO, 'homogeneidade', 'homogeneidade')
+        reprova, avisa = _laco_homogeneidade(ks, confirmadas_guardado)
+        for k, q in sorted(reprova.items()):
+            ini = _dias_do_mes(q)[0]
+            for d in sorted(val[k]):
+                if d < ini:
+                    tira(k, d, REPROVADO, 'homogeneidade', 'homogeneidade')
+        for k in avisa:                                   # [23/12/2026] LA-3: aviso sobre a série, sem tirar dia
+            if val.get(k):
+                marcas.append({'estação': k[1], 'variável': k[2], 'data_inicial': min(val[k]), 'data_final': max(val[k]),
+                               'teste': 'homogeneidade', 'ação': AVISO, 'código': AVISO_HOMOGENEIDADE, 'marcado_por': ''})
 
     return marcas

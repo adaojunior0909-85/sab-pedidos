@@ -126,7 +126,26 @@ def t_codigo_repetido():
     confere('código igual nas duas redes é erro', False, 'sem erro')
 
 
-for t in (t_igual_ao_qc, t_piranometro_so_vizinha, t_com_piranometros, t_codigo_repetido):
+def t_alterna():
+    """[23/12/2026] LA-3 (nota datada de 23/12/2026): a lista das estimadas com quebra alterna entre {8000, 8001, 8004} e
+    vazia: ninguém perde dia pela homogeneidade e as três levam o aviso "homogeneidade não concluída", como no qc_d39."""
+    cad, c_rs, _ = monta(6, 0)
+    for i, ano, f in ((0, 1999, 0.85), (2, 2000, 0.85), (3, 2002, 0.8)):
+        c_rs[(C, f'8{i:03d}')][DIAS < date(ano, 1, 1).toordinal()] *= f
+    out = Q4.controla(series(c_rs), {}, cad, RG)
+    hom = [m for m in out['marcas'] if m['teste'] == 'homogeneidade']
+    confere('nenhum dia tirado pela homogeneidade', not [m for m in hom if m['ação'] != 'aviso'], hom[:3])
+    confere('aviso "homogeneidade não concluída" nas três, sobre a série',
+            sorted((m['estação'], m['código'], m['ação']) for m in hom)
+            == [(e, 'homogeneidade não concluída', 'aviso') for e in ('8000', '8001', '8004')]
+            and all(m['data_inicial'] == date.fromordinal(D0) and m['data_final'] == date.fromordinal(D0 + ND - 1) for m in hom), hom[:3])
+    confere('a aprovada fica com os dias', len(out['aprovada'][(C, '8000')].dia) == ND)
+    esp = QC.qc(diario(c_rs), cad, RG)
+    confere('o mesmo que o qc_d39 quando alterna', chaves(out['marcas']) == chaves(esp),
+            (len(out['marcas']), len(esp)))
+
+
+for t in (t_igual_ao_qc, t_piranometro_so_vizinha, t_com_piranometros, t_codigo_repetido, t_alterna):
     try:
         t()
     except Exception as e:  # noqa: BLE001

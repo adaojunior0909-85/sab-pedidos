@@ -10,16 +10,17 @@ depois do teste pesquisa/sab_v2/teste_qc_rs_estimada_d39.py (rodado antes contra
 Como, sem mudar o qc_d39 (lista da QV-4):
   - itens 5, 7 e 8: as contas do qc_d39._nucleo, com as séries dos piranômetros num dicionário que não deixa tirar valor e a
     homogeneidade desligada (nenhum nível de segmentação); as marcas dos piranômetros não saem daqui;
-  - item 9: o mesmo laço do qc_d39 (l.941-1020), só com as estimadas como alvo: referência pela mediana das vizinhas (CV-1,
+  - item 9: o mesmo laço do qc_d39, só com as estimadas como alvo: referência pela mediana das vizinhas (CV-1,
     XC-1), ln da razão, sem o ciclo do ano, Pettitt e SNHT do qc_d39._quebras, confirmação pela outra combinação ou pela troca de
-    metadado, exclusão das estimadas com quebra até estabilizar; o piranômetro nunca é excluído. O teste confere que, sem
+    metadado, exclusão das estimadas com quebra pelo qc_d39._laco_homogeneidade (LA-3, [23/12/2026]); o piranômetro nunca é
+    excluído. O teste confere que, sem
     piranômetro, sai o mesmo que o qc_d39.
 
 Leituras declaradas (⚠), "decidido pela recomendação" (exceção de 23/12), para o responsável rever:
   (1) o piranômetro com quebra, que já saiu antes dela no passo 1, entra como referência com o que restou;
   (2) código de estação igual entre uma estimada e um piranômetro é erro (as marcas do qc_d39 não dizem a rede).
-⚠ Herdado do qc_d39 (l.1013-1019): com poucas vizinhas, a lista das excluídas pode alternar até a 10ª volta e terminar sem
-quebra marcada. O tamanho mínimo do item 10 é contado depois, fora deste módulo.
+[23/12/2026, nota datada] LA-3: a lista que alterna não passa mais calada; ver qc_d39._laco_homogeneidade e o caso
+t_alterna do teste. O tamanho mínimo do item 10 é contado depois, fora deste módulo.
 Só a biblioteca padrão, numpy e módulos do D39. Não lê arquivo, não grava nada; a entrada não muda.
 """
 import math
@@ -53,7 +54,8 @@ def _monta(estimada, piranometros):
 
 
 def _homogeneidade(cad, linhas, val, alvos, regras):
-    """O item 9 do qc_d39 só com as estimadas como alvo; devolve {série: primeiro dia que fica}."""
+    """O item 9 do qc_d39 só com as estimadas como alvo, com o mesmo laço (LA-3); devolve ({série: primeiro dia que
+    fica}, [séries com o aviso "homogeneidade não concluída"])."""
     hr, rv, raio_terra = regras['homogeneidade'], regras['vizinhas'], regras['raio_da_terra_km']
 
     def guardada(st):
@@ -119,14 +121,8 @@ def _homogeneidade(cad, linhas, val, alvos, regras):
         w = hr['confirmação_meses']
         return [q for q in q1 if any(abs(q - o) <= w for o in q2) or any(abs(q - o) <= w for o in trocas)]
 
-    excl, res = set(), {}
-    for _rodada in range(10):
-        res = {k: confirmadas(k, excl) for k in ks}
-        novo = {(k[0], k[1]) for k, q in res.items() if q}
-        if novo == excl:
-            break
-        excl = novo
-    return {k: QC._dias_do_mes(max(q))[0] for k, q in res.items() if q}
+    reprova, avisa = QC._laco_homogeneidade(ks, confirmadas)
+    return {k: QC._dias_do_mes(q)[0] for k, q in reprova.items()}, avisa
 
 
 def controla(estimada, piranometros, cadastro, regras):
@@ -142,12 +138,17 @@ def controla(estimada, piranometros, cadastro, regras):
     sem_hom = dict(regras, homogeneidade=dict(regras['homogeneidade'], níveis_da_segmentação=0))
     marcas = [m for m in QC._nucleo(cad, linhas, val, sem_hom, [], set()) if m['estação'] in alvos]
     ks = [(r, str(e), RS) for r, e in estimada]
-    for k, ini in sorted(_homogeneidade(cad, linhas, val, ks, regras).items()):
+    reprova, avisa = _homogeneidade(cad, linhas, val, ks, regras)
+    for k, ini in sorted(reprova.items()):
         for d in sorted(val[k]):
             if d < ini:
                 del val[k][d]
                 marcas.append({'estação': k[1], 'variável': RS, 'data_inicial': d, 'data_final': d, 'teste': 'homogeneidade',
                                'ação': QC.REPROVADO, 'código': 'homogeneidade', 'marcado_por': ''})
+    for k in avisa:                                       # [23/12/2026] LA-3: aviso sobre a série, sem tirar dia
+        if val.get(k):
+            marcas.append({'estação': k[1], 'variável': RS, 'data_inicial': min(val[k]), 'data_final': max(val[k]),
+                           'teste': 'homogeneidade', 'ação': QC.AVISO, 'código': QC.AVISO_HOMOGENEIDADE, 'marcado_por': ''})
     aprovada = {}
     for r, e in estimada:
         v = val[(r, str(e), RS)]
