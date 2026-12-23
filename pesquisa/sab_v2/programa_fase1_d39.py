@@ -67,6 +67,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 
+import altitude_srtm_d39 as AS
 import anomalia_d39 as AN
 import camadas_d39 as CAM
 import camadas_metricas_d39 as CM
@@ -313,7 +314,7 @@ def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_autom
 # ------------------------------------------------------------------------------------------------ P1 a P8
 # o que é do programa e não vai para o encadeamento (a fonte do Earth Engine nem se guarda em arquivo)
 FORA_DAS_ENTRADAS = ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas', 'fonte_covariaveis',
-                     'pasta_listas_chirps', 'camada_no_teste', 'grade', 'quadro')
+                     'pasta_listas_chirps', 'camada_no_teste', 'grade', 'quadro', 'arquivo_srtm')
 
 
 def _covariaveis(fase, conc, regras, fonte, pasta):
@@ -452,7 +453,7 @@ def _ja_feita():
 
 
 def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_por_grupo=50):
-    """P1 a P8 a partir da leitura (cadastro, séries, vento, janela_das_automáticas) e das entradas a mais (srtm, coordenadas,
+    """P1 a P8 a partir da leitura (cadastro, séries, vento, janela_das_automáticas) e das entradas a mais (srtm ou arquivo_srtm {'caminho', 'sha256'}, coordenadas,
     guardada, fichas, listas_chirps ou pasta_listas_chirps, camadas, covariaveis_estacao ou fonte_covariaveis, 'grade', para a P10, e
     'quadro', para a P12). Devolve {'parou_em', 'paradas', 'quadros', 'escolhidos', 'leituras', 'grade', 'quadro_final'}."""
     r = {'parou_em': None, 'paradas': [], 'quadros': {}, 'escolhidos': {}, 'leituras': {}, 'grade': None,
@@ -470,6 +471,14 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
         except (ValueError, OSError) as e:
             return para('listas do CHIRPS', str(e))
         extras = dict(extras, listas_chirps=listas)
+    if extras.get('arquivo_srtm') is not None:                                                         # AL-F: {'caminho', 'sha256'}
+        try:
+            if extras.get('srtm') is not None:
+                raise ValueError('altitudes do SRTM: vieram o arquivo_srtm e o srtm; use só um dos dois')
+            srtm, r['srtm'] = AS.ler(extras['arquivo_srtm']['caminho'], extras['arquivo_srtm'].get('sha256'))
+        except (ValueError, OSError) as e:
+            return para('altitudes do SRTM', str(e))
+        extras = dict(extras, srtm=srtm)
     x = _camadas(leitura, extras, regras.get('estações_de_teste'))
     if isinstance(x, _Parada) and x.testar and extras.get('climas') is not None and regras.get('concorrentes'):
         t = _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por_grupo)     # E1-A, E4-A

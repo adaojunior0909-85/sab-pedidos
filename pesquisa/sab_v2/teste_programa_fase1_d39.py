@@ -6,6 +6,7 @@ import contextlib
 import copy
 from datetime import date
 import csv
+import hashlib
 import io
 import os
 import pickle
@@ -709,6 +710,35 @@ def t_radiacao_no_programa():
         shutil.rmtree(pasta)
 
 
+def t_srtm_no_programa():
+    """[23/12/2026] AL-F: o programa lê o arquivo das altitudes do SRTM; com ele, a rodada é a mesma de quando as altitudes vêm prontas."""
+    leitura, extras, _ev = leitura_e_extras()
+    extras = dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura))
+    AS = PG.AS
+    sem = {k: v for k, v in extras.items() if k != 'srtm'}
+    pasta = tempfile.mkdtemp(prefix='fase1_')
+    try:
+        cam = os.path.join(pasta, 'srtm.csv')
+        with open(cam, 'w', encoding='utf-8', newline='') as f:
+            w = csv.writer(f)
+            w.writerow(AS.CAMPOS)
+            for (rede, est), v in extras['srtm'].items():
+                w.writerow((AS.DO_CADASTRO, rede, est, '', '', '', '' if v is None else repr(float(v)), '', 'sem SRTM' if v is None else 'confere'))
+            w.writerow((AS.DO_BRDWGD, 'BR-DWGD chuva', '0', '', '', '', '1', '', 'altitude do modelo'))
+        sha = hashlib.sha256(open(cam, 'rb').read()).hexdigest()
+        a, _t = rodar(leitura, extras, dict(TF.REGRAS, concorrentes=[]), pasta)
+        n = len(manifesto(pasta))
+        b, _t = rodar(leitura, dict(sem, arquivo_srtm={'caminho': cam, 'sha256': sha}), dict(TF.REGRAS, concorrentes=[]), pasta)
+        confere('AL-F: com o arquivo, a mesma rodada (nenhuma parte refeita), e a contagem das linhas', len(manifesto(pasta)) == n and
+                a['paradas'] == b['paradas'] and b['srtm']['ignoradas_BR-DWGD'] == 1 and b['srtm']['lidas'] == len(extras['srtm']), (b['paradas'], b.get('srtm')))
+        c, _t = rodar(leitura, dict(sem, arquivo_srtm={'caminho': cam}), dict(TF.REGRAS, concorrentes=[]), pasta)
+        d, _t = rodar(leitura, dict(extras, arquivo_srtm={'caminho': cam, 'sha256': sha}), dict(TF.REGRAS, concorrentes=[]), pasta)
+        confere('AL-F: o arquivo e as altitudes prontas juntos: para', d['parou_em'] == 'altitudes do SRTM' and 'só um' in d['paradas'][0], d['paradas'])
+        confere('AL-F: SHA-256 diferente do fixado: para', c['parou_em'] == 'altitudes do SRTM' and 'SHA-256' in c['paradas'][0], c['paradas'])
+    finally:
+        shutil.rmtree(pasta)
+
+
 def t_sem_status_no_programa():
     """[23/12/2026] SB-1: a contagem dos dias sem status da ANA sai num CSV da pasta."""
     leitura, extras, _ev = leitura_e_extras()
@@ -837,7 +867,7 @@ def t_ai1():
     confere('AI-1: a tabela da leitura chega ao encadeamento', visto == [tabela], visto)
 
 
-for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_quadro_no_programa, t_sem_status_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
+for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_quadro_no_programa, t_sem_status_no_programa, t_srtm_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
     try:
         t()
     except Exception as e:  # noqa: BLE001
