@@ -4,6 +4,8 @@
 QC, validação cruzada e decisão), aceitas só com a mesma saída das funções de hoje". Escrita depois do teste
 pesquisa/sab_v2/teste_qc_volume_d39.py (rodado antes contra a função vazia).
 
+[22/12/2026] dias_sem_status: a contagem do aviso da SB-1, igual à do qc_d39.dias_sem_status.
+
 Nenhuma regra está neste arquivo: as contas são as do qc_d39._nucleo, as mesmas linhas de código que o qc_d39.qc roda. Só muda
 onde os dados ficam. Cada dicionário {data: ...} vira um arranjo de dias seguidos, da primeira à última data da série:
   - Valores: {data: valor} em 9 bytes por dia (valor e presença);
@@ -27,6 +29,7 @@ import compacto_d39 as K
 import qc_d39 as REF
 
 _dia = date.fromordinal
+_ORD_1970 = date(1970, 1, 1).toordinal()              # date.toordinal() → dias desde 1970, para o datetime64
 
 
 def _denso(s, valores, falta, tipo):
@@ -184,3 +187,18 @@ def qc(series, cadastro, regras):
     linhas = {k: Linhas(s) for k, s in series.items()}
     val = {k: Valores(s) for k, s in series.items()}
     return REF._nucleo(cad, linhas, val, regras, Marcas(), testado)
+
+
+def dias_sem_status(series, regras):
+    """[22/12/2026] A mesma lista do qc_d39.dias_sem_status (aviso da SB-1), com as séries em arranjos."""
+    sem = regras['status_ana_sem_status']
+    if sem not in regras['status_ana_aceitos_no_principal']:
+        return []
+    por_ano = {}
+    for (rede, est, var), s in series.items():
+        dias = s.dia[(s.status == sem) & (s.status != K.AUSENTE) & ~np.isnan(s.valor)]
+        if len(dias):
+            anos = (dias.astype('datetime64[D]') - _ORD_1970).astype('datetime64[Y]').astype(int) + 1970
+            for a, n in zip(*(x.tolist() for x in np.unique(anos, return_counts=True))):
+                por_ano[(rede, est, var, a)] = n
+    return REF.conta_sem_status(por_ano)

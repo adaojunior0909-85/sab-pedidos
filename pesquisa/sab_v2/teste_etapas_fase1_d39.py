@@ -27,7 +27,7 @@ import qc_volume_d39 as QC                                                      
 import satelite_d39 as SAT                                                            # noqa: E402
 import teste_encadeamento_volume_d39 as TE                                            # noqa: E402
 
-P, TX, VT = TE.P, TE.TX, 'velocidade do vento a 2 m'
+P, TX, VT, ANA_C = TE.P, TE.TX, 'velocidade do vento a 2 m', 'ANA convencional'
 D0 = date(2002, 11, 1)
 FALHAS, OK = [], []
 NOVAS = ('altitude', 'ilhas', 'vento', 'normais', 'satélite', 'validação_uma_estação')
@@ -188,6 +188,40 @@ def t_guardadas_sem_correcao():
     confere('17-A: sem correção nenhuma, não há leitura ao lado', 'guardadas_sem_correção' not in limpa)
 
 
+# ------------------------------------------------------------------------------- dias da ANA sem status (SB-1)
+def t_sem_status():
+    ent = base()
+    um = 'E06'                                                              # posto da ANA convencional que chega à grade
+    dias = sorted(l['data'] for l in ent['diario'] if l['rede'] == ANA_C and l['estação'] == um and l['variável'] == P and l['valor'] is not None)[5:12]
+    for l in ent['diario']:
+        if l['rede'] == ANA_C and l['estação'] == um and l['data'] in dias:
+            l['status_ana'] = 0
+    com = dict(REGRAS, status_ana_aceitos_no_principal=[0, 1], status_ana_sem_status=0)
+    a, b = V.fase1(volume(ent), com, completa=True), V.fase1(volume(ent), dict(com, status_ana_aceitos_no_principal=[1]), completa=True)
+    n = a['etapas'].get('dias_sem_status')
+    confere('SB-1: a contagem do aviso, por estação e ano, no encadeamento', a['estado'] == 'completo' and sum(x['dias'] for x in n) == len(dias)
+            and {(x['rede'], x['estação'], x['aviso']) for x in n} == {(ANA_C, um, 'sem status da ANA')}, n)
+    confere('SB-1: e um aviso com o total', any('sem status da ANA' in x and f'{len(dias)} dia' in x for x in a['avisos']), a['avisos'])
+    chave = (ANA_C, um, P)
+    na = [set(o['séries_da_grade'][chave].dia.tolist()) for o in (a, b)]
+    foram = {d.toordinal() for d in dias}
+    confere('SB-1: os dias sem status entram no principal, e na comparação não', foram <= na[0] and not foram & na[1], (len(na[0]), len(na[1])))
+    confere('SB-1: na comparação, sem aviso', b['etapas'].get('dias_sem_status') == [] and not any('sem status da ANA' in x for x in b['avisos']))
+    outra = next(c for c in ent['cadastro'] if c['rede'] not in (ANA_C, 'ANA telemétrica') and c['estação'].startswith('E'))['estação']      # o mesmo código em outra rede
+
+    def troca(o):
+        if isinstance(o, dict):
+            novo = {((ANA_C, outra) + k[2:] if isinstance(k, tuple) and k[:2] == (ANA_C, um) else k): troca(v) for k, v in o.items()}
+            return dict(novo, estação=outra) if novo.get('rede') == ANA_C and novo.get('estação') == um else novo
+        return [troca(x) for x in o] if isinstance(o, list) else o
+    d = V.fase1(volume(troca(ent)), com, completa=True)
+    confere('SB-1: a contagem sai com o código da rede, também quando ele se repete em outra rede',
+            {(x['rede'], x['estação']) for x in d['etapas'].get('dias_sem_status') or []} == {(ANA_C, outra)}, d['etapas'].get('dias_sem_status'))
+    c = V.fase1(volume(ent), REGRAS, completa=True)
+    confere('SB-1: regras sem o código do dia sem status: aviso, e não silêncio', 'dias_sem_status' not in c['etapas'] and
+            any('status_ana_sem_status' in x for x in c['avisos']), c['avisos'])
+
+
 # ---------------------------------------------------------------------------------------------- ilhas
 def t_ilhas():
     out = V.fase1(volume(base()), REGRAS, completa=True)
@@ -321,7 +355,7 @@ def t_uma_estacao():
 
 
 def main():
-    for t in (t_padrao, t_altitude, t_guardada_curta, t_guardadas_sem_correcao, t_ilhas, t_vento, t_normais, t_satelite, t_uma_estacao):
+    for t in (t_padrao, t_altitude, t_guardada_curta, t_guardadas_sem_correcao, t_sem_status, t_ilhas, t_vento, t_normais, t_satelite, t_uma_estacao):
         try:
             t()
         except Exception as e:                                                        # noqa: BLE001

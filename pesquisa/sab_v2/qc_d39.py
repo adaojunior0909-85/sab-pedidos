@@ -21,7 +21,10 @@ Regras seguidas (PROTOCOLO_D39, Emenda 3; linhas do protocolo):
     com AF-1 (só os dias presentes; o valor do dia e pelo menos um dos três do outro lado); radiação solar > Ra já sai
     na faixa.
   - item 7 (l.475-494): LR-A e escolha 6 (20 valores iguais seguidos; falta e reprovado pulados; na precipitação os zeros
-    pulados; no vento os zeros contam); escolha 7 (só o status 1 da ANA no principal; os outros viram "sem dado");
+    pulados; no vento os zeros contam); escolha 7 (só o status 1 da ANA no principal; os outros viram "sem dado"),
+    mudada em 22/12/2026 pela SB-1 (emenda no fim do protocolo): o dia sem status (0) entra junto com o status 1, passa pelo
+    controle inteiro e leva o aviso contado por dias_sem_status(); os aceitos vêm do `regras` ([0, 1] no principal, [1] na
+    conta de comparação e [0, 1, 2] na sensibilidade);
     PC-1 (valor depois de ≥ 2 dias ausentes no arquivo e acima do percentil 99, interpolação linear, dos dias com
     precipitação > 0,5 mm, sem os reprovados; com < 100 desses dias, o teste não se aplica); MZ-1 (zeros falsos: mês
     todo em 0 mm, média do mês do calendário ≥ 100 mm em ≥ 5 anos válidos, ≥ 3 vizinhas a ≤ 150 km com ≥ 50 mm cada:
@@ -371,6 +374,37 @@ def _laco_homogeneidade(ks, confirmadas, rodadas=10):
         listas.append((novo, res))
         excl = novo
     return {}, sorted(k for k, q in res.items() if q)
+
+
+AVISO_SEM_STATUS = 'sem status da ANA'
+
+
+def conta_sem_status(por_ano):
+    """{(rede, estação, variável, ano): dias} → lista do aviso da SB-1, em ordem (também usada pelo qc_volume_d39.py)."""
+    return [{'estação': e, 'rede': r, 'variável': v, 'ano': a, 'dias': n, 'aviso': AVISO_SEM_STATUS}
+            for (r, e, v, a), n in sorted(por_ano.items()) if n]
+
+
+def dias_sem_status(diario, regras):
+    """[22/12/2026] Aviso da SB-1: quantos dias sem status da ANA, com valor, entram no principal, por estação e por ano.
+
+    Conta o diário que entra no qc(), antes de qualquer teste, e fica fora da lista de marcas (o dia não é suspeito, só não
+    foi classificado). Lista vazia quando o `regras` não aceita o dia sem status (a conta de comparação). O código do dia
+    sem status vem do regras['status_ana_sem_status']; status ausente (as redes sem status) não conta."""
+    sem = regras['status_ana_sem_status']
+    if sem not in regras['status_ana_aceitos_no_principal']:
+        return []
+    if hasattr(diario, 'to_dict'):
+        diario = diario.to_dict('records')
+    ultima = {}                                   # como no qc(): na data repetida vale a última linha
+    for l in diario:
+        ultima[(str(l['rede']), str(l['estação']), str(l['variável']), _data(l['data']))] = l
+    por_ano = {}
+    for (r, e, v, d), l in ultima.items():
+        s = l.get('status_ana')
+        if not _vazio(s) and s == sem and not _vazio(l['valor']):
+            por_ano[(r, e, v, d.year)] = por_ano.get((r, e, v, d.year), 0) + 1
+    return conta_sem_status(por_ano)
 
 
 def _nucleo(cad, linhas, val, regras, marcas, testado):

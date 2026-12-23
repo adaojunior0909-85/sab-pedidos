@@ -338,6 +338,10 @@ def fichas(leitura, fase, linhas_reprovadas, regras, camada=None, textos=None, e
             out.append(f"- Angström genérico ({_br(genericas[0]['a'])} e {_br(genericas[0]['b'])}) na radiação solar estimada, "
                        'por falta de pares: '
                        + ', '.join(f"{c['região']} mês {c['mês']}" for c in genericas))
+        sem = [r for r in fase['etapas'].get('dias_sem_status') or [] if fonte(r['rede'], str(r['estação'])) == (rede, cam)]     # SB-1
+        if sem:
+            out.append(f"- Dias sem status da ANA que entram no controle de qualidade, com aviso (SB-1): {sum(r['dias'] for r in sem)} dias, "
+                       f"{len({r['estação'] for r in sem})} estações")
         if x['saídas']:
             out.append('- Saídas por motivo (linhas, dias com valor, estações): ' + '; '.join(
                 f'{c}: {n} linhas, {d} dias, {len(e)} estações' for c, (n, d, e) in sorted(x['saídas'].items())))

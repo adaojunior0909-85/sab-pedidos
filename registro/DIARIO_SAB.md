@@ -750,6 +750,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | quadro final da grade própria contra o BR-DWGD, com a rede guardada, o teste do pixel, as contagens e o degrau de 1990/1991, só o código; nº 371 |
 | ver git log | 7b4427d | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | dia da ANA convencional sem status entra no principal, com aviso (SB-1), em emenda no fim do PROTOCOLO_D39; só texto; nº 372 |
+| ver git log | 1bda429 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | SB-1: dia da ANA convencional sem status aceito no controle de qualidade, com o aviso contado por estação e ano; código; nº 373 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1127,6 +1129,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 370 | 23/12/2026 16h18, 16h53, 16h57 e 18h27 | "(8) BR-DWGD: leitura, conferência de ±0,01, degraus do vento e evapotranspiração de referência (FAO-56), só o código." (fila inteira na entrada do nº 363), "Pode começar" e o modo automático (entrada do nº 369) | item (8) da fila de código | código, teste e registro |
 | 371 | 23/12/2026 16h18, 16h53, 16h57 e 18h27 | "(9) Quadro final contra o BR-DWGD, com a rede guardada e as contagens." (fila inteira na entrada do nº 363), "Pode começar" e o modo automático (entrada do nº 369) | item (9) da fila de código | código, teste, nota no protocolo e registro |
 | 372 | 22/12/2026 19h18 e 19h24 e 23/12/2026 16h53 | "Aceitar, com aviso", "Gravar a regra e o código" e SB-1. Confirmo a escolha "Aceitar, com aviso". Pode, no validacoes-2, em dois commits (primeiro a emenda no protocolo, depois o código), com teste antes, revisão do decisor-sab antes de cada um e conferência no GitHub. Exceção, só para a SB-1, à proibição de mudar os módulos da lista da QV-4. Só dados sintéticos, sem fila, sem Earth Engine, sem apagar, nada na main. Não é o meu "pode gravar" do V2. | SB-1, primeiro commit: a emenda | protocolo e registro |
+| 373 | 23/12/2026 16h53 | "SB-1. Confirmo a escolha "Aceitar, com aviso". Pode, no validacoes-2, em dois commits (primeiro a emenda no protocolo, depois o código) [...]" (texto inteiro na entrada do nº 372) | SB-1, segundo commit: o código | código, teste e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

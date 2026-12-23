@@ -494,6 +494,12 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
                 w = csv.DictWriter(f, RA.COLUNAS, lineterminator='\n')
                 w.writeheader()
                 w.writerows(dia)
+        sem = out.get('etapas', {}).get('dias_sem_status')
+        if sem is not None:                                          # SB-1: por estação (com o código da rede) e ano
+            with open(os.path.join(pasta, 'DIAS_SEM_STATUS_ANA.csv'), 'w', encoding='utf-8', newline='') as f:
+                w = csv.DictWriter(f, ('rede', 'estação', 'variável', 'ano', 'dias', 'aviso'), lineterminator='\n')
+                w.writeheader()
+                w.writerows(sem)
         if out['estado'] != 'dobras':
             return _Parada(out['parada'])
         out['pelas_camadas'] = pelas_camadas

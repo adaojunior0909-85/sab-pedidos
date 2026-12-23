@@ -440,6 +440,16 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
     # ---- 4. qc e 5. tamanho mínimo
     marcas = QC.qc({k: _ultima_linha(s) for k, s in series.items()}, cadastro, regras)
     out['etapas']['qc'] = marcas
+    if completa and 'status_ana_sem_status' in regras:                   # [23/12/2026] SB-1: o aviso, contado fora das marcas
+        n = QC.dias_sem_status({k: _ultima_linha(s) for k, s in series.items()}, regras)
+        cru = {(c['rede'], ab['ident'](c['rede'], c['estação'])): str(c['estação']) for c in entradas['cadastro']}
+        n = [dict(x, estação=cru[(x['rede'], x['estação'])]) for x in n]                    # com o código da rede
+        out['etapas']['dias_sem_status'] = n
+        if n:
+            out['avisos'].append(f"{sum(x['dias'] for x in n)} dias sem status da ANA entram no controle de qualidade, em "
+                                 f"{len({(x['rede'], x['estação']) for x in n})} estações (SB-1)")
+    elif completa:
+        out['avisos'].append("regras sem 'status_ana_sem_status': os dias sem status da ANA não foram contados (SB-1)")
     tiram = set(regras['tamanho_mínimo']['ações_que_tiram_o_dia'])
     if completa and antes:
         out['etapas']['guardadas_na_data'] = {'guardadas': len({k[:2] for k in antes}),

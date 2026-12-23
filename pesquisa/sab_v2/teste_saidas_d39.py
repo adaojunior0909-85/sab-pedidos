@@ -219,6 +219,11 @@ def t_fichas(ent, ev, fase, leitura):
                 and (k[0], k[1]) in camada)
     nagrade = sum(int((~np.isnan(s.valor)).sum()) for k, s in fase['séries_da_grade'].items() if k[0] == ana and k[2] == P)
     confere('dados lidos e na grade, por variável', f'{P}: {lidos} dias lidos, {nagrade} na grade' in bloco, (lidos, nagrade, bloco))
+    f3 = dict(fase, etapas=dict(fase['etapas'], dias_sem_status=[{'rede': ana, 'estação': e, 'variável': P, 'ano': a, 'dias': n, 'aviso': 'sem status da ANA'}
+                                                                 for e, a, n in (('E01', 2003, 7), ('E01', 2004, 5))]))
+    b2 = S.fichas(leitura, f3, rows, REGRAS, camada=camada)
+    confere('SB-1: os dias sem status da ANA na ficha da fonte, e só nela', b2.count('sem status da ANA') == 1 and '(SB-1): 12 dias, 1 estações'
+            in b2.split(f'## {ana} (camada B)')[1].split('\n## ')[0] and 'sem status' not in md, b2[:200])
     md2 = S.fichas(leitura, fase, rows, REGRAS, camada=camada)
     confere('sem o teste das camadas: efeito não calculado', 'o teste das camadas B e C não rodou' in md2)
     confere('sem a camada informada, a ficha diz isso', 'camada não informada' in S.fichas(leitura, fase, rows, REGRAS))

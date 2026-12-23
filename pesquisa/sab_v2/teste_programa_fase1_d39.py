@@ -704,6 +704,26 @@ def t_radiacao_no_programa():
         shutil.rmtree(pasta)
 
 
+def t_sem_status_no_programa():
+    """[23/12/2026] SB-1: a contagem dos dias sem status da ANA sai num CSV da pasta."""
+    leitura, extras, _ev = leitura_e_extras()
+    extras = dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura))
+    k = next(k for k in leitura['séries'] if k[:2] == ('ANA convencional', 'E06'))
+    st = leitura['séries'][k].status.copy()
+    com = np.flatnonzero(~np.isnan(leitura['séries'][k].valor))[:9]
+    st[com] = 0
+    leitura = dict(leitura, séries={**leitura['séries'], k: leitura['séries'][k]._replace(status=st)})
+    pasta = tempfile.mkdtemp(prefix='fase1_')
+    try:
+        rodar(leitura, extras, dict(TF.REGRAS, status_ana_aceitos_no_principal=[0, 1], status_ana_sem_status=0, concorrentes=[]), pasta)
+        with open(os.path.join(pasta, 'DIAS_SEM_STATUS_ANA.csv'), encoding='utf-8') as f:
+            linhas = list(csv.DictReader(f))
+        confere('SB-1: DIAS_SEM_STATUS_ANA.csv por estação e ano', sum(int(x['dias']) for x in linhas) == 9 and {(x['rede'], x['estação']) for x in linhas} ==
+                {(k[0], str(k[1]))} and linhas[0]['aviso'] == 'sem status da ANA', linhas)
+    finally:
+        shutil.rmtree(pasta)
+
+
 def t_quadro_no_programa():
     """[23/12/2026, item (9)] A P12 só roda com extras['quadro'], recebe os erros dos métodos escolhidos nos dois modos, e não derruba o resto
     quando para."""
@@ -812,7 +832,7 @@ def t_ai1():
     confere('AI-1: a tabela da leitura chega ao encadeamento', visto == [tabela], visto)
 
 
-for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_quadro_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
+for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_quadro_no_programa, t_sem_status_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
     try:
         t()
     except Exception as e:  # noqa: BLE001
