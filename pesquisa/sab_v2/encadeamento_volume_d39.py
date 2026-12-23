@@ -483,12 +483,17 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
     limpo = {k: _ultima_linha(_filtra(s, ~np.isnan(s.valor))) for k, s in series.items()
              if k[1:] in entra or (k[1] in guard and (~np.isnan(s.valor)).any())}
 
+    # [23/12/2026] CT-1: as séries curtas fora da rede guardada, só para a leitura à parte (series_curtas_d39)
+    curtas = {} if not completa else {k: s for k, s in ((k, _ultima_linha(_filtra(s, ~np.isnan(s.valor)))) for k, s in
+                                                        series.items() if k[1:] not in entra and k[1] not in guard) if len(s.dia)}
+
     # ---- 6. dobras com a guardada dada
     dob = LIM.dobras(cadastro, ab['guardada'], regras)
     out['etapas']['dobras'] = dob
     marcados = None
     if completa:
         grade = set(dob['grupo'])
+        out['séries_curtas'] = curtas
         out['séries_da_grade'] = {k: s for k, s in limpo.items() if k[1] in grade}       # limpas; para as saídas e a grade
         vento_unico = {(r, ab['ident'](r, e)): w for (r, e), w in vento.items() if (r, e) in ficam}
         out['etapas']['vento'] = LIM.vento(_pares_de_vento(vento_unico, series, cadastro, regras), cadastro, ab['guardada'], regras)

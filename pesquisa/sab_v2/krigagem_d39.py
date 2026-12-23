@@ -512,8 +512,8 @@ def _de_fora(tarefa):
 
 
 def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regras, covariaveis=None, modo='blocos',
-                      processos=1):
-    """Como a cv_volume_d39.validacao_cruzada ({'erros': Erros, 'escolhas', 'candidato_da_grade'}), para a krigagem."""
+                      processos=1, alvos=None):
+    """Como a cv_volume_d39.validacao_cruzada ({'erros': Erros, 'escolhas', 'candidato_da_grade'}), para a krigagem; `alvos` como lá."""
     global _REDE
     if not candidatos:
         raise ValueError('nenhum candidato')
@@ -532,7 +532,8 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regr
             for covs in _REDE._valido:
                 _REDE.regressoes(frozenset(), covs)
         pares = itertools.combinations(grupos, 2) if len(candidatos) > 1 else ()
-        _REDE.prepara([(frozenset(f), covs) for f in [(g,) for g in grupos] + list(pares) for covs in _REDE._valido], processos)
+        usados = grupos if alvos is None or len(candidatos) > 1 else sorted({grupo[st] for st in alvos if st in grupo})
+        _REDE.prepara([(frozenset(f), covs) for f in [(g,) for g in usados] + list(pares) for covs in _REDE._valido], processos)
         if len(candidatos) > 1:                                                         # VA-1, RC-1 e RB-1
             dentro = CV._roda(_de_dentro, range(len(_REDE.ests)), processos)
 
@@ -551,9 +552,9 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regr
                 escolhas.append({'dobra': g, 'candidato': k_dobra[g]})
             grade = escolhe(None)
         tarefas = [(i, [grupo[st]] if modo == 'blocos' else [], [grupo[st]], k_dobra[grupo[st]])
-                   for i, st in enumerate(_REDE.ests)]
+                   for i, st in enumerate(_REDE.ests) if alvos is None or st in alvos]
         res = CV._roda(_de_fora, tarefas, processos)
-        ests = _REDE.ests
+        ests = [_REDE.ests[t[0]] for t in tarefas]
     finally:
         _REDE = None
     erros = CV.Erros(variavel, nome, cad, {st: r for st, r in zip(ests, res) if len(r[0])})

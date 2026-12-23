@@ -259,10 +259,11 @@ def _roda(funcao, tarefas, processos):
 
 
 def validacao_cruzada(series, cadastro, dobras, variavel, nome, metodo, candidatos, regras, modo='blocos', processos=1,
-                      ajuste=None, classe=None):
+                      ajuste=None, classe=None, alvos=None):
     """A mesma saída de cv_d39.validacao_cruzada(diario, ..., prever=None), com 'erros' num objeto Erros. `ajuste` (GR-1,
     [23/12/2026]): função que recebe a rede e devolve o que somar ao valor de cada vizinha; sem ela, nada muda. `classe` (PO-1,
-    [23/12/2026]): a classe da rede, se a previsão for outra; sem ela, a _Rede."""
+    [23/12/2026]): a classe da rede, se a previsão for outra; sem ela, a _Rede. `alvos` ([23/12/2026], ponto_d39): só estas
+    estações são previstas na dobra de fora; sem ele, todas."""
     global _REDE
     if not candidatos:
         raise ValueError('nenhum candidato')
@@ -307,9 +308,10 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, metodo, candidat
                 k_dobra[g] = escolhe(g)
                 escolhas.append({'dobra': g, 'candidato': k_dobra[g]})
             grade = escolhe(None)
-        tarefas = [(i, [grupo[st]] if modo == 'blocos' else [], k_dobra[grupo[st]]) for i, st in enumerate(ests)]
+        tarefas = [(i, [grupo[st]] if modo == 'blocos' else [], k_dobra[grupo[st]]) for i, st in enumerate(ests)
+                   if alvos is None or st in alvos]
         res = _roda(_de_fora, tarefas, processos)
     finally:
         _REDE = None
-    erros = Erros(variavel, nome, cad, {st: r for st, r in zip(ests, res) if len(r[0])})
+    erros = Erros(variavel, nome, cad, {st: r for st, r in zip([ests[t[0]] for t in tarefas], res) if len(r[0])})
     return {'erros': erros, 'escolhas': escolhas, 'candidato_da_grade': grade}

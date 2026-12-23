@@ -20,7 +20,9 @@ Partes (nomes no manifesto):
   P8 quebra de 1981: [23/12/2026, item (3) da fila de código] se o satélite passar pela MS-1, o teste da SH-1
                   (satelite_1981_d39) antes de ele entrar na grade; o quadro sai em r['quadros']['satélite, quebra de 1981'].
   r['escolhidos'] = {variável: {'sem_satélite': {'nome', 'método', 'candidato'}, 'satélite': o mesmo, ou None}}: o método que
-                  vai para a grade (4-A, MS-1 e SH-1). Com o satélite, o sem_satélite vale fora da cobertura dele (PS-1).
+                  vai para a grade (4-A, MS-1 e SH-1). Com o satélite, o sem_satélite vale fora da cobertura dele (PS-1). Na
+                  anomalia, o candidato leva junto os parâmetros da grade (ES-1), como o grade_d39 pede;
+  P9 séries curtas ...: [23/12/2026, item (6)] os erros das séries curtas (CT-1), só como leitura, em r['leituras'] e em SERIES_CURTAS.csv.
 
 Paradas: estação sem camada; fonte de camada B ou C sem a decisão do teste das camadas (E1-A; o programa o faz com extras['climas']);
 parada do encadeamento (OD-2, altitude, guardada e outras); regras sem 'concorrentes'; variável sem um passo do
@@ -45,7 +47,8 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
   ⚠ [23/12/2026, item (5) da fila] radiação solar: a das convencionais é estimada no encadeamento (OQ-1, radiacao_d39); sem
     nenhuma série estimada (falta leitura['insolação'], ou nada nela passou), a radiação solar para na P7, e não segue só com os
     piranômetros;
-  ⚠ a leitura das séries curtas (5-1, CT-1) é só leitura e ainda não tem código: não para a rodada;
+  ⚠ [23/12/2026, item (6) da fila] séries curtas (CT-1): se a conta de uma variável não sair, a parada é registrada, e as outras
+    seguem;
   ⚠ o "código" do manifesto é o SHA-256 dos módulos .py do D39 (sem os testes), no lugar do commit;
   ⚠ a P1-P6 é uma parte só: se cair no meio dela, é refeita inteira.
 Só a biblioteca padrão, numpy e os módulos do D39. Sem rede por si; o Earth Engine só entra pela fonte dada (só leitura). Grava só na pasta dada.
@@ -77,6 +80,7 @@ import leitura_d39 as REF
 import leitura_volume_d39 as LV
 import radiacao_d39 as RA
 import satelite_1981_d39 as S8
+import series_curtas_d39 as SC
 
 P, TX, TN = 'precipitação', 'temperatura máxima do ar', 'temperatura mínima do ar'
 UR, VT, RS = 'umidade relativa do ar', 'velocidade do vento a 2 m', 'radiação solar'
@@ -326,7 +330,12 @@ def _covariaveis(fase, conc, regras, fonte, pasta):
             return _Parada("covariáveis: PS-1: falta regras['satélite']['fim'], a data da última imagem do CHIRPS")
     grupo = fase['etapas']['dobras']['grupo']
     cad = {c['estação']: c for c in fase['cadastro']}
-    pedidos = {var: {st: s.dia for (_r, st, v), s in fase['limpo'].items() if v == var and st in grupo} for var in nomes}
+    # as das dobras; [23/12/2026] e, no fim, as guardadas (§3, passo 6) e as séries curtas (CT-1), que a grade final prevê no ponto
+    lidas = [(k, s) for k, s in fase['limpo'].items()] + list((fase.get('séries_curtas') or {}).items())
+    guard = {c['estação'] for c in fase['cadastro'] if c.get('guardada')}
+    pedidos = {var: {st: s.dia for (r, st, v), s in lidas if v == var and (st in grupo or st in guard or
+                                                                           (r, st, v) in (fase.get('séries_curtas') or {}))}
+               for var in nomes}
     estacoes = [(st, cad[st]['latitude'], cad[st]['longitude'])
                 for st in sorted({st for p in pedidos.values() for st in p}, key=str)]
     try:
@@ -437,8 +446,8 @@ def _camadas(leitura, extras, regras_teste=None):
 def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_por_grupo=50):
     """P1 a P8 a partir da leitura (cadastro, séries, vento, janela_das_automáticas) e das entradas a mais (srtm, coordenadas,
     guardada, fichas, listas_chirps ou pasta_listas_chirps, camadas, covariaveis_estacao ou fonte_covariaveis). Devolve {'parou_em',
-    'paradas', 'quadros', 'escolhidos'}."""
-    r = {'parou_em': None, 'paradas': [], 'quadros': {}, 'escolhidos': {}}
+    'paradas', 'quadros', 'escolhidos', 'leituras'}."""
+    r = {'parou_em': None, 'paradas': [], 'quadros': {}, 'escolhidos': {}, 'leituras': {}}
 
     def para(onde, motivo):
         r['parou_em'] = r['parou_em'] or onde
@@ -551,7 +560,8 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
                 if modo == 'blocos':
                     saídas_blocos[c['nome']] = saida
                     na_grade[(var, c['nome'])] = {'nome': c['nome'], 'método': c['método'],
-                                                  'candidato': c['candidatos'][saida['candidato_da_grade']]}
+                                                  'candidato': dict(c['candidatos'][saida['candidato_da_grade']],
+                                                                    **(params or {}).get(None, {}))}      # ES-1: a da grade
                     feitos.append((c['nome'], saida['erros'], k7))
         if feitos:                                                   # na ordem das regras, como a anomalia não mudasse
             ordem = [c['nome'] for c in meus]
@@ -570,6 +580,19 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
             r['quadros']['satélite, quebra de 1981'] = quebra
             sat = na_grade[(var, quebra['satélite'])] if quebra['entra'] else None
         r['escolhidos'][var] = {'sem_satélite': na_grade[(var, S8.sem_satelite(quadro, var))], 'satélite': sat}
+        cv = None if cov is None else cov.get(var, {})
+        try:
+            linhas = parte(pasta, f'P9 séries curtas {var}', chave('P9', k, k1, r['escolhidos'][var], cv),       # CT-1, só leitura
+                           lambda var=var, cv=cv: SC.calcular(fase, r['escolhidos'][var], var, regras, cv, processos))
+        except ValueError as e:                                      # é só leitura: não derruba as outras variáveis
+            para('P9', f'{var}: os erros das séries curtas não saíram: {e}')
+            continue
+        r['leituras'].setdefault('séries curtas', []).extend(linhas)
+    if r['leituras'].get('séries curtas'):
+        with open(os.path.join(pasta, 'SERIES_CURTAS.csv'), 'w', encoding='utf-8', newline='') as f:
+            w = csv.DictWriter(f, SC.COLUNAS, lineterminator='\n')
+            w.writeheader()
+            w.writerows(r['leituras']['séries curtas'])
     return r
 
 

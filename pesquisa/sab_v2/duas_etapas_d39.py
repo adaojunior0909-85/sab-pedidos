@@ -73,9 +73,9 @@ class _Rede(CV._Rede):
         return dias, out
 
 
-def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regras, modo='blocos', processos=1):
+def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regras, modo='blocos', processos=1, alvos=None):
     """A saída do cv_volume_d39.validacao_cruzada, em duas etapas."""
     if variavel != P:
         raise ValueError('a ocorrência em duas etapas é só da precipitação (PO-1)')
     return CV.validacao_cruzada(series, cadastro, dobras, variavel, nome, MÉTODO, candidatos, regras, modo, processos,
-                                classe=_Rede)
+                                classe=_Rede, alvos=alvos)

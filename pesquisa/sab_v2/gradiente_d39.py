@@ -206,12 +206,12 @@ class _Ajuste:
         return limita(self.variavel, v)
 
 
-def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regras, modo='blocos', processos=1):
+def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regras, modo='blocos', processos=1, alvos=None):
     """A saída do cv_volume_d39.validacao_cruzada, com o ajuste pela altitude."""
     if variavel not in VARIÁVEIS:
         raise ValueError(f'o ajuste pela altitude não vale na {variavel} (GR-1)')
     return CV.validacao_cruzada(series, cadastro, dobras, variavel, nome, método_do_autor(regras, variavel), candidatos, regras,
-                                modo, processos, ajuste=lambda rede: _Ajuste(rede, variavel))
+                                modo, processos, ajuste=lambda rede: _Ajuste(rede, variavel), alvos=alvos)
 
 
 def coeficientes_da_grade(series, cadastro, variavel, candidato, regras):

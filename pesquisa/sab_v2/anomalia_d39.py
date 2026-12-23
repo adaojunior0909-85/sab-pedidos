@@ -369,8 +369,8 @@ def _de_fora(tarefa):
 
 
 def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regras, params, covariaveis=None, modo='blocos',
-                      processos=1):
-    """{'erros': CV.Erros, 'escolhas', 'candidato_da_grade', 'contagens'} da interpolação da anomalia."""
+                      processos=1, alvos=None):
+    """{'erros': CV.Erros, 'escolhas', 'candidato_da_grade', 'contagens'} da interpolação da anomalia; `alvos` como no cv_volume_d39."""
     global _REDE, _K
     if not candidatos:
         raise ValueError('nenhum candidato')
@@ -405,9 +405,10 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regr
                 escolhas.append({'dobra': g, 'candidato': k_dobra[g]})
             grade = escolhe(None)
         tarefas = [(i, [grupo[st]] if modo == 'blocos' else [], [grupo[st]], grupo[st],
-                    candidatos[k_dobra[grupo[st]]]['interpolador']) for i, st in enumerate(_REDE.ests)]
+                    candidatos[k_dobra[grupo[st]]]['interpolador']) for i, st in enumerate(_REDE.ests)
+                   if alvos is None or st in alvos]
         res = CV._roda(_de_fora, tarefas, processos)
-        ests = _REDE.ests
+        ests = [_REDE.ests[t[0]] for t in tarefas]
     finally:
         _REDE = _K = None
     erros = CV.Erros(variavel, nome, cad, {st: (d, e) for st, (d, e, _c) in zip(ests, res) if len(d)})

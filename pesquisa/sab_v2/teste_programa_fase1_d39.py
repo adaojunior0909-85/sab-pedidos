@@ -191,6 +191,12 @@ def t_p1_a_p8():
         rodar(leitura, extras, TF.REGRAS, pasta)
         confere('retomada: nada é refeito', len(manifesto(pasta)) == n2, manifesto(pasta)[n2:])
         confere('sem paradas', not r['paradas'], r['paradas'])
+        curtas = {k[1:] for k in PG.carrega(pasta, 'P1-P6')['séries_curtas']}
+        with open(os.path.join(pasta, 'SERIES_CURTAS.csv'), encoding='utf-8') as f:
+            n_csv = len(f.read().splitlines()) - 1
+        confere('CT-1: os erros das séries curtas saem à parte, como leitura e num CSV', curtas and r['leituras'].get('séries curtas')
+                and n_csv == len(r['leituras']['séries curtas']) and all(x['dias'] > 0 for x in r['leituras']['séries curtas']),
+                (curtas, r['leituras']))
         confere('sem sobra de nome de concorrente', all(q for q in r['quadros'].values()), nomes)
         PG.SEM_CÓDIGO = sem_cod
         # sem 'concorrentes' nas regras: para na P7
@@ -426,6 +432,25 @@ def t_leitor_ligado():
         r, _t = rodar(leitura, dict(extras, fonte_covariaveis=LC.FonteEE(ee)), regras, pasta)
         rel = os.path.join(pasta, 'COVARIAVEIS_RELATORIO.csv')
         texto = open(rel, encoding='utf-8').read() if os.path.exists(rel) else ''
+        fase = PG.carrega(pasta, 'P1-P6')
+        quer = {k[1] for k in fase['séries_curtas'] if k[2] == P} | {k[1] for k in fase['limpo'] if k[2] == P}
+        ped, ler, calc = [], PG.LC.ler, PG.SC.calcular
+        PG.LC.ler = lambda est, pedidos, *x, **k: (ped.append(set(pedidos[P])), ler(est, pedidos, *x, **k))[1]
+
+        def quebra(*x, **k):
+            raise ValueError('sem par')
+        PG.SC.calcular = quebra
+        p9 = tempfile.mkdtemp(prefix='fase1_')
+        try:
+            r9, _t = rodar(leitura, dict(extras, fonte_covariaveis=LC.FonteEE(TL.EE())), regras, p9)
+        finally:
+            PG.LC.ler, PG.SC.calcular = ler, calc
+            shutil.rmtree(p9)
+        confere('as covariáveis são lidas também na guardada (G1) e nas séries curtas', ped == [quer] and 'G1' in quer
+                and any(k[1] in quer and k[1] not in fase['etapas']['dobras']['grupo'] or k[2] == P for k in fase['séries_curtas']),
+                (ped, quer))
+        confere('erro na conta das séries curtas: registrado, e a decisão sai igual', P in r9['quadros'] and r9['parou_em'] == 'P9'
+                and r9['escolhidos'] == r['escolhidos'], r9['paradas'])
         confere('com a fonte, o programa lê as covariáveis e sai a P8', P in r['quadros'] and len(ee.pedidos) > 0, r['paradas'])
         confere('o relatório do leitor sai em CSV na pasta', texto.startswith('tipo,produto,variável,estação,valor'), texto)
         d0 = min(int(x.dia[0]) for (_r2, _e, v), x in leitura['séries'].items() if v == P)
@@ -502,6 +527,22 @@ def t_anomalia_ligada():
         a = next((k for k, x in enumerate(partes) if x == f'P7 {P} anomalia blocos'), -1)
         d = next((k for k, x in enumerate(partes) if x == f'P7 {P} duas etapas blocos'), 10 ** 6)
         confere('a anomalia roda depois das outras e a P8 sai', a > d and P in r['quadros'], (partes, r['paradas']))
+        # [23/12/2026] o que vai para a grade: o candidato escolhido, com os parâmetros da ES-1 na anomalia
+        dec, de = PG.DEC.decidir, PG.DE.validacao_cruzada
+        try:
+            PG.DE.validacao_cruzada = lambda *x, **k: dict(de(*x, **k), candidato_da_grade=2)
+            for ganha in ('duas etapas', 'anomalia'):
+                PG.DEC.decidir = lambda e, rg, marcados=None, ganha=ganha: [{'variável': P, 'concorrente': ganha, 'veredito': 'troca'}]
+                outra = tempfile.mkdtemp(prefix='fase1_')
+                r, _t = rodar(leitura, dict(extras, covariaveis_estacao={}), regras, outra)
+                shutil.rmtree(outra)
+                e = r['escolhidos'][P]['sem_satélite']
+                espera = (DE.candidatos(regras, P)[2] if ganha == 'duas etapas' else
+                          dict(AN.candidatos(regras, P)[0], krigagem=cand, limiar=DE.candidatos(regras, P)[2]['limiar']))
+                confere(f'{ganha}: o candidato da grade em escolhidos', e['candidato'] == espera and e['nome'] == ganha, (e, espera))
+                confere(f'{ganha}: as séries curtas são previstas com ele', r['leituras'].get('séries curtas'), r['paradas'])
+        finally:
+            PG.DEC.decidir, PG.DE.validacao_cruzada = dec, de
     finally:
         PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO = real, sem
         shutil.rmtree(pasta)
