@@ -35,7 +35,8 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
     cinco variáveis do ar; ADW com altitude na mínima; duas etapas e satélite na precipitação. Os nomes em
     regras['concorrentes'] têm de ser estes [os nomes, decidido pela recomendação];
   ⚠ um CSV ruim num ZIP do BDMEP ou das automáticas para a rodada (a leitura inteira poria o ZIP em 'não_lidos' e seguiria);
-  ⚠ radiação solar sem P7 e P8 até o Angström (AN-6) e o controle da insolação das convencionais (BI-1, OQ-1) terem código;
+  ⚠ radiação solar sem P7 e P8 até o passo (4) da OQ-1 (testes da Emenda 3 na estimada) e a conferência do dia da insolação
+    (Angström, AN-6) terem código; os controles da insolação (BI-1) e os pares (angstrom_d39) ainda não estão ligados aqui;
   ⚠ a leitura das séries curtas (5-1, CT-1) é só leitura e ainda não tem código: não para a rodada;
   ⚠ o "código" do manifesto é o SHA-256 dos módulos .py do D39 (sem os testes), no lugar do commit;
   ⚠ a P1-P6 é uma parte só: se cair no meio dela, é refeita inteira.
@@ -75,7 +76,8 @@ OBRIGATÓRIOS = {P: ('krigagem', 'anomalia', 'duas etapas', 'satélite'),
                 TN: ('krigagem', 'anomalia', 'gradiente', 'ADW com altitude'),
                 UR: ('krigagem', 'anomalia', 'gradiente'), VT: ('krigagem', 'anomalia', 'gradiente'),
                 RS: ('krigagem', 'anomalia', 'gradiente')}
-SEM_CÓDIGO = {RS: 'o Angström (AN-6) e o controle da insolação das convencionais (BI-1, OQ-1) ainda não têm código'}
+SEM_CÓDIGO = {RS: ('faltam o passo (4) da OQ-1 na radiação solar estimada e a conferência do dia da insolação (Angström, AN-6); '
+                   'ainda sem código')}
 MODOS = ('blocos', 'uma estação')
 
 
