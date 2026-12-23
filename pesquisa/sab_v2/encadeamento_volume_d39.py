@@ -32,6 +32,29 @@ Leituras declaradas (⚠):
   ⚠ o encadeamento de hoje junta os erros de dois concorrentes de mesmo nome e variável; a versão de volume da decisão para com
     ValueError.
   ⚠ gravar cada etapa em disco e retomar (ROTEIRO_FASE1_D39.md, §4) é do programa da rodada, que ainda não existe.
+[23/12/2026] "Pode" do responsável de 23/12/2026 04:44:35 UTC ("Etapas do encadeamento da fase 1"): com completa=True, a
+rodada liga também a altitude (SRTM), as ilhas, a conferência da conversão do vento, as normais, os meses marcados do
+satélite (VZ-1) e a validação "uma estação de fora", com as funções e as regras já gravadas; teste
+pesquisa/sab_v2/teste_etapas_fase1_d39.py, escrito antes. Sem completa (padrão), a saída é a do encadeamento_d39.fase1, como
+antes. O programa da fase 1 tem de chamar com completa=True. Entradas a mais: 'srtm' {(rede, estação crua): altitude do SRTM
+no ponto, ou None} e, com o satélite nas regras, 'listas_chirps' (formato do satelite_d39); sem elas, a rodada para. Ficam de
+fora, até a escolha no código: o Angström, o controle da radiação solar das convencionais e a validação das séries curtas (5-1).
+Leituras declaradas desta parte (⚠):
+  ⚠ altitude: decidida (admissao_d39.altitude) depois das estações de teste e da coordenada, antes das duplicatas; o QC e a
+    validação usam a altitude decidida. O srtm tem de ter linha de toda estação que fica (valor None = sem SRTM no ponto);
+    sem linha, a rodada para. Nas coordenadas corrigidas (LAT-4, LON-1) o programa passa o SRTM do ponto corrigido.
+  ⚠ ilhas: saem depois das duplicatas e da RG-6, como as gêmeas (o pareamento e a OD-2 contam com elas); não entram na
+    grade nem são vizinhas; as séries ficam em etapas['ilhas']['séries'], só para conferência (D39 l.533-534). A ilha que já
+    sai na coordenada (a A302, a mais de 50 km da divisa na admissão de 22/12) não chega a esta etapa: a série dela não fica
+    em etapas['ilhas'].
+  ⚠ vento: par = estação a 2 m (altura do cadastro ou da ficha da rede, VC-4, igual à conta do limites_d39.vento) e outra em
+    altura diferente a até regras['vento']['distância_máxima_do_par_km'], nos dias em que as duas têm a velocidade medida e a
+    série da velocidade do vento a 2 m com valor depois do QC (ROTEIRO, P6: séries limpas). A mesma estação não tem duas
+    alturas no mesmo dia. A conversão não muda (escolha 7-1).
+  ⚠ normais: das séries limpas das estações da grade (dobras), sem a guardada; uma variável de cada vez.
+  ⚠ VZ-1: estação × mês da precipitação das séries limpas da grade; o passo (b), tirar os marcados da rede guardada se o
+    satélite entrar, é da avaliação na rede guardada e não é desta função.
+  ⚠ "uma estação de fora" (D39 l.118) sai como leitura em etapas['validação_uma_estação']; a decisão da IN-2 é por blocos.
 Só a biblioteca padrão, numpy e os módulos do D39. Sem Earth Engine, sem rede, sem gravar nada. A entrada não muda.
 """
 import copy
@@ -49,9 +72,13 @@ import deslocamento_d39 as DS
 import duplicatas_volume_d39 as DUP
 import encadeamento_d39 as REF
 import limites_d39 as LIM
+import normais_d39 as NA
 import qc_volume_d39 as QC
+import satelite_d39 as SAT
 
 P = REF.PRECIPITACAO
+VT = 'velocidade do vento a 2 m'
+EPOCA = date(1970, 1, 1).toordinal()
 VIZINHAS_POR_GRUPO = 500                    # teto de memória, e não regra: nenhuma vizinha deixa de ser usada
 
 
@@ -201,9 +228,116 @@ def _tamanho_minimo(series, regras):
     return out
 
 
+# ------------------------------------------------------------------------------------------------ etapas da fase 1 (completa)
+def _para(out, motivo):
+    out['parada'] = motivo
+    return out
+
+
+def _altitude(ab, srtm, regras, out):
+    """admissao_d39.altitude em cada estação que fica, por (rede, estação crua). Devolve False quando a rodada para."""
+    chaves = [(c['rede'], str(c['estação'])) for c in ab['cadastro']]
+    faltam = sorted(k for k in chaves if k not in srtm)
+    if faltam:
+        _para(out, f"altitude: {len(faltam)} estação(ões) sem linha em entradas['srtm']; a primeira é {':'.join(faltam[0])}")
+        return False
+    try:
+        linhas = ADM.altitude([{'estação': k, 'altitude': c.get('altitude')} for k, c in zip(chaves, ab['cadastro'])],
+                              srtm, regras)
+    except ValueError as e:
+        _para(out, f'altitude: {e}')
+        return False
+    tab = []
+    for c, x in zip(ab['cadastro'], linhas):
+        tab.append({'rede': c['rede'], 'estação': ab['ident'](c['rede'], c['estação']), 'altitude_cadastro': c.get('altitude'),
+                    'altitude': x['altitude'], 'verificação': x['verificação'], 'aviso': x['aviso']})
+        c['altitude'] = x['altitude']
+    out['etapas']['altitude'] = tab
+    for aviso in ('altitude não verificada', 'altitude do modelo'):
+        n = sum(1 for x in tab if x['aviso'] == aviso)
+        if n:
+            out['avisos'].append(f'altitude: {n} estação(ões) com "{aviso}"')
+    return True
+
+
+def _tira_ilhas(ab, series, vento, regras, out):
+    """Escolha 15: as ilhas saem da grade; as séries ficam na etapa, só para conferência."""
+    ilhas = set(ADM.ilhas(ab['cadastro'], regras))
+    saem = {(c['rede'], str(c['estação'])) for c in ab['cadastro'] if str(c['estação']) in ilhas}
+    out['etapas']['ilhas'] = {'estações': sorted(ilhas, key=lambda c: c.encode('utf-8')),
+                              'séries': {k: s for k, s in series.items() if k[:2] in saem}}
+    if saem:
+        ab['ficam'] = {k for k in ab['ficam'] if k not in saem}
+        ab['cadastro'] = [c for c in ab['cadastro'] if (c['rede'], str(c['estação'])) not in saem]
+        out['avisos'].append(f'{len(saem)} estação(ões) de ilha fora da grade, só para conferência (escolha 15)')
+    return ({k: s for k, s in series.items() if k[:2] not in saem},
+            {k: w for k, w in vento.items() if k not in saem})
+
+
+def _pares_de_vento(vento, series, cadastro, regras):
+    """Pares da VC-1: estação a 2 m com outra em outra altura a até a distância máxima, nos dias em que as duas têm velocidade
+    medida e valor na série do vento a 2 m depois do QC. `vento` e `series` já com o nome único."""
+    rv, raio = regras['vento'], regras['raio_da_terra_km']
+    alvo, lim = float(rv['altura_alvo_m']), float(rv['distância_máxima_do_par_km'])
+    cad = {(c['rede'], c['estação']): c for c in cadastro}
+
+    def altura(k):                                                                                   # VC-4
+        z = cad[k].get('altura_do_vento_m')
+        if z is None or (isinstance(z, float) and math.isnan(z)) or (isinstance(z, str) and z.strip() == ''):
+            z = rv['altura_da_ficha_da_rede_m'].get(k[0])
+        return None if z is None else float(z)
+
+    medido = {}
+    for k, w in vento.items():
+        s = series.get((k[0], k[1], VT))
+        if k not in cad or altura(k) is None or s is None:
+            continue
+        fica = np.isin(w.dia, s.dia[~np.isnan(s.valor)]) & ~np.isnan(w.velocidade)
+        if fica.any():
+            medido[k] = (w.dia[fica], w.velocidade[fica])
+    ordem = sorted(medido, key=lambda k: (str(k[0]).encode("utf-8"), str(k[1]).encode("utf-8")))
+    pos = {k: (float(cad[k]['latitude']), float(cad[k]['longitude'])) for k in ordem}
+    pares = []
+    for a in (k for k in ordem if altura(k) == alvo):
+        for b in (k for k in ordem if altura(k) != alvo):
+            d = LIM._haversine(pos[a], pos[b], raio)
+            if d > lim:
+                continue
+            comuns, ia, ib = np.intersect1d(medido[a][0], medido[b][0], return_indices=True)
+            pares += [{'estação_2m': a[1], 'estação_z': b[1], 'distância_km': d, 'data': date.fromordinal(x),
+                       'velocidade_2m': u, 'velocidade_z': v}
+                      for x, u, v in zip(comuns.tolist(), medido[a][1][ia].tolist(), medido[b][1][ib].tolist())]
+    return pares
+
+
+def _normais(limpo, grade, regras):
+    """normais_d39.normais nas estações da grade, uma série de cada vez (a saída é a mesma de uma vez só por variável)."""
+    out = {'normais': [], 'fora': []}
+    for (_r, est, var), s in sorted(limpo.items(), key=lambda x: (x[0][2], str(x[0][1]).encode('utf-8'))):
+        if est not in grade:
+            continue
+        r = NA.normais([{'estação': est, 'variável': var, 'data': date.fromordinal(d), 'valor': v}
+                        for d, v in zip(s.dia.tolist(), s.valor.tolist())], var, regras)
+        out['normais'] += r['normais']
+        out['fora'] += r['fora']
+    return out
+
+
+def _marcados(limpo, grade, cadastro, listas, sat, regras):
+    """VZ-1: estação × mês do satélite nas séries limpas da grade, pelo satelite_d39.marcados_chirps."""
+    estacoes_meses = []
+    for (_r, est, var), s in sorted(limpo.items(), key=lambda x: str(x[0][1]).encode('utf-8')):
+        if var != sat['variável'] or est not in grade:
+            continue
+        for m in np.unique((s.dia.astype(np.int64) - EPOCA).astype('datetime64[D]').astype('datetime64[M]').astype(int)).tolist():
+            estacoes_meses.append({'estação': est, 'mês': (1970 + m // 12, m % 12 + 1)})
+    return SAT.marcados_chirps(estacoes_meses, cadastro, listas, regras)
+
+
 # ------------------------------------------------------------------------------------------------ encadeamento
-def fase1(entradas, regras, processos=1, estações_por_grupo=50):
-    """A saída do encadeamento_d39.fase1 (etapas de hoje), com as séries, as marcas e os erros em arranjos."""
+def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False):
+    """A saída do encadeamento_d39.fase1 (etapas de hoje), com as séries, as marcas e os erros em arranjos; com completa=True,
+    também as etapas do "pode" de 23/12/2026 (cabeçalho)."""
     out = {'estado': 'parado', 'parada': None, 'etapas': {}, 'avisos': [], 'dependências': []}
     ab = REF.abertura(copy.deepcopy(entradas['cadastro']), entradas.get('coordenadas'), entradas.get('guardada'), regras,
                       ADM.coordenada, out)
@@ -211,6 +345,18 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50):
         return out
     series = {k: s for k, s in entradas['séries'].items() if k[:2] in ab['ficam'] and len(s.dia)}
     vento = {k: w for k, w in (entradas.get('vento') or {}).items() if k in ab['ficam']}
+    sat = regras['decisão'].get('satélite') if completa else None
+    if completa:
+        srtm = entradas.get('srtm')
+        if srtm is None:
+            return _para(out, "altitude: falta entradas['srtm'] ({(rede, estação): altitude do SRTM no ponto, ou None}); a "
+                              'rodada completa para')
+        if sat is not None and entradas.get('listas_chirps') is None:
+            return _para(out, "satélite (VZ-1): falta entradas['listas_chirps'] com as listas mensais do CHIRPS; a rodada para")
+        if sat is not None and (regras.get('satélite') or {}).get('fim') is None:
+            return _para(out, "satélite (VZ-1): falta regras['satélite']['fim'] (PS-1, D39 l.614); a rodada para")
+        if not _altitude(ab, srtm, regras, out):
+            return out
 
     # ---- 2. duplicatas e OD-2
     dup = DUP.duplicatas(series, ab['cadastro'], entradas.get('fichas') or [], vento, regras)
@@ -231,8 +377,10 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50):
 
     # ---- RG-6: as gêmeas a até 1 km das guardadas saem da grade
     REF.tira_gemeas(ab, regras, out)
+    series = {k: s for k, s in series.items() if k[:2] in ab['ficam']}
+    if completa:
+        series, vento = _tira_ilhas(ab, series, vento, regras, out)
     ficam, cadastro = ab['ficam'], ab['cadastro']
-    series = {k: s for k, s in series.items() if k[:2] in ficam}
 
     # ---- 3. janela do dia: as automáticas pela janela da escolha 1, com a MH-1, e o deslocamento
     if any(k[0] == REF.AUTOMATICAS for k in series):
@@ -277,15 +425,30 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50):
     # ---- 6. dobras com a guardada dada
     dob = LIM.dobras(cadastro, ab['guardada'], regras)
     out['etapas']['dobras'] = dob
+    marcados = None
+    if completa:
+        grade = set(dob['grupo'])
+        vento_unico = {(r, ab['ident'](r, e)): w for (r, e), w in vento.items() if (r, e) in ficam}
+        out['etapas']['vento'] = LIM.vento(_pares_de_vento(vento_unico, series, cadastro, regras), cadastro, ab['guardada'], regras)
+        out['etapas']['normais'] = _normais(limpo, grade, regras)
+        if sat is not None:
+            marcados = _marcados(limpo, grade, cadastro, entradas['listas_chirps'], sat, regras)
+            out['etapas']['satélite'] = {'marcados': marcados}
 
     # ---- 7. validação por concorrente e decisão
-    erros, val = [], []
+    erros, val, uma = [], [], []
     for c in regras['concorrentes']:
         s = CV.validacao_cruzada(limpo, cadastro, dob, c['variável'], c['nome'], c['método'], c['candidatos'], regras, 'blocos',
                                  processos)
         val.append({'variável': c['variável'], 'nome': c['nome'], 'saída': s})
         erros.append(s['erros'])
+        if completa:                                                                                  # D39 l.118, leitura
+            uma.append({'variável': c['variável'], 'nome': c['nome'],
+                        'saída': CV.validacao_cruzada(limpo, cadastro, dob, c['variável'], c['nome'], c['método'],
+                                                      c['candidatos'], regras, 'uma estação', processos)})
     out['etapas']['validação'] = val
-    out['etapas']['decidir'] = DEC.decidir(erros, regras)
+    if completa:
+        out['etapas']['validação_uma_estação'] = uma
+    out['etapas']['decidir'] = DEC.decidir(erros, regras, marcados=marcados)
     out['estado'] = 'completo'
     return out
