@@ -85,6 +85,7 @@ class _Rede:
         self.metodo, self.candidatos, self.regras = metodo, candidatos, regras
         self.ri, self.raio = regras['interpolação'], regras['raio_da_terra_km']
         self.nv = self.ri['vizinhas']
+        self.ajuste = None                                          # [23/12/2026] gancho do ajuste pela altitude (GR-1)
         self.com_altitude, self.adw = metodo.endswith('com altitude'), metodo.startswith('ADW')
         pos = {st: i for i, st in enumerate(ests)}
         self.grupo = np.array([grupo[st] for st in ests])
@@ -192,6 +193,10 @@ class _Rede:
         medido = self.v[i, dias]
         out = []
         for cand in cands:
+            zc = z
+            if self.ajuste is not None:                              # [23/12/2026] GR-1: vizinha levada à altitude do alvo
+                ad = self.ajuste(i, quem, dias, fora, cand)
+                zc = np.where(idx >= 0, z + ad[np.where(idx >= 0, idx, 0), np.arange(len(dias))], 0.0)
             w = np.zeros((nv, len(um)))
             total = np.zeros(len(um))
             for u, rs in enumerate(conjuntos):
@@ -201,15 +206,21 @@ class _Rede:
                 ws = self._pesos(i, [fila[r] for r in rs], cand)
                 w[:len(ws), u] = ws
                 total[u] = sum(ws)
-            v = soma_como_python([w[m][inv] * z[m] for m in range(nv)]) / total[inv]
+            v = soma_como_python([w[m][inv] * zc[m] for m in range(nv)]) / total[inv]
             for t in com_zero:
                 valores = [{'estação': self.ests[j], 'latitude': cad[self.ests[j]]['latitude'],
                             'longitude': cad[self.ests[j]]['longitude'], 'altitude': cad[self.ests[j]].get('altitude'),
                             'valor': float(self.v[j, dias[t]])}
                            for j in sorted(zero.tolist(), key=lambda j: self.codigo[j]) if self.tem[j, dias[t]]]
+                if self.ajuste is not None:
+                    js = np.array([self.ests.index(x['estação']) for x in valores])
+                    mais = self.ajuste(i, js, dias[t:t + 1], fora, cand)[:, 0]
+                    valores = [dict(x, valor=x['valor'] + float(a)) for x, a in zip(valores, mais)]
                 p = {'ponto': eu, 'latitude': cad[eu]['latitude'], 'longitude': cad[eu]['longitude'],
                      'altitude': cad[eu].get('altitude')}
                 v[t] = LIM.interpolar(valores, [p], self.metodo, dict(cand), self.regras)[0]['valor']
+            if self.ajuste is not None:
+                v = self.ajuste.limita(v)
             out.append(v - medido)
         return dias, out
 
@@ -247,8 +258,10 @@ def _roda(funcao, tarefas, processos):
         return p.map(funcao, tarefas, chunksize=max(1, len(tarefas) // (processos * 16)))
 
 
-def validacao_cruzada(series, cadastro, dobras, variavel, nome, metodo, candidatos, regras, modo='blocos', processos=1):
-    """A mesma saída de cv_d39.validacao_cruzada(diario, ..., prever=None), com 'erros' num objeto Erros."""
+def validacao_cruzada(series, cadastro, dobras, variavel, nome, metodo, candidatos, regras, modo='blocos', processos=1,
+                      ajuste=None):
+    """A mesma saída de cv_d39.validacao_cruzada(diario, ..., prever=None), com 'erros' num objeto Erros. `ajuste` (GR-1,
+    [23/12/2026]): função que recebe a rede e devolve o que somar ao valor de cada vizinha; sem ela, nada muda."""
     global _REDE
     if not candidatos:
         raise ValueError('nenhum candidato')
@@ -273,6 +286,8 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, metodo, candidat
     grupos = sorted(set(grupo.values()))
     _REDE = _Rede(ests, cad, minhas, grupo, sitio, metodo, candidatos, regras)
     try:
+        if ajuste is not None:
+            _REDE.ajuste = ajuste(_REDE)
         escolhas, k_dobra, grade = [], {g: 0 for g in grupos}, 0
         if len(candidatos) > 1:                                                                    # VA-1, RC-1 e RB-1
             dentro = _roda(_de_dentro, range(len(ests)), processos)

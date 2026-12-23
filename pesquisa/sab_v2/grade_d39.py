@@ -35,7 +35,8 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
   ⚠ só entram na busca as estações com algum valor no mês; a busca começa pelas 64 mais próximas de cada pixel e passa a
     todas quando elas não bastam (mesma saída);
   ⚠ as séries entram como estão (unidades e altura do vento do pipeline: mm, °C, %, m s⁻¹ a 2 m e MJ m⁻² d⁻¹);
-  ⚠ interpolação da anomalia, ajuste pela altitude por região e precipitação em duas etapas ainda não têm código: erro.
+  ⚠ interpolação da anomalia e precipitação em duas etapas ainda não têm código: erro. O ajuste pela altitude é o do
+    gradiente_d39 (GR-1), com os coeficientes e a região de cada pixel vindos de quem chama.
 Só numpy, scipy (cKDTree, para as vizinhas) e os módulos do D39. Sem Earth Engine, sem rede. Só salvar_mes grava.
 """
 import hashlib
@@ -47,13 +48,14 @@ from datetime import date
 import numpy as np
 from scipy.spatial import cKDTree
 
+import gradiente_d39 as GD
 import krigagem_d39 as KR
 import limites_d39 as LIM
 
 P, TX, TN = 'precipitação', 'temperatura máxima do ar', 'temperatura mínima do ar'
 UR, VT, RS = 'umidade relativa do ar', 'velocidade do vento a 2 m', 'radiação solar'
 CURTOS = {P: 'pr', TX: 'tasmax', TN: 'tasmin', UR: 'hurs', VT: 'u2', RS: 'rsds'}
-METODOS = ('IDW', 'IDW com altitude', 'ADW', 'ADW com altitude', 'krigagem')
+METODOS = ('IDW', 'IDW com altitude', 'ADW', 'ADW com altitude', 'krigagem', 'gradiente')
 CANDIDATAS = 64
 
 
@@ -204,7 +206,7 @@ def _vizinhas(cand, dist, sel, cnt):
 
 
 # ------------------------------------------------------------------------------------------------ IDW e ADW
-def _interpola(est, plat, plon, palt, variavel, metodo, regras, candidatas, lote):
+def _interpola(est, plat, plon, palt, variavel, metodo, regras, candidatas, lote, beta=None):
     ri, raio = regras['interpolação'], regras['raio_da_terra_km']
     com_alt, adw = metodo.endswith('com altitude'), metodo.startswith('ADW')
     if com_alt and np.isnan(est.alt).any():
@@ -219,6 +221,8 @@ def _interpola(est, plat, plon, palt, variavel, metodo, regras, candidatas, lote
         z = est.v[quem, np.arange(nd)[None, None, :]]
         if com_alt:
             z = z + (est.alt[quem] - palt[ids][:, None, None]) * g
+        if beta is not None:                                                    # GR-1
+            z = z + beta[ids][:, None, :] * (palt[ids][:, None, None] - est.alt[quem])
         z = np.where(usada, z, 0.0)
         with np.errstate(divide='ignore', invalid='ignore'):
             if not adw:
@@ -248,6 +252,8 @@ def _interpola(est, plat, plon, palt, variavel, metodo, regras, candidatas, lote
         z = est.v[iguais]
         if com_alt:
             z = z + ((est.alt[iguais] - palt[i]) * g)[:, None]
+        if beta is not None:
+            z = z + beta[i][None, :] * (palt[i] - est.alt[iguais])[:, None]
         ha = est.valido[iguais]
         n = ha.sum(axis=0)
         media = np.where(ha, z, 0.0).sum(axis=0) / np.where(n > 0, n, 1)
@@ -365,9 +371,33 @@ def _krigagem(est, plat, plon, palt, pix, variavel, cand, variograma, cov_est, c
     return out
 
 
+# ------------------------------------------------------------------------------------------------ ajuste pela altitude
+def _ajuste_pela_altitude(est, plat, plon, palt, pix, variavel, cand, coef, regiao_pixel, dias, regras, candidatas, lote):
+    """GR-1 (gradiente_d39): a vizinha é levada à altitude do pixel com o coeficiente do estrato do pixel."""
+    if coef is None:
+        raise ValueError(f'{variavel}: faltam os coeficientes da altitude (GR-1)')
+    estrato = cand['estrato']
+    if estrato != 'Brasil' and regiao_pixel is None:
+        raise ValueError(f'{variavel}: falta regiao_pixel para o estrato {estrato}')
+    if np.isnan(est.alt).any():
+        raise ValueError(f'{variavel}: estação sem altitude no ajuste pela altitude')
+    reg = None if estrato == 'Brasil' else np.asarray(regiao_pixel)[pix[:, 0], pix[:, 1]]
+    beta = np.empty((len(plat), len(dias)))
+    for t, d in enumerate(dias.tolist()):
+        data = date.fromordinal(d)
+        if estrato == 'Brasil':
+            beta[:, t] = coef[GD.BRASIL]
+            continue
+        for r in np.unique(reg).tolist():
+            beta[reg == r, t] = coef[GD.chave_do_estrato(estrato, r, data)]
+    out = _interpola(est, plat, plon, palt, variavel, GD.método_do_autor(regras, variavel), regras, candidatas, lote, beta)
+    return GD.limita(variavel, out)
+
+
 # ------------------------------------------------------------------------------------------------ o mês
 def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, regras, variogramas=None,
-                 covariaveis_estacao=None, covariaveis_pixel=None, candidatas=CANDIDATAS, lote=4000):
+                 covariaveis_estacao=None, covariaveis_pixel=None, candidatas=CANDIDATAS, lote=4000, coeficientes=None,
+                 regiao_pixel=None):
     """As 8 bandas do mês `ano`-`mes` (ver o texto do módulo)."""
     rp = regras['pixel']
     forma = (int(rp['linhas']), int(rp['colunas']))
@@ -403,7 +433,10 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
             campo[curto] = np.full((len(pix), nd), np.nan)
             continue
         est.arvore()
-        if met == 'krigagem':
+        if met == 'gradiente':
+            campo[curto] = _ajuste_pela_altitude(est, plat, plon, palt, pix, var, metodos[var]['candidato'],
+                                                 (coeficientes or {}).get(var), regiao_pixel, dias, regras, candidatas, lote)
+        elif met == 'krigagem':
             campo[curto] = _krigagem(est, plat, plon, palt, pix, var, metodos[var]['candidato'], vg, covariaveis_estacao,
                                      covariaveis_pixel, dias, regras, candidatas, lote)
         else:
