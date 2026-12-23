@@ -62,11 +62,15 @@ def _homogeneidade(cad, linhas, val, alvos, regras):
         g = cad.get(st, {}).get('guardada')
         return not QC._vazio(g) and bool(g)
 
+    def marcada(st):                                     # [23/12/2026] E4-A: a marca do item 2, como no qc_d39
+        m = cad.get(st, {}).get('não_é_vizinha')
+        return not QC._vazio(m) and bool(m)
+
     def coord(st):
         return float(cad[st]['latitude']), float(cad[st]['longitude'])
 
     estacoes = sorted({(k[0], k[1]) for k in linhas if (k[0], k[1]) in cad})
-    mesma_rede, outra_rede = QC._indice_vizinhas(estacoes, [coord(s) for s in estacoes], [guardada(s) for s in estacoes],
+    mesma_rede, outra_rede = QC._indice_vizinhas(estacoes, [coord(s) for s in estacoes], [guardada(s) or marcada(s) for s in estacoes],
                                                  rv['raio_km'], rv['distância_mínima_km'], raio_terra)
     mínimo_dias = regras['mês_válido_dias_mínimos_variáveis_do_ar']
     tot = {}

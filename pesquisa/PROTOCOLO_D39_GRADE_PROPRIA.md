@@ -1394,3 +1394,14 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - **Teste:** o `teste_qc_d39.py` ganhou o caso LA-1 e a conferência do laço (LA-laço), sem mudar o que os casos de antes cobram; passa a 53 casos, com SHA-256 `740a047024dbf422d9ba26dc60f2dc9b7252bb6e983d936a62a889bbd8852372` (item 12 da emenda dos limites: o SHA muda por nota datada). O `teste_qc_rs_estimada_d39.py` e o `teste_qc_volume_d39.py` também ganharam casos.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz e no SHA-256 do `teste_qc_d39.py`, os outros testes e SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: métricas do teste das camadas B e C e leitura sem a correção da data, decidido pela recomendação
+**Autorização do responsável** (23/12/2026, 12:26 UTC, 09h26 de Brasília): "4. Peça 4: alimentar o teste das camadas B e C e a leitura sem a correção da data nas guardadas (17-A, só leitura), usando a marca do item 2, inclusive na homogeneidade da radiação solar estimada." e "Quando algo esperar uma escolha minha, aplique a opção recomendada, com base na literatura ou na estatística e revisão do decisor-sab; se ela completar o protocolo, grave antes a nota datada no fim dele."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. **Decidido pela recomendação; o responsável pode trocar antes da rodada.**
+
+1. **Estações previstas:** na validação cruzada, só as da camada A que estão na grade, as mesmas nas duas grades; na rede guardada, todas as guardadas, com qualquer tamanho de série (l.71; 5-1; CT-1).
+2. **Métricas:** por estação, na série inteira de 1961–2025, só nos dias previstos pelas duas grades, sem mínimo de dias (como a IH-1). A métrica que não puder ser calculada numa estação fica sem valor ali. Custo declarado: a estação com poucos dias pesa igual às outras.
+3. **Leitura sem a correção da data (17-A):** o controle de qualidade é refeito com as guardadas sem a correção, e só as marcas delas valem nessa leitura. Sai só na rede guardada, ao lado, e não pesa na decisão.
+
+**Não muda:** as linhas acima desta nota, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.

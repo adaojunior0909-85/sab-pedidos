@@ -18,8 +18,8 @@ Partes (nomes no manifesto):
                   candidatos; o erro de dentro não é gravado;
   P8 ...:         decidir_volume_d39.decidir, por variável, só com todos os concorrentes do protocolo.
 
-Paradas: estação sem camada; fonte de camada B ou C sem a decisão do teste das camadas (E1-A; o cálculo das métricas não
-tem código); parada do encadeamento (OD-2, altitude, guardada e outras); regras sem 'concorrentes'; variável sem um passo do
+Paradas: estação sem camada; fonte de camada B ou C sem a decisão do teste das camadas (E1-A; o programa o faz com extras['climas']);
+parada do encadeamento (OD-2, altitude, guardada e outras); regras sem 'concorrentes'; variável sem um passo do
 protocolo com código (SEM_CÓDIGO); concorrente do protocolo ou covariável faltando, antes de qualquer erro da variável
 (OBRIGATÓRIOS); satélite sem a MS-1 nas regras; arquivo da lista com SHA-256 diferente ou ZIP derivado que o leitor não leu.
 
@@ -55,6 +55,7 @@ from datetime import datetime, timezone
 import numpy as np
 
 import camadas_d39 as CAM
+import camadas_metricas_d39 as CM
 import cv_volume_d39 as CV
 import decidir_volume_d39 as DEC
 import duas_etapas_d39 as DE
@@ -82,19 +83,25 @@ MODOS = ('blocos', 'uma estação')
 
 
 class _Parada:
-    def __init__(self, motivo):
-        self.motivo = motivo
+    def __init__(self, motivo, testar=False):
+        self.motivo, self.testar = motivo, testar
 
 
 # ------------------------------------------------------------------------------------------------ manifesto
+def arquivos_do_codigo():
+    """{nome: caminho} dos módulos que a rodada usa: os do D39 (sem os testes) e o das métricas, de pesquisa/cascata."""
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    out = {n: os.path.join(aqui, n) for n in os.listdir(aqui) if n.endswith('.py') and not n.startswith('teste_')}
+    out['metricas.py'] = os.path.join(aqui, '..', 'cascata', 'metricas.py')
+    return out
+
+
 def codigo_sha():
     """SHA-256 dos módulos do D39 (sem os testes)."""
-    aqui = os.path.dirname(os.path.abspath(__file__))
     h = hashlib.sha256()
-    for n in sorted(os.listdir(aqui)):
-        if n.endswith('.py') and not n.startswith('teste_'):
-            with open(os.path.join(aqui, n), 'rb') as f:
-                h.update(n.encode() + b'\0' + f.read() + b'\0')
+    for n, caminho in sorted(arquivos_do_codigo().items()):
+        with open(caminho, 'rb') as f:
+            h.update(n.encode() + b'\0' + f.read() + b'\0')
     return h.hexdigest()
 
 
@@ -280,6 +287,35 @@ def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_autom
 
 
 # ------------------------------------------------------------------------------------------------ P1 a P8
+def _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por_grupo):
+    """[23/12/2026] O teste das camadas B e C antes da escolha do método: uma rodada até as dobras com as estações B e C
+    marcadas 'não_é_vizinha' (E4-A) e as métricas do camadas_metricas_d39 com o método de referência (E1-A)."""
+    camada = {(r, str(e)): m for (r, e), m in extras['camada_da_estação'].items()}
+    cadastro = [dict(c, **({'não_é_vizinha': True} if camada.get((c['rede'], str(c['estação']))) in ('B', 'C') else {}))
+                for c in leitura['cadastro']]
+    entradas = {k: leitura.get(k) for k in ('séries', 'vento', 'janela_das_automáticas', 'postos_da_ANA_do_INMET')}
+    entradas.update({k: v for k, v in extras.items()
+                     if k not in ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas')}, cadastro=cadastro)
+    clima = {(r, str(e)): c for (r, e), c in extras['climas'].items()}
+
+    de_teste = set(map(tuple, ((r, str(e)) for r, e in (regras.get('estações_de_teste') or {}).get('códigos', []))))
+    operadoras = {(r, str(o).strip()) for r, os_ in (regras.get('estações_de_teste') or {}).get('operadoras', {}).items()
+                  for o in os_}
+    falta = CM.falta([c for c in cadastro if (c['rede'], str(c['estação'])) not in de_teste
+                      and (c['rede'], str(c.get('operadora') or '').strip()) not in operadoras], clima, regras)
+    if falta:                                                                       # antes da rodada longa
+        return _Parada(falta)
+
+    def roda():
+        fase = V.fase1(entradas, regras, processos, estações_por_grupo, completa=True, até_dobras=True)
+        if fase['estado'] != 'dobras':
+            return _Parada(fase['parada'])
+        fontes = {k: f for k, f in FONTES_DAS_CAMADAS.items()}
+        lidas = {k[2] for k in leitura['séries'] if camada.get((k[0], str(k[1]))) in ('B', 'C') and k[0] not in SÓ_DEPOIS}
+        return CM.testar(fase, camada, clima, fontes, regras, processos, lidas)
+    return parte(pasta, 'camadas', chave('camadas', entradas, regras, camada, clima), roda)
+
+
 def _camadas(leitura, extras, regras_teste=None):
     """Tira as fontes das camadas B e C que o teste das camadas não aprovou (E1-A, E4-A): (leitura, pelas_camadas) ou _Parada."""
     mapa = extras.get('camada_da_estação')
@@ -330,7 +366,8 @@ def _camadas(leitura, extras, regras_teste=None):
         fora.append({'rede': rede, 'estação': est, 'variável': var, 'fonte': f'{rede} · {m}'})
     if precisa:
         return _Parada(f'camadas B e C: há {len(set(precisa))} estação(ões) de camada B ou C e falta a decisão do teste das '
-                       'camadas, que vem antes da escolha do método (E1-A, E4-A); o cálculo das métricas do teste não tem código')
+                       'camadas, que vem antes da escolha do método (E1-A, E4-A); o programa o calcula com extras[\'climas\'] e '
+                       'regras[\'concorrentes\']', testar=True)
     séries.update(fica)
     com_série = {(k[0], str(k[1])) for k in séries}
     cad = [c for c in leitura['cadastro']
@@ -350,12 +387,19 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
         return r
 
     x = _camadas(leitura, extras, regras.get('estações_de_teste'))
+    if isinstance(x, _Parada) and x.testar and extras.get('climas') is not None and regras.get('concorrentes'):
+        t = _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por_grupo)     # E1-A, E4-A
+        if isinstance(t, _Parada):
+            return para('camadas', t.motivo)
+        extras = dict(extras, camadas=t)
+        r['quadros']['camadas'] = t
+        x = _camadas(leitura, extras, regras.get('estações_de_teste'))
     if isinstance(x, _Parada):
         return para('camadas', x.motivo)
     leitura, pelas_camadas = x
     entradas = {k: leitura.get(k) for k in ('cadastro', 'séries', 'vento', 'janela_das_automáticas',
                                             'postos_da_ANA_do_INMET')}                         # [23/12/2026] a tabela da AI-1
-    entradas.update({k: v for k, v in extras.items() if k not in ('camadas', 'camada_da_estação', 'covariaveis_estacao')})
+    entradas.update({k: v for k, v in extras.items() if k not in ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas')})
     k1 = chave('P1-P6', entradas, regras, pelas_camadas)
 
     def p1_p6():
@@ -429,7 +473,7 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
 
 def rodar(lista, raiz, regras_leitura, regras, extras, pasta, processos=1, partes_bdmep=26, partes_automáticas=27):
     """P0 a P8. `extras`: camada_da_estação, srtm, coordenadas, guardada (e, quando houver, fichas, listas_chirps, camadas,
-    covariaveis_estacao {variável: {nome: {estação: Serie}}})."""
+    climas, covariaveis_estacao {variável: {nome: {estação: Serie}}})."""
     os.makedirs(pasta, exist_ok=True)
     leitura = p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep, partes_automáticas)
     return depois_da_leitura(leitura, extras, regras, pasta, processos)

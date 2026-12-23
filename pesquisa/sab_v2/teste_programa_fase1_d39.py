@@ -225,7 +225,37 @@ def t_paradas():
         r, _t = rodar(l2, e2, TF.REGRAS, pasta)
         confere('camada B sem o teste: para antes da P1 (E1-A, E4-A)', r['parou_em'] == 'camadas' and 'E1-A' in r['paradas'][0],
                 r)
-        # com a decisão das camadas: fonte que não entra sai antes da P1; a saída é a de sem ela
+        # [23/12/2026] peça 4: sem a decisão mas com os climas, o programa faz o teste das camadas e segue
+        import regras_producao_d39 as RP
+        real_r = RP.regras()
+        rg = dict({k: real_r[k] for k in ('sorteios', 'semente', 'bloco_graus', 'casas_decimais_da_coordenada', 'nível_do_ic',
+                                          'soma_no_numerador_e_no_denominador_do_p', 'regiões', 'climas')}, **TF.REGRAS)
+        rg['sorteios'] = 200
+        rg['tamanho_da_família'] = real_r['tamanho_da_família']
+        rg['concorrentes'] = TF.REGRAS['concorrentes'] + [dict(next(c for c in TF.REGRAS['concorrentes'] if c['nome'] == 'referência'),
+                                                               variável=v) for v in real_r['tamanho_da_família']
+                                                          if v != 'precipitação' and not any(c['variável'] == v and c['nome'] == 'referência' for c in TF.REGRAS['concorrentes'])]
+        confere('camadas: o código das métricas entra no SHA do código', 'metricas.py' in PG.arquivos_do_codigo())
+        for c in l2['cadastro']:
+            c['região'] = c.get('região') or 'Sul'
+        e4 = dict(e2, climas={(c['rede'], c['estação']): real_r['climas'][0] for c in l2['cadastro']})
+        r, _t = rodar(l2, e4, rg, pasta)
+        t = r['quadros'].get('camadas')
+        confere('camadas: o programa faz o teste com os climas', t is not None and
+                [d['variável'] for d in t['decisão']] == ['precipitação'] and r['parou_em'] != 'camadas',
+                (r['parou_em'], r['paradas']))
+        confere('camadas: só as estações da camada A são alvos da cruzada, e a fonte é comparada',
+                t is not None and any(x['fonte'] == 'GHCN-Daily · B' and x['n'] > 0 for x in t['tabela']), t and t['tabela'][:2])
+        # variável da fonte que perde a série no tamanho mínimo: sai "nenhuma", sem parar as camadas (E2-A)
+        l5 = dict(l2, séries=dict(l2['séries']))
+        curta = l2['séries'][g]
+        l5['séries'][('GHCN-Daily', 'Z9', 'temperatura máxima do ar')] = type(curta)(*(x[:100] for x in curta))
+        r, _t = rodar(l5, e4, rg, pasta)
+        t = r['quadros'].get('camadas') or {}
+        tx = [d for d in t.get('decisão', []) if d['variável'] == 'temperatura máxima do ar']
+        confere('camadas: variável sem série depois do controle não trava', r['parou_em'] != 'camadas' and len(tx) == 1
+                and tx[0]['entram'] == [], (r['parou_em'], r['paradas'], tx))
+
         e3 = dict(e2, camadas={'decisão': [{'variável': 'precipitação', 'situação': 'nenhuma', 'entram': []}], 'climas': {}})
         r, _t = rodar(l2, e3, {k: v for k, v in TF.REGRAS.items() if k != 'concorrentes'}, pasta)
         confere('com a decisão das camadas, roda a P1-P6 e para nas listas', r['parou_em'] == 'P7', r)

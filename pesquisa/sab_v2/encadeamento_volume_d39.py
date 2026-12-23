@@ -412,6 +412,7 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
             out['etapas']['horas_do_dia'] = curtos
     for c in cadastro:                                                                                # GQ-1 e RG-11
         c['guardada'] = (c['rede'], str(c['estação'])) in ab['guard_chaves']
+    antes = {k: s for k, s in series.items() if (k[0], str(k[1])) in ab['guard_chaves']}   # [23/12/2026] 17-A
     des = deslocamento(series, cadastro, regras, processos, estações_por_grupo)
     out['etapas']['deslocamento'] = des
     out['avisos'].extend(des['avisos'])
@@ -421,15 +422,39 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
     for c in cadastro:
         c['estação'] = ab['ident'](c['rede'], c['estação'])
 
+    # [23/12/2026] 17-A: as guardadas que a DS-1 mudou, para a validação sem a correção sair ao lado (só leitura)
+    mudadas = {}
+    for k, s in antes.items():
+        novo = (k[0], ab['ident'](k[0], k[1]), k[2])
+        d = series.get(novo)
+        if d is None or not (np.array_equal(s.dia, d.dia) and np.array_equal(s.valor, d.valor, equal_nan=True)):
+            mudadas[novo] = s
+
     # ---- 4. qc e 5. tamanho mínimo
     marcas = QC.qc({k: _ultima_linha(s) for k, s in series.items()}, cadastro, regras)
     out['etapas']['qc'] = marcas
-    fora = _dias_fora(marcas, set(regras['tamanho_mínimo']['ações_que_tiram_o_dia']))
+    tiram = set(regras['tamanho_mínimo']['ações_que_tiram_o_dia'])
+    if completa and antes:
+        out['etapas']['guardadas_na_data'] = {'guardadas': len({k[:2] for k in antes}),
+                                              'corrigidas_ou_com_trecho_perdido': sorted({k[1] for k in mudadas})}
+    if completa and mudadas:                     # o mesmo QC sobre as séries sem a correção; só as marcas delas valem
+        outras = {**series, **mudadas}
+        delas = QC.Marcas()
+        for m in QC.qc({k: _ultima_linha(s) for k, s in outras.items()}, cadastro, regras).linhas():
+            if m['estação'] in {k[1] for k in mudadas}:
+                delas.append(m)
+        so = _dias_fora(delas, tiram)
+        sem = {k: _filtra(s, ~np.isin(s.dia, so[k[1:]])) if k[1:] in so else s for k, s in mudadas.items()}
+        out['guardadas_sem_correção'] = {k: _ultima_linha(_filtra(s, ~np.isnan(s.valor))) for k, s in sem.items()}
+    fora = _dias_fora(marcas, tiram)
     series = {k: _filtra(s, ~np.isin(s.dia, fora[k[1:]])) if k[1:] in fora else s for k, s in series.items()}
     tam = _tamanho_minimo(series, regras)
     out['etapas']['tamanho_mínimo'] = tam
     entra = {(t['estação'], t['variável']) for t in tam if t['entra_na_grade']}
-    limpo = {k: _ultima_linha(_filtra(s, ~np.isnan(s.valor))) for k, s in series.items() if k[1:] in entra}
+    # [23/12/2026] CT-1 (l.71, 5-1): a guardada vai para a validação com qualquer tamanho; a grade segue com o mínimo
+    guard = {c['estação'] for c in cadastro if c.get('guardada')} if completa else set()
+    limpo = {k: _ultima_linha(_filtra(s, ~np.isnan(s.valor))) for k, s in series.items()
+             if k[1:] in entra or (k[1] in guard and (~np.isnan(s.valor)).any())}
 
     # ---- 6. dobras com a guardada dada
     dob = LIM.dobras(cadastro, ab['guardada'], regras)

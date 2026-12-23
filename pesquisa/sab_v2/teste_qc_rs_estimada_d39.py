@@ -114,6 +114,20 @@ def t_com_piranometros():
             (len(out['marcas']), len(chaves(esp, {'8000', '8001'}))))
 
 
+def t_marca_nao_e_vizinha():
+    # [23/12/2026] peça 4: na homogeneidade, a estação com 'não_é_vizinha' (E4-A) não serve de vizinha
+    cad = [{'estação': 'A', 'latitude': -25.0, 'longitude': -50.0, 'não_é_vizinha': True},
+           {'estação': 'B', 'latitude': -25.2, 'longitude': -50.0}]
+    visto, real = [], Q4.QC._indice_vizinhas
+    Q4.QC._indice_vizinhas = lambda es, co, fora, *a: (visto.append(dict(zip([e[1] for e in es], fora))), real(es, co, fora, *a))[1]
+    try:
+        linhas = {('R', e, Q4.RS): [] for e in 'AB'}
+        Q4._homogeneidade({('R', c['estação']): c for c in cad}, linhas, {}, [], RG)
+    finally:
+        Q4.QC._indice_vizinhas = real
+    confere('marca não_é_vizinha tira da lista de vizinhas', visto == [{'A': True, 'B': False}], visto)
+
+
 def t_codigo_repetido():
     cad, c_rs, a_rs = monta(1, 1)
     a_rs = {(A, '8000'): a_rs[(A, 'A000')]}
@@ -145,7 +159,7 @@ def t_alterna():
             (len(out['marcas']), len(esp)))
 
 
-for t in (t_igual_ao_qc, t_piranometro_so_vizinha, t_com_piranometros, t_codigo_repetido, t_alterna):
+for t in (t_igual_ao_qc, t_piranometro_so_vizinha, t_com_piranometros, t_codigo_repetido, t_marca_nao_e_vizinha, t_alterna):
     try:
         t()
     except Exception as e:  # noqa: BLE001

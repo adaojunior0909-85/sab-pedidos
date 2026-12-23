@@ -1,0 +1,77 @@
+"""Teste sintético do camadas_metricas_d39.py (peça 4), escrito antes do código. Sem dado real."""
+import math
+from datetime import date
+
+import numpy as np
+
+import camadas_metricas_d39 as CM
+import compacto_d39 as K
+import regras_producao_d39 as R
+
+P = R.P
+falhas = n = 0
+
+
+def confere(nome, ok, extra=''):
+    global falhas, n
+    n += 1
+    falhas += not ok
+    print(('ok   ' if ok else 'FALHA'), nome, '' if ok else extra)
+
+
+REGRAS = R.regras()
+REF = {'variável': P, 'nome': 'referência', 'método': 'IDW', 'candidatos': [{'variável': P}]}
+d0 = date(2000, 1, 1).toordinal()
+dias = np.arange(d0, d0 + 40)
+antes = date(1960, 1, 1).toordinal()
+
+
+def serie(v, extra_antigo=False):
+    d = np.concatenate([[antes], dias]) if extra_antigo else dias
+    z = np.zeros(len(d), np.int16)
+    return K.Serie(np.asarray(d, np.int32), np.full(len(d), float(v)), z, z)
+
+
+def cad(st, rede, lat, lon):
+    return {'estação': st, 'rede': rede, 'latitude': lat, 'longitude': lon, 'altitude': 100.0, 'região': 'Sul'}
+
+
+cadastro = [cad('A1', 'I', -25.0, -50.0), cad('A2', 'I', -25.0, -52.0), cad('B1', 'GHCN-Daily', -25.0, -50.1),
+            cad('G1', 'I', -25.0, -50.05), cad('G2', 'I', -25.0, -50.06)]
+limpo = {('I', 'A1', P): serie(10, True), ('I', 'A2', P): serie(2), ('GHCN-Daily', 'B1', P): serie(12),
+         ('I', 'G1', P): serie(12), ('I', 'G2', P): serie(100)}
+dob = {'grupo': {'A1': 0, 'A2': 1, 'B1': 2}, 'sítios': []}
+camada = {('I', 'A1'): 'A', ('I', 'A2'): 'A', ('GHCN-Daily', 'B1'): 'B', ('I', 'G1'): 'A', ('I', 'G2'): 'A'}
+clima = {(c['rede'], c['estação']): 'Cfa' for c in cadastro}
+L = CM.linhas(limpo, cadastro, dob, {'G1', 'G2'}, camada, clima, {'GHCN-Daily · B': {('GHCN-Daily', 'B1')}}, REF, REGRAS)
+m = {(x['validação'], x['estação']): x for x in L}
+confere('CM1 alvos da cruzada: só a camada A (B1 não é alvo)', sorted(s for v, s in m if v == 'cruzada') == ['A1', 'A2'], sorted(m))
+confere('CM2 alvos da guardada: as guardadas', sorted(s for v, s in m if v == 'guardada') == ['G1', 'G2'], sorted(m))
+x = m[('cruzada', 'A1')]
+confere('CM3 A: A1 vem só de A2 (|viés| 80%)', math.isclose(x['A']['|viés| %'], 80.0), x['A'])
+confere('CM4 A+: a fonte passa a ser vizinha', x['A+']['|viés| %'] < 30.0, x['A+'])
+confere('CM5 período: o dia de 1960 fica de fora', x['n_dias'] == 40, x['n_dias'])
+g = m[('guardada', 'G1')]
+confere('CM6 guardada nunca é prevista por guardada (G2 = 100 não entra)', g['A+']['MAE'] < 2.5, g['A+'])
+confere('CM7 |viés| % sem sinal', all(v['|viés| %'] >= 0 for y in L for v in (y['A'], y['A+'])))
+confere('CM8 estações trazem região e clima', CM.estacoes(cadastro, clima)['A1'] == {'latitude': -25.0, 'longitude': -50.0, 'região': 'Sul', 'clima': 'Cfa'})
+S = CM.linhas(limpo, cadastro, dob, {'G1', 'G2'}, camada, clima, {'GHCN-Daily · B': {('GHCN-Daily', 'B1')}}, REF, REGRAS,
+              trocas={('I', 'G1', P): serie(50)}, só_guardada=True)
+s = {x['estação']: x for x in S}
+confere('CM9 leitura sem a correção: só guardadas, com a série trocada', sorted(s) == ['G1', 'G2'] and s['G1']['A+']['MAE'] > 30, S)
+vistos = {}
+CM.CAM.decidir_fontes = lambda m, i, fontes, r: (vistos.setdefault('fontes', fontes), {'fontes': [], 'tabela': []})[1]
+CM.CAM.decidir_juntas = lambda m, i, s, r: {'tabela': [], 'juntas': []}
+fase = {'cadastro': cadastro, 'limpo': limpo, 'etapas': {'dobras': dob, 'guardadas_na_data': {'guardadas': 2}}}
+TAB = {('GHCN-Daily', 'B'): 'GHCN-Daily · B', ('ANA convencional', 'C'): 'ANA convencional · C'}
+t = CM.testar(fase, camada, clima, TAB, dict(REGRAS, concorrentes=[REF]))
+confere('CM10 a contagem da 17-A chega ao quadro', t['guardadas'] == {'guardadas': 2}, t['guardadas'])
+confere('CM11 fonte sem série continua na família (E2-A)', [f['fonte'] for f in vistos['fontes']] == list(TAB.values()), vistos)
+confere('CM12 falta de clima é apontada antes', 'clima' in (CM.falta(cadastro, {}, dict(REGRAS, concorrentes=[REF])) or ''))
+confere('CM13 falta de referência é apontada antes', 'referência' in (CM.falta(cadastro, {k: REGRAS['climas'][0] for k in clima},
+                                                                          dict(REGRAS, concorrentes=[])) or ''))
+confere('CM14 com tudo, nada falta', CM.falta(cadastro, {k: REGRAS['climas'][0] for k in clima},
+                                               dict(REGRAS, concorrentes=[dict(REF, variável=v) for v in REGRAS['tamanho_da_família']])) is None)
+print(f'Casos: {n}; falharam: {falhas}')
+print('RESULTADO:', 'PASSOU' if not falhas else 'FALHOU')
+raise SystemExit(1 if falhas else 0)

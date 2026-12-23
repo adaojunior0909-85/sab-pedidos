@@ -153,6 +153,41 @@ def t_altitude():
     confere('altitude: estação sem linha no srtm, para', o['estado'] == 'parado' and 'E04' in (o['parada'] or ''), o['parada'])
 
 
+# ------------------------------------------------------------------------------- guardada com série curta (CT-1)
+def t_guardada_curta():
+    ent = base()
+    dias = sorted({l['data'] for l in ent['diario'] if l['estação'] == 'G1'})[:200]
+    ent['diario'] = [l for l in ent['diario'] if l['estação'] != 'G1' or l['data'] in dias]
+    out = V.fase1(volume(ent), REGRAS, completa=True, até_dobras=True)
+    confere('CT-1: a guardada curta continua no limpo, para a validação', any(k[1] == 'G1' for k in out['limpo']),
+            (out['estado'], out.get('parada')))
+    confere('CT-1: e não vai para a grade', not any(k[1] == 'G1' for k in out['séries_da_grade']))
+
+
+# ------------------------------------------------------------------------------- guardadas sem a correção (17-A)
+def t_guardadas_sem_correcao():
+    real = V.deslocamento
+
+    def muda(series, *a, **kw):                                    # a DS-1 "corrige" a guardada G1, um dia de cada série
+        des = real(series, *a, **kw)
+        for k, s in des['séries'].items():
+            if k[1] == 'G1':
+                des['séries'][k] = s._replace(dia=s.dia + 1)
+        return des
+    V.deslocamento = muda
+    try:
+        out = V.fase1(volume(base()), REGRAS, completa=True)
+    finally:
+        V.deslocamento = real
+    n = out['etapas'].get('guardadas_na_data', {})
+    confere('17-A: conta as guardadas corrigidas', n.get('corrigidas_ou_com_trecho_perdido') == ['G1'] and n.get('guardadas'), n)
+    sem = out.get('guardadas_sem_correção') or {}
+    com = out['séries_da_grade'] if 'séries_da_grade' in out else {}
+    confere('17-A: sai a série sem a correção, um dia antes da corrigida', sem and {k[1] for k in sem} == {'G1'}, list(sem))
+    limpa = V.fase1(volume(base()), REGRAS, completa=True)
+    confere('17-A: sem correção nenhuma, não há leitura ao lado', 'guardadas_sem_correção' not in limpa)
+
+
 # ---------------------------------------------------------------------------------------------- ilhas
 def t_ilhas():
     out = V.fase1(volume(base()), REGRAS, completa=True)
@@ -285,7 +320,7 @@ def t_uma_estacao():
 
 
 def main():
-    for t in (t_padrao, t_altitude, t_ilhas, t_vento, t_normais, t_satelite, t_uma_estacao):
+    for t in (t_padrao, t_altitude, t_guardada_curta, t_guardadas_sem_correcao, t_ilhas, t_vento, t_normais, t_satelite, t_uma_estacao):
         try:
             t()
         except Exception as e:                                                        # noqa: BLE001
