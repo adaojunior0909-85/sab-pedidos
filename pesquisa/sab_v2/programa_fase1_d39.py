@@ -56,6 +56,7 @@ import numpy as np
 import camadas_d39 as CAM
 import cv_volume_d39 as CV
 import decidir_volume_d39 as DEC
+import duas_etapas_d39 as DE
 import encadeamento_volume_d39 as V
 import gradiente_d39 as GD
 import krigagem_d39 as KR
@@ -397,6 +398,9 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
             k7 = chave('P7', k1, c, MODOS, usa_cov)
             for modo in MODOS:
                 def p7(var=var, c=c, modo=modo, usa_cov=usa_cov):
+                    if c['método'] == 'duas etapas':
+                        return DE.validacao_cruzada(fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], var, c['nome'],
+                                                    c['candidatos'], regras, modo, processos)
                     if c['método'] == 'gradiente':
                         return GD.validacao_cruzada(fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], var, c['nome'],
                                                     c['candidatos'], regras, modo, processos)

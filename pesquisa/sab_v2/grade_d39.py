@@ -35,7 +35,7 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
   ⚠ só entram na busca as estações com algum valor no mês; a busca começa pelas 64 mais próximas de cada pixel e passa a
     todas quando elas não bastam (mesma saída);
   ⚠ as séries entram como estão (unidades e altura do vento do pipeline: mm, °C, %, m s⁻¹ a 2 m e MJ m⁻² d⁻¹);
-  ⚠ interpolação da anomalia e precipitação em duas etapas ainda não têm código: erro. O ajuste pela altitude é o do
+  ⚠ interpolação da anomalia ainda não tem código: erro. As duas etapas são as do duas_etapas_d39 (PO-1). O ajuste pela altitude é o do
     gradiente_d39 (GR-1), com os coeficientes e a região de cada pixel vindos de quem chama.
 Só numpy, scipy (cKDTree, para as vizinhas) e os módulos do D39. Sem Earth Engine, sem rede. Só salvar_mes grava.
 """
@@ -48,6 +48,7 @@ from datetime import date
 import numpy as np
 from scipy.spatial import cKDTree
 
+import duas_etapas_d39 as DE
 import gradiente_d39 as GD
 import krigagem_d39 as KR
 import limites_d39 as LIM
@@ -55,7 +56,7 @@ import limites_d39 as LIM
 P, TX, TN = 'precipitação', 'temperatura máxima do ar', 'temperatura mínima do ar'
 UR, VT, RS = 'umidade relativa do ar', 'velocidade do vento a 2 m', 'radiação solar'
 CURTOS = {P: 'pr', TX: 'tasmax', TN: 'tasmin', UR: 'hurs', VT: 'u2', RS: 'rsds'}
-METODOS = ('IDW', 'IDW com altitude', 'ADW', 'ADW com altitude', 'krigagem', 'gradiente')
+METODOS = ('IDW', 'IDW com altitude', 'ADW', 'ADW com altitude', 'krigagem', 'gradiente', 'duas etapas')
 CANDIDATAS = 64
 
 
@@ -394,6 +395,21 @@ def _ajuste_pela_altitude(est, plat, plon, palt, pix, variavel, cand, coef, regi
     return GD.limita(variavel, out)
 
 
+# ------------------------------------------------------------------------------------------------ duas etapas
+def _duas_etapas(est, plat, plon, palt, cand, regras, candidatas, lote):
+    """PO-1 (duas_etapas_d39): a probabilidade é o ADW de 0 e 1; a quantidade, o ADW só das que passaram de 0,5 mm."""
+    chuvoso = est.valido & (est.v > DE.CHUVOSO_ACIMA_MM)
+    v, valido = est.v, est.valido
+    try:
+        est.v = np.where(chuvoso, 1.0, np.where(valido, 0.0, np.nan))
+        prob = _interpola(est, plat, plon, palt, DE.P, DE.MÉTODO, regras, candidatas, lote)
+        est.v, est.valido = v, chuvoso
+        quanto = _interpola(est, plat, plon, palt, DE.P, DE.MÉTODO, regras, candidatas, lote)
+    finally:
+        est.v, est.valido = v, valido
+    return DE.combina(prob, quanto, cand['limiar'])
+
+
 # ------------------------------------------------------------------------------------------------ o mês
 def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, regras, variogramas=None,
                  covariaveis_estacao=None, covariaveis_pixel=None, candidatas=CANDIDATAS, lote=4000, coeficientes=None,
@@ -436,6 +452,10 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
         if met == 'gradiente':
             campo[curto] = _ajuste_pela_altitude(est, plat, plon, palt, pix, var, metodos[var]['candidato'],
                                                  (coeficientes or {}).get(var), regiao_pixel, dias, regras, candidatas, lote)
+        elif met == 'duas etapas':
+            if var != DE.P:
+                raise ValueError(f'{var}: as duas etapas são só da precipitação (PO-1)')
+            campo[curto] = _duas_etapas(est, plat, plon, palt, metodos[var]['candidato'], regras, candidatas, lote)
         elif met == 'krigagem':
             campo[curto] = _krigagem(est, plat, plon, palt, pix, var, metodos[var]['candidato'], vg, covariaveis_estacao,
                                      covariaveis_pixel, dias, regras, candidatas, lote)

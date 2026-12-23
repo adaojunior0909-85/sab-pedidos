@@ -259,9 +259,10 @@ def _roda(funcao, tarefas, processos):
 
 
 def validacao_cruzada(series, cadastro, dobras, variavel, nome, metodo, candidatos, regras, modo='blocos', processos=1,
-                      ajuste=None):
+                      ajuste=None, classe=None):
     """A mesma saída de cv_d39.validacao_cruzada(diario, ..., prever=None), com 'erros' num objeto Erros. `ajuste` (GR-1,
-    [23/12/2026]): função que recebe a rede e devolve o que somar ao valor de cada vizinha; sem ela, nada muda."""
+    [23/12/2026]): função que recebe a rede e devolve o que somar ao valor de cada vizinha; sem ela, nada muda. `classe` (PO-1,
+    [23/12/2026]): a classe da rede, se a previsão for outra; sem ela, a _Rede."""
     global _REDE
     if not candidatos:
         raise ValueError('nenhum candidato')
@@ -284,7 +285,7 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, metodo, candidat
             minhas[est] = s
     ests = sorted(grupo, key=_oc1)
     grupos = sorted(set(grupo.values()))
-    _REDE = _Rede(ests, cad, minhas, grupo, sitio, metodo, candidatos, regras)
+    _REDE = (classe or _Rede)(ests, cad, minhas, grupo, sitio, metodo, candidatos, regras)
     try:
         if ajuste is not None:
             _REDE.ajuste = ajuste(_REDE)
