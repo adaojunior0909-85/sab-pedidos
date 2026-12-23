@@ -12,6 +12,15 @@ Protocolo (PROTOCOLO_D39_GRADE_PROPRIA.md, Emenda dos limites, item 3):
   - haversine, raio do `regras` (6.371,0 km; GE-1, l.619).
 Cada número vem do `regras` (IT-1, l.547-550); nada embutido.
 
+[23/12/2026, nº 352] Nota datada "listas do CHIRPS na VZ-1", itens 2 e 3 (decidido pela recomendação):
+  - LG-1: a lista do mês é a união global + extra (sem extra, só a global; sem global legível, sem lista): unir_listas;
+  - VP-2: marcado a ≤ 1 km OU dentro da célula de arredondamento da localização da lista (|Δlat| e |Δlon| ≤ h). As
+    coordenadas da lista vão a 4 casas, zeros à direita não contam, d = casas da que tiver mais. d ≤ 1: h = 0,5 × 10^-d;
+    d ≥ 2 e as duas em minuto inteiro (a até max(0,0001°; 0,5 × 10^-d) de um múltiplo de 1/60°): h = 1/120 + 0,5 × 10^-d;
+    senão só o 1 km.
+  ⚠ a extra ausente ou ilegível é a mesma coisa (None): o mês fica só com a global.
+  ⚠ folga de 1e-9 grau na borda da célula (arredondamento do ponto flutuante).
+
 Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
   ⚠ listas = {'AAAA-MM': [{'latitude', 'longitude'}] ou None}; mês ausente do dicionário = sem lista legível.
   ⚠ só os meses que tocam o período da PS-1 ('início' a 'fim', inclusive) são considerados; os de fora não são marcados.
@@ -29,6 +38,36 @@ def _haversine(a, b, raio):
     la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
     h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
     return 2 * raio * math.asin(min(1.0, math.sqrt(h)))
+
+
+def _celula(lat, lon, rs):
+    """h (grau) da célula de arredondamento de uma localização da lista, ou None (vale só o 1 km)."""
+    casas = rs['casas_do_arredondamento_da_lista']
+    xs = [round(float(x), casas) for x in (lat, lon)]
+    d = max(len(f'{x:.{casas}f}'.rstrip('0').split('.')[1]) for x in xs)
+    meia = 0.5 * 10.0 ** -d
+    if d <= rs['casas_sem_minuto']:
+        return meia
+    folga = max(rs['folga_do_minuto_grau'], meia)
+    if all(abs(x - round(x * 60) / 60) <= folga + 1e-9 for x in xs):
+        return 1 / 120 + meia
+    return None
+
+
+def _na_celula(p, x, rs):
+    la, lo = float(x['latitude']), float(x['longitude'])
+    h = _celula(la, lo, rs)
+    casas = rs['casas_do_arredondamento_da_lista']
+    return h is not None and all(abs(a - round(b, casas)) <= h + 1e-9 for a, b in zip(p, (la, lo)))
+
+
+def unir_listas(globais, extras):
+    """LG-1: {'AAAA-MM': lista ou None} global e extra → a lista de cada mês."""
+    out = {}
+    for mes in sorted(set(globais) | set(extras)):
+        g = globais.get(mes)
+        out[mes] = None if g is None else list(g) + list(extras.get(mes) or [])
+    return out
 
 
 def marcados_chirps(estacoes_meses, cadastro, listas, regras):
@@ -50,7 +89,8 @@ def marcados_chirps(estacoes_meses, cadastro, listas, regras):
             out.add((st, (ano, mes)))
             continue
         p = pos[st]
-        if any(_haversine(p, (float(x['latitude']), float(x['longitude'])), raio) <= lim for x in lista):
+        if any(_haversine(p, (float(x['latitude']), float(x['longitude'])), raio) <= lim or _na_celula(p, x, rs)
+               for x in lista):
             out.add((st, (ano, mes)))
     return sorted(out, key=lambda t: (str(t[0]).encode('utf-8'), t[1]))
 

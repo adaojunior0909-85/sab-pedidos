@@ -722,6 +722,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | Rotina do GitHub Actions dos testes sintéticos do SAB_V2; nº 357 |
 | ver git log | 91eb828 [nota de 23/12/2026, hash da linha do nº 357] | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | Peça 4: métricas do teste das camadas B e C e leitura sem a correção (código e nota do protocolo); nº 358 |
+| ver git log | ce81473 [nota de 23/12/2026, hash da linha do nº 358] | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | VZ-1: listas global e extra juntas e célula de arredondamento; nº 359 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1085,6 +1087,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 356 | "Comando único de 23/12. [...] Pode, no validacoes-2, um commit para cada item [...] 3. Homogeneidade que alterna (item 9), opção LA-3. Decido: [...] (texto inteiro na nota datada do PROTOCOLO_D39) Primeiro, nota datada no fim do PROTOCOLO_D39 [...]; no mesmo commit, o código no qc_d39.py e no qc_rs_estimada_d39.py, com casos novos nos testes deles e no do qc_volume_d39.py, sem mudar o que os casos de hoje cobram, e nota de correção do registro nº 351. [...] Não é o meu "pode gravar" do V2." (23/12/2026, 10:33:19 UTC, 07h33 de Brasília) | Executado: teste antes, código, registro no topo do SAB_V2_DECISOES, nota no CONTINUAR_AQUI e hash anterior na Parte 1. Revisão do decisor-sab antes do commit. Só dados sintéticos; sem fila e sem Earth Engine; nada na main. | commit deste item (hash na Parte 1 do diário no próximo commit) |
 | 357 | "Pode continuar aqui o comando único de 23/12, só os itens 4 e 5. [...] A. Criar no validacoes-2 uma rotina do GitHub Actions que rode só os testes sintéticos do pesquisa/sab_v2, inclusive os grandes, a cada push nessa pasta. Sem credencial, sem Earth Engine, sem dado real e sem mexer na fila." (23/12/2026, 12:26 UTC, 09h26 de Brasília) | Executado: workflow, registro no topo do SAB_V2_DECISOES, nota no CONTINUAR_AQUI. Revisão do decisor-sab antes do commit. | commit deste item (hash na Parte 1 do diário no próximo commit) |
 | 358 | 23/12/2026 09h26 | "Peça 4: alimentar o teste das camadas B e C e a leitura sem a correção da data nas guardadas (17-A, só leitura)" (item 4 do comando único) | camadas_metricas_d39.py, programa, encadeamento de volume, homogeneidade da estimada e nota datada |
+| 359 | 23/12/2026 09h26 | "Código da VZ-1 como no nº 352: listas global e extra juntas e a célula de arredondamento além de 1 km." (item 5 do comando único) | satelite_d39.py, três números no regras_producao_d39.py e testes |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

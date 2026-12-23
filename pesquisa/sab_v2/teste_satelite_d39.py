@@ -25,9 +25,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REGRAS = {
     'raio_da_terra_km': 6371.0,                                         # GE-1; E3 l.107
     'satélite': {'início': date(1981, 1, 1), 'fim': date(2026, 10, 31),  # PS-1 (fim: só de teste)
-                 'distância_máxima_km': 1.0},                           # VZ-1
+                 'distância_máxima_km': 1.0,                            # VZ-1
+                 # nº 352 (nota de 23/12, listas do CHIRPS), itens 3 (a) e (b)
+                 'casas_do_arredondamento_da_lista': 4, 'casas_sem_minuto': 1, 'folga_do_minuto_grau': 0.0001},
 }
-LAT0, LON0 = -20.0, -45.0
+# [23/12/2026, nº 352] base com 4 casas e fora do minuto inteiro: a lista não é "arredondada" e os casos de antes cobram
+# o mesmo que antes (só o 1 km).
+LAT0, LON0 = -20.0037, -45.0041
 CAD = [
     {'estação': 'P1', 'latitude': LAT0 + 0.004, 'longitude': LON0},      # 0,445 km da localização
     {'estação': 'P2', 'latitude': LAT0 + 0.008993, 'longitude': LON0},   # 0,99998 km: marcado
@@ -76,6 +80,39 @@ caso('SA4', 'VZ-1 (a) e (b): os marcados saem; sobrou estação × mês → o sa
      [LIN, MARC], {'linhas': [LIN[1], LIN[3]], 'sobrou': True})
 caso('SA5', 'VZ-1 (a): nada sobra → o satélite não entra', 'tira_marcados',
      [LIN[:1] + LIN[2:3], MARC], {'linhas': [], 'sobrou': False})
+
+
+# ---- [23/12/2026, nº 352] VP-2 (célula de arredondamento além do 1 km) e LG-1 (união global + extra)
+def arred(ident, pontos, loc, casos_dlat_dlon):
+    """casos: [(nome, Δlat, Δlon, marcado?)] em relação à localização `loc` (lat, lon) da lista."""
+    cad = [{'estação': n, 'latitude': loc[0] + a, 'longitude': loc[1] + o} for n, a, o, _ in casos_dlat_dlon]
+    esperado = sorted((n, (2001, 1)) for n, _, _, m in casos_dlat_dlon if m)
+    caso(ident, pontos, 'marcados_chirps',
+         [[em(n, 2001, 1) for n, _, _, _ in casos_dlat_dlon], cad,
+          {'2001-01': [{'latitude': loc[0], 'longitude': loc[1]}]}, REGRAS], esperado)
+
+
+arred('SA6', '(a) 1 casa: h = 0,05° em cada eixo (≤ inclusive)', (-20.3, -45.7),
+      [('C', 0.05, -0.05, True), ('F1', 0.0501, 0.0, False), ('F2', 0.0, 0.0501, False)])
+arred('SA7', '(a) 0 casa (zeros à direita não contam): h = 0,5°', (-20.0, -45.0),
+      [('C', 0.49, 0.49, True), ('F', 0.51, 0.0, False)])
+arred('SA8', 'd = a coordenada com MAIS casas (lat 1, lon 3): d = 3, fora do minuto → só 1 km', (-20.3, -45.137),
+      [('F', 0.02, 0.0, False), ('C', 0.004, 0.0, True)])
+# minuto inteiro escrito com 4 casas: -20°31' = -20,5167 e -45°13' = -45,2167; h = 1/120 + 0,00005 = 0,008383°
+arred('SA9', '(b) minuto inteiro, d = 4: h = 1/120 + 0,00005 grau (além do 1 km na diagonal)', (-20.5167, -45.2167),
+      [('C', 0.0083, 0.0083, True), ('F', 0.0100, 0.0, False), ('G', 0.0100, 0.0100, False)])
+# 2 casas, compatível pela meia unidade (0,005): h = 1/120 + 0,005 = 0,013333°
+arred('SA10', '(b) minuto inteiro, d = 2: h = 1/120 + 0,005 grau', (-20.52, -45.22),
+      [('C', 0.0133, 0.0133, True), ('F', 0.0134, 0.0134, False)])
+arred('SA11', 'antes de contar casas, a 4 casas: 6 casas perto de 1 casa vira (a)', (-20.300004, -45.699996),
+      [('C', 0.049, 0.049, True)])
+arred('SA13', '(b) exige AS DUAS em minuto inteiro (lon fora): só 1 km', (-20.5167, -45.1370), [('F', 0.0083, 0.0083, False)])
+arred('SA14', '(b) folga de 0,0001° (maior que a meia unidade de 4 casas)', (-20.5166, -45.2167), [('C', 0.0083, 0.0083, True)])
+G = {'2001-01': LOC, '2001-02': None, '2001-03': LOC}
+X = {'2001-01': [{'latitude': 1.0, 'longitude': 2.0}], '2001-02': LOC, '2001-04': LOC}
+caso('SA12', 'LG-1: união global + extra por mês; sem extra, só a global; sem global legível, sem lista (None)',
+     'unir_listas', [G, X],
+     {'2001-01': LOC + X['2001-01'], '2001-02': None, '2001-03': LOC, '2001-04': None})
 
 
 def main():

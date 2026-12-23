@@ -201,7 +201,9 @@ _REGRAS = {
                 'dias_chuvosos_mínimos': 20},
     'pixel': {'origem_oeste': -74.0, 'origem_norte': 5.300001621246338, 'passo': 0.09999847412109375,
               'colunas': 452, 'linhas': 391, 'casas_decimais_da_coordenada': 6},
-    'satélite': {'início': date(1981, 1, 1), 'distância_máxima_km': 1.0},
+    'satélite': {'início': date(1981, 1, 1), 'distância_máxima_km': 1.0,
+                 # nota de 23/12/2026 (nº 352), item 3: célula de arredondamento das listas do CHIRPS
+                 'casas_do_arredondamento_da_lista': 4, 'casas_sem_minuto': 1, 'folga_do_minuto_grau': 0.0001},
 }
 
 PENDENTES = {
@@ -420,6 +422,9 @@ FONTES = [
     ('pixel.casas_decimais_da_coordenada', _P, 546, '6 casas'),
     ('satélite.início', _P, 614, '01/01/1981'),
     ('satélite.distância_máxima_km', _P, 615, '≤ 1 km'),
+    ('satélite.casas_do_arredondamento_da_lista', _P, None, 'antes arredondadas a 4 casas'),
+    ('satélite.casas_sem_minuto', _P, None, '(a) d ≤ 1: h = 0,5'),
+    ('satélite.folga_do_minuto_grau', _P, None, 'a até 0,0001° de um múltiplo de 1/60'),
 ]
 
 

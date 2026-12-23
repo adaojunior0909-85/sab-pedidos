@@ -251,7 +251,8 @@ def t_satelite():
     r = copy.deepcopy(REGRAS)
     r['concorrentes'].append({'variável': P, 'nome': 'CHIRPS', 'método': 'IDW', 'candidatos': [{'variável': P}]})
     r['decisão']['satélite'] = {'variável': P, 'método': 'CHIRPS'}
-    r['satélite'] = {'início': date(2002, 1, 1), 'fim': date(2005, 12, 31), 'distância_máxima_km': 1.0}
+    r['satélite'] = {'início': date(2002, 1, 1), 'fim': date(2005, 12, 31), 'distância_máxima_km': 1.0,
+                     'casas_do_arredondamento_da_lista': 4, 'casas_sem_minuto': 1, 'folga_do_minuto_grau': 0.0001}   # nº 352
     e02 = next(c for c in ent['cadastro'] if c['estação'] == 'E02')
     listas = {f'{a}-{m:02d}': [{'latitude': e02['latitude'], 'longitude': e02['longitude']}]
               for a in range(2002, 2006) for m in range(1, 13)}
