@@ -1333,3 +1333,15 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 4. **Fontes:** D39 l.177-184, l.515, l.523, l.601, l.614, l.615 (VZ-1), l.843-844, l.880-881 (4-A). A alternativa SH-2 (só avisar) está no ESCOLHA_SATELITE_HOMOGENEIDADE.md e não foi a escolhida. ⚠ Pela JD-1, o dia 01/01/1981 não tem CHIRPS; o que o método com CHIRPS faz em dia sem o produto fica a resolver no código, sem decisão aqui.
 
 **Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: velocidade do vento a 2 m do BR-DWGD no §4 (VD-1)
+**Autorização do responsável** (23/12/2026, 04:33:25 UTC, 01h33 de Brasília): "Velocidade do vento do BR-DWGD no §4 do D39, opção VD-1. Decido: na comparação da grade própria com o BR-DWGD (§4) e no teste do pixel (§5), a velocidade do vento a 2 m do BR-DWGD entra já com os 3 degraus do D38 §4.4 (Centro-Oeste 2000-10, Sul 1969-10 e Sul 2006-01), com a correção do D10 §7, como ela seria entregue onde o BR-DWGD fica de reserva. Os valores são lidos pela BRD-1, a conferência de ±0,01 é feita antes dos degraus, e os degraus entram depois dela. O mesmo valor é o comparado e o montado no SAB_V2. Os 2 degraus do §4.3 ficam sem correção, com aviso, como já está no D38 (l.713-716). A decisão 1b não muda: os degraus só são entregues onde o BR-DWGD fica de reserva. Pode, num commit só no validacoes-2, depois do da BRD-1, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39 e registrar no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Só texto: sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto.
+
+1. **O que estava em aberto.** A correção de 3 degraus do vento onde o BR-DWGD fica de reserva estava decidida (D38 §4.4, l.116-117; decisão 1b); o protocolo não dizia se, na comparação do §4, o vento do BR-DWGD já leva a correção.
+2. **Os degraus em número (diferença antes → depois):** Centro-Oeste 2000-10, +10,3% → +7,2%; Sul 1969-10, +9,0% → +2,6%; Sul 2006-01, +14,7% → +1,6% (D10, `resultados_d10/ETAPA2.md` l.154-157; o valor em m/s não está no resumo).
+3. **Custo declarado da opção.** Os degraus foram escolhidos por melhorarem contra estações já vistas; isso pode favorecer o BR-DWGD, e assim fica mais difícil a grade própria passar. A alternativa VD-2 (sem os degraus) está no ESCOLHA_VENTO_BRDWGD.md e não foi a escolhida. A BRD-1 já está gravada (nº 320).
+4. **Fontes:** D38 §4.3-4.4 (l.110-117) e l.713-716; nota 1b (`SAB_V2_DECISOES`, 13/12); D10 §7.
+
+**Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
