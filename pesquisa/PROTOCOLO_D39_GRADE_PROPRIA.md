@@ -1139,3 +1139,14 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ Apontado, sem escolha, a fechar antes do código: se o BR-DWGD desta conta é o que seria entregue (déficit de pressão de vapor pela FAO-56 e os 3 degraus do vento), como dizia a opção apresentada.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: família de Holm do §4 com os dois períodos (HOLM-1)
+**Autorização do responsável** (22/12/2026, 23:34:28 UTC, 20h34 de Brasília): "Família de Holm do §4 com os dois períodos, opção HOLM-1. Decido: na comparação da grade própria com o BR-DWGD (§4), cada período (1961–1990 e 1991–2025) tem a sua família de Holm, por variável e métrica, com os 11 estratos (Brasil, 5 regiões e 5 climas). Os dois períodos não se juntam. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39 e registrar no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Só texto: sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou).
+
+- Fecha o segundo ponto apontado, sem escolha, na nota da PER-A. Segue o item 11 (nível do pixel, a célula com os 11 estratos) e a D38, emenda 5.
+- ⚠ Custo declarado: a chance de um falso positivo em algum dos dois períodos vai a até cerca de 10%, em vez de 5% se juntassem.
+- Não muda a PP1 (a família do pixel é de um pixel só).
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
