@@ -1184,3 +1184,56 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ Não medido (regra 5): se os valores dos dois postos de um par são iguais.
 
 **Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: coordenada da convencional do INMET em Itambacuri (83490) (LON-1)
+**Autorização do responsável** (23/12/2026, 04:20:46 UTC, 01h20 de Brasília): "Coordenada da convencional do INMET em Itambacuri (83490), opção LON-1. Decido: no D39, a estação 83490 passa de −18,02 e −41,02 para −18,0167 e −41,70 (18°01' S, 41°42' O). É a coordenada do posto 1841014 da ANA (responsável e operadora INMET), que pelas datas é, com quase toda a certeza, a mesma estação. Na prática só a longitude muda: −18,02 é −18,0167 arredondado. A altitude (285 m) fica como o INMET dá. O valor original fica registrado ao lado, com a marca "coordenada corrigida". O arquivo do INMET, a lista congelada e o sorteio da rede guardada não mudam. As regras OM-1 e COD-1 e as contagens delas não mudam. O posto 1841014 passa a ficar no mesmo ponto da 83490 e segue as regras já escritas das duplicatas e das vizinhas, sem regra nova; se os valores não confirmarem a cópia, as duas séries ficam. O terreno nesse ponto tem 463 m, então a estação leva a marca "altitude não verificada" das regras já escritas, e a altitude do INMET segue nas contas. A correção vale só para esta estação. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39, com as fontes conferidas (postos 1841014 e 1841002 da ANA e a cidade), o que joga contra (a altitude) e o que não deu para conferir, e registrar no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Só texto: sem código, sem fila e sem Earth Engine. O código desta correção vem depois, com teste antes e "pode" próprio, e pode ser no mesmo commit do código da LAT-4. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou); o que já se conhecia está declarado abaixo.
+
+1. **Fontes conferidas.**
+
+| Fonte | Latitude | Longitude | Altitude |
+|---|---|---|---|
+| **INMET, convencional 83490 (a do cadastro)** | −18,02 | **−41,02** | 285 m |
+| ANA, posto 1841014, responsável e operador INMET, desde 1936 | −18,0167 | −41,70 | não traz |
+| ANA, posto 1841002, operado pela ANA, 1941 a 1971 | −18,0167 | −41,70 | não traz |
+| Cidade (Wikipédia) | −18,017 | −41,70 | não traz |
+| Cidade (cidade-brasil.com.br) | −18,0308 | −41,685 | 334 m |
+
+- **O posto 1841014 é, com quase toda a certeza, a própria estação.** De fevereiro de 1961 a dezembro de 1966, faltam 228 dias de precipitação no INMET e 219 na ANA, e **217 são os mesmos**. Com os outros postos em volta, a coincidência fica entre 0 e 12%. Em 1975, as duas só têm precipitação de março a julho e param no mesmo dia, 31/07/1975. De 1968 a 1971 as faltas não batem: cada arquivo perdeu meses diferentes. Só olhei datas, nenhum valor.
+- **O erro parece de digitação.** Em minutos, o INMET dá 18°01' e 41°01'; a ANA, 18°01' e 41°42'. O minuto da longitude parece copiado do da latitude. É dedução minha.
+- **O que está em jogo:** dados de 1961 a 1975. Contando só os anos com pelo menos 80% dos dias, são 11 anos de precipitação, 10 de temperatura máxima do ar, 11 de temperatura mínima do ar, 11 de umidade relativa do ar e 11 de velocidade do vento; de insolação, nenhum. A estação não está na rede guardada.
+
+2. **O que joga contra: a altitude.** O INMET diz 285 m. No ponto de hoje o terreno tem 279 m e combina; no ponto da ANA tem 463 m e não combina (178 m a mais). Se a certa for −41,70, são duas coincidências raras: um ponto errado combina assim por acaso em cerca de 1 caso em 20, e só 28 das 626 convencionais (4%) têm 178 m ou mais de diferença. Pesa menos que a cidade e as datas por dois motivos: a cidade fica a 334 m, só 49 m acima dos 285 m (o site não cita a fonte), e a coordenada da ANA é em minutos inteiros, com folga de cerca de 1 km.
+
+3. **Grau de certeza.**
+- A longitude −41,02 está errada? Sim, certeza muito alta.
+- A certa é −41,70? Muito provável, com folga de 1 a 2 km.
+- A altitude de 285 m está certa? Não dá para saber.
+- **Literatura:** o centro mundial de precipitação (GPCC) encontra erros de digitação na latitude e na longitude em muitos arquivos. Corrige quando reconhece o erro, só marca para não usar a que não dá para corrigir, consulta fontes geográficas de fora e guarda o original (Schneider et al., 2014, seções 4.1 e 4.2.1, https://link.springer.com/article/10.1007/s00704-013-0860-x; Becker et al., 2013, seção 3, https://essd.copernicus.org/articles/5/71/2013/essd-5-71-2013.pdf).
+
+4. **O que não deu para conferir.**
+- O catálogo de estações do INMET não abre daqui, e não contornei. A correção não vem de um documento do INMET.
+- A lista de estações da NOAA não traz a 83490. Em Água Clara ela ajudou; aqui não.
+- A coordenada oficial da cidade no IBGE. As dos dois sites não citam a origem.
+- A altitude certa e o lugar exato da estação, fechada em 1975.
+- As coordenadas dos dois postos e a da Wikipédia são iguais ao minuto e podem ter uma origem só: contam como uma prova, não três.
+- O INMET não foi consultado. O pedido da coordenada pode ser preparado; a correção não espera por ele, e um documento do INMET vale mais do que isto.
+
+5. **Só fatos.**
+- Regra 5, já visto: nome, operador, coordenada e altitude nos cadastros; o relevo nos pontos; as datas com dado da 83490 em todas as variáveis; as datas com precipitação do posto 1841014 e dos postos 1741012, 1841008, 1841003, 1741009 e 1841007 (o 1841002 não tem série na lista); o status dos dias da ANA; a camada, a admissão e a lista da rede guardada. Nenhum valor foi comparado e a fase 1 não rodou.
+- Fontes: `INMET_BDMEP_convencionais.zip` (Release `bruto-inmet`; cabeçalho: ITAMBACURI, 83490, −18.02, −41.02, 285 m, desativada, 1961-01-01 a 1975-11-30); `pesquisa/dados/d17/inventario.csv` (1841014 e 1841002); `pesquisa/resultados_d39/admissao_20261222T105857Z.csv` (83490 e 1841014 admitidas, camada A, dentro do Brasil; nenhuma na rede guardada); relevo, CSV com SHA-256 `c23ab2cc…`; municípios, `rotinas/dados/municipios_gaul2015.csv`; lista ISD da NOAA, https://www.ncei.noaa.gov/pub/data/noaa/isd-history.txt (vai de 834880, Itamarandiba, a 834920, Teófilo Otoni, sem 834900); Wikipédia em inglês (Itambacuri) e cidade-brasil.com.br.
+- Datas, precipitação: 83490, 4.093 dias, de 02/02/1961 a 31/07/1975; 1841014, 3.651 dias, de 01/02/1961 a 31/07/1975, todos com status 1; 3.503 em comum, 148 só da ANA, 590 só do INMET. De 02/02/1961 a 31/12/1966 (2.159 dias): faltam 228 e 219, 217 em comum (94% dos 230 dias que faltam em algum dos dois). De 1968 a 1971: 127 e 85, nenhum em comum. Em 1967: 93 e 184, 92 em comum. De 1972 a 31/07/1975: 752 e 1.155, 744 em comum; em 1974 nenhuma das duas tem dado.
+- Anos com 80% dos dias: 83490, precipitação 1961 a 1966 e 1968 a 1972; 1841014, 1961 a 1966 e 1969 a 1971.
+- Distâncias (raio de 6.371,0 km): ponto de hoje ao corrigido, 71,9 km; corrigido ao posto 1841014, 0 km; à cidade (−18,0308; −41,685), 2,2 km. Corrigir só a longitude (−18,02; −41,70) daria um ponto a 0,37 km, na mesma célula da grade; a coordenada inteira foi preferida porque é a de um cadastro e o relevo já foi lido nela.
+- Vizinhas no cadastro da admissão até 75 km: 64 do ponto de hoje, nenhuma a até 10 km; 38 do ponto corrigido, uma a até 1 km (1841014) e a seguinte a 24 km (A527).
+- Relevo (SRTM 30 m): 279 m no ponto de hoje, 463 m no do posto. Das 626 convencionais, 334 ficam a até 6 m do terreno, 45 passam de 100 m e 28 chegam a 178 m ou mais. O acaso (cerca de 5%) é a fração média de outras estações, de 60 a 85 km de cada convencional, com terreno a até 6 m da altitude dela.
+- A região não muda (Sudeste): a estação com estado conhecido mais próxima é de Minas Gerais nos dois pontos (1841008 e 1841014).
+- Nenhuma estação do GHCN-Daily traz o número 83490, então a OM-1 e a COD-1 não mudam.
+- O BR-DWGD também traz a 83490 em −18,02 e −41,02, com 312 m. A coordenada é a do INMET, provavelmente copiada, e não pesa a favor dela.
+- Na nota da AI-1 (nº 323), o 1841014 estava entre os 65 postos a mais de 10 km da convencional mais próxima (83492, a 26,8 km). Com a LON-1 ele passa a ficar a até 1 km da 83490 e sai daquela conta: 64 a mais de 10 km, e os 301 a mais de 1 km viram 300. Os 236 de 1 a 10 km, os dias retirados e a rede guardada da AI-1 não mudam: depois do 1841014, o posto mais perto do ponto corrigido fica a 24 km.
+- Cópias não confirmadas: dos 214 postos da ANA operados pelo INMET a até 1 km de uma convencional, 124 deram duplicata, 77 não deram e 13 ficaram inconclusivos (comparação de 11/12, `PAREAMENTOS.csv`).
+- Com a coordenada nova, a 83490 e o 1841014 seriam um sítio só pela RG-6 (D39 l.632), e a validação os trata assim pela GD-1; nenhuma está na rede guardada, e o sorteio não se refaz.
+- ⚠ O arquivo da admissão traz a coordenada antiga. O ponto corrigido fica no interior de Minas Gerais, então a admissão não muda. O relevo no ponto novo já foi lido, no posto 1841014, mesmo ponto: 463 m.
+
+**Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, o arquivo do INMET, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
