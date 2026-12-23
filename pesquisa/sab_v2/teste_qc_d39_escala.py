@@ -20,6 +20,14 @@
 #       100 com as variáveis do ar) e B3 (40 estações, 14 anos, com degraus para a homogeneidade, zeros falsos e
 #       janelas do rank cheias). Os dados plantam casos para todos os testes do QC; o teste mostra quantas marcas de
 #       cada teste e ação saíram, para se ver que cada caminho foi exercido;
+#       [23/12/2026, item (2) da fila de código do D39] No B3 a homogeneidade alterna, e a LA-3 (nota datada de 23/12/2026
+#       no fim do PROTOCOLO_D39, nº 356) mudou de propósito o que sai ali. Por isso, só no B3, o oráculo é a MESMA
+#       referência do 213de8e com um único trecho trocado: o laço das 10 voltas do item 9 dá lugar ao laco_la3_oraculo
+#       deste arquivo, escrito aqui a partir do texto da nota, sem importar nada do qc_d39.py. A troca é feita no texto
+#       da referência, conferida pelo SHA-256, e para se o trecho não aparecer uma única vez. Tudo o mais continua igual
+#       à referência, sem tolerância. O B3 também exige que a alternância tenha aparecido (senão a LA-3 não seria
+#       exercida) e que só haja aviso "homogeneidade não concluída" onde o laço não estabilizou. O B1 e o B2 seguem
+#       contra a referência pura; a regra e o qc_d39.py não mudam;
 #   (c) escala: 22.000 estações sintéticas espalhadas no retângulo do Brasil (densidade de cerca de 1 estação por
 #       817 km², área esférica do retângulo; menos densa que a média real, de cerca de 1 por 390 km² nos
 #       8,5 milhões de km² do Brasil), 31 dias de precipitação com 1% de picos de 200 mm (cerca de 6.800 valores para a
@@ -92,6 +100,87 @@ def carrega_referencia(tmp):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod, caminho
+
+
+# [23/12/2026] O trecho da referência que a LA-3 mudou, por extenso, e o que entra no lugar dele (só no oráculo do B3).
+LACO_ANTIGO = '''        excl, res = set(), {}
+        for _rodada in range(10):
+            res = {k: confirmadas(k, excl - {(k[0], k[1])}) for k in ks}
+            novo = {(k[0], k[1]) for k, q in res.items() if q}
+            if novo == excl:
+                break
+            excl = novo
+        for k, q in sorted(res.items()):
+            if q:
+                ini = _dias_do_mes(max(q))[0]
+                for d in sorted(val[k]):
+                    if d < ini:
+                        tira(k, d, REPROVADO, 'homogeneidade', 'homogeneidade')
+'''
+LACO_LA3 = '''        saem, avisadas = LACO_LA3_ORACULO(var, ks, lambda k, fora: confirmadas(k, set(fora) - {(k[0], k[1])}))
+        for k in sorted(saem):
+            ini = _dias_do_mes(saem[k])[0]
+            for d in sorted(val[k]):
+                if d < ini:
+                    tira(k, d, REPROVADO, 'homogeneidade', 'homogeneidade')
+        for k in sorted(avisadas):
+            dias_que_ficaram = sorted(val.get(k) or {})
+            if dias_que_ficaram:
+                marcas.append({'estação': k[1], 'variável': k[2], 'data_inicial': dias_que_ficaram[0],
+                               'data_final': dias_que_ficaram[-1], 'teste': 'homogeneidade', 'ação': 'aviso',
+                               'código': 'homogeneidade não concluída', 'marcado_por': ''})
+'''
+
+
+def laco_la3_oraculo(series, confirma, fim):
+    """A LA-3 pelo texto da nota datada de 23/12/2026 (PROTOCOLO_D39), escrita de novo para servir de oráculo.
+    `confirma(série, fora)`: os meses das quebras confirmadas com as estações `fora` excluídas das vizinhas.
+    Devolve ({série: mês da última quebra} das reprovadas, {séries com aviso}); `fim` recebe como o laço acabou."""
+    voltas = []                                   # uma por volta: (estações com quebra, {série com quebra: última quebra})
+    while len(voltas) < 10:
+        fora = voltas[-1][0] if voltas else frozenset()
+        ultima = {}
+        for s in series:
+            meses = confirma(s, fora)
+            if meses:
+                ultima[s] = sorted(meses)[-1]
+        lista = frozenset(s[:2] for s in ultima)
+        if lista == fora:                         # duas listas seguidas iguais: como sempre foi
+            fim.append('estável')
+            return ultima, set()
+        iguais = [n for n, (outra, _u) in enumerate(voltas) if outra == lista]
+        voltas.append((lista, ultima))
+        if iguais:                                # repete uma lista que não é a da volta anterior: o laço para
+            fim.append('lista repetida')
+            ciclo = [u for _l, u in voltas[iguais[-1] + 1:]]           # depois da primeira vez, até a que repete
+            alguma = {s for u in ciclo for s in u}
+            sempre = {s for s in alguma if all(s in u and u[s] == ciclo[0].get(s) for u in ciclo)}
+            return {s: ciclo[0][s] for s in sempre}, alguma - sempre
+    fim.append('10 voltas')
+    return {}, set(voltas[-1][1])
+
+
+def carrega_referencia_la3(tmp, ref_caminho):
+    """A referência do 213de8e só com o laço da homogeneidade trocado. Devolve (módulo, {variável: como o laço acabou})."""
+    with open(ref_caminho, encoding='utf-8') as f:
+        texto = f.read()
+    if texto.count(LACO_ANTIGO) != 1:
+        raise RuntimeError('o laço antigo da homogeneidade não aparece uma única vez na referência')
+    caminho = os.path.join(tmp, 'qc_d39_referencia_la3.py')
+    with open(caminho, 'w', encoding='utf-8') as f:
+        f.write(texto.replace(LACO_ANTIGO, LACO_LA3))
+    spec = importlib.util.spec_from_file_location('qc_d39_referencia_la3', caminho)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    fins = {}
+
+    def laco(var, series, confirma):
+        fim = []
+        saida = laco_la3_oraculo(series, confirma, fim)
+        fins[var] = fim[0]
+        return saida
+    mod.LACO_LA3_ORACULO = laco
+    return mod, fins
 
 
 def carrega_disco():
@@ -340,7 +429,7 @@ def resumo(marcas):
     return '; '.join(f'{t}/{a}: {n}' for (t, a), n in sorted(c.items()))
 
 
-def parte_b(ref, novo, regras, mesma_versao):
+def parte_b(ref, novo, regras, mesma_versao, tmp, ref_caminho):
     ok = True
     if mesma_versao:
         print('        (a versão do disco é a própria referência 213de8e: a comparação é trivial e roda uma vez só)')
@@ -352,15 +441,16 @@ def parte_b(ref, novo, regras, mesma_versao):
     ]
     for nome, kw in conjuntos:
         diario, cad = gera(**kw)
+        oraculo, fins = (carrega_referencia_la3(tmp, ref_caminho) if nome == 'B3' else (ref, None))
         d0, c0, r0 = copy.deepcopy(diario), copy.deepcopy(cad), copy.deepcopy(regras)
         t = time.time()
         s_novo = novo.qc(diario, cad, regras)
         t_novo = time.time() - t
-        if mesma_versao:                          # o disco é a própria referência: não roda duas vezes
+        if mesma_versao and fins is None:         # o disco é a própria referência: não roda duas vezes
             s_ref, t_ref = s_novo, t_novo
         else:
             t = time.time()
-            s_ref = ref.qc(copy.deepcopy(diario), copy.deepcopy(cad), copy.deepcopy(regras))
+            s_ref = oraculo.qc(copy.deepcopy(diario), copy.deepcopy(cad), copy.deepcopy(regras))
             t_ref = time.time() - t
         probs = []
         if diario != d0 or cad != c0 or regras != r0:
@@ -373,10 +463,21 @@ def parte_b(ref, novo, regras, mesma_versao):
             if sorted(map(lambda m: tuple(sorted((k, str(v)) for k, v in m.items())), s_ref)) == \
                     sorted(map(lambda m: tuple(sorted((k, str(v)) for k, v in m.items())), s_novo)):
                 probs.append('(as mesmas marcas, em outra ordem)')
+        if fins is not None:                      # LA-3: a alternância tem de aparecer, e aviso só onde ela apareceu
+            nao = {v for v, f in fins.items() if f != 'estável'}
+            com_aviso = {m['variável'] for m in s_novo if m['código'] == 'homogeneidade não concluída'}
+            if not nao or not com_aviso:
+                probs.append(f'a LA-3 não foi exercida: laço {fins}, avisos em {sorted(com_aviso)}')
+            if com_aviso - nao:
+                probs.append(f'aviso em variável com laço estável: {sorted(com_aviso - nao)}')
         nlin = len(diario)
         print(f'{"PASSOU" if not probs else "FALHOU"}  [{nome}] {kw["n_est"]} estações, {kw["anos"]} ano(s), '
               f'{nlin} linhas; {len(s_ref)} marcas; referência {t_ref:.1f} s, disco {t_novo:.1f} s')
         print(f'        marcas por teste/ação: {resumo(s_ref)}')
+        if fins is not None:
+            av = sorted((m['variável'], m['estação']) for m in s_novo if m['código'] == 'homogeneidade não concluída')
+            print(f'        laço da homogeneidade (oráculo da LA-3): {"; ".join(f"{v}: {f}" for v, f in fins.items())}')
+            print(f'        avisos "homogeneidade não concluída": {len(av)} ({", ".join(f"{e} ({v})" for v, e in av)})')
         for p in probs:
             print(f'        {p}')
         ok = ok and not probs
@@ -516,8 +617,9 @@ def main():
             print('\n(a) os 52 casos do teste_qc_d39.py contra a versão do disco')
             res['a'] = parte_a()
             print(f'{"PASSOU" if res["a"] else "FALHOU"}  [A] 52 casos')
-            print('\n(b) versão do disco = referência em dados sintéticos (lista de marcas igual, mesma ordem)')
-            res['b'] = parte_b(ref, novo, regras, sha256_arquivo(novo_caminho) == REF_SHA256)
+            print('\n(b) versão do disco = referência em dados sintéticos (lista de marcas igual, mesma ordem; no B3, a '
+                  'referência com o laço da LA-3)')
+            res['b'] = parte_b(ref, novo, regras, sha256_arquivo(novo_caminho) == REF_SHA256, tmp, ref_caminho)
         if not sem_escala:
             print('\n(c) escala')
             res['c'] = parte_c(ref_caminho, novo, novo_caminho)
