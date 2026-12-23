@@ -1128,3 +1128,14 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 5. **Código.** Vem em passo próprio, com o teste antes e "pode" próprio, depois do código da OM-1 e da COD-1: troca a latitude e a longitude só da 83615, guarda o original ao lado, com a marca, e a tabela dos pares da OM-1 sai com a distância nova. Proposta, a confirmar no "pode" do código: se o arquivo do INMET vier com outro valor, não corrigir e avisar.
 
 **Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, o arquivo do INMET, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: degrau de 1990/1991 no quadro (DG-2)
+**Autorização do responsável** (22/12/2026, 23:34:28 UTC, 20h34 de Brasília): "Degrau de 1990/1991 no quadro, opção DG-2. Decido: no quadro da grade própria contra o BR-DWGD, para cada variável e região, contar os pixels em que a fonte entregue muda de 1961–1990 para 1991–2025, separados pelo sentido da troca (do BR-DWGD para a grade própria e da grade própria para o BR-DWGD), com a porcentagem do total de pixels, e mostrar neles, em cada sentido, a diferença média da fonte de 1991–2025 menos a de 1961–1990 nos dias comuns de 1961–2025 (mediana e faixa de 5% a 95% entre os pixels, em valor e em %, ou só em °C nas temperaturas), com aviso. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39 e registrar no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Só texto: sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou).
+
+- Fecha o primeiro ponto apontado, sem escolha, na nota da PER-A (como contar o degrau no quadro).
+- ⚠ Custo declarado: a média calculada em 1961–2025 pode diferir do pulo exato em 1990/1991; a medida não vem de norma.
+- ⚠ Apontado, sem escolha, a fechar antes do código: se o BR-DWGD desta conta é o que seria entregue (déficit de pressão de vapor pela FAO-56 e os 3 degraus do vento), como dizia a opção apresentada.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
