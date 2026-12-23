@@ -1494,3 +1494,20 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - ⚠ Custo declarado: o BR-DWGD foi feito com muitas das estações do teste, e a grade própria é prevista sem a estação; a comparação favorece o BR-DWGD.
 
 **Não muda:** as linhas acima desta nota, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
+
+## Emenda de 23/12/2026: dia da ANA convencional sem status (SB-1; muda a escolha 7, l.482)
+
+Escolha do responsável em 22/12/2026, 22:18:31 UTC (19h18 de Brasília): "Aceitar, com aviso", em resposta à pergunta "O que fazer com os dias de chuva da ANA sem status?", com três opções: aceitar com aviso, deixar de fora ou usar só na comparação. "Pode" da gravação: 22/12/2026, 22:24:37 UTC (19h24 de Brasília), "Gravar a regra e o código", em resposta a "Devo gravar a regra e o código dos dias da ANA sem status?", com o texto desta emenda em anexo. Confirmação e "pode" de hoje: 23/12/2026, 19:53:46 UTC (16h53 de Brasília): "SB-1. Confirmo a escolha "Aceitar, com aviso". Pode, no validacoes-2, em dois commits (primeiro a emenda no protocolo, depois o código), com teste antes, revisão do decisor-sab antes de cada um e conferência no GitHub. Exceção, só para a SB-1, à proibição de mudar os módulos da lista da QV-4. Só dados sintéticos, sem fila, sem Earth Engine, sem apagar, nada na main. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima.
+
+1. Regra (SB-1). No principal, o dia da ANA convencional com valor de precipitação e sem status (em branco ou não numérico na Hidroweb, guardado como 0 na série) entra junto com o status 1. Ele passa pelo controle de qualidade inteiro, como qualquer outro dia, e leva o aviso "sem status da ANA", contado por estação e por ano.
+2. O que segue fora do principal: os status 2, 3 e 4 e qualquer outro código (há 3.106 dias com o código 21).
+3. Conta de comparação: a mesma rodada só com o status 1, relatada ao lado. Não decide nada. A sensibilidade com o status 2, já fixada na escolha 7, continua, agora sobre o principal da SB-1 (0, 1 e 2); deixa de ser igual à do D17 (1 e 2). As contas mudam só do controle de qualidade em diante: as duplicatas e a DS-1 seguem com qualquer status.
+4. Por que muda: a escolha 7 e o D17 (l.38-39) tratam dos status 1 a 4 e não citam o dia sem status. O D5 (l.29) o deixava de fora do mês completo, e a admissão parcial de 11/12 (DEFINICOES_PRE_DADOS, item 6) aceitava qualquer status. O D5 e o D17 não mudam.
+5. Tamanho (contagem da auditoria de 22/12, séries da Hidroweb, sem controle de qualidade): 9.861.847 de 108.929.352 dias com valor (9,1%). Nos 9.005 postos da camada A, até 2025: Ceará 41,3%, Piauí 22,4%, Rio Grande do Norte 20,4%, Bahia 17,0%, Paraíba 9,9% e Alagoas 7,0%. Sem a SB-1, 355 desses postos ficam sem nenhum dia.
+6. Custo declarado: são dias que a ANA não classificou; podem incluir valor estimado, duvidoso ou acumulado que só o controle de qualidade pode apontar.
+7. Regra 5: escolhida antes de qualquer rodada da fase 1 e de qualquer comparação com a rede guardada. Já vistos, declarados: a admissão parcial de 11/12, o sorteio gravado (nº 253) e as contagens de status acima. No sorteio, 28 dos 986 locais guardados só têm postos sem nenhum dia de status 1; com a SB-1, eles podem servir à validação, se passarem no controle. O sorteio não muda e não se refaz.
+8. D44: pela QV-4 (PROTOCOLO_D44_REGRA_DE_ACEITE, l.72), a SB-1 vale também no controle de qualidade da AC-4 se o código entrar até 31/12/2026.
+
+Não muda: as linhas acima desta emenda, salvo a escolha 7 (l.482) no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado; o código muda em passo próprio. Nada aqui é o "pode gravar" do V2.
