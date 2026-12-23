@@ -9,6 +9,9 @@ Nenhuma regra está neste arquivo. O decidir() só usa os erros de cada dia para
 estação, nos dias que os dois têm. Aqui essa conta é feita em arranjos, e o limites_d39._nucleo, o mesmo do decidir() em
 listas, faz todo o resto (diferença, blocos de 2°, sorteios, IC, p, Holm, veredito e a regra do satélite, MS-1).
 
+[23/12/2026] IN-4 (4-A): a conta é a do limites_d39._nucleo, que já escolhe uma só troca por variável; teste
+pesquisa/sab_v2/teste_in4_d39.py (listas e volume).
+
 [22/12/2026] MS-1: `marcados` (estação × mês da VZ-1) saem das linhas do satélite antes da conta. Teste:
 pesquisa/sab_v2/teste_satelite_ms1_d39.py.
 

@@ -537,10 +537,40 @@ def _nucleo(conc_por_var, dif, pos, regras, marcados):
         for x in linhas:
             troca = x['ic_superior'] is not None and x['ic_superior'] < 0 and x['p_holm'] < rd['alfa_do_holm']
             x['veredito'] = 'troca' if troca else ('sem troca' if 'adversário' in x else 'referência')
+        _uma_so_troca(linhas, var, regras)                                                       # IN-4 (4-A)
         out += linhas
         if leitura:
             out.append(leitura)
     return out
+
+
+def _uma_so_troca(linhas, var, regras):
+    """[23/12/2026] IN-4, opção 4-A (nota datada de 22/12/2026 no fim do PROTOCOLO_D39): se mais de um concorrente sem
+    satélite passar pela IN-2, entra o de maior queda do RMSE no Brasil pela conta da IH-1 (a menor diferença); no empate, a
+    ordem do §3, passo 5, que é a de regras['concorrentes']. Os outros ficam com 'sem troca' e um aviso; a família da HF-1
+    não muda. A linha do satélite (MS-1) segue a regra própria dela.
+
+    Pelo "pode" de 23/12/2026 04:44:35 UTC ("Código da IN-4"); teste pesquisa/sab_v2/teste_in4_d39.py, escrito antes. A
+    lista regras['concorrentes'] tem de ser escrita na ordem do §3, passo 5 (o código não confere): krigagem com
+    covariáveis, anomalia sobre a normal, ajuste pela altitude (onde ficam os "com altitude"; leitura declarada, o
+    protocolo não diz), ocorrência e quantidade em duas etapas."""
+    passam = [x for x in linhas if 'adversário' not in x and x['veredito'] == 'troca']
+    if len(passam) < 2:
+        return
+    menor = min(x['diferença'] for x in passam)
+    melhores = [x for x in passam if x['diferença'] == menor]
+    if len(melhores) > 1:
+        ordem = [c['nome'] for c in regras['concorrentes'] if c['variável'] == var]
+        fora = sorted(x['concorrente'] for x in melhores if x['concorrente'] not in ordem)
+        if fora:
+            raise ValueError(f'empate na IN-4: concorrente fora de regras["concorrentes"] da {var}: {fora}')
+        melhores.sort(key=lambda x: ordem.index(x['concorrente']))
+    fica = melhores[0]
+    for x in passam:
+        if x is not fica:
+            x['veredito'] = 'sem troca'
+            x['aviso'] = (f'IN-4: passou pela IN-2, mas entra o de maior queda do RMSE no Brasil (no empate, a ordem do '
+                          f'§3, passo 5): {fica["concorrente"]}')
 
 
 def decidir(erros, regras, marcados=None):
