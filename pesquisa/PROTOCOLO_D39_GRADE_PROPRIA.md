@@ -1250,3 +1250,15 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 5. **Não conferido:** o texto completo de Stahl; quantas estações há por região e altitude, que só aparece na fase 1.
 
 **Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: ocorrência da precipitação nas duas etapas (PO-1)
+**Autorização do responsável** (23/12/2026, 04:33:25 UTC, 01h33 de Brasília): "Ocorrência da precipitação no D39, opção PO-1. Decido: nas duas etapas, a probabilidade de ocorrência em cada ponto é a média ponderada de 0 e 1 das estações vizinhas com dado no dia (1 quando o dia passa de 0,5 mm), com as mesmas vizinhas e os mesmos pesos do método do autor na precipitação. Há precipitação quando a probabilidade é maior ou igual ao limiar da LC-1 (iv); senão, o ponto fica com 0 mm. Onde há, a quantidade é interpolada pelo método do autor na precipitação, só com as estações que passaram de 0,5 mm naquele dia. A mesma ocorrência vale para a FA-1. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39 e registrar no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Só texto: sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto.
+
+1. **O que estava em aberto.** O D39 pede, na precipitação, ocorrência e quantidade em duas etapas (l.113-116), com o limiar de ocorrência entre {0,4; 0,5; 0,6} (LC-1 (iv), l.603), também na interpolação da anomalia (FA-1, l.612). Não dizia como a probabilidade é calculada nem o que se faz na segunda etapa.
+2. **Literatura (conferida em 22/12).** Thornton et al. (1997), como descrito no livro do meteoland (https://emf-creaf.github.io/meteolandbook/spatialinterpolation.html): a probabilidade é a média ponderada de 0 e 1 das vizinhas (a página escreve o sentido do limiar invertido e não dá o valor; o artigo original não foi aberto). Haylock et al. (2008) usam krigagem indicadora, com dia de precipitação a partir de 0,5 mm e limiar 0,4 por validação cruzada (opção PO-2, não escolhida).
+3. **Custo declarado da opção.** Não usa a estrutura espacial estimada dos dados. Como a quantidade usa só as estações que passaram de 0,5 mm, precipitações de até 0,5 mm viram zero.
+4. **Leitura sem artigo conferido:** interpolar a quantidade só com as estações com precipitação.
+
+**Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
