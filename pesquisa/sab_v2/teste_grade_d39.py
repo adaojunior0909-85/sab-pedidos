@@ -287,7 +287,7 @@ def t_recusas():
     erro('estação da rede guardada na grade é erro', lambda: GR.grade_do_mes(ANO, MES, series, g, met, ALT, MASC, rg),
          'guardada')
     # [23/12/2026, nº 346] as duas etapas passaram a ter código (PO-1); o exemplo de método sem código é a anomalia
-    outro = dict(met, **{P: {'método': 'anomalia', 'candidato': {'variável': P}}})
+    outro = dict(met, **{P: {'método': 'inexistente', 'candidato': {'variável': P}}})  # [23/12/2026] a anomalia ganhou código
     erro('método sem código é erro', lambda: GR.grade_do_mes(ANO, MES, series, cad, outro, ALT, MASC, rg), 'sem código')
     falta = {k: v for k, v in met.items() if k != RS}
     erro('falta o método de uma variável', lambda: GR.grade_do_mes(ANO, MES, series, cad, falta, ALT, MASC, rg), RS)

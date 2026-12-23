@@ -34,13 +34,17 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
     [decidido pela recomendação]; os outros cortes do motor (Rnl ≥ 0) não são usados, porque não estão na FAO-56;
   ⚠ o valor no pixel é o do centro dele; o pixel fora da máscara, sem vizinha com dado, sem altitude (onde ela entra) ou sem
     covariável no dia fica NaN e é contado;
-  ⚠ só entram na busca as estações com algum valor no mês; a busca começa pelas 64 mais próximas de cada pixel e passa a
+  ⚠ na anomalia, a normal do pixel (e o variograma dela) usa todas as estações com normal no mês do calendário, com ou sem
+    valor no mês; o parâmetro `normais` (normais_da_grade) traz isso pronto, para quem roda vários meses;
+  ⚠ no valor do dia, só entram na busca as estações com algum valor no mês; a busca começa pelas 64 mais próximas de cada pixel e passa a
     todas quando elas não bastam (mesma saída);
   ⚠ as séries entram como estão (unidades e altura do vento do pipeline: mm, °C, %, m s⁻¹ a 2 m e MJ m⁻² d⁻¹);
-  ⚠ interpolação da anomalia ainda não tem código: erro. As duas etapas são as do duas_etapas_d39 (PO-1). O ajuste pela altitude é o do
+  ⚠ a interpolação da anomalia é a do anomalia_d39 ([23/12/2026]; candidato com o interpolador, o estrato, a krigagem e o
+    limiar da grade). As duas etapas são as do duas_etapas_d39 (PO-1). O ajuste pela altitude é o do
     gradiente_d39 (GR-1), com os coeficientes e a região de cada pixel vindos de quem chama.
 Só numpy, scipy (cKDTree, para as vizinhas) e os módulos do D39. Sem Earth Engine, sem rede. Só salvar_mes grava.
 """
+import copy
 import hashlib
 import json
 import math
@@ -50,6 +54,7 @@ from datetime import date
 import numpy as np
 from scipy.spatial import cKDTree
 
+import anomalia_d39 as AN
 import duas_etapas_d39 as DE
 import gradiente_d39 as GD
 import krigagem_d39 as KR
@@ -58,7 +63,7 @@ import limites_d39 as LIM
 P, TX, TN = 'precipitação', 'temperatura máxima do ar', 'temperatura mínima do ar'
 UR, VT, RS = 'umidade relativa do ar', 'velocidade do vento a 2 m', 'radiação solar'
 CURTOS = {P: 'pr', TX: 'tasmax', TN: 'tasmin', UR: 'hurs', VT: 'u2', RS: 'rsds'}
-METODOS = ('IDW', 'IDW com altitude', 'ADW', 'ADW com altitude', 'krigagem', 'gradiente', 'duas etapas')
+METODOS = ('IDW', 'IDW com altitude', 'ADW', 'ADW com altitude', 'krigagem', 'gradiente', 'duas etapas', 'anomalia')
 CANDIDATAS = 64
 
 
@@ -287,7 +292,8 @@ def _quadro_cov(serie, d0, nd):
     return v
 
 
-def _krigagem(est, plat, plon, palt, pix, variavel, cand, variograma, cov_est, cov_pix, dias, regras, candidatas, lote):
+def _krigagem(est, plat, plon, palt, pix, variavel, cand, variograma, cov_est, cov_pix, dias, regras, candidatas, lote,
+              limitar=True):
     raio = regras['raio_da_terra_km']
     covs, nd = tuple(cand['covariáveis']), len(dias)
     nst = len(est.nomes)
@@ -367,6 +373,8 @@ def _krigagem(est, plat, plon, palt, pix, variavel, cand, variograma, cov_est, c
         out[ids[qp], qd] = yv + np.einsum('qp,qp->q', x0[ids[qp], qd] - xv, beta[qd])
 
     _por_lotes(est, plat, plon, nv, candidatas, lote, raio, conta)
+    if not limitar:                                                     # anomalia, razão e normal: sem limite (LF-1)
+        return out
     if variavel in KR.NAO_NEGATIVAS:
         out = np.where(out < 0, 0.0, out)
     elif variavel == UR:
@@ -412,10 +420,153 @@ def _duas_etapas(est, plat, plon, palt, cand, regras, candidatas, lote):
     return DE.combina(prob, quanto, cand['limiar'])
 
 
+# ------------------------------------------------------------------------------------------------ anomalia sobre a normal
+def _parte_das_estacoes(est, quais, v):
+    """As estações `quais` (máscara) do mês, com o quadro `v` (estação × coluna) no lugar dos valores."""
+    out = copy.copy(est)
+    out.nomes = [n for n, q in zip(est.nomes, quais) if q]
+    out.lat, out.lon, out.alt = est.lat[quais], est.lon[quais], est.alt[quais]
+    out.v = v[quais]
+    out.valido = ~np.isnan(out.v)
+    if out.nomes:
+        out.arvore()
+    return out
+
+
+def variogramas_da_anomalia(series, cadastro, variavel, candidato, regras, covariaveis_estacao):
+    """Os variogramas_da_grade sobre a anomalia (ou a razão) das estações da grade."""
+    minhas = {}
+    for (_r, st, var), s in series.items():
+        if var == variavel:
+            if st in minhas:
+                raise ValueError(f'a estação {st} tem {var} em duas redes')
+            minhas[st] = s
+    ests = sorted(minhas, key=_oc1)
+    normal = AN.normais_das_estacoes(ests, minhas, variavel, regras)
+    desvio = {('anomalia', st, variavel): AN.anomalia_das_series(variavel, minhas[st], normal[i]) for i, st in enumerate(ests)}
+    return variogramas_da_grade(desvio, cadastro, variavel, candidato, regras, covariaveis_estacao)
+
+
+def normais_da_grade(series, cadastro, metodos, regras):
+    """O que a anomalia precisa e não muda de mês a mês, calculado uma vez: {variável: {'estações', 'normal' (estação × 12),
+    'brasil'}}, com todas as estações da grade. 'brasil' é o coeficiente do variograma da normal (VN-1), só na krigagem."""
+    cad = {c['estação']: c for c in cadastro}
+    out = {}
+    for var, m in metodos.items():
+        if m['método'] != 'anomalia':
+            continue
+        minhas = {}
+        for (_r, st, v), s in series.items():
+            if v == var:
+                if st in minhas:
+                    raise ValueError(f'a estação {st} tem {var} em duas redes')
+                if st not in cad:
+                    raise ValueError(f'estação sem cadastro: {st}')
+                if cad[st].get('guardada'):
+                    raise ValueError(f'a estação {st} é da rede guardada e não entra na grade')
+                minhas[st] = s
+        ests = sorted(minhas, key=_oc1)
+        brasil = None
+        if var != P and m['candidato']['interpolador'] == 'krigagem':
+            brasil = GD.coeficientes_da_grade(series, cadastro, var, {'estrato': 'Brasil'}, regras)[GD.BRASIL]
+        out[var] = {'estações': ests, 'normal': AN.normais_das_estacoes(ests, minhas, var, regras), 'brasil': brasil}
+    return out
+
+
+def _com_normal(tabela, cad, mes):
+    """(as estações com normal no mês do calendário, com a normal como única coluna; {estação: normal})."""
+    normal = tabela['normal'][:, mes - 1]
+    quais = ~np.isnan(normal)
+    e = _Estacoes.__new__(_Estacoes)
+    e.nomes = [st for st, q in zip(tabela['estações'], quais) if q]
+    e.lat = np.array([float(cad[st]['latitude']) for st in e.nomes])
+    e.lon = np.array([float(cad[st]['longitude']) for st in e.nomes])
+    e.alt = np.array([np.nan if cad[st].get('altitude') is None else float(cad[st]['altitude']) for st in e.nomes])
+    e.v = normal[quais][:, None]
+    e.valido = np.ones_like(e.v, bool)
+    if e.nomes:
+        e.arvore()
+    return e, dict(zip(e.nomes, normal[quais].tolist()))
+
+
+def _anomalia(est, tabela, cad, plat, plon, palt, pix, variavel, cand, variograma, cov_est, cov_pix, coef, regiao_pixel,
+              dias, mes, regras, candidatas, lote):
+    """(campo pixel × dia, quantos o LF-1 limitou) da normal do pixel com a anomalia do dia."""
+    interpolador = cand['interpolador']
+    if interpolador not in AN.INTERPOLADORES:
+        raise ValueError(f'{variavel}: interpolador desconhecido: {interpolador!r}')
+    metodo = GD.método_do_autor(regras, variavel)
+    en, normal_de = _com_normal(tabela, cad, mes)                  # NG-1: todas as que têm normal no mês do calendário
+    beta = np.zeros(len(plat))
+    if variavel != P:
+        if coef is None:
+            raise ValueError(f'{variavel}: faltam os coeficientes da altitude (GR-1)')
+        estrato = cand['estrato']
+        if np.isnan(en.alt).any():
+            raise ValueError(f'{variavel}: estação sem altitude na normal (GR-1)')
+        if estrato == 'Brasil':
+            beta[:] = coef[GD.BRASIL]
+        else:
+            if regiao_pixel is None:
+                raise ValueError(f'{variavel}: falta regiao_pixel para o estrato {estrato}')
+            reg = np.asarray(regiao_pixel)[pix[:, 0], pix[:, 1]]
+            data = date.fromordinal(int(dias[0]))
+            for r in np.unique(reg).tolist():
+                beta[reg == r] = coef[GD.chave_do_estrato(estrato, r, data)]
+
+    nada = np.full((len(plat), len(dias)), np.nan)
+    kc = None
+    if interpolador == 'krigagem':
+        kc = cand['krigagem']
+        if variograma is None:
+            raise ValueError(f'{variavel}: falta o variograma do mês {mes} da anomalia')
+    # a normal do pixel (NG-1; KN-1 e VN-1 na krigagem)
+    if not en.nomes:
+        pn = nada[:, :1]
+    elif interpolador == 'autor':
+        pn = _interpola(en, plat, plon, palt, variavel, metodo, regras, candidatas, lote,
+                        None if variavel == P else beta[:, None])
+    else:
+        brasil = 0.0 if variavel == P else tabela['brasil']
+        alt = np.zeros(len(en.nomes)) if variavel == P else en.alt
+        vn = AN.variograma_da_normal(list(zip(en.lat.tolist(), en.lon.tolist())), en.v[:, 0] - brasil * alt, variavel,
+                                     kc['modelo'], regras)
+        pn = np.full((len(plat), 1), np.nan)
+        todas = np.ones(len(en.nomes), bool)
+        for b in np.unique(beta).tolist():                         # as vizinhas na altitude, com o coeficiente do pixel
+            ids = np.flatnonzero(beta == b)
+            e1 = _parte_das_estacoes(en, todas, en.v - b * alt[:, None])
+            pn[ids] = _krigagem(e1, plat[ids], plon[ids], palt[ids], pix[ids], variavel, dict(kc, covariáveis=()), vn, None,
+                                None, dias[:1], regras, candidatas, lote, limitar=False) + (b * palt[ids])[:, None]
+    # a anomalia (ou a razão) do dia: só quem tem valor no mês e normal (AL-1)
+    normal = np.array([normal_de.get(st, np.nan) for st in est.nomes])
+    if variavel == P:
+        with np.errstate(invalid='ignore', divide='ignore'):
+            v = np.where((est.v > AN.CHUVOSO_ACIMA_MM) & (normal[:, None] > 0), est.v / normal[:, None], np.nan)
+    else:
+        v = est.v - normal[:, None]
+    e2 = _parte_das_estacoes(est, ~np.isnan(normal), v)
+    if not e2.nomes:
+        desvio = nada
+    elif interpolador == 'autor':
+        desvio = _interpola(e2, plat, plon, palt, variavel, metodo, regras, candidatas, lote)
+    else:
+        desvio = _krigagem(e2, plat, plon, palt, pix, variavel, kc, variograma, cov_est, cov_pix, dias, regras, candidatas,
+                           lote, limitar=False)
+    if variavel == P:                                              # OA-1: a ocorrência, com todas as que têm valor
+        ocorre = np.where(est.valido, np.where(est.v > AN.CHUVOSO_ACIMA_MM, 1.0, 0.0), np.nan)
+        prob = _interpola(_parte_das_estacoes(est, np.ones(len(est.nomes), bool), ocorre), plat, plon, palt, variavel, metodo,
+                          regras, candidatas, lote)
+        out = DE.combina(prob, pn * desvio, cand['limiar'])
+    else:
+        out = pn + desvio
+    return AN.limita(variavel, out)
+
+
 # ------------------------------------------------------------------------------------------------ o mês
 def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, regras, variogramas=None,
                  covariaveis_estacao=None, covariaveis_pixel=None, candidatas=CANDIDATAS, lote=4000, coeficientes=None,
-                 regiao_pixel=None):
+                 regiao_pixel=None, normais=None):
     """As 8 bandas do mês `ano`-`mes` (ver o texto do módulo)."""
     rp = regras['pixel']
     forma = (int(rp['linhas']), int(rp['colunas']))
@@ -439,6 +590,9 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
     palt = altitude_pixel[pix[:, 0], pix[:, 1]]
 
     campo, contagens, estacoes = {}, {}, {}
+    limitados = {}
+    if normais is None:                                     # quem roda vários meses passa o normais_da_grade já pronto
+        normais = normais_da_grade(series, cadastro, {v: metodos[v] for v in CURTOS}, regras)
     for var, curto in CURTOS.items():
         met = metodos[var]['método']
         est = _Estacoes(series, cad, var, dias)
@@ -458,6 +612,13 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
             if var != DE.P:
                 raise ValueError(f'{var}: as duas etapas são só da precipitação (PO-1)')
             campo[curto] = _duas_etapas(est, plat, plon, palt, metodos[var]['candidato'], regras, candidatas, lote)
+        elif met == 'anomalia':
+            cand = metodos[var]['candidato']
+            vg = (variogramas or {}).get(var, {}).get(mes) if cand['interpolador'] == 'krigagem' else None
+            campo[curto], limitados[curto] = _anomalia(est, normais[var], cad, plat, plon, palt, pix, var, cand, vg,
+                                                       (covariaveis_estacao or {}).get(var),
+                                                       (covariaveis_pixel or {}).get(var), (coeficientes or {}).get(var),
+                                                       regiao_pixel, dias, mes, regras, candidatas, lote)
         elif met == 'krigagem':
             campo[curto] = _krigagem(est, plat, plon, palt, pix, var, metodos[var]['candidato'], vg,
                                      (covariaveis_estacao or {}).get(var), (covariaveis_pixel or {}).get(var), dias, regras,
@@ -480,6 +641,8 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
         contagens['radiação_acima_do_céu_claro'] = acima
         contagens['umidade_fora_de_0_a_100'] = int(((campo['hurs'] < -1e-9) | (campo['hurs'] > 100 + 1e-9)).sum())     # folga da conta em float
         contagens['eto_negativa_levada_a_zero'] = int(negativa.sum())
+    if limitados:
+        contagens['anomalia_limitados'] = limitados
     campo['vpd'], campo['eto'] = vpd, np.where(negativa, 0.0, eto)
     contagens['pixel_dia_sem_valor'] = {k: int(np.isnan(v).sum()) for k, v in campo.items()}
 

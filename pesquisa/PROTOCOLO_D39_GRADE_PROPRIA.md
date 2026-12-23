@@ -1414,3 +1414,29 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 2. **Camada:** "A camada de cada estação é a já gravada em pesquisa/resultados_d39/admissao_20261222T105857Z.csv, com o SHA-256 conferido; estação sem camada para a rodada." (SHA-256 `b8be5a238fb09855e822aaecf959ba809c3071f0ea63b575da17e56a844d6cbe`.)
 
 Leituras do código (⚠, para o responsável rever antes da rodada): a coordenada é a do cadastro da leitura; a estação sem coordenada fica sem clima, e o programa para nela; a distância vai até o centro do pixel; no empate, vale o primeiro pixel na ordem de linha e coluna. Código: `pesquisa/sab_v2/climas_d39.py`. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: interpolação da anomalia sobre a normal (ES-1, KN-1, AL-1, LF-1, VN-1 e OA-1; nº 361)
+**Autorização do responsável** (23/12/2026, 18:18 UTC, 15h18 de Brasília): "Concorrente da anomalia do D39. Decido:
+(1) ES-1: em cada dobra de fora, o estrato do gradiente, a combinação da krigagem e o limiar de ocorrência são os que os concorrentes do ajuste pela altitude, da krigagem e das duas etapas escolheram por dentro naquela mesma dobra; neste concorrente a validação de dentro escolhe só entre os dois candidatos da LC-1 (iii), o método do autor e a krigagem. Na grade, valem os candidatos da grade de cada um.
+(2) KN-1: na krigagem da normal, a normal de cada estação é levada à altitude do ponto com o coeficiente da GR-1 (na precipitação, sem gradiente) e interpolada por krigagem ordinária, sem covariável, com o mesmo modelo e o mesmo número de vizinhas da krigagem escolhida e com variograma próprio, por variável, mês do calendário e dobra, pela conta da VG-1.
+(3) AL-1: a estação sem normal (NA-1 ou MD-1) não é vizinha neste concorrente, mas é prevista e conta no erro; a normal da estação prevista nunca é usada.
+(4) LF-1: os limites valem no valor final e são contados: umidade relativa do ar de 0 a 100%; precipitação, velocidade do vento a 2 m e radiação solar não abaixo de zero.
+Pode, num commit só no validacoes-2, com teste antes, revisão do decisor-sab e conferência no GitHub: nota datada no fim do PROTOCOLO_D39 com estas quatro regras; o código da interpolação da anomalia na validação cruzada e na grade, pela LC-1 (iii), NG-1, MD-1, NA-1, FA-1, GR-1 e PO-1; a ligação no programa_fase1_d39.py; e registro no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. O que ainda não estiver fixado vem para eu decidir, sem valor inventado. Só dados sintéticos, sem mudar os módulos da lista da QV-4, sem fila, sem Earth Engine, sem apagar, nada na main. Com algum ❌ do decisor-sab, não gravar e me mostrar. Não é o meu "pode gravar" do V2."
+
+**Segunda autorização** (23/12/2026, 18:45 UTC, 15h45 de Brasília): "Exceção à minha regra de um "pode" por ação, só para esta fila do concorrente da anomalia do D39 (nº 361). Faça em cascata, sem me perguntar entre os passos:
+(1) Decisão VN-1: na KN-1, o variograma da normal é um só por variável, mês do calendário e dobra, feito com as normais das estações do treino da dobra niveladas pelo coeficiente único do Brasil da GR-1 naquela dobra, sem refazer por estação prevista, qualquer que seja o estrato do gradiente. As normais das vizinhas continuam levadas à altitude do ponto com o coeficiente do estrato do ponto. Na precipitação, sem gradiente.
+(2) Decisão OA-1: a ocorrência é a mesma da PO-1, com todas as estações vizinhas com dado no dia, tenham normal ou não. A AL-1 vale só na normal e na anomalia ou razão.
+(3) Correção, com teste antes de cada item: (a) na grade, a normal do pixel e o variograma dela usam todas as estações da grade com normal no mês do calendário, mesmo sem dado naquele mês e ano; (b) o variograma da normal pela VN-1; (c) a combinação da krigagem usada pela anomalia é a do concorrente de nome "krigagem", nunca a do satélite; (d) a ocorrência pela OA-1; (e) as normais da grade calculadas uma vez só, com a mesma saída; (f) declarar no cabeçalho que a estação do mesmo sítio em outra dobra entra no variograma.
+(4) Revisão do decisor-sab. Se houver ❌ que seja só erro de código ou de registro, corrija com teste e peça nova revisão, no máximo duas vezes. Se um ❌ pedir decisão minha, ou sobrar depois das duas vezes, não grave e me mostre.
+(5) Sem nenhum ❌, grave num commit só no validacoes-2, com conferência no GitHub: código e testes do nº 361, nota datada no fim do PROTOCOLO_D39 com as quatro regras e estas duas decisões, e registro no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI.
+No fim, um relatório só. Só dados sintéticos, sem mudar os módulos da lista da QV-4, sem fila, sem Earth Engine, sem apagar, nada na main. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto.
+
+1. **Regras:** ES-1, KN-1, AL-1 e LF-1 (primeira autorização) e VN-1 e OA-1 (segunda), com o texto do responsável acima.
+2. **Código.** pesquisa/sab_v2/anomalia_d39.py (validação cruzada), grade_d39.py (grade) e programa_fase1_d39.py (a anomalia roda depois da krigagem, do gradiente e das duas etapas). Teste antes: teste_anomalia_d39.py.
+3. **Antes do commit,** a revisão do decisor-sab achou quatro erros no primeiro código (normal da grade sem as estações sem dado no mês; variograma da normal refeito por estação; combinação do satélite no lugar da krigagem; choque entre AL-1 e PO-1 na ocorrência), corrigidos pela segunda autorização.
+4. **Leituras sem artigo conferido:** as do cabeçalho do anomalia_d39.py.
+5. **Custo:** nenhuma das seis opções tem artigo conferido no repositório.
+
+**Não muda:** as linhas acima desta nota, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.

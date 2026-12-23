@@ -15,6 +15,8 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import anomalia_d39 as AN                                                             # noqa: E402
+import duas_etapas_d39 as DE                                                          # noqa: E402
 import compacto_d39 as K                                                              # noqa: E402
 import decidir_volume_d39 as DEC                                                      # noqa: E402
 import encadeamento_volume_d39 as V                                                   # noqa: E402
@@ -401,6 +403,46 @@ def t_lista_e_chaves():
         shutil.rmtree(pasta)
 
 
+def t_anomalia_ligada():
+    """[23/12/2026] A anomalia roda depois da krigagem e das duas etapas, com as escolhas delas (ES-1)."""
+    leitura, extras, _ev = leitura_e_extras()
+    extras = dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura))
+    P = 'precipitação'
+    cand = {'variável': P, 'modelo': 'exponencial', 'vizinhas': 8, 'covariáveis': ('altitude',)}
+    regras = copy.deepcopy(TF.REGRAS)
+    regras['krigagem'] = copy.deepcopy(RG.regras()['krigagem'])
+    regras['normais'] = dict(RG.regras()['normais'], ano_inicial=1900, ano_final=2100, anos_válidos_mínimos=1,
+                             dias_chuvosos_mínimos=1)
+    ref = [c for c in regras['concorrentes'] if c['variável'] == P and c['nome'] == 'referência']
+    regras['concorrentes'] = ref + [
+        {'variável': P, 'nome': 'anomalia', 'método': 'anomalia', 'candidatos': AN.candidatos(regras, P)[:1]},          # rede pequena demais para o variograma
+        {'variável': P, 'nome': 'krigagem', 'método': 'krigagem', 'candidatos': [cand]},
+        {'variável': P, 'nome': 'duas etapas', 'método': 'duas etapas', 'candidatos': DE.candidatos(regras, P)}]
+    real, sem = PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO
+    pasta = tempfile.mkdtemp(prefix='fase1_')
+    try:
+        PG.OBRIGATÓRIOS = {P: ('krigagem', 'anomalia', 'duas etapas')}
+        r, _t = rodar(leitura, dict(extras, covariaveis_estacao={}), regras, pasta)
+        partes = [x['parte'] for x in manifesto(pasta)]
+        a = next((k for k, x in enumerate(partes) if x == f'P7 {P} anomalia blocos'), -1)
+        d = next((k for k, x in enumerate(partes) if x == f'P7 {P} duas etapas blocos'), 10 ** 6)
+        confere('a anomalia roda depois das outras e a P8 sai', a > d and P in r['quadros'], (partes, r['paradas']))
+    finally:
+        PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO = real, sem
+        shutil.rmtree(pasta)
+
+
+def t_anomalia_usa_a_krigagem():
+    """ES-1: a combinação é a do concorrente de nome "krigagem", nunca a do satélite (que também usa o método krigagem)."""
+    meus = [{'nome': 'krigagem', 'método': 'krigagem', 'candidatos': ['da krigagem']},
+            {'nome': 'satélite', 'método': 'krigagem', 'candidatos': ['do satélite']},
+            {'nome': 'duas etapas', 'método': 'duas etapas', 'candidatos': ['das etapas']}]
+    saídas = {c['nome']: c['nome'] for c in meus}
+    r = PG._escolhas_para_a_anomalia('precipitação', meus, saídas)
+    confere('a krigagem, e não o satélite', r['krigagem'] == (['da krigagem'], 'krigagem')
+            and r['etapas'] == (['das etapas'], 'duas etapas') and r['gradiente'] is None, r)
+
+
 def t_nao_lido_derivado():
     raiz, lista, rl = arquivos_grandes()
     pasta = tempfile.mkdtemp(prefix='fase1_')
@@ -465,7 +507,7 @@ def t_ai1():
     confere('AI-1: a tabela da leitura chega ao encadeamento', visto == [tabela], visto)
 
 
-for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_nao_lido_derivado):
+for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_nao_lido_derivado):
     try:
         t()
     except Exception as e:  # noqa: BLE001

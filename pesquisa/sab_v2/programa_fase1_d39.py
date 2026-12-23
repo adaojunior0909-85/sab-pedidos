@@ -54,6 +54,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 
+import anomalia_d39 as AN
 import camadas_d39 as CAM
 import camadas_metricas_d39 as CM
 import climas_d39 as CL
@@ -444,11 +445,19 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
         if any(c['nome'] == 'satélite' for c in meus) and (var != P or regras['decisão'].get('satélite') != ms1):
             para('P7', f"{var}: o satélite precisa de regras['decisão']['satélite'] = {ms1} (MS-1)")
             continue
-        for c in meus:
-            usa_cov = cv if c['método'] == 'krigagem' else None
-            k7 = chave('P7', k1, c, MODOS, usa_cov)
+        saídas_blocos, feitos = {}, []
+        for c in sorted(meus, key=lambda c: c['método'] == 'anomalia'):        # a anomalia usa as escolhas dos outros (ES-1)
+            params = None
+            if c['método'] == 'anomalia':
+                usados = _escolhas_para_a_anomalia(var, meus, saídas_blocos)
+                params = AN.parametros(fase['etapas']['dobras'], var, **usados)
+            usa_cov = cv if c['método'] in ('krigagem', 'anomalia') else None
+            k7 = chave('P7', k1, c, MODOS, usa_cov, *([params] if params else []))
             for modo in MODOS:
-                def p7(var=var, c=c, modo=modo, usa_cov=usa_cov):
+                def p7(var=var, c=c, modo=modo, usa_cov=usa_cov, params=params):
+                    if c['método'] == 'anomalia':
+                        return AN.validacao_cruzada(fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], var, c['nome'],
+                                                    c['candidatos'], regras, params, usa_cov, modo, processos)
                     if c['método'] == 'duas etapas':
                         return DE.validacao_cruzada(fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], var, c['nome'],
                                                     c['candidatos'], regras, modo, processos)
@@ -463,7 +472,11 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
                 nome = f'P7 {var} {c["nome"]} {modo}'
                 saida = parte(pasta, nome, chave(k7, modo), p7)
                 if modo == 'blocos':
-                    erros.setdefault(var, []).append((c['nome'], saida['erros'], k7))
+                    saídas_blocos[c['nome']] = saida
+                    feitos.append((c['nome'], saida['erros'], k7))
+        if feitos:                                                   # na ordem das regras, como a anomalia não mudasse
+            ordem = [c['nome'] for c in meus]
+            erros[var] = sorted(feitos, key=lambda x: ordem.index(x[0]))
 
     for var in variáveis:
         if var not in erros:                                                   # parou antes da P7
@@ -472,6 +485,17 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
         r['quadros'][var] = parte(pasta, f'P8 {var}', k,
                                   lambda var=var: DEC.decidir([e for _n, e, _k in erros[var]], regras, marcados=fase['marcados']))
     return r
+
+
+def _escolhas_para_a_anomalia(var, meus, saídas):
+    """ES-1: (candidatos, saída) da krigagem, do gradiente e das duas etapas, para o AN.parametros. Pelo nome: o satélite
+    também usa o método krigagem e nunca é ele."""
+    por_nome = {c['nome']: c for c in meus}
+
+    def par(nome):
+        c = por_nome.get(nome)
+        return None if c is None else (c['candidatos'], saídas[c['nome']])
+    return {'krigagem': par('krigagem'), 'gradiente': par('gradiente'), 'etapas': par('duas etapas')}
 
 
 def rodar(lista, raiz, regras_leitura, regras, extras, pasta, processos=1, partes_bdmep=26, partes_automáticas=27):
