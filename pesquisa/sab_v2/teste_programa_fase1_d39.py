@@ -520,6 +520,80 @@ def t_anomalia_usa_a_krigagem():
             and r['etapas'] == (['das etapas'], 'duas etapas') and r['gradiente'] is None, r)
 
 
+def t_satelite_no_programa():
+    """[23/12/2026] Item (3) da fila de código: o satélite como concorrente, do CHIRPS lido até a P8, e o teste da quebra de 1981
+    (SH-1) só quando ele passa pela MS-1. A decisão da P8 é trocada no teste, porque a rede é pequena para passar de verdade."""
+    import krigagem_d39 as KR
+    import leitor_covariaveis_d39 as LC
+    import teste_leitor_covariaveis_d39 as TL
+    leitura, extras, _ev = leitura_e_extras()
+    extras = dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura), listas_chirps={'2003-01': []})
+    P = 'precipitação'
+    regras = copy.deepcopy(TF.REGRAS)
+    real_r = RG.regras()
+    regras['krigagem'] = copy.deepcopy(real_r['krigagem'])
+    regras['homogeneidade'] = copy.deepcopy(real_r['homogeneidade'])
+    regras['saídas'] = dict(real_r['saídas'])
+    regras['satélite'] = dict(real_r['satélite'], fim=date(2100, 1, 1))
+    regras['decisão'] = dict(regras['decisão'], satélite={'variável': P, 'método': 'satélite'})
+    ref = [c for c in regras['concorrentes'] if c['variável'] == P and c['nome'] == 'referência']
+    com, sem = (KR.candidatos(regras, P, satélite=x)[:1] for x in (True, False))
+    confere('candidatos do satélite: os da krigagem com o CHIRPS (IN-8)', com[0]['covariáveis'] == sem[0]['covariáveis'] + ('CHIRPS',)
+            and len(KR.candidatos(regras, P, satélite=True)) == len(KR.candidatos(regras, P)), (com, sem))
+    regras['concorrentes'] = ref + [{'variável': P, 'nome': 'krigagem', 'método': 'krigagem', 'candidatos': sem},
+                                    {'variável': P, 'nome': 'satélite', 'método': 'krigagem', 'candidatos': com}]
+    real, dec, testar = PG.OBRIGATÓRIOS, PG.DEC.decidir, PG.S8.testar
+    pasta = tempfile.mkdtemp(prefix='fase1_')
+    visto = {}
+
+    def linha(c, veredito, **mais):
+        return dict({'variável': P, 'concorrente': c, 'veredito': veredito}, **mais)
+
+    def com_vereditos(krigagem, satélite):
+        def f(erros, rg, marcados=None):
+            visto['marcados'] = marcados
+            visto['nomes'] = [e.nome for e in erros]
+            return [linha('krigagem', krigagem), linha('satélite', satélite, adversário='krigagem'),
+                    linha('satélite', 'só leitura', adversário='referência', leitura=True)]
+        return f
+    try:
+        PG.OBRIGATÓRIOS = {P: ('krigagem', 'satélite')}
+        ex = dict(extras, fonte_covariaveis=LC.FonteEE(TL.EE()))
+        # a decisão de verdade, com os marcados da VZ-1 (só 2003-01 tem lista; os outros meses saem marcados)
+        r, _t = rodar(leitura, ex, regras, pasta)
+        linhas = [x for x in r['quadros'].get(P, []) if 'adversário' in x]
+        confere('satélite: do CHIRPS lido à linha da MS-1 na P8', len(linhas) == 2 and any(x.get('leitura') for x in linhas),
+                (r['paradas'], r['quadros'].get(P)))
+        fase = PG.carrega(pasta, 'P1-P6')
+        confere('satélite: os marcados da VZ-1 vão até a decisão', fase['marcados'] and
+                not any(m == (2003, 1) for _e, m in fase['marcados']), (fase['marcados'] or [])[:3])
+        confere('satélite que não passou: sem teste da quebra de 1981',
+                'satélite, quebra de 1981' not in r['quadros'] and r['escolhidos'][P]['satélite'] is None, r['escolhidos'])
+
+        def refaz():
+            return tempfile.mkdtemp(prefix='fase1_')
+        PG.DEC.decidir = com_vereditos('troca', 'troca')
+        r, _t = rodar(leitura, ex, regras, refaz())
+        q = r['quadros'].get('satélite, quebra de 1981')
+        confere('satélite que passou: a SH-1 roda; série curta demais, sem estação testável, não entra', q is not None
+                and q['entra'] is False and q['testadas'] == 0 and q['sem_satélite'] == 'krigagem', q)
+        confere('sem o satélite: fica o método sem satélite', r['escolhidos'][P] == {'sem_satélite': {'nome': 'krigagem',
+                'método': 'krigagem', 'candidato': sem[0]}, 'satélite': None}, r['escolhidos'])
+        PG.S8.testar = lambda *a, **k: dict(testar(*a, **k), entra=True)
+        r, _t = rodar(leitura, ex, regras, refaz())
+        confere('passou nas duas: satélite na grade, com o método sem satélite ao lado (PS-1)',
+                r['escolhidos'][P]['satélite'] == {'nome': 'satélite', 'método': 'krigagem', 'candidato': com[0]}
+                and r['escolhidos'][P]['sem_satélite']['nome'] == 'krigagem', r['escolhidos'])
+        PG.DEC.decidir = com_vereditos('referência', 'troca')
+        r, _t = rodar(leitura, ex, regras, refaz())
+        confere('nenhum sem satélite passou: a referência é o método sem satélite',
+                r['escolhidos'][P]['sem_satélite']['nome'] == 'referência' and
+                r['quadros']['satélite, quebra de 1981']['sem_satélite'] == 'referência', r['escolhidos'])
+    finally:
+        PG.OBRIGATÓRIOS, PG.DEC.decidir, PG.S8.testar = real, dec, testar
+        shutil.rmtree(pasta)
+
+
 def t_nao_lido_derivado():
     raiz, lista, rl = arquivos_grandes()
     pasta = tempfile.mkdtemp(prefix='fase1_')
@@ -584,7 +658,7 @@ def t_ai1():
     confere('AI-1: a tabela da leitura chega ao encadeamento', visto == [tabela], visto)
 
 
-for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_nao_lido_derivado):
+for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_nao_lido_derivado):
     try:
         t()
     except Exception as e:  # noqa: BLE001

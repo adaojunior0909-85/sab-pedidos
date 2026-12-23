@@ -16,7 +16,11 @@ Partes (nomes no manifesto):
   P7 ...:         validação cruzada por variável, concorrente e modo ('blocos' e 'uma estação'), com o cv_volume_d39 ou o
                   krigagem_d39; só numa variável com todos os concorrentes; grava o erro de fora (P7c) e a escolha dos
                   candidatos; o erro de dentro não é gravado;
-  P8 ...:         decidir_volume_d39.decidir, por variável, só com todos os concorrentes do protocolo.
+  P8 ...:         decidir_volume_d39.decidir, por variável, só com todos os concorrentes do protocolo;
+  P8 quebra de 1981: [23/12/2026, item (3) da fila de código] se o satélite passar pela MS-1, o teste da SH-1
+                  (satelite_1981_d39) antes de ele entrar na grade; o quadro sai em r['quadros']['satélite, quebra de 1981'].
+  r['escolhidos'] = {variável: {'sem_satélite': {'nome', 'método', 'candidato'}, 'satélite': o mesmo, ou None}}: o método que
+                  vai para a grade (4-A, MS-1 e SH-1). Com o satélite, o sem_satélite vale fora da cobertura dele (PS-1).
 
 Paradas: estação sem camada; fonte de camada B ou C sem a decisão do teste das camadas (E1-A; o programa o faz com extras['climas']);
 parada do encadeamento (OD-2, altitude, guardada e outras); regras sem 'concorrentes'; variável sem um passo do
@@ -70,6 +74,7 @@ import krigagem_d39 as KR
 import leitor_covariaveis_d39 as LC
 import leitura_d39 as REF
 import leitura_volume_d39 as LV
+import satelite_1981_d39 as S8
 
 P, TX, TN = 'precipitação', 'temperatura máxima do ar', 'temperatura mínima do ar'
 UR, VT, RS = 'umidade relativa do ar', 'velocidade do vento a 2 m', 'radiação solar'
@@ -430,8 +435,9 @@ def _camadas(leitura, extras, regras_teste=None):
 
 def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_por_grupo=50):
     """P1 a P8 a partir da leitura (cadastro, séries, vento, janela_das_automáticas) e das entradas a mais (srtm, coordenadas,
-    guardada, fichas, listas_chirps ou pasta_listas_chirps, camadas, covariaveis_estacao ou fonte_covariaveis). Devolve {'parou_em', 'paradas', 'quadros'}."""
-    r = {'parou_em': None, 'paradas': [], 'quadros': {}}
+    guardada, fichas, listas_chirps ou pasta_listas_chirps, camadas, covariaveis_estacao ou fonte_covariaveis). Devolve {'parou_em',
+    'paradas', 'quadros', 'escolhidos'}."""
+    r = {'parou_em': None, 'paradas': [], 'quadros': {}, 'escolhidos': {}}
 
     def para(onde, motivo):
         r['parou_em'] = r['parou_em'] or onde
@@ -475,7 +481,7 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
     if not conc:
         return para('P7', "faltam as listas de concorrentes (regras['concorrentes'])")
     variáveis = sorted({c['variável'] for c in conc} | set(OBRIGATÓRIOS))     # a que falta inteira também é avisada
-    erros = {}
+    erros, na_grade = {}, {}
     cov = extras.get('covariaveis_estacao')
     if cov is None and extras.get('fonte_covariaveis') is not None:
         lido = _covariaveis(fase, conc, regras, extras['fonte_covariaveis'], pasta)
@@ -533,6 +539,8 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
                 saida = parte(pasta, nome, chave(k7, modo), p7)
                 if modo == 'blocos':
                     saídas_blocos[c['nome']] = saida
+                    na_grade[(var, c['nome'])] = {'nome': c['nome'], 'método': c['método'],
+                                                  'candidato': c['candidatos'][saida['candidato_da_grade']]}
                     feitos.append((c['nome'], saida['erros'], k7))
         if feitos:                                                   # na ordem das regras, como a anomalia não mudasse
             ordem = [c['nome'] for c in meus]
@@ -544,6 +552,13 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
         k = chave('P8', [ke for _n, _e, ke in erros[var]], regras, fase['marcados'])
         r['quadros'][var] = parte(pasta, f'P8 {var}', k,
                                   lambda var=var: DEC.decidir([e for _n, e, _k in erros[var]], regras, marcados=fase['marcados']))
+        quadro, sat = r['quadros'][var], None
+        if S8.satelite_que_passou(quadro, var) is not None:                    # MS-1; falta a quebra de 1981 (SH-1)
+            quebra = parte(pasta, 'P8 quebra de 1981', chave('P8 quebra de 1981', k, k1),
+                           lambda var=var, quadro=quadro: S8.testar(fase, {n: e for n, e, _k in erros[var]}, quadro, regras, var))
+            r['quadros']['satélite, quebra de 1981'] = quebra
+            sat = na_grade[(var, quebra['satélite'])] if quebra['entra'] else None
+        r['escolhidos'][var] = {'sem_satélite': na_grade[(var, S8.sem_satelite(quadro, var))], 'satélite': sat}
     return r
 
 
