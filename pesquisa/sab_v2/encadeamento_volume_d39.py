@@ -54,6 +54,8 @@ Leituras declaradas desta parte (⚠):
   ⚠ normais: das séries limpas das estações da grade (dobras), sem a guardada; uma variável de cada vez.
   ⚠ VZ-1: estação × mês da precipitação das séries limpas da grade; o passo (b), tirar os marcados da rede guardada se o
     satélite entrar, é da avaliação na rede guardada e não é desta função.
+  ⚠ [23/12/2026] para as saídas do §2b: etapas['horas_do_dia'] (os dias das automáticas que a MH-1 tira antes da DS-1) e
+    out['séries_da_grade'] (as séries limpas das estações da grade), só com completa=True.
   ⚠ "uma estação de fora" (D39 l.118) sai como leitura em etapas['validação_uma_estação']; a decisão da IN-2 é por blocos.
 Só a biblioteca padrão, numpy e os módulos do D39. Sem Earth Engine, sem rede, sem gravar nada. A entrada não muda.
 """
@@ -391,16 +393,22 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
             return out
         series = {k: s for k, s in series.items() if k[0] != REF.AUTOMATICAS}
         minimo, tirados = regras['horas_mínimas_do_dia'], 0
+        curtos = []                                                  # [23/12/2026] para o REPROVADOS.csv (completa)
         for k, s in jan.items():
             if k[:2] not in ficam or k in saem:
                 continue
             cheias = (s.horas == K.AUSENTE) | (s.horas >= minimo)
             tirados += int((~cheias).sum())
+            com_valor = ~cheias & ~np.isnan(s.valor)
+            if com_valor.any():
+                curtos.append({'rede': k[0], 'estação': k[1], 'variável': k[2], 'dias': s.dia[com_valor].copy()})
             if cheias.any():
                 series[k] = _filtra(s, cheias)
         if tirados:
             out['avisos'].append(f'janela das automáticas: {tirados} valor(es) diário(s) com menos de '
                                  f'{minimo} horas com dado saem antes do deslocamento (MH-1)')
+        if completa:
+            out['etapas']['horas_do_dia'] = curtos
     for c in cadastro:                                                                                # GQ-1 e RG-11
         c['guardada'] = (c['rede'], str(c['estação'])) in ab['guard_chaves']
     des = deslocamento(series, cadastro, regras, processos, estações_por_grupo)
@@ -428,6 +436,7 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
     marcados = None
     if completa:
         grade = set(dob['grupo'])
+        out['séries_da_grade'] = {k: s for k, s in limpo.items() if k[1] in grade}       # limpas; para as saídas e a grade
         vento_unico = {(r, ab['ident'](r, e)): w for (r, e), w in vento.items() if (r, e) in ficam}
         out['etapas']['vento'] = LIM.vento(_pares_de_vento(vento_unico, series, cadastro, regras), cadastro, ab['guardada'], regras)
         out['etapas']['normais'] = _normais(limpo, grade, regras)

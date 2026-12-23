@@ -183,6 +183,8 @@ _REGRAS = {
         'blocos_de_leitura_graus': [1.0, 4.0], 'semente': SEMENTE_BOOTSTRAP,
     },
 
+    # ---------------------------------------------------------------- saídas do §2b (saidas_d39)
+    'saídas': {'ano_inicial': 1961, 'ano_final': 2025, 'autor_pluviômetros': 15116, 'autor_estações_meteorológicas': 1252},
     # ---------------------------------------------------------------- camadas B e C
     'sorteios': 10000,
     'bloco_graus': 2.0,
@@ -395,6 +397,10 @@ FONTES = [
     ('casas_decimais_da_coordenada', _P, 546, '6 casas'),
     ('tamanho_da_família', _P, 820, '128 e 32'),
 
+    ('saídas.ano_inicial', _P, 807, '1961–2025'),
+    ('saídas.ano_final', _P, 807, '1961–2025'),
+    ('saídas.autor_pluviômetros', _P, 93, '15.116'),
+    ('saídas.autor_estações_meteorológicas', _P, 94, '1.252'),
     ('normais.ano_inicial', _P, 612, '1991–2020'),
     ('normais.ano_final', _P, 612, '1991–2020'),
     ('normais.anos_válidos_mínimos', _P, 612, '24 dos 30'),
