@@ -271,3 +271,11 @@ Registrada pelo "pode" do responsável de 22/12/2026, 18:51:46 UTC, 15h51 de Bra
 - Este registro não traz arquivo nenhum: os arquivos baixados, o meio usado e os SHA-256 (VZ-1) entram noutro registro, com "pode" próprio.
 
 **Não muda:** a lista congelada da §5, o protocolo (PS-1 e VZ-1) e o código. Nada aqui é o "pode gravar" do V2.
+
+## 11. Arquivo das altitudes SRTM das estações: `ALTITUDE_SRTM_estacoes.csv`
+Registrado pelo "pode" do responsável de 22/12/2026, 23:32:41 UTC, 20h32 de Brasília (nº 317 do diário).
+
+- Arquivo: `ALTITUDE_SRTM_estacoes.csv`, no Drive do responsável (pasta `SAB_D39_altitude`), 3.457.072 bytes, SHA-256 `c23ab2cca6e943ad7aa483c7a626535477ccf781c8fa23ce7453f250ee661277`.
+- 37.092 linhas: 22.922 do cadastro do sorteio e 14.170 postos de precipitação do BR-DWGD. Situações: 20.150 confere; 13.322 altitude do modelo; 3.616 altitude não verificada; 4 sem SRTM.
+- Feito pela célula do nº 237, `pesquisa/colab/celula_altitude_srtm.py` (só leitura no Earth Engine, `USGS/SRTMGL1_003`), rodada pelo responsável em 22/12/2026.
+- Fica fora do repositório e fora da lista congelada, que não muda. As regras ALT-1A, ALT-2A e ALT-3A foram escolhidas depois de vistas estas altitudes.
