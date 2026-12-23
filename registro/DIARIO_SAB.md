@@ -762,6 +762,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | leituras do código dos nº 341 a 353, 358 e 360 confirmadas pela recomendação (rever); só texto; nº 377 |
 | ver git log | db50fc2 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | par sem regra entre a camada A e a B ou C na rodada principal: mantida a OD-2 (parar e mostrar), pela recomendação (rever); só texto; nº 378 |
+| ver git log | e63c2dd | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | T2 da evapotranspiração real fora da primeira gravação do SAB_V2 (T2-F), decisão do responsável, em nota no fim do PROTOCOLO_D38; só texto; nº 379 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1145,6 +1147,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 376 | 23/12/2026 18h09 | Emenda 1 do D40 (textura do solo, condutividade e base Ksat-SSIR-DB). Decido: DV-1, CO-1, TK-1, MG-1 e EC-1; aceito a semente 20261212 só para este sorteio, a divisão metade a metade e as três funções candidatas. Pode, só texto, num commit só no validacoes-2, depois que a fila de código do D39 terminar, com revisão do decisor-sab (subagente Opus com o texto dele) e conferência no GitHub: gravar o texto do arquivo emenda_1_D40_mapbiomas_solo_PROPOSTA_2026-12-23.txt no fim do pesquisa/PROTOCOLO_D40_MODELO_PROPRIO.md, com a data deste "pode" no título no lugar de "PROPOSTA", e registrar no topo do registro/SAB_V2_DECISOES.md e no registro/DIARIO_SAB.md. Nada roda, nenhum dado é aberto, nenhuma regra do D39 muda, sem fila, sem Earth Engine, nada na main. Com algum ❌ do decisor-sab, não gravar e me mostrar. Não é o meu "pode gravar" do SAB_V2. | Emenda 1 do D40 | protocolo e registro |
 | 377 | 23/12/2026 16h53 e 18h27 | ponto d) da lista de decisões ("Rever o decidido pela recomendação (nº 341 a 353 e 358) e as leituras dos nº 356 (antes de 31/12) e 360") e o modo automático (entrada do nº 369) | ponto d), parte 2 | nota no protocolo e registro |
 | 378 | 23/12/2026 16h53 e 18h27 | ponto a) da lista de decisões ("Rodada principal, par da camada A com B ou C sem regra ("A_DECIDIR"): recomendado manter a OD-2") e o modo automático (entrada do nº 369) | ponto a) | registro |
+| 379 | 23/12/2026 18h48 | (2) T2 da evapotranspiração real, opção T2-F: fica fora da primeira gravação do SAB_V2 (1961–2025), com aviso do viés, e vai para a versão seguinte. Reabro, só neste ponto, a minha escolha 6 de 13/12 e o item 3 da Emenda de desvio de 21/12. Pode, só texto, gravar a nota como está no item 5 do arquivo TEXTOS_PARA_GRAVAR_2026-12-23.md, dizendo que a decisão é minha. | T2-F | nota no protocolo e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

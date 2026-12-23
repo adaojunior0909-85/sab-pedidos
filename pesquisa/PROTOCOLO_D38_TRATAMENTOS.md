@@ -693,7 +693,7 @@ emenda 5, item 6.3). Não é regra nova: só tira itens da primeira gravação.
    l.211-217) seguem do ERA5-Land calibrado só com as correções já decididas (registro, l. do 3e07c15):
    - evapotranspiração real: corte na de referência só em 2026 e T2 só em 1961–1979 e 2020–2025, com aviso (tabela A2,
      l.707; seis escolhas de 13/12, item 6, l.515; `pesquisa/resultados_d38/NAO_INFERIORIDADE.md` l.45-48); em
-     1981–2000 e 2001–2018 ("tratar individualmente") fica sem o T2, com aviso; 1980 e 2019 também ficam sem o T2, como os outros anos fora de 1961–1979 e 2020–2025 (escolha 6);
+     1981–2000 e 2001–2018 ("tratar individualmente") fica sem o T2, com aviso; 1980 e 2019 também ficam sem o T2, como os outros anos fora de 1961–1979 e 2020–2025 (escolha 6); *(Nota de 23/12/2026, nº 379, decisão do responsável, T2-F: na primeira gravação, 1961–2025, a evapotranspiração real fica sem o T2 em todo o período, com aviso do viés; o T2 vai para a versão seguinte; nota no fim do pesquisa/PROTOCOLO_D38_TRATAMENTOS.md.)*
    - transpiração da vegetação: sem correção (emenda 4, item 2, l.244-246);
    - escoamento superficial: E3 (tabela A2, l.708), contra a precipitação entregue no V2 (escolha 12A, l.505);
    - escoamento subsuperficial: R2 (tabela A2, l.709);
@@ -722,3 +722,17 @@ emenda 5, item 6.3). Não é regra nova: só tira itens da primeira gravação.
    (itens 4 e 5) e o item 12 da emenda 4. Escrita depois do quadro final do §1 (12/12/2026 08h47) e antes de qualquer
    caso da fase 2. Efeito conhecido: os casos "tratar individualmente" do §1 ficam sem correção nova na primeira
    gravação. Já tinham sido vistos o `pesquisa/resultados_sab_v2/M7REG_SIM.md` (07/12; pela emenda 5, item 6.3, não decide) e o `pesquisa/resultados_d37/B5.md`.
+
+## Nota datada de 23/12/2026: o T2 da evapotranspiração real sai da primeira gravação do SAB_V2 (T2-F), decisão do responsável
+**Autorização do responsável** (23/12/2026, 21:48:12 UTC, 18h48 de Brasília): "Decido as duas pela recomendação, cada uma no seu commit, no validacoes-2: [...] (2) T2 da evapotranspiração real, opção T2-F: fica fora da primeira gravação do SAB_V2 (1961–2025), com aviso do viés, e vai para a versão seguinte. Reabro, só neste ponto, a minha escolha 6 de 13/12 e o item 3 da Emenda de desvio de 21/12. Pode, só texto, gravar a nota como está no item 5 do arquivo TEXTOS_PARA_GRAVAR_2026-12-23.md, dizendo que a decisão é minha."
+
+Acrescentada no fim do protocolo, sem apagar nenhuma linha acima; só entrou uma marca datada no item 3 da Emenda de desvio.
+
+**Reabre**, só neste ponto, a escolha 6 de 13/12 e o item 3 da Emenda de desvio de 21/12 ("T2 só em 1961–1979 e 2020–2025, com aviso"), e adia, sem revogar, a adoção do T2 no SAB_V2 (D14, emenda 2, V4.md; D38 §1). O ponto já estava em aberto no registro (22/12, l.255 no 42dda8e) e na PASSAGEM_2026-12-21_NOITE.md (l.60: "fazer o código ou deixar fora da primeira gravação, com aviso").
+1. **Regra:** na primeira gravação (1961–2025), a evapotranspiração real fica sem o T2 em todo o período, com aviso do viés. O T2, o T2m e o T2λ ficam para a versão seguinte, com a fase 2 do D38.
+2. **Motivos:** (i) o T2 só existe por bacia e ano; não há regra nem código para o pixel; (ii) aplicado só nas pontas, ele deixaria um degrau em 1979/1980 e em 2019/2020. O tamanho só foi medido nos anos hidrológicos de 2019/20 a 2024/25: a mediana, entre as bacias, da evapotranspiração real média anual passa de 903 para 1.155 mm no Atlântico Nordeste ocidental (+252 mm, +28%, 25 bacias), de 852 para 1.052 mm no Parnaíba (+200 mm, +23%, 9 bacias) e de 939 para 926 mm no Brasil (−13 mm, −1%, 441 bacias); (iii) o T2, testado fora da amostra, teve veto no Brasil contra o GLEAM (1981–2000 e 2001–2018) e contra o MOD16 (2001–2018).
+3. **Custo:** perde-se a melhora do balanço nas pontas: |viés| de 10,7% para 4,7% em 1961–1979 e de 11,2% para 5,5% em 2020–2025 (anos hidrológicos de 2019/20 a 2024/25).
+4. O corte da evapotranspiração real na de referência, só em 2026, não muda.
+5. **Regra 5, desvio declarado:** os resultados do T2 já tinham sido vistos (V4 do D14; D38 §1, 12/12/2026), e nos dois períodos a regra deu "executar". O T2 sai da primeira gravação porque não existe no pixel e deixaria degraus na série, e não por reprovação. Nenhuma margem, classe ou regra muda.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, as margens e as sementes. Nada aqui é o "pode gravar" do V2.
