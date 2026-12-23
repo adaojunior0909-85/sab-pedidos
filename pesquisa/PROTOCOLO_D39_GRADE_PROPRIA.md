@@ -1511,3 +1511,17 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima.
 8. D44: pela QV-4 (PROTOCOLO_D44_REGRA_DE_ACEITE, l.72), a SB-1 vale também no controle de qualidade da AC-4 se o código entrar até 31/12/2026.
 
 Não muda: as linhas acima desta emenda, salvo a escolha 7 (l.482) no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado; o código muda em passo próprio. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: leituras da homogeneidade que alterna (LA-3, nº 356), confirmadas pela recomendação (rever)
+**Autorização do responsável** (23/12/2026, 21:27:51 UTC, 18h27 de Brasília), no modo automático (texto inteiro no registro/SAB_V2_DECISOES.md, nº 369): "(2) Nos pontos a) a f), i) e j) da lista de decisões, e nos que surgirem na fila, seguir a opção recomendada pelo decisor-sab sem me perguntar: gravar cada uma como decisão minha, com nota datada no protocolo quando for o caso, e com a marca "decidido pela recomendação (rever)"." As letras são as da lista da mensagem dele de 23/12/2026, 19:53 UTC, 16h53 de Brasília. Ele não escolheu este ponto um a um.
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima.
+
+Ficam confirmadas as três primeiras leituras declaradas na nota da LA-3 (l.1393), sem mudar o código; a (4), a contagem no quadro por variável e região, ainda não tem código: o quadro_d39.py (nº 371) não a traz, e ela tem de entrar antes da rodada:
+1. "a mesma data" é a da última quebra confirmada, porque é ela que decide quais dias são reprovados;
+2. "as voltas que se repetem" são as voltas depois da primeira vez da lista repetida, até a volta em que ela se repete, inclusive; a primeira vez não conta, porque pode ter saído de outra lista de estações excluídas; a estação que só teve quebra antes delas não leva nada;
+3. o aviso "homogeneidade não concluída" é um só por estação e variável, sobre o período que sobrou do controle.
+
+Efeito: quando a lista se repete, a estação só perde dias se a quebra for a mesma em todas as voltas do ciclo; se as 10 voltas acabarem sem repetir nem estabilizar, não perde nenhum; com duas listas seguidas iguais, nada muda. A estação que fica com aviso será contada no quadro. Custo: uma quebra verdadeira que só apareça em parte das voltas fica na grade, com aviso.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. Nada aqui é o "pode gravar" do V2.
