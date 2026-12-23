@@ -115,6 +115,27 @@ def _plano(contagens, prefixo=''):
             yield prefixo + k, v
 
 
+def base(fase, entrada, regras, fonte, pasta, parte, chave):
+    """(máscara, relatório dela, região, altitude) dos pixels da grade; a mesma para a grade (P10) e o quadro (P12)."""
+    if not entrada.get('malha'):
+        raise ValueError('falta a malha do país (BR_Pais_2024.zip do IBGE, FONTES.md §7)')
+    mascara, relatorio = M.mascara_do_brasil(entrada['malha'], regras, entrada.get('sha256_da_malha') or M.MALHA['sha256'])
+    regiao = M.regiao_dos_pixels(mascara, fase['cadastro'], regras)
+    altitude = entrada.get('altitude_pixel')
+    if altitude is None:
+        if fonte is None:
+            raise ValueError('falta a fonte_covariaveis, para ler a altitude ou as covariáveis nos pixels')
+        altitude = parte(pasta, 'P10 altitude do pixel', chave('P10 altitude', regras['pixel']),
+                         lambda: AP.altitude_dos_pixels(fonte.ee, regras))
+    altitude = np.asarray(altitude, float)
+    if altitude.shape != mascara.shape:
+        raise ValueError(f'altitude do pixel: forma {altitude.shape}, esperada {mascara.shape}')
+    sem = int(np.isnan(altitude[mascara]).sum())
+    if sem:
+        raise ValueError(f'{sem} pixels da máscara sem altitude (RP-1)')
+    return mascara, relatorio, regiao, altitude
+
+
 def rodar(fase, escolhidos, entrada, regras, covariaveis, fonte, pasta, parte, chave, chave_da_fase):
     """{'máscara': relatório, 'meses': [{'mês', 'arquivo', 'sha256', 'contagens'}]}. `escolhidos`: r['escolhidos'] do programa;
     `parte` e `chave`: as do programa; ValueError no que não pode seguir."""
@@ -131,18 +152,7 @@ def rodar(fase, escolhidos, entrada, regras, covariaveis, fonte, pasta, parte, c
     if fonte is None and (nomes or entrada.get('altitude_pixel') is None):
         raise ValueError('falta a fonte_covariaveis, para ler a altitude ou as covariáveis nos pixels')
 
-    mascara, relatorio = M.mascara_do_brasil(entrada['malha'], regras, entrada.get('sha256_da_malha') or M.MALHA['sha256'])
-    regiao = M.regiao_dos_pixels(mascara, fase['cadastro'], regras)
-    altitude = entrada.get('altitude_pixel')
-    if altitude is None:
-        altitude = parte(pasta, 'P10 altitude do pixel', chave('P10 altitude', regras['pixel']),
-                         lambda: AP.altitude_dos_pixels(fonte.ee, regras))
-    altitude = np.asarray(altitude, float)
-    if altitude.shape != mascara.shape:
-        raise ValueError(f'altitude do pixel: forma {altitude.shape}, esperada {mascara.shape}')
-    sem = int(np.isnan(altitude[mascara]).sum())
-    if sem:
-        raise ValueError(f'{sem} pixels da máscara sem altitude (RP-1)')
+    mascara, relatorio, regiao, altitude = base(fase, entrada, regras, fonte, pasta, parte, chave)
     pix = np.argwhere(mascara)
     lat, lon = GR.centros(pix, regras)
     ultima = (regras.get('satélite') or {}).get('fim')
@@ -196,3 +206,23 @@ def rodar(fase, escolhidos, entrada, regras, covariaveis, fonte, pasta, parte, c
             for nome, v in _plano(x['contagens']):
                 w.writerow((x['mês'], nome, v))
     return {'máscara': relatorio, 'meses': feitos}
+
+
+def series_nos_pixels(pasta, feitos, pixels, curtos, d0, d1, conferidos=None):
+    """{curto: {pixel: série de d0 a d1}} da grade já gravada (`feitos`: a lista 'meses' da rodar), com o SHA-256 conferido; NaN nos dias sem mês.
+    `conferidos`: um conjunto dos arquivos já conferidos nesta rodada, para não refazer o SHA-256 a cada variável."""
+    pixels = [tuple(p) for p in pixels]
+    li, co = np.array(pixels, int).reshape(-1, 2).T
+    v = {c: np.full((len(pixels), d1 - d0 + 1), np.nan, np.float32) for c in curtos}
+    conferidos = set() if conferidos is None else conferidos
+    for x in feitos if pixels else ():
+        cam = os.path.join(pasta, x['arquivo'])
+        if x['arquivo'] not in conferidos and _sha(cam) != x['sha256']:
+            raise ValueError(f"{x['arquivo']}: o SHA-256 não é o do manifesto")
+        conferidos.add(x['arquivo'])
+        with np.load(cam) as z:
+            dias = z['dias'].astype(np.int64) - d0
+            fica = (dias >= 0) & (dias <= d1 - d0)
+            for c in curtos:
+                v[c][:, dias[fica]] = z[c][fica][:, li, co].T
+    return {c: {p: v[c][i] for i, p in enumerate(pixels)} for c in curtos}

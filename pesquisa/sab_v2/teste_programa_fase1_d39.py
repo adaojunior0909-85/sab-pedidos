@@ -704,6 +704,47 @@ def t_radiacao_no_programa():
         shutil.rmtree(pasta)
 
 
+def t_quadro_no_programa():
+    """[23/12/2026, item (9)] A P12 só roda com extras['quadro'], recebe os erros dos métodos escolhidos nos dois modos, e não derruba o resto
+    quando para."""
+    leitura, extras, _ev = leitura_e_extras()
+    extras = dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura))
+    obrig = {v: tuple(c['nome'] for c in TF.REGRAS['concorrentes'] if c['variável'] == v and c['nome'] != 'referência')
+             for v in {c['variável'] for c in TF.REGRAS['concorrentes']}}
+    real, sem_cod, orig, base = PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO, PG.QF.rodar, PG.GM.base
+    pasta = tempfile.mkdtemp(prefix='fase1_')
+    try:
+        PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO = obrig, {}
+        sem, _t = rodar(leitura, extras, TF.REGRAS, pasta)
+        n = len(manifesto(pasta))
+        confere('sem extras["quadro"], o quadro não roda', sem['quadro_final'] is None and not sem['paradas'], sem['paradas'])
+        r, _t = rodar(leitura, dict(extras, quadro={'fonte': 'f'}), TF.REGRAS, pasta)
+        confere('sem a malha, a P12 para e o resto fica igual', r['parou_em'] == 'P12' and r['quadro_final'] is None and 'malha' in r['paradas'][0]
+                and r['escolhidos'] == sem['escolhidos'], r['paradas'])
+        confere('pedir o quadro não refaz nenhuma parte', len(manifesto(pasta)) == n, manifesto(pasta)[n:])
+        chamadas, bases = [], []
+        PG.QF.rodar = lambda *x: (chamadas.append(x), {'linhas': []})[1]
+        PG.GM.base = lambda *x: (bases.append(x), ('m', {}, 'r', 'a'))[1]
+        q = {'fonte': 'f', 'malha': 'x.zip'}
+        r, _t = rodar(leitura, dict(extras, quadro=q, listas_chirps={'2003-01': []}, covariaveis_estacao={'c': 1}, fonte_covariaveis='cov'), TF.REGRAS, pasta)
+        x = chamadas[0]
+        confere('a P12 recebe a fase, os escolhidos, a base, a fonte, as listas e as regras', len(chamadas) == 1 and x[1] == r['escolhidos'] and x[3] == ('m', 'r', 'a')
+                and x[4] == 'f' and x[5] == {'2003-01': []} and x[6] is TF.REGRAS and x[7] == {'c': 1} and x[8] == pasta and x[12] is None
+                and bases[0][1] is q and bases[0][3] == 'cov', x[3:])
+        bons = True
+        for modo in PG.MODOS:
+            for var, e in r['escolhidos'].items():
+                nome = e['sem_satélite']['nome']
+                guardado = PG.carrega(pasta, f'P7 {var} {nome} {modo}')['erros'].por_estacao
+                veio = x[2][modo][var][nome]
+                bons &= set(guardado) == set(veio) and len(veio) > 0 and all(np.array_equal(veio[s][1], guardado[s][1]) for s in veio)
+        confere('os erros dos escolhidos, dos blocos e de uma estação de fora', bons and set(x[2]) == set(PG.MODOS))
+        confere('a saída em r["quadro_final"]', r['quadro_final'] == {'linhas': []} and not r['paradas'], r['paradas'])
+    finally:
+        PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO, PG.QF.rodar, PG.GM.base = real, sem_cod, orig, base
+        shutil.rmtree(pasta)
+
+
 # [23/12/2026] AI-1 (nº 323): a P0 aplica a regra com tudo junto, e a tabela segue para o encadeamento
 def t_grade_no_programa():
     """[23/12/2026, item (7)] A P10 só roda com extras['grade'], recebe a fase, os escolhidos, as covariáveis e a fonte, e não derruba
@@ -771,7 +812,7 @@ def t_ai1():
     confere('AI-1: a tabela da leitura chega ao encadeamento', visto == [tabela], visto)
 
 
-for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
+for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_quadro_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
     try:
         t()
     except Exception as e:  # noqa: BLE001

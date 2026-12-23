@@ -226,12 +226,16 @@ def rodar(pixels, fonte, altitude, regiao, regras, pasta, parte, chave, periodos
     pixels = [(int(x), int(y)) for x, y in pixels]
     li, co = np.array(pixels, int).reshape(-1, 2).T
     k = chave('P11', uso, pixels, np.asarray(altitude, float)[li, co], np.asarray(regiao, object)[li, co], regras['pixel'])
-    feitos, dias = [], []
+    feitos, dias = [], [ini + timedelta(days=i) for ini, fim in periodos for i in range((fim - ini).days + 1)]
+    valores, t = {}, 0
     for ini, fim in periodos:
-        os_dias = [ini + timedelta(days=i) for i in range((fim - ini).days + 1)]
-        dias += os_dias
-        feitos.append(parte(pasta, f'P11 BR-DWGD {uso} {ini} a {fim}', chave(k, str(ini), str(fim)),
-                            lambda os_dias=os_dias: ler_dias(pixels, os_dias, fonte, altitude, regiao, regras)))
+        os_dias = dias[t:t + (fim - ini).days + 1]
+        f = parte(pasta, f'P11 BR-DWGD {uso} {ini} a {fim}', chave(k, str(ini), str(fim)),
+                  lambda os_dias=os_dias: ler_dias(pixels, os_dias, fonte, altitude, regiao, regras))
+        for c, v in f['valores'].items():                       # direto no lugar: um período de cada vez na memória
+            valores.setdefault(c, np.empty((len(dias), len(pixels)), v.dtype))[t:t + len(os_dias)] = v
+        t += len(os_dias)
+        feitos.append({x: f[x] for x in ('conferência', 'diferenças', 'dias_sem_imagem')})
     tabela = []
     for i, v in enumerate(AUTOR):
         linhas = [f['conferência'][i] for f in feitos]
@@ -248,5 +252,5 @@ def rodar(pixels, fonte, altitude, regiao, regras, pasta, parte, chave, periodos
     if diferentes:
         raise ValueError(f'BRD-1: {diferentes} valores do SAB_V1 diferem do BR-DWGD do autor em mais de ±0,01 fora dos pixels B; a '
                          f'lista está em DIFERENCAS_BRDWGD_{uso}.csv')
-    return {'dias': dias, 'valores': {c: np.concatenate([f['valores'][c] for f in feitos]) for c in feitos[0]['valores']},
+    return {'dias': dias, 'valores': valores,
             'conferência': tabela, 'dias_sem_imagem': {c: sum(f['dias_sem_imagem'][c] for f in feitos) for c in ('SAB_V1', 'BR-DWGD')}}

@@ -81,6 +81,7 @@ import krigagem_d39 as KR
 import leitor_covariaveis_d39 as LC
 import leitura_d39 as REF
 import leitura_volume_d39 as LV
+import quadro_d39 as QF
 import radiacao_d39 as RA
 import satelite_1981_d39 as S8
 import series_curtas_d39 as SC
@@ -312,7 +313,7 @@ def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_autom
 # ------------------------------------------------------------------------------------------------ P1 a P8
 # o que é do programa e não vai para o encadeamento (a fonte do Earth Engine nem se guarda em arquivo)
 FORA_DAS_ENTRADAS = ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas', 'fonte_covariaveis',
-                     'pasta_listas_chirps', 'camada_no_teste', 'grade')
+                     'pasta_listas_chirps', 'camada_no_teste', 'grade', 'quadro')
 
 
 def _covariaveis(fase, conc, regras, fonte, pasta):
@@ -446,11 +447,16 @@ def _camadas(leitura, extras, regras_teste=None):
     return dict(leitura, séries=séries, cadastro=cad), fora
 
 
+def _ja_feita():
+    raise ValueError('uma parte da P7 que devia estar pronta não está')
+
+
 def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_por_grupo=50):
     """P1 a P8 a partir da leitura (cadastro, séries, vento, janela_das_automáticas) e das entradas a mais (srtm, coordenadas,
-    guardada, fichas, listas_chirps ou pasta_listas_chirps, camadas, covariaveis_estacao ou fonte_covariaveis, e 'grade', para a P10).
-    Devolve {'parou_em', 'paradas', 'quadros', 'escolhidos', 'leituras', 'grade'}."""
-    r = {'parou_em': None, 'paradas': [], 'quadros': {}, 'escolhidos': {}, 'leituras': {}, 'grade': None}
+    guardada, fichas, listas_chirps ou pasta_listas_chirps, camadas, covariaveis_estacao ou fonte_covariaveis, 'grade', para a P10, e
+    'quadro', para a P12). Devolve {'parou_em', 'paradas', 'quadros', 'escolhidos', 'leituras', 'grade', 'quadro_final'}."""
+    r = {'parou_em': None, 'paradas': [], 'quadros': {}, 'escolhidos': {}, 'leituras': {}, 'grade': None,
+         'quadro_final': None}
 
     def para(onde, motivo):
         r['parou_em'] = r['parou_em'] or onde
@@ -500,7 +506,7 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
     if not conc:
         return para('P7', "faltam as listas de concorrentes (regras['concorrentes'])")
     variáveis = sorted({c['variável'] for c in conc} | set(OBRIGATÓRIOS))     # a que falta inteira também é avisada
-    erros, na_grade = {}, {}
+    erros, na_grade, partes_p7 = {}, {}, {}
     cov = extras.get('covariaveis_estacao')
     if cov is None and extras.get('fonte_covariaveis') is not None:
         lido = _covariaveis(fase, conc, regras, extras['fonte_covariaveis'], pasta)
@@ -559,6 +565,7 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
                     return CV.validacao_cruzada(fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], var, c['nome'],
                                                 c['método'], c['candidatos'], regras, modo, processos)
                 nome = f'P7 {var} {c["nome"]} {modo}'
+                partes_p7[(var, c['nome'], modo)] = (nome, chave(k7, modo))
                 saida = parte(pasta, nome, chave(k7, modo), p7)
                 if modo == 'blocos':
                     saídas_blocos[c['nome']] = saida
@@ -602,6 +609,22 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
                                   chave, k1)
         except ValueError as e:
             para('P10', f'a grade diária parou: {e}')
+    if extras.get('quadro') is not None:                             # [23/12/2026, item (9)] só quando pedido
+        def dos_escolhidos(modo):
+            out = {}
+            for var, e in r['escolhidos'].items():
+                for x in (e['sem_satélite'], e['satélite']):
+                    if x is not None:
+                        out.setdefault(var, {})[x['nome']] = parte(pasta, *partes_p7[(var, x['nome'], modo)], _ja_feita)['erros'].por_estacao
+            return out
+        try:
+            q = extras['quadro']
+            onde = GM.base(fase, extras.get('grade') or q, regras, extras.get('fonte_covariaveis'), pasta, parte, chave)
+            r['quadro_final'] = QF.rodar(fase, r['escolhidos'], {m: dos_escolhidos(m) for m in MODOS}, (onde[0], onde[2], onde[3]),
+                                         q.get('fonte'), extras.get('listas_chirps'), regras, cov, pasta, parte, chave, k1,
+                                         r['grade'] and r['grade']['meses'], processos)
+        except ValueError as e:
+            para('P12', f'o quadro final parou: {e}')
     return r
 
 
@@ -617,7 +640,7 @@ def _escolhas_para_a_anomalia(var, meus, saídas):
 
 
 def rodar(lista, raiz, regras_leitura, regras, extras, pasta, processos=1, partes_bdmep=26, partes_automáticas=27):
-    """P0 a P10. `extras`: srtm, coordenadas, guardada (e, quando houver, fichas, listas_chirps, camadas, covariaveis_estacao
+    """P0 a P12. `extras`: srtm, coordenadas, guardada (e, quando houver, fichas, listas_chirps, camadas, covariaveis_estacao
     {variável: {nome: {estação: Serie}}}). [23/12/2026] Sem covariaveis_estacao, 'fonte_covariaveis' (leitor_covariaveis_d39.
     FonteEE, só leitura) as lê depois das dobras; 'pasta_listas_chirps' dá as listas global e extra, juntas. A camada e o clima de cada estação vêm do climas_d39 (arquivos fixados), e não de
     quem chama; as estações sem valor no próprio pixel saem em r['clima_fora_do_pixel'] e num CSV na pasta."""

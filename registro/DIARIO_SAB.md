@@ -746,6 +746,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | Grade diária ligada ao programa (P10), com a máscara do Brasil pela malha do IBGE e a região de cada pixel; modo automático ligado por ele; nº 369 |
 | ver git log | aa91f5e | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | BR-DWGD: leitura do SAB_V1 e da coleção do autor, conferência de ±0,01, os 3 degraus do vento e a evapotranspiração de referência pela FAO-56, só o código; nº 370 |
+| ver git log | 0f68b98 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | quadro final da grade própria contra o BR-DWGD, com a rede guardada, o teste do pixel, as contagens e o degrau de 1990/1991, só o código; nº 371 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1121,6 +1123,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 368 | 23/12/2026 16h18, 16h53 e 16h57 | "(6) Erros das séries curtas, só como leitura." (fila inteira na entrada do nº 363) e "Pode começar" | item (6) da fila de código | código, teste e registro |
 | 369 | 23/12/2026 16h18, 16h53, 16h57 e 18h27 | "(7) Grade diária ligada ao programa, com a máscara do Brasil e a região de cada pixel." (fila inteira na entrada do nº 363), "Pode começar" e "MODO AUTOMÁTICO DO SAB. [...]" (texto inteiro na entrada do nº 369) | item (7) da fila de código | código, teste e registro |
 | 370 | 23/12/2026 16h18, 16h53, 16h57 e 18h27 | "(8) BR-DWGD: leitura, conferência de ±0,01, degraus do vento e evapotranspiração de referência (FAO-56), só o código." (fila inteira na entrada do nº 363), "Pode começar" e o modo automático (entrada do nº 369) | item (8) da fila de código | código, teste e registro |
+| 371 | 23/12/2026 16h18, 16h53, 16h57 e 18h27 | "(9) Quadro final contra o BR-DWGD, com a rede guardada e as contagens." (fila inteira na entrada do nº 363), "Pode começar" e o modo automático (entrada do nº 369) | item (9) da fila de código | código, teste, nota no protocolo e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

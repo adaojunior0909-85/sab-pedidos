@@ -185,9 +185,22 @@ def t_tudo():
         os.remove(arq[0])
         r4 = faz()
         confere('arquivo do mês que sumiu: o mês é refeito, igual', open(arq[0], 'rb').read() == antes and r4['meses'] == r['meses'])
+        # [23/12/2026, item (9)] a grade gravada, de volta, nos pixels do quadro
+        d0, d1 = date(1980, 12, 30).toordinal(), date(1981, 3, 1).toordinal()
+        p1, p2 = [tuple(x) for x in pix[[3, 17]].tolist()]
+        volta = lambda: GM.series_nos_pixels(pasta, r['meses'], [p2, p1], ('pr', 'eto'), d0, d1)               # noqa: E731
+        v = volta()
+        with np.load(arq[0]) as z0, np.load(arq[1]) as z1:
+            quer = np.concatenate([z0['eto'][29:, p1[0], p1[1]], np.full(31, np.nan), z1['eto'][:, p1[0], p1[1]], [np.nan]])
+        confere('a série gravada, por pixel e dia, com vazio nos dias sem mês', set(v) == {'pr', 'eto'} and set(v['pr']) == {p1, p2} and
+                np.array_equal(v['eto'][p1], quer, equal_nan=True) and np.isfinite(quer).sum() == 30, (v['eto'][p1], quer))
+        b = GM.base(fase, entrada, rg, None, pasta, PG.parte, PG.chave)
+        confere('a base dos pixels é a da grade', np.array_equal(b[0], masc) and np.array_equal(b[2], reg) and np.array_equal(b[3], alt) and
+                b[1] == r['máscara'])
         with open(arq[1], 'ab') as f:
             f.write(b'x')
         erro('arquivo do mês mudado: para', faz, 'SHA-256')
+        erro('também na série do pixel', volta, 'SHA-256')
         # parou entre o arquivo e o manifesto
         outra = tempfile.mkdtemp(prefix='grade_')
         ent1 = dict(entrada, meses=[(1980, 12)])
