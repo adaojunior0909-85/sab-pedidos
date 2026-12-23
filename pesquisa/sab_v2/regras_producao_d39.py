@@ -177,6 +177,9 @@ _REGRAS = {
         'método_da_referência': {P: 'ADW', RS: 'ADW', UR: 'ADW', VT: 'ADW', TX: 'IDW com altitude',
                                  TN: 'IDW com altitude'},
     },
+    'krigagem': {'modelos': ['exponencial', 'esférico'], 'vizinhas': [8, 16],
+                 'covariáveis': [('altitude',), ('altitude', 'ERA5-Land')], 'classes': 20,
+                 'alcance_máximo_em_decaimentos': 2},
     'decisão': {
         'métrica': 'RMSE', 'nível_do_ic': 0.95, 'alfa_do_holm': 0.05, 'família_do_holm': 'por variável',
         'bloco_graus': 2.0, 'sorteios': 2000, 'soma_no_numerador_e_no_denominador_do_p': 1,
@@ -397,6 +400,11 @@ FONTES = [
     ('casas_decimais_da_coordenada', _P, 546, '6 casas'),
     ('tamanho_da_família', _P, 820, '128 e 32'),
 
+    ('krigagem.modelos', _P, 603, 'exponencial; esférico'),
+    ('krigagem.vizinhas', _P, 603, '{8; 16}'),
+    ('krigagem.covariáveis', _P, 603, 'ERA5-Land do mesmo dia'),
+    ('krigagem.classes', _P, 604, '20 classes'),
+    ('krigagem.alcance_máximo_em_decaimentos', _P, 604, 'dobro do decaimento'),
     ('saídas.ano_inicial', _P, 807, '1961–2025'),
     ('saídas.ano_final', _P, 807, '1961–2025'),
     ('saídas.autor_pluviômetros', _P, 93, '15.116'),
