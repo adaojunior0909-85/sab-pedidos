@@ -1150,3 +1150,15 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - Não muda a PP1 (a família do pixel é de um pixel só).
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 22/12/2026: de onde ler o BR-DWGD para o quadro e a montagem (BRD-1)
+**Autorização do responsável** (22/12/2026, 23:37:25 UTC, 20h37 de Brasília): "De onde ler o BR-DWGD, opção BRD-1. Decido: no D39, os valores do BR-DWGD para o quadro e para a montagem do SAB_V2 saem do histórico 1961–2025 do SAB_V1 e, nos pixels B, da coleção pública do autor, como na leitura de hoje, com os valores lidos dela guardados com SHA-256. O déficit de pressão de vapor do ar é recalculado pela FAO-56, das temperaturas e da umidade relativa do ar. Antes do uso, a igualdade do SAB_V1 com a coleção do autor é conferida nas 7 variáveis do autor, com a tolerância de ±0,01 da auditoria de 30/11, fora dos pixels B: nos pixels das estações antes do quadro e nos pixels que forem receber o BR-DWGD antes da montagem. Se algum valor passar da tolerância, a rodada para e me mostra. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39 e registrar no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Só texto: sem código, sem fila e sem Earth Engine. A leitura vem depois, com "pode" próprio. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: nenhum resultado que esta nota afeta foi visto (a fase 1 do D39 não rodou).
+
+- Fixa a fonte do BR-DWGD, que o protocolo não dizia. Os 3 degraus do vento (D38 §4.4) seguem aplicados depois da leitura.
+- ⚠ Custo declarado: os pixels B vêm da coleção viva do autor (por isso os valores guardados); o SAB_V1 não pode ser apagado antes de o SAB_V2 estar montado e conferido.
+- ⚠ Apontado, sem escolha, a decidir pelo responsável antes do código: se, nos pixels que ficam com o BR-DWGD, a evapotranspiração de referência é a do autor ou é recalculada pela FAO-56, à vista da decisão de 21/12/2026 (nº 202, a mesma equação em tudo) e dos 3 degraus do vento, que mudam uma das entradas dela.
+- ⚠ Visto antes: a auditoria geral de 30/11 (300 pontos, dia 15 de cada mês) deu o SAB_V1 igual ao BR-DWGD (±0,01) nas 7 variáveis do autor.
+
+**Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes e o sorteio gravado. Nada aqui é o "pode gravar" do V2.
