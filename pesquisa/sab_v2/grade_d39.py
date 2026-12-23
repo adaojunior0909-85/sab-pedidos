@@ -38,6 +38,9 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
     valor no mês; o parâmetro `normais` (normais_da_grade) traz isso pronto, para quem roda vários meses;
   ⚠ no valor do dia, só entram na busca as estações com algum valor no mês; a busca começa pelas 64 mais próximas de cada pixel e passa a
     todas quando elas não bastam (mesma saída);
+  ⚠ [23/12/2026, item (7) da fila] com o satélite (`satelite`), vale o valor dele no pixel e dia em que ele prevê, desde 01/01/1981;
+    nos outros (antes de 02/01/1981, depois da última imagem, dia ou pixel sem o produto), o do método sem satélite, com as duas
+    contagens, como no ponto_d39 e no satelite_1981_d39 (nº 365);
   ⚠ as séries entram como estão (unidades e altura do vento do pipeline: mm, °C, %, m s⁻¹ a 2 m e MJ m⁻² d⁻¹);
   ⚠ a interpolação da anomalia é a do anomalia_d39 ([23/12/2026]; candidato com o interpolador, o estrato, a krigagem e o
     limiar da grade). As duas etapas são as do duas_etapas_d39 (PO-1). O ajuste pela altitude é o do
@@ -58,6 +61,7 @@ import anomalia_d39 as AN
 import duas_etapas_d39 as DE
 import gradiente_d39 as GD
 import krigagem_d39 as KR
+from satelite_1981_d39 import INICIO_DO_SATELITE
 import limites_d39 as LIM
 
 P, TX, TN = 'precipitação', 'temperatura máxima do ar', 'temperatura mínima do ar'
@@ -113,6 +117,13 @@ def _haversine(la1, lo1, la2, lo2, raio):
     la1, lo1, la2, lo2 = (np.radians(x) for x in (la1, lo1, la2, lo2))
     h = np.sin((la2 - la1) / 2) ** 2 + np.cos(la1) * np.cos(la2) * np.sin((lo2 - lo1) / 2) ** 2
     return 2 * raio * np.arcsin(np.minimum(1.0, np.sqrt(h)))
+
+
+def centros(pix, regras):
+    """(latitudes, longitudes) dos centros dos pixels `pix` (n × 2, linha e coluna): o ponto da grade (PQ-1, BP-1)."""
+    rp = regras['pixel']
+    passo = float(rp['passo'])
+    return float(rp['origem_norte']) - (pix[:, 0] + 0.5) * passo, float(rp['origem_oeste']) + (pix[:, 1] + 0.5) * passo
 
 
 def _azimute(la1, lo1, la2, lo2):
@@ -566,8 +577,9 @@ def _anomalia(est, tabela, cad, plat, plon, palt, pix, variavel, cand, variogram
 # ------------------------------------------------------------------------------------------------ o mês
 def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, regras, variogramas=None,
                  covariaveis_estacao=None, covariaveis_pixel=None, candidatas=CANDIDATAS, lote=4000, coeficientes=None,
-                 regiao_pixel=None, normais=None):
-    """As 8 bandas do mês `ano`-`mes` (ver o texto do módulo)."""
+                 regiao_pixel=None, normais=None, satelite=None):
+    """As 8 bandas do mês `ano`-`mes` (ver o texto do módulo). [23/12/2026] `satelite` = {'método', 'candidato', 'variogramas'} da
+    precipitação, quando ele passou (MS-1 e SH-1); `metodos` traz, então, o método sem satélite."""
     rp = regras['pixel']
     forma = (int(rp['linhas']), int(rp['colunas']))
     altitude_pixel, mascara = np.asarray(altitude_pixel, float), np.asarray(mascara, bool)
@@ -584,9 +596,7 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
     dias = np.arange(d0, d0 + nd)
     cad = {c['estação']: c for c in cadastro}
     pix = np.argwhere(mascara)
-    passo = float(rp['passo'])
-    plat = float(rp['origem_norte']) - (pix[:, 0] + 0.5) * passo
-    plon = float(rp['origem_oeste']) + (pix[:, 1] + 0.5) * passo
+    plat, plon = centros(pix, regras)
     palt = altitude_pixel[pix[:, 0], pix[:, 1]]
 
     campo, contagens, estacoes = {}, {}, {}
@@ -626,6 +636,25 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
         else:
             campo[curto] = _interpola(est, plat, plon, palt, var, met, regras, candidatas, lote)
 
+    com_satelite = None
+    if satelite is not None:                                # PS-1: onde o satélite não prevê, vale o método sem satélite
+        if satelite['método'] != 'krigagem':
+            raise ValueError(f'satélite: método {satelite["método"]!r}, esperada a krigagem com o CHIRPS (IN-8)')
+        campo_sat = np.full((len(pix), nd), np.nan)
+        depois = dias >= INICIO_DO_SATELITE
+        est = _Estacoes(series, cad, P, dias)
+        if depois.any() and est.nomes:
+            vg = (satelite['variogramas'] or {}).get(mes)
+            if vg is None:
+                raise ValueError(f'satélite: falta o variograma do mês {mes}')
+            est.arvore()
+            campo_sat = _krigagem(est, plat, plon, palt, pix, P, satelite['candidato'], vg, (covariaveis_estacao or {}).get(P),
+                                  (covariaveis_pixel or {}).get(P), dias, regras, candidatas, lote)
+            campo_sat[:, ~depois] = np.nan
+        ha = ~np.isnan(campo_sat)
+        campo['pr'] = np.where(ha, campo_sat, campo['pr'])
+        com_satelite = {'pixel_dia_com': int(ha.sum()), 'pixel_dia_sem': int((~ha).sum())}
+
     jano = [date.fromordinal(int(d)).timetuple().tm_yday for d in dias]
     vpd = np.full((len(pix), nd), np.nan)
     eto = np.full((len(pix), nd), np.nan)
@@ -641,6 +670,8 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
         contagens['radiação_acima_do_céu_claro'] = acima
         contagens['umidade_fora_de_0_a_100'] = int(((campo['hurs'] < -1e-9) | (campo['hurs'] > 100 + 1e-9)).sum())     # folga da conta em float
         contagens['eto_negativa_levada_a_zero'] = int(negativa.sum())
+    if com_satelite is not None:
+        contagens['satélite'] = com_satelite
     if limitados:
         contagens['anomalia_limitados'] = limitados
     campo['vpd'], campo['eto'] = vpd, np.where(negativa, 0.0, eto)
@@ -652,7 +683,8 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
         b[:, pix[:, 0], pix[:, 1]] = v.T
         bandas[k] = b
     return {'ano': ano, 'mês': mes, 'dias': dias.astype(np.int32), 'bandas': bandas, 'contagens': contagens,
-            'métodos': {v: metodos[v] for v in CURTOS}, 'estações': estacoes}
+            'métodos': {v: metodos[v] for v in CURTOS}, 'estações': estacoes,
+            'satélite': None if satelite is None else {k: satelite[k] for k in ('método', 'candidato')}}
 
 
 def salvar_mes(saida, pasta):
@@ -660,7 +692,7 @@ def salvar_mes(saida, pasta):
     caminho = os.path.join(pasta, f"grade_d39_{saida['ano']:04d}_{saida['mês']:02d}.npz")
     if os.path.exists(caminho):
         raise ValueError(f'{caminho} já existe: não regravo')
-    meta = {k: saida[k] for k in ('ano', 'mês', 'contagens', 'métodos', 'estações')}
+    meta = {k: saida[k] for k in ('ano', 'mês', 'contagens', 'métodos', 'estações', 'satélite')}
     parcial = caminho + '.parcial'
     with open(parcial, 'wb') as f:
         np.savez_compressed(f, dias=saida['dias'], metadados=json.dumps(meta, ensure_ascii=False, sort_keys=True),

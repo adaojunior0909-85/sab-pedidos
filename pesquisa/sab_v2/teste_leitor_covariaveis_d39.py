@@ -282,6 +282,51 @@ def t_litoral_e_posicao():
          date(2026, 10, 31), RAIO), 'posição')
 
 
+def t_pixels():
+    """[23/12/2026, item (7)] O mês nos centros dos pixels dá o mesmo que o ler() numa estação no mesmo lugar (LP-1)."""
+    dias = [date(1981, 1, 1), date(1981, 1, 2), date(1981, 1, 3), date(1981, 1, 4)]
+    nomes = {TX: {'ERA5-Land'}, UR: {'ERA5-Land'}, P: {'ERA5-Land', 'CHIRPS'}}
+    lat, lon = np.array([p[1] for p in EST]), np.array([p[2] for p in EST])
+    ultima = date(1981, 1, 3)
+    falta = {'ECMWF/ERA5_LAND/DAILY_AGGR': {datetime(1981, 1, 2, tzinfo=timezone.utc)},
+             'UCSB-CHG/CHIRPS/DAILY': {datetime(1981, 1, 1, tzinfo=timezone.utc)}}
+    mar = lambda la, lo: (lo > -50.25) & (lo < -49.0)                                         # noqa: E731
+    pedidos = {v: {e: dias_de(*dias) for e, _a, _b in EST} for v in nomes}
+    cov, rel = L.ler(EST, pedidos, L.FonteEE(EE(faltam=falta, mar=mar)), ultima, RAIO)
+    ee = EE(faltam=falta, mar=mar)
+    px, rp = L.ler_pixels(dias, nomes, lat, lon, L.FonteEE(ee), ultima, RAIO)
+    confere('as variáveis e os produtos pedidos', {v: set(x) for v, x in px.items()} == nomes, px.keys())
+    confere('os mesmos valores do ler()', all(np.allclose(px[v][n][:, k], cov[v][n][e].valor, equal_nan=True, atol=1e-6)
+                                              for v in nomes for n in nomes[v] for k, (e, _a, _b) in enumerate(EST)), px)
+    confere('dia sem o produto fica vazio e é contado', rp['dias_sem_produto'] == rel['dias_sem_produto'] ==
+            {('ERA5-Land', TX): 1, ('ERA5-Land', UR): 1, ('CHIRPS', P): 1}, (rp, rel))
+    confere('o CHIRPS só de 02/01/1981 à última imagem', np.isnan(px[P]['CHIRPS'][[0, 1, 3]]).all()
+            and not np.isnan(px[P]['CHIRPS'][2]).any(), px[P]['CHIRPS'])
+    d = {k: max(km for (p, v, _e), km in rel['mais_próximo'].items() if (p, v) == k) for k in rp['mais_próximo']}
+    confere('a maior distância ao ponto com valor', d and all(abs(d[k] - km) < 1e-9 for k, km in rp['mais_próximo'].items()), rp)
+    confere('uma leitura do ERA5-Land diário por dia, para todas as variáveis',
+            sum('DAILY_AGGR' in c for c, _n in ee.pedidos) == 3, ee.pedidos)
+    ee = EE()
+    L.ler_pixels(dias, {TX: {'ERA5-Land'}}, lat, lon, L.FonteEE(ee), None, RAIO)
+    confere('só o que foi pedido é lido', {c for c, _n in ee.pedidos} == {'ECMWF/ERA5_LAND/DAILY_AGGR'}, ee.pedidos)
+    erro('CHIRPS sem a data da última imagem', lambda: L.ler_pixels(dias, {P: {'CHIRPS'}}, lat, lon, L.FonteEE(EE()), None, RAIO),
+         'última imagem')
+    erro('covariável desconhecida', lambda: L.ler_pixels(dias, {TX: {'CHIRPS'}}, lat, lon, L.FonteEE(EE()), ultima, RAIO), 'CHIRPS')
+
+
+def t_cada_ponto_com_a_sua_borda():
+    """[23/12/2026] Um ponto no meio, com o valor a ~40 km, e outro perto da borda, com o valor do lado, não fazem a área crescer."""
+    d, ilhas = date(2001, 3, 10), [('M', -10.02, -50.03), ('B', -13.0, -50.0), ('C', -7.0, -53.0), ('D', -11.0, -47.0)]
+    mar = lambda la, lo: (np.abs(la + 10.0) < 0.35) & (np.abs(lo + 50.0) < 0.35)               # noqa: E731
+    fonte = L.FonteEE(EE(mar=mar))
+    fonte.folga = 0.15
+    cov, rel = L.ler(ilhas, {TX: {e: dias_de(d) for e, _a, _b in ilhas}}, fonte, date(2026, 10, 31), RAIO)
+    dist = rel['mais_próximo'].get(('ERA5-Land', TX, 'M'), 0)
+    menor = fonte.borda_km('ERA5-Land', np.array([-13.0]), np.array([-50.0]), RAIO)[0]
+    confere('o caso separa as duas contas', menor < dist < 60, (menor, dist))
+    confere('cada ponto é comparado com a sua borda: a área não cresce', fonte.folga == 0.15, (fonte.folga, dist, menor))
+
+
 def t_retomada():
     import programa_fase1_d39 as PG
     d1, d2 = date(2001, 3, 10), date(2002, 3, 10)
@@ -330,7 +375,7 @@ def t_retomada():
 
 
 if __name__ == '__main__':
-    for t in (t_listas, t_valores, t_faltas, t_litoral_e_posicao, t_retomada):
+    for t in (t_listas, t_valores, t_faltas, t_litoral_e_posicao, t_pixels, t_cada_ponto_com_a_sua_borda, t_retomada):
         t()
     print(f'leitor_covariaveis_d39: {OK[0]} conferências ok, {FALHAS[0]} falhas')
     sys.exit(1 if FALHAS[0] else 0)

@@ -278,6 +278,49 @@ def t_krigagem():
                                  covariaveis_pixel=por_var_pix), 'variograma')
 
 
+def t_satelite():
+    """[23/12/2026, item (7)] Com o satélite: o valor dele onde ele prevê, e o do método sem satélite no resto (PS-1)."""
+    rg = regras()
+    series, cad = dados(rg, n=30, faltas=0.1)
+    rng = np.random.default_rng(12)
+    est = {'CHIRPS': {c['estação']: serie(DIAS[3:], rng.normal(3, 1, len(DIAS) - 3)) for c in cad}}       # 3 dias sem o produto
+    pix = {'CHIRPS': rng.normal(3, 1, (31, 5, 6))}
+    pix['CHIRPS'][:3] = np.nan
+    pix['CHIRPS'][7, 2, 2] = np.nan                                                                      # um pixel sem valor num dia
+    cand = {'variável': P, 'modelo': 'exponencial', 'vizinhas': 8, 'covariáveis': ('altitude', 'CHIRPS')}
+    vg = GR.variogramas_da_grade(series, cad, P, cand, rg, est)
+    met = metodos(rg, REF)
+    sat = {'método': 'krigagem', 'candidato': cand, 'variogramas': vg}
+    k = {'covariaveis_estacao': {P: est}, 'covariaveis_pixel': {P: pix}}
+    com = GR.grade_do_mes(ANO, MES, series, cad, met, ALT, MASC, rg, satelite=sat, **k)
+    sem = GR.grade_do_mes(ANO, MES, series, cad, met, ALT, MASC, rg)
+    so = GR.grade_do_mes(ANO, MES, series, cad, dict(met, **{P: {'método': 'krigagem', 'candidato': cand}}), ALT, MASC, rg,
+                         variogramas={P: vg}, **k)
+    a, b, c = (x['bandas']['pr'] for x in (com, sem, so))
+    confere('nos dias sem o produto, o método sem satélite', np.array_equal(a[:3], b[:3], equal_nan=True) and np.isnan(c[:3]).all())
+    confere('onde o satélite prevê, o valor dele', np.array_equal(a, np.where(np.isnan(c), b, c), equal_nan=True)
+            and not np.allclose(a[5], b[5], equal_nan=True))
+    confere('o pixel sem valor no dia também', a[7, 2, 2] == b[7, 2, 2])
+    n = int(MASC.sum())
+    confere('contagens do satélite', com['contagens']['satélite'] == {'pixel_dia_com': 28 * n - 1, 'pixel_dia_sem': 3 * n + 1}
+            and 'satélite' not in sem['contagens'], com['contagens'])
+    confere('o método do satélite sai nos metadados', com['satélite'] == {'método': 'krigagem', 'candidato': cand}
+            and sem['satélite'] is None, com.get('satélite'))
+    confere('as outras bandas não mudam', all(np.array_equal(com['bandas'][x], sem['bandas'][x], equal_nan=True)
+                                              for x in com['bandas'] if x != 'pr'))
+    velhas = {q: serie(np.array(s.dia) - DIAS[0] + date(1980, 3, 1).toordinal(), s.valor) for q, s in series.items()}
+    est80 = {'CHIRPS': {e: serie(np.array(x.dia) - DIAS[0] + date(1980, 3, 1).toordinal(), x.valor) for e, x in est['CHIRPS'].items()}}
+    v = GR.grade_do_mes(1980, 3, velhas, cad, met, ALT, MASC, rg, satelite=sat, covariaveis_estacao={P: est80},       # com dado nas estações
+                        covariaveis_pixel={P: pix})
+    confere('antes de 1981 o satélite não entra', v['contagens']['satélite'] == {'pixel_dia_com': 0, 'pixel_dia_sem': 31 * n}
+            and np.array_equal(v['bandas']['pr'], GR.grade_do_mes(1980, 3, velhas, cad, met, ALT, MASC, rg)['bandas']['pr'],
+                               equal_nan=True), v['contagens'])
+    erro('satélite sem variograma do mês', lambda: GR.grade_do_mes(ANO, MES, series, cad, met, ALT, MASC, rg,
+                                                                  satelite=dict(sat, variogramas={}), **k), 'variograma')
+    erro('satélite que não é krigagem', lambda: GR.grade_do_mes(ANO, MES, series, cad, met, ALT, MASC, rg,
+                                                               satelite=dict(sat, método='IDW'), **k), 'krigagem')
+
+
 def t_recusas():
     rg = regras()
     series, cad = dados(rg)
@@ -315,7 +358,7 @@ def t_arquivo():
         erro('não regrava um mês que já existe', lambda: GR.salvar_mes(s, d), 'já existe')
 
 
-for t in (t_interpolacao, t_derivadas, t_contagens, t_krigagem, t_recusas, t_arquivo):
+for t in (t_interpolacao, t_derivadas, t_contagens, t_krigagem, t_satelite, t_recusas, t_arquivo):
     try:
         t()
     except Exception as e:  # noqa: BLE001

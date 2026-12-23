@@ -705,6 +705,41 @@ def t_radiacao_no_programa():
 
 
 # [23/12/2026] AI-1 (nº 323): a P0 aplica a regra com tudo junto, e a tabela segue para o encadeamento
+def t_grade_no_programa():
+    """[23/12/2026, item (7)] A P10 só roda com extras['grade'], recebe a fase, os escolhidos, as covariáveis e a fonte, e não derruba
+    o resto quando para."""
+    leitura, extras, _ev = leitura_e_extras()
+    extras = dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura))
+    obrig = {v: tuple(c['nome'] for c in TF.REGRAS['concorrentes'] if c['variável'] == v and c['nome'] != 'referência')
+             for v in {c['variável'] for c in TF.REGRAS['concorrentes']}}
+    real, sem_cod, orig = PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO, PG.GM.rodar
+    pasta = tempfile.mkdtemp(prefix='fase1_')
+    try:
+        PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO = obrig, {}
+        sem, _t = rodar(leitura, dict(extras, fonte_covariaveis='fonte'), TF.REGRAS, pasta)
+        n = len(manifesto(pasta))
+        confere('sem extras["grade"], a grade não roda', sem['grade'] is None and not sem['paradas'], sem['paradas'])
+        r, _t = rodar(leitura, dict(extras, grade={'malha': 'x.zip'}, fonte_covariaveis='fonte'), TF.REGRAS, pasta)
+        confere('faltando variável escolhida, a P10 para e o resto fica igual', r['parou_em'] == 'P10' and r['grade'] is None and
+                'seis variáveis' in r['paradas'][0] and r['quadros'] == sem['quadros'] and r['escolhidos'] == sem['escolhidos'],
+                r['paradas'])
+        confere('pedir a grade não refaz nenhuma parte da P1 à P9', len(manifesto(pasta)) == n, manifesto(pasta)[n:])
+        chamadas = []
+        PG.GM.rodar = lambda *x: (chamadas.append(x), {'máscara': {}, 'meses': []})[1]
+        ent = {'malha': 'x.zip'}
+        r, _t = rodar(leitura, dict(extras, grade=ent, covariaveis_estacao={'c': 1}, fonte_covariaveis='fonte'), TF.REGRAS, pasta)
+        fase = PG.carrega(pasta, 'P1-P6')
+        x = chamadas[0]
+        confere('a P10 recebe o que a fase 1 escolheu', len(chamadas) == 1 and set(x[0]['séries_da_grade']) == set(fase['séries_da_grade'])
+                and x[1] == r['escolhidos'] and x[2] is ent and x[3] is TF.REGRAS and x[4] == {'c': 1} and x[5] == 'fonte'
+                and x[6] == pasta and x[7] is PG.parte and x[8] is PG.chave, x[1:])
+        confere('a saída da P10 em r["grade"]', r['grade'] == {'máscara': {}, 'meses': []} and not r['paradas'], r['paradas'])
+        confere('a chave da fase é a da P1-P6 no manifesto', x[9] == [m['chave'] for m in manifesto(pasta) if m['parte'] == 'P1-P6'][-1])
+    finally:
+        PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO, PG.GM.rodar = real, sem_cod, orig
+        shutil.rmtree(pasta)
+
+
 def t_ai1():
     raiz, lista, inv = T.preparar()
     pasta = tempfile.mkdtemp(prefix='fase1_')
@@ -736,7 +771,7 @@ def t_ai1():
     confere('AI-1: a tabela da leitura chega ao encadeamento', visto == [tabela], visto)
 
 
-for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
+for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
     try:
         t()
     except Exception as e:  # noqa: BLE001

@@ -202,8 +202,7 @@ def _no_ponto(fonte, produto, ler_campo, calcular, la, lo, raio):
         if any(np.isnan(c).all() for c in campos):
             return None
         v, dist = calcular(campo, fonte.grades[produto])
-        longe = [d > fonte.borda_km(produto, la, lo, raio) for d in dist]
-        if not np.any(longe):
+        if not (dist > fonte.borda_km(produto, la, lo, raio)).any():        # [23/12/2026] cada ponto com a sua borda
             return v, dist
         fonte.cresce()
 
@@ -332,4 +331,63 @@ def ler(estacoes, pedidos, fonte, ultima_imagem, raio, guardar=None):
             d = np.concatenate([x for x, _v in pedacos])
             v = np.concatenate([x for _d, x in pedacos])
             series[st] = CP.Serie(d.astype(np.int32), v, np.zeros(len(d), np.int16), np.zeros(len(d), np.int16))
+    return out, {'mais_próximo': distancias, 'dias_sem_produto': sem}
+
+
+def ler_pixels(dias, pedidos, lat, lon, fonte, ultima_imagem, raio):
+    """[23/12/2026, item (7) da fila] As covariáveis nos centros dos pixels (LP-1: "vale igual na estação e no ponto da grade"), para os
+    dias pedidos: ({variável: {nome: (dias × pontos)}}, relatório). pedidos: {variável: {'ERA5-Land' e, na precipitação, 'CHIRPS'}}.
+    As mesmas contas do ler(); a distância do relatório é a maior por produto e variável. Dia sem o produto fica NaN e é contado."""
+    lat, lon = np.asarray(lat, float), np.asarray(lon, float)
+    for var, nomes in pedidos.items():
+        ruins = sorted(set(nomes) - ({'ERA5-Land', 'CHIRPS'} if var == P else {'ERA5-Land'} if var in DA_VARIÁVEL else set()))
+        if ruins:
+            raise ValueError(f'{var}: covariável sem leitura nos pixels: {ruins}')
+        if 'CHIRPS' in nomes and ultima_imagem is None:
+            raise ValueError('CHIRPS sem a data da última imagem (PS-1)')
+    out = {var: {n: np.full((len(dias), len(lat)), np.nan) for n in sorted(nomes)} for var, nomes in pedidos.items() if nomes}
+    if not out:
+        return {}, {'mais_próximo': {}, 'dias_sem_produto': {}}
+    fonte.area(lat, lon)
+    distancias, sem = {}, {}
+    outras = [v for v in sorted(out) if v != P]
+
+    def guarda(t, var, produto, achado):
+        chave = (produto, var)
+        if achado is None:
+            sem[chave] = sem.get(chave, 0) + 1
+            return
+        v, dist = achado
+        out[var][produto][t] = v
+        if dist.max() > 0:
+            distancias[chave] = max(float(dist.max()), distancias.get(chave, 0.0))
+
+    for t, dia in enumerate(dias):
+        lidos = {}
+
+        def diario():
+            if fonte.folga not in lidos:                              # uma leitura por dia e por tamanho de área
+                lidos[fonte.folga] = fonte.era5_diario(dia, [c for v in outras for c in DA_VARIÁVEL[v]])
+            return lidos[fonte.folga]
+
+        for var in outras:
+            def ler_campo(var=var):
+                brutos = diario()
+                return None if brutos is None else {c: brutos[c] for c in DA_VARIÁVEL[var]}
+
+            def calcular(campo, grade, var=var):
+                v, dist = PT.era5_no_ponto(campo, grade, lat, lon, raio)
+                return v[var], dist[var]
+            guarda(t, var, 'ERA5-Land', _no_ponto(fonte, 'ERA5-Land', ler_campo, calcular, lat, lon, raio))
+        if 'ERA5-Land' in out.get(P, {}):
+            def da_precipitacao(campo, grade):
+                v, dist = PT.era5_no_ponto({'pr': campo}, grade, lat, lon, raio)
+                return v[P], dist[P]
+            guarda(t, P, 'ERA5-Land', _no_ponto(fonte, 'ERA5-Land', lambda: fonte.era5_precipitacao(dia), da_precipitacao, lat, lon,
+                                                raio))
+        if 'CHIRPS' in out.get(P, {}):
+            do_chirps = PT.dia_do_chirps(dia, ultima_imagem)
+            if do_chirps is not None:
+                guarda(t, P, 'CHIRPS', _no_ponto(fonte, 'CHIRPS', lambda: fonte.chirps(do_chirps),
+                                                 lambda c, g: PT.bilinear(c, g, lat, lon, raio), lat, lon, raio))
     return out, {'mais_próximo': distancias, 'dias_sem_produto': sem}

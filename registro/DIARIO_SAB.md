@@ -742,6 +742,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | Radiação solar das convencionais ligada no programa e conferência do dia da insolação (AN-6); nº 367 |
 | ver git log | be76f99 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | Erros das séries curtas (CT-1), só como leitura, com a previsão da grade final no ponto e as métricas do autor; nº 368 |
+| ver git log | 42dda8e | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | Grade diária ligada ao programa (P10), com a máscara do Brasil pela malha do IBGE e a região de cada pixel; modo automático ligado por ele; nº 369 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1115,6 +1117,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 366 | 23/12/2026 16h18, 16h53 e 16h57 | "(4) Krigagem que caiba na memória, com a mesma saída da de hoje nos testes." (fila inteira na entrada do nº 363) e "Pode começar" | item (4) da fila de código | código, teste e registro |
 | 367 | 23/12/2026 16h18, 16h53 e 16h57 | "(5) Radiação solar: conferência do dia da insolação (AN-6) e as ligações já escritas." (fila inteira na entrada do nº 363) e "Pode começar" | item (5) da fila de código | código, teste e registro |
 | 368 | 23/12/2026 16h18, 16h53 e 16h57 | "(6) Erros das séries curtas, só como leitura." (fila inteira na entrada do nº 363) e "Pode começar" | item (6) da fila de código | código, teste e registro |
+| 369 | 23/12/2026 16h18, 16h53, 16h57 e 18h27 | "(7) Grade diária ligada ao programa, com a máscara do Brasil e a região de cada pixel." (fila inteira na entrada do nº 363), "Pode começar" e "MODO AUTOMÁTICO DO SAB. [...]" (texto inteiro na entrada do nº 369) | item (7) da fila de código | código, teste e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

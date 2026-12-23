@@ -1450,3 +1450,14 @@ Decisão do responsável em 23/12/2026, 19:18 UTC (16h18 de Brasília), item (1)
 3. **Código.** pesquisa/sab_v2/duplicatas_camadas_d39.py (novo), encadeamento_volume_d39.py e programa_fase1_d39.py. A etapa das duplicatas (duplicatas_d39.py e duplicatas_volume_d39.py, da lista da QV-4) não muda. Teste antes: teste_duplicatas_camadas_d39.py.
 
 **Não muda:** as linhas acima desta nota, salvo, só no teste das camadas e só no ponto que ela diz, a DF-1, as outras regras da fonte original (item 3 da Emenda 3) e a OD-2, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
+
+## Nota de 23/12/2026 (nº 369): pixel do Brasil e região do pixel na grade diária (MB-1 e RX-1), decidido pela recomendação (rever)
+
+Autorização do responsável em 23/12/2026, 21:27:51 UTC (18h27 de Brasília), no modo automático (texto inteiro no topo do registro/SAB_V2_DECISOES.md, nº 369): "(2) Nos pontos [...] que surgirem na fila, seguir a opção recomendada pelo decisor-sab sem me perguntar: gravar cada uma como decisão minha, com nota datada no protocolo quando for o caso, e com a marca "decidido pela recomendação (rever)"." Ele não escolheu estes dois pontos um a um. Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 e a grade não rodaram; nenhum resultado que esta nota afeta foi visto.
+
+1. **MB-1 (pixel do Brasil).** O pixel de 0,1° entra na grade própria quando o centro dele (PQ-1) está dentro da malha BR_Pais_2024 do IBGE (FONTES.md §7) e ele pertence ao maior conjunto de pixels ligados, inclusive na diagonal: é a grade continental da l.533. As ilhas que não encostam nele saem. Saem contados os pixels tirados e a diferença para a máscara do SAB_V1, dos dois lados. Opções não seguidas: a máscara do SAB_V1; a união das duas.
+2. **RX-1 (região do pixel).** O pixel não tem UF; a região dele é a da estação com UF mais próxima, pela haversine, como a RE-1 já faz com a estação sem UF. Opções não seguidas: o município de centro mais próximo; a malha de UF do IBGE.
+3. **O que muda.** MB-1: quais pixels da borda e do litoral têm grade própria. RX-1: só os pixels perto da divisa entre regiões, e só se o método escolhido tiver ajuste por região. Nenhuma das duas muda a validação nem a escolha do método.
+4. **Código.** pesquisa/sab_v2/mascara_d39.py e grade_meses_d39.py.
+
+**Não muda:** as linhas acima desta nota, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.

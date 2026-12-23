@@ -22,7 +22,9 @@ Partes (nomes no manifesto):
   r['escolhidos'] = {variável: {'sem_satélite': {'nome', 'método', 'candidato'}, 'satélite': o mesmo, ou None}}: o método que
                   vai para a grade (4-A, MS-1 e SH-1). Com o satélite, o sem_satélite vale fora da cobertura dele (PS-1). Na
                   anomalia, o candidato leva junto os parâmetros da grade (ES-1), como o grade_d39 pede;
-  P9 séries curtas ...: [23/12/2026, item (6)] os erros das séries curtas (CT-1), só como leitura, em r['leituras'] e em SERIES_CURTAS.csv.
+  P9 séries curtas ...: [23/12/2026, item (6)] os erros das séries curtas (CT-1), só como leitura, em r['leituras'] e em SERIES_CURTAS.csv;
+  P10 ...:        [23/12/2026, item (7)] a grade diária mês a mês (grade_meses_d39), só quando extras['grade'] a pede: a máscara do
+                  Brasil, a região e a altitude de cada pixel, e um arquivo por mês; em r['grade'] e em GRADE_CONTAGENS.csv.
 
 Paradas: estação sem camada; fonte de camada B ou C sem a decisão do teste das camadas (E1-A; o programa o faz com extras['climas']);
 parada do encadeamento (OD-2, altitude, guardada e outras); regras sem 'concorrentes'; variável sem um passo do
@@ -73,6 +75,7 @@ import cv_volume_d39 as CV
 import decidir_volume_d39 as DEC
 import duas_etapas_d39 as DE
 import encadeamento_volume_d39 as V
+import grade_meses_d39 as GM
 import gradiente_d39 as GD
 import krigagem_d39 as KR
 import leitor_covariaveis_d39 as LC
@@ -309,7 +312,7 @@ def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_autom
 # ------------------------------------------------------------------------------------------------ P1 a P8
 # o que é do programa e não vai para o encadeamento (a fonte do Earth Engine nem se guarda em arquivo)
 FORA_DAS_ENTRADAS = ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas', 'fonte_covariaveis',
-                     'pasta_listas_chirps', 'camada_no_teste')
+                     'pasta_listas_chirps', 'camada_no_teste', 'grade')
 
 
 def _covariaveis(fase, conc, regras, fonte, pasta):
@@ -445,9 +448,9 @@ def _camadas(leitura, extras, regras_teste=None):
 
 def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_por_grupo=50):
     """P1 a P8 a partir da leitura (cadastro, séries, vento, janela_das_automáticas) e das entradas a mais (srtm, coordenadas,
-    guardada, fichas, listas_chirps ou pasta_listas_chirps, camadas, covariaveis_estacao ou fonte_covariaveis). Devolve {'parou_em',
-    'paradas', 'quadros', 'escolhidos', 'leituras'}."""
-    r = {'parou_em': None, 'paradas': [], 'quadros': {}, 'escolhidos': {}, 'leituras': {}}
+    guardada, fichas, listas_chirps ou pasta_listas_chirps, camadas, covariaveis_estacao ou fonte_covariaveis, e 'grade', para a P10).
+    Devolve {'parou_em', 'paradas', 'quadros', 'escolhidos', 'leituras', 'grade'}."""
+    r = {'parou_em': None, 'paradas': [], 'quadros': {}, 'escolhidos': {}, 'leituras': {}, 'grade': None}
 
     def para(onde, motivo):
         r['parou_em'] = r['parou_em'] or onde
@@ -593,6 +596,12 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
             w = csv.DictWriter(f, SC.COLUNAS, lineterminator='\n')
             w.writeheader()
             w.writerows(r['leituras']['séries curtas'])
+    if extras.get('grade') is not None:                              # [23/12/2026, item (7)] só quando pedida
+        try:
+            r['grade'] = GM.rodar(fase, r['escolhidos'], extras['grade'], regras, cov, extras.get('fonte_covariaveis'), pasta, parte,
+                                  chave, k1)
+        except ValueError as e:
+            para('P10', f'a grade diária parou: {e}')
     return r
 
 
@@ -608,7 +617,7 @@ def _escolhas_para_a_anomalia(var, meus, saídas):
 
 
 def rodar(lista, raiz, regras_leitura, regras, extras, pasta, processos=1, partes_bdmep=26, partes_automáticas=27):
-    """P0 a P8. `extras`: srtm, coordenadas, guardada (e, quando houver, fichas, listas_chirps, camadas, covariaveis_estacao
+    """P0 a P10. `extras`: srtm, coordenadas, guardada (e, quando houver, fichas, listas_chirps, camadas, covariaveis_estacao
     {variável: {nome: {estação: Serie}}}). [23/12/2026] Sem covariaveis_estacao, 'fonte_covariaveis' (leitor_covariaveis_d39.
     FonteEE, só leitura) as lê depois das dobras; 'pasta_listas_chirps' dá as listas global e extra, juntas. A camada e o clima de cada estação vêm do climas_d39 (arquivos fixados), e não de
     quem chama; as estações sem valor no próprio pixel saem em r['clima_fora_do_pixel'] e num CSV na pasta."""

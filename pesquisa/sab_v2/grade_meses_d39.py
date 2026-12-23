@@ -1,0 +1,198 @@
+"""A grade diária do D39 mês a mês, com o método que a decisão escolheu, a máscara do Brasil e a região de cada pixel: a parte P10
+do programa da fase 1.
+
+[23/12/2026] Item (7) da fila de código do responsável (23/12/2026, 16h18 de Brasília): "Grade diária ligada ao programa, com a
+máscara do Brasil e a região de cada pixel." Escrito depois do teste pesquisa/sab_v2/teste_grade_meses_d39.py (rodado antes sem o
+módulo). Só com dados sintéticos; rodar de verdade pede outro "pode" do responsável.
+
+O que faz, com peças já gravadas (nenhuma conta nova):
+  1. a máscara e a região dos pixels (mascara_d39) e a altitude do pixel (RP-1, altitude_pixel_d39), uma vez;
+  2. o que não muda de mês a mês, uma vez: variogramas, coeficientes da altitude e normais, só com as estações da grade;
+  3. por mês: ERA5-Land e CHIRPS nos centros dos pixels (LP-1, JD-1), só os que os métodos escolhidos pedem, e as 8 bandas
+     (grade_d39.grade_do_mes), num arquivo por mês, com o SHA-256 no manifesto. Cada mês é uma parte e pode ser retomado.
+
+`entrada` (extras['grade'] do programa): 'malha' (o ZIP BR_Pais_2024 do IBGE; SHA-256 conferido); opcionais: 'altitude_pixel' (sem ela,
+é lida pela fonte), 'meses' [(ano, mês)] (sem ele, os 780 de 1961 a 2025) e 'sha256_da_malha' (só nos testes).
+
+Leituras declaradas (⚠, para a revisão):
+  ⚠ a grade só sai com as seis variáveis escolhidas, porque o déficit de pressão de vapor e a evapotranspiração de referência usam
+    as outras cinco e a banda faltando deixaria o mês incompleto;
+  ⚠ as covariáveis das estações são as que a P7 já leu, e as dos pixels vêm da mesma fonte;
+  ⚠ um arquivo de mês pronto, sem linha no manifesto (rodada que caiu entre os dois), é aproveitado depois de aberto inteiro; com
+    linha e outro SHA-256, a rodada para; nunca é apagado nem regravado;
+  ⚠ o mês com dia sem produto não é relido na retomada (as contagens mostram quantos dias foram).
+Só numpy e módulos do D39. O Earth Engine só entra pela fonte dada (só leitura). Grava só na pasta dada.
+"""
+import csv
+import hashlib
+import json
+import os
+import zipfile
+from datetime import date
+
+import numpy as np
+
+import altitude_pixel_d39 as AP
+import gradiente_d39 as GD
+import grade_d39 as GR
+import leitor_covariaveis_d39 as LC
+import mascara_d39 as M
+
+P = GR.P
+MESES = tuple((a, m) for a in range(1961, 2026) for m in range(1, 13))
+
+
+def _krig(escolhido):
+    """O candidato da krigagem de um escolhido (na anomalia, o que vai dentro dela), ou None."""
+    c = escolhido['candidato']
+    if escolhido['método'] == 'krigagem':
+        return c
+    return c['krigagem'] if escolhido['método'] == 'anomalia' and c['interpolador'] == 'krigagem' else None
+
+
+def nomes_das_covariaveis(escolhidos):
+    """{variável: {'ERA5-Land', 'CHIRPS'}} que os métodos escolhidos pedem nos pixels."""
+    out = {}
+    for var, e in escolhidos.items():
+        for x in (e['sem_satélite'], e.get('satélite')):
+            kc = None if x is None else _krig(x)
+            nomes = set() if kc is None else set(kc['covariáveis']) - {'altitude'}
+            if nomes:
+                out.setdefault(var, set()).update(nomes)
+    return out
+
+
+def preparo(fase, escolhidos, regras, covariaveis):
+    """O que não muda de mês a mês, com todas as estações da grade em todos os anos."""
+    g, cad = fase['séries_da_grade'], fase['cadastro']
+    metodos = {v: {'método': e['sem_satélite']['método'], 'candidato': e['sem_satélite']['candidato']} for v, e in escolhidos.items()}
+    vg, coef, satelite = {}, {}, None
+    for var, m in metodos.items():
+        cov = (covariaveis or {}).get(var)
+        kc = _krig(m)
+        if kc is not None:
+            faz = GR.variogramas_da_grade if m['método'] == 'krigagem' else GR.variogramas_da_anomalia
+            vg[var] = faz(g, cad, var, kc, regras, cov)
+        if m['método'] == 'gradiente' or m['método'] == 'anomalia' and var != P:
+            coef[var] = GD.coeficientes_da_grade(g, cad, var, {'estrato': m['candidato']['estrato']}, regras)
+    s = escolhidos[P].get('satélite')
+    if s is not None:
+        satelite = {'método': s['método'], 'candidato': s['candidato'],
+                    'variogramas': GR.variogramas_da_grade(g, cad, P, s['candidato'], regras, (covariaveis or {}).get(P))}
+    return {'metodos': metodos, 'variogramas': vg, 'coeficientes': coef, 'normais': GR.normais_da_grade(g, cad, metodos, regras),
+            'satelite': satelite}
+
+
+def _sha(caminho):
+    h = hashlib.sha256()
+    with open(caminho, 'rb') as f:
+        for pedaco in iter(lambda: f.read(1 << 20), b''):
+            h.update(pedaco)
+    return h.hexdigest()
+
+
+def _pronto(caminho, ano, mes):
+    """(contagens, SHA-256) de um arquivo de mês já gravado, depois de ler todas as bandas."""
+    try:
+        with np.load(caminho) as z:
+            meta = json.loads(str(z['metadados']))
+            faltam = {*GR.CURTOS.values(), 'vpd', 'eto', 'dias'} - set(z.files)
+            for k in z.files:
+                z[k]
+    except (OSError, ValueError, KeyError, zipfile.BadZipFile) as e:
+        raise ValueError(f'{caminho}: arquivo de mês que não abre: {e}') from None
+    if (meta['ano'], meta['mês']) != (ano, mes) or faltam:
+        raise ValueError(f'{caminho}: não é o mês {ano}-{mes:02d}, ou faltam bandas')
+    return meta['contagens'], _sha(caminho)
+
+
+def _plano(contagens, prefixo=''):
+    """As contagens em linhas (nome, valor), com os grupos separados por ' · '."""
+    for k, v in contagens.items():
+        if isinstance(v, dict):
+            yield from _plano(v, f'{prefixo}{k} · ')
+        else:
+            yield prefixo + k, v
+
+
+def rodar(fase, escolhidos, entrada, regras, covariaveis, fonte, pasta, parte, chave, chave_da_fase):
+    """{'máscara': relatório, 'meses': [{'mês', 'arquivo', 'sha256', 'contagens'}]}. `escolhidos`: r['escolhidos'] do programa;
+    `parte` e `chave`: as do programa; ValueError no que não pode seguir."""
+    falta = sorted(set(GR.CURTOS) - set(escolhidos))
+    if falta:
+        raise ValueError(f'a grade precisa das seis variáveis com método escolhido; falta(m): {", ".join(falta)}')
+    if not entrada.get('malha'):
+        raise ValueError('falta a malha do país (BR_Pais_2024.zip do IBGE, FONTES.md §7)')
+    meses = [(int(a), int(m)) for a, m in entrada.get('meses') or MESES]
+    fora = [x for x in meses if x not in set(MESES)]
+    if fora:
+        raise ValueError(f'mês fora de 1961–2025: {fora[:5]}')
+    nomes = nomes_das_covariaveis(escolhidos)
+    if fonte is None and (nomes or entrada.get('altitude_pixel') is None):
+        raise ValueError('falta a fonte_covariaveis, para ler a altitude ou as covariáveis nos pixels')
+
+    mascara, relatorio = M.mascara_do_brasil(entrada['malha'], regras, entrada.get('sha256_da_malha') or M.MALHA['sha256'])
+    regiao = M.regiao_dos_pixels(mascara, fase['cadastro'], regras)
+    altitude = entrada.get('altitude_pixel')
+    if altitude is None:
+        altitude = parte(pasta, 'P10 altitude do pixel', chave('P10 altitude', regras['pixel']),
+                         lambda: AP.altitude_dos_pixels(fonte.ee, regras))
+    altitude = np.asarray(altitude, float)
+    if altitude.shape != mascara.shape:
+        raise ValueError(f'altitude do pixel: forma {altitude.shape}, esperada {mascara.shape}')
+    sem = int(np.isnan(altitude[mascara]).sum())
+    if sem:
+        raise ValueError(f'{sem} pixels da máscara sem altitude (RP-1)')
+    pix = np.argwhere(mascara)
+    lat, lon = GR.centros(pix, regras)
+    ultima = (regras.get('satélite') or {}).get('fim')
+
+    k0 = chave('P10', chave_da_fase, escolhidos, regras, covariaveis)
+    prep = parte(pasta, 'P10 preparo', k0, lambda: preparo(fase, escolhidos, regras, covariaveis))
+    k1 = chave('P10 mês', k0, mascara, altitude, regiao, str(ultima))
+    onde = os.path.join('grade', k1[:12])
+    os.makedirs(os.path.join(pasta, onde), exist_ok=True)
+
+    def um(ano, mes):
+        arquivo = os.path.join(onde, f'grade_d39_{ano:04d}_{mes:02d}.npz')
+        if os.path.exists(os.path.join(pasta, arquivo)):
+            contagens, sha = _pronto(os.path.join(pasta, arquivo), ano, mes)
+            return {'mês': f'{ano}-{mes:02d}', 'arquivo': arquivo, 'sha256': sha, 'contagens': contagens}
+        d0, d1 = date(ano, mes, 1).toordinal(), date(ano + mes // 12, mes % 12 + 1, 1).toordinal()
+        dias = [date.fromordinal(d) for d in range(d0, d1)]
+        campos, faltas = {}, {'mais_próximo': {}, 'dias_sem_produto': {}}
+        if nomes:
+            lidos, faltas = LC.ler_pixels(dias, nomes, lat, lon, fonte, ultima, regras['raio_da_terra_km'])
+            for var, por_nome in lidos.items():
+                campos[var] = {}
+                for nome, v in por_nome.items():
+                    cheio = np.full((len(dias),) + mascara.shape, np.nan)
+                    cheio[:, pix[:, 0], pix[:, 1]] = v
+                    campos[var][nome] = cheio
+        s = GR.grade_do_mes(ano, mes, fase['séries_da_grade'], fase['cadastro'], prep['metodos'], altitude, mascara, regras,
+                            variogramas=prep['variogramas'], covariaveis_estacao=covariaveis, covariaveis_pixel=campos,
+                            coeficientes=prep['coeficientes'], regiao_pixel=regiao, normais=prep['normais'],
+                            satelite=prep['satelite'])
+        for tipo, x in (('dias_sem_produto', faltas['dias_sem_produto']), ('distância_máxima_ao_ponto_com_valor_km', faltas['mais_próximo'])):
+            s['contagens'][tipo] = {f'{produto} · {var}': round(v, 1) for (produto, var), v in sorted(x.items())}
+        _cam, sha = GR.salvar_mes(s, os.path.join(pasta, onde))
+        return {'mês': f'{ano}-{mes:02d}', 'arquivo': arquivo, 'sha256': sha, 'contagens': s['contagens']}
+
+    def sumiu(x):
+        cam = os.path.join(pasta, x['arquivo'])
+        if not os.path.exists(cam):
+            return True
+        if _sha(cam) != x['sha256']:
+            raise ValueError(f"{x['arquivo']}: o SHA-256 não é o do manifesto; a grade para")
+        return False
+
+    feitos = [parte(pasta, f'P10 grade {ano}-{mes:02d}', k1, lambda ano=ano, mes=mes: um(ano, mes), sumiu) for ano, mes in meses]
+    with open(os.path.join(pasta, 'GRADE_CONTAGENS.csv'), 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(('mês', 'contagem', 'valor'))
+        for nome, v in relatorio.items():
+            w.writerow(('', f'máscara · {nome}', v))
+        for x in feitos:
+            for nome, v in _plano(x['contagens']):
+                w.writerow((x['mês'], nome, v))
+    return {'máscara': relatorio, 'meses': feitos}
