@@ -39,6 +39,14 @@
 # se a rede guardada vier ausente ou vazia; aviso quando nenhuma estação de teste for achada)", ANTES do código (regra 5).
 # RG-11 (l.634): "a estação guardada não serve de vizinha de nenhuma estação da grade"; a marca vem do cadastro, na chave
 # 'guardada' (GQ-1, l.644), como no qc_d39.py.
+#
+# [22/12/2026, nota datada] Casos DS-16 a DS-28 acrescentados pelo "pode" do responsável de 22/12/2026 23:14:11 UTC ("Código da
+# 18-A (duas leituras de precipitação na mesma data depois da DS-1)"), ANTES do código (regra 5). Nota datada de 22/12/2026 da
+# decisão 18 no fim do PROTOCOLO_D39: "quando a DS-1 (só na precipitação) puser duas leituras na mesma data, a data fica sem
+# valor, com aviso e contagem por estação". Linha sem valor não conta como leitura, e nunca sobram duas linhas na mesma data. A
+# data fica no diário com uma linha só, sem valor, e não como dia ausente: na PC-1 (acumulados), "sem dado" é só a ausência no
+# arquivo (l.448), e a data tinha leitura no arquivo (achado da revisão do decisor-sab; DS-26, escrito antes da correção). A
+# saída ganha 'datas_repetidas': [{'estação', 'rede', 'datas_sem_valor', 'leituras_retiradas'}], só das estações com alguma.
 import copy
 import os
 import sys
@@ -320,6 +328,181 @@ def ds15(M):
     assert so['diario'] == [l for l in toda['diario'] if l['variável'] != P or l['estação'] == 'X'], len(so['diario'])
     nada = M.deslocamento(di, ca, REGRAS, alvos=set())
     assert nada['trechos'] == [] and nada['avisos'] == toda['avisos'], nada['trechos']
+
+
+# ---------------------------------------------------------------------------------------------- [22/12/2026] decisão 18, 18-A
+def emendas(partes, fim, muda=None, n2=padrao):
+    """X (ANA) com um trecho para cada (início, série): X_ADIANTADO vai +1, padrao fica e X_ATRASADO vai −1, pelas vizinhas N1 e N2.
+    Devolve (diário, cadastro). `muda(xs)` mexe nas linhas de X."""
+    xs = []
+    for i, (ini, f) in enumerate(partes):
+        xs += serie('X', A, ini, partes[i + 1][0] - UM if i + 1 < len(partes) else fim, f)
+    if muda:
+        muda({l['data']: l for l in xs})
+    di = xs + serie('N1', B, partes[0][0], fim, padrao) + serie('N2', C, partes[0][0], fim, n2)
+    return di, [cad('X', A, -10.0, trocas=[(p[0], 'local') for p in partes[1:]]), cad('N1', B, -10.1), cad('N2', C, -10.2)]
+
+
+R18 = copy.deepcopy(REGRAS)
+R18['deslocamento']['sorteios'] = 200                                                  # SÓ DE TESTE: o padrão não depende deles
+T1, T2 = date(2003, 1, 1), date(2005, 1, 1)
+
+
+def conta(datas, leituras):
+    return [{'estação': 'X', 'rede': A, 'datas_sem_valor': datas, 'leituras_retiradas': leituras}] if datas else []
+
+
+def confere_18a(M, partes, fim, sem_valor, leituras, deslocamentos, muda=None, n2=padrao):
+    """Roda e confere: os deslocamentos dos trechos, as datas que ficam sem valor, a contagem, o aviso e o resto da série."""
+    di, ca = emendas(partes, fim, muda, n2)
+    s = M.deslocamento(di, ca, R18)
+    desl = [t['deslocamento'] for t in s['trechos'] if t['estação'] == 'X']
+    assert desl == deslocamentos, desl
+    linhas = [l for l in s['diario'] if l['estação'] == 'X']
+    datas = [l['data'] for l in linhas]
+    assert len(set(datas)) == len(datas), f'data repetida: {sorted(d for d in datas if datas.count(d) > 1)[:4]}'
+    ini = [p[0] for p in partes] + [fim + UM]
+    esp = {}
+    for i, k in enumerate(deslocamentos):
+        for l in di:
+            if l['estação'] == 'X' and ini[i] <= l['data'] < ini[i + 1] and k is not None and l['valor'] is not None:
+                esp.setdefault(l['data'] + timedelta(days=k), []).append(l['valor'])
+    assert sorted(d for d, v in esp.items() if len(v) > 1) == sorted(sem_valor), 'o caso não é o que diz'
+    got = {l['data']: l['valor'] for l in linhas if l['valor'] is not None}
+    vazias = {l['data'] for l in linhas if l['valor'] is None}
+    assert got == {d: v[0] for d, v in esp.items() if len(v) == 1}, 'as outras datas mudaram'
+    assert set(sem_valor) <= vazias, 'a data da emenda tem de ficar numa linha só, sem valor'
+    assert s['datas_repetidas'] == conta(len(sem_valor), leituras), s['datas_repetidas']
+    av = [a for a in s['avisos'] if '18-A' in a]
+    assert len(av) == (1 if sem_valor else 0), av
+    if av:
+        assert av[0].startswith(f'{A}:X') and f' {len(sem_valor)} data' in av[0] and f' {leituras} leituras' in av[0], av
+    return s
+
+
+@caso('DS-16', '18-A: 1º trecho com +1 e 2º com 0: a data da emenda fica sem valor, as outras ficam iguais, e saem o aviso e a contagem '
+               '1  [22/12/2026]')
+def ds16(M):
+    confere_18a(M, [(D0, X_ADIANTADO), (T1, padrao)], D1 + 365 * UM, [T1], 2, [1, 0])
+
+
+@caso('DS-17', '18-A: 1º trecho com 0 e 2º com −1: o mesmo, na véspera  [22/12/2026]')
+def ds17(M):
+    confere_18a(M, [(D0, padrao), (T1, X_ATRASADO)], D1 + 365 * UM, [T1 - UM], 2, [0, -1])
+
+
+@caso('DS-18', '18-A: 1º trecho com +1 e 2º com −1: duas datas sem valor  [22/12/2026]')
+def ds18(M):
+    confere_18a(M, [(D0, X_ADIANTADO), (T1, X_ATRASADO)], D1 + 365 * UM, [T1 - UM, T1], 4, [1, -1])
+
+
+@caso('DS-19', '18-A: −1 e +1 (sobra um buraco) e os dois trechos com o mesmo deslocamento: nada sai, sem aviso e sem contagem  '
+               '[22/12/2026]')
+def ds19(M):
+    confere_18a(M, [(D0, X_ATRASADO), (T1, X_ADIANTADO)], D1 + 365 * UM, [], 0, [-1, 1])
+    confere_18a(M, [(D0, X_ADIANTADO), (T1, X_ADIANTADO)], D1 + 365 * UM, [], 0, [1, 1])
+
+
+@caso('DS-20', '18-A: três trechos (+1, 0 e −1): a contagem soma as duas emendas  [22/12/2026]')
+def ds20(M):
+    confere_18a(M, [(D0, X_ADIANTADO), (T1, padrao), (T2, X_ATRASADO)], T2 + 730 * UM, [T1, T2 - UM], 4, [1, 0, -1])
+
+
+@caso('DS-21', '18-A: linha sem valor não é leitura: com uma das duas sem valor, fica a que tem, numa linha só; com as duas sem valor, '
+               'fica no máximo uma linha; nos três, sem aviso nem contagem  [22/12/2026]')
+def ds21(M):
+    for vazias in ([T1], [T1 - UM], [T1 - UM, T1]):
+        def tira(xs, vazias=vazias):
+            for d in vazias:
+                xs[d]['valor'] = None
+        s = confere_18a(M, [(D0, X_ADIANTADO), (T1, padrao)], D1 + 365 * UM, [], 0, [1, 0], muda=tira)
+        em = [l for l in s['diario'] if l['estação'] == 'X' and l['data'] == T1]
+        assert len(em) <= 1 and (len(vazias) == 2 or (len(em) == 1 and em[0]['valor'] is not None)), (vazias, em)
+
+
+@caso('DS-22', '18-A: trecho de um dia só entre um +1 e um −1: as três leituras da mesma data saem, e a data conta uma vez  '
+               '[22/12/2026]')
+def ds22(M):
+    confere_18a(M, [(D0, X_ADIANTADO), (T1, padrao), (T1 + UM, X_ATRASADO)], D1 + 365 * UM, [T1], 3, [1, 0, -1])
+
+
+@caso('DS-23', '18-A: o trecho que sai como "defasagem" não põe leitura em data nenhuma: a emenda com ele não tira nada  [22/12/2026]')
+def ds23(M):
+    confere_18a(M, [(D0, X_ADIANTADO), (T1, X_ADIANTADO)], D1 + 365 * UM, [], 0, [1, None],
+                n2=lambda d: padrao(d) if d < T1 else padrao(d + 2 * UM))
+
+
+@caso('DS-24', '18-A: as variáveis do ar e a entrada não mudam; com `alvos`, a mesma contagem e os mesmos avisos da rodada inteira  '
+               '[22/12/2026]')
+def ds24(M):
+    di, ca = emendas([(D0, X_ADIANTADO), (T1, padrao)], D1 + 365 * UM)
+    di += serie('X', A, T1 - 3 * UM, T1 + 3 * UM, padrao, var=TX)
+    antes = copy.deepcopy((di, ca, R18))
+    s = M.deslocamento(di, ca, R18)
+    assert (di, ca, R18) == antes, 'a entrada mudou'
+    assert [l for l in s['diario'] if l['variável'] == TX] == [l for l in di if l['variável'] == TX], 'as variáveis do ar mudaram'
+    so, outras = M.deslocamento(di, ca, R18, alvos={(A, 'X')}), M.deslocamento(di, ca, R18, alvos={(B, 'N1')})
+    assert so['datas_repetidas'] == s['datas_repetidas'] == conta(1, 2) and so['avisos'] == s['avisos'], (so['avisos'], s['avisos'])
+    assert precip(so, 'X') == precip(s, 'X') and outras['datas_repetidas'] == [], outras['datas_repetidas']
+
+
+@caso('DS-25', '18-A: de ponta a ponta, o normais_d39.py não para mais com "linha repetida", e o mês da emenda não vale (custo declarado)  '
+               '[22/12/2026]')
+def ds25(M):
+    import normais_d39 as N
+    di, ca = emendas([(D0, X_ADIANTADO), (T1, padrao)], date(2004, 12, 31))
+    s = M.deslocamento(di, ca, R18)
+    rn = {'normais': {'ano_inicial': 2002, 'ano_final': 2004, 'anos_válidos_mínimos': 1, 'dia_chuvoso_acima_de_mm': 0.1,
+                      'dias_chuvosos_mínimos': 1}, 'mês_válido_dias_mínimos_variáveis_do_ar': 25}             # SÓ DE TESTE
+    n = {x['mês']: x['anos_válidos'] for x in N.normais([l for l in s['diario'] if l['estação'] == 'X'], P, rn)['normais']}
+    assert n == {m: 2 if m == 1 else 3 for m in range(1, 13)}, n
+
+
+@caso('DS-26', '18-A e PC-1 (l.448): a data que ficou sem valor não é dia ausente do arquivo: depois de uma emenda de +1 com −1, o valor '
+               'alto do dia seguinte não vira "acumulado" no QC; com os dois dias ausentes no arquivo, vira  [22/12/2026]')
+def ds26(M):
+    import random
+    import qc_d39 as Q
+    import teste_qc_d39 as TQ
+    g, fim = random.Random(3), D1 + 365 * UM
+    v = {D0 + i * UM: 0.0 if g.random() < 0.5 else round(0.6 + g.expovariate(0.1), 1) for i in range(-3, (fim - D0).days + 4)}
+    v.update({T1 + i * UM: 0.0 for i in range(-3, 4)})
+    v[T1 + UM] = 120.0                                                                 # o dia seguinte às duas datas da emenda
+    di = (serie('X', A, D0, T1 - UM, lambda d: v[d + UM]) + serie('X', A, T1, fim, lambda d: v[d - UM])
+          + serie('N1', B, D0, fim, v.get) + serie('N2', C, D0, fim, v.get) + serie('N3', C, D0, fim, v.get))
+    ca = [dict(cad(e, r, la, trocas=[(T1, 'local')] if e == 'X' else ()), altitude=100.0, guardada=False)
+          for e, r, la in (('X', A, -10.0), ('N1', B, -10.1), ('N2', C, -10.2), ('N3', C, -10.15))]
+    s = M.deslocamento(di, ca, R18)
+    assert s['datas_repetidas'] == conta(2, 4), s['datas_repetidas']
+
+    def acumulados(diario):
+        ls = [dict(l, status_ana=None, horas_com_dado=None) for l in diario]
+        return [m['data_inicial'] for m in Q.qc(ls, copy.deepcopy(ca), TQ.REGRAS) if m['estação'] == 'X' and m['teste'] == 'acumulado']
+    assert acumulados(s['diario']) == [], acumulados(s['diario'])
+    ausentes = [l for l in s['diario'] if l['estação'] != 'X' or l['data'] not in (T1 - UM, T1)]
+    assert acumulados(ausentes) == [T1 + UM], 'o caso não exerce a PC-1'
+
+
+@caso('DS-27', '18-A: duas estações com data repetida: a tabela e os avisos na ordem (rede, código), seja qual for a ordem da entrada  '
+               '[22/12/2026]')
+def ds27(M):
+    di, ca = emendas([(D0, X_ADIANTADO), (T1, padrao)], D1 + 365 * UM)
+    di = [dict(l, **{'estação': 'Z'}) for l in di if l['estação'] == 'X'] + di          # Z vem antes na entrada e, na de volume, no grupo
+    ca = ca + [dict(ca[0], **{'estação': 'Z', 'latitude': -10.05})]
+    s = M.deslocamento(di, ca, R18)
+    assert [(x['estação'], x['datas_sem_valor']) for x in s['datas_repetidas']] == [('X', 1), ('Z', 1)], s['datas_repetidas']
+    assert [a.split(': ')[0] for a in s['avisos'] if '18-A' in a] == [f'{A}:X', f'{A}:Z'], s['avisos']
+
+
+@caso('DS-28', '18-A: datas fora de ordem depois do deslocamento, sem nenhuma repetida: nada sai  [22/12/2026]')
+def ds28(M):
+    di, ca = emendas([(D0, X_ADIANTADO), (T1, X_ATRASADO)], D1 + 365 * UM)
+    di = [l for l in di if l['estação'] != 'X' or l['data'] not in (T1 - 2 * UM, T1 + UM)]          # ficam só T1 → T1 − 1 e T1 − 1 → T1
+    s = M.deslocamento(di, ca, R18)
+    assert [t['deslocamento'] for t in s['trechos'] if t['estação'] == 'X'] == [1, -1], s['trechos']
+    x = [l['data'] for l in s['diario'] if l['estação'] == 'X']
+    assert len(set(x)) == len(x) == len([l for l in di if l['estação'] == 'X']) and x != sorted(x), 'o caso não é o que diz'
+    assert s['datas_repetidas'] == [] and not any('18-A' in a for a in s['avisos']), s['datas_repetidas']
 
 
 def main():

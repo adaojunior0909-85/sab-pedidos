@@ -15,6 +15,15 @@
 # depois do deslocamento, à mão); e (tempo e memória). Sementes SÓ DE TESTE. Sem Earth Engine, sem rede, sem dado real.
 #
 # Rodar: cd / && python3 -I -B <caminho>/pesquisa/sab_v2/teste_encadeamento_volume_d39.py [a b p l d e]  (0 só se tudo passar)
+#
+# [22/12/2026, nota datada] Mudado pelo "pode" do responsável de 22/12/2026 23:14:11 UTC ("Código da 18-A (duas leituras de
+# precipitação na mesma data depois da DS-1)"), ANTES do código (regra 5): "mudar, com nota datada, os pontos do
+# teste_encadeamento_volume_d39.py que cobram o comportamento antigo (o caso D1 e a exigência "datas que colidem") e incluir a tabela
+# nova na comparação dele". Antes, o D1 cobrava as duas linhas na série (7,0 e 9,0 em 01/01/2003), o QC com a última e a validação
+# com a última com valor, e a parte a cobrava alguma data com duas linhas no diário. Agora, pela 18-A (nota datada no fim do
+# PROTOCOLO_D39), o D1 cobra a data sem valor, com o aviso e a contagem; a parte a, alguma data tirada e nenhuma repetida; e a
+# diferenca() compara também 'datas_repetidas'. Caso novo: D2, os casos da 18-A do teste_deslocamento_d39.py (DS-16 a DS-24 e
+# DS-26 a DS-28) nas duas versões. A data sem valor fica numa linha só, vazia, e não como dia ausente (l.448; ver o DS-26).
 import copy
 import math
 import os
@@ -24,6 +33,8 @@ import shutil
 import sys
 import time
 from datetime import date, timedelta
+
+import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import compacto_d39 as K                                                              # noqa: E402
@@ -100,7 +111,7 @@ def diferenca(esp, obt):
     for k, a in esp['etapas'].items():
         b = obt['etapas'][k]
         if k == 'deslocamento':
-            for t in ('trechos', 'marcas', 'avisos', 'diario'):
+            for t in ('trechos', 'marcas', 'avisos', 'datas_repetidas', 'diario'):       # [22/12/2026] a tabela da 18-A
                 x, y = a[t], b[t]
                 if t == 'diario':                      # o do gabarito já vem com o nome "rede|código" (a etapa seguinte o muda)
                     x, y = sorted(x, key=_ordem), sorted(y, key=_ordem)
@@ -227,7 +238,8 @@ def parte_a():
             k = (l['rede'], l['estação'], l['variável'], l['data'])
             datas[k] = datas.get(k, 0) + 1
         for nome, ok in (('completo', s['estado'] == 'completo'), ('corrigido', 'corrigido' in res),
-                         ('datas que colidem', max(datas.values()) > 1), ('duplicata', len(e['duplicatas']['séries_retiradas']) >= 1),
+                         ('datas que colidem, sem valor (18-A)', e['deslocamento']['datas_repetidas'] and max(datas.values()) == 1),
+                         ('duplicata', len(e['duplicatas']['séries_retiradas']) >= 1),
                          ('automática retirada', any(r['rede'] == INMET_A and r['variável'] == P
                                                      for r in e['duplicatas']['séries_retiradas'])),
                          ('gêmea', len(e['gêmeas_da_guardada']) == 1), ('teste', len(e['estações_de_teste']) == 2),
@@ -322,14 +334,12 @@ def parte_d():
         cad = [TDS.cad('X', ANA_C, -10.0, trocas=[(meio, 'troca')]), TDS.cad('N1', INMET_C, -10.1), TDS.cad('N2', GHCN_D, -10.2)]
         o = V.deslocamento(K.compactar(di), cad, REGRAS)
         s = o['séries'][(ANA_C, 'X', P)]
-        onde = [v for d, v in zip(s.dia.tolist(), s.valor.tolist()) if d == meio.toordinal()]
-        if onde != [7.0, 9.0]:
-            return f'as duas linhas de 01/01/2003, na ordem lançada: {onde}'
-        u = V._ultima_linha(s)
-        v = [v for d, v in zip(u.dia.tolist(), u.valor.tolist()) if d == meio.toordinal()]
-        if v != [9.0] or len(u.dia) != len(s.dia) - 1:
-            return f'{v}'
-        # a última linha da data sem valor: o QC vê o dia sem valor, e a validação usa a de antes (7,0), como hoje
+        if len(s.dia) != len(x) - 1 or (np.diff(s.dia) <= 0).any() or s.dia[np.isnan(s.valor)].tolist() != [meio.toordinal()]:
+            return f'01/01/2003 numa linha só, sem valor, e as outras datas como estavam: {len(s.dia)} linhas'
+        if o['datas_repetidas'] != [{'estação': 'X', 'rede': ANA_C, 'datas_sem_valor': 1, 'leituras_retiradas': 2}] or \
+                not any('18-A' in a and a.startswith(f'{ANA_C}:X') for a in o['avisos']):
+            return f'{o["datas_repetidas"]} {o["avisos"]}'
+        # a linha de 01/01/2003 sem valor não é leitura: fica a do dia movido (7,0), numa linha só, para o QC e para a validação
         cad = cad + [TDS.cad('Z', ANA_C, -10.3), TDS.cad('G', ANA_C, -13.0)]
         di = di + [dict(l, status_ana=None, horas_com_dado=None) for l in TDS.serie('Z', ANA_C, ini, fim, TDS.padrao)
                    + TDS.serie('G', ANA_C, ini, fim, TDS.padrao)]
@@ -356,10 +366,35 @@ def parte_d():
             obt = V.fase1(para_volume(ent), r)
         finally:
             V.QC.qc, V.CV.validacao_cruzada = qc, cv
-        if not (len(lido['qc']) == 1 and math.isnan(lido['qc'][0]) and lido['cv'] == [7.0]):
+        if lido != {'qc': [7.0], 'cv': [7.0]}:
             return f'o que cada etapa leu em 01/01/2003: {lido}'
         return diferenca(REF.fase1(ent, r), em_linhas(obt))
-    tenta('D1 datas que colidem depois do deslocamento: ficam as duas linhas; o QC e a validação usam a última, como hoje', f)
+    tenta('D1 duas leituras na mesma data depois do deslocamento: a data fica sem valor, com aviso e contagem (18-A)', f)
+
+    def g():
+        n = 0
+        for ident in ('ds16', 'ds17', 'ds18', 'ds19', 'ds20', 'ds21', 'ds22', 'ds23', 'ds24', 'ds26', 'ds27', 'ds28'):
+            casos = []
+
+            class Grava:
+                @staticmethod
+                def deslocamento(di, ca, r, alvos=None):
+                    casos.append((di, ca, r))
+                    return DS.deslocamento(di, ca, r, alvos)
+            getattr(TDS, ident)(Grava)
+            for di, ca, r in casos:
+                di = [dict(l, status_ana=None, horas_com_dado=None) for l in di]
+                esp = DS.deslocamento(di, ca, r)
+                for por, proc in ((50, 1), (1, 3)):
+                    o = V.deslocamento(K.compactar(di), ca, r, proc, por)
+                    o['diario'] = [l for k, s in o.pop('séries').items() for l in K.linhas_da_serie(k, s)]
+                    for t in ('trechos', 'marcas', 'avisos', 'datas_repetidas', 'diario'):
+                        x, y = (sorted(q[t], key=_ordem) if t == 'diario' else q[t] for q in (esp, o))
+                        if x != y:
+                            return f'{ident}, {t}: {len(y)} em vez de {len(x)}: {str(y)[:200]} x {str(x)[:200]}'
+                    n += bool(o['datas_repetidas'])
+        return None if n >= 10 else f'só {n} rodadas com data repetida'
+    tenta('D2 os casos da 18-A à mão: a mesma saída do deslocamento_d39, em grupos e com mais processos', g)
 
 
 def parte_l():

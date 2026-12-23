@@ -25,6 +25,10 @@ Leituras declaradas (⚠):
     podem cair na mesma data. O protocolo não diz qual fica. Aqui, como no encadeamento de hoje: as duas linhas seguem na série; o
     QC usa a última na ordem lançada; o tamanho mínimo conta a data uma vez; a validação usa a última com valor. O encadeamento
     de hoje usa a ordem do diário, e esta versão, a das datas lançadas: são a mesma no que a leitura entrega.
+    [22/12/2026, nota datada: não vale mais. Pelo "pode" do responsável de 22/12/2026 23:14:11 UTC ("Código da 18-A (duas leituras
+    de precipitação na mesma data depois da DS-1)"), a data com duas ou mais leituras fica sem valor, com aviso e contagem por
+    estação em 'datas_repetidas', como no deslocamento_d39.py (nota da decisão 18 no fim do PROTOCOLO_D39): uma linha só, vazia.
+    Linha sem valor não é leitura, e nunca sobram duas linhas na mesma data. Casos D1 e D2 do teste, mudado antes do código.]
   ⚠ o encadeamento de hoje junta os erros de dois concorrentes de mesmo nome e variável; a versão de volume da decisão para com
     ValueError.
   ⚠ gravar cada etapa em disco e retomar (ROTEIRO_FASE1_D39.md, §4) é do programa da rodada, que ainda não existe.
@@ -55,6 +59,19 @@ def _filtra(s, fica):
     return s if fica.all() else type(s)(*(x[fica] for x in s))
 
 
+def _sem_repetidas(s):
+    """[22/12/2026] 18-A na série de uma estação, como o deslocamento_d39._sem_repetidas: a data com duas ou mais leituras fica
+    numa linha só, sem valor; com uma, saem as linhas sem valor; sem nenhuma, fica a primeira linha."""
+    _, primeira, qual, linhas = np.unique(s.dia, return_index=True, return_inverse=True, return_counts=True)
+    if len(linhas) == len(s.dia):
+        return s
+    com = ~np.isnan(s.valor)
+    lidas = np.bincount(qual[com], minlength=len(linhas))[qual]
+    e_a_primeira = np.zeros(len(s.dia), bool)
+    e_a_primeira[primeira] = True
+    return _filtra(s._replace(valor=np.where(lidas >= 2, np.nan, s.valor)), ((lidas == 1) & com) | ((lidas != 1) & e_a_primeira))
+
+
 def _ultima_linha(s):
     """A série em ordem de data, com uma linha por data: a última, na ordem em que as linhas estão."""
     if len(s.dia) < 2 or (np.diff(s.dia) > 0).all():
@@ -69,7 +86,7 @@ _DADOS = None
 
 
 def _julga_grupo(tarefa):
-    """(trechos, marcas, avisos) das estações do grupo, pela função de hoje."""
+    """(trechos, marcas, avisos, datas repetidas) das estações do grupo, pela função de hoje."""
     grupo, vizinhas = tarefa
     series, cad, regras = _DADOS
     linhas = []
@@ -78,7 +95,7 @@ def _julga_grupo(tarefa):
         linhas += [{'rede': k[0], 'estação': k[1], 'variável': P, 'data': date.fromordinal(d), 'valor': v}
                    for d, v in zip(s.dia.tolist(), s.valor.tolist())]
     r = DS.deslocamento(linhas, [cad[k] for k in grupo + vizinhas], regras, alvos=set(grupo))
-    return r['trechos'], r['marcas'], r['avisos']
+    return r['trechos'], r['marcas'], r['avisos'], r['datas_repetidas']
 
 
 def _grupos(alvos, cad, regras, tamanho):
@@ -107,8 +124,8 @@ def _grupos(alvos, cad, regras, tamanho):
 
 
 def deslocamento(series, cadastro, regras, processos=1, estações_por_grupo=50):
-    """A saída do deslocamento_d39.deslocamento, com 'séries' no lugar de 'diario'. Uma série movida pode ter duas linhas na mesma
-    data (⚠ do cabeçalho); as linhas ficam na ordem das datas lançadas."""
+    """A saída do deslocamento_d39.deslocamento, com 'séries' no lugar de 'diario'. As linhas ficam na ordem das datas lançadas, sem
+    data repetida ([22/12/2026] 18-A)."""
     global _DADOS
     tabela = regras['deslocamento']['tabela']
     cad = {(c['rede'], c['estação']): c for c in cadastro}
@@ -127,8 +144,9 @@ def deslocamento(series, cadastro, regras, processos=1, estações_por_grupo=50)
                 res = p.map(_julga_grupo, tarefas, chunksize=1)
     finally:
         _DADOS = None
-    tr, ma, av = {}, {}, {}
-    for (grupo, _v), (trechos, marcas, avs) in zip(tarefas, res):
+    tr, ma, av, rp = {}, {}, {}, {}
+    for (grupo, _v), (trechos, marcas, avs, repetidas) in zip(tarefas, res):
+        rp.update({(x['rede'], x['estação']): x for x in repetidas})                                  # 18-A ([22/12/2026])
         for t in trechos:
             tr.setdefault((t['rede'], t['estação']), []).append(t)
         for m in marcas:
@@ -146,11 +164,12 @@ def deslocamento(series, cadastro, regras, processos=1, estações_por_grupo=50)
                     fica &= ~dentro
                 else:
                     desl[dentro] = t['deslocamento']
-            s = _filtra(s._replace(dia=(s.dia + desl).astype(np.int32)), fica)
+            s = _sem_repetidas(_filtra(s._replace(dia=(s.dia + desl).astype(np.int32)), fica))         # 18-A ([22/12/2026])
         if len(s.dia):
             out[k] = s
     return {'séries': out, 'trechos': [t for k in alvos for t in tr.get(k, ())], 'marcas': [m for k in alvos for m in ma.get(k, ())],
-            'avisos': avisos + [a for k in alvos for a in av.get(k, ())]}
+            'avisos': avisos + [a for k in alvos for a in av.get(k, ())] + [DS.aviso_das_repetidas(rp[k]) for k in alvos if k in rp],
+            'datas_repetidas': [rp[k] for k in alvos if k in rp]}
 
 
 # ------------------------------------------------------------------------------------------------ dias que as marcas tiram

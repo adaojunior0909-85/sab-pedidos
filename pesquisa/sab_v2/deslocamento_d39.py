@@ -25,6 +25,11 @@ nada embutido. Casos DS-11 e DS-12 do teste, escritos antes.
 [22/12/2026, nota datada] Pelo "pode" do responsável de 22/12/2026 11:16:35 UTC, item (27) ("a estação guardada não serve
 de vizinha na DS-1"): RG-11 (D39 l.634), "a estação guardada não serve de vizinha de nenhuma estação da grade". A marca é
 a chave 'guardada' do cadastro (GQ-1, l.644), que o encadeamento_d39.py preenche antes desta etapa. Casos DS-13 e DS-14.
+[22/12/2026, nota datada] Pelo "pode" do responsável de 22/12/2026 23:14:11 UTC ("Código da 18-A (duas leituras de precipitação
+na mesma data depois da DS-1)"): decisão 18, 18-A (nota datada de 22/12/2026 no fim do protocolo): "quando a DS-1 (só na
+precipitação) puser duas leituras na mesma data, a data fica sem valor, com aviso e contagem por estação". Acontece na emenda de
+dois trechos com deslocamentos diferentes. Casos DS-16 a DS-28 do teste, escritos antes. A saída ganha 'datas_repetidas': uma linha
+por estação com alguma data assim ('estação', 'rede', 'datas_sem_valor', 'leituras_retiradas').
 Cada número vem do `regras` (IT-1, l.547-550): regras['deslocamento'] ('tabela' {rede: deslocamento} ou {rede:
 {'deslocamento', 'aviso'}}, [21/12/2026, depois da 1ª revisão] para as linhas com aviso do item 2 das notas, 'alternativas',
 'dias_em_comum_mínimos', 'anos_civis_mínimos', 'vizinhas_mínimas', 'sorteios', 'nível_do_ic', 'semente', 'raio_km',
@@ -60,6 +65,11 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
   ⚠ [22/12/2026] a guardada também não é vizinha de outra guardada, como no qc_d39.py (l.42); a própria guardada é corrigida
     pelas vizinhas da grade. 'guardada' None, NaN, '' ou 'nan', ou sem a chave = não guardada, sem aviso: quem confere que a
     rede guardada veio é o encadeamento.
+  ⚠ [22/12/2026] 18-A: a data com duas ou mais leituras fica numa linha só (a primeira), com o valor vazio, e não como dia ausente:
+    na PC-1 (acumulados), "sem dado" é só a ausência no arquivo (l.448), e a data tinha leitura no arquivo. Linha sem valor não é
+    leitura: se só uma das linhas da data tem valor, ela fica e as outras saem; se nenhuma tem, fica a primeira. Nunca sobram duas
+    linhas de precipitação da estação na mesma data. Conta como leitura o valor com qualquer status da ANA: o status só é julgado
+    no QC, depois. As vizinhas entram na DS-1 com a série de antes disso, e nenhuma decisão de trecho muda.
 Só a biblioteca padrão. Sem Earth Engine, sem rede, sem gravar nada. A função não muda a entrada.
 """
 import math
@@ -160,8 +170,40 @@ def deslocamento_da_rede(rede, tabela):
     return int(x['deslocamento']) if isinstance(x, dict) else int(x)
 
 
+def aviso_das_repetidas(x):
+    """O aviso da 18-A de uma linha de 'datas_repetidas' (a versão de volume usa o mesmo)."""
+    n = x['datas_sem_valor']
+    return (f'{x["rede"]}:{x["estação"]}: {n} data{"" if n == 1 else "s"} com duas ou mais leituras de precipitação depois do '
+            f'deslocamento; saem {x["leituras_retiradas"]} leituras, e a data fica sem valor (18-A)')
+
+
+def _sem_repetidas(diario):
+    """(o diário com no máximo uma linha de precipitação por estação e data, 'datas_repetidas'), pela 18-A."""
+    lidas = {}                                       # (rede, estação, data) -> leituras (linhas com valor)
+    for l in diario:
+        if l['variável'] == PRECIPITACAO:
+            c = (l['rede'], l['estação'], l['data'])
+            lidas[c] = lidas.get(c, 0) + (not _sem_dado(l['valor']))
+    fica, vistas = [], set()
+    for l in diario:
+        if l['variável'] == PRECIPITACAO:
+            c = (l['rede'], l['estação'], l['data'])
+            if c in vistas or (lidas[c] == 1 and _sem_dado(l['valor'])):
+                continue
+            vistas.add(c)
+            if lidas[c] >= 2:
+                l = dict(l, valor=None)
+        fica.append(l)
+    por_estacao = {}
+    for (rede, est, _d), n in lidas.items():
+        if n >= 2:
+            por_estacao.setdefault((rede, est), []).append(n)
+    return fica, [{'estação': k[1], 'rede': k[0], 'datas_sem_valor': len(ns), 'leituras_retiradas': sum(ns)}
+                  for k, ns in sorted(por_estacao.items(), key=lambda x: _oc1(x[0]))]
+
+
 def deslocamento(diario, cadastro, regras, alvos=None):
-    """Saída: {'diario', 'trechos', 'marcas', 'avisos'} (ver o teste para o formato).
+    """Saída: {'diario', 'trechos', 'marcas', 'avisos', 'datas_repetidas'} (ver o teste para o formato).
     [22/12/2026, item (29)] `alvos`: conjunto de (rede, estação); com ele, só essas são julgadas e saem no 'diario', e as outras
     só servem de vizinhas (a versão de volume chama por grupo). Sem ele, todas, como antes."""
     rd = regras['deslocamento']
@@ -304,4 +346,6 @@ def deslocamento(diario, cadastro, regras, alvos=None):
         if desl is None:
             continue
         saida.append(dict(l, data=l['data'] + timedelta(days=desl)))
-    return {'diario': saida, 'trechos': trechos, 'marcas': marcas, 'avisos': avisos}
+    saida, repetidas = _sem_repetidas(saida)                          # 18-A ([22/12/2026])
+    avisos += [aviso_das_repetidas(x) for x in repetidas]
+    return {'diario': saida, 'trechos': trechos, 'marcas': marcas, 'avisos': avisos, 'datas_repetidas': repetidas}
