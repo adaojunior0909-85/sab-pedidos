@@ -1286,3 +1286,14 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 4. **Não conferido:** a posição exata dos pontos dos dois produtos no Earth Engine (conferida antes da primeira leitura, como diz a decisão).
 
 **Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: controle da insolação das convencionais (BI-1)
+**Autorização do responsável** (23/12/2026, 04:33:25 UTC, 01h33 de Brasília): "Controle da insolação das convencionais no D39, opção BI-1. Decido: antes de entrar nos pares da AN-6 e na radiação solar estimada, a insolação do dia passa por dois testes, nesta ordem: (1) valor menor que 0 ou maior que a duração do dia N (FAO-56, eq. 34, na latitude da estação e na data nominal) é reprovado; (2) 20 ou mais valores iguais seguidos são reprovados, como na LR-A, pulando a falta, o valor já reprovado e o 0, que nunca é reprovado por este teste. O dia reprovado fica sem insolação: não entra em par, não gera radiação solar estimada e vai ao REPROVADOS.csv com o motivo. Vale também para a estação guardada. Se a conferência do dia da insolação (AN-6) mostrar que ela não é da data nominal, a rodada para e me mostra. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39 e registrar no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Só texto: sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto.
+
+1. **O que estava em aberto.** As convencionais medem a insolação, e a radiação solar delas é estimada por Angström calibrado contra os piranômetros das automáticas (AN-1, AN-4, AN-6, AN-8, l.584-589). O protocolo não dizia nenhum teste da insolação; hoje ela é lida crua (`leitura_d39.py`).
+2. **Literatura (conferida em 22/12).** ECA&D, documento dos algoritmos, seção 4.1 (https://cdn.knmi.nl/system/data_center_publications/files/000/067/636/original/ecad_atbd_copy1.pdf): na insolação diária, só marca valor menor que 0 ou de 24 horas ou mais. FAO-56, eq. 34: a duração do dia N é o máximo possível de sol.
+3. **Custo declarado da opção.** Não pega um valor errado mas possível, nem muitos dias seguidos de 0 por aparelho parado. As alternativas BI-2 (mais vizinhas) e BI-3 (só a faixa) estão no ESCOLHA_INSOLACAO_RS.md e não foram as escolhidas.
+
+**Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
