@@ -1262,3 +1262,15 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 4. **Leitura sem artigo conferido:** interpolar a quantidade só com as estações com precipitação.
 
 **Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: janela do dia do ERA5-Land e do CHIRPS (JD-1)
+**Autorização do responsável** (23/12/2026, 04:33:25 UTC, 01h33 de Brasília): "Janela do dia do ERA5-Land e do CHIRPS no D39, opção JD-1. Decido: na precipitação do dia D (de 10 UTC de D−1 a 10 UTC de D), o ERA5-Land é a soma das 24 horas dessa mesma janela (ECMWF/ERA5_LAND/HOURLY, total_precipitation_hourly). Como a imagem de cada hora traz a hora que termina nela, são as imagens de 11:00 UTC de D−1 até 10:00 UTC de D, inclusive. Soma negativa vira zero depois de somar as 24 horas; faltando alguma hora, o dia fica sem ERA5-Land. O CHIRPS é o do dia D−1, com D de 02/01/1981 até a data da última imagem da PS-1. Nas temperaturas máxima e mínima do ar, na umidade relativa do ar, na velocidade do vento a 2 m e na radiação solar, o ERA5-Land é o do dia D de 0 a 24 UTC (ECMWF/ERA5_LAND/DAILY_AGGR). Dia sem o produto fica sem a covariável, nunca preenchido com outro dia, e é contado no relatório. Pode, num commit só no validacoes-2, com revisão do decisor-sab antes e conferência no GitHub: gravar isto em nota datada no fim do PROTOCOLO_D39 e registrar no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Só texto: sem código, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto.
+
+1. **O que estava em aberto.** A precipitação do dia D vai de 10 UTC de D−1 a 10 UTC de D e as variáveis do ar, de 0 a 24 UTC (D39 l.385-388); o ERA5-Land é covariável da krigagem (LC-1 (v), l.603) e o satélite é o CHIRPS v2 diário do Earth Engine (PS-1, l.614). Não dizia como juntar as horas na janela nem que dia do CHIRPS usar.
+2. **Fatos dos produtos (catálogo do Earth Engine, conferido em 22/12).** O ERA5-Land horário tem a precipitação hora a hora; pelo que o catálogo descreve, a imagem de cada hora traz a hora que termina nela (dedução). O diário (DAILY_AGGR) é o total por dia em UTC. O CHIRPS só tem o total diário, em parte estimado.
+3. **Custo declarado da opção.** Cerca de 24 vezes mais imagens na soma horária; o CHIRPS fica com 10 horas de diferença em relação à janela. As alternativas JD-2 e JD-3 estão no ESCOLHA_LEITORES_ERA5_CHIRPS.md e não foram as escolhidas.
+4. **Não conferido:** o horário em que o dia do CHIRPS começa (lido como 0 a 24 UTC, sem confirmação; as páginas do CHC não foram abertas); quanto custa a soma horária de 1961 a 2025 na fila.
+
+**Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, os testes e os SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e o código. Nada aqui é o "pode gravar" do V2.
