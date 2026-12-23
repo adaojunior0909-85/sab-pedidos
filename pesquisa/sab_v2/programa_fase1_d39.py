@@ -35,12 +35,15 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
     cinco variáveis do ar; ADW com altitude na mínima; duas etapas e satélite na precipitação. Os nomes em
     regras['concorrentes'] têm de ser estes [os nomes, decidido pela recomendação];
   ⚠ um CSV ruim num ZIP do BDMEP ou das automáticas para a rodada (a leitura inteira poria o ZIP em 'não_lidos' e seguiria);
+  ⚠ [23/12/2026] as covariáveis são lidas depois das dobras, só nas estações e dias observados e só se algum candidato as
+    pede; a data da última imagem do CHIRPS é a regras['satélite']['fim'] (PS-1), sem ela a rodada para; o relatório do leitor
+    sai em r['covariaveis'] (dias sem produto e distâncias), e a fonte do Earth Engine é dada por quem chama;
   ⚠ radiação solar sem P7 e P8 até o passo (4) da OQ-1 (testes da Emenda 3 na estimada) e a conferência do dia da insolação
     (Angström, AN-6) terem código; os controles da insolação (BI-1) e os pares (angstrom_d39) ainda não estão ligados aqui;
   ⚠ a leitura das séries curtas (5-1, CT-1) é só leitura e ainda não tem código: não para a rodada;
   ⚠ o "código" do manifesto é o SHA-256 dos módulos .py do D39 (sem os testes), no lugar do commit;
   ⚠ a P1-P6 é uma parte só: se cair no meio dela, é refeita inteira.
-Só a biblioteca padrão, numpy e os módulos do D39. Sem Earth Engine e sem rede. Grava só na pasta dada.
+Só a biblioteca padrão, numpy e os módulos do D39. Sem rede por si; o Earth Engine só entra pela fonte dada (só leitura). Grava só na pasta dada.
 """
 import csv
 import fnmatch
@@ -64,6 +67,7 @@ import duas_etapas_d39 as DE
 import encadeamento_volume_d39 as V
 import gradiente_d39 as GD
 import krigagem_d39 as KR
+import leitor_covariaveis_d39 as LC
 import leitura_d39 as REF
 import leitura_volume_d39 as LV
 
@@ -168,13 +172,15 @@ def carrega(pasta, nome):
         return pickle.load(f)
 
 
-def parte(pasta, nome, chave_, fazer):
+def parte(pasta, nome, chave_, fazer, refazer=None):
     """Pula a parte que está no manifesto com a mesma chave e o SHA-256 certo; senão, faz, grava num nome temporário, depois no
     final, e acrescenta a linha. Uma parada não é gravada."""
     linha = _ultima(pasta, nome)
     if linha is not None and linha['chave'] == chave_ and _conferido(pasta, linha):
-        print(f'{nome}: já feita', flush=True)
-        return carrega(pasta, nome)
+        guardada = carrega(pasta, nome)
+        if refazer is None or not refazer(guardada):                  # [23/12/2026] refazer: o que o leitor quer ler de novo
+            print(f'{nome}: já feita', flush=True)
+            return guardada
     t = time.time()
     saida = fazer()
     if isinstance(saida, _Parada):
@@ -291,6 +297,47 @@ def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_autom
 
 
 # ------------------------------------------------------------------------------------------------ P1 a P8
+# o que é do programa e não vai para o encadeamento (a fonte do Earth Engine nem se guarda em arquivo)
+FORA_DAS_ENTRADAS = ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas', 'fonte_covariaveis',
+                     'pasta_listas_chirps')
+
+
+def _covariaveis(fase, conc, regras, fonte, pasta):
+    """[23/12/2026] ERA5-Land e CHIRPS (JD-1, LP-1) nas estações das dobras e nos dias observados de cada variável, só para
+    os candidatos que os pedem. ({variável: {nome: {estação: Serie}}}, relatório), ou _Parada."""
+    nomes = {}
+    for c in conc:
+        if c['variável'] not in SEM_CÓDIGO and c['método'] in ('krigagem', 'anomalia'):
+            nomes.setdefault(c['variável'], set()).update(n for cand in c['candidatos'] for n in cand.get('covariáveis', ())
+                                                          if n != 'altitude')
+    nomes = {v: n for v, n in nomes.items() if n}
+    if not nomes:
+        return {}, None
+    ultima = None
+    if any('CHIRPS' in n for n in nomes.values()):
+        ultima = (regras.get('satélite') or {}).get('fim')
+        if ultima is None:
+            return _Parada("covariáveis: PS-1: falta regras['satélite']['fim'], a data da última imagem do CHIRPS")
+    grupo = fase['etapas']['dobras']['grupo']
+    cad = {c['estação']: c for c in fase['cadastro']}
+    pedidos = {var: {st: s.dia for (_r, st, v), s in fase['limpo'].items() if v == var and st in grupo} for var in nomes}
+    estacoes = [(st, cad[st]['latitude'], cad[st]['longitude'])
+                for st in sorted({st for p in pedidos.values() for st in p}, key=str)]
+    try:
+        cov, rel = LC.ler(estacoes, pedidos, fonte, ultima, regras['raio_da_terra_km'],
+                          guardar=lambda nome, ch, fazer, refazer: parte(pasta, nome, ch, fazer, refazer))
+    except ValueError as e:
+        return _Parada(f'covariáveis: {e}')
+    with open(os.path.join(pasta, 'COVARIAVEIS_RELATORIO.csv'), 'w', encoding='utf-8', newline='') as f:     # JD-1 e LP-1
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(('tipo', 'produto', 'variável', 'estação', 'valor'))
+        for (produto, var), n in sorted(rel['dias_sem_produto'].items()):
+            w.writerow(('dias sem produto', produto, var, '', n))
+        for (produto, var, st), km in sorted(rel['mais_próximo'].items(), key=str):
+            w.writerow(('maior distância em km ao ponto com valor', produto, var, st, f'{km:.1f}'))
+    return cov, rel
+
+
 def _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por_grupo):
     """[23/12/2026] O teste das camadas B e C antes da escolha do método: uma rodada até as dobras com as estações B e C
     marcadas 'não_é_vizinha' (E4-A) e as métricas do camadas_metricas_d39 com o método de referência (E1-A)."""
@@ -299,7 +346,7 @@ def _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por
                 for c in leitura['cadastro']]
     entradas = {k: leitura.get(k) for k in ('séries', 'vento', 'janela_das_automáticas', 'postos_da_ANA_do_INMET')}
     entradas.update({k: v for k, v in extras.items()
-                     if k not in ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas')}, cadastro=cadastro)
+                     if k not in FORA_DAS_ENTRADAS}, cadastro=cadastro)
     clima = {(r, str(e)): c for (r, e), c in extras['climas'].items()}
 
     de_teste = set(map(tuple, ((r, str(e)) for r, e in (regras.get('estações_de_teste') or {}).get('códigos', []))))
@@ -381,7 +428,7 @@ def _camadas(leitura, extras, regras_teste=None):
 
 def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_por_grupo=50):
     """P1 a P8 a partir da leitura (cadastro, séries, vento, janela_das_automáticas) e das entradas a mais (srtm, coordenadas,
-    guardada, fichas, listas_chirps, camadas, covariaveis_estacao). Devolve {'parou_em', 'paradas', 'quadros'}."""
+    guardada, fichas, listas_chirps ou pasta_listas_chirps, camadas, covariaveis_estacao ou fonte_covariaveis). Devolve {'parou_em', 'paradas', 'quadros'}."""
     r = {'parou_em': None, 'paradas': [], 'quadros': {}}
 
     def para(onde, motivo):
@@ -390,6 +437,12 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
         print(f'PARADA em {onde}: {motivo}', flush=True)
         return r
 
+    if extras.get('pasta_listas_chirps') is not None and extras.get('listas_chirps') is None:          # LG-1
+        try:
+            listas, r['listas_chirps'] = LC.listas_do_chirps(extras['pasta_listas_chirps'])
+        except (ValueError, OSError) as e:
+            return para('listas do CHIRPS', str(e))
+        extras = dict(extras, listas_chirps=listas)
     x = _camadas(leitura, extras, regras.get('estações_de_teste'))
     if isinstance(x, _Parada) and x.testar and extras.get('climas') is not None and regras.get('concorrentes'):
         t = _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por_grupo)     # E1-A, E4-A
@@ -403,7 +456,7 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
     leitura, pelas_camadas = x
     entradas = {k: leitura.get(k) for k in ('cadastro', 'séries', 'vento', 'janela_das_automáticas',
                                             'postos_da_ANA_do_INMET')}                         # [23/12/2026] a tabela da AI-1
-    entradas.update({k: v for k, v in extras.items() if k not in ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas')})
+    entradas.update({k: v for k, v in extras.items() if k not in FORA_DAS_ENTRADAS})
     k1 = chave('P1-P6', entradas, regras, pelas_camadas)
 
     def p1_p6():
@@ -422,6 +475,11 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
     variáveis = sorted({c['variável'] for c in conc} | set(OBRIGATÓRIOS))     # a que falta inteira também é avisada
     erros = {}
     cov = extras.get('covariaveis_estacao')
+    if cov is None and extras.get('fonte_covariaveis') is not None:
+        lido = _covariaveis(fase, conc, regras, extras['fonte_covariaveis'], pasta)
+        if isinstance(lido, _Parada):
+            return para('covariáveis', lido.motivo)
+        cov, r['covariaveis'] = lido
     for var in variáveis:
         if var in SEM_CÓDIGO:
             para('P7', f'{var}: {SEM_CÓDIGO[var]}; sem validação nem decisão dela')
@@ -434,7 +492,7 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
         kr = [c for c in meus if c['método'] == 'krigagem']
         cv = None if cov is None else cov.get(var, {})                   # o ERA5-Land é o da mesma variável (LC-1 (v))
         if kr and cov is None:
-            para('P7', f'{var}: a krigagem precisa de covariaveis_estacao, e o leitor delas não existe')
+            para('P7', f'{var}: a krigagem precisa de covariaveis_estacao (ou de fonte_covariaveis nos extras)')
             continue
         vazias = sorted({n for c in kr for cand in c['candidatos'] for n in cand['covariáveis']
                          if n != 'altitude' and not any(len(s.dia) for s in cv.get(n, {}).values())})
@@ -500,7 +558,8 @@ def _escolhas_para_a_anomalia(var, meus, saídas):
 
 def rodar(lista, raiz, regras_leitura, regras, extras, pasta, processos=1, partes_bdmep=26, partes_automáticas=27):
     """P0 a P8. `extras`: srtm, coordenadas, guardada (e, quando houver, fichas, listas_chirps, camadas, covariaveis_estacao
-    {variável: {nome: {estação: Serie}}}). A camada e o clima de cada estação vêm do climas_d39 (arquivos fixados), e não de
+    {variável: {nome: {estação: Serie}}}). [23/12/2026] Sem covariaveis_estacao, 'fonte_covariaveis' (leitor_covariaveis_d39.
+    FonteEE, só leitura) as lê depois das dobras; 'pasta_listas_chirps' dá as listas global e extra, juntas. A camada e o clima de cada estação vêm do climas_d39 (arquivos fixados), e não de
     quem chama; as estações sem valor no próprio pixel saem em r['clima_fora_do_pixel'] e num CSV na pasta."""
     os.makedirs(pasta, exist_ok=True)
     leitura = p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep, partes_automáticas)

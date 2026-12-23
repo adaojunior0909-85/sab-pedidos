@@ -4,6 +4,7 @@ Sem Earth Engine, sem rede, sem dado real; grava só em pastas temporárias, apa
 Rodar: cd / && python3 -I -B <caminho>/pesquisa/sab_v2/teste_programa_fase1_d39.py"""
 import contextlib
 import copy
+from datetime import date
 import csv
 import io
 import os
@@ -403,6 +404,79 @@ def t_lista_e_chaves():
         shutil.rmtree(pasta)
 
 
+def t_leitor_ligado():
+    """[23/12/2026] O leitor do ERA5-Land e do CHIRPS e as listas do CHIRPS ligados no programa (Earth Engine de mentira)."""
+    import leitor_covariaveis_d39 as LC
+    import teste_leitor_covariaveis_d39 as TL
+    leitura, extras, _ev = leitura_e_extras()
+    extras = dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura))
+    P = 'precipitação'
+    cand = {'variável': P, 'modelo': 'exponencial', 'vizinhas': 8, 'covariáveis': ('altitude', 'ERA5-Land')}
+    regras = copy.deepcopy(TF.REGRAS)
+    regras['krigagem'] = copy.deepcopy(RG.regras()['krigagem'])
+    base = [c for c in regras['concorrentes'] if c['variável'] == P]
+    kr = lambda c: base + [{'variável': P, 'nome': 'krigagem', 'método': 'krigagem', 'candidatos': [c]}]     # noqa: E731
+    regras['concorrentes'] = kr(cand)
+    real = PG.OBRIGATÓRIOS
+    pasta, listas = tempfile.mkdtemp(prefix='fase1_'), tempfile.mkdtemp(prefix='listas_')
+    try:
+        PG.OBRIGATÓRIOS = {P: tuple(c['nome'] for c in regras['concorrentes'] if c['nome'] != 'referência')}
+        ee = TL.EE()
+        r, _t = rodar(leitura, dict(extras, fonte_covariaveis=LC.FonteEE(ee)), regras, pasta)
+        rel = os.path.join(pasta, 'COVARIAVEIS_RELATORIO.csv')
+        texto = open(rel, encoding='utf-8').read() if os.path.exists(rel) else ''
+        confere('com a fonte, o programa lê as covariáveis e sai a P8', P in r['quadros'] and len(ee.pedidos) > 0, r['paradas'])
+        confere('o relatório do leitor sai em CSV na pasta', texto.startswith('tipo,produto,variável,estação,valor'), texto)
+        d0 = min(int(x.dia[0]) for (_r2, _e, v), x in leitura['séries'].items() if v == P)
+        falta = {'ECMWF/ERA5_LAND/HOURLY': {TL.datetime.combine(date.fromordinal(d0), TL.datetime.min.time(),
+                                                                  TL.timezone.utc)}}
+        p2 = tempfile.mkdtemp(prefix='fase1_')
+        rodar(leitura, dict(extras, fonte_covariaveis=LC.FonteEE(TL.EE(faltam=falta))), regras, p2)
+        texto = open(os.path.join(p2, 'COVARIAVEIS_RELATORIO.csv'), encoding='utf-8').read()
+        confere('o CSV conta o dia sem produto, por produto e variável', f'dias sem produto,ERA5-Land,{P},,1' in texto, texto)
+        confere('sem candidato com CHIRPS, o CHIRPS não é pedido', not any('CHIRPS' in c for c, _n in ee.pedidos))
+        n, ee2 = len(manifesto(pasta)), TL.EE()
+        rodar(leitura, dict(extras, fonte_covariaveis=LC.FonteEE(ee2)), regras, pasta)
+        confere('na retomada nada é lido de novo', not ee2.pedidos and len(manifesto(pasta)) == n,
+                (len(ee2.pedidos), [x['parte'] for x in manifesto(pasta)[n:]]))
+        torto = {'ECMWF/ERA5_LAND/HOURLY': [0.1, 0, -180, 0, -0.1, 90]}
+        r, _t = rodar(leitura, dict(extras, fonte_covariaveis=LC.FonteEE(TL.EE(transform=torto))), regras,
+                      tempfile.mkdtemp(prefix='fase1_'))
+        confere('posição errada: para e mostra', P not in r['quadros'] and any('posição' in p for p in r['paradas']),
+                r['paradas'])
+        com = dict(cand, covariáveis=('altitude', 'CHIRPS'))
+        r_chirps = dict(regras, concorrentes=kr(com), satélite=dict(RG.regras()['satélite']))
+        r_chirps['satélite'].pop('fim', None)
+        ex = dict(extras, fonte_covariaveis=LC.FonteEE(TL.EE()), listas_chirps={})
+        r, _t = rodar(leitura, ex, r_chirps, tempfile.mkdtemp(prefix='fase1_'))
+        confere('CHIRPS sem a data da última imagem: para (PS-1)', P not in r['quadros']
+                and any('PS-1' in p for p in r['paradas']), r['paradas'])
+        r_chirps['satélite']['fim'] = date(2100, 1, 1)
+        ee3 = TL.EE()
+        r, _t = rodar(leitura, dict(ex, fonte_covariaveis=LC.FonteEE(ee3)), r_chirps, tempfile.mkdtemp(prefix='fase1_'))
+        confere('com a data, o CHIRPS é lido e sai a P8', P in r['quadros']
+                and any('CHIRPS' in c for c, _n in ee3.pedidos), r['paradas'])
+        with open(os.path.join(listas, 'global.stationsUsed.1981.01.csv'), 'w') as f:
+            f.write('latitude,longitude\n-10,-50\n')
+        with open(os.path.join(listas, 'extra.stationsUsed.1981.01.csv'), 'w') as f:
+            f.write('latitude,longitude\n-11,-51\n')
+        visto, fase1 = [], PG.V.fase1
+        PG.V.fase1 = lambda entradas, *a, **k: (visto.append(entradas), fase1(entradas, *a, **k))[1]
+        try:
+            r, _t = rodar(leitura, dict(extras, pasta_listas_chirps=listas), regras, tempfile.mkdtemp(prefix='fase1_'))
+        finally:
+            PG.V.fase1 = fase1
+        confere('as listas global e extra chegam juntas nas entradas', len(visto[-1]['listas_chirps']['1981-01']) == 2
+                and 'pasta_listas_chirps' not in visto[-1] and r['listas_chirps']['arquivos'] == 2, r['paradas'])
+        r, _t = rodar(leitura, dict(extras, pasta_listas_chirps=tempfile.mkdtemp()), regras,
+                      tempfile.mkdtemp(prefix='fase1_'))
+        confere('pasta sem listas: para', any('nenhuma lista' in p for p in r['paradas']), r['paradas'])
+    finally:
+        PG.OBRIGATÓRIOS = real
+        shutil.rmtree(pasta)
+        shutil.rmtree(listas)
+
+
 def t_anomalia_ligada():
     """[23/12/2026] A anomalia roda depois da krigagem e das duas etapas, com as escolhas delas (ES-1)."""
     leitura, extras, _ev = leitura_e_extras()
@@ -507,7 +581,7 @@ def t_ai1():
     confere('AI-1: a tabela da leitura chega ao encadeamento', visto == [tabela], visto)
 
 
-for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_nao_lido_derivado):
+for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_nao_lido_derivado):
     try:
         t()
     except Exception as e:  # noqa: BLE001
