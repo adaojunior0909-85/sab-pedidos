@@ -381,11 +381,12 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
             para('P7', f'{var}: falta(m) concorrente(s) do protocolo: {", ".join(falta)}; nem validação nem decisão dela')
             continue
         kr = [c for c in meus if c['método'] == 'krigagem']
+        cv = None if cov is None else cov.get(var, {})                   # o ERA5-Land é o da mesma variável (LC-1 (v))
         if kr and cov is None:
             para('P7', f'{var}: a krigagem precisa de covariaveis_estacao, e o leitor delas não existe')
             continue
         vazias = sorted({n for c in kr for cand in c['candidatos'] for n in cand['covariáveis']
-                         if n != 'altitude' and not any(len(s.dia) for s in cov.get(n, {}).values())})
+                         if n != 'altitude' and not any(len(s.dia) for s in cv.get(n, {}).values())})
         if vazias:
             para('P7', f'{var}: covariável sem dado em covariaveis_estacao: {", ".join(vazias)}; nem validação nem decisão dela')
             continue
@@ -394,7 +395,7 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
             para('P7', f"{var}: o satélite precisa de regras['decisão']['satélite'] = {ms1} (MS-1)")
             continue
         for c in meus:
-            usa_cov = cov if c['método'] == 'krigagem' else None
+            usa_cov = cv if c['método'] == 'krigagem' else None
             k7 = chave('P7', k1, c, MODOS, usa_cov)
             for modo in MODOS:
                 def p7(var=var, c=c, modo=modo, usa_cov=usa_cov):
@@ -425,7 +426,7 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
 
 def rodar(lista, raiz, regras_leitura, regras, extras, pasta, processos=1, partes_bdmep=26, partes_automáticas=27):
     """P0 a P8. `extras`: camada_da_estação, srtm, coordenadas, guardada (e, quando houver, fichas, listas_chirps, camadas,
-    covariaveis_estacao)."""
+    covariaveis_estacao {variável: {nome: {estação: Serie}}})."""
     os.makedirs(pasta, exist_ok=True)
     leitura = p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep, partes_automáticas)
     return depois_da_leitura(leitura, extras, regras, pasta, processos)

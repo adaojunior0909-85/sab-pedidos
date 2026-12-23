@@ -239,8 +239,10 @@ def t_krigagem():
     confere('variograma do mês', MES in vg and vg[MES][0] == 'exponencial', vg)
     met = metodos(rg, REF)
     met[P] = {'método': 'krigagem', 'candidato': cand}
-    s = GR.grade_do_mes(ANO, MES, series, cad, met, ALT, MASC, rg, variogramas={P: vg}, covariaveis_estacao=cov_est,
-                        covariaveis_pixel=cov_pix)
+    # [23/12/2026] o ERA5-Land é o da mesma variável (LC-1 (v)): as covariáveis vêm por variável
+    por_var_est, por_var_pix = {P: cov_est}, {P: cov_pix}
+    s = GR.grade_do_mes(ANO, MES, series, cad, met, ALT, MASC, rg, variogramas={P: vg}, covariaveis_estacao=por_var_est,
+                        covariaveis_pixel=por_var_pix)
     pior = 0.0
     for j in (0, 9, 30):
         dia = DIAS[j]
@@ -262,15 +264,18 @@ def t_krigagem():
                              [ALT[lin, col], cov_pix['ERA5-Land'][j, lin, col]], beta, vg[MES], rg)
                 pior = max(pior, abs(max(e, 0) - float(s['bandas']['pr'][j, lin, col])))
     confere('krigagem da grade igual ao krigagem_d39.preve', pior < 1e-3, pior)
-    s2 = GR.grade_do_mes(ANO, MES, series, cad, met, ALT, MASC, rg, variogramas={P: vg}, covariaveis_estacao=cov_est,
-                         covariaveis_pixel=cov_pix, lote=4)
+    s2 = GR.grade_do_mes(ANO, MES, series, cad, met, ALT, MASC, rg, variogramas={P: vg}, covariaveis_estacao=por_var_est,
+                         covariaveis_pixel=por_var_pix, lote=4)
     confere('krigagem em lotes, a mesma', np.allclose(s['bandas']['pr'], s2['bandas']['pr'], equal_nan=True, atol=1e-4))
     erro('krigagem sem a covariável no pixel é erro',
-         lambda: GR.grade_do_mes(ANO, MES, series, cad, met, ALT, MASC, rg, variogramas={P: vg}, covariaveis_estacao=cov_est),
-         'ERA5-Land')
+         lambda: GR.grade_do_mes(ANO, MES, series, cad, met, ALT, MASC, rg, variogramas={P: vg},
+                                 covariaveis_estacao=por_var_est), 'ERA5-Land')
+    erro('covariável de outra variável não serve',
+         lambda: GR.grade_do_mes(ANO, MES, series, cad, met, ALT, MASC, rg, variogramas={P: vg},
+                                 covariaveis_estacao={TX: cov_est}, covariaveis_pixel={TX: cov_pix}), 'ERA5-Land')
     erro('krigagem sem variograma é erro',
-         lambda: GR.grade_do_mes(ANO, MES, series, cad, met, ALT, MASC, rg, covariaveis_estacao=cov_est,
-                                 covariaveis_pixel=cov_pix), 'variograma')
+         lambda: GR.grade_do_mes(ANO, MES, series, cad, met, ALT, MASC, rg, covariaveis_estacao=por_var_est,
+                                 covariaveis_pixel=por_var_pix), 'variograma')
 
 
 def t_recusas():

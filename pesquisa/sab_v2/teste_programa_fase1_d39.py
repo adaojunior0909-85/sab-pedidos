@@ -338,29 +338,32 @@ def t_lista_e_chaves():
         r, _t = rodar(leitura, extras, regras, pasta)
         confere('krigagem sem as covariáveis: para antes da P7 da precipitação', any('covariaveis' in p for p in r['paradas'])
                 and not any(x['parte'].startswith('P7 precipitação') for x in manifesto(pasta)), r['paradas'])
-        for vazia in ({}, {'CHIRPS': {}}, {'ERA5-Land': {}}):
+        r, _t = rodar(leitura, dict(extras, covariaveis_estacao={'temperatura máxima do ar': cov}), regras, pasta)
+        confere('covariável de outra variável não serve à precipitação', P not in r['quadros']
+                and not any(x['parte'].startswith('P7 precipitação') for x in manifesto(pasta)), r['paradas'])
+        for vazia in ({}, {P: {'CHIRPS': {}}}, {P: {'ERA5-Land': {}}}):
             r, _t = rodar(leitura, dict(extras, covariaveis_estacao=vazia), regras, pasta)
             confere(f'covariável sem dado {vazia}: para antes da P7 da precipitação', P not in r['quadros']
                     and any(P in p and 'covariável' in p for p in r['paradas'])
                     and not any(x['parte'].startswith('P7 precipitação') for x in manifesto(pasta)), r['paradas'])
-        r, _t = rodar(leitura, dict(extras, covariaveis_estacao=cov), regras, pasta)
+        r, _t = rodar(leitura, dict(extras, covariaveis_estacao={P: cov}), regras, pasta)
         confere('com as covariáveis, P7 e P8 da precipitação', P in r['quadros'], r['paradas'])
         so_p = PG.OBRIGATÓRIOS
         PG.OBRIGATÓRIOS = dict(so_p, **{'temperatura máxima do ar': ('krigagem',)})
-        r, _t = rodar(leitura, dict(extras, covariaveis_estacao=cov), regras, pasta)
+        r, _t = rodar(leitura, dict(extras, covariaveis_estacao={P: cov}), regras, pasta)
         PG.OBRIGATÓRIOS = so_p
         confere('variável obrigatória sem nenhum concorrente nas regras também é avisada',
                 any(p.startswith('temperatura máxima do ar') and 'falta' in p for p in r['paradas']), r['paradas'])
         n = len(manifesto(pasta))
         cov2 = {'ERA5-Land': {st: s._replace(valor=s.valor * 1.5 + np.arange(len(s.valor)) % 3)
                               for st, s in cov['ERA5-Land'].items()}}
-        rodar(leitura, dict(extras, covariaveis_estacao=cov2), regras, pasta)
+        rodar(leitura, dict(extras, covariaveis_estacao={P: cov2}), regras, pasta)
         novas = [x['parte'] for x in manifesto(pasta)[n:]]
         confere('mudou a covariável: a P7 da krigagem e a P8 são refeitas', any('krigagem' in x for x in novas)
                 and any(x.startswith('P8 precipitação') for x in novas), novas)
         sat = regras['concorrentes'] + [dict(base[-1], nome='satélite')]
         PG.OBRIGATÓRIOS = {P: tuple(c['nome'] for c in sat if c['nome'] != 'referência')}
-        r, _t = rodar(leitura, dict(extras, covariaveis_estacao=cov), dict(regras, concorrentes=sat), pasta)
+        r, _t = rodar(leitura, dict(extras, covariaveis_estacao={P: cov}), dict(regras, concorrentes=sat), pasta)
         confere("satélite sem regras['decisão']['satélite'] (MS-1): a precipitação para", P not in r['quadros']
                 and any('MS-1' in p for p in r['paradas']), r['paradas'])
     finally:

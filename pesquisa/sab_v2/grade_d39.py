@@ -19,8 +19,10 @@ Regras (PROTOCOLO_D39_GRADE_PROPRIA.md):
 
 Entrada: `series` {(rede, estação, variável): compacto_d39.Serie} das estações da grade; `metodos` {variável: {'método',
 'candidato'}} para as seis; `altitude_pixel` (linhas × colunas, do altitude_pixel_d39) e `mascara` (True = pixel do Brasil).
-Na krigagem: `variogramas` {variável: variogramas_da_grade(...)}, `covariaveis_estacao` {nome: {estação: Serie}} e
-`covariaveis_pixel` {nome: (dias do mês × linhas × colunas)}, na data do dia D (JD-1 e LP-1 são do leitor).
+Na krigagem: `variogramas` {variável: variogramas_da_grade(...)}, `covariaveis_estacao` {variável: {nome: {estação: Serie}}} e
+`covariaveis_pixel` {variável: {nome: (dias do mês × linhas × colunas)}}, na data do dia D (JD-1 e LP-1 são do leitor).
+[23/12/2026] Por variável: a covariável ERA5-Land é o ERA5-Land da mesma variável (LC-1 (v), D39; LP-1).
+`variogramas_da_grade` recebe só as covariáveis da sua variável ({nome: {estação: Serie}}).
 Saída: {'ano', 'mês', 'dias', 'bandas': {nome curto: (dias × linhas × colunas), float32, NaN = sem valor}, 'contagens',
 'métodos', 'estações'}; salvar_mes grava um arquivo grade_d39_AAAA_MM.npz e devolve o SHA-256.
 
@@ -457,8 +459,9 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
                 raise ValueError(f'{var}: as duas etapas são só da precipitação (PO-1)')
             campo[curto] = _duas_etapas(est, plat, plon, palt, metodos[var]['candidato'], regras, candidatas, lote)
         elif met == 'krigagem':
-            campo[curto] = _krigagem(est, plat, plon, palt, pix, var, metodos[var]['candidato'], vg, covariaveis_estacao,
-                                     covariaveis_pixel, dias, regras, candidatas, lote)
+            campo[curto] = _krigagem(est, plat, plon, palt, pix, var, metodos[var]['candidato'], vg,
+                                     (covariaveis_estacao or {}).get(var), (covariaveis_pixel or {}).get(var), dias, regras,
+                                     candidatas, lote)
         else:
             campo[curto] = _interpola(est, plat, plon, palt, var, met, regras, candidatas, lote)
 
