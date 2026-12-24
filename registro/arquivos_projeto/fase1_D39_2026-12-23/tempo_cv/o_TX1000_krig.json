@@ -1,0 +1,29 @@
+{
+ "var": "temperatura máxima do ar",
+ "N": 1000,
+ "soltos": 0.003,
+ "metodo": "krig",
+ "estacao_dias": 8190948,
+ "gera_s": 0.9,
+ "commit": "42dda8e",
+ "monta_s": 0.3,
+ "candidatos": 8,
+ "pico_GB": 0.44,
+ "regressao_uma_dobra_s": 1.3879566192626953,
+ "variograma_prefixo_s": 1.596435546875,
+ "prefixo_dias": 1000,
+ "variograma_uma_dobra_s": 37.900976318359376,
+ "pares": 193908,
+ "preparo_dobras": 110,
+ "preparo_nucleo_h": 1.2429049586825902,
+ "amostra": 22,
+ "dentro_uma_dobra_s": 1.1889240045908929,
+ "fora_s": 0.2453390157727013,
+ "nucleo_h_por_modo": 3.370716406022675,
+ "nucleo_h_ic": [
+  2.3752586659860153,
+  4.443165594158108
+ ],
+ "nucleo_h_por_modo_pelos_dias": 3.823746666363634,
+ "relogio_s": 46.9
+}

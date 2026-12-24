@@ -1,0 +1,22 @@
+{
+ "var": "precipitação",
+ "N": 1000,
+ "soltos": 0.003,
+ "metodo": "duas",
+ "estacao_dias": 10607319,
+ "gera_s": 0.9,
+ "commit": "42dda8e",
+ "monta_s": 0.6,
+ "candidatos": 3,
+ "amostra": 51,
+ "dentro_uma_dobra_s": 0.12009703837253148,
+ "fora_s": 0.11888349839215402,
+ "nucleo_h_por_modo": 0.36662607836596356,
+ "nucleo_h_ic": [
+  0.3134955684947231,
+  0.4230966277374218
+ ],
+ "nucleo_h_por_modo_pelos_dias": 0.39249212999688415,
+ "relogio_s": 13.8,
+ "pico_GB": 0.82
+}

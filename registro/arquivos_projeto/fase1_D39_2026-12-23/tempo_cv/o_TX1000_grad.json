@@ -1,0 +1,23 @@
+{
+ "var": "temperatura máxima do ar",
+ "N": 1000,
+ "soltos": 0.003,
+ "metodo": "grad",
+ "estacao_dias": 7920622,
+ "gera_s": 0.7,
+ "commit": "42dda8e",
+ "monta_s": 0.2,
+ "candidatos": 3,
+ "regressao_uma_dobra_s": 0.7635703086853027,
+ "amostra": 96,
+ "dentro_uma_dobra_s": 0.04319129502084943,
+ "fora_s": 0.023749424843747608,
+ "nucleo_h_por_modo": 0.12657288195895608,
+ "nucleo_h_ic": [
+  0.12373145263837698,
+  0.12957067091858074
+ ],
+ "nucleo_h_por_modo_pelos_dias": 0.10933823603097469,
+ "relogio_s": 9.0,
+ "pico_GB": 0.61
+}

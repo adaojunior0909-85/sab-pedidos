@@ -784,6 +784,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | a P7 pode ser feita em pedaços por dobra, com a mesma saída (pedacos_d39.py e extras['parcela']; pela recomendação (rever)); nº 388 |
 | ver git log | 293f34d6 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | a ordem das primeiras idas à fila da fase 1, correção das notas dos nº 385, 387 e 388; nº 389 |
+| ver git log | e384117 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | passagem para a auditoria profunda: topo novo do CONTINUAR_AQUI e a pasta registro/arquivos_projeto/fase1_D39_2026-12-23; nº 390 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1178,6 +1180,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 387 | 23/12/2026 18h27 | modo automático (entrada do nº 369), ponto surgido na medição do tempo da validação cruzada | P7 da fase 1 | código, testes, nota no roteiro e registro |
 | 388 | 23/12/2026 18h27 | modo automático (entrada do nº 369), ponto surgido na medição do tempo da validação cruzada | P7 da fase 1 | código, testes, nota no roteiro e registro |
 | 389 | 23/12/2026 18h27 | modo automático (entrada do nº 369); correção de texto achada ao montar o relatório único | ordem das idas à fila | nota no roteiro e registro |
+| 390 | 23/12/2026 21h29 | "salve tudo o que foi feito no GitHub" | passagem e arquivos do canal | só texto e cópia de arquivos |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

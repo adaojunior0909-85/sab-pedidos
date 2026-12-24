@@ -1,0 +1,29 @@
+{
+ "var": "precipitação",
+ "N": 3000,
+ "soltos": 0.003,
+ "metodo": "anom",
+ "estacao_dias": 30802823,
+ "gera_s": 3.4,
+ "commit": "42dda8e",
+ "monta_s": 26.4,
+ "candidatos": 2,
+ "pico_GB": 3.55,
+ "regressao_uma_dobra_s": 4.2787065505981445,
+ "variograma_prefixo_s": 0.8615334033966064,
+ "prefixo_dias": 500,
+ "variograma_uma_dobra_s": 40.907329060077664,
+ "pares": 212875,
+ "preparo_dobras": 100,
+ "preparo_nucleo_h": 1.3740206155909431,
+ "amostra": 7,
+ "dentro_uma_dobra_s": 2.076354492285678,
+ "fora_s": 2.0228718667143375,
+ "nucleo_h_por_modo": 18.98868065797593,
+ "nucleo_h_ic": [
+  11.169888417300431,
+  27.953757568470433
+ ],
+ "nucleo_h_por_modo_pelos_dias": 30.04531220777631,
+ "relogio_s": 74.6
+}

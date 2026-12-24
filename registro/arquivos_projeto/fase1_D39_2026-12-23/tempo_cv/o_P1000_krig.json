@@ -1,0 +1,29 @@
+{
+ "var": "precipitação",
+ "N": 1000,
+ "soltos": 0.003,
+ "metodo": "krig",
+ "estacao_dias": 10346411,
+ "gera_s": 1.7,
+ "commit": "42dda8e",
+ "monta_s": 0.3,
+ "candidatos": 8,
+ "pico_GB": 0.53,
+ "regressao_uma_dobra_s": 1.5958399772644043,
+ "variograma_prefixo_s": 0.2019956111907959,
+ "prefixo_dias": 1000,
+ "variograma_uma_dobra_s": 4.7955778052806854,
+ "pares": 23221,
+ "preparo_dobras": 110,
+ "preparo_nucleo_h": 0.2440550982164012,
+ "amostra": 13,
+ "dentro_uma_dobra_s": 1.941894665153838,
+ "fora_s": 0.3820288451538545,
+ "nucleo_h_por_modo": 5.500270971303398,
+ "nucleo_h_ic": [
+  3.9426690083995966,
+  7.018852091279424
+ ],
+ "nucleo_h_por_modo_pelos_dias": 5.0508966549202166,
+ "relogio_s": 41.4
+}
