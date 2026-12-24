@@ -57,8 +57,14 @@ BACKUP_D = f'projects/{G.PROJETO}/assets/SAB_BACKUP_2026_V17D'
 # diária leva também os 15 dias de previsão GFS (V1.7) de 2026 à V1.9, toda noite, logo depois do motor (o registro de
 # 12/12 03h35: "previsão até ~27/12 segue V1.7 até o motor passar para a V1.9"). A previsão muda toda noite (rodada nova
 # do GFS; o motor refaz o dia porque o algoritmo V1.9 não é o dele), então tem coleções próprias que são renovadas:
-#   BACKUP_G = SAB_BACKUP_2026_V17G: a cópia do dia de previsão V1.7 da rodada de hoje (sobrescrita a cada rodada);
-#   DIARIA_G = SAB_SIM/<SIM>G (V19RG): a V1.9 do dia de previsão, refeita quando muda a rodada ou o ids.
+#   BACKUP_G = SAB_BACKUP_2026_V17G: a cópia do dia de previsão V1.7 como está hoje no SAB_V1 (sobrescrita toda noite);
+#   DIARIA_G = SAB_SIM/<SIM>G (V19RG): a V1.9 do dia de previsão, refeita toda noite.
+# [24/12/2026, "pode" do responsável, passo 1 das correções da auditoria de 23/12] Antes, a cópia e a V1.9 só eram
+# refeitas quando mudava a rodada do GFS ou o ids. Mas, sempre que chega dia ERA5 novo, o motor refaz os dias já passados
+# que ainda são previsão com a MESMA rodada (a 00Z do próprio dia) e outro estado do solo: a cópia da primeira noite
+# ficava velha, a troca via o dia diferente da cópia e o deixava na V1.7 (LOG do sab-motor de 18 a 24/12/2026: 6 ou 7 dias
+# por noite). Agora todo dia de previsão de 2026 que esteja em V1.7 no SAB_V1 tem a cópia e a V1.9 refeitas.
+# ⚠ A noite só usa este arquivo depois que o sab-motor (motor_05b.yml, commit fixo do sab-pedidos) for trocado.
 # Os dias ERA5 seguem como antes (BACKUP_D nunca sobrescrito). DIARIA_SEM_GFS=1 desliga a previsão.
 INCLUIR_GFS = G.SIM_NOME == 'V19R' and os.environ.get('DIARIA_SEM_GFS') != '1'
 BACKUP_G = f'projects/{G.PROJETO}/assets/SAB_BACKUP_2026_V17G'
@@ -122,27 +128,20 @@ def _rod(v):
         return None
 
 
-def plano_gfs(gfs_, rod, bkg, dg, tag):
-    """Puro (testado). gfs_: dias de previsão V1.7 de 2026 no SAB_V1; rod: {origem: rodada do dia no SAB_V1}; bkg:
-    {origem: propriedades} do BACKUP_G; dg: {id: propriedades} da DIARIA_G; tag: o ids da etapa. Devolve (copiar para
-    o BACKUP_G, apagar da DIARIA_G, exportar, parar com motivo). A previsão é renovada: cópia e V1.9 de outra rodada
-    são refeitas."""
+def plano_gfs(gfs_, rod, dg):
+    """Puro (testado). gfs_: dias de previsão V1.7 de 2026 no SAB_V1; rod: {origem: rodada do dia no SAB_V1}; dg: ids que
+    já estão na DIARIA_G. Devolve (copiar para o BACKUP_G, apagar da DIARIA_G, exportar, parar com motivo).
+    [24/12/2026] A cópia e a V1.9 de um dia em V1.7 no SAB_V1 são sempre refeitas, mesmo com a mesma rodada do GFS (o
+    motor pode ter refeito o dia com outro estado do solo sem a rodada mudar)."""
     copiar, apagar, exportar_, parar = [], [], [], []
     for o in gfs_:
-        r = _rod(rod.get(o))
-        if r is None:
+        if _rod(rod.get(o)) is None:
             parar.append((o, 'dia de previsão sem rodada_gfs_ms'))
             continue
-        b = bkg.get(o)
-        if b is None or _rod(b.get('rodada_gfs_ms')) != r or b.get('versao_algoritmo') != ALG_MOTOR:
-            copiar.append(o)
-        i = id_curto(o)
-        p = dg.get(i)
-        if p is None:
-            exportar_.append(o)
-        elif p.get('ids') != tag or _rod(p.get('rodada_gfs_ms')) != r:
-            apagar.append(i)
-            exportar_.append(o)
+        copiar.append(o)
+        if id_curto(o) in dg:
+            apagar.append(id_curto(o))
+        exportar_.append(o)
     return copiar, apagar, exportar_, parar
 
 
@@ -339,14 +338,12 @@ def rodar(ee):
         parados += parar
         ruins = {o_ for o_, _ in parar}
         itens += [(o, 'provisoria_era5', BACKUP_D, DIARIA, o in exp_) for o in novos_ if o not in ruins]
-    # 1b. [12/12] previsão GFS: cópia da rodada de hoje (sobrescreve a de outra rodada) e V1.9 refeita na DIARIA_G
+    # 1b. [12/12] previsão GFS: cópia do dia como está hoje (sobrescreve a anterior) e V1.9 refeita na DIARIA_G [24/12]
     if gfs_:
         _criar_colecao(ee, BACKUP_G)
         S.garantir(ee, DIARIA_G, 'IMAGE_COLLECTION')
         rod = {o: G.props(ee, f'{G.SAB}/{o}').get('rodada_gfs_ms') for o in gfs_}
-        bkg = {n: G.props(ee, f'{BACKUP_G}/{n}') for n in G.listar(ee, BACKUP_G)}
-        dg = {i: G.props(ee, f'{DIARIA_G}/{i}') for i in G.listar(ee, DIARIA_G)}
-        copiar_g, apagar_g, exp_g, parar_g = plano_gfs(gfs_, rod, bkg, dg, tag)
+        copiar_g, apagar_g, exp_g, parar_g = plano_gfs(gfs_, rod, set(G.listar(ee, DIARIA_G)))
         for o in copiar_g:
             ee.data.copyAsset(f'{G.SAB}/{o}', f'{BACKUP_G}/{o}', True)
         for i in apagar_g:
@@ -423,18 +420,14 @@ def sintetico():
     c, a, e, p = plano_diario(['SAB_2026_11_24'], {'SAB_2026_11_24': bk['SAB_2026_11_25']}, {}, 'v4_sem_sul')
     assert (c, a, e, p) == ([], [], ['SAB_2026_11_24'], []), (c, a, e, p)
     assert DIARIA.endswith(f'SAB_SIM/{G.SIM_NOME}D') and DIARIA != G.V18S and BACKUP_D != BACKUP_V17
-    # [12/12] previsão GFS: só V1.7 de 2026; cópia e V1.9 renovadas quando muda a rodada ou o ids
+    # [12/12] previsão GFS: só V1.7 de 2026; [24/12] cópia e V1.9 refeitas sempre, também com a mesma rodada
     g, fg = escolher_gfs(reg + [('SAB_2026_12_20', 'provisoria_gfs', 'V1.9'), ('SAB_2027_01_03', 'provisoria_gfs', 'V1.7')])
     assert g == ['SAB_2026_12_01'] and fg == ['SAB_2027_01_03'], (g, fg)
     gd = ['SAB_2026_12_13', 'SAB_2026_12_14', 'SAB_2026_12_15', 'SAB_2026_12_16']
     rod = {'SAB_2026_12_13': 100, 'SAB_2026_12_14': 200.0, 'SAB_2026_12_15': 200, 'SAB_2026_12_16': None}
-    bkg = {'SAB_2026_12_13': {'rodada_gfs_ms': 100, 'versao_algoritmo': 'V1.7'},     # mesma rodada: não copia
-           'SAB_2026_12_14': {'rodada_gfs_ms': 100, 'versao_algoritmo': 'V1.7'}}     # rodada velha: copia de novo
-    dg = {'26_12_13': {'ids': 'v4_sem_sul', 'rodada_gfs_ms': 100},                   # pronto: não refaz
-          '26_12_14': {'ids': 'v4_sem_sul', 'rodada_gfs_ms': 100}}                   # rodada velha: apaga e refaz
-    c, a, e, p = plano_gfs(gd, rod, bkg, dg, 'v4_sem_sul')
-    assert c == ['SAB_2026_12_14', 'SAB_2026_12_15'], c
-    assert a == ['26_12_14'] and e == ['SAB_2026_12_14', 'SAB_2026_12_15'], (a, e)
+    c, a, e, p = plano_gfs(gd, rod, {'26_12_13', '26_12_14', '26_12_01'})
+    assert c == e == ['SAB_2026_12_13', 'SAB_2026_12_14', 'SAB_2026_12_15'], (c, e)
+    assert a == ['26_12_13', '26_12_14'], a                                          # só o que existe e vai ser refeito
     assert [o for o, _ in p] == ['SAB_2026_12_16'], p
     assert DIARIA_G.endswith(f'SAB_SIM/{G.SIM_NOME}G') and DIARIA_G != DIARIA and BACKUP_G not in (BACKUP_D, BACKUP_V17)
     # [11/12, revisão do decisor-sab] nenhuma função definida duas vezes (a segunda apagaria a primeira em silêncio)
@@ -447,8 +440,8 @@ def sintetico():
     nomes = [n.name for n in ast.parse(open(os.path.abspath(__file__)).read()).body if isinstance(n, ast.FunctionDef)]
     assert len(nomes) == len(set(nomes)), sorted({n for n in nomes if nomes.count(n) > 1})
     print('✅ teste sintético da V1.8 diária: ok (escolhe só os provisórios ERA5 V1.7 de 2026; nomes dos dias; '
-          'coleção e cópia próprias da diária, sem reaproveitar o congelamento; previsão GFS de 2026 renovada a cada '
-          'rodada)', flush=True)
+          'coleção e cópia próprias da diária, sem reaproveitar o congelamento; previsão GFS de 2026 refeita toda '
+          'noite)', flush=True)
 
 
 if __name__ == '__main__':
