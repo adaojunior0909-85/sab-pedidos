@@ -778,6 +778,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | as listas do CHIRPS não são publicadas: a rodada recebe as marcas prontas (LP-N), pela recomendação (rever); notas, código e célula do Colab; nº 385 |
 | ver git log | 68f274cb | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | a escolha dos candidatos da P7 é feita uma vez só na krigagem, no satélite e na anomalia, com a mesma saída (pela recomendação (rever)); nº 386 |
+| ver git log | b9129616 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | a parada da P7 é por variável, e as normais são contadas antes de qualquer erro (pela recomendação (rever)); a NA-1 não muda; nº 387 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1169,6 +1171,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 384 | 23/12/2026 16h53 e 18h27 | ponto i) da lista de decisões ("O CSV de altitude do SRTM inclui postos do BR-DWGD") e o modo automático (entrada do nº 369) | ponto i) | nota no FONTES.md, código, teste e registro |
 | 385 | 23/12/2026 16h53 e 18h27 | ponto j) da lista de decisões (listas de estações do CHIRPS na fila) e o modo automático (entrada do nº 369) | ponto j) | notas no PROTOCOLO_D39 e no FONTES.md, código, célula, testes e registro |
 | 386 | 23/12/2026 18h27 | modo automático (entrada do nº 369), ponto surgido na medição do tempo da validação cruzada | P7 da fase 1 | código, testes, nota no roteiro e registro |
+| 387 | 23/12/2026 18h27 | modo automático (entrada do nº 369), ponto surgido na medição do tempo da validação cruzada | P7 da fase 1 | código, testes, nota no roteiro e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

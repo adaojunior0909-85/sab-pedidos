@@ -62,6 +62,7 @@ import os
 import pickle
 import resource
 import time
+import traceback
 import zipfile
 from datetime import datetime, timezone
 
@@ -316,7 +317,7 @@ def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_autom
 # ------------------------------------------------------------------------------------------------ P1 a P8
 # o que é do programa e não vai para o encadeamento (a fonte do Earth Engine nem se guarda em arquivo)
 FORA_DAS_ENTRADAS = ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas', 'fonte_covariaveis',
-                     'pasta_listas_chirps', 'camada_no_teste', 'grade', 'quadro', 'arquivo_srtm', 'arquivo_marcas_chirps')
+                     'pasta_listas_chirps', 'camada_no_teste', 'grade', 'quadro', 'arquivo_srtm', 'arquivo_marcas_chirps', 'até')
 
 
 def _covariaveis(fase, conc, regras, fonte, pasta):
@@ -454,6 +455,37 @@ def _ja_feita():
     raise ValueError('uma parte da P7 que devia estar pronta não está')
 
 
+def _conta_normais(fase, pasta):
+    """[23/12/2026] NORMAIS_CONTAGEM.csv, antes de qualquer erro da P7: em cada variável, região e mês, as estações das dobras com normal e as que
+    ficam fora pela NA-1, pela MD-1 ou por não ter dado no período da normal."""
+    grupo = fase['etapas']['dobras']['grupo']
+    regiao = {c['estação']: c.get('região') or '' for c in fase['cadastro']}
+    caso = {(x['variável'], x['estação'], x['mês']): 'com_normal' for x in fase['etapas']['normais']['normais']}
+    caso.update({(x['variável'], x['estação'], x['mês']): 'fora_' + x['motivo'][:4] for x in fase['etapas']['normais']['fora']})
+    conta = {}
+    for est, var in sorted({(k[1], k[2]) for k in fase['limpo'] if k[1] in grupo}, key=str):
+        for mes in range(1, 13):
+            x = conta.setdefault((var, regiao[est], mes), {'com_normal': 0, 'fora_NA-1': 0, 'fora_MD-1': 0, 'sem_dado_no_período': 0})
+            x[caso.get((var, est, mes), 'sem_dado_no_período')] += 1
+    with open(os.path.join(pasta, 'NORMAIS_CONTAGEM.csv'), 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(('variável', 'região', 'mês', 'estações', 'com_normal', 'fora_NA-1', 'fora_MD-1', 'sem_dado_no_período'))
+        for k, x in sorted(conta.items()):
+            w.writerow((*k, sum(x.values()), *x.values()))
+
+
+COLUNAS_P7 = ('variável', 'concorrente', 'modo', 'dias_com_medida', 'previstos', 'sem_previsão', 'limitados')
+
+
+def _conta_p7(fase, var, nome, modo, saida):
+    """[23/12/2026] Dias com medida nas estações das dobras, previstos e sem previsão, de um concorrente num modo."""
+    grupo = fase['etapas']['dobras']['grupo']
+    dias = sum(int((~np.isnan(s.valor)).sum()) for (_r, est, v), s in fase['limpo'].items() if v == var and est in grupo)
+    n = len(saida['erros'])
+    return {'variável': var, 'concorrente': nome, 'modo': modo, 'dias_com_medida': dias, 'previstos': n, 'sem_previsão': dias - n,
+            'limitados': (saida.get('contagens') or {}).get('limitados', '')}
+
+
 def _p7(fase, c, regras, cov, params, modo, processos, **mais):
     """A validação cruzada do concorrente `c` num modo; so_dentro e escolha, só na krigagem e na anomalia."""
     a = (fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], c['variável'], c['nome'])
@@ -482,6 +514,8 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
         print(f'PARADA em {onde}: {motivo}', flush=True)
         return r
 
+    if extras.get('até') not in (None, 'normais'):
+        return para('entradas', f"extras['até'] só aceita 'normais' (veio {extras['até']!r})")
     if extras.get('pasta_listas_chirps') is not None and extras.get('listas_chirps') is None:          # LG-1
         try:
             listas, r['listas_chirps'] = LC.listas_do_chirps(extras['pasta_listas_chirps'])
@@ -550,11 +584,14 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
     if isinstance(fase, _Parada):
         return para('P1-P6', fase.motivo)
 
+    _conta_normais(fase, pasta)
+    if extras.get('até') == 'normais':                              # [23/12/2026] a primeira ida à fila: a contagem antes de qualquer erro
+        return para('normais', "a rodada para depois do NORMAIS_CONTAGEM.csv (extras['até'] = 'normais'); nada da P7 foi calculado")
     conc = regras.get('concorrentes')
     if not conc:
         return para('P7', "faltam as listas de concorrentes (regras['concorrentes'])")
     variáveis = sorted({c['variável'] for c in conc} | set(OBRIGATÓRIOS))     # a que falta inteira também é avisada
-    erros, na_grade, partes_p7 = {}, {}, {}
+    erros, na_grade, partes_p7, contagens = {}, {}, {}, []
     cov = extras.get('covariaveis_estacao')
     if cov is None and extras.get('fonte_covariaveis') is not None:
         lido = _covariaveis(fase, conc, regras, extras['fonte_covariaveis'], pasta)
@@ -589,32 +626,43 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
             para('P7', f"{var}: o satélite precisa de regras['decisão']['satélite'] = {ms1} (MS-1)")
             continue
         saídas_blocos, feitos = {}, []
-        for c in sorted(meus, key=lambda c: c['método'] == 'anomalia'):        # a anomalia usa as escolhas dos outros (ES-1)
-            params = None
-            if c['método'] == 'anomalia':
-                usados = _escolhas_para_a_anomalia(var, meus, saídas_blocos)
-                params = AN.parametros(fase['etapas']['dobras'], var, **usados)
-            usa_cov = cv if c['método'] in ('krigagem', 'anomalia') else None
-            k7 = chave('P7', k1, c, MODOS, usa_cov, *([params] if params else []))
-            escolha = None
-            if c['método'] in ESCOLHA_À_PARTE and len(c['candidatos']) > 1:              # [23/12/2026] a escolha não usa o modo: uma vez só
-                escolha = parte(pasta, f'P7 {var} {c["nome"]} escolha', chave(k7, 'escolha'),
-                                lambda: _p7(fase, c, regras, usa_cov, params, 'blocos', processos, so_dentro=True))
-            for modo in MODOS:
-                def p7(modo=modo):
-                    return _p7(fase, c, regras, usa_cov, params, modo, processos, **({'escolha': escolha} if escolha else {}))
-                nome = f'P7 {var} {c["nome"]} {modo}'
-                partes_p7[(var, c['nome'], modo)] = (nome, chave(k7, modo))
-                saida = parte(pasta, nome, chave(k7, modo), p7)
-                if modo == 'blocos':
-                    saídas_blocos[c['nome']] = saida
-                    na_grade[(var, c['nome'])] = {'nome': c['nome'], 'método': c['método'],
-                                                  'candidato': dict(c['candidatos'][saida['candidato_da_grade']],
-                                                                    **(params or {}).get(None, {}))}      # ES-1: a da grade
-                    feitos.append((c['nome'], saida['erros'], k7))
+        try:
+            for c in sorted(meus, key=lambda c: c['método'] == 'anomalia'):        # a anomalia usa as escolhas dos outros (ES-1)
+                params = None
+                if c['método'] == 'anomalia':
+                    usados = _escolhas_para_a_anomalia(var, meus, saídas_blocos)
+                    params = AN.parametros(fase['etapas']['dobras'], var, **usados)
+                usa_cov = cv if c['método'] in ('krigagem', 'anomalia') else None
+                k7 = chave('P7', k1, c, MODOS, usa_cov, *([params] if params else []))
+                escolha = None
+                if c['método'] in ESCOLHA_À_PARTE and len(c['candidatos']) > 1:              # [23/12/2026] a escolha não usa o modo: uma vez só
+                    escolha = parte(pasta, f'P7 {var} {c["nome"]} escolha', chave(k7, 'escolha'),
+                                    lambda: _p7(fase, c, regras, usa_cov, params, 'blocos', processos, so_dentro=True))
+                for modo in MODOS:
+                    def p7(modo=modo):
+                        return _p7(fase, c, regras, usa_cov, params, modo, processos, **({'escolha': escolha} if escolha else {}))
+                    nome = f'P7 {var} {c["nome"]} {modo}'
+                    partes_p7[(var, c['nome'], modo)] = (nome, chave(k7, modo))
+                    saida = parte(pasta, nome, chave(k7, modo), p7)
+                    contagens.append(_conta_p7(fase, var, c['nome'], modo, saida))
+                    if modo == 'blocos':
+                        saídas_blocos[c['nome']] = saida
+                        na_grade[(var, c['nome'])] = {'nome': c['nome'], 'método': c['método'],
+                                                      'candidato': dict(c['candidatos'][saida['candidato_da_grade']],
+                                                                        **(params or {}).get(None, {}))}      # ES-1: a da grade
+                        feitos.append((c['nome'], saida['erros'], k7))
+        except ValueError as e:                                      # [23/12/2026] a variável para, sem decisão; as outras seguem
+            traceback.print_exc()                                    # no registro da rodada: diz se é parada legítima ou erro do programa
+            para('P7', f'{var}: {c["nome"]}: {e}; sem decisão dela')
+            continue
         if feitos:                                                   # na ordem das regras, como a anomalia não mudasse
             ordem = [c['nome'] for c in meus]
             erros[var] = sorted(feitos, key=lambda x: ordem.index(x[0]))
+
+    with open(os.path.join(pasta, 'CONTAGENS_P7.csv'), 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, COLUNAS_P7, lineterminator='\n')
+        w.writeheader()
+        w.writerows(contagens)
 
     for var in variáveis:
         if var not in erros:                                                   # parou antes da P7

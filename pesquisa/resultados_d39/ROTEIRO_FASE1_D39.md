@@ -98,3 +98,14 @@ Regras comuns: cada parte lê só arquivos conferidos por SHA-256; grava num nom
 Autorização: modo automático do responsável (23/12/2026, 21:27:51 UTC, 18h27 de Brasília; texto inteiro no registro/SAB_V2_DECISOES.md, nº 369). Só a execução muda; nenhuma regra, número ou margem do protocolo muda. A validação de dentro (VA-1, RC-1 e RB-1) não usa o modo da validação de fora. Na krigagem, no satélite e na anomalia, que levam quase todo o tempo, ela é feita numa parte própria ("P7 … escolha"), e os dois modos ("blocos" e "uma estação") usam a mesma. Nos outros concorrentes segue como estava, com a escolha repetida em cada modo. Nos testes sintéticos, a escolha e os erros dos dois modos são os mesmos de antes, número por número.
 
 Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. Rodar na fila pede "pode" próprio. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: na P7, a parada é por variável, e as normais são contadas antes, decidido pela recomendação (rever)
+
+Autorização: modo automático do responsável (23/12/2026, 21:27:51 UTC, 18h27 de Brasília; texto inteiro no registro/SAB_V2_DECISOES.md, nº 369). Nenhuma regra, número ou margem do protocolo muda.
+
+1. **Parada por variável.** Se um concorrente obrigatório não puder ser calculado, a variável dele para, sem decisão, e as outras seguem. Antes, o programa inteiro parava. Tirar um concorrente continua pedindo emenda do responsável.
+2. **Contagem das normais, antes de qualquer erro da P7.** O NORMAIS_CONTAGEM.csv diz, por variável, região e mês, quantas estações das dobras têm normal e quantas ficam fora pela NA-1, pela MD-1 ou por não ter dado no período da normal. Com extras['até'] = 'normais', a rodada para depois dele. A primeira ida à fila para ali, para o responsável ver a contagem.
+3. **Contagem dos dias da P7.** O CONTAGENS_P7.csv diz, por variável, concorrente e modo, os dias com medida, os previstos e os sem previsão. ⚠ A comparação usa só os dias em comum (AL-1): se a anomalia da precipitação ficar sem previsão em muitos dias de precipitação, ela é comparada quase só nos dias secos, e é este arquivo que mostra.
+4. **A NA-1 e a MD-1 não mudam.** Mudar a regra dos meses completos é decisão de método, do responsável, por emenda, antes de ver qualquer erro da P7 na precipitação. ⚠ O teste das camadas B e C (E1-A) roda antes desta contagem e mostra erros da referência na precipitação, por fonte; nenhum é da anomalia.
+
+Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. Rodar na fila pede "pode" próprio. Nada aqui é o "pode gravar" do V2.

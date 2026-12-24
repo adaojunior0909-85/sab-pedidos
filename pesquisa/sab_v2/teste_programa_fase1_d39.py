@@ -453,6 +453,79 @@ def t_escolha_uma_vez():
         shutil.rmtree(pasta)
 
 
+def t_parada_e_contagens():
+    """[23/12/2026] Um concorrente que não pode ser calculado para a variável dele, sem decisão, e as outras seguem; as normais são contadas antes
+    da P7, e os dias previstos e sem previsão saem num CSV."""
+    P = 'precipitação'
+    leitura, extras, _ev = leitura_e_extras()
+    extras = dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura))
+    obrig = {v: tuple(c['nome'] for c in TF.REGRAS['concorrentes'] if c['variável'] == v and c['nome'] != 'referência')
+             for v in {c['variável'] for c in TF.REGRAS['concorrentes']}}
+    real, vc = PG.OBRIGATÓRIOS, PG.CV.validacao_cruzada
+    pasta, outra, so_normais = (tempfile.mkdtemp(prefix='fase1_') for _ in range(3))
+
+    def le(pasta, nome):
+        with open(os.path.join(pasta, nome), encoding='utf-8') as f:
+            return list(csv.DictReader(f))
+    try:
+        PG.OBRIGATÓRIOS = obrig
+        certo, _t = rodar(leitura, extras, TF.REGRAS, pasta)
+        fase = PG.carrega(pasta, 'P1-P6')
+        grupo = fase['etapas']['dobras']['grupo']
+        n = le(pasta, 'NORMAIS_CONTAGEM.csv')
+        tem = {}
+        for x in fase['etapas']['normais']['normais']:
+            tem[(x['variável'], x['mês'])] = tem.get((x['variável'], x['mês']), 0) + 1
+        com_serie = {v: len({k[1] for k in fase['limpo'] if k[2] == v and k[1] in grupo}) for v in {k[2] for k in fase['limpo']}}
+        soma = lambda v, m, c: sum(int(x[c]) for x in n if x['variável'] == v and int(x['mês']) == m)                                            # noqa: E731
+        confere('normais: por variável, região e mês, e cada estação da grade numa coluna só', len(n) > 12 and all(
+            soma(v, m, 'estações') == com_serie[v] == sum(soma(v, m, c) for c in ('com_normal', 'fora_NA-1', 'fora_MD-1', 'sem_dado_no_período')) and
+            soma(v, m, 'com_normal') == tem.get((v, m), 0) for v in com_serie for m in range(1, 13)), n[:3])
+        mini = tempfile.mkdtemp(prefix='fase1_')                             # região e motivo, em que a rede acima não varia
+        PG._conta_normais({'etapas': {'dobras': {'grupo': {'a': 0, 'b': 1, 'c': 2}}, 'normais': {
+            'normais': [{'variável': P, 'estação': 'a', 'mês': 1}],
+            'fora': [{'variável': P, 'estação': 'b', 'mês': 1, 'motivo': 'NA-1: x'}, {'variável': P, 'estação': 'c', 'mês': 1, 'motivo': 'MD-1: x'}]}},
+            'cadastro': [{'estação': e, 'região': r} for e, r in (('a', 'Sul'), ('b', 'Sul'), ('c', 'Norte'))],
+            'limpo': {('R', e, P): None for e in 'abcd'}}, mini)
+        m = [tuple(x.values()) for x in le(mini, 'NORMAIS_CONTAGEM.csv') if x['mês'] in ('1', '2')]
+        shutil.rmtree(mini)
+        confere('normais: a região e o motivo de cada estação, e só as das dobras', m == [
+            (P, 'Norte', '1', '1', '0', '0', '1', '0'), (P, 'Norte', '2', '1', '0', '0', '0', '1'),
+            (P, 'Sul', '1', '2', '1', '1', '0', '0'), (P, 'Sul', '2', '2', '0', '0', '0', '2')], m)
+        c = le(pasta, 'CONTAGENS_P7.csv')
+        ok = len(c) == len(TF.REGRAS['concorrentes']) * 2
+        for x in c:
+            sai = PG.carrega(pasta, f"P7 {x['variável']} {x['concorrente']} {x['modo']}")
+            dias = sum(int((~np.isnan(s.valor)).sum()) for k, s in fase['limpo'].items() if k[2] == x['variável'] and k[1] in grupo)
+            ok &= int(x['previstos']) == len(sai['erros']) and int(x['dias_com_medida']) == dias == int(x['previstos']) + int(x['sem_previsão'])
+        confere('P7: dias previstos e sem previsão, por concorrente e modo', ok, c[:2])
+
+        def falha(series, cad, dob, var, nome, *a, **k):
+            if var == P and nome != 'referência':
+                raise ValueError('sem normal nas vizinhas')
+            return vc(series, cad, dob, var, nome, *a, **k)
+        PG.CV.validacao_cruzada = falha
+        r, _t = rodar(leitura, extras, TF.REGRAS, outra)
+        PG.CV.validacao_cruzada = vc
+        quem = [x['nome'] for x in TF.REGRAS['concorrentes'] if x['variável'] == P and x['nome'] != 'referência'][0]
+        confere('a variável do concorrente que parou fica sem decisão, com o motivo', P not in r['quadros'] and P not in r['escolhidos'] and r['parou_em'] == 'P7' and
+                r['paradas'] == [f'{P}: {quem}: sem normal nas vizinhas; sem decisão dela'], r['paradas'])
+        confere('e as outras seguem, iguais', len(r['quadros']) > 0 and {k: repr(v) for k, v in r['quadros'].items()} ==
+                {k: repr(v) for k, v in certo['quadros'].items() if k != P}, set(r['quadros']) ^ set(certo['quadros']))
+        r, _t = rodar(leitura, dict(extras, até='normais'), TF.REGRAS, so_normais)
+        confere('até as normais: para antes da P7, com a contagem gravada', r['parou_em'] == 'normais' and not any(x['parte'].startswith('P7') for x in manifesto(so_normais))
+                and le(so_normais, 'NORMAIS_CONTAGEM.csv') == n, r['paradas'])
+        antes = len(manifesto(so_normais))
+        rodar(leitura, extras, TF.REGRAS, so_normais)
+        confere('e a rodada seguinte aproveita a P1-P6', 'P1-P6' not in [x['parte'] for x in manifesto(so_normais)[antes:]])
+        r, _t = rodar(leitura, dict(extras, até='P7'), TF.REGRAS, so_normais)
+        confere('outro lugar de parada: erro', r['parou_em'] == 'entradas' and "'normais'" in r['paradas'][0], r['paradas'])
+    finally:
+        PG.OBRIGATÓRIOS, PG.CV.validacao_cruzada = real, vc
+        for x in (pasta, outra, so_normais):
+            shutil.rmtree(x)
+
+
 def t_leitor_ligado():
     """[23/12/2026] O leitor do ERA5-Land e do CHIRPS e as listas do CHIRPS ligados no programa (Earth Engine de mentira)."""
     import leitor_covariaveis_d39 as LC
@@ -927,7 +1000,7 @@ def t_ai1():
     confere('AI-1: a tabela da leitura chega ao encadeamento', visto == [tabela], visto)
 
 
-for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_escolha_uma_vez, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_quadro_no_programa, t_sem_status_no_programa, t_srtm_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
+for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_escolha_uma_vez, t_parada_e_contagens, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_quadro_no_programa, t_sem_status_no_programa, t_srtm_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
     try:
         t()
     except Exception as e:  # noqa: BLE001
