@@ -846,6 +846,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | dados e registro | nº 419: publicado o ALTITUDE_SRTM_cadastro.csv, só com as 22.922 estações do cadastro, e registro |
 | ver git log | 8f907855 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 420: a malha de estados do IBGE (BR_UF_2024.zip) chegou antes da primeira ida; SHA-256 no FONTES.md |
+| ver git log | 619276b0 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | fila | nº 421: PEDIDO.json da ida "cadastro" (primeira ida da fase 1 com dado real) |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1271,6 +1273,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 418 | 24/12/2026 09h29 | "Quando acabar tudo isso atualize de forma completa todo o GitHub assim fica registrado para não ficar duplicados pendências" | nenhuma | CONTINUAR_AQUI, FONTES_E_DOWNLOADS §8, TAREFAS_AGENDADAS, FALTA_SAB_V2, ANDAMENTO, diário e registro |
 | 419 | 24/12/2026 14h34 | "Pode, num commit só no validacoes-2, com conferência no GitHub: publicar em pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv as altitudes do SRTM só das 22.922 estações do cadastro, sem nenhuma linha do BR-DWGD, com SHA-256 76874e39293ca1503851a58089fb630a2c41c99d8865a561b1ef5ec3432605a0, e registrar no FONTES, no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Sem fila, sem Earth Engine, nada na main. Não é o meu "pode gravar" do V2." | AL-F (nº 384) | ALTITUDE_SRTM_cadastro.csv, FONTES.md §11, registro |
 | 420 | 24/12/2026 14h56 | "Trouxe a malha de estados do IBGE (BR_UF_2024.zip) antes da primeira ida. Pode, só texto, num commit só no validacoes-2, com conferência no GitHub: conferir o arquivo, registrar o SHA-256 dele no FONTES.md e anotar que ele chegou antes da primeira ida com dado real, como diz a RX-1 (nº 412). Sem fila, sem Earth Engine, nada na main. Não é o meu "pode gravar" do V2." | RX-1 (nº 412) | FONTES.md §7, CONTINUAR_AQUI, registro |
+| 421 | 24/12/2026 14h59 | "Pode disparar a primeira ida da fase 1 do D39, uma vez só, no validacoes-2: gravar o pesquisa/fase1_d39/PEDIDO.json com a ida "cadastro" e o SHA-256 do código revisado. Ela lê e confere os dados reais das estações e para no cadastro. Publica só os resumos, por 90 dias, entre eles o cadastro das estações de precipitação, e nenhuma série de estação. Até 5 horas na máquina do GitHub, sem custo, sem Earth Engine. A malha de estados do IBGE já está registrada. No fim, me mostrar o resultado, o tempo e a memória, e o passo a passo da célula do Colab. Se falhar, parar e me mostrar. Não vale para as outras idas. Não é o meu "pode gravar" do V2." | nº 384, 389, 414 | pesquisa/fase1_d39/PEDIDO.json e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

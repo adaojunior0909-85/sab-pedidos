@@ -1,0 +1,11 @@
+{
+ "ida": "cadastro",
+ "pode": "Pode disparar a primeira ida da fase 1 do D39, uma vez só, no validacoes-2: gravar o pesquisa/fase1_d39/PEDIDO.json com a ida \"cadastro\" e o SHA-256 do código revisado. Ela lê e confere os dados reais das estações e para no cadastro. Publica só os resumos, por 90 dias, entre eles o cadastro das estações de precipitação, e nenhuma série de estação. Até 5 horas na máquina do GitHub, sem custo, sem Earth Engine. A malha de estados do IBGE já está registrada. No fim, me mostrar o resultado, o tempo e a memória, e o passo a passo da célula do Colab. Se falhar, parar e me mostrar. Não vale para as outras idas. Não é o meu \"pode gravar\" do V2. (24/12/2026, 17:59:24 UTC)",
+ "codigo_sha256": "5ac5f950df74f3b0638339f3895862ecf4448e23066e51ed4e48db479419f3dd",
+ "srtm": {
+  "arquivo": "pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv",
+  "sha256": "76874e39293ca1503851a58089fb630a2c41c99d8865a561b1ef5ec3432605a0"
+ },
+ "marcas": null,
+ "continua_da_rodada": null
+}
