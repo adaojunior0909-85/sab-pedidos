@@ -221,8 +221,10 @@ def laco_la3_oraculo(series, confirma, fim):
             alguma = {s for u in ciclo for s in u}
             sempre = {s for s in alguma if all(s in u and u[s] == ciclo[0].get(s) for u in ciclo)}
             return {s: ciclo[0][s] for s in sempre}, alguma - sempre
-    fim.append('10 voltas')
-    return {}, set(voltas[-1][1])
+    fim.append('10 voltas')                       # [24/12/2026] C1: as voltas 7, 8, 9 e 10, estação por estação
+    quatro = [voltas[n][1] for n in (6, 7, 8, 9)]
+    saem = {s: u for s, u in quatro[0].items() if all(q.get(s) == u for q in quatro[1:])}
+    return saem, {s for q in quatro for s in q} - set(saem)
 
 
 def carrega_oraculo(tmp, ref_caminho, com_laco):

@@ -169,6 +169,7 @@ REGRAS = {
         'alfa': 0.01, 'concordância_pettitt_snht_meses': 12, 'meses_válidos_mínimos_de_cada_lado': 72,
         'níveis_da_segmentação': 3, 'r1_mínimo': 0.0, 'r1_máximo': 0.95, 'n_efetivo_mínimo': 3,
         'expoente_do_pettitt': 2.0, 'simulações_do_snht': 1000, 'confirmação_meses': 12, 'vizinhas_máximo': 5,
+        'voltas_finais': 4,                                                 # [24/12/2026] C1
     },
     'semente': SEMENTE_TESTE,                                               # SÓ DE TESTE (ver acima)
     'bootstrap_sorteios': 2000,                                             # PP1 e DS-1 (não usados nos casos)
@@ -936,7 +937,8 @@ def testa_laco():
     e = lambda *ks: frozenset((k[0], k[1]) for k in ks)                                     # noqa: E731
 
     def roda(regra, ks=(X, Y)):
-        return _laco_homogeneidade(list(ks), lambda k, excl: regra.get(frozenset(excl), {}).get(k, []))
+        return _laco_homogeneidade(list(ks), lambda k, excl: regra.get(frozenset(excl), {}).get(k, []),
+                                   REGRAS['homogeneidade']['voltas_finais'])
     casos = [
         ('estável: nada muda', roda({e(): {X: [5]}, e(X): {X: [5]}}), ({X: 5}, [])),
         ('nenhuma quebra', roda({}), ({}, [])),
@@ -952,8 +954,37 @@ def testa_laco():
     ]
     nomes = [('R', f'S{i:02d}', 'v') for i in range(12)]
     cresce = {e(*nomes[:n]): {k: [n] for k in nomes[:n + 1]} for n in range(12)}
-    casos.append(('10 voltas sem repetir nem parar: a última não perde dia, leva aviso', roda(cresce, nomes),
+    casos.append(('10 voltas sem repetir nem parar, datas que mudam: ninguém perde dia, aviso', roda(cresce, nomes),
                   ({}, nomes[:10])))
+    # [24/12/2026] C1 (nota datada de 24/12/2026): fim das 10 voltas, estação por estação, pelas 4 últimas (7ª a 10ª)
+    fim = ('R', 'T', 'v')
+
+    def dez(quebras):
+        """A lista cresce em todas as voltas (nunca repete); `quebras`: {volta: meses} da estação T, que entra na lista."""
+        regra, excl = {}, frozenset()
+        for volta in range(1, 11):
+            regra[excl] = {k: [30 + i] for i, k in enumerate(nomes[:volta])}
+            if volta in quebras:
+                regra[excl][fim] = quebras[volta]
+            excl = e(*regra[excl])
+        reprova, avisa = roda(regra, nomes + [fim])
+        return reprova.get(fim), fim in avisa
+    todas = range(1, 11)
+    for nome, quebras, esperado in (
+            ('a mesma data nas 4 últimas', {v: [9] for v in range(7, 11)}, (9, False)),
+            ('a mesma última quebra, com outra antes só numa volta', {**{v: [9] for v in todas}, 8: [3, 9]}, (9, False)),
+            ('outra data antes das 4 últimas não conta', {v: [5 if v < 7 else 9] for v in todas}, (9, False)),
+            ('data diferente numa das 4 últimas', {v: [5 if v == 7 else 9] for v in todas}, (None, True)),
+            ('só em 3 das 4 últimas, inclusive a 10ª', {8: [9], 9: [9], 10: [9]}, (None, True)),
+            ('só na 7ª', {7: [9]}, (None, True)),
+            ('em todas menos na 10ª', {v: [9] for v in range(1, 10)}, (None, True)),
+            ('só antes das 4 últimas', {v: [9] for v in range(1, 7)}, (None, False)),
+            ('nunca', {}, (None, False))):
+        casos.append((f'10 voltas, C1: {nome}', (dez(quebras), []), (esperado, [])))
+    rep, avi = roda({excl: {k: [7] for k in ks} for excl, ks in
+                     ((e(*nomes[:n]), nomes[:n + 1]) for n in range(12))}, nomes)
+    casos.append(('10 voltas, C1: quem entrou até a 7ª volta sai; quem entrou depois leva o aviso', (rep, avi),
+                  ({k: 7 for k in nomes[:7]}, nomes[7:10])))
     return [f'{nome}: {got} em vez de {esp}' for nome, got, esp in casos if (got[0], sorted(got[1])) != esp]
 
 

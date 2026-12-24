@@ -125,7 +125,7 @@ def _homogeneidade(cad, linhas, val, alvos, regras):
         w = hr['confirmação_meses']
         return [q for q in q1 if any(abs(q - o) <= w for o in q2) or any(abs(q - o) <= w for o in trocas)]
 
-    reprova, avisa = QC._laco_homogeneidade(ks, confirmadas)
+    reprova, avisa = QC._laco_homogeneidade(ks, confirmadas, hr['voltas_finais'])
     return {k: QC._dias_do_mes(q)[0] for k, q in reprova.items()}, avisa
 
 

@@ -149,6 +149,7 @@ _REGRAS = {
         'alfa': 0.01, 'concordância_pettitt_snht_meses': 12, 'meses_válidos_mínimos_de_cada_lado': 72,
         'níveis_da_segmentação': 3, 'r1_mínimo': 0.0, 'r1_máximo': 0.95, 'n_efetivo_mínimo': 3,
         'expoente_do_pettitt': 2.0, 'simulações_do_snht': 1000, 'confirmação_meses': 12, 'vizinhas_máximo': 5,
+        'voltas_finais': 4,                                             # C1
     },
 
     # ---------------------------------------------------------------- limites do §3
@@ -343,6 +344,7 @@ FONTES = [
     ('homogeneidade.r1_máximo', _P, 527, '0 a 0,95'),
     ('homogeneidade.n_efetivo_mínimo', _P, 527, 'mínimo 3'),
     ('homogeneidade.expoente_do_pettitt', _P, 1616, '^2, no lugar de 1,5'),                    # nota de 24/12/2026 (era a l.527)
+    ('homogeneidade.voltas_finais', _P, 1645, 'as 4 últimas voltas'),                                  # nota de 24/12/2026
 
     ('rede_guardada.fração', _P, 630, '10%'),
     ('rede_guardada.distância_máxima_do_sítio_km', _P, 632, '≤ 1 km'),

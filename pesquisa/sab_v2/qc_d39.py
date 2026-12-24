@@ -49,6 +49,8 @@ Regras seguidas (PROTOCOLO_D39, Emenda 3; linhas do protocolo):
 (muda a EF-1); o SNHT fica com a EF-1. Ver _sem_degraus.
 [24/12/2026, nota datada no fim do protocolo] B1, mês seco da precipitação (muda a AM-1 e a ZR-1): com a mediana das vizinhas abaixo de
 30 mm, o mês só é julgado com 100 mm ou mais acima dela, e não entra na série da homogeneidade.
+[24/12/2026, nota datada no fim do protocolo] C1 (muda a LA-3): se as 10 voltas do item 9 acabam, decide-se estação por estação pelas
+4 últimas voltas. Ver _laco_homogeneidade.
 
 Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
   ⚠ estação = (rede, código); a saída traz o código na coluna 'estação' (como a IT-1 fixa).
@@ -368,16 +370,25 @@ def qc(diario, cadastro, regras):
     return _nucleo(cad, linhas, val, regras, [], set())
 
 
-def _laco_homogeneidade(ks, confirmadas, rodadas=10):
+def _laco_homogeneidade(ks, confirmadas, finais, rodadas=10):
     """[23/12/2026] O laço do item 9, pela LA-3 (nota datada de 23/12/2026 no fim do PROTOCOLO_D39). `ks`: as séries a
     julgar, (rede, estação, variável); `confirmadas(k, excluídas)`: os meses das quebras confirmadas, com as estações
     excluídas {(rede, estação)} fora das vizinhas. Devolve ({série: mês da quebra que reprova}, [séries com o aviso
     "homogeneidade não concluída"]).
     Duas listas seguidas iguais: reprova como antes. Lista igual à de uma volta anterior que não é a última: para; quem tem
     quebra em todas as voltas que se repetem, com a mesma data (a última quebra, que é a que reprova), é reprovado; quem tem
-    só em algumas, ou com data diferente, não perde dia e leva o aviso. Fim das voltas sem repetir nem parar: quem tem quebra
-    na última não perde dia e leva o aviso."""
-    excl, listas, res = set(), [], {}
+    só em algumas, ou com data diferente, não perde dia e leva o aviso. [24/12/2026, C1] Fim das voltas sem repetir nem parar: o
+    mesmo, contando as `finais` últimas voltas."""
+    def decide(voltas):
+        reprova, avisa = {}, []
+        for k in ks:
+            datas = {max(r[k]) if r[k] else None for r in voltas}
+            if len(datas) == 1 and None not in datas:
+                reprova[k] = datas.pop()
+            elif datas != {None}:
+                avisa.append(k)
+        return reprova, sorted(avisa)
+    excl, listas = set(), []
     for _rodada in range(rodadas):
         res = {k: confirmadas(k, excl) for k in ks}                # a própria estação nunca é candidata dela
         novo = {(k[0], k[1]) for k, q in res.items() if q}
@@ -385,18 +396,10 @@ def _laco_homogeneidade(ks, confirmadas, rodadas=10):
             return {k: max(q) for k, q in res.items() if q}, []
         antes = [i for i, (lista, _r) in enumerate(listas) if lista == novo]
         if antes:
-            ciclo = [r for _l, r in listas[antes[-1] + 1:]] + [res]
-            reprova, avisa = {}, []
-            for k in ks:
-                datas = {max(r[k]) if r[k] else None for r in ciclo}
-                if len(datas) == 1 and None not in datas:
-                    reprova[k] = datas.pop()
-                elif datas != {None}:
-                    avisa.append(k)
-            return reprova, sorted(avisa)
+            return decide([r for _l, r in listas[antes[-1] + 1:]] + [res])
         listas.append((novo, res))
         excl = novo
-    return {}, sorted(k for k, q in res.items() if q)
+    return decide([r for _l, r in listas[-finais:]])
 
 
 AVISO_SEM_STATUS = 'sem status da ANA'
@@ -1104,7 +1107,7 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
                 ja[ch] = confirmadas(k, excl)
             return ja[ch]
 
-        reprova, avisa = _laco_homogeneidade(ks, confirmadas_guardado)
+        reprova, avisa = _laco_homogeneidade(ks, confirmadas_guardado, hr['voltas_finais'])
         for k, q in sorted(reprova.items()):
             ini = _dias_do_mes(q)[0]
             for d in sorted(val[k]):
