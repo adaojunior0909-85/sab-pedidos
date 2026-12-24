@@ -1,6 +1,70 @@
-# Para continuar numa conversa nova (topo atualizado em 15/12/2026, ~03h30 de Brasília; seções abaixo do topo podem ser mais antigas) [nota de 21/12/2026: topo atualizado em 21/12/2026, ~21h20 de Brasília] [nota: topo atualizado em 22/12/2026, ~08h30 de Brasília] [nota: topo atualizado em 23/12/2026, ~21h45 de Brasília, nº 390]
+# Para continuar numa conversa nova (topo atualizado em 15/12/2026, ~03h30 de Brasília; seções abaixo do topo podem ser mais antigas) [nota de 21/12/2026: topo atualizado em 21/12/2026, ~21h20 de Brasília] [nota: topo atualizado em 22/12/2026, ~08h30 de Brasília] [nota: topo atualizado em 23/12/2026, ~21h45 de Brasília, nº 390] [nota: topo atualizado em 24/12/2026, ~14h01 de Brasília, nº 418]
 
-## 🧭 COMECE AQUI: SITUAÇÃO EM 23/12/2026, ~21h45 DE BRASÍLIA (nº 390)
+## 🧭 COMECE AQUI: SITUAÇÃO EM 24/12/2026, ~14h01 DE BRASÍLIA (nº 418)
+**Lista única do que está feito e do que falta. Tudo o que está abaixo desta seção é mais antigo e fica como histórico: pendência que aparece lá embaixo e não está aqui já foi cumprida ou saiu.** Pedido do responsável (24/12/2026, 12:29:05 UTC, 09h29 de Brasília): "Quando acabar tudo isso atualize de forma completa todo o GitHub assim fica registrado para não ficar duplicados pendências".
+
+**Onde estamos.** O código da fase 1 da grade própria (D39) está pronto e testado, só com dados inventados. **Nada rodou com dado real**; a fila e o Earth Engine não foram usados. A primeira gravação do SAB_V2 é de 1961 a 2025; 2026 vem depois.
+
+**Feito em 24/12/2026 (não volta para a lista):**
+
+| O quê | Onde |
+|---|---|
+| Correções da auditoria dele, passos 1 a 4 | nº 391 a 394 |
+| Escolhas do controle de qualidade: a) com o complemento, b), c), k) e l) | nº 396, 397, 398 e 400 |
+| Hash da QV-4: os 9 módulos do controle de qualidade estão congelados e não mudam mais | nº 401 |
+| Código único dele, itens 3 a 18 | nº 402 a 417, um por item |
+| sab-motor, PR 11 (dia de previsão da diária V1.9 refeito em V1.7) | juntado por ele, 11:48 UTC |
+| sab-pedidos, PR 57 (fim do D8, encerrado sem decisão, nº 395) | juntado por ele, 11:48 UTC |
+| Codigo.gs 2026.12.24, colado no Apps Script; o formulário não mudou | feito por ele |
+| Cemaden: os 7 ZIPs e as 5 listas de sensores conferidos | `registro/FONTES_E_DOWNLOADS.md`, §8 |
+
+**Falta, na ordem, até o "pode gravar" do V2.** Cada linha que usa dado real, a fila, o Earth Engine ou grava pede "pode" próprio dele.
+
+| # | O quê | De quem |
+|---|---|---|
+| 1 | Publicar o arquivo das altitudes do SRTM só com as linhas do cadastro (já separado do arquivo do Drive dele, fora do repositório) | "pode" dele; o Claude faz |
+| 2 | Trazer a malha de estados do IBGE (BR_UF_2024.zip) antes da primeira ida, se quiser que ela valha nesta rodada (RX-1). Sem ela, vale a regra de hoje | ele, opcional |
+| 3 | Primeira ida: leitura e cadastro. É a que mede o tempo e a memória com dado real | "pode" dele; o Claude dispara |
+| 4 | Rodar no Colab a `celula_marcas_vz1.py`, com o cadastro da primeira ida | ele |
+| 5 | Segunda ida: até a contagem das normais; ele vê a contagem antes da validação cruzada | "pode" dele; o Claude dispara |
+| 6 | Terceira ida: só as covariáveis, no Earth Engine, só leitura; pode precisar de mais de uma rodada | "pode" dele; o Claude dispara |
+| 7 | Escrever o arquivo da fila da quarta ida em diante (validação cruzada em pedaços, decisão, SB-1 lado a lado, grade diária e quadro final), depois de medir o tempo, e conferir a licença de cada fonte antes de guardar partes em artefato (nº 388) | o Claude, com "pode" |
+| 8 | Ler a altitude do pixel (RP-1) e o BR-DWGD no Earth Engine, para a grade e o quadro final | "pode" dele; o Claude roda |
+| 9 | Aprovar a fase 1 pelo quadro final | ele |
+| 10 | Bucket: faturamento, bucket e alerta de orçamento (BK-G, nº 416), depois da aprovação; antes de subir arquivos, ele vê a estimativa das operações | ele, com passo a passo |
+| 11 | Ensaio no SAB_SIM, conferências, auditoria profunda e, só então, o "pode gravar" | "pode" dele, um por ação |
+
+**Código que falta antes de gravar (o Claude, com "pode"; nada disto impede a primeira ida):**
+- levar o aviso dos degraus do vento no Sul à montagem do mês (nº 407);
+- guardar num arquivo a contagem da temperatura mínima do ar maior que a máxima na montagem final (nº 408); ele vê essa contagem antes do "pode gravar";
+- a conferência da OP-6A, que guarda o hash usado (nº 401);
+- mostrar a ele, antes do "pode gravar", quantos pixels do SAB_V1 ficam sem a grade própria (nº 369 e 390);
+- os mapas da porosidade, da região e da aridez na grade do V2 e as séries por pixel das bacias, para testar o R2A (nº 415), e o ensaio de um mês.
+
+**Decisões dele em aberto, sem pressa agora:**
+- `rastro_pacotes` (item 19 do código único): apareceram 8 artefatos novos da coleta diária da previsão; o item parou, como ele mandou, e foi mostrado a ele;
+- antes de gravar: se as bandas saem vazias fora da máscara do Brasil (nº 415) e como tratar a tendência do vento no Sul (nº 407);
+- antes de abrir qualquer valor do D40: os cinco pontos da Emenda 1 (porosidade efetiva por textura; "local elegível"; a semente 20261212; a linha de controle do item 11; as métricas do veto da condutividade);
+- a definição do CSIL, nos PDFs do BR-DWGD (até lá, a coluna sai com aviso); a lista de estações do autor do BR-DWGD, só no Drive dele (nº 406);
+- para uma versão seguinte do V2: a emenda do T2 por pixel, a fase 2 do D38 e o M7reg;
+- três tarefas paradas na fila desde 04/12, `d23b_refazer`, `k16` e `resolucao_modis`: disparar ou retirar;
+- os três arquivos de autorização de gravação já usados (AUTORIZACAO_GRAVAR_V18.txt, AUTORIZACAO_GRAVAR_V19.txt e AUTORIZACAO_V19_DIARIO.txt, em rotinas/gravacao): o que fazer com eles (nº 394; o da diária está em uso até 31/12/2026);
+- para 2026 e a previsão (não travam a primeira gravação): a regra do ano corrente, §5, itens 3, 4, 7 e 8; os itens PROPOSTA do D42; os testes F1 a F3 (Emenda 14 do D37);
+- a issue 25 do sab-pedidos (lembrete da cascata de 02/12), que já perdeu a razão: fechar ou deixar;
+- as redes da lista congelada sem leitor (GHCNh, SONDA, BSRN, torres LBA e NASA POWER): até lá, o quadro final sai com o aviso "sem verdade independente".
+- Leituras declaradas nas notas dos nº 396 a 417 e marcadas "para rever" seguem valendo como estão até ele dizer o contrário.
+
+**Datas:**
+- 25/12, de manhã: conferir, só leitura, o LOG da primeira noite do motor depois do PR 11 (se ficou algum dia em V1.7);
+- 31/12/2026: última atualização do SAB_V1 (trava);
+- 11/01/2027: a conferência semanal falha se a defasagem do ERA5 passar de 10 dias;
+- 01 a 15/01/2027: período do Q1 do D44; a regra de aceite já está gravada.
+
+**Só em rodada futura:** os dados do Cemaden (fora da primeira rodada do D39, por decisão dele).
+
+**Limites dele:** nada na main; nada de fila, Earth Engine, dado real, gasto ou apagamento sem "pode" próprio; um commit por item, com revisão antes e conferência no GitHub; uma conversa por vez no repositório; nada aqui é o "pode gravar" do V2.
+
+## 🧭 SITUAÇÃO EM 23/12/2026, ~21h45 DE BRASÍLIA (nº 390): COMECE AQUI [nota de 24/12/2026: superado pela seção do nº 418, acima]
 **Tudo o que está abaixo desta seção é mais antigo e fica como histórico.** Pedido do responsável (24/12/2026, 00:29:51 UTC, 23/12 às 21h29 de Brasília): "Então antes de prosseguirmos quero que salve tudo o que foi feito no GitHub que essa parte irei continuar no claude normal que irei fazer uma auditoria profunda antes dessa parte final".
 
 **Onde estamos.** Ramo `validacoes-2`. Último commit de trabalho antes desta passagem: nº 389 (`e3841178`); esta seção é do nº 390. A fila de código do D39 terminou, com dados inventados. **Nada rodou com dado real; a fila, o Earth Engine e a main não foram usados.** Os testes do GitHub passaram em todos os commits com código, do nº 364 ao 388.
@@ -51,7 +115,7 @@
 
 Antes do passo 5, conferir a licença de cada fonte antes de guardar arquivo entre trabalhos (o repositório é público), e o disco e a memória da máquina da fila.
 
-**Esperam só o "pode" dele:** o bucket (BK-G) e o rastro_pacotes (RT-0), com os textos em `registro/arquivos_projeto/fase1_D39_2026-12-23/PODE_noronha_bucket_rastro.txt`; o hash da QV-4; e cada ida à fila.
+**Esperam só o "pode" dele:** o bucket (BK-G) e o rastro_pacotes (RT-0), com os textos em `registro/arquivos_projeto/fase1_D39_2026-12-23/PODE_noronha_bucket_rastro.txt`; o hash da QV-4; e cada ida à fila. *(Nota de 24/12/2026, nº 418: cumprido. Bucket decidido no nº 416; hash gravado no nº 401; o rastro_pacotes está na lista do topo.)*
 
 **Pontos dele para resolver:** cinco pontos da Emenda 1 do D40 antes de abrir qualquer valor (porosidade efetiva por textura; "local elegível" do item 7; a semente 20261212, que também está no sorteio de blocos da umidade do solo do D38; a linha de controle do item 11; as métricas do veto da condutividade); a definição do CSIL (artigos de 2016 e 2022); a emenda do T2 com regra por pixel; o que as 8 bandas entregam fora da malha do Brasil. Antes do "pode gravar", ele vê a contagem da temperatura mínima do ar maior que a máxima (nº 343) e a dos pixels do SAB_V1 sem grade própria.
 
@@ -109,6 +173,8 @@ Antes do passo 5, conferir a licença de cada fonte antes de guardar arquivo ent
 **Nota de 24/12/2026 (nº 416):** gravado o item 17 do código único (bucket para gravar o SAB_V2, opção BK-G). O responsável cria o bucket quando a fase 1 estiver aprovada e antes do ensaio no SAB_SIM; o passo a passo vai a ele nessa hora. Faltam os itens 18 e 19 do código único.
 
 **Nota de 24/12/2026 (nº 417):** gravado o item 18 do código único (leituras e escolhas confirmadas como estão). Falta o item 19 do código único.
+
+**Nota de 24/12/2026 (nº 418):** registro atualizado inteiro, com a lista única no topo deste arquivo. As pendências das notas abaixo foram cumpridas ou estão nela.
 
 **Nota de 24/12/2026 (nº 394): O QUE ESTÁ PENDENTE, ESPERANDO A ESCOLHA DELE.** Até 31/12/2026 (módulos da QV-4): a) autocorrelação da homogeneidade; b) teste mensal da precipitação nos meses secos; c) fim das 10 voltas da LA-3; k) mês todo errado por ×10 que o teste diário deixa incompleto; l) dia retirado pela AI-1 que some da leitura, e a confirmação das outras leituras do nº 354. Antes de ver dado real: d) a h) da mensagem dele de 24/12, m) avisos da AI-1 no quadro, n) um par da insolação que para a rodada. Antes da gravação do V2: i). Perto de 31/12: j) e o), D8 na main. Decisões: RX-1, QF-1, QF-2, QF-4; leituras dos nº 343, 349, 350, 358 e 383; hash da QV-4, depois de a, b e c; BK-G; RT-0. Ações dele: colar o Codigo.gs 2026.12.24 e dar o "pode" da troca do commit fixo no sab-motor. O texto de cada ponto está na entrada do nº 394 do SAB_V2_DECISOES. O nº 393 entrou em três commits (5cd3a6e, bdbbf2c e efc6f81).
 

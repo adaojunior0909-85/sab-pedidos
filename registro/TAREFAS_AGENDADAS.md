@@ -48,14 +48,14 @@ O que roda sozinho no GitHub e **não** precisa de tarefa agendada:
   > algo quebrou ("SAB: precisa de você –") ou se há algo esperando autorização; senão, uma linha "Tudo certo:" com
   > números.
 
-## 2. SAB – D8 (uma vez)
+## 2. SAB – D8 (uma vez) [nota de 24/12/2026, nº 418: encerrada; o D8 terminou sem decisão, PR 57; não recriar]
 - quando: 01/12/2026, 10h07 (13h07 UTC)
 - texto:
   > SÓ LEITURA (regra 0 do CLAUDE.md). Leia o relato do D8 (previsão GFS × o dia ERA5 que a substitui) produzido pela
   > `rotina_previsao` e resuma para o responsável, diário e mensal, sempre valor junto com a diferença. Para gravar no
   > `registro/ESTATISTICAS.md`, peça autorização.
 
-## 3. SAB – CEMADEN (uma vez)
+## 3. SAB – CEMADEN (uma vez) [nota de 24/12/2026, nº 418: cumprida; os dados chegaram e foram conferidos, `registro/FONTES_E_DOWNLOADS.md` §8; não recriar]
 - quando: 21/12/2026, 10h07
 - texto:
   > SÓ LEITURA. Lembre o responsável de conferir a resposta do CEMADEN ao pedido pelo Informa.BR (protocolo

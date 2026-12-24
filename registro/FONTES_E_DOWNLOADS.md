@@ -161,3 +161,20 @@ Baixado pelo responsável na Plataforma de Entrega de Dados (PED). São 7 ZIPs e
 - **Por que não conferidos:** passam do limite de 10 MB da leitura do Drive usada aqui, e a rede desta conversa não alcança o endereço de download do Drive. São 5 ZIPs grandes; pela quantidade, devem trazer as redes agrometeorológica, hidrológica, Acqua e geotécnica, mas isso é suposição até abrir. Falta saber de cada um: tipo de estação, datas e sensores.
 - **Códigos dos sensores** (agro.csv, hidro.csv, acqua.csv, geo.csv e pluvi.csv, lidos em 24/12): 10 = precipitação (a lista escreve "Chuva") e 240 = intensidade da precipitação, nas cinco; 60 = temperatura do ar; 90 = umidade relativa do ar; 180 e 190 = velocidade e direção do vento; 210 = radiação solar; 280 = saldo de radiação; 290 a 320 = temperatura do solo, níveis 1 a 4; 330 a 360, 610 e 620 = umidade do solo, níveis 1 a 6; 20 = nível do rio; 600 = precipitação acumulada diária. O 250, que aparece em 57.510 linhas da requisição 222822, não está em nenhuma das listas.
 - **Uso:** só em rodada futura do D39 (§5). Não entra na primeira rodada, que segue a lista congelada.
+
+**Nota de 24/12/2026 (nº 418): os 7 ZIPs estão conferidos; a coluna "não conferido" da tabela acima ficou velha.** O responsável rodou a conferência no computador dele, no PowerShell, só leitura; os dois inventários (INVENTARIO_CEMADEN_2.txt e INVENTARIO_CEMADEN_GEO.txt) ficam fora do repositório.
+
+| ZIP | Rede | Estações | Linhas | Período (hora como está no arquivo) | SHA-256 |
+|---|---|---|---|---|---|
+| 10de049f… | pluviométrica | 5.044 | 634.086.890 | 05/01/2011 a 22/12/2026 17h30 | `6ed65a900aadaaa386df0d16ea1e925c4fabd9179b201b6cce9e221e3287eda0` |
+| ebb07393… | pluviométrica, com as mesmas contagens por UF e por ano do anterior; vai 6h20 mais longe no dia 22/12 | 5.044 | 634.143.253 | 05/01/2011 a 22/12/2026 23h50 | `743db78191df6caf7f0485b620e2489ecdc66ac266fe9e40011a2a43f9eea730` |
+| c869778a… | agrometeorológica | 74 | 21.807.849 | 23/11/2014 18h00 a 22/12/2026 23h00 | `ce97b698e0c53f431b948c4e596f4e3055cdc732f49026c718d6ede97ba8dce1` |
+| 14a44bd6… | hidrológica | 136 | 42.703.188 | 14/08/2014 16h00 a 22/12/2026 23h50 | `1dfd2ebedef0874e5b9f03b233b14b3a0045a815b415d1dd606caf6136023996` |
+| 8d50dc0e… | Acqua | 441 | 74.147.719 | 23/10/2014 19h00 a 22/12/2026 23h20 | `56190e7820d68d5f456b0b1215a42344763f7905b489d686a781328311df0558` |
+| 9a5b3a8f… | geotécnica | 104 | 24.741.072 | 15/05/2019 a 22/12/2026 | `45c9f8ec9d43c817c9d4e0e9503121f89e7807b7fa114901650c4a1830d734b0` |
+| 752e7c73… | agrometeorológica, um dia só | 10 | não lidas | 22/12/2026 | `0a6a6d8167b84fa5e04c52d3c15bb506299120611e1c56163800eb6fa21b9d11` |
+
+- **752e7c73…** traz só 10 arquivos de estações agrometeorológicas do dia 22/12/2026; não é histórico.
+- **Geotécnica (9a5b3a8f…):** 104 arquivos, um por estação (BA 15, PE 13, RJ 25, RS 5, SC 11, SP 35), com precipitação, precipitação acumulada e umidade do solo em 6 níveis; o ausente é −999 (o valor que o script da conferência tratou como vazio); a precipitação está preenchida em 4.373.988 das 24.741.072 linhas (18%).
+- **Soma das redes:** 5.799 estações com dado, contra 5.803 nos cadastros, segundo a conversa de 23/12 (número não refeito aqui).
+- **Uso:** segue o mesmo: só em rodada futura do D39. Não falta baixar nem conferir nada.

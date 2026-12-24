@@ -1,5 +1,7 @@
 # Andamento das auditorias e correções do SAB
 
+> [nota de 24/12/2026, nº 418] o estado de hoje e a lista única do que falta estão no topo do `registro/CONTINUAR_AQUI.md`.
+
 > [nota de 21/12/2026, auditoria para a passagem de conta] arquivo parado em 13/12; o estado de hoje está no topo do `registro/CONTINUAR_AQUI.md` e na `registro/PASSAGEM_2026-12-21_NOITE.md`.
 
 Atualizado em **02/12/2026, ~15h30 (Brasília)**. Regra 0: qualquer alteração precisa da autorização do responsável. Para continuar em outra conversa: `CLAUDE.md` na raiz. Atualizado a cada conferência automática (a próxima é às 17h41).

@@ -1,5 +1,7 @@
 # O que falta para o SAB_V2 ficar redondo (06/12/2026, ~16h20 Brasília)
 
+> [nota de 24/12/2026, nº 418] a lista única do que falta está no topo do `registro/CONTINUAR_AQUI.md`; esta e a §3 da `registro/PASSAGEM_2026-12-21_NOITE.md` ficam como histórico.
+
 > [nota de 21/12/2026, auditoria para a passagem de conta] lista superada; o que falta hoje está no §3 da `registro/PASSAGEM_2026-12-21_NOITE.md`. Mudou desde então: a primeira gravação é só de 1961–2025; o M7reg e a fase 2 do D38 ficaram para uma versão seguinte; a grade é de 452 × 391 e o formato é inteiro de 16 bits; o prazo do `rastro_pacotes` é 10/01/2027.
 
 > **Mais recente (07/12, 02h55):** `registro/SAB_V2_DECISOES.md` junta este arquivo com as decisões já tomadas e o que espera a fila.

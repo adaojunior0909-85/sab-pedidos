@@ -840,6 +840,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo | nº 416: bucket para gravar o SAB_V2, opção BK-G (item 17 do código único) |
 | ver git log | 4e34fd4 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo | nº 417: leituras e escolhas confirmadas como estão (item 18 do código único) |
+| ver git log | 86ad23a6 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 418: registro atualizado inteiro, com a lista única do que falta no topo do CONTINUAR_AQUI; Cemaden, PRs 11 e 57 e Codigo.gs 2026.12.24 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1262,8 +1264,11 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 415 | 24/12/2026 08h49 | "16. i) As 8 bandas de solo, água e superfície: um módulo só (I-1); umidade do solo de 0 a 5 cm sem a correção U0b na primeira gravação (U-1; reabre a A2 e o ite [...]" (texto na entrada do nº 415) | A2, escolha 6 de 13/12, D38 e D11 | notas datadas no D38 e no D11, agua_solo_v2.py, teste e registro |
 | 416 | 24/12/2026 08h49 | "17. Bucket, opção BK-G, que fecha a E-1 do bucket (não é a E-1 do item 16): os arquivos entram no Earth Engine por um bucket do Google Cloud Storage, armazename [...]" (texto na entrada do nº 416) | E-1 do bucket (22/12) | nota datada e registro |
 | 417 | 24/12/2026 08h49 | "18. Confirmo como estão, só texto: MB-1, BR-1, BR-4, BR-5, QF-5, QF-6, QF-7, QF-8, as leituras 1 a 3 da LA-3, DC-1, OD-2, NS-1, CS-1, VR-1, AL-F, LP-N, P7 (nº 3 [...]" (texto na entrada do nº 417) | os nº citados | nota datada e registro |
+| 418 | 24/12/2026 09h29 | "Quando acabar tudo isso atualize de forma completa todo o GitHub assim fica registrado para não ficar duplicados pendências" | nenhuma | CONTINUAR_AQUI, FONTES_E_DOWNLOADS §8, TAREFAS_AGENDADAS, FALTA_SAB_V2, ANDAMENTO, diário e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
+
+> [nota de 24/12/2026, nº 418] a lista de hoje está no topo do `registro/CONTINUAR_AQUI.md`; os itens abaixo, de 13/12, foram cumpridos ou estão nela.
 
 - **Fila:** nada rodando, nada falhou. Pendentes desde 04/12: `d23b_refazer`, `k16`, `resolucao_modis` (disparar ou retirar, cada um com "pode").
 - **PR #55** (decisor-sab.md na main): aberto, aguarda o responsável juntar. **RESOLVIDO: juntado em 14/12/2026, 00h43 UTC (merge `e5b5ad46`; anotado em 15/12).**
