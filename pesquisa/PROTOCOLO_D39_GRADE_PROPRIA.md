@@ -1871,3 +1871,18 @@ O código das três idas do nº 389 (ROTEIRO_FASE1_D39.md) está escrito e testa
 9. **Código e teste (escrito antes, só com dados inventados):** `rodada_fase1_d39.py`, `programa_fase1_d39.py` (as paradas "cadastro" e "covariáveis") e `fase1_d39.yml`; `teste_rodada_fase1_d39.py`. Hoje não há PEDIDO.json no repositório; quando houver, o teste confere que ele tem o "pode" e todos os campos.
 
 **Não muda:** as linhas acima desta nota, as regras de produção, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 24/12/2026: bucket para gravar o SAB_V2 (BK-G), que fecha a E-1 do bucket
+**Autorização do responsável:** o código único dele de 24/12/2026, 11:49:25 UTC (08h49 de Brasília), item 17: "Bucket, opção BK-G, que fecha a E-1 do bucket (não é a E-1 do item 16): os arquivos entram no Earth Engine por um bucket do Google Cloud Storage, armazenamento padrão, região us-central1. Eu mesmo ativo o faturamento, crio o bucket e o alerta de orçamento, só quando a fase 1 estiver aprovada e antes do ensaio no SAB_SIM. Custo aceito: cerca de US$ 0,88 por mês para cerca de 44 GB, sem contar as operações. Antes de subir os arquivos, me mostrar a estimativa das operações; se a conta passar do que eu tiver visto, parar e me mostrar. A trava do gravar_v2_ee.py continua ligada. Agora, só o texto."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado com dado real foi visto.
+
+Só o texto. A E-1 deste item é a do bucket (nota de 22/12/2026, item 14 do adaptador), e não a E-1 da evapotranspiração (nº 415).
+
+1. **Decidido:** os arquivos da gravação entram no Earth Engine por um bucket do Google Cloud Storage, de armazenamento padrão, na região us-central1.
+2. **Quem faz e quando:** o próprio responsável ativa o faturamento, cria o bucket e o alerta de orçamento, só quando a fase 1 estiver aprovada e antes do ensaio no SAB_SIM. Nada é criado nem gasto agora.
+3. **Custo aceito:** cerca de US$ 0,88 por mês para cerca de 44 GB, enquanto os arquivos ficarem lá, sem contar as operações.
+4. **Antes de subir os arquivos:** mostrar a ele a estimativa das operações. Se a conta passar do que ele tiver visto, parar e mostrar.
+5. **A trava do `gravar_v2_ee.py` continua ligada.**
+
+**Não muda:** as linhas acima desta nota, nenhum código, nenhuma regra e nenhum número do protocolo. Nada aqui é o "pode gravar" do V2.
