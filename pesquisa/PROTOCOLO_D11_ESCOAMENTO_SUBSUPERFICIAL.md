@@ -62,3 +62,15 @@ função contínua das características físicas do lugar. Decisão do responsá
    nas demais, não mais de 0,02 abaixo do R2; (iv) o mesmo em 1961–1979.
 3. **Se 1 e 2 falharem:** R2 igual no Brasil todo, com aviso no dicionário (o subsuperficial tende a sair alto no
    semiárido).
+
+## Nota datada de 24/12/2026: código do degrau 2 (R2A), sem rodar
+**Autorização do responsável:** item 16 do código único de 24/12/2026, 11:49:25 UTC: "R2A do D11 como já está escrito (R-1), agora só o código e o teste." (texto inteiro no fim do PROTOCOLO_D38 e no registro/SAB_V2_DECISOES.md, nº 415)
+
+A emenda 3 não muda. O código está no `pesquisa/sab_v2/agua_solo_v2.py` (piso, ajustar_piso e testar_r2a), com teste antes e só dados inventados. Leituras do que a emenda não diz (⚠), fixadas antes de rodar:
+
+1. **Metades:** sorteio com a semente 20261130, por região hidrográfica do CAMELS-BR em ordem de nome; com número ímpar, a bacia a mais fica no ajuste.
+2. **Ajuste:** com 1981–2018, o período do D11. O (a, b) sai de uma grade de 0,05 (a de 0 a 1, b de −1 a 1), refinada em 0,01; no empate, o piso mais perto do 0,5 do R2. Se o (a, b) escolhido cair na borda da busca, isso sai escrito no resultado.
+3. **Teste:** só na outra metade, em 1981–2018 e em 1961–1979, com pelo menos 24 meses de vazão, como no D9. A regra vale em toda região com bacia na metade de teste, com o número de bacias ao lado: há regiões com poucas (Paraguai, 2; Nordeste oriental, 6; Parnaíba, 9).
+4. **Fator:** entre o piso e 2, por pixel; o piso usa a aridez do pixel, e a bacia é a média dos pixels pelo peso.
+
+Regra 5: o R2A não rodou. O que já foi visto e motivou a escada são os números do R0 e do R2 por região. Nada aqui é o "pode gravar" do V2.

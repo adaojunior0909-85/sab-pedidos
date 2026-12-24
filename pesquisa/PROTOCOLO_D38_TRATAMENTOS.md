@@ -693,14 +693,14 @@ emenda 5, item 6.3). Não é regra nova: só tira itens da primeira gravação.
    l.211-217) seguem do ERA5-Land calibrado só com as correções já decididas (registro, l. do 3e07c15):
    - evapotranspiração real: corte na de referência só em 2026 e T2 só em 1961–1979 e 2020–2025, com aviso (tabela A2,
      l.707; seis escolhas de 13/12, item 6, l.515; `pesquisa/resultados_d38/NAO_INFERIORIDADE.md` l.45-48); em
-     1981–2000 e 2001–2018 ("tratar individualmente") fica sem o T2, com aviso; 1980 e 2019 também ficam sem o T2, como os outros anos fora de 1961–1979 e 2020–2025 (escolha 6); *(Nota de 23/12/2026, nº 379, decisão do responsável, T2-F: na primeira gravação, 1961–2025, a evapotranspiração real fica sem o T2 em todo o período, com aviso do viés; o T2 vai para a versão seguinte; nota no fim do pesquisa/PROTOCOLO_D38_TRATAMENTOS.md.)*
-   - transpiração da vegetação: sem correção (emenda 4, item 2, l.244-246);
+     1981–2000 e 2001–2018 ("tratar individualmente") fica sem o T2, com aviso; 1980 e 2019 também ficam sem o T2, como os outros anos fora de 1961–1979 e 2020–2025 (escolha 6); *(Nota de 23/12/2026, nº 379, decisão do responsável, T2-F: na primeira gravação, 1961–2025, a evapotranspiração real fica sem o T2 em todo o período, com aviso do viés; o T2 vai para a versão seguinte; nota no fim do pesquisa/PROTOCOLO_D38_TRATAMENTOS.md.)* *(Nota de 24/12/2026, nº 415, decisão do responsável, E-1: cortada na evapotranspiração de referência também em 1961–2025; nota no fim deste protocolo.)*
+   - transpiração da vegetação: sem correção (emenda 4, item 2, l.244-246); *(Nota de 24/12/2026, nº 415, decisão do responsável, E-1: cortada na evapotranspiração real em 1961–2025; nota no fim deste protocolo.)*
    - escoamento superficial: E3 (tabela A2, l.708), contra a precipitação entregue no V2 (escolha 12A, l.505);
-   - escoamento subsuperficial: R2 (tabela A2, l.709);
+   - escoamento subsuperficial: R2 (tabela A2, l.709); *(Nota de 24/12/2026, nº 415, decisão do responsável, R-1: vale o R2A do D11, se passar no teste dele; senão, fica o R2; nota no fim deste protocolo.)*
    - temperatura do solo de 0–7 cm e temperatura da superfície: sem correção, com aviso do viés (seis escolhas, item 2,
      l.515);
    - umidade volumétrica do solo de 0–5 cm: U0b (tabela A2, l.711), onde não há veto no §1 (linha B1, l.797;
-     `NAO_INFERIORIDADE.md` l.38-39);
+     `NAO_INFERIORIDADE.md` l.38-39); *(Nota de 24/12/2026, nº 415, decisão do responsável, U-1: sem a U0b na primeira gravação; nota no fim deste protocolo.)*
    - umidade volumétrica do solo de 0–100 cm: sem correção, com aviso, até o D40 (escolha 3A, l.503).
    Sem o M7reg, a linha do escoamento total da tabela A2 (l.710) não entra; o escoamento total é a soma das duas bandas,
    como no D39, emenda 2, item 2. Não foi achada outra correção decidida para essas 8 bandas.
@@ -736,3 +736,21 @@ Acrescentada no fim do protocolo, sem apagar nenhuma linha acima; só entrou uma
 5. **Regra 5, desvio declarado:** os resultados do T2 já tinham sido vistos (V4 do D14; D38 §1, 12/12/2026), e nos dois períodos a regra deu "executar". O T2 sai da primeira gravação porque não existe no pixel e deixaria degraus na série, e não por reprovação. Nenhuma margem, classe ou regra muda.
 
 **Não muda:** as linhas acima desta nota, salvo no ponto que ela diz, as margens e as sementes. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 24/12/2026: as 8 bandas de solo, água e superfície da primeira gravação (I-1, U-1, T-1, E-1 e R-1)
+**Autorização do responsável:** o código único dele de 24/12/2026, 11:49:25 UTC (08h49 de Brasília), item 16: "i) As 8 bandas de solo, água e superfície: um módulo só (I-1); umidade do solo de 0 a 5 cm sem a correção U0b na primeira gravação (U-1; reabre a A2 e o item 3 da emenda de desvio); teto de porosidade fora, com aviso e contagem (T-1); evapotranspiração real cortada na de referência em 1961 a 2025, e a transpiração na real, com contagem e viés por região (E-1; reabre a escolha 6 de 13/12 e, na transpiração, a emenda 4, item 2, e o item 3 da Emenda de desvio do D38); R2A do D11 como já está escrito (R-1), agora só o código e o teste. Fica declarado na nota que os resultados destes itens já tinham sido vistos (desvio da regra 5)."
+
+Acrescentada no fim do protocolo, sem apagar nenhuma linha acima; só entraram quatro marcas datadas no item 3 da Emenda de desvio.
+
+1. **I-1, um módulo só.** O `pesquisa/sab_v2/agua_solo_v2.py` dá as 8 bandas à montagem do mês, com a leitura do SAB_V1 como ele é entregue nos pedidos.
+2. **U-1. Reabre a A2 e o item 3 da Emenda de desvio.** A umidade volumétrica do solo de 0 a 5 cm fica sem a correção U0b na primeira gravação, com aviso.
+3. **T-1.** O teto de porosidade fica fora. O valor não muda; saem a contagem, por região, dos dias acima da porosidade estimada, e o aviso.
+4. **E-1. Reabre a escolha 6 de 13/12 e, na transpiração, a emenda 4, item 2, e o item 3 da Emenda de desvio.** Em 1961–2025, a evapotranspiração real é cortada na de referência entregue no V2 (já no passo gravado, de 0,01 mm), e a transpiração, na evapotranspiração real já cortada. Saem a contagem e o viés por região (depois − antes, em mm/dia e em %).
+5. **R-1.** O escoamento subsuperficial segue o degrau 2 do D11, emenda 3 (R2A), como já está escrito. Agora só o código e o teste; rodar pede "pode" próprio. Se o R2A não passar na regra dele, vale o degrau 3: R2 no Brasil todo, com aviso.
+6. **Sem mudança:** escoamento superficial pelo E3, contra a precipitação entregue no V2; temperatura do solo de 0 a 7 cm, temperatura da superfície e umidade do solo de 0 a 100 cm como são entregues, com aviso.
+7. **Regra 5, desvio declarado:** os resultados destes itens já tinham sido vistos (D11, D13, D37 e o histórico). São escolhas do responsável, e não regra fixada às cegas. O R2A em si não rodou, e a regra dele é de 30/11.
+8. **Leituras declaradas (⚠), para rever:** (1) onde a evapotranspiração real é negativa (orvalho), ela fica, e a transpiração vai a 0; (2) onde falta a evapotranspiração de referência, não há corte; (3) sem o ERA5-Land do dia ou sem o fator no pixel, o subsuperficial é o do SAB_V1; (4) as leituras do R2A estão na nota de hoje do PROTOCOLO_D11; (5) no escoamento superficial, o pixel sem nenhum dia do mês com o SAB_V1 e a precipitação do ERA5-Land sai sem dado, como no D9, e não com 0 mm; (6) na contagem, "Brasil" é a soma das regiões, sem o pixel sem região; (7) nem o módulo nem a montagem do mês cortam pela máscara do Brasil: fora dela, 6 bandas saem como o SAB_V1 entregar (com os cortes da E-1), o subsuperficial sai do ERA5-Land × fator, e o superficial, só onde houver precipitação do V2; se as bandas saem vazias ali, é ponto a decidir antes de gravar; (8) o limite do escoamento superficial pela precipitação vale antes do arredondamento: em casos raros, com a precipitação bem no meio do passo de 0,02 mm, o valor gravado pode ficar 0,02 mm acima dela. A leitura usa a grade do V2, que começa 1 pixel a oeste e 1 ao sul da grade do sab_pedido.
+9. **O que falta antes de gravar:** os mapas da porosidade e da região na grade do V2; o mapa da aridez (precipitação ÷ evapotranspiração de referência, média de 1991–2020) e as séries por pixel das bacias, para ajustar e testar o R2A; e o ensaio de um mês com dado real, para medir o tempo. Cada leitura no Earth Engine pede "pode" próprio.
+10. **Código e teste (escrito antes, só com dados inventados):** `agua_solo_v2.py` e `teste_agua_solo_v2.py`.
+
+**Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, as margens e as sementes. Nada aqui é o "pode gravar" do V2.
