@@ -27,7 +27,7 @@ passo e tudo mais no GitHub assim não precisa fazer nova busca, somente corrigi
 | **RONI (NOAA CPC)** | índice do El Niño | mensal, até o mês passado | **automático** (`rotina_roni.yml`, dia 11) | `pesquisa/dados/roni_cpc.csv` | `pesquisa/sab_pedido.py` (`serie_roni`) | URL: https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt |
 | **NASA POWER** | radiação, vento (comparação) | — | **automático** (API) | `pesquisa/resultados_power/` | `pesquisa/testemunha_power.py` | https://power.larc.nasa.gov/api/ |
 | **MODIS pelo AppEEARS** | temperatura de superfície | — | **automático** (login no segredo do GitHub) | Release `pacotes-<data>` | `pesquisa/resolucao_appeears.py` | https://appeears.earthdatacloud.nasa.gov/api |
-| **CEMADEN** | precipitação (pluviômetros automáticos) | — | **pedido feito** pelo Informa.BR (protocolo 01217.009278/2026-17) | — | — | conferir a resposta em 21/12 (tarefa agendada) |
+| **CEMADEN** | precipitação (pluviômetros automáticos) | — | **pedido feito** pelo Informa.BR (protocolo 01217.009278/2026-17) | — | — | conferir a resposta em 21/12 (tarefa agendada) **[Nota de 24/12/2026: os dados foram baixados pela PED em 22 e 23/12 e estão no Drive; ver a §8]** |
 | **Simepar** (Paraná) | precipitação, estações | — | **sem acesso aberto conhecido**: pedido a fazer (§2-D) | — | — | — |
 
 ---
@@ -143,3 +143,21 @@ passo e tudo mais no GitHub assim não precisa fazer nova busca, somente corrigi
 
 ## 6. Histórico deste arquivo
 - 09/12/2026 ~07h: criado (V1.9 revista; achado dos zeros à esquerda no código da ANA).
+
+## 8. Cemaden: o que está no Drive (nota de 24/12/2026; pasta SAB INMET/CEMADEN, id `159dvFb7qJ4lifYDDTP3t0BhesicKXuU6`)
+
+Baixado pelo responsável na Plataforma de Entrega de Dados (PED). São 7 ZIPs e 5 listas de códigos de sensor. Nenhum dado bruto entra no repositório.
+
+| ZIP (PED_Cemaden_…) | Bytes | Id no Drive | O que se sabe |
+|---|---|---|---|
+| 10de049f74d141678b20d19216c56e31 | 2.345.690.715 | `1YqbFUxNgwlVTzZwlk_cu0dxrmtb0rA99` | **Lido inteiro em 23/12** (requisição 222822): 5.044 estações pluviométricas, de 05/01/2011 a 22/12/2026 17h30, 634.086.890 linhas; SHA-256 `6ed65a900aadaaa386df0d16ea1e925c4fabd9179b201b6cce9e221e3287eda0` (INVENTARIO_CEMADEN.txt, no Drive) |
+| 752e7c73ba8242eaa5f6684aa2a2b674 | 17.135 | `1iSpiob-PjdAE2HddEyfjXzrLinC6ryc2` | **Lido em 24/12**: só o dia 22/12/2026, de 10 estações (BA, PE, PI e RN) com vento, radiação solar, umidade e temperatura do solo; **não é histórico**; SHA-256 `0a6a6d8167b84fa5e04c52d3c15bb506299120611e1c56163800eb6fa21b9d11` |
+| ebb0739398274680b03d3843c8271520 | 2.345.871.560 | `1ZVX2_EkU7Q3W6tDHW0PVx5-WHH11QnHZ` | **não conferido**; o tamanho é quase o do primeiro (180.845 bytes a mais): pode ser o mesmo pedido, feito de novo |
+| 8d50dc0eef6a401bbee803722bbaf8e9 | 299.852.469 | `10uS_LWIcpy251kfpcGWnd9unom1OmXai` | **não conferido** |
+| 14a44bd6d7a34eb7b4f34c6c28deb494 | 200.148.551 | `16HUjR0cHYoIXOUF2JEGSZlw0g4PwVmhQ` | **não conferido** |
+| 9a5b3a8fba0048acb31b4b699b74c767 | 193.969.958 | `12ODgv3aYmwZo5uoaDu8v05D2z-HdFvmp` | **não conferido** |
+| c869778ad53045bc81f289514c70b01d | 113.519.693 | `1FRaz4lg6-OyPweBYiVCI1JUAAMMbFmWY` | **não conferido** |
+
+- **Por que não conferidos:** passam do limite de 10 MB da leitura do Drive usada aqui, e a rede desta conversa não alcança o endereço de download do Drive. São 5 ZIPs grandes; pela quantidade, devem trazer as redes agrometeorológica, hidrológica, Acqua e geotécnica, mas isso é suposição até abrir. Falta saber de cada um: tipo de estação, datas e sensores.
+- **Códigos dos sensores** (agro.csv, hidro.csv, acqua.csv, geo.csv e pluvi.csv, lidos em 24/12): 10 = precipitação (a lista escreve "Chuva") e 240 = intensidade da precipitação, nas cinco; 60 = temperatura do ar; 90 = umidade relativa do ar; 180 e 190 = velocidade e direção do vento; 210 = radiação solar; 280 = saldo de radiação; 290 a 320 = temperatura do solo, níveis 1 a 4; 330 a 360, 610 e 620 = umidade do solo, níveis 1 a 6; 20 = nível do rio; 600 = precipitação acumulada diária. O 250, que aparece em 57.510 linhas da requisição 222822, não está em nenhuma das listas.
+- **Uso:** só em rodada futura do D39 (§5). Não entra na primeira rodada, que segue a lista congelada.

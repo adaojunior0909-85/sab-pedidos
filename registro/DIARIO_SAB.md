@@ -802,6 +802,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | D39: teste mensal da precipitação nos meses secos (B1), que muda a AM-1 e a ZR-1; nº 397 |
 | ver git log | c47fb59 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | D39: fim das 10 voltas da homogeneidade, estação por estação, pelas 4 últimas (C1), que muda a LA-3; nº 398 |
+| ver git log | 7a1391e | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 399: Cemaden: o que está no Drive, conferido só por leitura (FONTES_E_DOWNLOADS.md, §8); nenhum código nem dado muda |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1205,6 +1207,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 396 | 24/12/2026 08h26 e 08h49 | "a) Autocorrelação da homogeneidade, opção A1 [...]", "l) Leituras do nº 354 (AI-1): confirmo as oito como estão [...]" e "1. Complemento da a) [...]" (textos na entrada do nº 396 e na nota datada do PROTOCOLO_D39) | letras a) e l) e item 1 | nota datada, qc_d39.py, regras_producao_d39.py, testes e registro |
 | 397 | 24/12/2026 08h26 | "b) Teste mensal da precipitação, opção B1 (muda a AM-1 e a ZR-1): [...]" (texto na entrada do nº 397) | letra b) | nota datada, qc_d39.py, regras_producao_d39.py, testes e registro |
 | 398 | 24/12/2026 08h26 | "c) Fim das 10 voltas da homogeneidade, opção C1 (muda a LA-3): [...]" (texto na entrada do nº 398) | letra c) | nota datada, qc_d39.py, qc_rs_estimada_d39.py, regras_producao_d39.py, testes e registro |
+| 399 | 24/12/2026 09h26 | "isso ja foi executado esta no google drive [link da pasta]" e "confira e atualize o github" | Cemaden | registro/FONTES_E_DOWNLOADS.md §8, CONTINUAR_AQUI e diário; 5 dos 7 ZIPs seguem não conferidos |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
