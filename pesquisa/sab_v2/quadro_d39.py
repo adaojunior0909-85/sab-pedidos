@@ -34,7 +34,8 @@ Leituras declaradas (⚠, para a revisão; onde for escolha, "decidido pela reco
   ⚠ um pixel é testado se o Brasil, a região dele ou o clima dele for ao tratamento individual (veto em alguma das seis métricas, ou QF-4); região com menos de 10
     unidades segue o clima, e clima com menos de 10, o Brasil (D38 §1.1, item 5);
   ⚠ piora estimada do |viés| acima da margem com o IC cruzando o zero ('aviso' do D38) leva a célula ao tratamento individual (QF-4); nas outras
-    cinco métricas, é só aviso;
+    cinco métricas, é só aviso; [24/12/2026] item 12: os avisos dizem qual é o caso (acima da margem sem significância; piora certa dentro da margem; não
+    inferioridade não provada), os dois últimos só na métrica principal; a regra não muda;
   ⚠ [24/12/2026] com os `candidatos` da fase 1, os passos 1 a 4 do §5 rodam aqui (individual_d39; F-1, item 6 do código único): o método é trocado nas
     células com veto e o quadro sai de novo, uma vez; "ficam no BR-DWGD" é, então, o passo 5, e a situação da célula diz isso. O quadro de antes sai em QUADRO_ANTES_DO_TRATAMENTO.csv.
     Sem os `candidatos`, "ficam no BR-DWGD" é provisório;
@@ -70,7 +71,7 @@ import ponto_d39 as PO
 import qc_d39 as QC
 import satelite_1981_d39 as S8
 import satelite_d39 as SAT
-from d38 import N_MIN, classificar
+from d38 import MENOR_MELHOR, N_MIN, classificar, margem
 
 P = GR.P
 VARIAVEIS = ('pr', 'tasmax', 'tasmin', 'hurs', 'u2', 'rsds', 'vpd', 'eto')
@@ -89,6 +90,10 @@ SEM_CORR = 'sem a correção da data, '                                         
 CRUZADA = 'cruzada por blocos'
 COM_AJUSTES = f'{DECIDE}, BR-DWGD com os ajustes do vento no Sul (só leitura)'                # [24/12/2026] item 8
 DEZ_ANOS = f'{DECIDE}, só pixels de 10 anos ou mais (só leitura)'                          # [24/12/2026] item 11
+POSTOS_DO_INMET = 'postos da ANA operados pelo INMET, pela distância à convencional mais próxima (AI-1)'                     # [24/12/2026] item 12
+QUE_HOUVE_COM_O_POSTO = {'até 1 km': 'seguem as regras já escritas das duplicatas, mesmo os que não deram duplicata',
+                         'de 1 a 10 km': 'saíram do posto os dias em que a convencional tem valor', 'mais de 10 km': 'ficam como estão',
+                         'empate': 'duas convencionais à mesma distância: nenhum dia retirado'}
 PASSO_5 = 'BR-DWGD nos pixels com veto próprio (§5, passo 5)'
 D0, D1 = date(1961, 1, 1).toordinal(), date(2025, 12, 31).toordinal()
 ANO = np.array([date.fromordinal(d).year for d in range(D0, D1 + 1)], np.int16)
@@ -311,13 +316,27 @@ def com_dez_anos(por_pixel, onde, regras, cache, principais, metricas=METRICAS, 
             for x, y in zip(celulas(so, onde, regras, regras['decisão']['bloco_graus'], cache, metricas, leitura), principais)]
 
 
+def _aviso(x, principal):
+    """[24/12/2026] Item 12 (QF-4): os avisos de uma linha, dizendo qual é o caso; a regra não muda. Os dois da margem, só na métrica principal."""
+    m, sinal = x['métrica'], 1 if x['métrica'] in MENOR_MELHOR else -1
+    dif, lo = sinal * (x.get('diferença') or 0.0), min((sinal * x[k] for k in ('ic_inferior', 'ic_superior') if x.get(k) is not None), default=0.0)
+    if x['classe'] == 'aviso':
+        por_que = 'o p de Holm não é menor que 0,05' if lo > 0 else 'o IC cruza o zero'
+        return [f'{m}: piora estimada acima da margem, sem significância ({por_que})']
+    if x['classe'] != 'neutro_pior' or not principal or x.get('ic_superior') is None:
+        return []
+    hi = max(sinal * x['ic_inferior'], sinal * x['ic_superior'])
+    return ([f'{m}: piora certa (o IC não cruza o zero), dentro da margem'] if dif > 0 and lo > 0 else []) + (
+        [f'{m}: não inferioridade não provada: o IC passa da margem'] if hi >= margem(m, x['BR-DWGD']) else [])
+
+
 def julgar(linhas, regras, metricas=METRICAS):
     """[{estrato, 'situação', 'métricas_com_veto', 'avisos'}] dos 11 estratos de uma variável × período (§4)."""
     out = []
     for tipo, estrato in CAM._estratos(regras):
         dele = {x['métrica']: x for x in linhas if x['estrato'] == estrato and x['tipo_de_estrato'] == tipo}
         vetos = [m for m in metricas if dele[m]['classe'] == 'veto']
-        avisos = [f'{m}: piora estimada acima da margem, com o IC cruzando o zero' for m in metricas if dele[m]['classe'] == 'aviso']
+        avisos = [a for m in metricas for a in _aviso(dele[m], m == metricas[0])]
         n = dele[metricas[0]]['unidades']
         if n < N_MIN:
             segue = {'Brasil': 'sem veredito', 'região': 'segue o clima', 'clima': 'segue o Brasil'}[tipo]
@@ -574,19 +593,22 @@ def estacoes_do_autor(conjuntos, cadastro, do_autor, regras):
 
 def homogeneidade(fase):
     """Por variável e região: estações com dia aprovado no controle de qualidade (na grade, guardadas ou de série curta), e quantas levam o aviso
-    "homogeneidade não concluída" (LA-3: "o quadro conta essas estações por variável e região"), em número e %."""
+    "homogeneidade não concluída" (LA-3: "o quadro conta essas estações por variável e região"). [24/12/2026] A porcentagem é só sobre as estações da
+    grade (item 12): as guardadas não são julgadas (HG-1), e contá-las no total baixava a porcentagem."""
     regiao = {c['estação']: c.get('região') for c in fase['cadastro']}
     marcas = fase['etapas'].get('qc') or ()
     avisadas = {(m['variável'], m['estação']) for m in (marcas.linhas() if hasattr(marcas, 'linhas') else marcas)
                 if m['código'] == QC.AVISO_HOMOGENEIDADE}
+    da_grade = {(k[2], k[1]) for k, s in fase['séries_da_grade'].items() if len(s.dia)}
     tem = {(k[2], k[1]) for d in (fase['limpo'], fase.get('séries_curtas') or {}) for k, s in d.items() if len(s.dia)} | avisadas
     out = []
     for var in GR.CURTOS:
         for reg in ['Brasil', *sorted({regiao[st] for _v, st in tem if regiao.get(st)})]:
             delas = [x for x in tem if x[0] == var and reg in ('Brasil', regiao.get(x[1]))]
-            n = sum(x in avisadas for x in delas)
-            out.append({'variável': var, 'região': reg, 'estações': len(delas), 'homogeneidade_não_concluída': n,
-                        'homogeneidade_não_concluída_%': round(100 * n / len(delas), 2) if delas else None})
+            nela = [x for x in delas if x in da_grade]
+            n = sum(x in avisadas for x in nela)
+            out.append({'variável': var, 'região': reg, 'estações': len(delas), 'homogeneidade_não_concluída': sum(x in avisadas for x in delas),
+                        'estações_da_grade': len(nela), 'da_grade_não_concluída': n, 'da_grade_não_concluída_%': round(100 * n / len(nela), 2) if nela else None})
     return out
 
 
@@ -695,12 +717,12 @@ def _tratar(q, fase, escolhidos, candidatos, erros_de, pixel_de, onde, regiao, c
 
 
 def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, covariaveis, pasta, parte, chave, chave_da_fase, meses_da_grade=None,
-          processos=1, sem_dado=None, candidatos=None, erros_de=None, causas=None, do_autor=None):
+          processos=1, sem_dado=None, candidatos=None, erros_de=None, causas=None, do_autor=None, postos_do_inmet=None):
     """O quadro com a saída da fase 1. `escolhidos`: r['escolhidos']; `erros_da_cv`: {modo: {variável: {concorrente: {estação: (dias, erros)}}}}, dos modos
     'blocos' e 'uma estação'; `base`: (máscara, região, altitude) dos pixels; `meses_da_grade`: a lista 'meses' da P10, ou a função que a faz com as
     trocas do tratamento individual, para a diferença da DG-2 (sem os 780 meses, a DG-2 só conta os pixels, com aviso); `candidatos`: {variável: {nome: {'nome',
     'método', 'candidato'}}} dos métodos sem satélite calculados na fase 1, na ordem da lista, `erros_de(modo, variável, nome)`: os erros deles, e `causas`:
-    {(variável, período, tipo, estrato): causa}, para o tratamento individual (F-1; sem os dois primeiros, ele não roda); `do_autor`: as estações do BR-DWGD (item 7), ou None; `sem_dado`: a leitura['sem_dado_pela_data_final'] do programa. Grava QUADRO_*.csv na pasta."""
+    {(variável, período, tipo, estrato): causa}, para o tratamento individual (F-1; sem os dois primeiros, ele não roda); `do_autor`: as estações do BR-DWGD (item 7), ou None; `postos_do_inmet`: a tabela da AI-1 que sai da leitura; `sem_dado`: a leitura['sem_dado_pela_data_final'] do programa. Grava QUADRO_*.csv na pasta."""
     falta = sorted(set(GR.CURTOS) - set(escolhidos))
     if falta:
         raise ValueError(f'o quadro precisa das seis variáveis com método escolhido; falta(m): {", ".join(falta)}')
@@ -883,6 +905,11 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
         locais = sem_dado['locais_guardados']
         conta.append((f"locais guardados, de {sem_dado['locais_guardados_no_total']}", len(locais), ' '.join('|'.join(x) for x in locais)))
         q['avisos'] += [{'assunto': f"sem dado de estação até {sem_dado['data_final']}", 'conjunto': a, 'contagem': n, 'valor': v} for a, n, v in conta]
+    faixas = [x['faixa'] for x in postos_do_inmet or ()]
+    for f in dict.fromkeys((*QUE_HOUVE_COM_O_POSTO, *faixas)):          # [24/12/2026] item 12: "os dois casos levam aviso e contagem no quadro" (AI-1)
+        if f in faixas:
+            dias = sum(x['dias_retirados'] for x in postos_do_inmet if x['faixa'] == f)
+            q['avisos'].append({'assunto': POSTOS_DO_INMET, 'conjunto': f, 'contagem': faixas.count(f), 'valor': QUE_HOUVE_COM_O_POSTO.get(f, '') + (f' ({dias} dias)' if dias else '')})
     q['avisos'].append({'assunto': 'pixels sem BR-DWGD', 'conjunto': '', 'contagem': rel['BR-DWGD']['pixels_sem_BR-DWGD'], 'valor': ''})
     do_tratamento = () if candidatos is None else (
         ('QUADRO_TRATAMENTO', COLUNAS_TRATAMENTO, tratamento), ('QUADRO_DEGRAU_ENTRE_METODOS', GM.COLUNAS_DEGRAU, q['degrau_entre_métodos']),

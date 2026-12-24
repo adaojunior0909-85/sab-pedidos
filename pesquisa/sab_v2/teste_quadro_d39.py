@@ -251,6 +251,26 @@ def t_julgar():
             not x['métricas_com_veto'] and Q.com_veto([x])['Brasil'], x)
     x = f({'|viés| %': 'melhora', 'MAE': 'aviso'})
     confere('nas outras cinco métricas, piora acima da margem com o IC cruzando o zero: aviso', x['situação'] == 'entra' and 'MAE' in x['avisos'][0], x)
+    # [24/12/2026] item 12 (QF-4): o aviso diz qual é o caso; a situação não muda
+    def um(m, classe, dif, lo, hi, br=5.0):
+        L = faz({'|viés| %': 'neutro_pior' if m != '|viés| %' else classe, m: classe})
+        for y in L:
+            y.update({'BR-DWGD': 10.0, 'diferença': 0.0, 'ic_inferior': 0.0, 'ic_superior': 0.0})
+            if y['métrica'] == m:
+                y.update({'BR-DWGD': br, 'diferença': dif, 'ic_inferior': lo, 'ic_superior': hi})
+        return Q.julgar(L, R)[0]
+    casos = [um('|viés| %', 'neutro_pior', *x) for x in ((2.5, 1.8, 2.9), (2.5, -1.0, 9.0), (-0.5, -3.0, 8.0), (1.0, -1.0, 2.9), (2.5, 1.8, 3.5))]
+    confere('QF-4: piora certa, dentro da margem', casos[0]['avisos'] == ['|viés| %: piora certa (o IC não cruza o zero), dentro da margem'], casos[0])
+    confere('QF-4: não inferioridade não provada, com piora ou com melhora estimada', all(c['avisos'] == ['|viés| %: não inferioridade não provada: o IC passa da margem']
+            for c in casos[1:3]), casos[1:3])
+    confere('QF-4: piora estimada dentro da margem, com o IC também dentro: sem aviso próprio', casos[3]['avisos'] == [], casos[3])
+    confere('QF-4: piora certa, com o IC passando da margem: os dois', len(casos[4]['avisos']) == 2, casos[4])
+    confere('QF-4: a regra não muda', all(c['situação'] == 'entra com aviso' for c in casos))
+    a, b = um('|viés| %', 'aviso', 4.0, -1.0, 9.0), um('|viés| %', 'aviso', 4.0, 1.0, 9.0)
+    confere('QF-4: acima da margem, sem significância, dizendo se o IC cruza o zero', a['avisos'] == ['|viés| %: piora estimada acima da margem, sem significância (o IC cruza o zero)']
+            and b['avisos'] == ['|viés| %: piora estimada acima da margem, sem significância (o p de Holm não é menor que 0,05)'], (a, b))
+    c = um('KGE', 'aviso', -0.08, -0.2, -0.01, 0.8)
+    confere('QF-4: nas métricas em que maior é melhor, o mesmo', c['avisos'][-1] == 'KGE: piora estimada acima da margem, sem significância (o p de Holm não é menor que 0,05)', c)
     confere('Brasil com menos de 10 unidades: sem veredito', 'sem veredito' in f({}, 9)['situação'] and Q.N_MIN == 10)
     v = Q.com_veto(Q.julgar(faz({'NSE': 'veto'}), R))
     confere('os estratos com veto', v == {'Brasil': True, 'região': set(), 'clima': set()}, v)
@@ -366,13 +386,14 @@ def t_satelite():
 
 
 def t_homogeneidade():
-    cad = [{'estação': f'E{i}', 'região': 'Sul' if i < 3 else 'Norte'} for i in range(5)] + [{'estação': 'C1', 'região': 'Norte'}]
+    cad = [{'estação': f'E{i}', 'região': 'Sul' if i < 3 else 'Norte', 'guardada': i == 2} for i in range(5)] + [{'estação': 'C1', 'região': 'Norte'}]
     marca = lambda st, var, cod: {'estação': st, 'variável': var, 'código': cod}                                 # noqa: E731
     fase = {'cadastro': cad, 'limpo': {('R', f'E{i}', P): serie([D(2000)], [1.0]) for i in range(4)},
-            'séries_curtas': {('R', st, P): serie([D(2000)], [1.0]) for st in ('E4', 'C1')}, 'etapas': {'qc': [marca('E0', P, 'homogeneidade não concluída'), marca('E1', P, 'homogeneidade'), marca('E4', P, 'homogeneidade não concluída')]}}
+            'séries_da_grade': {('R', f'E{i}', P): serie([D(2000)], [1.0]) for i in (0, 1, 3)}, 'séries_curtas': {('R', st, P): serie([D(2000)], [1.0]) for st in ('E4', 'C1')}, 'etapas': {'qc': [marca('E0', P, 'homogeneidade não concluída'), marca('E1', P, 'homogeneidade'), marca('E4', P, 'homogeneidade não concluída')]}}
     r = {(x['variável'], x['região']): x for x in Q.homogeneidade(fase)}
-    confere('LA-3: as estações com o aviso, por variável e região, com % do total, que inclui as séries curtas', [tuple(r[(P, g)].values())[2:] for g in
-            ('Brasil', 'Sul', 'Norte')] == [(6, 2, 33.33), (3, 1, 33.33), (3, 1, 33.33)] and r[(TX, 'Brasil')]['estações'] == 0, r)
+    confere('LA-3: as estações com o aviso, por variável e região, com a % só das da grade (nº 383, item 12)', [tuple(r[(P, g)].values())[2:] for g in
+            ('Brasil', 'Sul', 'Norte')] == [(6, 2, 3, 1, 33.33), (3, 1, 2, 1, 50.0), (3, 1, 1, 0, 0.0)] and r[(TX, 'Brasil')]['estações'] == 0
+            and r[(TX, 'Brasil')]['da_grade_não_concluída_%'] is None, r)
     import qc_volume_d39 as V
     m = V.Marcas()
     for x in fase['etapas']['qc']:
@@ -521,7 +542,7 @@ def t_rodar():
         Q.quadro = lambda *x: (vistos.append(x), guarda[3](*x))[1]
         nas_listas = {**{f'{a}-{m:02d}': [] for a in range(1981, 2026) for m in range(1, 13)},
                       '2000-01': [{'latitude': cad[1]['latitude'], 'longitude': cad[1]['longitude']}]}
-        faz = lambda e=esc, f='fonte', meses=None, c=cv, listas=nas_listas, sem=None: Q.rodar(fase, e, c, (masc, reg, np.full((6, 8), 700.0)), f, listas, rg, {'v': 1}, pasta, parte, lambda *x: repr(x[0]), 'k1', meses, 1, sem)   # noqa: E731
+        faz = lambda e=esc, f='fonte', meses=None, c=cv, listas=nas_listas, sem=None, inmet=None: Q.rodar(fase, e, c, (masc, reg, np.full((6, 8), 700.0)), f, listas, rg, {'v': 1}, pasta, parte, lambda *x: repr(x[0]), 'k1', meses, 1, sem, postos_do_inmet=inmet)   # noqa: E731
         r = faz()
         conjs, onde = vistos[0][0], vistos[0][3]
         d, o, prev = conjs[Q.DECIDE]['tasmax']['E03']
@@ -569,6 +590,12 @@ def t_rodar():
         da = [(x['conjunto'], x['contagem'], x['valor']) for x in com if x['assunto'] == 'sem dado de estação até 2025-12-31']
         confere('sem dado pela data final: estações por rede e locais guardados, no quadro', da == [('estações, ANA telemétrica', 2, ''), ('estações, B', 1, ''),
                 ('locais guardados, de 986', 2, 'T1 T2|V')], da)
+        # [24/12/2026] item 12 (AI-1): os postos da ANA operados pelo INMET, por faixa de distância, contados no quadro
+        post = lambda n, faixa, dias=0: [{'posto': f'{faixa}{i}', 'faixa': faixa, 'dias_retirados': dias} for i in range(n)]      # noqa: E731
+        com2 = faz(inmet=post(3, 'até 1 km') + post(2, 'de 1 a 10 km', 10) + post(4, 'mais de 10 km') + post(1, 'empate'))['avisos']
+        da = [(x['conjunto'], x['contagem']) for x in com2 if x['assunto'] == Q.POSTOS_DO_INMET]
+        confere('AI-1: as contagens por faixa no quadro', da == [('até 1 km', 3), ('de 1 a 10 km', 2), ('mais de 10 km', 4), ('empate', 1)] and len(com2) == len(r['avisos']) + 4
+                and any('20 dias' in x['valor'] for x in com2 if x['assunto'] == Q.POSTOS_DO_INMET), da)
         confere('sem a contagem, o quadro é o mesmo de antes', not any('sem dado' in x['assunto'] for x in r['avisos']) and len(com) == len(r['avisos']) + 3)
         v = rel['VZ-1(b)']
         confere('VZ-1(b): o mês marcado sai das duas grades, em cada conjunto, com a contagem', v[Q.DECIDE] == v['cruzada por blocos'] ==

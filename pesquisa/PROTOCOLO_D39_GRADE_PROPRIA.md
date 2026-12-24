@@ -1806,3 +1806,19 @@ Só leitura: quem decide não muda. A QF-2 continua com o mínimo de 365 dias po
 - **Código e teste (escrito antes, só com dados inventados):** `quadro_d39.py`, `camadas_metricas_d39.py` e `programa_fase1_d39.py`; `teste_quadro_d39.py` e `teste_camadas_metricas_d39.py`.
 
 **Não muda:** as linhas acima desta nota, a QF-2, a leitura do nº 358, o nº 367, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 24/12/2026: correções que não mudam regra: avisos da QF-4 e da AI-1, porcentagem da homogeneidade, A713 e item 3 da RX-1
+**Autorização do responsável:** o código único dele de 24/12/2026, 11:49:25 UTC (08h49 de Brasília), item 12: "Correções que não mudam regra: QF-4, só os textos dos avisos; AI-1, os avisos dos 216 e dos 64 postos no quadro; nº 383, a porcentagem só sobre as estações da grade; nº 349, declarar o caso da A713; RX-1, corrigir o item 3 da nota."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado com dado real foi visto.
+
+Nenhuma regra, margem, classe ou decisão muda.
+
+1. **QF-4, só os textos dos avisos.** O aviso passa a dizer qual é o caso: "piora estimada acima da margem, sem significância" (e se é porque o IC cruza o zero ou porque o p de Holm não é menor que 0,05); "piora certa (o IC não cruza o zero), dentro da margem"; "não inferioridade não provada: o IC passa da margem". ⚠ Os dois últimos saem só na métrica principal, que é a que decide se a célula entra com aviso. A situação da célula é a mesma de antes.
+2. **AI-1, os avisos no quadro.** O QUADRO_AVISOS.csv traz a contagem dos postos da ANA operados pelo INMET por distância à convencional mais próxima: até 1 km, de 1 a 10 km, mais de 10 km e empate. No cadastro gravado são 216, 236 e 64; o quadro mostra os da rodada. ⚠ Os dias que aparecem ao lado são os retirados na leitura, antes do corte da data final.
+3. **Nº 383, a porcentagem da homogeneidade não concluída.** Passa a ser só sobre as estações da grade, em colunas próprias. A contagem total, com as guardadas e as de série curta, continua.
+4. **Nº 349, a automática A713.** Ela tem duas convencionais no mesmo ponto (83204 e 83770) e pode contar como dois pares na calibração da radiação solar do Sudeste, se as duas tiverem 365 dias de insolação em comum com ela. A conta não muda.
+5. **RX-1, item 3 da nota do nº 369, corrigido.** Aquele item diz que a região do pixel muda "só os pixels perto da divisa entre regiões, e só se o método escolhido tiver ajuste por região" e que não muda a validação. Não é só isso. A mesma região também: diz em que pixel entram os ajustes do vento do BR-DWGD; põe o pixel da estação no estrato por região que decide no §4; e separa as contagens por região. ⚠ Tamanho estimado na conferência de 24/12, e não medido na grade: perto de 3% dos pixels com a região trocada (20 de 706 pontos com a UF já gravada), sobretudo entre o Norte, o Nordeste e o Centro-Oeste.
+6. **Código e teste (escrito antes, só com dados inventados):** `quadro_d39.py`, `programa_fase1_d39.py` e `angstrom_d39.py` (só o texto); `teste_quadro_d39.py`.
+
+**Não muda:** as linhas acima desta nota, salvo o item 3 do nº 369, que o ponto 5 corrige, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.

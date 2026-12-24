@@ -20,7 +20,9 @@ Leituras declaradas (⚠), "decidido pela recomendação" (exceção de 23/12), 
   (1) o piranômetro é o das automáticas do INMET; o identificador do par é "rede|estação";
   (2) Ra e N com a latitude da convencional (a automática está a ≤ 1 km);
   (3) convencional sem região ou sem latitude: não é estimada e vai no resumo;
-  (4) convencional com duas automáticas a ≤ 1 km conta como dois pares (AN-8).
+  (4) convencional com duas automáticas a ≤ 1 km conta como dois pares (AN-8). [24/12/2026] No cadastro gravado, o caso é o contrário: a
+      automática A713 (Sudeste) tem duas convencionais no mesmo ponto (83204 e 83770) e pode contar como dois pares, se as duas tiverem
+      365 dias de insolação em comum com ela (item 12 do código único: só declarado, a conta não muda);
 ⚠ O passo (4) (testes da Emenda 3 na estimada, com os piranômetros só como vizinhas, sem serem julgados de novo) ainda não tem
 código; será feito em módulo novo, sem mudar o qc_d39. Sem ele, a radiação solar segue sem P7 e P8 no programa (SEM_CÓDIGO).
 A conferência do dia da insolação (AN-6, l.683: não conferida) não tem código: quem chamar só passa 'data nominal' depois dela.

@@ -935,7 +935,7 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
             r['quadro_final'] = QF.rodar(fase, r['escolhidos'], {m: dos_escolhidos(m) for m in MODOS}, (onde[0], onde[2], onde[3]),
                                          q.get('fonte'), extras.get('listas_chirps'), regras, cov, pasta, parte, chave, k1,
                                          a_grade if extras.get('grade') is not None else None, processos, leitura.get('sem_dado_pela_data_final'),
-                                         candidatos, erros_de, q.get('causas'), q.get('estações_do_autor'))
+                                         candidatos, erros_de, q.get('causas'), q.get('estações_do_autor'), leitura.get('postos_da_ANA_do_INMET'))
             for var in dict.fromkeys(t['variável'] for t in r['quadro_final'].get('trocas') or ()):       # CT-1: com o método de cada pixel da grade final
                 minhas = [t for t in r['quadro_final']['trocas'] if t['variável'] == var]
                 cv = None if cov is None else cov.get(var, {})
