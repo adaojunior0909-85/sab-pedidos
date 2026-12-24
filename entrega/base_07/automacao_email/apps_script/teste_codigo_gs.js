@@ -18,6 +18,14 @@ const CAB = ['Carimbo de data/hora', 'Código do pedido '.normalize('NFD'), 'Res
              'Instituição', 'Finalidade do uso dos dados'];
 let grade = [CAB.slice()];      // aba de respostas do Forms
 // [2026.11.04] planilha com várias abas: a do Forms (grade) e as de registro criadas pelo script (Pedidos, Pedidos_Teste)
+// [2026.12.24] como o Google Planilhas: o apóstrofo do começo some (texto); sem ele, =, +, - ou @ vira fórmula
+let formulas = 0;
+function gravaCel(v) {
+  if (typeof v !== 'string') return v;
+  if (v[0] === "'") return v.slice(1);
+  if (/^\s*[=+\-@]/.test(v)) { formulas++; return '#FORMULA!'; }
+  return v;
+}
 function fakeAba(nome, g) {
   const cel = (l, c) => (g[l - 1] || [])[c - 1];
   const a = {
@@ -26,7 +34,7 @@ function fakeAba(nome, g) {
     getLastRow: () => g.length,
     getMaxRows: () => g.length + 50,
     getLastColumn: () => Math.max(1, ...g.map((r) => r.length)),
-    appendRow: (l) => { g.push(l.slice()); },
+    appendRow: (l) => { g.push(l.map(gravaCel)); },
     insertRowsAfter: () => {},
     deleteRows: (l, n) => { if (l + n - 1 >= a.getMaxRows()) throw new Error('não pode apagar todas as linhas'); g.splice(l - 1, n); },
     deleteColumn: (c) => { g.forEach((r) => r.splice(c - 1, 1)); },
@@ -42,7 +50,7 @@ function fakeAba(nome, g) {
           }
           return out;
         },
-        setValue: (v) => { while (g.length < l) g.push([]); g[l - 1][c - 1] = v; return rg; },
+        setValue: (v) => { while (g.length < l) g.push([]); g[l - 1][c - 1] = gravaCel(v); return rg; },
         setValues: (vs) => { vs.forEach((r, i) => r.forEach((v, j) => { while (g.length < l + i) g.push([]); g[l + i - 1][c + j - 1] = v; })); return rg; },
         setFontWeight: () => rg, setNumberFormat: () => rg
       };
@@ -728,6 +736,30 @@ expirar(); acion = [];
 ctx.aoEnviarFormulario(responder(COD_F, 'forms@x.com'));
 confere(comEmail('forms@x.com')[0]['Código do pedido'] === COD_F2 && acion.length === 1 && acion[0].corpo.client_payload.codigo === COD_F2,
         'código do painel colado no Forms: planilha e GitHub até 31/12/2026');
+
+// ---------------- [2026.12.24] texto do solicitante que começa com =, +, - ou @ é gravado como texto, nunca como fórmula
+expirar(); acion = [];
+const RUIM = {nome: '=HYPERLINK("http://x","clique")', inst: '+1+1', fin: '-2+3', resumo: '@SUM(A1)'};
+const f0 = formulas;
+pg = ctx.doGet({parameter: {codigo: COD_F2, email: 'inj1@x.com', aceite: '1', ...RUIM}});
+const LJ = comEmail('inj1@x.com')[0];
+confere(formulas === f0 && LJ['Nome completo'] === RUIM.nome && LJ['Instituição'] === RUIM.inst &&
+        LJ['Finalidade do uso dos dados'] === RUIM.fin, 'painel: nome, instituição e finalidade com = + - ficam como texto, iguais ao digitado');
+confere(LJ.Status !== 'recusado' && acion.length === 1, 'painel: o pedido segue normalmente');
+expirar(); acion = [];
+ctx.aoEnviarFormulario(responder(COD_F2, 'inj2@x.com', '=IMPORTXML("http://x","//a")'));
+confere(formulas === f0 && comEmail('inj2@x.com')[0]['Nome completo'] === '=IMPORTXML("http://x","//a")', 'Forms: nome com = fica como texto');
+expirar(); travaLivre = false;
+ctx.doGet({parameter: {codigo: COD_F2, email: 'inj3@x.com', aceite: '1', ...RUIM, resumo: '  =1+1'}});
+const nI = R().length;
+ctx.doGet({parameter: {codigo: COD_F2, email: 'inj3@x.com', aceite: '1', ...RUIM, resumo: '  =1+1'}});
+travaLivre = true;
+confere(formulas === f0 && R().length === nI && ultimo()['Resumo do pedido'] === '  =1+1', 'sistema ocupado: texto, e recarregar não duplica');
+ctx.doGet({parameter: {codigo: '=1+1', email: '=a@x.com', nome: 'x', resumo: '=2', aceite: '1'}});
+confere(formulas === f0 && ultimo()['Código do pedido'] === '=1+1' && ultimo()['E-mail'] === '=a@x.com', 'código e e-mail com = ficam como texto');
+const hojeD = new Date();
+confere([0, 12, '', null, 'Maria', 'a-b', 'a=b', 'x@y.com', hojeD].every((x) => ctx.textoSeguro_(x) === x), 'data, número, vazio e texto comum passam sem mudar');
+confere(['=1', '+1', '-1', '@a', '\t=1', ' -x'].every((x) => ctx.textoSeguro_(x) === "'" + x), 'os quatro sinais ganham o apóstrofo, mesmo depois de espaço');
 
 console.log('\n' + (falhas ? falhas + ' FALHA(S)' : 'SIMULAÇÃO DO APPS SCRIPT OK'));
 process.exit(falhas ? 1 : 0);

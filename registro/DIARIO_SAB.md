@@ -788,6 +788,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | passagem para a auditoria profunda: topo novo do CONTINUAR_AQUI e a pasta registro/arquivos_projeto/fase1_D39_2026-12-23; nº 390 |
 | ver git log | 92302d6 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | correções da auditoria, passo 1: a diária da V1.9 refaz todo dia de previsão que esteja em V1.7; nº 391 |
+| ver git log | 7f79c0f | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | correções da auditoria, passo 2: texto do solicitante nunca vira fórmula na planilha (Codigo.gs 2026.12.24); nº 392 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1184,6 +1186,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 389 | 23/12/2026 18h27 | modo automático (entrada do nº 369); correção de texto achada ao montar o relatório único | ordem das idas à fila | nota no roteiro e registro |
 | 390 | 23/12/2026 21h29 | "salve tudo o que foi feito no GitHub" | passagem e arquivos do canal | só texto e cópia de arquivos |
 | 391 | 24/12/2026 04h41 | "SAB: CORREÇÕES DA AUDITORIA DE 23/12" (passos 1 a 5; texto na entrada do nº 391) e, às 04h46, "Pode ler o LOG" | passo 1: diária da V1.9 | código, teste novo e registro; só vale depois da troca do commit fixo no sab-motor, com "pode" próprio |
+| 392 | 24/12/2026 04h41 | "SAB: CORREÇÕES DA AUDITORIA DE 23/12" (texto na entrada do nº 391) | passo 2: planilha de pedidos | Codigo.gs 2026.12.24, teste e registro; ele cola no Apps Script |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

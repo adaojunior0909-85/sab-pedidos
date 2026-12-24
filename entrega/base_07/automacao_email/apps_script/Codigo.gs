@@ -1,5 +1,9 @@
 /**
- * SAB: ENVIO DOS DADOS POR E-MAIL (Apps Script da planilha de respostas do formulário). Versão 2026.12.22
+ * SAB: ENVIO DOS DADOS POR E-MAIL (Apps Script da planilha de respostas do formulário). Versão 2026.12.24
+ * [2026.12.24] TEXTO DO SOLICITANTE NUNCA VIRA FÓRMULA NA PLANILHA (auditoria de 23/12/2026; "pode" do responsável de
+ *   24/12/2026): todo texto que comece com =, +, - ou @ é gravado com o apóstrofo na frente (textoSeguro_), que o Google
+ *   Planilhas entende como "isto é texto" e não mostra. Vale para as abas Pedidos e Pedidos_Teste, nos três caminhos
+ *   (Forms, página e painel) e nos campos que o script atualiza depois. Nada mais mudou.
  * [2026.12.22] FIM DO BANCO EM 31/12/2026 (opção F-1, "pode" do responsável de 22/12/2026): a data final de qualquer
  *   pedido (formulário, página ou painel) vai no máximo até CONFIG.LIMITES.fimBanco; com a data inicial depois dele, o
  *   pedido é recusado com "O SAB vai só até 31/12/2026; não há dados para o período pedido."
@@ -1763,8 +1767,14 @@ function objeto_(r, col) {
   };
 }
 
+// [2026.12.24] Texto que começa com =, +, - ou @ (mesmo depois de espaços) seria lido como fórmula pelo Google Planilhas:
+// vai com um apóstrofo na frente, que o deixa como texto e não aparece na célula. Data, número e vazio passam sem mudar.
+function textoSeguro_(v) {
+  return typeof v === 'string' && /^\s*[=+\-@]/.test(v) ? "'" + v : v;
+}
+
 function marcar_(aba, linha, col, valores) {
-  Object.keys(valores).forEach(function (k) { aba.getRange(linha, col[k]).setValue(valores[k]); });
+  Object.keys(valores).forEach(function (k) { aba.getRange(linha, col[k]).setValue(textoSeguro_(valores[k])); });
 }
 
 // email = null: [2026.11.15] conta os pedidos REGISTRADOS (com ID) de TODOS os e-mails, inclusive os recusados (teto
@@ -1866,7 +1876,7 @@ function registroDoEmail_(regs, email) {
 // Acrescenta o pedido no fim da aba (ordem de chegada) e devolve o número da linha
 function anexarPedido_(reg, d) {
   const linha = new Array(Math.max(reg.aba.getLastColumn(), CONFIG.CABECALHO.length)).fill('');
-  const por = function (k, valor) { if (reg.col[k]) linha[reg.col[k] - 1] = valor; };
+  const por = function (k, valor) { if (reg.col[k]) linha[reg.col[k] - 1] = textoSeguro_(valor); };   // [2026.12.24]
   por('Recebido_em', d.recebido || new Date());
   por('Origem', d.origem || '');
   por('nome', d.nome || '');
