@@ -85,6 +85,7 @@ MIN_ANOS, FRACAO_DO_ANO = 10, 0.8                                               
 DECIDE, GUARDADA = 'cruzada por blocos e guardada', 'rede guardada'
 SEM_CORR = 'sem a correção da data, '                                                   # 17-A
 CRUZADA = 'cruzada por blocos'
+COM_AJUSTES = f'{DECIDE}, BR-DWGD com os ajustes do vento no Sul (só leitura)'                # [24/12/2026] item 8
 PASSO_5 = 'BR-DWGD nos pixels com veto próprio (§5, passo 5)'
 D0, D1 = date(1961, 1, 1).toordinal(), date(2025, 12, 31).toordinal()
 ANO = np.array([date.fromordinal(d).year for d in range(D0, D1 + 1)], np.int16)
@@ -810,6 +811,16 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
     if callable(meses_da_grade):                                     # a grade, com o método de cada pixel
         meses_da_grade = meses_da_grade(trocas)
     q.update({'tratamento': tratamento, 'trocas': trocas, 'degrau_entre_métodos': []})
+    rel['avisos'].append(BR.AVISO_DO_SUL)                            # [24/12/2026] item 8: a versão com os ajustes de 1969 e 2006, ao lado
+    ajustado = {}
+    for c, v in lido['leitura'].items():
+        v = {p: v[:, i] for i, p in enumerate(pix)}
+        for st, (dias, o, _s) in conjuntos[DECIDE][c].items():
+            if st in pixel_de:
+                b = np.asarray(v[pixel_de[st]], float)[dias - D0]
+                ajustado.setdefault(c, {})[st] = tuple(x[np.isfinite(b)] for x in (dias, o, b))
+    q['linhas'] += [{**{('BR-DWGD' if k == 'referência' else k): y for k, y in x.items()}, 'conjunto': COM_AJUSTES, 'muda_com_o_bloco': ''}
+                    for x in contra_a_referencia({c: conjuntos[DECIDE][c] for c in ajustado}, ajustado, pixel_de, onde, regras)]
     q['contra_a_referência'], q['estações_do_autor'] = [], []
     if candidatos is not None:                                       # [24/12/2026] item 7: só leitura
         so_ref = {var: {'sem_satélite': candidatos[var][REFERENCIA], 'satélite': None} for var in GR.CURTOS}

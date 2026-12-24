@@ -1749,3 +1749,19 @@ Só leitura: quem decide continua sendo a QF-1, e nenhuma classe, margem ou cont
 - **Código e teste (escrito antes, só com dados inventados):** `quadro_d39.py` e `programa_fase1_d39.py`; `teste_quadro_d39.py`.
 
 **Não muda:** as linhas acima desta nota, a QF-1, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 24/12/2026: velocidade do vento a 2 m do BR-DWGD no Sul, como o autor publica
+**Autorização do responsável:** o código único dele de 24/12/2026, 11:49:25 UTC (08h49 de Brasília), item 8: "h) Velocidade do vento a 2 m do BR-DWGD no Sul: usar como o autor publica, na comparação, na evapotranspiração de referência e na entrega, com aviso dos degraus de 1969 e 2006; a versão com os ajustes sai ao lado, só como leitura. O ajuste do Centro-Oeste fica. Reabre, só no Sul: a VD-1, a ET-1, a BR-2, a BR-3, o D38 §4.4 (B3), a decisão 1b, o item 5 da Emenda de desvio do D38 e a redação "com os 3 degraus". Fica declarado na nota que o viés do vento do BR-DWGD contra as automáticas do INMET no Sul já tinha sido visto, e que essas estações também servem de teste no D39 (regra 5)."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado com dado real foi visto.
+
+- **O que muda, só no Sul:** a velocidade do vento a 2 m do BR-DWGD entra como o autor publica, sem os ajustes de 10/1969 e de 01/2006, na comparação (§4 e §5), na evapotranspiração de referência recalculada e na entrega. O ajuste do Centro-Oeste (10/2000) fica.
+- **Aviso:** onde o SAB_V2 entregar esse vento, e no quadro: "como o autor publica, com degraus na série em outubro de 1969 e em janeiro de 2006 (não são do clima; atenção a tendências)".
+- **Ao lado, só como leitura:** a comparação com os dois ajustes, na velocidade do vento e na evapotranspiração de referência, no QUADRO_FINAL.csv, em conjunto próprio.
+- **Por quê (conta feita em 24/12 com dados do repositório, `pesquisa/resultados_decisiva/d6h` e `pesquisa/resultados_d10/etapa2_correcao_cv.csv`):** nas automáticas do INMET no Sul, de 2010 a 2024 (96 estações, médias mensais, média medida de 1,82 m/s), o vento do autor tem média de 1,76 m/s (−3,6%), e com os dois ajustes, 1,47 m/s (−19,3%).
+- **O que reabre, só no Sul:** a VD-1, a ET-1, a BR-2, a BR-3, o D38 §4.4 (B3), a decisão 1b, o item 5 da Emenda de desvio do D38 e a redação "com os 3 degraus" (l.1380). A redação passa a ser: no Centro-Oeste, "com o degrau de 2000 corrigido"; no Sul, "como o autor publica, com os degraus de 1969 e 2006"; nas outras regiões, "BR-DWGD como está".
+- **Regra 5, já visto:** o viés do vento do BR-DWGD contra as automáticas do INMET no Sul já tinha sido visto quando esta escolha foi feita, e essas estações também servem de teste no D39. Nenhuma comparação da grade própria com o BR-DWGD foi vista.
+- **⚠ Fica em aberto:** a tendência do vento no Sul antes e depois de 2006. E o aviso na entrega: o texto está pronto no código, mas a montagem do V2 ainda não o leva; é preciso fazer isso antes de gravar.
+- **Código e teste (escrito antes, só com dados inventados):** `brdwgd_d39.py` e `quadro_d39.py`; `teste_brdwgd_d39.py` e `teste_quadro_d39.py`.
+
+**Não muda:** as linhas acima desta nota, salvo o que ela diz que reabre no Sul, os outros testes e SHA-256 fixados (também o do arquivo dos ajustes), a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.

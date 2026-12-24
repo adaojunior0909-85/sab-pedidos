@@ -818,6 +818,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 405: tratamento individual das células com veto (item 6 do código único) |
 | ver git log | c742e02 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 406: três leituras a mais no quadro final (item 7 do código único) |
+| ver git log | b657171 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 407: vento do BR-DWGD no Sul como o autor publica (item 8 do código único) |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1229,6 +1231,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 404 | 24/12/2026 08h49 | "5. e) Temperaturas máxima e mínima do ar: \|viés\| em °C, com margem de 0,2 °C, no quadro final, no teste do pixel e no teste das camadas B e C; a porcentagem sai [...]" (texto na entrada do nº 404) | letra e) | nota datada, d38.py, camadas_d39.py, camadas_metricas_d39.py, saidas_d39.py, quadro_d39.py, testes e registro |
 | 405 | 24/12/2026 08h49 | "6. f) Tratamento individual, F-1 e P-0. Lista fechada: causa anotada numa lista fixa; só redes já admitidas (restringe o §5, passo 2, nesta rodada); só os métod [...]" (texto na entrada do nº 405) | letra f) | nota datada, individual_d39.py, quadro_d39.py, grade_d39.py, grade_meses_d39.py, series_curtas_d39.py, programa_fase1_d39.py, testes e registro |
 | 406 | 24/12/2026 08h49 | "7. g) Três leituras a mais no quadro, sem mudar quem decide: a referência sem a estação contra a grade própria; aviso onde só a rede guardada dá veto; e a porce [...]" (texto na entrada do nº 406) | letra g) | nota datada, quadro_d39.py, programa_fase1_d39.py, teste e registro |
+| 407 | 24/12/2026 08h49 | "8. h) Velocidade do vento a 2 m do BR-DWGD no Sul: usar como o autor publica, na comparação, na evapotranspiração de referência e na entrega, com aviso dos degr [...]" (texto na entrada do nº 407) | letra h) | nota datada, brdwgd_d39.py, quadro_d39.py, testes e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

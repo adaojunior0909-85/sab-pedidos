@@ -177,15 +177,17 @@ def t_constantes():
 
 def t_degraus():
     d = B.degraus()
-    confere('os 3 degraus da VD-1', [(x['região'], x['desde']) for x in d] == [('Centro-Oeste', (2000, 10)), ('Sul', (1969, 10)),
-                                                                              ('Sul', (2006, 1))], d)
+    s = B.degraus(B.SO_LEITURA)
+    confere('o degrau do Centro-Oeste entra; os 2 do Sul, só na leitura (item 8 do código único)', [(x['região'], x['desde']) for x in d] == [('Centro-Oeste', (2000, 10))] and
+            [(x['região'], x['desde']) for x in s] == [('Centro-Oeste', (2000, 10)), ('Sul', (1969, 10)), ('Sul', (2006, 1))], (d, s))
     with open(os.path.join(RAIZ, B.CSV_DEGRAUS), encoding='utf-8') as f:
         linhas = {(r['regiao'], r['data']): ast.literal_eval(r['ajuste_por_mes']) for r in csv.DictReader(f)}
-    confere('com os 12 ajustes de cada um, do D10', all(x['ajuste'] == linhas[(x['região'], '%d-%02d' % x['desde'])] for x in d))
+    confere('com os 12 ajustes de cada um, do D10', all(x['ajuste'] == linhas[(x['região'], '%d-%02d' % x['desde'])] for x in s))
     u = np.full((1, 4), 2.0)
     reg = np.array(['Sul', 'Centro-Oeste', 'Norte', 'Nordeste'], object)
     a = {k: v for k, v in linhas.items()}
-    f = lambda dia: B.vento_com_degraus(u, [dia], reg)[0]                                                    # noqa: E731
+    confere('no Sul, o vento como o autor publica, antes e depois das duas datas', all(B.vento_com_degraus(u, [x], reg)[0][0] == 2 for x in (date(1969, 9, 30), date(1969, 10, 1), date(2006, 1, 1), date(2025, 7, 5))))
+    f = lambda dia: B.vento_com_degraus(u, [dia], reg, B.SO_LEITURA)[0]                                                    # noqa: E731
     confere('antes de qualquer degrau: igual', (f(date(1969, 9, 30)) == 2).all())
     confere('Sul desde 01/10/1969', abs(f(date(1969, 10, 1))[0] - 2 * math.exp(-a[('Sul', '1969-10')][10])) < 1e-12
             and (f(date(1969, 10, 1))[1:] == 2).all(), f(date(1969, 10, 1)))
@@ -231,18 +233,24 @@ def t_leitura():
             and perto(v['hurs'], quer['RH'], 0.2) and perto(v['rsds'], quer['Rs'], 0.08), v['pr'] - quer['pr'])
     confere('sem BR-DWGD (classes C e fora da máscara): vazio', np.isnan(np.stack([x[:, 2] for x in v.values()])).all()
             and not np.isnan(np.stack([x[:, [0, 1, 3, 4, 5]] for x in v.values()])).any())
-    a = {(x['região'], x['desde']): x['ajuste'][7] for x in B.degraus()}
+    a = {(x['região'], x['desde']): x['ajuste'][7] for x in B.degraus(B.SO_LEITURA)}
     k = math.exp(-a[('Sul', (1969, 10))] - a[('Sul', (2006, 1))])
     u = np.round((quer['u2'] - B.AUTOR['u2'][1]) / B.AUTOR['u2'][0]) * B.AUTOR['u2'][0] + B.AUTOR['u2'][1]
-    confere('o vento com os degraus, só nas regiões deles', perto(v['u2'][:, [0, 1, 4]], u[:, [0, 1, 4]] * k, 1e-6)
-            and perto(v['u2'][:, [3, 5]], u[:, [3, 5]], 1e-6), v['u2'] / u)
+    confere('o vento do Sul como publicado', perto(v['u2'][:, [0, 1, 3, 4, 5]], u[:, [0, 1, 3, 4, 5]], 1e-6), v['u2'] / u)
+    w = r['leitura']
+    confere('a versão com os ajustes ao lado, só no Sul', set(w) == {'u2', 'eto'} and perto(w['u2'][:, [0, 1, 4]], u[:, [0, 1, 4]] * k, 1e-6)
+            and perto(w['u2'][:, [3, 5]], u[:, [3, 5]], 1e-6) and perto(w['eto'][:, [3, 5]], v['eto'][:, [3, 5]], 1e-9) and
+            (np.abs(w['eto'] - v['eto'])[:, [0, 1, 4]] > 1e-4).all(), w['u2'] / u)
+    do_co = B.ler_dias(pix, dias, B.FonteBR(EE(rg, campos, CLASSE), rg), alt, np.full((4, 5), 'Centro-Oeste', object), rg)
+    kc = math.exp(-a[('Centro-Oeste', (2000, 10))])
+    confere('o ajuste do Centro-Oeste fica, nos dois', perto(do_co['valores']['u2'][:, [0, 3]], u[:, [0, 3]] * kc, 1e-6) and np.array_equal(do_co['valores']['u2'], do_co['leitura']['u2'], equal_nan=True))
     lat = GR.centros(np.array(pix), rg)[0]
     pior = 0
     for t, d in enumerate(dias):
         e = GR.derivadas(v['tasmax'][t].astype(float), v['tasmin'][t].astype(float), v['hurs'][t].astype(float), v['u2'][t].astype(float),
                          v['rsds'][t].astype(float), lat, alt[li, co], d.timetuple().tm_yday)
         pior = max(pior, np.nanmax(np.abs(v['vpd'][t] - e[0])), np.nanmax(np.abs(v['eto'][t] - np.maximum(e[1], 0))))
-    confere('déficit de pressão de vapor e ETo recalculados pela FAO-56, com o vento já com os degraus', pior < 1e-4, pior)
+    confere('déficit de pressão de vapor e ETo recalculados pela FAO-56, com o vento que é entregue', pior < 1e-4, pior)
     confere('a conferência deu igual nas 7 variáveis, só fora dos pixels B', [x['variável'] for x in r['conferência']] == list(B.AUTOR) and
             all((x['comparados'], x['diferentes']) == (6, 0) for x in r['conferência']) and not r['diferenças'], r['conferência'])
     confere('os valores do autor nos pixels B ficam guardados', set(r['autor_nos_B']) == set(B.AUTOR) | {'pixels'} and
@@ -315,7 +323,7 @@ def t_leitura():
         n = len(ee.pedidos)
         confere('as partes juntas, na ordem dos dias', [d.isoformat() for d in r['dias']] == ['2010-12-30', '2010-12-31', '2011-01-01',
                                                                                               '2011-01-02']
-                and r['valores']['pr'].shape == (4, 6) and perto(r['valores']['pr'][2], campos(date(2011, 1, 1))['pr'][li, co]), r['dias'])
+                and r['leitura']['u2'].shape == r['valores']['pr'].shape == (4, 6) and perto(r['valores']['pr'][2], campos(date(2011, 1, 1))['pr'][li, co]), r['dias'])
         with open(os.path.join(pasta, PG.MANIFESTO), encoding='utf-8') as f:
             man = list(csv.DictReader(f))
         confere('cada parte no manifesto, com o SHA-256 (os valores do autor ficam nela)', [m['parte'] for m in man] ==

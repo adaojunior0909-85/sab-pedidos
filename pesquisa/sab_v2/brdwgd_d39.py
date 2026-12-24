@@ -1,4 +1,4 @@
-"""O BR-DWGD como o SAB_V2 o usa (D39): leitura, conferência de ±0,01, os 3 degraus do vento e a evapotranspiração de referência.
+"""O BR-DWGD como o SAB_V2 o usa (D39): leitura, conferência de ±0,01, os degraus do vento e a evapotranspiração de referência.
 
 [23/12/2026] Item (8) da fila de código do responsável (23/12/2026, 16h18 de Brasília): "BR-DWGD: leitura, conferência de ±0,01,
 degraus do vento e evapotranspiração de referência (FAO-56), só o código." Escrito depois do teste pesquisa/sab_v2/
@@ -8,10 +8,13 @@ Regras (PROTOCOLO_D39_GRADE_PROPRIA.md, notas de 22 e 23/12/2026):
   - BRD-1: os valores saem do histórico 1961–2025 do SAB_V1 e, nos pixels B, da coleção do autor, com os valores lidos dela guardados
     com SHA-256; antes do uso, a igualdade do SAB_V1 com a coleção do autor é conferida nas 7 variáveis do autor, com ±0,01, fora
     dos pixels B; se algum valor passar, a rodada para e mostra. O déficit de pressão de vapor é recalculado pela FAO-56;
-  - VD-1: a velocidade do vento a 2 m entra com os 3 degraus do D38 §4.4 (Centro-Oeste 2000-10, Sul 1969-10 e Sul 2006-01), com a
+  - VD-1: a velocidade do vento a 2 m entrava com os 3 degraus do D38 §4.4 (Centro-Oeste 2000-10, Sul 1969-10 e Sul 2006-01), com a
     correção do D10 §7, depois da conferência; os 2 do §4.3 ficam sem correção;
+    [24/12/2026, item 8 do código único] No Sul, o vento fica como o autor publica, na comparação, na evapotranspiração de referência e na entrega,
+    com o aviso dos degraus de 1969 e de 2006; a versão com os 2 ajustes sai em 'leitura', só para mostrar ao lado. O do Centro-Oeste fica.
+    ⚠ A montagem ainda não leva o AVISO_DO_SUL à entrega: fazer antes de gravar o V2;
   - ET-1: a evapotranspiração de referência é recalculada pela FAO-56, com a mesma equação da grade própria (grade_d39.derivadas), das
-    variáveis do BR-DWGD naquele pixel e dia, com o vento já com os degraus.
+    variáveis do BR-DWGD naquele pixel e dia, com o vento que é entregue.
 
 Leituras declaradas (⚠, para a revisão; onde for escolha, "decidido pela recomendação"):
   ⚠ a correção do D10 §7 é a gravada no resultados_d10/etapa2_correcao_cv.csv (SHA-256 conferido): 12 ajustes em ln, um por mês do
@@ -53,7 +56,10 @@ SEM_DADO = -32768.0                                                 # o ausente 
 TOLERANCIA = 0.01                                                   # BRD-1
 CSV_DEGRAUS = 'pesquisa/resultados_d10/etapa2_correcao_cv.csv'
 SHA_DEGRAUS = '0dafde2d549623ae01ce0b65638bc126603f2490dee66d09b391257da6d10818'
-DEGRAUS = (('Centro-Oeste', '2000-10'), ('Sul', '1969-10'), ('Sul', '2006-01'))                                # VD-1 (D38 §4.4)
+DEGRAUS = (('Centro-Oeste', '2000-10'),)                              # VD-1 (D38 §4.4); [24/12/2026] no Sul, como o autor publica
+SO_LEITURA = DEGRAUS + (('Sul', '1969-10'), ('Sul', '2006-01'))      # a versão com os ajustes do Sul, ao lado
+AVISO_DO_SUL = ('velocidade do vento a 2 m do BR-DWGD no Sul: como o autor publica, com degraus na série em outubro de 1969 e em janeiro de 2006 '
+                '(não são do clima; atenção a tendências)')
 LISTA_MAXIMA = 1000                                                 # diferenças listadas por variável e parte; a contagem é sempre a inteira
 REGIOES = ('Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul')
 COLUNAS = ('variável', 'comparados', 'diferentes', 'maior_diferença', 'só_no_SAB_V1', 'só_no_autor', 'pixels_B_sem_valor')
@@ -61,8 +67,8 @@ COLUNAS_DIF = ('variável', 'dia', 'linha', 'coluna', 'SAB_V1', 'autor', 'difere
 
 
 # ------------------------------------------------------------------------------------------------ vento
-def degraus():
-    """[{'região', 'desde': (ano, mês), 'ajuste': {mês do calendário: ln}}] dos 3 degraus, do arquivo do D10 conferido pelo SHA-256."""
+def degraus(quais=DEGRAUS):
+    """[{'região', 'desde': (ano, mês), 'ajuste': {mês do calendário: ln}}] dos degraus `quais`, do arquivo do D10 conferido pelo SHA-256."""
     cam = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', CSV_DEGRAUS)
     with open(cam, 'rb') as f:
         dados = f.read()
@@ -71,7 +77,7 @@ def degraus():
         raise ValueError(f'{CSV_DEGRAUS}: SHA-256 {achado}, esperado {SHA_DEGRAUS}')
     linhas = {(r['regiao'], r['data']): r for r in csv.DictReader(io.StringIO(dados.decode('utf-8'))) if r['var'] == 'u2'}
     out = []
-    for reg, data in DEGRAUS:
+    for reg, data in quais:
         aj = {int(k): float(v) for k, v in ast.literal_eval(linhas[(reg, data)]['ajuste_por_mes']).items()}
         if sorted(aj) != list(range(1, 13)):
             raise ValueError(f'degrau do vento {reg} {data}: ajuste sem os 12 meses')
@@ -79,13 +85,13 @@ def degraus():
     return out
 
 
-def vento_com_degraus(u2, dias, regiao):
-    """u2 (dias × pixels) com a correção da VD-1; `regiao` é a de cada pixel."""
+def vento_com_degraus(u2, dias, regiao, quais=DEGRAUS):
+    """u2 (dias × pixels) com a correção dos degraus `quais`; `regiao` é a de cada pixel."""
     ruins = sorted({str(r) for r in regiao if r not in REGIOES})
     if ruins:
         raise ValueError(f'degraus do vento: região desconhecida: {ruins}')
     out, regiao = np.array(u2, float), np.asarray(regiao, object)
-    for d in degraus():
+    for d in degraus(quais):
         nela = regiao == d['região']
         for t, dia in enumerate(dias):
             if (dia.year, dia.month) >= d['desde']:
@@ -160,7 +166,7 @@ class FonteBR:
 # ------------------------------------------------------------------------------------------------ a conta
 def ler_dias(pixels, dias, fonte, altitude, regiao, regras):
     """O BR-DWGD do SAB_V2 nos `pixels` [(linha, coluna)] e `dias`: {'valores': {nome curto: dias × pixels, float32}, 'conferência' (uma
-    linha por variável do autor), 'diferenças' (cada valor fora de ±0,01), 'autor_nos_B' (os valores lidos do autor), 'dias_sem_imagem'}."""
+    linha por variável do autor), 'leitura' (o vento e a evapotranspiração de referência com os ajustes do Sul), 'diferenças' (cada valor fora de ±0,01), 'autor_nos_B' (os valores lidos do autor), 'dias_sem_imagem'}."""
     pix = np.asarray(pixels, int).reshape(-1, 2)
     li, co = pix[:, 0], pix[:, 1]
     alt = np.asarray(altitude, float)[li, co]
@@ -201,13 +207,17 @@ def ler_dias(pixels, dias, fonte, altitude, regiao, regras):
             lido[v][t] = np.where(dois, x, np.where(b, y, np.nan))
     valores = {k: lido[v] for k, v in CURTOS.items()}
     valores['u2'] = vento_com_degraus(lido['u2'], dias, reg)                                                  # depois da conferência
+    leitura = {'u2': vento_com_degraus(lido['u2'], dias, reg, SO_LEITURA), 'eto': np.full(forma, np.nan)}
     valores['vpd'], valores['eto'] = np.full(forma, np.nan), np.full(forma, np.nan)
     for t, dia in enumerate(dias):
         vpd, eto = GR.derivadas(valores['tasmax'][t], valores['tasmin'][t], valores['hurs'][t], valores['u2'][t], valores['rsds'][t],
                                 lat, alt, dia.timetuple().tm_yday)
         valores['vpd'][t], valores['eto'][t] = vpd, np.where(eto < 0, 0.0, eto)
+        _vpd, eto = GR.derivadas(valores['tasmax'][t], valores['tasmin'][t], valores['hurs'][t], leitura['u2'][t], valores['rsds'][t],
+                                 lat, alt, dia.timetuple().tm_yday)
+        leitura['eto'][t] = np.where(eto < 0, 0.0, eto)
     return {'valores': {k: valores[k].astype(np.float32) for k in ('pr', 'tasmax', 'tasmin', 'hurs', 'u2', 'rsds', 'vpd', 'eto')},
-            'conferência': list(conta.values()), 'diferenças': diferencas, 'dias_sem_imagem': faltam,
+            'leitura': {k: v.astype(np.float32) for k, v in leitura.items()}, 'conferência': list(conta.values()), 'diferenças': diferencas, 'dias_sem_imagem': faltam,
             'autor_nos_B': dict(dos_b, pixels=[tuple(p) for p in pix[b].tolist()])}
 
 
@@ -217,7 +227,7 @@ def anos():
 
 
 def rodar(pixels, fonte, altitude, regiao, regras, pasta, parte, chave, periodos=None, uso='quadro'):
-    """{'dias', 'valores': {nome curto: dias × pixels}, 'conferência', 'dias_sem_imagem'}, uma parte guardada por período [(início, fim)] (sem
+    """{'dias', 'valores': {nome curto: dias × pixels}, 'leitura': idem, 'conferência', 'dias_sem_imagem'}, uma parte guardada por período [(início, fim)] (sem
     dizer, por ano). `parte` e `chave`: as do programa. ValueError, depois de ler tudo, se algum valor passar de ±0,01.
     `uso`: 'quadro' (os pixels das estações) ou 'montagem' (os que recebem o BR-DWGD); separa as partes e os CSV dos dois."""
     periodos = anos() if periodos is None else list(periodos)
@@ -227,13 +237,14 @@ def rodar(pixels, fonte, altitude, regiao, regras, pasta, parte, chave, periodos
     li, co = np.array(pixels, int).reshape(-1, 2).T
     k = chave('P11', uso, pixels, np.asarray(altitude, float)[li, co], np.asarray(regiao, object)[li, co], regras['pixel'])
     feitos, dias = [], [ini + timedelta(days=i) for ini, fim in periodos for i in range((fim - ini).days + 1)]
-    valores, t = {}, 0
+    valores, leitura, t = {}, {}, 0
     for ini, fim in periodos:
         os_dias = dias[t:t + (fim - ini).days + 1]
         f = parte(pasta, f'P11 BR-DWGD {uso} {ini} a {fim}', chave(k, str(ini), str(fim)),
                   lambda os_dias=os_dias: ler_dias(pixels, os_dias, fonte, altitude, regiao, regras))
-        for c, v in f['valores'].items():                       # direto no lugar: um período de cada vez na memória
-            valores.setdefault(c, np.empty((len(dias), len(pixels)), v.dtype))[t:t + len(os_dias)] = v
+        for onde, x in ((valores, f['valores']), (leitura, f['leitura'])):                    # direto no lugar: um período de cada vez na memória
+            for c, v in x.items():
+                onde.setdefault(c, np.empty((len(dias), len(pixels)), v.dtype))[t:t + len(os_dias)] = v
         t += len(os_dias)
         feitos.append({x: f[x] for x in ('conferência', 'diferenças', 'dias_sem_imagem')})
     tabela = []
@@ -252,5 +263,5 @@ def rodar(pixels, fonte, altitude, regiao, regras, pasta, parte, chave, periodos
     if diferentes:
         raise ValueError(f'BRD-1: {diferentes} valores do SAB_V1 diferem do BR-DWGD do autor em mais de ±0,01 fora dos pixels B; a '
                          f'lista está em DIFERENCAS_BRDWGD_{uso}.csv')
-    return {'dias': dias, 'valores': valores,
+    return {'dias': dias, 'valores': valores, 'leitura': leitura,
             'conferência': tabela, 'dias_sem_imagem': {c: sum(f['dias_sem_imagem'][c] for f in feitos) for c in ('SAB_V1', 'BR-DWGD')}}

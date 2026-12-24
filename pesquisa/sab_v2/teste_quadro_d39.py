@@ -493,7 +493,7 @@ def t_rodar():
         for var, c in cur.items():
             v[c][dias - Q.D0] = (verdade[var] * (1.0 if var == TX else 1.3) + (ruido if var == P else 0))[:, None]
         v['vpd'][dias - Q.D0], v['eto'][dias - Q.D0] = 2.0, 4.0
-        return {'valores': v, 'conferência': ['c'], 'dias_sem_imagem': {'SAB_V1': 0, 'BR-DWGD': 0}}
+        return {'valores': v, 'leitura': {c: v[c] * 0.5 for c in ('u2', 'eto')}, 'conferência': ['c'], 'dias_sem_imagem': {'SAB_V1': 0, 'BR-DWGD': 0}}
     masc = np.ones((6, 8), bool)
     masc[0, 0] = False                                                       # E00 e os outros do pixel ficam fora da máscara
     reg = np.where(masc, 'Sul', None)
@@ -525,10 +525,17 @@ def t_rodar():
         lidos = [x for x in pedidos if x[0] == 'BR']
         confere('o BR-DWGD só nos pixels com estação de teste, de dentro da máscara', len(lidos) == 1 and lidos[0][2] == 'fonte' and (0, 0) not in lidos[0][1]
                 and len(lidos[0][1]) == 13 and lidos[0][1][0] == (0, 2), lidos)
+        ao_lado = [x for x in r['linhas'] if x['conjunto'] == Q.COM_AJUSTES]
+        confere('item 8: o vento do BR-DWGD com os ajustes do Sul sai ao lado, só como leitura, no vento e na evapotranspiração de referência', {x['variável'] for x in ao_lado} ==
+                {VT, Q.NOME['eto']} and {x['papel'] for x in ao_lado} == {'leitura'} and set(ao_lado[0]) == set(r['linhas'][0]), len(ao_lado))
+        um_ = lambda conj, m: next(x['BR-DWGD'] for x in r['linhas'] if (x['conjunto'], x['variável'], x['métrica'], x['estrato'], x['período'], x['bloco_graus']) ==      # noqa: E731
+                                   (conj, VT, m, 'Brasil', '1991–2025', 2.0))
+        confere('item 8: com os números da versão ajustada', um_(Q.COM_AJUSTES, '|viés| %') != um_(Q.DECIDE, '|viés| %'))
+        confere('item 8: o aviso dos degraus de 1969 e 2006', any('1969' in x['valor'] and '2006' in x['valor'] for x in r['avisos'] if x['assunto'] == 'aviso'))
         rel = r['relatório']
         confere('estação fora da grade: na lista', rel['estações_fora_da_grade'] == ['E00', 'FORA'], rel)
         conj = {x['conjunto'] for x in r['linhas']}
-        confere('decide a cruzada por blocos com a guardada; as outras, só leitura', conj == {Q.DECIDE, 'cruzada por blocos', 'rede guardada', 'cruzada, uma estação de fora',
+        confere('decide a cruzada por blocos com a guardada; as outras, só leitura', conj == {Q.DECIDE, 'cruzada por blocos', 'rede guardada', 'cruzada, uma estação de fora', Q.COM_AJUSTES,
                 'rede guardada, sem a correção da data (17-A)'} and all((x['papel'] == 'leitura') == (x['conjunto'] != Q.DECIDE or x['classe'] == 'só leitura' and x['bloco_graus'] == 2.0) for x in r['linhas']), conj)
         q = [x for x in r['linhas'] if x['conjunto'] == Q.DECIDE and x['estrato'] == 'Brasil' and x['métrica'] == Q.metricas_de({v: c for c, v in Q.NOME.items()}[x['variável']])[0] and x['bloco_graus'] == 2.0]
         confere('8 variáveis × 2 períodos, com as unidades', [(x['variável'], x['período']) for x in q] == [(Q.NOME[c], n) for c in Q.VARIAVEIS for n, _a, _b in Q.PERIODOS]
