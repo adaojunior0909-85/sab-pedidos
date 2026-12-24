@@ -838,6 +838,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 415: as 8 bandas de solo, água e superfície (I-1, U-1, T-1, E-1 e R-1) (item 16 do código único) |
 | ver git log | 4aad659 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo | nº 416: bucket para gravar o SAB_V2, opção BK-G (item 17 do código único) |
+| ver git log | 4e34fd4 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo | nº 417: leituras e escolhas confirmadas como estão (item 18 do código único) |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1259,6 +1261,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 414 | 24/12/2026 08h49 | "15. Arquivo da fila da fase 1, para as três primeiras idas do roteiro (nº 389): (1) leitura e cadastro; (2) controle de qualidade até a contagem das normais; (3 [...]" (texto na entrada do nº 414) | nº 389 | nota datada, rodada_fase1_d39.py, programa_fase1_d39.py, fase1_d39.yml, teste e registro |
 | 415 | 24/12/2026 08h49 | "16. i) As 8 bandas de solo, água e superfície: um módulo só (I-1); umidade do solo de 0 a 5 cm sem a correção U0b na primeira gravação (U-1; reabre a A2 e o ite [...]" (texto na entrada do nº 415) | A2, escolha 6 de 13/12, D38 e D11 | notas datadas no D38 e no D11, agua_solo_v2.py, teste e registro |
 | 416 | 24/12/2026 08h49 | "17. Bucket, opção BK-G, que fecha a E-1 do bucket (não é a E-1 do item 16): os arquivos entram no Earth Engine por um bucket do Google Cloud Storage, armazename [...]" (texto na entrada do nº 416) | E-1 do bucket (22/12) | nota datada e registro |
+| 417 | 24/12/2026 08h49 | "18. Confirmo como estão, só texto: MB-1, BR-1, BR-4, BR-5, QF-5, QF-6, QF-7, QF-8, as leituras 1 a 3 da LA-3, DC-1, OD-2, NS-1, CS-1, VR-1, AL-F, LP-N, P7 (nº 3 [...]" (texto na entrada do nº 417) | os nº citados | nota datada e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

@@ -1886,3 +1886,30 @@ Só o texto. A E-1 deste item é a do bucket (nota de 22/12/2026, item 14 do ada
 5. **A trava do `gravar_v2_ee.py` continua ligada.**
 
 **Não muda:** as linhas acima desta nota, nenhum código, nenhuma regra e nenhum número do protocolo. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 24/12/2026: leituras e escolhas confirmadas pelo responsável
+**Autorização do responsável:** o código único dele de 24/12/2026, 11:49:25 UTC (08h49 de Brasília), item 18: "Confirmo como estão, só texto: MB-1, BR-1, BR-4, BR-5, QF-5, QF-6, QF-7, QF-8, as leituras 1 a 3 da LA-3, DC-1, OD-2, NS-1, CS-1, VR-1, AL-F, LP-N, P7 (nº 386, 387 e 388) e as leituras dos nº 349, 365 e 368. A QF-1 e a QF-2 ficam como estão, com as leituras dos itens 7 e 11."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado com dado real foi visto.
+
+Só o texto: tiram o "(rever)" do que segue. Nenhuma regra, número ou código muda.
+
+| O que | Onde está |
+|---|---|
+| MB-1, pixel do Brasil | nota do nº 369 |
+| BR-1, BR-4 e BR-5, leitura do BR-DWGD e pixels sem BR-DWGD | nota do nº 370 |
+| QF-5, QF-6, QF-7 e QF-8, leituras do quadro final | nota do nº 371 |
+| LA-3, leituras 1 a 3 | nota do nº 374 (código no nº 356); no fim das 10 voltas vale a opção C1 de 24/12 |
+| DC-1, duplicata entre camadas no teste das camadas B e C | nota do nº 363 |
+| OD-2, a rodada para no par sem regra | Emenda 3, item 2; mantida no nº 378 |
+| NS-1, fonte sem nenhuma estação na variável | nota do nº 382 |
+| CS-1, coluna do CSIL com aviso | nota do nº 381; código no nº 383 |
+| VR-1, valor de `versao` na primeira gravação | nota do nº 380 |
+| AL-F, altitudes do SRTM por arquivo | nota do nº 384, no pesquisa/resultados_d39/FONTES.md §11 |
+| LP-N, marcas do CHIRPS prontas | nota do nº 385 |
+| P7: escolha dos candidatos uma vez só, parada por variável e pedaços por dobra | ROTEIRO_FASE1_D39.md, nº 386, 387 e 388 |
+| Leituras declaradas dos nº 349, 365 e 368 | registro/SAB_V2_DECISOES.md |
+
+**QF-1 e QF-2:** ficam como estão, com as leituras a mais dos itens 7 (nº 406) e 11 (nº 410). A CS-1 segue com o aviso até a definição do CSIL ser lida nos PDFs do BR-DWGD (pesquisa/resultados_d39/FONTES.md §8).
+
+**Não muda:** as linhas acima desta nota, nenhum código, nenhuma regra e nenhum número do protocolo. Nada aqui é o "pode gravar" do V2.
