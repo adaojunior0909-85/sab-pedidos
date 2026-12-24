@@ -16,6 +16,9 @@ pesquisa/resultados_d39/RASCUNHO_LIMITES_S3_D39.md:
     regras['decisão']['satélite'] = {'variável', 'método'} (não é a regras['satélite'] da PS-1/VZ-1 do satelite_d39); sem
     ela, o satélite é comparado como concorrente comum. A ordem do empate é a de regras['concorrentes'] (§3, passo 5).
     O encadeamento ainda não passa os marcados nem essa chave: é passo próprio.
+  - [24/12/2026] as leituras da IH-1 (l.611: "blocos de 1° e 4° e o p de Benjamini e Hochberg só como leitura, com a decisão
+    que muda marcada"), pelo "pode" de 24/12/2026 07:41:11 UTC, passo 3; teste pesquisa/sab_v2/teste_ih1_leituras_d39.py,
+    escrito antes. Só acrescentam colunas à saída do decidir(); regra, margens e sementes não mudam.
 Mesmo `cadastro` e mesmo `regras` da IT-1; cada número e cada semente vêm do `regras`, nada embutido. O teste
 pesquisa/sab_v2/teste_limites_d39.py (SHA-256 3349bc18…, 31 casos, l.673) é o oráculo e o formato das entradas e das
 saídas segue o cabeçalho dele. Só a biblioteca padrão do Python. SEM Earth Engine, sem rede, sem gravar nada. Nenhuma
@@ -49,6 +52,10 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
     (D39 l.186, "nos mesmos pontos e dias para os concorrentes"); estação sem dia em comum fica fora; [21/12/2026] concorrente sem nenhum dia em comum com a referência (escolha do responsável de 21/12/2026 17:03:32 UTC): entra na família de Holm com p = 1, diferença e IC vazios (None), veredito 'referência' e a chave 'aviso'; o p usa (sorteios ≥ 0 + 1) e (sorteios ≤ 0 + 1)
     sobre (sorteios + 1), o menor dos dois vezes 2, no máximo 1; o veredito 'troca' pede o IC superior < 0 e o p de
     Holm < alfa; o bloco de 2° é (⌊latitude ÷ 2⌋, ⌊longitude ÷ 2⌋) em decimal exato com as casas da BB-1.
+  ⚠ [24/12/2026] leituras da IH-1: em cada uma, a decisão inteira é refeita trocando uma coisa só (o bloco de 1° ou de 4°, com
+    o Holm refeito na mesma família; ou o p de Benjamini e Hochberg no lugar do Holm, com o bloco de 2°), a IN-4 inclusive; os
+    blocos usam a mesma semente e o mesmo número de sorteios; o adversário do satélite é o mesmo, porque a diferença não
+    depende do bloco; 'muda_com' traz as leituras em que o veredito seria outro.
 """
 import hashlib
 import math
@@ -439,15 +446,17 @@ def interpolar(valores, pontos, metodo, parametros, regras):
 
 
 # ================================================================================================ decidir
-def _ih1(dif, pos, casas, rd):
-    """IH-1: diferença mediana por estação, IC 95% e p por blocos de 2° (mesma semente em cada comparação)."""
+def _ih1(dif, pos, casas, rd, graus=None):
+    """IH-1: diferença mediana por estação, IC 95% e p por blocos de 2° (mesma semente em cada comparação); `graus`: outro
+    tamanho de bloco, só para as leituras."""
+    graus = rd['bloco_graus'] if graus is None else graus
     rng = random.Random(rd['semente'])
     alfa = 1.0 - rd['nível_do_ic']
     um = rd['soma_no_numerador_e_no_denominador_do_p']
     blocos = {}
     for st in sorted(dif):                                                              # IH-1: blocos de 2°
         la, lo = pos(st)
-        b = (_piso(la, casas, rd['bloco_graus']), _piso(lo, casas, rd['bloco_graus']))
+        b = (_piso(la, casas, graus), _piso(lo, casas, graus))
         blocos.setdefault(b, []).append(dif[st])
     chaves = sorted(blocos)
     obs = statistics.median([x for b in chaves for x in blocos[b]])
@@ -460,6 +469,58 @@ def _ih1(dif, pos, casas, rd):
     abaixo = (sum(1 for x in meds if x <= 0) + um) / (n + um)
     p = min(1.0, 2.0 * min(acima, abaixo))
     return {'diferença': obs, 'ic_inferior': _percentil(meds, alfa / 2), 'ic_superior': _percentil(meds, 1 - alfa / 2), 'p': p}
+
+
+def _holm(ps):
+    """p de Holm de cada comparação da família (HF-1)."""
+    out, mx = [None] * len(ps), 0.0
+    for j, i in enumerate(sorted(range(len(ps)), key=lambda i: ps[i])):
+        mx = max(mx, min(1.0, (len(ps) - j) * ps[i]))
+        out[i] = mx
+    return out
+
+
+def _bh(ps):
+    """p de Benjamini e Hochberg (1995) de cada comparação da família (só leitura; o mesmo do d37_aprovacao.bh)."""
+    out, mn = [None] * len(ps), 1.0
+    ordem = sorted(range(len(ps)), key=lambda i: ps[i])
+    for j in range(len(ps) - 1, -1, -1):
+        mn = min(mn, ps[ordem[j]] * len(ps) / (j + 1))
+        out[ordem[j]] = mn
+    return out
+
+
+def _vereditos(linhas, var, regras):
+    """IN-2 (IC inteiro do lado bom e p de Holm < alfa) e IN-4 (4-A) nas linhas da família, no lugar."""
+    for x in linhas:
+        troca = x['ic_superior'] is not None and x['ic_superior'] < 0 and x['p_holm'] < regras['decisão']['alfa_do_holm']
+        x['veredito'] = 'troca' if troca else ('sem troca' if 'adversário' in x else 'referência')
+    _uma_so_troca(linhas, var, regras)                                                           # IN-4 (4-A)
+
+
+def _leituras_ih1(linhas, dos_blocos, var, regras):
+    """[24/12/2026] Leituras da IH-1: a mesma decisão com blocos de 1° e de 4° e com o p de Benjamini e Hochberg no lugar do
+    Holm. `dos_blocos`: {graus: [conta de cada linha]}. Só acrescenta colunas; o veredito não muda."""
+    def refeita(contas, ajusta):
+        copia = [{**{k: v for k, v in x.items() if k in ('variável', 'concorrente', 'adversário')}, **c}
+                 for x, c in zip(linhas, contas)]
+        for x, p in zip(copia, ajusta([x['p'] for x in copia])):
+            x['p_holm'] = p
+        _vereditos(copia, var, regras)
+        return copia
+
+    muda = [[] for _x in linhas]
+    for g, contas in dos_blocos.items():
+        for i, y in enumerate(refeita(contas, _holm)):
+            linhas[i].update({f'{k}_bloco_{g:g}': y[k] for k in ('ic_inferior', 'ic_superior', 'p', 'p_holm', 'veredito')})
+            if y['veredito'] != linhas[i]['veredito']:
+                muda[i].append(f'bloco de {g:g}°')
+    for i, y in enumerate(refeita([{k: x[k] for k in ('diferença', 'ic_inferior', 'ic_superior', 'p')} for x in linhas], _bh)):
+        linhas[i].update({'p_bh': y['p_holm'], 'veredito_bh': y['veredito']})
+        if y['veredito'] != linhas[i]['veredito']:
+            muda[i].append('Benjamini e Hochberg')
+    for x, m in zip(linhas, muda):
+        x['muda_com'] = m
 
 
 def _satelite(regras, conc_por_var, marcados):
@@ -489,6 +550,9 @@ def _nucleo(conc_por_var, dif, pos, regras, marcados):
     a referência e depois a ordem de regras['concorrentes']); entra só com o IC inteiro do lado bom e p de Holm < alfa;
     a família da precipitação tem os concorrentes sem satélite contra a referência mais essa comparação; satélite sem
     dia para comparar entra com p = 1; a comparação dele com a referência sai só como leitura.
+
+    [24/12/2026] Ao lado de cada comparação saem as leituras da IH-1 (_leituras_ih1): blocos de 1° e 4° e o p de Benjamini e
+    Hochberg, com 'muda_com' dizendo em quais delas o veredito seria outro. Elas não mudam o veredito.
     """
     rd = regras['decisão']
     casas = regras['dobras']['casas_decimais_da_coordenada']
@@ -496,8 +560,13 @@ def _nucleo(conc_por_var, dif, pos, regras, marcados):
     vazio = {'diferença': None, 'ic_inferior': None, 'ic_superior': None, 'p': 1.0}
     out = []
     for var in sorted(conc_por_var):
-        def conta(a, b, var=var):
+        dos_blocos = {g: [] for g in rd['blocos_de_leitura_graus']}
+
+        def conta(a, b, var=var, na_familia=True):
             d = dif(var, a, b)
+            if na_familia:                                                                       # leituras da IH-1
+                for g, xs in dos_blocos.items():
+                    xs.append(_ih1(d, lambda st: pos(var, st), casas, rd, g) if d else vazio)
             return _ih1(d, lambda st: pos(var, st), casas, rd) if d else None
         satelite = var == var_sat
         linhas, medianas = [], {}
@@ -527,17 +596,12 @@ def _nucleo(conc_por_var, dif, pos, regras, marcados):
                 linha['aviso'] = 'satélite sem nenhum dia para comparar: entra na família de Holm com p = 1'
             linhas.append(linha)
             leitura = {'variável': var, 'concorrente': met_sat, 'adversário': 'referência',
-                       **(conta(met_sat, 'referência') or vazio), 'p_holm': None, 'veredito': 'só leitura',
+                       **(conta(met_sat, 'referência', na_familia=False) or vazio), 'p_holm': None, 'veredito': 'só leitura',
                        'leitura': True}
-        ordem_p = sorted(range(len(linhas)), key=lambda i: linhas[i]['p'])                      # Holm na família HF-1
-        mx = 0.0
-        for j, i in enumerate(ordem_p):
-            mx = max(mx, min(1.0, (len(linhas) - j) * linhas[i]['p']))
-            linhas[i]['p_holm'] = mx
-        for x in linhas:
-            troca = x['ic_superior'] is not None and x['ic_superior'] < 0 and x['p_holm'] < rd['alfa_do_holm']
-            x['veredito'] = 'troca' if troca else ('sem troca' if 'adversário' in x else 'referência')
-        _uma_so_troca(linhas, var, regras)                                                       # IN-4 (4-A)
+        for x, p in zip(linhas, _holm([x['p'] for x in linhas])):                                 # Holm na família HF-1
+            x['p_holm'] = p
+        _vereditos(linhas, var, regras)                                                          # IN-2 e IN-4 (4-A)
+        _leituras_ih1(linhas, dos_blocos, var, regras)                                           # IH-1, só leitura
         out += linhas
         if leitura:
             out.append(leitura)
@@ -576,7 +640,8 @@ def _uma_so_troca(linhas, var, regras):
 def decidir(erros, regras, marcados=None):
     """Regra de decisão da troca da referência (IN-2, IN-4, HF-1, IH-1 e MS-1; D37 l.200-208).
 
-    Saída: [{'variável', 'concorrente', 'diferença', 'ic_inferior', 'ic_superior', 'p', 'p_holm', 'veredito'}].
+    Saída: [{'variável', 'concorrente', 'diferença', 'ic_inferior', 'ic_superior', 'p', 'p_holm', 'veredito'}], e as leituras
+    da IH-1: as mesmas colunas com '_bloco_1' e '_bloco_4', 'p_bh', 'veredito_bh' e 'muda_com' (lista; vazia = não muda).
     Com regras['decisão']['satélite'] = {'variável', 'método'}: `marcados` = [(estação, (ano, mês))] da VZ-1, que saem das
     linhas do satélite; a linha dele leva 'adversário' e veredito 'troca' ou 'sem troca', e a comparação com a referência
     vem numa linha a mais com 'leitura': True (fora da família).
