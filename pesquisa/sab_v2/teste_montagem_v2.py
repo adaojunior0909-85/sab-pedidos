@@ -173,6 +173,43 @@ def mo6(M, D):
     assert all(np.array_equal(c[k], ent[k], equal_nan=True) for k in c), 'a entrada mudou'
 
 
+@caso('MO-7', '[24/12/2026] item 9 do código único: mínima > máxima troca se uma das duas é da grade própria; as duas do '
+              'BR-DWGD ficam, só contadas; sem dizer a fonte, a montagem para')
+def mo7(M, D):
+    def grade(d_):
+        c = campos(GRADE, d_)
+        if d_.day == 14:
+            c['tasmax'][0, 1:], c['tasmin'][0, 1:] = 10.0, 15.0             # (0,1) só a máxima é própria; (0,2) nenhuma
+            c['tasmax'][1, :2], c['tasmin'][1, :2] = 10.0, 15.0             # (1,0) só a mínima; (1,1) as duas
+        return c
+
+    def propria(d_):
+        x, n = np.zeros(FORMA, bool), np.zeros(FORMA, bool)
+        x[0, 1] = n[1, 0] = x[1, 1] = n[1, 1] = True
+        return {'tasmax': x, 'tasmin': n}
+    raiz = tempfile.mkdtemp()
+    try:
+        pend = os.path.join(raiz, 'PONTOS_PENDENTES_2001.csv')
+        open(pend, 'w').close()
+        resto = (lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA)
+        conta = {}
+        img = D.decodificar(M.montar_mes(2001, 2, grade, *resto, propria=propria, contagens=conta))
+        x, n = (np.ma.getdata(img.bandas[f'{v}_20010214'][1]) for v in ('tasmax', 'tasmin'))
+        for i, j in ((0, 1), (1, 0), (1, 1)):
+            assert abs(x[i, j] - 15) < 0.01 and abs(n[i, j] - 10) < 0.01, (i, j, x[i, j], n[i, j])
+        assert abs(x[0, 2] - 10) < 0.01 and abs(n[0, 2] - 15) < 0.01, 'as duas do BR-DWGD mudaram'
+        assert conta == {'mínima_maior_que_a_máxima_trocadas': 3, 'mínima_maior_que_a_máxima_do_BR_DWGD': 1}, conta
+        levanta(M.montar_mes, 2001, 2, grade, *resto, contem='mínima')
+        try:
+            M.montar_mes(2001, 2, grade, *resto, propria=propria)
+        except M.ErroMontagem as e:
+            assert 'contagens' in str(e), e
+        else:
+            raise AssertionError('trocou sem ter onde contar')
+    finally:
+        shutil.rmtree(raiz)
+
+
 def main():
     try:
         import montagem_v2 as M                  # noqa: E402

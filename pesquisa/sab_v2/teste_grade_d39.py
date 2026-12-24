@@ -198,9 +198,19 @@ def t_contagens():
             series[('R', c['estação'], v)] = serie(d, np.r_[val, s.valor[s.dia != DIAS[0]]])
     nomes = {v: 'IDW' for v in VARS}
     s = GR.grade_do_mes(ANO, MES, series, cad, metodos(rg, nomes), ALT, MASC, rg)
-    confere('mínima > máxima é contada', s['contagens']['mínima_maior_que_a_máxima'] >= int(MASC.sum()), s['contagens'])
-    confere('e os valores ficam como interpolados', abs(float(s['bandas']['tasmax'][0, 0, 0]) - 10.0) < 1e-4
-            and abs(float(s['bandas']['tasmin'][0, 0, 0]) - 15.0) < 1e-4)
+    confere('mínima > máxima é contada', s['contagens']['mínima_maior_que_a_máxima_trocadas'] >= int(MASC.sum()), s['contagens'])
+    # [24/12/2026] item 9 do código único: as duas trocam de lugar; o déficit e a ETo não mudam (as contas são simétricas nas duas)
+    b = s['bandas']
+    confere('e as duas trocam de lugar', abs(float(b['tasmax'][0, 0, 0]) - 15.0) < 1e-4 and abs(float(b['tasmin'][0, 0, 0]) - 10.0) < 1e-4,
+            (b['tasmax'][0, 0, 0], b['tasmin'][0, 0, 0]))
+    with np.errstate(invalid='ignore'):
+        confere('na grade não sobra mínima > máxima', not (b['tasmin'] > b['tasmax']).any())
+    ur, u2, rs = (float(b[k][0, 0, 0]) for k in ('hurs', 'u2', 'rsds'))
+    j = date.fromordinal(DIAS[0]).timetuple().tm_yday
+    la = centro(rg, 0, 0)[0]
+    um, dois = GR.derivadas(15.0, 10.0, ur, u2, rs, la, ALT[0, 0], j), GR.derivadas(10.0, 15.0, ur, u2, rs, la, ALT[0, 0], j)
+    confere('déficit e ETo iguais com as duas trocadas', np.allclose(um, dois, rtol=0, atol=1e-12)
+            and abs(float(b['vpd'][0, 0, 0]) - um[0]) < 1e-4 and abs(float(b['eto'][0, 0, 0]) - um[1]) < 1e-3, (um, dois))
     # umidade de 100 exata não é contada como fora da faixa; ETo negativa vira 0 e é contada. Na faixa física brasileira a
     # FAO-56 quase não dá ETo negativa; o corte é exercido com uma entrada artificial (umidade de 200)
     cheia = {k: (x if k[2] != UR else serie(x.dia, np.full(len(x.dia), 100.0))) for k, x in series.items()}

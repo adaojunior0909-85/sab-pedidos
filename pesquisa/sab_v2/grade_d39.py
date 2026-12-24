@@ -29,7 +29,9 @@ Saída: {'ano', 'mês', 'dias', 'bandas': {nome curto: (dias × linhas × coluna
 Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela exceção de 23/12; para a revisão):
   ⚠ o valor interpolado não é ajustado: mínima maior que a máxima, radiação solar acima da de céu claro e umidade relativa
     do ar fora de 0 a 100 ficam como saíram e são contadas; na krigagem valem os limites físicos do krigagem_d39 (nº 342), sem
-    contagem [decidido pela recomendação];
+    contagem [decidido pela recomendação]; [24/12/2026] a mínima maior que a máxima deixa de ficar como saiu: por decisão do
+    responsável (item 9 do código único), as duas trocam de lugar, com contagem, depois do satélite e do tratamento individual
+    e antes das derivadas, que não mudam com a troca (a FAO-56 usa as duas de forma simétrica);
   ⚠ evapotranspiração de referência negativa vai a 0 e é contada, como no motor do SAB; a banda do V2 não guarda negativo
     [decidido pela recomendação]; os outros cortes do motor (Rnl ≥ 0) não são usados, porque não estão na FAO-56;
   ⚠ o valor no pixel é o do centro dele; o pixel fora da máscara, sem vizinha com dado, sem altitude (onde ela entra) ou sem
@@ -685,6 +687,11 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
             antes[curto] = _media_do_mes(campo[curto])
         campo[curto][onde], lim, ref, _n = campo_de(var, x, x.get('variogramas'), x.get('coeficientes'), x.get('normais'), onde)
         individual[f'{curto} · {x["nome"]}'] = {'pixels': int(onde.sum()), **({} if lim is None else {'limitados': lim, 'da_referência': ref})}
+    final = {k: _media_do_mes(campo[k]) for k in antes}      # o degrau (D26) mede a troca de método, não a troca abaixo
+
+    with np.errstate(invalid='ignore'):                      # [24/12/2026] mínima maior que a máxima: as duas trocam de lugar
+        invertida = campo['tasmin'] > campo['tasmax']
+    campo['tasmax'], campo['tasmin'] = (np.where(invertida, campo[b], campo[a]) for a, b in (('tasmax', 'tasmin'), ('tasmin', 'tasmax')))
 
     jano = [date.fromordinal(int(d)).timetuple().tm_yday for d in dias]
     vpd = np.full((len(pix), nd), np.nan)
@@ -697,7 +704,7 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
             acima += int((campo['rsds'][:, t] > rso(plat, palt, j)).sum())
     with np.errstate(invalid='ignore'):
         negativa = eto < 0
-        contagens['mínima_maior_que_a_máxima'] = int((campo['tasmin'] > campo['tasmax']).sum())
+        contagens['mínima_maior_que_a_máxima_trocadas'] = int(invertida.sum())
         contagens['radiação_acima_do_céu_claro'] = acima
         contagens['umidade_fora_de_0_a_100'] = int(((campo['hurs'] < -1e-9) | (campo['hurs'] > 100 + 1e-9)).sum())     # folga da conta em float
         contagens['eto_negativa_levada_a_zero'] = int(negativa.sum())
@@ -713,7 +720,7 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
 
     medias = {}
     for k, v in antes.items():
-        for nome, m in (('antes', v), ('final', _media_do_mes(campo[k]))):
+        for nome, m in (('antes', v), ('final', final[k])):
             medias[f'média_{nome}_{k}'] = np.full(forma, np.nan, np.float32)
             medias[f'média_{nome}_{k}'][pix[:, 0], pix[:, 1]] = m
     bandas = {}

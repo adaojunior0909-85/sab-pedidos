@@ -30,6 +30,10 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
   ⚠ a forma da grade vem de quem chama (452 × 391 na gravação, Emenda da resolução, l.327-328); o teste usa 2 × 3.
   ⚠ não grava no Earth Engine nem cria arquivo: o adaptador do Earth Engine, a gravação, a cópia BK-2 e apagar as
     diárias têm "pode" próprio.
+[24/12/2026] Mínima maior que a máxima (item 9 do código único do responsável, 24/12/2026 11:49:25 UTC): as duas trocam de lugar,
+com contagem, quando ao menos uma das duas vier da grade própria; onde as duas forem do BR-DWGD, fica como está, só com
+contagem. Quem chama diz, por dia, de onde vem cada pixel (`propria`); se houver o caso e faltar a fonte ou onde contar, a
+montagem para. O déficit de pressão de vapor e a evapotranspiração de referência não mudam: a FAO-56 usa as duas de forma simétrica.
 Biblioteca padrão e numpy. Sem Earth Engine, sem rede, sem gravar nada. As funções não mudam a entrada.
 """
 import calendar
@@ -97,9 +101,33 @@ def codificar_dia(campos, data, fonte, versao, forma):
     return Imagem(id=f'SAB_V2_{data.year:04d}_{data.month:02d}_{data.day:02d}', props=props, bandas=bandas)
 
 
-def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminho_pendentes, forma):
+def _minima_maior(g, d, propria, contagens):
+    """`g` com a máxima e a mínima trocadas onde a mínima é maior e ao menos uma das duas é da grade própria; soma em
+    `contagens` os pixels-dia trocados e os que ficam (as duas do BR-DWGD)."""
+    x, n = (np.asarray(g[v], np.float64) for v in ('tasmax', 'tasmin'))
+    with np.errstate(invalid='ignore'):
+        invertida = n > x
+    if not invertida.any():
+        return g
+    if propria is None or contagens is None:
+        raise ErroMontagem(f'{d}: {int(invertida.sum())} pixel(s) com a mínima maior que a máxima, sem a fonte de cada pixel '
+                           '(propria) ou sem onde contar (contagens)')
+    de = propria(d)
+    nossa = np.asarray(de['tasmax'], bool) | np.asarray(de['tasmin'], bool)
+    if nossa.shape != x.shape:
+        raise ErroMontagem(f'{d}: propria com a forma {nossa.shape}, esperado {x.shape}')
+    troca = invertida & nossa
+    for nome, q in (('trocadas', troca), ('do_BR_DWGD', invertida & ~nossa)):
+        nome = f'mínima_maior_que_a_máxima_{nome}'
+        contagens[nome] = contagens.get(nome, 0) + int(q.sum())
+    return {**g, 'tasmax': np.where(troca, n, x), 'tasmin': np.where(troca, x, n)}
+
+
+def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminho_pendentes, forma, propria=None, contagens=None):
     """campos_grade(data) → as 8 bandas da grade; campos_era5(data) → as 8 do ERA5-Land calibrado; fonte_do_dia(data)
-    → valor do D37 l.176. Devolve a Imagem mensal SAB_V2_AAAA_MM, juntada por juntar_mes_v2.juntar_mes."""
+    → valor do D37 l.176. Devolve a Imagem mensal SAB_V2_AAAA_MM, juntada por juntar_mes_v2.juntar_mes.
+    propria(data) → {'tasmax', 'tasmin'}: bool, True onde o pixel é da grade própria e False onde é do BR-DWGD; `contagens` é um
+    dicionário de quem chama, que recebe as contagens da mínima maior que a máxima."""
     _confere_ano(ano)
     diarias = []
     for dia in range(1, calendar.monthrange(ano, mes)[1] + 1):
@@ -109,6 +137,7 @@ def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminh
             raise ErroMontagem(f'{d}: a fonte da grade deu {sorted(g)}, esperado {sorted(BANDAS_GRADE)}')
         if set(e) != set(BANDAS_ERA5):
             raise ErroMontagem(f'{d}: a fonte do ERA5-Land deu {sorted(e)}, esperado {sorted(BANDAS_ERA5)}')
+        g = _minima_maior(g, d, propria, contagens)
         diarias.append(codificar_dia({**g, **e}, d, fonte_do_dia(d), versao, forma))
     try:
         return juntar_mes(diarias, ano, mes, caminho_pendentes)

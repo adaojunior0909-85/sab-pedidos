@@ -233,7 +233,7 @@ def t_grade():
     outras = {}
     for var in (P, 'temperatura mínima do ar', UR, VT, 'radiação solar'):
         for (r, st, _v), s in series.items():
-            outras[(r, st, var)] = serie(s.dia, np.full(len(s.dia), {P: 1.0, UR: 70.0, VT: 2.0}.get(var, 15.0)))
+            outras[(r, st, var)] = serie(s.dia, np.full(len(s.dia), {P: 1.0, UR: 70.0, VT: 2.0, 'temperatura mínima do ar': -40.0}.get(var, 15.0)))
     tudo = {**series, **outras}
     alt = np.arange(12, dtype=float).reshape(3, 4) * 50 + 200
     masc = np.ones((3, 4), bool)

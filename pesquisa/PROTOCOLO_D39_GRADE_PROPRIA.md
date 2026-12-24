@@ -1765,3 +1765,17 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - **Código e teste (escrito antes, só com dados inventados):** `brdwgd_d39.py` e `quadro_d39.py`; `teste_brdwgd_d39.py` e `teste_quadro_d39.py`.
 
 **Não muda:** as linhas acima desta nota, salvo o que ela diz que reabre no Sul, os outros testes e SHA-256 fixados (também o do arquivo dos ajustes), a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 24/12/2026: temperatura mínima do ar maior que a máxima
+**Autorização do responsável:** o código único dele de 24/12/2026, 11:49:25 UTC (08h49 de Brasília), item 9: "Temperatura mínima maior que a máxima (nº 343): trocar as duas de lugar, com contagem, na grade própria e na montagem, quando ao menos uma das duas vier da grade própria. Onde as duas forem do BR-DWGD, fica como está, só com contagem."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado com dado real foi visto.
+
+- **Na grade própria:** depois de interpolar (e depois do satélite e do tratamento individual), no pixel-dia em que a temperatura mínima do ar passa da máxima, as duas trocam de lugar. O número de pixels-dia trocados sai nas contagens do mês.
+- **Na montagem:** o mesmo, quando ao menos uma das duas vier da grade própria. Onde as duas forem do BR-DWGD, os valores ficam como estão e só são contados, à parte. Quem chama a montagem tem de dizer de onde vem cada pixel; se houver o caso e isso faltar, a montagem para.
+- **Déficit de pressão de vapor e evapotranspiração de referência:** não mudam com a troca, porque a FAO-56 usa as duas temperaturas de forma simétrica (conferido no teste).
+- **O que substitui:** a leitura do nº 343 de que esse valor "não é ajustado e é contado", só para a mínima maior que a máxima; e fecha o ponto "Volta para ele antes do "pode gravar"" da nota dos nº 341 a 353.
+- **Leituras declaradas (⚠), para rever:** (1) as previsões nas estações, que o quadro usa, não são trocadas: cada variável é avaliada como o método a prevê; (2) no pixel em que uma das duas é do BR-DWGD, depois da troca o valor dela passa para a outra banda; o registro da fonte por pixel não acompanha a troca, e a contagem é o que mostra quantos são; (3) o degrau na divisa da troca de método é medido antes desta troca; (4) a grade própria troca antes de se saber de onde vem cada pixel na entrega: se depois só uma das duas for dela, o valor entregue pode ser o que a grade previu para a outra (exemplo inventado: a grade dá máxima de 15 °C e mínima de 20 °C, e a mínima do pixel é a do BR-DWGD, 14 °C; saem 20 °C e 14 °C, e não 15 °C e 14 °C). ⚠ Falta, antes de gravar o V2: o programa da montagem final guardar a contagem num arquivo.
+- **Código e teste (escrito antes, só com dados inventados):** `grade_d39.py` e `montagem_v2.py`; `teste_grade_d39.py`, `teste_montagem_v2.py` e `teste_gravar_v2_ee.py`; no `teste_gradiente_d39.py`, só o dado inventado mudou (a mínima estava acima da máxima).
+
+**Não muda:** as linhas acima desta nota, salvo o ponto do nº 343 que ela diz, os outros testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
