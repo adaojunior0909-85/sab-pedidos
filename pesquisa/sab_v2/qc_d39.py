@@ -45,6 +45,9 @@ Regras seguidas (PROTOCOLO_D39, Emenda 3; linhas do protocolo):
     homogeneidade; o QC da própria guardada usa as vizinhas da grade), HG-1 (l.638: a guardada não é homogeneizada) e
     GQ-1 (l.644: chave `guardada` no cadastro).
 
+[24/12/2026, nota datada no fim do protocolo] No Pettitt, o expoente do n efetivo é 2 e o r1 sai da série sem os degraus candidatos
+(muda a EF-1); o SNHT fica com a EF-1. Ver _sem_degraus.
+
 Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
   ⚠ estação = (rede, código); a saída traz o código na coluna 'estação' (como a IT-1 fixa).
   ⚠ códigos fora da lista da D39 l.92 (faixa, linha reta, acumulado, vizinhas, homogeneidade, metadado, duplicata,
@@ -258,17 +261,35 @@ def _n_efetivo(y, r1_min, r1_max, ne_min):
     return max(len(y) * (1 - r1) / (1 + r1), float(ne_min))
 
 
-def _pettitt(y, hr):
-    y = np.asarray(y, float)
-    n = len(y)
+def _ponto_do_pettitt(y):
+    """O ponto candidato: (tamanho do primeiro lado, |U| nele)."""
     s = np.sign(y[:, None] - y[None, :])
     u = np.cumsum(s.sum(axis=1))[:-1]          # = s[:k+1, k+1:].sum(), porque s[:k+1, :k+1] soma 0
     k = int(np.argmax(np.abs(u)))
-    K = abs(u[k])
-    ne = _n_efetivo(y, hr['r1_mínimo'], hr['r1_máximo'], hr['n_efetivo_mínimo'])
+    return k + 1, abs(u[k])
+
+
+def _sem_degraus(y, k, min_lado):
+    """[24/12/2026] A série sem os degraus candidatos, só para o r1 do Pettitt: dividida no ponto candidato e, cada lado, mais
+    uma vez no dele; só se divide se ficarem `min_lado` meses de cada lado; sai a média de cada pedaço. Com o degrau dentro,
+    a quebra muito grande sobe o r1, derruba o n efetivo e some."""
+    def divide(z, k):
+        return [z] if min(k, len(z) - k) < min_lado else [z[:k], z[k:]]
+    pedacos = divide(y, k)
+    if len(pedacos) == 2:
+        pedacos = [x for z in pedacos for x in (divide(z, _ponto_do_pettitt(z)[0]) if len(z) >= 2 * min_lado else [z])]
+    return np.concatenate([z - z.mean() for z in pedacos])
+
+
+def _pettitt(y, hr):
+    y = np.asarray(y, float)
+    n = len(y)
+    k, K = _ponto_do_pettitt(y)
+    ne = _n_efetivo(_sem_degraus(y, k, hr['meses_válidos_mínimos_de_cada_lado']),
+                    hr['r1_mínimo'], hr['r1_máximo'], hr['n_efetivo_mínimo'])
     ke = K * (ne / n) ** hr['expoente_do_pettitt']
     p = min(1.0, 2 * math.exp(-6 * ke ** 2 / (ne ** 3 + ne ** 2)))
-    return k + 1, p
+    return k, p
 
 
 def _snht(y, hr, semente, cache):

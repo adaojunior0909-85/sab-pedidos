@@ -28,6 +28,9 @@
 #       à referência, sem tolerância. O B3 também exige que a alternância tenha aparecido (senão a LA-3 não seria
 #       exercida) e que só haja aviso "homogeneidade não concluída" onde o laço não estabilizou. O B1 e o B2 seguem
 #       contra a referência pura; a regra e o qc_d39.py não mudam;
+#       [24/12/2026] As notas datadas de 24/12/2026 mudaram outros trechos de propósito (lista TROCAS). Em todos os
+#       conjuntos, o oráculo é a referência do 213de8e com esses trechos trocados do mesmo jeito: texto escrito aqui, a
+#       partir da nota, e cada trecho antigo tem de aparecer uma única vez;
 #   (c) escala: 22.000 estações sintéticas espalhadas no retângulo do Brasil (densidade de cerca de 1 estação por
 #       817 km², área esférica do retângulo; menos densa que a média real, de cerca de 1 por 390 km² nos
 #       8,5 milhões de km² do Brasil), 31 dias de precipitação com 1% de picos de 200 mm (cerca de 6.800 valores para a
@@ -57,6 +60,8 @@ import sys
 import tempfile
 import time
 from datetime import date, timedelta
+
+import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(AQUI))
@@ -132,6 +137,33 @@ LACO_LA3 = '''        saem, avisadas = LACO_LA3_ORACULO(var, ks, lambda k, fora:
 '''
 
 
+# [24/12/2026] Os trechos da referência que as notas datadas de 24/12/2026 mudaram, e o que entra no lugar deles no oráculo
+# de todas as partes. Escritos à parte do qc_d39.py; cada trecho antigo tem de aparecer uma única vez.
+PETTITT_ANTIGO = """    ne = _n_efetivo(y, hr['r1_mínimo'], hr['r1_máximo'], hr['n_efetivo_mínimo'])
+    ke = K * (ne / n) ** hr['expoente_do_pettitt']
+"""
+PETTITT_NOVO = """    ne = _n_efetivo(TIRA_DEGRAUS_ORACULO(list(y)), hr['r1_mínimo'], hr['r1_máximo'], hr['n_efetivo_mínimo'])
+    ke = K * (ne / n) ** 2
+"""
+
+
+def tira_degraus_oraculo(y):
+    """A série sem os degraus candidatos do Pettitt, pela nota datada de 24/12/2026: até duas divisões, 72 meses de cada
+    lado, e sai a média de cada pedaço."""
+    def corta(z):
+        z = np.asarray(z)
+        u = [np.sign(z[:k, None] - z[None, k:]).sum() for k in range(1, len(z))]
+        k = int(np.argmax(np.abs(u))) + 1
+        return [z[:k], z[k:]] if k >= 72 and len(z) - k >= 72 else [z]
+    pedacos = corta(y)
+    if len(pedacos) > 1:
+        pedacos = [q for z in pedacos for q in (corta(z) if len(z) >= 144 else [z])]
+    return np.concatenate([z - np.mean(z) for z in pedacos])
+
+
+TROCAS = [('o n efetivo do Pettitt', PETTITT_ANTIGO, PETTITT_NOVO)]
+
+
 def laco_la3_oraculo(series, confirma, fim):
     """A LA-3 pelo texto da nota datada de 23/12/2026 (PROTOCOLO_D39), escrita de novo para servir de oráculo.
     `confirma(série, fora)`: os meses das quebras confirmadas com as estações `fora` excluídas das vizinhas.
@@ -160,18 +192,24 @@ def laco_la3_oraculo(series, confirma, fim):
     return {}, set(voltas[-1][1])
 
 
-def carrega_referencia_la3(tmp, ref_caminho):
-    """A referência do 213de8e só com o laço da homogeneidade trocado. Devolve (módulo, {variável: como o laço acabou})."""
+def carrega_oraculo(tmp, ref_caminho, com_laco):
+    """A referência do 213de8e com as TROCAS e, se `com_laco`, com o laço da homogeneidade trocado (B3). Devolve (módulo,
+    {variável: como o laço acabou} ou None)."""
     with open(ref_caminho, encoding='utf-8') as f:
         texto = f.read()
-    if texto.count(LACO_ANTIGO) != 1:
-        raise RuntimeError('o laço antigo da homogeneidade não aparece uma única vez na referência')
-    caminho = os.path.join(tmp, 'qc_d39_referencia_la3.py')
+    for nome, antigo, troca in TROCAS + ([('o laço da homogeneidade', LACO_ANTIGO, LACO_LA3)] if com_laco else []):
+        if texto.count(antigo) != 1:
+            raise RuntimeError(f'o trecho antigo ({nome}) não aparece uma única vez na referência')
+        texto = texto.replace(antigo, troca)
+    caminho = os.path.join(tmp, f'qc_d39_oraculo_{int(com_laco)}.py')
     with open(caminho, 'w', encoding='utf-8') as f:
-        f.write(texto.replace(LACO_ANTIGO, LACO_LA3))
-    spec = importlib.util.spec_from_file_location('qc_d39_referencia_la3', caminho)
+        f.write(texto)
+    spec = importlib.util.spec_from_file_location(f'qc_d39_oraculo_{int(com_laco)}', caminho)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    mod.TIRA_DEGRAUS_ORACULO = tira_degraus_oraculo
+    if not com_laco:
+        return mod, None
     fins = {}
 
     def laco(var, series, confirma):
@@ -429,10 +467,8 @@ def resumo(marcas):
     return '; '.join(f'{t}/{a}: {n}' for (t, a), n in sorted(c.items()))
 
 
-def parte_b(ref, novo, regras, mesma_versao, tmp, ref_caminho):
+def parte_b(novo, regras, tmp, ref_caminho):
     ok = True
-    if mesma_versao:
-        print('        (a versão do disco é a própria referência 213de8e: a comparação é trivial e roda uma vez só)')
     conjuntos = [
         ('B1', dict(n_est=300, ano0=2001, anos=2, n_ar=60, semente=SEMENTE_DADOS)),
         ('B2', dict(n_est=2000, ano0=2010, anos=1, n_ar=100, semente=SEMENTE_DADOS + 1, picos=12)),
@@ -441,17 +477,14 @@ def parte_b(ref, novo, regras, mesma_versao, tmp, ref_caminho):
     ]
     for nome, kw in conjuntos:
         diario, cad = gera(**kw)
-        oraculo, fins = (carrega_referencia_la3(tmp, ref_caminho) if nome == 'B3' else (ref, None))
+        oraculo, fins = carrega_oraculo(tmp, ref_caminho, nome == 'B3')
         d0, c0, r0 = copy.deepcopy(diario), copy.deepcopy(cad), copy.deepcopy(regras)
         t = time.time()
         s_novo = novo.qc(diario, cad, regras)
         t_novo = time.time() - t
-        if mesma_versao and fins is None:         # o disco é a própria referência: não roda duas vezes
-            s_ref, t_ref = s_novo, t_novo
-        else:
-            t = time.time()
-            s_ref = oraculo.qc(copy.deepcopy(diario), copy.deepcopy(cad), copy.deepcopy(regras))
-            t_ref = time.time() - t
+        t = time.time()
+        s_ref = oraculo.qc(copy.deepcopy(diario), copy.deepcopy(cad), copy.deepcopy(regras))
+        t_ref = time.time() - t
         probs = []
         if diario != d0 or cad != c0 or regras != r0:
             probs.append('a versão do disco alterou a entrada')
@@ -604,7 +637,7 @@ def main():
     regras = copy.deepcopy(T.REGRAS)
     tmp = tempfile.mkdtemp(prefix='qc_d39_ref_')
     try:
-        ref, ref_caminho = carrega_referencia(tmp)
+        _ref, ref_caminho = carrega_referencia(tmp)
         novo, novo_caminho = carrega_disco()
         import numpy
         print(f'Teste da versão escalável do QC do D39: {time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())} UTC; '
@@ -617,9 +650,9 @@ def main():
             print('\n(a) os 52 casos do teste_qc_d39.py contra a versão do disco')
             res['a'] = parte_a()
             print(f'{"PASSOU" if res["a"] else "FALHOU"}  [A] 52 casos')
-            print('\n(b) versão do disco = referência em dados sintéticos (lista de marcas igual, mesma ordem; no B3, a '
-                  'referência com o laço da LA-3)')
-            res['b'] = parte_b(ref, novo, regras, sha256_arquivo(novo_caminho) == REF_SHA256, tmp, ref_caminho)
+            print('\n(b) versão do disco = referência em dados sintéticos (lista de marcas igual, mesma ordem; a referência '
+                  'com os trechos das notas datadas trocados)')
+            res['b'] = parte_b(novo, regras, tmp, ref_caminho)
         if not sem_escala:
             print('\n(c) escala')
             res['c'] = parte_c(ref_caminho, novo, novo_caminho)

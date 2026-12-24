@@ -90,6 +90,7 @@ import calendar
 import copy
 import math
 import os
+import random
 import sys
 from datetime import date, datetime, timedelta
 
@@ -166,7 +167,7 @@ REGRAS = {
     'homogeneidade': {
         'alfa': 0.01, 'concordância_pettitt_snht_meses': 12, 'meses_válidos_mínimos_de_cada_lado': 72,
         'níveis_da_segmentação': 3, 'r1_mínimo': 0.0, 'r1_máximo': 0.95, 'n_efetivo_mínimo': 3,
-        'expoente_do_pettitt': 1.5, 'simulações_do_snht': 1000, 'confirmação_meses': 12, 'vizinhas_máximo': 5,
+        'expoente_do_pettitt': 2.0, 'simulações_do_snht': 1000, 'confirmação_meses': 12, 'vizinhas_máximo': 5,
     },
     'semente': SEMENTE_TESTE,                                               # SÓ DE TESTE (ver acima)
     'bootstrap_sorteios': 2000,                                             # PP1 e DS-1 (não usados nos casos)
@@ -881,6 +882,67 @@ def testa_laco():
     return [f'{nome}: {got} em vez de {esp}' for nome, got, esp in casos if (got[0], sorted(got[1])) != esp]
 
 
+def testa_pettitt():
+    """[24/12/2026] Pettitt com o expoente 2 e a autocorrelação medida depois de tirar o degrau candidato (nota datada de
+    24/12/2026; muda a EF-1). A conta do p é refeita aqui, à parte; as séries são inventadas, com semente só de teste.
+    Devolve os problemas."""
+    from qc_d39 import _pettitt, _quebras
+    hr, probs = REGRAS['homogeneidade'], []
+
+    def candidato(y):
+        us = [abs(sum((a > b) - (a < b) for a in y[:k] for b in y[k:])) for k in range(1, len(y))]
+        return us.index(max(us)) + 1, max(us)
+
+    def corta(y):                                 # 72 meses de cada lado, ou não divide
+        k = candidato(y)[0]
+        return [y[:k], y[k:]] if 72 <= k <= len(y) - 72 else [y]
+
+    def oraculo(y):
+        n = len(y)
+        k, maior = candidato(y)
+        lados = corta(y)
+        if len(lados) == 2:
+            lados = [z for lado in lados for z in (corta(lado) if len(lado) >= 144 else [lado])]
+        res = [x - sum(lado) / len(lado) for lado in lados for x in lado]
+        a, b = res[:-1], res[1:]
+        ma, mb = sum(a) / len(a), sum(b) / len(b)
+        r1 = sum((i - ma) * (j - mb) for i, j in zip(a, b)) / math.sqrt(sum((i - ma) ** 2 for i in a)
+                                                                       * sum((j - mb) ** 2 for j in b))
+        r1 = min(max(r1, 0.0), 0.95)
+        ne = max(n * (1 - r1) / (1 + r1), 3.0)
+        return k, min(1.0, 2 * math.exp(-6 * (maior * (ne / n) ** 2) ** 2 / (ne ** 3 + ne ** 2)))
+
+    def ar1(rng, r1, n, degraus):
+        """`degraus`: [(primeiro mês, tamanho em desvios somado dali em diante)]."""
+        x = [rng.gauss(0, 1)]
+        for _ in range(n - 1):
+            x.append(r1 * x[-1] + math.sqrt(1 - r1 * r1) * rng.gauss(0, 1))
+        return [v + sum(d for ini, d in degraus if i >= ini) for i, v in enumerate(x)]
+    rng = random.Random(SEMENTE_TESTE)
+    for r1, n, degraus in ((0.0, 150, []), (0.3, 160, [(80, 1.0)]), (0.6, 160, [(20, 5.0)]), (0.6, 300, [(100, 5.0), (200, -5.0)]),
+                           (0.6, 300, [(150, 5.0)])):
+        y = ar1(rng, r1, n, degraus)
+        (k, p), (ko, po) = _pettitt(y, hr), oraculo(y)
+        if k != ko or not math.isclose(p, po, rel_tol=1e-9, abs_tol=1e-300):
+            probs.append(f'p do Pettitt (r1 {r1}, {n} meses, degraus {degraus}): {(k, p)} em vez de {(ko, po)}')
+    cache = {}
+
+    def acusadas(r1, n, degraus):
+        return sum(bool(_quebras(dict(enumerate(ar1(rng, r1, n, degraus))), hr, REGRAS['semente'], cache)) for _ in range(100))
+    falsas = acusadas(0.6, 252, [])
+    if falsas > 5:
+        probs.append(f'sem degrau, autocorrelação 0,6: {falsas} de 100 séries acusadas (até 5)')
+    # a quebra muito grande não pode sumir pela própria correção; nem o período ruim que volta ao normal. Neste, as duas pontas
+    # são iguais, e o Pettitt e o SNHT às vezes escolhem uma cada (> 12 meses): já era assim com o expoente 1,5
+    for nome, r1, n, degraus, minimo in (('degrau de 5 desvios', 0.3, 252, [(126, 5.0)], 95),
+                                         ('degrau de 5 desvios', 0.6, 252, [(126, 5.0)], 95),
+                                         ('período ruim de 5 desvios que volta ao normal', 0.6, 360, [(120, 5.0), (240, -5.0)], 80)):
+        achadas = acusadas(r1, n, degraus)
+        if achadas < minimo:
+            probs.append(f'{nome}, autocorrelação {r1}: {achadas} de 100 séries acusadas ({minimo} ou mais)')
+    return probs
+
+
 # ================================================================================================ comparação
 def para_data(x):
     if isinstance(x, datetime):
@@ -972,6 +1034,14 @@ def main():
           + ''.join(f'\n        {x}' for x in ruins))
     if ruins:
         falhas.append('LA-laço')
+    try:                                                              # [24/12/2026] Pettitt da nota de 24/12/2026
+        ruins = testa_pettitt()
+    except (Exception, SystemExit) as e:
+        ruins = [f'{type(e).__name__}: {e}']
+    print(('PASSOU' if not ruins else 'FALHOU') + '  [PT-1] Pettitt: a conta do p, alarme falso e quebra muito grande'
+          + ''.join(f'\n        {x}' for x in ruins))
+    if ruins:
+        falhas.append('PT-1')
     for c in CASOS:
         diario, cad, regras = copy.deepcopy(c['diario']), copy.deepcopy(c['cadastro']), copy.deepcopy(REGRAS)
         rot = f'[{c["id"]}] {c["pontos"]}'
