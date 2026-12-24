@@ -794,6 +794,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | correções da auditoria, passo 3: leituras da IH-1 na escolha do método (blocos de 1° e 4° e Benjamini e Hochberg); nº 393 |
 | ver git log | efc6f81 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | correções da auditoria, passo 4: registro do que está pendente, sem escolher nada (pontos a a j, decisões que esperam por ele e os pontos da conferência); nº 394 |
+| ver git log | 5c9b7d3 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | decisão | D8 encerrado sem decisão, por misturar V1.7 e V1.9 (só texto; nota no protocolo do D8); nº 395 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1193,6 +1195,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 392 | 24/12/2026 04h41 | "SAB: CORREÇÕES DA AUDITORIA DE 23/12" (texto na entrada do nº 391) | passo 2: planilha de pedidos | Codigo.gs 2026.12.24, teste e registro; ele cola no Apps Script |
 | 393 | 24/12/2026 04h41 | "SAB: CORREÇÕES DA AUDITORIA DE 23/12" (texto na entrada do nº 391) | passo 3: IH-1 | limites_d39.py, teste novo e registro; a decisão não muda |
 | 394 | 24/12/2026 04h41 | "SAB: CORREÇÕES DA AUDITORIA DE 23/12" (texto na entrada do nº 391) | passo 4: pendências | só texto no registro; nada foi escolhido |
+| 395 | 24/12/2026 08h26 | "Pode, cada item separado: (1) Abrir um PR no sab-motor (main) ... (2) Abrir um PR no sab-pedidos (main) ... Decido: o D8 fica encerrado sem decisão, por misturar V1.7 e V1.9." (texto do item (2) na entrada do nº 395) | itens (1) e (2) | dois PRs, que ele junta, e o registro do fim do D8, só texto |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
