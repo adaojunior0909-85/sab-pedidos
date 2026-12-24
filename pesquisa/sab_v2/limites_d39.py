@@ -500,7 +500,8 @@ def _vereditos(linhas, var, regras):
 
 def _leituras_ih1(linhas, dos_blocos, var, regras):
     """[24/12/2026] Leituras da IH-1: a mesma decisão com blocos de 1° e de 4° e com o p de Benjamini e Hochberg no lugar do
-    Holm. `dos_blocos`: {graus: [conta de cada linha]}. Só acrescenta colunas; o veredito não muda."""
+    Holm. `dos_blocos`: {graus: [conta de cada linha]}. Só acrescenta colunas; o veredito não muda. 'muda_com' marca a
+    mudança do veredito da linha; nem sempre muda o que entra na grade."""
     def refeita(contas, ajusta):
         copia = [{**{k: v for k, v in x.items() if k in ('variável', 'concorrente', 'adversário')}, **c}
                  for x, c in zip(linhas, contas)]
