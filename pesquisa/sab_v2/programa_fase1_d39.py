@@ -345,7 +345,7 @@ def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_autom
 # ------------------------------------------------------------------------------------------------ P1 a P8
 # o que é do programa e não vai para o encadeamento (a fonte do Earth Engine nem se guarda em arquivo)
 FORA_DAS_ENTRADAS = ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas', 'fonte_covariaveis',
-                     'pasta_listas_chirps', 'camada_no_teste', 'grade', 'quadro', 'arquivo_srtm', 'arquivo_marcas_chirps', 'até', 'parcela')
+                     'pasta_listas_chirps', 'camada_no_teste', 'grade', 'quadro', 'arquivo_srtm', 'arquivo_marcas_chirps', 'até', 'parcela', 'comparação_SB1')
 
 
 def _covariaveis(fase, conc, regras, fonte, pasta):
@@ -545,6 +545,24 @@ def _conta_normais(fase, pasta):
             w.writerow((*k, sum(x.values()), *x.values()))
 
 
+def _conta_series(fase, pasta):
+    """[24/12/2026] CONTAGEM_SERIES.csv: estações e dias com valor, já limpos, nas dobras, por variável, rede e região. É a base da SB-1 lado a lado."""
+    grupo = fase['etapas']['dobras']['grupo']
+    regiao = {c['estação']: c.get('região') or '' for c in fase['cadastro']}
+    conta = {}
+    for (rede, est, var), s in fase['limpo'].items():
+        n = int((~np.isnan(s.valor)).sum())
+        if est in grupo and n:
+            x = conta.setdefault((var, rede, regiao[est]), [0, 0])
+            x[0] += 1
+            x[1] += n
+    with open(os.path.join(pasta, 'CONTAGEM_SERIES.csv'), 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(('variável', 'rede', 'região', 'estações', 'dias'))
+        for k, x in sorted(conta.items()):
+            w.writerow((*k, *x))
+
+
 COLUNAS_P7 = ('variável', 'concorrente', 'modo', 'dias_com_medida', 'previstos', 'sem_previsão', 'limitados', 'da_referência')
 
 
@@ -676,7 +694,7 @@ def _p7(fase, c, regras, cov, params, modo, processos, **mais):
     if m == 'krigagem':
         return KR.validacao_cruzada(*a, c['candidatos'], regras, cov, modo, processos, **mais)
     if m == 'duas etapas':
-        return DE.validacao_cruzada(*a, c['candidatos'], regras, modo, processos)
+        return DE.validacao_cruzada(*a, c['candidatos'], regras, modo, processos, **mais)
     if m == 'gradiente':
         return GD.validacao_cruzada(*a, c['candidatos'], regras, modo, processos)
     return CV.validacao_cruzada(*a, m, c['candidatos'], regras, modo, processos)
@@ -684,12 +702,21 @@ def _p7(fase, c, regras, cov, params, modo, processos, **mais):
 
 def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_por_grupo=50):
     """O _depois_da_leitura; com extras['parcela'] ([23/12/2026], {'parte': 'P7 …', 'k', 'n'}), só aquela parte da P7, ou o pedaço k de n dela.
-    [24/12/2026] Os números da N-1 (normal da precipitação) entram aqui, por fora do regras_producao_d39.py."""
+    [24/12/2026] Os números da N-1 (normal da precipitação) entram aqui, por fora do regras_producao_d39.py. Com extras['comparação_SB1'] = True, depois
+    de tudo, a SB-1 lado a lado (comparacao_sb1_d39), que só relata."""
     regras = NA.com_a_normal(regras)
     def roda():
         return _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por_grupo)
     if extras.get('parcela') is None or _PARCELA is not None:
-        return roda()
+        r = roda()
+        if extras.get('comparação_SB1') and _PARCELA is None:
+            import comparacao_sb1_d39 as CS
+            try:
+                r['comparação_SB1'] = CS.comparar(r, leitura, extras, regras, pasta, processos)
+            except ValueError as e:                                  # é só leitura: não muda nada do que já saiu
+                r['paradas'].append(str(e))
+                print(f'PARADA na SB-1 lado a lado: {e}', flush=True)
+        return r
     return _uma_parcela(extras['parcela'], roda)
 
 
@@ -778,6 +805,7 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
         return para('P1-P6', fase.motivo)
 
     _conta_normais(fase, pasta)
+    _conta_series(fase, pasta)
     if extras.get('até') == 'normais':                              # [23/12/2026] a primeira ida à fila: a contagem antes de qualquer erro
         return para('normais', "a rodada para depois do NORMAIS_CONTAGEM.csv (extras['até'] = 'normais'); nada da P7 foi calculado")
     conc = regras.get('concorrentes')

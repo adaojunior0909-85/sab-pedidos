@@ -1836,3 +1836,19 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - **Código e teste (só com dados inventados):** `mascara_d39.py` e `grade_meses_d39.py`; `teste_mascara_d39.py` e `teste_grade_meses_d39.py`. ⚠ Aqui o teste foi escrito junto com o código, e não antes.
 
 **Não muda:** as linhas acima desta nota, salvo a RX-1 do nº 369 no caso que ela diz, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 24/12/2026: SB-1 lado a lado, com o método já escolhido
+**Autorização do responsável:** o código único dele de 24/12/2026, 11:49:25 UTC (08h49 de Brasília), item 14: "SB-1 lado a lado: a conta só com o status 1 e a com 0, 1 e 2 repetem o controle de qualidade, as contagens e a validação cruzada só do método já escolhido, sem refazer a escolha do método. É só leitura e não decide nada. Escrever o código com dados inventados. Isto encerra a suspensão deste item do meu "pode" de 24/12, 00:24:53 UTC."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado com dado real foi visto.
+
+Depois da decisão da rodada principal, a rodada pode fazer mais duas contas da precipitação: uma só com os dias de status 1 da ANA convencional, e outra com os de status 0, 1 e 2. Nada decide.
+
+1. **O que se repete em cada conta, na pasta dela:** o controle de qualidade e as etapas até as dobras (P1-P6), as contagens e a validação cruzada, por blocos e de uma estação por vez, só do método já escolhido.
+2. **O que não se refaz:** a escolha do método, a dos parâmetros e a das camadas. Cada dobra usa o candidato que a conta principal escolheu para ela.
+3. **O que sai:** SB1_SERIES.csv (estações e dias limpos por rede e região), SB1_NORMAIS.csv (estações com normal por região e mês) e SB1_ERROS.csv (viés, MAE e RMSE em mm/dia, por região e no Brasil). Sempre o valor de cada conta e a diferença, em valor e em % da principal. A rodada passa a gravar também o CONTAGEM_SERIES.csv de cada conta.
+4. **Leituras declaradas (⚠), para rever:** (1) "método já escolhido" é o que iria para a grade: o método sem satélite e, se o satélite entrou, também ele, cada um à parte; (2) os erros usam só as estações e os dias em comum das três contas, todos com o mesmo peso; (3) o tratamento individual das células (F-1) não entra: a comparação é do método nacional; (4) com o status 2 a rede tem mais vizinhas, e o teste das vizinhas pode reprovar dias de outros postos: essa conta pode ficar com menos dias que a principal; (5) com covariáveis, cada conta lê as suas no Earth Engine, só leitura; (6) as normais mudam junto, porque saem das séries limpas de cada conta.
+5. **Como se liga:** extras['comparação_SB1'] = True no programa. O padrão é não fazer. Rodar pede um "pode" próprio, porque lê dado real.
+6. **Código e teste (escrito antes, só com dados inventados):** `comparacao_sb1_d39.py` e `programa_fase1_d39.py`; `teste_comparacao_sb1_d39.py`. Com as regras da conta principal, a conta à parte dá os mesmos erros, número por número.
+
+**Não muda:** as linhas acima desta nota, a regra da SB-1, a decisão da rodada principal, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
