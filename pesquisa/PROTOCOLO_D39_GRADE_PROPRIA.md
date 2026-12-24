@@ -1792,3 +1792,17 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - **Código e teste (escrito antes, só com dados inventados):** `satelite_hom_d39.py` e `teste_satelite_hom_d39.py`.
 
 **Não muda:** as linhas acima desta nota, salvo a leitura do nº 350 que ela diz, os outros testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 24/12/2026: duas leituras a mais, com séries longas, ao lado da QF-2 e do nº 358
+**Autorização do responsável:** o código único dele de 24/12/2026, 11:49:25 UTC (08h49 de Brasília), item 11: "Ficam como estão, com uma leitura a mais ao lado: QF-2, com a conta dos pixels de 10 anos ou mais; e nº 358, com a conta de 365 dias ou mais. O nº 367 fica como está."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado com dado real foi visto.
+
+Só leitura: quem decide não muda. A QF-2 continua com o mínimo de 365 dias por pixel, o teste das camadas B e C continua sem mínimo de dias por estação (nº 358), e o nº 367 fica como está.
+
+- **Ao lado da QF-2:** as mesmas contas da célula, só com os pixels de 10 anos ou mais, com a classe que muda marcada. "10 anos" é o mínimo que já vale no teste do pixel (PP-10): 10 anos civis com 80% dos dias. Sai no QUADRO_FINAL.csv, em conjunto próprio, com a coluna `muda_com_10_anos`.
+- **Ao lado do nº 358:** as mesmas comparações do teste das camadas, das fontes sozinhas e das juntas, só com as estações de 365 dias ou mais, com a mesma família de Holm e a classe que muda marcada. Sai em CAMADAS_LEITURA_365_DIAS.csv.
+- **Leitura declarada (⚠), para rever:** os 365 dias do teste das camadas são os dias comuns às duas grades em 1961–2025, os mesmos que entram na conta da estação. ⚠ "Muda" também aparece quando a classe só vira "pequeno" ou "sem dado" por falta de pixels ou de estações: não é, por si, uma mudança de resultado.
+- **Código e teste (escrito antes, só com dados inventados):** `quadro_d39.py`, `camadas_metricas_d39.py` e `programa_fase1_d39.py`; `teste_quadro_d39.py` e `teste_camadas_metricas_d39.py`.
+
+**Não muda:** as linhas acima desta nota, a QF-2, a leitura do nº 358, o nº 367, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.

@@ -26,6 +26,8 @@ Leituras declaradas (⚠, para a revisão; onde for escolha, "decidido pela reco
     cruzada, a guardada e a de uma estação de fora saem também separadas, só como leitura; não há verdade independente ligada: aviso "sem
     verdade independente" (D38, emenda 5, item 3.3), e o BR-DWGD usa muitas dessas estações, o que o favorece;
   ⚠ no pixel com mais de uma estação, juntam-se os pares estação × dia; o pixel entra na célula com pelo menos 365 dias distintos no período (QF-2);
+    [24/12/2026] item 11 do código único: a mesma conta só com os pixels de 10 anos ou mais (o mínimo da PP-10) sai ao lado, com a classe que muda
+    marcada; não decide nada;
   ⚠ no ponto da estação, a grade própria é a prevista sem ela; o BR-DWGD é o do pixel que a contém;
   ⚠ déficit de pressão de vapor e evapotranspiração de referência: medidos e previstos pela mesma conta da grade (grade_d39.derivadas), das variáveis
     da própria estação, só nos dias em que todas existem;
@@ -86,12 +88,13 @@ DECIDE, GUARDADA = 'cruzada por blocos e guardada', 'rede guardada'
 SEM_CORR = 'sem a correção da data, '                                                   # 17-A
 CRUZADA = 'cruzada por blocos'
 COM_AJUSTES = f'{DECIDE}, BR-DWGD com os ajustes do vento no Sul (só leitura)'                # [24/12/2026] item 8
+DEZ_ANOS = f'{DECIDE}, só pixels de 10 anos ou mais (só leitura)'                          # [24/12/2026] item 11
 PASSO_5 = 'BR-DWGD nos pixels com veto próprio (§5, passo 5)'
 D0, D1 = date(1961, 1, 1).toordinal(), date(2025, 12, 31).toordinal()
 ANO = np.array([date.fromordinal(d).year for d in range(D0, D1 + 1)], np.int16)
 COLUNAS = ('variável', 'unidade', 'período', 'conjunto', 'bloco_graus', 'tipo_de_estrato', 'estrato', 'métrica', 'unidades', 'BR-DWGD', 'grade_própria',
            'diferença', 'ic_inferior', 'ic_superior', 'p', 'p_holm', 'classe', 'classe_com_metade_da_margem', 'classe_com_o_dobro_da_margem',
-           'muda_com_a_margem', 'papel', 'muda_com_o_bloco')
+           'muda_com_a_margem', 'papel', 'muda_com_o_bloco', 'muda_com_10_anos')
 COLUNAS_CELULA = ('variável', 'período', 'tipo_de_estrato', 'estrato', 'unidades', 'pixels_com_menos_de_365_dias', 'situação', 'métricas_com_veto', 'avisos')
 COLUNAS_PIXEL = ('variável', 'unidade', 'período', 'linha', 'coluna', 'região', 'clima', 'estações', 'pares', 'anos_válidos', 'veredito', 'métrica', 'BR-DWGD',
                  'grade_própria', 'diferença', 'ic_inferior', 'ic_superior', 'p', 'p_bh', 'classe')
@@ -300,6 +303,14 @@ def celulas(por_pixel, onde, regras, graus, cache, metricas=METRICAS, leitura=()
     return out
 
 
+def com_dez_anos(por_pixel, onde, regras, cache, principais, metricas=METRICAS, leitura=()):
+    """[24/12/2026] Item 11, só leitura: as linhas do celulas() só com os pixels de 10 anos ou mais (o mínimo da PP-10), e se a classe de cada uma muda contra
+    as `principais`, as do mínimo de 365 dias."""
+    so = {p: x for p, x in por_pixel.items() if x is not None and x['anos_válidos'] >= MIN_ANOS}
+    return [{**x, 'muda_com_10_anos': '' if x['métrica'] in leitura else 'sim' if x['classe'] != y['classe'] else 'não'}
+            for x, y in zip(celulas(so, onde, regras, regras['decisão']['bloco_graus'], cache, metricas, leitura), principais)]
+
+
 def julgar(linhas, regras, metricas=METRICAS):
     """[{estrato, 'situação', 'métricas_com_veto', 'avisos'}] dos 11 estratos de uma variável × período (§4)."""
     out = []
@@ -486,6 +497,8 @@ def quadro(conjuntos, br, pixel_de, onde, regiao, clima, regras):
                         for x, y in zip(L, M):
                             y['muda_com_o_bloco'] = '' if x['métrica'] in lei else 'sim' if x['classe'] != y['classe'] else 'não'
                         out['linhas'] += [{**base, 'conjunto': nome, 'papel': 'sensibilidade', 'unidade': _unidade(curto, y['métrica']), **y} for y in M]
+                    out['linhas'] += [{**base, 'conjunto': DEZ_ANOS, 'papel': 'leitura', 'muda_com_o_bloco': '', 'unidade': _unidade(curto, x['métrica']), **x}
+                                      for x in com_dez_anos(do, onde, regras, cache, L, met, lei)]
                     linhas, fonte, estado = pixels(do, onde, com_veto(situacoes), ests, regras, met, lei)
                     for s in situacoes:
                         nele = lambda p, s=s: s['tipo_de_estrato'] == 'Brasil' or onde[p][s['tipo_de_estrato']] == s['estrato']   # noqa: E731

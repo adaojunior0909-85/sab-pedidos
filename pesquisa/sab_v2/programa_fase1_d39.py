@@ -745,6 +745,7 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
             return para('camadas', t.motivo)
         extras = dict(extras, camadas=t)
         r['quadros']['camadas'] = t
+        CM.grava_leitura(t['leitura_365_dias'], pasta)                  # [24/12/2026] item 11
         x = _camadas(leitura, extras, regras.get('estações_de_teste'))
     if isinstance(x, _Parada):
         return para('camadas', x.motivo)

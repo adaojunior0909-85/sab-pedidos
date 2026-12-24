@@ -6,8 +6,10 @@ controle; período 1961–2025; 17-A: a validação sem a correção da data sai
 teste_camadas_metricas_d39.py, escrito antes. Decidido pela recomendação (nota datada de 23/12/2026, para o responsável
 rever): na validação cruzada, as estações que se preveem são só as da camada A que estão na grade, as mesmas nas duas
 grades; na rede guardada, todas as guardadas. As duas grades são comparadas nos mesmos dias. O erro e as métricas saem
-por estação, na série inteira de 1961–2025. Sem Earth Engine, sem rede, sem gravar.
+por estação, na série inteira de 1961–2025. [24/12/2026] Item 11 do código único do responsável: a conta fica como está, e a mesma
+conta só com as estações de 365 dias ou mais sai ao lado, só como leitura ('leitura_365_dias'). Sem Earth Engine, sem rede, sem gravar.
 """
+import csv
 import math
 import os
 import sys
@@ -138,6 +140,38 @@ def linhas(limpo, cadastro, dobras, guardadas, camada, clima, conjuntos, ref, re
     return out
 
 
+MIN_DIAS = 365                                                      # o da QF-2, aqui só na leitura ao lado
+COLUNAS_365 = ('variável', 'fonte', 'validação', 'métrica', 'tipo_de_estrato', 'estrato', 'papel', 'n', 'atual', 'novo', 'diferença', 'ic_inferior', 'ic_superior',
+               'p_holm', 'classe', 'n_365', 'atual_365', 'novo_365', 'diferença_365', 'ic_inferior_365', 'ic_superior_365', 'p_holm_365', 'classe_365', 'muda_com_365')
+
+
+def leitura_de_365_dias(metr, juntas_m, info, fontes, regras, vazias, tabela):
+    """As linhas da `tabela` (as que decidem, com os números delas) com os da mesma conta só com as estações de 365 dias ou mais ao lado (sufixo _365)."""
+    so = lambda xs: [x for x in xs if x['n_dias'] >= MIN_DIAS]                                             # noqa: E731
+    novas = CAM.decidir_fontes(so(metr), info, fontes, regras, vazias)['tabela']
+    cache = {}
+    for var in dict.fromkeys(x['variável'] for x in juntas_m):
+        delas = CAM._linhas_do_conjunto(CAM._indexar(so([x for x in juntas_m if x['variável'] == var]), info, {CAM.JUNTAS: [var]}, regras), var, CAM.JUNTAS,
+                                        info, regras, cache)
+        CAM._holm_e_classes(delas, [x['p'] for x in novas if x['variável'] == var and x['papel'] == 'decide'], regras['tamanho_da_família'][var])
+        novas += delas
+    qual = {tuple(x[k] for k in COLUNAS_365[:6]): x for x in novas}
+    out = []
+    for x in tabela:
+        y = qual.get(tuple(x[k] for k in COLUNAS_365[:6]), {'n': 0, 'classe': 'sem dados'})                # nenhuma estação de 365 dias na variável
+        z = {**{k: x[k] for k in COLUNAS_365[:15]}, **{k: y.get(k[:-4]) for k in COLUNAS_365[15:-1]}}
+        out.append({**z, 'muda_com_365': '' if CAM.SO_LEITURA in (z['classe'], z['classe_365']) else 'sim' if z['classe'] != z['classe_365'] else 'não'})
+    return out
+
+
+def grava_leitura(linhas_365, pasta):
+    """CAMADAS_LEITURA_365_DIAS.csv, na pasta da rodada."""
+    with open(os.path.join(pasta, 'CAMADAS_LEITURA_365_DIAS.csv'), 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, COLUNAS_365, lineterminator='\n')
+        w.writeheader()
+        w.writerows(linhas_365)
+
+
 def testar(fase, camada, clima, fontes_das_camadas, regras, processos=1, lidas=None):
     """O teste das camadas com a saída do encadeamento (até as dobras, B e C marcadas 'não_é_vizinha'):
     {'decisão', 'climas', 'tabela', 'sozinhas' (a situação de cada fonte por variável), 'leitura_sem_correção', 'guardadas'}. `fontes_das_camadas`: {(rede, camada): nome};
@@ -194,6 +228,8 @@ def testar(fase, camada, clima, fontes_das_camadas, regras, processos=1, lidas=N
         trocas = {k: s for k, s in sem_correcao.items() if k[2] == v}
         if trocas:                                                # 17-A: ao lado, só leitura
             leitura += roda(v, {f: membros[f] for f in nomes}, trocas=trocas, só_guardada=True)
-    return {'decisão': juntas['juntas'], 'climas': dict(clima), 'tabela': sozinhas['tabela'] + juntas['tabela'],
+    tabela = sozinhas['tabela'] + juntas['tabela']
+    return {'decisão': juntas['juntas'], 'climas': dict(clima), 'tabela': tabela,
+            'leitura_365_dias': leitura_de_365_dias(metr, juntas_m, info, fontes, regras, vazias, tabela),
             'sozinhas': [{x: d[x] for x in ('variável', 'fonte', 'camada', 'situação', 'motivos')} for d in sozinhas['fontes']],
             'leitura_sem_correção': leitura, 'guardadas': fase['etapas'].get('guardadas_na_data')}

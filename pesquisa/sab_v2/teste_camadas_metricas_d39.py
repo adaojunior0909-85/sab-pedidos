@@ -90,6 +90,29 @@ TRES = {**TAB, ('ANA convencional', 'B'): 'ANA convencional · B'}              
 t = CM.testar(fora, camada, {k: REGRAS['climas'][0] for k in clima}, TRES, dict(REGRAS, concorrentes=[REF]))
 confere('CM11d NS-1: a situação de cada fonte sai do teste, e nada entra', {(x['fonte'], x['situação']) for x in t['sozinhas']} == {(f, 'sem estação') for f in TRES.values()}
         and all(not x['entram'] for x in t['decisão']), (t['sozinhas'], t['decisão']))
+# [24/12/2026] item 11 do código único: a leitura só com as estações de 365 dias ou mais, ao lado
+longa = np.arange(d0, d0 + 400)
+def _serie(v, k):                                                                                      # noqa: E302
+    z = np.zeros(k, np.int16)
+    return K.Serie(np.asarray(longa[:k], np.int32), np.full(k, float(v)) + np.arange(k) % 3, z, z)
+lim = {('I', 'A1', P): _serie(10, 400), ('I', 'A2', P): _serie(2, 400), ('GHCN-Daily', 'B1', P): _serie(12, 400), ('I', 'G1', P): _serie(12, 364), ('I', 'G2', P): _serie(100, 365)}
+comg = [dict(c, guardada=c['estação'] in ('G1', 'G2')) for c in cadastro]
+t = CM.testar(dict(fase, limpo=lim, cadastro=comg), camada, {k: REGRAS['climas'][0] for k in clima}, TRES, dict(REGRAS, concorrentes=[REF]))
+pega = lambda val, chave: next(x for x in t['leitura_365_dias'] if (x['fonte'], x['validação'], x['métrica'], x['estrato']) == ('GHCN-Daily · B', val, 'MAE', 'Brasil'))[chave]  # noqa: E731
+confere('CM15 na guardada, a de 364 dias sai e a de 365 fica', (pega('guardada', 'n'), pega('guardada', 'n_365')) == (2, 1) and (pega('cruzada', 'n'), pega('cruzada', 'n_365')) == (2, 2),
+        [x for x in t['leitura_365_dias'] if x['métrica'] == 'MAE' and x['estrato'] == 'Brasil'])
+confere('CM16 a leitura tem as mesmas linhas da tabela, e a tabela não muda', [(x['fonte'], x['validação'], x['métrica'], x['estrato'], x['classe']) for x in t['leitura_365_dias']] ==
+        [(x['fonte'], x['validação'], x['métrica'], x['estrato'], x['classe']) for x in t['tabela']] and {x['muda_com_365'] for x in t['leitura_365_dias']} <= {'sim', 'não', ''})
+so = {k: s for k, s in lim.items()}
+so[('I', 'G2', P)] = _serie(100, 100)
+t = CM.testar(dict(fase, limpo=so, cadastro=comg), camada, {k: REGRAS['climas'][0] for k in clima}, TRES, dict(REGRAS, concorrentes=[REF]))
+confere('CM17 sem nenhuma guardada de 365 dias: "sem dados" na leitura', (pega('guardada', 'n'), pega('guardada', 'n_365'), pega('guardada', 'classe_365')) == (2, 0, 'sem dados'))
+JM = [{'variável': P, 'validação': val, 'conjunto': CM.CAM.JUNTAS, 'estação': e, 'n_dias': nd, 'A': {k: 5.0 for k in ('|viés| %', 'r', 'KGE', 'NSE', 'MAE', 'RMSE')},
+       'A+': {k: 4.0 for k in ('|viés| %', 'r', 'KGE', 'NSE', 'MAE', 'RMSE')}} for val, e, nd in (('cruzada', 'A1', 400), ('cruzada', 'A2', 100), ('guardada', 'G1', 500))]
+info = CM.estacoes(cadastro, {k: REGRAS['climas'][0] for k in clima})
+juntas = CM.CAM._linhas_do_conjunto(CM.CAM._indexar(JM, info, {CM.CAM.JUNTAS: [P]}, REGRAS), P, CM.CAM.JUNTAS, info, REGRAS, {})
+r = CM.leitura_de_365_dias([], JM, info, [], REGRAS, set(), [dict(x, classe='') for x in juntas])
+confere('CM18 as juntas também', [(x['n'], x['n_365']) for x in r if x['métrica'] == 'MAE' and x['estrato'] == 'Brasil'] == [(2, 1), (1, 1)], r[:1])
 confere('CM12 falta de clima é apontada antes', 'clima' in (CM.falta(cadastro, {}, dict(REGRAS, concorrentes=[REF])) or ''))
 confere('CM13 falta de referência é apontada antes', 'referência' in (CM.falta(cadastro, {k: REGRAS['climas'][0] for k in clima},
                                                                           dict(REGRAS, concorrentes=[])) or ''))

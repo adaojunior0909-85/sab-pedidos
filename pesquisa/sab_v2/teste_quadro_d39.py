@@ -220,6 +220,20 @@ def t_celulas():
     confere('grades iguais: não inferior, p = 1', all(x['classe'] == 'nao_inferior' and x['p'] == 1 for x in L if x['estrato'] == 'Brasil'), L[0])
 
 
+def t_dez_anos():
+    """[24/12/2026] item 11 do código único: ao lado, a mesma conta só com os pixels de 10 anos ou mais; não decide nada."""
+    por, onde = cenario(dif=1.0)
+    com = {p: dict(x, anos_válidos=10 if i % 2 else 9) for i, (p, x) in enumerate(sorted(por.items()))}
+    base = Q.celulas(com, onde, R, 2.0, {})
+    L = Q.com_dez_anos(com, onde, R, {}, base)
+    so = Q.celulas({p: x for p, x in com.items() if x['anos_válidos'] >= 10}, onde, R, 2.0, {})
+    confere('só os pixels de 10 anos ou mais, com as mesmas contas', [{k: v for k, v in x.items() if k != 'muda_com_10_anos'} for x in L] == so and L[0]['unidades'] == 20, L[0])
+    confere('a classe que muda sai marcada', [x['muda_com_10_anos'] for x in L] == ['sim' if x['classe'] != y['classe'] else 'não' for x, y in zip(so, base)]
+            and {x['muda_com_10_anos'] for x in L} == {'sim', 'não'})
+    L = Q.com_dez_anos({p: dict(x, anos_válidos=9) for p, x in por.items()}, onde, R, {}, base)
+    confere('sem nenhum pixel de 10 anos: "sem dado" em tudo, e não some', len(L) == 66 and all(x['classe'] == 'sem dado' for x in L))
+
+
 def t_julgar():
     def faz(classes, n=50):
         return [{'tipo_de_estrato': t, 'estrato': e, 'métrica': m, 'unidades': n if e == 'Brasil' else 3, 'classe': classes.get(m, 'nao_inferior')}
@@ -535,7 +549,7 @@ def t_rodar():
         rel = r['relatório']
         confere('estação fora da grade: na lista', rel['estações_fora_da_grade'] == ['E00', 'FORA'], rel)
         conj = {x['conjunto'] for x in r['linhas']}
-        confere('decide a cruzada por blocos com a guardada; as outras, só leitura', conj == {Q.DECIDE, 'cruzada por blocos', 'rede guardada', 'cruzada, uma estação de fora', Q.COM_AJUSTES,
+        confere('decide a cruzada por blocos com a guardada; as outras, só leitura', conj == {Q.DECIDE, 'cruzada por blocos', 'rede guardada', 'cruzada, uma estação de fora', Q.COM_AJUSTES, Q.DEZ_ANOS,
                 'rede guardada, sem a correção da data (17-A)'} and all((x['papel'] == 'leitura') == (x['conjunto'] != Q.DECIDE or x['classe'] == 'só leitura' and x['bloco_graus'] == 2.0) for x in r['linhas']), conj)
         q = [x for x in r['linhas'] if x['conjunto'] == Q.DECIDE and x['estrato'] == 'Brasil' and x['métrica'] == Q.metricas_de({v: c for c, v in Q.NOME.items()}[x['variável']])[0] and x['bloco_graus'] == 2.0]
         confere('8 variáveis × 2 períodos, com as unidades', [(x['variável'], x['período']) for x in q] == [(Q.NOME[c], n) for c in Q.VARIAVEIS for n, _a, _b in Q.PERIODOS]
@@ -690,7 +704,7 @@ def t_rodar():
         shutil.rmtree(pasta)
 
 
-for t in (t_metricas, t_pares, t_marcados, t_unidades, t_celulas, t_julgar, t_graus, t_pixel, t_contagens, t_degrau, t_satelite, t_homogeneidade, t_autor, t_so_a_guardada, t_referencia, t_do_autor, t_rodar):
+for t in (t_metricas, t_pares, t_marcados, t_unidades, t_celulas, t_dez_anos, t_julgar, t_graus, t_pixel, t_contagens, t_degrau, t_satelite, t_homogeneidade, t_autor, t_so_a_guardada, t_referencia, t_do_autor, t_rodar):
     try:
         t()
     except Exception as e:  # noqa: BLE001
