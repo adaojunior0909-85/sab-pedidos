@@ -854,6 +854,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código e teste | nº 423: o arquivo com a contagem da mínima maior que a máxima |
 | ver git log | 0e4d4ce5 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código e teste | nº 424: a conferência da OP-6A |
+| ver git log | 92a12d63 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 425: notas nos protocolos D39 e D44 sobre o código dos nº 422 a 424 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1283,6 +1285,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 422 | 24/12/2026 15h12 | "Pode escrever no validacoes-2 [...] (1) o aviso do vento no Sul na montagem do mês [...]" (texto na entrada do nº 422) | nº 407 | código, teste e registro |
 | 423 | 24/12/2026 15h12 | "Pode escrever no validacoes-2 [...] (2) o arquivo com a contagem da mínima maior que a máxima [...]" (texto na entrada do nº 423) | nº 408 | código, teste e registro |
 | 424 | 24/12/2026 15h12 | "Pode escrever no validacoes-2 [...] (3) a conferência da OP-6A [...]" (texto na entrada do nº 424) | nº 401 | código, teste e registro |
+| 425 | 24/12/2026 15h29 | "Pode, só texto, num commit só no validacoes-2, com conferência no GitHub: acrescentar uma nota datada no fim do PROTOCOLO_D39_GRADE_PROPRIA.md e outra no fim do PROTOCOLO_D44_REGRA_DE_ACEITE.md, dizendo que o aviso do vento no Sul na montagem, o arquivo da contagem da temperatura mínima maior que a máxima e o código da conferência da OP-6A foram escritos, com o hash de cada commit, e que a contagem da montagem não inclui o que a grade própria já trocou (GRADE_CONTAGENS.csv). Com linha no topo do SAB_V2_DECISOES e no diário. Sem apagar nem mudar regra, sem fila, sem Earth Engine, nada na main. Não é o meu "pode gravar" do V2." | nº 407, 408, 401 | PROTOCOLO_D39 e D44, registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

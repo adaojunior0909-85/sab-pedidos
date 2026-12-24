@@ -108,3 +108,16 @@
   - `pesquisa/sab_v2/satelite_d39.py`: `a5f37642e3184a26dad0ba59f7b0321e2f3730289c7f334cd52a5aaebab46e1b`
 
   **Leituras declaradas (⚠):** (1) a QV-4 diz "o último commit do validacoes-2 até 31/12/2026"; o validacoes-2 ainda recebe commits até lá, e o que se fixa é o último em que algum dos 9 módulos muda, porque o código único só deixa os módulos mudarem no item 1 e nas escolhas a), b) e c), e a k) foi autorizada à parte, na mensagem das 12:20:59 UTC; (2) até a meia-noite de 31/12/2026, no horário de Brasília, os SHA-256 acima têm de continuar iguais em cada commit: nenhum muda sem um "pode" novo dele, e se ele autorizar mudança até lá, o hash é gravado de novo, em nota datada; (3) as dependências foram achadas pelas importações de cada módulo, uma a uma; o regras_producao_d39.py também lê, ao ser carregado, o PROTOCOLO_D39_GRADE_PROPRIA.md e o CAMADAS_D39_recomendada_2026-12-21.csv, só para achar a linha das fontes; a biblioteca padrão e o numpy não têm SHA aqui, e o numpy não tem versão fixada no repositório; os 3 módulos de que eles dependem ficam só como registro, sem trava; (4) falta escrever o código da conferência da OP-6A, que guarda o hash usado em cada uma.
+
+## Nota datada de 24/12/2026: código escrito antes de gravar (nº 422 a 424)
+**Autorização do responsável:** a mensagem dele de 24/12/2026, 18:29:14 UTC (15h29 de Brasília): "Pode, só texto, num commit só no validacoes-2, com conferência no GitHub: acrescentar uma nota datada no fim do PROTOCOLO_D39_GRADE_PROPRIA.md e outra no fim do PROTOCOLO_D44_REGRA_DE_ACEITE.md, dizendo que o aviso do vento no Sul na montagem, o arquivo da contagem da temperatura mínima maior que a máxima e o código da conferência da OP-6A foram escritos, com o hash de cada commit, e que a contagem da montagem não inclui o que a grade própria já trocou (GRADE_CONTAGENS.csv). Com linha no topo do SAB_V2_DECISOES e no diário. Sem apagar nem mudar regra, sem fila, sem Earth Engine, nada na main. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Só texto; nenhuma regra, número ou código muda.
+
+Foram escritos, com dados inventados e revisão do decisor-sab, três códigos que estavam por fazer antes de gravar (nº 401, 407 e 408):
+
+- o aviso do vento no Sul na montagem do mês: commit `238e0fc2` (nº 422);
+- o arquivo com a contagem da temperatura mínima do ar maior que a máxima: commit `0e4d4ce5` (nº 423). A contagem da montagem não inclui o que a grade própria já trocou antes: essa parte está no GRADE_CONTAGENS.csv;
+- o código da conferência da OP-6A, que guarda o hash usado: commit `92a12d63` (nº 424).
+
+Nada aqui é o "pode gravar" do V2.

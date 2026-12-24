@@ -1913,3 +1913,16 @@ Só o texto: tiram o "(rever)" do que segue. Nenhuma regra, número ou código m
 **QF-1 e QF-2:** ficam como estão, com as leituras a mais dos itens 7 (nº 406) e 11 (nº 410). A CS-1 segue com o aviso até a definição do CSIL ser lida nos PDFs do BR-DWGD (pesquisa/resultados_d39/FONTES.md §8).
 
 **Não muda:** as linhas acima desta nota, nenhum código, nenhuma regra e nenhum número do protocolo. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 24/12/2026: código escrito antes de gravar (nº 422 a 424)
+**Autorização do responsável:** a mensagem dele de 24/12/2026, 18:29:14 UTC (15h29 de Brasília): "Pode, só texto, num commit só no validacoes-2, com conferência no GitHub: acrescentar uma nota datada no fim do PROTOCOLO_D39_GRADE_PROPRIA.md e outra no fim do PROTOCOLO_D44_REGRA_DE_ACEITE.md, dizendo que o aviso do vento no Sul na montagem, o arquivo da contagem da temperatura mínima maior que a máxima e o código da conferência da OP-6A foram escritos, com o hash de cada commit, e que a contagem da montagem não inclui o que a grade própria já trocou (GRADE_CONTAGENS.csv). Com linha no topo do SAB_V2_DECISOES e no diário. Sem apagar nem mudar regra, sem fila, sem Earth Engine, nada na main. Não é o meu "pode gravar" do V2."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Só texto; nenhuma regra, número ou código muda.
+
+Foram escritos, com dados inventados e revisão do decisor-sab, três códigos que estavam por fazer antes de gravar (nº 401, 407 e 408):
+
+- o aviso do vento no Sul na montagem do mês: commit `238e0fc2` (nº 422);
+- o arquivo com a contagem da temperatura mínima do ar maior que a máxima: commit `0e4d4ce5` (nº 423). A contagem da montagem não inclui o que a grade própria já trocou antes: essa parte está no GRADE_CONTAGENS.csv;
+- o código da conferência da OP-6A, que guarda o hash usado: commit `92a12d63` (nº 424).
+
+Nada aqui é o "pode gravar" do V2.
