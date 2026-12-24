@@ -1077,6 +1077,44 @@ def t_quadro_no_programa():
                 bons &= set(guardado) == set(veio) and len(veio) > 0 and all(np.array_equal(veio[s][1], guardado[s][1]) for s in veio)
         confere('os erros dos escolhidos, dos blocos e de uma estação de fora', bons and set(x[2]) == set(PG.MODOS))
         confere('a saída em r["quadro_final"]', r['quadro_final'] == {'linhas': []} and not r['paradas'], r['paradas'])
+        # [24/12/2026] F-1: os métodos calculados, os erros de cada um e a grade depois do quadro
+        cand, erros_de, causas = x[15:18]
+        nomes = {v: [c['nome'] for c in TF.REGRAS['concorrentes'] if c['variável'] == v and c['nome'] != 'satélite'] for v in r['escolhidos']}
+        confere('F-1: os métodos sem satélite da fase 1, na ordem da lista', {v: list(c) for v, c in cand.items()} == nomes and causas is None and
+                all(cand[v][e['sem_satélite']['nome']] == e['sem_satélite'] for v, e in r['escolhidos'].items()), cand)
+        var, nome = next((v, n) for v, ns in nomes.items() for n in ns if n != r['escolhidos'][v]['sem_satélite']['nome'])
+        guardado, veio = PG.carrega(pasta, f'P7 {var} {nome} blocos')['erros'].por_estacao, erros_de('blocos', var, nome)
+        confere('F-1: os erros de um método não escolhido, já calculados', len(veio) > 0 and all(np.array_equal(veio[s][1], guardado[s][1]) for s in guardado))
+        grades, da_grade = [], PG.GM.rodar
+        PG.GM.rodar = lambda *x: (grades.append(x), {'meses': ['m']})[1]
+        PG.QF.rodar = lambda *x: {'meses': x[12](['uma troca'])}
+        try:
+            r, _t = rodar(leitura, dict(extras, quadro=q, grade={'malha': 'x.zip'}), TF.REGRAS, pasta)
+            confere('F-1: a grade roda uma vez, depois do quadro, com as trocas dele', len(grades) == 1 and grades[0][-1] == ['uma troca'] and r['quadro_final'] == {'meses': ['m']}
+                    and r['grade'] == {'meses': ['m']}, grades)
+
+            calc, vistas = PG.SC.calcular, []
+            PG.SC.calcular = lambda *x: (vistas.append(x), [{'variável': x[2], 'região': 'nova'}])[1]
+            PG.QF.rodar = lambda *x: {'trocas': [{'variável': var, 'nome': nome}]}
+            try:
+                r, _t = rodar(leitura, dict(extras, quadro=q), TF.REGRAS, pasta)
+                with open(os.path.join(pasta, 'SERIES_CURTAS.csv'), encoding='utf-8') as f:
+                    curtas = list(csv.DictReader(f))
+                confere('F-1: as séries curtas da variável trocada saem de novo, com as trocas; as outras ficam', len(vistas) == 1 and vistas[0][2] == var and
+                        vistas[0][6] == [{'variável': var, 'nome': nome}] and [x['região'] for x in curtas if x['variável'] == var] == ['nova'] and
+                        len(curtas) == len(r['leituras']['séries curtas']), (vistas and vistas[0][2:], curtas[:2]))
+            finally:
+                PG.SC.calcular = calc
+
+            def quebra(*x):
+                raise ValueError('quebrou')
+            PG.QF.rodar = quebra
+            r, _t = rodar(leitura, dict(extras, quadro=q, grade={'malha': 'x.zip'}), TF.REGRAS, pasta)
+            confere('se o quadro para, a grade não sai com o método errado', len(grades) == 1 and r['grade'] is None and any('método de cada pixel' in p for p in r['paradas']), r['paradas'])
+            r, _t = rodar(leitura, dict(extras, grade={'malha': 'x.zip'}), TF.REGRAS, pasta)
+            confere('sem pedir o quadro, a grade nacional', len(grades) == 2 and grades[1][-1] == () and not r['paradas'], r['paradas'])
+        finally:
+            PG.GM.rodar = da_grade
     finally:
         PG.OBRIGATÓRIOS, PG.SEM_CÓDIGO, PG.QF.rodar, PG.GM.base = real, sem_cod, orig, base
         shutil.rmtree(pasta)

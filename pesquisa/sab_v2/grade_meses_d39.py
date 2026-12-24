@@ -20,6 +20,8 @@ Leituras declaradas (⚠, para a revisão):
   ⚠ as covariáveis das estações são as que a P7 já leu, e as dos pixels vêm da mesma fonte;
   ⚠ um arquivo de mês pronto, sem linha no manifesto (rodada que caiu entre os dois), é aproveitado depois de aberto inteiro; com
     linha e outro SHA-256, a rodada para; nunca é apagado nem regravado;
+  ⚠ [24/12/2026] o tratamento individual (§5; item 6 do código único) entra por `trocas`, que saem do quadro final: a grade pedida junto com o quadro
+    roda depois dele. O degrau na divisa entre métodos é o do D26 (`degraus`), com a média de cada mês do calendário, em °C nas temperaturas;
   ⚠ o mês com dia sem produto não é relido na retomada (as contagens mostram quantos dias foram).
 Só numpy e módulos do D39. O Earth Engine só entra pela fonte dada (só leitura). Grava só na pasta dada.
 """
@@ -33,12 +35,14 @@ from datetime import date
 import numpy as np
 
 import altitude_pixel_d39 as AP
+import camadas_d39 as CAM
 import gradiente_d39 as GD
 import grade_d39 as GR
 import leitor_covariaveis_d39 as LC
 import mascara_d39 as M
 
 P = GR.P
+UNIDADES = {GR.P: 'mm/dia', GR.TX: '°C', GR.TN: '°C', GR.UR: '%', GR.VT: 'm/s', GR.RS: 'MJ/m² por dia'}
 MESES = tuple((a, m) for a in range(1961, 2026) for m in range(1, 13))
 
 
@@ -50,11 +54,11 @@ def _krig(escolhido):
     return c['krigagem'] if escolhido['método'] == 'anomalia' and c['interpolador'] == 'krigagem' else None
 
 
-def nomes_das_covariaveis(escolhidos):
-    """{variável: {'ERA5-Land', 'CHIRPS'}} que os métodos escolhidos pedem nos pixels."""
+def nomes_das_covariaveis(escolhidos, trocas=()):
+    """{variável: {'ERA5-Land', 'CHIRPS'}} que os métodos escolhidos, e os das trocas, pedem nos pixels."""
     out = {}
     for var, e in escolhidos.items():
-        for x in (e['sem_satélite'], e.get('satélite')):
+        for x in (e['sem_satélite'], e.get('satélite'), *(t for t in trocas if t['variável'] == var)):
             kc = None if x is None else _krig(x)
             nomes = set() if kc is None else set(kc['covariáveis']) - {'altitude'}
             if nomes:
@@ -75,12 +79,19 @@ def preparo(fase, escolhidos, regras, covariaveis):
             vg[var] = faz(g, cad, var, kc, regras, cov)
         if m['método'] == 'gradiente' or m['método'] == 'anomalia' and var != P:
             coef[var] = GD.coeficientes_da_grade(g, cad, var, {'estrato': m['candidato']['estrato']}, regras)
-    s = escolhidos[P].get('satélite')
+    s = (escolhidos.get(P) or {}).get('satélite')
     if s is not None:
         satelite = {'método': s['método'], 'candidato': s['candidato'],
                     'variogramas': GR.variogramas_da_grade(g, cad, P, s['candidato'], regras, (covariaveis or {}).get(P))}
     return {'metodos': metodos, 'variogramas': vg, 'coeficientes': coef, 'normais': GR.normais_da_grade(g, cad, metodos, regras),
             'satelite': satelite}
+
+
+def preparo_da_troca(fase, troca, regras, covariaveis):
+    """O mesmo do `preparo`, para o método de uma troca, também com todas as estações da grade."""
+    p = preparo(fase, {troca['variável']: {'sem_satélite': troca}}, regras, covariaveis)
+    return {'variogramas': p['variogramas'].get(troca['variável']), 'coeficientes': p['coeficientes'].get(troca['variável']),
+            'normais': p['normais'].get(troca['variável'])}
 
 
 def _sha(caminho):
@@ -136,9 +147,9 @@ def base(fase, entrada, regras, fonte, pasta, parte, chave):
     return mascara, relatorio, regiao, altitude
 
 
-def rodar(fase, escolhidos, entrada, regras, covariaveis, fonte, pasta, parte, chave, chave_da_fase):
+def rodar(fase, escolhidos, entrada, regras, covariaveis, fonte, pasta, parte, chave, chave_da_fase, trocas=()):
     """{'máscara': relatório, 'meses': [{'mês', 'arquivo', 'sha256', 'contagens'}]}. `escolhidos`: r['escolhidos'] do programa;
-    `parte` e `chave`: as do programa; ValueError no que não pode seguir."""
+    `parte` e `chave`: as do programa; `trocas`: as do tratamento individual (individual_d39.trocas); ValueError no que não pode seguir."""
     falta = sorted(set(GR.CURTOS) - set(escolhidos))
     if falta:
         raise ValueError(f'a grade precisa das seis variáveis com método escolhido; falta(m): {", ".join(falta)}')
@@ -148,7 +159,7 @@ def rodar(fase, escolhidos, entrada, regras, covariaveis, fonte, pasta, parte, c
     fora = [x for x in meses if x not in set(MESES)]
     if fora:
         raise ValueError(f'mês fora de 1961–2025: {fora[:5]}')
-    nomes = nomes_das_covariaveis(escolhidos)
+    nomes = nomes_das_covariaveis(escolhidos, trocas)
     if fonte is None and (nomes or entrada.get('altitude_pixel') is None):
         raise ValueError('falta a fonte_covariaveis, para ler a altitude ou as covariáveis nos pixels')
 
@@ -159,7 +170,14 @@ def rodar(fase, escolhidos, entrada, regras, covariaveis, fonte, pasta, parte, c
 
     k0 = chave('P10', chave_da_fase, escolhidos, regras, covariaveis)
     prep = parte(pasta, 'P10 preparo', k0, lambda: preparo(fase, escolhidos, regras, covariaveis))
-    k1 = chave('P10 mês', k0, mascara, altitude, regiao, str(ultima))
+    das_trocas = {}
+    for x in trocas:
+        if x['máscara'].shape != mascara.shape or (x['máscara'] & ~mascara).any():
+            raise ValueError(f"{x['variável']}: troca de método fora da máscara do Brasil")
+        so = {k: x[k] for k in ('variável', 'nome', 'método', 'candidato')}
+        das_trocas[(x['variável'], x['nome'])] = parte(pasta, f"P10 preparo {x['variável']} {x['nome']}", chave(k0, so),
+                                                       lambda x=x: preparo_da_troca(fase, x, regras, covariaveis))
+    k1 = chave('P10 mês', k0, mascara, altitude, regiao, str(ultima), *([list(trocas)] if trocas else []))
     onde = os.path.join('grade', k1[:12])
     os.makedirs(os.path.join(pasta, onde), exist_ok=True)
 
@@ -182,7 +200,8 @@ def rodar(fase, escolhidos, entrada, regras, covariaveis, fonte, pasta, parte, c
         s = GR.grade_do_mes(ano, mes, fase['séries_da_grade'], fase['cadastro'], prep['metodos'], altitude, mascara, regras,
                             variogramas=prep['variogramas'], covariaveis_estacao=covariaveis, covariaveis_pixel=campos,
                             coeficientes=prep['coeficientes'], regiao_pixel=regiao, normais=prep['normais'],
-                            satelite=prep['satelite'])
+                            satelite=prep['satelite'],
+                            trocas=[{**x, **das_trocas[(x['variável'], x['nome'])]} for x in trocas if x['anos'][0] <= ano <= x['anos'][1]])
         for tipo, x in (('dias_sem_produto', faltas['dias_sem_produto']), ('distância_máxima_ao_ponto_com_valor_km', faltas['mais_próximo'])):
             s['contagens'][tipo] = {f'{produto} · {var}': round(v, 1) for (produto, var), v in sorted(x.items())}
         _cam, sha = GR.salvar_mes(s, os.path.join(pasta, onde))
@@ -206,6 +225,58 @@ def rodar(fase, escolhidos, entrada, regras, covariaveis, fonte, pasta, parte, c
             for nome, v in _plano(x['contagens']):
                 w.writerow((x['mês'], nome, v))
     return {'máscara': relatorio, 'meses': feitos}
+
+
+def _pares(v, rotulo, em_graus):
+    """(diferenças entre vizinhos do mesmo método, as que cruzam a divisa), a leste e a sul, como no D26: |ln(valor + 0,1)| ou, nas temperaturas, °C."""
+    with np.errstate(invalid='ignore', divide='ignore'):
+        v = np.asarray(v, float) if em_graus else np.log(np.where(v > 0, v, np.nan) + 0.1)
+    dentro, cruza = [], []
+    for a, b, ra, rb in ((v[:, :-1], v[:, 1:], rotulo[:, :-1], rotulo[:, 1:]), (v[:-1], v[1:], rotulo[:-1], rotulo[1:])):
+        ok = np.isfinite(a) & np.isfinite(b) & (ra >= 0) & (rb >= 0)
+        d = np.abs(a - b)
+        dentro.append(d[ok & (ra == rb)])
+        cruza.append(d[ok & (ra != rb)])
+    return np.concatenate(dentro), np.concatenate(cruza)
+
+
+COLUNAS_DEGRAU = ('variável', 'período', 'mês', 'meses_lidos', 'pares_na_divisa', 'unidade_da_diferença', 'natural_p90', 'divisa_antes', 'divisa_depois',
+                  'degrau_pela_regra_do_D26', 'unidade', 'média_antes_nos_pixels_trocados', 'média_depois_nos_pixels_trocados')
+
+
+def degraus(pasta, feitos, trocas, mascara):
+    """O degrau na divisa entre métodos, por variável, período e mês do calendário (F-1: "medido e publicado"), pela conta e pela regra 1 do D26:
+    'antes' é o método nacional em tudo; o natural é o p90 dos pares de um mesmo método, antes; degrau quando a mediana da divisa depois passa dele e é
+    pelo menos 25% maior que a de antes. Só publica: não muda nada."""
+    out = []
+    for var, anos in dict.fromkeys((x['variável'], x['anos']) for x in trocas):
+        rotulo = np.where(mascara, 0, -1)
+        for i, x in enumerate([x for x in trocas if (x['variável'], x['anos']) == (var, anos)], 1):
+            rotulo[x['máscara']] = i
+        curto, em_graus = GR.CURTOS[var], var in CAM.EM_GRAUS
+        soma = {}
+        for x in feitos:
+            ano, mes = map(int, x['mês'].split('-'))
+            if anos[0] <= ano <= anos[1]:
+                with np.load(os.path.join(pasta, x['arquivo'])) as z:
+                    v = np.stack([z[f'média_{q}_{curto}'] for q in ('antes', 'final')]).astype(float)
+                s = soma.setdefault(mes, [np.zeros_like(v), np.zeros(v.shape, int), 0])
+                s[0] += np.nan_to_num(v)
+                s[1] += np.isfinite(v)
+                s[2] += 1
+        for mes in sorted(soma):
+            s, n, lidos = soma[mes]
+            antes, depois = np.where(n > 0, s / np.maximum(n, 1), np.nan)
+            (nat, c0), (_n, c1) = (_pares(v, rotulo, em_graus) for v in (antes, depois))
+            p90 = float(np.percentile(nat, 90)) if len(nat) else None
+            m0, m1 = (float(np.median(c)) if len(c) else None for c in (c0, c1))
+            sim = None not in (p90, m0, m1) and m1 > p90 and m1 >= 1.25 * m0
+            out.append({'variável': var, 'período': f'{anos[0]}–{anos[1]}', 'mês': mes, 'meses_lidos': lidos, 'pares_na_divisa': len(c1),
+                        'unidade_da_diferença': '°C' if em_graus else '|ln|', 'natural_p90': p90, 'divisa_antes': m0, 'divisa_depois': m1,
+                        'degrau_pela_regra_do_D26': 'sem par' if None in (p90, m0, m1) else 'sim' if sim else 'não', 'unidade': UNIDADES[var],
+                        **{f'média_{q}_nos_pixels_trocados': float(np.nanmean(v[rotulo > 0])) if np.isfinite(v[rotulo > 0]).any() else None
+                           for q, v in (('antes', antes), ('depois', depois))}})
+    return out
 
 
 def series_nos_pixels(pasta, feitos, pixels, curtos, d0, d1, conferidos=None):

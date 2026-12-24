@@ -583,11 +583,19 @@ def _anomalia(est, tabela, cad, plat, plon, palt, pix, variavel, cand, variogram
 
 
 # ------------------------------------------------------------------------------------------------ o mês
+def _media_do_mes(v):
+    """A média dos dias com valor, por pixel (NaN sem nenhum)."""
+    n = np.isfinite(v).sum(axis=1)
+    return np.where(n > 0, np.nansum(v, axis=1) / np.maximum(n, 1), np.nan)
+
+
 def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, regras, variogramas=None,
                  covariaveis_estacao=None, covariaveis_pixel=None, candidatas=CANDIDATAS, lote=4000, coeficientes=None,
-                 regiao_pixel=None, normais=None, satelite=None):
+                 regiao_pixel=None, normais=None, satelite=None, trocas=()):
     """As 8 bandas do mês `ano`-`mes` (ver o texto do módulo). [23/12/2026] `satelite` = {'método', 'candidato', 'variogramas'} da
-    precipitação, quando ele passou (MS-1 e SH-1); `metodos` traz, então, o método sem satélite."""
+    precipitação, quando ele passou (MS-1 e SH-1); `metodos` traz, então, o método sem satélite. [24/12/2026] `trocas`: [{'variável', 'nome', 'método',
+    'candidato', 'máscara', 'variogramas', 'coeficientes', 'normais'}], os pixels em que o tratamento individual (§5) pôs outro método; as derivadas
+    saem depois delas, e a média do mês do método nacional sai em 'antes', para medir o degrau na divisa."""
     rp = regras['pixel']
     forma = (int(rp['linhas']), int(rp['colunas']))
     altitude_pixel, mascara = np.asarray(altitude_pixel, float), np.asarray(mascara, bool)
@@ -611,38 +619,39 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
     limitados, da_referencia = {}, {}
     if normais is None:                                     # quem roda vários meses passa o normais_da_grade já pronto
         normais = normais_da_grade(series, cadastro, {v: metodos[v] for v in CURTOS}, regras)
-    for var, curto in CURTOS.items():
-        met = metodos[var]['método']
-        est = _Estacoes(series, cad, var, dias)
-        estacoes[curto] = len(est.nomes)
-        if met == 'krigagem':
-            vg = (variogramas or {}).get(var, {}).get(mes)
-            if vg is None:
-                raise ValueError(f'{var}: falta o variograma do mês {mes}')
+
+    def campo_de(var, m, vgs, coef, normal, onde):
+        """(valores pixel × dia, limitados, da referência, estações) do método `m` nos pixels da posição `onde`."""
+        met, cand, est = m['método'], m.get('candidato'), _Estacoes(series, cad, var, dias)
+        la, lo, al, px = plat[onde], plon[onde], palt[onde], pix[onde]
+        if met == 'krigagem' and (vgs or {}).get(mes) is None:
+            raise ValueError(f'{var}: falta o variograma do mês {mes}')
         if not est.nomes:
-            campo[curto] = np.full((len(pix), nd), np.nan)
-            continue
+            return np.full((len(px), nd), np.nan), None, None, 0
         est.arvore()
+        lim = ref = None
         if met == 'gradiente':
-            campo[curto] = _ajuste_pela_altitude(est, plat, plon, palt, pix, var, metodos[var]['candidato'],
-                                                 (coeficientes or {}).get(var), regiao_pixel, dias, regras, candidatas, lote)
+            v = _ajuste_pela_altitude(est, la, lo, al, px, var, cand, coef, regiao_pixel, dias, regras, candidatas, lote)
         elif met == 'duas etapas':
             if var != DE.P:
                 raise ValueError(f'{var}: as duas etapas são só da precipitação (PO-1)')
-            campo[curto] = _duas_etapas(est, plat, plon, palt, metodos[var]['candidato'], regras, candidatas, lote)
+            v = _duas_etapas(est, la, lo, al, cand, regras, candidatas, lote)
         elif met == 'anomalia':
-            cand = metodos[var]['candidato']
-            vg = (variogramas or {}).get(var, {}).get(mes) if cand['interpolador'] == 'krigagem' else None
-            campo[curto], limitados[curto], da_referencia[curto] = _anomalia(est, normais[var], cad, plat, plon, palt, pix, var, cand, vg,
-                                                       (covariaveis_estacao or {}).get(var),
-                                                       (covariaveis_pixel or {}).get(var), (coeficientes or {}).get(var),
-                                                       regiao_pixel, dias, mes, regras, candidatas, lote)
+            v, lim, ref = _anomalia(est, normal, cad, la, lo, al, px, var, cand, (vgs or {}).get(mes) if cand['interpolador'] == 'krigagem' else None,
+                                    (covariaveis_estacao or {}).get(var), (covariaveis_pixel or {}).get(var), coef, regiao_pixel, dias, mes, regras,
+                                    candidatas, lote)
         elif met == 'krigagem':
-            campo[curto] = _krigagem(est, plat, plon, palt, pix, var, metodos[var]['candidato'], vg,
-                                     (covariaveis_estacao or {}).get(var), (covariaveis_pixel or {}).get(var), dias, regras,
-                                     candidatas, lote)
+            v = _krigagem(est, la, lo, al, px, var, cand, vgs[mes], (covariaveis_estacao or {}).get(var), (covariaveis_pixel or {}).get(var), dias,
+                          regras, candidatas, lote)
         else:
-            campo[curto] = _interpola(est, plat, plon, palt, var, met, regras, candidatas, lote)
+            v = _interpola(est, la, lo, al, var, met, regras, candidatas, lote)
+        return v, lim, ref, len(est.nomes)
+
+    todos = np.ones(len(pix), bool)
+    for var, curto in CURTOS.items():
+        campo[curto], lim, ref, estacoes[curto] = campo_de(var, metodos[var], (variogramas or {}).get(var), (coeficientes or {}).get(var), normais.get(var), todos)
+        if lim is not None:
+            limitados[curto], da_referencia[curto] = lim, ref
 
     com_satelite = None
     if satelite is not None:                                # PS-1: onde o satélite não prevê, vale o método sem satélite
@@ -662,6 +671,20 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
         ha = ~np.isnan(campo_sat)
         campo['pr'] = np.where(ha, campo_sat, campo['pr'])
         com_satelite = {'pixel_dia_com': int(ha.sum()), 'pixel_dia_sem': int((~ha).sum())}
+
+    antes, feito, individual = {}, {}, {}                    # [24/12/2026] o tratamento individual, depois do satélite e antes das derivadas
+    for x in trocas:
+        var, curto = x['variável'], CURTOS[x['variável']]
+        if x['método'] not in METODOS:
+            raise ValueError(f'{var}: método {x["método"]!r} sem código na grade')
+        onde = np.asarray(x['máscara'], bool)[pix[:, 0], pix[:, 1]]
+        if (feito.setdefault(curto, np.zeros(len(pix), bool)) & onde).any():
+            raise ValueError(f'{var}: duas trocas de método no mesmo pixel')
+        feito[curto] |= onde
+        if curto not in antes:
+            antes[curto] = _media_do_mes(campo[curto])
+        campo[curto][onde], lim, ref, _n = campo_de(var, x, x.get('variogramas'), x.get('coeficientes'), x.get('normais'), onde)
+        individual[f'{curto} · {x["nome"]}'] = {'pixels': int(onde.sum()), **({} if lim is None else {'limitados': lim, 'da_referência': ref})}
 
     jano = [date.fromordinal(int(d)).timetuple().tm_yday for d in dias]
     vpd = np.full((len(pix), nd), np.nan)
@@ -683,16 +706,24 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
     if limitados:
         contagens['anomalia_limitados'] = limitados
         contagens['anomalia_da_referência'] = da_referencia                    # S-1
+    if individual:
+        contagens['tratamento_individual'] = individual
     campo['vpd'], campo['eto'] = vpd, np.where(negativa, 0.0, eto)
     contagens['pixel_dia_sem_valor'] = {k: int(np.isnan(v).sum()) for k, v in campo.items()}
 
+    medias = {}
+    for k, v in antes.items():
+        for nome, m in (('antes', v), ('final', _media_do_mes(campo[k]))):
+            medias[f'média_{nome}_{k}'] = np.full(forma, np.nan, np.float32)
+            medias[f'média_{nome}_{k}'][pix[:, 0], pix[:, 1]] = m
     bandas = {}
     for k, v in campo.items():
         b = np.full((nd,) + forma, np.nan, np.float32)
         b[:, pix[:, 0], pix[:, 1]] = v.T
         bandas[k] = b
     return {'ano': ano, 'mês': mes, 'dias': dias.astype(np.int32), 'bandas': bandas, 'contagens': contagens,
-            'métodos': {v: metodos[v] for v in CURTOS}, 'estações': estacoes,
+            'métodos': {v: metodos[v] for v in CURTOS}, 'estações': estacoes, 'médias': medias,
+            'trocas': [{k: x[k] for k in ('variável', 'nome', 'método', 'candidato')} for x in trocas],
             'satélite': None if satelite is None else {k: satelite[k] for k in ('método', 'candidato')}}
 
 
@@ -702,10 +733,12 @@ def salvar_mes(saida, pasta):
     if os.path.exists(caminho):
         raise ValueError(f'{caminho} já existe: não regravo')
     meta = {k: saida[k] for k in ('ano', 'mês', 'contagens', 'métodos', 'estações', 'satélite')}
+    if saida['trocas']:                                      # sem troca, o arquivo é o mesmo de antes
+        meta['trocas'] = saida['trocas']
     parcial = caminho + '.parcial'
     with open(parcial, 'wb') as f:
         np.savez_compressed(f, dias=saida['dias'], metadados=json.dumps(meta, ensure_ascii=False, sort_keys=True),
-                            **saida['bandas'])
+                            **saida['bandas'], **saida['médias'])
     os.replace(parcial, caminho)
     h = hashlib.sha256()
     with open(caminho, 'rb') as f:

@@ -24,6 +24,7 @@ sys.path.insert(0, AQUI)
 
 import deslocamento_d39 as DS          # noqa: E402
 import leitura_d39 as LE               # noqa: E402
+import normais_d39 as NA  # noqa: E402
 import regras_producao_d39 as RP       # noqa: E402
 
 P, TX, TN = 'precipitação', 'temperatura máxima do ar', 'temperatura mínima do ar'
@@ -159,13 +160,14 @@ for p in (('qc_nada',),):
     confere('1.0b o existe() acusa chave que falta', not existe(R, p), p)
 # leituras que a análise confunde: em qc_d39.qc() o nome `f` é a faixa da variável e, noutra função de dentro, um par
 ARTEFATOS = {('faixa', '*', '0'), ('faixa', '*', '1')}
+DO_PROGRAMA = {'normal_da_precipitação': NA.com_a_normal({})['normal_da_precipitação']}       # [24/12/2026] N-1: o programa põe, por fora do módulo da QV-4
 faltam = []
 for p, onde in sorted(lidas.items()):
     if p in ARTEFATOS:
         continue
     base, q = (RL, p[1:]) if p[0] == '§L' else (R, p)
     nome = ('§L.' if p[0] == '§L' else '') + '.'.join(q)
-    if not existe(base, q) and not sob(q, RP.PENDENTES) and not sob(p, RP.OPCIONAIS) and not sob(q, RP.OPCIONAIS):
+    if not existe(base, q) and not existe(DO_PROGRAMA, q) and not sob(q, RP.PENDENTES) and not sob(p, RP.OPCIONAIS) and not sob(q, RP.OPCIONAIS):
         faltam.append(f'{nome} ({sorted(onde)[0]})')
 confere('1.1 nenhum módulo pede chave que falte', not faltam, '; '.join(faltam))
 

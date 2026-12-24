@@ -33,9 +33,14 @@ Leituras declaradas (⚠, para a revisão; onde for escolha, "decidido pela reco
     unidades segue o clima, e clima com menos de 10, o Brasil (D38 §1.1, item 5);
   ⚠ piora estimada do |viés| acima da margem com o IC cruzando o zero ('aviso' do D38) leva a célula ao tratamento individual (QF-4); nas outras
     cinco métricas, é só aviso;
-  ⚠ "ficam no BR-DWGD" é provisório: é antes dos passos 1 a 4 do §5;
+  ⚠ [24/12/2026] com os `candidatos` da fase 1, os passos 1 a 4 do §5 rodam aqui (individual_d39; F-1, item 6 do código único): o método é trocado nas
+    células com veto e o quadro sai de novo, uma vez; "ficam no BR-DWGD" é, então, o passo 5, e a situação da célula diz isso. O quadro de antes sai em QUADRO_ANTES_DO_TRATAMENTO.csv.
+    Sem os `candidatos`, "ficam no BR-DWGD" é provisório;
+  ⚠ o déficit de pressão de vapor e a evapotranspiração de referência não têm método próprio: na célula com veto só deles, nada é trocado, e eles
+    seguem as variáveis de que são calculados;
+  ⚠ a célula sem veto que passe a ter veto depois da troca (uma região trocada pesa no clima e no Brasil) vai ao passo 5, sem segunda volta;
+  ⚠ P-0: o pixel sem estação de teste em célula com veto fica com a grade própria (1a), contado nas células que terminam com veto;
   ⚠ VZ-1(b) vale aqui para toda estação de teste, também as da validação cruzada;
-  ⚠ o veto do pixel diz quem iria ao BR-DWGD; os passos 1 a 4 do §5 (ver a causa, buscar dados, trocar o método ali) são do responsável, antes;
   ⚠ no teste do pixel entram todos os anos com par; os 80% dos dias só contam para o mínimo de 10 anos;
   ⚠ DG-2: a porcentagem é sobre a média da fonte de 1961–1990 no mesmo pixel e dias.
 Só a biblioteca padrão, numpy e módulos do D39. Sem Earth Engine por si. `rodar` grava só na pasta dada.
@@ -53,6 +58,7 @@ import camadas_d39 as CAM
 import climas_d39 as CL
 import grade_d39 as GR
 import grade_meses_d39 as GM
+import individual_d39 as ID
 import pixel_d39 as PX
 import metricas_autor_d39 as MA
 import ponto_d39 as PO
@@ -73,6 +79,8 @@ MIN_DIAS = 365                                                           # QF-2:
 TRATAR = 'tratamento individual (§5)'
 MIN_ANOS, FRACAO_DO_ANO = 10, 0.8                                                      # PP-10
 DECIDE, GUARDADA = 'cruzada por blocos e guardada', 'rede guardada'
+SEM_CORR = 'sem a correção da data, '                                                   # 17-A
+PASSO_5 = 'BR-DWGD nos pixels com veto próprio (§5, passo 5)'
 D0, D1 = date(1961, 1, 1).toordinal(), date(2025, 12, 31).toordinal()
 ANO = np.array([date.fromordinal(d).year for d in range(D0, D1 + 1)], np.int16)
 COLUNAS = ('variável', 'unidade', 'período', 'conjunto', 'bloco_graus', 'tipo_de_estrato', 'estrato', 'métrica', 'unidades', 'BR-DWGD', 'grade_própria',
@@ -82,7 +90,11 @@ COLUNAS_CELULA = ('variável', 'período', 'tipo_de_estrato', 'estrato', 'unidad
 COLUNAS_PIXEL = ('variável', 'unidade', 'período', 'linha', 'coluna', 'região', 'clima', 'estações', 'pares', 'anos_válidos', 'veredito', 'métrica', 'BR-DWGD',
                  'grade_própria', 'diferença', 'ic_inferior', 'ic_superior', 'p', 'p_bh', 'classe')
 COLUNAS_CONTA = ('variável', 'período', 'tipo_de_estrato', 'estrato', 'pixels', 'ficam_no_BR-DWGD', 'ficam_no_BR-DWGD_%', 'avaliados', 'avaliados_%',
-                 'sem_verificação_própria', 'sem_verificação_própria_%', 'com_estação_e_menos_de_10_anos')
+                 'sem_verificação_própria', 'sem_verificação_própria_%', 'com_estação_e_menos_de_10_anos',
+                 'sem_estação_em_célula_com_veto', 'sem_estação_em_célula_com_veto_%')
+COLUNAS_TRATAMENTO = ('variável', 'período', 'tipo_de_estrato', 'estrato', 'causa', 'situação_antes', 'métricas_com_veto_antes', 'método_nacional', 'método_da_célula',
+                      'métodos_por_dobra', 'pixels_na_escolha', 'unidade_do_|viés|', '|viés|_por_método', 'situação_depois', 'métricas_com_veto_depois',
+                      'pixels_da_grade_com_outro_método', 'altitude_mediana_dos_pixels_com_estação_m', 'altitude_mediana_da_célula_m')
 
 COLUNAS_AUTOR = ('variável', 'período', 'região', 'conjunto', 'grade', 'estações', 'dias') + MA.NOMES + ('aviso',)
 
@@ -473,7 +485,11 @@ def quadro(conjuntos, br, pixel_de, onde, regiao, clima, regras):
                     out['células'] += [{**{k: base[k] for k in ('variável', 'período')}, **s, 'métricas_com_veto': '; '.join(s['métricas_com_veto']),
                                         'avisos': '; '.join(s['avisos'])} for s in situacoes]
                     out['pixels'] += [{**base, 'unidade': _unidade(curto, x['métrica']), **x} for x in linhas]
-                    out['contagens'] += [{**{k: base[k] for k in ('variável', 'período')}, **x} for x in contar(estado, fonte, regiao, clima, regras)]
+                    tratada = {(s['tipo_de_estrato'], s['estrato']) for s in situacoes if s['situação'].endswith(TRATAR)}                         # P-0
+                    for x in contar(estado, fonte, regiao, clima, regras):
+                        n = x['pixels'] - x['avaliados'] - x['com_estação_e_menos_de_10_anos'] if (x['tipo_de_estrato'], x['estrato']) in tratada else None
+                        out['contagens'].append({**{k: base[k] for k in ('variável', 'período')}, **x, 'sem_estação_em_célula_com_veto': n,
+                                                 'sem_estação_em_célula_com_veto_%': round(100 * n / x['pixels'], 2) if n is not None and x['pixels'] else None})
                     out['fontes'][curto][per] = fonte
                 out['linhas'] += [{**base, 'conjunto': nome, 'papel': papel, 'muda_com_o_bloco': '', 'unidade': _unidade(curto, x['métrica']), **x,
                                   **({'papel': 'leitura'} if x['métrica'] in lei else {})} for x in L]
@@ -542,11 +558,73 @@ def _com_satelite(sem, sat):
     return out
 
 
+def _tratar(q, fase, escolhidos, candidatos, erros_de, pixel_de, onde, regiao, clima, altitude, marcados, causas, conjunto):
+    """Os passos 1 a 3 do §5: ({variável: {'veto', 'escolha', 'erros', 'nacional'}}, linhas da tabela sem o 'depois', trocas da grade). `marcados`: função
+    dos {(estação, mês)} da VZ-1(b), ou None sem o satélite na grade."""
+    ID.confere_causas(causas)
+    grupo = fase['etapas']['dobras']['grupo']
+    variavel_de = {n: c for c, n in NOME.items()}
+    veto = {}
+    for x in q['células']:
+        veto.setdefault((variavel_de[x['variável']], x['período']), []).append(x)
+    veto = {k: com_veto(v) for k, v in veto.items()}
+    por_var, trocas = {}, []
+    for var, curto in GR.CURTOS.items():
+        v = {per: veto[(curto, per)] for per, _a, _b in PERIODOS}
+        if not any(ID.celulas(x) for x in v.values()):
+            continue
+        e = escolhidos[var]
+        sat, nome_sem = e.get('satélite'), e['sem_satélite']['nome']
+        nacional = nome_sem if sat is None else sat['nome']
+        na_celula = {st for st, p in pixel_de.items() if any(ID.celula(onde[p]['região'], onde[p]['clima'], x) for x in v.values())}
+        so = lambda x: {st: y for st, y in x.items() if st in na_celula}                                         # noqa: E731
+        erros = {n: so(erros_de('blocos', var, n)) for n in candidatos[var]}
+        if sat is not None:                                                                                       # PS-1: com o sem satélite antes de 1981
+            erros[nacional] = _com_satelite(erros[nome_sem], so(erros_de('blocos', var, nacional)))
+            tira = {}
+            for st, m in marcados({(st, m) for x in erros.values() for st, (d, _e) in x.items() for m in np.unique(S8._meses(d)).tolist()}):
+                tira.setdefault(st, set()).add(m[0] * 12 + m[1] - 1)
+            limpos = {n: {st: (d, y) if st not in tira else (d[~np.isin(S8._meses(d), list(tira[st]))], y[~np.isin(S8._meses(d), list(tira[st]))])
+                          for st, (d, y) in x.items()} for n, x in erros.items()}
+        else:
+            limpos = erros
+        medidas = {k[1]: s for k, s in fase['séries_da_grade'].items() if k[2] == var}
+        esc = ID.escolher(var, medidas, limpos, {st: p for st, p in pixel_de.items() if st in medidas}, onde, grupo, v, nacional, PERIODOS)
+        por_var[var] = {'veto': v, 'escolha': esc, 'erros': erros, 'nacional': nacional}
+        trocas += ID.trocas(var, esc, v, regiao, clima, nacional, candidatos[var], PERIODOS)
+    linhas = []
+    das_estacoes = {NOME[c]: set(x) for c, x in conjunto.items()}                                       # as da variável, com par no quadro
+    grade = np.array([r is not None for r in regiao.ravel()]).reshape(regiao.shape)
+    for x in q['células']:
+        if not x['situação'].endswith(TRATAR):
+            continue
+        var, cel, per = x['variável'], (x['tipo_de_estrato'], x['estrato']), x['período']
+        nela = grade if cel[0] == 'Brasil' else grade & (np.asarray(regiao if cel[0] == 'região' else clima, object) == cel[1])
+        com = sorted({p for st, p in pixel_de.items() if nela[p] and st in das_estacoes[var]})
+        base = {'variável': var, 'período': per, 'tipo_de_estrato': cel[0], 'estrato': cel[1], 'causa': (causas or {}).get((var, per, *cel), 'a anotar'),
+                'situação_antes': x['situação'], 'métricas_com_veto_antes': x['métricas_com_veto'],
+                'altitude_mediana_dos_pixels_com_estação_m': float(np.median([altitude[p] for p in com])) if com else None,
+                'altitude_mediana_da_célula_m': float(np.median(altitude[nela])) if nela.any() else None}
+        if var in por_var:
+            y, d = por_var[var], por_var[var]['escolha'][per][cel]
+            anos = next((a, b) for n, a, b in PERIODOS if n == per)
+            base.update({'método_nacional': y['nacional'], 'método_da_célula': d['dez'], 'pixels_na_escolha': d['unidades'],
+                         'métodos_por_dobra': '; '.join(f'{g}: {m}' for g, m in d['dobras'].items()), 'unidade_do_|viés|': '°C' if var in CAM.EM_GRAUS else '%',
+                         '|viés|_por_método': '; '.join(f'{m}: {n:.4g}' for m, n in d['viés'].items()),
+                         'pixels_da_grade_com_outro_método': sum(int((t['máscara'] & nela).sum()) for t in trocas if t['variável'] == var and t['anos'] == anos)})
+        else:
+            base['método_da_célula'] = 'o das variáveis de que é calculada'
+        linhas.append(base)
+    return por_var, linhas, trocas
+
+
 def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, covariaveis, pasta, parte, chave, chave_da_fase, meses_da_grade=None,
-          processos=1, sem_dado=None):
+          processos=1, sem_dado=None, candidatos=None, erros_de=None, causas=None):
     """O quadro com a saída da fase 1. `escolhidos`: r['escolhidos']; `erros_da_cv`: {modo: {variável: {concorrente: {estação: (dias, erros)}}}}, dos modos
-    'blocos' e 'uma estação'; `base`: (máscara, região, altitude) dos pixels; `meses_da_grade`: a lista 'meses' da P10, para a
-    diferença da DG-2 (sem os 780 meses, a DG-2 só conta os pixels, com aviso); `sem_dado`: a leitura['sem_dado_pela_data_final'] do programa. Grava QUADRO_*.csv na pasta."""
+    'blocos' e 'uma estação'; `base`: (máscara, região, altitude) dos pixels; `meses_da_grade`: a lista 'meses' da P10, ou a função que a faz com as
+    trocas do tratamento individual, para a diferença da DG-2 (sem os 780 meses, a DG-2 só conta os pixels, com aviso); `candidatos`: {variável: {nome: {'nome',
+    'método', 'candidato'}}} dos métodos sem satélite calculados na fase 1, na ordem da lista, `erros_de(modo, variável, nome)`: os erros deles, e `causas`:
+    {(variável, período, tipo, estrato): causa}, para o tratamento individual (F-1; sem os dois primeiros, ele não roda); `sem_dado`: a leitura['sem_dado_pela_data_final'] do programa. Grava QUADRO_*.csv na pasta."""
     falta = sorted(set(GR.CURTOS) - set(escolhidos))
     if falta:
         raise ValueError(f'o quadro precisa das seis variáveis com método escolhido; falta(m): {", ".join(falta)}')
@@ -560,11 +638,11 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
 
     da_ref = {}                                                      # [24/12/2026] S-1: contada também na rede guardada
 
-    def prevista(alvos, nome):
-        r = {var: parte(pasta, f'P12 guardada {nome}{var}', chave(k0, nome, var),
-                           lambda var=var: PO.prever(fase['séries_da_grade'], alvos, fase['cadastro'], escolhidos[var], var, regras,
+    def prevista(alvos, nome, com=escolhidos):
+        r = {var: parte(pasta, f'P12 guardada {nome}{var}', chave(k0, nome, var, *([com[var], sorted(k[1] for k in alvos)] if com is not escolhidos else [])),
+                           lambda var=var: PO.prever(fase['séries_da_grade'], alvos, fase['cadastro'], com[var], var, regras,
                                                      (covariaveis or {}).get(var), processos))
-             for var in GR.CURTOS if any(k[2] == var for k in alvos)}
+             for var in GR.CURTOS if var in com and any(k[2] == var for k in alvos)}
         da_ref[nome] = {var: x['da_referência'] for var, x in r.items()}
         return {var: x['erros'] for var, x in r.items()}
     cruzada = {}
@@ -573,34 +651,43 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
         for var, e in escolhidos.items():
             sem = por_var[var][e['sem_satélite']['nome']]
             cruzada[modo][var] = sem if e.get('satélite') is None else _com_satelite(sem, por_var[var][e['satélite']['nome']])
-    da_guardada = pares(guardada, prevista(guardada, ''), fase['cadastro'])
-    da_cruzada = {m: pares(fase['séries_da_grade'], x, fase['cadastro']) for m, x in cruzada.items()}
     sem_corr = {k: s for k, s in (fase.get('guardadas_sem_correção') or {}).items() if k[1] in guard}
-    conjuntos = {DECIDE: {c: {**da_cruzada['blocos'][c], **da_guardada[c]} for c in VARIAVEIS}, 'cruzada por blocos': da_cruzada['blocos'],
-                 GUARDADA: da_guardada}
-    if 'uma estação' in da_cruzada:
-        conjuntos['cruzada, uma estação de fora'] = da_cruzada['uma estação']
+    da_guarda = {'': prevista(guardada, '')}
     if sem_corr:
-        so = pares(sem_corr, prevista(sem_corr, 'sem a correção da data, '), fase['cadastro'])
-        conjuntos['rede guardada, sem a correção da data (17-A)'] = {'pr': {**da_guardada['pr'], **so['pr']}}
+        da_guarda[SEM_CORR] = prevista(sem_corr, SEM_CORR)
     rel = {'guardadas_na_data': fase['etapas'].get('guardadas_na_data'), 'VZ-1(b)': None,
            'avisos': ['sem verdade independente: decide a validação cruzada com a rede guardada (D38, emenda 5, item 3.3)',
                       'o BR-DWGD foi feito com muitas destas estações; a comparação o favorece']}
-    if escolhidos[P].get('satélite') is not None:                                                  # VZ-1(b)
-        quem = set()
-        for x in conjuntos.values():
-            for st, (dias, _o, _s) in x.get('pr', {}).items():
-                quem |= {(st, m) for m in np.unique(S8._meses(dias)).tolist()}
+
+    def marcados(quem):
+        """Os (estação, (ano, mês)) marcados do CHIRPS entre os de `quem`, {(estação, ano × 12 + mês − 1)}."""
         pedidos = [{'estação': st, 'mês': (m // 12, m % 12 + 1)} for st, m in sorted(quem, key=str)]
         if fase.get('marcas_chirps') is not None:                                              # [23/12/2026] LP-N: as marcas prontas
-            marcados = [(x['estação'], x['mês']) for x in pedidos if (x['estação'], x['mês']) in fase['marcas_chirps']]
-        else:
-            marcados = SAT.marcados_chirps(pedidos, fase['cadastro'], listas_chirps or {}, regras)
-        rel['VZ-1(b)'] = {}
-        for nome, x in conjuntos.items():
-            if x.get('pr'):
-                x = conjuntos[nome] = dict(x)
-                x['pr'], rel['VZ-1(b)'][nome] = sem_marcados(x['pr'], marcados)
+            return [(x['estação'], x['mês']) for x in pedidos if (x['estação'], x['mês']) in fase['marcas_chirps']]
+        return SAT.marcados_chirps(pedidos, fase['cadastro'], listas_chirps or {}, regras)
+
+    def monta(cruzada, da_guarda):
+        """Os conjuntos do quadro, a partir dos erros da validação cruzada e da rede guardada; a VZ-1(b) sai no relatório."""
+        da_guardada = pares(guardada, da_guarda[''], fase['cadastro'])
+        da_cruzada = {m: pares(fase['séries_da_grade'], x, fase['cadastro']) for m, x in cruzada.items()}
+        conjuntos = {DECIDE: {c: {**da_cruzada['blocos'][c], **da_guardada[c]} for c in VARIAVEIS}, 'cruzada por blocos': da_cruzada['blocos'],
+                     GUARDADA: da_guardada}
+        if 'uma estação' in da_cruzada:
+            conjuntos['cruzada, uma estação de fora'] = da_cruzada['uma estação']
+        if sem_corr:
+            conjuntos['rede guardada, sem a correção da data (17-A)'] = {'pr': {**da_guardada['pr'], **pares(sem_corr, da_guarda[SEM_CORR], fase['cadastro'])['pr']}}
+        if escolhidos[P].get('satélite') is not None:                                              # VZ-1(b)
+            quem = set()
+            for x in conjuntos.values():
+                for st, (dias, _o, _s) in x.get('pr', {}).items():
+                    quem |= {(st, m) for m in np.unique(S8._meses(dias)).tolist()}
+            fora, rel['VZ-1(b)'] = marcados(quem), {}
+            for nome, x in conjuntos.items():
+                if x.get('pr'):
+                    x = conjuntos[nome] = dict(x)
+                    x['pr'], rel['VZ-1(b)'][nome] = sem_marcados(x['pr'], fora)
+        return conjuntos
+    conjuntos = monta(cruzada, da_guarda)
 
     pixel_de, fora = {}, []
     for st in sorted({st for x in conjuntos.values() for y in x.values() for st in y}, key=GR._oc1):
@@ -626,12 +713,51 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
     la, lo = GR.centros(np.array(pix), regras)
     onde = {p: {'latitude': float(a), 'longitude': float(b), 'região': regiao[p], 'clima': clima[p]} for p, a, b in zip(pix, la, lo)}
     q = quadro(conjuntos, br, pixel_de, onde, regiao, clima, regras)
+    trocas, q_antes, tratamento = [], None, []
+    if candidatos is not None:                                       # [24/12/2026] §5, passos 1 a 4 (F-1), uma volta só
+        regiao = np.asarray(regiao, object)
+        por_var, tratamento, trocas = _tratar(q, fase, escolhidos, candidatos, erros_de, pixel_de, onde, regiao, clima, altitude, marcados, causas, conjuntos[DECIDE])
+        nova, nova_guarda = {m: dict(x) for m, x in cruzada.items()}, {k: dict(x) for k, x in da_guarda.items()}
+        for var, y in por_var.items():
+            qual = ID.metodo_por_estacao(y['escolha'], y['veto'], pixel_de, onde, fase['etapas']['dobras']['grupo'])
+            nomes = {n for x in qual.values() for n in x.values()} - {y['nacional']}
+            for modo in nova:
+                erros = y['erros'] if modo == 'blocos' else {n: erros_de(modo, var, n) for n in nomes}
+                nova[modo][var] = ID.trocar(cruzada[modo][var], erros, qual, y['nacional'], PERIODOS)
+            qual = ID.metodo_por_estacao(y['escolha'], y['veto'], {st: p for st, p in pixel_de.items() if st in guard}, onde)
+            nomes = {n for x in qual.values() for n in x.values()} - {y['nacional']}
+            for qualquer, alvos in (('', guardada), (SEM_CORR, sem_corr)):
+                erros = {}
+                for n in sorted(nomes):
+                    dela = {st for x in qual.values() for st, m in x.items() if m == n}
+                    alvo = {k: s for k, s in alvos.items() if k[2] == var and k[1] in dela}
+                    erros[n] = prevista(alvo, f'{qualquer}{n}, ', {var: {'sem_satélite': candidatos[var][n], 'satélite': None}}).get(var, {}) if alvo else {}
+                if erros and qualquer in nova_guarda:                                             # sem previsão do método, o dia sai, como na cruzada
+                    nova_guarda[qualquer][var] = ID.trocar(da_guarda[qualquer].get(var, {}), erros, qual, y['nacional'], PERIODOS)
+        q_antes = q
+        if any(n != y['nacional'] for y in por_var.values() for x in y['escolha'].values() for d in x.values() for n in (d['dez'], *d['dobras'].values())):
+            conjuntos = monta(nova, nova_guarda)
+            q = quadro(conjuntos, br, pixel_de, onde, regiao, clima, regras)
+        depois = {(x['variável'], x['período'], x['tipo_de_estrato'], x['estrato']): x for x in q['células']}
+        for x in tratamento:
+            y = depois[tuple(x[k] for k in ('variável', 'período', 'tipo_de_estrato', 'estrato'))]
+            x.update({'situação_depois': y['situação'].replace(TRATAR, PASSO_5), 'métricas_com_veto_depois': y['métricas_com_veto']})
+        q['células'] = [dict(x, situação=x['situação'].replace(TRATAR, PASSO_5)) for x in q['células']]
+        sobra = set(causas or {}) - {tuple(x[k] for k in ('variável', 'período', 'tipo_de_estrato', 'estrato')) for x in tratamento}
+        rel['avisos'] += [f'causa anotada para célula que não foi ao tratamento individual: {" · ".join(x)}' for x in sorted(sobra)]
+    if callable(meses_da_grade):                                     # a grade, com o método de cada pixel
+        meses_da_grade = meses_da_grade(trocas)
+    q.update({'tratamento': tratamento, 'trocas': trocas, 'degrau_entre_métodos': []})
     q['homogeneidade'] = homogeneidade(fase)
     q['métricas_do_autor'] = metricas_do_autor(conjuntos, br, pixel_de, regiao)
     q['degrau_1990'] = []
     completa = len({x['mês'] for x in meses_da_grade or ()}) == len(GM.MESES)
     if not completa:
         rel['avisos'].append('sem os 780 meses da grade: o degrau de 1990/1991 (DG-2) sai só com a contagem')
+    if trocas and meses_da_grade:
+        q['degrau_entre_métodos'] = GM.degraus(pasta, meses_da_grade, trocas, mascara)
+    elif trocas:
+        rel['avisos'].append('sem a grade gravada: o degrau na divisa entre métodos não foi medido')
     conferidos = set()
     for c in VARIAVEIS:
         mudam = [p for p in sorted(set().union(*q['fontes'][c].values()))
@@ -646,6 +772,12 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
                 q['avisos'].append({'assunto': assunto, 'conjunto': conj, 'contagem': k, 'valor': ' '.join(map(str, v)) if isinstance(v, (list, tuple)) else v})
     q['avisos'] += [{'assunto': 'S-1: estação × dia com o valor da referência', 'conjunto': GUARDADA + (f', {nome}'.rstrip(', ') if nome else ''), 'contagem': var, 'valor': n}
                     for nome, por in da_ref.items() for var, n in por.items() if n]
+    for var in dict.fromkeys(x['variável'] for x in trocas):             # o método muda no tempo nestes pixels
+        por = [{n: m for x in trocas if x['variável'] == var and x['anos'] == (a, b) for n, m in ((x['nome'], x['máscara']),)} for _p, a, b in PERIODOS]
+        muda = np.zeros(mascara.shape, bool)
+        for n in {*por[0], *por[1]}:
+            muda |= por[0].get(n, np.zeros(mascara.shape, bool)) ^ por[1].get(n, np.zeros(mascara.shape, bool))
+        q['avisos'].append({'assunto': 'pixels em que o método da grade própria muda entre 1990 e 1991', 'conjunto': '', 'contagem': int(muda.sum()), 'valor': var})
     q['avisos'].append({'assunto': 'estações fora da grade', 'conjunto': '', 'contagem': len(fora), 'valor': ' '.join(map(str, fora))})
     if sem_dado:                                             # [24/12/2026] a data final da primeira rodada
         redes = [r for r, _e in sem_dado['estações']]
@@ -654,7 +786,10 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
         conta.append((f"locais guardados, de {sem_dado['locais_guardados_no_total']}", len(locais), ' '.join('|'.join(x) for x in locais)))
         q['avisos'] += [{'assunto': f"sem dado de estação até {sem_dado['data_final']}", 'conjunto': a, 'contagem': n, 'valor': v} for a, n, v in conta]
     q['avisos'].append({'assunto': 'pixels sem BR-DWGD', 'conjunto': '', 'contagem': rel['BR-DWGD']['pixels_sem_BR-DWGD'], 'valor': ''})
-    for nome, colunas, linhas in (('QUADRO_AVISOS', ('assunto', 'conjunto', 'contagem', 'valor'), q['avisos']), ('QUADRO_FINAL', COLUNAS, q['linhas']), ('QUADRO_CELULAS', COLUNAS_CELULA, q['células']),
+    do_tratamento = () if candidatos is None else (
+        ('QUADRO_TRATAMENTO', COLUNAS_TRATAMENTO, tratamento), ('QUADRO_DEGRAU_ENTRE_METODOS', GM.COLUNAS_DEGRAU, q['degrau_entre_métodos']),
+        ('QUADRO_ANTES_DO_TRATAMENTO', COLUNAS, [x for x in q_antes['linhas'] if x['papel'] == 'decide'] if tratamento else []))
+    for nome, colunas, linhas in (*do_tratamento, ('QUADRO_AVISOS', ('assunto', 'conjunto', 'contagem', 'valor'), q['avisos']), ('QUADRO_FINAL', COLUNAS, q['linhas']), ('QUADRO_CELULAS', COLUNAS_CELULA, q['células']),
                                   ('QUADRO_PIXELS', COLUNAS_PIXEL, q['pixels']), ('QUADRO_CONTAGENS', COLUNAS_CONTA, q['contagens']),
                                   ('QUADRO_HOMOGENEIDADE', tuple(q['homogeneidade'][0]), q['homogeneidade']),
                                   ('QUADRO_METRICAS_AUTOR', COLUNAS_AUTOR, q['métricas_do_autor']),

@@ -243,7 +243,68 @@ def t_tudo():
         shutil.rmtree(pasta)
 
 
-for t in (t_tudo,):
+def t_trocas():
+    """[24/12/2026] F-1: o método da célula só nos pixels e no período dela; o resto da grade fica igual, e o degrau na divisa é medido."""
+    rg = regras()
+    fase, cov = fase_e_covariaveis(rg)
+    esc = escolhas(rg)
+    pasta = tempfile.mkdtemp(prefix='grade_')
+    malha, sha = TM.malha(pasta, [[TM.quadrado(-51.97, -25.5, -51.42, -25.01)]], 'BR.zip')
+    alt = np.random.default_rng(2).uniform(300, 900, (6, 7))
+    entrada = {'malha': malha, 'sha256_da_malha': sha, 'altitude_pixel': alt, 'meses': [(1980, 12), (1981, 2)]}
+    try:
+        faz = lambda e=esc, t=(), x=entrada: silencio(lambda: GM.rodar(fase, e, x, rg, cov, LC.FonteEE(TL.EE()), pasta, PG.parte, PG.chave, 'k1', t))      # noqa: E731
+        abre = lambda r, i: dict(np.load(os.path.join(pasta, r['meses'][i]['arquivo'])))                                                               # noqa: E731
+        import mascara_d39 as M
+        masc, _rel = M.mascara_do_brasil(malha, rg, sha)
+        metade = masc & (np.arange(7)[None, :] >= 4)
+        ano = {'nome': 'anomalia', 'método': 'anomalia', 'candidato': dict(esc[UR]['sem_satélite']['candidato'], variável=TX)}
+        com_era = next(c for c in KR.candidatos(rg, TX) if 'ERA5-Land' in c['covariáveis'])
+        ano['candidato']['krigagem'] = com_era
+        ref = {'nome': 'referência', 'método': 'IDW', 'candidato': {'variável': P}}
+        ref['método'] = GD.método_do_autor(rg, P)
+        t = [{'variável': TX, **ano, 'anos': (1981, 1990), 'máscara': metade}, {'variável': P, **ref, 'anos': (1961, 2025), 'máscara': metade}]
+        a, b = faz(), faz(t=t)
+        so_ano = faz({**esc, TX: {'sem_satélite': ano, 'satélite': None}})
+        so_ref = faz({**esc, P: {'sem_satélite': ref, 'satélite': None}})
+        x0, y0, x1, y1 = abre(a, 0), abre(b, 0), abre(a, 1), abre(b, 1)
+        z1, w0, w1 = abre(so_ano, 1), abre(so_ref, 0), abre(so_ref, 1)
+        igual = lambda u, v, m: np.array_equal(u[:, m], v[:, m], equal_nan=True)                                                                        # noqa: E731
+        confere('F-1: fora da célula, a grade é a de antes', all(igual(x1[k], y1[k], masc & ~metade) and igual(x0[k], y0[k], masc & ~metade) for k in GR.CURTOS.values()))
+        confere('F-1: na célula, o valor do outro método, com todas as estações', igual(y1['tasmax'], z1['tasmax'], metade) and not igual(y1['tasmax'], x1['tasmax'], metade))
+        confere('F-1: na precipitação, também no lugar do satélite', igual(y1['pr'], w1['pr'], metade) and igual(y0['pr'], w0['pr'], metade) and not igual(y1['pr'], x1['pr'], metade))
+        confere('F-1: fora do período da célula, o método nacional', igual(y0['tasmax'], x0['tasmax'], masc))
+        confere('as derivadas saem das variáveis trocadas (aqui a umidade do teste é 100%, e o déficit de pressão de vapor, 0)', np.allclose(y1['eto'][:, metade], z1['eto'][:, metade], rtol=1e-6)
+                and not np.allclose(y1['eto'][:, metade], x1['eto'][:, metade], rtol=1e-3) and igual(y1['eto'], x1['eto'], masc & ~metade), y1['eto'][0])
+        meta = json.loads(str(y1['metadados']))
+        confere('as trocas nos metadados e nas contagens', [v['nome'] for v in meta['trocas']] == ['anomalia', 'referência'] and
+                meta['contagens']['tratamento_individual']['tasmax · anomalia']['pixels'] == int(metade.sum()), meta['contagens'])
+        confere('sem troca, nada a mais no arquivo', set(x1) == set(GR.CURTOS.values()) | {'vpd', 'eto', 'dias', 'metadados'} and 'trocas' not in json.loads(str(x1['metadados'])), set(x1))
+        d = GM.degraus(pasta, b['meses'], t, masc)
+        m = {q: v['tasmax'].mean(axis=0) for q, v in (('antes', x1), ('final', y1))}
+        div = {q: np.median(np.abs(v[:, 3] - v[:, 4])[masc[:, 3] & masc[:, 4]]) for q, v in m.items()}
+        q = next(v for v in d if v['variável'] == TX)
+        confere('o degrau na divisa: por variável, período e mês, antes e depois', [(v['variável'], v['período'], v['mês']) for v in d] == [(TX, '1981–1990', 2), (P, '1961–2025', 2),
+                (P, '1961–2025', 12)] and q['pares_na_divisa'] == int((masc[:, 3] & masc[:, 4]).sum()) and abs(q['divisa_antes'] - div['antes']) < 1e-4 and
+                abs(q['divisa_depois'] - div['final']) < 1e-4 and q['unidade_da_diferença'] == '°C', (d, div))
+        erro('troca fora da máscara: para', lambda: faz(t=[{**t[0], 'máscara': np.ones((6, 7), bool)}]), 'fora da máscara')
+        erro('dois métodos no mesmo pixel: para', lambda: faz(t=[t[0], {**t[0], 'nome': 'outra'}]), 'mesmo pixel')
+    finally:
+        shutil.rmtree(pasta)
+
+
+def t_pares():
+    """A conta do degrau contra a do D26, num campo inventado."""
+    rng = np.random.default_rng(1)
+    v = np.exp(rng.normal(0, 0.05, (30, 30))) * 100
+    rot = np.where(np.arange(30)[None, :] < 15, 0, 1) * np.ones((30, 1), int)
+    nat, c0 = GM._pares(v, rot, False)
+    _n, c1 = GM._pares(np.where(rot == 1, 1.5 * v, v), rot, False)
+    confere('fator de 1,5 na divisa: salto de cerca de ln(1,5)', len(c0) == 30 and abs(np.median(c1) - np.log(1.5)) < 0.04 and np.median(c0) < 0.12 < np.median(c1), np.median(c1))
+    confere('em °C nas temperaturas, sem depender do zero da escala', np.allclose(GM._pares(v, rot, True)[1], GM._pares(v - 150, rot, True)[1]))
+
+
+for t in (t_tudo, t_trocas, t_pares):
     try:
         t()
     except Exception as e:  # noqa: BLE001

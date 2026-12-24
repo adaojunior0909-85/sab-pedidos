@@ -17,7 +17,9 @@ from datetime import date
 
 import numpy as np
 
+import individual_d39 as ID
 import metricas_autor_d39 as MA
+import pixel_d39 as PX
 import ponto_d39 as PO
 
 PERIODOS = (('1961–1990', date(1961, 1, 1), date(1990, 12, 31)), ('1991–2025', date(1991, 1, 1), date(2025, 12, 31)))   # PER-A
@@ -55,8 +57,24 @@ def tabela(curtas, erros, cadastro, variavel, sem_satelite=None):
     return out
 
 
-def calcular(fase, escolhidos, variavel, regras, covariaveis=None, processos=1):
-    """A tabela de uma variável, com a saída do encadeamento até as dobras e o método que vai para a grade."""
+def calcular(fase, escolhidos, variavel, regras, covariaveis=None, processos=1, trocas=()):
+    """A tabela de uma variável, com a saída do encadeamento até as dobras e o método que vai para a grade. `trocas`: as do tratamento individual
+    (individual_d39.trocas): a estação em pixel trocado é prevista pelo método dele, naquele período, como na rede guardada (CT-1)."""
     r = PO.prever(fase['séries_da_grade'], fase['séries_curtas'], fase['cadastro'], escolhidos, variavel, regras, covariaveis,
                   processos)
-    return tabela(fase['séries_curtas'], r['erros'], fase['cadastro'], variavel, r['dias_sem_satélite'])
+    erros, sem = r['erros'], dict(r['dias_sem_satélite'])
+    pixel = {c['estação']: PX.pixel(c['latitude'], c['longitude'], regras) for c in fase['cadastro']} if trocas else {}
+    delas = {k: s for k, s in fase['séries_curtas'].items() if k[2] == variavel}
+    for t in trocas:
+        if t['variável'] != variavel:
+            continue
+        alvos = {k: s for k, s in delas.items() if pixel[k[1]] is not None and t['máscara'][pixel[k[1]][1], pixel[k[1]][0]]}
+        if not alvos:
+            continue
+        novo = PO.prever(fase['séries_da_grade'], alvos, fase['cadastro'], {'sem_satélite': t, 'satélite': None}, variavel, regras, covariaveis, processos)['erros']
+        sts, (a, b) = {k[1] for k in alvos}, t['anos']
+        erros = ID.trocar(erros, {t['nome']: novo}, {'': dict.fromkeys(sts, t['nome'])}, None, (('', a, b),))
+        for st in sts & set(sem):                                                                 # o satélite não vale mais ali
+            d = np.asarray(sem[st])
+            sem[st] = d[(d < date(a, 1, 1).toordinal()) | (d > date(b, 12, 31).toordinal())]
+    return tabela(fase['séries_curtas'], erros, fase['cadastro'], variavel, sem)

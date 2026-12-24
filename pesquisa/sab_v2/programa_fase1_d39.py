@@ -896,33 +896,56 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
             para('P9', f'{var}: os erros das séries curtas não saíram: {e}')
             continue
         r['leituras'].setdefault('séries curtas', []).extend(linhas)
-    if r['leituras'].get('séries curtas'):
+    def grava_curtas():
         with open(os.path.join(pasta, 'SERIES_CURTAS.csv'), 'w', encoding='utf-8', newline='') as f:
             w = csv.DictWriter(f, SC.COLUNAS, lineterminator='\n')
             w.writeheader()
             w.writerows(r['leituras']['séries curtas'])
-    if extras.get('grade') is not None:                              # [23/12/2026, item (7)] só quando pedida
+    if r['leituras'].get('séries curtas'):
+        grava_curtas()
+    def a_grade(trocas=()):
         try:
             r['grade'] = GM.rodar(fase, r['escolhidos'], extras['grade'], regras, cov, extras.get('fonte_covariaveis'), pasta, parte,
-                                  chave, k1)
+                                  chave, k1, trocas)
         except ValueError as e:
             para('P10', f'a grade diária parou: {e}')
+        return r['grade'] and r['grade']['meses']
+    if extras.get('grade') is not None and extras.get('quadro') is None:      # [23/12/2026, item (7)] só quando pedida
+        a_grade()
+        print('AVISO: grade sem o quadro final: o método é o nacional em todos os pixels, sem o tratamento individual (§5)', flush=True)
     if extras.get('quadro') is not None:                             # [23/12/2026, item (9)] só quando pedido
+        def erros_de(modo, var, nome):
+            return parte(pasta, *partes_p7[(var, nome, modo)], _ja_feita)['erros'].por_estacao
+
         def dos_escolhidos(modo):
             out = {}
             for var, e in r['escolhidos'].items():
                 for x in (e['sem_satélite'], e['satélite']):
                     if x is not None:
-                        out.setdefault(var, {})[x['nome']] = parte(pasta, *partes_p7[(var, x['nome'], modo)], _ja_feita)['erros'].por_estacao
+                        out.setdefault(var, {})[x['nome']] = erros_de(modo, var, x['nome'])
             return out
+        candidatos = {}                                              # [24/12/2026] F-1: os métodos sem satélite, na ordem da lista
+        for c in conc:
+            if (c['variável'], c['nome']) in na_grade and c['nome'] != 'satélite':
+                candidatos.setdefault(c['variável'], {})[c['nome']] = na_grade[(c['variável'], c['nome'])]
         try:
             q = extras['quadro']
             onde = GM.base(fase, extras.get('grade') or q, regras, extras.get('fonte_covariaveis'), pasta, parte, chave)
             r['quadro_final'] = QF.rodar(fase, r['escolhidos'], {m: dos_escolhidos(m) for m in MODOS}, (onde[0], onde[2], onde[3]),
                                          q.get('fonte'), extras.get('listas_chirps'), regras, cov, pasta, parte, chave, k1,
-                                         r['grade'] and r['grade']['meses'], processos, leitura.get('sem_dado_pela_data_final'))
+                                         a_grade if extras.get('grade') is not None else None, processos, leitura.get('sem_dado_pela_data_final'),
+                                         candidatos, erros_de, q.get('causas'))
+            for var in dict.fromkeys(t['variável'] for t in r['quadro_final'].get('trocas') or ()):       # CT-1: com o método de cada pixel da grade final
+                minhas = [t for t in r['quadro_final']['trocas'] if t['variável'] == var]
+                cv = None if cov is None else cov.get(var, {})
+                linhas = parte(pasta, f'P12 séries curtas {var}', chave('P12 séries curtas', k1, r['escolhidos'][var], cv, minhas),
+                               lambda var=var, cv=cv, minhas=minhas: SC.calcular(fase, r['escolhidos'][var], var, regras, cv, processos, minhas))
+                r['leituras']['séries curtas'] = [x for x in r['leituras'].get('séries curtas', []) if x['variável'] != var] + linhas
+                grava_curtas()
         except ValueError as e:
             para('P12', f'o quadro final parou: {e}')
+            if extras.get('grade') is not None and r['grade'] is None:
+                para('P10', 'a grade diária não rodou: o método de cada pixel sai do quadro final (§5), que parou')
     return r
 
 

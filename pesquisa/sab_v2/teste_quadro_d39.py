@@ -540,6 +540,81 @@ def t_rodar():
                 [x for x in chamadas if x[0] == 'DG'][0][2] == ('tasmax',) and not any('DG-2' in x for x in r2['relatório']['avisos']), t)
         sem = {**esc, P: {**esc[P], 'satélite': None}}
         confere('sem satélite na grade, nada sai pela VZ-1(b)', faz(e=sem)['relatório']['VZ-1(b)'] is None)
+        # [24/12/2026] item 6 do código único (F-1 e P-0): o tratamento individual
+        fase['etapas']['dobras'] = {'grupo': {f'E{i:02d}': i % 10 for i in range(11)} | {'FORA': 0}}
+        cand = {v: {n: um(n) for n in ('referência', 'krigagem')} for v in GR.CURTOS}
+        pedidos_de = []
+
+        def erros_de(modo, var, n):
+            pedidos_de.append((modo, var, n))
+            if n == 'satélite' or n == 'referência':
+                return cv[modo][var][n]
+            return vezes(cv[modo][var]['referência'], 0.1 if var == TX else 3.0)
+        real_g = dict(guard)
+
+        def prever2(grade, alvos, cadastro, escolhidos, var, regras, cov, processos):
+            x = prever(grade, alvos, cadastro, escolhidos, var, regras, cov, processos)
+            f = 0.1 if escolhidos['sem_satélite']['nome'] == 'krigagem' else 1.0
+            return dict(x, erros=vezes(x['erros'], f))
+        Q.PO.prever = prever2
+        graus = []
+        Q.GM.degraus, tira = lambda pasta, meses, t, m: (graus.append((meses, t)), [dict.fromkeys(Q.GM.COLUNAS_DEGRAU, 1)])[1], Q.GM.degraus
+        com = lambda grade=None, causas=None, e=esc, c=cand: Q.rodar(fase, e, cv, (masc, reg, np.full((6, 8), 700.0)), 'fonte', nas_listas, rg, {'v': 1}, pasta, parte,       # noqa: E731
+                                                                 lambda *x: repr(x[0]), 'k1', grade, 1, None, c, erros_de, causas)
+        try:
+            r1 = r
+            trocas_vistas = []
+            r = com(lambda t: (trocas_vistas.append(t), [{'mês': '1961-01'}])[1], {(TX, '1961–1990', 'região', 'Sul'): 'serra'})
+            t = {(x['variável'], x['período'], x['estrato']): x for x in r['tratamento']}
+            x = t[(TX, '1961–1990', 'Sul')]
+            confere('F-1: a célula com veto escolhe o método de menor |viés|, e a regra do §4 roda de novo', x['método_nacional'] == 'referência' and x['método_da_célula'] == 'krigagem'
+                    and x['situação_antes'].startswith('veto') and GRAUS in x['métricas_com_veto_antes'] and GRAUS not in x['métricas_com_veto_depois'] and x['unidade_do_|viés|'] == '°C'
+                    and x['causa'] == 'serra' and t[(TX, '1991–2025', 'Sul')]['causa'] == 'a anotar', x)
+            confere('F-1: cada dobra tem o seu método', x['métodos_por_dobra'].split('; ') == [f'{g}: krigagem' for g in range(10)], x['métodos_por_dobra'])
+            confere('F-1: só as células com veto, e só elas na tabela', set(t) >= {(TX, p, e) for p in ('1961–1990', '1991–2025') for e in ('Brasil', 'Sul')} and
+                    not any(k[0] == P for k in t) and not any(p == ('blocos', P, 'krigagem') for p in pedidos_de), (sorted(t), pedidos_de))
+            conjs = vistos[-1][0]
+            d, o, prev = conjs[Q.DECIDE]['tasmax']['E03']
+            confere('F-1: o quadro novo usa os erros do método da célula, na cruzada, na de uma estação de fora e na guardada', np.allclose(prev - o, 0.1 * erros[TX]['E03'][1])
+                    and np.allclose(np.subtract(*conjs['cruzada, uma estação de fora']['tasmax']['E03'][:0:-1]), 0.025 * erros[TX]['E03'][1])
+                    and np.allclose(np.subtract(*conjs[Q.GUARDADA]['tasmax']['E12'][:0:-1]), 0.1 * guard[(TX, 'E12')][1]))
+            confere('o resto do quadro não muda', all(np.array_equal(conjs[Q.DECIDE]['pr'][st][2], vistos[0][0][Q.DECIDE]['pr'][st][2]) for st in ('E03', 'E12')))
+            confere('a derivada na célula com veto segue as variáveis dela', all(x['método_da_célula'] == 'o das variáveis de que é calculada' for x in r['tratamento']
+                    if x['variável'] in (Q.NOME['vpd'], Q.NOME['eto'])))
+            tv = [x for x in trocas_vistas[0] if x['variável'] == TX]
+            confere('a grade recebe o método de cada pixel, por período', len(trocas_vistas) == 1 and [(x['nome'], x['anos'], int(x['máscara'].sum())) for x in tv] ==
+                    [('krigagem', (1961, 1990), 47), ('krigagem', (1991, 2025), 47)] and graus[0][1] is trocas_vistas[0], tv)
+            av = {(x['assunto'], x['valor']): x['contagem'] for x in r['avisos']}
+            confere('o método que muda entre 1990 e 1991 é contado', av[('pixels em que o método da grade própria muda entre 1990 e 1991', TX)] == 0, av)
+            arq = {f: list(csv.DictReader(open(os.path.join(pasta, f), encoding='utf-8'))) for f in ('QUADRO_TRATAMENTO.csv', 'QUADRO_ANTES_DO_TRATAMENTO.csv', 'QUADRO_DEGRAU_ENTRE_METODOS.csv')}
+            antes = [x for x in arq['QUADRO_ANTES_DO_TRATAMENTO.csv'] if x['variável'] == TX and x['estrato'] == 'Brasil' and x['métrica'] == GRAUS]
+            confere('os 3 CSV do tratamento, com o quadro de antes', len(arq['QUADRO_TRATAMENTO.csv']) == len(r['tratamento']) and [x['classe'] for x in antes] == ['veto'] * 2 and
+                    len(arq['QUADRO_DEGRAU_ENTRE_METODOS.csv']) == 1, antes)
+            # sem método melhor: continua o nacional e vai ao passo 5, uma volta só
+            n = len(vistos)
+            r = com(c={v: {'referência': um('referência')} for v in GR.CURTOS})
+            x = next(x for x in r['tratamento'] if x['variável'] == TX and x['estrato'] == 'Sul')
+            confere('sem outro método: o nacional, e o passo 5', x['método_da_célula'] == 'referência' and x['situação_depois'].endswith(Q.PASSO_5) and len(vistos) == n + 1 and
+                    r['linhas'] == r1['linhas'] and r['trocas'] == [], x)
+            c = next(x for x in r['contagens'] if x['variável'] == TX and x['período'] == '1961–1990' and x['estrato'] == 'Brasil')
+            z = next(x for x in r['contagens'] if x['variável'] == P and x['período'] == '1961–1990' and x['estrato'] == 'Brasil')
+            confere('P-0: os pixels sem estação da célula com veto ficam com a grade própria, contados', (c['sem_estação_em_célula_com_veto'], c['sem_estação_em_célula_com_veto_%']) ==
+                    (34, round(100 * 34 / 47, 2)) and c['ficam_no_BR-DWGD'] == 13 and z['sem_estação_em_célula_com_veto'] is None, c)
+            # o satélite na grade: a célula pode ficar com ele ou com outro método calculado
+            ruim = copy.deepcopy(cv)
+            for m in cv:
+                cv[m][P]['satélite'] = vezes(cv[m][P]['referência'], 80.0)
+            r = com()
+            x = next(x for x in r['tratamento'] if x['variável'] == P and x['período'] == '1991–2025' and x['estrato'] == 'Sul')
+            confere('com o satélite na grade, ele é o nacional, e a célula pode trocar por um sem satélite', x['método_nacional'] == 'satélite' and x['método_da_célula'] == 'referência'
+                    and [t['nome'] for t in r['trocas'] if t['variável'] == P and t['anos'] == (1991, 2025)] == ['referência'], x)
+            cv.update(ruim)
+            r = com(causas={(P, '1961–1990', 'região', 'Norte'): 'serra'})
+            confere('causa de célula que não foi ao tratamento: aviso; e a situação final diz o passo 5', any('causa anotada' in x['valor'] for x in r['avisos'] if x['assunto'] == 'aviso') and
+                    not any(Q.TRATAR in x['situação'] for x in r['células']) and any(Q.PASSO_5 in x['situação'] for x in r['células']))
+            erro('causa fora da lista: para', lambda: com(causas={(TX, '1961–1990', 'região', 'Sul'): 'azar'}), 'azar')
+        finally:
+            Q.PO.prever, Q.GM.degraus = prever, tira
         erro('faltando variável: para', lambda: faz(e={P: esc[P]}), 'seis variáveis')
         erro('sem a fonte do BR-DWGD: para', lambda: faz(f=None), 'fonte do BR-DWGD')
     finally:

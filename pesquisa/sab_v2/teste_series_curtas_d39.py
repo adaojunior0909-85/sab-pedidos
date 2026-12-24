@@ -215,6 +215,24 @@ def t_tabela():
             and n['RMSE'] is None, n)
 
 
+def t_trocas():
+    """[24/12/2026] CT-1 com o tratamento individual (F-1): a série curta em pixel trocado é prevista pelo método dele, naquele período."""
+    rg = regras()
+    cad, grade, alvo, _era = rede(rg)
+    fase = {'séries_da_grade': grade, 'séries_curtas': alvo, 'cadastro': cad}
+    um = lambda m: {'sem_satélite': {'nome': m, 'método': m, 'candidato': {'variável': TX}}, 'satélite': None}                   # noqa: E731
+    a, b = um('IDW com altitude'), um('IDW')
+    col, lin = SC.PX.pixel(cad[-1]['latitude'], cad[-1]['longitude'], rg)
+    dentro = np.zeros((int(rg['pixel']['linhas']), int(rg['pixel']['colunas'])), bool)
+    dentro[lin, col] = True
+    troca = lambda m, var=TX, anos=(1991, 2025): {**b['sem_satélite'], 'variável': var, 'anos': anos, 'máscara': m}                              # noqa: E731
+    faz = lambda e, t=(): {x['período']: x for x in SC.calcular(fase, e, TX, rg, trocas=t)}                                       # noqa: E731
+    na, nb, com = faz(a), faz(b), faz(a, [troca(dentro)])
+    confere('F-1: no período da troca, o método do pixel; no outro, o nacional', set(na) == {'1991–2025'} and com == nb != na and
+            faz(a, [troca(dentro, anos=(1961, 1990))]) == na, (na, nb, com))
+    confere('F-1: troca noutro pixel ou noutra variável não muda nada', faz(a, [troca(~dentro)]) == na == faz(a, [troca(dentro, P)]))
+
+
 def t_encadeamento():
     ent = TF.base()
     dias = sorted({l['data'] for l in ent['diario'] if l['estação'] == 'E03' and l['variável'] == P})[:200]
@@ -234,7 +252,7 @@ def t_encadeamento():
 
 
 def main():
-    for t in (t_metricas, t_tabela, t_bordas, t_satelite_no_ponto, t_encadeamento, t_igual_a_grade):
+    for t in (t_metricas, t_tabela, t_bordas, t_satelite_no_ponto, t_trocas, t_encadeamento, t_igual_a_grade):
         try:
             t()
         except Exception as e:                                                        # noqa: BLE001
