@@ -1,0 +1,93 @@
+## PED_Cemaden_10de04_(id_cortado)-001.zip
+bytes 2345690715; SHA-256 6ed65a900aadaaa386df0d16ea1e925c4fabd9179b201b6cce9e221e3287eda0
+arquivos dentro: 1: PED_Cemaden.csv (55073482581 bytes)
+linhas 634086890; de 2011-01-05 20:04:49 a 2026-12-22 17:30:00; linhas com numero de colunas diferente: 0
+estacoes 5044; pela ultima letra do codigo: A = 5038, B = 6
+por UF: AC = 52, AL = 95, AM = 93, AP = 40, BA = 276, CE = 198, DF = 5, ES = 192, GO = 79, MA = 175, MG = 760, MS = 27, MT = 27, PA = 143, PB = 101, PE = 347, PI = 84, PR = 208, RJ = 349, RN = 74, RO = 35, RR = 13, RS = 439, SC = 418, SE = 45, SP = 731, TO = 38
+estacoes com registro por ano: 2011 = 1, 2012 = 1, 2013 = 828, 2014 = 1745, 2015 = 2334, 2016 = 2411, 2017 = 2584, 2018 = 2865, 2019 = 2698, 2020 = 2841, 2021 = 2854, 2022 = 2887, 2023 = 2882, 2024 = 2797, 2025 = 3361, 2026 = 4578
+sensores (linhas): 10 = 317604554, 240 = 316424826, 250 = 57510
+
+## PED_Cemaden_ebb073_(id_cortado)-002.zip
+bytes 2345871560; SHA-256 743db78191df6caf7f0485b620e2489ecdc66ac266fe9e40011a2a43f9eea730
+arquivos dentro: 1: PED_Cemaden.csv (55078536288 bytes)
+linhas 634143253; de 2011-01-05 20:04:49 a 2026-12-22 23:50:00; linhas com numero de colunas diferente: 0
+estacoes 5044; pela ultima letra do codigo: A = 5038, B = 6
+por UF: AC = 52, AL = 95, AM = 93, AP = 40, BA = 276, CE = 198, DF = 5, ES = 192, GO = 79, MA = 175, MG = 760, MS = 27, MT = 27, PA = 143, PB = 101, PE = 347, PI = 84, PR = 208, RJ = 349, RN = 74, RO = 35, RR = 13, RS = 439, SC = 418, SE = 45, SP = 731, TO = 38
+estacoes com registro por ano: 2011 = 1, 2012 = 1, 2013 = 828, 2014 = 1745, 2015 = 2334, 2016 = 2411, 2017 = 2584, 2018 = 2865, 2019 = 2698, 2020 = 2841, 2021 = 2854, 2022 = 2887, 2023 = 2882, 2024 = 2797, 2025 = 3361, 2026 = 4578
+sensores (linhas): 10 = 317632757, 240 = 316452986, 250 = 57510
+
+## PED_Cemaden_752e7c_(id_cortado).zip
+bytes 17135; SHA-256 0a6a6d8167b84fa5e04c52d3c15bb506299120611e1c56163800eb6fa21b9d11
+arquivos dentro: 10: PED_Cemaden_220190301U.customizado (18462 bytes); PED_Cemaden_220790001U.customizado (15592 bytes); PED_Cemaden_240310301U.customizado (13860 bytes); PED_Cemaden_261250501U.customizado (6627 bytes); PED_Cemaden_291770601U.customizado (20542 bytes); PED_Cemaden_291990001U.customizado (18534 bytes); PED_Cemaden_292150001U.customizado (16102 bytes); PED_Cemaden_292440501U.customizado (19431 bytes); PED_Cemaden_292630101U.customizado (16589 bytes); PED_Cemaden_292660801U.customizado (16579 bytes)
+linhas 0; de  a ; linhas com numero de colunas diferente: 0
+estacoes 0; pela ultima letra do codigo: 
+por UF: 
+estacoes com registro por ano: 
+sensores (linhas): 
+PED_Cemaden_220190301U.customizado: nao e CSV, sem ler
+PED_Cemaden_220790001U.customizado: nao e CSV, sem ler
+PED_Cemaden_240310301U.customizado: nao e CSV, sem ler
+PED_Cemaden_261250501U.customizado: nao e CSV, sem ler
+PED_Cemaden_291770601U.customizado: nao e CSV, sem ler
+PED_Cemaden_291990001U.customizado: nao e CSV, sem ler
+PED_Cemaden_292150001U.customizado: nao e CSV, sem ler
+PED_Cemaden_292440501U.customizado: nao e CSV, sem ler
+PED_Cemaden_292630101U.customizado: nao e CSV, sem ler
+PED_Cemaden_292660801U.customizado: nao e CSV, sem ler
+
+## PED_Cemaden_c86977_(id_cortado).zip
+bytes 113519693; SHA-256 ce97b698e0c53f431b948c4e596f4e3055cdc732f49026c718d6ede97ba8dce1
+arquivos dentro: 1: PED_Cemaden.csv (1999891790 bytes)
+linhas 21807849; de 2014-11-23 18:00:00 a 2026-12-22 23:00:04; linhas com numero de colunas diferente: 0
+estacoes 74; pela ultima letra do codigo: U = 74
+por UF: AL = 1, BA = 26, CE = 15, MG = 4, PB = 6, PE = 10, PI = 8, RN = 3, SE = 1
+estacoes com registro por ano: 2014 = 2, 2015 = 70, 2016 = 59, 2017 = 47, 2018 = 69, 2019 = 40, 2020 = 14, 2021 = 16, 2022 = 55, 2023 = 45, 2024 = 40, 2025 = 37, 2026 = 33
+sensores (linhas): 10 = 1706264, 60 = 1402467, 70 = 611, 90 = 1403298, 180 = 1185972, 190 = 1157713, 200 = 610, 210 = 1750603, 240 = 1705519, 250 = 1307, 280 = 799716, 290 = 1688785, 300 = 1658293, 310 = 1718040, 320 = 1743302, 330 = 648216, 340 = 700558, 350 = 599029, 360 = 711291, 370 = 61276, 390 = 61935, 400 = 61935, 410 = 50261, 420 = 50597, 430 = 50560, 440 = 73311, 450 = 73415, 460 = 72103, 470 = 72050, 480 = 74718, 490 = 74703, 500 = 75793, 510 = 75796, 520 = 31401, 530 = 24377, 540 = 33105, 550 = 23938, 560 = 28979, 570 = 23203, 580 = 32999, 590 = 23885, 600 = 75915
+
+## PED_Cemaden_9a5b3a_(id_cortado).zip
+bytes 193969958; SHA-256 45c9f8ec9d43c817c9d4e0e9503121f89e7807b7fa114901650c4a1830d734b0
+arquivos dentro: 104: PED_Cemaden_260290201G.customizado (30897610 bytes); PED_Cemaden_260345401G.customizado (24355036 bytes); PED_Cemaden_260720801G.customizado (34047908 bytes); PED_Cemaden_260790102G.customizado (23598512 bytes); PED_Cemaden_260790104G.customizado (32726372 bytes); PED_Cemaden_260960001G.customizado (27812685 bytes); PED_Cemaden_261160603G.customizado (33531989 bytes); PED_Cemaden_261160604G.customizado (33502090 bytes); PED_Cemaden_261160606G.customizado (30267137 bytes); PED_Cemaden_261160611G.customizado (15569750 bytes); PED_Cemaden_261160613G.customizado (7427669 bytes); PED_Cemaden_261160615G.customizado (4290615 bytes); PED_Cemaden_261160616G.customizado (14605982 bytes); PED_Cemaden_292740801G.customizado (26724499 bytes); PED_Cemaden_292740802G.customizado (14249609 bytes)
+linhas 0; de  a ; linhas com numero de colunas diferente: 0
+estacoes 0; pela ultima letra do codigo: 
+por UF: 
+estacoes com registro por ano: 
+sensores (linhas): 
+PED_Cemaden_260290201G.customizado: nao e CSV, sem ler
+PED_Cemaden_260345401G.customizado: nao e CSV, sem ler
+PED_Cemaden_260720801G.customizado: nao e CSV, sem ler
+PED_Cemaden_260790102G.customizado: nao e CSV, sem ler
+PED_Cemaden_260790104G.customizado: nao e CSV, sem ler
+PED_Cemaden_260960001G.customizado: nao e CSV, sem ler
+PED_Cemaden_261160603G.customizado: nao e CSV, sem ler
+PED_Cemaden_261160604G.customizado: nao e CSV, sem ler
+PED_Cemaden_261160606G.customizado: nao e CSV, sem ler
+PED_Cemaden_261160611G.customizado: nao e CSV, sem ler
+PED_Cemaden_261160613G.customizado: nao e CSV, sem ler
+PED_Cemaden_261160615G.customizado: nao e CSV, sem ler
+PED_Cemaden_261160616G.customizado: nao e CSV, sem ler
+PED_Cemaden_292740801G.customizado: nao e CSV, sem ler
+PED_Cemaden_292740802G.customizado: nao e CSV, sem ler
+PED_Cemaden_292740803G.customizado: nao e CSV, sem ler
+PED_Cemaden_292740804G.customizado: nao e CSV, sem ler
+PED_Cemaden_292740806G.customizado: nao e CSV, sem ler
+PED_Cemaden_292740807G.customizado: nao e CSV, sem ler
+PED_Cemaden_292740808G.customizado: nao e CSV, sem ler
+
+## PED_Cemaden_14a44b_(id_cortado).zip
+bytes 200148551; SHA-256 1dfd2ebedef0874e5b9f03b233b14b3a0045a815b415d1dd606caf6136023996
+arquivos dentro: 1: PED_Cemaden.csv (4159593980 bytes)
+linhas 42703188; de 2014-08-14 16:00:00 a 2026-12-22 23:50:00; linhas com numero de colunas diferente: 0
+estacoes 136; pela ultima letra do codigo: H = 136
+por UF: AC = 1, AL = 3, AM = 2, BA = 9, CE = 8, ES = 11, GO = 2, MG = 24, MS = 1, MT = 1, PE = 8, PR = 1, RJ = 10, RS = 9, SC = 18, SP = 28
+estacoes com registro por ano: 2014 = 50, 2015 = 74, 2016 = 123, 2017 = 122, 2018 = 105, 2019 = 64, 2020 = 92, 2021 = 91, 2022 = 102, 2023 = 114, 2024 = 111, 2025 = 89, 2026 = 97
+sensores (linhas): 10 = 8125337, 20 = 8812415, 240 = 8122789, 250 = 17824, 260 = 8812412, 270 = 8812411
+
+## PED_Cemaden_8d50dc_(id_cortado).zip
+bytes 299852469; SHA-256 56190e7820d68d5f456b0b1215a42344763f7905b489d686a781328311df0558
+arquivos dentro: 1: PED_Cemaden.csv (6667530837 bytes)
+linhas 74147719; de 2014-10-23 19:00:00 a 2026-12-22 23:20:00; linhas com numero de colunas diferente: 0
+estacoes 441; pela ultima letra do codigo: C = 441
+por UF: AL = 15, BA = 163, CE = 78, MG = 31, PB = 31, PE = 60, PI = 34, RN = 20, SE = 8, SP = 1
+estacoes com registro por ano: 2014 = 22, 2015 = 428, 2016 = 402, 2017 = 373, 2018 = 411, 2019 = 364, 2020 = 309, 2021 = 216, 2022 = 294, 2023 = 244, 2024 = 220, 2025 = 203, 2026 = 207
+sensores (linhas): 10 = 17482953, 240 = 17472586, 250 = 1921, 330 = 17780023, 340 = 17764747, 520 = 728863, 530 = 728862, 540 = 728377, 550 = 728377, 600 = 731010
+

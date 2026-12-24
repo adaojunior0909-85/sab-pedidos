@@ -86,3 +86,51 @@ be7e9b43cc7beec825d3bdf39abc48b9667fe03d82e4eb429dec27db29a7b9ba  auditoria_A3_2
   `12`/`13` normais, `22` limites do PR): o código já está no repositório; não copiados.
 - `cache_validacao_K9A/` no Drive: arquivos intermediários (.pkl) da K9A, ficam no Drive.
 - Ainda sem resultado guardado em lugar nenhum visto: K8, K9, K13, K15, K17–K20, K25.
+
+## 6. Atualização de 24/12/2026 (nº 428): o que foi salvo e o que continua fora
+
+Pedido do responsável (24/12/2026, 20:02:49 UTC, 17h02 de Brasília): "Salve tudo no GitHub e faça uma auditoria completa para sabermos se tem algo de errado, ou que ficou para trás ou algo assim de forma completa, literal e integral de tudo no repositório". Aqui só a parte de salvar; a auditoria é feita à parte, só com leitura.
+
+**Salvo neste commit** (estava só na pasta compartilhada do projeto ou no Drive; cópias sem mudar nada, salvo nos arquivos do Cemaden, em que o identificador de cada pedido, no nome dos ZIPs, foi cortado para 6 caracteres, porque pode ser parte do link de download):
+
+| Arquivo | SHA-256 (começo) |
+|---|---|
+| `registro/conferencias/CONFERENCIA_426.md` | `1cc515f8f622…` |
+| `registro/conferencias/CONFERENCIA_427_marcas.md` | `a447da9a2aad…` |
+| `registro/conferencias/CONFERENCIA_motor_2026-12-24.md` | `816ccda0fe98…` |
+| `registro/conferencias/Conferencia_das_fontes_codigo_unico_2026-12-24.md` | `93bfe9dca3ba…` |
+| `registro/documentos_2026-12/Codigo_unico_SAB_2026-12-24.txt` | `6fbba67bd865…` |
+| `registro/documentos_2026-12/Conferencia_das_decisoes_2026-12-24.docx` | `aeb5a9eab167…` |
+| `registro/documentos_2026-12/Escolhas_a_b_c_prazo_31-12_2026-12-24.docx` | `39742771f975…` |
+| `registro/documentos_2026-12/Opcoes_d_a_j_2026-12-24.docx` | `3e64b1cd7188…` |
+| `registro/cemaden_2026-12-24/INVENTARIO_CEMADEN_2.txt` | `1da1a1025a98…` |
+| `registro/cemaden_2026-12-24/INVENTARIO_CEMADEN_GEO.txt` | `bd52ece6c2da…` |
+| `registro/cemaden_2026-12-24/conferir_cemaden.txt` | `12f55a49fb73…` |
+| `registro/cemaden_2026-12-24/celula_inventario_cemaden.py` | `40abcce0eff4…` |
+| `pesquisa/resultados_d39/estudo_k/Estudo_k_mes_errado_por_10_2026-12-24.md` | `6028ed8f4f5c…` |
+| `pesquisa/resultados_d39/estudo_k/monta.py` | `d0be1cd43e76…` |
+| `pesquisa/resultados_d39/estudo_k/sim.py` | `77abdb69a351…` |
+| `pesquisa/resultados_d39/estudo_k/qc_k1.py` | `c89d7fce5719…` |
+| `pesquisa/resultados_d39/estudo_k/res.json` | `d207046718d2…` |
+| `pesquisa/resultados_d39/estudo_k/pode_k.txt` | `1036165b8d18…` |
+| `pesquisa/resultados_d39/CADASTRO_PRECIPITACAO.csv` | `25a7e871c2cf…` |
+| `pesquisa/resultados_d39/BR_UF_2024.zip` | `be61a1e11bf8…` |
+| `pesquisa/resultados_d39/MANIFESTO_LISTAS_CHC.csv` | `ebfd0e88c8d7…` |
+
+- `CADASTRO_PRECIPITACAO.csv`: o da primeira ida (15.138 estações; o artefato do GitHub vence em 24/03/2027). Substitui o "não publicado neste commit" do nº 427.
+- `BR_UF_2024.zip`: malha de estados do IBGE (nº 420), dado público; citar o IBGE.
+- `MANIFESTO_LISTAS_CHC.csv`: nomes, tamanhos, SHA-256 e contagens das 682 listas. Não é lista do CHIRPS nem parte dela.
+- `estudo_k/`: rascunhos do estudo k) (mês errado por 10), como rodaram, só com dados inventados. Não é o código de produção.
+- `documentos_2026-12/` e `conferencias/`: textos entregues a ele e conferências. São registro, não decisão.
+
+**Continua fora, de propósito:**
+
+| O quê | Onde está | Por quê |
+|---|---|---|
+| Listas de estações do CHIRPS e o CHIRPS diário | Drive dele | LP-N: as listas não são publicadas |
+| Dados brutos do Cemaden (ZIPs) | Drive e computador dele | dado bruto e grande demais para o GitHub |
+| Dados de estação do BR-DWGD | Drive dele | sem licença conhecida |
+| Prints e anexos dele | pasta compartilhada | pessoais |
+| Relatório da auditoria de 23/12 (`Auditoria_SAB_V2_2026-12-23.docx`) | pasta compartilhada | aponta pontos fracos de segurança e o repositório é público; publicar pede "pode" próprio |
+| Rascunhos já superados (arquivo da fila, célula preenchida, `.csv.gz` das marcas) | pasta compartilhada | a versão final já está no repositório |
+| Dois documentos no claude.ai (auditoria das correções do V1; decisões × 2026) | conta dele | ficam lá: https://claude.ai/artifact/5uodX16YvUaN6UKh7jty3k e https://claude.ai/artifact/YFNKYsQCMKyaDnRbkDpiLD |
