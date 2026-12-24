@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.join(_AQUI, '..', 'cascata'))
 import camadas_d39 as CAM                                           # noqa: E402
 import compacto_d39 as K                                            # noqa: E402
 import cv_volume_d39 as CV                                          # noqa: E402
+import tempo_d39 as TE                                              # noqa: E402
 from metricas import metricas                                       # noqa: E402
 
 INICIO, FIM = date(1961, 1, 1).toordinal(), date(2025, 12, 31).toordinal()
@@ -205,7 +206,11 @@ def testar(fase, camada, clima, fontes_das_camadas, regras, processos=1, lidas=N
     def roda(var, conjuntos, **kw):
         return linhas(limpo, cadastro, dobras, guardadas, camada, clima, conjuntos, refs[var], regras, processos, **kw)
 
-    metr = [x for v, nomes in por_var.items() for x in roda(v, {f: membros[f] for f in nomes})]
+    metr = []
+    for v, nomes in por_var.items():
+        TE.passo(f'métricas das fontes, uma a uma: {v}')
+        metr += roda(v, {f: membros[f] for f in nomes})
+    TE.passo('fontes juntas, decisão e leituras ao lado')          # uma etapa só: o LOG é público e não pode dizer o que foi aprovado
     na_grade = {(v, _chave(cad[e]['rede'], e)) for v in por_var for e in _periodo(limpo, v) if e in dobras['grupo']}      # em 1961–2025
     vazias = {(v, f) for v, nomes in por_var.items() for f in nomes if not any((v, k) in na_grade for k in membros[f])}      # NS-1
     sozinhas = CAM.decidir_fontes(metr, info, fontes, regras, vazias)

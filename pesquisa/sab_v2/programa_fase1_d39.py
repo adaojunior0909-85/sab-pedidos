@@ -99,6 +99,7 @@ import quadro_d39 as QF
 import radiacao_d39 as RA
 import satelite_1981_d39 as S8
 import series_curtas_d39 as SC
+import tempo_d39 as TE
 
 P, TX, TN = 'precipitação', 'temperatura máxima do ar', 'temperatura mínima do ar'
 UR, VT, RS = 'umidade relativa do ar', 'velocidade do vento a 2 m', 'radiação solar'
@@ -394,6 +395,7 @@ def _covariaveis(fase, conc, regras, fonte, pasta):
 def _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por_grupo):
     """[23/12/2026] O teste das camadas B e C antes da escolha do método: uma rodada até as dobras com as estações B e C
     marcadas 'não_é_vizinha' (E4-A) e as métricas do camadas_metricas_d39 com o método de referência (E1-A)."""
+    TE.passo('conferência das entradas')
     camada = {(r, str(e)): m for (r, e), m in extras['camada_da_estação'].items()}
     cadastro = [dict(c, **({'não_é_vizinha': True} if camada.get((c['rede'], str(c['estação']))) in ('B', 'C') else {}))
                 for c in leitura['cadastro']]
@@ -417,8 +419,10 @@ def _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por
             return _Parada(fase['parada'])
         fontes = {k: f for k, f in FONTES_DAS_CAMADAS.items()}
         lidas = {k[2] for k in leitura['séries'] if camada.get((k[0], str(k[1]))) in ('B', 'C') and k[0] not in SÓ_DEPOIS}
-        return dict(CM.testar(fase, camada, clima, fontes, regras, processos, lidas),
-                    duplicatas_entre_camadas=fase['etapas']['duplicatas']['entre_camadas'])      # DC-1
+        t = dict(CM.testar(fase, camada, clima, fontes, regras, processos, lidas),
+                 duplicatas_entre_camadas=fase['etapas']['duplicatas']['entre_camadas'])      # DC-1
+        TE.passo('gravar a parte no disco')
+        return t
     return parte(pasta, 'camadas', chave('camadas', entradas, regras, camada, clima), roda)
 
 
@@ -799,7 +803,10 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
         return r
     x = _camadas(leitura, extras, regras.get('estações_de_teste'))
     if isinstance(x, _Parada) and x.testar and extras.get('climas') is not None and regras.get('concorrentes'):
-        t = _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por_grupo)     # E1-A, E4-A
+        with TE.etapa('teste das camadas'):                         # [24/12/2026] nº 429: a hora de cada etapa no LOG
+            t = _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por_grupo)     # E1-A, E4-A
+            if isinstance(t, _Parada):
+                TE.parou()
         if isinstance(t, _Parada):
             return para('camadas', t.motivo)
         extras = dict(extras, camadas=t)
@@ -812,7 +819,6 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
     entradas = {k: leitura.get(k) for k in ('cadastro', 'séries', 'vento', 'janela_das_automáticas',
                                             'postos_da_ANA_do_INMET', 'insolação')}            # [23/12/2026] AI-1 e OQ-1
     entradas.update({k: v for k, v in extras.items() if k not in FORA_DAS_ENTRADAS})
-    k1 = chave('P1-P6', entradas, regras, pelas_camadas)
 
     def p1_p6():
         out = V.fase1(entradas, regras, processos, estações_por_grupo, completa=True, até_dobras=True)
@@ -831,8 +837,14 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
         if out['estado'] != 'dobras':
             return _Parada(out['parada'])
         out['pelas_camadas'] = pelas_camadas
+        TE.passo('gravar a parte no disco')
         return out
-    fase = parte(pasta, 'P1-P6', k1, p1_p6)
+    with TE.etapa('P1-P6'):
+        TE.passo('conferência das entradas')
+        k1 = chave('P1-P6', entradas, regras, pelas_camadas)
+        fase = parte(pasta, 'P1-P6', k1, p1_p6)
+        if isinstance(fase, _Parada):
+            TE.parou()
     if isinstance(fase, _Parada):
         return para('P1-P6', fase.motivo)
 
@@ -1043,7 +1055,8 @@ def rodar(lista, raiz, regras_leitura, regras, extras, pasta, processos=1, parte
         regras = dict(regras, satélite=dict(regras['satélite'], fim=DATA_FINAL))
 
     def roda():
-        leitura = recorta(p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep, partes_automáticas), DATA_FINAL, extras.get('guardada'))
+        with TE.etapa('leitura (P0)'):
+            leitura = recorta(p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep, partes_automáticas), DATA_FINAL, extras.get('guardada'))
         _grava_sem_dado(leitura['sem_dado_pela_data_final'], extras.get('guardada'), pasta)
         completos, fora = CL.completar(leitura['cadastro'], extras, pasta)
         r = depois_da_leitura(leitura, completos, regras, pasta, processos)

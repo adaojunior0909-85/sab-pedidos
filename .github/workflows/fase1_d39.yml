@@ -61,8 +61,8 @@ jobs:
           mkdir -p ~/.config/earthengine
           printf '%s' "$EE_CREDENCIAL" > ~/.config/earthengine/credentials
 
-      - name: Rodar a ida
-        run: timeout 300m python3 -B pesquisa/sab_v2/rodada_fase1_d39.py roda "$PEDIDO" "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" 4 "$RUNNER_TEMP/anterior"
+      - name: Rodar a ida                    # aos 340 min o programa grava o resumo do que fez e sai; 2 min depois, se ainda estiver aí, é encerrado
+        run: timeout -k 2m 340m python3 -B pesquisa/sab_v2/rodada_fase1_d39.py roda "$PEDIDO" "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" 4 "$RUNNER_TEMP/anterior"
 
       - name: Apagar a credencial da máquina
         if: always()

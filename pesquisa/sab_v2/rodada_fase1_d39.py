@@ -12,6 +12,10 @@ O pedido é o pesquisa/fase1_d39/PEDIDO.json, que só entra no repositório com 
 A data final dos dados e a do CHIRPS (PS-1) são a DATA_FINAL do programa, 31/12/2025; as listas dos concorrentes e o método do satélite (MS-1) entram
 aqui, por fora do regras_producao_d39.py, que não muda (QV-4).
 
+[24/12/2026] nº 429, "pode" do responsável de 24/12/2026, 21:50:37 UTC: o LOG mostra a hora de início e fim de cada etapa (tempo_d39.py), e o
+RESUMO_RODADA.json é regravado a cada etapa. Se o tempo acabar, o aviso do sistema (SIGTERM, do `timeout` do workflow) grava o resumo com o que terminou e
+onde parou; se a rodada morrer sem aviso (memória, por exemplo), fica o último resumo. ⚠ Nada se retoma: as séries não saem da máquina.
+
 O que sai para fora da máquina (separa): só os CSV de resumo da lista RESUMOS e as partes 'covariáveis' (ERA5-Land e CHIRPS nas estações). As séries das
 estações nunca saem: o repositório é público. Por isso cada ida refaz a leitura; só as covariáveis voltam da rodada anterior.
 Leituras declaradas (⚠):
@@ -26,10 +30,12 @@ import csv
 import hashlib
 import io
 import json
+import multiprocessing
 import os
 import platform
 import re
 import shutil
+import signal
 import sys
 import tarfile
 import urllib.request
@@ -48,11 +54,14 @@ import krigagem_d39 as KR                                                       
 import leitura_d39 as REF                                                             # noqa: E402
 import programa_fase1_d39 as PG                                                       # noqa: E402
 import regras_producao_d39 as RG                                                      # noqa: E402
+import tempo_d39 as TE                                                                # noqa: E402
 
 P, TN = PG.P, PG.TN
 IDAS = {'cadastro': 'cadastro', 'normais': 'normais', 'covariáveis': 'covariáveis lidas'}                       # {ida: onde o programa para}
 CAMPOS = ('ida', 'pode', 'codigo_sha256', 'srtm', 'marcas', 'continua_da_rodada')
 RESUMO = 'RESUMO_RODADA.json'
+SEM_TERMINAR = 'a rodada parou sem terminar esta etapa; o motivo, se houver, está no LOG'
+SEM_TEMPO = 'o tempo acabou (ou a máquina mandou parar) antes do fim da rodada'
 RESUMOS = ('CADASTRO_PRECIPITACAO.csv', CL.LISTA_FORA, 'NORMAIS_CONTAGEM.csv', 'CONTAGEM_SERIES.csv', 'DIAS_SEM_STATUS_ANA.csv', PG.SEM_DADO,
            'CONFERENCIA_DIA_INSOLACAO.csv', 'COVARIAVEIS_RELATORIO.csv', PG.MANIFESTO, RESUMO)
 LISTA = os.path.join(AQUI, '..', 'resultados_d39', 'LISTA_CONGELADA_FASE1_D39.csv.gz')
@@ -217,6 +226,43 @@ def _partes(pasta):
         return list(csv.DictReader(f))
 
 
+def _grava_resumo(pasta, resumo, parcial='.parcial'):
+    cam = os.path.join(pasta, RESUMO)
+    with open(cam + parcial, 'w', encoding='utf-8') as f:
+        json.dump(resumo, f, ensure_ascii=False, indent=1)
+    os.replace(cam + parcial, cam)
+
+
+def _comum(pasta):
+    return {'data_final': PG.DATA_FINAL.isoformat(), 'python': platform.python_version(), 'numpy': np.__version__, 'processador': platform.machine(),
+            'terminou': TE.terminadas(), 'etapas': TE.etapas(), 'partes': [{k: x[k] for k in ('parte', 'segundos', 'pico_MB')} for x in _partes(pasta)]}
+
+
+def _resumo_sem_fim(p, pasta, motivo):
+    return {'pedido': p, 'parou_em': TE.onde(), 'paradas': [motivo], 'terminou_onde_devia': False, **_comum(pasta)}
+
+
+def _se_o_tempo_acabar(p, pasta):
+    """Liga o aviso do sistema (SIGTERM) ao resumo; devolve como estava. Os processos filhos voltam ao padrão: neles o mesmo sinal só termina o trabalho."""
+    dono = os.getpid()
+
+    def acabou(_sinal, _quadro):
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        try:
+            _grava_resumo(pasta, _resumo_sem_fim(p, pasta, SEM_TEMPO), '.parcial_fim')
+            os.write(1, f'o tempo acabou em: {TE.onde()}; resumo gravado\n'.encode())
+            for c in multiprocessing.active_children():
+                c.terminate()
+        finally:
+            os._exit(124)                                             # sem esperar os processos filhos nem gravar a parte pela metade
+
+    def no_filho():
+        if os.getppid() == dono and signal.getsignal(signal.SIGTERM) is acabou:
+            signal.signal(signal.SIGTERM, signal.SIG_DFL)
+    os.register_at_fork(after_in_child=no_filho)
+    return signal.signal(signal.SIGTERM, acabou)
+
+
 def roda(caminho_pedido, repo, raiz, pasta, processos, anterior=None):
     """Roda uma ida. 0 se parou onde devia e sem mais nenhum aviso de parada; 1 em qualquer outra parada, com o motivo no RESUMO_RODADA.json."""
     with open(caminho_pedido, encoding='utf-8') as f:
@@ -232,17 +278,30 @@ def roda(caminho_pedido, repo, raiz, pasta, processos, anterior=None):
         PG.junta_manifestos(pasta, [anterior])
     if p['ida'] == 'covariáveis':
         extras['fonte_covariaveis'] = _fonte_do_ee()
-    r = PG.rodar(lista(), raiz, RG.regras_leitura(raiz), regras_da_rodada(), extras, pasta, processos)
-    certo = r['parou_em'] == IDAS[p['ida']] and len(r['paradas']) == 1
-    resumo = {'pedido': p, 'parou_em': r['parou_em'], 'paradas': r['paradas'], 'terminou_onde_devia': certo,
-              'cadastro_das_marcas': r.get('cadastro_das_marcas'), 'marcas_chirps': r.get('marcas_chirps'), 'data_final': PG.DATA_FINAL.isoformat(),
-              'só_com_dado_depois_da_data_final': len((r.get('sem_dado_pela_data_final') or {}).get('estações', ())),
-              'clima_fora_do_pixel': len(r.get('clima_fora_do_pixel') or []), 'python': platform.python_version(), 'numpy': np.__version__,
-              'processador': platform.machine(), 'partes': [{k: x[k] for k in ('parte', 'segundos', 'pico_MB')} for x in _partes(pasta)]}
-    with open(os.path.join(pasta, RESUMO), 'w', encoding='utf-8') as f:
-        json.dump(resumo, f, ensure_ascii=False, indent=1)
+    TE.comeca(lambda: _grava_resumo(pasta, _resumo_sem_fim(p, pasta, SEM_TERMINAR)))
+    antes = _se_o_tempo_acabar(p, pasta)
+    try:
+        r = PG.rodar(lista(), raiz, RG.regras_leitura(raiz), regras_da_rodada(), extras, pasta, processos)
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)                 # terminou: o resumo inteiro não é trocado pelo de tempo esgotado
+        certo = _resumo_do_fim(p, r, pasta)
+    except BaseException as e:                                        # o texto do erro só vai para o LOG
+        _grava_resumo(pasta, _resumo_sem_fim(p, pasta, f'erro do programa ({type(e).__name__}); o texto está no LOG'))
+        raise
+    finally:
+        signal.signal(signal.SIGTERM, antes)
+        TE.comeca()
     print(f"parou em {r['parou_em']}; {'como devia' if certo else 'NÃO era a parada esperada'}", flush=True)
     return 0 if certo else 1
+
+
+def _resumo_do_fim(p, r, pasta):
+    certo = r['parou_em'] == IDAS[p['ida']] and len(r['paradas']) == 1
+    resumo = {'pedido': p, 'parou_em': r['parou_em'], 'paradas': r['paradas'], 'terminou_onde_devia': certo,
+              'cadastro_das_marcas': r.get('cadastro_das_marcas'), 'marcas_chirps': r.get('marcas_chirps'),
+              'só_com_dado_depois_da_data_final': len((r.get('sem_dado_pela_data_final') or {}).get('estações', ())),
+              'clima_fora_do_pixel': len(r.get('clima_fora_do_pixel') or []), **_comum(pasta)}
+    _grava_resumo(pasta, resumo)
+    return certo
 
 
 def separa(pasta, saida):

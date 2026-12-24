@@ -82,6 +82,7 @@ import normais_d39 as NA
 import qc_volume_d39 as QC
 import radiacao_d39 as RA
 import satelite_d39 as SAT
+import tempo_d39 as TE
 
 P = REF.PRECIPITACAO
 VT = 'velocidade do vento a 2 m'
@@ -350,6 +351,7 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
     também as etapas do "pode" de 23/12/2026 (cabeçalho). Com até_dobras=True (programa_fase1_d39.py), para antes da etapa 7,
     com estado 'dobras' e, a mais, out['limpo'], out['cadastro'] e out['marcados']."""
     out = {'estado': 'parado', 'parada': None, 'etapas': {}, 'avisos': [], 'dependências': []}
+    TE.passo('cadastro e altitude')
     ab = REF.abertura(copy.deepcopy(entradas['cadastro']), entradas.get('coordenadas'), entradas.get('guardada'), regras,
                       ADM.coordenada, out, entradas.get('postos_da_ANA_do_INMET'))
     if ab is None:
@@ -371,6 +373,7 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
             return out
 
     # ---- 2. duplicatas e OD-2
+    TE.passo('duplicatas')
     dup = DUP.duplicatas(series, ab['cadastro'], entradas.get('fichas') or [], vento, regras)
     if entradas.get('camada_no_teste') is not None:          # [23/12/2026] DC-1: só na rodada do teste das camadas
         dup = DC.preferir_camada_a(dup, series, entradas['camada_no_teste'])
@@ -390,6 +393,7 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
                 series[k] = s
 
     # ---- RG-6: as gêmeas a até 1 km das guardadas saem da grade
+    TE.passo('gêmeas, ilhas e janela das automáticas')
     REF.tira_gemeas(ab, regras, out)
     series = {k: s for k, s in series.items() if k[:2] in ab['ficam']}
     if completa:
@@ -424,6 +428,7 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
     for c in cadastro:                                                                                # GQ-1 e RG-11
         c['guardada'] = (c['rede'], str(c['estação'])) in ab['guard_chaves']
     antes = {k: s for k, s in series.items() if (k[0], str(k[1])) in ab['guard_chaves']}   # [23/12/2026] 17-A
+    TE.passo('deslocamento')
     des = deslocamento(series, cadastro, regras, processos, estações_por_grupo)
     out['etapas']['deslocamento'] = des
     out['avisos'].extend(des['avisos'])
@@ -442,6 +447,7 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
             mudadas[novo] = s
 
     # ---- 4. qc e 5. tamanho mínimo
+    TE.passo('controle de qualidade')
     marcas = QC.qc({k: _ultima_linha(s) for k, s in series.items()}, cadastro, regras)
     out['etapas']['qc'] = marcas
     if completa and 'status_ana_sem_status' in regras:                   # [23/12/2026] SB-1: o aviso, contado fora das marcas
@@ -459,6 +465,7 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
         out['etapas']['guardadas_na_data'] = {'guardadas': len({k[:2] for k in antes}),
                                               'corrigidas_ou_com_trecho_perdido': sorted({k[1] for k in mudadas})}
     if completa and mudadas:                     # o mesmo QC sobre as séries sem a correção; só as marcas delas valem
+        TE.passo('controle de qualidade das guardadas sem a correção da data')
         outras = {**series, **mudadas}
         delas = QC.Marcas()
         for m in QC.qc({k: _ultima_linha(s) for k, s in outras.items()}, cadastro, regras).linhas():
@@ -470,6 +477,7 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
     fora = _dias_fora(marcas, tiram)
     series = {k: _filtra(s, ~np.isin(s.dia, fora[k[1:]])) if k[1:] in fora else s for k, s in series.items()}
     if completa and entradas.get('insolação') is not None:                                  # [23/12/2026] OQ-1, passos (2) a (4)
+        TE.passo('radiação solar estimada')
         fica = {(r, str(e)) for r, e in ficam}
         insol = {(k[0], ab['ident'](k[0], k[1])): s for k, s in entradas['insolação'].items() if (k[0], str(k[1])) in fica}
         est = RA.liga(insol, series, cadastro, regras)
@@ -489,6 +497,7 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
         if genericas:
             out['avisos'].append(f'Angström genérico em {genericas} de {len(est["células"])} células de região × mês (AN-8)')
         series.update(est['séries'])
+    TE.passo('tamanho mínimo e dobras')
     tam = _tamanho_minimo(series, regras)
     out['etapas']['tamanho_mínimo'] = tam
     entra = {(t['estação'], t['variável']) for t in tam if t['entra_na_grade']}
@@ -506,6 +515,7 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
     out['etapas']['dobras'] = dob
     marcados = None
     if completa:
+        TE.passo('vento, normais e meses marcados do satélite')
         grade = set(dob['grupo'])
         out['séries_curtas'] = curtas
         out['séries_da_grade'] = {k: s for k, s in limpo.items() if k[1] in grade}       # limpas; para as saídas e a grade
