@@ -852,6 +852,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código e teste | nº 422: o aviso do vento no Sul na montagem do mês |
 | ver git log | 238e0fc2 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código e teste | nº 423: o arquivo com a contagem da mínima maior que a máxima |
+| ver git log | 0e4d4ce5 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código e teste | nº 424: a conferência da OP-6A |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1280,6 +1282,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 421 | 24/12/2026 14h59 | "Pode disparar a primeira ida da fase 1 do D39, uma vez só, no validacoes-2: gravar o pesquisa/fase1_d39/PEDIDO.json com a ida "cadastro" e o SHA-256 do código revisado. Ela lê e confere os dados reais das estações e para no cadastro. Publica só os resumos, por 90 dias, entre eles o cadastro das estações de precipitação, e nenhuma série de estação. Até 5 horas na máquina do GitHub, sem custo, sem Earth Engine. A malha de estados do IBGE já está registrada. No fim, me mostrar o resultado, o tempo e a memória, e o passo a passo da célula do Colab. Se falhar, parar e me mostrar. Não vale para as outras idas. Não é o meu "pode gravar" do V2." | nº 384, 389, 414 | pesquisa/fase1_d39/PEDIDO.json e registro |
 | 422 | 24/12/2026 15h12 | "Pode escrever no validacoes-2 [...] (1) o aviso do vento no Sul na montagem do mês [...]" (texto na entrada do nº 422) | nº 407 | código, teste e registro |
 | 423 | 24/12/2026 15h12 | "Pode escrever no validacoes-2 [...] (2) o arquivo com a contagem da mínima maior que a máxima [...]" (texto na entrada do nº 423) | nº 408 | código, teste e registro |
+| 424 | 24/12/2026 15h12 | "Pode escrever no validacoes-2 [...] (3) a conferência da OP-6A [...]" (texto na entrada do nº 424) | nº 401 | código, teste e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
