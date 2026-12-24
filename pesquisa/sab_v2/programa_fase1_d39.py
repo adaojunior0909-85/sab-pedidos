@@ -54,6 +54,8 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
   ⚠ [23/12/2026, notas no roteiro] P7: a escolha dos candidatos da krigagem, do satélite e da anomalia é uma parte própria, usada pelos dois modos; com
     extras['parcela'], um trabalho faz só uma parte da P7, ou um pedaço dela por dobra (pedacos_d39), e a rodada junta os pedaços; com
     extras['até'] = 'normais', a rodada para depois do NORMAIS_CONTAGEM.csv [decidido pela recomendação (rever)];
+  ⚠ [24/12/2026] as três idas do nº 389: extras['até'] = 'cadastro' para depois do CADASTRO_PRECIPITACAO.csv e já diz o que faltaria na ida
+    seguinte (camada, coordenada e altitude); 'covariáveis' para depois de ler o ERA5-Land e o CHIRPS, antes da P7;
   ⚠ [24/12/2026, nota no protocolo] a primeira rodada usa só dados de estação até a DATA_FINAL (31/12/2025): o rodar() tira os dias depois dela logo
     depois da leitura (recorta), antes do controle de qualidade; as repetidas do GHCN-Daily, a AI-1 e o cadastro já saíram da leitura, com todos os dias;
   ⚠ o "código" do manifesto é o SHA-256 dos módulos .py do D39 (sem os testes), no lugar do commit;
@@ -522,6 +524,29 @@ def _grava_sem_dado(sem, guardada, pasta):
         w.writerows((r, e, 'sim' if e in guardadas else '', sem['data_final']) for r, e in sem['estações'])
 
 
+def _falta_no_cadastro(leitura, extras, regras):
+    """[24/12/2026] O que pararia a ida seguinte e já se vê no cadastro: estação sem camada, sem coordenada conferida ou sem altitude nenhuma."""
+    out = []
+    x = _camadas(leitura, extras, regras.get('estações_de_teste'))
+    if isinstance(x, _Parada) and not x.testar:
+        out.append(x.motivo)
+    rt = regras.get('estações_de_teste') or {}
+    teste = {(r, str(e)) for r, e in rt.get('códigos', [])}
+    operadoras = {(r, str(o).strip()) for r, os_ in rt.get('operadoras', {}).items() for o in os_}
+    cad = [c for c in leitura['cadastro'] if (c['rede'], str(c['estação'])) not in teste and (c['rede'], str(c.get('operadora') or '').strip()) not in operadoras]
+    coords = {(c['rede'], c['estação']) for c in extras.get('coordenadas') or []}
+    srtm = extras.get('srtm') or {}
+
+    def sem(z):
+        return z is None or (isinstance(z, float) and np.isnan(z))
+    for nome, quem in (('coordenada: sem a conferência de "dentro do Brasil"', [c for c in cad if (c['rede'], c['estação']) not in coords]),
+                       ('altitude: sem valor no cadastro e no SRTM', [c for c in cad if sem(c.get('altitude')) and
+                                                                      sem(srtm.get((c['rede'], c['estação']), srtm.get(c['estação'])))])):
+        if quem:
+            out.append(f'{nome}: {len(quem)} estação(ões): ' + ', '.join(sorted(f"{c['rede']}:{c['estação']}" for c in quem)[:5]))
+    return out
+
+
 def _ja_feita():
     raise ValueError('uma parte da P7 que devia estar pronta não está')
 
@@ -733,8 +758,8 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
         print(f'PARADA em {onde}: {motivo}', flush=True)
         return r
 
-    if extras.get('até') not in (None, 'normais'):
-        return para('entradas', f"extras['até'] só aceita 'normais' (veio {extras['até']!r})")
+    if extras.get('até') not in (None, 'cadastro', 'normais', 'covariáveis'):
+        return para('entradas', f"extras['até'] só aceita 'cadastro', 'normais' ou 'covariáveis' (veio {extras['até']!r})")
     if extras.get('pasta_listas_chirps') is not None and extras.get('listas_chirps') is None:          # LG-1
         try:
             listas, r['listas_chirps'] = LC.listas_do_chirps(extras['pasta_listas_chirps'])
@@ -765,6 +790,13 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
         except (ValueError, OSError) as e:
             return para('altitudes do SRTM', str(e))
         extras = dict(extras, srtm=srtm)
+    if extras.get('até') == 'cadastro':                             # [24/12/2026] a 1ª ida: antes de qualquer conta
+        if sat is None:
+            return para('marcas do CHIRPS', "falta regras['decisão']['satélite'] (MS-1): sem ela o cadastro das marcas não é gravado")
+        para('cadastro', "a rodada para depois do CADASTRO_PRECIPITACAO.csv (extras['até'] = 'cadastro'); nada da P1 em diante foi calculado")
+        for motivo in _falta_no_cadastro(leitura, extras, regras):
+            para('cadastro', motivo)
+        return r
     x = _camadas(leitura, extras, regras.get('estações_de_teste'))
     if isinstance(x, _Parada) and x.testar and extras.get('climas') is not None and regras.get('concorrentes'):
         t = _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por_grupo)     # E1-A, E4-A
@@ -819,6 +851,10 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
         if isinstance(lido, _Parada):
             return para('covariáveis', lido.motivo)
         cov, r['covariaveis'] = lido
+    if extras.get('até') == 'covariáveis':                          # [24/12/2026] a 3ª ida: os trabalhos da P7 não leem o Earth Engine
+        if cov is None:
+            return para('covariáveis', "extras['até'] = 'covariáveis' sem a fonte_covariaveis: nada para ler")
+        return para('covariáveis lidas', "a rodada para depois das covariáveis (extras['até'] = 'covariáveis'); nada da P7 foi calculado")
     for var in variáveis:
         if var in SEM_CÓDIGO:
             para('P7', f'{var}: {SEM_CÓDIGO[var]}; sem validação nem decisão dela')

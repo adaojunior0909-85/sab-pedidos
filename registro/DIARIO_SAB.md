@@ -832,6 +832,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 412: região do pixel pela malha de estados do IBGE (RX-1) (item 13 do código único) |
 | ver git log | 76a7a3a | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 413: SB-1 lado a lado, só com o método já escolhido (item 14 do código único) |
+| ver git log | cddd1fb | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 414: arquivo da fila da fase 1, para as três primeiras idas, sem disparar (item 15 do código único) |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1250,6 +1252,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 411 | 24/12/2026 08h49 | "12. Correções que não mudam regra: QF-4, só os textos dos avisos; AI-1, os avisos dos 216 e dos 64 postos no quadro; nº 383, a porcentagem só sobre as estações [...]" (texto na entrada do nº 411) | nº 349, 354, 369, 371 e 383 | nota datada, quadro_d39.py, programa_fase1_d39.py, angstrom_d39.py, teste e registro |
 | 412 | 24/12/2026 08h49 | "13. RX-1, região do pixel: usar a malha de estados do IBGE se eu trouxer o arquivo antes da primeira ida com dado real; depois disso, vale a regra de hoje até o [...]" (texto na entrada do nº 412) | nº 369 | nota datada, mascara_d39.py, grade_meses_d39.py, testes e registro |
 | 413 | 24/12/2026 08h49 | "14. SB-1 lado a lado: a conta só com o status 1 e a com 0, 1 e 2 repetem o controle de qualidade, as contagens e a validação cruzada só do método já escolhido, [...]" (texto na entrada do nº 413) | SB-1 (emenda de 23/12) | nota datada, comparacao_sb1_d39.py, programa_fase1_d39.py, teste e registro |
+| 414 | 24/12/2026 08h49 | "15. Arquivo da fila da fase 1, para as três primeiras idas do roteiro (nº 389): (1) leitura e cadastro; (2) controle de qualidade até a contagem das normais; (3 [...]" (texto na entrada do nº 414) | nº 389 | nota datada, rodada_fase1_d39.py, programa_fase1_d39.py, fase1_d39.yml, teste e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

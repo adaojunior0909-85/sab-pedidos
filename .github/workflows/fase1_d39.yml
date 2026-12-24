@@ -1,0 +1,89 @@
+# Fase 1 do SAB_V2 (D39), em três idas (nota do nº 389 no ROTEIRO_FASE1_D39.md). Só dispara quando o PEDIDO.json muda no validacoes-2, e ele
+# só entra com um "pode" do responsável para aquela ida. O robô não grava no repositório nem no Earth Engine: os resumos saem como artefato.
+name: fase 1 do D39
+
+on:
+  push:
+    branches: [validacoes-2]
+    paths: ['pesquisa/fase1_d39/PEDIDO.json']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: fase1-d39
+  cancel-in-progress: false
+
+jobs:
+  ida:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      PEDIDO: pesquisa/fase1_d39/PEDIDO.json
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'            # os processos já ocupam as 4 CPUs; e a conta não muda de uma máquina para outra
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: 'AVX512F AVX512CD AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL AVX512_SPR'
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+
+      - name: Bibliotecas, com a versão fixa
+        run: pip install -r requirements.txt numpy==2.3.5 scipy==1.16.3 pandas==2.3.3 rasterio==1.4.3
+
+      - name: Conferir o pedido e o código
+        id: pedido
+        shell: bash                        # com pipefail: pedido ruim para aqui, antes de baixar os dados
+        run: python3 -B pesquisa/sab_v2/rodada_fase1_d39.py confere "$PEDIDO" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Baixar os dados das Releases e conferir o SHA-256
+        run: python3 -B pesquisa/sab_v2/rodada_fase1_d39.py baixa "$RUNNER_TEMP/dados"
+
+      - name: Covariáveis já lidas numa rodada anterior
+        if: steps.pedido.outputs.continua != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: covariaveis-${{ steps.pedido.outputs.continua }}
+          path: ${{ runner.temp }}/anterior
+          run-id: ${{ steps.pedido.outputs.continua }}
+          github-token: ${{ github.token }}
+
+      - name: Credencial do Earth Engine (só na 3ª ida, só leitura)
+        if: steps.pedido.outputs.ida == 'covariáveis'
+        env:
+          EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+        run: |
+          if [ -z "$EE_CREDENCIAL" ]; then echo "Falta o segredo EE_CREDENCIAL"; exit 1; fi
+          mkdir -p ~/.config/earthengine
+          printf '%s' "$EE_CREDENCIAL" > ~/.config/earthengine/credentials
+
+      - name: Rodar a ida
+        run: timeout 300m python3 -B pesquisa/sab_v2/rodada_fase1_d39.py roda "$PEDIDO" "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" 4 "$RUNNER_TEMP/anterior"
+
+      - name: Apagar a credencial da máquina
+        if: always()
+        run: rm -f ~/.config/earthengine/credentials
+
+      - name: Separar só o que pode sair (resumos e covariáveis; nenhuma série de estação)
+        if: always()
+        run: python3 -B pesquisa/sab_v2/rodada_fase1_d39.py separa "$RUNNER_TEMP/fase1" "$RUNNER_TEMP/saida"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resumos-${{ github.run_id }}
+          path: ${{ runner.temp }}/saida/resumos
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: covariaveis-${{ github.run_id }}
+          path: ${{ runner.temp }}/saida/covariaveis
+          retention-days: 90
+          if-no-files-found: ignore
