@@ -32,6 +32,8 @@ try:
             f.write('latitude,longitude\n' + ('-10.001,-50.001\n' if m == 2 else '-33,-60\n'))
     conf('sem o commit: para', 'COMMIT' in para(C.main))
     C.COMMIT = 'a' * 40
+    conf('a data final vem preenchida com a da primeira rodada', C.FIM_PS1 == '2025-12-31')         # nota de 24/12/2026
+    C.FIM_PS1 = ''
     conf('sem a data final da PS-1: para', 'PS-1' in para(C.main))
     conf('data final em outro formato: para', 'PS-1' in para(C.rodar, CODIGO, cad, listas, '31/03/1981', saida))
     conf('sem o cadastro: para', 'cad2' in para(C.rodar, CODIGO, cad + '2', listas, '1981-03-31', saida) or 'não achei' in para(C.rodar, CODIGO, cad + '2', listas, '1981-03-31', saida))

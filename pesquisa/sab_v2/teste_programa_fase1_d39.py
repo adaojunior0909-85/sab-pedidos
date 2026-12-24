@@ -1054,10 +1054,10 @@ def t_quadro_no_programa():
         PG.QF.rodar = lambda *x: (chamadas.append(x), {'linhas': []})[1]
         PG.GM.base = lambda *x: (bases.append(x), ('m', {}, 'r', 'a'))[1]
         q = {'fonte': 'f', 'malha': 'x.zip'}
-        r, _t = rodar(leitura, dict(extras, quadro=q, listas_chirps={'2003-01': []}, covariaveis_estacao={'c': 1}, fonte_covariaveis='cov'), TF.REGRAS, pasta)
+        r, _t = rodar(dict(leitura, sem_dado_pela_data_final={'veio': 1}), dict(extras, quadro=q, listas_chirps={'2003-01': []}, covariaveis_estacao={'c': 1}, fonte_covariaveis='cov'), TF.REGRAS, pasta)
         x = chamadas[0]
         confere('a P12 recebe a fase, os escolhidos, a base, a fonte, as listas e as regras', len(chamadas) == 1 and x[1] == r['escolhidos'] and x[3] == ('m', 'r', 'a')
-                and x[4] == 'f' and x[5] == {'2003-01': []} and x[6] is TF.REGRAS and x[7] == {'c': 1} and x[8] == pasta and x[12] is None
+                and x[4] == 'f' and x[5] == {'2003-01': []} and x[6] is TF.REGRAS and x[7] == {'c': 1} and x[8] == pasta and x[12] is None and x[14] == {'veio': 1}
                 and bases[0][1] is q and bases[0][3] == 'cov', x[3:])
         bons = True
         for modo in PG.MODOS:
@@ -1074,6 +1074,93 @@ def t_quadro_no_programa():
 
 
 # [23/12/2026] AI-1 (nº 323): a P0 aplica a regra com tudo junto, e a tabela segue para o encadeamento
+def t_data_final():
+    """[24/12/2026] Item 3 do código único: a primeira rodada usa só dados de estação até 31/12/2025, também no controle de qualidade."""
+    P, fim = PG.P, date(2025, 12, 31)
+    confere('data final: 31/12/2025, fixa no programa', PG.DATA_FINAL == fim, PG.DATA_FINAL)
+    d0 = fim.toordinal()
+
+    def serie(ini, n, nada=False):
+        d = np.arange(ini, ini + n, dtype=np.int32)
+        v = np.full(n, np.nan) if nada else np.arange(n, dtype=float)
+        return K.Serie(*[{'dia': d, 'valor': v}.get(c, np.zeros(n, np.int8)) for c in K.Serie._fields])
+
+    def vento(ini, n):
+        d = np.arange(ini, ini + n, dtype=np.int32)
+        return K.Vento(*[d if c == 'dia' else np.ones(n) for c in K.Vento._fields])
+    sol = LV.Insolacao(np.arange(d0 - 1, d0 + 3, dtype=np.int32), np.array([1.0, 2.0, 3.0, 4.0]))
+    T1, T2, T3, A, B = ('ANA telemétrica', 'T1'), ('ANA telemétrica', 'T2'), ('ANA telemétrica', 'T3'), ('INMET automática', 'A'), ('INMET convencional', 'B')
+    leitura = {'cadastro': [{'rede': r, 'estação': e} for r, e in (T1, T2, T3, A, B)] + [{'rede': 'ANA convencional', 'estação': 'V'}],
+               'séries': {(*T1, P): serie(d0 + 1, 5), (*T2, P): serie(d0 + 1, 5), (*A, P): serie(d0 - 2, 6), (*B, P): serie(d0 - 9, 10),
+                          (*T3, P): K.Serie(*[np.concatenate([a, b]) for a, b in zip(serie(d0 - 3, 4, True), serie(d0 + 1, 3))])},
+               'janela_das_automáticas': {(*A, P): serie(d0 - 2, 6)}, 'vento': {A: vento(d0 - 1, 4)}, 'insolação': {B: sol}, 'outra': 1}
+    copia = copy.deepcopy(leitura)
+    guardada = {'guardados': [{'estações': ['T1']}, {'estações': ['ANA telemétrica|T2', 'INMET automática|A']}, {'estações': ['B']}, {'estações': ['T3', 'V']},
+                              {'estações': ['V']}]}
+    r = PG.recorta(leitura, fim, guardada)
+    todos = [x for n in ('séries', 'janela_das_automáticas', 'vento', 'insolação') for x in r[n].values()]
+    confere('data final: nenhum dia depois dela, e o próprio dia fica', max(int(x.dia.max()) for x in todos) == d0 and
+            [int(x.dia[-1]) for x in (r['séries'][(*A, P)], r['vento'][A], r['insolação'][B])] == [d0] * 3)
+    a = r['séries'][(*A, P)]
+    confere('os dias até ela não mudam, em todos os campos', all(np.array_equal(x[:3], y, equal_nan=x.dtype.kind == 'f') for x, y in zip(leitura['séries'][(*A, P)], a))
+            and r['insolação'][B].valor.tolist() == [1.0, 2.0] and len(r['séries'][(*B, P)].dia) == 10, a)
+    confere('a série que fica sem nenhum dia sai; o cadastro e o resto não mudam', set(r['séries']) == {(*A, P), (*B, P), (*T3, P)} and
+            r['cadastro'] == copia['cadastro'] and r['outra'] == 1 and set(leitura['séries']) == set(copia['séries']))
+    sem = r['sem_dado_pela_data_final']
+    confere('sem dado por isso: quem só tinha valor depois da data; a que nunca teve valor não conta', sem['estações'] == [T1, T2, T3], sem)
+    confere('locais guardados sem dado por isso: os que ficaram sem nenhuma estação com valor', sem['locais_guardados'] == [('T1',), ('T3', 'V')]
+            and sem['locais_guardados_no_total'] == 5 and sem['data_final'] == '2025-12-31', sem)
+    vazia = PG.recorta({'cadastro': []}, fim, None)
+    confere('leitura sem séries: nada quebra', vazia['sem_dado_pela_data_final']['estações'] == [] and vazia['cadastro'] == [])
+    # no rodar(): o corte vem antes de tudo, a data do CHIRPS é a mesma, e a lista sai na pasta
+    real = PG.p0, PG.CL.completar, PG.depois_da_leitura
+    visto, pasta = [], tempfile.mkdtemp(prefix='fase1_')
+    regras = {'satélite': {'início': date(1981, 1, 1)}, 'x': 1}
+    try:
+        PG.p0 = lambda lista, raiz, rl, rg, *a: (visto.append(rg), copy.deepcopy(leitura))[1]
+        PG.CL.completar = lambda cad, ex, pasta: (ex, [])
+        PG.depois_da_leitura = lambda l, ex, rg, *a: (visto.append((l, rg)), {'parou_em': None, 'paradas': []})[1]
+        x = PG.rodar([], '', {}, regras, {'guardada': guardada}, pasta)
+        l, rg = visto[1]
+        confere('no programa: a leitura chega cortada ao controle de qualidade', set(l['séries']) == set(r['séries']) and l['sem_dado_pela_data_final'] == sem)
+        confere('no programa: a data final do CHIRPS é a mesma, e as regras de quem chama não mudam', rg['satélite'] == {'início': date(1981, 1, 1), 'fim': fim}
+                and visto[0] == rg and 'fim' not in regras['satélite'], rg)
+        confere('no programa: a contagem na saída', x['sem_dado_pela_data_final'] == sem)
+        with open(os.path.join(pasta, 'SEM_DADO_PELA_DATA_FINAL.csv'), encoding='utf-8', newline='') as f:
+            g = list(csv.DictReader(f))
+        confere('no programa: o CSV, com o local guardado', [(y['rede'], y['estação'], y['guardada']) for y in g] ==
+                [('ANA telemétrica', e, 'sim') for e in ('T1', 'T2', 'T3')] and g[0]['data_final'] == '2025-12-31', g)
+        for outra in (date(2026, 11, 30), date(2024, 12, 31)):
+            try:
+                PG.rodar([], '', {}, {'satélite': {'fim': outra}}, {}, pasta)
+                confere('outra data final do CHIRPS: para', False, outra)
+            except ValueError as e:
+                confere('outra data final do CHIRPS: para', '2025-12-31' in str(e), e)
+    finally:
+        PG.p0, PG.CL.completar, PG.depois_da_leitura = real
+        shutil.rmtree(pasta)
+    # de ponta a ponta: as séries cortadas passam pelo controle de qualidade, com guardada sem dado
+    leitura, extras, _ev = leitura_e_extras()
+    ks = sorted(leitura['séries'], key=str)
+    guard = {str(e).split('|')[-1] for g in extras['guardada']['guardados'] for e in g['estações']}
+    alvo = next(k for k in ks if str(k[1]) in guard and k[2] == P)
+    corte = max(int(s.dia.max()) for s in leitura['séries'].values())
+    depois = leitura['séries'][alvo]
+    so = dict(leitura, séries={k: (depois._replace(dia=depois.dia + (corte - int(depois.dia.min()) + 1)) if k[:2] == alvo[:2] and k == alvo else s)
+                               for k, s in leitura['séries'].items() if k == alvo or k[:2] != alvo[:2]})
+    pasta = tempfile.mkdtemp(prefix='fase1_')
+    try:
+        x = PG.recorta(so, date.fromordinal(corte), extras['guardada'])
+        confere('guardada só com dado depois da data: contada', alvo[:2] in x['sem_dado_pela_data_final']['estações'] and
+                len(x['sem_dado_pela_data_final']['locais_guardados']) == 1, x['sem_dado_pela_data_final'])
+        r, _t = rodar(x, dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura), até='normais'), TF.REGRAS, pasta)
+        fase = PG.carrega(pasta, 'P1-P6')
+        confere('e a rodada segue sem ela, que não entra na grade', r['parou_em'] == 'normais' and not any(k[:2] == alvo[:2] for k in fase['séries_da_grade']) and
+                not any(k[:2] == alvo[:2] for k in fase['limpo']), r['paradas'])
+    finally:
+        shutil.rmtree(pasta)
+
+
 def t_grade_no_programa():
     """[23/12/2026, item (7)] A P10 só roda com extras['grade'], recebe a fase, os escolhidos, as covariáveis e a fonte, e não derruba
     o resto quando para."""
@@ -1140,7 +1227,7 @@ def t_ai1():
     confere('AI-1: a tabela da leitura chega ao encadeamento', visto == [tabela], visto)
 
 
-for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_escolha_uma_vez, t_parada_e_contagens, t_parcelas, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_quadro_no_programa, t_sem_status_no_programa, t_srtm_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
+for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_escolha_uma_vez, t_parada_e_contagens, t_parcelas, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_quadro_no_programa, t_data_final, t_sem_status_no_programa, t_srtm_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
     try:
         t()
     except Exception as e:  # noqa: BLE001

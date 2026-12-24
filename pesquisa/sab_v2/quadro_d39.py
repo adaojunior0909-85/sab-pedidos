@@ -527,10 +527,10 @@ def _com_satelite(sem, sat):
 
 
 def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, covariaveis, pasta, parte, chave, chave_da_fase, meses_da_grade=None,
-          processos=1):
+          processos=1, sem_dado=None):
     """O quadro com a saída da fase 1. `escolhidos`: r['escolhidos']; `erros_da_cv`: {modo: {variável: {concorrente: {estação: (dias, erros)}}}}, dos modos
     'blocos' e 'uma estação'; `base`: (máscara, região, altitude) dos pixels; `meses_da_grade`: a lista 'meses' da P10, para a
-    diferença da DG-2 (sem os 780 meses, a DG-2 só conta os pixels, com aviso). Grava QUADRO_*.csv na pasta."""
+    diferença da DG-2 (sem os 780 meses, a DG-2 só conta os pixels, com aviso); `sem_dado`: a leitura['sem_dado_pela_data_final'] do programa. Grava QUADRO_*.csv na pasta."""
     falta = sorted(set(GR.CURTOS) - set(escolhidos))
     if falta:
         raise ValueError(f'o quadro precisa das seis variáveis com método escolhido; falta(m): {", ".join(falta)}')
@@ -625,6 +625,12 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
             for k, v in (x or {}).items():
                 q['avisos'].append({'assunto': assunto, 'conjunto': conj, 'contagem': k, 'valor': ' '.join(map(str, v)) if isinstance(v, (list, tuple)) else v})
     q['avisos'].append({'assunto': 'estações fora da grade', 'conjunto': '', 'contagem': len(fora), 'valor': ' '.join(map(str, fora))})
+    if sem_dado:                                             # [24/12/2026] a data final da primeira rodada
+        redes = [r for r, _e in sem_dado['estações']]
+        conta = [(f'estações, {r}', redes.count(r), '') for r in sorted(set(redes))]
+        locais = sem_dado['locais_guardados']
+        conta.append((f"locais guardados, de {sem_dado['locais_guardados_no_total']}", len(locais), ' '.join('|'.join(x) for x in locais)))
+        q['avisos'] += [{'assunto': f"sem dado de estação até {sem_dado['data_final']}", 'conjunto': a, 'contagem': n, 'valor': v} for a, n, v in conta]
     q['avisos'].append({'assunto': 'pixels sem BR-DWGD', 'conjunto': '', 'contagem': rel['BR-DWGD']['pixels_sem_BR-DWGD'], 'valor': ''})
     for nome, colunas, linhas in (('QUADRO_AVISOS', ('assunto', 'conjunto', 'contagem', 'valor'), q['avisos']), ('QUADRO_FINAL', COLUNAS, q['linhas']), ('QUADRO_CELULAS', COLUNAS_CELULA, q['células']),
                                   ('QUADRO_PIXELS', COLUNAS_PIXEL, q['pixels']), ('QUADRO_CONTAGENS', COLUNAS_CONTA, q['contagens']),

@@ -54,6 +54,8 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
   ⚠ [23/12/2026, notas no roteiro] P7: a escolha dos candidatos da krigagem, do satélite e da anomalia é uma parte própria, usada pelos dois modos; com
     extras['parcela'], um trabalho faz só uma parte da P7, ou um pedaço dela por dobra (pedacos_d39), e a rodada junta os pedaços; com
     extras['até'] = 'normais', a rodada para depois do NORMAIS_CONTAGEM.csv [decidido pela recomendação (rever)];
+  ⚠ [24/12/2026, nota no protocolo] a primeira rodada usa só dados de estação até a DATA_FINAL (31/12/2025): o rodar() tira os dias depois dela logo
+    depois da leitura (recorta), antes do controle de qualidade; as repetidas do GHCN-Daily, a AI-1 e o cadastro já saíram da leitura, com todos os dias;
   ⚠ o "código" do manifesto é o SHA-256 dos módulos .py do D39 (sem os testes), no lugar do commit;
   ⚠ a P1-P6 é uma parte só: se cair no meio dela, é refeita inteira.
 Só a biblioteca padrão, numpy e os módulos do D39. Sem rede por si; o Earth Engine só entra pela fonte dada (só leitura). Grava só na pasta dada.
@@ -69,7 +71,7 @@ import shutil
 import time
 import traceback
 import zipfile
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import numpy as np
 
@@ -109,6 +111,8 @@ OBRIGATÓRIOS = {P: ('krigagem', 'anomalia', 'duas etapas', 'satélite'),
                 RS: ('krigagem', 'anomalia', 'gradiente')}
 SEM_CÓDIGO = {}                                                   # [23/12/2026] a radiação solar das convencionais tem código (OQ-1)
 MODOS = ('blocos', 'uma estação')
+DATA_FINAL = date(2025, 12, 31)                     # [24/12/2026] a primeira rodada: dados de estação e CHIRPS até aqui; 2026 fica para a gravação de 2026
+SEM_DADO = 'SEM_DADO_PELA_DATA_FINAL.csv'
 ESCOLHA_À_PARTE = ('krigagem', 'anomalia')          # [23/12/2026] onde está o tempo; os outros escolhem em cada modo, com o mesmo resultado
 
 
@@ -472,6 +476,49 @@ def _camadas(leitura, extras, regras_teste=None):
     cad = [c for c in leitura['cadastro']
            if (c['rede'], str(c['estação'])) not in de_fora or (c['rede'], str(c['estação'])) in com_série]
     return dict(leitura, séries=séries, cadastro=cad), fora
+
+
+def recorta(leitura, data_final, guardada=None):
+    """[24/12/2026] A leitura sem os dias depois da data final: séries, janela das automáticas, vento e insolação. A série que fica sem nenhum dia sai; o
+    cadastro não muda. Em 'sem_dado_pela_data_final', as estações que só tinham valor depois dela e os locais do sorteio (`guardada`) que ficaram sem
+    nenhuma estação com valor por isso."""
+    fim, out, antes, depois = data_final.toordinal(), dict(leitura), set(), set()
+    for nome in ('séries', 'janela_das_automáticas', 'vento', 'insolação'):
+        x = leitura.get(nome)
+        if not x:
+            continue
+        out[nome] = {}
+        for k, s in x.items():
+            fica = np.asarray(s.dia) <= fim
+            if nome != 'janela_das_automáticas':                            # a contagem usa a série nominal, da mesma estação
+                tem = np.isfinite(s.velocidade if nome == 'vento' else s.valor)
+                antes |= {(k[0], str(k[1]))} if tem.any() else set()
+                depois |= {(k[0], str(k[1]))} if (tem & fica).any() else set()
+            if fica.all():
+                out[nome][k] = s
+            elif fica.any():
+                out[nome][k] = type(s)(*[c[fica] for c in s])
+    sem, locais = antes - depois, []
+    rede = {}
+    for c in leitura.get('cadastro') or []:
+        rede.setdefault(str(c['estação']), (c['rede'], str(c['estação'])))
+    guardados = (guardada or {}).get('guardados') or []
+    for g in guardados:
+        dele = {tuple(str(e).split('|', 1)) if '|' in str(e) else rede.get(str(e)) for e in g['estações']}
+        if dele & sem and not dele & depois:
+            locais.append(tuple(str(e) for e in g['estações']))
+    out['sem_dado_pela_data_final'] = {'data_final': data_final.isoformat(), 'estações': sorted(sem), 'locais_guardados': locais,
+                                       'locais_guardados_no_total': len(guardados)}
+    return out
+
+
+def _grava_sem_dado(sem, guardada, pasta):
+    """[24/12/2026] SEM_DADO_PELA_DATA_FINAL.csv: uma linha por estação, dizendo se é da rede guardada."""
+    guardadas = {str(e).split('|')[-1] for g in (guardada or {}).get('guardados') or [] for e in g['estações']}
+    with open(os.path.join(pasta, SEM_DADO), 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(('rede', 'estação', 'guardada', 'data_final'))
+        w.writerows((r, e, 'sim' if e in guardadas else '', sem['data_final']) for r, e in sem['estações'])
 
 
 def _ja_feita():
@@ -870,7 +917,7 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
             onde = GM.base(fase, extras.get('grade') or q, regras, extras.get('fonte_covariaveis'), pasta, parte, chave)
             r['quadro_final'] = QF.rodar(fase, r['escolhidos'], {m: dos_escolhidos(m) for m in MODOS}, (onde[0], onde[2], onde[3]),
                                          q.get('fonte'), extras.get('listas_chirps'), regras, cov, pasta, parte, chave, k1,
-                                         r['grade'] and r['grade']['meses'], processos)
+                                         r['grade'] and r['grade']['meses'], processos, leitura.get('sem_dado_pela_data_final'))
         except ValueError as e:
             para('P12', f'o quadro final parou: {e}')
     return r
@@ -894,13 +941,19 @@ def rodar(lista, raiz, regras_leitura, regras, extras, pasta, processos=1, parte
     """P0 a P12. `extras`: srtm, coordenadas, guardada (e, quando houver, fichas, listas_chirps, camadas, covariaveis_estacao
     {variável: {nome: {estação: Serie}}}). [23/12/2026] Sem covariaveis_estacao, 'fonte_covariaveis' (leitor_covariaveis_d39.
     FonteEE, só leitura) as lê depois das dobras; 'pasta_listas_chirps' dá as listas global e extra, juntas. A camada e o clima de cada estação vêm do climas_d39 (arquivos fixados), e não de
-    quem chama; as estações sem valor no próprio pixel saem em r['clima_fora_do_pixel'] e num CSV na pasta."""
+    quem chama; as estações sem valor no próprio pixel saem em r['clima_fora_do_pixel'] e num CSV na pasta. [24/12/2026] Só entram dados de estação até a
+    DATA_FINAL, já no controle de qualidade, e a data final do CHIRPS (PS-1) é a mesma."""
     os.makedirs(pasta, exist_ok=True)
+    if regras.get('satélite') is not None:                          # [24/12/2026] a data final da PS-1, por fora do regras_producao_d39.py
+        if regras['satélite'].get('fim', DATA_FINAL) != DATA_FINAL:
+            raise ValueError(f"PS-1: a data final do CHIRPS nesta rodada é {DATA_FINAL} (veio {regras['satélite']['fim']})")
+        regras = dict(regras, satélite=dict(regras['satélite'], fim=DATA_FINAL))
 
     def roda():
-        leitura = p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep, partes_automáticas)
+        leitura = recorta(p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep, partes_automáticas), DATA_FINAL, extras.get('guardada'))
+        _grava_sem_dado(leitura['sem_dado_pela_data_final'], extras.get('guardada'), pasta)
         completos, fora = CL.completar(leitura['cadastro'], extras, pasta)
         r = depois_da_leitura(leitura, completos, regras, pasta, processos)
-        r['clima_fora_do_pixel'] = fora
+        r['clima_fora_do_pixel'], r['sem_dado_pela_data_final'] = fora, leitura['sem_dado_pela_data_final']
         return r
     return roda() if extras.get('parcela') is None else _uma_parcela(extras['parcela'], roda)

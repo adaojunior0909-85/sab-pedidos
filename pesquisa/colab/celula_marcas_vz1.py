@@ -5,7 +5,7 @@
 # Precisa de:
 #  - as listas em MyDrive/SAB_CHIRPS/listas (celula_chirps_vz1.py);
 #  - o CADASTRO_PRECIPITACAO.csv que a rodada da fase 1 grava (rede, estação, latitude, longitude), em MyDrive/SAB_CHIRPS;
-#  - FIM_PS1: a data da última imagem do CHIRPS lida antes do primeiro disparo (PS-1);
+#  - FIM_PS1: a data final do CHIRPS (PS-1); na primeira rodada, 31/12/2025 (nota de 24/12/2026 no protocolo);
 #  - COMMIT: o commit do código da rodada, com os 40 caracteres. Sem um dos dois, a célula para.
 # Sai em MyDrive/SAB_CHIRPS/marcas: MARCAS_CHIRPS.csv (só rede, estação, ano e mês) e MARCAS_CHIRPS.json (SHA-256 do CSV, do cadastro e do
 # conjunto das listas, e a regra usada). As listas não saem do Drive. A regra e o código são os do repositório (marcas_chirps_d39.py), sem nada
@@ -14,7 +14,7 @@
 import os, re, subprocess, sys
 
 COMMIT = ''                                       # 40 caracteres
-FIM_PS1 = ''                                      # AAAA-MM-DD
+FIM_PS1 = '2025-12-31'                            # AAAA-MM-DD
 BASE = '/content/drive/MyDrive/SAB_CHIRPS'
 CADASTRO = f'{BASE}/CADASTRO_PRECIPITACAO.csv'
 LISTAS = f'{BASE}/listas'
@@ -59,7 +59,7 @@ def main():
     if not re.fullmatch(r'[0-9a-f]{40}', COMMIT):
         raise SystemExit('❌ preencha COMMIT com os 40 caracteres do commit da rodada; parei.')
     if not FIM_PS1:
-        raise SystemExit('❌ preencha FIM_PS1 com a data da última imagem do CHIRPS (PS-1), AAAA-MM-DD; parei.')
+        raise SystemExit('❌ preencha FIM_PS1 com a data final do CHIRPS (PS-1), AAAA-MM-DD; parei.')
     from google.colab import drive
     drive.mount('/content/drive')
     rodar(baixar_codigo(COMMIT), CADASTRO, LISTAS, FIM_PS1, SAIDA)

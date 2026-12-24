@@ -808,6 +808,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 400: D39, mês de precipitação que o teste diário deixa incompleto (k, opção K1), que muda a AM-1 |
 | ver git log | 56612f3 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo | nº 401: hash da QV-4 no PROTOCOLO_D44 (item 2 do código único): commit 56612f37 e o SHA-256 dos 9 módulos do controle de qualidade e dos 3 de que eles dependem |
+| ver git log | 1fa1565 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 402: D39, a primeira rodada da fase 1 usa só dados de estação até 31/12/2025 (item 3 do código único) |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1214,6 +1216,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 399 | 24/12/2026 09h26 | "isso ja foi executado esta no google drive [link da pasta]" e "confira e atualize o github" | Cemaden | registro/FONTES_E_DOWNLOADS.md §8, CONTINUAR_AQUI e diário; 5 dos 7 ZIPs seguem não conferidos |
 | 400 | 24/12/2026 09h20 | "sobre os K faça o recomendado e pode executar" (texto na entrada do nº 400) | letra k) | nota datada, qc_d39.py, testes e registro |
 | 401 | 24/12/2026 08h49 | código único, item 2: "Hash da QV-4. [...] gravar no protocolo o hash do commit que vale, o SHA-256 de cada um dos 9 módulos da QV-4 [...]" | hash da QV-4 | nota datada no PROTOCOLO_D44 e registro; nenhum código muda |
+| 402 | 24/12/2026 08h49 | "3. Data final. [...]" (texto na entrada do nº 402) | código único, item 3 | nota datada, programa_fase1_d39.py, quadro_d39.py, celula_marcas_vz1.py, testes e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

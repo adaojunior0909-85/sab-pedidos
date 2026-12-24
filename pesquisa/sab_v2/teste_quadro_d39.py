@@ -427,7 +427,7 @@ def t_rodar():
         Q.quadro = lambda *x: (vistos.append(x), guarda[3](*x))[1]
         nas_listas = {**{f'{a}-{m:02d}': [] for a in range(1981, 2026) for m in range(1, 13)},
                       '2000-01': [{'latitude': cad[1]['latitude'], 'longitude': cad[1]['longitude']}]}
-        faz = lambda e=esc, f='fonte', meses=None, c=cv, listas=nas_listas: Q.rodar(fase, e, c, (masc, reg, np.full((6, 8), 700.0)), f, listas, rg, {'v': 1}, pasta, parte, lambda *x: repr(x[0]), 'k1', meses)   # noqa: E731
+        faz = lambda e=esc, f='fonte', meses=None, c=cv, listas=nas_listas, sem=None: Q.rodar(fase, e, c, (masc, reg, np.full((6, 8), 700.0)), f, listas, rg, {'v': 1}, pasta, parte, lambda *x: repr(x[0]), 'k1', meses, 1, sem)   # noqa: E731
         r = faz()
         conjs, onde = vistos[0][0], vistos[0][3]
         d, o, prev = conjs[Q.DECIDE]['tasmax']['E03']
@@ -462,6 +462,13 @@ def t_rodar():
         a, b = c[(TX, '1961–1990', 'Brasil')], c[(TX, '1991–2025', 'Brasil')]
         confere('contagens na grade: 47 pixels, 13 avaliados', (a['pixels'], a['avaliados'], a['sem_verificação_própria'], a['ficam_no_BR-DWGD']) == (47, 13, 34, 13)
                 == (b['pixels'], b['avaliados'], b['sem_verificação_própria'], b['ficam_no_BR-DWGD']) and c[(P, '1961–1990', 'Brasil')]['ficam_no_BR-DWGD'] == 0, (a, b))
+        # [24/12/2026] item 3 do código único: as estações e os locais guardados sem dado pela data final, contados no quadro
+        com = faz(sem={'data_final': '2025-12-31', 'estações': [('ANA telemétrica', 'T1'), ('ANA telemétrica', 'T2'), ('B', '7')], 'locais_guardados': [('T1',), ('T2', 'V')],
+                       'locais_guardados_no_total': 986})['avisos']
+        da = [(x['conjunto'], x['contagem'], x['valor']) for x in com if x['assunto'] == 'sem dado de estação até 2025-12-31']
+        confere('sem dado pela data final: estações por rede e locais guardados, no quadro', da == [('estações, ANA telemétrica', 2, ''), ('estações, B', 1, ''),
+                ('locais guardados, de 986', 2, 'T1 T2|V')], da)
+        confere('sem a contagem, o quadro é o mesmo de antes', not any('sem dado' in x['assunto'] for x in r['avisos']) and len(com) == len(r['avisos']) + 3)
         v = rel['VZ-1(b)']
         confere('VZ-1(b): o mês marcado sai das duas grades, em cada conjunto, com a contagem', v[Q.DECIDE] == v['cruzada por blocos'] ==
                 {'estação_mês': 1, 'pares': 31} and v['rede guardada'] == {'estação_mês': 0, 'pares': 0}, v)
