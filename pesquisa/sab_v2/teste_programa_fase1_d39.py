@@ -526,6 +526,130 @@ def t_parada_e_contagens():
             shutil.rmtree(x)
 
 
+def t_parcelas():
+    """[23/12/2026] A P7 em pedaços: cada trabalho faz só o pedaço pedido, em pasta própria; juntos, dão a mesma P7 e a mesma P8."""
+    P = 'precipitação'
+    leitura, extras, _ev = leitura_e_extras()
+    extras = dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura), covariaveis_estacao={P: {}})
+    regras = copy.deepcopy(TF.REGRAS)
+    regras['krigagem'] = copy.deepcopy(RG.regras()['krigagem'])
+    regras['normais'] = dict(RG.regras()['normais'], ano_inicial=1900, ano_final=2100, anos_válidos_mínimos=1, dias_chuvosos_mínimos=1)
+    cands = [{'variável': P, 'modelo': m, 'vizinhas': v, 'covariáveis': ('altitude',)} for m, v in (('exponencial', 8), ('esférico', 4))]
+    regras['concorrentes'] = [c for c in regras['concorrentes'] if c['variável'] == P and c['nome'] == 'referência'] + [
+        {'variável': P, 'nome': 'anomalia', 'método': 'anomalia', 'candidatos': AN.candidatos(regras, P)[:1] * 2},     # rede pequena para o variograma da normal
+        {'variável': P, 'nome': 'krigagem', 'método': 'krigagem', 'candidatos': cands},
+        {'variável': P, 'nome': 'duas etapas', 'método': 'duas etapas', 'candidatos': DE.candidatos(regras, P)[:2]}]
+    real = PG.OBRIGATÓRIOS
+    inteira, base, junta = (tempfile.mkdtemp(prefix='fase1_') for _ in range(3))
+    pastas = [inteira, base, junta]
+
+    def nomes(pasta):
+        return [x['parte'] for x in manifesto(pasta)] if os.path.exists(os.path.join(pasta, PG.MANIFESTO)) else []
+
+    def trabalho(parte, k=1, n=1, de=junta):
+        """Um trabalho da fila: pasta nova, com o que já está pronto, e só a parcela dele."""
+        pasta = tempfile.mkdtemp(prefix='fase1_')
+        pastas.append(pasta)
+        if os.path.exists(os.path.join(de, PG.MANIFESTO)):
+            PG.junta_manifestos(pasta, [de])
+        antes = len(nomes(pasta))
+        r, _t = rodar(leitura, dict(extras, parcela={'parte': parte, 'k': k, 'n': n}), regras, pasta)
+        return r, nomes(pasta)[antes:], pasta
+    try:
+        PG.OBRIGATÓRIOS = {P: ('krigagem', 'anomalia', 'duas etapas')}
+        certo, _t = rodar(leitura, extras, regras, inteira)
+        confere('a rodada inteira decide', P in certo['quadros'] and not certo['paradas'], certo['paradas'])
+        esc, blo, uma = (f'P7 {P} krigagem {x}' for x in ('escolha',) + PG.MODOS)
+        r, novas, _p = trabalho(esc, 1, 4)
+        confere('sem a P1-P6 pronta: a parcela para e diz o que falta', r['parou_em'] == 'parcela' and not novas and '"P1-P6"' in r['paradas'][0], (r, novas))
+        rodar(leitura, dict(extras, até='normais'), regras, base)
+        PG.junta_manifestos(junta, [base])
+        k16 = {x['parte']: x['chave'] for x in manifesto(junta)}['P1-P6']
+        dobras = sorted(set(PG.carrega(junta, 'P1-P6')['etapas']['dobras']['grupo'].values()))
+        n = len(dobras)
+        feitos = [trabalho(esc, k, n) for k in range(1, n + 1)]
+        confere('cada trabalho faz só o pedaço dele, sem refazer a P1-P6', [f[1] for f in feitos] == [[f'{esc} {k} de {n}'] for k in range(1, n + 1)] and
+                all(f[0]['parcela'] == f'{esc} {k} de {n}' and f[0]['parou_em'] is None and not f[0]['paradas'] for k, f in enumerate(feitos, 1)), [f[:2] for f in feitos])
+        PG.junta_manifestos(junta, [f[2] for f in feitos[1:]])
+        r, novas, _p = trabalho(blo)
+        confere('o modo pede a escolha pronta', r['parou_em'] == 'parcela' and not novas and 'pedaço(s) [1]' in r['paradas'][0], r)
+        falta, _t = rodar(leitura, extras, regras, _p)
+        confere('faltando um pedaço, a rodada não faz a conta inteira calada: para com a lista', P not in falta['quadros'] and esc not in nomes(_p) and
+                any('falta(m) o(s) pedaço(s) [1]' in p for p in falta['paradas']), falta['paradas'])
+        PG.junta_manifestos(junta, [feitos[0][2]])
+        r, novas, p = trabalho(esc)
+        confere('com todos, a parcela "1 de 1" só junta', novas == [esc] and r['parcela'] == esc, (r, novas))
+        PG.junta_manifestos(junta, [p])
+        confere('a escolha juntada é a da rodada inteira', PG.carrega(junta, esc) == PG.carrega(inteira, esc))
+        for nome in (blo, uma):
+            PG.junta_manifestos(junta, [trabalho(nome, k, n)[2] for k in range(1, n + 1)])
+        an = f'P7 {P} anomalia escolha'
+        r, novas, _p = trabalho(an)
+        confere('a escolha da anomalia espera as duas etapas, e da krigagem só a escolha', not novas and f'"P7 {P} duas etapas blocos"' in r['paradas'][0], r)
+        PG.junta_manifestos(junta, [trabalho(f'P7 {P} duas etapas blocos')[2]])
+        r, novas, p = trabalho(an, 2, n)
+        confere('com elas, faz só o pedaço dela', novas == [f'{an} 2 de {n}'], (r, novas))
+        r, novas, _p = trabalho(f'P7 {P} duas etapas blocos', 1, n)
+        confere('as duas etapas não se dividem', not novas and any('não se divide' in x for x in r['paradas']), r)
+        ultimo = tempfile.mkdtemp(prefix='fase1_')
+        pastas.append(ultimo)
+        PG.junta_manifestos(ultimo, [junta])
+        antes = nomes(ultimo)
+        r, _t = rodar(leitura, extras, regras, ultimo)
+        novas = nomes(ultimo)[len(antes):]
+        confere('a rodada final junta os pedaços e não refaz a escolha', blo in novas and uma in novas and esc not in novas and 'P1-P6' not in novas, novas)
+        confere('a P7 e a P8 são as da rodada inteira', repr(r['quadros']) == repr(certo['quadros']) and r['escolhidos'] == certo['escolhidos'] and all(
+            np.array_equal(a[1], b[1]) for nome in (blo, uma) for a, b in zip(PG.carrega(ultimo, nome)['erros'].por_estacao.values(),
+                                                                            PG.carrega(inteira, nome)['erros'].por_estacao.values())), r['paradas'])
+        confere('a chave da P1-P6 não muda com a parcela', {x['parte']: x['chave'] for x in manifesto(ultimo)}['P1-P6'] == k16 ==
+                {x['parte']: x['chave'] for x in manifesto(inteira)}['P1-P6'])
+        # ---- o que não pode passar
+        r, novas, _p = trabalho(f'P7 {P} não existe')
+        confere('parte que não existe: para', not novas and 'não é uma parte da P7' in r['paradas'][0], r)
+        for ruim in ({'parte': 'P8 precipitação'}, {'parte': esc, 'k': 3, 'n': 2}, {'k': 1}):
+            r, _t = rodar(leitura, dict(extras, parcela=ruim), regras, junta)
+            confere(f'parcela {ruim}: para', r['parou_em'] == 'parcela' and 'parcela' in r['paradas'][0], r)
+        r, novas, _p = trabalho(esc, 1, n + 1)
+        confere('número de pedaços que não casa com as dobras: para', not novas and any('múltiplo' in x for x in r['paradas']), r)
+        outras = copy.deepcopy(regras)
+        outras['krigagem']['classes'] += 1
+        so = tempfile.mkdtemp(prefix='fase1_')
+        pastas.append(so)
+        PG.junta_manifestos(so, [f[2] for f in feitos])
+        r, _t = rodar(leitura, extras, outras, so)
+        confere('pedaços de outra rodada: para, em vez de fazer a conta inteira calada', any('de outra rodada' in x for x in r['paradas']) and esc not in nomes(so), r['paradas'])
+        man = manifesto(feitos[0][2])[-1]
+        cam = os.path.join(feitos[0][2], man['arquivo'])
+        with open(cam, 'ab') as f:
+            f.write(b'x')
+        for destino, trecho in ((so, None), (tempfile.mkdtemp(prefix='fase1_'), 'SHA-256')):
+            pastas.append(destino)
+            try:
+                PG.junta_manifestos(destino, [feitos[0][2]])
+                confere('o que já está no destino não é copiado de novo', trecho is None)
+            except ValueError as e:
+                confere('arquivo estragado não é juntado', trecho is not None and trecho in str(e), e)
+        dois = tempfile.mkdtemp(prefix='fase1_')
+        pastas.append(dois)
+        PG.junta_manifestos(dois, [feitos[1][2]])
+        linhas = manifesto(dois)
+        linhas[-1]['sha256'] = '0' * 64
+        with open(os.path.join(dois, PG.MANIFESTO), 'w', encoding='utf-8', newline='') as f:
+            w = csv.DictWriter(f, PG.COLUNAS)
+            w.writeheader()
+            w.writerows(linhas)
+        try:
+            PG.junta_manifestos(dois, [feitos[1][2]])
+            confere('duas saídas diferentes com a mesma chave: para', False)
+        except ValueError as e:
+            confere('duas saídas diferentes com a mesma chave: para', 'duas saídas' in str(e), e)
+        confere('a parcela não fica ligada depois', PG._PARCELA is None)
+    finally:
+        PG.OBRIGATÓRIOS = real
+        for x in set(pastas):
+            shutil.rmtree(x, ignore_errors=True)
+
+
 def t_leitor_ligado():
     """[23/12/2026] O leitor do ERA5-Land e do CHIRPS e as listas do CHIRPS ligados no programa (Earth Engine de mentira)."""
     import leitor_covariaveis_d39 as LC
@@ -574,6 +698,22 @@ def t_leitor_ligado():
         p2 = tempfile.mkdtemp(prefix='fase1_')
         rodar(leitura, dict(extras, fonte_covariaveis=LC.FonteEE(TL.EE(faltam=falta))), regras, p2)
         texto = open(os.path.join(p2, 'COVARIAVEIS_RELATORIO.csv'), encoding='utf-8').read()
+        # uma parcela da P7 não lê a fonte (None: sem Earth Engine), nem o ano com dia sem produto, que a rodada normal leria de novo
+        dobras = sorted(set(PG.carrega(p2, 'P1-P6')['etapas']['dobras']['grupo'].values()))
+        parcela = {'parte': f'P7 {P} krigagem blocos', 'k': 1, 'n': len(dobras)}
+        x, _t = rodar(leitura, dict(extras, fonte_covariaveis=LC.FonteEE(None), parcela=parcela), regras, p2)
+        confere('a parcela usa as covariáveis gravadas, sem ler a fonte', x['parcela'] == f'P7 {P} krigagem blocos 1 de {len(dobras)}' and
+                manifesto(p2)[-1]['parte'] == x['parcela'], x)
+        p3 = tempfile.mkdtemp(prefix='fase1_')
+        PG.junta_manifestos(p3, [p2])
+        linhas = [y for y in manifesto(p3) if not y['parte'].startswith('covariáveis')]
+        with open(os.path.join(p3, PG.MANIFESTO), 'w', encoding='utf-8', newline='') as f:
+            w = csv.DictWriter(f, PG.COLUNAS)
+            w.writeheader()
+            w.writerows(linhas)
+        x, _t = rodar(leitura, dict(extras, fonte_covariaveis=LC.FonteEE(None), parcela=dict(parcela, k=2)), regras, p3)
+        confere('sem as covariáveis gravadas, para e diz qual falta', x['parcela'] is None and 'falta a parte "covariáveis ' in x['paradas'][0], x)
+        shutil.rmtree(p3)
         confere('o CSV conta o dia sem produto, por produto e variável', f'dias sem produto,ERA5-Land,{P},,1' in texto, texto)
         confere('sem candidato com CHIRPS, o CHIRPS não é pedido', not any('CHIRPS' in c for c, _n in ee.pedidos))
         n, ee2 = len(manifesto(pasta)), TL.EE()
@@ -1000,7 +1140,7 @@ def t_ai1():
     confere('AI-1: a tabela da leitura chega ao encadeamento', visto == [tabela], visto)
 
 
-for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_escolha_uma_vez, t_parada_e_contagens, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_quadro_no_programa, t_sem_status_no_programa, t_srtm_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
+for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_escolha_uma_vez, t_parada_e_contagens, t_parcelas, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_quadro_no_programa, t_sem_status_no_programa, t_srtm_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
     try:
         t()
     except Exception as e:  # noqa: BLE001

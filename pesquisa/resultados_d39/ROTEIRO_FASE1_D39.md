@@ -109,3 +109,17 @@ Autorização: modo automático do responsável (23/12/2026, 21:27:51 UTC, 18h27
 4. **A NA-1 e a MD-1 não mudam.** Mudar a regra dos meses completos é decisão de método, do responsável, por emenda, antes de ver qualquer erro da P7 na precipitação. ⚠ O teste das camadas B e C (E1-A) roda antes desta contagem e mostra erros da referência na precipitação, por fonte; nenhum é da anomalia.
 
 Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. Rodar na fila pede "pode" próprio. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: P7 em pedaços por dobra, decidido pela recomendação (rever)
+
+Autorização: modo automático do responsável (23/12/2026, 21:27:51 UTC, 18h27 de Brasília; texto inteiro no registro/SAB_V2_DECISOES.md, nº 369). Só a execução muda; nenhuma regra, número ou margem do protocolo muda. Vale no lugar da divisão da P7 por ano, na tabela e no texto da seção 4.
+
+1. **Pedaços.** A escolha dos candidatos da krigagem, do satélite e da anomalia, e o erro de fora deles quando for preciso, podem ser feitos em n pedaços. n é múltiplo do número de dobras, e cada pedaço leva as estações de uma dobra só, ou uma fração delas em ordem de código. Todo pedaço lê a rede, os dias e as séries inteiras; só as estações previstas são divididas. O corte é por dobra porque a estação de uma dobra só usa os treinos sem ela e sem ela e mais uma, e cada pedaço prepara só esses.
+2. **Um trabalho, uma parcela.** extras['parcela'] = {'parte', 'k', 'n'}: o trabalho faz só aquela parte da P7, ou o pedaço k de n dela. Se faltar uma parte anterior (leitura, P1-P6, covariáveis, escolha), ele para e diz qual; não a calcula nem lê o Earth Engine.
+3. **Juntar.** Só com todos os pedaços, da mesma chave, com o SHA-256 certo, sem estação faltando nem repetida, e com o mesmo Python e o mesmo numpy. Se faltar algum, ou se forem de outra rodada, a variável para com a lista, e a conta inteira não é refeita calada. A escolha pela mediana é feita ao juntar.
+4. **Mesma saída.** Nos testes sintéticos, dividido = inteiro, bit a bit, na mesma máquina. Entre processadores diferentes, as últimas casas podem mudar (num teste sintético do revisor, até 8 × 10⁻⁸ mm, com as mesmas escolhas). Por isso cada pedaço registra o processador e as opções numéricas, e o trabalho da fila deve fixar OPENBLAS_NUM_THREADS, OPENBLAS_CORETYPE e NPY_DISABLE_CPU_FEATURES.
+5. **Tempo, por conta e não medido no GitHub.** Com 20 pedaços, a escolha da krigagem da precipitação ficaria em 1,6 a 2,4 h por pedaço, e a da anomalia, em cerca de 2,2 h, contra o limite de 6 h de um trabalho. O tamanho das dobras varia, e o maior pedaço demora mais. Na precipitação são 84 trabalhos: 60 das três escolhas (3 × 20), 20 do erro de fora da anomalia (2 modos × 10) e 4 do erro de fora da krigagem e do satélite, inteiros.
+6. **Ordem na fila:** (a) escolha da krigagem e do satélite, e as duas etapas; (b) erro de fora da krigagem e do satélite, e escolha da anomalia; (c) erro de fora da anomalia; (d) juntar e P8.
+7. **Falta:** o arquivo da fila (workflow), que não foi escrito; medir o tamanho do que cada trabalho baixa e o tempo da P0 repetida em cada um (o rodar() confere de novo o SHA-256 dos arquivos brutos e divide os ZIPs antes da parcela); e conferir a licença de cada fonte antes de guardar as partes em artefato, porque o repositório é público (R-2).
+
+Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. Rodar na fila pede "pode" próprio. Nada aqui é o "pode gravar" do V2.

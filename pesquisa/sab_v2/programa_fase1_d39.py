@@ -51,6 +51,9 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
     piranômetros;
   ⚠ [23/12/2026, item (6) da fila] séries curtas (CT-1): se a conta de uma variável não sair, a parada é registrada, e as outras
     seguem;
+  ⚠ [23/12/2026, notas no roteiro] P7: a escolha dos candidatos da krigagem, do satélite e da anomalia é uma parte própria, usada pelos dois modos; com
+    extras['parcela'], um trabalho faz só uma parte da P7, ou um pedaço dela por dobra (pedacos_d39), e a rodada junta os pedaços; com
+    extras['até'] = 'normais', a rodada para depois do NORMAIS_CONTAGEM.csv [decidido pela recomendação (rever)];
   ⚠ o "código" do manifesto é o SHA-256 dos módulos .py do D39 (sem os testes), no lugar do commit;
   ⚠ a P1-P6 é uma parte só: se cair no meio dela, é refeita inteira.
 Só a biblioteca padrão, numpy e os módulos do D39. Sem rede por si; o Earth Engine só entra pela fonte dada (só leitura). Grava só na pasta dada.
@@ -60,7 +63,9 @@ import fnmatch
 import hashlib
 import os
 import pickle
+import re
 import resource
+import shutil
 import time
 import traceback
 import zipfile
@@ -84,6 +89,7 @@ import leitor_covariaveis_d39 as LC
 import marcas_chirps_d39 as MC
 import leitura_d39 as REF
 import leitura_volume_d39 as LV
+import pedacos_d39 as PD
 import quadro_d39 as QF
 import radiacao_d39 as RA
 import satelite_1981_d39 as S8
@@ -190,15 +196,32 @@ def carrega(pasta, nome):
         return pickle.load(f)
 
 
+class _Falta(Exception):
+    """Com uma parcela pedida: falta uma parte anterior, que este trabalho não calcula."""
+
+
+class _Feita(Exception):
+    """A parcela pedida ficou pronta; a rodada não segue."""
+
+
+_PARCELA = None                                # [23/12/2026] {'parte', 'k', 'n'}, enquanto roda uma parcela (P7 em pedaços)
+
+
+def _nome_da_parcela(p):
+    return p['parte'] if p['n'] == 1 else f"{p['parte']} {p['k']} de {p['n']}"
+
+
 def parte(pasta, nome, chave_, fazer, refazer=None):
     """Pula a parte que está no manifesto com a mesma chave e o SHA-256 certo; senão, faz, grava num nome temporário, depois no
-    final, e acrescenta a linha. Uma parada não é gravada."""
+    final, e acrescenta a linha. Uma parada não é gravada. Com uma parcela pedida, só ela é feita: outra que falte é _Falta."""
     linha = _ultima(pasta, nome)
     if linha is not None and linha['chave'] == chave_ and _conferido(pasta, linha):
         guardada = carrega(pasta, nome)
-        if refazer is None or not refazer(guardada):                  # [23/12/2026] refazer: o que o leitor quer ler de novo
+        if refazer is None or _PARCELA is not None or not refazer(guardada):                  # [23/12/2026] refazer: o que o leitor quer ler de novo
             print(f'{nome}: já feita', flush=True)
             return guardada
+    if _PARCELA is not None and nome != _nome_da_parcela(_PARCELA):
+        raise _Falta(nome)
     t = time.time()
     saida = fazer()
     if isinstance(saida, _Parada):
@@ -317,7 +340,7 @@ def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_autom
 # ------------------------------------------------------------------------------------------------ P1 a P8
 # o que é do programa e não vai para o encadeamento (a fonte do Earth Engine nem se guarda em arquivo)
 FORA_DAS_ENTRADAS = ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas', 'fonte_covariaveis',
-                     'pasta_listas_chirps', 'camada_no_teste', 'grade', 'quadro', 'arquivo_srtm', 'arquivo_marcas_chirps', 'até')
+                     'pasta_listas_chirps', 'camada_no_teste', 'grade', 'quadro', 'arquivo_srtm', 'arquivo_marcas_chirps', 'até', 'parcela')
 
 
 def _covariaveis(fase, conc, regras, fonte, pasta):
@@ -486,6 +509,116 @@ def _conta_p7(fase, var, nome, modo, saida):
             'limitados': (saida.get('contagens') or {}).get('limitados', '')}
 
 
+def _pedacos(pasta, nome, chave_):
+    """Os pedaços gravados da parte `nome`, com a chave dela: a lista completa, ou None se não há nenhum. ValueError se faltar algum ou se forem de
+    outra rodada: a conta inteira, de muitas horas, não é refeita calada."""
+    man = os.path.join(pasta, MANIFESTO)
+    if not os.path.exists(man):
+        return None
+    molde, por_n, outros = re.compile(re.escape(nome) + r' (\d+) de (\d+)'), {}, 0
+    with open(man, encoding='utf-8', newline='') as f:
+        ultimas = {x['parte']: x for x in csv.DictReader(f)}
+    for x in ultimas.values():
+        m = molde.fullmatch(x['parte'])
+        if m:
+            k, n = int(m[1]), int(m[2])
+            if x['chave'] == chave(chave_, k, n):
+                por_n.setdefault(n, set()).add(k)
+            else:
+                outros += 1
+    if not por_n and not outros:
+        return None
+    for n in sorted(por_n):
+        if por_n[n] == set(range(1, n + 1)):
+            return [carrega(pasta, f'{nome} {k} de {n}') for k in range(1, n + 1)]
+    if not por_n:
+        raise ValueError(f'{nome}: há {outros} pedaço(s) de outra rodada (chave diferente) e nenhum desta')
+    n = max(por_n, key=lambda n: len(por_n[n]) / n)
+    raise ValueError(f'{nome}: falta(m) o(s) pedaço(s) {sorted(set(range(1, n + 1)) - por_n[n])} de {n}')
+
+
+def _em_pedacos(pasta, nome, chave_, grupo, inteira, pedaco=None, junta=None):
+    """A parte `nome` da P7: já feita, juntada dos pedaços, ou inteira. Com uma parcela dela pedida, só o pedaço."""
+    pedida = _PARCELA is not None and _PARCELA['parte'] == nome
+    if pedida and _PARCELA['n'] > 1:
+        if pedaco is None:
+            raise ValueError(f'{nome}: esta parte não se divide em pedaços')
+        k, n = _PARCELA['k'], _PARCELA['n']
+        ests = PD.pedaco(grupo, k, n)
+        parte(pasta, _nome_da_parcela(_PARCELA), chave(chave_, k, n), lambda: PD.feito(k, n, ests, pedaco(set(ests))))
+        raise _Feita(_nome_da_parcela(_PARCELA))
+    linha = _ultima(pasta, nome)
+    pronta = linha is not None and linha['chave'] == chave_ and _conferido(pasta, linha)
+    pedacos = None if junta is None or pronta else _pedacos(pasta, nome, chave_)
+
+    def junta_e_avisa():
+        saida, avisos = junta(pedacos)
+        for a in avisos:
+            print(f'AVISO, {nome}: {a}', flush=True)
+        return saida
+    saida = parte(pasta, nome, chave_, inteira if pedacos is None else junta_e_avisa)
+    if pedida:
+        raise _Feita(nome)
+    return saida
+
+
+def junta_manifestos(destino, origens):
+    """[23/12/2026] Traz para a pasta `destino` as partes de outras pastas (os trabalhos da fila), com o SHA-256 conferido. A mesma parte, com a mesma
+    chave e outro SHA-256, é ValueError: não se escolhe uma calado. O que já está no destino não é copiado de novo."""
+    man = os.path.join(destino, MANIFESTO)
+    vistas = {}
+    if os.path.exists(man):
+        with open(man, encoding='utf-8', newline='') as f:
+            vistas = {(x['parte'], x['chave']): x['sha256'] for x in csv.DictReader(f)}
+    novas = []
+    for origem in origens:
+        if not os.path.exists(os.path.join(origem, MANIFESTO)):
+            raise ValueError(f'{origem}: sem {MANIFESTO}, nenhuma parte para juntar')
+        with open(os.path.join(origem, MANIFESTO), encoding='utf-8', newline='') as f:
+            linhas = {(x['parte'], x['chave']): x for x in csv.DictReader(f)}
+        for k, x in linhas.items():
+            if vistas.get(k) == x['sha256']:
+                continue
+            if k in vistas:
+                raise ValueError(f"{x['parte']}: duas saídas diferentes com a mesma chave ({origem})")
+            if not _conferido(origem, x):
+                raise ValueError(f"{x['parte']}: não está em {origem} ou o SHA-256 não bate")
+            vistas[k] = x['sha256']
+            novas.append((origem, x))
+    os.makedirs(os.path.join(destino, 'partes'), exist_ok=True)
+    for origem, x in novas:
+        shutil.copyfile(os.path.join(origem, x['arquivo']), os.path.join(destino, x['arquivo']))
+    novo = not os.path.exists(man)
+    with open(man, 'a', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, COLUNAS)
+        if novo:
+            w.writeheader()
+        w.writerows(x for _o, x in novas)
+    return [x['parte'] for _o, x in novas]
+
+
+def _uma_parcela(parcela, roda):
+    """Roda até a parcela pedida ficar pronta. {'parou_em', 'paradas', 'parcela': o nome dela, se ficou pronta}."""
+    global _PARCELA
+    r = {'parou_em': 'parcela', 'paradas': [], 'parcela': None}
+    try:
+        p = {'parte': str(parcela['parte']), 'k': int(parcela.get('k', 1)), 'n': int(parcela.get('n', 1))}
+        if not p['parte'].startswith('P7 ') or not 1 <= p['k'] <= p['n']:
+            raise ValueError
+    except (KeyError, TypeError, ValueError):
+        return dict(r, paradas=[f"extras['parcela'] tem de ser {{'parte': 'P7 …', 'k', 'n'}}, com k de 1 a n (veio {parcela!r})"])
+    _PARCELA = p
+    try:
+        sai = roda()
+    except _Feita as e:
+        return dict(r, parou_em=None, parcela=str(e))
+    except _Falta as e:
+        return dict(r, paradas=[f'{_nome_da_parcela(p)}: falta a parte "{e}", que tem de estar pronta antes'])
+    finally:
+        _PARCELA = None
+    return dict(r, paradas=sai['paradas'] or [f"{p['parte']}: não é uma parte da P7 nestas regras"])
+
+
 def _p7(fase, c, regras, cov, params, modo, processos, **mais):
     """A validação cruzada do concorrente `c` num modo; so_dentro e escolha, só na krigagem e na anomalia."""
     a = (fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], c['variável'], c['nome'])
@@ -502,6 +635,15 @@ def _p7(fase, c, regras, cov, params, modo, processos, **mais):
 
 
 def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_por_grupo=50):
+    """O _depois_da_leitura; com extras['parcela'] ([23/12/2026], {'parte': 'P7 …', 'k', 'n'}), só aquela parte da P7, ou o pedaço k de n dela."""
+    def roda():
+        return _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por_grupo)
+    if extras.get('parcela') is None or _PARCELA is not None:
+        return roda()
+    return _uma_parcela(extras['parcela'], roda)
+
+
+def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por_grupo):
     """P1 a P8 a partir da leitura (cadastro, séries, vento, janela_das_automáticas) e das entradas a mais (srtm ou arquivo_srtm {'caminho', 'sha256'}, coordenadas,
     guardada, fichas, arquivo_marcas_chirps (LP-N) ou, só fora da fila, listas_chirps ou pasta_listas_chirps, camadas, covariaveis_estacao ou fonte_covariaveis, 'grade', para a P10, e
     'quadro', para a P12). Devolve {'parou_em', 'paradas', 'quadros', 'escolhidos', 'leituras', 'grade', 'quadro_final'}."""
@@ -625,10 +767,18 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
         if any(c['nome'] == 'satélite' for c in meus) and (var != P or regras['decisão'].get('satélite') != ms1):
             para('P7', f"{var}: o satélite precisa de regras['decisão']['satélite'] = {ms1} (MS-1)")
             continue
+        pedida = None
+        if _PARCELA is not None:                                               # só o concorrente da parcela e, para a anomalia, as escolhas dos outros
+            pedida = next((c['nome'] for c in meus if _PARCELA['parte'] in [f'P7 {var} {c["nome"]} {x}' for x in ('escolha',) + MODOS]), None)
+            if pedida is None:
+                continue
         saídas_blocos, feitos = {}, []
+        grupo = fase['etapas']['dobras']['grupo']
         try:
             for c in sorted(meus, key=lambda c: c['método'] == 'anomalia'):        # a anomalia usa as escolhas dos outros (ES-1)
                 params = None
+                if pedida not in (None, c['nome']) and (c['nome'] not in DA_ANOMALIA or 'anomalia' not in {x['método'] for x in meus if x['nome'] == pedida}):
+                    continue
                 if c['método'] == 'anomalia':
                     usados = _escolhas_para_a_anomalia(var, meus, saídas_blocos)
                     params = AN.parametros(fase['etapas']['dobras'], var, **usados)
@@ -636,14 +786,23 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
                 k7 = chave('P7', k1, c, MODOS, usa_cov, *([params] if params else []))
                 escolha = None
                 if c['método'] in ESCOLHA_À_PARTE and len(c['candidatos']) > 1:              # [23/12/2026] a escolha não usa o modo: uma vez só
-                    escolha = parte(pasta, f'P7 {var} {c["nome"]} escolha', chave(k7, 'escolha'),
-                                    lambda: _p7(fase, c, regras, usa_cov, params, 'blocos', processos, so_dentro=True))
+                    escolha = _em_pedacos(pasta, f'P7 {var} {c["nome"]} escolha', chave(k7, 'escolha'), grupo,
+                                          lambda: _p7(fase, c, regras, usa_cov, params, 'blocos', processos, so_dentro=True),
+                                          lambda ests: _p7(fase, c, regras, usa_cov, params, 'blocos', processos, so_dentro=True, alvos=ests),
+                                          lambda ps: PD.junta_escolha(ps, grupo, len(c['candidatos'])))
+                    if pedida not in (None, c['nome']):
+                        saídas_blocos[c['nome']] = escolha                      # à anomalia basta a escolha (ES-1)
+                        continue
                 for modo in MODOS:
-                    def p7(modo=modo):
-                        return _p7(fase, c, regras, usa_cov, params, modo, processos, **({'escolha': escolha} if escolha else {}))
                     nome = f'P7 {var} {c["nome"]} {modo}'
+                    if pedida is not None and _PARCELA['parte'] != nome and (pedida == c['nome'] or modo != 'blocos'):
+                        continue                                                # dos outros, a anomalia usa só a escolha dos blocos
+                    def p7(ests=None, modo=modo):
+                        mais = {k: v for k, v in (('escolha', escolha), ('alvos', ests)) if v is not None}
+                        return _p7(fase, c, regras, usa_cov, params, modo, processos, **mais)
                     partes_p7[(var, c['nome'], modo)] = (nome, chave(k7, modo))
-                    saida = parte(pasta, nome, chave(k7, modo), p7)
+                    saida = _em_pedacos(pasta, nome, chave(k7, modo), grupo, p7, *((p7, lambda ps: PD.junta_de_fora(ps, grupo, escolha))
+                                                                                    if c['método'] in ESCOLHA_À_PARTE else ()))
                     contagens.append(_conta_p7(fase, var, c['nome'], modo, saida))
                     if modo == 'blocos':
                         saídas_blocos[c['nome']] = saida
@@ -659,6 +818,8 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
             ordem = [c['nome'] for c in meus]
             erros[var] = sorted(feitos, key=lambda x: ordem.index(x[0]))
 
+    if _PARCELA is not None:
+        return r
     with open(os.path.join(pasta, 'CONTAGENS_P7.csv'), 'w', encoding='utf-8', newline='') as f:
         w = csv.DictWriter(f, COLUNAS_P7, lineterminator='\n')
         w.writeheader()
@@ -715,6 +876,9 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
     return r
 
 
+DA_ANOMALIA = ('krigagem', 'gradiente', 'duas etapas')              # ES-1, pelo nome
+
+
 def _escolhas_para_a_anomalia(var, meus, saídas):
     """ES-1: (candidatos, saída) da krigagem, do gradiente e das duas etapas, para o AN.parametros. Pelo nome: o satélite
     também usa o método krigagem e nunca é ele."""
@@ -732,8 +896,11 @@ def rodar(lista, raiz, regras_leitura, regras, extras, pasta, processos=1, parte
     FonteEE, só leitura) as lê depois das dobras; 'pasta_listas_chirps' dá as listas global e extra, juntas. A camada e o clima de cada estação vêm do climas_d39 (arquivos fixados), e não de
     quem chama; as estações sem valor no próprio pixel saem em r['clima_fora_do_pixel'] e num CSV na pasta."""
     os.makedirs(pasta, exist_ok=True)
-    leitura = p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep, partes_automáticas)
-    extras, fora = CL.completar(leitura['cadastro'], extras, pasta)
-    r = depois_da_leitura(leitura, extras, regras, pasta, processos)
-    r['clima_fora_do_pixel'] = fora
-    return r
+
+    def roda():
+        leitura = p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep, partes_automáticas)
+        completos, fora = CL.completar(leitura['cadastro'], extras, pasta)
+        r = depois_da_leitura(leitura, completos, regras, pasta, processos)
+        r['clima_fora_do_pixel'] = fora
+        return r
+    return roda() if extras.get('parcela') is None else _uma_parcela(extras['parcela'], roda)

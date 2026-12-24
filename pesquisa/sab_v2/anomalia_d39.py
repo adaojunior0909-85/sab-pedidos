@@ -230,12 +230,13 @@ class _Rede:
             self.kr = KR._Rede(self.series_desvio, self.cad, self.dobras, self.variavel, cands, self.cov, self.regras)
         return self.kr
 
-    def prepara(self, processos):
+    def prepara(self, processos, usados=None):
         """A rede da krigagem, as regressões e os variogramas das dobras, antes de dividir as estações entre os processos."""
         grupos = sorted(set(self.grupo.tolist()))
         covs = {g: tuple(p['krigagem']['covariáveis']) for g, p in self.params.items()}
-        quais = [(frozenset([h]), covs[None]) for h in grupos]
-        quais += [(frozenset([h, g]), covs[g]) for h in grupos for g in grupos if g != h]
+        usados = grupos if usados is None else usados                               # [23/12/2026] pedacos_d39: só as dobras do pedaço
+        quais = [(frozenset([h]), covs[None]) for h in usados]
+        quais += [(frozenset([h, g]), covs[g]) for h in usados for g in grupos if g != h]
         self._krig(self.params[None]['krigagem']).prepara(quais, processos)
 
     def prepara_de_fora(self, grupos, modo, processos):
@@ -400,9 +401,13 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regr
         if escolha is not None:
             e = CV.escolha_dada(escolha, len(candidatos), grupos)
         elif len(candidatos) > 1:                                                       # VA-1, RC-1 e RB-1
+            quem = [i for i, st in enumerate(_REDE.ests) if not so_dentro or alvos is None or st in alvos]
             if any(c['interpolador'] == 'krigagem' for c in candidatos):
-                _REDE.prepara(processos)
-            e = CV.escolhe(CV._roda(_de_dentro, range(len(_REDE.ests)), processos), len(candidatos), grupos)
+                _REDE.prepara(processos, sorted({grupo[_REDE.ests[i]] for i in quem}))
+            dentro = CV._roda(_de_dentro, quem, processos)
+            if so_dentro and alvos is not None:
+                return {'dentro': {_REDE.ests[i]: x for i, x in zip(quem, dentro)}}
+            e = CV.escolhe(dentro, len(candidatos), grupos)
         if so_dentro:
             return e
         k_dobra = {**{g: 0 for g in grupos}, **{x['dobra']: x['candidato'] for x in e['escolhas']}}
