@@ -32,6 +32,7 @@
 | 8 | Ler a altitude do pixel (RP-1) e o BR-DWGD no Earth Engine, para a grade e o quadro final | "pode" dele; o Claude roda |
 | 9 | Aprovar a fase 1 pelo quadro final | ele |
 | 10 | Bucket: faturamento, bucket e alerta de orçamento (BK-G, nº 416), depois da aprovação; antes de subir arquivos, ele vê a estimativa das operações | ele, com passo a passo |
+| 10a | [24/12/2026, nº 426] Comparação SAB_V1 × SAB_V2 nas 16 bandas (seção D, item 3, do SAB_V2_DECISOES): por região, clima e década, sempre com o valor e a diferença, incluindo o escoamento total contra a vazão dos rios e a evapotranspiração real contra o balanço das bacias. O protocolo próprio é escrito antes de ver qualquer número do V2, portanto antes da grade diária e do quadro final (linhas 7 a 9), que já mostram 8 das 16 bandas; a comparação pronta vem antes do "pode gravar". O quadro final da fase 1 (linha 9) cobre só as 8 bandas da grade | protocolo e código: o Claude, com "pode"; ele vê o resultado antes do "pode gravar" |
 | 11 | Ensaio no SAB_SIM, conferências, auditoria profunda e, só então, o "pode gravar" | "pode" dele, um por ação |
 
 **Código que falta antes de gravar (o Claude, com "pode"; nada disto impede a primeira ida):**
@@ -43,6 +44,7 @@
 
 **Decisões dele em aberto, sem pressa agora:**
 - `rastro_pacotes` (item 19 do código único): apareceram 8 artefatos novos da coleta diária da previsão; o item parou, como ele mandou, e foi mostrado a ele;
+- [24/12/2026, nº 426] **PENDENTE, sem escolha:** a radiação solar acima da de céu claro na grade própria. Hoje a grade só conta os casos (`pesquisa/sab_v2/grade_d39.py`), e a regra dele de 30/11 pede o limite físico (`pesquisa/PLANO_SAB_V2.md`, "Regra: só limites físicos"). A contagem sem corte é a leitura do nº 343, confirmada no nº 377 como "decidido pela recomendação (rever)"; ela segue valendo até ele escolher. Pela regra 5, a escolha vem antes de ver resultado que ela afete;
 - antes de gravar: se as bandas saem vazias fora da máscara do Brasil (nº 415) e como tratar a tendência do vento no Sul (nº 407);
 - antes de abrir qualquer valor do D40: os cinco pontos da Emenda 1 (porosidade efetiva por textura; "local elegível"; a semente 20261212; a linha de controle do item 11; as métricas do veto da condutividade);
 - a definição do CSIL, nos PDFs do BR-DWGD (até lá, a coluna sai com aviso); a lista de estações do autor do BR-DWGD, só no Drive dele (nº 406);
@@ -189,6 +191,8 @@ Antes do passo 5, conferir a licença de cada fonte antes de guardar arquivo ent
 **Nota de 24/12/2026 (nº 424):** escrito a conferência da OP-6A (fecha o item dessa lista em "Código que falta antes de gravar"), com dados inventados.
 
 **Nota de 24/12/2026 (nº 425):** notas datadas no fim dos protocolos D39 e D44 sobre o código dos nº 422 a 424.
+
+**Nota de 24/12/2026 (nº 426):** a lista única ganhou a comparação SAB_V1 × SAB_V2 nas 16 bandas (linha 10a) e a pendência da radiação solar acima da de céu claro; notas em quatro linhas da tabela A2.
 
 **Nota de 24/12/2026 (nº 394): O QUE ESTÁ PENDENTE, ESPERANDO A ESCOLHA DELE.** Até 31/12/2026 (módulos da QV-4): a) autocorrelação da homogeneidade; b) teste mensal da precipitação nos meses secos; c) fim das 10 voltas da LA-3; k) mês todo errado por ×10 que o teste diário deixa incompleto; l) dia retirado pela AI-1 que some da leitura, e a confirmação das outras leituras do nº 354. Antes de ver dado real: d) a h) da mensagem dele de 24/12, m) avisos da AI-1 no quadro, n) um par da insolação que para a rodada. Antes da gravação do V2: i). Perto de 31/12: j) e o), D8 na main. Decisões: RX-1, QF-1, QF-2, QF-4; leituras dos nº 343, 349, 350, 358 e 383; hash da QV-4, depois de a, b e c; BK-G; RT-0. Ações dele: colar o Codigo.gs 2026.12.24 e dar o "pode" da troca do commit fixo no sab-motor. O texto de cada ponto está na entrada do nº 394 do SAB_V2_DECISOES. O nº 393 entrou em três commits (5cd3a6e, bdbbf2c e efc6f81).
 

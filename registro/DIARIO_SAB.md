@@ -856,6 +856,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código e teste | nº 424: a conferência da OP-6A |
 | ver git log | 92a12d63 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 425: notas nos protocolos D39 e D44 sobre o código dos nº 422 a 424 |
+| ver git log | 96758997 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 426: comparação V1 × V2 na lista única, pendência da radiação e quatro notas na tabela A2 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1286,6 +1288,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 423 | 24/12/2026 15h12 | "Pode escrever no validacoes-2 [...] (2) o arquivo com a contagem da mínima maior que a máxima [...]" (texto na entrada do nº 423) | nº 408 | código, teste e registro |
 | 424 | 24/12/2026 15h12 | "Pode escrever no validacoes-2 [...] (3) a conferência da OP-6A [...]" (texto na entrada do nº 424) | nº 401 | código, teste e registro |
 | 425 | 24/12/2026 15h29 | "Pode, só texto, num commit só no validacoes-2, com conferência no GitHub: acrescentar uma nota datada no fim do PROTOCOLO_D39_GRADE_PROPRIA.md e outra no fim do PROTOCOLO_D44_REGRA_DE_ACEITE.md, dizendo que o aviso do vento no Sul na montagem, o arquivo da contagem da temperatura mínima maior que a máxima e o código da conferência da OP-6A foram escritos, com o hash de cada commit, e que a contagem da montagem não inclui o que a grade própria já trocou (GRADE_CONTAGENS.csv). Com linha no topo do SAB_V2_DECISOES e no diário. Sem apagar nem mudar regra, sem fila, sem Earth Engine, nada na main. Não é o meu "pode gravar" do V2." | nº 407, 408, 401 | PROTOCOLO_D39 e D44, registro |
+| 426 | 24/12/2026 16h18 | "Pode, só texto, num commit só no validacoes-2, com revisão antes e conferência no GitHub, estes itens pela exceção da regra 9: (1) na lista única do topo do CONTINUAR_AQUI (nº 418), antes do ensaio e do "pode gravar", escrever por extenso a conferência que a seção D, item 3, do SAB_V2_DECISOES já pede: a comparação SAB_V1 × SAB_V2 nas 16 bandas, por região, clima e década, com o valor e a diferença, incluindo o escoamento total contra a vazão dos rios e a evapotranspiração real contra o balanço das bacias, com protocolo próprio antes de ver qualquer número do V2; (2) registrar como PENDENTE, sem escolher, a radiação solar acima da de céu claro na grade própria: hoje ela só é contada, e a regra de 30/11 pede o limite; (3) pôr nota datada nas linhas da tabela A2 da F2w, do X7reg, do vento do Nordeste × 0,825 e da evapotranspiração de referência × 0,928 e × 0,923, dizendo que não entram na primeira gravação (1961–2025), sem apagar nada; (4) linha no topo do SAB_V2_DECISOES e no diário. Sem mudar regra nem código, sem fila, sem Earth Engine, nada na main. Não é o meu "pode gravar" do V2." | seção D, item 3; tabela A2 | CONTINUAR_AQUI, SAB_V2_DECISOES, diário |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
