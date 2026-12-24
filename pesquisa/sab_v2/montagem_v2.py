@@ -28,7 +28,7 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
   ⚠ a fonte de cada dia e a versão vêm de quem chama (fonte_do_dia, versao); esta função só confere a fonte na lista do
     D37 l.176. A versão e o system:time_start não estão decididos.
   ⚠ a forma da grade vem de quem chama (452 × 391 na gravação, Emenda da resolução, l.327-328); o teste usa 2 × 3.
-  ⚠ não grava no Earth Engine nem cria arquivo: o adaptador do Earth Engine, a gravação, a cópia BK-2 e apagar as
+  ⚠ não grava no Earth Engine [e, desde 24/12/2026, só cria o CSV das contagens, abaixo]: o adaptador do Earth Engine, a gravação, a cópia BK-2 e apagar as
     diárias têm "pode" próprio.
 [24/12/2026] Mínima maior que a máxima (item 9 do código único do responsável, 24/12/2026 11:49:25 UTC): as duas trocam de lugar,
 com contagem, quando ao menos uma das duas vier da grade própria; onde as duas forem do BR-DWGD, fica como está, só com
@@ -38,9 +38,16 @@ montagem para. O déficit de pressão de vapor e a evapotranspiração de refer�
 velocidade do vento a 2 m do BR-DWGD; com True, a imagem mensal leva a propriedade aviso_u2 = AVISO_DO_SUL.
   ⚠ leituras declaradas: o aviso vai em todos os meses, porque fala de degraus da série inteira; vai na mensal, e não na diária;
     quem sabe de que fonte veio o vento no Sul é quem chama (o quadro final), e esta função não confere isso.
+[24/12/2026] A contagem da mínima maior que a máxima fica num arquivo (`caminho_contagens`, obrigatório), uma linha por mês; montar o
+mesmo mês de novo troca a linha, sem somar. O arquivo é o único que esta função grava.
+  ⚠ a % é sobre os pixels-dia com as duas temperaturas do ar; a contagem só é escrita se o mês montar.
+  ⚠ não conta o que a grade própria já trocou antes da montagem (grade_d39): isso está no GRADE_CONTAGENS.csv, e os dois são mostrados juntos;
+  ⚠ um arquivo por processo: dois processos escrevendo no mesmo CSV perdem linhas.
 Biblioteca padrão e numpy. Sem Earth Engine, sem rede, sem gravar nada no Earth Engine. As funções não mudam a entrada.
 """
 import calendar
+import csv
+import os
 from datetime import date
 
 import numpy as np
@@ -54,6 +61,7 @@ __all__ = ['ErroMontagem', 'BANDAS_GRADE', 'BANDAS_ERA5', 'codificar_dia', 'mont
 ANO_INICIAL, ANO_FINAL = 1961, 2025
 BANDAS_GRADE = ('pr', 'tasmax', 'tasmin', 'hurs', 'u2', 'rsds', 'vpd', 'eto')
 BANDAS_ERA5 = tuple(c for c in TABELA if c not in BANDAS_GRADE)
+COLUNAS_CONTAGEM = ('ano', 'mês', 'pixels_dia', 'trocados', 'trocados_%', 'do_BR_DWGD', 'do_BR_DWGD_%')
 
 
 class ErroMontagem(Exception):
@@ -114,9 +122,8 @@ def _minima_maior(g, d, propria, contagens):
         invertida = n > x
     if not invertida.any():
         return g
-    if propria is None or contagens is None:
-        raise ErroMontagem(f'{d}: {int(invertida.sum())} pixel(s) com a mínima maior que a máxima, sem a fonte de cada pixel '
-                           '(propria) ou sem onde contar (contagens)')
+    if propria is None:
+        raise ErroMontagem(f'{d}: {int(invertida.sum())} pixel(s) com a mínima maior que a máxima, sem a fonte de cada pixel (propria)')
     de = propria(d)
     nossa = np.asarray(de['tasmax'], bool) | np.asarray(de['tasmin'], bool)
     if nossa.shape != x.shape:
@@ -128,16 +135,40 @@ def _minima_maior(g, d, propria, contagens):
     return {**g, 'tasmax': np.where(troca, n, x), 'tasmin': np.where(troca, x, n)}
 
 
+def _guarda_contagem(caminho, ano, mes, pixels_dia, do_mes):
+    """Grava (ou troca) a linha do mês no CSV das contagens, com o valor e a % dos pixels-dia com as duas temperaturas."""
+    linhas = {}
+    if os.path.exists(caminho):
+        with open(caminho, encoding='utf-8', newline='') as f:
+            leitor = csv.DictReader(f)
+            if tuple(leitor.fieldnames or ()) != COLUNAS_CONTAGEM:
+                raise ErroMontagem(f'contagens: {caminho} existe e não é o arquivo das contagens; não escrevo por cima')
+            linhas = {(int(x['ano']), int(x['mês'])): x for x in leitor}
+    x = {'ano': ano, 'mês': mes, 'pixels_dia': pixels_dia}
+    for coluna, nome in (('trocados', 'mínima_maior_que_a_máxima_trocadas'), ('do_BR_DWGD', 'mínima_maior_que_a_máxima_do_BR_DWGD')):
+        n = do_mes.get(nome, 0)
+        x[coluna], x[f'{coluna}_%'] = n, f'{100 * n / pixels_dia:.4f}' if pixels_dia else ''
+    linhas[(ano, mes)] = x
+    with open(f'{caminho}.parcial', 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, COLUNAS_CONTAGEM, lineterminator='\n')
+        w.writeheader()
+        w.writerows(linhas[k] for k in sorted(linhas))
+    os.replace(f'{caminho}.parcial', caminho)
+
+
 def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminho_pendentes, forma, propria=None, contagens=None,
-               u2_do_brdwgd_no_sul=None):
+               u2_do_brdwgd_no_sul=None, caminho_contagens=None):
     """campos_grade(data) → as 8 bandas da grade; campos_era5(data) → as 8 do ERA5-Land calibrado; fonte_do_dia(data)
     → valor do D37 l.176. Devolve a Imagem mensal SAB_V2_AAAA_MM, juntada por juntar_mes_v2.juntar_mes.
     propria(data) → {'tasmax', 'tasmin'}: bool, True onde o pixel é da grade própria e False onde é do BR-DWGD; `contagens` é um
-    dicionário de quem chama, que recebe as contagens da mínima maior que a máxima. `u2_do_brdwgd_no_sul`: True ou False."""
+    dicionário de quem chama, que recebe as contagens da mínima maior que a máxima. `u2_do_brdwgd_no_sul`: True ou False.
+    `caminho_contagens` (obrigatório): o CSV que guarda, numa linha por mês, a contagem da mínima maior que a máxima."""
     _confere_ano(ano)
     if not isinstance(u2_do_brdwgd_no_sul, bool):
         raise ErroMontagem(f'u2_do_brdwgd_no_sul: diga True ou False, veio {u2_do_brdwgd_no_sul!r} (decide o aviso do vento no Sul, nº 407)')
-    diarias = []
+    if caminho_contagens is None:
+        raise ErroMontagem('caminho_contagens: diga o arquivo que guarda a contagem da mínima maior que a máxima (nº 408)')
+    diarias, do_mes, pixels_dia = [], {}, 0
     for dia in range(1, calendar.monthrange(ano, mes)[1] + 1):
         d = date(ano, mes, dia)
         g, e = dict(campos_grade(d)), dict(campos_era5(d))
@@ -145,12 +176,17 @@ def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminh
             raise ErroMontagem(f'{d}: a fonte da grade deu {sorted(g)}, esperado {sorted(BANDAS_GRADE)}')
         if set(e) != set(BANDAS_ERA5):
             raise ErroMontagem(f'{d}: a fonte do ERA5-Land deu {sorted(e)}, esperado {sorted(BANDAS_ERA5)}')
-        g = _minima_maior(g, d, propria, contagens)
+        pixels_dia += int((~np.isnan(np.asarray(g['tasmax'], float)) & ~np.isnan(np.asarray(g['tasmin'], float))).sum())
+        g = _minima_maior(g, d, propria, do_mes)
         diarias.append(codificar_dia({**g, **e}, d, fonte_do_dia(d), versao, forma))
     try:
         mensal = juntar_mes(diarias, ano, mes, caminho_pendentes)
     except ErroJuntar as ex:
         raise ErroMontagem(f'{ano:04d}-{mes:02d}: {ex}') from None
+    _guarda_contagem(caminho_contagens, ano, mes, pixels_dia, do_mes)
+    if contagens is not None:
+        for nome, n in do_mes.items():
+            contagens[nome] = contagens.get(nome, 0) + n
     if u2_do_brdwgd_no_sul:
         mensal.props['aviso_u2'] = AVISO_DO_SUL
     return mensal

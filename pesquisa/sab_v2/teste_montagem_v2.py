@@ -22,6 +22,7 @@
 # [21/12/2026, nota datada] +inf e −inf acrescentados ao MO-2 depois da revisão do decisor-sab (1 ❌: o infinito virava
 # ausente sem parar a montagem), ANTES da correção do código; e a frase do arredondamento acima corrigida.
 import copy
+import csv
 import functools
 import math
 import os
@@ -127,7 +128,8 @@ def mo3(M, D):
         open(pend, 'w').close()
         troca = lambda nomes: (lambda d_: campos(nomes, d_))        # noqa: E731
         levanta(M.montar_mes, 2001, 2, troca(GRADE[:-1] + ('sm05',)), troca(ERA5), lambda d_: 'definitiva', 'v2.0',
-                pend, FORMA, contem='grade', u2_do_brdwgd_no_sul=False)
+                pend, FORMA, contem='grade', u2_do_brdwgd_no_sul=False,
+                caminho_contagens=os.path.join(raiz, 'c.csv'))
     finally:
         shutil.rmtree(raiz)
 
@@ -140,7 +142,8 @@ def mo4(M, D):
         with open(pend, 'w') as f:
             f.write('pr,-10.05,-50.05\n')
         img = M.montar_mes(2001, 2, lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_),
-                           lambda d_: 'definitiva', 'v2.0', pend, FORMA, u2_do_brdwgd_no_sul=False)
+                           lambda d_: 'definitiva', 'v2.0', pend, FORMA, u2_do_brdwgd_no_sul=False,
+                           caminho_contagens=os.path.join(raiz, 'c.csv'))
         assert 'aviso_u2' not in img.props, img.props
         assert img.id == 'SAB_V2_2001_02' and len(img.bandas) == 28 * 16, (img.id, len(img.bandas))
         assert img.props['fonte_20010214'] == 'definitiva' and img.props['versao_20010228'] == 'v2.0', img.props
@@ -157,7 +160,8 @@ def mo4(M, D):
 def mo5(M, D):
     for ano in (2026, 1960):
         levanta(M.montar_mes, ano, 1, lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_),
-                lambda d_: 'definitiva', 'v2.0', 'PONTOS_PENDENTES_%d.csv' % ano, FORMA, contem='1961', u2_do_brdwgd_no_sul=False)
+                lambda d_: 'definitiva', 'v2.0', 'PONTOS_PENDENTES_%d.csv' % ano, FORMA, contem='1961', u2_do_brdwgd_no_sul=False,
+                caminho_contagens='c.csv')
     levanta(M.codificar_dia, {**campos(GRADE, date(2026, 1, 1)), **campos(ERA5, date(2026, 1, 1))}, date(2026, 1, 1),
             'definitiva', 'v2.0', FORMA, contem='1961')
 
@@ -195,7 +199,7 @@ def mo7(M, D):
         pend = os.path.join(raiz, 'PONTOS_PENDENTES_2001.csv')
         open(pend, 'w').close()
         resto = (lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA)
-        M.montar_mes = functools.partial(montar, u2_do_brdwgd_no_sul=False)
+        M.montar_mes = functools.partial(montar, u2_do_brdwgd_no_sul=False, caminho_contagens=os.path.join(raiz, 'c.csv'))
         conta = {}
         img = D.decodificar(M.montar_mes(2001, 2, grade, *resto, propria=propria, contagens=conta))
         x, n = (np.ma.getdata(img.bandas[f'{v}_20010214'][1]) for v in ('tasmax', 'tasmin'))
@@ -204,12 +208,6 @@ def mo7(M, D):
         assert abs(x[0, 2] - 10) < 0.01 and abs(n[0, 2] - 15) < 0.01, 'as duas do BR-DWGD mudaram'
         assert conta == {'mínima_maior_que_a_máxima_trocadas': 3, 'mínima_maior_que_a_máxima_do_BR_DWGD': 1}, conta
         levanta(M.montar_mes, 2001, 2, grade, *resto, contem='mínima')
-        try:
-            M.montar_mes(2001, 2, grade, *resto, propria=propria)
-        except M.ErroMontagem as e:
-            assert 'contagens' in str(e), e
-        else:
-            raise AssertionError('trocou sem ter onde contar')
     finally:
         M.montar_mes = montar
         shutil.rmtree(raiz)
@@ -224,14 +222,63 @@ def mo8(M, D):
         pend = os.path.join(raiz, 'PONTOS_PENDENTES_2001.csv')
         open(pend, 'w').close()
         resto = (lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA)
-        sim = M.montar_mes(2001, 2, *resto, u2_do_brdwgd_no_sul=True)
-        nao = M.montar_mes(2001, 2, *resto, u2_do_brdwgd_no_sul=False)
+        monta = functools.partial(M.montar_mes, caminho_contagens=os.path.join(raiz, 'c.csv'))
+        sim = monta(2001, 2, *resto, u2_do_brdwgd_no_sul=True)
+        nao = monta(2001, 2, *resto, u2_do_brdwgd_no_sul=False)
         assert sim.props['aviso_u2'] == AVISO_DO_SUL and 'aviso_u2' not in nao.props
         assert D.decodificar(sim).props['aviso_u2'] == AVISO_DO_SUL, 'o aviso se perde na decodificação'
         assert {k: v for k, v in sim.props.items() if k != 'aviso_u2'} == nao.props
         for x in (None, 1, 'sim'):
-            levanta(M.montar_mes, 2001, 2, *resto, u2_do_brdwgd_no_sul=x, contem='u2_do_brdwgd_no_sul')
-        levanta(M.montar_mes, 2001, 2, *resto, contem='u2_do_brdwgd_no_sul')
+            levanta(monta, 2001, 2, *resto, u2_do_brdwgd_no_sul=x, contem='u2_do_brdwgd_no_sul')
+        levanta(monta, 2001, 2, *resto, contem='u2_do_brdwgd_no_sul')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('MO-9', '[24/12/2026] a contagem da mínima maior que a máxima fica num arquivo, uma linha por mês, com valor e %')
+def mo9(M, D):
+    def grade(d_):
+        c = campos(GRADE, d_)
+        if d_.day == 14:
+            c['tasmax'][1, :2], c['tasmin'][1, :2] = 10.0, 15.0             # 2 trocados (próprios)
+            c['tasmax'][0, 1], c['tasmin'][0, 1] = 10.0, 15.0               # 1 do BR-DWGD
+        return c
+
+    def propria(d_):
+        x = np.zeros(FORMA, bool)
+        x[1, :2] = True
+        return {'tasmax': x, 'tasmin': x}
+    raiz = tempfile.mkdtemp()
+    try:
+        cam = os.path.join(raiz, 'CONTAGEM_MINIMA_MAIOR.csv')
+        def monta(ano, mes, g, **kw):
+            pend = os.path.join(raiz, f'PONTOS_PENDENTES_{ano}.csv')
+            open(pend, 'w').close()
+            return M.montar_mes(ano, mes, g, lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA,
+                                u2_do_brdwgd_no_sul=False, **kw)
+
+        def linhas():
+            with open(cam, encoding='utf-8', newline='') as f:
+                return list(csv.DictReader(f))
+        monta(2001, 3, lambda d_: campos(GRADE, d_), caminho_contagens=cam)
+        monta(2001, 2, grade, propria=propria, contagens={}, caminho_contagens=cam)
+        L = linhas()
+        assert [(x['ano'], x['mês']) for x in L] == [('2001', '2'), ('2001', '3')], L
+        x = L[0]
+        assert x['pixels_dia'] == str(28 * 5) and x['trocados'] == '2' and x['do_BR_DWGD'] == '1', x        # (0,0) sem dado
+        assert x['trocados_%'] == f'{200 / 140:.4f}' and x['do_BR_DWGD_%'] == f'{100 / 140:.4f}', x
+        assert L[1]['trocados'] == '0' and L[1]['do_BR_DWGD'] == '0', L[1]
+        monta(2001, 2, grade, propria=propria, contagens={}, caminho_contagens=cam)     # o mesmo mês de novo não soma nem repete
+        assert linhas() == L, linhas()
+        conta = {}
+        monta(2001, 2, grade, propria=propria, contagens=conta, caminho_contagens=cam)   # o dicionário de quem chama segue somando
+        assert linhas() == L and conta['mínima_maior_que_a_máxima_trocadas'] == 2, conta
+        levanta(monta, 2001, 3, lambda d_: campos(GRADE, d_), contem='caminho_contagens')
+        monta(2001, 4, grade, propria=propria, caminho_contagens=cam)                    # com o arquivo, não precisa de dicionário
+        assert linhas()[2]['trocados'] == '2', linhas()
+        open(cam, 'w').write('outra coisa\n1\n')
+        levanta(monta, 2001, 3, lambda d_: campos(GRADE, d_), caminho_contagens=cam, contem='contagens')
+        assert open(cam).read() == 'outra coisa\n1\n', 'estragou um arquivo que não é dele'
     finally:
         shutil.rmtree(raiz)
 
