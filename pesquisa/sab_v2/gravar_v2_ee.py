@@ -59,6 +59,7 @@ import uuid
 import numpy as np
 
 from apagar_diarias_ee import ErroApagar, _diferenca, _maximo_zero
+from brdwgd_d39 import AVISO_DO_SUL
 from decodificacao_v2 import CODIFICACAO, TABELA, ErroDecodificacao, _confere
 from juntar_mes_ee import COLECAO, PROJETO, _ms, _tipo_ee, caminho_backup, caminho_mensal
 from juntar_mes_v2 import ErroJuntar
@@ -161,6 +162,8 @@ def _confere_mensal(img):
         raise ErroGravar(f'{img.id}: bandas diferentes de dia a dia e, em cada dia, a ordem da TABELA')
     esperadas = {'codificacao', 'sha256_pendentes'} | {f'{q}_{c}' for q in ('escala', 'desloc', 'units') for c in TABELA} \
         | {f'{q}_{d}' for q in ('fonte', 'versao') for d in dias}
+    if img.props.get('aviso_u2') == AVISO_DO_SUL:                       # nº 407: opcional, e só com este texto
+        esperadas |= {'aviso_u2'}
     if set(img.props) != esperadas or img.props['codificacao'] != CODIFICACAO:
         raise ErroGravar(f'{img.id}: propriedades diferentes das decididas: {sorted(set(img.props) ^ esperadas)[:5]}')
     if any(img.props[f'fonte_{d}'] != 'definitiva' for d in dias) or not _SHA.match(str(img.props['sha256_pendentes'])):

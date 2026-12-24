@@ -35,7 +35,7 @@
 | 11 | Ensaio no SAB_SIM, conferências, auditoria profunda e, só então, o "pode gravar" | "pode" dele, um por ação |
 
 **Código que falta antes de gravar (o Claude, com "pode"; nada disto impede a primeira ida):**
-- levar o aviso dos degraus do vento no Sul à montagem do mês (nº 407);
+- ~~levar o aviso dos degraus do vento no Sul à montagem do mês (nº 407)~~ **FEITO, nº 422**;
 - guardar num arquivo a contagem da temperatura mínima do ar maior que a máxima na montagem final (nº 408); ele vê essa contagem antes do "pode gravar";
 - a conferência da OP-6A, que guarda o hash usado (nº 401);
 - mostrar a ele, antes do "pode gravar", quantos pixels do SAB_V1 ficam sem a grade própria (nº 369 e 390);
@@ -181,6 +181,8 @@ Antes do passo 5, conferir a licença de cada fonte antes de guardar arquivo ent
 **Nota de 24/12/2026 (nº 420):** a malha de estados do IBGE chegou antes da primeira ida; a região do pixel sai dela (RX-1). Fecha a linha 2 da lista do topo; segue a 3 (primeira ida), com "pode" próprio.
 
 **Nota de 24/12/2026 (nº 421):** disparada a primeira ida da fase 1 (ida "cadastro"), com o PEDIDO.json. As outras idas pedem "pode" próprio. A linha 3 da lista do topo está em andamento.
+
+**Nota de 24/12/2026 (nº 422):** escrito o aviso do vento no Sul na montagem do mês (fecha o item dessa lista em "Código que falta antes de gravar"), com dados inventados.
 
 **Nota de 24/12/2026 (nº 394): O QUE ESTÁ PENDENTE, ESPERANDO A ESCOLHA DELE.** Até 31/12/2026 (módulos da QV-4): a) autocorrelação da homogeneidade; b) teste mensal da precipitação nos meses secos; c) fim das 10 voltas da LA-3; k) mês todo errado por ×10 que o teste diário deixa incompleto; l) dia retirado pela AI-1 que some da leitura, e a confirmação das outras leituras do nº 354. Antes de ver dado real: d) a h) da mensagem dele de 24/12, m) avisos da AI-1 no quadro, n) um par da insolação que para a rodada. Antes da gravação do V2: i). Perto de 31/12: j) e o), D8 na main. Decisões: RX-1, QF-1, QF-2, QF-4; leituras dos nº 343, 349, 350, 358 e 383; hash da QV-4, depois de a, b e c; BK-G; RT-0. Ações dele: colar o Codigo.gs 2026.12.24 e dar o "pode" da troca do commit fixo no sab-motor. O texto de cada ponto está na entrada do nº 394 do SAB_V2_DECISOES. O nº 393 entrou em três commits (5cd3a6e, bdbbf2c e efc6f81).
 

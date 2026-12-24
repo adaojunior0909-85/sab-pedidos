@@ -12,7 +12,7 @@ Regras (PROTOCOLO_D39_GRADE_PROPRIA.md, notas de 22 e 23/12/2026):
     correção do D10 §7, depois da conferência; os 2 do §4.3 ficam sem correção;
     [24/12/2026, item 8 do código único] No Sul, o vento fica como o autor publica, na comparação, na evapotranspiração de referência e na entrega,
     com o aviso dos degraus de 1969 e de 2006; a versão com os 2 ajustes sai em 'leitura', só para mostrar ao lado. O do Centro-Oeste fica.
-    ⚠ A montagem ainda não leva o AVISO_DO_SUL à entrega: fazer antes de gravar o V2;
+    [24/12/2026] A montagem leva o AVISO_DO_SUL à imagem mensal (montagem_v2, propriedade aviso_u2);
   - ET-1: a evapotranspiração de referência é recalculada pela FAO-56, com a mesma equação da grade própria (grade_d39.derivadas), das
     variáveis do BR-DWGD naquele pixel e dia, com o vento que é entregue.
 

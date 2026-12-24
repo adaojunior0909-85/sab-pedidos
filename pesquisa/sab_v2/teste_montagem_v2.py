@@ -22,6 +22,7 @@
 # [21/12/2026, nota datada] +inf e −inf acrescentados ao MO-2 depois da revisão do decisor-sab (1 ❌: o infinito virava
 # ausente sem parar a montagem), ANTES da correção do código; e a frase do arredondamento acima corrigida.
 import copy
+import functools
 import math
 import os
 import shutil
@@ -62,10 +63,10 @@ def caso(ident, pontos):
     return deco
 
 
-def levanta(fn, *a, contem=''):
+def levanta(fn, *a, contem='', **kw):
     import montagem_v2 as M
     try:
-        fn(*a)
+        fn(*a, **kw)
     except M.ErroMontagem as e:
         assert contem in str(e), f'mensagem sem {contem!r}: {e}'
         return
@@ -126,7 +127,7 @@ def mo3(M, D):
         open(pend, 'w').close()
         troca = lambda nomes: (lambda d_: campos(nomes, d_))        # noqa: E731
         levanta(M.montar_mes, 2001, 2, troca(GRADE[:-1] + ('sm05',)), troca(ERA5), lambda d_: 'definitiva', 'v2.0',
-                pend, FORMA, contem='grade')
+                pend, FORMA, contem='grade', u2_do_brdwgd_no_sul=False)
     finally:
         shutil.rmtree(raiz)
 
@@ -139,7 +140,8 @@ def mo4(M, D):
         with open(pend, 'w') as f:
             f.write('pr,-10.05,-50.05\n')
         img = M.montar_mes(2001, 2, lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_),
-                           lambda d_: 'definitiva', 'v2.0', pend, FORMA)
+                           lambda d_: 'definitiva', 'v2.0', pend, FORMA, u2_do_brdwgd_no_sul=False)
+        assert 'aviso_u2' not in img.props, img.props
         assert img.id == 'SAB_V2_2001_02' and len(img.bandas) == 28 * 16, (img.id, len(img.bandas))
         assert img.props['fonte_20010214'] == 'definitiva' and img.props['versao_20010228'] == 'v2.0', img.props
         dec = D.decodificar(img)
@@ -155,7 +157,7 @@ def mo4(M, D):
 def mo5(M, D):
     for ano in (2026, 1960):
         levanta(M.montar_mes, ano, 1, lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_),
-                lambda d_: 'definitiva', 'v2.0', 'PONTOS_PENDENTES_%d.csv' % ano, FORMA, contem='1961')
+                lambda d_: 'definitiva', 'v2.0', 'PONTOS_PENDENTES_%d.csv' % ano, FORMA, contem='1961', u2_do_brdwgd_no_sul=False)
     levanta(M.codificar_dia, {**campos(GRADE, date(2026, 1, 1)), **campos(ERA5, date(2026, 1, 1))}, date(2026, 1, 1),
             'definitiva', 'v2.0', FORMA, contem='1961')
 
@@ -188,10 +190,12 @@ def mo7(M, D):
         x[0, 1] = n[1, 0] = x[1, 1] = n[1, 1] = True
         return {'tasmax': x, 'tasmin': n}
     raiz = tempfile.mkdtemp()
+    montar = M.montar_mes
     try:
         pend = os.path.join(raiz, 'PONTOS_PENDENTES_2001.csv')
         open(pend, 'w').close()
         resto = (lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA)
+        M.montar_mes = functools.partial(montar, u2_do_brdwgd_no_sul=False)
         conta = {}
         img = D.decodificar(M.montar_mes(2001, 2, grade, *resto, propria=propria, contagens=conta))
         x, n = (np.ma.getdata(img.bandas[f'{v}_20010214'][1]) for v in ('tasmax', 'tasmin'))
@@ -206,6 +210,28 @@ def mo7(M, D):
             assert 'contagens' in str(e), e
         else:
             raise AssertionError('trocou sem ter onde contar')
+    finally:
+        M.montar_mes = montar
+        shutil.rmtree(raiz)
+
+
+@caso('MO-8', '[24/12/2026] item 8 do código único: com o vento do BR-DWGD no Sul, a mensal leva o aviso dos degraus; '
+              'sem ele, não leva; sem dizer, a montagem para')
+def mo8(M, D):
+    from brdwgd_d39 import AVISO_DO_SUL
+    raiz = tempfile.mkdtemp()
+    try:
+        pend = os.path.join(raiz, 'PONTOS_PENDENTES_2001.csv')
+        open(pend, 'w').close()
+        resto = (lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA)
+        sim = M.montar_mes(2001, 2, *resto, u2_do_brdwgd_no_sul=True)
+        nao = M.montar_mes(2001, 2, *resto, u2_do_brdwgd_no_sul=False)
+        assert sim.props['aviso_u2'] == AVISO_DO_SUL and 'aviso_u2' not in nao.props
+        assert D.decodificar(sim).props['aviso_u2'] == AVISO_DO_SUL, 'o aviso se perde na decodificação'
+        assert {k: v for k, v in sim.props.items() if k != 'aviso_u2'} == nao.props
+        for x in (None, 1, 'sim'):
+            levanta(M.montar_mes, 2001, 2, *resto, u2_do_brdwgd_no_sul=x, contem='u2_do_brdwgd_no_sul')
+        levanta(M.montar_mes, 2001, 2, *resto, contem='u2_do_brdwgd_no_sul')
     finally:
         shutil.rmtree(raiz)
 
