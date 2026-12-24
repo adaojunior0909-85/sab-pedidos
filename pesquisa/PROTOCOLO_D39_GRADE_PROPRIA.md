@@ -1779,3 +1779,16 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - **Código e teste (escrito antes, só com dados inventados):** `grade_d39.py` e `montagem_v2.py`; `teste_grade_d39.py`, `teste_montagem_v2.py` e `teste_gravar_v2_ee.py`; no `teste_gradiente_d39.py`, só o dado inventado mudou (a mínima estava acima da máxima).
 
 **Não muda:** as linhas acima desta nota, salvo o ponto do nº 343 que ela diz, os outros testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 24/12/2026: teste da mudança de método em 1981, sem o ciclo do ano
+**Autorização do responsável:** o código único dele de 24/12/2026, 11:49:25 UTC (08h49 de Brasília), item 10: "Teste da quebra de 1981 (nº 350): tirar o ciclo do ano, como na homogeneidade."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado com dado real foi visto.
+
+- **O que muda na SH-1:** em cada estação, a série mensal do logaritmo da razão entre a precipitação prevista e a medida perde a média de cada mês do calendário antes dos testes de Pettitt e SNHT, como na homogeneidade (item 9).
+- **Como é contada:** a média sai só dos meses que a SH-1 usa, e separada para cada uma das duas contas, a (com o satélite desde 1981) e a b (sem ele).
+- **O que substitui:** no nº 350, a leitura "a série entra sem tirar a média de cada mês do calendário". O resto da SH-1 fica igual: os meses usados, o mínimo de 72 meses de cada lado, a janela de 12 meses, o teste de McNemar e a regra de entrada.
+- **Efeito:** um erro que se repete todo ano na mesma época deixa de esconder um degrau em 1981. O teste mostra que, com um ciclo forte igual nas duas contas, o resultado é o mesmo que sem ciclo.
+- **Código e teste (escrito antes, só com dados inventados):** `satelite_hom_d39.py` e `teste_satelite_hom_d39.py`.
+
+**Não muda:** as linhas acima desta nota, salvo a leitura do nº 350 que ela diz, os outros testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.

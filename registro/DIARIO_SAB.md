@@ -822,6 +822,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 407: vento do BR-DWGD no Sul como o autor publica (item 8 do código único) |
 | ver git log | feeea26 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 408: mínima maior que a máxima trocadas de lugar, com contagem (item 9 do código único) |
+| ver git log | 63a35d1 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 409: teste da quebra de 1981 sem o ciclo do ano (item 10 do código único) |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1235,6 +1237,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 406 | 24/12/2026 08h49 | "7. g) Três leituras a mais no quadro, sem mudar quem decide: a referência sem a estação contra a grade própria; aviso onde só a rede guardada dá veto; e a porce [...]" (texto na entrada do nº 406) | letra g) | nota datada, quadro_d39.py, programa_fase1_d39.py, teste e registro |
 | 407 | 24/12/2026 08h49 | "8. h) Velocidade do vento a 2 m do BR-DWGD no Sul: usar como o autor publica, na comparação, na evapotranspiração de referência e na entrega, com aviso dos degr [...]" (texto na entrada do nº 407) | letra h) | nota datada, brdwgd_d39.py, quadro_d39.py, testes e registro |
 | 408 | 24/12/2026 08h49 | "9. Temperatura mínima maior que a máxima (nº 343): trocar as duas de lugar, com contagem, na grade própria e na montagem, quando ao menos uma das duas vier da g [...]" (texto na entrada do nº 408) | nº 343 | nota datada, grade_d39.py, montagem_v2.py, testes e registro |
+| 409 | 24/12/2026 08h49 | "10. Teste da quebra de 1981 (nº 350): tirar o ciclo do ano, como na homogeneidade. [...]" (texto na entrada do nº 409) | nº 350 | nota datada, satelite_hom_d39.py, teste e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

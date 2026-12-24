@@ -22,8 +22,9 @@ Leituras declaradas (⚠), "decidido pela recomendação" (exceção de 23/12), 
   (1) os testes são os do item 9 como o qc_d39 os roda (qc_d39._quebras, com a semente do regras); a data da quebra é o primeiro
       mês com valor a partir da data média;
   (2) entre os meses usados, "sem 0 mm" tira o mês em que a medida ou uma das duas previsões é 0 (ou sem valor);
-  (3) a série do ln da razão entra no teste como o texto a define, sem tirar a média de cada mês do calendário (o item 9 do
-      qc_d39 a tira nas séries dele).
+  (3) [24/12/2026] substituída por decisão do responsável (item 10 do código único): a série do ln da razão perde o ciclo do
+      ano antes dos testes, como no item 9 do qc_d39: sai a média de cada mês do calendário, contada só nos meses usados e em
+      cada uma das duas contas. Antes, a série entrava sem tirar essa média.
 ⚠ Fica para o código do concorrente com satélite (ainda sem código): o que o método com CHIRPS faz em 01/01/1981 (sem CHIRPS
 pela JD-1) e nos dias sem o produto; a escolha do "método sem satélite" (4-A ou referência) e o total mensal das previsões.
 Só numpy e módulos do D39. Não lê arquivo, não grava nada; a entrada não muda.
@@ -39,6 +40,15 @@ ALFA_MCNEMAR = 0.05                                                          # S
 def quebras(serie, regras, cache=None):
     """Os meses das quebras do item 9 numa série {mês: valor}."""
     return QC._quebras(serie, regras['homogeneidade'], regras['semente'], {} if cache is None else cache)
+
+
+def sem_ciclo(serie):
+    """A série {mês: valor} menos a média de cada mês do calendário (o mesmo cálculo da serie_ref do qc_d39)."""
+    por_mes = {}
+    for t, x in serie.items():
+        por_mes.setdefault(t % 12, []).append(x)
+    media = {m: sum(xs) / len(xs) for m, xs in por_mes.items()}
+    return {t: x - media[t % 12] for t, x in serie.items()}
 
 
 def quebra_em_1981(meses, regras):
@@ -76,7 +86,7 @@ def decide(medida, prevista_a, prevista_b, vz1, cadastro, regras):
         if sum(t < JANEIRO_1981 for t in meses) < mínimo or sum(t >= JANEIRO_1981 for t in meses) < mínimo:
             continue
         testadas += 1
-        qa, qb = (quebra_em_1981(quebras({t: math.log(p[t] / med[t]) for t in meses}, regras, cache), regras)
+        qa, qb = (quebra_em_1981(quebras(sem_ciclo({t: math.log(p[t] / med[t]) for t in meses}), regras, cache), regras)
                   for p in (a, b))
         só_a += qa and not qb
         só_b += qb and not qa

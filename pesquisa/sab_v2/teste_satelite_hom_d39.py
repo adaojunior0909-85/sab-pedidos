@@ -73,6 +73,25 @@ def t_quebra():
             and SH.quebra_em_1981([m(1980, 1)], RG) and not SH.quebra_em_1981([m(1982, 2), m(1979, 12)], RG))
 
 
+def t_ciclo():
+    # [24/12/2026] item 10 do código único: a série perde a média de cada mês do calendário, como na homogeneidade
+    rng = np.random.default_rng(3)
+    ciclo = {k: 0.9 * math.sin(2 * math.pi * k / 12) for k in range(12)}
+    y = {t: float(rng.normal(0, 0.1)) for t in MESES if t % 5}                            # com furos
+    limpa = SH.sem_ciclo(y)
+    confere('os mesmos meses', set(limpa) == set(y))
+    confere('média zero em cada mês do calendário', all(abs(sum(v for t, v in limpa.items() if t % 12 == k)) < 1e-9 for k in range(12)))
+    com = SH.sem_ciclo({t: v + ciclo[t % 12] for t, v in y.items()})
+    confere('o ciclo some por inteiro', all(abs(com[t] - limpa[t]) < 1e-9 for t in y))
+    confere('a entrada não muda', abs(sum(y.values()) - sum(limpa.values())) > 1e-9)
+    # com um ciclo forte na previsão (igual em (a) e (b)), o resultado é o mesmo que sem ele
+    med, a, b, cad = monta(8, 4, degrau=0.25)
+    sem = SH.decide(med, a, b, set(), cad, RG)
+    a2, b2 = ({e: {t: v * math.exp(ciclo[t % 12]) for t, v in s.items()} for e, s in x.items()} for x in (a, b))
+    r = SH.decide(med, a2, b2, set(), cad, RG)
+    confere('degrau pequeno achado com o ciclo na série', sem['só_em_a'] == 8 and r == sem, (sem, r))
+
+
 def t_decide():
     med, a, b, cad = monta(8, 4)
     r = SH.decide(med, a, b, set(), cad, RG)
@@ -113,7 +132,7 @@ def t_meses():
     confere('nenhuma estação testável: não entra', r['entra'] is False and r['testadas'] == 0, r)
 
 
-for t in (t_mcnemar, t_quebra, t_decide, t_meses):
+for t in (t_mcnemar, t_quebra, t_ciclo, t_decide, t_meses):
     try:
         t()
     except Exception as e:  # noqa: BLE001
