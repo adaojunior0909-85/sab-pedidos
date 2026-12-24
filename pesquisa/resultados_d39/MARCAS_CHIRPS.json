@@ -1,0 +1,22 @@
+{
+ "arquivo": "MARCAS_CHIRPS.csv",
+ "sha256": "a2c27ffdd5106d044115dcff8511b70b5c6493f5c619a9d7b2be6266dfd9eaef",
+ "cadastro_sha256": "25a7e871c2cfd00b2a422c4c1170f805917daac31b1ca43645b8209ac0b3b2b8",
+ "listas_sha256": "58c9e4080626d7bf1e3eabe8b66522d2078fa129deeb6065b246ea10d7f3d449",
+ "regra": {
+  "início": "1981-01-01",
+  "fim": "2025-12-31",
+  "distância_máxima_km": 1.0,
+  "casas_do_arredondamento_da_lista": 4,
+  "casas_sem_minuto": 1,
+  "folga_do_minuto_grau": 0.0001,
+  "raio_da_terra_km": 6371.0
+ },
+ "linhas": 2840028,
+ "estações": 15138,
+ "sem_coordenada": 0,
+ "meses": 540,
+ "meses_sem_lista": [],
+ "arquivos_de_lista": 682,
+ "ilegíveis": []
+}

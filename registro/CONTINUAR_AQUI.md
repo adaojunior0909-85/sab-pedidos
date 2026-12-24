@@ -3,7 +3,7 @@
 ## 🧭 COMECE AQUI: SITUAÇÃO EM 24/12/2026, ~14h01 DE BRASÍLIA (nº 418)
 **Lista única do que está feito e do que falta. Tudo o que está abaixo desta seção é mais antigo e fica como histórico: pendência que aparece lá embaixo e não está aqui já foi cumprida ou saiu.** Pedido do responsável (24/12/2026, 12:29:05 UTC, 09h29 de Brasília): "Quando acabar tudo isso atualize de forma completa todo o GitHub assim fica registrado para não ficar duplicados pendências".
 
-**Onde estamos.** O código da fase 1 da grade própria (D39) está pronto e testado, só com dados inventados. **Nada rodou com dado real**; a fila e o Earth Engine não foram usados. A primeira gravação do SAB_V2 é de 1961 a 2025; 2026 vem depois.
+**Onde estamos.** O código da fase 1 da grade própria (D39) está pronto e testado, só com dados inventados. **Nada rodou com dado real**; a fila e o Earth Engine não foram usados. [Nota de 24/12/2026, nº 427: depois deste texto, a primeira ida da fase 1 rodou com dado real (nº 421, leitura e cadastro, sem Earth Engine) e ele rodou a célula das marcas no Colab.] A primeira gravação do SAB_V2 é de 1961 a 2025; 2026 vem depois.
 
 **Feito em 24/12/2026 (não volta para a lista):**
 
@@ -24,8 +24,8 @@
 |---|---|---|
 | 1 | ~~Publicar o arquivo das altitudes do SRTM só com as linhas do cadastro~~ **FEITO em 24/12/2026, nº 419** (`pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv`) | feito |
 | 2 | ~~Trazer a malha de estados do IBGE (BR_UF_2024.zip) antes da primeira ida~~ **FEITO em 24/12/2026, nº 420** (ela vale nesta rodada; SHA-256 no FONTES.md §7) | feito |
-| 3 | Primeira ida: leitura e cadastro. É a que mede o tempo e a memória com dado real | "pode" dele; o Claude dispara |
-| 4 | Rodar no Colab a `celula_marcas_vz1.py`, com o cadastro da primeira ida | ele |
+| 3 | ~~Primeira ida: leitura e cadastro. É a que mede o tempo e a memória com dado real~~ **FEITO em 24/12/2026, nº 421 e 427** (run 51639503012: 57 min, pico de 3,9 GB, 15.138 estações) | ~~"pode" dele; o Claude dispara~~ feito |
+| 4 | ~~Rodar no Colab a `celula_marcas_vz1.py`, com o cadastro da primeira ida~~ **FEITO por ele em 24/12/2026, nº 427** (2.840.028 marcas, em `pesquisa/resultados_d39/MARCAS_CHIRPS.csv`; a célula do repositório ainda aponta para `listas/`, e não `listas/v2.0`) | ~~ele~~ feito |
 | 5 | Segunda ida: até a contagem das normais; ele vê a contagem antes da validação cruzada | "pode" dele; o Claude dispara |
 | 6 | Terceira ida: só as covariáveis, no Earth Engine, só leitura; pode precisar de mais de uma rodada | "pode" dele; o Claude dispara |
 | 7 | Escrever o arquivo da fila da quarta ida em diante (validação cruzada em pedaços, decisão, SB-1 lado a lado, grade diária e quadro final), depois de medir o tempo, e conferir a licença de cada fonte antes de guardar partes em artefato (nº 388) | o Claude, com "pode" |

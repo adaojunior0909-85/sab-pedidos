@@ -1,0 +1,578 @@
+{
+ "pedido": {
+  "ida": "cadastro",
+  "pode": "Pode disparar a primeira ida da fase 1 do D39, uma vez só, no validacoes-2: gravar o pesquisa/fase1_d39/PEDIDO.json com a ida \"cadastro\" e o SHA-256 do código revisado. Ela lê e confere os dados reais das estações e para no cadastro. Publica só os resumos, por 90 dias, entre eles o cadastro das estações de precipitação, e nenhuma série de estação. Até 5 horas na máquina do GitHub, sem custo, sem Earth Engine. A malha de estados do IBGE já está registrada. No fim, me mostrar o resultado, o tempo e a memória, e o passo a passo da célula do Colab. Se falhar, parar e me mostrar. Não vale para as outras idas. Não é o meu \"pode gravar\" do V2. (24/12/2026, 17:59:24 UTC)",
+  "codigo_sha256": "5ac5f950df74f3b0638339f3895862ecf4448e23066e51ed4e48db479419f3dd",
+  "srtm": {
+   "arquivo": "pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv",
+   "sha256": "76874e39293ca1503851a58089fb630a2c41c99d8865a561b1ef5ec3432605a0"
+  },
+  "marcas": null,
+  "continua_da_rodada": null
+ },
+ "parou_em": "cadastro",
+ "paradas": [
+  "a rodada para depois do CADASTRO_PRECIPITACAO.csv (extras['até'] = 'cadastro'); nada da P1 em diante foi calculado"
+ ],
+ "terminou_onde_devia": true,
+ "cadastro_das_marcas": "25a7e871c2cfd00b2a422c4c1170f805917daac31b1ca43645b8209ac0b3b2b8",
+ "marcas_chirps": null,
+ "data_final": "2025-12-31",
+ "só_com_dado_depois_da_data_final": 3046,
+ "clima_fora_do_pixel": 17,
+ "python": "3.12.16",
+ "numpy": "2.3.5",
+ "processador": "x86_64",
+ "partes": [
+  {
+   "parte": "P0 leitura BDMEP 1",
+   "segundos": "8.3",
+   "pico_MB": "217"
+  },
+  {
+   "parte": "P0 leitura BDMEP 2",
+   "segundos": "9.9",
+   "pico_MB": "267"
+  },
+  {
+   "parte": "P0 leitura BDMEP 3",
+   "segundos": "10.3",
+   "pico_MB": "311"
+  },
+  {
+   "parte": "P0 leitura BDMEP 4",
+   "segundos": "7.8",
+   "pico_MB": "331"
+  },
+  {
+   "parte": "P0 leitura BDMEP 5",
+   "segundos": "9.5",
+   "pico_MB": "368"
+  },
+  {
+   "parte": "P0 leitura BDMEP 6",
+   "segundos": "8.3",
+   "pico_MB": "395"
+  },
+  {
+   "parte": "P0 leitura BDMEP 7",
+   "segundos": "4.7",
+   "pico_MB": "399"
+  },
+  {
+   "parte": "P0 leitura BDMEP 8",
+   "segundos": "5.0",
+   "pico_MB": "418"
+  },
+  {
+   "parte": "P0 leitura BDMEP 9",
+   "segundos": "7.4",
+   "pico_MB": "449"
+  },
+  {
+   "parte": "P0 leitura BDMEP 10",
+   "segundos": "7.1",
+   "pico_MB": "474"
+  },
+  {
+   "parte": "P0 leitura BDMEP 11",
+   "segundos": "8.0",
+   "pico_MB": "507"
+  },
+  {
+   "parte": "P0 leitura BDMEP 12",
+   "segundos": "6.7",
+   "pico_MB": "529"
+  },
+  {
+   "parte": "P0 leitura BDMEP 13",
+   "segundos": "7.9",
+   "pico_MB": "559"
+  },
+  {
+   "parte": "P0 leitura BDMEP 14",
+   "segundos": "6.7",
+   "pico_MB": "580"
+  },
+  {
+   "parte": "P0 leitura BDMEP 15",
+   "segundos": "7.7",
+   "pico_MB": "612"
+  },
+  {
+   "parte": "P0 leitura BDMEP 16",
+   "segundos": "6.1",
+   "pico_MB": "629"
+  },
+  {
+   "parte": "P0 leitura BDMEP 17",
+   "segundos": "6.2",
+   "pico_MB": "649"
+  },
+  {
+   "parte": "P0 leitura BDMEP 18",
+   "segundos": "5.8",
+   "pico_MB": "667"
+  },
+  {
+   "parte": "P0 leitura BDMEP 19",
+   "segundos": "5.6",
+   "pico_MB": "687"
+  },
+  {
+   "parte": "P0 leitura BDMEP 20",
+   "segundos": "7.0",
+   "pico_MB": "715"
+  },
+  {
+   "parte": "P0 leitura BDMEP 21",
+   "segundos": "4.6",
+   "pico_MB": "723"
+  },
+  {
+   "parte": "P0 leitura BDMEP 22",
+   "segundos": "4.6",
+   "pico_MB": "739"
+  },
+  {
+   "parte": "P0 leitura BDMEP 23",
+   "segundos": "5.6",
+   "pico_MB": "762"
+  },
+  {
+   "parte": "P0 leitura BDMEP 24",
+   "segundos": "6.8",
+   "pico_MB": "788"
+  },
+  {
+   "parte": "P0 leitura BDMEP 25",
+   "segundos": "5.8",
+   "pico_MB": "806"
+  },
+  {
+   "parte": "P0 leitura BDMEP 26",
+   "segundos": "0.6",
+   "pico_MB": "808"
+  },
+  {
+   "parte": "P0 leitura automaticas 1",
+   "segundos": "67.5",
+   "pico_MB": "1022"
+  },
+  {
+   "parte": "P0 leitura automaticas 2",
+   "segundos": "50.4",
+   "pico_MB": "1022"
+  },
+  {
+   "parte": "P0 leitura automaticas 3",
+   "segundos": "57.0",
+   "pico_MB": "1080"
+  },
+  {
+   "parte": "P0 leitura automaticas 4",
+   "segundos": "61.3",
+   "pico_MB": "1080"
+  },
+  {
+   "parte": "P0 leitura automaticas 5",
+   "segundos": "45.9",
+   "pico_MB": "1084"
+  },
+  {
+   "parte": "P0 leitura automaticas 6",
+   "segundos": "72.9",
+   "pico_MB": "1137"
+  },
+  {
+   "parte": "P0 leitura automaticas 7",
+   "segundos": "64.6",
+   "pico_MB": "1158"
+  },
+  {
+   "parte": "P0 leitura automaticas 8",
+   "segundos": "40.8",
+   "pico_MB": "1226"
+  },
+  {
+   "parte": "P0 leitura automaticas 9",
+   "segundos": "70.3",
+   "pico_MB": "1229"
+  },
+  {
+   "parte": "P0 leitura automaticas 10",
+   "segundos": "47.7",
+   "pico_MB": "1253"
+  },
+  {
+   "parte": "P0 leitura automaticas 11",
+   "segundos": "79.4",
+   "pico_MB": "1306"
+  },
+  {
+   "parte": "P0 leitura automaticas 12",
+   "segundos": "70.1",
+   "pico_MB": "1328"
+  },
+  {
+   "parte": "P0 leitura automaticas 13",
+   "segundos": "56.0",
+   "pico_MB": "1382"
+  },
+  {
+   "parte": "P0 leitura automaticas 14",
+   "segundos": "49.0",
+   "pico_MB": "1390"
+  },
+  {
+   "parte": "P0 leitura automaticas 15",
+   "segundos": "76.6",
+   "pico_MB": "1445"
+  },
+  {
+   "parte": "P0 leitura automaticas 16",
+   "segundos": "64.2",
+   "pico_MB": "1456"
+  },
+  {
+   "parte": "P0 leitura automaticas 17",
+   "segundos": "53.2",
+   "pico_MB": "1506"
+  },
+  {
+   "parte": "P0 leitura automaticas 18",
+   "segundos": "67.5",
+   "pico_MB": "1527"
+  },
+  {
+   "parte": "P0 leitura automaticas 19",
+   "segundos": "65.5",
+   "pico_MB": "1553"
+  },
+  {
+   "parte": "P0 leitura automaticas 20",
+   "segundos": "51.7",
+   "pico_MB": "1577"
+  },
+  {
+   "parte": "P0 leitura automaticas 21",
+   "segundos": "63.9",
+   "pico_MB": "1608"
+  },
+  {
+   "parte": "P0 leitura automaticas 22",
+   "segundos": "32.6",
+   "pico_MB": "1619"
+  },
+  {
+   "parte": "P0 leitura automaticas 23",
+   "segundos": "6.7",
+   "pico_MB": "1628"
+  },
+  {
+   "parte": "P0 leitura automaticas 24",
+   "segundos": "3.4",
+   "pico_MB": "1628"
+  },
+  {
+   "parte": "P0 leitura automaticas 25",
+   "segundos": "4.4",
+   "pico_MB": "1628"
+  },
+  {
+   "parte": "P0 leitura automaticas 26",
+   "segundos": "8.8",
+   "pico_MB": "1628"
+  },
+  {
+   "parte": "P0 leitura automaticas 27",
+   "segundos": "0.9",
+   "pico_MB": "1628"
+  },
+  {
+   "parte": "P0 leitura outras 1",
+   "segundos": "0.0",
+   "pico_MB": "1628"
+  },
+  {
+   "parte": "P0 leitura outras 2",
+   "segundos": "4.0",
+   "pico_MB": "1635"
+  },
+  {
+   "parte": "P0 leitura outras 3",
+   "segundos": "11.1",
+   "pico_MB": "1671"
+  },
+  {
+   "parte": "P0 leitura outras 4",
+   "segundos": "11.5",
+   "pico_MB": "1712"
+  },
+  {
+   "parte": "P0 leitura outras 5",
+   "segundos": "10.8",
+   "pico_MB": "1752"
+  },
+  {
+   "parte": "P0 leitura outras 6",
+   "segundos": "11.9",
+   "pico_MB": "1795"
+  },
+  {
+   "parte": "P0 leitura outras 7",
+   "segundos": "13.1",
+   "pico_MB": "1843"
+  },
+  {
+   "parte": "P0 leitura outras 8",
+   "segundos": "13.0",
+   "pico_MB": "1890"
+  },
+  {
+   "parte": "P0 leitura outras 9",
+   "segundos": "14.1",
+   "pico_MB": "1941"
+  },
+  {
+   "parte": "P0 leitura outras 10",
+   "segundos": "16.2",
+   "pico_MB": "2000"
+  },
+  {
+   "parte": "P0 leitura outras 11",
+   "segundos": "16.2",
+   "pico_MB": "2060"
+  },
+  {
+   "parte": "P0 leitura outras 12",
+   "segundos": "16.6",
+   "pico_MB": "2121"
+  },
+  {
+   "parte": "P0 leitura outras 13",
+   "segundos": "15.6",
+   "pico_MB": "2178"
+  },
+  {
+   "parte": "P0 leitura outras 14",
+   "segundos": "15.7",
+   "pico_MB": "2235"
+  },
+  {
+   "parte": "P0 leitura outras 15",
+   "segundos": "9.3",
+   "pico_MB": "2269"
+  },
+  {
+   "parte": "P0 leitura outras 16",
+   "segundos": "10.6",
+   "pico_MB": "2307"
+  },
+  {
+   "parte": "P0 leitura outras 17",
+   "segundos": "15.2",
+   "pico_MB": "2362"
+  },
+  {
+   "parte": "P0 leitura outras 18",
+   "segundos": "15.2",
+   "pico_MB": "2418"
+  },
+  {
+   "parte": "P0 leitura outras 19",
+   "segundos": "13.9",
+   "pico_MB": "2469"
+  },
+  {
+   "parte": "P0 leitura outras 20",
+   "segundos": "15.2",
+   "pico_MB": "2524"
+  },
+  {
+   "parte": "P0 leitura outras 21",
+   "segundos": "16.6",
+   "pico_MB": "2585"
+  },
+  {
+   "parte": "P0 leitura outras 22",
+   "segundos": "14.9",
+   "pico_MB": "2640"
+  },
+  {
+   "parte": "P0 leitura outras 23",
+   "segundos": "13.4",
+   "pico_MB": "2689"
+  },
+  {
+   "parte": "P0 leitura outras 24",
+   "segundos": "14.9",
+   "pico_MB": "2743"
+  },
+  {
+   "parte": "P0 leitura outras 25",
+   "segundos": "15.5",
+   "pico_MB": "2799"
+  },
+  {
+   "parte": "P0 leitura outras 26",
+   "segundos": "13.3",
+   "pico_MB": "2848"
+  },
+  {
+   "parte": "P0 leitura outras 27",
+   "segundos": "12.0",
+   "pico_MB": "2890"
+  },
+  {
+   "parte": "P0 leitura outras 28",
+   "segundos": "12.8",
+   "pico_MB": "2937"
+  },
+  {
+   "parte": "P0 leitura outras 29",
+   "segundos": "11.9",
+   "pico_MB": "2979"
+  },
+  {
+   "parte": "P0 leitura outras 30",
+   "segundos": "10.9",
+   "pico_MB": "3019"
+  },
+  {
+   "parte": "P0 leitura outras 31",
+   "segundos": "11.2",
+   "pico_MB": "3059"
+  },
+  {
+   "parte": "P0 leitura outras 32",
+   "segundos": "12.3",
+   "pico_MB": "3105"
+  },
+  {
+   "parte": "P0 leitura outras 33",
+   "segundos": "14.3",
+   "pico_MB": "3157"
+  },
+  {
+   "parte": "P0 leitura outras 34",
+   "segundos": "13.2",
+   "pico_MB": "3204"
+  },
+  {
+   "parte": "P0 leitura outras 35",
+   "segundos": "12.5",
+   "pico_MB": "3249"
+  },
+  {
+   "parte": "P0 leitura outras 36",
+   "segundos": "11.4",
+   "pico_MB": "3290"
+  },
+  {
+   "parte": "P0 leitura outras 37",
+   "segundos": "8.1",
+   "pico_MB": "3319"
+  },
+  {
+   "parte": "P0 leitura outras 38",
+   "segundos": "12.0",
+   "pico_MB": "3330"
+  },
+  {
+   "parte": "P0 leitura outras 39",
+   "segundos": "14.0",
+   "pico_MB": "3332"
+  },
+  {
+   "parte": "P0 leitura outras 40",
+   "segundos": "14.6",
+   "pico_MB": "3333"
+  },
+  {
+   "parte": "P0 leitura outras 41",
+   "segundos": "15.9",
+   "pico_MB": "3337"
+  },
+  {
+   "parte": "P0 leitura outras 42",
+   "segundos": "18.7",
+   "pico_MB": "3342"
+  },
+  {
+   "parte": "P0 leitura outras 43",
+   "segundos": "20.4",
+   "pico_MB": "3346"
+  },
+  {
+   "parte": "P0 leitura outras 44",
+   "segundos": "21.5",
+   "pico_MB": "3352"
+  },
+  {
+   "parte": "P0 leitura outras 45",
+   "segundos": "18.6",
+   "pico_MB": "3352"
+  },
+  {
+   "parte": "P0 leitura outras 46",
+   "segundos": "17.4",
+   "pico_MB": "3356"
+  },
+  {
+   "parte": "P0 leitura outras 47",
+   "segundos": "20.5",
+   "pico_MB": "3409"
+  },
+  {
+   "parte": "P0 leitura outras 48",
+   "segundos": "21.4",
+   "pico_MB": "3465"
+  },
+  {
+   "parte": "P0 leitura outras 49",
+   "segundos": "21.7",
+   "pico_MB": "3520"
+  },
+  {
+   "parte": "P0 leitura outras 50",
+   "segundos": "21.7",
+   "pico_MB": "3575"
+  },
+  {
+   "parte": "P0 leitura outras 51",
+   "segundos": "21.0",
+   "pico_MB": "3629"
+  },
+  {
+   "parte": "P0 leitura outras 52",
+   "segundos": "16.3",
+   "pico_MB": "3670"
+  },
+  {
+   "parte": "P0 leitura outras 53",
+   "segundos": "22.9",
+   "pico_MB": "3729"
+  },
+  {
+   "parte": "P0 leitura outras 54",
+   "segundos": "20.3",
+   "pico_MB": "3781"
+  },
+  {
+   "parte": "P0 leitura outras 55",
+   "segundos": "18.5",
+   "pico_MB": "3828"
+  },
+  {
+   "parte": "P0 leitura outras 56",
+   "segundos": "19.4",
+   "pico_MB": "3878"
+  },
+  {
+   "parte": "P0 leitura outras 57",
+   "segundos": "11.1",
+   "pico_MB": "3906"
+  }
+ ]
+}
