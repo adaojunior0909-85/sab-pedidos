@@ -21,7 +21,9 @@ Leituras declaradas (⚠, sem artigo conferido; para a revisão):
     o valor do dia não recebe outro ajuste de altitude;
   ⚠ o coeficiente da GR-1 do mês é o do estrato do mês da normal, ajustado com os dias do treino da dobra;
   ⚠ anomalia e razão: as 5 mais próximas entre as que têm normal e valor no dia; ocorrência: entre todas com valor no dia;
-  ⚠ dia com ocorrência e sem vizinha com razão (ou ponto sem normal): sem previsão, contado; sem ocorrência: 0 mm;
+  ⚠ [24/12/2026] S-1 (nota datada no fim do protocolo): onde falta a normal ou a anomalia (na precipitação, no dia com ocorrência, a
+    normal ou a razão), entra o valor da referência no ponto, com o mesmo treino, contado ('da_referência'); sem ocorrência: 0 mm.
+    Nas temperaturas a referência tem o gradiente fixo dela. Só fica sem previsão o dia em que a referência também não prevê;
   ⚠ na krigagem, a covariável ERA5-Land é o valor bruto do dia, também sobre a anomalia e a razão;
   ⚠ a ocorrência usa os pesos do método do autor também no candidato da krigagem (PO-1);
   ⚠ no variograma da normal, o "dia" da VG-1 é o conjunto das normais do mês nas estações do treino;
@@ -29,6 +31,7 @@ Leituras declaradas (⚠, sem artigo conferido; para a revisão):
     entra nos variogramas, como na krigagem (krigagem_d39).
 Só a biblioteca padrão, numpy e os módulos do D39. Sem Earth Engine, sem rede, sem gravar nada. A entrada não muda.
 """
+import copy
 import math
 from datetime import date
 
@@ -169,6 +172,9 @@ class _Rede:
         self.medida = rede(minhas)                                       # os valores e os dias de cada estação
         self.desvio = rede(desvio)                                       # anomalia ou razão, do método do autor
         self.d0 = self.medida.d0
+        self.referencia = copy.copy(self.medida)                         # S-1: os mesmos valores, com o método da referência
+        self.referencia.metodo = regras['interpolação']['método_da_referência'][variavel]
+        self.referencia.com_altitude = self.referencia.metodo.endswith('com altitude')
         self.sitio, self.ponto, self.codigo = self.medida.sitio, self.medida.ponto, self.medida.codigo
         nd = self.medida.v.shape[1]
         self.mes = KR._meses(np.arange(self.d0, self.d0 + nd)) if nd else np.zeros(0, int)
@@ -325,7 +331,7 @@ class _Rede:
     def erros(self, i, fora_treino, fora_vg, par, interpolador):
         """(dias, erros, contagens) da estação i, prevista sem os grupos `fora_treino` e sem o sítio dela."""
         cols = np.flatnonzero(self.medida.tem[i])
-        conta = {'limitados': 0, 'sem_previsão': 0}
+        conta = {'limitados': 0, 'sem_previsão': 0, 'da_referência': 0}
         if not len(cols):
             return np.zeros(0, np.int32), np.zeros(0), conta
         tem_i = self.medida.tem[i].copy()
@@ -353,7 +359,13 @@ class _Rede:
             pred = np.where(np.isnan(prob), np.nan, pred)
         else:
             pred = normal + desvio
+        falta = np.isnan(pred)                                           # S-1
+        if falta.any():
+            dias_f = np.zeros(len(tem_i), bool)
+            dias_f[cols[falta]] = True
+            pred[falta] = self._no_ponto(self.referencia, i, dias_f, fora_treino)[cols[falta]]
         ha = ~np.isnan(pred)
+        conta['da_referência'] = int((falta & ha).sum())
         conta['sem_previsão'] = int((~ha).sum())
         pred, conta['limitados'] = limita(self.variavel, pred[ha])
         cols = cols[ha]
@@ -422,5 +434,5 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regr
     finally:
         _REDE = _K = None
     erros = CV.Erros(variavel, nome, cad, {st: (d, e) for st, (d, e, _c) in zip(ests, res) if len(d)})
-    contagens = {k: sum(c[k] for _d, _e, c in res) for k in ('limitados', 'sem_previsão')}
+    contagens = {k: sum(c[k] for _d, _e, c in res) for k in ('limitados', 'sem_previsão', 'da_referência')}
     return {'erros': erros, **e, 'contagens': contagens}

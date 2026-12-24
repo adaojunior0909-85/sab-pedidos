@@ -12,6 +12,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import anomalia_d39 as AN            # noqa: E402
 import compacto_d39 as CP            # noqa: E402
+import cv_volume_d39 as CV           # noqa: E402
 import gradiente_d39 as GD           # noqa: E402
 import grade_d39 as GR               # noqa: E402
 import krigagem_d39 as KR            # noqa: E402
@@ -43,7 +44,7 @@ def erro(nome, f, trecho):
     confere(nome, False, 'sem erro')
 
 
-REGRAS = copy.deepcopy(RG.regras())
+REGRAS = NA.com_a_normal(copy.deepcopy(RG.regras()))
 REGRAS['normais'] = dict(REGRAS['normais'], ano_inicial=2001, ano_final=2002, anos_válidos_mínimos=2,
                          dias_chuvosos_mínimos=3)
 DIAS = np.arange(date(2001, 1, 1).toordinal(), date(2002, 12, 31).toordinal() + 1, dtype=np.int32)
@@ -76,7 +77,7 @@ def rede(var, n=16, semente=3):
     return cad, series, {'grupo': grupo, 'sítios': []}
 
 
-def a_parte(var, cad, series, i_st, fora, params, regras):
+def a_parte(var, cad, series, i_st, fora, params, regras, usou=None):
     """A previsão do candidato do autor, feita estação por estação com o limites_d39.interpolar. {dia: erro}."""
     c = {x['estação']: x for x in cad}
     vals = {st: dict(zip(s.dia.tolist(), s.valor.tolist())) for (_r, st, _v), s in series.items()}
@@ -89,7 +90,7 @@ def a_parte(var, cad, series, i_st, fora, params, regras):
     metodo = GD.método_do_autor(regras, var)
     ponto = {'ponto': i_st, 'latitude': c[i_st]['latitude'], 'longitude': c[i_st]['longitude'], 'altitude': c[i_st]['altitude']}
 
-    def interp(tabela):
+    def interp(tabela, metodo=metodo):
         if not tabela:
             return math.nan
         v = [{'estação': st, 'latitude': c[st]['latitude'], 'longitude': c[st]['longitude'], 'altitude': c[st]['altitude'],
@@ -119,8 +120,12 @@ def a_parte(var, cad, series, i_st, fora, params, regras):
             pred = math.nan if math.isnan(prob) else (nm[m] * razao if prob >= params['limiar'] - 1e-12 else 0.0)
         else:
             pred = nm[m] + interp([(st, vals[st][d] - normal[st][m]) for st in com if m in normal[st]])
-        if math.isnan(pred):
-            continue
+        if math.isnan(pred):                                       # [24/12/2026] S-1: o valor da referência
+            pred = interp([(st, vals[st][d]) for st in com], regras['interpolação']['método_da_referência'][var])
+            if math.isnan(pred):
+                continue
+            if usou is not None:
+                usou.append(d)
         if var in (P,):
             pred = max(pred, 0.0)
         if var == UR:
@@ -307,6 +312,89 @@ def t_ocorrencia_sem_normal():
                 and max(abs(veio[d] - esp[d]) for d in veio) < 1e-7)
 
 
+def t_da_referencia():
+    """[24/12/2026] S-1: onde falta a normal ou a razão, entra o valor da referência, contado, e nenhum dia sai da validação."""
+    for var, quantos in ((P, 14), (TX, 14), (P, 16), (TX, 16)):
+        cad, series, dobras = rede(var)
+        series = dict(series)
+        # `quantos` estações só têm normal de janeiro a junho; com 14, sobram 2 com a normal de julho a dezembro
+        for k in sorted(series)[:quantos]:
+            s = series[k]
+            fica = (KR._meses(s.dia) <= 6) | (s.dia >= date(2002, 1, 1).toordinal())
+            series[k] = serie(s.dia[fica], s.valor[fica])
+        par = um_par(var)
+        params = {g: par for g in [None, 0, 1, 2, 3]}
+        ref = CV.validacao_cruzada(series, cad, dobras, var, 'referência', REGRAS['interpolação']['método_da_referência'][var],
+                                   [{'variável': var}], REGRAS)['erros'].por_estacao
+        for modo in ('blocos', 'uma estação'):
+            c = AN.candidatos(REGRAS, var)[:1]
+            r = AN.validacao_cruzada(series, cad, dobras, var, 'anomalia', c, REGRAS, params, modo=modo)
+            total = 0
+            for st in sorted(dobras['grupo']):
+                usou = []
+                esp = a_parte(var, cad, series, st, [dobras['grupo'][st]] if modo == 'blocos' else [], dict(par, grupo=dobras['grupo']),
+                              REGRAS, usou)
+                dias, e = r['erros'].por_estacao[st]
+                veio = dict(zip(dias.tolist(), e.tolist()))
+                total += len(usou)
+                igual = set(veio) == set(esp) and max(abs(veio[d] - esp[d]) for d in veio) < 1e-7
+                if modo == 'blocos' and st in ('E00', 'E15'):
+                    dr, er = ref[st]
+                    confere(f'S-1 {var} {quantos} {st}: prevê os mesmos dias da referência', np.array_equal(dr, dias), (len(dr), len(dias)))
+                    dela = dict(zip(dr.tolist(), er.tolist()))
+                    igual &= all(abs(veio[d] - dela[d]) < 1e-9 for d in usou)
+                confere(f'S-1 {var} {quantos} {modo} {st}: igual à conta à parte e, nos dias da S-1, à referência', igual)
+            confere(f'S-1 {var} {quantos} {modo}: os dias da referência são contados', r['contagens']['da_referência'] == total
+                    and (total > 0 or quantos == 14), (r['contagens'], total))
+            medidos = sum(int((~np.isnan(s.valor)).sum()) for s in series.values())
+            confere(f'S-1 {var} {quantos} {modo}: só fica sem previsão o dia que a referência também não prevê',
+                    r['contagens']['sem_previsão'] == medidos - len(r['erros'])
+                    and (modo != 'blocos' or len(r['erros']) == sum(len(d) for d, _e in ref.values())), r['contagens'])
+    cad, series, dobras = rede(TX)
+    par = um_par(TX)
+    r = AN.validacao_cruzada(series, cad, dobras, TX, 'anomalia', AN.candidatos(REGRAS, TX)[:1], REGRAS, {g: par for g in [None, 0, 1, 2, 3]})
+    confere('S-1: com todas as normais, nenhum dia é da referência', r['contagens']['da_referência'] == 0, r['contagens'])
+
+
+def t_da_referencia_na_grade():
+    """[24/12/2026] S-1 na grade: sem normal em julho em nenhuma estação, o pixel é o da referência, contado; com normal, nada muda."""
+    for var, curto in ((TX, 'tasmax'), (P, 'pr')):
+        for interp in ('autor', 'krigagem'):
+            cad, series, dobras = rede(var)
+            sem = {}
+            for k, s in series.items():
+                fica = (KR._meses(s.dia) != 7) | (s.dia >= date(2002, 1, 1).toordinal())
+                sem[k] = serie(s.dia[fica], s.valor[fica])
+            rp = REGRAS['pixel']
+            forma = (int(rp['linhas']), int(rp['colunas']))
+            mascara, altitude = np.zeros(forma, bool), np.full(forma, np.nan)
+            for i, j in ((320, 240), (300, 250), (310, 235)):
+                mascara[i, j], altitude[i, j] = True, 500.0
+            cand = dict(um_par(var), interpolador=interp)
+            regiao_pixel = np.full(forma, 'Sul', dtype=object)
+            campos = {}
+            for nome, ss in (('com', series), ('sem', sem)):
+                coef = None if var == P else {var: GD.coeficientes_da_grade(ss, cad, var, cand, REGRAS)}
+                metodos = {v: {'método': REGRAS['interpolação']['método_da_referência'][v]} for v in GR.CURTOS}
+                ref = GR.grade_do_mes(2002, 7, ss, cad, metodos, altitude, mascara, REGRAS)
+                metodos[var] = {'método': 'anomalia', 'candidato': cand}
+                vg = {var: GR.variogramas_da_anomalia(series, cad, var, cand['krigagem'], REGRAS, None)}
+                g = GR.grade_do_mes(2002, 7, ss, cad, metodos, altitude, mascara, REGRAS, variogramas=vg, coeficientes=coef,
+                                    regiao_pixel=regiao_pixel)
+                campos[nome] = (g['bandas'][curto][:, mascara], ref['bandas'][curto][:, mascara],
+                                g['contagens']['anomalia_da_referência'][curto])
+            v, rf, n = campos['com']
+            confere(f'S-1 na grade, {var} {interp}: com normal, nenhum pixel é da referência', n == 0 and not np.allclose(v, rf), n)
+            v, rf, n = campos['sem']
+            if var == P:                                              # o dia seco não precisa da normal: 0 mm
+                usou = v != 0
+                confere(f'S-1 na grade, {var} {interp}: o dia chuvoso sem normal é o da referência', np.array_equal(v[usou], rf[usou])
+                        and usou.sum() > 10 and int(usou.sum()) == n, (n, int(usou.sum())))
+            else:
+                confere(f'S-1 na grade, {var} {interp}: sem normal, tudo é da referência', np.array_equal(v, rf) and n == v.size, (n, v.size))
+            confere(f'S-1 na grade, {var} {interp}: nenhum buraco', not np.isnan(v).any())
+
+
 def t_grade_normal_sem_dado_no_mes():
     """A normal do pixel usa as estações com normal no mês do calendário, mesmo sem dado naquele mês e ano; e é calculada
     uma vez só quando quem chama a passa."""
@@ -430,7 +518,7 @@ def t_grade():
 
 if __name__ == '__main__':
     for t in (t_autor, t_normal_propria_e_sem_normal, t_krigagem_e_escolha, t_krigagem_a_parte, lambda: t_krigagem_a_parte('região'), t_um_variograma_por_dobra,
-              t_ocorrencia_sem_normal, t_grade_normal_sem_dado_no_mes, t_parametros, t_grade):
+              t_ocorrencia_sem_normal, t_da_referencia, t_da_referencia_na_grade, t_grade_normal_sem_dado_no_mes, t_parametros, t_grade):
         t()
     print(f'anomalia_d39: {OK[0]} conferências ok, {FALHAS[0]} falhas')
     sys.exit(1 if FALHAS[0] else 0)

@@ -215,6 +215,65 @@ def nor9(N):
         pass
 
 
+def com_faltas(faltas_por_ano, mes=1, valor=5.0):
+    """30 anos; faltas_por_ano(ano) = os dias do mês (1, 2, ...) sem dado; o dia 1 chove `valor` e os outros, 0 mm."""
+    di = []
+    for a in range(1991, 2021):
+        n = len(dias_do_mes(a, mes))
+        v = [valor] + [0.0] * (n - 1)
+        for d in faltas_por_ano(a, n):
+            v[d - 1] = None
+        di += linhas('A', P, a, mes, v)
+    return di
+
+
+def anos_validos(N, di, regras, mes=1):
+    s = N.normais(di, P, regras)
+    x = ach(s, 'A', mes) or ach(s, 'A', mes, 'fora')
+    return x['anos_válidos']
+
+
+@caso('NOR-10', '[24/12/2026] N-1: na precipitação, com 90% dos dias o mês vale: até 3 faltando em 31 e 30 dias, 2 em fevereiro')
+def nor10(N):
+    r = N.com_a_normal(REGRAS)
+    assert 'normal_da_precipitação' not in REGRAS, 'as regras de quem chama mudaram'
+    for mes, cabe in ((1, 3), (4, 3), (2, 2)):
+        ok = com_faltas(lambda a, n: range(5, 5 + cabe), mes)
+        demais = com_faltas(lambda a, n: range(5, 5 + cabe + 1), mes)
+        assert anos_validos(N, ok, r, mes) == 30, (mes, cabe)
+        assert anos_validos(N, demais, r, mes) == 0, (mes, cabe + 1)
+    espalhadas = com_faltas(lambda a, n: (2, 11, n))                 # soltas, com a última no fim do mês
+    assert anos_validos(N, espalhadas, r) == 30
+    x = ach(N.normais(espalhadas, P, r), 'A', 1)
+    assert abs(x['normal'] - 5.0) < TOL and x['dias_chuvosos'] == 30, x
+
+
+@caso('NOR-11', '[24/12/2026] N-1: a falha de mais de 3 dias seguidos também barra, no começo, no meio e no fim do mês (percentual '
+                'mais baixo, SÓ DE TESTE, para as duas condições se separarem)')
+def nor11(N):
+    r = N.com_a_normal(REGRAS)
+    r['normal_da_precipitação'] = dict(r['normal_da_precipitação'], percentual_mínimo_dos_dias=80)
+    for ini in (2, 14, 28):                                           # 28 a 31: a falha encosta no fim
+        assert anos_validos(N, com_faltas(lambda a, n: range(ini, ini + 4)), r) == 0, ini
+        assert anos_validos(N, com_faltas(lambda a, n: range(ini, ini + 3)), r) == 30, ini
+    assert anos_validos(N, com_faltas(lambda a, n: (1, 2, 3, 4)), r) == 0, 'começo do mês'
+    assert anos_validos(N, com_faltas(lambda a, n: (2, 3, 4, 6, 7, 8)), r) == 30, 'duas falhas de 3 dias, 25 de 31'
+
+
+@caso('NOR-12', '[24/12/2026] N-1: dia ausente do arquivo conta como faltando, como o None; o ar não muda; sem o número da N-1, o mês '
+                'da precipitação segue completo, como na homogeneidade')
+def nor12(N):
+    r = N.com_a_normal(REGRAS)
+    di = [l for l in com_faltas(lambda a, n: (3, 4, 5, 9)) if l['valor'] is not None]
+    assert anos_validos(N, di, r) == 0
+    di = [l for l in com_faltas(lambda a, n: (3, 4, 5)) if l['valor'] is not None]
+    assert anos_validos(N, di, r) == 30 and anos_validos(N, di, REGRAS) == 0
+    ar = []
+    for a in range(1991, 2021):
+        ar += linhas('A', TX, a, 1, [20.0 + (a % 7)] * 25)
+    assert N.normais(ar, TX, r) == N.normais(ar, TX, REGRAS) and ach(N.normais(ar, TX, r), 'A', 1), 'o ar mudou'
+
+
 def main():
     try:
         import normais_d39 as N                  # noqa: E402

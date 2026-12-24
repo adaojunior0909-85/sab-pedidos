@@ -23,12 +23,32 @@ Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, 
   ⚠ valor None ou NaN = sem dado; a mesma (estação, variável, data) duas vezes: ValueError (entrada fora do contrato).
   ⚠ o mínimo de dias chuvosos da MD-1 conta os dias com quantidade acima do limiar, nos meses válidos dos anos válidos.
   ⚠ como a normal vai a 0,1° (NG-1, l.613) e a anomalia (FA-1) não são desta função.
+
+[24/12/2026] N-1 (nota datada no fim do protocolo; muda a NA-1 só na precipitação): vale o mês com 90% dos dias ou mais e no máximo 3
+dias seguidos faltando. Os dois números vêm de regras['normal_da_precipitação'], que o programa da fase 1 põe com a com_a_normal, por
+fora do regras_producao_d39.py (módulo da QV-4). A homogeneidade (qc_d39.py) continua com o mês completo.
+  ⚠ regras sem 'normal_da_precipitação': o mês completo, como antes; só acontece fora do programa da fase 1;
+  ⚠ os dias seguidos são os de dentro do mês: a falha que atravessa a virada conta em cada mês só a parte dele.
 Só a biblioteca padrão. Sem Earth Engine, sem rede, sem gravar nada. A função não muda a entrada.
 """
 import calendar
 import math
 
 PRECIPITACAO = 'precipitação'
+NORMAL_DA_PRECIPITAÇÃO = {'percentual_mínimo_dos_dias': 90, 'dias_seguidos_faltando_máximo': 3}               # N-1, [24/12/2026]
+
+
+def com_a_normal(regras):
+    """[24/12/2026] As regras com os números da N-1; as de quem chama não mudam."""
+    return dict(regras, normal_da_precipitação=dict(NORMAL_DA_PRECIPITAÇÃO))
+
+
+def _mes_vale(dias, n, regra):
+    """N-1: `dias` = os dias do mês (1 a n) com dado."""
+    if len(dias) * 100 < regra['percentual_mínimo_dos_dias'] * n:
+        return False
+    marcos = [0] + sorted(dias) + [n + 1]
+    return max(b - a - 1 for a, b in zip(marcos, marcos[1:])) <= regra['dias_seguidos_faltando_máximo']
 
 
 def _sem_dado(v):
@@ -49,9 +69,11 @@ def normais(diario, variavel, regras):
     chuv_min = int(rn['dias_chuvosos_mínimos'])
     dias_ar = int(regras['mês_válido_dias_mínimos_variáveis_do_ar'])
     precip = variavel == PRECIPITACAO
+    n1 = regras.get('normal_da_precipitação') if precip else None                 # [24/12/2026] N-1
 
     vistos = set()
     por_mes = {}                                            # (estação, ano, mês) -> [valores]
+    com_dado = {}                                           # (estação, ano, mês) -> {dias com dado}, só para a N-1
     for r in diario:
         if r['variável'] != variavel:
             continue
@@ -63,11 +85,17 @@ def normais(diario, variavel, regras):
         if not (a0 <= d.year <= a1) or _sem_dado(r['valor']):
             continue
         por_mes.setdefault((r['estação'], d.year, d.month), []).append(float(r['valor']))
+        if n1:
+            com_dado.setdefault((r['estação'], d.year, d.month), set()).add(d.day)
 
     validos = {}                                            # (estação, mês) -> [valores do mês de cada ano válido]
     for (est, ano, mes), vs in por_mes.items():
         n = calendar.monthrange(ano, mes)[1]
-        if (len(vs) == n) if precip else (len(vs) >= dias_ar):
+        if n1:
+            vale = _mes_vale(com_dado[(est, ano, mes)], n, n1)
+        else:
+            vale = (len(vs) == n) if precip else (len(vs) >= dias_ar)
+        if vale:
             validos.setdefault((est, mes), []).append(vs)
 
     meses = set((est, mes) for (est, _a, mes) in por_mes)

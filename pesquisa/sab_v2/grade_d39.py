@@ -502,7 +502,7 @@ def _com_normal(tabela, cad, mes):
 
 def _anomalia(est, tabela, cad, plat, plon, palt, pix, variavel, cand, variograma, cov_est, cov_pix, coef, regiao_pixel,
               dias, mes, regras, candidatas, lote):
-    """(campo pixel × dia, quantos o LF-1 limitou) da normal do pixel com a anomalia do dia."""
+    """(campo pixel × dia, quantos o LF-1 limitou, quantos são da referência) da normal do pixel com a anomalia do dia."""
     interpolador = cand['interpolador']
     if interpolador not in AN.INTERPOLADORES:
         raise ValueError(f'{variavel}: interpolador desconhecido: {interpolador!r}')
@@ -571,7 +571,15 @@ def _anomalia(est, tabela, cad, plat, plon, palt, pix, variavel, cand, variogram
         out = DE.combina(prob, pn * desvio, cand['limiar'])
     else:
         out = pn + desvio
-    return AN.limita(variavel, out)
+    falta = np.isnan(out)                                          # [24/12/2026] S-1: onde falta normal, anomalia ou razão, a referência
+    da_ref = 0
+    if falta.any():
+        ids = np.flatnonzero(falta.any(axis=1))
+        ref = _interpola(est, plat[ids], plon[ids], palt[ids], variavel, regras['interpolação']['método_da_referência'][variavel],
+                         regras, candidatas, lote)
+        out[ids] = np.where(falta[ids], ref, out[ids])
+        da_ref = int((falta & ~np.isnan(out)).sum())
+    return AN.limita(variavel, out) + (da_ref,)
 
 
 # ------------------------------------------------------------------------------------------------ o mês
@@ -600,7 +608,7 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
     palt = altitude_pixel[pix[:, 0], pix[:, 1]]
 
     campo, contagens, estacoes = {}, {}, {}
-    limitados = {}
+    limitados, da_referencia = {}, {}
     if normais is None:                                     # quem roda vários meses passa o normais_da_grade já pronto
         normais = normais_da_grade(series, cadastro, {v: metodos[v] for v in CURTOS}, regras)
     for var, curto in CURTOS.items():
@@ -625,7 +633,7 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
         elif met == 'anomalia':
             cand = metodos[var]['candidato']
             vg = (variogramas or {}).get(var, {}).get(mes) if cand['interpolador'] == 'krigagem' else None
-            campo[curto], limitados[curto] = _anomalia(est, normais[var], cad, plat, plon, palt, pix, var, cand, vg,
+            campo[curto], limitados[curto], da_referencia[curto] = _anomalia(est, normais[var], cad, plat, plon, palt, pix, var, cand, vg,
                                                        (covariaveis_estacao or {}).get(var),
                                                        (covariaveis_pixel or {}).get(var), (coeficientes or {}).get(var),
                                                        regiao_pixel, dias, mes, regras, candidatas, lote)
@@ -674,6 +682,7 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
         contagens['satélite'] = com_satelite
     if limitados:
         contagens['anomalia_limitados'] = limitados
+        contagens['anomalia_da_referência'] = da_referencia                    # S-1
     campo['vpd'], campo['eto'] = vpd, np.where(negativa, 0.0, eto)
     contagens['pixel_dia_sem_valor'] = {k: int(np.isnan(v).sum()) for k, v in campo.items()}
 

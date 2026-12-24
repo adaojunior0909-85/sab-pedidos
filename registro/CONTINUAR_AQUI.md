@@ -80,6 +80,8 @@ Antes do passo 5, conferir a licença de cada fonte antes de guardar arquivo ent
 
 **Nota de 24/12/2026 (nº 402):** gravado o item 3 do código único (data final de 31/12/2025 na primeira rodada). Segue o item 4 (normal da precipitação).
 
+**Nota de 24/12/2026 (nº 403):** gravado o item 4 do código único (normal da precipitação, N-1 e S-1). Seguem os itens 5 a 19 do código único.
+
 **Nota de 24/12/2026 (nº 394): O QUE ESTÁ PENDENTE, ESPERANDO A ESCOLHA DELE.** Até 31/12/2026 (módulos da QV-4): a) autocorrelação da homogeneidade; b) teste mensal da precipitação nos meses secos; c) fim das 10 voltas da LA-3; k) mês todo errado por ×10 que o teste diário deixa incompleto; l) dia retirado pela AI-1 que some da leitura, e a confirmação das outras leituras do nº 354. Antes de ver dado real: d) a h) da mensagem dele de 24/12, m) avisos da AI-1 no quadro, n) um par da insolação que para a rodada. Antes da gravação do V2: i). Perto de 31/12: j) e o), D8 na main. Decisões: RX-1, QF-1, QF-2, QF-4; leituras dos nº 343, 349, 350, 358 e 383; hash da QV-4, depois de a, b e c; BK-G; RT-0. Ações dele: colar o Codigo.gs 2026.12.24 e dar o "pode" da troca do commit fixo no sab-motor. O texto de cada ponto está na entrada do nº 394 do SAB_V2_DECISOES. O nº 393 entrou em três commits (5cd3a6e, bdbbf2c e efc6f81).
 
 **Nota de 24/12/2026 (nº 393):** a escolha do método da fase 1 traz as leituras da IH-1 (blocos de 1° e 4°, Benjamini e Hochberg e a coluna muda_com); a decisão não muda.

@@ -542,11 +542,15 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
     guardada = {k: s for k, s in fase['limpo'].items() if k[1] in guard}
     k0 = chave('P12', chave_da_fase, escolhidos, regras, covariaveis)
 
+    da_ref = {}                                                      # [24/12/2026] S-1: contada também na rede guardada
+
     def prevista(alvos, nome):
-        return {var: parte(pasta, f'P12 guardada {nome}{var}', chave(k0, nome, var),
+        r = {var: parte(pasta, f'P12 guardada {nome}{var}', chave(k0, nome, var),
                            lambda var=var: PO.prever(fase['séries_da_grade'], alvos, fase['cadastro'], escolhidos[var], var, regras,
-                                                     (covariaveis or {}).get(var), processos)['erros'])
-                for var in GR.CURTOS if any(k[2] == var for k in alvos)}
+                                                     (covariaveis or {}).get(var), processos))
+             for var in GR.CURTOS if any(k[2] == var for k in alvos)}
+        da_ref[nome] = {var: x['da_referência'] for var, x in r.items()}
+        return {var: x['erros'] for var, x in r.items()}
     cruzada = {}
     for modo, por_var in erros_da_cv.items():
         cruzada[modo] = {}
@@ -624,6 +628,8 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
         for conj, x in por.items():
             for k, v in (x or {}).items():
                 q['avisos'].append({'assunto': assunto, 'conjunto': conj, 'contagem': k, 'valor': ' '.join(map(str, v)) if isinstance(v, (list, tuple)) else v})
+    q['avisos'] += [{'assunto': 'S-1: estação × dia com o valor da referência', 'conjunto': GUARDADA + (f', {nome}'.rstrip(', ') if nome else ''), 'contagem': var, 'valor': n}
+                    for nome, por in da_ref.items() for var, n in por.items() if n]
     q['avisos'].append({'assunto': 'estações fora da grade', 'conjunto': '', 'contagem': len(fora), 'valor': ' '.join(map(str, fora))})
     if sem_dado:                                             # [24/12/2026] a data final da primeira rodada
         redes = [r for r, _e in sem_dado['estações']]

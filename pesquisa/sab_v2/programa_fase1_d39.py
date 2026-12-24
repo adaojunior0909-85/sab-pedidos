@@ -89,6 +89,7 @@ import gradiente_d39 as GD
 import krigagem_d39 as KR
 import leitor_covariaveis_d39 as LC
 import marcas_chirps_d39 as MC
+import normais_d39 as NA
 import leitura_d39 as REF
 import leitura_volume_d39 as LV
 import pedacos_d39 as PD
@@ -544,7 +545,7 @@ def _conta_normais(fase, pasta):
             w.writerow((*k, sum(x.values()), *x.values()))
 
 
-COLUNAS_P7 = ('variável', 'concorrente', 'modo', 'dias_com_medida', 'previstos', 'sem_previsão', 'limitados')
+COLUNAS_P7 = ('variável', 'concorrente', 'modo', 'dias_com_medida', 'previstos', 'sem_previsão', 'limitados', 'da_referência')
 
 
 def _conta_p7(fase, var, nome, modo, saida):
@@ -553,7 +554,7 @@ def _conta_p7(fase, var, nome, modo, saida):
     dias = sum(int((~np.isnan(s.valor)).sum()) for (_r, est, v), s in fase['limpo'].items() if v == var and est in grupo)
     n = len(saida['erros'])
     return {'variável': var, 'concorrente': nome, 'modo': modo, 'dias_com_medida': dias, 'previstos': n, 'sem_previsão': dias - n,
-            'limitados': (saida.get('contagens') or {}).get('limitados', '')}
+            **{k: (saida.get('contagens') or {}).get(k, '') for k in ('limitados', 'da_referência')}}
 
 
 def _pedacos(pasta, nome, chave_):
@@ -682,7 +683,9 @@ def _p7(fase, c, regras, cov, params, modo, processos, **mais):
 
 
 def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_por_grupo=50):
-    """O _depois_da_leitura; com extras['parcela'] ([23/12/2026], {'parte': 'P7 …', 'k', 'n'}), só aquela parte da P7, ou o pedaço k de n dela."""
+    """O _depois_da_leitura; com extras['parcela'] ([23/12/2026], {'parte': 'P7 …', 'k', 'n'}), só aquela parte da P7, ou o pedaço k de n dela.
+    [24/12/2026] Os números da N-1 (normal da precipitação) entram aqui, por fora do regras_producao_d39.py."""
+    regras = NA.com_a_normal(regras)
     def roda():
         return _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por_grupo)
     if extras.get('parcela') is None or _PARCELA is not None:

@@ -403,7 +403,7 @@ def t_rodar():
 
     def prever(grade, alvos, cadastro, escolhidos, var, regras, cov, processos):
         pedidos.append((var, sorted({k[1] for k in alvos if k[2] == var}), escolhidos, cov))
-        return {'erros': {k[1]: guard[(var, k[1])] for k in alvos if k[2] == var}}
+        return {'erros': {k[1]: guard[(var, k[1])] for k in alvos if k[2] == var}, 'da_referência': {TX: 7}.get(var, 0)}
     cur = {v: c for v, c in GR.CURTOS.items()}
     ruido = rng.normal(0, 0.6, len(dias))
 
@@ -485,6 +485,8 @@ def t_rodar():
         u = {(x['variável'], x['métrica']): x['unidade'] for x in r['linhas']}
         confere('a unidade é a do número da linha', (u[(TX, 'MAE')], u[(TX, '|viés| %')], u[(TX, 'r')]) == ('°C', '%', ''), u[(TX, 'MAE')])
         av = {(x['assunto'], x['conjunto'], x['contagem']): x['valor'] for x in r['avisos']}
+        s1 = [(x['conjunto'], x['contagem'], x['valor']) for x in r['avisos'] if x['assunto'].startswith('S-1')]             # [24/12/2026]
+        confere('S-1: os dias da referência na rede guardada, por variável, no quadro', s1 == [(Q.GUARDADA, TX, 7)], s1)
         confere('17-A, VZ-1(b) e avisos num CSV', av[('17-A', '', 'guardadas')] == 3 and av[('VZ-1(b)', Q.DECIDE, 'pares')] == 31 and
                 av[('estações fora da grade', '', 2)] == 'E00 FORA', av)
         confere('17-A: a contagem e o aviso de que não há verdade independente', rel['guardadas_na_data']['guardadas'] == 3 and 'verdade independente' in rel['avisos'][0])

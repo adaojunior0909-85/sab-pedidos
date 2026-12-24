@@ -481,6 +481,14 @@ def t_parada_e_contagens():
         confere('normais: por variável, região e mês, e cada estação da grade numa coluna só', len(n) > 12 and all(
             soma(v, m, 'estações') == com_serie[v] == sum(soma(v, m, c) for c in ('com_normal', 'fora_NA-1', 'fora_MD-1', 'sem_dado_no_período')) and
             soma(v, m, 'com_normal') == tem.get((v, m), 0) for v in com_serie for m in range(1, 13)), n[:3])
+        n1 = PG.NA.com_a_normal(TF.REGRAS)                                   # [24/12/2026] N-1: posta pelo programa, sem mudar as regras de quem chama
+        precip = {k: s for k, s in fase['limpo'].items() if k[2] == P and k[1] in grupo}
+        conta = {}
+        for rg, onde in ((n1, 'N-1'), (TF.REGRAS, 'completo')):
+            conta[onde] = PG.V._normais(precip, grupo, rg)
+        do_prog = [x for x in fase['etapas']['normais']['normais'] if x['variável'] == P]
+        confere('normais da precipitação: o programa usa a N-1, e ela aceita meses que o mês completo não aceita', do_prog == conta['N-1']['normais']
+                and conta['N-1'] != conta['completo'] and 'normal_da_precipitação' not in TF.REGRAS, (len(do_prog), len(conta['completo']['normais'])))
         mini = tempfile.mkdtemp(prefix='fase1_')                             # região e motivo, em que a rede acima não varia
         PG._conta_normais({'etapas': {'dobras': {'grupo': {'a': 0, 'b': 1, 'c': 2}}, 'normais': {
             'normais': [{'variável': P, 'estação': 'a', 'mês': 1}],
@@ -498,6 +506,7 @@ def t_parada_e_contagens():
             sai = PG.carrega(pasta, f"P7 {x['variável']} {x['concorrente']} {x['modo']}")
             dias = sum(int((~np.isnan(s.valor)).sum()) for k, s in fase['limpo'].items() if k[2] == x['variável'] and k[1] in grupo)
             ok &= int(x['previstos']) == len(sai['erros']) and int(x['dias_com_medida']) == dias == int(x['previstos']) + int(x['sem_previsão'])
+            ok &= x['da_referência'] == str((sai.get('contagens') or {}).get('da_referência', ''))                              # S-1
         confere('P7: dias previstos e sem previsão, por concorrente e modo', ok, c[:2])
 
         def falha(series, cad, dob, var, nome, *a, **k):
@@ -1057,7 +1066,7 @@ def t_quadro_no_programa():
         r, _t = rodar(dict(leitura, sem_dado_pela_data_final={'veio': 1}), dict(extras, quadro=q, listas_chirps={'2003-01': []}, covariaveis_estacao={'c': 1}, fonte_covariaveis='cov'), TF.REGRAS, pasta)
         x = chamadas[0]
         confere('a P12 recebe a fase, os escolhidos, a base, a fonte, as listas e as regras', len(chamadas) == 1 and x[1] == r['escolhidos'] and x[3] == ('m', 'r', 'a')
-                and x[4] == 'f' and x[5] == {'2003-01': []} and x[6] is TF.REGRAS and x[7] == {'c': 1} and x[8] == pasta and x[12] is None and x[14] == {'veio': 1}
+                and x[4] == 'f' and x[5] == {'2003-01': []} and x[6] == PG.NA.com_a_normal(TF.REGRAS) and x[7] == {'c': 1} and x[8] == pasta and x[12] is None and x[14] == {'veio': 1}
                 and bases[0][1] is q and bases[0][3] == 'cov', x[3:])
         bons = True
         for modo in PG.MODOS:
@@ -1187,7 +1196,7 @@ def t_grade_no_programa():
         fase = PG.carrega(pasta, 'P1-P6')
         x = chamadas[0]
         confere('a P10 recebe o que a fase 1 escolheu', len(chamadas) == 1 and set(x[0]['séries_da_grade']) == set(fase['séries_da_grade'])
-                and x[1] == r['escolhidos'] and x[2] is ent and x[3] is TF.REGRAS and x[4] == {'c': 1} and x[5] == 'fonte'
+                and x[1] == r['escolhidos'] and x[2] is ent and x[3] == PG.NA.com_a_normal(TF.REGRAS) and x[4] == {'c': 1} and x[5] == 'fonte'
                 and x[6] == pasta and x[7] is PG.parte and x[8] is PG.chave, x[1:])
         confere('a saída da P10 em r["grade"]', r['grade'] == {'máscara': {}, 'meses': []} and not r['paradas'], r['paradas'])
         confere('a chave da fase é a da P1-P6 no manifesto', x[9] == [m['chave'] for m in manifesto(pasta) if m['parte'] == 'P1-P6'][-1])

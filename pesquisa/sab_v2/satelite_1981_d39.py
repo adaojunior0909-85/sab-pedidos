@@ -18,7 +18,7 @@ Leituras declaradas (⚠, para a revisão):
   ⚠ dia de 1981 em diante em que o satélite não prevê (01/01/1981, que não tem CHIRPS pela JD-1; dia sem o produto; estação sem
     uma das covariáveis): em (a) vale a previsão do método sem satélite, como a PS-1 manda fora da cobertura ("antes de 1981 e
     depois dessa data, o método sem satélite"), e o dia é contado. A SH-1 deixou este ponto "a resolver no código";
-  ⚠ mês válido da medida: precipitação com todos os dias (regra do D6, a da NA-1 e do item 9); o mês em que algum dia medido
+  ⚠ mês válido da medida: precipitação com todos os dias (regra do D6, a do item 9; [24/12/2026] a normal da NA-1 passou a aceitar até 3 dias faltando, e esta conta não); o mês em que algum dia medido
     não tem nenhuma previsão sai das duas contas;
   ⚠ a prevista é a medida mais o erro gravado; se der negativa por arredondamento, segue como está;
   ⚠ os erros de fora são os do modo por blocos, o mesmo da decisão (P8); a SH-1 diz só "validação cruzada de fora";

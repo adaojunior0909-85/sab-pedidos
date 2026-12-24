@@ -150,7 +150,7 @@ def t_bordas():
     cad, grade, alvo, _e = rede(rg)
     esc = {'sem_satélite': {'nome': 'referência', 'método': 'ADW', 'candidato': {'variável': P}}, 'satélite': None}
     r = PO.prever(grade, {}, cad, esc, P, rg, None)
-    confere('sem alvo: nada', r['erros'] == {} and r['dias_sem_satélite'] == {}, r)
+    confere('sem alvo: nada', r['erros'] == {} and r['da_referência'] == 0 and r['dias_sem_satélite'] == {}, r)
     perto = dict(cad[0], estação='VIZ', latitude=cad[0]['latitude'] + 0.002)
     k = ('R', 'VIZ', P)
     s = grade[('R', 'E00', P)]

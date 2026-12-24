@@ -40,11 +40,12 @@ def _um(series, cadastro, dobras, variavel, escolhido, regras, cov, processos, a
         r = DE.validacao_cruzada(series, cadastro, dobras, variavel, nome, [cand], regras, **k)
     else:
         r = CV.validacao_cruzada(series, cadastro, dobras, variavel, nome, met, [cand], regras, **k)
-    return r['erros'].por_estacao
+    return r['erros'].por_estacao, (r.get('contagens') or {}).get('da_referência', 0)
 
 
 def prever(grade, alvos, cadastro, escolhidos, variavel, regras, covariaveis=None, processos=1):
-    """{'erros': {estação: (dias, previsto − medido)}, 'dias_sem_satélite': {estação: dias}}. `grade` e `alvos`: {(rede, estação, variável):
+    """{'erros': {estação: (dias, previsto − medido)}, 'dias_sem_satélite': {estação: dias}, 'da_referência': estação × dia da S-1 (o método sem
+    satélite, antes da troca pelo satélite)}. `grade` e `alvos`: {(rede, estação, variável):
     Serie} limpas; `escolhidos`: {'sem_satélite': {'nome', 'método', 'candidato'}, 'satélite': o mesmo, ou None}, a saída
     r['escolhidos'][variável] do programa; `covariaveis`: {nome: {estação: Serie}} nas estações da grade e nos alvos."""
     g = {k: s for k, s in grade.items() if k[2] == variavel}
@@ -53,13 +54,13 @@ def prever(grade, alvos, cadastro, escolhidos, variavel, regras, covariaveis=Non
     if nomes & quem:
         raise ValueError(f'{variavel}: alvo que está na grade: {sorted(nomes & quem, key=str)[:5]}')
     if not quem or not nomes:
-        return {'erros': {}, 'dias_sem_satélite': {}}
+        return {'erros': {}, 'dias_sem_satélite': {}, 'da_referência': 0}
     dobras = {'grupo': {**{st: 0 for st in nomes}, **{st: 1 for st in quem}}, 'sítios': []}
     series = {**g, **a}
-    sem = _um(series, cadastro, dobras, variavel, escolhidos['sem_satélite'], regras, covariaveis, processos, quem)
+    sem, da_ref = _um(series, cadastro, dobras, variavel, escolhidos['sem_satélite'], regras, covariaveis, processos, quem)
     if escolhidos.get('satélite') is None:
-        return {'erros': sem, 'dias_sem_satélite': {}}
-    sat = _um(series, cadastro, dobras, variavel, escolhidos['satélite'], regras, covariaveis, processos, quem)
+        return {'erros': sem, 'dias_sem_satélite': {}, 'da_referência': da_ref}
+    sat, _da_ref = _um(series, cadastro, dobras, variavel, escolhidos['satélite'], regras, covariaveis, processos, quem)
     out, n = {}, {}
     nada = (np.zeros(0, np.int32), np.zeros(0))
     for st in quem:
@@ -73,4 +74,4 @@ def prever(grade, alvos, cadastro, escolhidos, variavel, regras, covariaveis=Non
         o = np.argsort(d, kind='stable')
         if len(d):
             out[st] = (d[o].astype(np.int32), e[o])
-    return {'erros': {st: out[st] for st in sorted(out, key=CV._oc1)}, 'dias_sem_satélite': n}
+    return {'erros': {st: out[st] for st in sorted(out, key=CV._oc1)}, 'dias_sem_satélite': n, 'da_referência': da_ref}
