@@ -102,6 +102,7 @@ OBRIGATÓRIOS = {P: ('krigagem', 'anomalia', 'duas etapas', 'satélite'),
                 RS: ('krigagem', 'anomalia', 'gradiente')}
 SEM_CÓDIGO = {}                                                   # [23/12/2026] a radiação solar das convencionais tem código (OQ-1)
 MODOS = ('blocos', 'uma estação')
+ESCOLHA_À_PARTE = ('krigagem', 'anomalia')          # [23/12/2026] onde está o tempo; os outros escolhem em cada modo, com o mesmo resultado
 
 
 class _Parada:
@@ -453,6 +454,21 @@ def _ja_feita():
     raise ValueError('uma parte da P7 que devia estar pronta não está')
 
 
+def _p7(fase, c, regras, cov, params, modo, processos, **mais):
+    """A validação cruzada do concorrente `c` num modo; so_dentro e escolha, só na krigagem e na anomalia."""
+    a = (fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], c['variável'], c['nome'])
+    m = c['método']
+    if m == 'anomalia':
+        return AN.validacao_cruzada(*a, c['candidatos'], regras, params, cov, modo, processos, **mais)
+    if m == 'krigagem':
+        return KR.validacao_cruzada(*a, c['candidatos'], regras, cov, modo, processos, **mais)
+    if m == 'duas etapas':
+        return DE.validacao_cruzada(*a, c['candidatos'], regras, modo, processos)
+    if m == 'gradiente':
+        return GD.validacao_cruzada(*a, c['candidatos'], regras, modo, processos)
+    return CV.validacao_cruzada(*a, m, c['candidatos'], regras, modo, processos)
+
+
 def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_por_grupo=50):
     """P1 a P8 a partir da leitura (cadastro, séries, vento, janela_das_automáticas) e das entradas a mais (srtm ou arquivo_srtm {'caminho', 'sha256'}, coordenadas,
     guardada, fichas, arquivo_marcas_chirps (LP-N) ou, só fora da fila, listas_chirps ou pasta_listas_chirps, camadas, covariaveis_estacao ou fonte_covariaveis, 'grade', para a P10, e
@@ -580,22 +596,13 @@ def depois_da_leitura(leitura, extras, regras, pasta, processos=1, estações_po
                 params = AN.parametros(fase['etapas']['dobras'], var, **usados)
             usa_cov = cv if c['método'] in ('krigagem', 'anomalia') else None
             k7 = chave('P7', k1, c, MODOS, usa_cov, *([params] if params else []))
+            escolha = None
+            if c['método'] in ESCOLHA_À_PARTE and len(c['candidatos']) > 1:              # [23/12/2026] a escolha não usa o modo: uma vez só
+                escolha = parte(pasta, f'P7 {var} {c["nome"]} escolha', chave(k7, 'escolha'),
+                                lambda: _p7(fase, c, regras, usa_cov, params, 'blocos', processos, so_dentro=True))
             for modo in MODOS:
-                def p7(var=var, c=c, modo=modo, usa_cov=usa_cov, params=params):
-                    if c['método'] == 'anomalia':
-                        return AN.validacao_cruzada(fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], var, c['nome'],
-                                                    c['candidatos'], regras, params, usa_cov, modo, processos)
-                    if c['método'] == 'duas etapas':
-                        return DE.validacao_cruzada(fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], var, c['nome'],
-                                                    c['candidatos'], regras, modo, processos)
-                    if c['método'] == 'gradiente':
-                        return GD.validacao_cruzada(fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], var, c['nome'],
-                                                    c['candidatos'], regras, modo, processos)
-                    if c['método'] == 'krigagem':
-                        return KR.validacao_cruzada(fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], var, c['nome'],
-                                                    c['candidatos'], regras, usa_cov, modo, processos)
-                    return CV.validacao_cruzada(fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], var, c['nome'],
-                                                c['método'], c['candidatos'], regras, modo, processos)
+                def p7(modo=modo):
+                    return _p7(fase, c, regras, usa_cov, params, modo, processos, **({'escolha': escolha} if escolha else {}))
                 nome = f'P7 {var} {c["nome"]} {modo}'
                 partes_p7[(var, c['nome'], modo)] = (nome, chave(k7, modo))
                 saida = parte(pasta, nome, chave(k7, modo), p7)

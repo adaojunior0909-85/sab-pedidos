@@ -30,7 +30,6 @@ Leituras declaradas (⚠, sem artigo conferido; para a revisão):
 Só a biblioteca padrão, numpy e os módulos do D39. Sem Earth Engine, sem rede, sem gravar nada. A entrada não muda.
 """
 import math
-import statistics
 from datetime import date
 
 import numpy as np
@@ -239,6 +238,18 @@ class _Rede:
         quais += [(frozenset([h, g]), covs[g]) for h in grupos for g in grupos if g != h]
         self._krig(self.params[None]['krigagem']).prepara(quais, processos)
 
+    def prepara_de_fora(self, grupos, modo, processos):
+        """[23/12/2026] O mesmo para a validação de fora: em cada dobra, as covariáveis dela, que podem não ser as da grade. O que não for
+        adiantado aqui, cada processo faz sozinho, com o mesmo resultado."""
+        por_cov = {}
+        for g in grupos:
+            por_cov.setdefault(tuple(self.params[g]['krigagem']['covariáveis']), []).append(g)
+        for covs, gs in por_cov.items():
+            kr = self._krig(self.params[gs[0]]['krigagem'])
+            if modo == 'uma estação':
+                kr.regressoes(frozenset(), covs)
+            kr.prepara([(frozenset([g]), covs) for g in gs], processos)
+
     def _fila(self, i, fora):
         pode = ~np.isin(self.grupo, list(fora))
         pode[self.sitio[i]] = False
@@ -369,8 +380,9 @@ def _de_fora(tarefa):
 
 
 def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regras, params, covariaveis=None, modo='blocos',
-                      processos=1, alvos=None):
-    """{'erros': CV.Erros, 'escolhas', 'candidato_da_grade', 'contagens'} da interpolação da anomalia; `alvos` como no cv_volume_d39."""
+                      processos=1, alvos=None, so_dentro=False, escolha=None):
+    """{'erros': CV.Erros, 'escolhas', 'candidato_da_grade', 'contagens'} da interpolação da anomalia; `alvos` como no cv_volume_d39,
+    so_dentro e escolha ([23/12/2026]) como no krigagem_d39."""
     global _REDE, _K
     if not candidatos:
         raise ValueError('nenhum candidato')
@@ -384,26 +396,19 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regr
     _REDE, _K = _Rede(series, cad, dobras, variavel, regras, params, covariaveis), candidatos
     try:
         grupos = sorted(set(grupo.values()))
-        escolhas, k_dobra, grade = [], {g: 0 for g in grupos}, 0
-        if len(candidatos) > 1:                                                         # VA-1, RC-1 e RB-1
+        e = {'escolhas': [], 'candidato_da_grade': 0}
+        if escolha is not None:
+            e = CV.escolha_dada(escolha, len(candidatos), grupos)
+        elif len(candidatos) > 1:                                                       # VA-1, RC-1 e RB-1
             if any(c['interpolador'] == 'krigagem' for c in candidatos):
                 _REDE.prepara(processos)
-            dentro = CV._roda(_de_dentro, range(len(_REDE.ests)), processos)
-
-            def escolhe(g):
-                melhor = None
-                for k in range(len(candidatos)):
-                    rmses = [x[g][k] for x in dentro if g in x and x[g][k] is not None]
-                    if not rmses:
-                        raise ValueError(f'candidato {k} sem estação prevista na validação de dentro')
-                    med = statistics.median(rmses)
-                    if melhor is None or med < melhor[1]:
-                        melhor = (k, med)
-                return melhor[0]
-            for g in grupos:
-                k_dobra[g] = escolhe(g)
-                escolhas.append({'dobra': g, 'candidato': k_dobra[g]})
-            grade = escolhe(None)
+            e = CV.escolhe(CV._roda(_de_dentro, range(len(_REDE.ests)), processos), len(candidatos), grupos)
+        if so_dentro:
+            return e
+        k_dobra = {**{g: 0 for g in grupos}, **{x['dobra']: x['candidato'] for x in e['escolhas']}}
+        com_kr = [g for g in (grupos if alvos is None else sorted({grupo[st] for st in alvos if st in grupo}))
+                  if candidatos[k_dobra[g]]['interpolador'] == 'krigagem']
+        _REDE.prepara_de_fora(com_kr, modo, processos)
         tarefas = [(i, [grupo[st]] if modo == 'blocos' else [], [grupo[st]], grupo[st],
                     candidatos[k_dobra[grupo[st]]]['interpolador']) for i, st in enumerate(_REDE.ests)
                    if alvos is None or st in alvos]
@@ -413,4 +418,4 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regr
         _REDE = _K = None
     erros = CV.Erros(variavel, nome, cad, {st: (d, e) for st, (d, e, _c) in zip(ests, res) if len(d)})
     contagens = {k: sum(c[k] for _d, _e, c in res) for k in ('limitados', 'sem_previsão')}
-    return {'erros': erros, 'escolhas': escolhas, 'candidato_da_grade': grade, 'contagens': contagens}
+    return {'erros': erros, **e, 'contagens': contagens}

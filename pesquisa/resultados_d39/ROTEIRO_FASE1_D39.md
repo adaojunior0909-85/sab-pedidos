@@ -92,3 +92,9 @@ Regras comuns: cada parte lê só arquivos conferidos por SHA-256; grava num nom
 **(R-2) Onde rodar a P0 das redes que só estão no Drive:**
 - **(a) RECOMENDADO:** copiar os arquivos para uma Release do repositório, e a fila lê tudo de lá. Antes, conferir a licença de cada fonte, porque o repositório é público.
 - **(b)** rodar essa leitura no Colab dele e guardar só o arquivo compacto; o compacto também iria para uma Release pública, para a fila ler, com a mesma conferência de licença.
+
+## Nota datada de 23/12/2026: na P7, a escolha dos candidatos é feita uma vez só, decidido pela recomendação (rever)
+
+Autorização: modo automático do responsável (23/12/2026, 21:27:51 UTC, 18h27 de Brasília; texto inteiro no registro/SAB_V2_DECISOES.md, nº 369). Só a execução muda; nenhuma regra, número ou margem do protocolo muda. A validação de dentro (VA-1, RC-1 e RB-1) não usa o modo da validação de fora. Na krigagem, no satélite e na anomalia, que levam quase todo o tempo, ela é feita numa parte própria ("P7 … escolha"), e os dois modos ("blocos" e "uma estação") usam a mesma. Nos outros concorrentes segue como estava, com a escolha repetida em cada modo. Nos testes sintéticos, a escolha e os erros dos dois modos são os mesmos de antes, número por número.
+
+Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. Rodar na fila pede "pode" próprio. Nada aqui é o "pode gravar" do V2.

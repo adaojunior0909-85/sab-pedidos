@@ -47,7 +47,6 @@ Só numpy e os módulos do D39. Sem Earth Engine, sem rede, sem gravar nada. A e
 """
 import itertools
 import math
-import statistics
 from datetime import date
 
 import numpy as np
@@ -512,8 +511,10 @@ def _de_fora(tarefa):
 
 
 def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regras, covariaveis=None, modo='blocos',
-                      processos=1, alvos=None):
-    """Como a cv_volume_d39.validacao_cruzada ({'erros': Erros, 'escolhas', 'candidato_da_grade'}), para a krigagem; `alvos` como lá."""
+                      processos=1, alvos=None, so_dentro=False, escolha=None):
+    """Como a cv_volume_d39.validacao_cruzada ({'erros': Erros, 'escolhas', 'candidato_da_grade'}), para a krigagem; `alvos` como lá.
+    [23/12/2026] A escolha dos candidatos não usa o modo, e pode ser feita uma vez só: com so_dentro=True, sai só ela ({'escolhas',
+    'candidato_da_grade'}); com escolha=ela, a validação de dentro não é refeita."""
     global _REDE
     if not candidatos:
         raise ValueError('nenhum candidato')
@@ -527,30 +528,23 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regr
     _REDE = _Rede(series, cad, dobras, variavel, candidatos, covariaveis, regras)
     try:
         grupos = sorted(set(grupo.values()))
-        escolhas, k_dobra, grade = [], {g: 0 for g in grupos}, 0
-        if modo == 'uma estação':
-            for covs in _REDE._valido:
+        e = {'escolhas': [], 'candidato_da_grade': 0}
+        escolher = len(candidatos) > 1 and escolha is None
+        if escolha is not None:
+            e = CV.escolha_dada(escolha, len(candidatos), grupos)
+        k_dobra = {**{g: 0 for g in grupos}, **{x['dobra']: x['candidato'] for x in e['escolhas']}}
+        usados = grupos if alvos is None or escolher else sorted({grupo[st] for st in alvos if st in grupo})
+        covs_de = {g: list(_REDE._valido) if escolher else [candidatos[k_dobra[g]]['covariáveis']] for g in usados}
+        if modo == 'uma estação' and not so_dentro:
+            for covs in dict.fromkeys(c for g in usados for c in covs_de[g]):
                 _REDE.regressoes(frozenset(), covs)
-        pares = itertools.combinations(grupos, 2) if len(candidatos) > 1 else ()
-        usados = grupos if alvos is None or len(candidatos) > 1 else sorted({grupo[st] for st in alvos if st in grupo})
-        _REDE.prepara([(frozenset(f), covs) for f in [(g,) for g in usados] + list(pares) for covs in _REDE._valido], processos)
-        if len(candidatos) > 1:                                                         # VA-1, RC-1 e RB-1
-            dentro = CV._roda(_de_dentro, range(len(_REDE.ests)), processos)
-
-            def escolhe(g):
-                melhor = None
-                for k in range(len(candidatos)):
-                    rmses = [x[g][k] for x in dentro if g in x and x[g][k] is not None]
-                    if not rmses:
-                        raise ValueError(f'candidato {k} sem estação prevista na validação de dentro')
-                    med = statistics.median(rmses)
-                    if melhor is None or med < melhor[1]:
-                        melhor = (k, med)
-                return melhor[0]
-            for g in grupos:
-                k_dobra[g] = escolhe(g)
-                escolhas.append({'dobra': g, 'candidato': k_dobra[g]})
-            grade = escolhe(None)
+        pares = [(frozenset(f), covs) for f in itertools.combinations(grupos, 2) for covs in _REDE._valido] if escolher else []
+        _REDE.prepara([(frozenset([g]), covs) for g in usados for covs in covs_de[g]] + pares, processos)
+        if escolher:                                                                    # VA-1, RC-1 e RB-1
+            e = CV.escolhe(CV._roda(_de_dentro, range(len(_REDE.ests)), processos), len(candidatos), grupos)
+            k_dobra = {x['dobra']: x['candidato'] for x in e['escolhas']}
+        if so_dentro:
+            return e
         tarefas = [(i, [grupo[st]] if modo == 'blocos' else [], [grupo[st]], k_dobra[grupo[st]])
                    for i, st in enumerate(_REDE.ests) if alvos is None or st in alvos]
         res = CV._roda(_de_fora, tarefas, processos)
@@ -558,4 +552,4 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regr
     finally:
         _REDE = None
     erros = CV.Erros(variavel, nome, cad, {st: r for st, r in zip(ests, res) if len(r[0])})
-    return {'erros': erros, 'escolhas': escolhas, 'candidato_da_grade': grade}
+    return {'erros': erros, **e}

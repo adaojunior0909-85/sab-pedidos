@@ -258,6 +258,32 @@ def _roda(funcao, tarefas, processos):
         return p.map(funcao, tarefas, chunksize=max(1, len(tarefas) // (processos * 16)))
 
 
+def escolhe(dentro, n_cand, grupos):
+    """VA-1, RC-1 e RB-1: {'escolhas': [{'dobra', 'candidato'}], 'candidato_da_grade'}, pela mediana dos RMSE das estações na validação de dentro
+    (`dentro`: a saída do _de_dentro de cada estação). [23/12/2026] Não usa o modo da validação de fora: a mesma escolha serve aos dois."""
+    def de(g):
+        melhor = None
+        for k in range(n_cand):
+            rmses = [x[g][k] for x in dentro if g in x and x[g][k] is not None]
+            if not rmses:
+                raise ValueError(f'candidato {k} sem estação prevista na validação de dentro')
+            med = statistics.median(rmses)
+            if melhor is None or med < melhor[1]:
+                melhor = (k, med)
+        return melhor[0]
+    return {'escolhas': [{'dobra': g, 'candidato': de(g)} for g in grupos], 'candidato_da_grade': de(None)}
+
+
+def escolha_dada(escolha, n_cand, grupos):
+    """A escolha pronta, depois de conferida com as dobras e os candidatos daqui."""
+    if [x['dobra'] for x in escolha['escolhas']] != list(grupos):
+        raise ValueError('a escolha dos candidatos não é destas dobras')
+    ks = [x['candidato'] for x in escolha['escolhas']] + [escolha['candidato_da_grade']]
+    if not all(0 <= k < n_cand for k in ks):
+        raise ValueError(f'a escolha tem candidato que não existe aqui: {ks}, de {n_cand}')
+    return {'escolhas': [dict(x) for x in escolha['escolhas']], 'candidato_da_grade': escolha['candidato_da_grade']}
+
+
 def validacao_cruzada(series, cadastro, dobras, variavel, nome, metodo, candidatos, regras, modo='blocos', processos=1,
                       ajuste=None, classe=None, alvos=None):
     """A mesma saída de cv_d39.validacao_cruzada(diario, ..., prever=None), com 'erros' num objeto Erros. `ajuste` (GR-1,
@@ -292,22 +318,9 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, metodo, candidat
             _REDE.ajuste = ajuste(_REDE)
         escolhas, k_dobra, grade = [], {g: 0 for g in grupos}, 0
         if len(candidatos) > 1:                                                                    # VA-1, RC-1 e RB-1
-            dentro = _roda(_de_dentro, range(len(ests)), processos)
-
-            def escolhe(g):
-                melhor = None
-                for k in range(len(candidatos)):
-                    rmses = [x[g][k] for x in dentro if g in x and x[g][k] is not None]
-                    if not rmses:
-                        raise ValueError(f'candidato {k} sem estação prevista na validação de dentro')
-                    med = statistics.median(rmses)
-                    if melhor is None or med < melhor[1]:
-                        melhor = (k, med)
-                return melhor[0]
-            for g in grupos:
-                k_dobra[g] = escolhe(g)
-                escolhas.append({'dobra': g, 'candidato': k_dobra[g]})
-            grade = escolhe(None)
+            e = escolhe(_roda(_de_dentro, range(len(ests)), processos), len(candidatos), grupos)
+            escolhas, grade = e['escolhas'], e['candidato_da_grade']
+            k_dobra = {x['dobra']: x['candidato'] for x in escolhas}
         tarefas = [(i, [grupo[st]] if modo == 'blocos' else [], k_dobra[grupo[st]]) for i, st in enumerate(ests)
                    if alvos is None or st in alvos]
         res = _roda(_de_fora, tarefas, processos)

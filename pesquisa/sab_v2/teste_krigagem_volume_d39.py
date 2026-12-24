@@ -213,8 +213,10 @@ class AnomaliaDeHoje(AN._Rede):
     def _krig(self, cand):
         return RedeDeHoje(self.series_desvio, self.cad, self.dobras, self.variavel, [cand], self.cov, self.regras)
 
-    def prepara(self, processos):
+    def prepara(self, *_a):                                                    # nada adiantado: cada conta na hora, como antes
         pass
+
+    prepara_de_fora = prepara
 
     def desvio_krigado(self, i, cols, fora_treino, fora_vg, cand):
         """A anomalia (ou razão) krigada no ponto i nas colunas `cols` de self.medida (NaN sem previsão)."""

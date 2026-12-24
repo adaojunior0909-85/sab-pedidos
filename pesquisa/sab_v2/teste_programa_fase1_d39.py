@@ -417,6 +417,42 @@ def t_lista_e_chaves():
         shutil.rmtree(pasta)
 
 
+def t_escolha_uma_vez():
+    """[23/12/2026] A escolha dos candidatos da krigagem é feita uma vez só, numa parte própria, e os dois modos saem iguais aos de quando cada um
+    a fazia."""
+    P = 'precipitação'
+    leitura, extras, _ev = leitura_e_extras()
+    extras = dict(extras, camadas=aprova_tudo(leitura), camada_da_estação=camadas_de(leitura), covariaveis_estacao={P: {}})
+    regras = copy.deepcopy(TF.REGRAS)
+    regras['krigagem'] = copy.deepcopy(RG.regras()['krigagem'])
+    cands = [{'variável': P, 'modelo': m, 'vizinhas': v, 'covariáveis': ('altitude',)} for m, v in (('exponencial', 8), ('esférico', 4))]
+    regras['concorrentes'] = [c for c in regras['concorrentes'] if c['variável'] == P and c['nome'] == 'referência'] + [
+        {'variável': P, 'nome': 'krigagem', 'método': 'krigagem', 'candidatos': cands}]
+    real, vc = PG.OBRIGATÓRIOS, PG.KR.validacao_cruzada
+    pasta, chamadas = tempfile.mkdtemp(prefix='fase1_'), []
+    try:
+        PG.OBRIGATÓRIOS = {P: ('krigagem',)}
+        PG.KR.validacao_cruzada = lambda *a, **k: (chamadas.append((a[8], k.get('so_dentro', False), k.get('escolha'))), vc(*a, **k))[1]
+        r, _t = rodar(leitura, extras, regras, pasta)
+        PG.KR.validacao_cruzada = vc
+        partes = [x['parte'] for x in manifesto(pasta) if x['parte'].startswith(f'P7 {P} krigagem')]
+        e = PG.carrega(pasta, f'P7 {P} krigagem escolha') if partes else None
+        confere('uma parte "escolha", antes dos dois modos', partes == [f'P7 {P} krigagem {x}' for x in ('escolha',) + PG.MODOS] and P in r['quadros'],
+                (partes, r['paradas']))
+        confere('a validação de dentro uma vez só, e a escolha vai para os dois modos', chamadas == [('blocos', True, None)] + [(m, False, e) for m in PG.MODOS], chamadas)
+        fase = PG.carrega(pasta, 'P1-P6')
+        for modo in PG.MODOS:
+            sai = PG.carrega(pasta, f'P7 {P} krigagem {modo}')
+            antes = vc(fase['limpo'], fase['cadastro'], fase['etapas']['dobras'], P, 'krigagem', cands, regras, {}, modo)
+            a, b = sai['erros'].por_estacao, antes['erros'].por_estacao
+            confere(f'{modo}: a mesma saída de quando o modo fazia a escolha dele', list(a) == list(b) and len(a) > 3 and
+                    all(np.array_equal(a[x][1], b[x][1]) for x in a) and {k: v for k, v in sai.items() if k != 'erros'} ==
+                    {k: v for k, v in antes.items() if k != 'erros'}, (sai['escolhas'], antes['escolhas']))
+    finally:
+        PG.OBRIGATÓRIOS, PG.KR.validacao_cruzada = real, vc
+        shutil.rmtree(pasta)
+
+
 def t_leitor_ligado():
     """[23/12/2026] O leitor do ERA5-Land e do CHIRPS e as listas do CHIRPS ligados no programa (Earth Engine de mentira)."""
     import leitor_covariaveis_d39 as LC
@@ -891,7 +927,7 @@ def t_ai1():
     confere('AI-1: a tabela da leitura chega ao encadeamento', visto == [tabela], visto)
 
 
-for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_quadro_no_programa, t_sem_status_no_programa, t_srtm_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
+for t in (t_p0, t_ai1, t_fase1_ate_dobras, t_p1_a_p8, t_paradas, t_fontes, t_lista_e_chaves, t_escolha_uma_vez, t_leitor_ligado, t_anomalia_ligada, t_anomalia_usa_a_krigagem, t_satelite_no_programa, t_grade_no_programa, t_quadro_no_programa, t_sem_status_no_programa, t_srtm_no_programa, t_radiacao_no_programa, t_nao_lido_derivado):
     try:
         t()
     except Exception as e:  # noqa: BLE001
