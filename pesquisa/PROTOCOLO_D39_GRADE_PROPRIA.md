@@ -1733,3 +1733,19 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - **Código e teste (escrito antes, só com dados inventados):** `individual_d39.py`, `quadro_d39.py`, `grade_d39.py`, `grade_meses_d39.py`, `series_curtas_d39.py` e `programa_fase1_d39.py`; `teste_individual_d39.py`, `teste_quadro_d39.py`, `teste_grade_meses_d39.py`, `teste_series_curtas_d39.py` e `teste_programa_fase1_d39.py`. Vai junto o conserto do `teste_regras_producao_d39.py`, que falhou nos testes do GitHub dos nº 403 e 404: ele não sabia que os dois números da N-1 entram pelo programa. Nenhum número mudou.
 
 **Não muda:** as linhas acima desta nota, salvo o §5, passo 2, que fica restrito nesta rodada às redes já admitidas, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado, a IN-2 na escolha nacional e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 24/12/2026: três leituras a mais no quadro final
+**Autorização do responsável:** o código único dele de 24/12/2026, 11:49:25 UTC (08h49 de Brasília), item 7: "g) Três leituras a mais no quadro, sem mudar quem decide: a referência sem a estação contra a grade própria; aviso onde só a rede guardada dá veto; e a porcentagem de estações de teste que o autor do BR-DWGD usou, se der para cruzar."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado com dado real foi visto.
+
+Só leitura: quem decide continua sendo a QF-1, e nenhuma classe, margem ou contagem do quadro muda.
+
+- **(i) A referência sem a estação contra a grade própria:** por variável, período, região, clima e Brasil, nos mesmos pontos e dias, com as seis métricas e as mesmas classes do §4. A referência é o método do autor do BR-DWGD com as nossas estações, previsto sem a estação; a grade própria é a de depois do tratamento individual. Sai em QUADRO_CONTRA_A_REFERENCIA.csv.
+- **(ii) Só a rede guardada dá veto:** aviso na célula em que a rede guardada sozinha tem veto em alguma métrica, e a validação cruzada por blocos sozinha, em nenhuma. O aviso diz as métricas. ⚠ Com menos de 10 pixels, a rede guardada não dá veto: ali, não sair o aviso não quer dizer que as duas concordam.
+- **(iii) Estações que o autor do BR-DWGD usou:** em número e em %, por variável, região e conjunto, pela coordenada a até 1 km. Sai em QUADRO_ESTACOES_DO_AUTOR.csv.
+- **⚠ A (iii) ainda não tem a lista:** ela está nos arquivos de estações do BR-DWGD, no Drive do responsável (`FONTES.md`), e não há licença conhecida; por isso não vai ao repositório. Sem a lista, o quadro sai com o aviso "sem a lista de estações do autor do BR-DWGD", e a porcentagem não é calculada.
+- **Leituras declaradas (⚠), para rever:** (1) 1 km é a distância do mesmo sítio, já usada no projeto; o código da estação no arquivo do autor não foi conferido, e por isso o cruzamento é só pela coordenada; (2) a porcentagem não sai para o déficit de pressão de vapor e para a evapotranspiração de referência, que são calculados.
+- **Código e teste (escrito antes, só com dados inventados):** `quadro_d39.py` e `programa_fase1_d39.py`; `teste_quadro_d39.py`.
+
+**Não muda:** as linhas acima desta nota, a QF-1, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.

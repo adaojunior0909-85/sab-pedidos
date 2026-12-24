@@ -390,6 +390,61 @@ def t_autor():
     confere('CS-1: o CSIL vazio, com o aviso junto da tabela', x['CSIL'] is None and x['aviso'] == 'CSIL sem definição na fonte (CS-1)', x['aviso'])
 
 
+def t_so_a_guardada():
+    """[24/12/2026] Item 7 do código único: aviso onde só a rede guardada dá veto; não muda quem decide."""
+    d = np.arange(D(1965), D(1977))
+    rng = np.random.default_rng(8)
+    boa, ruim, br = {}, {}, {}
+    pix, onde = {}, {}
+    for i in range(24):
+        o = 25 + rng.normal(0, 3, len(d))
+        p = (i, 0)
+        pix[f'E{i:02d}'], onde[p] = p, {'latitude': -20 - i / 3, 'longitude': -50.0, 'região': 'Sul', 'clima': 'Cfa'}
+        br[p] = np.full(Q.D1 - Q.D0 + 1, np.nan)
+        br[p][d - Q.D0] = o + rng.normal(0.5, 1, len(d))
+        (boa if i < 12 else ruim)[f'E{i:02d}'] = (d, o, o + rng.normal(0.4 if i < 12 else 1.5, 1, len(d)))
+    conj = {Q.DECIDE: {'tasmax': {**boa, **ruim}}, 'cruzada por blocos': {'tasmax': boa}, Q.GUARDADA: {'tasmax': ruim}}
+    vazio = {c: {} for c in Q.VARIAVEIS}
+    reg = np.full((24, 1), 'Sul', object)
+    faz = lambda c: Q.quadro(c, {**vazio, 'tasmax': br}, pix, onde, reg, np.full((24, 1), 'Cfa', object), R)                        # noqa: E731
+    r = faz(conj)
+    x = {y['estrato']: y for y in r['células'] if y['variável'] == TX and y['período'] == '1961–1990'}
+    confere('só a rede guardada dá veto: aviso na célula, com as métricas', 'só a rede guardada dá veto' in x['Sul']['avisos'] and GRAUS in x['Sul']['avisos'].split('só a rede guardada')[1]
+            and 'só a rede guardada' not in x['Norte']['avisos'], x['Sul'])
+    igual = faz({**conj, 'cruzada por blocos': {'tasmax': ruim}})
+    y = next(y for y in igual['células'] if y['variável'] == TX and y['período'] == '1961–1990' and y['estrato'] == 'Sul')
+    confere('as duas dão veto: sem o aviso, e a mesma situação', 'só a rede guardada' not in y['avisos'] and y['situação'] == x['Sul']['situação'], y)
+
+
+def t_referencia():
+    """[24/12/2026] Item 7: a referência sem a estação contra a grade própria, por célula, com as mesmas classes e só como leitura."""
+    d = np.arange(D(1965), D(1977))
+    rng = np.random.default_rng(9)
+    propria, ref, pix, onde = {}, {}, {}, {}
+    for i in range(12):
+        o = 25 + rng.normal(0, 3, len(d))
+        pix[f'E{i:02d}'], onde[(i, 0)] = (i, 0), {'latitude': -20 - i / 3, 'longitude': -50.0, 'região': 'Sul', 'clima': 'Cfa'}
+        propria[f'E{i:02d}'] = (d, o, o + rng.normal(0.1, 1, len(d)))
+        ref[f'E{i:02d}'] = (d[100:], o[100:], (o + rng.normal(1.0, 1, len(d)))[100:])
+    L = Q.contra_a_referencia({'tasmax': propria}, {'tasmax': ref}, pix, onde, R)
+    x = next(y for y in L if y['estrato'] == 'Sul' and y['métrica'] == GRAUS and y['período'] == '1961–1990')
+    confere('a grade própria melhor que a referência: melhora, com os dois valores e a diferença', x['classe'] == 'melhora' and abs(x['referência'] - 1.0) < 0.05 and
+            abs(x['grade_própria'] - 0.1) < 0.05 and abs(x['diferença'] - (x['grade_própria'] - x['referência'])) < 1e-9 and x['unidades'] == 12, x)
+    confere('só leitura, com as colunas do quadro', {y['papel'] for y in L} == {'leitura'} and set(x) <= set(Q.COLUNAS_REFERENCIA) and 'BR-DWGD' not in x and
+            {y['variável'] for y in L} == {TX}, set(x) ^ set(Q.COLUNAS_REFERENCIA))
+
+
+def t_do_autor():
+    """[24/12/2026] Item 7: a % das estações de teste que o autor do BR-DWGD usou, por coordenada a até 1 km."""
+    cad = [{'estação': f'E{i}', 'latitude': -20.0 - i, 'longitude': -50.0, 'região': 'Sul' if i < 3 else 'Norte'} for i in range(4)]
+    s = (np.arange(3), np.zeros(3), np.zeros(3))
+    conj = {'x': {'tasmax': {f'E{i}': s for i in range(4)}, 'pr': {'E0': s}, 'vpd': {'E0': s}}}
+    r = Q.estacoes_do_autor(conj, cad, {'tasmax': [(-20.005, -50.0), (-23.0, -50.0), (-21.02, -50.0)], 'pr': []}, R)
+    v = {(x['variável'], x['região']): (x['estações_de_teste'], x['usadas_pelo_autor'], x['usadas_pelo_autor_%']) for x in r}
+    confere('por variável e região, em número e em %', v == {(P, 'Brasil'): (1, 0, 0.0), (P, 'Sul'): (1, 0, 0.0), (TX, 'Brasil'): (4, 2, 50.0), (TX, 'Norte'): (1, 1, 100.0),
+            (TX, 'Sul'): (3, 1, round(100 / 3, 2))}, v)
+
+
 # ------------------------------------------------------------------------------------------------ de ponta a ponta
 def t_rodar():
     rg = copy.deepcopy(R)
@@ -590,6 +645,12 @@ def t_rodar():
             antes = [x for x in arq['QUADRO_ANTES_DO_TRATAMENTO.csv'] if x['variável'] == TX and x['estrato'] == 'Brasil' and x['métrica'] == GRAUS]
             confere('os 3 CSV do tratamento, com o quadro de antes', len(arq['QUADRO_TRATAMENTO.csv']) == len(r['tratamento']) and [x['classe'] for x in antes] == ['veto'] * 2 and
                     len(arq['QUADRO_DEGRAU_ENTRE_METODOS.csv']) == 1, antes)
+            # [24/12/2026] item 7: as leituras a mais
+            ref = [x for x in r['contra_a_referência'] if x['variável'] == TX and x['métrica'] == GRAUS and x['estrato'] == 'Brasil']
+            confere('item 7: a grade própria contra a referência, com a guardada, depois do tratamento', [x['unidades'] for x in ref] == [13, 13] and
+                    all(x['classe'] == 'melhora' and abs(x['grade_própria'] - 0.1 * x['referência']) < 1e-6 for x in ref), ref)
+            confere('item 7: sem a lista do autor, aviso no lugar da porcentagem', any('lista de estações do autor' in x['valor'] for x in r['avisos']) and r['estações_do_autor'] == [])
+            confere('item 7: o CSV da referência', os.path.exists(os.path.join(pasta, 'QUADRO_CONTRA_A_REFERENCIA.csv')))
             # sem método melhor: continua o nacional e vai ao passo 5, uma volta só
             n = len(vistos)
             r = com(c={v: {'referência': um('referência')} for v in GR.CURTOS})
@@ -622,7 +683,7 @@ def t_rodar():
         shutil.rmtree(pasta)
 
 
-for t in (t_metricas, t_pares, t_marcados, t_unidades, t_celulas, t_julgar, t_graus, t_pixel, t_contagens, t_degrau, t_satelite, t_homogeneidade, t_autor, t_rodar):
+for t in (t_metricas, t_pares, t_marcados, t_unidades, t_celulas, t_julgar, t_graus, t_pixel, t_contagens, t_degrau, t_satelite, t_homogeneidade, t_autor, t_so_a_guardada, t_referencia, t_do_autor, t_rodar):
     try:
         t()
     except Exception as e:  # noqa: BLE001

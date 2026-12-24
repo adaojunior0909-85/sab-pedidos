@@ -39,6 +39,9 @@ Leituras declaradas (⚠, para a revisão; onde for escolha, "decidido pela reco
   ⚠ o déficit de pressão de vapor e a evapotranspiração de referência não têm método próprio: na célula com veto só deles, nada é trocado, e eles
     seguem as variáveis de que são calculados;
   ⚠ a célula sem veto que passe a ter veto depois da troca (uma região trocada pesa no clima e no Brasil) vai ao passo 5, sem segunda volta;
+  ⚠ [24/12/2026] item 7 do código único, só leitura, sem mudar quem decide: a referência prevista sem a estação contra a grade própria (depois do tratamento
+    individual), por célula, com as mesmas classes; o aviso na célula em que a rede guardada sozinha dá veto e a validação cruzada por blocos, não; e a
+    porcentagem das estações de teste que o autor do BR-DWGD usou, quando a lista dele for dada, por coordenada a até 1 km (a distância do mesmo sítio);
   ⚠ P-0: o pixel sem estação de teste em célula com veto fica com a grade própria (1a), contado nas células que terminam com veto;
   ⚠ VZ-1(b) vale aqui para toda estação de teste, também as da validação cruzada;
   ⚠ no teste do pixel entram todos os anos com par; os 80% dos dias só contam para o mínimo de 10 anos;
@@ -76,10 +79,12 @@ PRINCIPAL = METRICAS[0]
 GRAUS = CAM.GRAUS                                                       # [24/12/2026] código único, item 5
 PERIODOS = (('1961–1990', 1961, 1990), ('1991–2025', 1991, 2025))                       # PER-A
 MIN_DIAS = 365                                                           # QF-2: o mínimo por unidade do código do D37
+REFERENCIA = S8.REFERENCIA
 TRATAR = 'tratamento individual (§5)'
 MIN_ANOS, FRACAO_DO_ANO = 10, 0.8                                                      # PP-10
 DECIDE, GUARDADA = 'cruzada por blocos e guardada', 'rede guardada'
 SEM_CORR = 'sem a correção da data, '                                                   # 17-A
+CRUZADA = 'cruzada por blocos'
 PASSO_5 = 'BR-DWGD nos pixels com veto próprio (§5, passo 5)'
 D0, D1 = date(1961, 1, 1).toordinal(), date(2025, 12, 31).toordinal()
 ANO = np.array([date.fromordinal(d).year for d in range(D0, D1 + 1)], np.int16)
@@ -96,6 +101,9 @@ COLUNAS_TRATAMENTO = ('variável', 'período', 'tipo_de_estrato', 'estrato', 'ca
                       'métodos_por_dobra', 'pixels_na_escolha', 'unidade_do_|viés|', '|viés|_por_método', 'situação_depois', 'métricas_com_veto_depois',
                       'pixels_da_grade_com_outro_método', 'altitude_mediana_dos_pixels_com_estação_m', 'altitude_mediana_da_célula_m')
 
+COLUNAS_REFERENCIA = tuple('referência' if x == 'BR-DWGD' else x for x in COLUNAS if x not in ('conjunto', 'muda_com_o_bloco'))
+COLUNAS_DO_AUTOR = ('variável', 'região', 'conjunto', 'estações_de_teste', 'usadas_pelo_autor', 'usadas_pelo_autor_%')
+KM_MESMO_SITIO = 1.0
 COLUNAS_AUTOR = ('variável', 'período', 'região', 'conjunto', 'grade', 'estações', 'dias') + MA.NOMES + ('aviso',)
 
 
@@ -462,12 +470,13 @@ def quadro(conjuntos, br, pixel_de, onde, regiao, clima, regras):
             por_conjunto[nome] = (ests, dos)
         for per, _a, _b in PERIODOS:
             base = {'variável': NOME[curto], 'período': per}
+            por_nome = {}
             com_guardada = [p for p, v in por_conjunto.get(GUARDADA, ({}, {per: {}}))[1][per].items() if v is not None]
             for nome, (ests, dos) in por_conjunto.items():
                 do = dos[per]
                 if not any(do.values()) and nome != DECIDE:
                     continue
-                L = celulas(do, onde, regras, d['bloco_graus'], cache, met, lei)
+                L = por_nome[nome] = celulas(do, onde, regras, d['bloco_graus'], cache, met, lei)
                 papel = 'decide' if nome == DECIDE else 'leitura'
                 if nome == DECIDE:
                     situacoes = julgar(L, regras, met)
@@ -493,6 +502,59 @@ def quadro(conjuntos, br, pixel_de, onde, regiao, clima, regras):
                     out['fontes'][curto][per] = fonte
                 out['linhas'] += [{**base, 'conjunto': nome, 'papel': papel, 'muda_com_o_bloco': '', 'unidade': _unidade(curto, x['métrica']), **x,
                                   **({'papel': 'leitura'} if x['métrica'] in lei else {})} for x in L]
+            vetos = {n: {(x['tipo_de_estrato'], x['estrato'], x['métrica']) for x in por_nome.get(n, ()) if x['classe'] == 'veto'} for n in (GUARDADA, CRUZADA)}
+            for s in out['células'] if GUARDADA in por_nome else ():                               # item 7: só leitura
+                if (s['variável'], s['período']) == (NOME[curto], per):
+                    cel = s['tipo_de_estrato'], s['estrato']
+                    da_g = [m for m in met if (*cel, m) in vetos[GUARDADA]]
+                    if da_g and not any(x[:2] == cel for x in vetos[CRUZADA]):
+                        s['avisos'] = '; '.join(x for x in (s['avisos'], f'só a rede guardada dá veto: {", ".join(da_g)}') if x)
+    return out
+
+
+def contra_a_referencia(propria, referencia, pixel_de, onde, regras):
+    """Item 7: as linhas do §4 com a referência prevista sem a estação no lugar do BR-DWGD, nos mesmos pontos e dias; só leitura."""
+    out, cache = [], {}
+    for curto in VARIAVEIS:
+        grupos = {}
+        for st, (d, o, s) in propria.get(curto, {}).items():
+            p, r = pixel_de.get(st), referencia.get(curto, {}).get(st)
+            if p is None or r is None:
+                continue
+            dias, i, j = np.intersect1d(d, r[0], assume_unique=True, return_indices=True)
+            if len(dias):
+                grupos.setdefault(p, []).append((dias, o[i], s[i], r[2][j]))
+        if not grupos:
+            continue
+        met, lei = das_temperaturas(curto)
+        for per, a, b in PERIODOS:
+            do = {}
+            for p, xs in grupos.items():
+                dias, o, s, r = (np.concatenate([x[k] for x in xs]) for k in range(4))
+                do[p] = do_periodo({'dias': dias, 'anos': ANO[dias - D0], 'medido': o, 'própria': s, 'BR': r}, a, b)
+            for x in celulas(do, onde, regras, regras['decisão']['bloco_graus'], cache, met, lei) if any(do.values()) else ():
+                out.append({'variável': NOME[curto], 'unidade': _unidade(curto, x['métrica']), 'período': per, 'papel': 'leitura', 'referência': x.pop('BR-DWGD'), **x})
+    return out
+
+
+def estacoes_do_autor(conjuntos, cadastro, do_autor, regras):
+    """Item 7: por variável, região e conjunto, quantas estações de teste têm uma do autor do BR-DWGD a até 1 km. `do_autor`: {nome curto: [(latitude, longitude)]}."""
+    cad, out, perto = {c['estação']: c for c in cadastro}, [], {}
+    for conj, x in conjuntos.items():
+        for curto in GR.CURTOS.values():
+            sts = list(x.get(curto, {}))
+            if not sts or curto not in do_autor:
+                continue
+            la, lo = (np.array([c[i] for c in do_autor[curto]], float) for i in (0, 1))
+            for st in sts:
+                if (curto, st) not in perto:
+                    d = GR._haversine(float(cad[st]['latitude']), float(cad[st]['longitude']), la, lo, regras['raio_da_terra_km']) if len(la) else np.array([np.inf])
+                    perto[(curto, st)] = bool((d <= KM_MESMO_SITIO).any())
+            for reg in ['Brasil', *sorted({cad[st].get('região') for st in sts} - {None})]:
+                delas = [st for st in sts if reg in ('Brasil', cad[st].get('região'))]
+                n = sum(perto[(curto, st)] for st in delas)
+                out.append({'variável': NOME[curto], 'região': reg, 'conjunto': conj, 'estações_de_teste': len(delas), 'usadas_pelo_autor': n,
+                            'usadas_pelo_autor_%': round(100 * n / len(delas), 2)})
     return out
 
 
@@ -619,12 +681,12 @@ def _tratar(q, fase, escolhidos, candidatos, erros_de, pixel_de, onde, regiao, c
 
 
 def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, covariaveis, pasta, parte, chave, chave_da_fase, meses_da_grade=None,
-          processos=1, sem_dado=None, candidatos=None, erros_de=None, causas=None):
+          processos=1, sem_dado=None, candidatos=None, erros_de=None, causas=None, do_autor=None):
     """O quadro com a saída da fase 1. `escolhidos`: r['escolhidos']; `erros_da_cv`: {modo: {variável: {concorrente: {estação: (dias, erros)}}}}, dos modos
     'blocos' e 'uma estação'; `base`: (máscara, região, altitude) dos pixels; `meses_da_grade`: a lista 'meses' da P10, ou a função que a faz com as
     trocas do tratamento individual, para a diferença da DG-2 (sem os 780 meses, a DG-2 só conta os pixels, com aviso); `candidatos`: {variável: {nome: {'nome',
     'método', 'candidato'}}} dos métodos sem satélite calculados na fase 1, na ordem da lista, `erros_de(modo, variável, nome)`: os erros deles, e `causas`:
-    {(variável, período, tipo, estrato): causa}, para o tratamento individual (F-1; sem os dois primeiros, ele não roda); `sem_dado`: a leitura['sem_dado_pela_data_final'] do programa. Grava QUADRO_*.csv na pasta."""
+    {(variável, período, tipo, estrato): causa}, para o tratamento individual (F-1; sem os dois primeiros, ele não roda); `do_autor`: as estações do BR-DWGD (item 7), ou None; `sem_dado`: a leitura['sem_dado_pela_data_final'] do programa. Grava QUADRO_*.csv na pasta."""
     falta = sorted(set(GR.CURTOS) - set(escolhidos))
     if falta:
         raise ValueError(f'o quadro precisa das seis variáveis com método escolhido; falta(m): {", ".join(falta)}')
@@ -748,6 +810,18 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
     if callable(meses_da_grade):                                     # a grade, com o método de cada pixel
         meses_da_grade = meses_da_grade(trocas)
     q.update({'tratamento': tratamento, 'trocas': trocas, 'degrau_entre_métodos': []})
+    q['contra_a_referência'], q['estações_do_autor'] = [], []
+    if candidatos is not None:                                       # [24/12/2026] item 7: só leitura
+        so_ref = {var: {'sem_satélite': candidatos[var][REFERENCIA], 'satélite': None} for var in GR.CURTOS}
+        falta = [var for var, e in escolhidos.items() if e.get('satélite') is not None or e['sem_satélite']['nome'] != REFERENCIA]
+        da_ref_guardada = {**da_guarda[''], **prevista({k: s for k, s in guardada.items() if k[2] in falta}, f'{REFERENCIA}, só leitura, ', so_ref)}
+        da_ref_cruzada = {var: erros_de('blocos', var, REFERENCIA) for var in GR.CURTOS}
+        nas_duas = [pares(m, x, fase['cadastro']) for m, x in ((fase['séries_da_grade'], da_ref_cruzada), (guardada, da_ref_guardada))]
+        q['contra_a_referência'] = contra_a_referencia(conjuntos[DECIDE], {c: {**nas_duas[0][c], **nas_duas[1][c]} for c in VARIAVEIS}, pixel_de, onde, regras)
+        if do_autor is None:
+            rel['avisos'].append('sem a lista de estações do autor do BR-DWGD: a porcentagem das estações de teste que ele usou não foi calculada')
+        else:
+            q['estações_do_autor'] = estacoes_do_autor(conjuntos, fase['cadastro'], do_autor, regras)
     q['homogeneidade'] = homogeneidade(fase)
     q['métricas_do_autor'] = metricas_do_autor(conjuntos, br, pixel_de, regiao)
     q['degrau_1990'] = []
@@ -788,6 +862,7 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
     q['avisos'].append({'assunto': 'pixels sem BR-DWGD', 'conjunto': '', 'contagem': rel['BR-DWGD']['pixels_sem_BR-DWGD'], 'valor': ''})
     do_tratamento = () if candidatos is None else (
         ('QUADRO_TRATAMENTO', COLUNAS_TRATAMENTO, tratamento), ('QUADRO_DEGRAU_ENTRE_METODOS', GM.COLUNAS_DEGRAU, q['degrau_entre_métodos']),
+        ('QUADRO_CONTRA_A_REFERENCIA', COLUNAS_REFERENCIA, q['contra_a_referência']), ('QUADRO_ESTACOES_DO_AUTOR', COLUNAS_DO_AUTOR, q['estações_do_autor']),
         ('QUADRO_ANTES_DO_TRATAMENTO', COLUNAS, [x for x in q_antes['linhas'] if x['papel'] == 'decide'] if tratamento else []))
     for nome, colunas, linhas in (*do_tratamento, ('QUADRO_AVISOS', ('assunto', 'conjunto', 'contagem', 'valor'), q['avisos']), ('QUADRO_FINAL', COLUNAS, q['linhas']), ('QUADRO_CELULAS', COLUNAS_CELULA, q['células']),
                                   ('QUADRO_PIXELS', COLUNAS_PIXEL, q['pixels']), ('QUADRO_CONTAGENS', COLUNAS_CONTA, q['contagens']),
