@@ -12,7 +12,8 @@ O que faz, com peças já gravadas (nenhuma conta nova):
      (grade_d39.grade_do_mes), num arquivo por mês, com o SHA-256 no manifesto. Cada mês é uma parte e pode ser retomado.
 
 `entrada` (extras['grade'] do programa): 'malha' (o ZIP BR_Pais_2024 do IBGE; SHA-256 conferido); opcionais: 'altitude_pixel' (sem ela,
-é lida pela fonte), 'meses' [(ano, mês)] (sem ele, os 780 de 1961 a 2025) e 'sha256_da_malha' (só nos testes).
+é lida pela fonte), 'malha_de_estados' ({'arquivo': o ZIP BR_UF_2024 do IBGE, 'sha256', 'antes_da_primeira_ida': True ou False}, item 13 do código
+único: com True, a região do pixel sai dela; com False, só se conta quantos pixels mudariam, em REGIAO_DOS_PIXELS.csv), 'meses' [(ano, mês)] (sem ele, os 780 de 1961 a 2025) e 'sha256_da_malha' (só nos testes).
 
 Leituras declaradas (⚠, para a revisão):
   ⚠ a grade só sai com as seis variáveis escolhidas, porque o déficit de pressão de vapor e a evapotranspiração de referência usam
@@ -132,6 +133,16 @@ def base(fase, entrada, regras, fonte, pasta, parte, chave):
         raise ValueError('falta a malha do país (BR_Pais_2024.zip do IBGE, FONTES.md §7)')
     mascara, relatorio = M.mascara_do_brasil(entrada['malha'], regras, entrada.get('sha256_da_malha') or M.MALHA['sha256'])
     regiao = M.regiao_dos_pixels(mascara, fase['cadastro'], regras)
+    uf = entrada.get('malha_de_estados')
+    if uf is not None:                                               # [24/12/2026] item 13 (RX-1)
+        if uf.get('antes_da_primeira_ida') not in (True, False):
+            raise ValueError("malha de estados: falta dizer se ela chegou antes da primeira ida com dado real ('antes_da_primeira_ida')")
+        pela_malha, conta = M.regiao_pela_malha(mascara, uf['arquivo'], uf['sha256'], regiao, regras)
+        vale = 'malha de estados do IBGE' if uf['antes_da_primeira_ida'] else 'estação com UF mais próxima (RX-1); a malha só conta'
+        regiao = pela_malha if uf['antes_da_primeira_ida'] else regiao
+        with open(os.path.join(pasta, 'REGIAO_DOS_PIXELS.csv'), 'w', encoding='utf-8', newline='') as f:
+            w = csv.writer(f, lineterminator='\n')
+            w.writerows([('contagem', 'valor'), ('região que vale', vale), *conta.items()])
     altitude = entrada.get('altitude_pixel')
     if altitude is None:
         if fonte is None:

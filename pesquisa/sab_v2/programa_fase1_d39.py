@@ -931,6 +931,8 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
                 candidatos.setdefault(c['variável'], {})[c['nome']] = na_grade[(c['variável'], c['nome'])]
         try:
             q = extras['quadro']
+            if q.get('malha_de_estados') is not None and extras.get('grade') is not None and extras['grade'].get('malha_de_estados') is None:
+                raise ValueError("a malha de estados está só no quadro; com a grade, ela vai em extras['grade']")                      # item 13
             onde = GM.base(fase, extras.get('grade') or q, regras, extras.get('fonte_covariaveis'), pasta, parte, chave)
             r['quadro_final'] = QF.rodar(fase, r['escolhidos'], {m: dos_escolhidos(m) for m in MODOS}, (onde[0], onde[2], onde[3]),
                                          q.get('fonte'), extras.get('listas_chirps'), regras, cov, pasta, parte, chave, k1,

@@ -18,6 +18,9 @@ Leituras declaradas (⚠, para a revisão; onde for escolha, "decidido pela reco
   ⚠ SIRGAS 2000 (malha) e WGS 84 (grade) são tratados como iguais;
   ⚠ na RE-1, a estação com UF pode ser qualquer uma do cadastro, também a da rede guardada: só a UF e a coordenada entram;
   ⚠ a comparação com a máscara do SAB_V1 (pesquisa/dados/capa_mapa_medias.npz, 394 × 394, outra origem) só conta as diferenças.
+[24/12/2026] Item 13 do código único do responsável: a região sai da malha de estados do IBGE (BR_UF_2024), se ele a trouxer antes da
+primeira ida com dado real; depois disso, vale a regra de cima até o fim da rodada, e a malha só conta quantos pixels mudariam.
+  ⚠ o pixel da máscara cujo centro não cai em nenhum estado (contornos das duas malhas) fica com a regra de cima, e é contado.
 Só a biblioteca padrão, numpy e scipy (cKDTree e label). Sem Earth Engine, sem rede, sem gravar nada.
 """
 import hashlib
@@ -38,8 +41,9 @@ CAPA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'dados', '
 CAPA_OESTE, CAPA_NORTE = -73.9000015258789, 5.400000095367432                     # a origem da grade 394 × 394 (sab_pedido.TRANSFORM)
 
 
-def ler_malha(caminho, sha256=MALHA['sha256']):
-    """[[anel (n × 2, longitude e latitude), ...] por registro] do .shp dentro do ZIP, depois de conferir o SHA-256 do ZIP."""
+def ler_malha(caminho, sha256=MALHA['sha256'], siglas=False):
+    """[[anel (n × 2, longitude e latitude), ...] por registro] do .shp dentro do ZIP, depois de conferir o SHA-256 do ZIP.
+    Com `siglas` (malha de estados), {sigla: [anel, ...]}, pelo campo SIGLA_UF do .dbf."""
     with open(caminho, 'rb') as f:
         dados = f.read()
     achado = hashlib.sha256(dados).hexdigest()
@@ -50,6 +54,7 @@ def ler_malha(caminho, sha256=MALHA['sha256']):
         if len(nomes) != 1:
             raise ValueError(f'malha do país: {len(nomes)} arquivos .shp no ZIP, esperado 1')
         b = z.read(nomes[0])
+        das = _siglas(z) if siglas else None
     if len(b) < 100 or struct.unpack('>i', b[:4])[0] != 9994 or 2 * struct.unpack('>i', b[24:28])[0] != len(b):
         raise ValueError('malha do país: .shp cortado ou que não é shapefile')
     out, p = [], 100
@@ -66,7 +71,35 @@ def ler_malha(caminho, sha256=MALHA['sha256']):
         out.append([xy[a:z_] for a, z_ in zip(ini, ini[1:])])
     if not out:
         raise ValueError('malha do país: nenhum polígono')
-    return out
+    if not siglas:
+        return out
+    if len(das) != len(out) or len(set(das)) != len(das):
+        raise ValueError(f'malha de estados: {len(out)} polígonos e {len(das)} linhas no .dbf ({len(set(das))} siglas)')
+    return dict(zip(das, out))
+
+
+def _siglas(z):
+    """As siglas (campo SIGLA_UF) do .dbf do ZIP, na ordem dos registros."""
+    nomes = [n for n in z.namelist() if n.lower().endswith('.dbf')]
+    if len(nomes) != 1:
+        raise ValueError(f'malha de estados: {len(nomes)} arquivos .dbf no ZIP, esperado 1')
+    b = z.read(nomes[0])
+    n, inicio, tamanho = struct.unpack('<IHH', b[4:12])
+    p, onde = 1, None                                                             # o 1º byte de cada linha diz se ela foi apagada
+    for i in range(32, inicio - 31, 32):
+        if b[i] == 0x0D:
+            break
+        if b[i:i + 11].split(b'\0')[0] == b'SIGLA_UF':
+            onde = p, b[i + 16]
+        p += b[i + 16]
+    if onde is None:
+        raise ValueError('malha de estados: sem o campo SIGLA_UF no .dbf')
+    if len(b) < inicio + n * tamanho:
+        raise ValueError('malha de estados: .dbf cortado')
+    linhas = [b[inicio + k * tamanho:inicio + (k + 1) * tamanho] for k in range(n)]
+    if any(x[:1] == b'*' for x in linhas):
+        raise ValueError('malha de estados: linha apagada no .dbf')
+    return [x[onde[0]:onde[0] + onde[1]].decode('latin-1').strip() for x in linhas]
 
 
 def dentro(registros, regras):
@@ -146,3 +179,25 @@ def regiao_dos_pixels(mascara, cadastro, regras):
     out = np.full(np.asarray(mascara).shape, None, object)
     out[pix[:, 0], pix[:, 1]] = np.array([x[3] for x in com], object)[i]
     return out
+
+
+def regiao_pela_malha(mascara, caminho, sha256, pela_estacao, regras):
+    """(região de cada pixel pela malha de estados, contagens): onde o centro não cai em nenhum estado, vale `pela_estacao` (regiao_dos_pixels)."""
+    uf = regras['uf']
+    out, achou = np.asarray(pela_estacao, object).copy(), np.zeros(np.asarray(mascara).shape, bool)
+    malha = ler_malha(caminho, sha256, siglas=True)
+    estranhas = sorted(x for x in malha if uf['siglas'].get(x, x) not in uf['UF_REG'])
+    if estranhas or len(malha) != len(uf['UF_REG']):
+        raise ValueError(f"malha de estados: {len(malha)} siglas, esperadas {len(uf['UF_REG'])}; desconhecidas: {estranhas}")
+    for sigla in sorted(malha):
+        nele = dentro([malha[sigla]], regras) & mascara
+        if (nele & achou).any():
+            raise ValueError(f'malha de estados: {int((nele & achou).sum())} pixels em mais de um estado ({sigla})')
+        achou |= nele
+        out[nele] = uf['UF_REG'][uf['siglas'].get(sigla, sigla)]
+    muda = mascara & (out != np.asarray(pela_estacao, object))
+    conta = {'pixels_com_outra_região': int(muda.sum()), 'pixels_com_outra_região_%': round(100 * int(muda.sum()) / int(mascara.sum()), 2),
+             'pixels_fora_de_todos_os_estados': int((mascara & ~achou).sum())}
+    for de, para in sorted(set(zip(np.asarray(pela_estacao, object)[muda], out[muda]))):
+        conta[f'{de} → {para}'] = int((muda & (pela_estacao == de) & (out == para)).sum())
+    return out, conta

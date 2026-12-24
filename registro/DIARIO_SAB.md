@@ -828,6 +828,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 410: duas leituras a mais ao lado, com séries longas (item 11 do código único) |
 | ver git log | fa2f5c6 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 411: correções que não mudam regra: QF-4, AI-1, nº 383, nº 349 e RX-1 (item 12 do código único) |
+| ver git log | d71630f | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 412: região do pixel pela malha de estados do IBGE (RX-1) (item 13 do código único) |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1244,6 +1246,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 409 | 24/12/2026 08h49 | "10. Teste da quebra de 1981 (nº 350): tirar o ciclo do ano, como na homogeneidade. [...]" (texto na entrada do nº 409) | nº 350 | nota datada, satelite_hom_d39.py, teste e registro |
 | 410 | 24/12/2026 08h49 | "11. Ficam como estão, com uma leitura a mais ao lado: QF-2, com a conta dos pixels de 10 anos ou mais; e nº 358, com a conta de 365 dias ou mais. O nº 367 fica [...]" (texto na entrada do nº 410) | QF-2 e nº 358 | nota datada, quadro_d39.py, camadas_metricas_d39.py, programa_fase1_d39.py, testes e registro |
 | 411 | 24/12/2026 08h49 | "12. Correções que não mudam regra: QF-4, só os textos dos avisos; AI-1, os avisos dos 216 e dos 64 postos no quadro; nº 383, a porcentagem só sobre as estações [...]" (texto na entrada do nº 411) | nº 349, 354, 369, 371 e 383 | nota datada, quadro_d39.py, programa_fase1_d39.py, angstrom_d39.py, teste e registro |
+| 412 | 24/12/2026 08h49 | "13. RX-1, região do pixel: usar a malha de estados do IBGE se eu trouxer o arquivo antes da primeira ida com dado real; depois disso, vale a regra de hoje até o [...]" (texto na entrada do nº 412) | nº 369 | nota datada, mascara_d39.py, grade_meses_d39.py, testes e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

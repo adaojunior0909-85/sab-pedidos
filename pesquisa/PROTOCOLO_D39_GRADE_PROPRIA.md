@@ -1822,3 +1822,17 @@ Nenhuma regra, margem, classe ou decisão muda.
 6. **Código e teste (escrito antes, só com dados inventados):** `quadro_d39.py`, `programa_fase1_d39.py` e `angstrom_d39.py` (só o texto); `teste_quadro_d39.py`.
 
 **Não muda:** as linhas acima desta nota, salvo o item 3 do nº 369, que o ponto 5 corrige, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 24/12/2026: RX-1, região do pixel pela malha de estados do IBGE
+**Autorização do responsável:** o código único dele de 24/12/2026, 11:49:25 UTC (08h49 de Brasília), item 13: "RX-1, região do pixel: usar a malha de estados do IBGE se eu trouxer o arquivo antes da primeira ida com dado real; depois disso, vale a regra de hoje até o fim desta rodada, e se conta quantos pixels mudariam."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado com dado real foi visto.
+
+- **Se a malha chegar antes da primeira ida com dado real:** a região de cada pixel passa a ser a do estado em que o centro dele cai, na malha de estados do IBGE (BR_UF_2024).
+- **Se chegar depois:** vale a regra de hoje (a região da estação com UF mais próxima, nº 369) até o fim desta rodada, e a malha só serve para contar quantos pixels mudariam.
+- **Nos dois casos** sai o REGIAO_DOS_PIXELS.csv, com a regra que valeu, o número e a % de pixels que mudam, e de que região para qual.
+- **Hoje a malha não está no projeto:** sem ela, nada muda. O SHA-256 do arquivo é registrado no FONTES.md quando ele chegar, e o programa confere antes de abrir.
+- **Leituras declaradas (⚠), para rever:** (1) o pixel cujo centro não cai em nenhum estado, por diferença de contorno entre as malhas, fica com a regra de hoje e é contado; (2) a região das estações não muda: a UF delas vem do cadastro (RE-1); (3) quem roda diz se a malha chegou antes da primeira ida, e sem isso o programa para.
+- **Código e teste (só com dados inventados):** `mascara_d39.py` e `grade_meses_d39.py`; `teste_mascara_d39.py` e `teste_grade_meses_d39.py`. ⚠ Aqui o teste foi escrito junto com o código, e não antes.
+
+**Não muda:** as linhas acima desta nota, salvo a RX-1 do nº 369 no caso que ela diz, os testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.

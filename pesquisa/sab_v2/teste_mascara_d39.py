@@ -57,6 +57,24 @@ def shp(registros, tipo=5):
     return (struct.pack('>7i', 9994, 0, 0, 0, 0, 0, (100 + len(corpo)) // 2) + struct.pack('<2i', 1000, tipo) + b'\0' * 64 + corpo)
 
 
+def dbf(linhas, campos=(('CD_UF', 2), ('NM_UF', 50), ('SIGLA_UF', 2))):
+    """Os bytes de um .dbf com campos de texto; linhas = [{campo: texto}]."""
+    tam = 1 + sum(n for _c, n in campos)
+    cab = struct.pack('<B3BIHH20x', 3, 124, 1, 1, len(linhas), 33 + 32 * len(campos), tam)
+    cab += b''.join(c.encode().ljust(11, b'\0') + b'C' + b'\0' * 4 + bytes([n]) + b'\0' * 15 for c, n in campos) + b'\r'
+    return cab + b''.join(b' ' + b''.join(x.get(c, '').encode('latin-1').ljust(n) for c, n in campos) for x in linhas) + b'\x1a'
+
+
+def malha_uf(pasta, siglas, registros, nome='uf.zip', **k):
+    """(caminho, SHA-256) de um ZIP como o BR_UF_2024 do IBGE, com o .shp e o .dbf."""
+    cam = os.path.join(pasta, nome)
+    with zipfile.ZipFile(cam, 'w') as z:
+        z.writestr('BR_UF_2024.shp', shp(registros))
+        z.writestr('BR_UF_2024.dbf', dbf([{'CD_UF': str(i), 'NM_UF': 'Pará', 'SIGLA_UF': u} for i, u in enumerate(siglas)], **k))
+    with open(cam, 'rb') as f:
+        return cam, hashlib.sha256(f.read()).hexdigest()
+
+
 def malha(pasta, registros, nome='m.zip', membros=('BR.shp',), dados=None):
     cam = os.path.join(pasta, nome)
     with zipfile.ZipFile(cam, 'w') as z:
@@ -208,8 +226,51 @@ def t_regiao():
     erro('ninguém com UF', lambda: M.regiao_dos_pixels(m, [dict(cad[2])], rg), 'nenhuma estação com UF')
 
 
+def t_estados():
+    """[24/12/2026] item 13 do código único (RX-1): a região pela malha de estados do IBGE."""
+    rg = pequenas()
+    ufs = sorted(rg['uf']['siglas'])
+    caixa = {}
+    for k, u in enumerate(ufs):                                          # 27 retângulos: 9 colunas × 3 linhas, sem sobra entre eles
+        o, n = -50 + (k % 9) / 6, -10 - 0.4 * (k // 9)
+        caixa[u] = [quadrado(o, n - 0.4, o + 1 / 6, n)]
+    ultima = ufs[-1]
+    caixa[ultima] = [quadrado(-50 + 8 / 6, -11.1, -48.5, -10.8)]         # o último deixa um vão no sul
+    m = np.ones((12, 15), bool)
+    m[0, 0] = False
+    rx = np.full((12, 15), 'Sul', object)
+    rx[0, 0] = None
+    pasta = tempfile.mkdtemp()
+    try:
+        ordem = ufs[::-1]                                                 # a ordem do arquivo não importa
+        cam, sha = malha_uf(pasta, ordem, [caixa[u] for u in ordem])
+        r, conta = M.regiao_pela_malha(m, cam, sha, rx, rg)
+        quer = rx.copy()
+        for u in ufs:
+            for lin, col in np.argwhere(m & M.dentro([[np.array(a, float) for a in caixa[u]]], rg)):
+                quer[lin, col] = rg['uf']['UF_REG'][rg['uf']['siglas'][u]]
+        vao = int((np.isin(np.arange(12), [11])[:, None] & (np.arange(15) >= 13) & m).sum())
+        confere('a região de cada pixel é a do estado em que o centro cai', (r[m] == quer[m]).all() and r[0, 0] is None and len(set(r[m])) == 5, set(r[m]))
+        muda = int((r[m] != rx[m]).sum())
+        confere('contagens: quantos mudam, em número e em %, e de onde para onde', conta['pixels_com_outra_região'] == muda > 0 and
+                conta['pixels_com_outra_região_%'] == round(100 * muda / 179, 2) and sum(v for k, v in conta.items() if '→' in k) == muda, conta)
+        confere('o pixel que não cai em nenhum estado fica com a região de antes, contado', conta['pixels_fora_de_todos_os_estados'] == vao == 2 and r[11, 14] == 'Sul', conta)
+        confere('a entrada não muda', (rx[m] == 'Sul').all())
+        erro('SHA-256 diferente', lambda: M.regiao_pela_malha(m, cam, '0' * 64, rx, rg), 'SHA-256')
+        cam, sha = malha_uf(pasta, ufs[:-1], [caixa[u] for u in ufs[:-1]], 'falta.zip')
+        erro('falta um estado', lambda: M.regiao_pela_malha(m, cam, sha, rx, rg), '26 siglas')
+        cam2, sha2 = malha_uf(pasta, ['XX'] + ufs[1:], [caixa[u] for u in ufs], 'xx.zip')
+        erro('sigla desconhecida', lambda: M.regiao_pela_malha(m, cam2, sha2, rx, rg), 'XX')
+        cam3, sha3 = malha_uf(pasta, ufs, [caixa[u] for u in ufs], 'sem.zip', campos=(('CD_UF', 2), ('NM_UF', 50)))
+        erro('sem o campo da sigla', lambda: M.regiao_pela_malha(m, cam3, sha3, rx, rg), 'SIGLA_UF')
+        cam4, sha4 = malha_uf(pasta, ufs, [caixa[ufs[1]]] + [caixa[u] for u in ufs[1:]], 'dobra.zip')
+        erro('dois estados no mesmo pixel', lambda: M.regiao_pela_malha(m, cam4, sha4, rx, rg), 'mais de um estado')
+    finally:
+        shutil.rmtree(pasta)
+
+
 if __name__ == '__main__':
-    for t in (t_leitura, t_dentro, t_continental, t_grade_de_verdade, t_regiao):
+    for t in (t_leitura, t_dentro, t_continental, t_grade_de_verdade, t_regiao, t_estados):
         t()
     print(f'{OK[0]} ok, {FALHAS[0]} falhas')
     sys.exit(1 if FALHAS[0] else 0)

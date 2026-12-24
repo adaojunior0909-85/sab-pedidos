@@ -197,6 +197,20 @@ def t_tudo():
         b = GM.base(fase, entrada, rg, None, pasta, PG.parte, PG.chave)
         confere('a base dos pixels é a da grade', np.array_equal(b[0], masc) and np.array_equal(b[2], reg) and np.array_equal(b[3], alt) and
                 b[1] == r['máscara'])
+        # [24/12/2026] item 13 do código único: a malha de estados decide se chegou antes da primeira ida; senão, só conta
+        ufs = sorted(rg['uf']['siglas'])
+        caixas = [[TM.quadrado(-60 - k, -20, -59.5 - k, -19.5)] for k in range(27)]
+        caixas[ufs.index('BA')] = [TM.quadrado(-52, -26, -51, -25)]                                            # a caixa toda na Bahia
+        cam, sha_uf = TM.malha_uf(pasta, ufs, caixas)
+        com = lambda antes: GM.base(fase, dict(entrada, malha_de_estados={'arquivo': cam, 'sha256': sha_uf, 'antes_da_primeira_ida': antes}), rg, None, pasta,     # noqa: E731
+                                    PG.parte, PG.chave)[2]
+        conta = lambda: dict(csv.reader(open(os.path.join(pasta, 'REGIAO_DOS_PIXELS.csv'), encoding='utf-8')))                                                     # noqa: E731
+        x, cx = com(True), conta()
+        confere('malha de estados antes da primeira ida: a região é a dela', set(x[masc]) == {'Nordeste'} and 'malha' in cx['região que vale'], (set(x[masc]), cx))
+        y, cy = com(False), conta()
+        confere('depois da primeira ida: vale a regra de antes, e só se conta', np.array_equal(y, reg) and 'só conta' in cy['região que vale'] and
+                int(cy['pixels_com_outra_região']) == int((x[masc] != reg[masc]).sum()), cy)
+        erro('sem dizer se chegou antes: para', lambda: com(None), 'antes da primeira ida')
         with open(arq[1], 'ab') as f:
             f.write(b'x')
         erro('arquivo do mês mudado: para', faz, 'SHA-256')
