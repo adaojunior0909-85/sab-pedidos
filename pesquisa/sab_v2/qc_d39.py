@@ -51,6 +51,8 @@ Regras seguidas (PROTOCOLO_D39, Emenda 3; linhas do protocolo):
 30 mm, o mês só é julgado com 100 mm ou mais acima dela, e não entra na série da homogeneidade.
 [24/12/2026, nota datada no fim do protocolo] C1 (muda a LA-3): se as 10 voltas do item 9 acabam, decide-se estação por estação pelas
 4 últimas voltas. Ver _laco_homogeneidade.
+[24/12/2026, nota datada no fim do protocolo] K1, muda a AM-1: o mês de precipitação completo que perdeu dias no 4c-1 é comparado
+com as vizinhas nos dias que sobraram; se passar do limite, eles também são reprovados.
 
 Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
   ⚠ estação = (rede, código); a saída traz o código na coluna 'estação' (como a IT-1 fixa).
@@ -814,6 +816,7 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
     rev_p = reversas(rp['raio_km'])
     margem_cal = meia + 4
     um_dia = timedelta(days=1)
+    tirados_4c = {}                               # [24/12/2026] K1: (série, mês) -> quantos dias saem neste teste
     while True:
         while fila and falha_4c.get((fila[0].t[2], fila[0].t[3])) != (fila[0].t[0], fila[0].t[1]):
             heapq.heappop(fila)
@@ -821,6 +824,7 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
             break
         _e, _g, k, d = heapq.heappop(fila).t
         tira(k, d, REPROVADO, 'vizinhas', 'vizinhas')
+        tirados_4c[(k, _mes(d))] = tirados_4c.get((k, _mes(d)), 0) + 1
         falha_4c.pop((k, d), None)
         acima[k].discard(d)
         pd = _pos_cal(d)
@@ -1011,6 +1015,25 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
             ks_ = chave(s, PRECIPITACAO)
             if t in tot.get(ks_, {}):
                 avalia_mes(ks_, t)
+
+    # [24/12/2026] K1: o mês completo antes do teste diário, que perdeu dias nele, é comparado uma vez com as vizinhas de mês completo, só nos
+    # dias que sobraram, pela mesma regra; os dias comparados contam como julgados
+    for k, t in sorted(tirados_4c):
+        dias = [d for d in _dias_do_mes(t) if d in val[k]]
+        if not dias or len(dias) + tirados_4c[(k, t)] != len(_dias_do_mes(t)):
+            continue
+        nb = viz_mes((k[0], k[1]), t, tot)
+        if len(nb) < rv['mínimo']:
+            continue
+        v = sum(val[k][d] for d in dias)
+        md = statistics.median([sum(val[chave(o, PRECIPITACAO)][d] for d in dias) for o in nb])
+        if v <= 0 or md <= 0 or (round(md, 6) < seco['mediana_das_vizinhas_mm'] and round(v - md, 6) < seco['excesso_mínimo_mm']):
+            continue
+        for d in dias:
+            testado.add((k, d))
+        if abs(math.log(v / md)) > lim_ln:
+            for d in dias:
+                tira(k, d, REPROVADO, 'vizinhas', 'vizinhas')
 
     # ---- zeros falsos, MZ-1 (o mês vira "sem dado")
     rz = regras['zeros_falsos']

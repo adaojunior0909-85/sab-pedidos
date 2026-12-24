@@ -804,6 +804,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | D39: fim das 10 voltas da homogeneidade, estação por estação, pelas 4 últimas (C1), que muda a LA-3; nº 398 |
 | ver git log | 7a1391e | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 399: Cemaden: o que está no Drive, conferido só por leitura (FONTES_E_DOWNLOADS.md, §8); nenhum código nem dado muda |
+| ver git log | 848f5c6 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 400: D39, mês de precipitação que o teste diário deixa incompleto (k, opção K1), que muda a AM-1 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1208,6 +1210,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 397 | 24/12/2026 08h26 | "b) Teste mensal da precipitação, opção B1 (muda a AM-1 e a ZR-1): [...]" (texto na entrada do nº 397) | letra b) | nota datada, qc_d39.py, regras_producao_d39.py, testes e registro |
 | 398 | 24/12/2026 08h26 | "c) Fim das 10 voltas da homogeneidade, opção C1 (muda a LA-3): [...]" (texto na entrada do nº 398) | letra c) | nota datada, qc_d39.py, qc_rs_estimada_d39.py, regras_producao_d39.py, testes e registro |
 | 399 | 24/12/2026 09h26 | "isso ja foi executado esta no google drive [link da pasta]" e "confira e atualize o github" | Cemaden | registro/FONTES_E_DOWNLOADS.md §8, CONTINUAR_AQUI e diário; 5 dos 7 ZIPs seguem não conferidos |
+| 400 | 24/12/2026 09h20 | "sobre os K faça o recomendado e pode executar" (texto na entrada do nº 400) | letra k) | nota datada, qc_d39.py, testes e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

@@ -731,6 +731,76 @@ _caso_seco_verificacao('MB-9', 20.0, [], True)
 _caso_seco_verificacao('MB-10', 100.0, M('MB-10T', P, ('2001-01-01', '2001-12-31'), REPROVADO, 'vizinhas'), False)
 
 
+# [24/12/2026] Mês que o teste diário deixa incompleto (nota datada de 24/12/2026, opção K1). Julho de 2001; as vizinhas A, B e C, com o
+# mês completo, a 11 km ou mais do alvo. O dia 10 do alvo tem 290 mm (as vizinhas têm até 20: diferença > 269,24): sai no teste diário.
+# KB-1: vizinhas 100 mm e o resto do alvo 10 vezes: saem também os dias que sobraram. KB-2: o resto igual ao das vizinhas: só o dia 10.
+# KB-3: o resto é um décimo: sai (o ln 2 vale dos dois lados). KB-4: falta o dia 20 no arquivo: só o dia 10. KB-5: o dia 20 já saiu na
+# faixa (−5 mm), antes do teste diário: só ele e o dia 10. KB-6, a B1: vizinhas com 20 mm e o resto com 90: fica; KB-7: com 200: sai.
+# KB-8: o resto em 0 mm: fica. KB-9: a vizinha C sem o dia 25: só duas com o mês completo: fica.
+# KB-10: as vizinhas têm 20 mm no dia 10 e 32 mm no resto; o resto do alvo tem 75 mm: 2,3 vezes nos mesmos dias (sai), 1,4 no mês todo.
+# KB-15: vizinhas com 0 mm nos outros dias (a mediana deles é 0 mm) e o resto do alvo com 120 mm: fora da conta, só o dia 10.
+# KB-11: nada saiu no teste diário, e o arquivo não tem o dia 20: o mês 10 vezes maior continua fora.
+_sem10 = [d for d in intervalo('2001-07-01', '2001-07-31') if d.day != 10]
+
+
+def _resto(cod, total, dia10, falta=None, troca=None):
+    """Julho de 2001 com `total` mm nos outros 30 dias, na proporção dos pesos, e `dia10` mm no dia 10."""
+    w = pesos_do_mes(2001, 7)
+    w[9] = 0.0
+    v = [total * x / sum(w) for x in w]
+    v[9] = dia10
+    if falta:
+        v[falta - 1] = None
+    if troca:
+        v[troca[0] - 1] = troca[1]
+    return serie(cod, INMET_C, P, '2001-07-01', v)
+
+
+def _caso_resto(ident, viz, alvo, dias_a_mais, falta=None, troca=None, dia10=290.0, viz10=5.0, falta_c=None, extra=()):
+    t = f'{ident}T'
+    diario, cad = _resto(t, alvo, dia10, falta, troca), [estacao(t, INMET_C, -20.0)]
+    for i, c in enumerate('ABC'):
+        diario += _resto(f'{ident}{c}', viz, viz10, falta_c if c == 'C' else None)
+        cad.append(estacao(f'{ident}{c}', INMET_C, -20.0 - 0.1 * (i + 1)))
+    dia = M(t, P, '2001-07-10', REPROVADO, 'vizinhas') if dia10 > 280 else []
+    caso(ident, 'AM-1 com a K1 (nota de 24/12/2026)', diario, cad, dia + M(t, P, dias_a_mais, REPROVADO, 'vizinhas') + list(extra))
+
+
+_caso_resto('KB-1', 100.0, 1000.0, _sem10)
+_caso_resto('KB-2', 100.0, 100.0, [])
+_caso_resto('KB-3', 100.0, 10.0, _sem10)
+_caso_resto('KB-4', 100.0, 1000.0, [], falta=20)
+_caso_resto('KB-5', 100.0, 1000.0, [], troca=(20, -5.0), extra=M('KB-5T', P, '2001-07-20', REPROVADO, 'faixa'))
+_caso_resto('KB-6', 20.0, 90.0, [])
+_caso_resto('KB-7', 20.0, 200.0, _sem10)
+_caso_resto('KB-8', 100.0, 0.0, [])
+_caso_resto('KB-9', 100.0, 1000.0, [], falta_c=25)
+_caso_resto('KB-10', 32.0, 75.0, _sem10, viz10=20.0)
+_caso_resto('KB-11', 100.0, 1000.0, [], dia10=50.0, falta=20)
+_caso_resto('KB-15', 0.0, 120.0, [])
+
+
+# KB-12 (VV-1): o alvo tem 310 mm no dia 20 (vai para verificação, VB-1) e 290 mm no dia 10. As vizinhas A, B e C, a 22 km ou menos, não têm o dia 20;
+# D, E e F, a 89 km ou mais (fora do teste diário, até 75 km), têm o mês completo com 300 mm. O teste diário não julga o dia 20; o dos dias que sobraram
+# julga (425 mm contra 300 mm): fica, sem o aviso "não verificado". KB-13: sem o dia de 290 mm o mês está completo, e o teste mensal já o
+# julga, como antes. KB-14: falta o dia 25 no alvo: ninguém julga o dia 20, e o aviso sai.
+def _caso_resto_verificacao(ident, dia10, falta, aviso):
+    t = f'{ident}T'
+    diario, cad = _resto(t, 120.0, dia10, falta, (20, 310.0)), [estacao(t, INMET_C, -20.0)]
+    for c, la, viz in (('A', -20.1, 120.0), ('B', -20.2, 120.0), ('C', -19.9, 120.0), ('D', -20.8, 300.0), ('E', -20.9, 300.0), ('F', -19.2, 300.0)):
+        diario += _resto(f'{ident}{c}', viz, 5.0, 20 if viz == 120.0 else None)
+        cad.append(estacao(f'{ident}{c}', INMET_C, la))
+    dia = (t, P, '2001-07-20')
+    caso(ident, 'AM-1 com a K1 (nota de 24/12/2026); VB-1, l.358; (P4) VV-1', diario, cad,
+         M(*dia, VERIFICACAO) + (M(t, P, '2001-07-10', REPROVADO, 'vizinhas') if dia10 > 280 else []),
+         avisos=A(*dia) if aviso else (), sem_aviso=() if aviso else A(*dia))
+
+
+_caso_resto_verificacao('KB-12', 290.0, None, False)
+_caso_resto_verificacao('KB-13', 5.0, None, False)
+_caso_resto_verificacao('KB-14', 290.0, 25, True)
+
+
 # ------------------------------------------------------------------ §6 zeros falsos ((Q2) MZ-1, l.486; escolha 9, l.51)
 # Janeiros de 2001 a 2006 inteiros em 4 estações. ZF-1: alvo com 120 mm nos janeiros de 2001 a 2005 (média sem o mês
 # testado = 120 ≥ 100, com 5 anos) e 0 mm em todos os dias de janeiro de 2006; vizinhas com 120 mm em 2001-2005 e 60,

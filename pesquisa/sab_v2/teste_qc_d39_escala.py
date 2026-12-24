@@ -193,7 +193,45 @@ def mensal_oraculo(v, md):
     return alto, alto and fora_do_ln
 
 
-TROCAS = [('o n efetivo do Pettitt', PETTITT_ANTIGO, PETTITT_NOVO), ('o teste mensal da precipitação', MENSAL_ANTIGO, MENSAL_NOVO),
+RESTO_ANTES_ANTIGO = "    # ---- precipitação diária, 4c-1 (DZ-1, DB-1, RK-1, VS-1, GL-1, NV-1)\n"
+RESTO_ANTES_NOVO = RESTO_ANTES_ANTIGO + '''    INTEIROS = {k: {(d.year, d.month): sum((x.year, x.month) == (d.year, d.month) for x in val[k]) for d in val[k] if d.day == 1}
+                for k in sorted(val) if k[2] == PRECIPITACAO}
+'''
+RESTO_ANTIGO = '    # ---- zeros falsos, MZ-1 (o mês vira "sem dado")\n'
+RESTO_NOVO = '''    totais_k1 = mensais()
+    for k in INTEIROS:
+        for (ano, mes), havia in sorted(INTEIROS[k].items()):
+            t = 12 * ano + mes - 1
+            todos = _dias_do_mes(t)
+            ficou = {d: val[k][d] for d in todos if d in val[k]}
+            if havia == len(todos) > len(ficou) > 0:
+                viz = viz_mes((k[0], k[1]), t, totais_k1)
+                RESTO_ORACULO(ficou, [val[chave(o, PRECIPITACAO)] for o in viz], rv['mínimo'], lambda d: testado.add((k, d)),
+                              lambda d: tira(k, d, REPROVADO, 'vizinhas', 'vizinhas'))
+
+''' + RESTO_ANTIGO
+
+
+def resto_oraculo(ficou, vizinhas, minimo, julga_dia, reprova_dia):
+    """A K1 pela nota datada de 24/12/2026, com a regra mensal do mensal_oraculo, nos dias que o teste diário deixou."""
+    somas = sorted(sum(z[d] for d in ficou) for z in vizinhas)
+    n, soma = len(somas), sum(ficou.values())
+    if n < minimo:
+        return
+    meio = (somas[n // 2] + somas[(n - 1) // 2]) / 2
+    if soma == 0 or meio == 0:
+        return
+    julga, reprova = mensal_oraculo(soma, meio)
+    for d in sorted(ficou) if julga else ():
+        julga_dia(d)
+        USOS_DA_K1[reprova] += 1
+        if reprova:
+            reprova_dia(d)
+
+
+USOS_DA_K1 = {False: 0, True: 0}
+TROCAS = [('o começo do teste diário', RESTO_ANTES_ANTIGO, RESTO_ANTES_NOVO), ('os dias que sobram do mês', RESTO_ANTIGO, RESTO_NOVO),
+          ('o n efetivo do Pettitt', PETTITT_ANTIGO, PETTITT_NOVO), ('o teste mensal da precipitação', MENSAL_ANTIGO, MENSAL_NOVO),
           ('a série da homogeneidade', SERIE_ANTIGA, SERIE_NOVA)]
 
 
@@ -242,7 +280,7 @@ def carrega_oraculo(tmp, ref_caminho, com_laco):
     spec = importlib.util.spec_from_file_location(f'qc_d39_oraculo_{int(com_laco)}', caminho)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    mod.TIRA_DEGRAUS_ORACULO, mod.MENSAL_ORACULO = tira_degraus_oraculo, mensal_oraculo
+    mod.TIRA_DEGRAUS_ORACULO, mod.MENSAL_ORACULO, mod.RESTO_ORACULO = tira_degraus_oraculo, mensal_oraculo, resto_oraculo
     if not com_laco:
         return mod, None
     fins = {}
@@ -282,7 +320,7 @@ def _ra(lat, d):
 
 
 def gera(n_est, ano0, anos, n_ar, semente, lat0=-22.0, lon0=-47.0, km2_por_estacao=900.0, degraus=False,
-         zeros=False, picos=None):
+         zeros=False, picos=None, dez_vezes=0):
     """Monta (diario, cadastro) com anomalias plantadas. Nada aqui é regra do QC: só dados para comparar versões."""
     rng = random.Random(semente)
     lado_km = math.sqrt(n_est * km2_por_estacao)
@@ -475,6 +513,12 @@ def gera(n_est, ano0, anos, n_ar, semente, lat0=-22.0, lon0=-47.0, km2_por_estac
     for i in sorteia(RS, 2):
         k = rng.choice(linhas_de(i, RS))
         diario[k]['valor'] = round(_ra(cad[i]['latitude'], diario[k]['data']) * 1.2, 2)   # acima de Ra
+    outro = random.Random(semente + 100)                             # [24/12/2026] K1: mês chuvoso todo × 10, por um sorteio à parte
+    for i in outro.sample([i for i in range(n_est) if linhas_de(i, P)], dez_vezes):
+        mes_x = (ano0 + outro.randrange(anos), outro.choice((1, 2, 12)))
+        for k in linhas_de(i, P):
+            if (diario[k]['data'].year, diario[k]['data'].month) == mes_x:
+                diario[k]['valor'] = round(diario[k]['valor'] * 10.0, 1)
     diario = [lin for k, lin in enumerate(diario) if k not in apagar]
     rng.shuffle(diario)                           # a ordem da entrada não pode importar
     return diario, cad
@@ -505,7 +549,7 @@ def resumo(marcas):
 def parte_b(novo, regras, tmp, ref_caminho):
     ok = True
     conjuntos = [
-        ('B1', dict(n_est=300, ano0=2001, anos=2, n_ar=60, semente=SEMENTE_DADOS)),
+        ('B1', dict(n_est=300, ano0=2001, anos=2, n_ar=60, semente=SEMENTE_DADOS, dez_vezes=15)),
         ('B2', dict(n_est=2000, ano0=2010, anos=1, n_ar=100, semente=SEMENTE_DADOS + 1, picos=12)),
         ('B3', dict(n_est=40, ano0=1990, anos=14, n_ar=40, semente=SEMENTE_DADOS + 2, km2_por_estacao=700.0,
                     degraus=True, zeros=True)),
@@ -531,6 +575,8 @@ def parte_b(novo, regras, tmp, ref_caminho):
             if sorted(map(lambda m: tuple(sorted((k, str(v)) for k, v in m.items())), s_ref)) == \
                     sorted(map(lambda m: tuple(sorted((k, str(v)) for k, v in m.items())), s_novo)):
                 probs.append('(as mesmas marcas, em outra ordem)')
+        if nome == 'B1' and not all(USOS_DA_K1.values()):
+            probs.append(f'a K1 não foi exercida: {USOS_DA_K1}')
         if fins is not None:                      # LA-3: a alternância tem de aparecer, e aviso só onde ela apareceu
             nao = {v for v, f in fins.items() if f != 'estável'}
             com_aviso = {m['variável'] for m in s_novo if m['código'] == 'homogeneidade não concluída'}
@@ -542,6 +588,7 @@ def parte_b(novo, regras, tmp, ref_caminho):
         print(f'{"PASSOU" if not probs else "FALHOU"}  [{nome}] {kw["n_est"]} estações, {kw["anos"]} ano(s), '
               f'{nlin} linhas; {len(s_ref)} marcas; referência {t_ref:.1f} s, disco {t_novo:.1f} s')
         print(f'        marcas por teste/ação: {resumo(s_ref)}')
+        print(f'        dias julgados pela K1, até aqui: {USOS_DA_K1[True]} reprovados e {USOS_DA_K1[False]} que ficam')
         if fins is not None:
             av = sorted((m['variável'], m['estação']) for m in s_novo if m['código'] == 'homogeneidade não concluída')
             print(f'        laço da homogeneidade (oráculo da LA-3): {"; ".join(f"{v}: {f}" for v, f in fins.items())}')
