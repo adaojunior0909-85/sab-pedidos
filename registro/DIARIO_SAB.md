@@ -806,6 +806,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 399: Cemaden: o que está no Drive, conferido só por leitura (FONTES_E_DOWNLOADS.md, §8); nenhum código nem dado muda |
 | ver git log | 848f5c6 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 400: D39, mês de precipitação que o teste diário deixa incompleto (k, opção K1), que muda a AM-1 |
+| ver git log | 56612f3 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo | nº 401: hash da QV-4 no PROTOCOLO_D44 (item 2 do código único): commit 56612f37 e o SHA-256 dos 9 módulos do controle de qualidade e dos 3 de que eles dependem |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1211,6 +1213,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 398 | 24/12/2026 08h26 | "c) Fim das 10 voltas da homogeneidade, opção C1 (muda a LA-3): [...]" (texto na entrada do nº 398) | letra c) | nota datada, qc_d39.py, qc_rs_estimada_d39.py, regras_producao_d39.py, testes e registro |
 | 399 | 24/12/2026 09h26 | "isso ja foi executado esta no google drive [link da pasta]" e "confira e atualize o github" | Cemaden | registro/FONTES_E_DOWNLOADS.md §8, CONTINUAR_AQUI e diário; 5 dos 7 ZIPs seguem não conferidos |
 | 400 | 24/12/2026 09h20 | "sobre os K faça o recomendado e pode executar" (texto na entrada do nº 400) | letra k) | nota datada, qc_d39.py, testes e registro |
+| 401 | 24/12/2026 08h49 | código único, item 2: "Hash da QV-4. [...] gravar no protocolo o hash do commit que vale, o SHA-256 de cada um dos 9 módulos da QV-4 [...]" | hash da QV-4 | nota datada no PROTOCOLO_D44 e registro; nenhum código muda |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
