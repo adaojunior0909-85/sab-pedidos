@@ -842,6 +842,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo | nº 417: leituras e escolhas confirmadas como estão (item 18 do código único) |
 | ver git log | 86ad23a6 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 418: registro atualizado inteiro, com a lista única do que falta no topo do CONTINUAR_AQUI; Cemaden, PRs 11 e 57 e Codigo.gs 2026.12.24 |
+| ver git log | 62c14848 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | dados e registro | nº 419: publicado o ALTITUDE_SRTM_cadastro.csv, só com as 22.922 estações do cadastro, e registro |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1265,6 +1267,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 416 | 24/12/2026 08h49 | "17. Bucket, opção BK-G, que fecha a E-1 do bucket (não é a E-1 do item 16): os arquivos entram no Earth Engine por um bucket do Google Cloud Storage, armazename [...]" (texto na entrada do nº 416) | E-1 do bucket (22/12) | nota datada e registro |
 | 417 | 24/12/2026 08h49 | "18. Confirmo como estão, só texto: MB-1, BR-1, BR-4, BR-5, QF-5, QF-6, QF-7, QF-8, as leituras 1 a 3 da LA-3, DC-1, OD-2, NS-1, CS-1, VR-1, AL-F, LP-N, P7 (nº 3 [...]" (texto na entrada do nº 417) | os nº citados | nota datada e registro |
 | 418 | 24/12/2026 09h29 | "Quando acabar tudo isso atualize de forma completa todo o GitHub assim fica registrado para não ficar duplicados pendências" | nenhuma | CONTINUAR_AQUI, FONTES_E_DOWNLOADS §8, TAREFAS_AGENDADAS, FALTA_SAB_V2, ANDAMENTO, diário e registro |
+| 419 | 24/12/2026 14h34 | "Pode, num commit só no validacoes-2, com conferência no GitHub: publicar em pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv as altitudes do SRTM só das 22.922 estações do cadastro, sem nenhuma linha do BR-DWGD, com SHA-256 76874e39293ca1503851a58089fb630a2c41c99d8865a561b1ef5ec3432605a0, e registrar no FONTES, no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Sem fila, sem Earth Engine, nada na main. Não é o meu "pode gravar" do V2." | AL-F (nº 384) | ALTITUDE_SRTM_cadastro.csv, FONTES.md §11, registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
