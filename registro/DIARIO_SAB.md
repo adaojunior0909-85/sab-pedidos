@@ -844,6 +844,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 418: registro atualizado inteiro, com a lista única do que falta no topo do CONTINUAR_AQUI; Cemaden, PRs 11 e 57 e Codigo.gs 2026.12.24 |
 | ver git log | 62c14848 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | dados e registro | nº 419: publicado o ALTITUDE_SRTM_cadastro.csv, só com as 22.922 estações do cadastro, e registro |
+| ver git log | 8f907855 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 420: a malha de estados do IBGE (BR_UF_2024.zip) chegou antes da primeira ida; SHA-256 no FONTES.md |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1268,6 +1270,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 417 | 24/12/2026 08h49 | "18. Confirmo como estão, só texto: MB-1, BR-1, BR-4, BR-5, QF-5, QF-6, QF-7, QF-8, as leituras 1 a 3 da LA-3, DC-1, OD-2, NS-1, CS-1, VR-1, AL-F, LP-N, P7 (nº 3 [...]" (texto na entrada do nº 417) | os nº citados | nota datada e registro |
 | 418 | 24/12/2026 09h29 | "Quando acabar tudo isso atualize de forma completa todo o GitHub assim fica registrado para não ficar duplicados pendências" | nenhuma | CONTINUAR_AQUI, FONTES_E_DOWNLOADS §8, TAREFAS_AGENDADAS, FALTA_SAB_V2, ANDAMENTO, diário e registro |
 | 419 | 24/12/2026 14h34 | "Pode, num commit só no validacoes-2, com conferência no GitHub: publicar em pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv as altitudes do SRTM só das 22.922 estações do cadastro, sem nenhuma linha do BR-DWGD, com SHA-256 76874e39293ca1503851a58089fb630a2c41c99d8865a561b1ef5ec3432605a0, e registrar no FONTES, no topo do SAB_V2_DECISOES, no diário e no CONTINUAR_AQUI. Sem fila, sem Earth Engine, nada na main. Não é o meu "pode gravar" do V2." | AL-F (nº 384) | ALTITUDE_SRTM_cadastro.csv, FONTES.md §11, registro |
+| 420 | 24/12/2026 14h56 | "Trouxe a malha de estados do IBGE (BR_UF_2024.zip) antes da primeira ida. Pode, só texto, num commit só no validacoes-2, com conferência no GitHub: conferir o arquivo, registrar o SHA-256 dele no FONTES.md e anotar que ele chegou antes da primeira ida com dado real, como diz a RX-1 (nº 412). Sem fila, sem Earth Engine, nada na main. Não é o meu "pode gravar" do V2." | RX-1 (nº 412) | FONTES.md §7, CONTINUAR_AQUI, registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

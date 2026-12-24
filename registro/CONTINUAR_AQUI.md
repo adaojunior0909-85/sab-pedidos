@@ -23,7 +23,7 @@
 | # | O quê | De quem |
 |---|---|---|
 | 1 | ~~Publicar o arquivo das altitudes do SRTM só com as linhas do cadastro~~ **FEITO em 24/12/2026, nº 419** (`pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv`) | feito |
-| 2 | Trazer a malha de estados do IBGE (BR_UF_2024.zip) antes da primeira ida, se quiser que ela valha nesta rodada (RX-1). Sem ela, vale a regra de hoje | ele, opcional |
+| 2 | ~~Trazer a malha de estados do IBGE (BR_UF_2024.zip) antes da primeira ida~~ **FEITO em 24/12/2026, nº 420** (ela vale nesta rodada; SHA-256 no FONTES.md §7) | feito |
 | 3 | Primeira ida: leitura e cadastro. É a que mede o tempo e a memória com dado real | "pode" dele; o Claude dispara |
 | 4 | Rodar no Colab a `celula_marcas_vz1.py`, com o cadastro da primeira ida | ele |
 | 5 | Segunda ida: até a contagem das normais; ele vê a contagem antes da validação cruzada | "pode" dele; o Claude dispara |
@@ -177,6 +177,8 @@ Antes do passo 5, conferir a licença de cada fonte antes de guardar arquivo ent
 **Nota de 24/12/2026 (nº 418):** registro atualizado inteiro, com a lista única no topo deste arquivo. As pendências das notas abaixo foram cumpridas ou estão nela.
 
 **Nota de 24/12/2026 (nº 419):** publicado o arquivo das altitudes do SRTM só com as 22.922 estações do cadastro. Fecha a linha 1 da lista do topo; segue a linha 2 (malha do IBGE, opcional) e a 3 (primeira ida), com "pode" próprio.
+
+**Nota de 24/12/2026 (nº 420):** a malha de estados do IBGE chegou antes da primeira ida; a região do pixel sai dela (RX-1). Fecha a linha 2 da lista do topo; segue a 3 (primeira ida), com "pode" próprio.
 
 **Nota de 24/12/2026 (nº 394): O QUE ESTÁ PENDENTE, ESPERANDO A ESCOLHA DELE.** Até 31/12/2026 (módulos da QV-4): a) autocorrelação da homogeneidade; b) teste mensal da precipitação nos meses secos; c) fim das 10 voltas da LA-3; k) mês todo errado por ×10 que o teste diário deixa incompleto; l) dia retirado pela AI-1 que some da leitura, e a confirmação das outras leituras do nº 354. Antes de ver dado real: d) a h) da mensagem dele de 24/12, m) avisos da AI-1 no quadro, n) um par da insolação que para a rodada. Antes da gravação do V2: i). Perto de 31/12: j) e o), D8 na main. Decisões: RX-1, QF-1, QF-2, QF-4; leituras dos nº 343, 349, 350, 358 e 383; hash da QV-4, depois de a, b e c; BK-G; RT-0. Ações dele: colar o Codigo.gs 2026.12.24 e dar o "pode" da troca do commit fixo no sab-motor. O texto de cada ponto está na entrada do nº 394 do SAB_V2_DECISOES. O nº 393 entrou em três commits (5cd3a6e, bdbbf2c e efc6f81).
 
