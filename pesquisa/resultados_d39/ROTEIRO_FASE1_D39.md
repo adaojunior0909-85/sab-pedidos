@@ -123,3 +123,15 @@ Autorização: modo automático do responsável (23/12/2026, 21:27:51 UTC, 18h27
 7. **Falta:** o arquivo da fila (workflow), que não foi escrito; medir o tamanho do que cada trabalho baixa e o tempo da P0 repetida em cada um (o rodar() confere de novo o SHA-256 dos arquivos brutos e divide os ZIPs antes da parcela); e conferir a licença de cada fonte antes de guardar as partes em artefato, porque o repositório é público (R-2).
 
 Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. Rodar na fila pede "pode" próprio. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 23/12/2026: a ordem das primeiras idas à fila (corrige as notas dos nº 385, 387 e 388)
+
+A nota do nº 385 (fim do PROTOCOLO_D39_GRADE_PROPRIA.md) diz que a primeira ida à fila grava o cadastro e para nas marcas do CHIRPS; a do nº 387 (acima) diz que a primeira ida para na contagem das normais. As duas não podem ser a primeira: com o satélite nas regras (decisão.satélite), o encadeamento para sem as marcas, antes do controle de qualidade e, portanto, antes das normais. A ordem é esta. Antes da primeira ida, ficam prontos e não mudam mais: o código, as regras com a lista dos concorrentes, a decisão.satélite e a data final do CHIRPS (PS-1, lida no Earth Engine com "pode" próprio), e o arquivo das altitudes do SRTM. A chave de cada parte leva o código e as regras: se um deles mudar entre as idas, a P0 e a P1-P6 são refeitas.
+
+1. **Primeira ida:** a leitura (P0) e o CADASTRO_PRECIPITACAO.csv; a rodada para porque faltam as marcas.
+2. **Fora da fila:** o responsável roda a celula_marcas_vz1.py no Colab, com esse cadastro, e leva o MARCAS_CHIRPS.csv e a ficha à rodada.
+3. **Segunda ida,** com extras['arquivo_marcas_chirps'] e extras['até'] = 'normais': o teste das camadas B e C, a P1-P6 e o NORMAIS_CONTAGEM.csv; a rodada para ali, e o responsável vê a contagem. Nada das covariáveis nem do Earth Engine é pedido. Outra trava do protocolo (OD-2 ou BI-1) pode parar a rodada antes.
+4. **Terceira ida:** só as covariáveis (ERA5-Land e CHIRPS), lidas no Earth Engine, porque uma parcela não o lê. ⚠ Hoje o programa não tem como parar logo depois delas: extras['até'] só aceita 'normais', extras['parcela'] só aceita partes da P7, e sem parcela a rodada segue para a P7 inteira. Falta escrever essa parada (extras['até'] = 'covariáveis'), com teste antes, num item próprio, e antes da primeira ida, por causa da chave.
+5. **Da quarta em diante:** a P7 em parcelas, na ordem do item 6 da nota do nº 388; depois a P8 e as seguintes. ⚠ A ida que junta e decide roda sem parcela e lê de novo, no Earth Engine, os anos que ficaram com dia sem produto.
+
+Cada ida, a célula do Colab e a leitura no Earth Engine pedem "pode" próprio. Esta nota não muda nenhum código, regra ou número. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. Nada aqui é o "pode gravar" do V2.
