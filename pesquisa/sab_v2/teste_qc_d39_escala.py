@@ -161,7 +161,40 @@ def tira_degraus_oraculo(y):
     return np.concatenate([z - np.mean(z) for z in pedacos])
 
 
-TROCAS = [('o n efetivo do Pettitt', PETTITT_ANTIGO, PETTITT_NOVO)]
+MENSAL_ANTIGO = """                if md <= 0:
+                    continue
+                for d in _dias_do_mes(t):
+                    testado.add((k, d))
+                dev = abs(math.log(v / md))
+                if dev > lim_ln:
+"""
+MENSAL_NOVO = """                if md <= 0:
+                    continue
+                julga, reprova = MENSAL_ORACULO(v, md)
+                if not julga:
+                    continue
+                for d in _dias_do_mes(t):
+                    testado.add((k, d))
+                dev = abs(math.log(v / md))
+                if reprova:
+"""
+SERIE_ANTIGA = """                    if v <= 0 or ref <= 0:                                # ZR-1
+"""
+SERIE_NOVA = """                    if v <= 0 or ref <= 0 or (var == PRECIPITACAO and round(ref, 6) < 30):
+"""
+
+
+def mensal_oraculo(v, md):
+    """O teste mensal da precipitação pela nota datada de 24/12/2026 (B1): (é julgado?, é reprovado?)."""
+    fora_do_ln = v > 2 * md or v < md / 2
+    if round(md, 6) >= 30:
+        return True, fora_do_ln
+    alto = round(v - md, 6) >= 100
+    return alto, alto and fora_do_ln
+
+
+TROCAS = [('o n efetivo do Pettitt', PETTITT_ANTIGO, PETTITT_NOVO), ('o teste mensal da precipitação', MENSAL_ANTIGO, MENSAL_NOVO),
+          ('a série da homogeneidade', SERIE_ANTIGA, SERIE_NOVA)]
 
 
 def laco_la3_oraculo(series, confirma, fim):
@@ -207,7 +240,7 @@ def carrega_oraculo(tmp, ref_caminho, com_laco):
     spec = importlib.util.spec_from_file_location(f'qc_d39_oraculo_{int(com_laco)}', caminho)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    mod.TIRA_DEGRAUS_ORACULO = tira_degraus_oraculo
+    mod.TIRA_DEGRAUS_ORACULO, mod.MENSAL_ORACULO = tira_degraus_oraculo, mensal_oraculo
     if not com_laco:
         return mod, None
     fins = {}

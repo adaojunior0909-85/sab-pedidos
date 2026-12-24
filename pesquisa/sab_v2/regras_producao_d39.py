@@ -143,6 +143,7 @@ _REGRAS = {
         'constante_mm': 269.24, 'delta_rank_mínimo': 1.0, 'janela_do_rank_dias': 29, 'valores_mínimos_para_rank': 20},
     'ar_diário': {'desvios_robustos': 5.0, 'fator_do_MAD': 1.4826, 'valores_mínimos_no_mês_do_calendário': 20},
     'mensal_limite_do_ln': 0.6931471805599453,                          # ln 2
+    'mensal_seco': {'mediana_das_vizinhas_mm': 30.0, 'excesso_mínimo_mm': 100.0},                          # B1
     'mês_válido_dias_mínimos_variáveis_do_ar': 25,
     'homogeneidade': {
         'alfa': 0.01, 'concordância_pettitt_snht_meses': 12, 'meses_válidos_mínimos_de_cada_lado': 72,
@@ -328,6 +329,8 @@ FONTES = [
     ('ar_diário', _P, 510, '5 × 1,4826 × MAD'),
     ('ar_diário.valores_mínimos_no_mês_do_calendário', _P, 510, '≥ 20 valores'),
     ('mensal_limite_do_ln', _P, 512, 'ln 2'),
+    ('mensal_seco.mediana_das_vizinhas_mm', _P, 1631, 'mediana das vizinhas de 30 mm'),            # nota de 24/12/2026
+    ('mensal_seco.excesso_mínimo_mm', _P, 1631, 'excesso de 100 mm'),
     ('mês_válido_dias_mínimos_variáveis_do_ar', _P, 612, '≥ 25 dias'),
     ('homogeneidade.alfa', _P, 515, 'α = 0,01'),
     ('homogeneidade.concordância_pettitt_snht_meses', _P, 516, '± 12 meses'),

@@ -162,6 +162,7 @@ REGRAS = {
     },
     'ar_diário': {'desvios_robustos': 5.0, 'fator_do_MAD': 1.4826, 'valores_mínimos_no_mês_do_calendário': 20},
     'mensal_limite_do_ln': 0.6931471805599453,                              # ln 2
+    'mensal_seco': {'mediana_das_vizinhas_mm': 30.0, 'excesso_mínimo_mm': 100.0},   # [24/12/2026] B1
     'mês_válido_dias_mínimos_variáveis_do_ar': 25,                          # D6 / D10 l.51; precipitação: todos os dias
     # §8 homogeneidade (l.183-192; escolha 14, l.56; Q18: VQ-1, MQ-1, XC-1, ZR-1, SN-1, EF-1, l.562)
     'homogeneidade': {
@@ -663,6 +664,72 @@ _caso_mensal('MS-1', 300.0, M('MS-1T', P, ('2001-01-01', '2001-01-31'), REPROVAD
 _caso_mensal('MS-2', 190.0, [])
 
 
+# [24/12/2026] Mês seco (nota datada de 24/12/2026, opção B1). A mediana das vizinhas é a do mês; o limite de ln 2 vale 2 vezes.
+# MB-1: vizinhas 29 mm e alvo 70 mm (2,4 vezes, 41 mm a mais): abaixo de 30 mm, sem 100 mm a mais: não é reprovado.
+# MB-2: vizinhas 31 mm e alvo 70 mm (2,3 vezes): vale a regra de antes: reprovado.
+# MB-3: vizinhas 20 mm e alvo 125 mm (105 a mais): reprovado. MB-4: alvo 115 mm (95 a mais): fica.
+# MB-5: vizinhas 20 mm e alvo 5 mm (um quarto): fica (antes, saía). MB-6: vizinhas 40 mm e alvo 10 mm: reprovado, como antes.
+# MB-7 e MB-8, nas bordas exatas: valores diários de 0,1 em 0,1 mm, 30,0 mm nas vizinhas e 61,0 mm no alvo (vale a regra de
+# antes: reprovado), e 28,2 mm nas vizinhas com 128,2 mm no alvo ("100 mm ou mais": reprovado). Em ponto flutuante,
+# 128,2 − 28,2 dá menos de 100, e a soma comum (Python até 3.11) dá 29,999999999999996 no lugar de 30: o resto não pode decidir.
+def _caso_mensal_seco(ident, total_viz, total_alvo, esperado):
+    t = f'{ident}T'
+    diario = mes_diario(t, INMET_C, 2001, 7, total_alvo)
+    cad = [estacao(t, INMET_C, -20.0)]
+    for i, c in enumerate('ABC'):
+        diario += mes_diario(f'{ident}{c}', INMET_C, 2001, 7, total_viz)
+        cad.append(estacao(f'{ident}{c}', INMET_C, -20.0 - 0.1 * (i + 1)))
+    caso(ident, 'AM-1 com a B1 (nota de 24/12/2026)', diario, cad, esperado)
+
+
+def _mes_todo(ident):
+    return M(f'{ident}T', P, ('2001-07-01', '2001-07-31'), REPROVADO, 'vizinhas')
+
+
+_caso_mensal_seco('MB-1', 29.0, 70.0, [])
+_caso_mensal_seco('MB-2', 31.0, 70.0, _mes_todo('MB-2'))
+_caso_mensal_seco('MB-3', 20.0, 125.0, _mes_todo('MB-3'))
+_caso_mensal_seco('MB-4', 20.0, 115.0, [])
+_caso_mensal_seco('MB-5', 20.0, 5.0, [])
+_caso_mensal_seco('MB-6', 40.0, 10.0, _mes_todo('MB-6'))
+
+
+def _caso_borda(ident, dias_viz, dias_alvo):
+    t = f'{ident}T'
+    diario = serie(t, INMET_C, P, '2001-07-01', dias_alvo + [0.0] * (31 - len(dias_alvo)))
+    cad = [estacao(t, INMET_C, -20.0)]
+    for i, c in enumerate('ABC'):
+        diario += serie(f'{ident}{c}', INMET_C, P, '2001-07-01', dias_viz + [0.0] * (31 - len(dias_viz)))
+        cad.append(estacao(f'{ident}{c}', INMET_C, -20.0 - 0.1 * (i + 1)))
+    caso(ident, 'AM-1 com a B1 (nota de 24/12/2026), borda exata', diario, cad, _mes_todo(ident))
+
+
+_caso_borda('MB-7', [4.5, 1.1, 2.8, 0.5, 9.9, 0.4, 1.0, 2.3, 3.6, 0.6, 1.4, 1.9],
+            [3.1, 1.4, 12.8, 0.2, 14.1, 8.8, 7.7, 2.1, 9.1, 1.5, 0.2])
+_caso_borda('MB-8', [0.7, 2.7, 3.3, 5.3, 1.3, 5.7, 5.1, 0.2, 3.6, 0.3],
+            [30.9, 0.2, 16.4, 33.9, 15.0, 1.2, 9.6, 3.6, 1.8, 15.6])
+
+
+# MB-9 (VV-1): 2001 inteiro; as quatro estações a 76 km ou mais umas das outras (fora do teste diário, até 75 km, e dentro
+# do mensal, até 150 km); vizinhas com 20 mm e alvo com 2 mm em todo mês (razão 1/10): unidades trocadas, os 365 dias vão
+# para verificação; nenhum teste os julga (mês seco sem 100 mm a mais): ficam, com o aviso "não verificado".
+# MB-10: o mesmo com 100 mm nas vizinhas e 10 mm no alvo: o mensal julga e reprova.
+def _caso_seco_verificacao(ident, total_viz, esperado, avisos):
+    pos = [(-20.0, LON0), (-20.8, LON0), (-19.2, LON0), (-20.0, LON0 + 0.8)]
+    nomes = [f'{ident}{c}' for c in 'TABC']
+    diario, cad = [], [estacao(n, INMET_C, la, lon=lo) for n, (la, lo) in zip(nomes, pos)]
+    for mes in range(1, 13):
+        for n in nomes:
+            diario += mes_diario(n, INMET_C, 2001, mes, total_viz / 10 if n == nomes[0] else total_viz)
+    ano = (nomes[0], P, ('2001-01-01', '2001-12-31'))
+    caso(ident, 'AM-1 com a B1 (nota de 24/12/2026); (Q4) BU-1; (P4) VV-1', diario, cad, M(*ano, VERIFICACAO) + esperado,
+         avisos=A(*ano) if avisos else (), sem_aviso=() if avisos else A(*ano))
+
+
+_caso_seco_verificacao('MB-9', 20.0, [], True)
+_caso_seco_verificacao('MB-10', 100.0, M('MB-10T', P, ('2001-01-01', '2001-12-31'), REPROVADO, 'vizinhas'), False)
+
+
 # ------------------------------------------------------------------ §6 zeros falsos ((Q2) MZ-1, l.486; escolha 9, l.51)
 # Janeiros de 2001 a 2006 inteiros em 4 estações. ZF-1: alvo com 120 mm nos janeiros de 2001 a 2005 (média sem o mês
 # testado = 120 ≥ 100, com 5 anos) e 0 mm em todos os dias de janeiro de 2006; vizinhas com 120 mm em 2001-2005 e 60,
@@ -730,7 +797,7 @@ _CLIMA = [180.0, 160.0, 150.0, 90.0, 60.0, 40.0, 30.0, 35.0, 60.0, 110.0, 140.0,
 _PADRAO = [0.0, 1.0, -1.0, 0.5, -0.5]
 
 
-def _caso_homog(ident, ano0, anos, k_degrau, esperado, ignorar):
+def _caso_homog(ident, ano0, anos, k_degrau, esperado, ignorar, climas=_CLIMA):
     t = f'{ident}T'
     viz = [(f'{ident}N{i}', 0.01 * i, -20.0 - 0.1 * i) for i in range(1, 5)]
     diario, cad = [], [estacao(t, INMET_C, -20.0)] + [estacao(c, INMET_C, lat) for c, _a, lat in viz]
@@ -738,7 +805,7 @@ def _caso_homog(ident, ano0, anos, k_degrau, esperado, ignorar):
         for mes in range(1, 13):
             k = 12 * (ano - ano0) + (mes - 1)
             p = _PADRAO[k % 5]
-            clima = _CLIMA[mes - 1]
+            clima = climas[mes - 1]
             diario += mes_diario(t, INMET_C, ano, mes, clima * 1.5 * math.exp(0.1 * p + (0.1 if k >= k_degrau else 0.0)))
             for c, a, _lat in viz:
                 diario += mes_diario(c, INMET_C, ano, mes, clima * math.exp(a * p))
@@ -749,6 +816,14 @@ def _caso_homog(ident, ano0, anos, k_degrau, esperado, ignorar):
 _caso_homog('HG-1', 1991, 20, 120, M('HG-1T', P, ('1991-01-01', '1999-12-31'), REPROVADO, 'homogeneidade'),
             ignorar=[('HG-1T', '2000-01-01', '2001-12-31')])
 _caso_homog('HG-2', 2001, 10, 60, [], ignorar=[])
+# [24/12/2026] HB-1 (nota de 24/12/2026, B1, que muda a ZR-1): os dados do HG-1 com 5 meses do ano a 15 mm: as vizinhas ficam
+# abaixo de 30 mm e esses meses não entram na série; sobram 7 × 10 = 70 meses de cada lado do degrau, menos que os 72 da
+# VQ-1: nada. HB-2: 4 meses a 15 mm: 80 meses de cada lado: o degrau é achado, como no HG-1.
+_SECO5 = [180.0, 160.0, 150.0, 90.0, 15.0, 15.0, 15.0, 15.0, 15.0, 110.0, 140.0, 170.0]
+_SECO4 = [180.0, 160.0, 150.0, 90.0, 60.0, 15.0, 15.0, 15.0, 15.0, 110.0, 140.0, 170.0]
+_caso_homog('HB-1', 1991, 20, 120, [], ignorar=[], climas=_SECO5)
+_caso_homog('HB-2', 1991, 20, 120, M('HB-2T', P, ('1991-01-01', '1999-12-31'), REPROVADO, 'homogeneidade'),
+            ignorar=[('HB-2T', '2000-01-01', '2001-12-31')], climas=_SECO4)
 
 
 # ================================================================================================ GQ-1: rede guardada

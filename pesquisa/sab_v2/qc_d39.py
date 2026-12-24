@@ -47,6 +47,8 @@ Regras seguidas (PROTOCOLO_D39, Emenda 3; linhas do protocolo):
 
 [24/12/2026, nota datada no fim do protocolo] No Pettitt, o expoente do n efetivo é 2 e o r1 sai da série sem os degraus candidatos
 (muda a EF-1); o SNHT fica com a EF-1. Ver _sem_degraus.
+[24/12/2026, nota datada no fim do protocolo] B1, mês seco da precipitação (muda a AM-1 e a ZR-1): com a mediana das vizinhas abaixo de
+30 mm, o mês só é julgado com 100 mm ou mais acima dela, e não entra na série da homogeneidade.
 
 Leituras declaradas (⚠, para a revisão do decisor-sab; nenhuma muda número, margem ou classe):
   ⚠ estação = (rede, código); a saída traz o código na coluna 'estação' (como a IT-1 fixa).
@@ -958,7 +960,7 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
                 corrida.append(t)
 
     # ---- precipitação mensal, AM-1 (iterativo por mês)
-    lim_ln = regras['mensal_limite_do_ln']
+    lim_ln, seco = regras['mensal_limite_do_ln'], regras['mensal_seco']
     # [21/12/2026] os totais são calculados uma vez; o mês reprovado sai dos totais (é o que o mensais() de cada volta
     # da versão 213de8e dava, porque os outros meses não mudam); depois de cada mês tirado, refaz-se o mesmo mês nas
     # estações que têm a série como candidata até o raio da CV-1; o maior desvio sai da fila de prioridade, com o
@@ -977,6 +979,10 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
             return
         md = statistics.median([tot[chave(o, PRECIPITACAO)][t] for o in nb])
         if md <= 0:
+            return
+        # [24/12/2026] B1: no mês seco (mediana das vizinhas abaixo do limite), só é julgado o mês que passa também do
+        # excesso mínimo; o outro conta como não julgado. O arredondamento tira o resto da soma em ponto flutuante
+        if round(md, 6) < seco['mediana_das_vizinhas_mm'] and round(v - md, 6) < seco['excesso_mínimo_mm']:
             return
         for d in _dias_do_mes(t):
             testado.add((k, d))
@@ -1062,6 +1068,8 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
                 if var in EM_RAZAO:
                     if v <= 0 or ref <= 0:                                # ZR-1
                         continue
+                    if var == PRECIPITACAO and round(ref, 6) < regras['mensal_seco']['mediana_das_vizinhas_mm']:
+                        continue                                          # [24/12/2026] B1: o mês seco não entra na série
                     s[t] = math.log(v / ref)
                 else:
                     s[t] = v - ref
