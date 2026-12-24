@@ -55,6 +55,11 @@ g = m[('guardada', 'G1')]
 confere('CM6 guardada nunca é prevista por guardada (G2 = 100 não entra)', g['A+']['MAE'] < 2.5, g['A+'])
 confere('CM7 |viés| % sem sinal', all(v['|viés| %'] >= 0 for y in L for v in (y['A'], y['A+'])))
 confere('CM8 estações trazem região e clima', CM.estacoes(cadastro, clima)['A1'] == {'latitude': -25.0, 'longitude': -50.0, 'região': 'Sul', 'clima': 'Cfa'})
+confere('CM7b |viés| em °C só nas temperaturas, sem sinal', '|viés| (°C)' not in x['A'], x['A'])                     # [24/12/2026]
+LT = CM.linhas({(a, b, TX): s for (a, b, _p), s in limpo.items()}, cadastro, dob, {'G1', 'G2'}, camada, clima,
+               {'GHCN-Daily · B': {('GHCN-Daily', 'B1')}}, dict(REF, variável=TX, candidatos=[{'variável': TX}]), REGRAS)
+xt = {(y['validação'], y['estação']): y for y in LT}[('cruzada', 'A1')]
+confere('CM7c na temperatura, |2 − 10| = 8 °C, e a % ao lado', math.isclose(xt['A']['|viés| (°C)'], 8.0) and math.isclose(xt['A']['|viés| %'], 80.0), xt['A'])
 S = CM.linhas(limpo, cadastro, dob, {'G1', 'G2'}, camada, clima, {'GHCN-Daily · B': {('GHCN-Daily', 'B1')}}, REF, REGRAS,
               trocas={('I', 'G1', P): serie(50)}, só_guardada=True)
 s = {x['estação']: x for x in S}

@@ -61,7 +61,8 @@ def quase(a, b, t=1e-9):
     return (a is None and b is None) or (a is not None and b is not None and (abs(a - b) <= t * max(1, abs(b)) or math.isnan(a) and math.isnan(b)))
 
 
-NOMES_M = {'|viés| %': lambda m: abs(m['vies_pct']), 'r': lambda m: m['r'], 'KGE': lambda m: m['kge'], 'NSE': lambda m: m['nse'], 'MAE': lambda m: m['mae'],
+GRAUS = '|viés| (°C)'                                                                     # [24/12/2026] nas temperaturas, decide
+NOMES_M = {GRAUS: lambda m: abs(m['s'] - m['o']) if 's' in m else None, '|viés| %': lambda m: abs(m['vies_pct']), 'r': lambda m: m['r'], 'KGE': lambda m: m['kge'], 'NSE': lambda m: m['nse'], 'MAE': lambda m: m['mae'],
            'RMSE': lambda m: m['rmse']}
 
 
@@ -75,13 +76,14 @@ def t_metricas():
         c = float(o.mean())
         a, S = Q.somas(anos, o, s, c)
         m, quer = Q.das_somas(S.sum(axis=0), c), metricas(o, s)
-        confere(f'as 6 métricas das somas são as do metricas.py ({caso})', list(m) == list(Q.METRICAS) and all(
-            quase(float(m[k]), float(f(quer)), 1e-8) for k, f in NOMES_M.items()), (m, quer))
+        confere(f'as 6 métricas das somas são as do metricas.py ({caso})', set(m) == {*Q.METRICAS, GRAUS} and quase(float(m[GRAUS]), abs(float(s.mean() - o.mean())), 1e-8) and all(
+            quase(float(m[k]), float(f(quer)), 1e-8) for k, f in NOMES_M.items() if k != GRAUS), (m, quer))
         um = Q.das_somas(np.array([0, 2, 1]) @ S, c)                                # o ano 2002 duas vezes e o 2003 uma
         i = np.concatenate([np.arange(300, 600)] * 2 + [np.arange(600, 900)])
         quer = metricas(o[i], s[i])
         confere(f'também com anos repetidos ({caso})', a.tolist() == [2001, 2002, 2003] and
-                all(quase(float(um[k]), float(f(quer)), 1e-8) for k, f in NOMES_M.items()), (um, quer))
+                all(quase(float(um[k]), float(f(quer)), 1e-8) for k, f in NOMES_M.items() if k != GRAUS) and
+                quase(float(um[GRAUS]), abs(float(s[i].mean() - o[i].mean())), 1e-8), (um, quer))
     zero = Q.das_somas(Q.somas(np.array([2001] * 3), np.zeros(3), np.ones(3), 0.0)[1].sum(axis=0), 0.0)
     c7 = Q.das_somas(Q.somas(np.repeat([1, 2], 50), rng.normal(5, 1, 100), np.full(100, 7.3), 5.0)[1].sum(axis=0), 5.0)
     confere('previsto constante: sem r nem KGE, e o NSE sai', np.isnan(c7['r']) and np.isnan(c7['KGE']) and c7['NSE'] < 0, c7)
@@ -238,6 +240,29 @@ def t_julgar():
     confere('Brasil com menos de 10 unidades: sem veredito', 'sem veredito' in f({}, 9)['situação'] and Q.N_MIN == 10)
     v = Q.com_veto(Q.julgar(faz({'NSE': 'veto'}), R))
     confere('os estratos com veto', v == {'Brasil': True, 'região': set(), 'clima': set()}, v)
+
+
+def t_graus():
+    """[24/12/2026] item 5 do código único: nas temperaturas máxima e mínima do ar o |viés| decide em °C, com margem de 0,2 °C; a % é só leitura."""
+    confere('métricas que decidem, por variável', all(Q.metricas_de(c) == ((GRAUS,) + Q.METRICAS[1:] if c in ('tasmax', 'tasmin') else Q.METRICAS) for c in Q.VARIAVEIS))
+    onde = cenario(dif=1.0)[1]
+
+    def casos(medio, bom, ruim, n=400):                                            # valores constantes: só o viés muda
+        return {p: Q.do_periodo({'dias': np.arange(D(1991), D(1991) + n), 'anos': np.full(n, 1991), 'medido': np.full(n, medio), 'BR': np.full(n, medio + bom),
+                                 'própria': np.full(n, medio + ruim)}, 1991, 1991) for p in onde}
+    for medio, dif, classe in ((30.0, 0.25, 'veto'), (30.0, 0.15, 'neutro_pior'), (5.0, 0.19, 'neutro_pior'), (-0.5, 0.19, 'neutro_pior')):
+        L = Q.celulas(casos(medio, 0.0, dif), onde, R, 2.0, {}, *Q.das_temperaturas('tasmin'))
+        x = next(y for y in L if y['métrica'] == GRAUS and y['estrato'] == 'Brasil')
+        z = next(y for y in L if y['métrica'] == '|viés| %' and y['estrato'] == 'Brasil')
+        confere(f'média {medio} °C, {dif} °C pior: {classe}', x['classe'] == classe and quase(x['diferença'], dif, 1e-9), x)
+        confere('a % ao lado, só como leitura', z['classe'] == 'só leitura' and z['p_holm'] is None and z['classe_com_metade_da_margem'] == '' == z['muda_com_a_margem'] and
+                quase(z['diferença'], abs(100 * dif / medio), 1e-6) and len(L) == 77, (z, len(L)))
+        s = Q.julgar(L, R, Q.metricas_de('tasmin'))[0]
+        confere('a célula é julgada pelo °C', (GRAUS in s['métricas_com_veto']) == (classe == 'veto') and '|viés| %' not in s['métricas_com_veto'] and
+                not any('%' in a for a in s['avisos']), s)
+    por, onde = cenario(n=1, dif=-1.0)
+    r = {y['métrica']: y for y in Q.testar_pixel(por[(0, 0)], R, {}, *Q.das_temperaturas('tasmax'))}
+    confere('teste do pixel em °C, com a % só como leitura', r[GRAUS]['classe'] == 'veto' and r['|viés| %']['classe'] == 'só leitura' and len(r) == 7, r)
 
 
 def t_pixel():
@@ -449,15 +474,15 @@ def t_rodar():
         confere('estação fora da grade: na lista', rel['estações_fora_da_grade'] == ['E00', 'FORA'], rel)
         conj = {x['conjunto'] for x in r['linhas']}
         confere('decide a cruzada por blocos com a guardada; as outras, só leitura', conj == {Q.DECIDE, 'cruzada por blocos', 'rede guardada', 'cruzada, uma estação de fora',
-                'rede guardada, sem a correção da data (17-A)'} and all((x['papel'] == 'leitura') == (x['conjunto'] != Q.DECIDE) for x in r['linhas']), conj)
-        q = [x for x in r['linhas'] if x['conjunto'] == Q.DECIDE and x['estrato'] == 'Brasil' and x['métrica'] == '|viés| %' and x['bloco_graus'] == 2.0]
+                'rede guardada, sem a correção da data (17-A)'} and all((x['papel'] == 'leitura') == (x['conjunto'] != Q.DECIDE or x['classe'] == 'só leitura' and x['bloco_graus'] == 2.0) for x in r['linhas']), conj)
+        q = [x for x in r['linhas'] if x['conjunto'] == Q.DECIDE and x['estrato'] == 'Brasil' and x['métrica'] == Q.metricas_de({v: c for c, v in Q.NOME.items()}[x['variável']])[0] and x['bloco_graus'] == 2.0]
         confere('8 variáveis × 2 períodos, com as unidades', [(x['variável'], x['período']) for x in q] == [(Q.NOME[c], n) for c in Q.VARIAVEIS for n, _a, _b in Q.PERIODOS]
                 and all(x['unidades'] == 13 for x in q), [(x['variável'], x['unidades']) for x in q])
         cl = {(x['variável'], x['período']): x['classe'] for x in q}
-        confere('melhor na precipitação e pior na temperatura máxima (sem passar a margem de 3 pontos)', cl[(P, '1961–1990')] == 'melhora' and
-                cl[(TX, '1991–2025')] == 'neutro_pior', cl)
+        confere('melhor na precipitação; na temperatura máxima, 0,56 °C pior (2%, dentro dos 3 pontos de antes) passa a margem de 0,2 °C', cl[(P, '1961–1990')] == 'melhora' and
+                cl[(TX, '1991–2025')] == 'veto', cl)
         veto = [x for x in r['células'] if x['variável'] == TX and x['estrato'] == 'Brasil']
-        confere('na temperatura máxima, veto pelo RMSE', all('RMSE' in x['métricas_com_veto'] for x in veto) and len(veto) == 2, veto)
+        confere('na temperatura máxima, veto pelo |viés| em °C e pelo RMSE', all('RMSE' in x['métricas_com_veto'] and GRAUS in x['métricas_com_veto'] for x in veto) and len(veto) == 2, veto)
         c = {(x['variável'], x['período'], x['estrato']): x for x in r['contagens']}
         a, b = c[(TX, '1961–1990', 'Brasil')], c[(TX, '1991–2025', 'Brasil')]
         confere('contagens na grade: 47 pixels, 13 avaliados', (a['pixels'], a['avaliados'], a['sem_verificação_própria'], a['ficam_no_BR-DWGD']) == (47, 13, 34, 13)
@@ -483,7 +508,7 @@ def t_rodar():
         g = [x for x in r['células'] if 'sem rede guardada' in x['avisos']]
         confere('EG-1: estrato sem pixel com estação guardada, com aviso', {x['estrato'] for x in g} >= {'Norte', 'Nordeste'} and not {'Brasil', 'Sul'} & {x['estrato'] for x in g})
         u = {(x['variável'], x['métrica']): x['unidade'] for x in r['linhas']}
-        confere('a unidade é a do número da linha', (u[(TX, 'MAE')], u[(TX, '|viés| %')], u[(TX, 'r')]) == ('°C', '%', ''), u[(TX, 'MAE')])
+        confere('a unidade é a do número da linha', (u[(TX, 'MAE')], u[(TX, '|viés| %')], u[(TX, 'r')], u[(TX, GRAUS)]) == ('°C', '%', '', '°C') and (P, GRAUS) not in u, u[(TX, 'MAE')])
         av = {(x['assunto'], x['conjunto'], x['contagem']): x['valor'] for x in r['avisos']}
         s1 = [(x['conjunto'], x['contagem'], x['valor']) for x in r['avisos'] if x['assunto'].startswith('S-1')]             # [24/12/2026]
         confere('S-1: os dias da referência na rede guardada, por variável, no quadro', s1 == [(Q.GUARDADA, TX, 7)], s1)
@@ -497,8 +522,8 @@ def t_rodar():
                 tuple(arq['QUADRO_FINAL.csv'][0]) == Q.COLUNAS and len(arq['QUADRO_FINAL.csv']) == len(r['linhas']) and len(arq['QUADRO_CONTAGENS.csv']) == 8 * 2 * 11
                 and len(arq['QUADRO_CELULAS.csv']) == 8 * 2 * 11 and arq['QUADRO_PIXELS.csv'], {k: len(x) for k, x in arq.items()})
         sens = [x for x in r['linhas'] if x['papel'] == 'sensibilidade']
-        confere('blocos de 1° e 4° ao lado, com a decisão que muda marcada', {x['bloco_graus'] for x in sens} == {1.0, 4.0} and {x['muda_com_o_bloco'] for x in sens} <= {'sim', 'não'}
-                and len(sens) == 2 * 66 * 16, len(sens))
+        confere('blocos de 1° e 4° ao lado, com a decisão que muda marcada', {x['bloco_graus'] for x in sens} == {1.0, 4.0} and {x['muda_com_o_bloco'] for x in sens if x['classe'] != 'só leitura'} <= {'sim', 'não'}
+                and len(sens) == 2 * (66 * 16 + 11 * 4), len(sens))
         # fontes diferentes entre os períodos e a grade inteira
         Q.GM.series_nos_pixels = lambda pasta, meses, pix, curtos, a, b, vistos: (chamadas.append(('DG', pix, curtos)), {curtos[0]: {p: np.full(b - a + 1, 1.0) for p in pix}})[1]
         so = copy.deepcopy(cv)
@@ -522,7 +547,7 @@ def t_rodar():
         shutil.rmtree(pasta)
 
 
-for t in (t_metricas, t_pares, t_marcados, t_unidades, t_celulas, t_julgar, t_pixel, t_contagens, t_degrau, t_satelite, t_homogeneidade, t_autor, t_rodar):
+for t in (t_metricas, t_pares, t_marcados, t_unidades, t_celulas, t_julgar, t_graus, t_pixel, t_contagens, t_degrau, t_satelite, t_homogeneidade, t_autor, t_rodar):
     try:
         t()
     except Exception as e:  # noqa: BLE001

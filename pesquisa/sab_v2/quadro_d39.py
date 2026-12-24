@@ -5,7 +5,8 @@ e as contagens." Teste pesquisa/sab_v2/teste_quadro_d39.py. Só com dados sinté
 
 Regras (PROTOCOLO_D39_GRADE_PROPRIA.md):
   - §3, passo 7, e §4: por variável, região e período, com IC 95% por reamostragem em blocos e Holm; classes e margens do D38
-    (d38.classificar, sem número novo): |viés| % é a métrica principal (temperaturas também em %, como no teste das camadas), e r, KGE,
+    (d38.classificar, sem número novo): |viés| % é a métrica principal ([24/12/2026] nas temperaturas máxima e mínima do ar, |viés| em °C, com margem
+    de 0,2 °C, também no teste do pixel, e a % ao lado, só como leitura), e r, KGE,
     NSE, MAE e RMSE também vetam. Melhora entra; não piorar além da margem entra com aviso; veto vai ao §5;
   - períodos: PER-A (1961–1990 e 1991–2025); família de Holm: HOLM-1 (por período, variável e métrica, com os 11 estratos);
   - unidade: o pixel de 0,1°, pelas estações de teste dentro dele, juntas, nos mesmos dias (Emenda da unidade do ponto, itens 1 e 2); blocos de
@@ -66,6 +67,7 @@ NOME = {**{c: v for v, c in GR.CURTOS.items()}, 'vpd': 'déficit de pressão de 
 UNIDADE = {'pr': 'mm', 'tasmax': '°C', 'tasmin': '°C', 'hurs': '%', 'u2': 'm/s', 'rsds': 'MJ/m²', 'vpd': 'kPa', 'eto': 'mm'}
 METRICAS = ('|viés| %', 'r', 'KGE', 'NSE', 'MAE', 'RMSE')
 PRINCIPAL = METRICAS[0]
+GRAUS = CAM.GRAUS                                                       # [24/12/2026] código único, item 5
 PERIODOS = (('1961–1990', 1961, 1990), ('1991–2025', 1991, 2025))                       # PER-A
 MIN_DIAS = 365                                                           # QF-2: o mínimo por unidade do código do D37
 TRATAR = 'tratamento individual (§5)'
@@ -103,9 +105,19 @@ def das_somas(S, centro):
         r = (sos / n - mo * ms) / np.sqrt(vo * vs)
         m_o, m_s = mo + centro, ms + centro
         beta, gama = m_s / m_o, (np.sqrt(vs) / m_s) / (np.sqrt(vo) / m_o)
-        out = {PRINCIPAL: np.abs(100 * (beta - 1)), 'r': r, 'KGE': 1 - np.sqrt((r - 1) ** 2 + (beta - 1) ** 2 + (gama - 1) ** 2),
+        out = {PRINCIPAL: np.abs(100 * (beta - 1)), GRAUS: np.abs(ms - mo), 'r': r, 'KGE': 1 - np.sqrt((r - 1) ** 2 + (beta - 1) ** 2 + (gama - 1) ** 2),
                'NSE': 1 - sdd / (vo * n), 'MAE': sad / n, 'RMSE': np.sqrt(sdd / n)}
     return {k: np.where(np.isfinite(v), v, np.nan) for k, v in out.items()}
+
+
+def metricas_de(curto):
+    """As seis métricas que decidem, com a principal primeiro."""
+    return ((GRAUS,) + METRICAS[1:]) if NOME[curto] in CAM.EM_GRAUS else METRICAS
+
+
+def das_temperaturas(curto):
+    """(métricas que decidem, métricas só de leitura) da variável."""
+    return metricas_de(curto), (PRINCIPAL,) if NOME[curto] in CAM.EM_GRAUS else ()
 
 
 # ------------------------------------------------------------------------------------------------ medido e previsto nas estações
@@ -240,15 +252,15 @@ def _holm(ps):
     return out
 
 
-def celulas(por_pixel, onde, regras, graus, cache):
+def celulas(por_pixel, onde, regras, graus, cache, metricas=METRICAS, leitura=()):
     """As linhas de uma variável × período × conjunto: 6 métricas nos 11 estratos, com a família de Holm da HOLM-1. `por_pixel`: {pixel:
-    saída do do_periodo}; `onde`: {pixel: {'latitude', 'longitude', 'região', 'clima'}}."""
+    saída do do_periodo}; `onde`: {pixel: {'latitude', 'longitude', 'região', 'clima'}}. As métricas de `leitura` saem com os números e sem classe."""
     rg = _regras_do_sorteio(regras, graus)
     valem = {p: x for p, x in por_pixel.items() if x is not None and x['dias'] >= MIN_DIAS}
     linhas = {p: {'A': {k: float(v) for k, v in das_somas(x['BR'].sum(axis=0), x['centro']).items()},
                   'A+': {k: float(v) for k, v in das_somas(x['própria'].sum(axis=0), x['centro']).items()}} for p, x in valem.items()}
     out = []
-    for m in METRICAS:
+    for m in tuple(metricas) + tuple(leitura):
         grupo = []
         for tipo, estrato in CAM._estratos(regras):
             quais = sorted(p for p in linhas if tipo == 'Brasil' or onde[p][tipo] == estrato)
@@ -261,27 +273,29 @@ def celulas(por_pixel, onde, regras, graus, cache):
                 m, x['BR-DWGD'], x['diferença'], x['ic_inferior'], x['ic_superior'], x['unidades'], f, ph) for f in (1.0, 0.5, 2.0))
             x.update({'classe_com_metade_da_margem': meia, 'classe_com_o_dobro_da_margem': dupla,                   # D38 §1.2: só informação
                       'muda_com_a_margem': 'sim' if {meia, dupla} != {x['classe']} else 'não'})
+            if m in leitura:
+                x.update({'p_holm': None, 'classe': CAM.SO_LEITURA, 'classe_com_metade_da_margem': '', 'classe_com_o_dobro_da_margem': '', 'muda_com_a_margem': ''})
         out += grupo
     return out
 
 
-def julgar(linhas, regras):
+def julgar(linhas, regras, metricas=METRICAS):
     """[{estrato, 'situação', 'métricas_com_veto', 'avisos'}] dos 11 estratos de uma variável × período (§4)."""
     out = []
     for tipo, estrato in CAM._estratos(regras):
         dele = {x['métrica']: x for x in linhas if x['estrato'] == estrato and x['tipo_de_estrato'] == tipo}
-        vetos = [m for m in METRICAS if dele[m]['classe'] == 'veto']
-        avisos = [f'{m}: piora estimada acima da margem, com o IC cruzando o zero' for m in METRICAS if dele[m]['classe'] == 'aviso']
-        n = dele[PRINCIPAL]['unidades']
+        vetos = [m for m in metricas if dele[m]['classe'] == 'veto']
+        avisos = [f'{m}: piora estimada acima da margem, com o IC cruzando o zero' for m in metricas if dele[m]['classe'] == 'aviso']
+        n = dele[metricas[0]]['unidades']
         if n < N_MIN:
             segue = {'Brasil': 'sem veredito', 'região': 'segue o clima', 'clima': 'segue o Brasil'}[tipo]
             situacao = f'menos de {N_MIN} unidades: {segue}'
         elif vetos:
             situacao = f'veto: {TRATAR}'
-        elif dele[PRINCIPAL]['classe'] == 'aviso':                                       # QF-4
+        elif dele[metricas[0]]['classe'] == 'aviso':                                     # QF-4
             situacao = f'piora do |viés| acima da margem: {TRATAR}'
         else:
-            situacao = 'entra' if dele[PRINCIPAL]['classe'] == 'melhora' else 'entra com aviso'
+            situacao = 'entra' if dele[metricas[0]]['classe'] == 'melhora' else 'entra com aviso'
         out.append({'tipo_de_estrato': tipo, 'estrato': estrato, 'unidades': n, 'situação': situacao, 'métricas_com_veto': vetos, 'avisos': avisos})
     return out
 
@@ -293,7 +307,7 @@ def com_veto(situacoes):
 
 
 # ------------------------------------------------------------------------------------------------ pixel (§5)
-def testar_pixel(x, regras, sorteios):
+def testar_pixel(x, regras, sorteios, metricas=METRICAS, leitura=()):
     """As 6 métricas de um pixel (BR-DWGD, grade própria, diferença, IC e p por reamostragem dos anos civis) e a classe do §4. `sorteios`: {anos: contagens
     sorteios × anos}, guardadas entre pixels."""
     n = len(x['anos'])
@@ -307,7 +321,7 @@ def testar_pixel(x, regras, sorteios):
     a, b = das_somas(x['BR'].sum(axis=0), x['centro']), das_somas(x['própria'].sum(axis=0), x['centro'])
     ra, rb = das_somas(sorteios[n] @ x['BR'], x['centro']), das_somas(sorteios[n] @ x['própria'], x['centro'])
     um, alfa, out = d['soma_no_numerador_e_no_denominador_do_p'], 1 - d['nível_do_ic'], []
-    for m in METRICAS:
+    for m in tuple(metricas) + tuple(leitura):
         va, vb = float(a[m]), float(b[m])
         dif = rb[m] - ra[m]
         dif = dif[np.isfinite(dif)]
@@ -318,7 +332,7 @@ def testar_pixel(x, regras, sorteios):
         p = min(1.0, 2.0 * (min(int((dif <= 0).sum()), int((dif >= 0).sum())) + um) / (len(dif) + um))
         lo, hi = float(np.quantile(dif, alfa / 2)), float(np.quantile(dif, 1 - alfa / 2))
         out.append({'métrica': m, 'BR-DWGD': va, 'grade_própria': vb, 'diferença': vb - va, 'ic_inferior': lo, 'ic_superior': hi, 'p': p,
-                    'classe': classificar(m, va, vb - va, lo, hi, None, 1.0, p)})
+                    'classe': CAM.SO_LEITURA if m in leitura else classificar(m, va, vb - va, lo, hi, None, 1.0, p)})
     return out
 
 
@@ -332,7 +346,7 @@ def _bh(ps):
     return out
 
 
-def pixels(por_pixel, onde, veto, estacoes, regras):
+def pixels(por_pixel, onde, veto, estacoes, regras, metricas=METRICAS, leitura=()):
     """(linhas do teste do pixel, {pixel: 'BR-DWGD' ou 'própria'}, {pixel: 'avaliado' ou 'menos de 10 anos'}) de uma variável × período."""
     linhas, fonte, estado, sorteios = [], {}, {}, {}
     for p in sorted(por_pixel):
@@ -344,14 +358,14 @@ def pixels(por_pixel, onde, veto, estacoes, regras):
         nela = veto['Brasil'] or onde[p]['região'] in veto['região'] or onde[p]['clima'] in veto['clima']
         if not nela or estado[p] != 'avaliado':
             continue
-        teste = testar_pixel(x, regras, sorteios)
+        teste = testar_pixel(x, regras, sorteios, metricas, leitura)
         if any(t['classe'] == 'veto' for t in teste):
             fonte[p] = 'BR-DWGD'
         base = {'linha': p[0], 'coluna': p[1], 'região': onde[p]['região'], 'clima': onde[p]['clima'], 'estações': ' '.join(estacoes[p]), 'pares': x['pares'],
                 'anos_válidos': x['anos_válidos'],
                 'veredito': 'veto: BR-DWGD, com aviso e pendente' if fonte[p] == 'BR-DWGD' else 'sem veto: grade própria'}
         linhas += [{**base, **t} for t in teste]
-    for m in METRICAS:
+    for m in tuple(metricas) + tuple(leitura):
         quais = [x for x in linhas if x['métrica'] == m and x['p'] is not None]
         for x, q in zip(quais, _bh([x['p'] for x in quais]) if quais else ()):
             x['p_bh'] = float(q)
@@ -410,8 +424,8 @@ def degrau_1990(fontes, propria, br, regiao, curto, regras):
 
 # ------------------------------------------------------------------------------------------------ tudo
 def _unidade(curto, metrica):
-    """A unidade do número da linha: a da variável só em MAE e RMSE (CLAUDE.md, regra 6b)."""
-    return UNIDADE[curto] if metrica in ('MAE', 'RMSE') else '%' if metrica == PRINCIPAL else ''
+    """A unidade do número da linha: a da variável só em MAE e RMSE, e °C no |viés| das temperaturas (CLAUDE.md, regra 6b)."""
+    return UNIDADE[curto] if metrica in ('MAE', 'RMSE') else '%' if metrica == PRINCIPAL else '°C' if metrica == GRAUS else ''
 
 
 def quadro(conjuntos, br, pixel_de, onde, regiao, clima, regras):
@@ -421,6 +435,7 @@ def quadro(conjuntos, br, pixel_de, onde, regiao, clima, regras):
     d, cache = regras['decisão'], {}
     for curto in VARIAVEIS:
         out['fontes'][curto] = {}
+        met, lei = das_temperaturas(curto)
         por_conjunto = {}                                       # só as somas por ano ficam na memória, um conjunto de cada vez
         for nome, x in conjuntos.items():
             grupos, ests, dos = {}, {}, {per: {} for per, _a, _b in PERIODOS}
@@ -440,16 +455,16 @@ def quadro(conjuntos, br, pixel_de, onde, regiao, clima, regras):
                 do = dos[per]
                 if not any(do.values()) and nome != DECIDE:
                     continue
-                L = celulas(do, onde, regras, d['bloco_graus'], cache)
+                L = celulas(do, onde, regras, d['bloco_graus'], cache, met, lei)
                 papel = 'decide' if nome == DECIDE else 'leitura'
                 if nome == DECIDE:
-                    situacoes = julgar(L, regras)
-                    outros = [celulas(do, onde, regras, g, cache) for g in d['blocos_de_leitura_graus']]
+                    situacoes = julgar(L, regras, met)
+                    outros = [celulas(do, onde, regras, g, cache, met, lei) for g in d['blocos_de_leitura_graus']]
                     for M in outros:
                         for x, y in zip(L, M):
-                            y['muda_com_o_bloco'] = 'sim' if x['classe'] != y['classe'] else 'não'
+                            y['muda_com_o_bloco'] = '' if x['métrica'] in lei else 'sim' if x['classe'] != y['classe'] else 'não'
                         out['linhas'] += [{**base, 'conjunto': nome, 'papel': 'sensibilidade', 'unidade': _unidade(curto, y['métrica']), **y} for y in M]
-                    linhas, fonte, estado = pixels(do, onde, com_veto(situacoes), ests, regras)
+                    linhas, fonte, estado = pixels(do, onde, com_veto(situacoes), ests, regras, met, lei)
                     for s in situacoes:
                         nele = lambda p, s=s: s['tipo_de_estrato'] == 'Brasil' or onde[p][s['tipo_de_estrato']] == s['estrato']   # noqa: E731
                         s['pixels_com_menos_de_365_dias'] = sum(v is not None and v['dias'] < MIN_DIAS and nele(p) for p, v in do.items())
@@ -460,7 +475,8 @@ def quadro(conjuntos, br, pixel_de, onde, regiao, clima, regras):
                     out['pixels'] += [{**base, 'unidade': _unidade(curto, x['métrica']), **x} for x in linhas]
                     out['contagens'] += [{**{k: base[k] for k in ('variável', 'período')}, **x} for x in contar(estado, fonte, regiao, clima, regras)]
                     out['fontes'][curto][per] = fonte
-                out['linhas'] += [{**base, 'conjunto': nome, 'papel': papel, 'muda_com_o_bloco': '', 'unidade': _unidade(curto, x['métrica']), **x} for x in L]
+                out['linhas'] += [{**base, 'conjunto': nome, 'papel': papel, 'muda_com_o_bloco': '', 'unidade': _unidade(curto, x['métrica']), **x,
+                                  **({'papel': 'leitura'} if x['métrica'] in lei else {})} for x in L]
     return out
 
 

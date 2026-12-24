@@ -19,7 +19,8 @@ CLIMAS = ['semiárido', 'subúmido seco', 'subúmido úmido', 'úmido', 'muito �
 PREC = 'precipitação'
 TMAX = 'temperatura máxima do ar'
 VALID = ['cruzada', 'guardada']
-BASE = {'|viés| %': 10.0, 'r': 0.60, 'KGE': 0.50, 'NSE': 0.40, 'MAE': 3.0, 'RMSE': 8.0}
+GRAUS = '|viés| (°C)'                                              # [24/12/2026] nas temperaturas, decide
+BASE = {'|viés| %': 10.0, GRAUS: 1.0, 'r': 0.60, 'KGE': 0.50, 'NSE': 0.40, 'MAE': 3.0, 'RMSE': 8.0}
 P_MIN = 2.0 / 10001.0
 
 REGRAS = {
@@ -244,13 +245,36 @@ def principal():
     caso('11', c11)
 
     def c12():   # temperatura: uma fonte só, família 32
-        m = metricas(est, 'GHCN-Daily', cte(vies=-1.0), variavel=TMAX)
+        m = metricas(est, 'GHCN-Daily', cte(**{GRAUS: -0.1}), variavel=TMAX)
         r = C.decidir_fontes(m, est, [GHCN], REGRAS)
-        x = linha(r, 'GHCN-Daily', 'cruzada', '|viés| %', 'Brasil', variavel=TMAX)
+        x = linha(r, 'GHCN-Daily', 'cruzada', GRAUS, 'Brasil', variavel=TMAX)
         confere('12 família 32', abs(x['p_holm'] - 32 * P_MIN) < 1e-12, x['p_holm'])
         confere('12 entra', fonte_de(r, 'GHCN-Daily', TMAX)['situação'] == 'entra')
         confere('12 sem precipitação na saída', all(y['variável'] == TMAX for y in r['fontes']))
     caso('12', c12)
+
+    def c12b():   # [24/12/2026] temperaturas: decide o |viés| em °C, com margem de 0,2 °C; a % só como leitura
+        def so(d, camada='B'):
+            r = C.decidir_fontes(metricas(est, 'GHCN-Daily', d, variavel=TMAX), est, [dict(GHCN, camada=camada)], REGRAS)
+            return r, fonte_de(r, 'GHCN-Daily', TMAX)
+        r, f = so(cte(**{'|viés| %': 10.0}))
+        x = linha(r, 'GHCN-Daily', 'cruzada', '|viés| %', 'Brasil', variavel=TMAX)
+        confere('12b a % piora muito e não decide', f['situação'] == 'entra com aviso' and not f['motivos'] and not f['avisos']
+                and x['papel'] == 'leitura' and x['classe'] == 'só leitura' and x['p_holm'] is None and abs(x['diferença'] - 10) < 1e-9, (f, x))
+        confere('12b 16 comparações decidem por validação, sem mudar a família', sum(y['papel'] == 'decide' for y in r['tabela']) == 32)
+        ruim = lambda v, s, i: {GRAUS: 0.25 if i['região'] == 'Norte' else -0.1}           # noqa: E731
+        r, f = so(ruim)
+        confere('12b 0,25 °C pior numa região: veto ali', f['regiões_fora'] == ['Norte'] and f['situação'] == 'entra', f)
+        r, f = so(lambda v, s, i: {GRAUS: 0.15 if i['região'] == 'Norte' else -0.1})
+        x = linha(r, 'GHCN-Daily', 'cruzada', GRAUS, 'Norte', variavel=TMAX)
+        confere('12b 0,15 °C pior: dentro da margem', f['regiões_fora'] == [] and x['classe'] == 'neutro_pior', (f, x['classe']))
+        r = C.decidir_fontes(metricas(est, 'GHCN-Daily', cte(**{GRAUS: 5.0})), est, [GHCN], dict(REGRAS, tamanho_da_família={PREC: 32}))
+        confere('12b na precipitação o °C não entra', all(y['métrica'] != GRAUS for y in r['tabela']), '')
+        m = metricas(est, 'GHCN-Daily', cte(), variavel=TMAX)
+        for y in m:
+            del y['A'][GRAUS]
+        espera_erro('12b temperatura sem o |viés| em °C: erro', lambda: C.decidir_fontes(m, est, [GHCN], REGRAS))
+    caso('12b', c12b)
 
     def c13():   # bloco de 2°: dois blocos, um melhora (30) e um piora (20) → IC passa do zero → C não entra
         e = {}

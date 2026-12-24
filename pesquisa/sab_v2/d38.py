@@ -32,12 +32,14 @@ SEMENTE = 20261201
 MARGEM_UMIDADE = 0.005                              # m³/m³
 MARGEM_ABS = {'|viés| %': 3.0, 'KGE': 0.05, 'NSE': 0.05, 'r': 0.02, 'ubRMSE': MARGEM_UMIDADE,
               '|viés| (unidade)': MARGEM_UMIDADE,
+              # [24/12/2026, código único do responsável, item 5] só no D39, nas temperaturas máxima e mínima do ar
+              '|viés| (°C)': 0.2,
               'erro do R95p %': 3.0, 'erro do Rx1day %': 3.0, 'erro do p99 %': 3.0,
               'ETS ≥ 1 mm': 0.02, 'ETS ≥ 10 mm': 0.02, 'ETS ≥ 20 mm': 0.02, 'ETS ≥ 50 mm': 0.02, 'r das anomalias': 0.02,
               # [12/12/2026, emenda 1 item 1] as do D37 (d37_aprovacao.py, QUADRO 'pod' e 'far': 3 pontos)
               'detecção ≥ 1 mm %': 3.0, 'alarme falso ≥ 1 mm %': 3.0}
 MARGEM_REL = {'MAE': 0.05, 'RMSE': 0.05}            # fração do valor atual
-MENOR_MELHOR = {'|viés| %', '|viés| (unidade)', 'MAE', 'RMSE', 'ubRMSE', 'erro do R95p %', 'erro do Rx1day %',
+MENOR_MELHOR = {'|viés| %', '|viés| (unidade)', '|viés| (°C)', 'MAE', 'RMSE', 'ubRMSE', 'erro do R95p %', 'erro do Rx1day %',
                 'erro do p99 %', 'alarme falso ≥ 1 mm %'}         # detecção: maior é melhor
 VARIAVEL = {'B': 'escoamento total', 'T1': 'evapotranspiração real', 'T2': 'evapotranspiração real',
             'T3': 'evapotranspiração real', 'T4': 'evapotranspiração real × modelos (GLEAM, MOD16, MGB)',
@@ -109,6 +111,8 @@ def unidade(teste, metrica):
     """Unidade do valor e da diferença de uma linha ('' = adimensional; '%' vira 'pontos' na diferença)."""
     if metrica.endswith('%'):
         return '%'
+    if metrica == '|viés| (°C)':
+        return '°C'
     if metrica in ('MAE', 'RMSE', 'ubRMSE', '|viés| (unidade)'):
         if teste.startswith('T5b'):
             return 'mm/mês'                          # [12/12] o T5b é mensal (resultados_d37/T5.md:179 e 187)

@@ -1696,3 +1696,19 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regr
 - **Teste, antes do código e só com dados inventados:** `teste_normais_d39.py` (NOR-10 a NOR-12), `teste_anomalia_d39.py` (a validação contra uma conta à parte e a grade), `teste_programa_fase1_d39.py` e `teste_quadro_d39.py`.
 
 **Não muda:** as linhas acima desta nota, salvo a NA-1 na precipitação e a leitura "sem previsão" do dia sem normal, os outros testes e SHA-256 fixados, a lista congelada, as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 24/12/2026: |viés| das temperaturas em °C, com margem de 0,2 °C
+**Autorização do responsável:** o código único dele de 24/12/2026, 11:49:25 UTC (08h49 de Brasília), item 5: "e) Temperaturas máxima e mínima do ar: |viés| em °C, com margem de 0,2 °C, no quadro final, no teste do pixel e no teste das camadas B e C; a porcentagem sai ao lado, só como leitura. Reabre, só nisto, o D38 §1.2, a tabela do §4 do D39, a QF-3, a margem do teste das camadas (nota de 22/12) e o limite dos 0,2 °C ao D41. A escolha (3) de 13/12, sobre 2026, não muda."
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. Regra 5: a fase 1 do D39 não rodou; nenhum resultado com dado real foi visto.
+
+- **O que muda, só na temperatura máxima e na temperatura mínima do ar:** a métrica principal do §4, o |viés|, passa a ser em °C, com margem de 0,2 °C, no lugar da porcentagem com margem de 3 pontos. Vale no quadro final (células de 2° e o teste do pixel) e no teste das camadas B e C. As outras cinco métricas e as margens delas não mudam.
+- **A porcentagem ao lado:** sai em cada tabela com os dois valores, a diferença, o IC e o p, e com "só leitura" no lugar da classe. Não veta, não dá aviso e não entra na família de Holm.
+- **Por quê:** o zero do Celsius é escolha de escala: 3% valem 0,96 °C com média de 32 °C e 0,42 °C com média de 14 °C.
+- **De onde vem o 0,2 °C:** é a margem que o responsável já tinha escolhido para o D41 (12 e 13/12), pela OMM, WMO-No. 8, anexo 1.A.
+- **O que reabre, só nisto:** o D38 §1.2, a tabela do §4 deste protocolo, a QF-3, a margem do teste das camadas (nota de 22/12) e o limite dos 0,2 °C ao D41. A escolha (3) de 13/12, sobre 2026, não muda.
+- **Família de Holm:** o mesmo tamanho de antes, no quadro (HOLM-1) e nas camadas (E2-A): o °C entra no lugar da porcentagem.
+- **Leituras declaradas (⚠), para rever:** (1) as margens × 0,5 e × 2, que são só informação, passam a 0,1 e 0,4 °C; (2) o KGE em °C continua com a razão das médias, que também depende do zero da escala, e segue vetando; (3) o quadro da fase 2 e os quadros antigos do D37 e do D38 não usam esta margem; (4) o efeito da fonte, na ficha de cada fonte, sai em °C e em porcentagem.
+- **Teste, antes do código e só com dados inventados:** `teste_camadas_d39.py` (caso 12b), `teste_camadas_metricas_d39.py` (CM7b e CM7c), `teste_quadro_d39.py` (t_graus) e `teste_saidas_d39.py`.
+
+**Não muda:** as linhas acima desta nota, salvo o que ela diz que reabre, os outros testes e SHA-256 fixados, a lista congelada, as outras margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada aqui é o "pode gravar" do V2.

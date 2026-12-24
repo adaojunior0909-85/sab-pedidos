@@ -204,6 +204,8 @@ def t_fichas(ent, ev, fase, leitura):
     tabela = [{'variável': P, 'fonte': f'{ana} (B)', 'validação': v, 'métrica': '|viés| %', 'tipo_de_estrato': 'Brasil',
                'estrato': 'Brasil', 'atual': 10.0, 'novo': 8.5, 'diferença': -1.5, 'papel': 'decide'}
               for v in ('cruzada', 'guardada')]
+    tabela += [dict(tabela[0], variável='temperatura máxima do ar', métrica=m, atual=a, novo=b, diferença=b - a, papel=q)                # [24/12/2026]
+               for m, a, b, q in (('|viés| (°C)', 0.5, 0.3, 'decide'), ('|viés| %', 1.7, 1.0, 'leitura'))]
     textos = {ana: {'origem': 'origem de teste', 'licença': 'licença de teste', 'data_do_download': '2026-12-22'}}
     md = S.fichas(leitura, fase, rows, REGRAS, camada=camada, textos=textos, efeito=tabela)
     confere('uma ficha por fonte (rede × camada)', f'## {ana} (camada B)' in md and md.count('\n## ') >= 2, md[:300])
@@ -212,6 +214,8 @@ def t_fichas(ent, ev, fase, leitura):
             and '2026-12-22' in bloco, bloco)
     confere('efeito com e sem a fonte, valor e diferença', 'sem a fonte 10,00%' in bloco and 'com a fonte 8,50%' in bloco
             and '−1,50' in bloco, bloco)
+    confere('nas temperaturas, o efeito em °C, com a % ao lado', 'sem a fonte 0,50 °C, com a fonte 0,30 °C, diferença −0,20 °C' in bloco
+            and 'sem a fonte 1,70%, com a fonte 1,00%, diferença −0,70 ponto(s) (só leitura)' in bloco, bloco)
     confere('camada A sem teste com e sem a fonte', 'só testa com e sem a fonte nas camadas B e C' in md)
     confere('sem os textos da fonte: "a confirmar"', 'a confirmar' in md)
     confere('dias tirados por código', 'duplicata' in bloco or 'defasagem' in bloco or 'faixa' in bloco, bloco)

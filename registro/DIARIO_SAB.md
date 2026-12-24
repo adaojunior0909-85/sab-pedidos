@@ -812,6 +812,8 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 402: D39, a primeira rodada da fase 1 usa só dados de estação até 31/12/2025 (item 3 do código único) |
 | ver git log | 033dc69 | registro | o mesmo commit da linha anterior do diário (hash) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 403: normal da precipitação, N-1 e S-1 (item 4 do código único) |
+| ver git log | e5fba74 | registro | o mesmo commit da linha anterior do diário (hash) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo, código e teste | nº 404: viés absoluto das temperaturas em °C, margem de 0,2 °C (item 5 do código único) |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1220,6 +1222,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 401 | 24/12/2026 08h49 | código único, item 2: "Hash da QV-4. [...] gravar no protocolo o hash do commit que vale, o SHA-256 de cada um dos 9 módulos da QV-4 [...]" | hash da QV-4 | nota datada no PROTOCOLO_D44 e registro; nenhum código muda |
 | 402 | 24/12/2026 08h49 | "3. Data final. [...]" (texto na entrada do nº 402) | código único, item 3 | nota datada, programa_fase1_d39.py, quadro_d39.py, celula_marcas_vz1.py, testes e registro |
 | 403 | 24/12/2026 08h49 | "4. d) Normal da precipitação, N-1 e S-1. Muda a NA-1, só na normal da precipitação: vale o mês com 90% dos dias ou mais e no máximo 3 dias seguidos faltando. On [...]" (texto na entrada do nº 403) | letra d) | nota datada, normais_d39.py, anomalia_d39.py, grade_d39.py, programa_fase1_d39.py, testes e registro |
+| 404 | 24/12/2026 08h49 | "5. e) Temperaturas máxima e mínima do ar: \|viés\| em °C, com margem de 0,2 °C, no quadro final, no teste do pixel e no teste das camadas B e C; a porcentagem sai [...]" (texto na entrada do nº 404) | letra e) | nota datada, d38.py, camadas_d39.py, camadas_metricas_d39.py, saidas_d39.py, quadro_d39.py, testes e registro |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

@@ -5,7 +5,8 @@ camadas B e C pelas regras (2-1) e (15-1) a (15-4), com o teste sintético escri
 Regras (PROTOCOLO_D39_GRADE_PROPRIA.md, l.77-78, l.125-131, emenda de 22/12 item 2 e notas datadas de 22/12/2026;
 PROTOCOLO_D38_TRATAMENTOS.md §1.1):
   - fonte = rede × camada; cada uma sozinha: grade da camada A mais a fonte contra a grade só da camada A, na
-    validação cruzada e na rede guardada; |viés| % é a métrica principal (temperaturas também em %);
+    validação cruzada e na rede guardada; |viés| % é a métrica principal ([24/12/2026] nas temperaturas máxima e
+    mínima do ar, |viés| em °C, com margem de 0,2 °C, e a % só como leitura: nota datada no fim do protocolo);
   - classes e margens do D38 (d38.classificar e d38.margem, sem número novo); mediana por estação de cada grade,
     mudança = mediana(A + fonte) − mediana(A), bootstrap por blocos de 2° (D37, emenda 4, como nos quadros do D38);
   - camada B entra se não piorar (melhora ou não inferior); camada C, só se melhorar com significância;
@@ -30,7 +31,8 @@ Entrada (lista de dicionários):
   metricas: {'variável', 'validação' ('cruzada' ou 'guardada'), 'conjunto' (nome da fonte, ou 'juntas'), 'estação',
              'n_dias', 'A': {métricas}, 'A+': {métricas}} — uma linha por estação, com as duas grades nos mesmos dias
              (quem calcula as métricas garante; 'n_dias' é só registro). cascata/metricas.py dá r, KGE, NSE, MAE, RMSE
-             e 'vies_pct' COM sinal: quem chama manda o módulo em '|viés| %' (negativo aqui é erro);
+             e 'vies_pct' COM sinal: quem chama manda o módulo em '|viés| %' e, nas
+             temperaturas, também em '|viés| (°C)' (negativo aqui é erro);
   estacoes: {estação: {'latitude', 'longitude', 'região', 'clima'}};
   fontes:   [{'fonte', 'camada' ('B' ou 'C'), 'variáveis': [...]}], na ordem que desempata;
   regras:   sorteios, semente, bloco_graus, casas_decimais_da_coordenada, nível_do_ic,
@@ -62,6 +64,9 @@ from d38 import N_MIN, classificar                                   # noqa: E40
 from limites_d39 import _piso                                        # noqa: E402
 
 PRINCIPAL = '|viés| %'
+GRAUS = '|viés| (°C)'                                                        # [24/12/2026] código único, item 5
+EM_GRAUS = ('temperatura máxima do ar', 'temperatura mínima do ar')
+SO_LEITURA = 'só leitura'
 OUTRAS = ['r', 'KGE', 'NSE', 'MAE', 'RMSE']
 VALIDACOES = ['cruzada', 'guardada']
 JUNTAS = 'juntas'
@@ -70,6 +75,10 @@ LOTE = 250
 
 SEM_ESTACAO = 'sem estação'                                                  # [23/12/2026] NS-1
 NÃO_ENTRAM = ('não entra', SEM_ESTACAO)
+
+
+def principal(variavel):
+    return GRAUS if variavel in EM_GRAUS else PRINCIPAL
 
 
 def _estratos(regras):
@@ -109,9 +118,12 @@ def _indexar(metricas, estacoes, conjuntos, regras):
             raise ValueError(f'linha repetida: {chave}')
         vistos.add(chave)
         for grade in ('A', 'A+'):
-            v = x[grade].get(PRINCIPAL)
-            if v is not None and v < 0:
-                raise ValueError(f'{chave}: |viés| % negativo (veio com sinal)')
+            if var in EM_GRAUS and GRAUS not in x[grade]:
+                raise ValueError(f'{chave}: falta o {GRAUS}')
+            for m in {PRINCIPAL, principal(var)}:
+                v = x[grade].get(m)
+                if v is not None and v < 0:
+                    raise ValueError(f'{chave}: {m} negativo (veio com sinal)')
         out.setdefault((var, val, conj), {})[st] = x
     return out
 
@@ -171,15 +183,15 @@ def _comparar(linhas, estacoes, sts, metrica, regras, cache):
 
 
 def _linhas_do_conjunto(idx, var, conj, estacoes, regras, cache):
-    """As 16 comparações que decidem e as 50 de leitura, por validação (ordem fixa)."""
+    """As 16 comparações que decidem e as 50 de leitura (61 nas temperaturas, com a %), por validação (ordem fixa)."""
     out = []
     for val in VALIDACOES:
         linhas = idx.get((var, val, conj), {})
         for tipo, estrato in _estratos(regras):
             chave = {'região': 'região', 'clima': 'clima'}.get(tipo)
             sts = sorted(st for st in linhas if chave is None or estacoes[st][chave] == estrato)
-            for m in [PRINCIPAL] + OUTRAS:
-                papel = 'decide' if (m == PRINCIPAL or tipo == 'Brasil') else 'leitura'
+            for m in [principal(var)] + OUTRAS + ([PRINCIPAL] if var in EM_GRAUS else []):
+                papel = 'decide' if (m == principal(var) or tipo == 'Brasil' and m != PRINCIPAL) else 'leitura'
                 r = _comparar(linhas, estacoes, sts, m, regras, cache)
                 out.append({'variável': var, 'fonte': conj, 'validação': val, 'métrica': m, 'tipo_de_estrato': tipo,
                             'estrato': estrato, **r, 'p_holm': None, 'classe': None, 'papel': papel})
@@ -204,6 +216,9 @@ def _holm_e_classes(novas, ps_das_outras, tamanho):
         if x['diferença'] is None:
             x['classe'] = 'sem dados'
             continue
+        if x['métrica'] == PRINCIPAL and x['variável'] in EM_GRAUS:
+            x['classe'] = SO_LEITURA
+            continue
         x['classe'] = classificar(x['métrica'], x['atual'], x['diferença'], x['ic_inferior'], x['ic_superior'],
                                   x['n'], 1.0, x['p_holm'] if x['papel'] == 'decide' else 1.0)
 
@@ -211,12 +226,13 @@ def _holm_e_classes(novas, ps_das_outras, tamanho):
 def _julgar(linhas, classes_que_passam, regras):
     """Passa ou não no Brasil (duas validações), vetos de região e clima, estratos pequenos e avisos."""
     motivos, avisos = [], []
+    da_var = principal(linhas[0]['variável'])
 
     def achar(val, metrica, estrato):
         return next(x for x in linhas if x['validação'] == val and x['métrica'] == metrica and x['estrato'] == estrato)
     melhora_nas_duas = True
     for val in VALIDACOES:
-        x = achar(val, PRINCIPAL, 'Brasil')
+        x = achar(val, da_var, 'Brasil')
         if x['diferença'] is None:
             motivos.append(f'{val}: |viés| do Brasil sem comparação')
             melhora_nas_duas = False
@@ -234,7 +250,7 @@ def _julgar(linhas, classes_que_passam, regras):
                 avisos.append(f"{val}: {m} no Brasil: {y['classe']}")
 
     def vetados(tipo, nomes):
-        return [n for n in nomes if any(achar(v, PRINCIPAL, n)['classe'] == 'veto' for v in VALIDACOES)]
+        return [n for n in nomes if any(achar(v, da_var, n)['classe'] == 'veto' for v in VALIDACOES)]
     reg_fora = vetados('região', regras['regiões'])
     clima_veto = vetados('clima', regras['climas'])
     for x in linhas:
@@ -245,7 +261,7 @@ def _julgar(linhas, classes_que_passam, regras):
     for val in VALIDACOES:                                              # D38, emenda 3, itens a a c: n à vista
         for tipo, nomes, segue in (('região', regras['regiões'], 'o clima'), ('clima', regras['climas'], 'o Brasil')):
             for nome in nomes:
-                n = achar(val, PRINCIPAL, nome)['n']
+                n = achar(val, da_var, nome)['n']
                 if n < N_MIN:
                     avisos.append(f'{val}: {tipo} {nome} com {n} estações (menos de {N_MIN}): não decide, segue {segue}')
     passa = not motivos
@@ -333,7 +349,7 @@ def decidir_juntas(metricas, estacoes, sozinhas, regras):
 
         def queda(d):
             x = next(x for x in sozinhas['tabela'] if x['variável'] == var and x['fonte'] == d['fonte']
-                     and x['validação'] == 'cruzada' and x['métrica'] == PRINCIPAL and x['estrato'] == 'Brasil')
+                     and x['validação'] == 'cruzada' and x['métrica'] == principal(var) and x['estrato'] == 'Brasil')
             return -x['diferença']
         melhor = max(ap, key=queda)                                   # empate: a primeira na ordem das fontes
         saida.append({'variável': var, 'situação': 'entra só uma', 'entram': [melhor], 'motivos': j['motivos']})

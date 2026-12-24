@@ -35,7 +35,7 @@ Leituras declaradas (⚠; as escolhas seguem a recomendação, "decidido pela re
   ⚠ o que o teste das camadas deixa fora (pelas_camadas) sai do "depois", do ganho e da grade das fichas.
   ⚠ [23/12/2026] radiação solar das convencionais (OQ-1): a insolação reprovada (BI-1) entra com a variável 'insolação'; os dias da
     estimada que o controle tira entram pelas marcas do QC. No "antes" da contagem ela não aparece, porque não é uma série lida.
-  ⚠ efeito com e sem a fonte: o |viés| % do Brasil, nas duas validações, da tabela do camadas_d39 (só fontes B e C; o D39
+  ⚠ efeito com e sem a fonte: o |viés| do Brasil (nas temperaturas, em °C e em %), nas duas validações, da tabela do camadas_d39 (só fontes B e C; o D39
     não testa a camada A com e sem ela). Sem o teste, "não calculado".
 Só a biblioteca padrão, numpy e os módulos do D39. Sem Earth Engine, sem rede. Grava só os arquivos pedidos por gravar_csv.
 A entrada não muda.
@@ -361,9 +361,11 @@ def _efeito(rede, cam, efeito):
         return ['- Efeito na validação (com × sem a fonte): não calculado; o D39 só testa com e sem a fonte nas camadas B e C']
     nome = f'{rede} ({cam})'
     linhas = [e for e in (efeito or []) if e['fonte'] == nome and e['tipo_de_estrato'] == 'Brasil'
-              and e['métrica'] == '|viés| %' and e['atual'] is not None]
+              and e['métrica'] in ('|viés| %', '|viés| (°C)') and e['atual'] is not None]
     if not linhas:
         return ['- Efeito na validação (com × sem a fonte): não calculado; o teste das camadas B e C não rodou']
-    return ['- Efeito na validação (|viés| % mediano, Brasil):'] + [
-        f"  - {e['variável']}, validação {e['validação']}: sem a fonte {_br(e['atual'])}%, com a fonte {_br(e['novo'])}%, "
-        f"diferença {_br(e['diferença'])} ponto(s)" for e in linhas]
+    def texto(e):                                                   # [24/12/2026] temperaturas: decide em °C, e a % ao lado
+        u, d = (' °C', ' °C') if '°C' in e['métrica'] else ('%', ' ponto(s)')
+        return (f"  - {e['variável']}, validação {e['validação']}: sem a fonte {_br(e['atual'])}{u}, com a fonte {_br(e['novo'])}{u}, "
+                f"diferença {_br(e['diferença'])}{d}" + (' (só leitura)' if e['papel'] == 'leitura' else ''))
+    return ['- Efeito na validação (|viés| mediano, Brasil):'] + [texto(e) for e in linhas]

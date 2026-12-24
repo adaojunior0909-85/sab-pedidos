@@ -91,9 +91,11 @@ def _guardada(series, cadastro, alvos, ests, ref, regras):
     return out
 
 
-def _resumo(obs, erro):
+def _resumo(obs, erro, variavel):
     m = metricas(obs, obs + erro)
     sai = {'|viés| %': abs(m['vies_pct']), 'r': m['r'], 'KGE': m['kge'], 'NSE': m['nse'], 'MAE': m['mae'], 'RMSE': m['rmse']}
+    if variavel in CAM.EM_GRAUS:                                    # [24/12/2026] código único, item 5
+        sai[CAM.GRAUS] = abs(float(np.mean(erro)))
     return {k: (float(v) if math.isfinite(v) else None) for k, v in sai.items()}
 
 
@@ -132,7 +134,7 @@ def linhas(limpo, cadastro, dobras, guardadas, camada, clima, conjuntos, ref, re
                 s = series[e]
                 obs = s.valor[np.searchsorted(s.dia, dias)]
                 out.append({'variável': var, 'validação': val, 'conjunto': nome, 'estação': e, 'n_dias': len(dias),
-                            'A': _resumo(obs, base[e][1][i]), 'A+': _resumo(obs, mais[e][1][j])})
+                            'A': _resumo(obs, base[e][1][i], var), 'A+': _resumo(obs, mais[e][1][j], var)})
     return out
 
 
