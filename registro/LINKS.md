@@ -1,5 +1,13 @@
 # Links do SAB para conferência (atualizado em 30/11/2026)
 
+**Situação atual (nota de 24/12/2026, nº 431; as tabelas abaixo são de 30/11 e 02/12 e ficam como histórico):**
+- O que falta, na ordem: a lista única do topo do [`registro/CONTINUAR_AQUI.md`](https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/registro/CONTINUAR_AQUI.md).
+- Painel, versão mais nova no repositório: 2026.12.6, https://raw.githubusercontent.com/adaojunior0909-85/sab-pedidos/validacoes-2/entrega/base_07/06_painel_sab_2026_12_6_PRONTO.js (qual versão está publicada no Earth Engine não foi conferido nesta nota).
+- `Codigo.gs` 2026.12.24, colado por ele em 24/12/2026 (nº 418): o mesmo link da tabela "Arquivos para colar".
+- Rotina dos pedidos: `sab_pedido.py` 2026.12.06, na main.
+- D8 (correção da previsão): encerrado sem decisão (nº 395).
+- Fase 1 do D39: https://github.com/adaojunior0909-85/sab-pedidos/actions/workflows/fase1_d39.yml
+
 ## Para o público
 | O quê | Link |
 |---|---|
@@ -44,7 +52,7 @@
 ## Protocolos (regra fixada antes de rodar)
 | O quê | Link |
 |---|---|
-| D8: correção da previsão GFS (aprovado e congelado) | https://github.com/adaojunior0909-85/sab-pedidos/blob/main/pesquisa/PROTOCOLO_D8_PREVISAO_GFS.md |
+| D8: correção da previsão GFS (aprovado e congelado) [nota de 24/12/2026, nº 431: encerrado sem decisão, nº 395] | https://github.com/adaojunior0909-85/sab-pedidos/blob/main/pesquisa/PROTOCOLO_D8_PREVISAO_GFS.md |
 | D9: escoamento superficial ≤ chuva | https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/PROTOCOLO_D9_ESCOAMENTO_SUPERFICIAL.md |
 | D10: emendas e degraus (todas as variáveis e referências) | https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/PROTOCOLO_D10_EMENDAS.md |
 | D6: estações do INMET | https://github.com/adaojunior0909-85/sab-pedidos/blob/validacoes-2/pesquisa/PROTOCOLO_D6_ESTACOES_INMET.md |
@@ -74,7 +82,7 @@
 | Comparação GAUL 2015 × 2025 | https://github.com/adaojunior0909-85/sab-pedidos/blob/main/rotinas/dados/COMPARACAO_GAUL.md |
 | Piloto: conferência das previsões (a partir de 03/01/2027) | https://github.com/adaojunior0909-85/sab-pedidos/blob/main/pesquisa/piloto/CONFERENCIA.md |
 
-## Rodando agora (30/11)
+## Rodando agora (30/11) [nota de 24/12/2026, nº 431: já terminou; fica como histórico]
 | O quê | Link |
 |---|---|
 | Auditoria geral das 19 variáveis | https://github.com/adaojunior0909-85/sab-pedidos/actions/runs/46371381944 |

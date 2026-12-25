@@ -16,7 +16,7 @@ O que roda sozinho no GitHub e **não** precisa de tarefa agendada:
 - `rotina_encadear` (a cada 3 h: painel `registro/PAINEL_FILA.md`; dispara as análises de
   `rotinas/conferencia/encadeamento.json` só quando a linha tem `"autorizado"` preenchido).
 
-## 0. SAB: avisar quando o D37 terminar (criada em 07/12 ~03h30, conversa session_01SALJFgUWh6c1c8gL2aKKjd)
+## 0. SAB: avisar quando o D37 terminar (criada em 07/12 ~03h30, conversa session_01SALJFgUWh6c1c8gL2aKKjd) [nota de 24/12/2026, nº 431: cumprida; o D37 terminou e o quadro final saiu em 12/12; não recriar]
 - Pedido do responsável (07/12 ~03h30): "Quando acabar me avise no GitHub e aqui". Id `trig_018WYJNce5nexL5xCMAPBVUg`.
 - cron: `CRON_TZ=America/Sao_Paulo 17 8,20 * * *` (08h17 e 20h17)
 - O que faz (só lê): confere se existe `rotinas/conferencia/aviso_d37_completo.txt` no `validacoes-2`. Se não existe,
@@ -24,7 +24,7 @@ O que roda sozinho no GitHub e **não** precisa de tarefa agendada:
   `d38_quadro_final`, avisa na conversa e no celular ("peça 'verificar o resultado final do D37 e do D38'") e se desativa.
 - Fica presa a esta conversa. Numa conversa nova, recriar só com autorização e apagar esta.
 
-## 0b. Conferir a V1.9 de manhã (criada em 08/12 ~19h46, conversa session_01SALJFgUWh6c1c8gL2aKKjd)
+## 0b. Conferir a V1.9 de manhã (criada em 08/12 ~19h46, conversa session_01SALJFgUWh6c1c8gL2aKKjd) [nota de 24/12/2026, nº 431: cumprida; a V1.9 saiu e está gravada; não recriar]
 - Pedido do responsável (08/12 15h02): "Me avise quando sair o resultado da V1.9". Id `trig_01VxH1nr5UQKiFjw4MxtKGpG`.
 - quando: uma vez, 09/12 07h47 (`send_later`); se a V1.9 não tiver saído, ela mesma agenda outra conferência.
 - texto:

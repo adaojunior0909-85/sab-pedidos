@@ -9,7 +9,7 @@ Autorização desta passagem (responsável, 16/12/2026, ~00h02 de Brasília (03:
 - Existe outra passagem de 15/12: a `PASSAGEM_2026-12-15_MANHA.md` (commit `e036e8a9`). Esta não a substitui.
 
 ## 2. Resumo da auditoria de 15/12 (~13h de Brasília)
-O relatório inteiro é o `AUDITORIA_DECISOES_2026-12-15.md`, entregue nesta conversa como arquivo da tarefa; **não está no repositório**.
+O relatório inteiro é o `AUDITORIA_DECISOES_2026-12-15.md`, entregue nesta conversa como arquivo da tarefa; **não está no repositório**. [nota de 24/12/2026, nº 431: conferido de novo: segue fora do repositório e do histórico do git.]
 1. Nenhuma decisão em vigor contradiz outra; os conflitos antigos (Sul, rota dos downloads, ISD × GHCNh, objetivo do V2, K1 × trava) estão resolvidos e anotados.
 2. 10 pontos de texto defasado ou rastro incompleto, nenhum com ❌ e nenhum mudando decisão: (3.1) a lista "Pendentes (06/12)" do CLAUDE.md (nota posta em `ab570399`); (3.2) `AUDITORIA_PROJETO.md` parado em 12/12 01h34 (nota em `7b83f409`); (3.3) 112 commits de 12/12 fora do diário (notas em `ca5ccfd6` e `7b83f409`); (3.4) emendas 8 e 10 do D38 (`88522e08`); (3.5) confirmação 1a e o conflito do Sul (`2079e0da`); (3.6) B9 e o tipo do escoamento (`785554cb`); (3.7) horas do diário em UTC (já corrigido em `1eb438e5`); (3.8) `cookies.txt` das torres LBA no Drive; (3.9) 5 rodadas presas na fila; (3.10) rodada dos membros cancelada em 15/12.
 3. O que segura a gravação do SAB_V2 é o D39 (grade própria): as duas emendas seguem rascunho, o teste sintético e o código não existem e a etapa 1 da R1 não começou.

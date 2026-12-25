@@ -321,7 +321,7 @@ Cada pasta numerada corresponde a **um lugar onde o código é colado ou enviado
 |---|---|---|
 | `01_Earth_Engine_Code_Editor/` | code.earthengine.google.com | colar no script e salvar; o painel também vai para os Apps |
 | `02_Colab/` | colab.research.google.com | uma célula por arquivo, numa sessão nova |
-| `03_GitHub_sab-pedidos/` | repositório **privado** `sab-pedidos` | mesma árvore de pastas (inclusive `.github/workflows`) |
+| `03_GitHub_sab-pedidos/` | repositório **privado** `sab-pedidos` [nota de 24/12/2026, nº 431: hoje é **público**] | mesma árvore de pastas (inclusive `.github/workflows`) |
 | `04_GitHub_sab-motor/` | repositório **público** `sab-motor` | mesma árvore de pastas |
 | `05_Apps_Script/` | Apps Script da planilha de respostas do formulário | colar no `Código.gs` e salvar |
 | `06_Guia_clique_a_clique/` | navegador | `Guia_Envio_Email_SAB.html`: todos os passos, com os códigos e o botão Copiar |

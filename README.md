@@ -1,7 +1,7 @@
 # sab-pedidos
 
 Rotinas que atendem os pedidos de dados do **SAB – Banco de Dados Agrometeorológicos** (Google Earth Engine,
-projeto `clima-492922`) enviados por e-mail. Repositório **privado**. Versão 2026.11.18.
+projeto `clima-492922`) enviados por e-mail. Repositório **privado**. Versão 2026.11.18. [nota de 24/12/2026, nº 431: situação atual: o repositório é **público**, e a rotina dos pedidos (`sab_pedido.py`) está na versão 2026.12.06.]
 
 Cada pedido chega do Apps Script da planilha do formulário (evento `repository_dispatch`) com só o **ID** e o
 **código do pedido** (local, período, resolução, variáveis, filtro ENSO, formato). Nome e e-mail de quem pediu não

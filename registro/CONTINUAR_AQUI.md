@@ -26,7 +26,7 @@
 | 2 | ~~Trazer a malha de estados do IBGE (BR_UF_2024.zip) antes da primeira ida~~ **FEITO em 24/12/2026, nº 420** (ela vale nesta rodada; SHA-256 no FONTES.md §7) | feito |
 | 3 | ~~Primeira ida: leitura e cadastro. É a que mede o tempo e a memória com dado real~~ **FEITO em 24/12/2026, nº 421 e 427** (run 51639503012: 57 min, pico de 3,9 GB, 15.138 estações) | ~~"pode" dele; o Claude dispara~~ feito |
 | 4 | ~~Rodar no Colab a `celula_marcas_vz1.py`, com o cadastro da primeira ida~~ **FEITO por ele em 24/12/2026, nº 427** (2.840.028 marcas, em `pesquisa/resultados_d39/MARCAS_CHIRPS.csv`; a célula do repositório ainda aponta para `listas/`, e não `listas/v2.0`) | ~~ele~~ feito |
-| 5 | Segunda ida: até a contagem das normais; ele vê a contagem antes da validação cruzada | "pode" dele; o Claude dispara |
+| 5 | Segunda ida: até a contagem das normais; ele vê a contagem antes da validação cruzada [nota de 24/12/2026, nº 431: ela inclui o teste das camadas B e C e pode passar do tempo (limite de 340 minutos, nº 429). Disparada em 24/12/2026, nº 430, run 51685177174; o resultado ainda não está registrado aqui] | "pode" dele; o Claude dispara |
 | 6 | Terceira ida: só as covariáveis, no Earth Engine, só leitura; pode precisar de mais de uma rodada | "pode" dele; o Claude dispara |
 | 7 | Escrever o arquivo da fila da quarta ida em diante (validação cruzada em pedaços, decisão, SB-1 lado a lado, grade diária e quadro final), depois de medir o tempo, e conferir a licença de cada fonte antes de guardar partes em artefato (nº 388) | o Claude, com "pode" |
 | 8 | Ler a altitude do pixel (RP-1) e o BR-DWGD no Earth Engine, para a grade e o quadro final | "pode" dele; o Claude roda |
@@ -43,22 +43,30 @@
 - os mapas da porosidade, da região e da aridez na grade do V2 e as séries por pixel das bacias, para testar o R2A (nº 415), e o ensaio de um mês.
 
 **Decisões dele em aberto, sem pressa agora:**
-- `rastro_pacotes` (item 19 do código único): apareceram 8 artefatos novos da coleta diária da previsão; o item parou, como ele mandou, e foi mostrado a ele;
+- `rastro_pacotes` (item 19 do código único): apareceram 8 artefatos novos da coleta diária da previsão; o item parou, como ele mandou, e foi mostrado a ele; [nota de 24/12/2026, nº 431: esses artefatos novos vencem a partir de 17/03/2027]
 - [24/12/2026, nº 426] **PENDENTE, sem escolha:** a radiação solar acima da de céu claro na grade própria. Hoje a grade só conta os casos (`pesquisa/sab_v2/grade_d39.py`), e a regra dele de 30/11 pede o limite físico (`pesquisa/PLANO_SAB_V2.md`, "Regra: só limites físicos"). A contagem sem corte é a leitura do nº 343, confirmada no nº 377 como "decidido pela recomendação (rever)"; ela segue valendo até ele escolher. Pela regra 5, a escolha vem antes de ver resultado que ela afete;
 - antes de gravar: se as bandas saem vazias fora da máscara do Brasil (nº 415) e como tratar a tendência do vento no Sul (nº 407);
 - antes de abrir qualquer valor do D40: os cinco pontos da Emenda 1 (porosidade efetiva por textura; "local elegível"; a semente 20261212; a linha de controle do item 11; as métricas do veto da condutividade);
 - a definição do CSIL, nos PDFs do BR-DWGD (até lá, a coluna sai com aviso); a lista de estações do autor do BR-DWGD, só no Drive dele (nº 406);
 - para uma versão seguinte do V2: a emenda do T2 por pixel, a fase 2 do D38 e o M7reg;
 - três tarefas paradas na fila desde 04/12, `d23b_refazer`, `k16` e `resolucao_modis`: disparar ou retirar;
-- os três arquivos de autorização de gravação já usados (AUTORIZACAO_GRAVAR_V18.txt, AUTORIZACAO_GRAVAR_V19.txt e AUTORIZACAO_V19_DIARIO.txt, em rotinas/gravacao): o que fazer com eles (nº 394; o da diária está em uso até 31/12/2026);
+- os três arquivos de autorização de gravação já usados (AUTORIZACAO_GRAVAR_V18.txt, AUTORIZACAO_GRAVAR_V19.txt e AUTORIZACAO_V19_DIARIO.txt, em rotinas/gravacao): o que fazer com eles (nº 394; o da diária está em uso até 31/12/2026); [nota de 24/12/2026, nº 431: 31/12/2026 é o último dia do SAB_V1, e não o fim do uso do arquivo. Os dias de dezembro seguem recebendo o ERA5 em janeiro de 2027, e a AUTORIZACAO_V19_DIARIO.txt fica em uso até esses dias estarem completos]
 - para 2026 e a previsão (não travam a primeira gravação): a regra do ano corrente, §5, itens 3, 4, 7 e 8; os itens PROPOSTA do D42; os testes F1 a F3 (Emenda 14 do D37);
 - a issue 25 do sab-pedidos (lembrete da cascata de 02/12), que já perdeu a razão: fechar ou deixar;
 - as redes da lista congelada sem leitor (GHCNh, SONDA, BSRN, torres LBA e NASA POWER): até lá, o quadro final sai com o aviso "sem verdade independente".
+- **Pendentes acrescentados em 24/12/2026 (nº 431), achados na auditoria do repositório; nada aqui está decidido:**
+  - se o programa da fase 1 do D39 mostra ou não a ele a decisão das camadas (hoje ela não sai da máquina, como o protocolo declara);
+  - o aviso dos degraus do vento no Sul (nº 407 e 422) também no pedido por e-mail e no painel;
+  - quem chama a conferência da OP-6A (o código existe, nº 424, mas nenhum programa o chama ainda);
+  - os textos ao público que ainda dizem "em teste" sobre as correções da V1.8 (`sab_pedido.py` e o painel);
+  - o caminho das listas do CHIRPS na `pesquisa/colab/celula_marcas_vz1.py` (aponta para `listas/`, e elas estão em `listas/v2.0`);
+  - o `git push` das rotinas da main que termina sem erro mesmo quando as quatro tentativas falham (`rotina_previsao`, `rotina_roni`, `rotina_k26`, `rotina_gravacao` e `piloto_temperatura`; o `municipios`, que não é agendado, tem o mesmo trecho);
+  - as 5 falhas dos testes do pacote de entrega (`teste_06_2026_11_4`, `teste_06_2026_12_1`, `teste_k16`, `fumaca_k16_parte_p` e `teste_k17`), contadas na auditoria, com os outros 59 de 64 passando. O `teste_k17` falhou na auditoria e passou na revisão do nº 431: a causa muda com o ambiente e com a pasta em que se roda; conferir antes de corrigir.
 - Leituras declaradas nas notas dos nº 396 a 417 e marcadas "para rever" seguem valendo como estão até ele dizer o contrário.
 
 **Datas:**
 - 25/12, de manhã: conferir, só leitura, o LOG da primeira noite do motor depois do PR 11 (se ficou algum dia em V1.7);
-- 31/12/2026: última atualização do SAB_V1 (trava);
+- 31/12/2026: última atualização do SAB_V1 (trava); [nota de 24/12/2026, nº 431: é o último dia do SAB_V1 (a trava é na data do dia). Os dias de dezembro seguem recebendo o ERA5 em janeiro de 2027; até lá, o motor e a diária da V1.9 continuam]
 - 11/01/2027: a conferência semanal falha se a defasagem do ERA5 passar de 10 dias;
 - 01 a 15/01/2027: período do Q1 do D44; a regra de aceite já está gravada.
 
@@ -642,7 +650,7 @@ Continue o SAB V2 no repositório adaojunior0909-85/sab-pedidos, ramo validacoes
 - Com o D37 completo e o quadro final pronto, o próximo passo é a decisão do SAB_V2 de uma vez (decisão em vigor de 07/12), com "pode" próprio.
 
 ## ⏰ 10/12 23h58: motor passa a gravar entre 01h e 03h (Apps Script), cron vira reserva; janela do motor 00h50–03h30
-- Por quê: desde 15/11 o GitHub atrasa o cron do motor (23h07) de 7 a 22 h (mediana 8 h). Medição: arquivo do projeto `motor_horario/ATRASO_MOTOR_2026-12-11.md`. Autorizado por Adão (10/12 23h51).
+- Por quê: desde 15/11 o GitHub atrasa o cron do motor (23h07) de 7 a 22 h (mediana 8 h). Medição: arquivo do projeto `motor_horario/ATRASO_MOTOR_2026-12-11.md`. Autorizado por Adão (10/12 23h51). [nota de 24/12/2026, nº 431: o arquivo ATRASO_MOTOR_2026-12-11.md não está no repositório nem no histórico do git.]
 - Feito: sab-motor [PR #7](https://github.com/adaojunior0909-85/sab-motor/pull/7) (guarda do cron reserva, `run-name` com o modo); `Codigo.gs` 2026.12.11 (`dispararMotorDiario`, `criarGatilhoMotor`, `testarDisparoMotor`, `JANELAS_MOTOR` 00:50–03:30); `fila.py` `JANELAS_MOTOR = [((0, 50), (3, 30))]`. Testes ok.
 - **Falta o responsável (uma vez só):** juntar o PR #7; no GitHub App, Actions: Read and write e acesso ao sab-motor; colar o `Codigo.gs` novo, rodar `criarGatilhoMotor` (e, se quiser, `testarDisparoMotor`) e implantar nova versão. Até lá o motor segue pelo cron atrasado e a fila já respeita a janela nova.
 - Pendente fora do "pode": `rotinas/k26/K26_auditoria_final.py` ainda usa a janela antiga (22h50–01h00).
@@ -652,7 +660,7 @@ Continue o SAB V2 no repositório adaojunior0909-85/sab-pedidos, ramo validacoes
 - Adiantado a pedido de Adão ("Comece agora", 23h28): rodada 48695070347 cancelada; rodada 48698647835 começou às 23h31 (regra da janela do motor tirada só para ela, commit 482f0bc, e já devolvida). Faltam RECUO e M7REG_2026_01 a 11 (~30 min, uma por vez); depois `m7reg_relatorio` (`pesquisa/resultados_sab_v2/M7REG_SIM.md`). Aviso de fim ou falha: issue #25. Depois: `d38_quadro_final` à mão, com "pode" próprio.
 
 ## 🔄 10/12 17h12: V1.9 revista, conferência técnica rodando (`so=v19r_tecnica`, commit 679df57, só leitura)
-- Resultado em `pesquisa/resultados_cascata/V19R_TECNICA.md`. Se NÃO PASSAR por pixels "não tratados" diferentes da V1.8 (Norte, muito úmido), a causa é o limite do U0b no `sim.py` l.296 aplicado no Brasil inteiro: corrigir o `sim.py` (pede "pode"), refazer `v19r_asset` e `v19r_conferir`, e rodar a `v19r_analise` de novo (o `V19R_MESES.csv` está vazio). A gravação segue apontando para a V19S e travada sem o "pode gravar". Relatório completo da V1.9: arquivo do projeto `v19/RELATORIO_V19_2026-12-10.md`.
+- Resultado em `pesquisa/resultados_cascata/V19R_TECNICA.md`. Se NÃO PASSAR por pixels "não tratados" diferentes da V1.8 (Norte, muito úmido), a causa é o limite do U0b no `sim.py` l.296 aplicado no Brasil inteiro: corrigir o `sim.py` (pede "pode"), refazer `v19r_asset` e `v19r_conferir`, e rodar a `v19r_analise` de novo (o `V19R_MESES.csv` está vazio). A gravação segue apontando para a V19S e travada sem o "pode gravar". Relatório completo da V1.9: arquivo do projeto `v19/RELATORIO_V19_2026-12-10.md`. [nota de 24/12/2026, nº 431: o arquivo RELATORIO_V19_2026-12-10.md não está no repositório nem no histórico do git.]
 
 ## ⏱️ 10/12 18h41: `m7reg_asset` confere a cada 20 s (antes 120 s), com trava contra envio duplicado
 - Autorizado por Adão (18h32 e 18h38). Só muda a espera entre etapas; uma exportação por vez continua. A rodada 48599354638 segue com o código antigo (não cancelada); a mudança vale quando o `m7reg_asset` recomeçar. Detalhes em `registro/AUDITORIA_PROJETO.md`.
@@ -2049,7 +2057,7 @@ Horários: os commits do GitHub estão em UTC; a fila e os LOG, em Brasília (UT
   **Esperando o responsável (em ordem):** (1) juntar a V1.8 (sab-motor#4) — recomendado; (2) aviso no dicionário
   sobre as referências ~9% abaixo dos pluviômetros desde 2020; (3) C3G como V1.9 (simulação + K16); (4) M5: não
   aplicar na chuva; os demais ajustes do M5 (Tmin 1961–70, VPD etc.) e UR/VPD/Tmax desde 2020 → só aviso.
-  Etapa final (PR validacoes-2→main + RECOMENDACOES_FINAIS + pacote) automática quando `resolucao` terminar.
+  Etapa final (PR validacoes-2→main + RECOMENDACOES_FINAIS + pacote) automática quando `resolucao` terminar. [nota de 24/12/2026, nº 431: o arquivo RECOMENDACOES_FINAIS.md não está no repositório nem no histórico do git.]
   Vigia (trig_01F3KBgVSewNAju9TxZg6zab) com roteiro novo; se acumular, faz uma conferência só.
 - 🔧 **29/11, 15h15 (vigia):** motor da noite OK em 27, 28 e 29/11; acerto da previsão rodando todo dia (agendamento
   do GitHub voltou); `resolucao` tinha parado em 27/11 (MODIS Terra 09/2003 estoura o tempo do Earth Engine): o mês é
@@ -2274,7 +2282,7 @@ inclusive os estados). Tempo estimado: o GLDAS-2.0 é o mais longo (~1,5 dia).
 
 **Pedido final do responsável (25/11, ~20h40): "atualize tudo, automatize tudo, aguardo tudo acabar e as suas
 recomendações".** A vigia faz a etapa final sozinha: PR `validacoes-2` → `main` (sem merge),
-`registro/RECOMENDACOES_FINAIS.md` (cada variável × período: números, precisa corrigir?, método, recomendação), registro
+`registro/RECOMENDACOES_FINAIS.md` (cada variável × período: números, precisa corrigir?, método, recomendação), registro [nota de 24/12/2026, nº 431: o arquivo RECOMENDACOES_FINAIS.md não está no repositório nem no histórico do git.]
 em dia, pacote de entrega remontado e enviado, notificação no celular.
 
 ## Vigia automática (desde 25/11, ~17h)

@@ -561,7 +561,7 @@ sem teste do balanço)". O MOD16 já tinha o mesmo descompasso sem regra: dados 
 Fontes: `pesquisa/PROTOCOLO_D37_APROVACAO_SAB_V2.md` (emenda 6, item 1; emenda 13, item 4, linhas 542 e 585);
 `pesquisa/sab_v2/d37_resto.py:74, 83–87, 107, 115–120, 143`; `pesquisa/sab_v2/d38.py:259–286, 379, 393`;
 `pesquisa/dados/camels_d12/e13_mensal.csv.gz`; `pesquisa/resultados_d37/T4_quadro.csv`, `HIST_quadro.csv` e
-`T5_quadro.csv`. Rascunho e revisão: `/mnt/project-files/sab_auditoria_d38_s1/EMENDA_MGB_RASCUNHO.md`.
+`T5_quadro.csv`. Rascunho e revisão: `/mnt/project-files/sab_auditoria_d38_s1/EMENDA_MGB_RASCUNHO.md`. [nota de 24/12/2026, nº 431: esse arquivo não está no repositório nem no histórico do git, e a pasta citada não existe na pasta do projeto atual.]
 
 ## Emenda da ordem da fase 2 (13/12/2026)
 Escolha 6A do responsável (da lista de 13/12 noite; não é o item 6 da entrada das seis escolhas), primeira das 2
