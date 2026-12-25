@@ -121,3 +121,22 @@ Foram escritos, com dados inventados e revisão do decisor-sab, três códigos q
 - o código da conferência da OP-6A, que guarda o hash usado: commit `92a12d63` (nº 424).
 
 Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 25/12/2026: hash da QV-4 gravado de novo (nº 436 do diário)
+- **Hash da QV-4, 25/12/2026 (nº 436 do diário):** o commit do validacoes-2 que vale para o controle de qualidade da OP-6A é o `12646681e787fc5873f781e06a55d265c97880d9` (nº 435, 25/12/2026). Substitui, para a conferência, o de 24/12/2026 (nº 401), que fica acima como histórico. Autorização: a mensagem do responsável de 25/12/2026, 06:29:45 UTC (03h29 de Brasília), "Commit 2, depois de os testes do GitHub passarem (só o teste_conferencia_qv4.py pode falhar até aqui): o hash novo da QV-4 em nota datada no PROTOCOLO_D44, sem apagar a de 24/12, com o SHA-256 dos 9 módulos e dos 3 de registro, e o conferencia_qv4.py e o teste dele com os valores novos.", e a de 06:39:08 UTC (03h39), "Faça tudo o recomendado tudo em sequência sem a necessidade do meu pode". Só o `qc_d39.py`, entre os 9 módulos, mudou (controle de qualidade mais rápido; nenhuma regra, conta, margem ou classe muda, e as marcas saíram iguais, na mesma ordem, nos ensaios com dados inventados). Nenhum dado de estação de 2027 foi olhado. SHA-256 dos 9 módulos nesse commit:
+  - `pesquisa/sab_v2/leitura_d39.py`: `772eb884f442e22f3b79b50c28477437323c16c596b8187d70ed6814fcb0768e`
+  - `pesquisa/sab_v2/admissao_d39.py`: `ee8f35a1a18e2bf898f29cd0b645a61ccee3887413b811cd2e7101b2a5de1a03`
+  - `pesquisa/sab_v2/duplicatas_d39.py`: `55dd0eaa826dc7a8f252df9c6434e93d62b1ab8e8a88caf9b36df942a7650f96`
+  - `pesquisa/sab_v2/duplicatas_volume_d39.py`: `a1e61200537e8460994ea07df9ee7ca8e9710df2e3aeb9a98bb2aff823602e0d`
+  - `pesquisa/sab_v2/janela_d39.py`: `644f4dc7979e2f1070595e4409f4b1c8429a5a0373689768c08ab6e8f8278c36`
+  - `pesquisa/sab_v2/deslocamento_d39.py`: `d66a84b3d4751e1caa2611cdb8b8e706e787ce2bcb8d5e9f434d6ce988eca166`
+  - `pesquisa/sab_v2/qc_d39.py`: `44db4c1a4f18b3409ce940dbefee9e49a1b3637c35af39a2439b04262d6710fc`
+  - `pesquisa/sab_v2/qc_volume_d39.py`: `102f94661dc031ac5717e941c4a7f765b0418606bad8b2a23415f1ef34969962`
+  - `pesquisa/sab_v2/regras_producao_d39.py`: `63fd6c57929d13b750ed094c105b75f38f169c7eeaa16174fd606dce9873d494`
+
+  Só como registro, os 3 módulos de que eles dependem, no mesmo commit:
+  - `pesquisa/sab_v2/compacto_d39.py`: `9b0aa41f1e1ba3bdb2d1e6688eb115bcbf2035259d2983326b194ae83aea74e4`
+  - `pesquisa/sab_v2/limites_d39.py`: `ff611d66403e8be3f1c0a3178cbba6a7444fecd4667e28d623e51457aa672f57`
+  - `pesquisa/sab_v2/satelite_d39.py`: `a5f37642e3184a26dad0ba59f7b0321e2f3730289c7f334cd52a5aaebab46e1b`
+
+  **Leituras declaradas (⚠):** valem a (2) e a (3) de 24/12/2026, agora com os SHA-256 acima; na (1), a mudança do `qc_d39.py` foi autorizada pela mensagem de 25/12/2026, 06:29:45 UTC; a (4) foi cumprida no nº 424 (commit `92a12d63`). Até a meia-noite de 31/12/2026, no horário de Brasília, os SHA-256 acima têm de continuar iguais em cada commit, e nenhum muda sem um "pode" novo dele. A mais: o cabeçalho do `qc_volume_d39.py` diz que ele roda as mesmas linhas de código do `qc_d39.qc`; no 4c-1 e no AA-1, com as séries em arranjos, o `qc_d39.py` passou a usar outro caminho de cálculo, com o mesmo resultado nos ensaios, e o cabeçalho não foi mudado porque o arquivo é um dos 9.

@@ -32,9 +32,9 @@ def recusa(fn, *a, contem='', **kw):
 
 import conferencia_qv4 as C  # noqa: E402
 
-# os valores fixados no código são os do protocolo, um por um
+# os valores fixados no código são os do protocolo, um por um (a nota que vale é a de 25/12/2026)
 texto = open(os.path.join(AQUI, '..', 'PROTOCOLO_D44_REGRA_DE_ACEITE.md'), encoding='utf-8').read()
-bloco = texto[texto.index('- **Hash da QV-4, 24/12/2026'):]
+bloco = texto[texto.index('- **Hash da QV-4, 25/12/2026'):]
 modulos, deps = bloco[:bloco.index('Só como registro')], bloco[bloco.index('Só como registro'):bloco.index('Leituras declaradas')]
 par = lambda t: dict(re.findall(r'`pesquisa/sab_v2/(\w+\.py)`: `([0-9a-f]{64})`', t))  # noqa: E731
 confere('os 9 módulos e os SHA-256 do código são os do protocolo', C.MODULOS == par(modulos) and len(C.MODULOS) == 9)

@@ -10,6 +10,8 @@ bater, acrescenta uma linha ao registro, com o commit, os SHA-256 usados, a hora
   ⚠ fica de fora desta conferência: as redes de estações (também da OP-6A), a versão do numpy, e o PROTOCOLO_D39 e o CSV das camadas que o
     regras_producao_d39.py lê; e ela confere os arquivos da pasta, não os módulos já carregados. Nenhum programa a chama ainda: a ordem
     "antes de abrir dado de 2027" depende do programa da conferência, que não existe.
+[25/12/2026] "Pode" do responsável de 25/12/2026 06:29:45 UTC: o `qc_d39.py` mudou (mais rápido, mesmas marcas); o COMMIT e o SHA-256 dele são os da
+nota de 25/12/2026 do PROTOCOLO_D44, que substitui, para a conferência, a de 24/12/2026.
 Só a biblioteca padrão.
 """
 import hashlib
@@ -17,7 +19,7 @@ import json
 import os
 from datetime import datetime, timezone
 
-COMMIT = '56612f37fe9447bac4d6f5f0404fdd4bceb38a6e'
+COMMIT = '12646681e787fc5873f781e06a55d265c97880d9'
 MODULOS = {
     'leitura_d39.py': '772eb884f442e22f3b79b50c28477437323c16c596b8187d70ed6814fcb0768e',
     'admissao_d39.py': 'ee8f35a1a18e2bf898f29cd0b645a61ccee3887413b811cd2e7101b2a5de1a03',
@@ -25,7 +27,7 @@ MODULOS = {
     'duplicatas_volume_d39.py': 'a1e61200537e8460994ea07df9ee7ca8e9710df2e3aeb9a98bb2aff823602e0d',
     'janela_d39.py': '644f4dc7979e2f1070595e4409f4b1c8429a5a0373689768c08ab6e8f8278c36',
     'deslocamento_d39.py': 'd66a84b3d4751e1caa2611cdb8b8e706e787ce2bcb8d5e9f434d6ce988eca166',
-    'qc_d39.py': 'cf93a3162e69f1b720883029942bcada709f967ed232e0d293b2ae163166f010',
+    'qc_d39.py': '44db4c1a4f18b3409ce940dbefee9e49a1b3637c35af39a2439b04262d6710fc',
     'qc_volume_d39.py': '102f94661dc031ac5717e941c4a7f765b0418606bad8b2a23415f1ef34969962',
     'regras_producao_d39.py': '63fd6c57929d13b750ed094c105b75f38f169c7eeaa16174fd606dce9873d494',
 }
