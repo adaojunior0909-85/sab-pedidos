@@ -256,7 +256,7 @@ def campos(bandas):
 try:
     pend = f'{TMP}/PONTOS_PENDENTES_1961.csv'
     open(pend, 'w').write('curto,latitude,longitude\n')
-    img = montar_mes(1961, 2, campos(BANDAS_GRADE), campos(BANDAS_ERA5), lambda d: 'definitiva', 'sintetico', pend, FORMA, u2_do_brdwgd_no_sul=False, caminho_contagens=f'{TMP}/c.csv',
+    img = montar_mes(1961, 2, campos(BANDAS_GRADE), campos(BANDAS_ERA5), lambda d: 'definitiva', 'sintetico', pend, FORMA, u2_do_brdwgd_no_sul=False, mascara=np.ones(FORMA, bool), caminho_contagens=f'{TMP}/c.csv',
                      propria=lambda _d: {v: np.ones(FORMA, bool) for v in ('tasmax', 'tasmin')}, contagens={})    # valores sorteados
     balde = {}
 

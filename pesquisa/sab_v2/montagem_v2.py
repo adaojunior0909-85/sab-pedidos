@@ -43,6 +43,8 @@ mesmo mês de novo troca a linha, sem somar. O arquivo é o único que esta fun�
   ⚠ a % é sobre os pixels-dia com as duas temperaturas do ar; a contagem só é escrita se o mês montar.
   ⚠ não conta o que a grade própria já trocou antes da montagem (grade_d39): isso está no GRADE_CONTAGENS.csv, e os dois são mostrados juntos;
   ⚠ um arquivo por processo: dois processos escrevendo no mesmo CSV perdem linhas.
+[25/12/2026] Fora da máscara do Brasil do D39 as 16 bandas saem vazias (item 7 do bloco do responsável): quem chama passa `mascara`
+(obrigatória, sem padrão; True = pixel do Brasil, a do mascara_d39), e o que está fora vira NaN antes da contagem e da codificação.
 Biblioteca padrão e numpy. Sem Earth Engine, sem rede, sem gravar nada no Earth Engine. As funções não mudam a entrada.
 """
 import calendar
@@ -157,17 +159,21 @@ def _guarda_contagem(caminho, ano, mes, pixels_dia, do_mes):
 
 
 def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminho_pendentes, forma, propria=None, contagens=None,
-               u2_do_brdwgd_no_sul=None, caminho_contagens=None):
+               u2_do_brdwgd_no_sul=None, caminho_contagens=None, mascara=None):
     """campos_grade(data) → as 8 bandas da grade; campos_era5(data) → as 8 do ERA5-Land calibrado; fonte_do_dia(data)
     → valor do D37 l.176. Devolve a Imagem mensal SAB_V2_AAAA_MM, juntada por juntar_mes_v2.juntar_mes.
     propria(data) → {'tasmax', 'tasmin'}: bool, True onde o pixel é da grade própria e False onde é do BR-DWGD; `contagens` é um
     dicionário de quem chama, que recebe as contagens da mínima maior que a máxima. `u2_do_brdwgd_no_sul`: True ou False.
-    `caminho_contagens` (obrigatório): o CSV que guarda, numa linha por mês, a contagem da mínima maior que a máxima."""
+    `caminho_contagens` (obrigatório): o CSV que guarda, numa linha por mês, a contagem da mínima maior que a máxima.
+    `mascara` (obrigatória): bool na forma da grade, True no pixel do Brasil (D39); fora dela as 16 bandas saem vazias."""
     _confere_ano(ano)
     if not isinstance(u2_do_brdwgd_no_sul, bool):
         raise ErroMontagem(f'u2_do_brdwgd_no_sul: diga True ou False, veio {u2_do_brdwgd_no_sul!r} (decide o aviso do vento no Sul, nº 407)')
     if caminho_contagens is None:
         raise ErroMontagem('caminho_contagens: diga o arquivo que guarda a contagem da mínima maior que a máxima (nº 408)')
+    if mascara is None or np.asarray(mascara).dtype != bool or np.asarray(mascara).shape != tuple(forma):
+        raise ErroMontagem(f'mascara: passe a máscara do Brasil do D39, bool na forma {tuple(forma)} (fora dela as 16 bandas saem vazias)')
+    mascara = np.asarray(mascara)
     diarias, do_mes, pixels_dia = [], {}, 0
     for dia in range(1, calendar.monthrange(ano, mes)[1] + 1):
         d = date(ano, mes, dia)
@@ -176,6 +182,7 @@ def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminh
             raise ErroMontagem(f'{d}: a fonte da grade deu {sorted(g)}, esperado {sorted(BANDAS_GRADE)}')
         if set(e) != set(BANDAS_ERA5):
             raise ErroMontagem(f'{d}: a fonte do ERA5-Land deu {sorted(e)}, esperado {sorted(BANDAS_ERA5)}')
+        g, e = ({c: np.where(mascara, np.asarray(v, float), np.nan) for c, v in x.items()} for x in (g, e))
         pixels_dia += int((~np.isnan(np.asarray(g['tasmax'], float)) & ~np.isnan(np.asarray(g['tasmin'], float))).sum())
         g = _minima_maior(g, d, propria, do_mes)
         diarias.append(codificar_dia({**g, **e}, d, fonte_do_dia(d), versao, forma))

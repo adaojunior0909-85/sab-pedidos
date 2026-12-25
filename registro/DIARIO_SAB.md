@@ -898,6 +898,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código e registro | nº 453: código que conta os pixels do SAB_V1 sem a grade própria e os vazios pela máscara (não rodou com dado real) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código e registro | nº 454: mapas de porosidade e de região e séries das bacias para o R2A (aridez parada, sem fonte fixada) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | rodada no GitHub e registro | nº 455: banco das covariáveis disparado só para 2025, Earth Engine só leitura |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código, protocolo e registro | nº 456: as 16 bandas do SAB_V2 saem vazias fora da máscara do Brasil |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1358,6 +1359,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 453 | 25/12/2026 10h32 | o mesmo bloco da linha 446, item 8: "Só o código que conta quantos pixels do SAB_V1 ficam sem a grade própria e quantos vazios pela máscara; a contagem real pede outro 'pode'." | módulo e teste novos, só com dados inventados | `pesquisa/sab_v2/contagem_v1_d39.py`, `teste_contagem_v1_d39.py`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 454 | 25/12/2026 10h32 | o mesmo bloco da linha 446, item 10: "Só o código dos mapas de porosidade, região e aridez e das séries das bacias para o teste do R2A. Na parte em que o protocolo não fixar a fonte, parar e me mostrar; as outras seguem." | porosidade, região e séries das bacias; aridez parada; só dados inventados | `pesquisa/sab_v2/mapas_r2a_d39.py`, `teste_mapas_r2a_d39.py`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 455 | 25/12/2026 10h32 | o mesmo bloco da linha 446, item 11: "Com o item 5 gravado, os itens 6 a 10 gravados ou parados e os testes do GitHub passando: gravar o pesquisa/fase1_d39/PEDIDO_BANCO.json com um ano só (2025) e o SHA-256 do código desse momento, o que dispara, uma vez só, o banco das covariáveis no Earth Engine, só leitura, para medir o tempo e o tamanho. O consumo eu olho no console do Google. Se passar do tempo ou der erro, parar e me mostrar, sem disparar de novo." | PEDIDO_BANCO.json com um ano só; dispara uma vez | `pesquisa/fase1_d39/PEDIDO_BANCO.json`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
+| 456 | 25/12/2026 12h10 | o mesmo bloco da linha 446, item 7: "As 16 bandas do V2 saem vazias fora da máscara do Brasil do D39 (já escolhido por mim no bloco de 14 itens)." E o toque dele, em 25/12/2026, 15:10:19 UTC (12h10 de Brasília), na opção "Sim, o recomendado" do cartão "Gravar os itens 7, 9 e 12 e usar o SAB_V1 na aridez?" | montagem exige a máscara; nota no D38 | `pesquisa/sab_v2/montagem_v2.py`, `agua_solo_v2.py`, três testes, `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

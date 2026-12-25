@@ -10,7 +10,7 @@ Regras (nenhuma escolhida aqui):
            degrau 2), se ele passar na regra dele (testar_r2a); senão, o piso 0,5 do R2 (degrau 3);
   sm05     umidade do solo de 0 a 5 cm como é entregue: sem a U0b (U-1) e sem teto de porosidade, só com a contagem dos dias acima dela (T-1);
   sm100, tsl e ts  como são entregues, sem correção.
-Uso: c = Campos(campos_grade, fonte, porosidade, região, ...); montagem_v2.montar_mes(ano, mes, c.grade, c, ..., u2_do_brdwgd_no_sul=..., caminho_contagens=...); c.grava('AGUA_SOLO_CONTAGENS.csv').
+Uso: c = Campos(campos_grade, fonte, porosidade, região, ...); montagem_v2.montar_mes(ano, mes, c.grade, c, ..., u2_do_brdwgd_no_sul=..., caminho_contagens=..., mascara=...); c.grava('AGUA_SOLO_CONTAGENS.csv').
 
 Leituras declaradas (⚠, para a revisão):
   ⚠ "como é entregue" é a leitura do sab_pedido.colecao: com a correção dos dias V1.0 no solo e no escoamento, a mesma dos pedidos e do D11;

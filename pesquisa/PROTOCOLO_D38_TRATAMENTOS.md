@@ -754,3 +754,12 @@ Acrescentada no fim do protocolo, sem apagar nenhuma linha acima; só entraram q
 10. **Código e teste (escrito antes, só com dados inventados):** `agua_solo_v2.py` e `teste_agua_solo_v2.py`.
 
 **Não muda:** as linhas acima desta nota, salvo nos pontos que ela diz, as margens e as sementes. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 25/12/2026: as 16 bandas do SAB_V2 saem vazias fora da máscara do Brasil (nº 456)
+**Autorização do responsável:** o bloco único dele de 25/12/2026, 13:32:30 UTC (10h32 de Brasília), item 7: "As 16 bandas do V2 saem vazias fora da máscara do Brasil do D39 (já escolhido por mim no bloco de 14 itens)."
+
+Na montagem do mês, o pixel fora da máscara do Brasil do D39 fica vazio nas 16 bandas, nas 8 da grade e nas 8 do ERA5-Land, antes da contagem da mínima maior que a máxima e da codificação. A montagem não roda sem a máscara. As contagens do AGUA_SOLO_CONTAGENS.csv são feitas antes da máscara: nelas, quando quem chama passa a região vazia (como o módulo pede), o pixel de fora sai à parte, em "sem região", e não entra no "Brasil".
+
+**O que substitui:** a leitura (7) do item 8 da nota de 24/12/2026 (nº 415), que deixava este ponto a decidir. O módulo agua_solo_v2.py continua sem cortar; quem corta é a montagem.
+
+**Não muda:** as contas dentro da máscara, os módulos da lista da QV-4, margens, classes e sementes. Nada aqui é o "pode gravar" do V2.

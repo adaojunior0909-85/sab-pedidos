@@ -140,7 +140,7 @@ def t_montagem():
     try:
         c, pend = novo(), os.path.join(pasta, 'PONTOS_PENDENTES_1999.csv')
         open(pend, 'w').close()
-        img = M.montar_mes(1999, 5, c.grade, c, lambda d: 'definitiva', 'V2.0', pend, FORMA, u2_do_brdwgd_no_sul=False,
+        img = M.montar_mes(1999, 5, c.grade, c, lambda d: 'definitiva', 'V2.0', pend, FORMA, u2_do_brdwgd_no_sul=False, mascara=np.ones(FORMA, bool),
                            caminho_contagens=os.path.join(pasta, 'c.csv'))
         confere('entra na montagem do mês, com as 16 bandas', len(img.bandas) == 16 * 31, len(img.bandas))
         confere('a contagem do mês inteiro', {(x['banda'], x['região']): x for x in c.linhas()}[('evspsbl', 'Brasil')]['pixels_dia'] == 5 * 31)

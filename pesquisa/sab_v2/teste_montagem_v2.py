@@ -36,6 +36,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 FORMA = (2, 3)
+TODA = np.ones(FORMA, bool)                     # máscara com todos os pixels dentro
 GRADE = ('pr', 'tasmax', 'tasmin', 'hurs', 'u2', 'rsds', 'vpd', 'eto')
 ERA5 = ('mrros', 'mrrob', 'tsl', 'ts', 'evspsbl', 'tran', 'sm05', 'sm100')
 BASE = {'pr': 12.34, 'tasmax': 31.2, 'tasmin': 18.7, 'hurs': 77.7, 'u2': 2.31, 'rsds': 21.5, 'vpd': 1.234, 'eto': 4.56,
@@ -128,7 +129,7 @@ def mo3(M, D):
         open(pend, 'w').close()
         troca = lambda nomes: (lambda d_: campos(nomes, d_))        # noqa: E731
         levanta(M.montar_mes, 2001, 2, troca(GRADE[:-1] + ('sm05',)), troca(ERA5), lambda d_: 'definitiva', 'v2.0',
-                pend, FORMA, contem='grade', u2_do_brdwgd_no_sul=False,
+                pend, FORMA, contem='grade', u2_do_brdwgd_no_sul=False, mascara=TODA,
                 caminho_contagens=os.path.join(raiz, 'c.csv'))
     finally:
         shutil.rmtree(raiz)
@@ -143,7 +144,7 @@ def mo4(M, D):
             f.write('pr,-10.05,-50.05\n')
         img = M.montar_mes(2001, 2, lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_),
                            lambda d_: 'definitiva', 'v2.0', pend, FORMA, u2_do_brdwgd_no_sul=False,
-                           caminho_contagens=os.path.join(raiz, 'c.csv'))
+                           caminho_contagens=os.path.join(raiz, 'c.csv'), mascara=TODA)
         assert 'aviso_u2' not in img.props, img.props
         assert img.id == 'SAB_V2_2001_02' and len(img.bandas) == 28 * 16, (img.id, len(img.bandas))
         assert img.props['fonte_20010214'] == 'definitiva' and img.props['versao_20010228'] == 'v2.0', img.props
@@ -160,7 +161,7 @@ def mo4(M, D):
 def mo5(M, D):
     for ano in (2026, 1960):
         levanta(M.montar_mes, ano, 1, lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_),
-                lambda d_: 'definitiva', 'v2.0', 'PONTOS_PENDENTES_%d.csv' % ano, FORMA, contem='1961', u2_do_brdwgd_no_sul=False,
+                lambda d_: 'definitiva', 'v2.0', 'PONTOS_PENDENTES_%d.csv' % ano, FORMA, contem='1961', u2_do_brdwgd_no_sul=False, mascara=TODA,
                 caminho_contagens='c.csv')
     levanta(M.codificar_dia, {**campos(GRADE, date(2026, 1, 1)), **campos(ERA5, date(2026, 1, 1))}, date(2026, 1, 1),
             'definitiva', 'v2.0', FORMA, contem='1961')
@@ -199,7 +200,7 @@ def mo7(M, D):
         pend = os.path.join(raiz, 'PONTOS_PENDENTES_2001.csv')
         open(pend, 'w').close()
         resto = (lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA)
-        M.montar_mes = functools.partial(montar, u2_do_brdwgd_no_sul=False, caminho_contagens=os.path.join(raiz, 'c.csv'))
+        M.montar_mes = functools.partial(montar, mascara=TODA, u2_do_brdwgd_no_sul=False, caminho_contagens=os.path.join(raiz, 'c.csv'))
         conta = {}
         img = D.decodificar(M.montar_mes(2001, 2, grade, *resto, propria=propria, contagens=conta))
         x, n = (np.ma.getdata(img.bandas[f'{v}_20010214'][1]) for v in ('tasmax', 'tasmin'))
@@ -222,7 +223,7 @@ def mo8(M, D):
         pend = os.path.join(raiz, 'PONTOS_PENDENTES_2001.csv')
         open(pend, 'w').close()
         resto = (lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA)
-        monta = functools.partial(M.montar_mes, caminho_contagens=os.path.join(raiz, 'c.csv'))
+        monta = functools.partial(M.montar_mes, caminho_contagens=os.path.join(raiz, 'c.csv'), mascara=TODA)
         sim = monta(2001, 2, *resto, u2_do_brdwgd_no_sul=True)
         nao = monta(2001, 2, *resto, u2_do_brdwgd_no_sul=False)
         assert sim.props['aviso_u2'] == AVISO_DO_SUL and 'aviso_u2' not in nao.props
@@ -255,7 +256,7 @@ def mo9(M, D):
             pend = os.path.join(raiz, f'PONTOS_PENDENTES_{ano}.csv')
             open(pend, 'w').close()
             return M.montar_mes(ano, mes, g, lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA,
-                                u2_do_brdwgd_no_sul=False, **kw)
+                                u2_do_brdwgd_no_sul=False, mascara=TODA, **kw)
 
         def linhas():
             with open(cam, encoding='utf-8', newline='') as f:
@@ -279,6 +280,44 @@ def mo9(M, D):
         open(cam, 'w').write('outra coisa\n1\n')
         levanta(monta, 2001, 3, lambda d_: campos(GRADE, d_), caminho_contagens=cam, contem='contagens')
         assert open(cam).read() == 'outra coisa\n1\n', 'estragou um arquivo que não é dele'
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('MO-10', '[25/12/2026] item 7 do bloco: fora da máscara do Brasil do D39 as 16 bandas saem vazias; sem máscara, a montagem para')
+def mo10(M, D):
+    fora = TODA.copy()
+    fora[0, 1] = fora[1, 2] = False
+
+    def grade(d_):
+        c = campos(GRADE, d_)
+        c['tasmax'][0, 1], c['tasmin'][0, 1] = 10.0, 15.0                # mínima maior fora da máscara: não se conta
+        return c
+    raiz = tempfile.mkdtemp()
+    try:
+        pend = os.path.join(raiz, 'PONTOS_PENDENTES_2001.csv')
+        open(pend, 'w').close()
+        guardado = {}
+
+        def era5(d_):
+            guardado[d_] = campos(ERA5, d_)
+            return guardado[d_]
+        monta = functools.partial(M.montar_mes, 2001, 2, grade, era5, lambda d_: 'definitiva', 'v2.0', pend, FORMA,
+                                  u2_do_brdwgd_no_sul=False, caminho_contagens=os.path.join(raiz, 'c.csv'))
+        conta = {}
+        com_dado = ~np.isnan(campos(GRADE, date(2001, 2, 1))['pr'])      # o (0,0) já vem sem dado
+        img = D.decodificar(monta(mascara=fora, contagens=conta, propria=lambda d_: {'tasmax': TODA, 'tasmin': TODA}))
+        assert len(img.bandas) == 28 * 16
+        for nome, (_t, v) in img.bandas.items():
+            vazio = np.ma.getmaskarray(v)
+            assert (vazio == ~(fora & com_dado)).all(), (nome, vazio)
+        assert conta.get('mínima_maior_que_a_máxima_trocadas', 0) == 0, conta
+        assert not np.isnan(next(iter(guardado.values()))['sm05'][0, 1]), 'a entrada mudou'
+        with open(os.path.join(raiz, 'c.csv'), encoding='utf-8', newline='') as f:
+            assert next(csv.DictReader(f))['pixels_dia'] == str(28 * int((fora & com_dado).sum()))
+        levanta(monta, contem='mascara')
+        levanta(monta, mascara=fora[:1], contem='mascara')
+        levanta(monta, mascara=fora.astype(int), contem='mascara')
     finally:
         shutil.rmtree(raiz)
 
