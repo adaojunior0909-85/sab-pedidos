@@ -52,7 +52,9 @@ jobs:
           git add rotinas/dados
           git diff --cached --quiet && exit 0
           git commit -m "Municípios: listas do GAUL 2015 e do GAUL mais novo, com a comparação (formulário e painel com busca)"
-          for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((10 * i)); done
+          enviado=
+          for i in 1 2 3 4; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && { enviado=1; break; }; sleep $((10 * i)); done
+          [ "${enviado:-}" = 1 ] || { echo "::error::git push falhou nas 4 tentativas; nada foi enviado"; exit 1; }
 
       - name: Apagar a credencial da máquina
         if: always()
