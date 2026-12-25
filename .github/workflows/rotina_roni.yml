@@ -66,4 +66,6 @@ jobs:
           python rotinas/estado.py > /dev/null
           git add rotinas/PAINEL.md
           git diff --cached --quiet || git commit -q --amend --no-edit
-          for i in 1 2 3 4; do git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((5 * i)); git pull --rebase -X theirs origin "$GITHUB_REF_NAME"; done
+          enviado=
+          for i in 1 2 3 4; do git push origin "HEAD:$GITHUB_REF_NAME" && { enviado=1; break; }; sleep $((5 * i)); git pull --rebase -X theirs origin "$GITHUB_REF_NAME"; done
+          [ "${enviado:-}" = 1 ] || { echo "::error::git push falhou nas 4 tentativas; nada foi enviado"; exit 1; }
