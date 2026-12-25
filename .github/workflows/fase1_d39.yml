@@ -61,8 +61,41 @@ jobs:
           mkdir -p ~/.config/earthengine
           printf '%s' "$EE_CREDENCIAL" > ~/.config/earthengine/credentials
 
+      - name: Memória de reserva em disco (swap)
+        run: |
+          free -m; swapon --show || true; df -h "$RUNNER_TEMP" /mnt || true
+          # as partes da rodada vão para o disco do RUNNER_TEMP: se o swap ficar no mesmo disco, sobram 20 GB para elas
+          dir=/; folga=20; teto=16
+          if [ -d /mnt ] && [ "$(df --output=source /mnt | tail -1)" != "$(df --output=source "$RUNNER_TEMP" | tail -1)" ]; then dir=/mnt; folga=4; teto=24; fi
+          livre=$(df --output=avail -BG "$dir" | tail -1 | tr -dc 0-9)
+          gb=$(( livre - folga )); [ "$gb" -gt "$teto" ] && gb=$teto
+          if [ "$gb" -ge 4 ]; then
+            sudo fallocate -l "${gb}G" "${dir%/}/reserva.swap" && sudo chmod 600 "${dir%/}/reserva.swap" && sudo mkswap "${dir%/}/reserva.swap" && sudo swapon "${dir%/}/reserva.swap" || { echo "sem swap a mais"; sudo rm -f "${dir%/}/reserva.swap"; }
+          else
+            echo "sem swap a mais: $livre GB livres em $dir"
+          fi
+          free -m; swapon --show || true
+
       - name: Rodar a ida                    # aos 340 min o programa grava o resumo do que fez e sai; 2 min depois, se ainda estiver aí, é encerrado
-        run: timeout -k 2m 340m python3 -B pesquisa/sab_v2/rodada_fase1_d39.py roda "$PEDIDO" "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" 4 "$RUNNER_TEMP/anterior"
+        run: |
+          echo "hora_UTC memoria_livre_MB swap_livre_MB disco_livre_GB"       # só no LOG (D39: da máquina saem só os CSV de resumo e as covariáveis)
+          nice -n 10 timeout -k 2m 340m python3 -B pesquisa/sab_v2/rodada_fase1_d39.py roda "$PEDIDO" "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" 4 "$RUNNER_TEMP/anterior" &
+          rodada=$!
+          # vigia: anota a memória a cada minuto; com menos de 1,5 GB (memória + swap), para a rodada como no tempo esgotado, para o resumo sair
+          ( while sleep 60; do
+              read -r a s <<< "$(awk '/^MemAvailable:/{a=$2}/^SwapFree:/{s=$2}END{printf "%d %d", a/1024, s/1024}' /proc/meminfo)"
+              echo "$(date -u +%H:%M:%S) $a $s $(df --output=avail -BG "$RUNNER_TEMP" | tail -1 | tr -dc 0-9)"
+              if [ $(( a + s )) -lt 1500 ]; then
+                echo "$(date -u +%H:%M:%S) VIGIA: pouca memória; a rodada é parada (o resumo dirá que o tempo acabou, mas foi a memória)"
+                kill -TERM "$rodada"
+                break
+              fi
+            done ) &
+          vigia=$!
+          rc=0
+          wait "$rodada" || rc=$?
+          kill "$vigia" 2>/dev/null || true
+          exit "$rc"
 
       - name: Apagar a credencial da máquina
         if: always()
