@@ -56,7 +56,7 @@
 - as redes da lista congelada sem leitor (GHCNh, SONDA, BSRN, torres LBA e NASA POWER): até lá, o quadro final sai com o aviso "sem verdade independente".
 - **Pendentes acrescentados em 24/12/2026 (nº 431), achados na auditoria do repositório; nada aqui está decidido:**
   - se o programa da fase 1 do D39 mostra ou não a ele a decisão das camadas (hoje ela não sai da máquina, como o protocolo declara); [nota de 25/12/2026, nº 439: escolha dele: a decisão das camadas só é mostrada a ele com o quadro final.]
-  - o aviso dos degraus do vento no Sul (nº 407 e 422) também no pedido por e-mail e no painel;
+  - o aviso dos degraus do vento no Sul (nº 407 e 422) também no pedido por e-mail e no painel; [nota de 25/12/2026, nº 442: no `sab_pedido.py` 2026.12.25 (PR para a main, ele junta) e no painel 2026.12.7 (nº 441, ele publica).]
   - quem chama a conferência da OP-6A (o código existe, nº 424, mas nenhum programa o chama ainda); [nota de 25/12/2026, nº 439: escolha dele: o programa que ler os dados de 2027 a chama. O programa ainda não existe.]
   - os textos ao público que ainda dizem "em teste" sobre as correções da V1.8 (`sab_pedido.py` e o painel); [nota de 25/12/2026, nº 439: os do `sab_pedido.py` foram trocados no nº 434 e o PR 58 foi juntado; faltam os do painel.] [nota de 25/12/2026, nº 441: o painel 2026.12.7 foi feito; falta ele colar no Earth Engine.]
   - o caminho das listas do CHIRPS na `pesquisa/colab/celula_marcas_vz1.py` (aponta para `listas/`, e elas estão em `listas/v2.0`); [nota de 25/12/2026, nº 440: corrigido para `listas/v2.0`.]
