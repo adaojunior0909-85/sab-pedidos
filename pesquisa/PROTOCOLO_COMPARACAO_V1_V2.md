@@ -1,0 +1,47 @@
+# Protocolo: comparação SAB_V1 × SAB_V2 nas 16 bandas (linha 10a)
+
+Gravado em 25/12/2026 (nº 438), antes de qualquer número do SAB_V2 (regra 5). Fixado antes da validação cruzada do D39 (linha 7 da lista única do registro/CONTINUAR_AQUI.md).
+
+**Autorização do responsável**, 25/12/2026, 07:30:05 UTC (04h30 de Brasília): "Pode, num commit só no validacoes-2, com revisão do decisor-sab e conferência no GitHub: gravar o protocolo da comparação SAB_V1 x SAB_V2 nas 16 bandas (linha 10a), do rascunho adiantar_v2/2_PROTOCOLO_COMPARACAO_V1_V2.md, com a opção 1 do item 6: o quadro informa e eu decido. Registrar no topo do SAB_V2_DECISOES e no diário. Sem rodar nada, sem fila e sem Earth Engine. Não é o meu "pode gravar" do V2."
+
+## 1. Pergunta
+Em cada variável, região, clima e década, o SAB_V2 é melhor, igual ou pior que o SAB_V1?
+
+## 2. O que se compara
+- As 16 bandas guardadas: precipitação; escoamento superficial; escoamento subsuperficial; temperatura máxima do ar; temperatura mínima do ar; temperatura do solo; temperatura da superfície; umidade relativa do ar; velocidade do vento a 2 m; radiação solar; déficit de pressão de vapor; evapotranspiração de referência; evapotranspiração real; transpiração; umidade volumétrica do solo de 0 a 5 cm e de 0 a 100 cm.
+- 1961 a 2025, mesmos pixels, mesmos dias. Dia ou pixel que falta em um dos dois sai dos dois, com a contagem.
+- Recortes: Brasil; 5 regiões; 5 classes de clima (`estratos.py`); décadas 1961–70 a 2011–20 e 2021–25.
+- Sempre o valor do V1, o valor do V2 e a diferença, na unidade e em %.
+
+## 3. Parte A: quanto mudou (vale para as 16, não diz quem é melhor)
+Média, diferença média, diferença absoluta média, correlação diária, percentis 5 e 95, tendência por década, e a contagem de valores fora dos limites físicos.
+
+## 4. Parte B: quem é melhor (só onde há medida para comparar)
+| Banda | Comparar com | Métrica principal e escala | Aviso |
+|---|---|---|---|
+| 8 bandas da grade própria (precipitação, temperaturas, umidade relativa, vento, radiação solar, déficit de pressão de vapor, evapotranspiração de referência) | **o quadro final do D39 (§4), sem conta nem classe nova** | as do D39: |viés|, nos dois períodos dele (PER-A, HOLM-1) | a década entra só como leitura; no quadro do D39, o déficit de pressão de vapor e a evapotranspiração de referência do BR-DWGD são recalculados, e não são a banda gravada no SAB_V1 |
+| Escoamento total (superficial + subsuperficial) | vazão dos rios nas bacias do D12 (CAMELS-BR e ANA) | |viés| (vale o D38; o D37 usava KGE, que sai ao lado); mensal; decide em 1961–1979, 1981–2018 e 2019–2025, cada período por si (D37) | só nas bacias que não ajustaram o R2A (D11: metade é de ajuste); a outra metade, só leitura |
+| Evapotranspiração real | precipitação menos vazão nas bacias (D14) | |viés|; ano hidrológico; decide em 1961–1979, 1981–2018 e 2020–2025, cada período por si (D37) | nos dois lados, decide o balanço com a precipitação do SAB_V1; com a do V2 sai ao lado, só leitura (D38, l.457). GLEAM e MOD16 saem ao lado, só leitura (⚠ no D38, l.197-203, eles podiam vetar no Brasil, mas ali era o teste do T2, que não entra na primeira gravação) |
+| Umidade do solo de 0 a 5 cm | **só o SMAP L3 decide** (passagem da manhã), de 2015 em diante; o SMAP L4, que calibrou o SAB, e o ERA5-Land saem ao lado, só leitura | |viés| em m³/m³; diária; um período só, de 2015 a 2025 | a U0b está fora da primeira gravação (nº 415) |
+| Escoamentos em separado, transpiração, umidade de 0 a 100 cm, temperaturas do solo e da superfície | sem medida suficiente | não há | só a parte A, com o aviso "sem verdade independente" |
+
+## 5. Regra de leitura (bandas fora do quadro do D39)
+- Classes do D38 §1.1, sem classe nova: **melhora** (intervalo de 95% inteiro do lado bom e p de Holm abaixo de 0,05); **não inferior** (a estimativa cai do lado bom e o limite ruim fica abaixo da margem); **veto** (piora acima da margem, intervalo inteiro do lado ruim e p de Holm abaixo de 0,05); o resto sai como **neutro ou aviso**. Neutro não quer dizer igual.
+- Margens que já existem: |viés| 3 pontos, KGE e NSE 0,05, correlação 0,02, erro absoluto médio e raiz do erro quadrático médio 5% (D38 §1.2); umidade do solo, 0,005 m³/m³ (emenda 1 do D38, que trocou o 0,01 do §1.2). Os 0,2 °C do nº 404 valem só para as temperaturas máxima e mínima do ar, dentro do quadro do D39.
+- Intervalo por blocos de 2°, 2.000 sorteios, semente 20261206 (D37). Nas bacias também, pela coordenada da bacia; só a que não tiver coordenada entra por unidade, marcada na tabela.
+- Família de Holm: para cada variável, métrica e período, o Brasil, as regiões e os climas. A década não entra na família e não decide.
+- Recorte com menos de 10 unidades (estações, bacias ou células do SMAP) é pequeno e só leitura: a região segue a classe de clima (D38 §1.1, item 5), e o clima com menos de 10 segue o Brasil (emenda 3 do D38).
+
+## 6. O que acontece com o resultado (decidido pelo responsável, opção 1)
+O quadro informa. Todo "veto" é mostrado com o valor e a diferença, e o responsável decide pelo quadro (D35). Nenhum resultado desta comparação trava a gravação sozinho.
+A opção não escolhida era um "veto" no Brasil ou em uma região travar a gravação até ele decidir aquela banda.
+
+## 7. Já visto antes desta regra (regra 5)
+- D12: KGE mediano do M0 de 0,44, 0,44, 0,44 e 0,36 (V1, V2, V3, V5); no V4, 0,45, com |viés| de 30%.
+- D14: |viés| mediano anual do T0 de 8,4%, 8,4%, 8,6% e 11,0% (V1, V2, V3, V5); no V4, 939 mm por ano e 11,2%.
+- D13 (umidade do solo) e os testes B e T do D37.
+- Nas 6 variáveis lidas do BR-DWGD, o SAB_V1 de 1961 a 2025 é o BR-DWGD dentro da máscara. Nos pixels sem BR-DWGD (classes C e fora da máscara) ele é o ERA5-Land calibrado (BR-4). O BR-DWGD usa estações do INMET e da ANA, e comparar com elas favorece o V1.
+- A comparação com as estações é entre ponto e pixel de 0,1°.
+
+## 8. Antes de rodar
+Teste com dados inventados (diferença plantada, diferença zero, buraco de dados), revisão do decisor-sab e "pode" próprio para ler o Earth Engine.
