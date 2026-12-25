@@ -887,6 +887,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código e registro | nº 442: aviso do vento no Sul no sab_pedido.py 2026.12.25 (e PR para a main) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 443: rotinas da main acusam erro quando o git push falha 4 vezes (PR para a main) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 444: RASCUNHO das licenças das fontes de estações, sem decisão |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | decisão | nº 445: tendência do vento no Sul não é publicada |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1336,6 +1337,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 442 | 25/12/2026 09h40 | o mesmo bloco da linha 439, item 6 | aviso do vento no Sul no sab_pedido.py 2026.12.25 (e PR para a main) | `sab_pedido.py`, `testes/teste_sab_pedido.py`, `registro/CONTINUAR_AQUI.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 443 | 25/12/2026 09h40 | o mesmo bloco da linha 439, item 7 | rotinas da main acusam erro quando o git push falha 4 vezes (PR para a main) | `registro/CONTINUAR_AQUI.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 444 | 25/12/2026 09h40 | o mesmo bloco da linha 439, item 8 | RASCUNHO das licenças das fontes de estações, sem decisão | `pesquisa/resultados_d39/RASCUNHO_LICENCAS.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
+| 445 | 25/12/2026 09h51 | "Sim" (25/12, 12:51:22 UTC), sobre o item 2 do bloco da linha 439 | tendência do vento no Sul não é publicada | `sab_pedido.py`, `testes/teste_sab_pedido.py`, `entrega/base_07/06_painel_sab_2026_12_7_PRONTO.js`, `entrega/base_07/testes/teste_06_2026_12_7.py`, `pesquisa/PROTOCOLO_COMPARACAO_V1_V2.md`, `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

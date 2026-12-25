@@ -1930,3 +1930,5 @@ Nada aqui é o "pode gravar" do V2.
 ## Nota datada de 25/12/2026 (nº 439)
 
 Escolha do responsável (25/12/2026, 12:40:07 UTC): a decisão das camadas B e C (§2b.3) só é mostrada ao responsável junto com o quadro final. Nada muda na conta nem na regra, e a decisão continua sem sair da máquina antes disso.
+
+**Nota de 25/12/2026 (nº 445):** vento a 2 m no Sul, onde vier do BR-DWGD: o SAB não publica a tendência de 1961 a 2025, nem a da evapotranspiração de referência que usa esse vento, por causa dos degraus de 1969 e 2006. O valor diário continua. Nenhuma conta nem regra muda.

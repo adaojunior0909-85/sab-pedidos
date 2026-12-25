@@ -16,6 +16,8 @@ Em cada variável, região, clima e década, o SAB_V2 é melhor, igual ou pior q
 ## 3. Parte A: quanto mudou (vale para as 16, não diz quem é melhor)
 Média, diferença média, diferença absoluta média, correlação diária, percentis 5 e 95, tendência por década, e a contagem de valores fora dos limites físicos.
 
+**Nota de 25/12/2026 (nº 445; antes de qualquer conta):** no Sul, onde o vento a 2 m vem do BR-DWGD, a tendência por década do vento e a da evapotranspiração de referência que usa esse vento saem no quadro só com aviso (degraus de outubro de 1969 e de janeiro de 2006, que não são do clima). As outras medidas não mudam.
+
 ## 4. Parte B: quem é melhor (só onde há medida para comparar)
 | Banda | Comparar com | Métrica principal e escala | Aviso |
 |---|---|---|---|

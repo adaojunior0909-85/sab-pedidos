@@ -40,7 +40,7 @@ for v in MUDAM:
     # o aviso do vento entra no painel aqui e na rotina no item 6 (nº 442); a comparação é sem os espaços do fim
     esperado = rot[v].rstrip()
     if v == 'Vento_ms' and '1969' not in esperado:
-        esperado += ' No Sul, no historico (BR-DWGD), como o autor publica, ha degraus na serie em outubro de 1969 e em janeiro de 2006 que nao sao do clima: atencao a tendencias.'
+        esperado += ' No Sul, no historico (BR-DWGD), como o autor publica, ha degraus na serie em outubro de 1969 e em janeiro de 2006 que nao sao do clima: atencao a tendencias. O SAB nao publica a tendencia de 1961 a 2025 do vento no Sul que vem do BR-DWGD, nem a da evapotranspiracao de referencia que usa esse vento, por causa desses degraus. O valor diario continua.'
     confere(painel.get(v, '').rstrip() == esperado, f'{v}: texto igual ao da rotina {sp.VERSAO_ROTINA} (no vento, com o aviso)')
 confere(not any('em teste' in painel.get(v, '') or 'gravados pela V1.7' in painel.get(v, '') for v in MUDAM), 'nenhum "em teste"')
 confere('outubro de 1969' in painel.get('Vento_ms', '') and 'janeiro de 2006' in painel.get('Vento_ms', ''), 'aviso do vento no Sul')

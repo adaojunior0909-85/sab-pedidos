@@ -45,7 +45,7 @@
 **Decisões dele em aberto, sem pressa agora:**
 - `rastro_pacotes` (item 19 do código único): apareceram 8 artefatos novos da coleta diária da previsão; o item parou, como ele mandou, e foi mostrado a ele; [nota de 24/12/2026, nº 431: esses artefatos novos vencem a partir de 17/03/2027] [nota de 25/12/2026, nº 439: pela escolha dele, o Claude pede o "pode" para o rastro_pacotes até 01/03/2027.]
 - [24/12/2026, nº 426] **PENDENTE, sem escolha:** a radiação solar acima da de céu claro na grade própria. Hoje a grade só conta os casos (`pesquisa/sab_v2/grade_d39.py`), e a regra dele de 30/11 pede o limite físico (`pesquisa/PLANO_SAB_V2.md`, "Regra: só limites físicos"). A contagem sem corte é a leitura do nº 343, confirmada no nº 377 como "decidido pela recomendação (rever)"; ela segue valendo até ele escolher. Pela regra 5, a escolha vem antes de ver resultado que ela afete;
-- antes de gravar: se as bandas saem vazias fora da máscara do Brasil (nº 415) e como tratar a tendência do vento no Sul (nº 407);
+- antes de gravar: se as bandas saem vazias fora da máscara do Brasil (nº 415) e como tratar a tendência do vento no Sul (nº 407) [nota de 25/12/2026, nº 445: decidido por ele; a tendência não é publicada, e no quadro da 10a sai só com aviso];
 - antes de abrir qualquer valor do D40: os cinco pontos da Emenda 1 (porosidade efetiva por textura; "local elegível"; a semente 20261212; a linha de controle do item 11; as métricas do veto da condutividade);
 - a definição do CSIL, nos PDFs do BR-DWGD (até lá, a coluna sai com aviso); a lista de estações do autor do BR-DWGD, só no Drive dele (nº 406);
 - para uma versão seguinte do V2: a emenda do T2 por pixel, a fase 2 do D38 e o M7reg;
