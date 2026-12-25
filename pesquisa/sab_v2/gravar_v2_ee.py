@@ -146,6 +146,9 @@ def _periodo(ano, mes):
 
 
 # ------------------------------------------------------------------------------------------------ na máquina, sem gravar
+VERSAO = 'V2.0'                                          # [25/12/2026] VR-1 (D39): a primeira gravação, 1961 a 2025
+
+
 def _confere_mensal(img):
     """A mensal que sai da montagem_v2.montar_mes: id, bandas na ordem, tipos, forma, ausente e propriedades."""
     m = re.match(r'^SAB_V2_(\d{4})_(\d{2})$', getattr(img, 'id', '') or '')
@@ -166,6 +169,9 @@ def _confere_mensal(img):
         esperadas |= {'aviso_u2'}
     if set(img.props) != esperadas or img.props['codificacao'] != CODIFICACAO:
         raise ErroGravar(f'{img.id}: propriedades diferentes das decididas: {sorted(set(img.props) ^ esperadas)[:5]}')
+    outras = sorted({repr(img.props[f'versao_{d}']) for d in dias if img.props[f'versao_{d}'] != VERSAO})
+    if outras:
+        raise ErroGravar(f'{img.id}: versao tem de ser escrita exatamente "{VERSAO}" (VR-1); veio {", ".join(outras[:3])}')
     if any(img.props[f'fonte_{d}'] != 'definitiva' for d in dias) or not _SHA.match(str(img.props['sha256_pendentes'])):
         raise ErroGravar(f'{img.id}: dia sem a fonte definitiva ou sha256_pendentes fora do formato')
     for nome, (_tipo, mat) in img.bandas.items():

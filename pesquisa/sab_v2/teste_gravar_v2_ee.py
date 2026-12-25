@@ -256,7 +256,7 @@ def campos(bandas):
 try:
     pend = f'{TMP}/PONTOS_PENDENTES_1961.csv'
     open(pend, 'w').write('curto,latitude,longitude\n')
-    img = montar_mes(1961, 2, campos(BANDAS_GRADE), campos(BANDAS_ERA5), lambda d: 'definitiva', 'sintetico', pend, FORMA, u2_do_brdwgd_no_sul=False, mascara=np.ones(FORMA, bool), caminho_contagens=f'{TMP}/c.csv',
+    img = montar_mes(1961, 2, campos(BANDAS_GRADE), campos(BANDAS_ERA5), lambda d: 'definitiva', 'V2.0', pend, FORMA, u2_do_brdwgd_no_sul=False, mascara=np.ones(FORMA, bool), caminho_contagens=f'{TMP}/c.csv',
                      propria=lambda _d: {v: np.ones(FORMA, bool) for v in ('tasmax', 'tasmin')}, contagens={})    # valores sorteados
     balde = {}
 
@@ -327,6 +327,17 @@ try:
     confere('GV-3b 2026, 1960, mês 13 e destino estranho: recusados',
             all(recusa(G.caminho_destino, *a) for a in (('SAB_V2', 2026, 1), ('SAB_V2', 1960, 1), ('SAB_V2', 1961, 13),
                                                         ('SAB_V1', 1961, 1), ('SAB_V2', True, 1))))
+
+    # GV-3c: a versão escrita exatamente "V2.0" (VR-1), em todos os dias [25/12/2026]
+    def outra(valor, dias=None):
+        dias = dias or [f'196102{d:02d}' for d in range(1, 29)]
+        return type(img)(id=img.id, props={**img.props, **{f'versao_{d}': valor for d in dias}}, bandas=img.bandas)
+    ee = EE(balde)
+    confere('GV-3c versão diferente de "V2.0": recusada antes de qualquer chamada',
+            all(recusa(G.gravar_mes, ee, outra(x), 'SAB_V2', enviar, trab, espera=0, contem='V2.0')
+                for x in ('v2.0', 'V2', 'V1.9', 'V2.0 ', 'V2.1', 'sintetico', 2.0, None)) and not ee.chamadas and not os.listdir(trab))
+    confere('GV-3d um dia só com outra versão: recusada',
+            recusa(G.gravar_mes, ee, outra('v2.0', ['19610214']), 'SAB_V2', enviar, trab, espera=0, contem='V2.0') and not ee.chamadas)
 
     # GV-4: o caminho inteiro
     ee = EE(balde)
