@@ -314,7 +314,7 @@ def parte_repetidas():
                                     for c in x['cadastro']]
                 x['guardada'] = {'guardados': [{'estações': ['2000002']}]}
             esp, obt = E.fase1(a, r), EV.fase1(b, r, processos=2)
-            p = TE.diferenca(esp, TE.em_linhas(obt))
+            p = TE.diferenca(esp, TE.em_linhas(obt), 2)
             if p or esp['estado'] != 'completo':
                 return p or esp['parada']
             usadas = {(c['rede'], c['estação'], v) for c in b['cadastro'] for v in c['dias_com_valor_por_ano']}
@@ -386,7 +386,7 @@ def parte_coordenadas():
                                      'distância_à_divisa_km': 0.0} for c in x['cadastro']]
                 x['guardada'] = {'guardados': [{'estações': ['2000002']}]}
             esp, obt = E.fase1(a, r), EV.fase1(b, r, processos=2)
-            p = TE.diferenca(esp, TE.em_linhas(obt))
+            p = TE.diferenca(esp, TE.em_linhas(obt), 2)
             if p or esp['estado'] != 'completo':
                 return p or esp['parada']
             ret = {(x['rede'], x['estação']) for x in esp['etapas']['duplicatas']['séries_retiradas']}
@@ -461,7 +461,7 @@ def parte_do_inmet():
                                      'distância_à_divisa_km': 0.0} for c in x['cadastro']]
                 x['guardada'] = {'guardados': [{'estações': ['2000002', '2052003', '2052004']}]}
             esp, obt = E.fase1(a, r), EV.fase1(b, r, processos=2)
-            p = TE.diferenca(esp, TE.em_linhas(obt))
+            p = TE.diferenca(esp, TE.em_linhas(obt), 2)
             if p or esp['estado'] != 'completo':
                 return p or esp['parada']
             got = esp['etapas'].get('guardadas_sem_dia_pela_AI-1')

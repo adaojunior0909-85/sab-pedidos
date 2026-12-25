@@ -910,6 +910,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 465: a ida "normais" do nº 448 falhou por tempo |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | decisão, código e registro | nº 466: a C891 sai dos pontos do banco das covariáveis |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | só registro | nº 467: passagem de 25/12 e lista única atualizada |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código e registro | nº 468: a ida "normais" do D39 acelerada (controle de qualidade por grupo de variáveis e radiação solar estimada) |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1382,6 +1383,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 465 | 25/12/2026 16h20 | o bloco único dele de 25/12/2026, 13:32:30 UTC, item 3: "No fim, registrar e me mostrar a contagem, o tempo por etapa e a memória. Se parar ou falhar, registrar e me mostrar, sem disparar outra." | ida falhou no limite de 340 min; tempos e memória registrados; nada disparado | `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 466 | 25/12/2026 16h25 | o toque dele, em 25/12/2026, 19:25:35 UTC (16h25 de Brasília), na opção "Sim, tirar" do cartão "Tirar do banco a estação C891, que está com latitude −84?" (texto da opção: "O banco deixa de ler uma área enorme. A grade já não usa essa estação. Teste e revisor antes de gravar; nada é disparado.") | C891 fora dos pontos do banco; teste; nada disparado | `pesquisa/sab_v2/banco_covariaveis_d39.py`, `teste_banco_covariaveis_d39.py`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 467 | 25/12/2026 10h32 | o bloco único dele de 25/12/2026, 13:32:30 UTC, item 13: "No fim, gravar a passagem, atualizar o CONTINUAR_AQUI e me trazer um relatório só." | passagem e lista única; nada disparado | `registro/PASSAGEM_2026-12-25.md`, `registro/CONTINUAR_AQUI.md`, `registro/LINKS.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
+| 468 | 25/12/2026 17h22 | o toque dele, em 25/12/2026, 20:22:07 UTC (17h22 de Brasília), na opção "Acelerar e dividir em duas" do cartão "Dividir a ida em duas partes para não estourar o tempo?" (texto da opção: "Muda sua escolha de hoje cedo: a decisão das fontes extras sai da máquina, cifrada com senha sua. Duas idas de 3 a 4 h. Agora só gravo; cada ida pede seu "pode".") | aceleração gravada; testes; nada disparado | `pesquisa/sab_v2/encadeamento_volume_d39.py`, `qc_rs_estimada_d39.py` e os testes, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

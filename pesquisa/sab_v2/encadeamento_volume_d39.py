@@ -31,6 +31,10 @@ Leituras declaradas (⚠):
     Linha sem valor não é leitura, e nunca sobram duas linhas na mesma data. Casos D1 e D2 do teste, mudado antes do código.]
   ⚠ o encadeamento de hoje junta os erros de dois concorrentes de mesmo nome e variável; a versão de volume da decisão para com
     ValueError.
+  ⚠ [25/12/2026] com mais de um processo, o QC (itens 5 a 9) roda um grupo de variáveis em cada processo: precipitação; temperatura máxima
+    e mínima do ar juntas (item 6); umidade relativa do ar; velocidade do vento a 2 m; radiação solar. Só o item 6 cruza variáveis (conferido
+    no qc_d39._nucleo). As marcas são as mesmas; a lista sai na ordem dos grupos, e dentro de cada um na de antes. Quem a lê (_dias_fora,
+    saidas_d39, quadro_d39) não depende da ordem.
   ⚠ gravar cada etapa em disco e retomar (ROTEIRO_FASE1_D39.md, §4) é do programa da rodada, que ainda não existe.
 [23/12/2026] "Pode" do responsável de 23/12/2026 04:44:35 UTC ("Etapas do encadeamento da fase 1"): com completa=True, a
 rodada liga também a altitude (SRTM), as ilhas, a conferência da conversão do vento, as normais, os meses marcados do
@@ -117,19 +121,65 @@ def _ultima_linha(s):
     return type(s)(*(x[o][np.append(d[1:] != d[:-1], True)] for x in s))
 
 
-# ------------------------------------------------------------------------------------------------ QC das guardadas sem a correção
+# ------------------------------------------------------------------------------------------------ QC (itens 5 a 9)
+# [25/12/2026] só a consistência interna (item 6) junta duas variáveis, a temperatura máxima e a mínima do ar; o resto do QC olha uma de cada vez
+JUNTAS_NO_QC = (QC.REF.TMAX, QC.REF.TMIN)
 _GUARDA = None
 
 
-def _qc_das_guardadas():
-    """As marcas, nas estações que a DS-1 mudou, do mesmo QC sobre as séries sem a correção (17-A). Só lê `_GUARDA`."""
+def _qc_do_grupo(tarefa):
+    """As marcas do QC das séries das variáveis pedidas; com `sem_correção`, o mesmo QC com as séries das guardadas sem a correção da
+    data (17-A), e só as marcas das estações que a DS-1 mudou. Só lê `_GUARDA`."""
+    variaveis, sem_correcao = tarefa
     series, mudadas, cadastro, regras = _GUARDA
-    delas = QC.Marcas()
-    nomes = {k[1] for k in mudadas}
-    for m in QC.qc({k: _ultima_linha(s) for k, s in {**series, **mudadas}.items()}, cadastro, regras).linhas():
+    usa = {**series, **mudadas} if sem_correcao else series
+    marcas = QC.qc({k: _ultima_linha(s) for k, s in usa.items() if k[2] in variaveis}, cadastro, regras)
+    if not sem_correcao:
+        return marcas
+    delas, nomes = QC.Marcas(), {k[1] for k in mudadas}
+    for m in marcas.linhas():
         if m['estação'] in nomes:
             delas.append(m)
     return delas
+
+
+def _grupos_do_qc(series):
+    """As variáveis das séries em grupos que não se cruzam no QC, os maiores primeiro (para nenhum processo esperar no fim)."""
+    dias = {}
+    for k, s in series.items():
+        g = JUNTAS_NO_QC if k[2] in JUNTAS_NO_QC else (k[2],)
+        dias[g] = dias.get(g, 0) + len(s.dia)
+    return sorted(dias, key=lambda g: (-dias[g], g))
+
+
+def _juntar_marcas(partes):
+    out = QC.Marcas()
+    for m in partes:
+        de = np.array([out.indice.setdefault(t, len(out.indice)) for t in m.textos], np.intc)
+        for c, col in out.cols.items():
+            col.frombytes(de[np.frombuffer(m.cols[c], np.intc)].tobytes() if len(m) else b'')
+        out.ini.extend(m.ini)
+        out.fim.extend(m.fim)
+    out.textos = list(out.indice)
+    return out
+
+
+def _controle_de_qualidade(series, mudadas, cadastro, regras, processos):
+    """(marcas do QC, marcas do QC sem a correção da data ou None). Com um processo, o QC inteiro de uma vez, como antes. Com mais, um
+    trabalho por grupo de variáveis, ao mesmo tempo: as mesmas marcas, na ordem dos grupos, e dentro do grupo na ordem de antes."""
+    global _GUARDA
+    todas = {k[2] for k in series} | {k[2] for k in mudadas}
+    _GUARDA = (series, mudadas, cadastro, regras)
+    try:
+        if processos <= 1:
+            return _qc_do_grupo((todas, False)), _qc_do_grupo((todas, True)) if mudadas else None
+        with ProcessPoolExecutor(processos, mp_context=multiprocessing.get_context('fork')) as p:
+            # sem a correção, só os grupos das séries mudadas: quem chama só usa as marcas delas
+            sem = [p.submit(_qc_do_grupo, (g, True)) for g in _grupos_do_qc(mudadas)]
+            com = [p.submit(_qc_do_grupo, (g, False)) for g in _grupos_do_qc(series)]
+            return _juntar_marcas([f.result() for f in com]), _juntar_marcas([f.result() for f in sem]) if mudadas else None
+    finally:
+        _GUARDA = None
 
 
 # ------------------------------------------------------------------------------------------------ deslocamento (DS-1)
@@ -464,15 +514,8 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
             mudadas[novo] = s
 
     # ---- 4. qc e 5. tamanho mínimo
-    # com mais de um processo, o QC das guardadas sem a correção roda ao mesmo tempo que o principal (nenhum dos dois muda a entrada)
-    global _GUARDA
-    ao_lado = tarefa = None
-    if completa and mudadas and processos > 1:
-        _GUARDA = (series, mudadas, cadastro, regras)
-        ao_lado = ProcessPoolExecutor(1, mp_context=multiprocessing.get_context('fork'))
-        tarefa = ao_lado.submit(_qc_das_guardadas)
-    TE.passo('controle de qualidade')
-    marcas = QC.qc({k: _ultima_linha(s) for k, s in series.items()}, cadastro, regras)
+    TE.passo('controle de qualidade')                        # inclui o das guardadas sem a correção da data (17-A), só na completa
+    marcas, delas = _controle_de_qualidade(series, mudadas if completa else {}, cadastro, regras, processos)
     out['etapas']['qc'] = marcas
     if completa and 'status_ana_sem_status' in regras:                   # [23/12/2026] SB-1: o aviso, contado fora das marcas
         n = QC.dias_sem_status({k: _ultima_linha(s) for k, s in series.items()}, regras)
@@ -489,14 +532,6 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
         out['etapas']['guardadas_na_data'] = {'guardadas': len({k[:2] for k in antes}),
                                               'corrigidas_ou_com_trecho_perdido': sorted({k[1] for k in mudadas})}
     if completa and mudadas:                     # o mesmo QC sobre as séries sem a correção; só as marcas delas valem
-        TE.passo('controle de qualidade das guardadas sem a correção da data')
-        if tarefa is None:
-            _GUARDA = (series, mudadas, cadastro, regras)
-            delas = _qc_das_guardadas()
-        else:
-            delas = tarefa.result()
-            ao_lado.shutdown()
-        _GUARDA = None
         so = _dias_fora(delas, tiram)
         sem = {k: _filtra(s, ~np.isin(s.dia, so[k[1:]])) if k[1:] in so else s for k, s in mudadas.items()}
         out['guardadas_sem_correção'] = {k: _ultima_linha(_filtra(s, ~np.isnan(s.valor))) for k, s in sem.items()}

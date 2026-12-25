@@ -8,7 +8,7 @@ RG-11 e a HG-1: não é vizinha de ninguém e não passa pela homogeneidade." C�
 depois do teste pesquisa/sab_v2/teste_qc_rs_estimada_d39.py (rodado antes contra o módulo vazio).
 
 Como, sem mudar o qc_d39 (lista da QV-4):
-  - itens 5, 7 e 8: as contas do qc_d39._nucleo, com as séries dos piranômetros num dicionário que não deixa tirar valor e a
+  - itens 5, 7 e 8: as contas do qc_d39._nucleo, com as séries dos piranômetros num arranjo que não deixa tirar valor e a
     homogeneidade desligada (nenhum nível de segmentação); as marcas dos piranômetros não saem daqui;
   - item 9: o mesmo laço do qc_d39, só com as estimadas como alvo: referência pela mediana das vizinhas (CV-1,
     XC-1), ln da razão, sem o ciclo do ano, Pettitt e SNHT do qc_d39._quebras, confirmação pela outra combinação ou pela troca de
@@ -20,7 +20,8 @@ Leituras declaradas (⚠), "decidido pela recomendação" (exceção de 23/12), 
   (1) o piranômetro com quebra, que já saiu antes dela no passo 1, entra como referência com o que restou;
   (2) código de estação igual entre uma estimada e um piranômetro é erro (as marcas do qc_d39 não dizem a rede).
 [23/12/2026, nota datada] LA-3: a lista que alterna não passa mais calada; ver qc_d39._laco_homogeneidade e o caso
-t_alterna do teste. O tamanho mínimo do item 10 é contado depois, fora deste módulo.
+t_alterna do teste. [25/12/2026] As séries entram no _nucleo em arranjos (classes do qc_volume_d39.py), que são o caminho rápido do
+qc_d39 e dão as mesmas marcas; antes eram dicionários por dia. O tamanho mínimo do item 10 é contado depois, fora deste módulo.
 Só a biblioteca padrão, numpy e módulos do D39. Não lê arquivo, não grava nada; a entrada não muda.
 """
 import math
@@ -29,28 +30,40 @@ from datetime import date
 
 import numpy as np
 
+import compacto_d39 as K
 import leitura_volume_d39 as LV
 import qc_d39 as QC
+import qc_volume_d39 as VOL
 
 RS = QC.RADIACAO
 
 
-class _SemTirar(dict):
+class _SemTirar(VOL.Valores):
     """Série de piranômetro: o _nucleo não tira valor dela."""
+    __slots__ = ()
 
     def __delitem__(self, d):
         pass
 
 
 def _monta(estimada, piranometros):
-    linhas, val = {}, {}
-    for grupo, tipo in ((estimada, dict), (piranometros, _SemTirar)):
+    """(linhas, valores, julgados) em arranjos, como no qc_volume_d39.qc; a série sem nenhum valor fica num dicionário vazio."""
+    linhas, val, testado = {}, {}, VOL.Testados()
+    for grupo, tipo in ((estimada, VOL.Valores), (piranometros, _SemTirar)):
         for (rede, est), s in sorted(grupo.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
             k = (rede, str(est), RS)
-            v = {date.fromordinal(int(d)): float(x) for d, x in zip(s.dia, np.asarray(s.valor, float)) if not math.isnan(x)}
-            val[k] = tipo(v)
-            linhas[k] = {d: {} for d in v}
-    return linhas, val
+            dia, v = np.asarray(s.dia, np.int64), np.asarray(s.valor, float)
+            fica = np.flatnonzero(~np.isnan(v))
+            fica = fica[np.argsort(dia[fica], kind='stable')]
+            fica = fica[np.append(np.diff(dia[fica]) != 0, True)] if len(fica) else fica          # data repetida: vale a última, como antes
+            if not len(fica):
+                linhas[k], val[k] = {}, {}
+                continue
+            nada = np.full(len(fica), K.AUSENTE, np.int16)
+            s = K.Serie(dia[fica], v[fica], nada, nada)
+            linhas[k], val[k] = VOL.Linhas(s), tipo(s)
+            testado.define(k, s)
+    return linhas, val, testado
 
 
 def _homogeneidade(cad, linhas, val, alvos, regras):
@@ -138,9 +151,9 @@ def controla(estimada, piranometros, cadastro, regras):
     if repetidos:
         raise ValueError(f'código igual numa estimada e num piranômetro: {", ".join(repetidos)}')
     cad = {(str(c['rede']), str(c['estação'])): c for c in cadastro}
-    linhas, val = _monta(estimada, piranometros)
+    linhas, val, testado = _monta(estimada, piranometros)
     sem_hom = dict(regras, homogeneidade=dict(regras['homogeneidade'], níveis_da_segmentação=0))
-    marcas = [m for m in QC._nucleo(cad, linhas, val, sem_hom, [], set()) if m['estação'] in alvos]
+    marcas = [m for m in QC._nucleo(cad, linhas, val, sem_hom, [], testado) if m['estação'] in alvos]
     ks = [(r, str(e), RS) for r, e in estimada]
     reprova, avisa = _homogeneidade(cad, linhas, val, ks, regras)
     for k, ini in sorted(reprova.items()):

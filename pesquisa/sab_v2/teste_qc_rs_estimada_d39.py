@@ -140,6 +140,31 @@ def t_codigo_repetido():
     confere('código igual nas duas redes é erro', False, 'sem erro')
 
 
+def t_series_ralas():
+    """[25/12/2026] Séries em arranjos: a vazia, a só com NaN, a com buraco e a com data repetida dão o mesmo que o qc_d39 (dicionários)."""
+    cad, c_rs, a_rs = monta(8, 2)
+    ins = series(c_rs)
+    k0, k1, k2, k3 = ((C, f'800{i}') for i in range(4))
+    ins[k0] = LV.Insolacao(DIAS[:0], np.array([]))
+    ins[k1] = LV.Insolacao(DIAS, np.full(ND, np.nan))
+    fica = (DIAS % 1000) > 90
+    ins[k2] = LV.Insolacao(DIAS[fica], c_rs[k2][fica])
+    ins[k3] = LV.Insolacao(np.insert(DIAS, 501, DIAS[500]), np.insert(c_rs[k3], 500, 60.0))              # a repetida: vale a última
+    out = Q4.controla(ins, {}, cad, RG)
+    so = {k: v for k, v in c_rs.items() if k not in (k0, k1)}
+    so[k2] = np.where(fica, c_rs[k2], np.nan)
+    esp = QC.qc(diario(so), cad, RG)
+    confere('séries ralas: as mesmas marcas do qc_d39', chaves(out['marcas']) == chaves(esp), (len(out['marcas']), len(esp)))
+    confere('sem valor nenhum, sai vazia', all(len(out['aprovada'][k].dia) == 0 for k in (k0, k1)))
+    confere('a data repetida fica uma vez, com a última', (out['aprovada'][k3].dia == DIAS[500]).sum() == 1
+            and out['aprovada'][k3].valor[out['aprovada'][k3].dia == DIAS[500]][0] == c_rs[k3][500])
+    um = LV.Insolacao(np.repeat(DIAS[:3], 2), np.array([900.0] * 6))                                       # todas repetidas e fora da faixa
+    _l, val, _t = Q4._monta({(C, '8000'): um}, {})
+    confere('data repetida conta uma vez', len(val[(C, '8000', RS)]) == 3, len(val[(C, '8000', RS)]))
+    out = Q4.controla({**ins, k0: um}, {}, cad, RG)
+    confere('a série que perde todos os valores não para a rodada', len(out['aprovada'][k0].dia) == 0)
+
+
 def t_alterna():
     """[23/12/2026] LA-3 (nota datada de 23/12/2026): a lista das estimadas com quebra alterna entre {8000, 8001, 8004} e
     vazia: ninguém perde dia pela homogeneidade e as três levam o aviso "homogeneidade não concluída", como no qc_d39."""
@@ -159,7 +184,7 @@ def t_alterna():
             (len(out['marcas']), len(esp)))
 
 
-for t in (t_igual_ao_qc, t_piranometro_so_vizinha, t_com_piranometros, t_codigo_repetido, t_marca_nao_e_vizinha, t_alterna):
+for t in (t_igual_ao_qc, t_piranometro_so_vizinha, t_com_piranometros, t_codigo_repetido, t_marca_nao_e_vizinha, t_series_ralas, t_alterna):
     try:
         t()
     except Exception as e:  # noqa: BLE001

@@ -102,7 +102,12 @@ def _ordem(l):
     return (l['rede'], l['estação'], l['variável'], l['data'].toordinal(), repr(l['valor']), repr(l['horas_com_dado']))
 
 
-def diferenca(esp, obt):
+def _pela_ordem_dos_grupos(marcas):
+    """[25/12/2026] Com mais de um processo o QC sai um grupo de variáveis depois do outro; dentro do grupo, a ordem é a de antes."""
+    return sorted(marcas, key=lambda m: 'temperatura' if m['variável'].startswith('temperatura') else m['variável'])
+
+
+def diferenca(esp, obt, processos=1):
     for k in ('estado', 'parada', 'avisos', 'dependências'):
         if esp[k] != obt[k]:
             return f'{k}: {esp[k]} x {obt[k]}'
@@ -118,6 +123,8 @@ def diferenca(esp, obt):
                 if x != y:
                     i = next((i for i, (u, v) in enumerate(zip(x, y)) if u != v), min(len(x), len(y)))
                     return f'deslocamento, {t}: {len(y)} em vez de {len(x)}; o {i}: {x[i:i + 1]} x {y[i:i + 1]}'
+        elif k == 'qc' and processos > 1 and _pela_ordem_dos_grupos(a) == _pela_ordem_dos_grupos(b):
+            continue
         elif a != b:
             if isinstance(a, list):
                 i = next((i for i, (u, v) in enumerate(zip(a, b)) if u != v), min(len(a), len(b)))
@@ -139,7 +146,7 @@ def confere(ident, ent, regras, exige=None, variantes=((1, 50),)):
             t = time.time()
             obt = V.fase1(ev, regras, processos=proc, **{'estações_por_grupo': por})
             t_vol = time.time() - t
-            p = diferenca(esp, em_linhas(obt))
+            p = diferenca(esp, em_linhas(obt), proc)
             if p:
                 return f'{proc} processo(s), {por} estação(ões) por grupo: {p}'
         if ({k: v for k, v in ev.items() if k not in ('séries', 'vento', 'janela_das_automáticas')}, regras) != antes or crus != \
@@ -429,7 +436,7 @@ def parte_l():
             esp, obt = REF.fase1(a, r), V.fase1(b, r, processos=2)
             n = [len(v['saída']['erros']) for v in esp['etapas'].get('validação', [])]
             print(f'        {len(a["diario"])} linhas lidas; {n} erros')
-            return diferenca(esp, em_linhas(obt)) or (None if esp['estado'] == 'completo' and n[0] else f'não exerce: {esp["parada"]}')
+            return diferenca(esp, em_linhas(obt), 2) or (None if esp['estado'] == 'completo' and n[0] else f'não exerce: {esp["parada"]}')
         finally:
             shutil.rmtree(raiz)
     tenta('L1 da leitura por partes até a decisão, com os arquivos sintéticos do teste da leitura', f)
@@ -464,11 +471,78 @@ def parte_e():
     tenta('E1 escala', f)
 
 
+# ------------------------------------------------------------------------------------------------ parte Q: o QC dividido por variável
+def parte_q():
+    """[25/12/2026] O QC com 1 processo (de uma vez) e com 4 (um grupo de variáveis em cada): as mesmas marcas, com as 6 variáveis,
+    erros injetados em todas, séries sem a correção da data (17-A) e a quebra da homogeneidade."""
+    import numpy as np
+    import encadeamento_volume_d39 as V
+    rng = np.random.default_rng(SEMENTE)
+    dias = 14 * 365
+    dia = np.arange(dias, dtype=np.int32) + date(2008, 1, 1).toordinal()
+    ano = np.cos(2 * np.pi * np.arange(dias) / 365.25)
+    onda = rng.normal(0, 1, dias)
+    chove = np.where(rng.random(dias) < 0.4, rng.gamma(0.7, 12, dias), 0)
+    base = {P: chove, V.QC.REF.TMAX: 27 + 4 * ano + onda, TN: 16 + 4 * ano + onda, V.QC.REF.UMIDADE: 70 - 5 * onda,
+            V.VT: 2.5 + 0.4 * onda, V.QC.REF.RADIACAO: 18 + 4 * ano - onda}
+    ruido = {P: 0, V.QC.REF.TMAX: .3, TN: .3, V.QC.REF.UMIDADE: 1, V.VT: .05, V.QC.REF.RADIACAO: .4}
+    erro = {P: 150, V.QC.REF.TMAX: -9, TN: 14, V.QC.REF.UMIDADE: -25, V.VT: 3, V.QC.REF.RADIACAO: -9}
+    cad, s = [], {}
+    for i in range(18):
+        r, e = (ANA_C, INMET_C, INMET_A)[i % 3], f'{i:05d}'
+        cad.append({'estação': e, 'rede': r, 'latitude': -20 + 0.12 * (i // 4), 'longitude': -46 + 0.12 * (i % 4), 'altitude': 500.0, 'UF': 'MG',
+                    'região': 'Sudeste', 'trocas_de_metadado': [], 'operadora': '', 'guardada': i == 3})
+        for var, b in base.items():
+            if r == ANA_C and var != P:
+                continue
+            v = b * rng.uniform(.85, 1.15, dias) if var == P else b + rng.normal(0, ruido[var], dias)
+            v = np.where(rng.random(dias) < .001, v + erro[var], v)
+            v[rng.integers(0, dias, 2)] = 900.0                                                       # fora da faixa física
+            if i == 6:
+                v[:dias // 2] = v[:dias // 2] * (0.6 if var == P else 0.85)                       # quebra
+            if i == 7:
+                v[300:330] = v[300]                                                               # linha reta
+            v[rng.random(dias) < .0005] = np.nan
+            nada = np.full(dias, K.AUSENTE, np.int16)
+            s[(r, e, var)] = K.Serie(dia, v.round(1), np.where(rng.random(dias) < .0005, 2, 1).astype(np.int16) if r == ANA_C else nada, nada)
+    k = (ANA_C, '00003', P)
+    muda = {k: s[k]._replace(dia=(s[k].dia + 1).astype(np.int32))}
+
+    def f():
+        um, um_sem = V._controle_de_qualidade(s, muda, cad, REGRAS, 1)
+        ref = list(V.QC.qc(s, cad, REGRAS).linhas())
+        if list(um.linhas()) != ref:
+            return 'com 1 processo, não é o QC de antes'
+        testes = {(m['variável'], m['teste']) for m in ref}
+        if {v for v, _t in testes} != set(base) or not {'faixa', 'consistência interna', 'linha reta', 'vizinhas', 'homogeneidade'} <= {t for _v, t in testes}:
+            return f'o caso não exercita tudo: {sorted(testes)}'
+        for n in (2, 4):
+            var, var_sem = V._controle_de_qualidade(s, muda, cad, REGRAS, n)
+            a, b = list(var.linhas()), ref
+            if a == b:
+                return 'a ordem devia mudar (o caso não prova que o trabalho foi dividido)'
+            if _pela_ordem_dos_grupos(a) != _pela_ordem_dos_grupos(b):
+                return f'{n} processos: {len(a)} marcas em vez de {len(b)}, ou outras'
+            so = lambda ms: [m for m in ms.linhas() if m['variável'] == P]                                            # noqa: E731
+            if so(var_sem) != so(um_sem) or not so(um_sem) or {m['estação'] for m in var_sem.linhas()} != {'00003'}:
+                return f'{n} processos: as marcas sem a correção da data mudaram'
+            tiram = set(REGRAS['tamanho_mínimo']['ações_que_tiram_o_dia'])
+            x, y = V._dias_fora(um, tiram), V._dias_fora(var, tiram)
+            if set(x) != set(y) or any(not np.array_equal(x[c], y[c]) for c in x):
+                return f'{n} processos: os dias que saem mudaram'
+        vazio, nada = V._controle_de_qualidade({}, {}, [], REGRAS, 4)
+        if len(vazio) or nada is not None:
+            return 'sem série nenhuma devia sair vazio'
+        print(f'        {len(ref)} marcas, {len(testes)} pares variável × teste')
+        return None
+    tenta('Q1 QC por variável, 1 x 2 e 4 processos', f)
+
+
 def main():
-    pedidas = sys.argv[1:] or ['a', 'b', 'p', 'l', 'd', 'e']
+    pedidas = sys.argv[1:] or ['a', 'b', 'p', 'l', 'd', 'q', 'e']
     for x in pedidas:
         try:
-            {'a': parte_a, 'b': parte_b, 'p': parte_p, 'l': parte_l, 'd': parte_d, 'e': parte_e}[x]()
+            {'a': parte_a, 'b': parte_b, 'p': parte_p, 'l': parte_l, 'd': parte_d, 'q': parte_q, 'e': parte_e}[x]()
         except Exception as e:                                                        # noqa: BLE001
             diz(f'parte {x}', f'{type(e).__name__}: {e}')
     print(f'RESULTADO ({" ".join(pedidas)}): {"PASSOU" if not RUINS else f"NÃO PASSOU: {len(RUINS)} caso(s)"}')
