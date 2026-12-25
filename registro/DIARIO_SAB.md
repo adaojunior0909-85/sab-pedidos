@@ -907,6 +907,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | nº 462: gravador só aceita a versão "V2.0" |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | decisão, código e registro | nº 463: evapotranspiração real e transpiração lidas antes do corte; item 3 parado |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | decisão, código e registro | nº 464: conferência final de valores impossíveis na montagem |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 465: a ida "normais" do nº 448 falhou por tempo |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1376,6 +1377,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 462 | 25/12/2026 13h02 | a lista dele de 4 consertos, 25/12/2026, 16:02:38 UTC (13h02 de Brasília), item 2 (texto inteiro no nº 461): "Gravador do SAB_V2: só aceitar a versão escrita exatamente "V2.0"." | conserto 2 dos 4; teste com dados inventados | `pesquisa/sab_v2/gravar_v2_ee.py`, `teste_gravar_v2_ee.py`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 463 | 25/12/2026 13h02 | a lista dele de 4 consertos, 25/12/2026, 16:02:38 UTC (13h02 de Brasília), item 4 (texto inteiro no nº 461): "Evapotranspiração real e transpiração: ler o SAB_V1 antes do corte da rotina dos pedidos e cortar só na evapotranspiração de referência do SAB_V2 (E-1)." | conserto 4 dos 4; nota no D38; item 3 parado pelo revisor | `pesquisa/sab_v2/agua_solo_v2.py`, `teste_agua_solo_v2.py`, `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 464 | 25/12/2026 15h02 | a lista dele de 4 consertos, 25/12/2026, 16:02:38 UTC, item 3 (texto inteiro no nº 461), e o toque dele, em 25/12/2026, 18:02:18 UTC (15h02 de Brasília), na opção "Sim, refazer" do cartão "Refazer a conferência de valores impossíveis com limites mais folgados?" (texto da opção: "Arredondo como no corte, solo até 0,9 m³/m³, sem máximo de 15 mm na evapotranspiração. Revisor antes de gravar; nada é disparado.") | conserto 3 dos 4, refeito; nota no D38; nada rodou | `pesquisa/sab_v2/montagem_v2.py`, `teste_montagem_v2.py`, `teste_agua_solo_v2.py`, `teste_gravar_v2_ee.py`, `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
+| 465 | 25/12/2026 16h20 | o bloco único dele de 25/12/2026, 13:32:30 UTC, item 3: "No fim, registrar e me mostrar a contagem, o tempo por etapa e a memória. Se parar ou falhar, registrar e me mostrar, sem disparar outra." | ida falhou no limite de 340 min; tempos e memória registrados; nada disparado | `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
