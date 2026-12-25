@@ -8,7 +8,7 @@
                 da rodada, como os testes), não faz nada;
   parou()       uma parada do protocolo dentro da etapa: ela e o passo aberto fecham como interrompidos, e não como terminados.
 A hora do LOG é a de Brasília (UTC−3). Só o processo principal da rodada marca etapas.
-⚠ O LOG é público, e a decisão das camadas não sai da máquina: nenhum nome de etapa pode dizer o que foi aprovado. Por isso, depois das métricas de cada fonte
+⚠ O LOG é público, e a decisão das camadas só sai da máquina cifrada (nota de 25/12/2026 no PROTOCOLO_D39): nenhum nome de etapa pode dizer o que foi aprovado. Por isso, depois das métricas de cada fonte
 sozinha, tudo o que depende da decisão fica numa etapa só. A duração das etapas ainda pode dar uma pista fraca, como o CONTAGEM_SERIES.csv, que o protocolo
 já manda publicar.
 """

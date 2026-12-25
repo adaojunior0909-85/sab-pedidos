@@ -1,4 +1,4 @@
-# Fase 1 do SAB_V2 (D39), em três idas (nota do nº 389 no ROTEIRO_FASE1_D39.md). Só dispara quando o PEDIDO.json muda no validacoes-2, e ele
+# Fase 1 do SAB_V2 (D39), em idas separadas (nota do nº 389 no ROTEIRO_FASE1_D39.md; a "normais" em duas partes, nota de 25/12/2026 no PROTOCOLO_D39). Só dispara quando o PEDIDO.json muda no validacoes-2, e ele
 # só entra com um "pode" do responsável para aquela ida. O robô não grava no repositório nem no Earth Engine: os resumos saem como artefato.
 name: fase 1 do D39
 
@@ -40,6 +40,13 @@ jobs:
         shell: bash                        # com pipefail: pedido ruim para aqui, antes de baixar os dados
         run: python3 -B pesquisa/sab_v2/rodada_fase1_d39.py confere "$PEDIDO" | tee -a "$GITHUB_OUTPUT"
 
+      - name: Conferir a senha das camadas (existe e é longa), antes de baixar os dados
+        if: steps.pedido.outputs.ida == 'camadas' || steps.pedido.outputs.camadas != ''
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        run: |
+          if [ "${#SENHA_CAMADAS}" -lt 24 ]; then echo "O segredo SENHA_CAMADAS falta ou tem menos de 24 letras; a ida não começa"; exit 1; fi
+
       - name: Espaço em disco (o banco das covariáveis tem cerca de 9 GB)
         if: steps.pedido.outputs.ida == 'covariáveis'
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && df -h /
@@ -55,6 +62,25 @@ jobs:
           path: ${{ runner.temp }}/anterior
           run-id: ${{ steps.pedido.outputs.continua }}
           github-token: ${{ github.token }}
+
+      - name: Teste das camadas feito numa rodada anterior (cifrado)
+        if: steps.pedido.outputs.camadas != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: camadas-${{ steps.pedido.outputs.camadas }}
+          path: ${{ runner.temp }}/camadas_cifrado
+          run-id: ${{ steps.pedido.outputs.camadas }}
+          github-token: ${{ github.token }}
+
+      - name: Abrir o teste das camadas
+        if: steps.pedido.outputs.camadas != ''
+        shell: bash
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/camadas"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:SENHA_CAMADAS -in "$RUNNER_TEMP/camadas_cifrado/camadas.tar.enc" -out "$RUNNER_TEMP/camadas.tar"
+          tar -xf "$RUNNER_TEMP/camadas.tar" -C "$RUNNER_TEMP/camadas"
 
       - name: Credencial do Earth Engine (só na 3ª ida, só leitura)
         if: steps.pedido.outputs.ida == 'covariáveis'
@@ -82,8 +108,8 @@ jobs:
 
       - name: Rodar a ida                    # aos 340 min o programa grava o resumo do que fez e sai; 2 min depois, se ainda estiver aí, é encerrado
         run: |
-          echo "hora_UTC memoria_livre_MB swap_livre_MB disco_livre_GB"       # só no LOG (D39: da máquina saem só os CSV de resumo e as covariáveis)
-          nice -n 10 timeout -k 2m 340m python3 -B pesquisa/sab_v2/rodada_fase1_d39.py roda "$PEDIDO" "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" 4 "$RUNNER_TEMP/anterior" &
+          echo "hora_UTC memoria_livre_MB swap_livre_MB disco_livre_GB"       # só no LOG (D39: abertos, da máquina saem só os CSV de resumo e as covariáveis)
+          nice -n 10 timeout -k 2m 340m python3 -B pesquisa/sab_v2/rodada_fase1_d39.py roda "$PEDIDO" "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" 4 "$RUNNER_TEMP/anterior" "$RUNNER_TEMP/camadas" &
           rodada=$!
           # vigia: anota a memória a cada minuto; com menos de 1,5 GB (memória + swap), para a rodada como no tempo esgotado, para o resumo sair
           ( while sleep 60; do
@@ -108,6 +134,24 @@ jobs:
       - name: Separar só o que pode sair (resumos e covariáveis; nenhuma série de estação)
         if: always()
         run: python3 -B pesquisa/sab_v2/rodada_fase1_d39.py separa "$RUNNER_TEMP/fase1" "$RUNNER_TEMP/saida"
+
+      - name: Cifrar o teste das camadas (só ele, sem nenhuma série de estação)
+        if: success() && steps.pedido.outputs.ida == 'camadas'
+        shell: bash
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        run: |
+          python3 -B pesquisa/sab_v2/rodada_fase1_d39.py guarda_camadas "$RUNNER_TEMP/fase1" "$RUNNER_TEMP/camadas_aberto"
+          mkdir -p "$RUNNER_TEMP/camadas_cifrado"
+          tar -cf - -C "$RUNNER_TEMP/camadas_aberto" . | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:SENHA_CAMADAS -out "$RUNNER_TEMP/camadas_cifrado/camadas.tar.enc"
+
+      - uses: actions/upload-artifact@v4
+        if: success() && steps.pedido.outputs.ida == 'camadas'
+        with:
+          name: camadas-${{ github.run_id }}
+          path: ${{ runner.temp }}/camadas_cifrado/camadas.tar.enc
+          retention-days: 90
+          if-no-files-found: error
 
       - uses: actions/upload-artifact@v4
         if: always()

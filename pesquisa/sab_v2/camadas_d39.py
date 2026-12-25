@@ -329,7 +329,7 @@ def decidir_juntas(metricas, estacoes, sozinhas, regras):
                           'motivos': []})
             continue
         if not all((var, v, JUNTAS) in idx for v in VALIDACOES):
-            raise ValueError(f'{var}: {len(ap)} fontes aprovadas sozinhas e falta métrica das juntas numa validação')
+            raise ValueError(f'{var}: falta métrica das fontes juntas numa validação')   # sem o número de aprovadas: o LOG é público
         novas = _linhas_do_conjunto(idx, var, JUNTAS, estacoes, regras, cache)
         antes = [x['p'] for x in sozinhas['tabela'] if x['variável'] == var and x['papel'] == 'decide']
         _holm_e_classes(novas, antes, regras['tamanho_da_família'][var])

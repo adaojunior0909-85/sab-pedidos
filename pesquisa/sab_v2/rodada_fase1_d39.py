@@ -1,14 +1,17 @@
-"""As três idas da fase 1 do D39 à fila (nota do nº 389 no ROTEIRO_FASE1_D39.md): lê o pedido, baixa os dados das Releases, monta as entradas que o
+"""As idas da fase 1 do D39 à fila (nota do nº 389 no ROTEIRO_FASE1_D39.md): lê o pedido, baixa os dados das Releases, monta as entradas que o
 programa pede e roda o programa_fase1_d39 até a parada certa. Escrito depois do teste teste_rodada_fase1_d39.py.
 
   1ª ida, 'cadastro':     lê e confere os dados e grava o CADASTRO_PRECIPITACAO.csv; depois o responsável roda a celula_marcas_vz1.py no Colab;
   2ª ida, 'normais':      com as marcas, o controle de qualidade até as dobras, o NORMAIS_CONTAGEM.csv e o CONTAGEM_SERIES.csv;
+     [25/12/2026] em duas partes, para caber no tempo: 'camadas' (leitura e teste das camadas B e C) e 'normais' (leitura e o resto), com o
+     resultado do teste trazido da primeira;
   3ª ida, 'covariáveis':  só a leitura do ERA5-Land e do CHIRPS (Earth Engine, só leitura), antes da P7.
 Nenhuma delas calcula erro da validação cruzada.
 
 O pedido é o pesquisa/fase1_d39/PEDIDO.json, que só entra no repositório com um "pode" do responsável; sem ele nada dispara:
   {"ida", "pode" (as palavras dele, com a hora), "codigo_sha256" (o do código revisado: comando "sha"), "srtm": {"arquivo", "sha256"},
-   "marcas": null ou {"arquivo", "ficha"}, "continua_da_rodada": null ou o número da rodada que parou no meio}
+   "marcas": null ou {"arquivo", "ficha"}, "continua_da_rodada": null ou o número da rodada que parou no meio,
+   "camadas_da_rodada": null (ou sem o campo) ou o número da rodada 'camadas', nas idas 'normais' e 'covariáveis'}
 A data final dos dados e a do CHIRPS (PS-1) são a DATA_FINAL do programa, 31/12/2025; as listas dos concorrentes e o método do satélite (MS-1) entram
 aqui, por fora do regras_producao_d39.py, que não muda (QV-4).
 
@@ -18,6 +21,8 @@ onde parou; se a rodada morrer sem aviso (memória, por exemplo), fica o último
 
 O que sai para fora da máquina (separa): só os CSV de resumo da lista RESUMOS e as partes 'covariáveis' (ERA5-Land e CHIRPS nas estações). As séries das
 estações nunca saem: o repositório é público. Por isso cada ida refaz a leitura; só as covariáveis voltam da rodada anterior.
+[25/12/2026] Sai também, na ida 'camadas', a parte 'camadas' (decisão, tabelas do teste e resumos por estação, sem nenhuma série), só cifrada pelo
+workflow com a senha do segredo SENHA_CAMADAS, que o responsável cria (guarda_camadas). A decisão não aparece no LOG nem nos resumos.
 Leituras declaradas (⚠):
   ⚠ ordem dos concorrentes, que desempata (D39 §3, passo 5): referência, krigagem, anomalia, duas etapas, gradiente, ADW com altitude; satélite por fora;
   ⚠ as coordenadas e a rede guardada são as do sorteio gravado em 22/12/2026, com o SHA-256 conferido; na admissão, "acima de 1,5 grau" é a estação
@@ -57,9 +62,11 @@ import regras_producao_d39 as RG                                                
 import tempo_d39 as TE                                                                # noqa: E402
 
 P, TN = PG.P, PG.TN
-IDAS = {'cadastro': 'cadastro', 'normais': 'normais', 'covariáveis': 'covariáveis lidas'}                       # {ida: onde o programa para}
+IDAS = {'cadastro': 'cadastro', 'camadas': 'camadas prontas', 'normais': 'normais', 'covariáveis': 'covariáveis lidas'}                       # {ida: onde o programa para}
 CAMPOS = ('ida', 'pode', 'codigo_sha256', 'srtm', 'marcas', 'continua_da_rodada')
+CAMPOS_A_MAIS = ('camadas_da_rodada',)                                     # [25/12/2026] o pedido antigo, sem ele, continua valendo
 RESUMO = 'RESUMO_RODADA.json'
+CAMADAS = 'CAMADAS.json'                                                   # dentro do pacote cifrado: o código que fez o teste
 SEM_TERMINAR = 'a rodada parou sem terminar esta etapa; o motivo, se houver, está no LOG'
 SEM_TEMPO = 'o tempo acabou (ou a máquina mandou parar) antes do fim da rodada'
 RESUMOS = ('CADASTRO_PRECIPITACAO.csv', CL.LISTA_FORA, 'NORMAIS_CONTAGEM.csv', 'CONTAGEM_SERIES.csv', 'DIAS_SEM_STATUS_ANA.csv', PG.SEM_DADO,
@@ -115,8 +122,8 @@ def regras_da_rodada():
 # ------------------------------------------------------------------------------------------------ pedido
 def confere_pedido(p):
     """ValueError no primeiro problema do pedido."""
-    if set(p) != set(CAMPOS):
-        raise ValueError(f'pedido: falta(m) {sorted(set(CAMPOS) - set(p))} ou sobra(m) {sorted(set(p) - set(CAMPOS))}')
+    if set(p) - set(CAMPOS_A_MAIS) != set(CAMPOS):
+        raise ValueError(f'pedido: falta(m) {sorted(set(CAMPOS) - set(p))} ou sobra(m) {sorted(set(p) - set(CAMPOS) - set(CAMPOS_A_MAIS))}')
     if p['ida'] not in IDAS:
         raise ValueError(f'pedido: ida desconhecida: {p["ida"]!r} (uma de {list(IDAS)})')
     if not str(p['pode'] or '').strip():
@@ -134,6 +141,9 @@ def confere_pedido(p):
     c = p['continua_da_rodada']
     if c is not None and (p['ida'] != 'covariáveis' or not re.fullmatch(r'\d+', str(c))):
         raise ValueError('pedido: continua_da_rodada é o número de uma rodada anterior, só na ida "covariáveis"')
+    c = p.get('camadas_da_rodada')
+    if c is not None and (p['ida'] not in ('normais', 'covariáveis') or not re.fullmatch(r'\d+', str(c))):
+        raise ValueError('pedido: camadas_da_rodada é o número da rodada "camadas", só nas idas "normais" e "covariáveis"')
 
 
 # ------------------------------------------------------------------------------------------------ dados
@@ -263,7 +273,7 @@ def _se_o_tempo_acabar(p, pasta):
     return signal.signal(signal.SIGTERM, acabou)
 
 
-def roda(caminho_pedido, repo, raiz, pasta, processos, anterior=None):
+def roda(caminho_pedido, repo, raiz, pasta, processos, anterior=None, camadas=None):
     """Roda uma ida. 0 se parou onde devia e sem mais nenhum aviso de parada; 1 em qualquer outra parada, com o motivo no RESUMO_RODADA.json."""
     with open(caminho_pedido, encoding='utf-8') as f:
         p = json.load(f)
@@ -279,6 +289,10 @@ def roda(caminho_pedido, repo, raiz, pasta, processos, anterior=None):
         PG.BC.confere_banco(anterior)                                # antes das horas de leitura e de controle: anos, pontos, leitor, data e raio
     elif anterior is not None:
         PG.junta_manifestos(pasta, [anterior])
+    if p.get('camadas_da_rodada') is not None:                       # [25/12/2026] também antes da leitura: o pacote certo e o mesmo código
+        confere_camadas(camadas)
+        PG.junta_manifestos(pasta, [camadas])
+        extras['camadas_prontas'] = True
     if p['ida'] == 'covariáveis':
         extras['fonte_covariaveis'] = PG.BC.Banco(anterior) if banco else _fonte_do_ee()
     TE.comeca(lambda: _grava_resumo(pasta, _resumo_sem_fim(p, pasta, SEM_TERMINAR)))
@@ -327,6 +341,40 @@ def separa(pasta, saida):
         w.writerows(cov)
 
 
+def _linha_das_camadas(pasta):
+    linhas = [x for x in _partes(pasta) if x['parte'] == 'camadas']
+    if not linhas or REF.sha256_arquivo(os.path.join(pasta, linhas[-1]['arquivo'])) != linhas[-1]['sha256']:
+        raise ValueError(f"não há a parte 'camadas' em {pasta}, ou o SHA-256 não bate")
+    return linhas[-1]
+
+
+def guarda_camadas(pasta, destino):
+    """[25/12/2026] Copia para `destino` só a parte 'camadas', com o manifesto dela e o código que a fez. Quem chama (o workflow) cifra antes de sair
+    da máquina: a decisão das camadas só é mostrada ao responsável com o quadro final."""
+    x = _linha_das_camadas(pasta)
+    os.makedirs(os.path.join(destino, 'partes'), exist_ok=True)
+    shutil.copyfile(os.path.join(pasta, x['arquivo']), os.path.join(destino, x['arquivo']))
+    with open(os.path.join(destino, PG.MANIFESTO), 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, PG.COLUNAS)
+        w.writeheader()
+        w.writerow(x)
+    with open(os.path.join(destino, CAMADAS), 'w', encoding='utf-8') as f:
+        json.dump({'codigo_sha256': PG.codigo_sha()}, f)
+
+
+def confere_camadas(pasta):
+    """ValueError se o pacote da ida 'camadas' falta, tem outra coisa dentro ou foi feito com outro código."""
+    if pasta is None or not os.path.exists(os.path.join(pasta, CAMADAS)):
+        raise ValueError('o pedido traz camadas_da_rodada, mas o pacote das camadas não chegou')
+    if [x['parte'] for x in _partes(pasta)] != ['camadas']:
+        raise ValueError('o pacote das camadas tem outras partes além da decisão')
+    _linha_das_camadas(pasta)
+    with open(os.path.join(pasta, CAMADAS), encoding='utf-8') as f:
+        fez = json.load(f)['codigo_sha256']
+    if fez != PG.codigo_sha():
+        raise ValueError(f'o teste das camadas foi feito com outro código ({fez}; aqui {PG.codigo_sha()})')
+
+
 def principal(args):
     repo = os.path.abspath(os.path.join(AQUI, '..', '..'))
     if args[:1] == ['confere'] and len(args) == 2:                        # imprime "ida=…" e "continua=…" para o workflow
@@ -334,21 +382,24 @@ def principal(args):
             p = json.load(f)
         confere_pedido(p)
         REF.sha256_arquivo(os.path.join(repo, p['srtm']['arquivo']))      # falta de arquivo aparece antes de baixar os dados
-        print(f"ida={p['ida']}\ncontinua={p['continua_da_rodada'] or ''}")
+        print(f"ida={p['ida']}\ncontinua={p['continua_da_rodada'] or ''}\ncamadas={p.get('camadas_da_rodada') or ''}")
         return 0
     if args[:1] == ['baixa'] and len(args) == 2:
         baixa(args[1])
         return 0
-    if args[:1] == ['roda'] and len(args) in (5, 6):
-        anterior = args[5] if len(args) == 6 and os.path.exists(os.path.join(args[5], PG.MANIFESTO)) else None
-        return roda(args[1], repo, args[2], args[3], int(args[4]), anterior)
+    if args[:1] == ['roda'] and len(args) in (5, 6, 7):
+        anterior = args[5] if len(args) > 5 and os.path.exists(os.path.join(args[5], PG.MANIFESTO)) else None
+        return roda(args[1], repo, args[2], args[3], int(args[4]), anterior, args[6] if len(args) == 7 else None)
+    if args[:1] == ['guarda_camadas'] and len(args) == 3:
+        guarda_camadas(args[1], args[2])
+        return 0
     if args[:1] == ['separa'] and len(args) == 3:
         separa(args[1], args[2])
         return 0
     if args == ['sha']:
         print(PG.codigo_sha())
         return 0
-    print('uso: confere PEDIDO | baixa RAIZ | roda PEDIDO RAIZ PASTA PROCESSOS [ANTERIOR] | separa PASTA SAIDA | sha')
+    print('uso: confere PEDIDO | baixa RAIZ | roda PEDIDO RAIZ PASTA PROCESSOS [ANTERIOR [CAMADAS]] | separa PASTA SAIDA | guarda_camadas PASTA DESTINO | sha')
     return 2
 
 

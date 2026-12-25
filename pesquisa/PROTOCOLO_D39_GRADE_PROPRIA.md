@@ -1948,3 +1948,15 @@ O `banco_covariaveis_d39.yml` lê o ERA5-Land e o CHIRPS nos pontos dos cadastro
 - ⚠ Dois detalhes que o texto dele não fixa, decididos pela recomendação: os 3% sobem ao primeiro múltiplo de 0,01 MJ/m²/dia (o passo da banda), para o valor gravado não ficar abaixo do limite; no pixel sem altitude não há céu claro, e o teto não se aplica. No passo de 0,01, o valor gravado pode ficar até 0,005 MJ/m²/dia acima do céu claro.
 
 **Não muda:** o BR-DWGD, os módulos da lista da QV-4, as margens, as sementes, o sorteio gravado e a validação cruzada. Regra 5: a grade final ainda não foi feita com dado real. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 25/12/2026 (nº 469): a ida "normais" em duas partes
+
+Escolha do responsável: o toque dele, em 25/12/2026, 20:22:07 UTC (17h22 de Brasília), na opção "Acelerar e dividir em duas" do cartão "Dividir a ida em duas partes para não estourar o tempo?" (texto da opção: "Muda sua escolha de hoje cedo: a decisão das fontes extras sai da máquina, cifrada com senha sua. Duas idas de 3 a 4 h. Agora só gravo; cada ida pede seu "pode".").
+
+1. **Parte 1, "camadas":** a leitura e o teste das camadas B e C (§2b.3). Para antes de aplicar a decisão. O LOG e os resumos não dizem o que foi aprovado.
+2. **Parte 2, "normais":** a leitura e tudo o que a segunda ida já fazia depois do teste, com o resultado do teste trazido da parte 1. Se os dados, as regras ou o código não forem os mesmos, para e avisa; não refaz o teste.
+3. **O que muda no texto anterior:** na nota das três idas (nº 389), o item 7 ("O que sai da máquina") e o item 8 (6); e a nota do nº 439. O resultado do teste das camadas passa a sair da máquina, só num arquivo cifrado (AES-256, senha no segredo SENHA_CAMADAS do GitHub, criada pelo responsável), por 90 dias, para as idas "normais" e "covariáveis".
+4. **O que não muda:** a decisão das camadas só é mostrada ao responsável com o quadro final; as séries das estações não saem da máquina; nenhuma regra, margem, semente ou conta; os 9 módulos da QV-4; cada ida pede um "pode" próprio. A ida única continua possível no código.
+5. **Regra 5:** a escolha foi feita só pelo tempo das etapas. Nenhuma contagem nem decisão das camadas foi vista: a ida do nº 448 parou antes do NORMAIS_CONTAGEM.csv.
+
+Nada aqui é o "pode gravar" do V2.

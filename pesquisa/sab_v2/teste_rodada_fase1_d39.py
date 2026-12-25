@@ -8,6 +8,7 @@ import io
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -150,7 +151,11 @@ def t_pedido():
     confere('pedido certo passa', not erro(RO.confere_pedido, pedido()), erro(RO.confere_pedido, pedido()))
     ficha = {'arquivo': 'pesquisa/x/MARCAS_CHIRPS.csv', 'ficha': 'pesquisa/x/MARCAS_CHIRPS.json'}
     confere('2ª ida com as marcas passa', not erro(RO.confere_pedido, pedido(ida='normais', marcas=ficha)))
-    ruins = {'ida': pedido(ida='tudo'), 'pode': pedido(pode=' '), 'codigo': pedido(codigo_sha256='b' * 64),
+    confere('ida das camadas, e a normais com o resultado dela, passam', not erro(RO.confere_pedido, pedido(ida='camadas', marcas=ficha)) and
+            not erro(RO.confere_pedido, pedido(ida='normais', marcas=ficha, camadas_da_rodada='123')) and
+            not erro(RO.confere_pedido, pedido(ida='covariáveis', marcas=ficha, camadas_da_rodada='123', continua_da_rodada='45')))
+    ruins = {'camadas sem ser número': pedido(ida='normais', marcas=ficha, camadas_da_rodada='x'), 'camadas na ida camadas': pedido(ida='camadas', marcas=ficha, camadas_da_rodada='1'),
+             'ida': pedido(ida='tudo'), 'pode': pedido(pode=' '), 'codigo': pedido(codigo_sha256='b' * 64),
              'srtm': pedido(srtm={'arquivo': 'x'}),
              'marcas': pedido(ida='normais'), 'continua': pedido(continua_da_rodada='abc'), 'a mais': dict(pedido(), outra=1)}
     for nome, p in ruins.items():
@@ -227,6 +232,54 @@ def t_publica():
         shutil.rmtree(saida)
 
 
+def t_camadas():
+    """[25/12/2026] O que passa da ida 'camadas' para a 'normais': só a parte 'camadas', cifrada como no workflow, e nada mais."""
+    pasta, solto, volta = nova(), nova(), nova()
+    try:
+        os.makedirs(os.path.join(pasta, 'partes'))
+        linhas = []
+        for nome in ('P0 leitura BDMEP 1', 'camadas', 'P1-P6'):
+            arq = 'partes/' + nome.replace(' ', '_') + '.pkl'
+            open(os.path.join(pasta, arq), 'wb').write(nome.encode())
+            linhas.append({'parte': nome, 'chave': 'c', 'arquivo': arq, 'sha256': hashlib.sha256(nome.encode()).hexdigest(), 'segundos': 1, 'pico_MB': 1, 'quando': 'x'})
+
+        def manifesto(onde, ls):
+            with open(os.path.join(onde, PG.MANIFESTO), 'w', encoding='utf-8', newline='') as f:
+                w = csv.DictWriter(f, PG.COLUNAS)
+                w.writeheader()
+                w.writerows(ls)
+        manifesto(pasta, linhas)
+        confere('guarda_camadas pela linha de comando', RO.principal(['guarda_camadas', pasta, solto]) == 0)
+        tem = {os.path.relpath(os.path.join(a, f), solto) for a, _d, fs in os.walk(solto) for f in fs}
+        confere('camadas: só a parte dela, o manifesto e o código; nenhuma leitura nem série', tem == {'partes/camadas.pkl', PG.MANIFESTO, RO.CAMADAS}, tem)
+        yml = open(os.path.join(AQUI, '..', '..', '.github', 'workflows', 'fase1_d39.yml'), encoding='utf-8').read()
+        cifra, abre = (next(l.strip() for l in yml.split('\n') if t in l) for t in ('openssl enc -aes', 'openssl enc -d'))
+        amb = dict(os.environ, RUNNER_TEMP=volta, SENHA_CAMADAS='inventada-para-o-teste-0123456789')
+        os.makedirs(os.path.join(volta, 'camadas_cifrado'))
+        shutil.copytree(solto, os.path.join(volta, 'camadas_aberto'))
+        roda = lambda c, a: subprocess.run(['bash', '-eo', 'pipefail', '-c', c], env=a, capture_output=True).returncode          # noqa: E731
+        confere('camadas: a linha do workflow cifra', roda(cifra, amb) == 0)
+        cru = open(os.path.join(volta, 'camadas_cifrado', 'camadas.tar.enc'), 'rb').read()
+        confere('camadas: cifrado, nada se lê', cru.startswith(b'Salted__') and b'camadas' not in cru and b'MANIFESTO' not in cru)
+        confere('camadas: com outra senha não abre', roda(abre + ' && tar -tf "$RUNNER_TEMP/camadas.tar"', dict(amb, SENHA_CAMADAS='outra-senha-inventada-0123456')) != 0)
+        aberto = os.path.join(volta, 'camadas')
+        os.makedirs(aberto)
+        confere('camadas: com a senha certa volta', roda(abre + ' && tar -xf "$RUNNER_TEMP/camadas.tar" -C "$RUNNER_TEMP/camadas"', amb) == 0)
+        confere('camadas: o pacote certo passa', not erro(RO.confere_camadas, aberto), erro(RO.confere_camadas, aberto))
+        confere('camadas: sem o pacote, para', 'não chegou' in erro(RO.confere_camadas, None) and 'não chegou' in erro(RO.confere_camadas, pasta))
+        with open(os.path.join(aberto, RO.CAMADAS), 'w', encoding='utf-8') as f:
+            json.dump({'codigo_sha256': 'b' * 64}, f)
+        confere('camadas: feito com outro código, para antes da leitura', 'outro código' in erro(RO.confere_camadas, aberto))
+        shutil.copyfile(os.path.join(solto, RO.CAMADAS), os.path.join(aberto, RO.CAMADAS))
+        open(os.path.join(aberto, 'partes', 'camadas.pkl'), 'wb').write(b'mexido')
+        confere('camadas: arquivo mexido, para', 'SHA-256' in erro(RO.confere_camadas, aberto))
+        manifesto(aberto, linhas)
+        confere('camadas: com outra parte junto, para', 'outras partes' in erro(RO.confere_camadas, aberto))
+    finally:
+        for x in (pasta, solto, volta):
+            shutil.rmtree(x)
+
+
 def t_roda():
     """O caminho inteiro da rodada, com a leitura trocada por dados inventados e sem nada baixado."""
     leitura, extras = leitura_e_extras()
@@ -251,6 +304,12 @@ def t_roda():
         confere('rodada: as opções chegam ao programa', visto['regras'] == RO.regras_da_rodada() and visto['ex']['até'] == 'cadastro' and visto['ex']['arquivo_srtm']['caminho'] == srtm and visto['ex']['guardada']['guardados'], visto['ex'].keys())
         confere('rodada: o resumo diz a data final, o código e o pedido', res['pedido'] == ped and res['data_final'] == '2025-12-31' and res['numpy'] == np.__version__)
 
+        json.dump(dict(pedido(ida='normais', marcas={'arquivo': 'srtm.csv', 'ficha': 'f.json'}, camadas_da_rodada='9'), srtm=ped['srtm']), open(cam, 'w', encoding='utf-8'))
+        json.dump({}, open(os.path.join(repo, 'f.json'), 'w'))
+        visto.clear()
+        confere('rodada: pediu as camadas de antes e elas não vieram: para antes da leitura', 'não chegou' in erro(RO.roda, cam, repo, '/nada', pasta, 1) and not visto)
+        json.dump(ped, open(cam, 'w', encoding='utf-8'), ensure_ascii=False)
+
         def outra(*a, **k):
             return {'parou_em': 'P1-P6', 'paradas': ['OD-2: 3 pares'], 'quadros': {}}
         PG.rodar = outra
@@ -269,19 +328,21 @@ def t_workflow():
             'schedule' not in t and 'pull_request' not in t and 'branches: [validacoes-2]' in t)
     confere('fila: o robô só lê o repositório', 'contents: read' in t and 'write' not in t)
     confere('fila: a credencial só na 3ª ida, e apagada', t.count('secrets.EE_CREDENCIAL') == 1 and "ida == 'covariáveis'" in t and 'rm -f ~/.config/earthengine/credentials' in t)
+    confere('fila: a senha das camadas é conferida antes de baixar os dados, e o que sobe é só o arquivo cifrado', t.index('Conferir a senha das camadas') < t.index('Baixar os dados')
+            and 'path: ${{ runner.temp }}/camadas_cifrado/camadas.tar.enc' in t and 'path: ${{ runner.temp }}/camadas_aberto' not in t and t.count('secrets.SENHA_CAMADAS') == 3)
     confere('fila: opções numéricas fixas', all(x in t for x in ('OPENBLAS_NUM_THREADS', 'OPENBLAS_CORETYPE', 'NPY_DISABLE_CPU_FEATURES', 'numpy==', 'pandas==')))
     confere('fila: pedido ruim para antes de baixar', 'shell: bash' in t[t.index('id: pedido'):t.index('Baixar os dados')])
     cam = os.path.join(AQUI, '..', 'fase1_d39', 'PEDIDO.json')
     if os.path.exists(cam):
         with open(cam, encoding='utf-8') as f:
             p = json.load(f)
-        confere('o pedido que está no repositório tem todos os campos e o "pode"', set(p) == set(RO.CAMPOS) and p['pode'].strip(), p)
+        confere('o pedido que está no repositório tem todos os campos e o "pode"', set(p) - set(RO.CAMPOS_A_MAIS) == set(RO.CAMPOS) and p['pode'].strip(), p)
     else:
         confere('sem pedido no repositório: nada dispara', True)
 
 
 if __name__ == '__main__':
-    for t in (t_regras, t_paradas, t_pedido, t_insumos, t_entradas, t_publica, t_roda, t_workflow):
+    for t in (t_regras, t_paradas, t_pedido, t_insumos, t_entradas, t_publica, t_camadas, t_roda, t_workflow):
         try:
             t()
         except Exception as e:  # noqa: BLE001

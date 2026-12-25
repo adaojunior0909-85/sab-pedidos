@@ -257,6 +257,40 @@ def t_paradas():
                 t and t.get('duplicatas_entre_camadas'))
         confere('camadas: só as estações da camada A são alvos da cruzada, e a fonte é comparada',
                 t is not None and any(x['fonte'] == 'GHCN-Daily · B' and x['n'] > 0 for x in t['tabela']), t and t['tabela'][:2])
+        # [25/12/2026] a ida "normais" em duas partes: a de uma vez e a dividida dão o mesmo, e o teste que não serve não é refeito
+        import rodada_fase1_d39 as RO
+        uma, p1, p2, p3, pac = (tempfile.mkdtemp(prefix='fase1_') for _ in range(5))
+        try:
+            ru, _t = rodar(l2, dict(e4, até='normais'), rg, uma)
+            r1, _t = rodar(l2, dict(e4, até='camadas'), rg, p1)
+            confere('dividida, parte 1: para depois do teste, sem aplicar nem mostrar a decisão', r1['parou_em'] == 'camadas prontas' and
+                    len(r1['paradas']) == 1 and 'camadas' not in r1['quadros'] and not os.path.exists(os.path.join(p1, 'NORMAIS_CONTAGEM.csv')), r1)
+            RO.guarda_camadas(p1, pac)
+            RO.confere_camadas(pac)
+            PG.junta_manifestos(p2, [pac])
+            real_v, feitos = PG.V.fase1, []
+            PG.V.fase1 = lambda *a, **k: (feitos.append(1), real_v(*a, **k))[1]
+            try:
+                r2, _t = rodar(l2, dict(e4, até='normais', camadas_prontas=True), rg, p2)
+                confere('dividida, parte 2: não refaz o teste (só a P1-P6 roda)', len(feitos) == 1, len(feitos))
+                PG.junta_manifestos(p3, [pac])
+                l3 = dict(l2, séries=dict(l2['séries']))
+                l3['séries'][g] = l3['séries'][g]._replace(valor=l3['séries'][g].valor + 0.1)
+                feitos.clear()
+                r3, _t = rodar(l3, dict(e4, até='normais', camadas_prontas=True), rg, p3)
+            finally:
+                PG.V.fase1 = real_v
+            confere('dividida = de uma vez: a mesma parada, a mesma decisão e as mesmas contagens', r2['parou_em'] == ru['parou_em'] == 'normais'
+                    and r2['quadros']['camadas'] == ru['quadros']['camadas'] and
+                    all(open(os.path.join(uma, n), 'rb').read() == open(os.path.join(p2, n), 'rb').read()
+                        for n in ('NORMAIS_CONTAGEM.csv', 'CONTAGEM_SERIES.csv')), (ru['parou_em'], r2['parou_em'], r2['paradas']))
+            confere('dividida: com outra entrada, para e avisa, sem refazer nada', r3['parou_em'] == 'camadas' and
+                    r3['paradas'] == [PG.CAMADAS_QUE_NAO_SERVEM] and not feitos, r3)
+            r4, _t = rodar(leitura, dict(extras, até='camadas'), rg, p3)
+            confere('ida "camadas" sem teste para fazer: não dá por certa', r4['parou_em'] == 'camadas', r4)
+        finally:
+            for x in (uma, p1, p2, p3, pac):
+                shutil.rmtree(x)
         # variável da fonte que perde a série no tamanho mínimo: sai "nenhuma", sem parar as camadas (E2-A)
         l5 = dict(l2, séries=dict(l2['séries']))
         curta = l2['séries'][g]

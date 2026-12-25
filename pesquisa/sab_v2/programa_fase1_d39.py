@@ -54,8 +54,11 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
   ⚠ [23/12/2026, notas no roteiro] P7: a escolha dos candidatos da krigagem, do satélite e da anomalia é uma parte própria, usada pelos dois modos; com
     extras['parcela'], um trabalho faz só uma parte da P7, ou um pedaço dela por dobra (pedacos_d39), e a rodada junta os pedaços; com
     extras['até'] = 'normais', a rodada para depois do NORMAIS_CONTAGEM.csv [decidido pela recomendação (rever)];
-  ⚠ [24/12/2026] as três idas do nº 389: extras['até'] = 'cadastro' para depois do CADASTRO_PRECIPITACAO.csv e já diz o que faltaria na ida
+  ⚠ [24/12/2026] as idas do nº 389 (três; quatro com a divisão de 25/12/2026): extras['até'] = 'cadastro' para depois do CADASTRO_PRECIPITACAO.csv e já diz o que faltaria na ida
     seguinte (camada, coordenada e altitude); 'covariáveis' para depois de ler o ERA5-Land e o CHIRPS, antes da P7;
+  ⚠ [25/12/2026] a ida "normais" dividida em duas: extras['até'] = 'camadas' para depois do teste das camadas, antes de aplicar a decisão; a
+    seguinte traz a parte 'camadas' na pasta e extras['camadas_prontas'] = True: com a mesma chave (código e entradas) ela é usada; com outra,
+    a rodada para e avisa, sem refazer o teste;
   ⚠ [24/12/2026, nota no protocolo] a primeira rodada usa só dados de estação até a DATA_FINAL (31/12/2025): o rodar() tira os dias depois dela logo
     depois da leitura (recorta), antes do controle de qualidade; as repetidas do GHCN-Daily, a AI-1 e o cadastro já saíram da leitura, com todos os dias;
   ⚠ o "código" do manifesto é o SHA-256 dos módulos .py do D39 (sem os testes), no lugar do commit;
@@ -349,7 +352,8 @@ def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_autom
 # ------------------------------------------------------------------------------------------------ P1 a P8
 # o que é do programa e não vai para o encadeamento (a fonte do Earth Engine nem se guarda em arquivo)
 FORA_DAS_ENTRADAS = ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas', 'fonte_covariaveis',
-                     'pasta_listas_chirps', 'camada_no_teste', 'grade', 'quadro', 'arquivo_srtm', 'arquivo_marcas_chirps', 'até', 'parcela', 'comparação_SB1')
+                     'pasta_listas_chirps', 'camada_no_teste', 'grade', 'quadro', 'arquivo_srtm', 'arquivo_marcas_chirps', 'até', 'parcela', 'comparação_SB1',
+                     'camadas_prontas')
 
 
 def _covariaveis(fase, conc, regras, fonte, pasta):
@@ -396,6 +400,10 @@ def _covariaveis(fase, conc, regras, fonte, pasta):
     return cov, rel
 
 
+CAMADAS_QUE_NAO_SERVEM = ('camadas: o teste das camadas da ida anterior não serve nesta (o código ou alguma entrada mudou); ele não foi refeito, '
+                         'para a ida não estourar o tempo')
+
+
 def _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por_grupo):
     """[23/12/2026] O teste das camadas B e C antes da escolha do método: uma rodada até as dobras com as estações B e C
     marcadas 'não_é_vizinha' (E4-A) e as métricas do camadas_metricas_d39 com o método de referência (E1-A)."""
@@ -427,6 +435,9 @@ def _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por
                  duplicatas_entre_camadas=fase['etapas']['duplicatas']['entre_camadas'])      # DC-1
         TE.passo('gravar a parte no disco')
         return t
+    if extras.get('camadas_prontas'):                               # [25/12/2026] veio de uma ida anterior: não refaz calado
+        def roda():                                                                 # noqa: F811
+            return _Parada(CAMADAS_QUE_NAO_SERVEM)
     return parte(pasta, 'camadas', chave('camadas', entradas, regras, camada, clima), roda)
 
 
@@ -766,8 +777,8 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
         print(f'PARADA em {onde}: {motivo}', flush=True)
         return r
 
-    if extras.get('até') not in (None, 'cadastro', 'normais', 'covariáveis'):
-        return para('entradas', f"extras['até'] só aceita 'cadastro', 'normais' ou 'covariáveis' (veio {extras['até']!r})")
+    if extras.get('até') not in (None, 'cadastro', 'camadas', 'normais', 'covariáveis'):
+        return para('entradas', f"extras['até'] só aceita 'cadastro', 'camadas', 'normais' ou 'covariáveis' (veio {extras['até']!r})")
     if extras.get('pasta_listas_chirps') is not None and extras.get('listas_chirps') is None:          # LG-1
         try:
             listas, r['listas_chirps'] = LC.listas_do_chirps(extras['pasta_listas_chirps'])
@@ -813,12 +824,16 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
                 TE.parou()
         if isinstance(t, _Parada):
             return para('camadas', t.motivo)
+        if extras.get('até') == 'camadas':                          # [25/12/2026] a ida "camadas": antes de aplicar a decisão, que não sai no LOG nem no resumo
+            return para('camadas prontas', "a rodada para depois do teste das camadas (extras['até'] = 'camadas'); nada da P1-P6 foi calculado")
         extras = dict(extras, camadas=t)
         r['quadros']['camadas'] = t
         CM.grava_leitura(t['leitura_365_dias'], pasta)                  # [24/12/2026] item 11
         x = _camadas(leitura, extras, regras.get('estações_de_teste'))
     if isinstance(x, _Parada):
         return para('camadas', x.motivo)
+    if extras.get('até') == 'camadas':
+        return para('camadas', "extras['até'] = 'camadas' sem teste das camadas para fazer")
     leitura, pelas_camadas = x
     entradas = {k: leitura.get(k) for k in ('cadastro', 'séries', 'vento', 'janela_das_automáticas',
                                             'postos_da_ANA_do_INMET', 'insolação')}            # [23/12/2026] AI-1 e OQ-1
