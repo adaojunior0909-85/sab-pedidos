@@ -1,4 +1,6 @@
-# >>> SAB: ATENDIMENTO AUTOMÁTICO DOS PEDIDOS POR E-MAIL (rotina do GitHub Actions). Versão 2026.12.25 <<<
+# >>> SAB: ATENDIMENTO AUTOMÁTICO DOS PEDIDOS POR E-MAIL (rotina do GitHub Actions). Versão 2026.12.25b <<<
+# [2026.12.25b] ("pode" do responsável, 25/12/2026 11h04 de Brasília) a rotina reconhece o SAB_V2 pela propriedade `versao`
+#   ("V2.0") e não refaz nele as correções de solo, escoamento e pixels B nem o teto da transpiração. O SAB_V1 não muda.
 # [2026.12.25] (bloco autorizado pelo responsável em 25/12/2026, itens 6 e 2) só o texto da velocidade do vento a 2 m: aviso dos degraus
 #   de 1969 e 2006 no Sul (BR-DWGD) e que a tendência de 1961 a 2025 no Sul não é publicada. Nenhuma conta muda.
 # [2026.12.24] ("pode" do responsável, 25/12/2026 00h34 de Brasília) só textos do dicionário: precipitação, umidade relativa do ar,
@@ -91,7 +93,7 @@ import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 
-VERSAO_ROTINA = '2026.12.25'
+VERSAO_ROTINA = '2026.12.25b'
 VERSAO_PAINEL = '2026.10.4 (revisao 18h30 de 22/10/2026)'
 
 # ------------------------------------------------------------------ parâmetros
@@ -1110,8 +1112,10 @@ def colecao(geom, ini, fim):
     def preparar(img, com_b):
         im = ee.Image(ee.Algorithms.If(img.bandNames().contains('precipitation_mm'),
                                        img.select(BANDAS_ANTIGAS, BANDAS_SAB), img.select(BANDAS_SAB)))
-        alg = ee.String(ee.Algorithms.If(img.propertyNames().contains('versao_algoritmo'),
-                                         img.get('versao_algoritmo'), 'V1.0'))
+        ver = ee.String(ee.Algorithms.If(img.propertyNames().contains('versao'), img.get('versao'), 'definitiva'))
+        v2 = ver.slice(0, 2).equals('V2')   # [2026.12.25b] o SAB_V2 traz a versao em `versao` (VR-1), sem versao_algoritmo
+        alg = ee.String(ee.Algorithms.If(v2, ver, ee.Algorithms.If(
+            img.propertyNames().contains('versao_algoritmo'), img.get('versao_algoritmo'), 'V1.0')))
         c = ee.Image(corr_mes.get(img.date().get('month').subtract(1)))
         corrigidas = ee.Image.cat([
             im.select('runoff_sup_mm').multiply(c.select('c_rsup')).rename('runoff_sup_mm'),
@@ -1122,10 +1126,11 @@ def colecao(geom, ini, fim):
               .rename('soil_moisture_0_100cm_m3_m3')]).toFloat()
         im = ee.Image(ee.Algorithms.If(alg.equals('V1.0'), im.addBands(corrigidas, None, True), im))
         if com_b:                                           # [2026.11.03] antes do grampo, como no painel
-            im = corrigir_pixels_b(im)
+            im = ee.Image(ee.Algorithms.If(v2, im, corrigir_pixels_b(im)))   # o V2 ja nasce com a grade propria
         etp = im.select('et_potencial')
         etr = im.select('et_real').min(etp).rename('et_real')
-        tr = im.select('transpiracao_mm').min(etr).rename('transpiracao_mm')
+        tr = ee.Image(ee.Algorithms.If(v2, im.select('transpiracao_mm'),        # E-1: no V2 fica como gravada
+                                       im.select('transpiracao_mm').min(etr))).rename('transpiracao_mm')
         im = im.addBands(ee.Image.cat([etr, tr]), None, True)
         amp = im.select('tmax_C').subtract(im.select('tmin_C')).rename('amplitude_diaria').toFloat()
         dfc = etp.subtract(etr).max(0).rename('deficit_diario').toFloat()
