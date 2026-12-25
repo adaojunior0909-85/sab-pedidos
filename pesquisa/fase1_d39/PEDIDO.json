@@ -1,6 +1,6 @@
 {
- "ida": "camadas",
- "pode": "Toque do responsável em 25/12/2026, 20:29:44 UTC, na opção \"Sim, disparar a parte 1\" do cartão \"Disparar a parte 1 da ida (teste das camadas), uma vez só?\": \"Sai quando os testes do GitHub ficarem verdes. Até 340 min, sem Earth Engine. Se falhar, registro e te mostro, sem disparar outra.\" Não é o \"pode gravar\" do V2.",
+ "ida": "normais",
+ "pode": "Toque do responsável em 25/12/2026, 20:29:49 UTC, na opção \"Sim, logo depois da parte 1\" do cartão \"Disparar também a parte 2, se a parte 1 terminar bem?\": \"Uma vez só, até 340 min, sem Earth Engine. Você decide antes de ver a parte 1. Até ela acabar, o código do D39 não muda.\" Não é o \"pode gravar\" do V2.",
  "codigo_sha256": "3c017ec1fdfa512edbcc21717504143632ef2b5e379ec173b318314160050e51",
  "srtm": {
   "arquivo": "pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv",
@@ -10,5 +10,6 @@
   "arquivo": "pesquisa/resultados_d39/MARCAS_CHIRPS.csv",
   "ficha": "pesquisa/resultados_d39/MARCAS_CHIRPS.json"
  },
- "continua_da_rodada": null
+ "continua_da_rodada": null,
+ "camadas_da_rodada": "51845092509"
 }
