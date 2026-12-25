@@ -1,4 +1,6 @@
-# >>> SAB: ATENDIMENTO AUTOMÁTICO DOS PEDIDOS POR E-MAIL (rotina do GitHub Actions). Versão 2026.12.24 <<<
+# >>> SAB: ATENDIMENTO AUTOMÁTICO DOS PEDIDOS POR E-MAIL (rotina do GitHub Actions). Versão 2026.12.25 <<<
+# [2026.12.25] (bloco autorizado pelo responsável em 25/12/2026, itens 6 e 2) só o texto da velocidade do vento a 2 m: aviso dos degraus
+#   de 1969 e 2006 no Sul (BR-DWGD) e que a tendência de 1961 a 2025 no Sul não é publicada. Nenhuma conta muda.
 # [2026.12.24] ("pode" do responsável, 25/12/2026 00h34 de Brasília) só textos do dicionário: precipitação, umidade relativa do ar,
 #   velocidade do vento a 2 m, radiação solar e evapotranspiração de referência não dizem mais "V1.7" nem "correcao em teste";
 #   trazem o valor e a diferença de 2026 contra as estações. Nenhuma conta muda. O painel 2026.12.6 ainda tem os textos antigos.
@@ -89,7 +91,7 @@ import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 
-VERSAO_ROTINA = '2026.12.24'
+VERSAO_ROTINA = '2026.12.25'
 VERSAO_PAINEL = '2026.10.4 (revisao 18h30 de 22/10/2026)'
 
 # ------------------------------------------------------------------ parâmetros
@@ -348,7 +350,7 @@ DICIONARIO = [
      'Umidade relativa do ar. Nos dias provisorios, calculada das medias diarias de temperatura e ponto de orvalho do ERA5-Land e calibrada pelo BR-DWGD. VALIDACAO COM ESTACOES DO INMET (29/11/2026): o historico acompanha as estacoes automaticas tambem desde 2020 (sem degrau); bases de satelite e reanalise ficam 1 a 2 pontos mais secas desde 2020. Em 2026 (jan-out, so os meses validos de cada estacao), 72,4% no SAB e 73,9% em 293 estacoes automaticas do INMET (-1,5 ponto), dentro da tolerancia de 3 pontos; a maior diferenca e no Sul: 77,8% e 80,7% em 46 estacoes (-2,9 pontos).',
      '%'),
     ('Vento_ms',
-     'Velocidade media do vento a 2 metros de altura (convertida de 10 m pelo fator FAO-56). Dias Provisorio_ERA5 de 2026 (V1.9 em Versao_Algoritmo; a correcao do vento, so no Nordeste, entrou na V1.8), media de jan-out/2026 contra as estacoes convencionais do INMET: Nordeste 1,66 m/s no SAB e 1,62 m/s em 20 estacoes (+0,04 m/s; +2,4%); Norte 0,98 e 0,76 m/s em 17 estacoes (+0,21 m/s; +28,1%); Centro-Oeste 1,15 e 0,83 m/s em 8 estacoes (+0,32 m/s; +38,0%); Brasil 1,26 e 1,14 m/s em 61 estacoes (+0,13 m/s; +11,3%). Essas estacoes foram usadas na decisao de adotar a correcao: nao sao prova independente.',
+     'Velocidade media do vento a 2 metros de altura (convertida de 10 m pelo fator FAO-56). Dias Provisorio_ERA5 de 2026 (V1.9 em Versao_Algoritmo; a correcao do vento, so no Nordeste, entrou na V1.8), media de jan-out/2026 contra as estacoes convencionais do INMET: Nordeste 1,66 m/s no SAB e 1,62 m/s em 20 estacoes (+0,04 m/s; +2,4%); Norte 0,98 e 0,76 m/s em 17 estacoes (+0,21 m/s; +28,1%); Centro-Oeste 1,15 e 0,83 m/s em 8 estacoes (+0,32 m/s; +38,0%); Brasil 1,26 e 1,14 m/s em 61 estacoes (+0,13 m/s; +11,3%). Essas estacoes foram usadas na decisao de adotar a correcao: nao sao prova independente. No Sul, no historico (BR-DWGD), como o autor publica, ha degraus na serie em outubro de 1969 e em janeiro de 2006 que nao sao do clima: atencao a tendencias. O SAB nao publica a tendencia de 1961 a 2025 do vento no Sul que vem do BR-DWGD, nem a da evapotranspiracao de referencia que usa esse vento, por causa desses degraus. O valor diario continua.',
      'm/s'),
     ('Radiacao_Solar_MJ_m2',
      'Radiacao solar global incidente na superficie. Vazia nos dias em que o valor gravado fica abaixo de 3% da radiacao no topo da atmosfera, o que nao acontece de dia (ex.: 0); nesses dias a Evapotranspiracao_Potencial_mm e o Deficit_Hidrico_mm, calculados com essa radiacao, tambem saem vazios. Auditoria K26: cerca de 0,0001% dos pixel-dias de 1961 a 2025; em 2026, pixels do litoral em 04-20/03 e 23/09-08/10 (o ERA5-Land traz radiacao 0 nesses pontos) e alguns dias da previsao. Dias Provisorio_ERA5 de 2026 (V1.9 em Versao_Algoritmo), media de jan-out/2026 contra a radiacao estimada pelas horas de sol nas estacoes convencionais do INMET: Norte 18,5 MJ/m2 por dia no SAB e 17,6 em 9 estacoes (+0,9 MJ/m2; +5,0%); Brasil 18,3 e 18,1 em 49 estacoes (+0,2 MJ/m2; +1,2%). A correcao testada para a radiacao nao foi adotada.',
