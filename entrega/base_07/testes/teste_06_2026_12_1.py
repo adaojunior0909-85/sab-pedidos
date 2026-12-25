@@ -7,6 +7,7 @@
 #   4. a busca (rodada no Node) acha as cidades sem ligar para acento, maiúscula, hífen ou apóstrofo.
 # Rodar: python3 testes/teste_06_2026_12_1.py
 import difflib
+import hashlib
 import json
 import os
 import re
@@ -59,11 +60,23 @@ confere("neq(CFG.gaul.mun, 'Waterbody')" in novo and "neq(GAUL_MUN, 'Waterbody')
     os.path.join('automacao_email', 'sab_pedidos', 'sab_pedido.py')), "a feição 'Waterbody' fica de fora nos dois")
 
 # 3. textos do dicionário
-rot = {v: d for v, d, u in sp.DICIONARIO}
-for v in ['Precipitacao_mm', 'Umidade_Relativa_Porc', 'Vento_ms', 'Radiacao_Solar_MJ_m2', 'Evapotranspiracao_Potencial_mm',
-          'Estado e Municipio']:
+# [nº 449] A rotina do e-mail mudou depois deste painel. A conferência texto a texto é com a que valia para ele, a 2026.12.01
+# (commit 420c1480 da main): SHA-256 de cada descrição dela.
+DA_EPOCA = {'Precipitacao_mm':
+        'ea9c16a8923c84f2959c369db7ac2ae434c3ff939f68a1bf35941b7e4e20f387',
+    'Umidade_Relativa_Porc':
+        '2f272830be2999a414f7ef2e404903b945d6000d4e3454841d421e8142d77e65',
+    'Vento_ms':
+        '668940e7a96775f834c64c7a8ac54374291ea0eccb4e8576f1e9516f5c650624',
+    'Radiacao_Solar_MJ_m2':
+        '68f12feb8028ddf3be15f8b5277bfb4a7013edee67319515c1ae46bc509de98f',
+    'Evapotranspiracao_Potencial_mm':
+        'a6c4f0be1074e4dda71de94966b7029c3cf561705aecdab3ee055bda1ecd6cce',
+    'Estado e Municipio':
+        '62d6c9a9a009fb14861b750e982e4e1a255f421183cec6101ae40a4b9018e946'}
+for v in DA_EPOCA:
     m = re.findall(r"ee\.Feature\(null, \{'Variavel': '" + re.escape(v) + r"', 'Descricao': '([^']*)'", novo)
-    confere(len(m) == 1 and m[0] == rot[v], f'{v}: texto idêntico ao da rotina')
+    confere(len(m) == 1 and hashlib.sha256(m[0].encode()).hexdigest() == DA_EPOCA[v], f'{v}: texto idêntico ao da rotina 2026.12.01')
 
 # 4. a busca, rodada no Node com as funções do próprio painel
 ini = novo.index('function removerAcentos(')

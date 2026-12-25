@@ -64,6 +64,7 @@
   - o caminho das listas do CHIRPS na `pesquisa/colab/celula_marcas_vz1.py` (aponta para `listas/`, e elas estão em `listas/v2.0`); [nota de 25/12/2026, nº 440: corrigido para `listas/v2.0`.]
   - o `git push` das rotinas da main que termina sem erro mesmo quando as quatro tentativas falham (`rotina_previsao`, `rotina_roni`, `rotina_k26`, `rotina_gravacao` e `piloto_temperatura`; o `municipios`, que não é agendado, tem o mesmo trecho); [nota de 25/12/2026, nº 443: corrigido nas 6 (com o `municipios`) num PR para a main, que ele junta.]
   - as 5 falhas dos testes do pacote de entrega (`teste_06_2026_11_4`, `teste_06_2026_12_1`, `teste_k16`, `fumaca_k16_parte_p` e `teste_k17`), contadas na auditoria, com os outros 59 de 64 passando. O `teste_k17` falhou na auditoria e passou na revisão do nº 431: a causa muda com o ambiente e com a pasta em que se roda; conferir antes de corrigir.
+  - **Nota de 25/12/2026 (nº 449):** `teste_06_2026_11_4`, `teste_06_2026_12_1` e `fumaca_k16_parte_p` corrigidos (defeito do teste). O `teste_k16` continua falhando num caso (a K16 embute uma rotina antiga) e fica até a tarefa `k16`.
 - Leituras declaradas nas notas dos nº 396 a 417 e marcadas "para rever" seguem valendo como estão até ele dizer o contrário.
 
 **Datas:**

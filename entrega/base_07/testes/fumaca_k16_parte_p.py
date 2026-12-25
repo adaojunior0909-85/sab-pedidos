@@ -116,7 +116,8 @@ confere(open(os.path.join(DRIVE, ns['PASTA_PAINEL'], 'A3', 'Mensal_Pato_Branco_2
 confere(ns['casos_sem_painel'](DRIVE) == [], 'depois da parte P, nenhum caso sem CSV do painel')
 log = open(ns['LOG'], encoding='utf-8').read()
 confere('TOKEN_FALSO' not in log, 'o token não aparece no LOG')
-confere(ns['VERSAO_PAINEL_JS'] == '2026.12.1', 'versão do painel embutido lida: ' + ns['VERSAO_PAINEL_JS'])
+confere(ns['VERSAO_PAINEL_JS'] == '2026.12.3',       # [nº 449] a K16 embute o painel 2026.12.3
+        'versão do painel embutido lida: ' + ns['VERSAO_PAINEL_JS'])
 shutil.rmtree(BASE, ignore_errors=True)
 shutil.rmtree(DRIVE, ignore_errors=True)
 print('\n' + (f'{falhas} FALHA(S)' if falhas else 'FUMAÇA PARTE P OK'))
