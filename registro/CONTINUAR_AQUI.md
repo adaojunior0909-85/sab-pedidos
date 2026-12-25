@@ -18,6 +18,8 @@
 | Codigo.gs 2026.12.24, colado no Apps Script; o formulário não mudou | feito por ele |
 | Cemaden: os 7 ZIPs e as 5 listas de sensores conferidos | `registro/FONTES_E_DOWNLOADS.md`, §8 |
 
+**Nota de 25/12/2026 (nº 446):** os 9 módulos do controle de qualidade valem com o hash do nº 436 (o `qc_d39.py` mudou no nº 435 com a autorização dele; a linha do nº 401 acima fica superada nesse ponto). A nova ida "normais" do nº 437 falhou em 25/12 às 08h25 (máquina do GitHub perdida, sem LOG e sem arquivo; causa não confirmada).
+
 **Falta, na ordem, até o "pode gravar" do V2.** Cada linha que usa dado real, a fila, o Earth Engine ou grava pede "pode" próprio dele.
 
 | # | O quê | De quem |

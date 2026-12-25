@@ -888,6 +888,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 443: rotinas da main acusam erro quando o git push falha 4 vezes (PR para a main) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 444: RASCUNHO das licenças das fontes de estações, sem decisão |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | decisão | nº 445: tendência do vento no Sul não é publicada |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 446: falha da ida do nº 437 registrada; nota na lista única sobre os 9 módulos |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1338,6 +1339,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 443 | 25/12/2026 09h40 | o mesmo bloco da linha 439, item 7 | rotinas da main acusam erro quando o git push falha 4 vezes (PR para a main) | `registro/CONTINUAR_AQUI.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 444 | 25/12/2026 09h40 | o mesmo bloco da linha 439, item 8 | RASCUNHO das licenças das fontes de estações, sem decisão | `pesquisa/resultados_d39/RASCUNHO_LICENCAS.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 445 | 25/12/2026 09h51 | "Sim" (25/12, 12:51:22 UTC), sobre o item 2 do bloco da linha 439 | tendência do vento no Sul não é publicada | `sab_pedido.py`, `testes/teste_sab_pedido.py`, `entrega/base_07/06_painel_sab_2026_12_7_PRONTO.js`, `entrega/base_07/testes/teste_06_2026_12_7.py`, `pesquisa/PROTOCOLO_COMPARACAO_V1_V2.md`, `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
+| 446 | 25/12/2026 10h32 | "Pode fazer os itens abaixo, na ordem, como exceção minha à regra de um "pode" por ação. Vale só para estes itens, uma vez. Uma conversa só faz tudo; a outra não grava nada até o fim. Os itens 4 a 10 não esperam mais o resultado da ida (mudo a condição do bloco de 14 itens)." Item 1: "Registrar que a ida do nº 437 falhou, sem LOG e sem arquivo, com causa não confirmada, e pôr nota na lista única: os 9 módulos valem com o hash do nº 436." | falha da ida registrada e nota na lista única | `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md`, `registro/CONTINUAR_AQUI.md` |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
