@@ -901,6 +901,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código, protocolo e registro | nº 456: as 16 bandas do SAB_V2 saem vazias fora da máscara do Brasil |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código e registro | nº 457: código da comparação SAB_V1 × SAB_V2 (não rodou com dado real) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | rascunho e registro | nº 458: rascunho, sem decisão: cinco pontos da Emenda 1 do D40 e texto da Versao_Algoritmo |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 459: o banco das covariáveis de 2025 falhou (pedido grande demais ao Earth Engine); não disparado de novo |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1364,6 +1365,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 456 | 25/12/2026 12h10 | o mesmo bloco da linha 446, item 7: "As 16 bandas do V2 saem vazias fora da máscara do Brasil do D39 (já escolhido por mim no bloco de 14 itens)." E o toque dele, em 25/12/2026, 15:10:19 UTC (12h10 de Brasília), na opção "Sim, o recomendado" do cartão "Gravar os itens 7, 9 e 12 e usar o SAB_V1 na aridez?" | montagem exige a máscara; nota no D38 | `pesquisa/sab_v2/montagem_v2.py`, `agua_solo_v2.py`, três testes, `pesquisa/PROTOCOLO_D38_TRATAMENTOS.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 457 | 25/12/2026 12h10 | o mesmo bloco da linha 446, item 9: "Só o código da comparação V1 x V2 (10a), como no nº 438 e na nota do nº 445." E o toque dele, em 25/12/2026, 15:10:19 UTC (12h10 de Brasília), na opção "Sim, o recomendado" do cartão "Gravar os itens 7, 9 e 12 e usar o SAB_V1 na aridez?" | módulo e teste novos, só com dados inventados | `pesquisa/sab_v2/comparacao_v1_v2_d39.py`, `teste_comparacao_v1_v2_d39.py`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 458 | 25/12/2026 12h10 | o mesmo bloco da linha 446, item 12: "Só rascunho, sem decidir: as opções dos cinco pontos da Emenda 1 do D40 e o texto novo da Versao_Algoritmo." E o toque dele, em 25/12/2026, 15:10:19 UTC (12h10 de Brasília), na opção "Sim, o recomendado" do cartão "Gravar os itens 7, 9 e 12 e usar o SAB_V1 na aridez?" | rascunho das opções; nada decidido | `pesquisa/resultados_sab_v2/RASCUNHO_D40_E_VERSAO_2026-12-25.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
+| 459 | 25/12/2026 12h10 | o mesmo bloco da linha 446, item 11: "Se passar do tempo ou der erro, parar e me mostrar, sem disparar de novo." | falha registrada; nada redisparado | `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
