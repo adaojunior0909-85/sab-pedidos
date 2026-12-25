@@ -220,7 +220,7 @@ confere(not any(s in d for d in textos.values() for s in ('em teste', 'gravados 
 for var, trechos in {
         'Precipitacao_mm': ('123,6 mm no SAB e 124,4 mm', '-0,8 mm; -0,6%', '+17,2 mm; +12,8%'),
         'Umidade_Relativa_Porc': ('72,4% no SAB e 73,9%', '-1,5 ponto'),
-        'Vento_ms': ('1,66 m/s no SAB e 1,62 m/s', '+0,04 m/s; +2,4%'),
+        'Vento_ms': ('1,66 m/s no SAB e 1,62 m/s', '+0,04 m/s; +2,4%', 'outubro de 1969', 'janeiro de 2006'),
         'Radiacao_Solar_MJ_m2': ('18,5 MJ/m2 por dia no SAB e 17,6', '+0,9 MJ/m2; +5,0%', 'nao foi adotada'),
         'Evapotranspiracao_Potencial_mm': ('4,75 mm por dia no SAB e 4,50', '+0,25 mm; +5,5%')}.items():
     confere(all(x in textos[var] for x in trechos) and textos[var].isascii(),
