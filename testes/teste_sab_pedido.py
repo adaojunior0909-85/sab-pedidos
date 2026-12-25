@@ -223,6 +223,8 @@ for var, trechos in {
         'Vento_ms': ('1,66 m/s no SAB e 1,62 m/s', '+0,04 m/s; +2,4%', 'outubro de 1969', 'janeiro de 2006'),
         'Radiacao_Solar_MJ_m2': ('18,5 MJ/m2 por dia no SAB e 17,6', '+0,9 MJ/m2; +5,0%', 'nao foi adotada'),
         'Evapotranspiracao_Potencial_mm': ('4,75 mm por dia no SAB e 4,50', '+0,25 mm; +5,5%')}.items():
+    if var == 'Vento_ms':
+        confere('nao publica a tendencia de 1961 a 2025 do vento no Sul' in textos[var] and 'O valor diario continua' in textos[var], 'Vento_ms: diz que a tendencia do Sul nao e publicada, e o motivo')
     confere(all(x in textos[var] for x in trechos) and textos[var].isascii(),
             f'2026.12.24: {var} traz o valor, a diferença e só ASCII')
 
