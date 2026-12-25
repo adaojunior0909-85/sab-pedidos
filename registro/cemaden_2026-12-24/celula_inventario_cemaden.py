@@ -5,7 +5,7 @@ import collections, glob, hashlib, os, zipfile
 
 PASTA = None                 # None: procura sozinho a pasta CEMADEN no Drive
 SAIDA = '/content/drive/MyDrive/INVENTARIO_CEMADEN_2.txt'
-JA_FEITO = ('10de049f74d141678b20d19216c56e31',)            # requisição 222822, inventariada em 23/12/2026
+JA_FEITO = ('10de04',)            # requisição 222822, inventariada em 23/12/2026
 CAMPOS = ['codestacao', 'datahora', 'id_sensor', 'uf']
 
 

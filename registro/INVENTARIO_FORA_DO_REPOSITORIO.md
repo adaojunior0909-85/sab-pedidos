@@ -106,7 +106,7 @@ Pedido do responsável (24/12/2026, 20:02:49 UTC, 17h02 de Brasília): "Salve tu
 | `registro/cemaden_2026-12-24/INVENTARIO_CEMADEN_2.txt` | `1da1a1025a98…` |
 | `registro/cemaden_2026-12-24/INVENTARIO_CEMADEN_GEO.txt` | `bd52ece6c2da…` |
 | `registro/cemaden_2026-12-24/conferir_cemaden.txt` | `12f55a49fb73…` |
-| `registro/cemaden_2026-12-24/celula_inventario_cemaden.py` | `40abcce0eff4…` |
+| `registro/cemaden_2026-12-24/celula_inventario_cemaden.py` | `9d1865488c7e…` (nº 433: a l.8 ficou com 6 caracteres; antes, `40abcce0eff4…`) |
 | `pesquisa/resultados_d39/estudo_k/Estudo_k_mes_errado_por_10_2026-12-24.md` | `6028ed8f4f5c…` |
 | `pesquisa/resultados_d39/estudo_k/monta.py` | `d0be1cd43e76…` |
 | `pesquisa/resultados_d39/estudo_k/sim.py` | `77abdb69a351…` |
