@@ -10,6 +10,8 @@ Leituras declaradas (⚠):
   ⚠ o ponto é a coordenada, e não o código: a estação do programa tem de estar no banco com a mesma latitude e longitude; se faltar alguma, para;
   ⚠ precipitação: os pontos do CADASTRO_PRECIPITACAO.csv; ar: os do INMET (as variáveis do ar) e do GHCN-Daily (temperaturas), da admissão do sorteio;
     nos dois casos entra também a coordenada do outro arquivo, porque a admissão traz a antiga da 83490 e da 83615 (LAT-4 e LON-1); as ilhas fora da grade não entram, porque fariam a área lida crescer sem uso;
+  ⚠ [25/12/2026] a automática do INMET C891 não entra: fica na Antártida (latitude −84), a mais de 50 km da divisa, e o D39 (§2b.2 item 1; l.962) já a tira pela
+    coordenada. Com ela a área lida tinha de ser maior (causa provável do pedido acima do limite, não vista no Earth Engine). A rodada não a pede;
   ⚠ a área lida é a de todos os pontos, e não a das estações da rodada: a última casa do valor pode mudar (menos de 1e-9 nos testes).
   ⚠ `confere_banco` olha, antes de tudo, se os anos estão lá e se foram lidos com estes pontos, este leitor, esta data final e este raio.
 Uso: banco_covariaveis_d39.py confere PEDIDO | repetidos PEDIDO PASTA_ANTERIOR | le ANO_INICIAL ANO_FINAL PASTA | junta PASTA PASTAS_DOS_BLOCOS...
@@ -30,6 +32,9 @@ CADASTRO = os.path.join(AQUI, '..', 'resultados_d39', 'CADASTRO_PRECIPITACAO.csv
 SHA_CADASTRO = '25a7e871c2cfd00b2a422c4c1170f805917daac31b1ca43645b8209ac0b3b2b8'
 
 
+FORA_PELA_COORDENADA = {('INMET automática', 'C891')}                  # [25/12/2026] Antártida, latitude −84 (D39 l.962)
+
+
 def nome(lat, lon):
     return f'{float(lat)!r}|{float(lon)!r}'
 
@@ -41,7 +46,8 @@ def pontos(cadastro, admissao, ilhas):
     do_cadastro = [x for x in cadastro if x['rede'].startswith('INMET')]              # [25/12/2026] com a LAT-4 e a LON-1
 
     def de(linhas):
-        q = {(float(x['latitude']), float(x['longitude'])) for x in linhas if str(x['estação']) not in fora}
+        q = {(float(x['latitude']), float(x['longitude'])) for x in linhas
+             if str(x['estação']) not in fora and (x['rede'], str(x['estação'])) not in FORA_PELA_COORDENADA}
         return [(nome(a, b), a, b) for a, b in sorted(q)]
     chuva = list(cadastro) + [corrigida[k] for k in ((x['rede'], x['estação']) for x in cadastro) if k in corrigida]
     inmet = [x for x in admissao if x['rede'].startswith('INMET')] + do_cadastro

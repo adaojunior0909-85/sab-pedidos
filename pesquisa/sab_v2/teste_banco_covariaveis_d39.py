@@ -49,6 +49,13 @@ def main():
     confere('pontos: GHCN só nas temperaturas; ANA não entra no ar', [x[1] for x in q[TX]] == [-15.0, -12.5, -12.37] and [x[1] for x in q[RS]] == [-12.5, -12.37], q)
     f = B.pontos_fixados()
     confere('pontos reais: sem ilha a leste de -34,7', all(x[2] < -34.7 for ps in f.values() for x in ps))
+    # [25/12/2026] a C891 (Antártida, latitude −84; o D39 l.962 já a tira pela coordenada) sai dos pontos: ela aumentava a área lida
+    confere('pontos reais: a C891 não entra, e nenhum ponto fica abaixo de −35 de latitude', all(x[1] > -35 for ps in f.values() for x in ps),
+            sorted({x for ps in f.values() for x in ps if x[1] <= -35}))
+    def linha(rede, est, lat):                                                                                          # noqa: E306
+        return {'rede': rede, 'estação': est, 'latitude': lat, 'longitude': '-50.0'}
+    q891 = B.pontos([], [linha('INMET automática', 'C891', '-84.0'), linha('INMET automática', 'A001', '-15.8'), linha('GHCN-Daily', 'C891', '-10.0')], [])
+    confere('pontos: sai só a C891 do INMET', [x[1] for x in q891[RS]] == [-15.8] and [x[1] for x in q891[TX]] == [-15.8, -10.0], q891)
     import leitura_d39 as REF
     vale = [x['vale'] for x in REF.regras_leitura()['coordenadas_corrigidas']] if hasattr(REF, 'regras_leitura') else [
         {'latitude': -20.45, 'longitude': -52.8833}, {'latitude': -18.0167, 'longitude': -41.70}]
