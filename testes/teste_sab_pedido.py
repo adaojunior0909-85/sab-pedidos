@@ -213,6 +213,19 @@ confere(len(sp.DICIONARIO) == 36 and sp.DICIONARIO[0][0] == 'Tipo_Dado' and
 confere(all(',' not in u for _, _, u in sp.DICIONARIO) and 'UTF-8' in dict((v, d) for v, d, _ in sp.DICIONARIO)[
     '(formato dos numeros)'], 'dicionário explica a importação no Excel (UTF-8, não detectar tipos)')
 
+print('[2026.12.24: textos do dicionário sobre os dias de 2026]')
+textos = {v: d for v, d, _ in sp.DICIONARIO}
+confere(not any(s in d for d in textos.values() for s in ('em teste', 'gravados pela V1.7', '(V1.7)')),
+        '2026.12.24: nenhum texto diz "em teste" nem que os dias de 2026 são da V1.7')
+for var, trechos in {
+        'Precipitacao_mm': ('123,6 mm no SAB e 124,4 mm', '-0,8 mm; -0,6%', '+17,2 mm; +12,8%'),
+        'Umidade_Relativa_Porc': ('72,4% no SAB e 73,9%', '-1,5 ponto'),
+        'Vento_ms': ('1,66 m/s no SAB e 1,62 m/s', '+0,04 m/s; +2,4%'),
+        'Radiacao_Solar_MJ_m2': ('18,5 MJ/m2 por dia no SAB e 17,6', '+0,9 MJ/m2; +5,0%', 'nao foi adotada'),
+        'Evapotranspiracao_Potencial_mm': ('4,75 mm por dia no SAB e 4,50', '+0,25 mm; +5,5%')}.items():
+    confere(all(x in textos[var] for x in trechos) and textos[var].isascii(),
+            f'2026.12.24: {var} traz o valor, a diferença e só ASCII')
+
 print('[plano de arquivos]')
 ano = [date(2025, 1, 1) + timedelta(days=i) for i in range(365)]
 a = sp.planejar('D', [('Paraná', 1889)], ano)

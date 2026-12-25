@@ -1,4 +1,7 @@
-# >>> SAB: ATENDIMENTO AUTOMÁTICO DOS PEDIDOS POR E-MAIL (rotina do GitHub Actions). Versão 2026.12.06 <<<
+# >>> SAB: ATENDIMENTO AUTOMÁTICO DOS PEDIDOS POR E-MAIL (rotina do GitHub Actions). Versão 2026.12.24 <<<
+# [2026.12.24] ("pode" do responsável, 25/12/2026 00h34 de Brasília) só textos do dicionário: precipitação, umidade relativa do ar,
+#   velocidade do vento a 2 m, radiação solar e evapotranspiração de referência não dizem mais "V1.7" nem "correcao em teste";
+#   trazem o valor e a diferença de 2026 contra as estações. Nenhuma conta muda. O painel 2026.12.6 ainda tem os textos antigos.
 # [2026.12.06] (decisão do responsável, 06/12/2026 ~15h50) sai a coluna antiga Chuva_Efetiva_mm (fica só
 #   Precipitacao_Efetiva_mm, e o dicionário avisa o nome antigo) e sai a coluna Janela_Chuva_UTC do CSV diário (a janela de
 #   acumulo de cada dia fica só documentada no GitHub: entrega/JANELA_DA_PRECIPITACAO.md). Nenhuma conta muda. O painel
@@ -86,7 +89,7 @@ import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 
-VERSAO_ROTINA = '2026.12.06'
+VERSAO_ROTINA = '2026.12.24'
 VERSAO_PAINEL = '2026.10.4 (revisao 18h30 de 22/10/2026)'
 
 # ------------------------------------------------------------------ parâmetros
@@ -312,7 +315,7 @@ DICIONARIO = [
      'CSV diario. Classe do pixel na mascara de qualidade: A = SAB igual ao BR-DWGD; B = lagoas e estuarios onde o motor V1.0 descartou o BR-DWGD (desde o painel 2026.11.1 os dias de 1961 a 2025 saem com o BR-DWGD em precipitacao, temperaturas, UR, VPD, ETo, radiacao e vento, corrigidos na leitura); C = sem BR-DWGD, preenchido com ERA5, centro do pixel no Brasil (desde 2026.11.1 a radiacao dos dias de 1961 a 2025 e limitada a de ceu claro, FAO-56). Com a mascara, os pixels sem BR-DWGD com centro fora do Brasil (borda) ficam fora do CSV. Vazia se o pixel nao tem classe ou se a mascara ainda nao existe.',
      '-'),
     ('Precipitacao_mm',
-     'Volume total de precipitacao no periodo. VALIDACAO COM PLUVIOMETROS (29/11/2026): de 1961 a 2025 a precipitacao e a do BR-DWGD, interpolada de pluviometros; 1.279 pluviometros da ANA com serie estavel confirmam o BR-DWGD tambem em 2020-2024 (diferenca de -0,6%). Desde 2020, produtos de satelite e reanalise (CHIRPS, IMERG, PERSIANN, ERA5-Land, TerraClimate) ficam de 7% a 11% abaixo desses pluviometros: em comparacoes com essas bases a partir de 2020 o SAB sai mais chuvoso por esse motivo, nao por erro do SAB. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: precipitacao abaixo dos pluviometros da ANA (cerca de -5% no Brasil, -16% no Nordeste e -12% no Centro-Oeste; 1.964 pluviometros, jan-ago/2026); a correcao esta em teste e, quando gravada, aparece em Versao_Algoritmo.',
+     'Volume total de precipitacao no periodo. VALIDACAO COM PLUVIOMETROS (29/11/2026): de 1961 a 2025 a precipitacao e a do BR-DWGD, interpolada de pluviometros; 1.279 pluviometros da ANA com serie estavel confirmam o BR-DWGD tambem em 2020-2024 (diferenca de -0,6%). Desde 2020, produtos de satelite e reanalise (CHIRPS, IMERG, PERSIANN, ERA5-Land, TerraClimate) ficam de 7% a 11% abaixo desses pluviometros: em comparacoes com essas bases a partir de 2020 o SAB sai mais chuvoso por esse motivo, nao por erro do SAB. Dias Provisorio_ERA5 de 2026 (V1.9 em Versao_Algoritmo; a correcao da precipitacao entrou na V1.8, no Nordeste, no Centro-Oeste e no Sul), media mensal de jan-out/2026 (so os meses completos de cada estacao) contra 452 estacoes automaticas do INMET: Brasil 123,6 mm no SAB e 124,4 mm nas estacoes (-0,8 mm; -0,6%); Norte 165,2 e 172,4 (-7,2 mm; -4,2%); Nordeste 87,6 e 88,8 (-1,2 mm; -1,3%); Centro-Oeste 100,5 e 105,5 (-5,0 mm; -4,7%); Sudeste 119,8 e 127,0 (-7,2 mm; -5,7%); Sul 150,8 e 133,6 (+17,2 mm; +12,8%). Contra 60 estacoes convencionais do INMET: Brasil 124,4 e 133,8 mm (-9,5 mm; -7,1%). Contra 45 estacoes telemetricas da ANA no Sul: 177,2 e 167,6 mm (+9,5 mm; +5,7%). Essas redes foram usadas na decisao de manter a correcao: nao sao prova independente.',
      'mm'),
     ('(formato dos numeros)',
      'CSV em UTF-8, separado por virgula, com PONTO decimal (ex.: 18.40); celula vazia = sem dado. No Excel em portugues, NAO abra com duplo clique: Dados > Obter Dados > De Texto/CSV; Origem do arquivo 65001: Unicode (UTF-8); Delimitador Virgula; Deteccao de tipo de dados: Nao detectar tipos de dados; Transformar Dados; selecione as colunas numericas > botao direito > Alterar Tipo > Usando a Localidade > Numero Decimal, Ingles (Estados Unidos); Fechar e Carregar. Ou peca o formato Excel (.xlsx), que ja vem com os numeros prontos.',
@@ -342,16 +345,16 @@ DICIONARIO = [
      'Temperatura de superficie (skin temperature do ERA5-Land): temperatura teorica que fecha o balanco de energia da superficie. Nao e medida direta da folha. Vazia nos dias de previsao GFS.',
      'Celsius (C)'),
     ('Umidade_Relativa_Porc',
-     'Umidade relativa do ar. Nos dias provisorios, calculada das medias diarias de temperatura e ponto de orvalho do ERA5-Land e calibrada pelo BR-DWGD. VALIDACAO COM ESTACOES DO INMET (29/11/2026): o historico acompanha as estacoes automaticas tambem desde 2020 (sem degrau); bases de satelite e reanalise ficam 1 a 2 pontos mais secas desde 2020. Em 2026 (V1.7), cerca de 1,5 ponto abaixo das estacoes, dentro da tolerancia.',
+     'Umidade relativa do ar. Nos dias provisorios, calculada das medias diarias de temperatura e ponto de orvalho do ERA5-Land e calibrada pelo BR-DWGD. VALIDACAO COM ESTACOES DO INMET (29/11/2026): o historico acompanha as estacoes automaticas tambem desde 2020 (sem degrau); bases de satelite e reanalise ficam 1 a 2 pontos mais secas desde 2020. Em 2026 (jan-out, so os meses validos de cada estacao), 72,4% no SAB e 73,9% em 293 estacoes automaticas do INMET (-1,5 ponto), dentro da tolerancia de 3 pontos; a maior diferenca e no Sul: 77,8% e 80,7% em 46 estacoes (-2,9 pontos).',
      '%'),
     ('Vento_ms',
-     'Velocidade media do vento a 2 metros de altura (convertida de 10 m pelo fator FAO-56). Dias Provisorio_ERA5 de 2026 gravados pela V1.7: no Nordeste, cerca de 23% acima das estacoes do INMET (correcao em teste).',
+     'Velocidade media do vento a 2 metros de altura (convertida de 10 m pelo fator FAO-56). Dias Provisorio_ERA5 de 2026 (V1.9 em Versao_Algoritmo; a correcao do vento, so no Nordeste, entrou na V1.8), media de jan-out/2026 contra as estacoes convencionais do INMET: Nordeste 1,66 m/s no SAB e 1,62 m/s em 20 estacoes (+0,04 m/s; +2,4%); Norte 0,98 e 0,76 m/s em 17 estacoes (+0,21 m/s; +28,1%); Centro-Oeste 1,15 e 0,83 m/s em 8 estacoes (+0,32 m/s; +38,0%); Brasil 1,26 e 1,14 m/s em 61 estacoes (+0,13 m/s; +11,3%). Essas estacoes foram usadas na decisao de adotar a correcao: nao sao prova independente.',
      'm/s'),
     ('Radiacao_Solar_MJ_m2',
-     'Radiacao solar global incidente na superficie. Vazia nos dias em que o valor gravado fica abaixo de 3% da radiacao no topo da atmosfera, o que nao acontece de dia (ex.: 0); nesses dias a Evapotranspiracao_Potencial_mm e o Deficit_Hidrico_mm, calculados com essa radiacao, tambem saem vazios. Auditoria K26: cerca de 0,0001% dos pixel-dias de 1961 a 2025; em 2026, pixels do litoral em 04-20/03 e 23/09-08/10 (o ERA5-Land traz radiacao 0 nesses pontos) e alguns dias da previsao. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: no Norte, cerca de 6% acima das estacoes do INMET (correcao em teste).',
+     'Radiacao solar global incidente na superficie. Vazia nos dias em que o valor gravado fica abaixo de 3% da radiacao no topo da atmosfera, o que nao acontece de dia (ex.: 0); nesses dias a Evapotranspiracao_Potencial_mm e o Deficit_Hidrico_mm, calculados com essa radiacao, tambem saem vazios. Auditoria K26: cerca de 0,0001% dos pixel-dias de 1961 a 2025; em 2026, pixels do litoral em 04-20/03 e 23/09-08/10 (o ERA5-Land traz radiacao 0 nesses pontos) e alguns dias da previsao. Dias Provisorio_ERA5 de 2026 (V1.9 em Versao_Algoritmo), media de jan-out/2026 contra a radiacao estimada pelas horas de sol nas estacoes convencionais do INMET: Norte 18,5 MJ/m2 por dia no SAB e 17,6 em 9 estacoes (+0,9 MJ/m2; +5,0%); Brasil 18,3 e 18,1 em 49 estacoes (+0,2 MJ/m2; +1,2%). A correcao testada para a radiacao nao foi adotada.',
      'MJ/m2'),
     ('Evapotranspiracao_Potencial_mm',
-     'Evapotranspiracao de Referencia FAO-56 Penman-Monteith (demanda da atmosfera). No historico vem do BR-DWGD; nos dias provisorios e na previsao e calculada com a meteorologia calibrada. Dias Provisorio_ERA5 de 2026 gravados pela V1.7: cerca de 5% a 9% acima da calculada com as estacoes do INMET no Norte e no Nordeste, por causa da radiacao e do vento (correcao em teste).',
+     'Evapotranspiracao de Referencia FAO-56 Penman-Monteith (demanda da atmosfera). No historico vem do BR-DWGD; nos dias provisorios e na previsao e calculada com a meteorologia calibrada. Dias Provisorio_ERA5 de 2026 (V1.9 em Versao_Algoritmo; refeita na V1.8 com o vento corrigido no Nordeste), media de jan-out/2026 contra a calculada com as estacoes convencionais do INMET (radiacao estimada pelas horas de sol): Nordeste 4,75 mm por dia no SAB e 4,50 em 10 estacoes (+0,25 mm; +5,5%); Norte 4,29 e 4,11 em 8 estacoes (+0,18 mm; +4,4%); Brasil 4,15 e 4,01 em 29 estacoes (+0,14 mm; +3,4%).',
      'mm'),
     ('Evapotranspiracao_Real_mm',
      'Evapotranspiracao Real (ERA5-Land no historico e nos dias provisorios; balanco de agua no solo na previsao), nunca maior que a potencial.',
