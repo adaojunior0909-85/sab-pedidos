@@ -3,7 +3,7 @@
 # publicadas; a rodada recebe só as marcas prontas. Quem roda é o responsável, e rodar pede "pode" próprio dele.
 #
 # Precisa de:
-#  - as listas em MyDrive/SAB_CHIRPS/listas (celula_chirps_vz1.py);
+#  - as listas em MyDrive/SAB_CHIRPS/listas/v2.0 (celula_chirps_vz1.py);
 #  - o CADASTRO_PRECIPITACAO.csv que a rodada da fase 1 grava (rede, estação, latitude, longitude), em MyDrive/SAB_CHIRPS;
 #  - FIM_PS1: a data final do CHIRPS (PS-1); na primeira rodada, 31/12/2025 (nota de 24/12/2026 no protocolo);
 #  - COMMIT: o commit do código da rodada, com os 40 caracteres. Sem um dos dois, a célula para.
@@ -17,7 +17,7 @@ COMMIT = ''                                       # 40 caracteres
 FIM_PS1 = '2025-12-31'                            # AAAA-MM-DD
 BASE = '/content/drive/MyDrive/SAB_CHIRPS'
 CADASTRO = f'{BASE}/CADASTRO_PRECIPITACAO.csv'
-LISTAS = f'{BASE}/listas'
+LISTAS = f'{BASE}/listas/v2.0'                 # [25/12/2026, nº 440] as listas estão na subpasta v2.0 (em 24/12 a célula falhou sem ela)
 SAIDA = f'{BASE}/marcas'
 REPO = 'https://github.com/adaojunior0909-85/sab-pedidos.git'
 

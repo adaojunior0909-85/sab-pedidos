@@ -25,7 +25,7 @@
 | 1 | ~~Publicar o arquivo das altitudes do SRTM só com as linhas do cadastro~~ **FEITO em 24/12/2026, nº 419** (`pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv`) | feito |
 | 2 | ~~Trazer a malha de estados do IBGE (BR_UF_2024.zip) antes da primeira ida~~ **FEITO em 24/12/2026, nº 420** (ela vale nesta rodada; SHA-256 no FONTES.md §7) | feito |
 | 3 | ~~Primeira ida: leitura e cadastro. É a que mede o tempo e a memória com dado real~~ **FEITO em 24/12/2026, nº 421 e 427** (run 51639503012: 57 min, pico de 3,9 GB, 15.138 estações) | ~~"pode" dele; o Claude dispara~~ feito |
-| 4 | ~~Rodar no Colab a `celula_marcas_vz1.py`, com o cadastro da primeira ida~~ **FEITO por ele em 24/12/2026, nº 427** (2.840.028 marcas, em `pesquisa/resultados_d39/MARCAS_CHIRPS.csv`; a célula do repositório ainda aponta para `listas/`, e não `listas/v2.0`) | ~~ele~~ feito |
+| 4 | ~~Rodar no Colab a `celula_marcas_vz1.py`, com o cadastro da primeira ida~~ **FEITO por ele em 24/12/2026, nº 427** (2.840.028 marcas, em `pesquisa/resultados_d39/MARCAS_CHIRPS.csv`; a célula do repositório ainda aponta para `listas/`, e não `listas/v2.0` [nota de 25/12/2026, nº 440: caminho corrigido]) | ~~ele~~ feito |
 | 5 | Segunda ida: até a contagem das normais; ele vê a contagem antes da validação cruzada [nota de 24/12/2026, nº 431: ela inclui o teste das camadas B e C e pode passar do tempo (limite de 340 minutos, nº 429). Disparada em 24/12/2026, nº 430, run 51685177174; o resultado ainda não está registrado aqui] | "pode" dele; o Claude dispara |
 | 6 | Terceira ida: só as covariáveis, no Earth Engine, só leitura; pode precisar de mais de uma rodada | "pode" dele; o Claude dispara |
 | 7 | Escrever o arquivo da fila da quarta ida em diante (validação cruzada em pedaços, decisão, SB-1 lado a lado, grade diária e quadro final), depois de medir o tempo, e conferir a licença de cada fonte antes de guardar partes em artefato (nº 388) | o Claude, com "pode" |
@@ -59,7 +59,7 @@
   - o aviso dos degraus do vento no Sul (nº 407 e 422) também no pedido por e-mail e no painel;
   - quem chama a conferência da OP-6A (o código existe, nº 424, mas nenhum programa o chama ainda); [nota de 25/12/2026, nº 439: escolha dele: o programa que ler os dados de 2027 a chama. O programa ainda não existe.]
   - os textos ao público que ainda dizem "em teste" sobre as correções da V1.8 (`sab_pedido.py` e o painel); [nota de 25/12/2026, nº 439: os do `sab_pedido.py` foram trocados no nº 434 e o PR 58 foi juntado; faltam os do painel.]
-  - o caminho das listas do CHIRPS na `pesquisa/colab/celula_marcas_vz1.py` (aponta para `listas/`, e elas estão em `listas/v2.0`);
+  - o caminho das listas do CHIRPS na `pesquisa/colab/celula_marcas_vz1.py` (aponta para `listas/`, e elas estão em `listas/v2.0`); [nota de 25/12/2026, nº 440: corrigido para `listas/v2.0`.]
   - o `git push` das rotinas da main que termina sem erro mesmo quando as quatro tentativas falham (`rotina_previsao`, `rotina_roni`, `rotina_k26`, `rotina_gravacao` e `piloto_temperatura`; o `municipios`, que não é agendado, tem o mesmo trecho);
   - as 5 falhas dos testes do pacote de entrega (`teste_06_2026_11_4`, `teste_06_2026_12_1`, `teste_k16`, `fumaca_k16_parte_p` e `teste_k17`), contadas na auditoria, com os outros 59 de 64 passando. O `teste_k17` falhou na auditoria e passou na revisão do nº 431: a causa muda com o ambiente e com a pasta em que se roda; conferir antes de corrigir.
 - Leituras declaradas nas notas dos nº 396 a 417 e marcadas "para rever" seguem valendo como estão até ele dizer o contrário.

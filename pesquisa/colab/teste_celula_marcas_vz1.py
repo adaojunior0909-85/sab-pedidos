@@ -35,6 +35,7 @@ try:
     conf('a data final vem preenchida com a da primeira rodada', C.FIM_PS1 == '2025-12-31')         # nota de 24/12/2026
     C.FIM_PS1 = ''
     conf('sem a data final da PS-1: para', 'PS-1' in para(C.main))
+    conf('as listas são lidas da subpasta v2.0', C.LISTAS == '/content/drive/MyDrive/SAB_CHIRPS/listas/v2.0')
     conf('data final em outro formato: para', 'PS-1' in para(C.rodar, CODIGO, cad, listas, '31/03/1981', saida))
     conf('sem o cadastro: para', 'cad2' in para(C.rodar, CODIGO, cad + '2', listas, '1981-03-31', saida) or 'não achei' in para(C.rodar, CODIGO, cad + '2', listas, '1981-03-31', saida))
     conf('nenhuma parada deixa arquivo', not os.path.exists(saida))
