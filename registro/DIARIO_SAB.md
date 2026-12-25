@@ -885,6 +885,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código e registro | nº 440: caminho das listas do CHIRPS na celula_marcas_vz1.py (listas/v2.0) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código e registro | nº 441: painel 2026.12.7 (textos do nº 434 e aviso do vento no Sul), sem publicar |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código e registro | nº 442: aviso do vento no Sul no sab_pedido.py 2026.12.25 (e PR para a main) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 443: rotinas da main acusam erro quando o git push falha 4 vezes (PR para a main) |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1332,6 +1333,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 440 | 25/12/2026 09h40 | o mesmo bloco da linha 439, item 3 | caminho das listas do CHIRPS na celula_marcas_vz1.py (listas/v2.0) | `pesquisa/colab/celula_marcas_vz1.py`, `pesquisa/colab/teste_celula_marcas_vz1.py`, `registro/CONTINUAR_AQUI.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 441 | 25/12/2026 09h40 | o mesmo bloco da linha 439, item 4 | painel 2026.12.7 (textos do nº 434 e aviso do vento no Sul), sem publicar | `entrega/base_07/06_painel_sab_2026_12_7_PRONTO.js`, `entrega/base_07/testes/teste_06_2026_12_7.py`, `registro/CONTINUAR_AQUI.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 442 | 25/12/2026 09h40 | o mesmo bloco da linha 439, item 6 | aviso do vento no Sul no sab_pedido.py 2026.12.25 (e PR para a main) | `sab_pedido.py`, `testes/teste_sab_pedido.py`, `registro/CONTINUAR_AQUI.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
+| 443 | 25/12/2026 09h40 | o mesmo bloco da linha 439, item 7 | rotinas da main acusam erro quando o git push falha 4 vezes (PR para a main) | `registro/CONTINUAR_AQUI.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
