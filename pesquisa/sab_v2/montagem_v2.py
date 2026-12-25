@@ -158,6 +158,64 @@ def _guarda_contagem(caminho, ano, mes, pixels_dia, do_mes):
     os.replace(f'{caminho}.parcial', caminho)
 
 
+# [25/12/2026] Conferência final (item 3 dos 4 consertos): só para e mostra; nada é corrigido. (nome, mínimo, máximo, regra dita na mensagem)
+# Do cartão do responsável de 25/12 (18:02:18 UTC): a comparação no passo gravado, a umidade volumétrica do solo até 0,9 e a
+# evapotranspiração sem máximo. Os demais limites: decididos pela recomendação (rever). Origem dos números: D39, faixas físicas (precipitação,
+# temperaturas do ar, umidade relativa do ar, velocidade do vento a 2 m); ESCALA_INTEIRO.md §3.1 e §3.2, "faixa plausível" (radiação
+# solar, máximo da transpiração, mínimo da evapotranspiração real, temperaturas do solo e da superfície); umidade volumétrica do solo até
+# 0,9, o teto do motor e da rotina dos pedidos; sem máximo na evapotranspiração de referência nem na real; 0 onde o negativo não existe e
+# as relações do D37 D1; a real é comparada com a de referência já no passo gravado, como no corte E-1; o déficit de pressão de
+# vapor não passa da pressão de saturação na maior temperatura do dia (FAO-56, eq. 11). ⚠ A mínima maior que a máxima não entra: as
+# duas do BR-DWGD ficam por decisão (nº 408). ⚠ A evapotranspiração real negativa (orvalho) fica (D38).
+LIMITES_FISICOS = {
+    'pr': ('precipitação', 0, 1828.8, '0 a 1828,8'),
+    'mrros': ('escoamento superficial', 0, None, '0 até a precipitação do dia'),
+    'mrrob': ('escoamento subsuperficial', 0, None, '0 ou mais'),
+    'tasmax': ('temperatura máxima do ar', -20, 50, '−20 a 50'),
+    'tasmin': ('temperatura mínima do ar', -20, 40, '−20 a 40'),
+    'tsl': ('temperatura do solo de 0–7 cm', -10, 60, '−10 a 60'),
+    'ts': ('temperatura da superfície', -20, 75, '−20 a 75'),
+    'hurs': ('umidade relativa do ar', 0, 100, '0 a 100'),
+    'u2': ('velocidade do vento a 2 m', 0, 40, '0 a 40'),
+    'rsds': ('radiação solar', 0, 45, '0 a 45'),
+    'vpd': ('déficit de pressão de vapor', 0, None, '0 até a pressão de saturação na maior temperatura do dia'),
+    'eto': ('evapotranspiração de referência', 0, None, '0 ou mais'),
+    'evspsbl': ('evapotranspiração real', -2, None, '−2 ou mais, sem passar da de referência'),
+    'tran': ('transpiração da vegetação', 0, 12, '0 a 12, sem passar da evapotranspiração real'),
+    'sm05': ('umidade volumétrica do solo de 0–5 cm', 0, 0.9, '0 a 0,9'),
+    'sm100': ('umidade volumétrica do solo de 0–100 cm', 0, 0.9, '0 a 0,9'),
+}
+
+
+def _impossiveis(campos, d, achados):
+    """Soma em `achados` {banda: [pixels-dia, menor, maior, primeiro dia]} os valores fisicamente impossíveis do dia. NaN não se confere;
+    o infinito fica para a VB-1; a folga é de meio passo da banda (ruído que arredonda para dentro do limite passa)."""
+    v = {c: np.asarray(x, np.float64) for c, x in campos.items()}
+    with np.errstate(invalid='ignore', over='ignore', divide='ignore'):
+        quente = np.maximum(v['tasmax'], v['tasmin'])
+        passo = TABELA['eto']['escala']                                        # a referência como vai ser gravada (a conta do E-1)
+        teto = {'mrros': v['pr'], 'evspsbl': _arredonda(v['eto'] / passo) * passo, 'tran': np.maximum(v['evspsbl'], 0.0),
+                'vpd': 0.6108 * np.exp(17.27 * quente / (quente + 237.3))}
+        for c, (_nome, lo, hi, _regra) in LIMITES_FISICOS.items():
+            x, folga = v[c], TABELA[c]['escala'] / 2
+            ruim = x < lo - folga
+            if hi is not None:
+                ruim |= x > hi + folga
+            if c in teto:
+                ruim |= x > teto[c] + folga
+            ruim &= np.isfinite(x)
+            if not ruim.any():
+                continue
+            a = achados.setdefault(c, [0, np.inf, -np.inf, d])
+            a[0] += int(ruim.sum())
+            a[1], a[2] = min(a[1], float(x[ruim].min())), max(a[2], float(x[ruim].max()))
+
+
+def _texto_dos_impossiveis(achados):
+    return '; '.join(f'{c}: {n} pixel-dia(s), {LIMITES_FISICOS[c][0]} de {a:g} a {b:g} {TABELA[c]["units"]}, o primeiro em {d.isoformat()} '
+                     f'(aceito: {LIMITES_FISICOS[c][3]})' for c, (n, a, b, d) in achados.items())
+
+
 def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminho_pendentes, forma, propria=None, contagens=None,
                u2_do_brdwgd_no_sul=None, caminho_contagens=None, mascara=None):
     """campos_grade(data) → as 8 bandas da grade; campos_era5(data) → as 8 do ERA5-Land calibrado; fonte_do_dia(data)
@@ -174,7 +232,7 @@ def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminh
     if mascara is None or np.asarray(mascara).dtype != bool or np.asarray(mascara).shape != tuple(forma):
         raise ErroMontagem(f'mascara: passe a máscara do Brasil do D39, bool na forma {tuple(forma)} (fora dela as 16 bandas saem vazias)')
     mascara = np.asarray(mascara)
-    diarias, do_mes, pixels_dia = [], {}, 0
+    diarias, do_mes, pixels_dia, achados = [], {}, 0, {}
     for dia in range(1, calendar.monthrange(ano, mes)[1] + 1):
         d = date(ano, mes, dia)
         g, e = dict(campos_grade(d)), dict(campos_era5(d))
@@ -185,7 +243,14 @@ def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminh
         g, e = ({c: np.where(mascara, np.asarray(v, float), np.nan) for c, v in x.items()} for x in (g, e))
         pixels_dia += int((~np.isnan(np.asarray(g['tasmax'], float)) & ~np.isnan(np.asarray(g['tasmin'], float))).sum())
         g = _minima_maior(g, d, propria, do_mes)
-        diarias.append(codificar_dia({**g, **e}, d, fonte_do_dia(d), versao, forma))
+        juntos = {**g, **e}
+        if all(np.shape(x) == tuple(forma) for x in juntos.values()):          # a forma errada é recusada na codificação
+            _impossiveis(juntos, d, achados)
+        if not achados:                                                       # com valor impossível o mês não sai
+            diarias.append(codificar_dia(juntos, d, fonte_do_dia(d), versao, forma))
+    if achados:
+        raise ErroMontagem(f'{ano:04d}-{mes:02d}: conferência final: valores fisicamente impossíveis (nada foi corrigido): '
+                           + _texto_dos_impossiveis(achados))
     try:
         mensal = juntar_mes(diarias, ano, mes, caminho_pendentes)
     except ErroJuntar as ex:

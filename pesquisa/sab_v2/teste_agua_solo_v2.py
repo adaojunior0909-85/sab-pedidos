@@ -148,6 +148,29 @@ def t_montagem():
         shutil.rmtree(pasta)
 
 
+def t_montagem_referencia_fora_do_passo():
+    """[25/12/2026] Ponta a ponta: a evapotranspiração real cortada pelo E-1 (na referência arredondada a 0,01 mm) passa na conferência final
+    da montagem, qualquer que seja a referência."""
+    rng = np.random.default_rng(7)
+    eto = {d: rng.uniform(0.0, 9.0, FORMA) for d in range(1, 32)}
+
+    def fora_do_passo(d):
+        return dict(grade(d), eto=eto[d.day])
+    pasta = tempfile.mkdtemp()
+    try:
+        pend = os.path.join(pasta, 'PONTOS_PENDENTES_1999.csv')
+        open(pend, 'w').close()
+        c = A.Campos(fora_do_passo, Fonte(evspsbl=12.0, tran=11.0), POROSIDADE, REG)
+        img = M.montar_mes(1999, 5, c.grade, c, lambda d: 'definitiva', 'V2.0', pend, FORMA, u2_do_brdwgd_no_sul=False, mascara=np.ones(FORMA, bool),
+                           caminho_contagens=os.path.join(pasta, 'c.csv'))
+        n = {(x['banda'], x['região']): x for x in c.linhas()}[('evspsbl', 'Brasil')]
+        confere('referência fora do passo, toda a real cortada: o mês monta', len(img.bandas) == 16 * 31 and n['afetados'] == n['pixels_dia'] > 0, n)
+    except M.ErroMontagem as e:
+        confere('referência fora do passo, toda a real cortada: o mês monta', False, str(e)[:300])
+    finally:
+        shutil.rmtree(pasta)
+
+
 # ------------------------------------------------------------------------------------------------ R2A (D11, emenda 3)
 def t_piso():
     p = A.piso(np.array([0.1, 1.0, np.e, 50.0]), 0.3, 0.2)
@@ -287,7 +310,7 @@ def t_leitor():
 
 
 if __name__ == '__main__':
-    for t in (t_bandas, t_negativo_e_vazio, t_contagens, t_erros, t_montagem, t_piso, t_sorteio, t_ajuste_e_regra, t_leitor):
+    for t in (t_bandas, t_negativo_e_vazio, t_contagens, t_erros, t_montagem, t_montagem_referencia_fora_do_passo, t_piso, t_sorteio, t_ajuste_e_regra, t_leitor):
         try:
             t()
         except Exception as e:  # noqa: BLE001

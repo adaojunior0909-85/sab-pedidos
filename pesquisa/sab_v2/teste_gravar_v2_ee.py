@@ -217,7 +217,8 @@ class EE:
             bandas.append({'id': b['id'], 'data_type': dict(PIXEL[tipo]), 'dimensions': [FORMA[1], FORMA[0]],
                            'crs': 'EPSG:4326', 'crs_transform': [t.a, t.b, t.c, t.d, t.e, t.f]})
         if self.estraga == 'pixel':
-            pix[bandas[100]['id']].data[200, 200] += 1
+            alvo = pix[bandas[100]['id']]                  # [25/12/2026] o primeiro pixel COM dado (o fixo podia ser vazio)
+            alvo.data[np.unravel_index(np.flatnonzero(~np.ma.getmaskarray(alvo).ravel())[0], alvo.shape)] += 1
         if self.estraga == 'grade':
             bandas[3]['crs_transform'][2] += 0.05
 
@@ -241,12 +242,19 @@ class EE:
         return [c for c in self.chamadas if c[0] in ('createAsset', 'startIngestion', 'copyAsset', 'deleteAsset')]
 
 
+# [25/12/2026] valores sorteados dentro do fisicamente possível (a montagem passou a conferir): {banda: (menor, maior)}
+FAIXA = {'pr': (1, 60), 'tasmax': (22, 35), 'tasmin': (10, 20), 'hurs': (20, 100), 'u2': (1, 10), 'rsds': (5, 30), 'vpd': (0.1, 1),
+         'eto': (5, 10), 'mrros': (0, 0.9), 'mrrob': (1, 30), 'tsl': (10, 40), 'ts': (10, 50), 'evspsbl': (1, 4), 'tran': (0.1, 1),
+         'sm05': (0.05, 0.5), 'sm100': (0.05, 0.5)}
+
+
 def campos(bandas):
     def f(_d):
         out = {}
         for c in bandas:
             t = TABELA[c]
-            base = RNG.integers(100, 3000, FORMA).astype('f8') * t['escala'] + max(t['desloc'], 0)
+            lo, hi = FAIXA[c]
+            base = RNG.integers(round(lo / t['escala']), round(hi / t['escala']), FORMA).astype('f8') * t['escala']
             base[RNG.random(FORMA) < 0.3] = np.nan
             out[c] = base
         return out

@@ -40,7 +40,7 @@ TODA = np.ones(FORMA, bool)                     # máscara com todos os pixels d
 GRADE = ('pr', 'tasmax', 'tasmin', 'hurs', 'u2', 'rsds', 'vpd', 'eto')
 ERA5 = ('mrros', 'mrrob', 'tsl', 'ts', 'evspsbl', 'tran', 'sm05', 'sm100')
 BASE = {'pr': 12.34, 'tasmax': 31.2, 'tasmin': 18.7, 'hurs': 77.7, 'u2': 2.31, 'rsds': 21.5, 'vpd': 1.234, 'eto': 4.56,
-        'mrros': 0.8, 'mrrob': -0.5, 'tsl': 24.3, 'ts': 27.9, 'evspsbl': 3.21, 'tran': 1.23, 'sm05': 0.3123,
+        'mrros': 0.8, 'mrrob': 0.5, 'tsl': 24.3, 'ts': 27.9, 'evspsbl': 3.21, 'tran': 1.23, 'sm05': 0.3123,
         'sm100': 0.2789}
 
 
@@ -318,6 +318,66 @@ def mo10(M, D):
         levanta(monta, contem='mascara')
         levanta(monta, mascara=fora[:1], contem='mascara')
         levanta(monta, mascara=fora.astype(int), contem='mascara')
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('MO-11', '[25/12/2026] conferência final: valor fisicamente impossível para a montagem, aparece na mensagem e nada é corrigido')
+def mo11(M, D):
+    raiz = tempfile.mkdtemp()
+    try:
+        pend = os.path.join(raiz, 'PONTOS_PENDENTES_2001.csv')
+        open(pend, 'w').close()
+        cam = os.path.join(raiz, 'c.csv')
+
+        def monta(mexe, mascara=TODA):
+            usados = []
+
+            def fonte(nomes):
+                def f(d_):
+                    c = campos(nomes, d_)
+                    if d_.day == 14:
+                        for k, v in mexe.items():
+                            if k in c:
+                                c[k][1, 1] = v
+                    usados.append((c, copy.deepcopy(c)))
+                    return c
+                return f
+            try:
+                return M.montar_mes(2001, 2, fonte(GRADE), fonte(ERA5), lambda d_: 'definitiva', 'v2.0', pend, FORMA,
+                                    u2_do_brdwgd_no_sul=False, mascara=mascara, caminho_contagens=cam), usados
+            except M.ErroMontagem:
+                assert all(np.array_equal(c[k], e[k], equal_nan=True) for c, e in usados for k in c), 'a entrada mudou'
+                raise
+        ruins = [('pr', {'pr': -1.0}), ('mrros', {'mrros': -0.5}), ('mrros', {'mrros': 13.0}), ('mrrob', {'mrrob': -0.5}),
+                 ('tasmax', {'tasmax': 150.0}), ('tasmax', {'tasmax': -25.0, 'tasmin': -30.0}), ('tasmin', {'tasmin': 45.0, 'tasmax': 47.0}),
+                 ('tsl', {'tsl': 61.0}), ('ts', {'ts': 76.0}), ('hurs', {'hurs': 300.0}), ('u2', {'u2': 41.0}), ('u2', {'u2': -0.1}),
+                 ('rsds', {'rsds': 46.0}), ('vpd', {'vpd': 5.0}), ('eto', {'eto': -0.1}),
+                 ('evspsbl', {'evspsbl': 4.8}), ('evspsbl', {'evspsbl': -2.5, 'tran': 0.0}), ('tran', {'tran': 3.5}),
+                 ('tran', {'tran': -0.1}), ('sm05', {'sm05': 0.91}), ('sm100', {'sm100': -0.01}), ('sm100', {'sm100': 0.91}),
+                 # a real é comparada com a de referência no passo gravado (0,01 mm), como no corte E-1
+                 ('evspsbl', {'eto': 4.5649, 'evspsbl': 4.563})]
+        for banda, mexe in ruins:
+            levanta(monta, mexe, contem=f'{banda}: 1 pixel-dia')
+            assert not os.path.exists(cam), (banda, 'gravou a contagem de um mês recusado')
+        try:
+            monta({'hurs': 300.0, 'tasmax': 150.0})
+        except M.ErroMontagem as e:
+            t = str(e)
+            assert 'hurs: 1 pixel-dia' in t and 'tasmax: 1 pixel-dia' in t and '300' in t and '150' in t \
+                and '2001-02-14' in t and 'nada foi corrigido' in t, t
+        else:
+            raise AssertionError('não parou')
+        # os limites passam, e o ruído menor que meio passo também
+        for mexe in ({'hurs': 100.0}, {'hurs': 0.0}, {'mrros': 12.341}, {'mrrob': -0.001}, {'evspsbl': -1.0, 'tran': 0.0},
+                     {'evspsbl': 4.5604, 'tran': 4.5604}, {'rsds': 45.0}, {'sm05': 0.9, 'sm100': 0.9}, {'vpd': 0.0}, {'tasmax': 50.0},
+                     {'eto': 0.0, 'evspsbl': 0.0, 'tran': 0.0}, {'eto': 4.5551, 'evspsbl': 4.56, 'tran': 4.56},
+                     {'eto': 17.6}, {'eto': 18.0, 'evspsbl': 16.0}):          # sem máximo na referência nem na real
+            monta(mexe)
+        # fora da máscara não se confere
+        fora = TODA.copy()
+        fora[1, 1] = False
+        monta({'hurs': 300.0}, mascara=fora)
     finally:
         shutil.rmtree(raiz)
 
