@@ -1926,3 +1926,7 @@ Foram escritos, com dados inventados e revisão do decisor-sab, três códigos q
 - o código da conferência da OP-6A, que guarda o hash usado: commit `92a12d63` (nº 424).
 
 Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 25/12/2026 (nº 439)
+
+Escolha do responsável (25/12/2026, 12:40:07 UTC): a decisão das camadas B e C (§2b.3) só é mostrada ao responsável junto com o quadro final. Nada muda na conta nem na regra, e a decisão continua sem sair da máquina antes disso.

@@ -140,3 +140,7 @@ Nada aqui é o "pode gravar" do V2.
   - `pesquisa/sab_v2/satelite_d39.py`: `a5f37642e3184a26dad0ba59f7b0321e2f3730289c7f334cd52a5aaebab46e1b`
 
   **Leituras declaradas (⚠):** valem a (2) e a (3) de 24/12/2026, agora com os SHA-256 acima; na (1), a mudança do `qc_d39.py` foi autorizada pela mensagem de 25/12/2026, 06:29:45 UTC; a (4) foi cumprida no nº 424 (commit `92a12d63`). Até a meia-noite de 31/12/2026, no horário de Brasília, os SHA-256 acima têm de continuar iguais em cada commit, e nenhum muda sem um "pode" novo dele. A mais: o cabeçalho do `qc_volume_d39.py` diz que ele roda as mesmas linhas de código do `qc_d39.qc`; no 4c-1 e no AA-1, com as séries em arranjos, o `qc_d39.py` passou a usar outro caminho de cálculo, com o mesmo resultado nos ensaios, e o cabeçalho não foi mudado porque o arquivo é um dos 9.
+
+## Nota datada de 25/12/2026 (nº 439)
+
+Escolha do responsável (25/12/2026, 12:40:07 UTC): a conferência da OP-6A (nº 424) será chamada pelo programa que ler os dados de 2027. Esse programa ainda não existe. A conferência, os hashes e a regra não mudam.
