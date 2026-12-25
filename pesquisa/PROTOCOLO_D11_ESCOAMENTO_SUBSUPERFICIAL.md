@@ -74,3 +74,15 @@ A emenda 3 não muda. O código está no `pesquisa/sab_v2/agua_solo_v2.py` (piso
 4. **Fator:** entre o piso e 2, por pixel; o piso usa a aridez do pixel, e a bacia é a média dos pixels pelo peso.
 
 Regra 5: o R2A não rodou. O que já foi visto e motivou a escada são os números do R0 e do R2 por região. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 25/12/2026: a base da aridez do R2A (nº 460)
+**Decisão do responsável:** o toque dele em 25/12/2026, 15:10:19 UTC (12h10 de Brasília), na opção "Sim, o recomendado" do cartão "Gravar os itens 7, 9 e 12 e usar o SAB_V1 na aridez?". O texto da opção era: "Gravo 7, 9 e 12 já corrigidos. A aridez usa o SAB atual, 1991 a 2020 (precipitação ÷ evapotranspiração de referência)."
+
+A aridez de cada pixel é a soma da precipitação dividida pela soma da evapotranspiração de referência de 1991 a 2020, as duas do SAB_V1 como é entregue nos pedidos (`sab_pedido.colecao`), na grade do V2. Fixa o que a emenda 3 não dizia: de que base saem as duas.
+
+- ⚠ Decidido pela recomendação (rever), não estava no cartão; como o D12 já faz no código: a evapotranspiração de referência média anual é de no mínimo 1 mm.
+- ⚠ No Sul, os degraus do vento do BR-DWGD (outubro de 1969 e janeiro de 2006) entram na evapotranspiração de referência; o de 2006 está dentro de 1991–2020.
+- ⚠ O degrau do vento do Centro-Oeste (outubro de 2000) também está dentro de 1991–2020; o SAB_V1 não o corrige.
+- ⚠ O dia sem valor numa das duas sai só da soma dela.
+
+**Não muda:** o ajuste, os limites, a regra, a semente e os períodos da emenda 3. Regra 5: o R2A não rodou; os números do R0 e do R2 por região já tinham sido vistos. Nada aqui é o "pode gravar" do V2.

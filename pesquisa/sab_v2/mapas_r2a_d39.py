@@ -11,14 +11,16 @@ Fontes (as do protocolo e do código que ele já usou):
   bacias      as do CAMELS-BR usadas no D11 (pesquisa/dados/camels/bacias.geojson), vazão de 1961–1979 e 1981–2018, superficial (E3) e
               subsuperficial de hoje (R0) de pesquisa/resultados_d11/anos, região hidrográfica do CAMELS-BR e, por pixel, o
               escoamento subsuperficial mensal do ERA5-Land e o fator SMAP da Matriz_Solo.
-A aridez (precipitação ÷ evapotranspiração de referência, média de 1991–2020) NÃO sai daqui: o protocolo não fixa de onde vêm as
-duas. Quem chama passa o mapa `ia`, e sem ele as séries não saem.
+  aridez      precipitação ÷ evapotranspiração de referência, 1991–2020, as duas do SAB_V1 como é entregue (sab_pedido.colecao), na
+              grade do V2 (nº 460; D11, nota de 25/12/2026, decisão do responsável). Sem o mapa, as séries não saem.
 
 Leituras declaradas (⚠, para a revisão):
   ⚠ o peso do pixel na bacia é a fração da área dele dentro do contorno, contada em 10 × 10 pontos por pixel (a média do D11 também
     pesa pela fração);
   ⚠ o pixel sem o ERA5-Land ou sem o fator em algum mês sai da bacia em todos os meses, e os pesos são refeitos; a bacia leva
     quanto peso saiu ('peso_fora');
+  ⚠ na aridez, a evapotranspiração de referência média anual é de no mínimo 1 mm (como no d12_tabela e no m2_pixels); o dia sem
+    valor numa das duas bandas sai só da soma dela;
   ⚠ confere_r2 refaz o R2 pixel a pixel e mostra a diferença para o R2 do D11: só informa, não há limite fixado.
 """
 import csv
@@ -39,6 +41,7 @@ ARGILA = 'OpenLandMap/SOL/SOL_CLAY-WFRACTION_USDA-3A1A1A_M/v02'
 ERA5_MES = 'ECMWF/ERA5_LAND/MONTHLY_AGGR'
 ANOS = tuple(range(1961, 1980)) + tuple(range(1981, 2019))                            # os dois períodos do teste do R2A
 FINO = 10
+ANOS_ARIDEZ = tuple(range(1991, 2021))
 
 
 class ErroMapas(ValueError):
@@ -74,6 +77,15 @@ def mapa_regiao(mascara, cadastro, regras, malha_de_estados, sha256):
     pela_estacao = M.regiao_dos_pixels(mascara, cadastro, regras)
     out, conta = M.regiao_pela_malha(mascara, malha_de_estados, sha256, pela_estacao, regras)
     return np.where(np.equal(out, None), '', out).astype(str), conta
+
+
+def mapa_aridez(leitor, anos=ANOS_ARIDEZ):
+    """Precipitação média anual ÷ evapotranspiração de referência média anual (no mínimo 1 mm), na grade; vazio onde não há dado."""
+    pr, eto = 0.0, 0.0
+    for a in anos:
+        p, e = leitor.pr_eto_do_ano(a)
+        pr, eto = pr + np.asarray(p, float), eto + np.asarray(e, float)
+    return pr / len(anos) / np.maximum(eto / len(anos), 1.0)
 
 
 def fracao_dos_pixels(geometria, regras, n=FINO):
@@ -141,7 +153,7 @@ def ler_bacias(geojson, tabela):
 def series_das_bacias(bacias, regiao, leitor, ia, regras, d11, vazao, anos=ANOS):
     """As bacias no formato do agua_solo_v2 (testar_r2a). `leitor`: ssro_mes(ano, mês) e fator(mês), na grade; `ia`: o mapa da aridez."""
     if ia is None:
-        raise ErroMapas('aridez: o protocolo não fixa de onde vêm a precipitação e a ETo de 1991–2020; passe o mapa')
+        raise ErroMapas('aridez: passe o mapa (mapa_aridez; D11, nota de 25/12/2026)')
     nl, nc = _grade(regras)[:2]
     ia = np.asarray(ia, float).reshape(nl * nc)
     pixels = {i: fracao_dos_pixels(g, regras) for i, g in bacias}
@@ -186,10 +198,19 @@ def confere_r2(series):
 
 
 class FonteR2A(AS.FonteEE):
-    """Leitura do Earth Engine na grade do V2: a textura no centro do pixel, o ERA5-Land do mês e o fator do mês. Só leitura."""
+    """Leitura do Earth Engine na grade do V2: a textura no centro do pixel, o ERA5-Land do mês, o fator do mês e, para a aridez, o
+    ano do SAB_V1 (`area`: a geometria do Brasil). Só leitura."""
 
-    def __init__(self, ee, sp, forma=AS.FORMA):
-        super().__init__(ee, sp, None, forma)
+    def __init__(self, ee, sp, forma=AS.FORMA, area=None):
+        super().__init__(ee, sp, area, forma)
+
+    def pr_eto_do_ano(self, ano):
+        """(precipitação, evapotranspiração de referência) do ano, em mm, do SAB_V1 como é entregue."""
+        if self.area is None:
+            raise ErroMapas('aridez: passe a área (a geometria do Brasil) ao criar a FonteR2A')
+        col = self.sp.colecao(self.area, date(ano, 1, 1).isoformat(), date(ano + 1, 1, 1).isoformat())
+        a = self._pixels(col.select(['pr_mm', 'et_potencial']).sum(), ('pr', 'eto'))
+        return a['pr'], a['eto']
 
     def textura(self, lats, lons, parte=2000):
         """(areia, argila) em %, NaN onde o OpenLandMap não tem valor; como o d13_extrair (250 m, no centro do pixel)."""

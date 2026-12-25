@@ -134,7 +134,7 @@ def t_series():
     b = R.series_das_bacias(bacias, reg, leitor2, ia, RG, d11, vazao, anos=anos)[0]
     confere('pixel sem dado num mês sai de todos, e os pesos são refeitos', b['ssro'].shape == (24, 2) and np.allclose(b['peso'], [0.5, 0.5])
             and abs(b['peso_fora'] - 0.2) < 1e-12, b)
-    erro('sem o mapa da aridez não sai', lambda: R.series_das_bacias(bacias, reg, leitor, None, RG, d11, vazao, anos=anos), 'não fixa')
+    erro('sem o mapa da aridez não sai', lambda: R.series_das_bacias(bacias, reg, leitor, None, RG, d11, vazao, anos=anos), 'passe o mapa')
     erro('pixel sem aridez', lambda: R.series_das_bacias(bacias, reg, leitor, np.zeros((4, 5)), RG, d11, vazao, anos=anos), 'sem a aridez')
 
 
@@ -149,6 +149,22 @@ def t_contrato_do_teste_do_r2a():
     s = R.series_das_bacias(bacias, reg, leitor, np.full((4, 5), 1.2), RG, d11, vazao, anos=anos)
     r = AS.testar_r2a(s)
     confere('o testar_r2a aceita as séries', r is not None and len(s) == 4, r)
+
+
+def t_aridez():
+    pr = {a: np.array([[1000.0 + a - 1991, 1.0], [np.nan, 500.0]]) for a in range(1991, 2021)}
+    eto = {a: np.array([[2000.0, 0.5], [1000.0, 250.0]]) for a in range(1991, 2021)}
+    pedidos = []
+
+    class L:
+        def pr_eto_do_ano(self, a):
+            pedidos.append(a)
+            return pr[a], eto[a]
+    ia = R.mapa_aridez(L())
+    confere('1991 a 2020, um pedido por ano', pedidos == list(range(1991, 2021)))
+    confere('média anual da precipitação ÷ média anual da ETo', abs(ia[0, 0] - 1014.5 / 2000) < 1e-12 and ia[1, 1] == 2.0, ia)
+    confere('ETo média anual de no mínimo 1 mm (como no D12)', ia[0, 1] == 1.0, ia)
+    confere('pixel sem dado fica vazio', np.isnan(ia[1, 0]), ia)
 
 
 def t_arquivos():
@@ -224,9 +240,36 @@ def t_fonte_ee():
     x = f.ssro_mes(1970, 12)
     confere('ERA5-Land do mês, na grade do V2', pedidos[0] == (R.ERA5_MES, '1970-12-01', '1971-01-01') and pedidos[1] == AS.TRANSFORM[2], pedidos)
     confere('sem valor vira vazio', np.isnan(x[0, 0]) and x[1, 1] == 3.0)
+    erro('aridez sem a área', lambda: f.pr_eto_do_ano(1991), 'passe a área')
+    bandas = []
+
+    class Colecao:
+        def select(self, b):
+            bandas.append(tuple(b))
+            return self
+
+        def sum(self):
+            return Img()
+
+    def colecao(area, ini, fim):
+        bandas.append((area, ini, fim))
+        return Colecao()
+    sp.colecao = staticmethod(colecao)
+
+    class Dados:
+        @staticmethod
+        def computePixels(q):
+            z = np.zeros((391, 452), dtype=[('pr', float), ('eto', float)])
+            z['pr'], z['eto'] = 1500.0, 1200.0
+            return z
+    ee2 = EE()
+    ee2.data = Dados
+    pr, eto = R.FonteR2A(ee2, sp, area='BR').pr_eto_do_ano(1991)
+    confere('aridez: o ano do SAB_V1 como é entregue (sab_pedido.colecao), precipitação e ETo somadas',
+            bandas == [('BR', '1991-01-01', '1992-01-01'), ('pr_mm', 'et_potencial')] and pr[0, 0] == 1500 and eto[0, 0] == 1200, bandas)
 
 
-for t in (t_porosidade, t_regiao, t_fracao, t_series, t_contrato_do_teste_do_r2a, t_arquivos, t_fonte_ee):
+for t in (t_porosidade, t_regiao, t_fracao, t_series, t_contrato_do_teste_do_r2a, t_aridez, t_arquivos, t_fonte_ee):
     try:
         t()
     except Exception as e:  # noqa: BLE001
