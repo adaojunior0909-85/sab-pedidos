@@ -31,7 +31,12 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
     do ar fora de 0 a 100 ficam como saíram e são contadas; na krigagem valem os limites físicos do krigagem_d39 (nº 342), sem
     contagem [decidido pela recomendação]; [24/12/2026] a mínima maior que a máxima deixa de ficar como saiu: por decisão do
     responsável (item 9 do código único), as duas trocam de lugar, com contagem, depois do satélite e do tratamento individual
-    e antes das derivadas, que não mudam com a troca (a FAO-56 usa as duas de forma simétrica);
+    e antes das derivadas, que não mudam com a troca (a FAO-56 usa as duas de forma simétrica); [25/12/2026] a radiação solar
+    também deixa de ficar como saiu (item 6 do bloco do responsável; reabre a leitura do nº 343): antes das derivadas, o que passa
+    da radiação de céu claro (FAO-56, eq. 37) é cortado nela, e o que fica abaixo de 3% da radiação no topo da atmosfera (eq. 21)
+    sobe para 3%, contados no total e por região (quando há `regiao_pixel`); o mês é o do arquivo;
+  ⚠ os 3% sobem até o primeiro múltiplo de 0,01 MJ m⁻² d⁻¹ (o passo da banda do V2) igual ou acima deles, para o valor gravado não
+    arredondar para baixo do limite; no pixel sem altitude não há céu claro, e o teto não se aplica [decidido pela recomendação];
   ⚠ evapotranspiração de referência negativa vai a 0 e é contada, como no motor do SAB; a banda do V2 não guarda negativo
     [decidido pela recomendação]; os outros cortes do motor (Rnl ≥ 0) não são usados, porque não estão na FAO-56;
   ⚠ o valor no pixel é o do centro dele; o pixel fora da máscara, sem vizinha com dado, sem altitude (onde ela entra) ou sem
@@ -694,20 +699,30 @@ def grade_do_mes(ano, mes, series, cadastro, metodos, altitude_pixel, mascara, r
     campo['tasmax'], campo['tasmin'] = (np.where(invertida, campo[b], campo[a]) for a, b in (('tasmax', 'tasmin'), ('tasmin', 'tasmax')))
 
     jano = [date.fromordinal(int(d)).timetuple().tm_yday for d in dias]
+    # [25/12/2026] radiação solar entre 3% do topo da atmosfera e o céu claro, antes das derivadas
+    topo = np.stack([ra(plat, j) for j in jano], axis=1)                                # pixel × dia
+    claro = np.stack([rso(plat, palt, j) for j in jano], axis=1)                        # NaN no pixel sem altitude
+    piso = np.ceil(3.0 * topo) / 100                                                    # 3% de Ra no passo de 0,01 da banda
+    rs = campo['rsds']
+    with np.errstate(invalid='ignore'):
+        cortada, subida = rs > claro, rs < 0.03 * topo
+        campo['rsds'] = np.where(cortada, claro, np.where(rs < piso, piso, rs))
     vpd = np.full((len(pix), nd), np.nan)
     eto = np.full((len(pix), nd), np.nan)
-    acima = 0
     for t, j in enumerate(jano):
         vpd[:, t], eto[:, t] = derivadas(campo['tasmax'][:, t], campo['tasmin'][:, t], campo['hurs'][:, t], campo['u2'][:, t],
                                          campo['rsds'][:, t], plat, palt, j)
-        with np.errstate(invalid='ignore'):
-            acima += int((campo['rsds'][:, t] > rso(plat, palt, j)).sum())
     with np.errstate(invalid='ignore'):
         negativa = eto < 0
         contagens['mínima_maior_que_a_máxima_trocadas'] = int(invertida.sum())
-        contagens['radiação_acima_do_céu_claro'] = acima
+        contagens['radiação_cortada_no_céu_claro'] = int(cortada.sum())
+        contagens['radiação_subida_a_3_porcento'] = int(subida.sum())
         contagens['umidade_fora_de_0_a_100'] = int(((campo['hurs'] < -1e-9) | (campo['hurs'] > 100 + 1e-9)).sum())     # folga da conta em float
         contagens['eto_negativa_levada_a_zero'] = int(negativa.sum())
+    if regiao_pixel is not None:
+        reg = np.asarray(regiao_pixel, object)[pix[:, 0], pix[:, 1]].astype(str)
+        contagens['radiação_por_região'] = {r: {'cortada_no_céu_claro': int(cortada[reg == r].sum()),
+                                                'subida_a_3_porcento': int(subida[reg == r].sum())} for r in sorted(set(reg.tolist()))}
     if com_satelite is not None:
         contagens['satélite'] = com_satelite
     if limitados:

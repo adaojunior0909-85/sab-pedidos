@@ -1939,3 +1939,12 @@ Escolha do responsável (25/12/2026, 12:40:07 UTC): a decisão das camadas B e C
 O `banco_covariaveis_d39.yml` lê o ERA5-Land e o CHIRPS nos pontos dos cadastros publicados, em todos os dias dos anos pedidos, com a credencial do Earth Engine, só leitura, apagada ao fim de cada trabalho; a saída é o artefato `covariaveis-<rodada>`, por 90 dias. Com isto, muda só o fim da frase do item 7 da nota que descreve as idas ("e a credencial só entra na terceira ida"): ela entra também no banco. Nenhum dado de estação entra ou sai, e nada é gravado no repositório nem no Earth Engine.
 
 **Não muda:** as contas, o leitor (JD-1, LP-1, PS-1), as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada roda sem o `PEDIDO_BANCO.json`, com "pode" próprio. Regra 5: a validação cruzada não rodou; nenhum resultado de concorrente com dado real foi visto.
+
+## Nota datada de 25/12/2026: radiação solar fora da faixa física, na grade própria (nº 452)
+**Autorização do responsável:** o bloco único dele de 25/12/2026, 13:32:30 UTC (10h32 de Brasília), item 6: "Radiação solar da grade própria (já escolhido por mim no bloco de 14 itens): cortar no valor de céu claro e subir para 3% do topo da atmosfera o que ficar abaixo, antes da evapotranspiração de referência, contando os casos por região e mês. Só na grade final; o BR-DWGD fica como está. Reabre a leitura do nº 343."
+
+- Na grade própria, antes do déficit de pressão de vapor e da evapotranspiração de referência: a radiação solar acima da de céu claro (FAO-56, eq. 37) é cortada nela, e a abaixo de 3% da radiação no topo da atmosfera (eq. 21) sobe para 3%. Os dois casos são contados por região, no arquivo de contagens do mês.
+- **O que substitui:** a leitura do nº 343 de que o valor fora da faixa "não é ajustado e é contado", agora para a radiação solar.
+- ⚠ Dois detalhes que o texto dele não fixa, decididos pela recomendação: os 3% sobem ao primeiro múltiplo de 0,01 MJ/m²/dia (o passo da banda), para o valor gravado não ficar abaixo do limite; no pixel sem altitude não há céu claro, e o teto não se aplica. No passo de 0,01, o valor gravado pode ficar até 0,005 MJ/m²/dia acima do céu claro.
+
+**Não muda:** o BR-DWGD, os módulos da lista da QV-4, as margens, as sementes, o sorteio gravado e a validação cruzada. Regra 5: a grade final ainda não foi feita com dado real. Nada aqui é o "pode gravar" do V2.

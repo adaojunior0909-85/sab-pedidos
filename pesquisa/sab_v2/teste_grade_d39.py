@@ -238,6 +238,48 @@ def t_contagens():
             and not np.isnan(s['bandas']['pr'][:, 0, 0]).all())
 
 
+def t_radiacao():
+    """[25/12/2026] Item 6 do bloco: radiação solar cortada no céu claro e subida a 3% do topo da atmosfera, antes da ETo."""
+    rg = regras()
+    series, cad = dados(rg)
+    nomes = {v: 'IDW' for v in VARS}
+    lats = np.array([[centro(rg, i, j)[0] for j in range(6)] for i in range(5)])
+    jano = [date.fromordinal(d).timetuple().tm_yday for d in DIAS]
+    topo = np.stack([GR.ra(lats, j) for j in jano])
+    claro = np.stack([GR.rso(lats, ALT, j) for j in jano])
+    regiao = np.full((5, 6), 'Sul', object)
+    regiao[:, :3] = 'Sudeste'
+
+    def com(valor):
+        return {k: (x if k[2] != RS else serie(x.dia, np.full(len(x.dia), valor))) for k, x in series.items()}
+
+    s = GR.grade_do_mes(ANO, MES, com(18.0), cad, metodos(rg, nomes), ALT, MASC, rg, regiao_pixel=regiao)
+    confere('radiação dentro dos limites fica como está', np.allclose(s['bandas']['rsds'][:, MASC], 18.0, atol=1e-5)
+            and s['contagens']['radiação_cortada_no_céu_claro'] == 0 and s['contagens']['radiação_subida_a_3_porcento'] == 0, s['contagens'])
+    s = GR.grade_do_mes(ANO, MES, com(60.0), cad, metodos(rg, nomes), ALT, MASC, rg, regiao_pixel=regiao)
+    b, total = s['bandas'], 31 * int(MASC.sum())
+    confere('acima do céu claro é cortada nele', np.allclose(b['rsds'][:, MASC], claro[:, MASC], atol=1e-4), b['rsds'][0, 0, 0])
+    confere('e é contada', s['contagens']['radiação_cortada_no_céu_claro'] == total, s['contagens'])
+    por = s['contagens']['radiação_por_região']
+    confere('contada por região', por['Sudeste']['cortada_no_céu_claro'] == 31 * 15 and por['Sul']['cortada_no_céu_claro'] == total - 31 * 15
+            and por['Sul']['subida_a_3_porcento'] == 0, por)
+    tx, tn, ur, u2 = (float(b[k][0, 0, 0]) for k in ('tasmax', 'tasmin', 'hurs', 'u2'))
+    _v, e = GR.derivadas(tx, tn, ur, u2, claro[0, 0, 0], lats[0, 0], ALT[0, 0], jano[0])
+    confere('a ETo usa a radiação cortada', abs(float(b['eto'][0, 0, 0]) - max(float(e), 0)) < 1e-3, (b['eto'][0, 0, 0], e))
+    s = GR.grade_do_mes(ANO, MES, com(0.0), cad, metodos(rg, nomes), ALT, MASC, rg, regiao_pixel=regiao)
+    x = s['bandas']['rsds'][:, MASC].astype(float)
+    confere('abaixo de 3% do topo sobe para 3%', np.all(x >= 0.03 * topo[:, MASC]) and np.all(x <= 0.03 * topo[:, MASC] + 0.0101), (x.min(), topo.min()))
+    confere('e continua em 3% ou mais depois do passo de 0,01 da banda', np.all(np.floor(x / 0.01 + 0.5) * 0.01 >= 0.03 * topo[:, MASC]))
+    confere('subida contada', s['contagens']['radiação_subida_a_3_porcento'] == total
+            and s['contagens']['radiação_por_região']['Sul']['subida_a_3_porcento'] == total - 31 * 15, s['contagens'])
+    alt = ALT.copy()
+    alt[0, 0] = np.nan
+    s = GR.grade_do_mes(ANO, MES, com(60.0), cad, metodos(rg, nomes), alt, MASC, rg)
+    confere('sem altitude não há céu claro: a radiação fica como saiu; sem região, só o total',
+            np.allclose(s['bandas']['rsds'][:, 0, 0], 60.0) and s['contagens']['radiação_cortada_no_céu_claro'] == total - 31
+            and 'radiação_por_região' not in s['contagens'], (s['bandas']['rsds'][0, 0, 0], s['contagens']))
+
+
 def t_krigagem():
     rg = regras()
     series, cad = dados(rg, n=30, faltas=0.1)
@@ -368,7 +410,7 @@ def t_arquivo():
         erro('não regrava um mês que já existe', lambda: GR.salvar_mes(s, d), 'já existe')
 
 
-for t in (t_interpolacao, t_derivadas, t_contagens, t_krigagem, t_satelite, t_recusas, t_arquivo):
+for t in (t_interpolacao, t_derivadas, t_contagens, t_radiacao, t_krigagem, t_satelite, t_recusas, t_arquivo):
     try:
         t()
     except Exception as e:  # noqa: BLE001
