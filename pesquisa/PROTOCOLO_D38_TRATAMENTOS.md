@@ -763,3 +763,12 @@ Na montagem do mês, o pixel fora da máscara do Brasil do D39 fica vazio nas 16
 **O que substitui:** a leitura (7) do item 8 da nota de 24/12/2026 (nº 415), que deixava este ponto a decidir. O módulo agua_solo_v2.py continua sem cortar; quem corta é a montagem.
 
 **Não muda:** as contas dentro da máscara, os módulos da lista da QV-4, margens, classes e sementes. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 25/12/2026: a evapotranspiração real e a transpiração são cortadas uma vez só, na referência do SAB_V2 (nº 463)
+**Autorização do responsável:** a lista dele de 4 consertos, 25/12/2026, 16:02:38 UTC (13h02 de Brasília), item 4: "Evapotranspiração real e transpiração: ler o SAB_V1 antes do corte da rotina dos pedidos e cortar só na evapotranspiração de referência do SAB_V2 (E-1)."
+
+- As duas são lidas direto do SAB_V1, sem o corte que a rotina dos pedidos faz na evapotranspiração de referência do SAB_V1. O corte do E-1 (na de referência do V2; a transpiração na real) continua igual.
+- **O que substitui:** a leitura "como é entregue" do módulo das 8 bandas (I-1), só nestas duas.
+- ⚠ O efeito deve ser pequeno (dedução, não medida): o D1 achou 0 pixels-dia de 1961–2025 com a real acima da de referência no próprio SAB_V1.
+
+**Não muda:** as outras 6 bandas, o SAB_V1, a rotina dos pedidos, as margens, as sementes e o sorteio gravado. Regra 5: a grade final ainda não foi feita com dado real. Nada aqui é o "pode gravar" do V2.

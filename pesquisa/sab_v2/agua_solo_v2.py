@@ -2,8 +2,9 @@
 Escrito depois do teste teste_agua_solo_v2.py. Nada é gravado; o Earth Engine só é lido pela FonteEE, com o `ee` que quem chama entrega.
 
 Regras (nenhuma escolhida aqui):
-  evspsbl  evapotranspiração real do SAB_V1 como é entregue, cortada na de referência entregue no V2 (E-1); sem o T2 (nº 379);
-  tran     transpiração do SAB_V1, cortada na evapotranspiração real já cortada (E-1);
+  evspsbl  evapotranspiração real do SAB_V1 do banco, antes do corte pela referência do SAB_V1 que a rotina dos pedidos faz, cortada só na
+           de referência entregue no V2 (E-1; nota de 25/12/2026 no D38); sem o T2 (nº 379);
+  tran     transpiração do SAB_V1 do banco, idem, cortada só na evapotranspiração real já cortada (E-1);
   mrros    escoamento superficial, E3 do D9: coeficiente do mês (superficial do SAB_V1 ÷ precipitação do ERA5-Land, de 0 a 1) × precipitação entregue
            no V2, nunca acima dela (12A);
   mrrob    escoamento subsuperficial: ERA5-Land do dia × fator SMAP ÷ ERA5-Land do mês, até 2 e com o piso do R2A, que varia com a aridez (D11, emenda 3,
@@ -13,7 +14,8 @@ Regras (nenhuma escolhida aqui):
 Uso: c = Campos(campos_grade, fonte, porosidade, região, ...); montagem_v2.montar_mes(ano, mes, c.grade, c, ..., u2_do_brdwgd_no_sul=..., caminho_contagens=..., mascara=...); c.grava('AGUA_SOLO_CONTAGENS.csv').
 
 Leituras declaradas (⚠, para a revisão):
-  ⚠ "como é entregue" é a leitura do sab_pedido.colecao: com a correção dos dias V1.0 no solo e no escoamento, a mesma dos pedidos e do D11;
+  ⚠ "como é entregue" é a leitura do sab_pedido.colecao: com a correção dos dias V1.0 no solo e no escoamento, a mesma dos pedidos e do D11.
+    Menos a evapotranspiração real e a transpiração, lidas direto do SAB_V1, sem o corte da rotina (nenhuma outra correção dela mexe nas duas);
   ⚠ a soma do mês do E3 usa os dias em que as duas bases têm valor; a precipitação do ERA5-Land do mês não fica abaixo de 1 mm (D9); sem nenhum dia
     com as duas, o pixel sai sem dado, como no D9;
   ⚠ sem o ERA5-Land do dia ou sem o fator no pixel, o subsuperficial é o do SAB_V1 (como na cascata, sim.py);
@@ -40,6 +42,7 @@ FORMA = (391, 452)                                                              
 ANOS = (1961, 2025)
 BANDAS = {'evspsbl': 'et_real', 'tran': 'transpiracao_mm', 'mrros': 'runoff_sup_mm', 'mrrob': 'runoff_sub_mm', 'tsl': 'tsolo_C', 'ts': 'tfolha_C',
           'sm05': 'soil_moisture_0_5cm_m3_m3', 'sm100': 'soil_moisture_0_100cm_m3_m3'}                       # {nome curto: banda do SAB_V1}
+SEM_CORTE = ('evspsbl', 'tran')                                                       # lidas do banco, sem o corte do sab_pedido
 ERA5 = 'ECMWF/ERA5_LAND/DAILY_AGGR'
 SEM_VALOR = -9999.0
 R2 = (0.5, 2.0)                                                                       # D11: limites do fator
@@ -256,8 +259,16 @@ class FonteEE:
         return {n: np.where(np.asarray(a[n], float) == SEM_VALOR, np.nan, np.asarray(a[n], float)) for n in nomes}
 
     def v1(self, d):
-        dia = self.sp.colecao(self.area, d.isoformat(), (d + timedelta(days=1)).isoformat())
-        return self._pixels(self.ee.Image(dia.first()).select(list(BANDAS.values())), BANDAS)
+        ini, fim = d.isoformat(), (d + timedelta(days=1)).isoformat()
+        outras = {c: b for c, b in BANDAS.items() if c not in SEM_CORTE}
+        dia = self.sp.colecao(self.area, ini, fim)
+        out = self._pixels(self.ee.Image(dia.first()).select(list(outras.values())), outras)
+        # [25/12/2026] do banco, com os nomes antigos trocados como na rotina
+        img = self.ee.Image(self.ee.ImageCollection(self.sp.SAB).filterDate(ini, fim).first())
+        img = self.ee.Image(self.ee.Algorithms.If(img.bandNames().contains('precipitation_mm'),
+                                                  img.select(self.sp.BANDAS_ANTIGAS, self.sp.BANDAS_SAB), img.select(self.sp.BANDAS_SAB)))
+        out.update(self._pixels(img.select([BANDAS[c] for c in SEM_CORTE]), SEM_CORTE))
+        return out
 
     def era5(self, d):
         dia = self.ee.ImageCollection(ERA5).filterDate(d.isoformat(), (d + timedelta(days=1)).isoformat())

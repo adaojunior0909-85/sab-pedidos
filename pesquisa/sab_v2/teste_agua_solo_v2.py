@@ -222,7 +222,10 @@ class Img:
 
 class EE:
     def __init__(self):
-        self.pedidos, self.data = [], self
+        self.pedidos, self.data, self.Algorithms = [], self, self
+
+    def If(self, c, a, b):
+        return Img(f'If({c.nome},{a.nome},{b.nome})')
 
     def ImageCollection(self, n):
         return Img(n)
@@ -246,6 +249,9 @@ class EE:
 
 class SP:
     SOLO, CRS, TRANSFORM = 'solo', 'EPSG:4326', [0.1, 0, -73.9, 0, -0.1, 5.4]
+    SAB = 'assets/SAB_V1'
+    BANDAS_SAB = ['pr_mm', 'et_real', 'transpiracao_mm']                  # as do sab_pedido, em menor número
+    BANDAS_ANTIGAS = ['precipitation_mm', 'et_actual_mm', 'transpiration_mm']
 
     def colecao(self, geom, ini, fim):
         return Img(f'colecao[{geom},{ini},{fim}]')
@@ -259,15 +265,21 @@ def t_leitor():
     f = A.FonteEE(ee, SP(), 'brasil')
     v = f.v1(date(1999, 5, 2))
     n = ee.pedidos[0]['expression'].nome
-    confere('leitor: o SAB_V1 como é entregue (sab_pedido.colecao), do dia certo', 'colecao[brasil,1999-05-02,1999-05-03]' in n and 'et_real' in n, n)
+    confere('leitor: o SAB_V1 como é entregue (sab_pedido.colecao), do dia certo', 'colecao[brasil,1999-05-02,1999-05-03]' in n and 'tsolo_C' in n and 'runoff_sup_mm' in n, n)
+    # [25/12/2026] a rotina dos pedidos corta as duas na referência do SAB_V1; o V2 lê as do banco e corta só na própria (E-1)
+    b = ee.pedidos[1]['expression'].nome
+    confere('leitor: da rotina dos pedidos não vêm a evapotranspiração real nem a transpiração', 'et_real' not in n and 'transpiracao_mm' not in n, n)
+    confere('leitor: as duas vêm do SAB_V1 do banco, do mesmo dia, sem corte', 'assets/SAB_V1.filterDate(1999-05-02,1999-05-03)' in b and "select(['et_real', 'transpiracao_mm'])" in b
+            and 'colecao[' not in b and '.min(' not in b, b)
+    confere('leitor: o banco com os nomes antigos é renomeado como na rotina', "contains(precipitation_mm)" in b and 'et_actual_mm' in b and 'transpiration_mm' in b, b)
     confere('leitor: as 8 bandas, na forma pedida, sem dado = NaN', set(v) == set(M.BANDAS_ERA5) and v['ts'].shape == (391, 452) and np.isnan(v['ts'][0, 0]), v)
     t = ee.pedidos[0]['grid']['affineTransform']
     confere('leitor: a grade do V2, e não a do sab_pedido, que começa 1 pixel a leste e 1 ao norte', (t['scaleX'], t['translateX'], t['scaleY'], t['translateY']) == (0.09999847412109375, -74.0, -0.09999847412109375, 5.300001621246338) and ee.pedidos[0]['grid']['crsCode'] == 'EPSG:4326')
     e = f.era5(date(1999, 5, 2))
-    n = ee.pedidos[1]['expression'].nome
+    n = ee.pedidos[2]['expression'].nome
     confere('leitor: ERA5-Land do dia, em mm', set(e) == {'pr', 'mrrob'} and 'ECMWF/ERA5_LAND/DAILY_AGGR' in n and 'multiply(1000)' in n and 'sub_surface_runoff_sum' in n, n)
     x = f.fator(5)
-    n = ee.pedidos[2]['expression'].nome
+    n = ee.pedidos[3]['expression'].nome
     confere('leitor: o fator SMAP ÷ ERA5-Land do mês, como no D11', x.shape == (391, 452) and 'Matriz_Solo_05' in n and 'rsub_m_smap' in n and 'rsub_m_era5' in n and 'max(0.001)' in n, n)
     confere('leitor: outra forma é erro', '391' in erro(A.FonteEE, ee, SP(), 'brasil', FORMA))
     confere('leitor: fora da imagem é sem dado, e não 0', all('unmask(-9999.0,False)' in p['expression'].nome for p in ee.pedidos))
