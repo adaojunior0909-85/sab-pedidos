@@ -7,9 +7,10 @@ Rode `git fetch origin validacoes-2 && git checkout validacoes-2` e leia o `CLAU
 este). Onde está cada coisa (repositórios `sab-pedidos` e `sab-motor`, auditoria, conversas, LOGs, fontes dos dados):
 seção G de `registro/SAB_V2_DECISOES.md`.
 
-**Leitura inicial (curta, para economizar tokens):** leia só (1) o `CLAUDE.md` do `validacoes-2`, (2) `registro/SAB_V2_DECISOES.md`
-e (3) **todas** as passagens da data mais nova (`ls registro | grep PASSAGEM`; pode haver mais de uma no mesmo dia, ex. `_MANHA`,
-`_TARDE`). Todo o resto (`registro/CONTINUAR_AQUI.md`, `ANDAMENTO.md`, `PAINEL_FILA.md`, `RETOMADA_POS_E5.md`, protocolos
+**Leitura inicial (curta, para economizar tokens):** leia só (1) o `CLAUDE.md` do `validacoes-2`, (2) `registro/SAB_V2_DECISOES.md`,
+(3) a **lista única** do que falta, no topo do `registro/CONTINUAR_AQUI.md` (só a primeira seção; o resto do arquivo é histórico),
+e (4) **todas** as passagens da data mais nova (`ls registro | grep PASSAGEM`; pode haver mais de uma no mesmo dia, ex. `_MANHA`,
+`_TARDE`). Todo o resto (o que vem abaixo da lista única no `registro/CONTINUAR_AQUI.md`, `ANDAMENTO.md`, `PAINEL_FILA.md`, `RETOMADA_POS_E5.md`, protocolos
 `pesquisa/PROTOCOLO_D*.md`, resultados, `ESTATISTICAS.md`, `LINKS.md`, `PLANO_SAB_V2.md`, passagens mais antigas) só quando o assunto
 pedir, **por busca (grep), sem ler inteiro**.
 Leia também `git log -20 --oneline` do `validacoes-2`, para saber o que foi feito depois da última passagem.
@@ -21,7 +22,7 @@ Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro)
 - Responsável: Adão Alves Rodrigues Junior (UTFPR Pato Branco). Fala **só português**; quer passo a passo clique a
   clique quando tiver de agir; lê no celular (respostas curtas e diretas). Está com pouco limite de uso: economize.
 - O SAB é uma grade diária de 0,1° do Brasil no Google Earth Engine (projeto `clima-492922`, asset `SAB_V1`):
-  BR-DWGD 1961–2025, ERA5-Land calibrado em 2026 (motor V1.7), previsão GFS de 15 dias. Pedidos de dados por e-mail
+  BR-DWGD 1961–2025, ERA5-Land calibrado em 2026 (motor V1.7d, com a V1.9 por cima: gravada em 12/12/2026 e aplicada toda noite, no fim do motor), previsão GFS de 15 dias. Pedidos de dados por e-mail
   (Apps Script + GitHub Actions), painel no Earth Engine.
 - Repositórios: `adaojunior0909-85/sab-pedidos` (este) e `adaojunior0909-85/sab-motor` (o motor diário).
   Branches de trabalho: `validacoes-2` (pesquisa, protocolos, fila, registro, página de pedido) e
@@ -51,6 +52,8 @@ Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro)
    (%, °C)**, nunca só a porcentagem (pedido do responsável, 30/11/2026).
 7. GitHub: só `gh api` (REST). Disparar a fila:
    `gh api -X POST repos/adaojunior0909-85/sab-pedidos/actions/workflows/rotina_conferencia.yml/dispatches -f ref=validacoes-2 -f "inputs[so]=<tarefas separadas por vírgula>"`
+   O `rotina_conferencia.yml` pode estar desligado no GitHub (estava em 24/12/2026: `disabled_manually`). Confira antes com
+   `gh api repos/adaojunior0909-85/sab-pedidos/actions/workflows/rotina_conferencia.yml --jq .state`; religar pede o "pode" do responsável.
 8. Uma conversa por vez mexendo no repositório.
 9. Sempre que precisar de uma ação, decisão ou autorização do responsável, termine a resposta com o texto pronto para ele copiar, em bloco de código (uma opção por bloco). Ao terminar um trabalho, ofereça também, pronto, o comando de encerramento (gravar a passagem). O responsável não deve precisar escrever nem conferir comandos por conta própria. Toda decisão gravada em protocolo vai também, no mesmo commit, para o topo do `registro/SAB_V2_DECISOES.md`. O texto pronto nunca traz valor de exemplo: quando houver opções, um bloco por opção, a recomendada primeiro, conferida contra as decisões já gravadas. Coerência (decidida em 13/12/2026): o primeiro bloco de código, o recomendado, é sempre o item que o texto da própria resposta recomenda como próximo; nunca outro item por ser mais barato ou mais rápido. Se outro critério pesar (custo, tempo, limite de uso), diga-o no texto e ofereça esse item em bloco separado, rotulado "alternativa, não recomendado". Antes de oferecer um texto de 'pode' que dispare a fila, grave, rode quadro final ou altere o registro de resultados, delegue a proposta ao subagente decisor-sab, que confere contra as decisões em vigor (seção DECISÃO EM VIGOR do registro/SAB_V2_DECISOES.md) e a ordem das dependências. Um 'pode' por ação, na ordem certa, nunca várias ações num bloco só. **Exceção (decidida em 13/12/2026, commit 3986b362):** decisões só de texto, que não mudam regra, margem ou classe, não rodam a fila, não gravam no Earth Engine e já estão cobertas por decisão em vigor, podem ser juntadas num único 'pode', com cada item listado pelo nome, nunca como "tudo" ou "na ordem"; o que muda regra, roda a fila ou grava segue com um 'pode' por ação. O que contrariar decisão em vigor não entra no texto pronto; é apontado como conflito. Mostre ao responsável a seção 'Conferência das fontes' do decisor-sab completa, sem resumir. Todo código que implemente protocolo, emenda ou regra de decisão (pesquisa/sab_v2/*, quadros, gatilhos da fila) passa, antes do commit, pela revisão do decisor-sab: ele compara o código item por item com o texto do protocolo e marca ✅ ou ❌. Com algum ❌, não faz commit; mostra ao responsável.
 10. Antes de abrir PR, liste os PRs abertos (gh api repos/adaojunior0909-85/sab-pedidos/pulls?state=open); se outro mexe no mesmo arquivo, avise o responsável e espere ele juntar. Depois de abrir, confira pelo gh api o número de commits e de arquivos do PR e informe; se for maior que o da mudança, feche o PR e refaça.
@@ -154,12 +157,13 @@ Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro)
   - `FONTES_SUL.md`: INMET, Emater, MetSul e Climatempo confirmam a estiagem no sul do RS em out–nov/2026.
 
 ## O que está no ar (o responsável implanta colando no Apps Script)
-- Página de pedido: `Codigo.gs` 2026.12.03 (nomes das variáveis pelo dicionário do SAB; os antigos continuam aceitos)
-  já colado. O `Formulario.html` da capa nova está pronto no link (`registro/LINKS.md`); confirmar com o responsável
+- Página de pedido: `Codigo.gs` 2026.12.24, colado pelo responsável em 24/12/2026 (nomes das variáveis pelo dicionário do SAB; os antigos continuam aceitos).
+  O `Formulario.html` da capa nova está pronto no link (`registro/LINKS.md`); confirmar com o responsável
   se ele já colou e implantou a versão nova.
-- Tarefas agendadas da conversa antiga (conta anterior), já só de leitura: vigia diária às 19h43, D8 em 01/12 e
-  CEMADEN em 21/12. Antes de criar as da conversa nova, perguntar ao responsável se apaga as antigas (regra 8).
-- Painel 2026.12.3 (gráficos) no Code Editor do Earth Engine.
+- Tarefas agendadas da conversa antiga (conta anterior), já só de leitura: vigia diária às 19h43. A do D8 está
+  encerrada (sem decisão, nº 395) e a do CEMADEN, cumprida (nº 418). Antes de criar as da conversa nova, perguntar ao responsável se apaga as antigas (regra 8).
+- Painel: a versão mais nova no repositório é a 2026.12.6 (`entrega/base_07/06_painel_sab_2026_12_6_PRONTO.js`); confirmar com o
+  responsável qual está publicada no Earth Engine.
 - Como o responsável implanta: abrir o link raw → Ctrl+F5 → Ctrl+A, Ctrl+C → Apps Script → arquivo → Ctrl+A,
   Ctrl+V → Salvar → Implantar → Gerenciar implantações → lápis → Nova versão → Implantar.
 
@@ -168,13 +172,13 @@ Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro)
   LOG; **leia este painel primeiro**). Também dispara as análises seguintes de `rotinas/conferencia/encadeamento.json`
   quando as anteriores terminam, mas **só as que têm `"autorizado"` com a data do "pode" do responsável** (regra 0).
   Sem isso, o painel mostra "esperando autorização" e nada é disparado.
-- `rotina_capa.yml` (17h37), `rotina_previsao.yml` (16h13), `rotina_saude.yml` (segunda), `rotina_roni.yml` (dia 11),
+- `rotina_capa.yml` (17h37), `rotina_previsao.yml` (16h13), `rotina_gravacao.yml` (segunda), `rotina_roni.yml` (dia 11),
   `rotina_k26.yml` (dia 15), `piloto_temperatura.yml` (dias 3 e 17) e o motor da noite (sab-motor).
 
 ## Tarefas agendadas do Claude (ficam presas à conversa que as criou)
 Uma conversa nova **não herda** os agendamentos. Com autorização do responsável (regra 0), crie as de
-`registro/TAREFAS_AGENDADAS.md` (nomes, horários e textos exatos): vigia diária às 19h43, D8 em 01/12 e CEMADEN em
-21/12. Todas só leem e relatam. A conferência a cada 3 h não é
+`registro/TAREFAS_AGENDADAS.md` (nomes, horários e textos exatos): vigia diária às 19h43. As do D8 (encerrada, nº 395) e do CEMADEN
+(cumprida, nº 418) não se recriam. Todas só leem e relatam. A conferência a cada 3 h não é
 mais necessária: a `rotina_encadear.yml` faz isso no GitHub.
 
 ## Skills
