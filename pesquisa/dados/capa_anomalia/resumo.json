@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-23 21:46",
+ "gerado_em": "2026-12-24 21:41",
  "normal": "1961–2025",
  "faixas": {
   "valor_precipitacao": {
@@ -163,64 +163,64 @@
  "aviso": "Os dias de 2026 vêm do ERA5-Land calibrado e ainda não têm as correções V1.8; a previsão (GFS) erra mais que o histórico.",
  "janelas": {
   "ultimos30": {
-   "inicio": "2026-11-15",
-   "fim": "2026-12-14",
+   "inicio": "2026-11-16",
+   "fim": "2026-12-15",
    "dias": 30,
    "regioes": {
     "Norte": {
-     "precipitacao_pct": -13.8,
-     "tmax_C": 2.36,
+     "precipitacao_pct": -14.3,
+     "tmax_C": 2.37,
      "tmin_C": 2.02,
      "precipitacao_mm": 160.1,
-     "precipitacao_normal_mm": 185.6,
-     "tmax_media_C": 34.23,
-     "tmax_normal_C": 31.87,
+     "precipitacao_normal_mm": 186.9,
+     "tmax_media_C": 34.22,
+     "tmax_normal_C": 31.85,
      "tmin_media_C": 24.35,
      "tmin_normal_C": 22.33
     },
     "Nordeste": {
-     "precipitacao_pct": -43.7,
-     "tmax_C": 2.66,
-     "tmin_C": 1.51,
-     "precipitacao_mm": 47.5,
-     "precipitacao_normal_mm": 84.4,
-     "tmax_media_C": 34.96,
-     "tmax_normal_C": 32.31,
-     "tmin_media_C": 22.95,
+     "precipitacao_pct": -51.6,
+     "tmax_C": 2.77,
+     "tmin_C": 1.54,
+     "precipitacao_mm": 41.2,
+     "precipitacao_normal_mm": 85.0,
+     "tmax_media_C": 35.06,
+     "tmax_normal_C": 32.29,
+     "tmin_media_C": 22.98,
      "tmin_normal_C": 21.44
     },
     "Centro-Oeste": {
-     "precipitacao_pct": -3.9,
-     "tmax_C": 1.44,
-     "tmin_C": 1.46,
-     "precipitacao_mm": 207.8,
-     "precipitacao_normal_mm": 216.2,
-     "tmax_media_C": 32.99,
-     "tmax_normal_C": 31.55,
-     "tmin_media_C": 22.71,
-     "tmin_normal_C": 21.25
+     "precipitacao_pct": -5.4,
+     "tmax_C": 1.48,
+     "tmin_C": 1.47,
+     "precipitacao_mm": 206.5,
+     "precipitacao_normal_mm": 218.2,
+     "tmax_media_C": 33.0,
+     "tmax_normal_C": 31.52,
+     "tmin_media_C": 22.73,
+     "tmin_normal_C": 21.26
     },
     "Sudeste": {
-     "precipitacao_pct": 0.8,
-     "tmax_C": 1.71,
-     "tmin_C": 1.61,
-     "precipitacao_mm": 204.8,
-     "precipitacao_normal_mm": 203.3,
-     "tmax_media_C": 30.9,
+     "precipitacao_pct": -0.3,
+     "tmax_C": 1.79,
+     "tmin_C": 1.67,
+     "precipitacao_mm": 203.9,
+     "precipitacao_normal_mm": 204.4,
+     "tmax_media_C": 30.99,
      "tmax_normal_C": 29.19,
-     "tmin_media_C": 20.45,
-     "tmin_normal_C": 18.84
+     "tmin_media_C": 20.53,
+     "tmin_normal_C": 18.86
     },
     "Sul": {
-     "precipitacao_pct": 81.0,
-     "tmax_C": -0.07,
-     "tmin_C": 1.51,
-     "precipitacao_mm": 242.3,
-     "precipitacao_normal_mm": 133.9,
-     "tmax_media_C": 27.84,
-     "tmax_normal_C": 27.91,
-     "tmin_media_C": 18.2,
-     "tmin_normal_C": 16.69
+     "precipitacao_pct": 82.5,
+     "tmax_C": -0.15,
+     "tmin_C": 1.49,
+     "precipitacao_mm": 246.5,
+     "precipitacao_normal_mm": 135.1,
+     "tmax_media_C": 27.8,
+     "tmax_normal_C": 27.95,
+     "tmin_media_C": 18.24,
+     "tmin_normal_C": 16.75
     }
    },
    "frases": [
@@ -230,33 +230,33 @@
     },
     {
      "regiao": "Nordeste",
-     "texto": "precipitação 44% abaixo do normal; temperatura máxima do ar 2,7 °C acima do normal"
+     "texto": "precipitação 52% abaixo do normal; temperatura máxima do ar 2,8 °C acima do normal"
     },
     {
      "regiao": "Centro-Oeste",
-     "texto": "precipitação perto do normal; temperatura máxima do ar 1,4 °C acima do normal"
+     "texto": "precipitação perto do normal; temperatura máxima do ar 1,5 °C acima do normal"
     },
     {
      "regiao": "Sudeste",
-     "texto": "precipitação perto do normal; temperatura máxima do ar 1,7 °C acima do normal"
+     "texto": "precipitação perto do normal; temperatura máxima do ar 1,8 °C acima do normal"
     },
     {
      "regiao": "Sul",
-     "texto": "precipitação 81% acima do normal; temperatura máxima do ar perto do normal"
+     "texto": "precipitação 82% acima do normal; temperatura máxima do ar perto do normal"
     }
    ],
    "destaques": [
     {
      "regiao": "Sul",
      "var": "precipitacao",
-     "valor": 81.0,
-     "texto": "Sul: precipitação de 242 mm (normal 134 mm, +81%)"
+     "valor": 82.5,
+     "texto": "Sul: precipitação de 246 mm (normal 135 mm, +82%)"
     },
     {
      "regiao": "Nordeste",
      "var": "tmax",
-     "valor": 2.66,
-     "texto": "Nordeste: temperatura máxima do ar média de 35,0 °C (normal 32,3 °C, +2,7 °C)"
+     "valor": 2.77,
+     "texto": "Nordeste: temperatura máxima do ar média de 35,1 °C (normal 32,3 °C, +2,8 °C)"
     }
    ],
    "el_nino": {
@@ -271,158 +271,158 @@
     "mes_central": 11,
     "regioes": {
      "Norte": {
-      "precipitacao_pct": -26.1,
-      "tmax_C": 0.51,
-      "tmin_C": -0.0,
-      "precipitacao_mm": 137.2,
-      "precipitacao_normal_mm": 185.6,
-      "tmax_media_C": 32.38,
-      "tmax_normal_C": 31.87,
-      "tmin_media_C": 22.33,
+      "precipitacao_pct": -26.5,
+      "tmax_C": 0.54,
+      "tmin_C": 0.01,
+      "precipitacao_mm": 137.3,
+      "precipitacao_normal_mm": 186.9,
+      "tmax_media_C": 32.39,
+      "tmax_normal_C": 31.85,
+      "tmin_media_C": 22.34,
       "tmin_normal_C": 22.33
      },
      "Nordeste": {
-      "precipitacao_pct": -35.0,
+      "precipitacao_pct": -33.4,
       "tmax_C": 0.99,
-      "tmin_C": 0.16,
-      "precipitacao_mm": 54.8,
-      "precipitacao_normal_mm": 84.4,
-      "tmax_media_C": 33.3,
-      "tmax_normal_C": 32.31,
-      "tmin_media_C": 21.6,
+      "tmin_C": 0.15,
+      "precipitacao_mm": 56.6,
+      "precipitacao_normal_mm": 85.0,
+      "tmax_media_C": 33.28,
+      "tmax_normal_C": 32.29,
+      "tmin_media_C": 21.59,
       "tmin_normal_C": 21.44
      },
      "Centro-Oeste": {
-      "precipitacao_pct": 0.2,
-      "tmax_C": 0.2,
-      "tmin_C": -0.07,
-      "precipitacao_mm": 216.6,
-      "precipitacao_normal_mm": 216.2,
+      "precipitacao_pct": 0.1,
+      "tmax_C": 0.23,
+      "tmin_C": -0.08,
+      "precipitacao_mm": 218.4,
+      "precipitacao_normal_mm": 218.2,
       "tmax_media_C": 31.75,
-      "tmax_normal_C": 31.55,
+      "tmax_normal_C": 31.52,
       "tmin_media_C": 21.18,
-      "tmin_normal_C": 21.25
+      "tmin_normal_C": 21.26
      },
      "Sudeste": {
-      "precipitacao_pct": 2.1,
-      "tmax_C": 0.48,
-      "tmin_C": 0.42,
-      "precipitacao_mm": 207.5,
-      "precipitacao_normal_mm": 203.3,
-      "tmax_media_C": 29.67,
+      "precipitacao_pct": -0.5,
+      "tmax_C": 0.51,
+      "tmin_C": 0.37,
+      "precipitacao_mm": 203.3,
+      "precipitacao_normal_mm": 204.4,
+      "tmax_media_C": 29.7,
       "tmax_normal_C": 29.19,
-      "tmin_media_C": 19.25,
-      "tmin_normal_C": 18.84
+      "tmin_media_C": 19.23,
+      "tmin_normal_C": 18.86
      },
      "Sul": {
-      "precipitacao_pct": 24.6,
-      "tmax_C": -0.64,
+      "precipitacao_pct": 25.5,
+      "tmax_C": -0.61,
       "tmin_C": 0.19,
-      "precipitacao_mm": 166.8,
-      "precipitacao_normal_mm": 133.9,
-      "tmax_media_C": 27.27,
-      "tmax_normal_C": 27.91,
-      "tmin_media_C": 16.89,
-      "tmin_normal_C": 16.69
+      "precipitacao_mm": 169.6,
+      "precipitacao_normal_mm": 135.1,
+      "tmax_media_C": 27.34,
+      "tmax_normal_C": 27.95,
+      "tmin_media_C": 16.94,
+      "tmin_normal_C": 16.75
      }
     }
    }
   },
   "proximos": {
-   "inicio": "2026-12-23",
+   "inicio": "2026-12-24",
    "fim": "2026-12-31",
-   "dias": 9,
+   "dias": 8,
    "regioes": {
     "Norte": {
-     "precipitacao_pct": -52.8,
-     "tmax_C": 2.73,
-     "tmin_C": 1.45,
-     "precipitacao_mm": 34.6,
-     "precipitacao_normal_mm": 73.4,
-     "tmax_media_C": 33.79,
+     "precipitacao_pct": -51.8,
+     "tmax_C": 2.7,
+     "tmin_C": 1.57,
+     "precipitacao_mm": 31.5,
+     "precipitacao_normal_mm": 65.5,
+     "tmax_media_C": 33.77,
      "tmax_normal_C": 31.07,
-     "tmin_media_C": 23.57,
-     "tmin_normal_C": 22.13
+     "tmin_media_C": 23.7,
+     "tmin_normal_C": 22.12
     },
     "Nordeste": {
-     "precipitacao_pct": -48.4,
-     "tmax_C": 3.72,
-     "tmin_C": 0.8,
-     "precipitacao_mm": 16.8,
-     "precipitacao_normal_mm": 32.5,
-     "tmax_media_C": 35.43,
+     "precipitacao_pct": -67.8,
+     "tmax_C": 3.83,
+     "tmin_C": 1.03,
+     "precipitacao_mm": 9.2,
+     "precipitacao_normal_mm": 28.7,
+     "tmax_media_C": 35.54,
      "tmax_normal_C": 31.71,
-     "tmin_media_C": 22.16,
+     "tmin_media_C": 22.39,
      "tmin_normal_C": 21.36
     },
     "Centro-Oeste": {
-     "precipitacao_pct": -76.4,
-     "tmax_C": 4.73,
-     "tmin_C": 2.0,
-     "precipitacao_mm": 17.6,
-     "precipitacao_normal_mm": 74.6,
-     "tmax_media_C": 35.8,
-     "tmax_normal_C": 31.08,
-     "tmin_media_C": 23.23,
+     "precipitacao_pct": -72.0,
+     "tmax_C": 4.58,
+     "tmin_C": 1.83,
+     "precipitacao_mm": 18.5,
+     "precipitacao_normal_mm": 65.8,
+     "tmax_media_C": 35.68,
+     "tmax_normal_C": 31.1,
+     "tmin_media_C": 23.07,
      "tmin_normal_C": 21.24
     },
     "Sudeste": {
-     "precipitacao_pct": -81.9,
-     "tmax_C": 5.38,
-     "tmin_C": 2.06,
-     "precipitacao_mm": 12.5,
-     "precipitacao_normal_mm": 68.9,
-     "tmax_media_C": 34.66,
-     "tmax_normal_C": 29.28,
-     "tmin_media_C": 21.22,
+     "precipitacao_pct": -83.3,
+     "tmax_C": 5.8,
+     "tmin_C": 2.26,
+     "precipitacao_mm": 10.2,
+     "precipitacao_normal_mm": 61.0,
+     "tmax_media_C": 35.09,
+     "tmax_normal_C": 29.29,
+     "tmin_media_C": 21.41,
      "tmin_normal_C": 19.15
     },
     "Sul": {
-     "precipitacao_pct": 102.4,
-     "tmax_C": 1.44,
-     "tmin_C": 2.93,
-     "precipitacao_mm": 87.6,
-     "precipitacao_normal_mm": 43.3,
-     "tmax_media_C": 30.41,
-     "tmax_normal_C": 28.97,
-     "tmin_media_C": 20.97,
-     "tmin_normal_C": 18.04
+     "precipitacao_pct": 145.3,
+     "tmax_C": 0.62,
+     "tmin_C": 2.57,
+     "precipitacao_mm": 91.9,
+     "precipitacao_normal_mm": 37.5,
+     "tmax_media_C": 29.7,
+     "tmax_normal_C": 29.08,
+     "tmin_media_C": 20.67,
+     "tmin_normal_C": 18.1
     }
    },
    "frases": [
     {
      "regiao": "Norte",
-     "texto": "precipitação 53% abaixo do normal; temperatura máxima do ar 2,7 °C acima do normal"
+     "texto": "precipitação 52% abaixo do normal; temperatura máxima do ar 2,7 °C acima do normal"
     },
     {
      "regiao": "Nordeste",
-     "texto": "precipitação 48% abaixo do normal; temperatura máxima do ar 3,7 °C acima do normal"
+     "texto": "precipitação 68% abaixo do normal; temperatura máxima do ar 3,8 °C acima do normal"
     },
     {
      "regiao": "Centro-Oeste",
-     "texto": "precipitação 76% abaixo do normal; temperatura máxima do ar 4,7 °C acima do normal"
+     "texto": "precipitação 72% abaixo do normal; temperatura máxima do ar 4,6 °C acima do normal"
     },
     {
      "regiao": "Sudeste",
-     "texto": "precipitação 82% abaixo do normal; temperatura máxima do ar 5,4 °C acima do normal"
+     "texto": "precipitação 83% abaixo do normal; temperatura máxima do ar 5,8 °C acima do normal"
     },
     {
      "regiao": "Sul",
-     "texto": "precipitação 102% acima do normal; temperatura máxima do ar 1,4 °C acima do normal"
+     "texto": "precipitação 145% acima do normal; temperatura máxima do ar 0,6 °C acima do normal"
     }
    ],
    "destaques": [
     {
      "regiao": "Sul",
      "var": "precipitacao",
-     "valor": 102.4,
-     "texto": "Sul: precipitação de 88 mm (normal 43 mm, +102%)"
+     "valor": 145.3,
+     "texto": "Sul: precipitação de 92 mm (normal 38 mm, +145%)"
     },
     {
      "regiao": "Sudeste",
      "var": "tmax",
-     "valor": 5.38,
-     "texto": "Sudeste: temperatura máxima do ar média de 34,7 °C (normal 29,3 °C, +5,4 °C)"
+     "valor": 5.8,
+     "texto": "Sudeste: temperatura máxima do ar média de 35,1 °C (normal 29,3 °C, +5,8 °C)"
     }
    ],
    "el_nino": {
@@ -438,59 +438,59 @@
     "mes_central": 12,
     "regioes": {
      "Norte": {
-      "precipitacao_pct": -14.5,
-      "tmax_C": 0.48,
-      "tmin_C": 0.11,
-      "precipitacao_mm": 62.7,
-      "precipitacao_normal_mm": 73.4,
-      "tmax_media_C": 31.55,
+      "precipitacao_pct": -13.9,
+      "tmax_C": 0.47,
+      "tmin_C": 0.12,
+      "precipitacao_mm": 56.4,
+      "precipitacao_normal_mm": 65.5,
+      "tmax_media_C": 31.54,
       "tmax_normal_C": 31.07,
       "tmin_media_C": 22.24,
-      "tmin_normal_C": 22.13
+      "tmin_normal_C": 22.12
      },
      "Nordeste": {
       "precipitacao_pct": -17.5,
       "tmax_C": 0.63,
-      "tmin_C": 0.26,
-      "precipitacao_mm": 26.8,
-      "precipitacao_normal_mm": 32.5,
+      "tmin_C": 0.28,
+      "precipitacao_mm": 23.7,
+      "precipitacao_normal_mm": 28.7,
       "tmax_media_C": 32.34,
       "tmax_normal_C": 31.71,
-      "tmin_media_C": 21.62,
+      "tmin_media_C": 21.63,
       "tmin_normal_C": 21.36
      },
      "Centro-Oeste": {
-      "precipitacao_pct": -11.7,
-      "tmax_C": 0.6,
-      "tmin_C": -0.06,
-      "precipitacao_mm": 65.9,
-      "precipitacao_normal_mm": 74.6,
-      "tmax_media_C": 31.68,
-      "tmax_normal_C": 31.08,
-      "tmin_media_C": 21.17,
+      "precipitacao_pct": -11.2,
+      "tmax_C": 0.59,
+      "tmin_C": -0.04,
+      "precipitacao_mm": 58.4,
+      "precipitacao_normal_mm": 65.8,
+      "tmax_media_C": 31.69,
+      "tmax_normal_C": 31.1,
+      "tmin_media_C": 21.2,
       "tmin_normal_C": 21.24
      },
      "Sudeste": {
       "precipitacao_pct": -4.5,
-      "tmax_C": 0.76,
-      "tmin_C": 0.49,
-      "precipitacao_mm": 65.8,
-      "precipitacao_normal_mm": 68.9,
-      "tmax_media_C": 30.04,
-      "tmax_normal_C": 29.28,
-      "tmin_media_C": 19.64,
+      "tmax_C": 0.75,
+      "tmin_C": 0.52,
+      "precipitacao_mm": 58.2,
+      "precipitacao_normal_mm": 61.0,
+      "tmax_media_C": 30.05,
+      "tmax_normal_C": 29.29,
+      "tmin_media_C": 19.67,
       "tmin_normal_C": 19.15
      },
      "Sul": {
-      "precipitacao_pct": 52.3,
-      "tmax_C": 0.05,
-      "tmin_C": 0.77,
-      "precipitacao_mm": 65.9,
-      "precipitacao_normal_mm": 43.3,
-      "tmax_media_C": 29.02,
-      "tmax_normal_C": 28.97,
-      "tmin_media_C": 18.81,
-      "tmin_normal_C": 18.04
+      "precipitacao_pct": 49.7,
+      "tmax_C": 0.08,
+      "tmin_C": 0.73,
+      "precipitacao_mm": 56.1,
+      "precipitacao_normal_mm": 37.5,
+      "tmax_media_C": 29.16,
+      "tmax_normal_C": 29.08,
+      "tmin_media_C": 18.83,
+      "tmin_normal_C": 18.1
      }
     }
    }
