@@ -15,6 +15,8 @@ Leituras declaradas (⚠, para a revisão; nenhuma muda número de regra):
   ⚠ a posição dos pontos é conferida na primeira imagem lida de cada coleção;
   ⚠ listas: colunas pelo cabeçalho, como a célula que as baixou (lat/latitude/y; lon/long/longitude/x); longitude acima de
     180 volta para −180 a 180; lista legível com alguma linha sem coordenada não está fixada (ValueError);
+  ⚠ [25/12/2026] o computePixels recusa pedido acima de 50.331.648 bytes (rodada 51803397529): a área é pedida em faixas de linhas de até
+    LIMITE_BYTES (9 bytes por ponto e banda: a conta do erro), emendadas na ordem. A área e os valores não mudam;
   ⚠ um ano por parte guardada; a chave leva o código, o pedido (estações e dias), a data do CHIRPS e o raio; ano com dia sem
     produto é lido de novo.
 Só numpy, a biblioteca padrão e os módulos do D39. O `ee` vem de quem chama; nada é gravado no Earth Engine.
@@ -42,6 +44,8 @@ BANDAS = {'t2m_max': 'temperature_2m_max', 't2m_min': 'temperature_2m_min', 't2m
 DA_VARIÁVEL = {PT.TX: ('t2m_max',), PT.TN: ('t2m_min',), PT.UR: ('t2m', 'td2m'), PT.VT: ('u10', 'v10'), PT.RS: ('rs',)}
 SEM_VALOR = -9999.0
 FOLGA_GRAUS = 1.0                                            # só o tamanho inicial da área lida; ela cresce se preciso
+LIMITE_BYTES = 32 * 1024 * 1024                              # [25/12/2026] teto de cada pedido (o do Earth Engine é 50.331.648)
+BYTES_POR_PONTO = 9                                          # por banda: 8 do valor e 1 da máscara
 NOME_DE_LISTA = re.compile(r'^(global|extra)\.stationsUsed\.(\d{4})\.(\d{2})\.csv$')
 
 
@@ -137,15 +141,21 @@ class FonteEE:
     def _pixels(self, imagem, bandas, produto):
         g = self.grades[produto]
         p = g['passo']
-        a = self.ee.data.computePixels({
-            'expression': imagem.unmask(SEM_VALOR), 'fileFormat': 'NUMPY_NDARRAY',
-            'grid': {'dimensions': {'width': g['colunas'], 'height': g['linhas']},
-                     'affineTransform': {'scaleX': p, 'shearX': 0, 'translateX': g['lon0'] - p / 2,
-                                         'shearY': 0, 'scaleY': -p, 'translateY': g['lat0'] + p / 2},
-                     'crsCode': 'EPSG:4326'}})
+        expressao = imagem.unmask(SEM_VALOR)
+        faixa = max(1, LIMITE_BYTES // (g['colunas'] * len(bandas) * BYTES_POR_PONTO))         # linhas por pedido
+        partes = {b: [] for b in bandas}
+        for i in range(0, g['linhas'], faixa):
+            a = self.ee.data.computePixels({
+                'expression': expressao, 'fileFormat': 'NUMPY_NDARRAY',
+                'grid': {'dimensions': {'width': g['colunas'], 'height': min(faixa, g['linhas'] - i)},
+                         'affineTransform': {'scaleX': p, 'shearX': 0, 'translateX': g['lon0'] - p / 2,
+                                             'shearY': 0, 'scaleY': -p, 'translateY': g['lat0'] + p / 2 - i * p},
+                         'crsCode': 'EPSG:4326'}})
+            for b in bandas:
+                partes[b].append(np.asarray(a[b], float))
         out = {}
         for b in bandas:
-            v = np.asarray(a[b], float)
+            v = np.concatenate(partes[b])
             out[b] = np.where(v == SEM_VALOR, np.nan, v)
         return out
 

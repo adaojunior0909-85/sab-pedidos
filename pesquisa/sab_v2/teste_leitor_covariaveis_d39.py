@@ -327,6 +327,75 @@ def t_cada_ponto_com_a_sua_borda():
     confere('cada ponto é comparado com a sua borda: a área não cresce', fonte.folga == 0.15, (fonte.folga, dist, menor))
 
 
+def t_pedidos_divididos():
+    """[25/12/2026] O computePixels recusa pedido acima de 50.331.648 bytes (rodada 51803397529): a leitura sai em faixas de linhas, com os mesmos valores."""
+    d1, d2 = date(2001, 3, 10), date(2001, 3, 11)
+    pedidos = {TX: {'A': dias_de(d1, d2), 'B': dias_de(d2)}, P: {'A': dias_de(d1), 'C': dias_de(d1, d2)}, VT: {'B': dias_de(d1)}}
+    mar = lambda la, lo: (np.abs(la + 10.0) < 0.35) & (np.abs(lo + 50.0) < 0.35)               # noqa: E731
+
+    class Conta(EE):
+        def __init__(self):
+            super().__init__(mar=mar)
+            self.tamanhos = []
+            dados = self.data
+
+            def pede(pedido):
+                dim = pedido['grid']['dimensions']
+                self.tamanhos.append(dim['width'] * dim['height'] * len(pedido['expression'].bandas) * 9)
+                return Dados.computePixels(dados, pedido)
+            dados.computePixels = pede
+
+    def le():
+        ee = Conta()
+        cov, rel = L.ler(EST, pedidos, L.FonteEE(ee), date(2026, 10, 31), RAIO)
+        return ee, cov, rel
+    ee1, inteiro, rel1 = le()
+    real = L.LIMITE_BYTES
+    confere('o teto do código fica abaixo do teto do Earth Engine', real < 50331648, real)
+    L.LIMITE_BYTES = max(ee1.tamanhos) // 7                     # o maior pedido passa a ter de sair em várias faixas
+    try:
+        ee2, dividido, rel2 = le()
+        limite = L.LIMITE_BYTES
+    finally:
+        L.LIMITE_BYTES = real
+    confere('cada pedido fica dentro do teto', max(ee2.tamanhos) <= limite, (max(ee2.tamanhos), limite))
+    confere('houve mais pedidos que antes', len(ee2.tamanhos) > len(ee1.tamanhos), (len(ee1.tamanhos), len(ee2.tamanhos)))
+    iguais = all(np.allclose(inteiro[v][q][e].valor, dividido[v][q][e].valor, rtol=0, atol=1e-9, equal_nan=True)
+                 and np.array_equal(np.isnan(inteiro[v][q][e].valor), np.isnan(dividido[v][q][e].valor))
+                 for v in inteiro for q in inteiro[v] for e in inteiro[v][q])
+    confere('os valores lidos são os mesmos', iguais and set(inteiro) == set(dividido), '')
+    confere('as distâncias são as mesmas', rel1['mais_próximo'].keys() == rel2['mais_próximo'].keys()
+            and all(abs(rel1['mais_próximo'][k] - rel2['mais_próximo'][k]) < 1e-6 for k in rel1['mais_próximo']), (rel1, rel2))
+    # o tamanho que falhou em 25/12: 1.208 linhas × 768 colunas × 7 bandas
+    class Grande:
+        def __init__(self):
+            self.pedidos = []
+
+        def computePixels(self, pedido):
+            dim, a = pedido['grid']['dimensions'], pedido['grid']['affineTransform']
+            self.pedidos.append((dim['height'], dim['width'], a['translateY']))
+            h, w = dim['height'], dim['width']
+            lat = a['translateY'] + (np.arange(h) + 0.5) * a['scaleY']
+            out = np.zeros((h, w), dtype=[(b, 'f8') for b in 'abcdefg'])
+            for b in 'abcdefg':
+                out[b] = lat[:, None]
+            return out
+
+    class SoDados:
+        data = Grande()
+
+    class Nada:
+        def unmask(self, _v):
+            return self
+    fonte = L.FonteEE(SoDados())
+    fonte.grades['ERA5-Land'] = {'lat0': 20.7, 'lon0': -95.5, 'passo': 0.1, 'linhas': 1208, 'colunas': 768}
+    a = fonte._pixels(Nada(), list('abcdefg'), 'ERA5-Land')
+    confere('o pedido de 25/12 sai dentro do teto', all(h * w * 7 * 9 <= 50331648 for h, w, _y in SoDados.data.pedidos)
+            and sum(h for h, _w, _y in SoDados.data.pedidos) == 1208, SoDados.data.pedidos[:3])
+    confere('as faixas emendam na ordem certa', a['a'].shape == (1208, 768)
+            and np.allclose(a['a'][:, 0], 20.7 - np.arange(1208) * 0.1, rtol=0, atol=1e-9), a['a'][:3, 0])
+
+
 def t_retomada():
     import programa_fase1_d39 as PG
     d1, d2 = date(2001, 3, 10), date(2002, 3, 10)
@@ -375,7 +444,8 @@ def t_retomada():
 
 
 if __name__ == '__main__':
-    for t in (t_listas, t_valores, t_faltas, t_litoral_e_posicao, t_pixels, t_cada_ponto_com_a_sua_borda, t_retomada):
+    for t in (t_listas, t_valores, t_faltas, t_litoral_e_posicao, t_pixels, t_cada_ponto_com_a_sua_borda, t_pedidos_divididos,
+              t_retomada):
         t()
     print(f'leitor_covariaveis_d39: {OK[0]} conferências ok, {FALHAS[0]} falhas')
     sys.exit(1 if FALHAS[0] else 0)
