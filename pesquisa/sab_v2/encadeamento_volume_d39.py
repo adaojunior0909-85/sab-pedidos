@@ -65,6 +65,7 @@ Só a biblioteca padrão, numpy e os módulos do D39. Sem Earth Engine, sem rede
 import copy
 import math
 import multiprocessing
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 
 import numpy as np
@@ -114,6 +115,21 @@ def _ultima_linha(s):
     o = np.argsort(s.dia, kind='stable')
     d = s.dia[o]
     return type(s)(*(x[o][np.append(d[1:] != d[:-1], True)] for x in s))
+
+
+# ------------------------------------------------------------------------------------------------ QC das guardadas sem a correção
+_GUARDA = None
+
+
+def _qc_das_guardadas():
+    """As marcas, nas estações que a DS-1 mudou, do mesmo QC sobre as séries sem a correção (17-A). Só lê `_GUARDA`."""
+    series, mudadas, cadastro, regras = _GUARDA
+    delas = QC.Marcas()
+    nomes = {k[1] for k in mudadas}
+    for m in QC.qc({k: _ultima_linha(s) for k, s in {**series, **mudadas}.items()}, cadastro, regras).linhas():
+        if m['estação'] in nomes:
+            delas.append(m)
+    return delas
 
 
 # ------------------------------------------------------------------------------------------------ deslocamento (DS-1)
@@ -175,8 +191,9 @@ def deslocamento(series, cadastro, regras, processos=1, estações_por_grupo=50)
         if processos <= 1:
             res = [_julga_grupo(t) for t in tarefas]
         else:
-            with multiprocessing.get_context('fork').Pool(processos) as p:
-                res = p.map(_julga_grupo, tarefas, chunksize=1)
+            # ProcessPoolExecutor: se um processo morrer (falta de memória), sai erro na hora; o Pool esperava para sempre
+            with ProcessPoolExecutor(processos, mp_context=multiprocessing.get_context('fork')) as p:
+                res = list(p.map(_julga_grupo, tarefas, chunksize=1))
     finally:
         _DADOS = None
     tr, ma, av, rp = {}, {}, {}, {}
@@ -447,6 +464,13 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
             mudadas[novo] = s
 
     # ---- 4. qc e 5. tamanho mínimo
+    # com mais de um processo, o QC das guardadas sem a correção roda ao mesmo tempo que o principal (nenhum dos dois muda a entrada)
+    global _GUARDA
+    ao_lado = tarefa = None
+    if completa and mudadas and processos > 1:
+        _GUARDA = (series, mudadas, cadastro, regras)
+        ao_lado = ProcessPoolExecutor(1, mp_context=multiprocessing.get_context('fork'))
+        tarefa = ao_lado.submit(_qc_das_guardadas)
     TE.passo('controle de qualidade')
     marcas = QC.qc({k: _ultima_linha(s) for k, s in series.items()}, cadastro, regras)
     out['etapas']['qc'] = marcas
@@ -466,11 +490,13 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
                                               'corrigidas_ou_com_trecho_perdido': sorted({k[1] for k in mudadas})}
     if completa and mudadas:                     # o mesmo QC sobre as séries sem a correção; só as marcas delas valem
         TE.passo('controle de qualidade das guardadas sem a correção da data')
-        outras = {**series, **mudadas}
-        delas = QC.Marcas()
-        for m in QC.qc({k: _ultima_linha(s) for k, s in outras.items()}, cadastro, regras).linhas():
-            if m['estação'] in {k[1] for k in mudadas}:
-                delas.append(m)
+        if tarefa is None:
+            _GUARDA = (series, mudadas, cadastro, regras)
+            delas = _qc_das_guardadas()
+        else:
+            delas = tarefa.result()
+            ao_lado.shutdown()
+        _GUARDA = None
         so = _dias_fora(delas, tiram)
         sem = {k: _filtra(s, ~np.isin(s.dia, so[k[1:]])) if k[1:] in so else s for k, s in mudadas.items()}
         out['guardadas_sem_correção'] = {k: _ultima_linha(_filtra(s, ~np.isnan(s.valor))) for k, s in sem.items()}

@@ -42,6 +42,7 @@ import multiprocessing
 import os
 from array import array
 from collections import namedtuple
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 
 import numpy as np
@@ -286,8 +287,9 @@ def ler(lista, raiz, regras_leitura, regras=None, ao_divergir='parar', arquivos_
     if processos <= 1:
         partes = [_le_parte(t) for t in tarefas]
     else:
-        with multiprocessing.get_context('fork').Pool(processos) as p:
-            partes = p.map(_le_parte, tarefas, chunksize=1)
+        # ProcessPoolExecutor: se um processo morrer (falta de memória), sai erro na hora; o Pool esperava para sempre
+        with ProcessPoolExecutor(processos, mp_context=multiprocessing.get_context('fork')) as p:
+            partes = list(p.map(_le_parte, tarefas, chunksize=1))
     out = juntar(partes, regras, regras_leitura)
     lugar = {}
     for i, linha in enumerate(lista):

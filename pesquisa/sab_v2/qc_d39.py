@@ -103,7 +103,11 @@ O que muda no caminho:
   - zeros falsos: a média dos outros anos do mesmo mês do calendário soma os mesmos valores na mesma ordem;
   - homogeneidade: o resultado de cada estação é guardado entre as rodadas da exclusão e só é refeito quando muda o
     conjunto das suas candidatas excluídas.
+[25/12/2026] Mesmas marcas, na mesma ordem, em menos tempo: com as séries em arranjos (qc_volume_d39), a primeira passada do
+4c-1 e os grupos do AA-1 são calculados em matrizes; faixas, linha reta, acumulado e totais mensais só percorrem o que precisa.
+Com dicionários (qc_d39.qc) o 4c-1 e o AA-1 seguem no laço dia a dia. Nenhuma regra, conta, margem ou classe mudou.
 """
+import functools
 import heapq
 import math
 import statistics
@@ -142,6 +146,7 @@ def _mes(d):
     return d.year * 12 + d.month - 1
 
 
+@functools.lru_cache(maxsize=None)
 def _dias_do_mes(t):
     a, m = divmod(t, 12)
     ini = date(a, m + 1, 1)
@@ -435,6 +440,60 @@ def dias_sem_status(diario, regras):
     return conta_sem_status(por_ano)
 
 
+def _denso(v):
+    """({data: valor} de uma série) → (ordinal do 1º dia, arranjo de um lugar por dia, NaN = sem valor). None se vazia."""
+    if not len(v):
+        return None
+    if hasattr(v, 'tem'):                                  # qc_volume_d39.Valores
+        a = np.where(np.frombuffer(v.tem, np.uint8) == 1, np.frombuffer(v.v, np.float64), np.nan)
+        ha = np.flatnonzero(~np.isnan(a))
+        return v.o + int(ha[0]), a[ha[0]:ha[-1] + 1]
+    d = np.fromiter((x.toordinal() for x in v), np.int64, len(v))
+    o = int(d.min())
+    a = np.full(int(d.max()) - o + 1, np.nan)
+    a[d - o] = np.fromiter(v.values(), np.float64, len(v))
+    return o, a
+
+
+def _alinha(series, dias):
+    """Matriz candidata × dia, NaN onde a candidata não tem valor. `series`: [(o, arranjo)]."""
+    x = np.full((len(series), len(dias)), np.nan)
+    for i, (o, a) in enumerate(series):
+        j = dias - o
+        ok = (j >= 0) & (j < len(a))
+        x[i, ok] = a[j[ok]]
+    return x
+
+
+def _escolhidas(xm, xo, maximo, minimo):
+    """O mesmo que o vizinhas(): até `maximo` da mesma rede com valor no dia, na ordem; se forem menos que `minimo`, completa
+    até `maximo` com as de outra rede. Devolve (matriz mesma+outra com NaN nas não escolhidas, quantas por dia)."""
+    pm = ~np.isnan(xm)
+    sm = pm & (np.cumsum(pm, axis=0, dtype=np.int32) <= maximo)
+    n = sm.sum(axis=0)
+    po = ~np.isnan(xo)
+    so = po & (np.cumsum(po, axis=0, dtype=np.int32) <= (maximo - n)) & (n < minimo)
+    return np.concatenate([np.where(sm, xm, np.nan), np.where(so, xo, np.nan)]), n + so.sum(axis=0)
+
+
+def _arr(v):
+    """(ordinais, valores) em ordem de data de uma série em arranjos (Valores); None se for dicionário."""
+    if not hasattr(v, 'tem'):
+        return None
+    onde = np.flatnonzero(np.frombuffer(v.tem, np.uint8))
+    return onde + v.o, np.frombuffer(v.v, np.float64)[onde]
+
+
+def _marca_testados(testado, k, dias):
+    s = getattr(testado, 'series', None)
+    if s is None:
+        testado.update((k, date.fromordinal(d)) for d in dias.tolist())
+    else:
+        o, b = s[k]
+        j = dias - o
+        np.frombuffer(b, np.uint8)[j[(j >= 0) & (j < len(b))]] = 1
+
+
 def _nucleo(cad, linhas, val, regras, marcas, testado):
     """[22/12/2026, item (25)] As contas do QC, separadas da montagem dos dados para o qc_volume_d39.py usar as mesmas linhas
     de código com as séries em arranjos. Nenhuma conta mudou.
@@ -563,7 +622,16 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
             continue
         f = rf[var]
         st = (k[0], k[1])
-        for d in sorted(val[k]):
+        a = _arr(val[k])
+        if a is None or any('fração' in c for c in f):
+            percorre = sorted(val[k])
+        else:
+            fora = np.zeros(len(a[1]), bool)
+            for c, menor in (('reprova_abaixo_de', True), ('reprova_acima_de', False), ('verificação_acima_de', False), ('verificação_abaixo_de', True)):
+                if c in f:
+                    fora |= (a[1] < f[c]) if menor else (a[1] > f[c])
+            percorre = [date.fromordinal(x) for x in a[0][fora].tolist()]
+        for d in percorre:
             v = val[k][d]
             reprova, verifica = False, False
             if 'reprova_abaixo_de' in f and v < f['reprova_abaixo_de']:
@@ -662,7 +730,18 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
                 tira(k, d, SEM_DADO, 'status da ANA', 'status da ANA')
     n_lr = regras['linha_reta_valores_iguais_seguidos']
     for k in sorted(val):
-        seq = [(d, v) for d, v in sorted(val[k].items()) if not (k[2] == PRECIPITACAO and v == 0.0)]
+        a = _arr(val[k])
+        if a is None:
+            seq = [(d, v) for d, v in sorted(val[k].items()) if not (k[2] == PRECIPITACAO and v == 0.0)]
+        else:
+            ords, ws = a
+            if k[2] == PRECIPITACAO:
+                ords, ws = ords[ws != 0.0], ws[ws != 0.0]
+            cortes = np.concatenate([[0], np.flatnonzero(np.diff(ws) != 0) + 1, [len(ws)]]).astype(np.int64)
+            seq = []
+            for x, y in zip(cortes[:-1].tolist(), cortes[1:].tolist()):
+                if y - x >= n_lr:
+                    seq += [(date.fromordinal(int(d)), float(w)) for d, w in zip(ords[x:y], ws[x:y])]
         i = 0
         while i < len(seq):
             j = i
@@ -674,13 +753,15 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
             i = j + 1
     ra = regras['acumulado']
     for k in series_var(PRECIPITACAO):
-        chuvas = [v for v in val[k].values() if v > ra['dia_com_precipitação_acima_de_mm']]
+        a = _arr(val[k])
+        chuvas = ([v for v in val[k].values() if v > ra['dia_com_precipitação_acima_de_mm']] if a is None
+                  else a[1][a[1] > ra['dia_com_precipitação_acima_de_mm']].tolist())
         if len(chuvas) < ra['dias_com_precipitação_mínimo']:
             continue
         p99 = _percentil_linear(chuvas, ra['percentil'])
-        presentes = sorted(linhas[k])
+        presentes = [date.fromordinal(linhas[k].o + linhas[k].tem.find(1))] if a is not None else sorted(linhas[k])
         primeiro = presentes[0]
-        for d in sorted(val[k]):
+        for d in (sorted(val[k]) if a is None else [date.fromordinal(x) for x in a[0][a[1] > p99].tolist()]):
             n_aus = ra['dias_ausentes_logo_antes_mínimo']
             antes = [d - timedelta(days=i) for i in range(1, n_aus + 1)]
             if all(a not in linhas[k] for a in antes) and antes[-1] > primeiro and val[k][d] > p99:
@@ -705,9 +786,15 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
             if len(cache_serie) >= 1024:
                 cache_serie.clear()
             n = len(val[k])
-            ords = np.fromiter((x.toordinal() for x in val[k]), np.int64, n)
-            anos = np.fromiter((x.year for x in val[k]), np.int64, n)
-            ws = np.fromiter(val[k].values(), float, n)
+            if hasattr(val[k], 'tem'):
+                onde = np.flatnonzero(np.frombuffer(val[k].tem, np.uint8))
+                ords = (onde + val[k].o).astype(np.int64)
+                anos = (ords - date(1970, 1, 1).toordinal()).astype('datetime64[D]').astype('datetime64[Y]').astype(np.int64) + 1970
+                ws = np.frombuffer(val[k].v, np.float64)[onde]
+            else:
+                ords = np.fromiter((x.toordinal() for x in val[k]), np.int64, n)
+                anos = np.fromiter((x.year for x in val[k]), np.int64, n)
+                ws = np.fromiter(val[k].values(), float, n)
             pos = ~(ws <= 0)
             e = (v_, ords[pos], anos[pos], ws[pos])
             cache_serie[k] = e
@@ -810,9 +897,53 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
             falha_4c[(k, d)] = f
             heapq.heappush(fila, _Desc((f[0], f[1], k, d)))
 
+    densos = {}
+
+    def denso_p(o):
+        ks_ = chave(o, PRECIPITACAO)
+        if ks_ not in densos:
+            if len(densos) >= 4096:
+                densos.clear()
+            densos[ks_] = _denso(val.get(ks_, {}))
+        return densos[ks_]
+
     for k in ks_p:
-        for d in sorted(val[k]):
-            reavalia_4c(k, d)
+        if not hasattr(val[k], 'tem'):          # dicionários (qc_d39.qc): o laço dia a dia, com as chaves de quem chamou
+            for d in sorted(val[k]):
+                reavalia_4c(k, d)
+            continue
+        proprio = denso_p((k[0], k[1]))
+        if proprio is None:
+            continue
+        o0, a = proprio
+        j = np.flatnonzero(~np.isnan(a))
+        dias, t = j + o0, a[j]
+        listas = []
+        for lista in (mesma_rede[(k[0], k[1])], outra_rede[(k[0], k[1])]):
+            cs = []
+            for _d, o in lista:
+                if _d > rp['raio_km']:
+                    break
+                c = denso_p(o)
+                if c is not None and c[0] <= dias[-1] + 1 and c[0] + len(c[1]) - 1 >= dias[0] - 1:
+                    cs.append(c)
+            listas.append(cs)
+        julgado = np.ones(len(dias), bool)
+        vmin, vmax = np.full(len(dias), np.inf), np.full(len(dias), -np.inf)
+        for passo in (-1, 0, 1):
+            x, n = _escolhidas(_alinha(listas[0], dias + passo), _alinha(listas[1], dias + passo),
+                               rp['máximo'], rp['mínimo_por_dia'])
+            julgado &= n >= rp['mínimo_por_dia']
+            if len(x):
+                vmin = np.minimum(vmin, np.where(np.isnan(x), np.inf, x).min(axis=0))
+                vmax = np.maximum(vmax, np.where(np.isnan(x), -np.inf, x).max(axis=0))
+        with np.errstate(invalid='ignore'):
+            g = np.where(t > vmax, t - vmax, np.where(t < vmin, vmin - t, 0.0))
+        alto = julgado & (g > lim_min)
+        _marca_testados(testado, k, dias[julgado & ~alto])
+        for d in dias[alto].tolist():
+            reavalia_4c(k, date.fromordinal(d))
+    densos.clear()
     rev_p = reversas(rp['raio_km'])
     margem_cal = meia + 4
     um_dia = timedelta(days=1)
@@ -873,26 +1004,82 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
             return val[k][d] - med[k][d.month]
         versao_grupo, fila = {}, []
 
+        dens, perto = {}, {}
+
+        def denso_v(ks_):
+            v_ = versao.get(ks_, 0)
+            e = dens.get(ks_)
+            if e is None or e[0] != v_:
+                e = dens[ks_] = (v_, _denso(val.get(ks_, {})))
+            return e[1]
+
+        def listas_de(st):
+            if st not in perto:
+                out = []
+                for lista in (mesma_rede[st], outra_rede[st]):
+                    cs = []
+                    for _d, o in lista:
+                        if _d > rv['raio_km']:
+                            break
+                        if chave(o, var) in kset:
+                            cs.append(chave(o, var))
+                    out.append(cs)
+                perto[st] = out
+            return perto[st]
+
+        def anomalias(chaves, dias, m):
+            series_, meds = [], []
+            for c in chaves:
+                a = denso_v(c)
+                if a is not None and m in med[c]:
+                    series_.append(a)
+                    meds.append(med[c][m])
+            return _alinha(series_, dias) - np.array(meds, float).reshape(-1, 1)
+
         def avalia_grupo(k, m):
             st = (k[0], k[1])
-            gs = []
-            for d in sorted(dias_mes[k].get(m, ())):
-                nb = vizinhas(st, rv['raio_km'], rv['máximo'], rv['mínimo'],
-                              lambda o, d=d: d in val.get(chave(o, var), {}))
-                if len(nb) < rv['mínimo']:
-                    continue
-                dv = anom(k, d) - statistics.median([anom(chave(o, var), d) for o in nb])
-                gs.append((d, dv))
             pior = None
-            if len(gs) >= rar['valores_mínimos_no_mês_do_calendário']:
-                md = statistics.median([x for _d, x in gs])
-                mad = statistics.median([abs(x - md) for _d, x in gs])
-                if mad > 0:
-                    for d, x in gs:
-                        testado.add((k, d))
-                        z = abs(x - md) / (rar['fator_do_MAD'] * mad)
-                        if z > rar['desvios_robustos'] and (pior is None or (z, k, d) > pior):
-                            pior = (z, k, d)
+            ds = sorted(dias_mes[k].get(m, ()))
+            if not hasattr(val[k], 'tem'):          # dicionários (qc_d39.qc): o laço dia a dia, com as chaves de quem chamou
+                gs = []
+                for d in ds:
+                    nb = vizinhas(st, rv['raio_km'], rv['máximo'], rv['mínimo'],
+                                  lambda o, d=d: d in val.get(chave(o, var), {}))
+                    if len(nb) < rv['mínimo']:
+                        continue
+                    dv = anom(k, d) - statistics.median([anom(chave(o, var), d) for o in nb])
+                    gs.append((d, dv))
+                if len(gs) >= rar['valores_mínimos_no_mês_do_calendário']:
+                    md = statistics.median([x for _d, x in gs])
+                    mad = statistics.median([abs(x - md) for _d, x in gs])
+                    if mad > 0:
+                        for d, x in gs:
+                            testado.add((k, d))
+                            z = abs(x - md) / (rar['fator_do_MAD'] * mad)
+                            if z > rar['desvios_robustos'] and (pior is None or (z, k, d) > pior):
+                                pior = (z, k, d)
+            elif len(ds) >= rar['valores_mínimos_no_mês_do_calendário']:
+                dias = np.fromiter((d.toordinal() for d in ds), np.int64, len(ds))
+                mesma_, outra_ = listas_de(st)
+                x, n = _escolhidas(anomalias(mesma_, dias, m), anomalias(outra_, dias, m), rv['máximo'], rv['mínimo'])
+                ok = np.flatnonzero(n >= rv['mínimo'])
+                if len(ok) >= rar['valores_mínimos_no_mês_do_calendário']:
+                    x = np.sort(x[:, ok], axis=0)                      # NaN no fim
+                    c, col = n[ok], np.arange(len(ok))
+                    mediana = (x[(c - 1) // 2, col] + x[c // 2, col]) / 2
+                    meu = _alinha([denso_v(k)], dias[ok])[0]
+                    dv = (meu - med[k][m]) - mediana
+                    md = statistics.median(dv.tolist())
+                    desvio = np.abs(dv - md)
+                    mad = statistics.median(desvio.tolist())
+                    if mad > 0:
+                        _marca_testados(testado, k, dias[ok])
+                        z = desvio / (rar['fator_do_MAD'] * mad)
+                        alto = np.flatnonzero(z > rar['desvios_robustos'])
+                        if len(alto):
+                            maior = z[alto].max()
+                            i = alto[z[alto] == maior][-1]
+                            pior = (float(maior), k, ds[ok[i]])
             g = (k, m)
             versao_grupo[g] = versao_grupo.get(g, 0) + 1
             if pior is not None:
@@ -921,9 +1108,16 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
     def mensais(var=PRECIPITACAO):
         out = {}
         for k in series_var(var):
-            pm = {}
-            for d, v in val[k].items():
-                pm.setdefault(_mes(d), []).append(v)
+            a = _arr(val[k])
+            if a is None:
+                pm = {}
+                for d, v in val[k].items():
+                    pm.setdefault(_mes(d), []).append(v)
+            else:
+                meses = (a[0] - date(1970, 1, 1).toordinal()).astype('datetime64[D]').astype('datetime64[M]').astype(np.int64) + 1970 * 12
+                ini_ = np.concatenate([[0], np.flatnonzero(np.diff(meses)) + 1]).astype(np.int64) if len(meses) else np.array([], np.int64)
+                ws = a[1].tolist()
+                pm = {int(meses[x]): ws[x:y] for x, y in zip(ini_.tolist(), ini_[1:].tolist() + [len(ws)])}
             for t, vs in pm.items():
                 n = len(_dias_do_mes(t))
                 if var == PRECIPITACAO:
@@ -991,8 +1185,7 @@ def _nucleo(cad, linhas, val, regras, marcas, testado):
         # excesso mínimo; o outro conta como não julgado. O arredondamento tira o resto da soma em ponto flutuante
         if round(md, 6) < seco['mediana_das_vizinhas_mm'] and round(v - md, 6) < seco['excesso_mínimo_mm']:
             return
-        for d in _dias_do_mes(t):
-            testado.add((k, d))
+        _marca_testados(testado, k, np.arange(date(t // 12, t % 12 + 1, 1).toordinal(), date(t // 12, t % 12 + 1, 1).toordinal() + len(_dias_do_mes(t))))
         dev = abs(math.log(v / md))
         if dev > lim_ln:
             falha_m[(k, t)] = dev

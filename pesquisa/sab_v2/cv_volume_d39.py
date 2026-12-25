@@ -33,6 +33,7 @@ import math
 import multiprocessing
 import statistics
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 
 import numpy as np
@@ -254,8 +255,9 @@ def _de_fora(tarefa):
 def _roda(funcao, tarefas, processos):
     if processos <= 1:
         return [funcao(t) for t in tarefas]
-    with multiprocessing.get_context('fork').Pool(processos) as p:
-        return p.map(funcao, tarefas, chunksize=max(1, len(tarefas) // (processos * 16)))
+    # ProcessPoolExecutor: se um processo morrer (falta de memória), sai erro na hora; o Pool esperava para sempre
+    with ProcessPoolExecutor(processos, mp_context=multiprocessing.get_context('fork')) as p:
+        return list(p.map(funcao, tarefas, chunksize=max(1, len(tarefas) // (processos * 16))))
 
 
 def escolhe(dentro, n_cand, grupos):
