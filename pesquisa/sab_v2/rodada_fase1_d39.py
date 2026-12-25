@@ -274,10 +274,13 @@ def roda(caminho_pedido, repo, raiz, pasta, processos, anterior=None):
     if p['marcas'] is not None:
         with open(os.path.join(repo, p['marcas']['ficha']), encoding='utf-8') as f:
             extras['arquivo_marcas_chirps'] = dict(json.load(f), caminho=os.path.join(repo, p['marcas']['arquivo']))
-    if anterior is not None:
+    banco = anterior is not None and any(x['parte'].startswith('banco ') for x in _partes(anterior))     # [25/12/2026] já lidas à parte
+    if banco:
+        PG.BC.confere_banco(anterior)                                # antes das horas de leitura e de controle: anos, pontos, leitor, data e raio
+    elif anterior is not None:
         PG.junta_manifestos(pasta, [anterior])
     if p['ida'] == 'covariáveis':
-        extras['fonte_covariaveis'] = _fonte_do_ee()
+        extras['fonte_covariaveis'] = PG.BC.Banco(anterior) if banco else _fonte_do_ee()
     TE.comeca(lambda: _grava_resumo(pasta, _resumo_sem_fim(p, pasta, SEM_TERMINAR)))
     antes = _se_o_tempo_acabar(p, pasta)
     try:

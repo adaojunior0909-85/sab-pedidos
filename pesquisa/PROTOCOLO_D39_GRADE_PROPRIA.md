@@ -1932,3 +1932,10 @@ Nada aqui é o "pode gravar" do V2.
 Escolha do responsável (25/12/2026, 12:40:07 UTC): a decisão das camadas B e C (§2b.3) só é mostrada ao responsável junto com o quadro final. Nada muda na conta nem na regra, e a decisão continua sem sair da máquina antes disso.
 
 **Nota de 25/12/2026 (nº 445):** vento a 2 m no Sul, onde vier do BR-DWGD: o SAB não publica a tendência de 1961 a 2025, nem a da evapotranspiração de referência que usa esse vento, por causa dos degraus de 1969 e 2006. O valor diário continua. Nenhuma conta nem regra muda.
+
+## Nota datada de 25/12/2026: a credencial do Earth Engine entra também no workflow do banco das covariáveis (nº 450)
+**Autorização do responsável:** o bloco único dele de 25/12/2026, 13:32:30 UTC (10h32 de Brasília), item 5: "Banco das covariáveis, do adiantar_v2/1_banco_covariaveis.diff, refeito sobre o commit mais novo, com nota no PROTOCOLO_D39 de que a credencial do Earth Engine, só leitura, entra também no workflow do banco. Sem o pacote e sem a validação cruzada em levas."
+
+O `banco_covariaveis_d39.yml` lê o ERA5-Land e o CHIRPS nos pontos dos cadastros publicados, em todos os dias dos anos pedidos, com a credencial do Earth Engine, só leitura, apagada ao fim de cada trabalho; a saída é o artefato `covariaveis-<rodada>`, por 90 dias. Com isto, muda só o fim da frase do item 7 da nota que descreve as idas ("e a credencial só entra na terceira ida"): ela entra também no banco. Nenhum dado de estação entra ou sai, e nada é gravado no repositório nem no Earth Engine.
+
+**Não muda:** as contas, o leitor (JD-1, LP-1, PS-1), as margens, as sementes, o sorteio gravado e os módulos da lista da QV-4. Nada roda sem o `PEDIDO_BANCO.json`, com "pode" próprio. Regra 5: a validação cruzada não rodou; nenhum resultado de concorrente com dado real foi visto.

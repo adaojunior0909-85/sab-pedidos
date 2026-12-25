@@ -40,6 +40,10 @@ jobs:
         shell: bash                        # com pipefail: pedido ruim para aqui, antes de baixar os dados
         run: python3 -B pesquisa/sab_v2/rodada_fase1_d39.py confere "$PEDIDO" | tee -a "$GITHUB_OUTPUT"
 
+      - name: Espaço em disco (o banco das covariáveis tem cerca de 9 GB)
+        if: steps.pedido.outputs.ida == 'covariáveis'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && df -h /
+
       - name: Baixar os dados das Releases e conferir o SHA-256
         run: python3 -B pesquisa/sab_v2/rodada_fase1_d39.py baixa "$RUNNER_TEMP/dados"
 

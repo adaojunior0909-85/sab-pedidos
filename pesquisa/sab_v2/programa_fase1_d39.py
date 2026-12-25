@@ -79,6 +79,7 @@ import numpy as np
 
 import altitude_srtm_d39 as AS
 import anomalia_d39 as AN
+import banco_covariaveis_d39 as BC
 import camadas_d39 as CAM
 import camadas_metricas_d39 as CM
 import climas_d39 as CL
@@ -378,8 +379,11 @@ def _covariaveis(fase, conc, regras, fonte, pasta):
     estacoes = [(st, cad[st]['latitude'], cad[st]['longitude'])
                 for st in sorted({st for p in pedidos.values() for st in p}, key=str)]
     try:
-        cov, rel = LC.ler(estacoes, pedidos, fonte, ultima, regras['raio_da_terra_km'],
-                          guardar=lambda nome, ch, fazer, refazer: parte(pasta, nome, ch, fazer, refazer))
+        if isinstance(fonte, BC.Banco):                                      # [25/12/2026] já lidas, em trabalhos separados
+            cov, rel = fonte.ler(estacoes, pedidos, ultima, regras['raio_da_terra_km'])
+        else:
+            cov, rel = LC.ler(estacoes, pedidos, fonte, ultima, regras['raio_da_terra_km'],
+                              guardar=lambda nome, ch, fazer, refazer: parte(pasta, nome, ch, fazer, refazer))
     except ValueError as e:
         return _Parada(f'covariáveis: {e}')
     with open(os.path.join(pasta, 'COVARIAVEIS_RELATORIO.csv'), 'w', encoding='utf-8', newline='') as f:     # JD-1 e LP-1
