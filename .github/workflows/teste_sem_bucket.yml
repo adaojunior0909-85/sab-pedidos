@@ -1,0 +1,33 @@
+# [26/12/2026] Teste da gravação sem bucket, com números inventados ("Pode testar o BigQuery" do responsável, 26/12/2026).
+# Cria e apaga só tabelas temporárias no BigQuery; nada é gravado no Earth Engine; para se houver conta de cobrança.
+# Só dispara quando o PEDIDO.txt (conferir ou testar) muda neste ramo.
+name: teste sem bucket (BigQuery)
+on:
+  push:
+    branches: [claude/project-thread-gkqvq3]
+    paths: ['pesquisa/sem_bucket/PEDIDO.txt']
+permissions:
+  contents: read
+concurrency:
+  group: teste-sem-bucket
+  cancel-in-progress: false
+jobs:
+  teste:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements.txt numpy==2.3.5 pyarrow==27.0.0 google-cloud-bigquery==3.47.2
+      - run: python3 -B pesquisa/sem_bucket/teste_do_teste_bigquery.py
+      - env:
+          EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+        run: |
+          if [ -z "$EE_CREDENCIAL" ]; then echo "Falta o segredo EE_CREDENCIAL"; exit 1; fi
+          mkdir -p ~/.config/earthengine
+          printf '%s' "$EE_CREDENCIAL" > ~/.config/earthengine/credentials
+      - run: timeout -s INT -k 5m 75m python3 -B pesquisa/sem_bucket/teste_bigquery.py "$(cat pesquisa/sem_bucket/PEDIDO.txt)" "$RUNNER_TEMP"
+      - if: always()
+        run: rm -f ~/.config/earthengine/credentials
