@@ -1,0 +1,72 @@
+# Validação cruzada (P7) do D39 em trabalhos separados, em quatro ondas (pesquisa/sab_v2/fila_p7_d39.py). Só dispara quando o PEDIDO_CV.json muda no
+# validacoes-2, e ele só entra com um "pode" do responsável. O robô não grava no repositório nem no Earth Engine: da máquina saem só os pedaços e a
+# marca dos dados, cifrados (nº 480). A rodada final, que junta tudo e faz a P8, não está aqui.
+name: validação cruzada do D39
+
+on:
+  push:
+    branches: [validacoes-2]
+    paths: ['pesquisa/fase1_d39/PEDIDO_CV.json']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: fila-p7-d39
+  cancel-in-progress: false
+
+jobs:
+  confere:
+    runs-on: ubuntu-24.04
+    outputs:
+      camadas: ${{ steps.p.outputs.camadas }}
+      banco: ${{ steps.p.outputs.banco }}
+      onda1: ${{ steps.p.outputs.onda1 }}
+      onda2: ${{ steps.p.outputs.onda2 }}
+      onda3: ${{ steps.p.outputs.onda3 }}
+      onda4: ${{ steps.p.outputs.onda4 }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12.16'}         # exata: a junta exige o mesmo Python em todos os pedaços
+      - run: pip install -r requirements.txt numpy==2.3.5 scipy==1.16.3 pandas==2.3.3 rasterio==1.4.3
+      - name: Conferir a senha das camadas (existe e é longa)
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        run: |
+          if [ "${#SENHA_CAMADAS}" -lt 24 ]; then echo "O segredo SENHA_CAMADAS falta ou tem menos de 24 letras; nada começa"; exit 1; fi
+      - name: Conferir o pedido e o código, e montar as ondas
+        id: p
+        shell: bash
+        run: python3 -B pesquisa/sab_v2/fila_p7_d39.py confere pesquisa/fase1_d39/PEDIDO_CV.json | tee -a "$GITHUB_OUTPUT"
+
+  onda1:
+    needs: confere
+    if: needs.confere.outputs.onda1 != '[]'
+    uses: ./.github/workflows/fila_p7_onda.yml
+    with: {onda: '1', anteriores: '', trabalhos: '${{ needs.confere.outputs.onda1 }}', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}'}
+    secrets:
+      SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+  onda2:
+    needs: [confere, onda1]
+    if: ${{ !failure() && !cancelled() && needs.confere.outputs.onda2 != '[]' }}
+    uses: ./.github/workflows/fila_p7_onda.yml
+    with: {onda: '2', anteriores: '1', trabalhos: '${{ needs.confere.outputs.onda2 }}', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}'}
+    secrets:
+      SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+  onda3:
+    needs: [confere, onda1, onda2]
+    if: ${{ !failure() && !cancelled() && needs.confere.outputs.onda3 != '[]' }}
+    uses: ./.github/workflows/fila_p7_onda.yml
+    with: {onda: '3', anteriores: '{1,2}', trabalhos: '${{ needs.confere.outputs.onda3 }}', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}'}
+    secrets:
+      SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+  onda4:
+    needs: [confere, onda1, onda2, onda3]
+    if: ${{ !failure() && !cancelled() && needs.confere.outputs.onda4 != '[]' }}
+    uses: ./.github/workflows/fila_p7_onda.yml
+    with: {onda: '4', anteriores: '{1,2,3}', trabalhos: '${{ needs.confere.outputs.onda4 }}', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}'}
+    secrets:
+      SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}

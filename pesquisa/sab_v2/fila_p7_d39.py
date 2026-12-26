@@ -1,0 +1,215 @@
+"""[26/12/2026] A fila da validação cruzada (P7): um trabalho por parte, cada um numa máquina. Cada trabalho refaz a leitura e o controle de
+qualidade (as séries das estações não saem da máquina), abre os pedaços das ondas anteriores, roda as suas parcelas e leva só a marca dos dados e
+os pedaços que fez, cifrados com a senha do segredo SENHA_CAMADAS (nº 469 e 480). Não decide nada: a ordem é a do plano_p7_d39.
+Falta, e não está aqui: a rodada final que junta tudo e faz a P8 (o que sai dela ainda não está decidido).
+Uso, pelo arquivo da fila: `confere PEDIDO`; `trabalho PEDIDO RAIZ PASTA PROCESSOS CAMADAS BANCO PEÇAS SAÍDA`, com o trabalho em $TRABALHO."""
+import csv
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+import plano_p7_d39 as PL                                                              # noqa: E402
+import programa_fase1_d39 as PG                                                        # noqa: E402
+import regras_producao_d39 as RG                                                       # noqa: E402
+import rodada_fase1_d39 as RO                                                          # noqa: E402
+
+SENHA = 'SENHA_CAMADAS'
+PACOTE = 'p7.tar.enc'
+CAMPOS = ('pode', 'codigo_sha256', 'srtm', 'marcas', 'camadas_da_rodada', 'banco_da_rodada', 'pedaços')
+ONDAS = 4                                    # escolha; modos; escolha da anomalia; modos da anomalia
+MÁXIMO_DE_TRABALHOS = 256                    # o limite de uma matriz no GitHub
+
+
+# ------------------------------------------------------------------------------------------------ cifra
+def _openssl(*mais):
+    if len(os.environ.get(SENHA, '')) < 24:
+        raise ValueError(f'o segredo {SENHA} falta ou tem menos de 24 letras')
+    return ['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-iter', '600000', '-pass', f'env:{SENHA}', *mais]     # como a das camadas
+
+
+def cifra(pasta, arquivo):
+    """Os arquivos de `pasta` num tar, direto para o openssl: o tar aberto não toca o disco."""
+    comando = _openssl('-salt', '-out', arquivo + '.parcial')
+    p = subprocess.Popen(comando, stdin=subprocess.PIPE)
+    with p.stdin, tarfile.open(fileobj=p.stdin, mode='w|') as t:
+        for raiz, _d, nomes in sorted(os.walk(pasta)):
+            for n in sorted(nomes):
+                t.add(os.path.join(raiz, n), arcname=os.path.relpath(os.path.join(raiz, n), pasta))
+    if p.wait() != 0:
+        raise ValueError('a cifra falhou')
+    os.replace(arquivo + '.parcial', arquivo)
+
+
+def abre(arquivo, destino):
+    """O contrário da cifra. ValueError com a senha errada ou o arquivo estragado."""
+    p = subprocess.Popen(_openssl('-d', '-in', arquivo), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    erro = None
+    with p.stdout:
+        try:
+            with tarfile.open(fileobj=p.stdout, mode='r|') as t:
+                t.extractall(destino, filter='data')
+            while p.stdout.read(1 << 20):
+                pass
+        except tarfile.TarError as e:
+            erro = e
+    if p.wait() != 0 or erro is not None:
+        raise ValueError(f'não abri {os.path.basename(arquivo)}: senha errada ou arquivo estragado')
+
+
+# ------------------------------------------------------------------------------------------------ o que sai
+def empacota(pasta, destino, ja):
+    """Copia para `destino` só a marca dos dados e os pedaços da P7 que este trabalho fez (os de `ja`, trazidos de outros, não)."""
+    linhas = {(x['parte'], x['chave']): x for x in RO._partes(pasta)}
+    saem = [x for k, x in linhas.items() if PL.so_da_validacao(x['parte']) and (x['parte'] == PG.MARCA_DOS_DADOS or k not in ja)]
+    os.makedirs(os.path.join(destino, 'partes'), exist_ok=True)
+    for x in saem:
+        if not PG._conferido(pasta, x):
+            raise ValueError(f"{x['parte']}: o SHA-256 não bate")
+        shutil.copyfile(os.path.join(pasta, x['arquivo']), os.path.join(destino, x['arquivo']))
+    with open(os.path.join(destino, PG.MANIFESTO), 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, PG.COLUNAS)
+        w.writeheader()
+        w.writerows(saem)
+
+
+# ------------------------------------------------------------------------------------------------ os trabalhos
+def trabalhos(regras, n):
+    """As ondas do plano_p7_d39 como trabalhos: {'nome', 'parcelas'}. A junta de uma escolha dividida não é um trabalho à parte: vai, antes, dentro
+    de cada trabalho que precisa dela (a mesma conta, com a mesma saída), e leva o número de pedaços que tem de estar presente."""
+    juntas, divididas, ondas = {}, {}, []
+    códigos = {v: f'v{i}' for i, v in enumerate(dict.fromkeys(c['variável'] for c in regras['concorrentes']))}    # no nome do artefato
+    for onda in PL.plano(regras, n):
+        trabs = []
+        for p in onda:
+            if p['n'] == 1 and p['parte'] in divididas:
+                juntas[p['parte'][:-len('escolha')]] = dict(p, pedaços=divididas[p['parte']])
+                continue
+            if p['parte'].endswith(' escolha') and p['n'] > 1:
+                divididas[p['parte']] = p['n']
+            antes = [] if p['parte'].endswith(' escolha') else [j for começo, j in juntas.items() if p['parte'].startswith(começo)]
+            var = next(c['variável'] for c in regras['concorrentes'] if p['parte'].startswith(f"P7 {c['variável']} {c['nome']} "))
+            trabs.append({'nome': f"{p['parte'][3:]} {p['k']} de {p['n']}", 'v': códigos[var], 'parcelas': antes + [p]})
+        if len(trabs) > MÁXIMO_DE_TRABALHOS:
+            raise ValueError(f'uma onda com {len(trabs)} trabalhos; o GitHub aceita {MÁXIMO_DE_TRABALHOS}')
+        if trabs:
+            ondas.append(trabs)
+    return ondas
+
+
+def um_trabalho(rodar, extras, pasta, trazidas, parcelas):
+    """rodar(extras, pasta): o PG.rodar. Refaz até as normais, traz os pedaços das pastas `trazidas` e roda as parcelas. Devolve as partes da P7 que
+    vieram de fora, para não voltarem a sair."""
+    r = rodar(dict(extras, até='normais'), pasta)
+    if r['parou_em'] != 'normais' or len(r['paradas']) != 1:
+        raise ValueError(f"a rodada não chegou à parada das normais (parou em {r['parou_em']}); o motivo está no LOG")
+    if trazidas:
+        PG.junta_manifestos(pasta, trazidas, so=PL.so_da_validacao)          # recusa a marca de outros dados
+    ja = {(x['parte'], x['chave']) for x in RO._partes(pasta) if x['parte'].startswith('P7 ')}
+    for parcela in parcelas:
+        n = parcela.get('pedaços')
+        if n:                                                                # sem os pedaços, o programa faria a escolha inteira, de muitas horas
+            tem = {x['parte'] for x in RO._partes(pasta)}
+            falta = [k for k in range(1, n + 1) if f"{parcela['parte']} {k} de {n}" not in tem]
+            if falta:
+                raise ValueError(f"{parcela['parte']}: falta(m) o(s) pedaço(s) {falta} de {n}")
+        r = rodar(dict(extras, parcela=parcela), pasta)
+        if r['parou_em'] or r['paradas']:
+            raise ValueError(f"{parcela['parte']}: {r['paradas']}")
+    return ja
+
+
+# ------------------------------------------------------------------------------------------------ pedido
+def confere_pedido(p):
+    """ValueError no primeiro problema do pedido. Devolve {(variável, concorrente): (pedaços da escolha, pedaços dos modos)}."""
+    if set(p) != set(CAMPOS):
+        raise ValueError(f'pedido: falta(m) {sorted(set(CAMPOS) - set(p))} ou sobra(m) {sorted(set(p) - set(CAMPOS))}')
+    for c in ('camadas_da_rodada', 'banco_da_rodada'):
+        if not re.fullmatch(r'\d+', str(p[c] or '')):
+            raise ValueError(f'pedido: {c} é o número de uma rodada')
+    RO.confere_pedido({'ida': 'normais', 'continua_da_rodada': None, **{c: p[c] for c in ('pode', 'codigo_sha256', 'srtm', 'marcas',
+                                                                                             'camadas_da_rodada')}})
+    regras = RO.regras_da_rodada()
+    grupos = regras['dobras']['número_de_grupos']
+    nomes = {(c['variável'], c['nome']): c for c in regras['concorrentes']}
+    out = {}
+    for chave_, par in p['pedaços'].items():
+        k = tuple(chave_.split('|'))
+        if k not in nomes or nomes[k]['método'] not in PG.ESCOLHA_À_PARTE:
+            raise ValueError(f'pedido: pedaços: {chave_!r} não é um concorrente que se divide')
+        if not (isinstance(par, list) and len(par) == 2 and all(isinstance(x, int) and x >= 1 and (x == 1 or x % grupos == 0) for x in par)):
+            raise ValueError(f'pedido: pedaços de {chave_}: dois números, 1 ou múltiplos de {grupos} (veio {par!r})')
+        out[k] = tuple(par)
+    return out
+
+
+def confere_arquivos(p, repo):
+    """As altitudes e as marcas do pedido, pelo SHA-256, antes das horas de leitura."""
+    try:
+        with open(os.path.join(repo, p['marcas']['ficha']), encoding='utf-8') as f:
+            marcas = json.load(f)['sha256']
+        for rótulo, arquivo, sha in (('altitudes', p['srtm']['arquivo'], p['srtm']['sha256']), ('marcas', p['marcas']['arquivo'], marcas)):
+            with open(os.path.join(repo, arquivo), 'rb') as f:
+                if hashlib.sha256(f.read()).hexdigest() != sha:
+                    raise ValueError(f'{rótulo}: o SHA-256 de {arquivo} não é o esperado')
+    except (OSError, KeyError) as e:
+        raise ValueError(f'altitudes ou marcas: falta {e}') from e
+
+
+def _roda(p, repo, raiz, pasta, processos, camadas, banco, peças, saída):
+    trabalho = json.loads(os.environ['TRABALHO'])
+    confere_pedido(p)
+    confere_arquivos(p, repo)
+    _openssl()                                                     # a senha, antes das horas de leitura
+    RO.confere_camadas(camadas)
+    PG.BC.confere_banco(banco)
+    os.makedirs(pasta, exist_ok=True)
+    PG.junta_manifestos(pasta, [camadas])
+    with open(os.path.join(repo, p['marcas']['ficha']), encoding='utf-8') as f:
+        marcas = dict(json.load(f), caminho=os.path.join(repo, p['marcas']['arquivo']))
+    extras = dict(RO.entradas_fixas(), camadas_prontas=True, arquivo_marcas_chirps=marcas, fonte_covariaveis=PG.BC.Banco(banco),
+                  arquivo_srtm={'caminho': os.path.join(repo, p['srtm']['arquivo']), 'sha256': p['srtm']['sha256']})
+    leitura, regras = RG.regras_leitura(raiz), RO.regras_da_rodada()
+    with tempfile.TemporaryDirectory() as tmp:
+        trazidas = []
+        for d, _s, nomes in sorted(os.walk(peças)) if os.path.isdir(peças) else ():
+            if PACOTE in nomes:
+                trazidas.append(os.path.join(tmp, str(len(trazidas))))
+                abre(os.path.join(d, PACOTE), trazidas[-1])
+                os.remove(os.path.join(d, PACOTE))                   # para sobrar disco
+        print(f'pacotes de ondas anteriores: {len(trazidas)}', flush=True)
+        ja = um_trabalho(lambda e, x: PG.rodar(RO.lista(), raiz, leitura, regras, e, x, processos), extras, pasta, trazidas, trabalho['parcelas'])
+        empacota(pasta, os.path.join(tmp, 'sai'), ja)
+        os.makedirs(saída, exist_ok=True)
+        cifra(os.path.join(tmp, 'sai'), os.path.join(saída, PACOTE))
+
+
+def principal(args):
+    repo = os.path.abspath(os.path.join(AQUI, '..', '..'))
+    if args[:1] == ['confere'] and len(args) == 2:                     # imprime as linhas que o arquivo da fila lê
+        with open(args[1], encoding='utf-8') as f:
+            p = json.load(f)
+        ondas = trabalhos(RO.regras_da_rodada(), confere_pedido(p))
+        confere_arquivos(p, repo)
+        print(f"camadas={p['camadas_da_rodada']}\nbanco={p['banco_da_rodada']}")
+        for i in range(ONDAS):
+            print(f'onda{i + 1}=' + json.dumps(ondas[i] if i < len(ondas) else [], ensure_ascii=False, separators=(',', ':')))
+        return 0
+    if args[:1] == ['trabalho'] and len(args) == 9:
+        with open(args[1], encoding='utf-8') as f:
+            p = json.load(f)
+        _roda(p, repo, args[2], args[3], int(args[4]), *args[5:])
+        return 0
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == '__main__':
+    sys.exit(principal(sys.argv[1:]))

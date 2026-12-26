@@ -1,0 +1,115 @@
+# Uma onda da validação cruzada do D39: um trabalho por parte. Chamado só pelo fila_p7_d39.yml.
+name: onda da validação cruzada do D39
+
+on:
+  workflow_call:
+    inputs:
+      onda: {type: string, required: true}
+      anteriores: {type: string, required: false, default: ''}      # as ondas de onde vêm os pedaços
+      trabalhos: {type: string, required: true}
+      camadas: {type: string, required: true}
+      banco: {type: string, required: true}
+    secrets:
+      SENHA_CAMADAS: {required: true}
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  trabalho:
+    name: ${{ matrix.trabalho.nome }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 15                       # o GitHub dá 20 ao mesmo tempo para a conta toda; sobra lugar para o motor, a previsão e a capa
+      matrix:
+        trabalho: ${{ fromJson(inputs.trabalhos) }}
+    env:
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: 'AVX512F AVX512CD AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL AVX512_SPR'
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12.16'}         # exata: a junta exige o mesmo Python em todos os pedaços
+      - name: Bibliotecas, com a versão fixa
+        run: pip install -r requirements.txt numpy==2.3.5 scipy==1.16.3 pandas==2.3.3 rasterio==1.4.3
+      - name: Espaço em disco (o banco das covariáveis tem cerca de 6 GB)
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && df -h /
+      - name: Baixar os dados das Releases e conferir o SHA-256
+        run: python3 -B pesquisa/sab_v2/rodada_fase1_d39.py baixa "$RUNNER_TEMP/dados"
+      - uses: actions/download-artifact@v4
+        with:
+          name: camadas-${{ inputs.camadas }}
+          path: ${{ runner.temp }}/camadas_cifrado
+          run-id: ${{ inputs.camadas }}
+          github-token: ${{ github.token }}
+      - name: Abrir o teste das camadas
+        shell: bash
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/camadas"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:SENHA_CAMADAS -in "$RUNNER_TEMP/camadas_cifrado/camadas.tar.enc" -out "$RUNNER_TEMP/camadas.tar"
+          tar -xf "$RUNNER_TEMP/camadas.tar" -C "$RUNNER_TEMP/camadas"
+          rm -f "$RUNNER_TEMP/camadas.tar"
+      - name: Banco das covariáveis
+        uses: actions/download-artifact@v4
+        with:
+          name: covariaveis-${{ inputs.banco }}
+          path: ${{ runner.temp }}/banco
+          run-id: ${{ inputs.banco }}
+          github-token: ${{ github.token }}
+      - name: Pedaços das ondas anteriores, só da mesma variável (cifrados)
+        if: inputs.anteriores != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: p7-${{ inputs.anteriores }}-${{ matrix.trabalho.v }}-*
+          path: ${{ runner.temp }}/pecas
+      - name: Memória de reserva em disco (swap)
+        run: |
+          free -m; swapon --show || true; df -h "$RUNNER_TEMP" /mnt || true
+          dir=/; folga=20; teto=16
+          if [ -d /mnt ] && [ "$(df --output=source /mnt | tail -1)" != "$(df --output=source "$RUNNER_TEMP" | tail -1)" ]; then dir=/mnt; folga=4; teto=24; fi
+          livre=$(df --output=avail -BG "$dir" | tail -1 | tr -dc 0-9)
+          gb=$(( livre - folga )); [ "$gb" -gt "$teto" ] && gb=$teto
+          if [ "$gb" -ge 4 ]; then
+            sudo fallocate -l "${gb}G" "${dir%/}/reserva.swap" && sudo chmod 600 "${dir%/}/reserva.swap" && sudo mkswap "${dir%/}/reserva.swap" && sudo swapon "${dir%/}/reserva.swap" || { echo "sem swap a mais"; sudo rm -f "${dir%/}/reserva.swap"; }
+          else
+            echo "sem swap a mais: $livre GB livres em $dir"
+          fi
+          free -m; swapon --show || true
+      - name: Rodar o trabalho
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+          TRABALHO: ${{ toJson(matrix.trabalho) }}
+        run: |
+          echo "hora_UTC memoria_livre_MB swap_livre_MB disco_livre_GB"
+          nice -n 10 timeout -k 2m 340m python3 -B pesquisa/sab_v2/fila_p7_d39.py trabalho pesquisa/fase1_d39/PEDIDO_CV.json "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" 4 "$RUNNER_TEMP/camadas" "$RUNNER_TEMP/banco" "$RUNNER_TEMP/pecas" "$RUNNER_TEMP/saida" &
+          trabalho=$!
+          # vigia, como no fase1_d39.yml: anota a memória a cada minuto; com menos de 1,5 GB (memória + swap), para o trabalho, para haver LOG
+          ( while sleep 60; do
+              read -r a s <<< "$(awk '/^MemAvailable:/{a=$2}/^SwapFree:/{s=$2}END{printf "%d %d", a/1024, s/1024}' /proc/meminfo)"
+              echo "$(date -u +%H:%M:%S) $a $s $(df --output=avail -BG "$RUNNER_TEMP" | tail -1 | tr -dc 0-9)"
+              if [ $(( a + s )) -lt 1500 ]; then
+                echo "$(date -u +%H:%M:%S) VIGIA: pouca memória; o trabalho é parado"
+                kill -TERM "$trabalho"
+                break
+              fi
+            done ) &
+          vigia=$!
+          rc=0
+          wait "$trabalho" || rc=$?
+          kill "$vigia" 2>/dev/null || true
+          exit "$rc"
+      - uses: actions/upload-artifact@v4      # só o pacote cifrado: nenhuma série de estação sai
+        with:
+          name: p7-${{ inputs.onda }}-${{ matrix.trabalho.v }}-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/saida/p7.tar.enc
+          retention-days: 90
+          overwrite: true
+          if-no-files-found: error

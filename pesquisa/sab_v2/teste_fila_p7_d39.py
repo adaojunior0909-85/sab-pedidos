@@ -1,0 +1,254 @@
+"""Dados inventados: a fila da validação cruzada (P7), um trabalho por vez, cada um numa pasta nova, só com os pedaços cifrados das ondas anteriores.
+Rodar: python3 -B pesquisa/sab_v2/teste_fila_p7_d39.py"""
+import copy, os, shutil, sys, tarfile, tempfile, types, importlib.util
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_c = importlib.util.find_spec('teste_programa_fase1_d39').origin             # os ajudantes e os dados inventados, sem rodar os testes dele
+T = types.ModuleType('T'); T.__file__ = _c
+exec(compile(open(_c, encoding='utf-8').read().split('\nfor t in (t_p0,')[0], _c, 'exec'), T.__dict__)
+import fila_p7_d39 as F
+import plano_p7_d39 as PL
+PG, TF, RG, AN, DE = T.PG, T.TF, T.RG, T.AN, T.DE
+RG_REGRAS = F.RO.regras_da_rodada()
+
+P = 'precipitação'
+falhas = 0
+pastas = []
+
+
+def confere(c, t, extra=''):
+    global falhas
+    print(('  ok   ' if c else '  FALHA ') + t + ('' if c else f'  {extra}'), flush=True)
+    falhas += not c
+
+
+def nova():
+    pastas.append(tempfile.mkdtemp(prefix='fila_'))
+    return pastas[-1]
+
+
+def para_com(erro, f, t):
+    try:
+        f()
+        confere(False, t, 'não parou')
+    except erro:
+        confere(True, t)
+
+
+def t_cifra():
+    os.environ[F.SENHA] = 'senha-inventada-so-para-o-teste-1234'
+    a = nova()
+    os.makedirs(os.path.join(a, 'partes'))
+    marca = b'ESTACAO-INVENTADA-A827' * 50
+    with open(os.path.join(a, 'partes', 'p.pkl'), 'wb') as f:
+        f.write(marca)
+    arq = os.path.join(nova(), 'p7.tar.enc')
+    F.cifra(a, arq)
+    with open(arq, 'rb') as f:
+        dentro = f.read()
+    confere(dentro.startswith(b'Salted__') and b'ESTACAO-INVENTADA' not in dentro and b'p.pkl' not in dentro, 'o arquivo sai cifrado, sem texto à mostra')
+    b = nova()
+    F.abre(arq, b)
+    with open(os.path.join(b, 'partes', 'p.pkl'), 'rb') as f:
+        confere(f.read() == marca, 'com a mesma senha, os bytes voltam iguais')
+    os.environ[F.SENHA] = 'outra-senha-inventada-para-o-teste-99'
+    para_com(ValueError, lambda: F.abre(arq, nova()), 'com outra senha: para')
+    os.environ[F.SENHA] = 'curta'
+    para_com(ValueError, lambda: F.cifra(a, arq + '2'), 'senha curta: não cifra')
+    del os.environ[F.SENHA]
+    para_com(ValueError, lambda: F.cifra(a, arq + '3'), 'sem senha: não cifra')
+    os.environ[F.SENHA] = 'senha-inventada-so-para-o-teste-1234'
+
+
+def t_o_que_sai():
+    a = nova()
+    os.makedirs(os.path.join(a, 'partes'))
+    nomes = ['P0 leitura BDMEP 1', 'camadas', 'P1-P6', PG.MARCA_DOS_DADOS, 'covariáveis 2001', 'P7 precipitação krigagem escolha 1 de 10',
+             'P7 precipitação krigagem escolha 2 de 10', 'P8 precipitação', 'P9 séries curtas precipitação']
+    for i, n in enumerate(nomes):
+        PG.parte(a, n, PG.chave('t', i), lambda i=i: {'conteúdo': i})
+    with open(os.path.join(a, 'CONTAGEM_SERIES.csv'), 'w', encoding='utf-8') as f:
+        f.write('x\n')
+    trazida = {('P7 precipitação krigagem escolha 1 de 10', PG.chave('t', 5))}
+    b = os.path.join(nova(), 'sai')
+    F.empacota(a, b, trazida)
+    saiu = [x['parte'] for x in F.RO._partes(b)]
+    confere(saiu == [PG.MARCA_DOS_DADOS, 'P7 precipitação krigagem escolha 2 de 10'], 'saem só a marca e o pedaço que este trabalho fez', saiu)
+    todos = sorted(os.path.relpath(os.path.join(d, n), b) for d, _s, ns in os.walk(b) for n in ns)
+    confere(len(todos) == 3 and PG.MANIFESTO in todos and all(t == PG.MANIFESTO or t.startswith('partes' + os.sep) for t in todos),
+            'nenhum outro arquivo vai junto', todos)
+
+
+def cena():
+    leitura, extras, _ev = T.leitura_e_extras()
+    extras = dict(extras, camadas=T.aprova_tudo(leitura), camada_da_estação=T.camadas_de(leitura), covariaveis_estacao={P: {}})
+    regras = copy.deepcopy(TF.REGRAS)
+    regras['krigagem'] = copy.deepcopy(RG.regras()['krigagem'])
+    regras['normais'] = dict(RG.regras()['normais'], ano_inicial=1900, ano_final=2100, anos_válidos_mínimos=1, dias_chuvosos_mínimos=1)
+    cands = [{'variável': P, 'modelo': m, 'vizinhas': v, 'covariáveis': ('altitude',)} for m, v in (('exponencial', 8), ('esférico', 4))]
+    regras['concorrentes'] = [c for c in regras['concorrentes'] if c['variável'] == P and c['nome'] == 'referência'] + [
+        {'variável': P, 'nome': 'anomalia', 'método': 'anomalia', 'candidatos': AN.candidatos(regras, P)[:1] * 2},
+        {'variável': P, 'nome': 'krigagem', 'método': 'krigagem', 'candidatos': cands},
+        {'variável': P, 'nome': 'duas etapas', 'método': 'duas etapas', 'candidatos': DE.candidatos(regras, P)[:2]}]
+    PG.OBRIGATÓRIOS = {P: ('krigagem', 'anomalia', 'duas etapas')}
+    return leitura, extras, regras
+
+
+def t_trabalhos(regras, nd):
+    n = {(P, 'krigagem'): (nd, 1), (P, 'anomalia'): (nd, nd)}
+    ondas = F.trabalhos(regras, n)
+    confere(len(ondas) == 4, 'quatro ondas: escolha e modos; depois o mesmo para a anomalia', [len(o) for o in ondas])
+    confere([len(o) for o in ondas] == [nd, 6, nd, 2 * nd], 'um trabalho por pedaço; a junta vai dentro do trabalho que precisa dela',
+            [len(o) for o in ondas])
+    krig = [t['parcelas'] for t in ondas[1] if t['parcelas'][-1]['parte'].startswith(f'P7 {P} krigagem')]
+    confere(len(krig) == 2 and all([p['parte'] for p in x][0] == f'P7 {P} krigagem escolha' and x[0]['n'] == 1 and len(x) == 2 for x in krig),
+            'o modo da krigagem junta a escolha antes', krig)
+    confere(all(len(t['parcelas']) == 1 for t in ondas[0] + ondas[2]) and all(len(t['parcelas']) == 2 for t in ondas[3]),
+            'as escolhas vão sozinhas; os modos da anomalia juntam a escolha dela antes')
+    nomes = [t['nome'] for o in ondas for t in o]
+    confere(len(set(nomes)) == len(nomes), 'cada trabalho tem nome próprio')
+    todos = F.trabalhos(RG_REGRAS, {})
+    vs = {c['variável']: {t['v'] for o in todos for t in o if t['nome'].startswith(c['variável'] + ' ')} for c in RG_REGRAS['concorrentes']}
+    confere(all(len(x) == 1 for x in vs.values()) and len(set().union(*vs.values())) == len(vs),
+            'cada trabalho leva o código da sua variável, um por variável (para baixar só os pedaços dela)', vs)
+    return ondas
+
+
+def t_fila():
+    leitura, extras, regras = cena()
+    inteira = nova()
+    certo, _ = T.rodar(leitura, extras, regras, inteira)
+    nd = len(set(PG.carrega(inteira, 'P1-P6')['etapas']['dobras']['grupo'].values()))
+    ondas = t_trabalhos(regras, nd)
+    rodar = lambda e, pasta: T.rodar(leitura, e, regras, pasta)[0]
+    pacotes = []
+    for onda in ondas:                                   # cada trabalho vê só os pacotes das ondas anteriores, como no GitHub
+        novos = []
+        for trab in onda:
+            trazidas = []
+            for arq in pacotes:
+                d = nova()
+                F.abre(arq, d)
+                trazidas.append(d)
+            pasta = nova()
+            ja = F.um_trabalho(rodar, extras, pasta, trazidas, trab['parcelas'])
+            sai = os.path.join(nova(), 'sai')
+            F.empacota(pasta, sai, ja)
+            fora = [x['parte'] for x in F.RO._partes(sai) if not PL.so_da_validacao(x['parte'])]
+            if fora:
+                confere(False, f'{trab["nome"]}: só a marca e os pedaços saem', fora)
+            arq = os.path.join(nova(), 'p7.tar.enc')
+            F.cifra(sai, arq)
+            novos.append(arq)
+        pacotes += novos
+    fim = nova()
+    abertos = []
+    for arq in pacotes:
+        d = nova()
+        F.abre(arq, d)
+        abertos.append(d)
+    PG.junta_manifestos(fim, abertos, so=PL.so_da_validacao)
+    feitas = {x['parte'] for x in F.RO._partes(fim)}
+    r, _ = T.rodar(leitura, extras, regras, fim)
+    novas = {x['parte'] for x in F.RO._partes(fim) if x['parte'].startswith('P7 ')} - feitas
+    confere(not r['paradas'] and repr(r['quadros']) == repr(certo['quadros']) and r['escolhidos'] == certo['escolhidos'],
+            'a rodada final dá o mesmo quadro e a mesma escolha da rodada inteira', r['paradas'])
+    confere(all(f'{n} 1 de {nd}' in feitas for n in novas), 'o que a rodada final grava de novo é só junta de pedaços, nenhuma conta grande',
+            sorted(novas))
+    krig = next(t for t in ondas[1] if len(t['parcelas']) == 2)
+    para_com(ValueError, lambda: F.um_trabalho(rodar, extras, nova(), [], krig['parcelas']),
+             'modo da krigagem sem os pedaços da escolha: para, sem fazer a escolha inteira')
+    para_com(ValueError, lambda: F.um_trabalho(rodar, extras, nova(), [], ondas[2][0]['parcelas']),
+             'escolha da anomalia sem as ondas anteriores: para')
+
+
+def t_pedido():
+    base = {'pode': 'inventado', 'codigo_sha256': PG.codigo_sha(), 'camadas_da_rodada': '11', 'banco_da_rodada': '22',
+            'srtm': {'arquivo': 'x.csv', 'sha256': '0' * 64}, 'marcas': {'arquivo': 'a', 'ficha': 'b'},
+            'pedaços': {f'{P}|krigagem': [30, 1], f'{P}|anomalia': [20, 10]}}
+    n = F.confere_pedido(base)
+    confere(n == {(P, 'krigagem'): (30, 1), (P, 'anomalia'): (20, 10)}, 'o pedido dá os pedaços de cada concorrente', n)
+    for t, muda in (('pedaços que não são múltiplos das dobras', {'pedaços': {f'{P}|krigagem': [15, 1]}}),
+                    ('concorrente que não se divide', {'pedaços': {f'{P}|referência': [10, 1]}}),
+                    ('sem o número da rodada do banco', {'banco_da_rodada': None}),
+                    ('sem o número da rodada das camadas', {'camadas_da_rodada': ''}),
+                    ('sem o "pode"', {'pode': ' '}), ('com outro código', {'codigo_sha256': '1' * 64})):
+        para_com(ValueError, lambda: F.confere_pedido(dict(base, **muda)), f'pedido {t}: para')
+    para_com(ValueError, lambda: F.confere_pedido({c: v for c, v in base.items() if c != 'pedaços'}), 'pedido sem um campo: para')
+
+
+def t_arquivos():
+    import hashlib
+    repo = nova()
+    def poe(n, b):
+        with open(os.path.join(repo, n), 'wb') as f:
+            f.write(b)
+        return hashlib.sha256(b).hexdigest()
+    srtm, marcas = poe('s.csv', b'altitudes'), poe('m.csv', b'marcas')
+    poe('f.json', ('{"sha256": "%s"}' % marcas).encode())
+    p = {'srtm': {'arquivo': 's.csv', 'sha256': srtm}, 'marcas': {'arquivo': 'm.csv', 'ficha': 'f.json'}}
+    F.confere_arquivos(p, repo)
+    confere(True, 'altitudes e marcas certas: passa')
+    para_com(ValueError, lambda: F.confere_arquivos(dict(p, srtm={'arquivo': 's.csv', 'sha256': '0' * 64}), repo), 'altitudes com outro SHA: para')
+    para_com(ValueError, lambda: F.confere_arquivos(dict(p, srtm={'arquivo': 'não há.csv', 'sha256': srtm}), repo), 'altitudes que faltam: para')
+    poe('m.csv', b'outras marcas')
+    para_com(ValueError, lambda: F.confere_arquivos(p, repo), 'marcas que não são as da ficha: para')
+
+
+def t_roda():
+    """A cola do trabalho: confere antes das horas, abre os pacotes das ondas anteriores e sai só com o pacote cifrado."""
+    os.environ[F.SENHA] = 'senha-inventada-so-para-o-teste-1234'
+    repo, peças, pasta, saída = nova(), nova(), nova(), nova()
+    with open(os.path.join(repo, 'ficha.json'), 'w', encoding='utf-8') as f:
+        f.write('{}')
+    antes = nova()
+    PG.parte(antes, 'P7 precipitação krigagem escolha 1 de 10', PG.chave('r', 1), lambda: 1)
+    os.makedirs(os.path.join(peças, 'p7-1-0'))
+    F.cifra(antes, os.path.join(peças, 'p7-1-0', F.PACOTE))
+    visto, ordem = {}, []
+    velhos = (F.confere_pedido, F.RO.confere_camadas, F.PG.BC.confere_banco, F.RO.entradas_fixas, F.PG.junta_manifestos, F.um_trabalho,
+              F.RG.regras_leitura, F.RO.regras_da_rodada)
+
+    def de_mentira(rodar, extras, pasta_, trazidas, parcelas):
+        visto.update(extras=extras, trazidas=[[x['parte'] for x in F.RO._partes(d)] for d in trazidas], parcelas=parcelas)
+        PG.parte(pasta_, PG.MARCA_DOS_DADOS, PG.chave('m'), lambda: 'marca')
+        PG.parte(pasta_, 'P7 precipitação krigagem escolha 2 de 10', PG.chave('r', 2), lambda: 2)
+        PG.parte(pasta_, 'P1-P6', PG.chave('s'), lambda: 'séries')
+        return set()
+    F.confere_pedido = lambda p: ordem.append('pedido')
+    F.RO.confere_camadas = lambda d: ordem.append('camadas')
+    F.PG.BC.confere_banco = lambda d: ordem.append('banco')
+    F.RO.entradas_fixas = lambda: {}
+    F.PG.junta_manifestos = lambda *a, **k: None
+    F.um_trabalho, F.RG.regras_leitura, F.RO.regras_da_rodada = de_mentira, lambda r: {}, lambda: {}
+    os.environ['TRABALHO'] = '{"nome": "x", "parcelas": [{"parte": "P7 x", "k": 1, "n": 1}]}'
+    p = {'marcas': {'ficha': 'ficha.json', 'arquivo': 'm.csv'}, 'srtm': {'arquivo': 's.csv', 'sha256': '0' * 64}}
+    confere_arquivos, F.confere_arquivos = F.confere_arquivos, lambda p, r: ordem.append('arquivos')
+    try:
+        F._roda(p, repo, 'raiz', pasta, 1, 'camadas', 'banco', peças, saída)
+    finally:
+        F.confere_arquivos = confere_arquivos
+        (F.confere_pedido, F.RO.confere_camadas, F.PG.BC.confere_banco, F.RO.entradas_fixas, F.PG.junta_manifestos, F.um_trabalho,
+         F.RG.regras_leitura, F.RO.regras_da_rodada) = velhos
+    confere(ordem == ['pedido', 'arquivos', 'camadas', 'banco'], 'pedido, arquivos, camadas e banco conferidos antes do trabalho', ordem)
+    confere(not os.path.exists(os.path.join(peças, 'p7-1-0', F.PACOTE)), 'o pacote cifrado já aberto é apagado, para sobrar disco')
+    confere(visto['trazidas'] == [['P7 precipitação krigagem escolha 1 de 10']] and visto['parcelas'][0]['parte'] == 'P7 x',
+            'o pacote da onda anterior chega aberto, com as parcelas do trabalho', visto.get('trazidas'))
+    confere(visto['extras'].get('camadas_prontas') is True and isinstance(visto['extras'].get('fonte_covariaveis'), PG.BC.Banco),
+            'as camadas prontas e o banco entram; o Earth Engine, não')
+    b = nova()
+    F.abre(os.path.join(saída, F.PACOTE), b)
+    confere([x['parte'] for x in F.RO._partes(b)] == [PG.MARCA_DOS_DADOS, 'P7 precipitação krigagem escolha 2 de 10']
+            and os.listdir(saída) == [F.PACOTE], 'da máquina sai só o pacote cifrado, com a marca e o pedaço feito')
+
+
+for t in (t_cifra, t_o_que_sai, t_pedido, t_arquivos, t_roda, t_fila):
+    try:
+        t()
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        confere(False, f'exceção em {t.__name__}', repr(e))
+        traceback.print_exc()
+for x in pastas:
+    shutil.rmtree(x, ignore_errors=True)
+print('TODOS OS TESTES PASSARAM' if not falhas else f'{falhas} FALHA(S)')
+sys.exit(1 if falhas else 0)
