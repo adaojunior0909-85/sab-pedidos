@@ -1,7 +1,7 @@
 {
- "ida": "normais",
- "pode": "Toque do responsável em 25/12/2026, 20:29:49 UTC, na opção \"Sim, logo depois da parte 1\" do cartão \"Disparar também a parte 2, se a parte 1 terminar bem?\": \"Uma vez só, até 340 min, sem Earth Engine. Você decide antes de ver a parte 1. Até ela acabar, o código do D39 não muda.\" Não é o \"pode gravar\" do V2.",
- "codigo_sha256": "3c017ec1fdfa512edbcc21717504143632ef2b5e379ec173b318314160050e51",
+ "ida": "camadas",
+ "pode": "A mensagem dele de 26/12/2026, 16:37:07 UTC (13h37 de Brasília), no chat do projeto: \"Pode disparar a ida \"camadas\" da fase 1 do D39, uma vez só, no validacoes-2, sem esperar o código da rodada final. Isso muda, só nisto, a ordem que mandei anotar no nº 484 e a recomendação do nº 478. Só depois de os testes do GitHub do nº 485 (rodada 51965420039) ficarem verdes: gravar o pesquisa/fase1_d39/PEDIDO.json com a ida \"camadas\", o SHA-256 13aed7382d8e951648a725dae93c88f1e9bb5b3499a5b38be5bd43f95a019ab3, as mesmas altitudes e marcas, \"continua_da_rodada\" null e sem \"camadas_da_rodada\". Até 340 minutos, sem Earth Engine; pode rodar junto com o banco. O resultado sai só cifrado, e a decisão das camadas continua só no quadro final. O código da rodada final passa a ser escrito em arquivo novo, que nenhum módulo da conta importe; antes de me pedir o \"pode\" da validação cruzada, confirmar com dados inventados que ele cabe assim. O que sai da rodada final eu decido antes de ver qualquer erro da validação cruzada. No mesmo commit, registro no topo do SAB_V2_DECISOES, no diário e nota datada no CONTINUAR_AQUI, com conferência no GitHub. Se os testes ou a ida falharem, registrar e me mostrar, sem disparar outra. A validação cruzada não é disparada, nada vai à main e nada é gravado no Earth Engine. Não é o meu \"pode gravar\" do V2.\"",
+ "codigo_sha256": "13aed7382d8e951648a725dae93c88f1e9bb5b3499a5b38be5bd43f95a019ab3",
  "srtm": {
   "arquivo": "pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv",
   "sha256": "76874e39293ca1503851a58089fb630a2c41c99d8865a561b1ef5ec3432605a0"
@@ -10,6 +10,5 @@
   "arquivo": "pesquisa/resultados_d39/MARCAS_CHIRPS.csv",
   "ficha": "pesquisa/resultados_d39/MARCAS_CHIRPS.json"
  },
- "continua_da_rodada": null,
- "camadas_da_rodada": "51845092509"
+ "continua_da_rodada": null
 }
