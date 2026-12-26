@@ -135,3 +135,7 @@ A nota do nº 385 (fim do PROTOCOLO_D39_GRADE_PROPRIA.md) diz que a primeira ida
 5. **Da quarta em diante:** a P7 em parcelas, na ordem do item 6 da nota do nº 388; depois a P8 e as seguintes. ⚠ A ida que junta e decide roda sem parcela e lê de novo, no Earth Engine, os anos que ficaram com dia sem produto.
 
 Cada ida, a célula do Colab e a leitura no Earth Engine pedem "pode" próprio. Esta nota não muda nenhum código, regra ou número. Regra 5: a fase 1 do D39 não rodou; nenhum resultado que esta nota afeta foi visto. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 26/12/2026: não mudar o que entra na chave do banco das covariáveis (nº 478)
+
+Enquanto o banco das covariáveis for usado, não mudar `leitor_covariaveis_d39.py`, `pontos_d39.py` nem `compacto_d39.py`, nem os pontos (cadastros), a data final ou o raio: a chave do banco inclui o SHA desses módulos e esses valores (`banco_covariaveis_d39.py`, `chave_do_ano`), e a leitura (cerca de 22 h) teria de ser refeita. O arquivo cifrado das camadas (rodada 51845092509) já não serve com o código de hoje (nº 474). Recomendação: juntar o código que falta antes da próxima ida, para refazer o teste das camadas uma vez só. Nenhuma regra, número ou código muda com esta nota.

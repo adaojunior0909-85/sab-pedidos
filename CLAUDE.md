@@ -163,7 +163,7 @@ Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro)
 - Tarefas agendadas da conversa antiga (conta anterior), já só de leitura: vigia diária às 19h43. A do D8 está
   encerrada (sem decisão, nº 395) e a do CEMADEN, cumprida (nº 418). Antes de criar as da conversa nova, perguntar ao responsável se apaga as antigas (regra 8).
 - Painel: a versão mais nova no repositório é a 2026.12.6 (`entrega/base_07/06_painel_sab_2026_12_6_PRONTO.js`); confirmar com o
-  responsável qual está publicada no Earth Engine.
+  responsável qual está publicada no Earth Engine. **[Nota de 26/12/2026 (nº 478): a versão mais nova é a 2026.12.7 (`entrega/base_07/06_painel_sab_2026_12_7_PRONTO.js`); falta o responsável colar no Earth Engine.]**
 - Como o responsável implanta: abrir o link raw → Ctrl+F5 → Ctrl+A, Ctrl+C → Apps Script → arquivo → Ctrl+A,
   Ctrl+V → Salvar → Implantar → Gerenciar implantações → lápis → Nova versão → Implantar.
 
