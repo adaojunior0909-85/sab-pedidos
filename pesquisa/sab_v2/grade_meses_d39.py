@@ -24,12 +24,16 @@ Leituras declaradas (⚠, para a revisão):
   ⚠ [24/12/2026] o tratamento individual (§5; item 6 do código único) entra por `trocas`, que saem do quadro final: a grade pedida junto com o quadro
     roda depois dele. O degrau na divisa entre métodos é o do D26 (`degraus`), com a média de cada mês do calendário, em °C nas temperaturas;
   ⚠ o mês com dia sem produto não é relido na retomada (as contagens mostram quantos dias foram).
+[26/12/2026, riscos do V2] Grade em partes: partes_dos_meses divide os meses em blocos, um por trabalho; cada trabalho roda com
+entrada['meses'] na sua pasta; junta_grade traz os meses para uma pasta só; com entrada['só_juntar'] = True a rodada não calcula mês nenhum e
+para, dizendo quais faltam. Não decide o que sai da máquina: como as pastas viajam entre os trabalhos fica com quem chama.
 Só numpy e módulos do D39. O Earth Engine só entra pela fonte dada (só leitura). Grava só na pasta dada.
 """
 import csv
 import hashlib
 import json
 import os
+import shutil
 import zipfile
 from datetime import date
 
@@ -118,6 +122,54 @@ def _pronto(caminho, ano, mes):
     return meta['contagens'], _sha(caminho)
 
 
+class _FaltaMes(Exception):
+    pass
+
+
+def partes_dos_meses(meses, n):
+    """Os meses em n blocos seguidos, de tamanhos iguais ou diferindo em um; nunca há bloco vazio."""
+    meses = list(meses)
+    q, r = divmod(len(meses), max(1, min(n, len(meses))))
+    out, i = [], 0
+    while i < len(meses):
+        j = i + q + (len(out) < r)
+        out.append(meses[i:j])
+        i = j
+    return out
+
+
+def junta_grade(destino, origens):
+    """Traz para `destino` os meses da grade de outros trabalhos (a parte no manifesto e o arquivo do mês), com o SHA-256 conferido, e a marca dos
+    dados depois do controle de qualidade, que tem de ser a mesma em todos. Tudo é conferido antes de qualquer escrita."""
+    import programa_fase1_d39 as PG
+
+    def so(nome):
+        return nome.startswith('P10 grade ') or nome == PG.MARCA_DOS_DADOS
+    copias = {}
+    for origem in origens:
+        cam = os.path.join(origem, PG.MANIFESTO)
+        if not os.path.exists(cam):
+            raise ValueError(f'{origem}: sem {PG.MANIFESTO}, nenhum mês para juntar')
+        with open(cam, encoding='utf-8', newline='') as f:
+            nomes = sorted({x['parte'] for x in csv.DictReader(f) if x['parte'].startswith('P10 grade ')})
+        for nome in nomes:
+            um = PG.carrega(origem, nome)
+            de, para = (os.path.join(pasta, um['arquivo']) for pasta in (origem, destino))
+            if not os.path.exists(de):
+                raise ValueError(f"{nome}: falta o arquivo do mês em {origem}")
+            if _sha(de) != um['sha256']:
+                raise ValueError(f"{um['arquivo']}: o SHA-256 não é o do manifesto em {origem}")
+            if copias.get(para, (None, um['sha256']))[1] != um['sha256'] or os.path.exists(para) and _sha(para) != um['sha256']:
+                raise ValueError(f"{nome}: dois arquivos diferentes para o mesmo mês ({origem})")
+            copias[para] = (de, um['sha256'])
+    PG.junta_manifestos(destino, origens, so=so)
+    for para, (de, _s) in copias.items():
+        if not os.path.exists(para):
+            os.makedirs(os.path.dirname(para), exist_ok=True)
+            shutil.copyfile(de, para + '.parcial')
+            os.replace(para + '.parcial', para)
+
+
 def _plano(contagens, prefixo=''):
     """As contagens em linhas (nome, valor), com os grupos separados por ' · '."""
     for k, v in contagens.items():
@@ -197,6 +249,8 @@ def rodar(fase, escolhidos, entrada, regras, covariaveis, fonte, pasta, parte, c
         if os.path.exists(os.path.join(pasta, arquivo)):
             contagens, sha = _pronto(os.path.join(pasta, arquivo), ano, mes)
             return {'mês': f'{ano}-{mes:02d}', 'arquivo': arquivo, 'sha256': sha, 'contagens': contagens}
+        if entrada.get('só_juntar'):
+            raise _FaltaMes
         d0, d1 = date(ano, mes, 1).toordinal(), date(ano + mes // 12, mes % 12 + 1, 1).toordinal()
         dias = [date.fromordinal(d) for d in range(d0, d1)]
         campos, faltas = {}, {'mais_próximo': {}, 'dias_sem_produto': {}}
@@ -226,7 +280,14 @@ def rodar(fase, escolhidos, entrada, regras, covariaveis, fonte, pasta, parte, c
             raise ValueError(f"{x['arquivo']}: o SHA-256 não é o do manifesto; a grade para")
         return False
 
-    feitos = [parte(pasta, f'P10 grade {ano}-{mes:02d}', k1, lambda ano=ano, mes=mes: um(ano, mes), sumiu) for ano, mes in meses]
+    feitos, faltam = [], []
+    for ano, mes in meses:
+        try:
+            feitos.append(parte(pasta, f'P10 grade {ano}-{mes:02d}', k1, lambda ano=ano, mes=mes: um(ano, mes), sumiu))
+        except _FaltaMes:
+            faltam.append(f'{ano}-{mes:02d}')
+    if faltam:
+        raise ValueError(f'grade só a juntar: falta(m) {len(faltam)} mês(es): {", ".join(faltam[:24])}')
     with open(os.path.join(pasta, 'GRADE_CONTAGENS.csv'), 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, lineterminator='\n')
         w.writerow(('mês', 'contagem', 'valor'))

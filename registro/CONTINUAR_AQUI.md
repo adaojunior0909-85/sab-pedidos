@@ -51,7 +51,7 @@
 - ~~a conferência da OP-6A, que guarda o hash usado (nº 401)~~ **FEITO, nº 424**;
 - mostrar a ele, antes do "pode gravar", quantos pixels do SAB_V1 ficam sem a grade própria (nº 369 e 390) [nota de 25/12/2026, nº 467: código feito no nº 453; a contagem real pede "pode"];
 - os mapas da porosidade, da região e da aridez na grade do V2 e as séries por pixel das bacias, para testar o R2A (nº 415), e o ensaio de um mês [nota de 25/12/2026, nº 467: código feito nos nº 454 e 460; faltam a rodada com dado real, com "pode" próprio, e o ensaio];
-- [25/12/2026, nº 467] o programa que junta tudo: escolhe a grade própria ou o BR-DWGD em cada pixel, gera a lista PONTOS_PENDENTES e percorre os 780 meses. Não existe ainda.
+- [25/12/2026, nº 467] o programa que junta tudo: escolhe a grade própria ou o BR-DWGD em cada pixel, gera a lista PONTOS_PENDENTES e percorre os 780 meses. Não existe ainda. [nota de 26/12/2026, nº 481: agora existe (`pesquisa/sab_v2/juntar_tudo_v2.py`), testado só com dados inventados; junto entraram a grade em partes, o banco e o Earth Engine como fontes separadas e a marca dos dados nos pedaços da validação cruzada. Falta a cifra dos pedaços e o arquivo da fila da validação cruzada (linha 7) e, depois deles, refazer a ida "camadas", já inválida desde o nº 474, com "pode" próprio.]
 
 **Decisões dele em aberto, sem pressa agora:**
 - `rastro_pacotes` (item 19 do código único): apareceram 8 artefatos novos da coleta diária da previsão; o item parou, como ele mandou, e foi mostrado a ele; [nota de 24/12/2026, nº 431: esses artefatos novos vencem a partir de 17/03/2027] [nota de 25/12/2026, nº 439: pela escolha dele, o Claude pede o "pode" para o rastro_pacotes até 01/03/2027.]

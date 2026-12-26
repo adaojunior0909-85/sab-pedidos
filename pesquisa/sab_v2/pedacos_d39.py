@@ -9,8 +9,11 @@ anomalia da precipitação passa disso.
   - ao juntar: todos os pedaços da mesma divisão, uma vez cada, toda estação das dobras uma vez só, o mesmo Python e o mesmo numpy. Outro processador, ou
     outras opções numéricas, é aviso: as últimas casas podem mudar.
 """
+import hashlib
 import os
 import platform
+from array import array
+from datetime import date
 
 import numpy as np
 
@@ -44,6 +47,63 @@ def maquina():
 def feito(k, n, estacoes, resultado):
     """O que o pedaço grava."""
     return {'k': k, 'n': n, 'estações': list(estacoes), 'máquina': maquina(), 'resultado': resultado}
+
+
+def impressao(dados):
+    """SHA-256 do conteúdo depois do controle de qualidade (séries, marcas, dobras, cadastro), sem as mensagens de aviso, para não juntar partes
+    feitas de dados diferentes. Número com vírgula entra como float32: a última casa pode mudar de um processador para outro (já é aviso nos
+    pedaços); inteiro, data e texto entram exatos; a ordem de dicionários, de conjuntos e das marcas não conta. Tipo que não se sabe ler: TypeError."""
+    h = hashlib.sha256()
+
+    def anda(x):
+        if isinstance(x, dict):
+            h.update(b'{')
+            for k in sorted(x, key=repr):
+                anda(k)
+                anda(x[k])
+            h.update(b'}')
+        elif isinstance(x, (set, frozenset)):
+            h.update(b'<')
+            for v in sorted(x, key=repr):
+                anda(v)
+            h.update(b'>')
+        elif isinstance(x, (list, tuple)):
+            h.update(b'[')
+            for v in x:
+                anda(v)
+            h.update(b']')
+        elif isinstance(x, np.ndarray) and x.dtype == object:
+            h.update(f'o{x.shape}'.encode())
+            anda(x.tolist())
+        elif isinstance(x, np.ndarray) and x.dtype.kind == 'f':
+            a = x.astype(np.float32) + np.float32(0)                      # sem o zero negativo
+            a[np.isnan(a)] = np.nan
+            h.update(f'f{x.shape}'.encode())
+            h.update(np.ascontiguousarray(a).tobytes())
+        elif isinstance(x, np.ndarray):
+            h.update(f'{x.dtype.str}{x.shape}'.encode())
+            h.update(np.ascontiguousarray(x).tobytes())
+        elif isinstance(x, array):
+            h.update(x.typecode.encode() + x.tobytes())
+        elif isinstance(x, (float, np.floating)):
+            h.update(f'f:{float(np.float32(x) + np.float32(0))!r};'.encode())
+        elif x is None or isinstance(x, (str, bytes, int, np.integer, np.bool_, date)):
+            h.update(f'{type(x).__name__}:{x!r};'.encode())
+        elif hasattr(x, 'linhas') and hasattr(x, 'cols'):                  # qc_volume_d39.Marcas: as marcas, em qualquer ordem
+            posto = {t: i for i, t in enumerate(sorted(x.textos, key=repr))}
+            anda(sorted(x.textos, key=repr))
+            de = np.array([posto[t] for t in x.textos], np.int64)
+            colunas = [de[np.asarray(x.cols[c], np.int64)] for c in x.CAMPOS] + [np.asarray(x.ini, np.int64), np.asarray(x.fim, np.int64)]
+            tabela = np.stack(colunas, axis=1) if len(x) else np.empty((0, len(colunas)), np.int64)
+            anda(tabela[np.lexsort(tabela.T[::-1])] if len(x) else tabela)
+        elif type(x).__module__.endswith('_d39') and hasattr(x, '__dict__') and not callable(x):
+            h.update(type(x).__name__.encode())
+            anda(vars(x))
+        else:
+            raise TypeError(f'marca dos dados: não sei ler {type(x).__name__}')
+
+    anda({k: v for k, v in dados.items() if k != 'avisos'})
+    return h.hexdigest()
 
 
 def _confere(pedacos, grupo):

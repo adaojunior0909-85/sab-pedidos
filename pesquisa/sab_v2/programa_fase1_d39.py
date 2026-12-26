@@ -149,6 +149,9 @@ def codigo_sha():
     return h.hexdigest()
 
 
+MARCA_DOS_DADOS = 'P1-P6 impressão'     # [26/12/2026] a marca dos dados depois do controle de qualidade, que viaja com as partes
+
+
 def _canon(x, h):
     """Alimenta o hash com `x` numa forma que não depende da ordem de dicionários e conjuntos."""
     if isinstance(x, dict):
@@ -223,7 +226,7 @@ def _nome_da_parcela(p):
     return p['parte'] if p['n'] == 1 else f"{p['parte']} {p['k']} de {p['n']}"
 
 
-def parte(pasta, nome, chave_, fazer, refazer=None):
+def parte(pasta, nome, chave_, fazer, refazer=None, sempre=False):
     """Pula a parte que está no manifesto com a mesma chave e o SHA-256 certo; senão, faz, grava num nome temporário, depois no
     final, e acrescenta a linha. Uma parada não é gravada. Com uma parcela pedida, só ela é feita: outra que falte é _Falta."""
     linha = _ultima(pasta, nome)
@@ -232,7 +235,7 @@ def parte(pasta, nome, chave_, fazer, refazer=None):
         if refazer is None or _PARCELA is not None or not refazer(guardada):                  # [23/12/2026] refazer: o que o leitor quer ler de novo
             print(f'{nome}: já feita', flush=True)
             return guardada
-    if _PARCELA is not None and nome != _nome_da_parcela(_PARCELA):
+    if _PARCELA is not None and not sempre and nome != _nome_da_parcela(_PARCELA):
         raise _Falta(nome)
     t = time.time()
     saida = fazer()
@@ -351,9 +354,37 @@ def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_autom
 
 # ------------------------------------------------------------------------------------------------ P1 a P8
 # o que é do programa e não vai para o encadeamento (a fonte do Earth Engine nem se guarda em arquivo)
-FORA_DAS_ENTRADAS = ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas', 'fonte_covariaveis',
+FORA_DAS_ENTRADAS = ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'climas', 'fonte_covariaveis', 'fonte_pixels',
                      'pasta_listas_chirps', 'camada_no_teste', 'grade', 'quadro', 'arquivo_srtm', 'arquivo_marcas_chirps', 'até', 'parcela', 'comparação_SB1',
                      'camadas_prontas')
+
+
+def _marca_dos_dados(pasta, k1, fase):
+    """Guarda a marca dos dados (pedacos_d39.impressao) numa parte pequena, que viaja com os pedaços: junta_manifestos recusa duas diferentes com a
+    mesma chave. None se confere; senão, o motivo de parar."""
+    valor, k = PD.impressao(fase), chave(MARCA_DOS_DADOS, k1)
+    linha = _ultima(pasta, MARCA_DOS_DADOS)
+    if linha is not None and linha['chave'] == k and _conferido(pasta, linha):
+        if carrega(pasta, MARCA_DOS_DADOS) != valor:
+            return 'os dados depois do controle de qualidade não são os das partes trazidas para esta pasta (marca dos dados diferente)'
+        return None
+    parte(pasta, MARCA_DOS_DADOS, k, lambda: valor, sempre=True)
+    return None
+
+
+def pede_covariavel_no_pixel(concorrentes):
+    """True se algum candidato usa ERA5-Land ou CHIRPS: na grade, isso é lido nos pixels, no Earth Engine."""
+    def usa(x):
+        return bool(set(x.get('covariáveis') or ()) - {'altitude'}) or isinstance(x.get('krigagem'), dict) and usa(x['krigagem'])
+    return any(usa(x) for c in concorrentes for x in c.get('candidatos') or ())
+
+
+def _fonte_dos_pixels(extras):
+    """A fonte dos pixels da grade: extras['fonte_pixels']; sem ela, a das covariáveis, se não for o banco, que só tem as estações."""
+    if extras.get('fonte_pixels') is not None:
+        return extras['fonte_pixels']
+    x = extras.get('fonte_covariaveis')
+    return None if getattr(x, 'SÓ_ESTAÇÕES', False) else x
 
 
 def _covariaveis(fase, conc, regras, fonte, pasta):
@@ -780,6 +811,12 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
 
     if extras.get('até') not in (None, 'cadastro', 'camadas', 'normais', 'covariáveis'):
         return para('entradas', f"extras['até'] só aceita 'cadastro', 'camadas', 'normais' ou 'covariáveis' (veio {extras['até']!r})")
+    com_grade = [x for x in (extras.get('grade'), extras.get('quadro')) if x is not None]            # [26/12/2026] antes das horas de conta
+    if com_grade and extras.get('até') is None and _fonte_dos_pixels(extras) is None \
+            and getattr(extras.get('fonte_covariaveis'), 'SÓ_ESTAÇÕES', False) \
+            and (com_grade[0].get('altitude_pixel') is None or pede_covariavel_no_pixel(regras.get('concorrentes') or ())):
+        return para('entradas', "o banco das covariáveis só serve às estações: a grade precisa da fonte dos pixels "
+                                "(extras['fonte_pixels'], Earth Engine, só leitura)")
     if extras.get('pasta_listas_chirps') is not None and extras.get('listas_chirps') is None:          # LG-1
         try:
             listas, r['listas_chirps'] = LC.listas_do_chirps(extras['pasta_listas_chirps'])
@@ -867,6 +904,9 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
             TE.parou()
     if isinstance(fase, _Parada):
         return para('P1-P6', fase.motivo)
+    motivo = _marca_dos_dados(pasta, k1, fase)                       # [26/12/2026] antes de qualquer pedaço
+    if motivo:
+        return para('P1-P6', motivo)
 
     _conta_normais(fase, pasta)
     _conta_series(fase, pasta)
@@ -1002,7 +1042,7 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
         grava_curtas()
     def a_grade(trocas=()):
         try:
-            r['grade'] = GM.rodar(fase, r['escolhidos'], extras['grade'], regras, cov, extras.get('fonte_covariaveis'), pasta, parte,
+            r['grade'] = GM.rodar(fase, r['escolhidos'], extras['grade'], regras, cov, _fonte_dos_pixels(extras), pasta, parte,
                                   chave, k1, trocas)
         except ValueError as e:
             para('P10', f'a grade diária parou: {e}')
@@ -1029,7 +1069,7 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
             q = extras['quadro']
             if q.get('malha_de_estados') is not None and extras.get('grade') is not None and extras['grade'].get('malha_de_estados') is None:
                 raise ValueError("a malha de estados está só no quadro; com a grade, ela vai em extras['grade']")                      # item 13
-            onde = GM.base(fase, extras.get('grade') or q, regras, extras.get('fonte_covariaveis'), pasta, parte, chave)
+            onde = GM.base(fase, extras.get('grade') or q, regras, _fonte_dos_pixels(extras), pasta, parte, chave)
             r['quadro_final'] = QF.rodar(fase, r['escolhidos'], {m: dos_escolhidos(m) for m in MODOS}, (onde[0], onde[2], onde[3]),
                                          q.get('fonte'), extras.get('listas_chirps'), regras, cov, pasta, parte, chave, k1,
                                          a_grade if extras.get('grade') is not None else None, processos, leitura.get('sem_dado_pela_data_final'),

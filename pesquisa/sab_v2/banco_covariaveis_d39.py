@@ -206,6 +206,7 @@ def do_banco(estacoes, pedidos, anos, ultima):
 
 class Banco:
     """Entra no lugar da fonte do Earth Engine no programa: lê as partes 'banco AAAA' de uma pasta, com o SHA-256 conferido."""
+    SÓ_ESTAÇÕES = True                               # [26/12/2026] não tem os pixels da grade: o programa pede a fonte dos pixels à parte
 
     def __init__(self, pasta):
         self.pasta = pasta
