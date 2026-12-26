@@ -131,23 +131,30 @@ def limpo(e):
 
 
 def confere(sessao):
-    """Para (Parou) se houver conta de cobrança, se não der para saber ou se uma API estiver desligada. Não muda nada."""
+    """Para (Parou) se houver conta de cobrança, se não der para saber ou se uma API estiver desligada. Não muda nada.
+    Olha as três coisas antes de parar, para o responsável receber tudo de uma vez."""
+    faltas = []
     r = sessao.get(f'https://cloudbilling.googleapis.com/v1/projects/{PROJETO}/billingInfo')
     if r.status_code != 200:
-        raise Parou(f'não deu para saber se há conta de cobrança ({_motivo(r)})')
-    info = r.json()
-    if info.get('billingEnabled') or info.get('billingAccountName'):
-        raise Parou('o projeto tem conta de cobrança ligada')
-    if info.get('projectId') != PROJETO:
-        raise Parou('a resposta sobre a cobrança não é deste projeto')
-    print('conta de cobrança: não há', flush=True)
+        faltas.append(f'não deu para saber se há conta de cobrança ({_motivo(r)})')
+    else:
+        info = r.json()
+        if info.get('billingEnabled') or info.get('billingAccountName'):
+            faltas.append('o projeto tem conta de cobrança ligada')
+        elif info.get('projectId') != PROJETO:
+            faltas.append('a resposta sobre a cobrança não é deste projeto')
+        else:
+            print('conta de cobrança: não há', flush=True)
     for api in APIS:
         r = sessao.get(f'https://serviceusage.googleapis.com/v1/projects/{PROJETO}/services/{api}')
         if r.status_code != 200:
-            raise Parou(f'não deu para saber se {api} está ligada ({_motivo(r)})')
-        if r.json().get('state') != 'ENABLED':
-            raise Parou(f'{api} está desligada')
-        print(f'{api}: ligada', flush=True)
+            faltas.append(f'não deu para saber se {api} está ligada ({_motivo(r)})')
+        elif r.json().get('state') != 'ENABLED':
+            faltas.append(f'{api} está desligada')
+        else:
+            print(f'{api}: ligada', flush=True)
+    if faltas:
+        raise Parou('; '.join(faltas))
 
 
 # ---------------------------------------------------------------------------------------------- BigQuery e Earth Engine

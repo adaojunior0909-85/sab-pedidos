@@ -98,6 +98,7 @@ recusa(lambda: t.confere(Sessao({'billingEnabled': False, 'billingAccountName': 
 recusa(lambda: t.confere(Sessao({}, 403)), t.Parou, 'SERVICE_DISABLED', 'sem como saber')
 recusa(lambda: t.confere(Sessao({}, projeto='outro')), t.Parou, 'não é deste', 'outro projeto')
 recusa(lambda: t.confere(Sessao({}, estado='DISABLED')), t.Parou, 'desligada', 'API desligada')
+recusa(lambda: t.confere(Sessao({}, 403, 'DISABLED')), t.Parou, 'desligada', 'mostra tudo de uma vez')
 try:
     t.confere(Sessao({}, 403))
 except t.Parou as e:
