@@ -59,7 +59,7 @@ import uuid
 import numpy as np
 
 from apagar_diarias_ee import ErroApagar, _diferenca, _maximo_zero
-from brdwgd_d39 import AVISO_DO_SUL
+from brdwgd_d39 import AVISO_DE_FONTES, AVISO_DO_SUL
 from decodificacao_v2 import CODIFICACAO, TABELA, ErroDecodificacao, _confere
 from juntar_mes_ee import COLECAO, PROJETO, _ms, _tipo_ee, caminho_backup, caminho_mensal
 from juntar_mes_v2 import ErroJuntar
@@ -167,6 +167,8 @@ def _confere_mensal(img):
         | {f'{q}_{d}' for q in ('fonte', 'versao') for d in dias}
     if img.props.get('aviso_u2') == AVISO_DO_SUL:                       # nº 407: opcional, e só com este texto
         esperadas |= {'aviso_u2'}
+    if img.props.get('aviso_fontes') == AVISO_DE_FONTES:                # ET-1: opcional, e só com este texto
+        esperadas |= {'aviso_fontes'}
     if set(img.props) != esperadas or img.props['codificacao'] != CODIFICACAO:
         raise ErroGravar(f'{img.id}: propriedades diferentes das decididas: {sorted(set(img.props) ^ esperadas)[:5]}')
     outras = sorted({repr(img.props[f'versao_{d}']) for d in dias if img.props[f'versao_{d}'] != VERSAO})

@@ -10,6 +10,10 @@ própria ou o BR-DWGD em cada pixel, gera a lista PONTOS_PENDENTES e percorre os
     Sul (nº 407: "na evapotranspiração de referência e na entrega, com o aviso");
   - BRD-1: antes do 1º mês, o `confere_br` confere a série inteira nos pixels que recebem o BR-DWGD e o `montar` exige o resultado; na
     montagem, o `ler_br` para se o valor do autor nos pixels B não é o que a conferência guardou.
+  - [26/12/2026] o `ler_br` para também se, em algum mês, o que o SAB_V1 ou o autor entregam nos pixels conferidos não é o da conferência
+    (SHA-256 por mês): para se o valor que seria entregue nesses pixels mudou (o que o autor retirou depois; o mês sem o arquivo dos
+    pixels B). Mudança só no autor, num pixel A, não para, porque o entregue é o do SAB_V1;
+  - [26/12/2026] ET-1: onde a conta e as variáveis dela vêm de fontes diferentes em algum pixel, todos os meses levam o aviso_fontes.
 Regras que só repete: o que não está em `fontes` é 'própria'; a montagem é a do montagem_v2.
 Leituras deste programa (⚠, declaradas na revisão): o cabeçalho do CSV é 'variavel,latitude,longitude', com 4 casas; a conferência da BRD-1 lê o Earth
 Engine uma vez a mais que a montagem (custo declarado); o BR-DWGD é calculado em toda a máscara (a imagem do dia já vem
@@ -93,6 +97,28 @@ def ler_grade(pasta, meses_da_grade):
     return dia
 
 
+def _resumo_dos_valores(valores, colunas):
+    """SHA-256 dos valores que vêm do SAB_V1 e do autor (a evapotranspiração de referência e o déficit saem deles), nos pixels `colunas`."""
+    h = hashlib.sha256()
+    for c in (*BR.CURTOS, 'u2'):
+        x = np.ascontiguousarray(np.asarray(valores[c], np.float32)[:, colunas])
+        h.update(np.where(np.isnan(x), np.float32(np.nan), x).tobytes())
+    return h.hexdigest()
+
+
+def _mesmos_valores(conferido, mes, pixels, valores):
+    """BRD-1: para se o mês lido agora, nos pixels conferidos, não é o da conferência."""
+    if not conferido['pixels']:
+        return
+    agora = {tuple(p): i for i, p in enumerate(pixels.tolist())}
+    colunas = [agora.get(tuple(p)) for p in conferido['pixels']]
+    esperado = conferido.get('valores_sha256', {}).get(mes)
+    if esperado is None:
+        raise ValueError(f'BRD-1: a conferência não guarda o resumo dos valores de {mes}; confira de novo antes de montar')
+    if None in colunas or _resumo_dos_valores(valores, colunas) != esperado:
+        raise ValueError(f'BRD-1: o que o SAB_V1 ou o autor entregam agora não é o conferido em {mes}; confira de novo antes de montar')
+
+
 def _como_na_conferencia(conferido, pasta, mes, dias, lido):
     """BRD-1: nos pixels B o valor vem da coleção viva do autor. Para se o lido agora não é o guardado (com SHA-256) pelo confere_br."""
     for x in conferido['autor_nos_B']:
@@ -126,6 +152,7 @@ def ler_br(fonte, mascara, altitude, regiao, regras, conferido, pasta):
             dias = [date(d.year, d.month, k) for k in range(1, calendar.monthrange(d.year, d.month)[1] + 1)]
             r = BR.ler_dias(pix, dias, fonte, altitude, regiao, regras)
             _como_na_conferencia(conferido, pasta, f'{d.year:04d}-{d.month:02d}', dias, r['autor_nos_B'])
+            _mesmos_valores(conferido, f'{d.year:04d}-{d.month:02d}', pix, r['valores'])
             guardado[:] = [nome, r['valores']]
         out = {}
         for c in BANDAS:
@@ -146,6 +173,18 @@ def campos_misturados(grade, br_dwgd, br, data, mascara):
         propria = mascara & ~br[c] & np.isnan(x)
         vazios[c] = (int((propria & ~np.isnan(y)).sum()), int((propria & np.isnan(y)).sum()), int((mascara & br[c] & np.isnan(y)).sum()))
     return out, vazios
+
+
+def misturam_fontes(do_br, mascara):
+    """ET-1: True se, em algum período e pixel da máscara, a conta (evapotranspiração de referência; déficit de pressão de vapor) e as
+    variáveis que entram nela não vêm todas da mesma fonte. `do_br`: um do_brdwgd por período."""
+    contas = (('tasmax', 'tasmin', 'hurs', 'u2', 'rsds', 'eto'), ('tasmax', 'tasmin', 'hurs', 'vpd'))
+    for x in do_br:
+        for nomes in contas:
+            juntos = np.stack([x[c] for c in nomes])
+            if bool((juntos.any(axis=0) & ~juntos.all(axis=0) & mascara).any()):
+                return True
+    return False
 
 
 # ------------------------------------------------------------------------------------------------ pendentes e contagens
@@ -216,10 +255,11 @@ def confere_br(fonte, fontes, altitude, regiao, regras, mascara, pasta, serie=No
     serie = meses() if serie is None else list(serie)
     pix = np.argwhere(pixels_do_brdwgd(fontes, mascara.shape, mascara))
     tabela = {v: dict.fromkeys(BR.COLUNAS[1:], 0) for v in BR.AUTOR}
-    diferencas, nos_b, faltam = [], [], {'SAB_V1': 0, 'BR-DWGD': 0}
+    diferencas, nos_b, faltam, resumos = [], [], {'SAB_V1': 0, 'BR-DWGD': 0}, {}
     for ano, mes in serie if len(pix) else ():
         dias = [date(ano, mes, k) for k in range(1, calendar.monthrange(ano, mes)[1] + 1)]
         r = BR.ler_dias(pix, dias, fonte, altitude, regiao, regras)
+        resumos[f'{ano:04d}-{mes:02d}'] = _resumo_dos_valores(r['valores'], slice(None))
         for x in r['conferência']:
             t = tabela[x['variável']]
             for c in BR.COLUNAS[1:]:
@@ -236,7 +276,8 @@ def confere_br(fonte, fontes, altitude, regiao, regras, mascara, pasta, serie=No
     diferentes = int(sum(x['diferentes'] for x in tabela.values()))
     _grava_csv(os.path.join(pasta, f'{CONFERENCIA}.csv'), BR.COLUNAS, [{'variável': v, **x} for v, x in tabela.items()])
     _grava_csv(os.path.join(pasta, 'DIFERENCAS_BRDWGD_montagem.csv'), BR.COLUNAS_DIF, diferencas)
-    out = {'meses': [[a, m] for a, m in serie], 'pixels': pix.tolist(), 'diferentes': diferentes, 'dias_sem_imagem': faltam, 'autor_nos_B': nos_b}
+    out = {'meses': [[a, m] for a, m in serie], 'pixels': pix.tolist(), 'diferentes': diferentes, 'dias_sem_imagem': faltam, 'autor_nos_B': nos_b,
+           'valores_sha256': resumos}
     with open(os.path.join(pasta, f'{CONFERENCIA}.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False)
     if diferentes:
@@ -270,6 +311,7 @@ def montar(lista, fontes, grade, br_dwgd, agua, versao, pasta, forma, mascara, l
     total = {c: dict.fromkeys(CONTAS_VAZIOS, 0) for c in BANDAS}
     do_sul = [do_brdwgd(fontes, a, forma) for _n, a, _b in Q.PERIODOS]     # nº 407: o aviso vale onde o vento do BR-DWGD entra, na entrega
     aviso_no_sul = any(bool(((x['u2'] | x['eto']) & sul & mascara).any()) for x in do_sul)   # ou na evapotranspiração de referência
+    aviso_de_fontes = misturam_fontes(do_sul, mascara)          # ET-1: como o do Sul, em todos os meses
     for ano, mes in lista:
         if (ano, mes) in feitos:
             continue
@@ -285,7 +327,7 @@ def montar(lista, fontes, grade, br_dwgd, agua, versao, pasta, forma, mascara, l
         solo = agua(campos)
         mensal = M.montar_mes(ano, mes, solo.grade, solo, lambda d: 'definitiva', versao, pendentes, forma,
                               propria=lambda d, br=br: {'tasmax': ~br['tasmax'], 'tasmin': ~br['tasmin']}, contagens=contagens,
-                              u2_do_brdwgd_no_sul=aviso_no_sul, caminho_contagens=os.path.join(pasta, 'MINIMA_MAIOR_CONTAGENS.csv'),
+                              u2_do_brdwgd_no_sul=aviso_no_sul, fontes_misturadas=aviso_de_fontes, caminho_contagens=os.path.join(pasta, 'MINIMA_MAIOR_CONTAGENS.csv'),
                               mascara=mascara)
         entrega(mensal)
         do_mes = {c: tuple(int(sum(v[c][i] for v in do_dia.values())) for i in range(3)) for c in BANDAS}

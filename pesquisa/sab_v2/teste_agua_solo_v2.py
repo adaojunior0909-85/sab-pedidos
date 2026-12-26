@@ -140,7 +140,7 @@ def t_montagem():
     try:
         c, pend = novo(), os.path.join(pasta, 'PONTOS_PENDENTES_1999.csv')
         open(pend, 'w').close()
-        img = M.montar_mes(1999, 5, c.grade, c, lambda d: 'definitiva', 'V2.0', pend, FORMA, u2_do_brdwgd_no_sul=False, mascara=np.ones(FORMA, bool),
+        img = M.montar_mes(1999, 5, c.grade, c, lambda d: 'definitiva', 'V2.0', pend, FORMA, u2_do_brdwgd_no_sul=False, fontes_misturadas=False, mascara=np.ones(FORMA, bool),
                            caminho_contagens=os.path.join(pasta, 'c.csv'))
         confere('entra na montagem do mês, com as 16 bandas', len(img.bandas) == 16 * 31, len(img.bandas))
         confere('a contagem do mês inteiro', {(x['banda'], x['região']): x for x in c.linhas()}[('evspsbl', 'Brasil')]['pixels_dia'] == 5 * 31)
@@ -161,7 +161,7 @@ def t_montagem_referencia_fora_do_passo():
         pend = os.path.join(pasta, 'PONTOS_PENDENTES_1999.csv')
         open(pend, 'w').close()
         c = A.Campos(fora_do_passo, Fonte(evspsbl=12.0, tran=11.0), POROSIDADE, REG)
-        img = M.montar_mes(1999, 5, c.grade, c, lambda d: 'definitiva', 'V2.0', pend, FORMA, u2_do_brdwgd_no_sul=False, mascara=np.ones(FORMA, bool),
+        img = M.montar_mes(1999, 5, c.grade, c, lambda d: 'definitiva', 'V2.0', pend, FORMA, u2_do_brdwgd_no_sul=False, fontes_misturadas=False, mascara=np.ones(FORMA, bool),
                            caminho_contagens=os.path.join(pasta, 'c.csv'))
         n = {(x['banda'], x['região']): x for x in c.linhas()}[('evspsbl', 'Brasil')]
         confere('referência fora do passo, toda a real cortada: o mês monta', len(img.bandas) == 16 * 31 and n['afetados'] == n['pixels_dia'] > 0, n)

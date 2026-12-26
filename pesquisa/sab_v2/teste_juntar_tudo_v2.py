@@ -137,6 +137,7 @@ def t_montagem(pasta):
     sha = hashlib.sha256(open(os.path.join(pasta, 'PONTOS_PENDENTES_1990.csv'), 'rb').read()).hexdigest()
     confere('propriedades da mensal', a.props['sha256_pendentes'] == sha and a.props['fonte_19901231'] == 'definitiva' and a.props['versao_19901201'] == 'V2.0')
     confere('o aviso do vento no Sul vai em todos os meses (a série inteira)', 'aviso_u2' in a.props and 'aviso_u2' in b.props)
+    confere('ET-1: o aviso das fontes misturadas vai em todos os meses', a.props.get('aviso_fontes') == BR.AVISO_DE_FONTES == b.props.get('aviso_fontes'))
     vazio = {(x['ano'], x['mês'], x['variável']): x for x in linhas(os.path.join(pasta, 'PIXELS_VAZIOS.csv'))}
     confere('o pixel vazio da grade própria continua vazio e é contado', np.isnan(valor(a, 'hurs', '19901201', (0, 2))) and
             vazio['1990', '12', 'hurs']['vazios_na_própria_com_BR_DWGD'] == '31' and vazio['1990', '12', 'pr']['vazios_na_própria_com_BR_DWGD'] == '0' and
@@ -190,8 +191,8 @@ def t_brd1(pasta):
     base = dict(pr=5.0, Tmax=31.0, Tmin=21.0, RH=60.0, ET=4.0, Rs=20.0, u2=2.0)
 
     class Fonte:
-        def __init__(self, classe=1, muda=None, sem_autor=()):
-            self.classe_de, self.muda, self.sem_autor = classe, muda, sem_autor
+        def __init__(self, classe=1, muda=None, sem_autor=(), tira=None):
+            self.classe_de, self.muda, self.sem_autor, self.tira = classe, muda, sem_autor, tira
 
         def classe(self):
             c = np.ones(FORMA, int)
@@ -207,6 +208,8 @@ def t_brd1(pasta):
             g = self.sab_v1(dia)
             if self.muda and dia == self.muda[0]:
                 g['pr'][self.muda[1]] += 1.0
+            if self.tira and dia == self.tira[0]:
+                g['pr'][self.tira[1]] = np.nan
             return g
 
     alt = cheio(500.0)
@@ -239,6 +242,16 @@ def t_brd1(pasta):
     confere('a montagem lê nos pixels B o mesmo valor guardado na conferência', le(date(1990, 12, 3))['pr'][0, 1] == 5.0)
     muda = J.ler_br(Fonte(classe=2, muda=(date(1990, 12, 3), (0, 1))), mascara, alt, regiao, regras, r, pb)
     erro('a coleção do autor mudou depois da conferência: para', lambda: muda(date(1990, 12, 3)), 'BRD-1')
+    sem_um = dict(r, autor_nos_B=r['autor_nos_B'][1:])                  # conferência sem o arquivo de 1990-11
+    erro('mês sem o arquivo dos pixels B e o autor mudou: para', lambda: J.ler_br(Fonte(classe=2, muda=(date(1990, 11, 3), (0, 1))), mascara, alt, regiao,
+                                                                                 regras, sem_um, pb)(date(1990, 11, 3)), 'BRD-1')
+    ra = conf(Fonte(), 'passa')
+    pa = os.path.join(pasta, 'passa')
+    confere('a montagem sem mudança no autor passa', J.ler_br(Fonte(), mascara, alt, regiao, regras, ra, pa)(date(1990, 12, 3))['pr'][0, 1] == 5.0)
+    erro('o autor retirou um valor num pixel conferido depois da conferência: para',
+         lambda: J.ler_br(Fonte(tira=(date(1990, 12, 3), (0, 1))), mascara, alt, regiao, regras, ra, pa)(date(1990, 12, 3)), 'BRD-1')
+    erro('conferência sem o resumo dos valores de cada mês: não monto',
+         lambda: J.ler_br(Fonte(), mascara, alt, regiao, regras, {k: v for k, v in ra.items() if k != 'valores_sha256'}, pa)(date(1990, 12, 3)), 'BRD-1')
     with open(cam, 'ab') as f:                                      # cam é o do primeiro mês da série (1990-11)
         f.write(b'x')
     erro('arquivo guardado dos pixels B trocado: para', lambda: J.ler_br(Fonte(classe=2), mascara, alt, regiao, regras, r, pb)(date(1990, 11, 1)),
@@ -254,6 +267,24 @@ def t_brd1(pasta):
     s = {}
     monta(os.path.join(pasta, 'fora'), [(1990, 12)], s, f=so_eto)
     confere('nº 407: a evapotranspiração de referência do BR-DWGD no Sul também leva o aviso do vento', 'aviso_u2' in s['SAB_V2_1990_12'].props)
+
+
+def t_aviso_fontes(pasta):
+    """ET-1: o aviso só quando, no mesmo pixel, a conta e as variáveis entregues têm fontes diferentes."""
+    def com(*curtos):
+        f = {c: {antes: {}, depois: {}} for c in J.Q.VARIAVEIS}
+        for c in curtos:
+            f[c][depois] = {(0, 0): 'BR-DWGD'}
+        return J.misturam_fontes([J.do_brdwgd(f, a, FORMA) for _n, a, _b in J.Q.PERIODOS], mascara)
+    ar = ('tasmax', 'tasmin', 'hurs')
+    confere('tudo da grade própria: sem aviso', com() is False)
+    confere('só a precipitação do BR-DWGD: sem aviso', com('pr') is False)
+    confere('tudo do BR-DWGD no pixel: sem aviso', com(*ar, 'u2', 'rsds', 'vpd', 'eto') is False)
+    confere('só a evapotranspiração de referência do BR-DWGD: aviso', com('eto') is True)
+    confere('só a radiação solar do BR-DWGD: aviso', com('rsds') is True)
+    confere('só a velocidade do vento a 2 m do BR-DWGD: aviso', com('u2') is True)
+    confere('déficit de pressão de vapor de outra fonte que a temperatura e a umidade: aviso', com('vpd') is True)
+    confere('pixel fora da máscara não conta', J.misturam_fontes([{c: ~mascara & (c == 'eto') for c in J.Q.VARIAVEIS}], mascara) is False)
 
 
 def t_leitores(pasta):
@@ -290,7 +321,9 @@ def t_leitores(pasta):
         autor = sab_v1
 
     alt = cheio(500.0)
-    br = J.ler_br(Fonte(), mascara, alt, regiao, regras, CONFERIDO, pasta)
+    lido = J.confere_br(Fonte(), fontes, alt, regiao, regras, mascara, pasta, serie=SERIE)
+    Fonte.pedidos.clear()
+    br = J.ler_br(Fonte(), mascara, alt, regiao, regras, lido, pasta)
     x = br(date(1991, 1, 2))
     confere('o BR-DWGD nas 8 bandas, só na máscara', sorted(x) == sorted(J.Q.VARIAVEIS) and np.isnan(x['pr'][1, 2]) and
             x['pr'][0, 0] == 5 and x['tasmax'][0, 0] == 31, {c: v[0, 0] for c, v in x.items()})
@@ -303,7 +336,7 @@ def t_leitores(pasta):
     confere('cada mês é lido uma vez só', len(Fonte.pedidos) == n)
 
 
-for t in (t_montagem, t_paradas, t_junta, t_brd1, t_leitores):
+for t in (t_montagem, t_paradas, t_junta, t_brd1, t_aviso_fontes, t_leitores):
     pasta = tempfile.mkdtemp(prefix='junta_')
     try:
         print(t.__name__)

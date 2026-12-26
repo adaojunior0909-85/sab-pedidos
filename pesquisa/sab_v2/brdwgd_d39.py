@@ -58,6 +58,9 @@ CSV_DEGRAUS = 'pesquisa/resultados_d10/etapa2_correcao_cv.csv'
 SHA_DEGRAUS = '0dafde2d549623ae01ce0b65638bc126603f2490dee66d09b391257da6d10818'
 DEGRAUS = (('Centro-Oeste', '2000-10'),)                              # VD-1 (D38 §4.4); [24/12/2026] no Sul, como o autor publica
 SO_LEITURA = DEGRAUS + (('Sul', '1969-10'), ('Sul', '2006-01'))      # a versão com os ajustes do Sul, ao lado
+# [26/12/2026] ET-1 (nota de 23/12/2026 do PROTOCOLO_D39): o aviso das fontes misturadas, levado à imagem mensal (propriedade aviso_fontes)
+AVISO_DE_FONTES = ('evapotranspiração de referência e déficit de pressão de vapor: onde as fontes (grade própria e BR-DWGD) se misturam no pixel, '
+                   'a conta refeita com as variáveis entregues pode não dar o valor entregue')
 AVISO_DO_SUL = ('velocidade do vento a 2 m do BR-DWGD no Sul: como o autor publica, com degraus na série em outubro de 1969 e em janeiro de 2006 '
                 '(não são do clima; atenção a tendências)')
 LISTA_MAXIMA = 1000                                                 # diferenças listadas por variável e parte; a contagem é sempre a inteira

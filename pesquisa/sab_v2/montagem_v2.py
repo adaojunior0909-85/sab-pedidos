@@ -38,6 +38,11 @@ montagem para. O déficit de pressão de vapor e a evapotranspiração de refer�
 velocidade do vento a 2 m do BR-DWGD; com True, a imagem mensal leva a propriedade aviso_u2 = AVISO_DO_SUL.
   ⚠ leituras declaradas: o aviso vai em todos os meses, porque fala de degraus da série inteira; vai na mensal, e não na diária;
     quem sabe de que fonte veio o vento no Sul é quem chama (o quadro final), e esta função não confere isso.
+[26/12/2026] Aviso das fontes misturadas (ET-1): quem chama diz, em `fontes_misturadas` (True ou False, sem padrão), se algum pixel
+tem a evapotranspiração de referência ou o déficit de pressão de vapor de fonte diferente das variáveis da conta; com True, a imagem
+mensal leva a propriedade aviso_fontes = AVISO_DE_FONTES.
+  ⚠ leituras declaradas: o déficit de pressão de vapor entra junto, mais amplo que a letra da ET-1, porque a BRD-1 o recalcula das
+    variáveis do BR-DWGD; como o do Sul, vai em todos os meses, também nos de período sem mistura.
 [24/12/2026] A contagem da mínima maior que a máxima fica num arquivo (`caminho_contagens`, obrigatório), uma linha por mês; montar o
 mesmo mês de novo troca a linha, sem somar. O arquivo é o único que esta função grava.
   ⚠ a % é sobre os pixels-dia com as duas temperaturas do ar; a contagem só é escrita se o mês montar.
@@ -54,7 +59,7 @@ from datetime import date
 
 import numpy as np
 
-from brdwgd_d39 import AVISO_DO_SUL
+from brdwgd_d39 import AVISO_DE_FONTES, AVISO_DO_SUL
 from decodificacao_v2 import CODIFICACAO, TABELA, Imagem
 from juntar_mes_v2 import VALORES_FONTE, ErroJuntar, juntar_mes
 
@@ -225,7 +230,7 @@ def _texto_dos_impossiveis(achados):
 
 
 def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminho_pendentes, forma, propria=None, contagens=None,
-               u2_do_brdwgd_no_sul=None, caminho_contagens=None, mascara=None):
+               u2_do_brdwgd_no_sul=None, caminho_contagens=None, mascara=None, fontes_misturadas=None):
     """campos_grade(data) → as 8 bandas da grade; campos_era5(data) → as 8 do ERA5-Land calibrado; fonte_do_dia(data)
     → valor do D37 l.176. Devolve a Imagem mensal SAB_V2_AAAA_MM, juntada por juntar_mes_v2.juntar_mes.
     propria(data) → {'tasmax', 'tasmin'}: bool, True onde o pixel é da grade própria e False onde é do BR-DWGD; `contagens` é um
@@ -235,6 +240,8 @@ def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminh
     _confere_ano(ano)
     if not isinstance(u2_do_brdwgd_no_sul, bool):
         raise ErroMontagem(f'u2_do_brdwgd_no_sul: diga True ou False, veio {u2_do_brdwgd_no_sul!r} (decide o aviso do vento no Sul, nº 407)')
+    if not isinstance(fontes_misturadas, bool):
+        raise ErroMontagem(f'fontes_misturadas: diga True ou False, veio {fontes_misturadas!r} (decide o aviso das fontes misturadas, ET-1)')
     if caminho_contagens is None:
         raise ErroMontagem('caminho_contagens: diga o arquivo que guarda a contagem da mínima maior que a máxima (nº 408)')
     if mascara is None or np.asarray(mascara).dtype != bool or np.asarray(mascara).shape != tuple(forma):
@@ -269,4 +276,6 @@ def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminh
             contagens[nome] = contagens.get(nome, 0) + n
     if u2_do_brdwgd_no_sul:
         mensal.props['aviso_u2'] = AVISO_DO_SUL
+    if fontes_misturadas:
+        mensal.props['aviso_fontes'] = AVISO_DE_FONTES
     return mensal

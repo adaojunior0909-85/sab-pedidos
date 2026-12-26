@@ -129,7 +129,7 @@ def mo3(M, D):
         open(pend, 'w').close()
         troca = lambda nomes: (lambda d_: campos(nomes, d_))        # noqa: E731
         levanta(M.montar_mes, 2001, 2, troca(GRADE[:-1] + ('sm05',)), troca(ERA5), lambda d_: 'definitiva', 'v2.0',
-                pend, FORMA, contem='grade', u2_do_brdwgd_no_sul=False, mascara=TODA,
+                pend, FORMA, contem='grade', u2_do_brdwgd_no_sul=False, fontes_misturadas=False, mascara=TODA,
                 caminho_contagens=os.path.join(raiz, 'c.csv'))
     finally:
         shutil.rmtree(raiz)
@@ -143,7 +143,7 @@ def mo4(M, D):
         with open(pend, 'w') as f:
             f.write('pr,-10.05,-50.05\n')
         img = M.montar_mes(2001, 2, lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_),
-                           lambda d_: 'definitiva', 'v2.0', pend, FORMA, u2_do_brdwgd_no_sul=False,
+                           lambda d_: 'definitiva', 'v2.0', pend, FORMA, u2_do_brdwgd_no_sul=False, fontes_misturadas=False,
                            caminho_contagens=os.path.join(raiz, 'c.csv'), mascara=TODA)
         assert 'aviso_u2' not in img.props, img.props
         assert img.id == 'SAB_V2_2001_02' and len(img.bandas) == 28 * 16, (img.id, len(img.bandas))
@@ -161,7 +161,7 @@ def mo4(M, D):
 def mo5(M, D):
     for ano in (2026, 1960):
         levanta(M.montar_mes, ano, 1, lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_),
-                lambda d_: 'definitiva', 'v2.0', 'PONTOS_PENDENTES_%d.csv' % ano, FORMA, contem='1961', u2_do_brdwgd_no_sul=False, mascara=TODA,
+                lambda d_: 'definitiva', 'v2.0', 'PONTOS_PENDENTES_%d.csv' % ano, FORMA, contem='1961', u2_do_brdwgd_no_sul=False, fontes_misturadas=False, mascara=TODA,
                 caminho_contagens='c.csv')
     levanta(M.codificar_dia, {**campos(GRADE, date(2026, 1, 1)), **campos(ERA5, date(2026, 1, 1))}, date(2026, 1, 1),
             'definitiva', 'v2.0', FORMA, contem='1961')
@@ -200,7 +200,7 @@ def mo7(M, D):
         pend = os.path.join(raiz, 'PONTOS_PENDENTES_2001.csv')
         open(pend, 'w').close()
         resto = (lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA)
-        M.montar_mes = functools.partial(montar, mascara=TODA, u2_do_brdwgd_no_sul=False, caminho_contagens=os.path.join(raiz, 'c.csv'))
+        M.montar_mes = functools.partial(montar, mascara=TODA, u2_do_brdwgd_no_sul=False, fontes_misturadas=False, caminho_contagens=os.path.join(raiz, 'c.csv'))
         conta = {}
         img = D.decodificar(M.montar_mes(2001, 2, grade, *resto, propria=propria, contagens=conta))
         x, n = (np.ma.getdata(img.bandas[f'{v}_20010214'][1]) for v in ('tasmax', 'tasmin'))
@@ -224,14 +224,21 @@ def mo8(M, D):
         open(pend, 'w').close()
         resto = (lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA)
         monta = functools.partial(M.montar_mes, caminho_contagens=os.path.join(raiz, 'c.csv'), mascara=TODA)
-        sim = monta(2001, 2, *resto, u2_do_brdwgd_no_sul=True)
-        nao = monta(2001, 2, *resto, u2_do_brdwgd_no_sul=False)
+        sim = monta(2001, 2, *resto, u2_do_brdwgd_no_sul=True, fontes_misturadas=False)
+        nao = monta(2001, 2, *resto, u2_do_brdwgd_no_sul=False, fontes_misturadas=False)
         assert sim.props['aviso_u2'] == AVISO_DO_SUL and 'aviso_u2' not in nao.props
         assert D.decodificar(sim).props['aviso_u2'] == AVISO_DO_SUL, 'o aviso se perde na decodificação'
         assert {k: v for k, v in sim.props.items() if k != 'aviso_u2'} == nao.props
         for x in (None, 1, 'sim'):
-            levanta(monta, 2001, 2, *resto, u2_do_brdwgd_no_sul=x, contem='u2_do_brdwgd_no_sul')
+            levanta(monta, 2001, 2, *resto, u2_do_brdwgd_no_sul=x, fontes_misturadas=False, contem='u2_do_brdwgd_no_sul')
         levanta(monta, 2001, 2, *resto, contem='u2_do_brdwgd_no_sul')
+        from brdwgd_d39 import AVISO_DE_FONTES
+        com = monta(2001, 2, *resto, u2_do_brdwgd_no_sul=False, fontes_misturadas=True)
+        assert com.props['aviso_fontes'] == AVISO_DE_FONTES and 'aviso_fontes' not in nao.props, 'ET-1: o aviso das fontes misturadas'
+        assert D.decodificar(com).props['aviso_fontes'] == AVISO_DE_FONTES, 'o aviso se perde na decodificação'
+        for x in (None, 1, 'sim'):
+            levanta(monta, 2001, 2, *resto, u2_do_brdwgd_no_sul=False, fontes_misturadas=x, contem='fontes_misturadas')
+        levanta(monta, 2001, 2, *resto, u2_do_brdwgd_no_sul=False, contem='fontes_misturadas')
     finally:
         shutil.rmtree(raiz)
 
@@ -256,7 +263,7 @@ def mo9(M, D):
             pend = os.path.join(raiz, f'PONTOS_PENDENTES_{ano}.csv')
             open(pend, 'w').close()
             return M.montar_mes(ano, mes, g, lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA,
-                                u2_do_brdwgd_no_sul=False, mascara=TODA, **kw)
+                                u2_do_brdwgd_no_sul=False, fontes_misturadas=False, mascara=TODA, **kw)
 
         def linhas():
             with open(cam, encoding='utf-8', newline='') as f:
@@ -303,7 +310,7 @@ def mo10(M, D):
             guardado[d_] = campos(ERA5, d_)
             return guardado[d_]
         monta = functools.partial(M.montar_mes, 2001, 2, grade, era5, lambda d_: 'definitiva', 'v2.0', pend, FORMA,
-                                  u2_do_brdwgd_no_sul=False, caminho_contagens=os.path.join(raiz, 'c.csv'))
+                                  u2_do_brdwgd_no_sul=False, fontes_misturadas=False, caminho_contagens=os.path.join(raiz, 'c.csv'))
         conta = {}
         com_dado = ~np.isnan(campos(GRADE, date(2001, 2, 1))['pr'])      # o (0,0) já vem sem dado
         img = D.decodificar(monta(mascara=fora, contagens=conta, propria=lambda d_: {'tasmax': TODA, 'tasmin': TODA}))
@@ -345,7 +352,7 @@ def mo11(M, D):
                 return f
             try:
                 return M.montar_mes(2001, 2, fonte(GRADE), fonte(ERA5), lambda d_: 'definitiva', 'v2.0', pend, FORMA,
-                                    u2_do_brdwgd_no_sul=False, mascara=mascara, caminho_contagens=cam), usados
+                                    u2_do_brdwgd_no_sul=False, fontes_misturadas=False, mascara=mascara, caminho_contagens=cam), usados
             except M.ErroMontagem:
                 assert all(np.array_equal(c[k], e[k], equal_nan=True) for c, e in usados for k in c), 'a entrada mudou'
                 raise

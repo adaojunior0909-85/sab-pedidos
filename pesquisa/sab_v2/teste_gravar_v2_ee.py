@@ -22,7 +22,7 @@ if len(sys.argv) > 1:
 import numpy as np  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from brdwgd_d39 import AVISO_DO_SUL  # noqa: E402
+from brdwgd_d39 import AVISO_DE_FONTES, AVISO_DO_SUL  # noqa: E402
 
 import gravar_v2_ee as G  # noqa: E402
 from decodificacao_v2 import TABELA, Imagem  # noqa: E402
@@ -264,7 +264,7 @@ def campos(bandas):
 try:
     pend = f'{TMP}/PONTOS_PENDENTES_1961.csv'
     open(pend, 'w').write('curto,latitude,longitude\n')
-    img = montar_mes(1961, 2, campos(BANDAS_GRADE), campos(BANDAS_ERA5), lambda d: 'definitiva', 'V2.0', pend, FORMA, u2_do_brdwgd_no_sul=False, mascara=np.ones(FORMA, bool), caminho_contagens=f'{TMP}/c.csv',
+    img = montar_mes(1961, 2, campos(BANDAS_GRADE), campos(BANDAS_ERA5), lambda d: 'definitiva', 'V2.0', pend, FORMA, u2_do_brdwgd_no_sul=False, fontes_misturadas=False, mascara=np.ones(FORMA, bool), caminho_contagens=f'{TMP}/c.csv',
                      propria=lambda _d: {v: np.ones(FORMA, bool) for v in ('tasmax', 'tasmin')}, contagens={})    # valores sorteados
     balde = {}
 
@@ -407,6 +407,8 @@ try:
 
     com = Imagem(id=img.id, props=dict(img.props, aviso_u2=AVISO_DO_SUL), bandas=dict(img.bandas))
     confere('GV-7 o aviso do vento no Sul, com o texto certo, passa', G.preparar_mes(com, 'SAB_V2', tempfile.mkdtemp(dir=TMP))[0]['properties']['aviso_u2'] == AVISO_DO_SUL)
+    com = Imagem(id=img.id, props=dict(img.props, aviso_fontes=AVISO_DE_FONTES), bandas=dict(img.bandas))
+    confere('GV-7 o aviso das fontes misturadas, com o texto certo, passa', G.preparar_mes(com, 'SAB_V2', tempfile.mkdtemp(dir=TMP))[0]['properties']['aviso_fontes'] == AVISO_DE_FONTES)
 
     # GV-7: a imagem de entrada
     def muda(f):
@@ -427,6 +429,7 @@ try:
              'ausente reservado sem máscara': reservado,
              'propriedade a mais': lambda i: i.props.__setitem__('outra', 1),
              'aviso do vento com outro texto': lambda i: i.props.__setitem__('aviso_u2', 'outro'),
+             'aviso das fontes misturadas com outro texto': lambda i: i.props.__setitem__('aviso_fontes', 'outro'),
              'fonte provisória': lambda i: i.props.__setitem__('fonte_19610203', 'provisoria_era5'),
              'sem sha256_pendentes': lambda i: i.props.pop('sha256_pendentes')}
     for nome, f in casos.items():
