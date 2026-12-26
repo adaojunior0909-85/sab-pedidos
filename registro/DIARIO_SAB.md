@@ -945,6 +945,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | nº 500: pontos 7 e 8 da auditoria de 26/12 |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | nº 501: ponto 9 da auditoria de 26/12 |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | disparo | nº 502: ida "camadas" do D39 disparada de novo, sem Earth Engine |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 503: bucket só de passagem; BK-G volta nesta forma |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1452,6 +1453,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 500 | 26/12/2026 18h05 | pela autorização ampliada dele (nº 495), sem novo "pode" | nomes do dicionário no acerto da previsão; variável repetida no resumo por mês | `rotinas/previsao/acerto_previsao.py`, `pesquisa/resumo_por_mes.py`, registro e diário |
 | 501 | 26/12/2026 18h10 | pela autorização ampliada dele (nº 495), sem novo "pode" | aviso da capa e README do motor atualizados | `pesquisa/capa_anomalia.py`, `README.md` do sab-motor (ramo), registro e diário |
 | 502 | 26/12/2026 18h34 | pela autorização ampliada dele (nº 495), sem novo "pode" | ida "camadas" refeita com o código das cópias | `pesquisa/fase1_d39/PEDIDO.json`, `registro/CONTINUAR_AQUI.md`, registro e diário |
+| 503 | 26/12/2026 20h29 | "Bucket só de passagem" (cartão) | caminho da gravação do V2: bucket só de passagem | `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`, `registro/CONTINUAR_AQUI.md`, registro e diário |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

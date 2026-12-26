@@ -41,7 +41,7 @@
 | 7 | Escrever o arquivo da fila da quarta ida em diante (validação cruzada em pedaços, decisão, SB-1 lado a lado, grade diária e quadro final), depois de medir o tempo, e conferir a licença de cada fonte antes de guardar partes em artefato (nº 388) | o Claude, com "pode" |
 | 8 | Ler a altitude do pixel (RP-1) e o BR-DWGD no Earth Engine, para a grade e o quadro final | "pode" dele; o Claude roda |
 | 9 | Aprovar a fase 1 pelo quadro final | ele |
-| 10 | Bucket: faturamento, bucket e alerta de orçamento (BK-G, nº 416), depois da aprovação; antes de subir arquivos, ele vê a estimativa das operações [nota de 26/12/2026, nº 499: ele não quer gastar com bucket; a BK-G está superada e a E-1 voltou a ficar em aberto; BigQuery gratuito em estudo, sem escolha e sem teste] | ele, com passo a passo |
+| 10 | Bucket: faturamento, bucket e alerta de orçamento (BK-G, nº 416), depois da aprovação; antes de subir arquivos, ele vê a estimativa das operações [nota de 26/12/2026, nº 499: ele não quer gastar com bucket; a BK-G está superada e a E-1 voltou a ficar em aberto; BigQuery gratuito em estudo, sem escolha e sem teste] [nota de 26/12/2026, nº 503: ele escolheu o bucket só de passagem; a BK-G volta nesta forma] | ele, com passo a passo |
 | 10a | [24/12/2026, nº 426] Comparação SAB_V1 × SAB_V2 nas 16 bandas (seção D, item 3, do SAB_V2_DECISOES): por região, clima e década, sempre com o valor e a diferença, incluindo o escoamento total contra a vazão dos rios e a evapotranspiração real contra o balanço das bacias. O protocolo próprio é escrito antes de ver qualquer número do V2, portanto antes da grade diária e do quadro final (linhas 7 a 9), que já mostram 8 das 16 bandas; a comparação pronta vem antes do "pode gravar". O quadro final da fase 1 (linha 9) cobre só as 8 bandas da grade [nota de 25/12/2026, nº 439: o protocolo foi gravado no nº 438 (`pesquisa/PROTOCOLO_COMPARACAO_V1_V2.md`); faltam o código, o teste com dados inventados e, com "pode" próprio, a rodada.] [nota de 25/12/2026, nº 467: código e teste gravados no nº 457; falta a rodada, com "pode" próprio] | protocolo e código: o Claude, com "pode"; ele vê o resultado antes do "pode gravar" |
 | 11 | Ensaio no SAB_SIM, conferências, auditoria profunda e, só então, o "pode gravar" | "pode" dele, um por ação |
 
@@ -60,6 +60,7 @@
 - [26/12/2026, nº 497] Pontos 3 e 4 da auditoria de 26/12 gravados (BRD-1: SHA-256 dos valores de cada mês; ET-1: propriedade aviso_fontes). Ainda não para: valor retirado pelo autor fora dos pixels conferidos (lá o V2 é a grade própria em tudo; só muda a contagem de pixels vazios); o apagar_diarias_ee.py recusa a mensal com aviso_fontes ou aviso_u2 (caminho das diárias, que o V2 de 1961 a 2025 não usa).
 - [26/12/2026, nº 498] Código das cópias a mais de 1 km no GitHub (`copias_d39.py`), com as leituras na nota datada do protocolo. Agora: ida "camadas" de novo, com os testes verdes; depois a validação cruzada, quando camadas e banco terminarem. Faltam no quadro final as listas do item (6) da nota (meses copiados, coordenadas em graus inteiros, pares da AI-1 a mais de 10 km).
 - [26/12/2026, nº 502] Ida "camadas" disparada de novo às 18h34, com o código das cópias (nº 498) e os testes verdes. Depois dela e do banco: validação cruzada.
+- [26/12/2026, nº 503] Caminho da gravação escolhido por ele: bucket só de passagem. Falta no `gravar_v2_ee.py`, antes do ensaio: teste do `enviar_gcs`, parada pela estimativa e limpeza do bucket. Criar o bucket e o alerta, apagar temporários, aceitar a grade sem cifra ali e o "pode gravar" continuam só dele.
 
 **Decisões dele em aberto, sem pressa agora:**
 - `rastro_pacotes` (item 19 do código único): apareceram 8 artefatos novos da coleta diária da previsão; o item parou, como ele mandou, e foi mostrado a ele; [nota de 24/12/2026, nº 431: esses artefatos novos vencem a partir de 17/03/2027] [nota de 25/12/2026, nº 439: pela escolha dele, o Claude pede o "pode" para o rastro_pacotes até 01/03/2027.]
@@ -141,7 +142,7 @@
 6. Ele roda a `pesquisa/colab/celula_marcas_vz1.py` no Colab, com esse cadastro.
 7. Segunda ida, com as marcas: até o NORMAIS_CONTAGEM.csv. Ele vê quantas estações têm normal da precipitação e decide se a NA-1 muda, por emenda, antes da validação cruzada.
 8. As covariáveis (Earth Engine, só leitura), a validação cruzada em pedaços, a decisão, a grade diária (pede antes a altitude do pixel, RP-1, nº 340, lida no Earth Engine e ainda não rodada, e a malha do IBGE) e o quadro final (pede a leitura do BR-DWGD no Earth Engine).
-9. Bucket, ensaio no SAB_SIM e o "pode gravar" do V2. [nota de 26/12/2026, nº 499: sem bucket pago; a BK-G está superada e a E-1 em aberto]
+9. Bucket, ensaio no SAB_SIM e o "pode gravar" do V2. [nota de 26/12/2026, nº 499: sem bucket pago; a BK-G está superada e a E-1 em aberto] [nota de 26/12/2026, nº 503: bucket só de passagem]
 
 Antes do passo 5, conferir a licença de cada fonte antes de guardar arquivo entre trabalhos (o repositório é público), e o disco e a memória da máquina da fila.
 
