@@ -2018,3 +2018,26 @@ Acrescenta a rodada final aos lugares em que a credencial é usada (antes, só a
 ## Nota datada de 26/12/2026 (nº 492): o CSIL passa a ser calculado
 
 Pela autorização permanente dele (nº 487) e pela definição dos PDFs do BR-DWGD que ele trouxe em 25/12 (nº 467): **CSIL é o CSI dos dias abaixo do percentil 5 do medido** (Xavier et al. 2016, doi 10.1002/joc.4518, p. 2649, eq. 15), e o CSIH, dos dias acima do percentil 95. Deixa de sair o aviso "CSIL sem definição na fonte (CS-1)". É só leitura: não decide nada, nenhuma margem, classe ou veredito muda. ⚠ Na precipitação, quando o percentil 5 é 0 (muitos dias sem precipitação), nenhum dia fica abaixo dele e a coluna sai vazia. **Regra 5:** o quadro final não rodou.
+
+## Nota datada de 26/12/2026, 16h55 de Brasília (nº 496): cópias a mais de 1 km (opção A) e reabertura da AI-1 só nisto
+**Escolhas do responsável**, em dois cartões, na conversa "Auditar dados e código antes do V2": às 19:55:22 UTC, "A: retirar séries e anos repetidos", na pergunta "Retirar da grade própria as séries repetidas a mais de 1 km?" (texto ao lado no cartão: "Vale o texto da opção A do arquivo. Pede código novo e repetir a ida das camadas (cerca de 2h40, com pode próprio)."); às 19:55:27 UTC, "Sim, reabrir a AI-1 só nisto", na pergunta "Aplicar a mesma regra aos postos ANA/INMET a mais de 10 km?" (texto ao lado: "Os 20 pares que são cópia seguem a regra da opção A ou C. Vale o texto da AI-1 que está no arquivo."). O arquivo é `DECISAO_COPIAS_MAIS_DE_1KM.md`, da auditoria de 26/12; os dois textos vão abaixo, como estavam nele. O "pode" próprio da ida "camadas", que os textos citam, veio depois, pela autorização ampliada (nº 495).
+
+**Texto da opção A:**
+```
+Cópias a mais de 1 km no D39, opção A. Decido, antes da validação cruzada:
+(1) duas séries da mesma variável a mais de 1 km, a qualquer distância, são cópia com 365 dias ou mais em comum e 99% ou mais de dias idênticos, nas tolerâncias já fixadas; na precipitação, também com 90% ou mais de idênticos nos dias em que uma das duas passa de 0,5 mm.
+(2) Se a série toda não for cópia, o mesmo teste vale em cada ano civil com 292 dias ou mais em comum (293 no bissexto), e saem só os dias em comum desses anos.
+(3) Até 10 km, fica a série que as regras em vigor já preferem; sem regra para o par, a de mais dias com dado e, no empate, a de menor código.
+(4) Acima de 10 km, fica a que tem maior correlação média, nos dias copiados, com as 5 estações mais próximas da grade fora do par, com 365 dias ou mais em comum (nas variáveis do ar, com os desvios da média do mês); sem como calcular, vale o item 3.
+(5) Nenhuma coordenada muda. A rede guardada não se sorteia de novo; a guardada sem nenhum dia sai. No teste das camadas vale a DC-1.
+(6) Ficam como estão os pares da AI-1 a mais de 10 km. Eles, os meses copiados fora destes critérios e as coordenadas em graus inteiros vão como aviso e lista no quadro final.
+Isto muda, só nestes pares, o limite de 1 km das l.59-60 e l.404-416 do PROTOCOLO_D39. Fica declarado que os pares já foram vistos e que nenhum erro da validação cruzada foi visto.
+Pode gravar isto em nota datada no PROTOCOLO_D39, no topo do SAB_V2_DECISOES e no diário, no validacoes-2, com revisão do decisor-sab. O código vem depois, fora dos 9 módulos da QV-4, com teste antes. A validação cruzada espera. A nova ida "camadas" tem "pode" próprio. Não é o meu "pode gravar" do V2.
+```
+
+**Texto da AI-1:**
+```
+Reabro, só nisto, a AI-1 (nº 323): os postos da ANA operados pelo INMET a mais de 10 km da convencional deixam de "ficar como estão" quando forem cópia pela regra das cópias a mais de 1 km, e seguem essa regra. Os outros ficam como estão, com aviso. Pode gravar em nota datada no PROTOCOLO_D39, no topo do SAB_V2_DECISOES e no diário, no validacoes-2, com revisão do decisor-sab. Não é o meu "pode gravar" do V2.
+```
+
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. O item (6) da opção A vale com a mudança da AI-1: os postos da ANA operados pelo INMET a mais de 10 km que forem cópia seguem a opção A; os outros ficam, com aviso. Regra 5, o que já tinha sido visto: os 297 pares (586 estações; 45 a mais de 20 km; 74 a mais de 10 km), contados pela auditoria com os valores lidos das estações. A ida "camadas" 51976620493 tinha terminado, com o resultado cifrado e não aberto; nenhum erro da validação cruzada tinha sido visto.
