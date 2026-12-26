@@ -1977,3 +1977,15 @@ Nada aqui é o "pode gravar" do V2.
 ⚠ Declarado: a licença de repasse das fontes não está toda conferida (`pesquisa/resultados_d39/RASCUNHO_LICENCAS.md`); com os erros de todas as estações, quem tivesse a senha talvez pudesse deduzir parte dos valores medidos (não testado).
 
 Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 26/12/2026: a contagem de séries fica na máquina (nº 483)
+
+Autorização: a mensagem dele de 26/12/2026, 14:36:57 UTC (11h36 de Brasília), no chat do projeto, passo 2 (texto inteiro no registro/SAB_V2_DECISOES.md, nº 482). Só muda o que sai da máquina.
+
+1. O CONTAGEM_SERIES.csv (estações e dias por variável, rede e região) deixa de sair nos resumos: por rede e região, ele deixa deduzir a decisão das camadas B e C, que só é mostrada ao responsável com o quadro final (nº 439).
+2. Ele continua sendo gravado dentro da máquina, e a SB-1 lado a lado continua lendo-o dali.
+3. Muda, só nisto, o item 4 ("Segunda ida") e o item 7 ("os CSV de resumo") da nota das três idas (nº 389).
+4. Não muda nenhuma regra, margem, classe, semente ou conta. Nada roda.
+5. ⚠ Declarado: esta nota não garante que o resto que sai não dê pista nenhuma. Antes de qualquer próxima ida que publique resumos, conferir se o que ela publica revela a decisão (não conferido).
+
+Nada aqui é o "pode gravar" do V2.

@@ -207,7 +207,7 @@ def t_entradas():
 def t_publica():
     pasta, saida = nova(), nova()
     try:
-        for n in ('CADASTRO_PRECIPITACAO.csv', 'NORMAIS_CONTAGEM.csv', 'segredo.txt'):
+        for n in ('CADASTRO_PRECIPITACAO.csv', 'NORMAIS_CONTAGEM.csv', 'CONTAGEM_SERIES.csv', 'segredo.txt'):
             open(os.path.join(pasta, n), 'w').write('x')
         os.makedirs(os.path.join(pasta, 'partes'))
         linhas = []

@@ -69,8 +69,9 @@ RESUMO = 'RESUMO_RODADA.json'
 CAMADAS = 'CAMADAS.json'                                                   # dentro do pacote cifrado: o código que fez o teste
 SEM_TERMINAR = 'a rodada parou sem terminar esta etapa; o motivo, se houver, está no LOG'
 SEM_TEMPO = 'o tempo acabou (ou a máquina mandou parar) antes do fim da rodada'
-RESUMOS = ('CADASTRO_PRECIPITACAO.csv', CL.LISTA_FORA, 'NORMAIS_CONTAGEM.csv', 'CONTAGEM_SERIES.csv', 'DIAS_SEM_STATUS_ANA.csv', PG.SEM_DADO,
+RESUMOS = ('CADASTRO_PRECIPITACAO.csv', CL.LISTA_FORA, 'NORMAIS_CONTAGEM.csv', 'DIAS_SEM_STATUS_ANA.csv', PG.SEM_DADO,
            'CONFERENCIA_DIA_INSOLACAO.csv', 'COVARIAVEIS_RELATORIO.csv', PG.MANIFESTO, RESUMO)
+# [26/12/2026] o CONTAGEM_SERIES.csv não sai: por rede e região, ele deixa deduzir a decisão das camadas (nº 439). A rodada que precisar dele o refaz.
 LISTA = os.path.join(AQUI, '..', 'resultados_d39', 'LISTA_CONGELADA_FASE1_D39.csv.gz')
 SHA_LISTA = '6421dae441353a3b90e1219dfa440027bff0f07a4e080ed09cd2ede6529a0728'
 GUARDADA = os.path.join(AQUI, '..', 'resultados_d39', 'rede_guardada_20261222T105857Z.json')
