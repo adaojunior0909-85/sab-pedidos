@@ -637,7 +637,7 @@ def metricas_do_autor(conjuntos, br, pixel_de, regiao):
                     o, s, b = (np.concatenate([y[i] for y in xs]) for i in range(3))
                     for grade, v in (('BR-DWGD', b), ('grade própria', s)):
                         out.append({'variável': NOME[curto], 'período': per, 'região': reg, 'conjunto': conj, 'grade': grade, 'estações': len(xs), 'dias': len(o),
-                                    **MA.metricas(o, v, NOME[curto]), 'aviso': MA.AVISO_CSIL})
+                                    **MA.metricas(o, v, NOME[curto]), 'aviso': ''})
     return out
 
 

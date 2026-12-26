@@ -53,7 +53,7 @@ def tabela(curtas, erros, cadastro, variavel, sem_satelite=None):
     for (reg, per), g in sorted(grupos.items(), key=lambda x: (str(x[0][0]), x[0][1])):
         o, s = np.concatenate(g['o']), np.concatenate(g['s'])
         out.append({'variável': variavel, 'região': reg, 'período': per, 'estações': g['n'], 'dias': len(o),
-                    'dias_sem_previsão': g['sem'], 'dias_sem_satélite': g['ps1'], **MA.metricas(o, s, variavel), 'aviso': MA.AVISO_CSIL})
+                    'dias_sem_previsão': g['sem'], 'dias_sem_satélite': g['ps1'], **MA.metricas(o, s, variavel), 'aviso': ''})
     return out
 
 

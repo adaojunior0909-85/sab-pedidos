@@ -2014,3 +2014,7 @@ Autorização: a mensagem dele de 26/12/2026, 17:38:07 UTC (14h38 de Brasília),
 Autorização: a mensagem dele de 26/12/2026, 17:38:07 UTC (14h38 de Brasília), no chat do projeto: "Decisão 1 (licenças), opção A. Decisão 2 (o que sai), opção A. Decisão 3 (limites físicos), opção A. Decisão 4 (leitura no Earth Engine), opção A. Valem os textos completos do arquivo SUAS_DECISOES. Não é o meu "pode gravar" do V2." Texto completo da opção, que ela manda valer: "Decisão 4, opção A. Pode usar a credencial do Earth Engine, só leitura e apagada no fim, no arquivo da rodada final do D39 (altitude do pixel, covariáveis dos pixels e BR-DWGD), com nota no PROTOCOLO_D39 e registro, no validacoes-2. Nada é gravado no Earth Engine."
 
 Acrescenta a rodada final aos lugares em que a credencial é usada (antes, só a terceira ida e o banco). Nada roda.
+
+## Nota datada de 26/12/2026 (nº 492): o CSIL passa a ser calculado
+
+Pela autorização permanente dele (nº 487) e pela definição dos PDFs do BR-DWGD que ele trouxe em 25/12 (nº 467): **CSIL é o CSI dos dias abaixo do percentil 5 do medido** (Xavier et al. 2016, doi 10.1002/joc.4518, p. 2649, eq. 15), e o CSIH, dos dias acima do percentil 95. Deixa de sair o aviso "CSIL sem definição na fonte (CS-1)". É só leitura: não decide nada, nenhuma margem, classe ou veredito muda. ⚠ Na precipitação, quando o percentil 5 é 0 (muitos dias sem precipitação), nenhum dia fica abaixo dele e a coluna sai vazia. **Regra 5:** o quadro final não rodou.

@@ -422,7 +422,15 @@ def t_autor():
     x = r[('1961–1990', 'Sul', 'grade própria')]
     confere('§3, passo 6: as métricas do autor das duas grades, nos mesmos dias, por período e região', len(r) == 8 and all(quase(x[k], quer[k]) for k in quer if quer[k] is not None)
             and x['dias'] == q.sum() == r[('1961–1990', 'Brasil', 'BR-DWGD')]['dias'] and quase(r[('1961–1990', 'Sul', 'BR-DWGD')]['viés %'], 20.0) and x['estações'] == 1, x)
-    confere('CS-1: o CSIL vazio, com o aviso junto da tabela', x['CSIL'] is None and x['aviso'] == 'CSIL sem definição na fonte (CS-1)', x['aviso'])
+    t = 20.0 + rng.normal(0, 5, n)                                                            # [26/12/2026, nº 492] CSIL: abaixo do percentil 5
+    e = t + rng.normal(0, 1, n)
+    x = next(y for y in Q.metricas_do_autor({Q.DECIDE: {'tasmax': {'A': (dias, t, e)}}}, {c: {(0, 0): b + 20.0} for c in Q.VARIAVEIS}, {'A': (0, 0)},
+                                            np.array([['Sul']], object)) if (y['período'], y['região'], y['grade']) == ('1961–1990', 'Sul', 'grade própria'))
+    q = (Q.ANO[dias - Q.D0] <= 1990) & np.isfinite(b[dias - Q.D0])
+    lim = np.percentile(t[q], 5)
+    baixo, previsto = t[q] < lim, e[q] < lim
+    confere('CSIL: o CSI dos dias abaixo do percentil 5 do medido, sem o aviso antigo',
+            quase(x['CSIL'], (baixo & previsto).sum() / (baixo | previsto).sum()) and x['aviso'] == '', (x['CSIL'], x['aviso']))
 
 
 def t_so_a_guardada():

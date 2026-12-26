@@ -10,8 +10,9 @@ King and Scanlon (2016) daily precipitation gridded data set for the Brazil", SB
 Leituras declaradas (⚠; o artigo não diz; para o responsável rever):
   ⚠ o percentil 95 é o do medido no conjunto avaliado, com todos os dias (e não só os chuvosos), e o mesmo limite vale para o medido
     e para o estimado;
-  ⚠ CSIL (extremos baixos) não está nesse artigo, e o protocolo só cita o p95: sem `percentil_baixo` ela não é calculada. Com ele, é
-    o CSI dos dias abaixo do percentil baixo do medido;
+  ⚠ CSIL (extremos baixos) não está nesse artigo: [26/12/2026, nº 492] é o CSI dos dias abaixo do percentil 5 do medido (Xavier et al.
+    2016, doi 10.1002/joc.4518, p. 2649, eq. 15). Na precipitação, com muitos dias sem precipitação, o percentil 5 é 0, nenhum dia fica
+    abaixo dele e a coluna sai vazia;
   ⚠ PC e CSI só na precipitação; CSIH em todas as variáveis;
   ⚠ viés = média do estimado menos a do medido, na unidade da variável, e também em % da soma do medido.
 Só numpy.
@@ -23,7 +24,7 @@ import numpy as np
 P = 'precipitação'
 CHUVOSO_ACIMA_MM = 0.5                                                                       # D39 l.119
 PERCENTIL_ALTO = 95.0                                                                        # D39 l.119
-AVISO_CSIL = 'CSIL sem definição na fonte (CS-1)'                                              # [23/12/2026] vai junto da tabela
+PERCENTIL_BAIXO = 5.0                               # [26/12/2026, nº 492] CSIL: Xavier et al. 2016, doi 10.1002/joc.4518, p. 2649, eq. 15
 NOMES = ('R', 'viés', 'viés %', 'RMSE', 'MAE', 'CRE', 'PC', 'CSI', 'CSIL', 'CSIH')
 
 
@@ -32,7 +33,7 @@ def _csi(o, s):
     return a / (a + b + c) if a + b + c else None
 
 
-def metricas(medido, estimado, variavel, percentil_baixo=None):
+def metricas(medido, estimado, variavel, percentil_baixo=PERCENTIL_BAIXO):
     """{nome: valor ou None (não se aplica ou não dá para calcular)}."""
     o, s = np.asarray(medido, float), np.asarray(estimado, float)
     out = dict.fromkeys(NOMES)
@@ -52,7 +53,6 @@ def metricas(medido, estimado, variavel, percentil_baixo=None):
         out['PC'], out['CSI'] = float((co == cs).mean()), _csi(co, cs)
     alto = np.percentile(o, PERCENTIL_ALTO)
     out['CSIH'] = _csi(o > alto, s > alto)
-    if percentil_baixo is not None:
-        baixo = np.percentile(o, percentil_baixo)
-        out['CSIL'] = _csi(o < baixo, s < baixo)
+    baixo = np.percentile(o, percentil_baixo)
+    out['CSIL'] = _csi(o < baixo, s < baixo)
     return out

@@ -184,8 +184,9 @@ def t_metricas():
     confere('CSIH: acima do percentil 95 do medido', math.isclose(m['CSIH'], a / (a + b + c)), m)
     seco = np.r_[np.zeros(90), np.arange(1.0, 11.0)]                       # p95 de todos os dias = 5,05; só dos chuvosos, 9,55
     confere('CSIH: o percentil é de todos os dias', math.isclose(MA.metricas(seco, np.where(seco == 6, 5.0, seco), P)['CSIH'], 4 / 5))
-    confere('CSIL: sem o percentil fixado, não calculada', m['CSIL'] is None, m)
     t = np.arange(100.0)
+    confere('CSIL: o percentil 5 é o padrão (Xavier et al. 2016, eq. 15; nº 492)', MA.PERCENTIL_BAIXO == 5.0
+            and math.isclose(MA.metricas(t, t + 1, TX)['CSIL'], 4 / 5))
     confere('CSIL: abaixo do percentil baixo do medido', math.isclose(MA.metricas(t, t, TX, percentil_baixo=5)['CSIL'], 1.0)
             and math.isclose(MA.metricas(t, t + 1, TX, percentil_baixo=5)['CSIL'], 4 / 5))
     confere('PC e CSI só na precipitação', MA.metricas(t, t, TX)['PC'] is None and MA.metricas(t, t, TX)['CSI'] is None)
