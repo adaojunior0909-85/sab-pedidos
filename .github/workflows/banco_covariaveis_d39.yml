@@ -56,6 +56,22 @@ jobs:
           if [ -z "$EE_CREDENCIAL" ]; then echo "Falta o segredo EE_CREDENCIAL"; exit 1; fi
           mkdir -p ~/.config/earthengine
           printf '%s' "$EE_CREDENCIAL" > ~/.config/earthengine/credentials
+      - if: needs.confere.outputs.continua != ''        # [26/12/2026] a rodada anterior pode ter cerca de 9 GB
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && df -h /
+      - uses: actions/download-artifact@v4
+        if: needs.confere.outputs.continua != ''
+        with:
+          name: covariaveis-${{ needs.confere.outputs.continua }}
+          path: ${{ runner.temp }}/anterior
+          run-id: ${{ needs.confere.outputs.continua }}
+          github-token: ${{ github.token }}
+      - if: needs.confere.outputs.continua != ''        # os meses já prontos deste bloco não são lidos de novo
+        env:
+          BLOCO: ${{ matrix.bloco }}
+        run: |
+          read -r A B <<< "$BLOCO"
+          python3 -B pesquisa/sab_v2/banco_covariaveis_d39.py meses "$A" "$B" "$RUNNER_TEMP/anterior" "$RUNNER_TEMP/banco"
+          rm -rf "$RUNNER_TEMP/anterior"
       - env:
           BLOCO: ${{ matrix.bloco }}
         run: |
@@ -64,7 +80,7 @@ jobs:
       - if: always()
         run: rm -f ~/.config/earthengine/credentials
       - uses: actions/upload-artifact@v4
-        if: always()                                   # os anos prontos ficam, mesmo se o trabalho cair
+        if: always()                                   # os anos e os meses prontos ficam, mesmo se o trabalho cair
         with:
           name: bloco-${{ strategy.job-index }}
           overwrite: true                              # na segunda tentativa do mesmo bloco

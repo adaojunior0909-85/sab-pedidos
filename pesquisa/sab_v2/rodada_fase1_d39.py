@@ -284,7 +284,7 @@ def roda(caminho_pedido, repo, raiz, pasta, processos, anterior=None, camadas=No
     if p['marcas'] is not None:
         with open(os.path.join(repo, p['marcas']['ficha']), encoding='utf-8') as f:
             extras['arquivo_marcas_chirps'] = dict(json.load(f), caminho=os.path.join(repo, p['marcas']['arquivo']))
-    banco = anterior is not None and any(x['parte'].startswith('banco ') for x in _partes(anterior))     # [25/12/2026] já lidas à parte
+    banco = anterior is not None and any(x['parte'].startswith(('banco ', PG.BC.MES)) for x in _partes(anterior))     # [25/12/2026] já lidas à parte
     if banco:
         PG.BC.confere_banco(anterior)                                # antes das horas de leitura e de controle: anos, pontos, leitor, data e raio
     elif anterior is not None:

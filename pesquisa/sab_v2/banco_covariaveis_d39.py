@@ -1,5 +1,8 @@
 """Banco das covariáveis da fase 1 do D39: o ERA5-Land e o CHIRPS nos pontos das estações, em TODOS os dias, um ano por parte, lido em trabalhos
 separados e sem nenhum dado de estação. [25/12/2026]
+[26/12/2026] Cada mês é guardado assim que fica pronto (parte 'mês do banco AAAA-MM'). Com todos, o ano é montado ('banco AAAA', como antes) e os meses
+saem do manifesto e do disco. Se o tempo acabar no meio do ano, os meses prontos ficam, e a rodada seguinte (continua_da_rodada) começa do mês que
+faltou. Os pedidos ao Earth Engine são os mesmos de antes, na mesma ordem; mês guardado não é lido de novo.
 
 Por quê: na terceira ida de hoje, a leitura do Earth Engine só começa depois da leitura das estações e do controle de qualidade (horas), e vai dia por dia
 num trabalho só. Aqui ela não depende deles: os pontos vêm dos cadastros já publicados, e cada trabalho lê alguns anos.
@@ -14,7 +17,7 @@ Leituras declaradas (⚠):
     coordenada. Com ela a área lida tinha de ser maior (causa provável do pedido acima do limite, não vista no Earth Engine). A rodada não a pede;
   ⚠ a área lida é a de todos os pontos, e não a das estações da rodada: a última casa do valor pode mudar (menos de 1e-9 nos testes).
   ⚠ `confere_banco` olha, antes de tudo, se os anos estão lá e se foram lidos com estes pontos, este leitor, esta data final e este raio.
-Uso: banco_covariaveis_d39.py confere PEDIDO | repetidos PEDIDO PASTA_ANTERIOR | le ANO_INICIAL ANO_FINAL PASTA | junta PASTA PASTAS_DOS_BLOCOS...
+Uso: banco_covariaveis_d39.py confere PEDIDO | repetidos PEDIDO PASTA_ANTERIOR | meses ANO_INICIAL ANO_FINAL PASTA_ANTERIOR PASTA | le ANO_INICIAL ANO_FINAL PASTA | junta PASTA PASTAS_DOS_BLOCOS...
 """
 import csv
 import os
@@ -32,6 +35,7 @@ CADASTRO = os.path.join(AQUI, '..', 'resultados_d39', 'CADASTRO_PRECIPITACAO.csv
 SHA_CADASTRO = '25a7e871c2cfd00b2a422c4c1170f805917daac31b1ca43645b8209ac0b3b2b8'
 
 
+MES = 'mês do banco '                                                  # nome das partes de um mês: MES + 'AAAA-MM'
 FORA_PELA_COORDENADA = {('INMET automática', 'C891')}                  # [25/12/2026] Antártida, latitude −84 (D39 l.962)
 
 
@@ -70,20 +74,87 @@ def chave_do_ano(quais, ano, ultima, raio):
     return LC.hashlib.sha256(repr((LC.sha_do_codigo(), sorted(quais.items()), ano, str(ultima), raio)).encode()).hexdigest()
 
 
-def le_anos(quais, anos, fonte, ultima, raio, guardar):
-    """Lê os anos, um por parte 'banco AAAA' ({'valores', 'distâncias', 'sem', 'ano'}). guardar(nome, chave, fazer, refazer) é a `parte` do programa."""
-    estacoes = sorted({p for ps in quais.values() for p in ps})
-    for ano in anos:
-        fim = min(date(ano, 12, 31), ultima)
-        dias = np.arange(date(ano, 1, 1).toordinal(), fim.toordinal() + 1, dtype=np.int32)
-        pedidos = {v: {n: dias for n, _a, _b in ps} for v, ps in quais.items()}
+def chave_do_mes(quais, ano, mes, ultima, raio):
+    return LC.hashlib.sha256(repr((LC.sha_do_codigo(), sorted(quais.items()), ano, mes, str(ultima), raio)).encode()).hexdigest()
 
-        def fazer():
-            cov, rel = LC.ler(estacoes, pedidos, fonte, ultima, raio)
-            return {'ano': ano, 'leitor': LC.sha_do_codigo(), 'última': str(ultima), 'raio': raio, 'primeiro': int(dias[0]), 'dias': len(dias), 'distâncias': rel['mais_próximo'], 'sem': rel['dias_sem_produto'],
-                    'valores': {(v, prod): ([n for n, _a, _b in quais[v]], np.array([s[n].valor for n, _a, _b in quais[v]]))
-                                for v, produtos in cov.items() for prod, s in produtos.items()}}
-        guardar(f'banco {ano}', chave_do_ano(quais, ano, ultima, raio), fazer, lambda x: bool(x['sem']))
+
+def meses_do_ano(ano, ultima):
+    """(mês, dias ordinais) do ano, até a data final."""
+    for mes in range(1, 13):
+        ini = date(ano, mes, 1)
+        if ini > ultima:
+            return
+        fim = min(date(ano + mes // 12, mes % 12 + 1, 1).toordinal() - 1, ultima.toordinal())
+        yield mes, np.arange(ini.toordinal(), fim + 1, dtype=np.int32)
+
+
+def monta_ano(meses):
+    """A parte do ano a partir das partes dos meses, na ordem."""
+    um = dict(meses[0], dias=sum(m['dias'] for m in meses), valores={}, **{'distâncias': {}, 'sem': {}})
+    for k, (nomes, _x) in meses[0]['valores'].items():
+        um['valores'][k] = (nomes, np.concatenate([m['valores'][k][1] for m in meses], axis=1))
+    for m in meses:
+        for k, v in m['distâncias'].items():
+            um['distâncias'][k] = max(v, um['distâncias'].get(k, 0.0))
+        for k, v in m['sem'].items():
+            um['sem'][k] = um['sem'].get(k, 0) + v
+    return um
+
+
+def apaga_meses(pasta, anos):
+    """Tira do manifesto, e só depois do disco, os meses dos anos já montados."""
+    import programa_fase1_d39 as PG
+    import rodada_fase1_d39 as RO
+    linhas = RO._partes(pasta)
+    sai = [x for x in linhas if x['parte'].startswith(MES) and int(x['parte'][len(MES):-3]) in anos]
+    if not sai:
+        return
+    fica = [x for x in linhas if x not in sai]
+    man = os.path.join(pasta, PG.MANIFESTO)
+    with open(man + '.parcial', 'w', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, PG.COLUNAS)
+        w.writeheader()
+        w.writerows(fica)
+    os.replace(man + '.parcial', man)
+    for arquivo in {x['arquivo'] for x in sai} - {x['arquivo'] for x in fica}:
+        if os.path.exists(os.path.join(pasta, arquivo)):
+            os.remove(os.path.join(pasta, arquivo))
+
+
+def semeia_meses(anterior, pasta, anos):
+    """Traz da rodada anterior os meses prontos dos anos deste trabalho, com o SHA-256 conferido."""
+    import programa_fase1_d39 as PG
+    PG.junta_manifestos(pasta, [anterior], so=lambda nome: nome.startswith(MES) and int(nome[len(MES):-3]) in anos)
+
+
+def junta(destino, origens):
+    """Junta as partes dos trabalhos e tira os meses dos anos que ficaram prontos."""
+    import programa_fase1_d39 as PG
+    import rodada_fase1_d39 as RO
+    PG.junta_manifestos(destino, origens)
+    apaga_meses(destino, {int(x['parte'][len('banco '):]) for x in RO._partes(destino) if x['parte'].startswith('banco ')})
+    return [x['parte'] for x in RO._partes(destino)]
+
+
+def le_anos(quais, anos, fonte, ultima, raio, pasta):
+    """Lê os anos, um mês de cada vez. Cada mês é gravado em `pasta` ao ficar pronto; com todos, o ano vira a parte 'banco AAAA'
+    ({'valores', 'distâncias', 'sem', 'ano'}) e os meses são apagados."""
+    import programa_fase1_d39 as PG
+    estacoes = sorted({p for ps in quais.values() for p in ps})
+
+    def um_mes(ano, dias):
+        pedidos = {v: {n: dias for n, _a, _b in ps} for v, ps in quais.items()}
+        cov, rel = LC.ler(estacoes, pedidos, fonte, ultima, raio)
+        return {'ano': ano, 'leitor': LC.sha_do_codigo(), 'última': str(ultima), 'raio': raio, 'primeiro': int(dias[0]), 'dias': len(dias), 'distâncias': rel['mais_próximo'], 'sem': rel['dias_sem_produto'],
+                'valores': {(v, prod): ([n for n, _a, _b in quais[v]], np.array([s[n].valor for n, _a, _b in quais[v]]))
+                            for v, produtos in cov.items() for prod, s in produtos.items()}}
+
+    for ano in anos:
+        def fazer(ano=ano):
+            return monta_ano([PG.parte(pasta, f'{MES}{ano}-{mes:02d}', chave_do_mes(quais, ano, mes, ultima, raio), lambda dias=dias: um_mes(ano, dias))
+                              for mes, dias in meses_do_ano(ano, ultima)])
+        PG.parte(pasta, f'banco {ano}', chave_do_ano(quais, ano, ultima, raio), fazer, lambda x: bool(x['sem']))
+        apaga_meses(pasta, {ano})
 
 
 def do_banco(estacoes, pedidos, anos, ultima):
@@ -207,9 +278,11 @@ def principal(args):
         with open(args[1], encoding='utf-8') as f:
             confere_repetidos(confere_pedido(json.load(f)), args[2])
         return 0
+    if args[:1] == ['meses'] and len(args) == 5:
+        semeia_meses(args[3], args[4], range(int(args[1]), int(args[2]) + 1))
+        return 0
     if args[:1] == ['junta'] and len(args) >= 3:
-        import programa_fase1_d39 as PG
-        print('\n'.join(PG.junta_manifestos(args[1], args[2:])))
+        print('\n'.join(junta(args[1], args[2:])))
         return 0
     if len(args) != 4 or args[0] != 'le':
         print(__doc__.rsplit('Uso: ', 1)[1])
@@ -219,8 +292,7 @@ def principal(args):
     import rodada_fase1_d39 as RO
     pasta = args[3]
     os.makedirs(pasta, exist_ok=True)
-    le_anos(pontos_fixados(), range(int(args[1]), int(args[2]) + 1), RO._fonte_do_ee(), PG.DATA_FINAL, RG.regras()['raio_da_terra_km'],
-            lambda n, c, fazer, refazer: PG.parte(pasta, n, c, fazer, refazer))
+    le_anos(pontos_fixados(), range(int(args[1]), int(args[2]) + 1), RO._fonte_do_ee(), PG.DATA_FINAL, RG.regras()['raio_da_terra_km'], pasta)
     return 0
 
 

@@ -916,6 +916,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | fila e registro | nº 471: parte 1 da ida do D39 terminou; parte 2 ("normais") disparada, uma vez só |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 472: parte 2 da ida do D39 ("normais") terminou bem, até a contagem das normais |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 473: contagem das normais da ida "normais" mostrada a ele |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | nº 474: banco das covariáveis do D39 guardado mês a mês (só dados inventados; nada disparado) |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1394,6 +1395,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 471 | 25/12/2026 20h35 | o toque dele, em 25/12/2026, 20:29:49 UTC (17h29 de Brasília), na opção "Sim, logo depois da parte 1" do cartão "Disparar também a parte 2, se a parte 1 terminar bem?" (texto da opção: "Uma vez só, até 340 min, sem Earth Engine. Você decide antes de ver a parte 1. Até ela acabar, o código do D39 não muda.") | PEDIDO.json da parte 2; rodada disparada no GitHub | `pesquisa/fase1_d39/PEDIDO.json`, `registro/SAB_V2_DECISOES.md`, `registro/CONTINUAR_AQUI.md`, `registro/DIARIO_SAB.md` |
 | 472 | 25/12/2026 23h50 | o toque dele, em 25/12/2026, 20:29:49 UTC (17h29 de Brasília), na opção "Sim, logo depois da parte 1" (nº 471), e o item 3 do bloco único dele de 25/12/2026, 13:32:30 UTC: "No fim, registrar e me mostrar a contagem, o tempo por etapa e a memória." | registro do tempo por etapa e da memória; a contagem falta ver (artefato) | `registro/SAB_V2_DECISOES.md`, `registro/CONTINUAR_AQUI.md`, `registro/DIARIO_SAB.md` |
 | 473 | 26/12/2026 00h40 | o bloco único dele de 25/12/2026, 13:32:30 UTC, item 3: "No fim, registrar e me mostrar a contagem, o tempo por etapa e a memória."; o arquivo `resumos-51865134032.zip` foi baixado e anexado por ele em 26/12/2026, 03:40:32 UTC (00h40 de Brasília) | registro da contagem das normais | `registro/SAB_V2_DECISOES.md`, `registro/CONTINUAR_AQUI.md`, `registro/DIARIO_SAB.md` |
+| 474 | 26/12/2026 00h56 | o toque dele, em 26/12/2026, 03:56:43 UTC (00h56 de Brasília), na opção "Dividir em meses primeiro" do cartão "O teste de 2025 pode estourar o tempo. Como faço?" (texto da opção: "Mudo o código para guardar mês a mês, com teste e revisor, e gravo. Nada lê o Earth Engine. Depois peço seu 'pode' para disparar.") | banco das covariáveis mês a mês, com teste e revisão | `pesquisa/sab_v2/banco_covariaveis_d39.py`, `teste_banco_covariaveis_d39.py`, `programa_fase1_d39.py`, `rodada_fase1_d39.py`, `.github/workflows/banco_covariaveis_d39.yml`, `registro/SAB_V2_DECISOES.md`, `registro/CONTINUAR_AQUI.md`, `registro/DIARIO_SAB.md` |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

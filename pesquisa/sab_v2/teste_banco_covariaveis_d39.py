@@ -38,6 +38,84 @@ def RG_leitura(ro):
     return ro.RG.regras_leitura
 
 
+class Registra(LC.FonteEE):
+    """A fonte de mentira que anota os dias pedidos e pode parar num dia (o tempo que acaba no meio do ano)."""
+
+    def __init__(self, ee, parar_em=None):
+        super().__init__(ee)
+        self.lidos, self.parar_em = [], parar_em
+
+    def era5_precipitacao(self, dia):
+        if self.parar_em is not None and dia >= self.parar_em:
+            raise RuntimeError('tempo esgotado')
+        self.lidos.append(dia)
+        return super().era5_precipitacao(dia)
+
+
+def partes(pasta):
+    import rodada_fase1_d39 as RO
+    return sorted(x['parte'] for x in RO._partes(pasta))
+
+
+def arquivos(pasta):
+    d = os.path.join(pasta, 'partes')
+    return sorted(os.listdir(d)) if os.path.isdir(d) else []
+
+
+def interrompe(quais, ano, ee, parar_em, ultima, pasta):
+    try:
+        B.le_anos(quais, [ano], Registra(ee, parar_em), ultima, 6371.0, pasta)
+    except RuntimeError:
+        return
+    confere(f'parada em {parar_em}: o programa tinha de parar', False)
+
+
+def mesmo_ano(a, b):
+    return (all(a[k] == b[k] for k in ('ano', 'leitor', 'última', 'raio', 'primeiro', 'dias', 'sem')) and set(a['valores']) == set(b['valores'])
+            and all(a['valores'][k][0] == b['valores'][k][0] and a['valores'][k][1].shape == b['valores'][k][1].shape
+                    and np.allclose(a['valores'][k][1], b['valores'][k][1], rtol=0, atol=1e-9, equal_nan=True) for k in a['valores'])
+            and set(a['distâncias']) == set(b['distâncias']) and all(abs(a['distâncias'][k] - b['distâncias'][k]) < 1e-6 for k in a['distâncias']))
+
+
+def t_meses(quais, ee, ultima, completa):
+    """[26/12/2026] Mês a mês: o que ficou pronto não se perde quando o tempo acaba, e a rodada seguinte continua do mês que parou."""
+    pastas = [tempfile.mkdtemp() for _ in range(8)]
+    a, b, c, d, e, j, k, n = pastas
+    mudo = lambda: contextlib.redirect_stdout(io.StringIO())                              # noqa: E731
+    try:
+        with mudo() as saida:
+            interrompe(quais, 1981, ee(), date(1981, 3, 5), ultima, a)
+        confere('parou em março: ficam janeiro e fevereiro, e o ano não', partes(a) == ['mês do banco 1981-01', 'mês do banco 1981-02'], partes(a))
+        confere('o LOG mostra o avanço mês a mês', 'mês do banco 1981-02: feita' in saida.getvalue(), saida.getvalue())
+        with mudo():
+            confere('o pedido de continuação aceita o ano que ficou pela metade', B.confere_repetidos([[1981, 1981]], a) is None)
+            confere('meses: a linha de comando', B.principal(['meses', '1981', '1981', a, b]) == 0)
+            f = Registra(ee())
+            B.le_anos(quais, [1981], f, ultima, 6371.0, b)
+        confere('continuação: lê só de março em diante, sem reler o mês com dia sem produto',
+                min(f.lidos) == date(1981, 3, 1) and len(f.lidos) == 306, (min(f.lidos), len(f.lidos)))
+        confere('o ano montado é o mesmo lido de uma vez', mesmo_ano(PG.carrega(b, 'banco 1981'), PG.carrega(completa, 'banco 1981')))
+        confere('com o ano pronto, os meses saem do manifesto e do disco', partes(b) == ['banco 1981'] and len(arquivos(b)) == 1, (partes(b), arquivos(b)))
+        with mudo():
+            B.principal(['junta', j, a, b])
+        confere('junta: o ano pronto apaga os meses velhos da rodada anterior', partes(j) == ['banco 1981'] and len(arquivos(j)) == 1, (partes(j), arquivos(j)))
+        with mudo():
+            interrompe(quais, 1982, ee(), date(1982, 2, 1), ultima, c)
+            B.principal(['junta', k, b, c])
+        confere('junta: o mês do ano que não terminou fica', partes(k) == ['banco 1981', 'mês do banco 1982-01'], partes(k))
+        with mudo():
+            B.semeia_meses(a, d, range(1981, 1982))
+            interrompe(quais, 1981, ee(), date(1981, 5, 2), ultima, d)
+            B.junta(e, [a, d])
+        confere('junta: o mês repetido nas duas rodadas não é conflito', partes(e) == [f'mês do banco 1981-0{m}' for m in (1, 2, 3, 4)], partes(e))
+        with mudo():
+            B.semeia_meses(k, n, range(1981, 1982))
+        confere('meses: só os dos anos do trabalho', partes(n) == [], partes(n))
+    finally:
+        for x in pastas:
+            shutil.rmtree(x)
+
+
 def main():
     ultima = date(1982, 3, 10)
     cad = [{'rede': 'ANA convencional', 'estação': 'A', 'latitude': '-10.02', 'longitude': '-50.03'},
@@ -75,11 +153,10 @@ def main():
     pedidos[UR] = {'B': pedidos[UR]['B']}
     pasta = tempfile.mkdtemp()
     try:
-        guarda = lambda n, c, fazer, refazer: PG.parte(pasta, n, c, fazer, refazer)         # noqa: E731
         with contextlib.redirect_stdout(io.StringIO()):
             certo, rc = LC.ler(est, pedidos, LC.FonteEE(ee()), ultima, 6371.0)
             for ano in (1981, 1982):                                               # cada ano num trabalho
-                B.le_anos(quais, [ano], LC.FonteEE(ee()), ultima, 6371.0, guarda)
+                B.le_anos(quais, [ano], LC.FonteEE(ee()), ultima, 6371.0, pasta)
             veio, rv = B.Banco(pasta).ler(est, pedidos, ultima, 6371.0)
         confere('as mesmas variáveis, produtos e estações', {v: {p: list(s) for p, s in x.items()} for v, x in certo.items()} ==
                 {v: {p: list(s) for p, s in x.items()} for v, x in veio.items()})
@@ -112,6 +189,7 @@ def main():
         erro('conferência do começo: arquivo do ano apagado', lambda: B.confere_banco(outra, quais, [1981, 1982], ultima, 6371.0), '1 ano(s) faltam')
         shutil.rmtree(outra)
         erro('ano que não foi lido: para', lambda: b.ler(est, {P: {'A': [date(1990, 1, 1).toordinal()]}}, ultima, 6371.0), 'não está gravada')
+        t_meses(quais, ee, ultima, pasta)
     finally:
         shutil.rmtree(pasta)
     # o pedido e a ligação com a rodada
@@ -138,6 +216,10 @@ def main():
         RO._fonte_do_ee, RO.lista, RO.RG.regras_leitura = (lambda: 'EE'), (lambda: []), (lambda raiz: {})
         with contextlib.redirect_stdout(io.StringIO()):
             erro('com o banco incompleto: para no começo', lambda: RO.roda(cam, c, c, b, 1, a), 'ano(s) faltam')
+            m, m2 = tempfile.mkdtemp(), tempfile.mkdtemp()
+            PG.parte(m, 'mês do banco 1961-01', 'k', lambda: 1)
+            erro('banco só com meses: para no começo', lambda: RO.roda(cam, c, c, m2, 1, m), 'ano(s) faltam')
+            shutil.rmtree(m), shutil.rmtree(m2)
             confere_de_verdade, B.confere_banco = B.confere_banco, lambda pasta: None
             c1, c2 = RO.roda(cam, c, c, b, 1, a), RO.roda(cam, c, c, b, 1, None)
         confere('com o banco: não abre o Earth Engine', c1 == 0 and isinstance(veio[0]['fonte_covariaveis'], B.Banco), veio)

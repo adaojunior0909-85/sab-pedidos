@@ -672,9 +672,10 @@ def _em_pedacos(pasta, nome, chave_, grupo, inteira, pedaco=None, junta=None):
     return saida
 
 
-def junta_manifestos(destino, origens):
+def junta_manifestos(destino, origens, so=None):
     """[23/12/2026] Traz para a pasta `destino` as partes de outras pastas (os trabalhos da fila), com o SHA-256 conferido. A mesma parte, com a mesma
-    chave e outro SHA-256, é ValueError: não se escolhe uma calado. O que já está no destino não é copiado de novo."""
+    chave e outro SHA-256, é ValueError: não se escolhe uma calado. O que já está no destino não é copiado de novo. so: se dado, só entram as partes
+    cujo nome ele aceita (os meses do banco, 26/12/2026)."""
     man = os.path.join(destino, MANIFESTO)
     vistas = {}
     if os.path.exists(man):
@@ -685,7 +686,7 @@ def junta_manifestos(destino, origens):
         if not os.path.exists(os.path.join(origem, MANIFESTO)):
             raise ValueError(f'{origem}: sem {MANIFESTO}, nenhuma parte para juntar')
         with open(os.path.join(origem, MANIFESTO), encoding='utf-8', newline='') as f:
-            linhas = {(x['parte'], x['chave']): x for x in csv.DictReader(f)}
+            linhas = {(x['parte'], x['chave']): x for x in csv.DictReader(f) if so is None or so(x['parte'])}
         for k, x in linhas.items():
             if vistas.get(k) == x['sha256']:
                 continue
