@@ -18,3 +18,4 @@ Uma linha por emissão e modelo. O arquivo fica, para sempre, na release 'membro
 | 2026-12-23 | ecmwf | 51 | 60 | 6610 / 2478 | 0 | 62.4 | 517 s |
 | 2026-12-24 | ecmwf | 51 | 60 | 6610 / 2478 | 0 | 62.8 | 1098 s |
 | 2026-12-25 | ecmwf | 51 | 60 | 6610 / 2478 | 0 | 63.0 | 1226 s |
+| 2026-12-26 | ecmwf | 51 | 60 | 6610 / 2478 | 0 | 63.3 | 1538 s |
