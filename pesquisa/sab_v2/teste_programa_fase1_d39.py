@@ -1110,6 +1110,8 @@ def t_quadro_no_programa():
                 veio = x[2][modo][var][nome]
                 bons &= set(guardado) == set(veio) and len(veio) > 0 and all(np.array_equal(veio[s][1], guardado[s][1]) for s in veio)
         confere('os erros dos escolhidos, dos blocos e de uma estação de fora', bons and set(x[2]) == set(PG.MODOS))
+        confere('a P12 recebe as séries como foram lidas, para as listas das cópias (nº 496, item 6)', len(x) == 21 and
+                set(x[20]) == set(leitura['séries']), len(x))
         confere('a saída em r["quadro_final"]', r['quadro_final'] == {'linhas': []} and not r['paradas'], r['paradas'])
         # [24/12/2026] F-1: os métodos calculados, os erros de cada um e a grade depois do quadro
         cand, erros_de, causas = x[15:18]

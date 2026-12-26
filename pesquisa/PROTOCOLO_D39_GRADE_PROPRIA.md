@@ -2041,3 +2041,17 @@ Reabro, só nisto, a AI-1 (nº 323): os postos da ANA operados pelo INMET a mais
 ```
 
 Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. O item (6) da opção A vale com a mudança da AI-1: os postos da ANA operados pelo INMET a mais de 10 km que forem cópia seguem a opção A; os outros ficam, com aviso. Regra 5, o que já tinha sido visto: os 297 pares (586 estações; 45 a mais de 20 km; 74 a mais de 10 km), contados pela auditoria com os valores lidos das estações. A ida "camadas" 51976620493 tinha terminado, com o resultado cifrado e não aberto; nenhum erro da validação cruzada tinha sido visto.
+
+## Nota datada de 26/12/2026, 17h25 de Brasília (nº 499): ele não quer gastar com bucket; a BK-G fica superada
+
+Mensagem dele de 26/12/2026, 20:00:15 UTC (17h00 de Brasília), no chat do projeto: "Eu não quero gastar com bucket". Com isso, a BK-G (item 17 do código único de 24/12/2026, nº 416; nota datada de 24/12 acima) fica **SUPERADA**: o V2 não usa bucket pago. O texto antigo fica como histórico. A E-1 do bucket (por onde os arquivos entram no Earth Engine) volta a ficar **em aberto**. Em estudo, **sem escolha dele**: uma tabela temporária no BigQuery no modo gratuito (sandbox). Nada foi testado, criado ou ligado, e o teste com o BigQuery não está autorizado. A trava do `gravar_v2_ee.py` continua, e esta nota não é o "pode gravar" do V2.
+
+## Nota datada de 26/12/2026, 17h55 de Brasília (nº 498): leituras das cópias a mais de 1 km, fixadas antes da ida
+Pela autorização ampliada (nº 495; regra 0d), com a recomendação do decisor-sab. Nenhum erro da validação cruzada foi visto. O código é o `pesquisa/sab_v2/copias_d39.py`.
+- Item (4): a vizinha serve com 365 dias ou mais em comum com a série toda. O r usa os dias copiados, com pelo menos 365 deles em comum com a vizinha na cópia da série toda e 292 (293 num único ano bissexto) na cópia por ano; sem isso, vale o item 3. Com menos de 5 vizinhas, usam-se as que houver. Redes fora da grade (RG-14) não servem de vizinha, nem as guardadas, nem, no teste das camadas, as camadas B e C.
+- Item (3): "mais dias com dado" no vento são os do diário (velocidade do vento a 2 m, 22 horas ou mais), como na DF-1 das duplicatas; os valores comparados são os da velocidade medida.
+- Precipitação sem nenhum dia acima de 0,5 mm em comum não é cópia. Os pares são tratados do mais perto para o mais longe.
+- Nas automáticas, os "dias em comum" são os do diário; a janela do dia tira as mesmas datas e fica com as outras do ano.
+- A radiação solar estimada pela insolação entra depois desta etapa e não passa pelo teste de cópia.
+- A guardada que ficar sem nenhum dia sai, e as gêmeas dela continuam fora da grade (na AI-1 elas voltam): é a leitura mais conservadora.
+- Item (6): faltam no quadro final a lista dos meses copiados fora destes critérios, a das coordenadas em graus inteiros (já calculada na etapa das cópias) e a dos pares da AI-1 a mais de 10 km que ficam. O quadro passa a receber as séries da leitura, antes das duplicatas e das cópias. A definição de "mês copiado" é fixada antes de o quadro rodar.

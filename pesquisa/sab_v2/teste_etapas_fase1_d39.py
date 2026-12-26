@@ -375,8 +375,67 @@ def t_uma_estacao():
                                                                                  for x in u) and len(u) > 0)
 
 
+# ---------------------------------------------------------------------------------------------- cópias a mais de 1 km (nº 496)
+def t_copias():
+    out = V.fase1(volume(base()), REGRAS, completa=True)
+    confere('cópias: a etapa sai na rodada completa', set(out['etapas'].get('cópias', {})) >= {'pares', 'séries_retiradas', 'entre_camadas'},
+            sorted(out['etapas']))
+
+    def com_copia(so_2003):
+        """A E04 (automática, com janela) e uma convencional a 5 km com a mesma precipitação nominal e mais dias com dado."""
+        ent = base()
+        cad = {c['estação']: c for c in ent['cadastro']}
+        e04 = cad['E04']
+        ent['cadastro'].append(dict(e04, estação='CP', rede='INMET convencional', latitude=e04['latitude'] + 0.045, trocas_de_metadado=[],
+                                    altura_do_vento_m=None))
+        ent['coordenadas'].append({'estação': 'CP', 'rede': 'INMET convencional', 'dentro_do_brasil': True, 'distância_à_divisa_km': 0.0})
+        ent['srtm'][('INMET convencional', 'CP')] = e04['altitude']
+        rng = np.random.default_rng(11)
+        novas = [dict(l, estação='CP', rede='INMET convencional', horas_com_dado=None, status_ana=None) for l in ent['diario']
+                 if l['estação'] == 'E04' and l['variável'] == P and (not so_2003 or l['data'].year == 2003)]
+        for i in range(700):                                                           # dias só da convencional: ela tem mais dias
+            d = date(2000, 1, 1) + timedelta(days=i)
+            novas.append({'estação': 'CP', 'rede': 'INMET convencional', 'data': d, 'variável': P, 'status_ana': None, 'horas_com_dado': None,
+                          'valor': round(float(rng.gamma(0.7, 12.0)), 1) if rng.random() < 0.5 else 0.0})
+        ent['diario'].extend(novas)
+        ent['diario'].sort(key=lambda l: (l['rede'].encode(), l['estação'].encode(), l['variável'].encode(), l['data']))
+        com_dado = {l['data'] for l in ent['diario'] if l['estação'] == 'E04' and l['variável'] == P and l['valor'] is not None
+                    and (l['horas_com_dado'] is None or l['horas_com_dado'] >= REGRAS['horas_mínimas_do_dia'])}
+        return V.fase1(volume(ent), REGRAS, completa=True), com_dado
+
+    def dias_da_e04(out):
+        return [d for (_r, est, var), x in out['etapas']['deslocamento']['séries'].items() if est == 'E04' and var == P
+                for d in x.dia.tolist()]
+    ent = base()
+    visto, real = {}, V.CP.copias
+
+    def espia(series, vento, cadastro, fichas, regras, grade, *a, **kw):
+        visto['grade'] = set(grade)
+        return real(series, vento, cadastro, fichas, regras, grade, *a, **kw)
+    regras = copy.deepcopy(REGRAS)
+    regras['dobras']['redes_fora_da_grade'] = ['GHCN-Daily']                         # como SONDA, LABREN e BSRN na rodada
+    V.CP.copias = espia
+    try:
+        V.fase1(volume(ent), regras, completa=True)
+    finally:
+        V.CP.copias = real
+    redes = {r for r, _e in visto.get('grade', set())}
+    confere('cópias: rede fora da grade não serve de vizinha', bool(redes) and 'GHCN-Daily' not in redes, sorted(redes))
+
+    o, _ = com_copia(False)
+    confere('cópias: a rodada completa com a cópia', o['estado'] == 'completo', o['parada'])
+    confere('cópias: a série toda que sai não volta pela janela das automáticas', not dias_da_e04(o) and
+            any(p['sai'] == 'INMET automática:E04' for p in o['etapas']['cópias']['pares']), (len(dias_da_e04(o)), o['etapas']['cópias']['pares']))
+    confere('cópias: aviso sem código de estação', any('cópias a mais de 1 km' in a and 'E04' not in a for a in o['avisos']), o['avisos'])
+    o, com_dado = com_copia(True)
+    ficou = [date.fromordinal(d) for d in dias_da_e04(o)]
+    voltou = [d for d in ficou if d.year == 2003 and d in com_dado]                      # saem só os dias em comum do ano copiado
+    confere('cópias: os dias em comum do ano copiado não voltam pela janela das automáticas; os outros anos ficam',
+            not voltou and {2002, 2004} <= {d.year for d in ficou}, (voltou[:8], o['etapas']['cópias']['pares']))
+
+
 def main():
-    for t in (t_padrao, t_altitude, t_guardada_curta, t_guardadas_sem_correcao, t_sem_status, t_ilhas, t_vento, t_normais, t_satelite, t_uma_estacao):
+    for t in (t_padrao, t_altitude, t_guardada_curta, t_guardadas_sem_correcao, t_sem_status, t_ilhas, t_vento, t_normais, t_satelite, t_uma_estacao, t_copias):
         try:
             t()
         except Exception as e:                                                        # noqa: BLE001

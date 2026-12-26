@@ -145,6 +145,16 @@ def t_reprovados(ent, ev, fase, leitura):
     cam = linhas_de(extra, 'camadas')
     confere('camadas: entrada opcional', len(cam) == 1 and cam[0]['código'] == 'camadas' and 'GHCN-Daily (B)' in cam[0]['motivo'],
             cam)
+    f3 = dict(fase, etapas=dict(fase['etapas'], cópias={'séries_retiradas': [                # nº 496: as cópias a mais de 1 km
+        {'estação': 'E02', 'rede': 'ANA telemétrica', 'variável': P, 'data_inicial': date(2003, 1, 5), 'data_final': date(2003, 3, 1),
+         'dias': 12, 'teste': 'cópias', 'ação': 'reprovado', 'código': 'cópia', 'marcado_por': 'ANA convencional:E00'}]}))
+    cop = linhas_de(S.reprovados(leitura, f3, ev['coordenadas'], REGRAS), 'cópias')
+    confere('cópias a mais de 1 km: uma linha por série, duplicata, com o par, as datas e os dias',
+            [(r['rede'], r['estação'], r['variável'], r['código'], r['data_inicial'], r['data_final'], r['dias']) for r in cop]
+            == [('ANA telemétrica', 'E02', P, 'duplicata', '2003-01-05', '2003-03-01', 12)]
+            and 'ANA convencional:E00' in cop[0]['motivo'] and 'nº 496' in cop[0]['motivo'], cop)
+    sem = dict(fase, etapas={k: v for k, v in fase['etapas'].items() if k != 'cópias'})
+    confere('cópias: sem a etapa, nenhuma linha', linhas_de(S.reprovados(leitura, sem, ev['coordenadas'], REGRAS), 'cópias') == [])
     confere('ordem fixa e sem linha repetida', rows == S.reprovados(leitura, fase, ev['coordenadas'], REGRAS)
             and len({tuple(r.values()) for r in rows}) == len(rows))
     with tempfile.TemporaryDirectory() as d:

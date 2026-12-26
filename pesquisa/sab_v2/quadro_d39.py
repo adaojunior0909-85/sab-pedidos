@@ -92,7 +92,7 @@ COM_AJUSTES = f'{DECIDE}, BR-DWGD com os ajustes do vento no Sul (só leitura)' 
 DEZ_ANOS = f'{DECIDE}, só pixels de 10 anos ou mais (só leitura)'                          # [24/12/2026] item 11
 POSTOS_DO_INMET = 'postos da ANA operados pelo INMET, pela distância à convencional mais próxima (AI-1)'                     # [24/12/2026] item 12
 QUE_HOUVE_COM_O_POSTO = {'até 1 km': 'seguem as regras já escritas das duplicatas, mesmo os que não deram duplicata',
-                         'de 1 a 10 km': 'saíram do posto os dias em que a convencional tem valor', 'mais de 10 km': 'ficam como estão',
+                         'de 1 a 10 km': 'saíram do posto os dias em que a convencional tem valor', 'mais de 10 km': 'ficam como estão, salvo o que for cópia pela regra das cópias (nº 496)',
                          'empate': 'duas convencionais à mesma distância: nenhum dia retirado'}
 PASSO_5 = 'BR-DWGD nos pixels com veto próprio (§5, passo 5)'
 D0, D1 = date(1961, 1, 1).toordinal(), date(2025, 12, 31).toordinal()
@@ -717,12 +717,13 @@ def _tratar(q, fase, escolhidos, candidatos, erros_de, pixel_de, onde, regiao, c
 
 
 def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, covariaveis, pasta, parte, chave, chave_da_fase, meses_da_grade=None,
-          processos=1, sem_dado=None, candidatos=None, erros_de=None, causas=None, do_autor=None, postos_do_inmet=None):
+          processos=1, sem_dado=None, candidatos=None, erros_de=None, causas=None, do_autor=None, postos_do_inmet=None, séries_lidas=None):
     """O quadro com a saída da fase 1. `escolhidos`: r['escolhidos']; `erros_da_cv`: {modo: {variável: {concorrente: {estação: (dias, erros)}}}}, dos modos
     'blocos' e 'uma estação'; `base`: (máscara, região, altitude) dos pixels; `meses_da_grade`: a lista 'meses' da P10, ou a função que a faz com as
     trocas do tratamento individual, para a diferença da DG-2 (sem os 780 meses, a DG-2 só conta os pixels, com aviso); `candidatos`: {variável: {nome: {'nome',
     'método', 'candidato'}}} dos métodos sem satélite calculados na fase 1, na ordem da lista, `erros_de(modo, variável, nome)`: os erros deles, e `causas`:
-    {(variável, período, tipo, estrato): causa}, para o tratamento individual (F-1; sem os dois primeiros, ele não roda); `do_autor`: as estações do BR-DWGD (item 7), ou None; `postos_do_inmet`: a tabela da AI-1 que sai da leitura; `sem_dado`: a leitura['sem_dado_pela_data_final'] do programa. Grava QUADRO_*.csv na pasta."""
+    {(variável, período, tipo, estrato): causa}, para o tratamento individual (F-1; sem os dois primeiros, ele não roda); `do_autor`: as estações do BR-DWGD (item 7), ou None; `postos_do_inmet`: a tabela da AI-1 que sai da leitura; `séries_lidas`: as séries da leitura, antes das duplicatas e das cópias, para as listas
+    do item (6) da nota das cópias (nº 496), que ainda faltam neste arquivo; `sem_dado`: a leitura['sem_dado_pela_data_final'] do programa. Grava QUADRO_*.csv na pasta."""
     falta = sorted(set(GR.CURTOS) - set(escolhidos))
     if falta:
         raise ValueError(f'o quadro precisa das seis variáveis com método escolhido; falta(m): {", ".join(falta)}')

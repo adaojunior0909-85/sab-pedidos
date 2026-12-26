@@ -79,6 +79,7 @@ import compacto_d39 as K
 import cv_volume_d39 as CV
 import decidir_volume_d39 as DEC
 import deslocamento_d39 as DS
+import copias_d39 as CP
 import duplicatas_camadas_d39 as DC
 import duplicatas_volume_d39 as DUP
 import encadeamento_d39 as REF
@@ -467,6 +468,26 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
         series, vento = _tira_ilhas(ab, series, vento, regras, out)
     ficam, cadastro = ab['ficam'], ab['cadastro']
 
+    # ---- 2b. [26/12/2026, nº 496] cópias a mais de 1 km (copias_d39.py), só na rodada completa
+    copiados = {}                                             # {(rede, estação, variável): dias tirados}: vale também na janela
+    if completa:
+        TE.passo('cópias a mais de 1 km')
+        camada = entradas.get('camada_no_teste') or {}
+        redes_fora = regras['dobras'].get('redes_fora_da_grade')                          # RG-14, como no limites_d39
+        if redes_fora is None:
+            redes_fora = regras['rede_guardada']['redes_fora_do_sorteio']
+        fora_da_grade = (ab['guard_chaves'] | {k for k, m in camada.items() if m in ('B', 'C')} | {k for k in ficam if k[0] in redes_fora})
+        cop = CP.copias(series, vento, cadastro, entradas.get('fichas') or [], regras, ficam - fora_da_grade,
+                        camada=entradas.get('camada_no_teste'), processos=processos)
+        antes_das_copias = {k[:2] for k in series} & ab['guard_chaves']
+        series, vento = CP.retirar(series, vento, cop['retirar'])
+        cop['guardadas_sem_dia'] = sorted(antes_das_copias - {k[:2] for k in series})
+        copiados = cop.pop('retirar')
+        saem |= {k for k, dias in copiados.items() if dias is None}
+        out['etapas']['cópias'] = cop
+        if cop['pares']:
+            out['avisos'].append('cópias a mais de 1 km (nº 496): há série ou ano repetido que saiu; a lista está na etapa das cópias')
+
     # ---- 3. janela do dia: as automáticas pela janela da escolha 1, com a MH-1, e o deslocamento
     if any(k[0] == REF.AUTOMATICAS for k in series):
         jan = entradas.get('janela_das_automáticas')
@@ -480,6 +501,8 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
         for k, s in jan.items():
             if k[:2] not in ficam or k in saem:
                 continue
+            if copiados.get(k) is not None:                      # os dias que as cópias tiraram também não voltam pela janela
+                s = _filtra(s, ~np.isin(s.dia, copiados[k]))
             cheias = (s.horas == K.AUSENTE) | (s.horas >= minimo)
             tirados += int((~cheias).sum())
             com_valor = ~cheias & ~np.isnan(s.valor)

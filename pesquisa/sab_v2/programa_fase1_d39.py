@@ -506,7 +506,8 @@ def _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por
         fontes = {k: f for k, f in FONTES_DAS_CAMADAS.items()}
         lidas = {k[2] for k in leitura['séries'] if camada.get((k[0], str(k[1]))) in ('B', 'C') and k[0] not in SÓ_DEPOIS}
         t = dict(CM.testar(fase, camada, clima, fontes, regras, processos, lidas),
-                 duplicatas_entre_camadas=fase['etapas']['duplicatas']['entre_camadas'])      # DC-1
+                 duplicatas_entre_camadas=fase['etapas']['duplicatas']['entre_camadas'],      # DC-1
+                 cópias_entre_camadas=fase['etapas']['cópias']['entre_camadas'])              # nº 496: a DC-1 nas cópias
         TE.passo('gravar a parte no disco')
         return t
     if extras.get('camadas_prontas'):                               # [25/12/2026] veio de uma ida anterior: não refaz calado
@@ -1116,7 +1117,8 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
             r['quadro_final'] = QF.rodar(fase, r['escolhidos'], {m: dos_escolhidos(m) for m in MODOS}, (onde[0], onde[2], onde[3]),
                                          q.get('fonte'), extras.get('listas_chirps'), regras, cov, pasta, parte, chave, k1,
                                          a_grade if extras.get('grade') is not None else None, processos, leitura.get('sem_dado_pela_data_final'),
-                                         candidatos, erros_de, q.get('causas'), q.get('estações_do_autor'), leitura.get('postos_da_ANA_do_INMET'))
+                                         candidatos, erros_de, q.get('causas'), q.get('estações_do_autor'), leitura.get('postos_da_ANA_do_INMET'),
+                                         leitura['séries'])                                                  # nº 496, item (6)
             for var in dict.fromkeys(t['variável'] for t in r['quadro_final'].get('trocas') or ()):       # CT-1: com o método de cada pixel da grade final
                 minhas = [t for t in r['quadro_final']['trocas'] if t['variável'] == var]
                 cv = None if cov is None else cov.get(var, {})

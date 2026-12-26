@@ -180,6 +180,9 @@ def reprovados(leitura, fase, coordenadas, regras, pelas_camadas=None):
         out.append(_linha(x['rede'], x['estação'], x['variável'], 'duplicatas', 'duplicata', f"repete {x['marcado_por']}",
                           _iso(x['data_inicial']), _iso(x['data_final']),
                           0 if s is None else len(_com_valor(s, x['data_inicial'], x['data_final']))))
+    for x in et.get('cópias', {}).get('séries_retiradas', []):         # [26/12/2026, nº 496] cópias a mais de 1 km (copias_d39.py)
+        out.append(_linha(x['rede'], x['estação'], x['variável'], 'cópias', 'duplicata',
+                          f"repete {x['marcado_por']} a mais de 1 km (nº 496)", _iso(x['data_inicial']), _iso(x['data_final']), int(x['dias'])))
     for x in et.get('horas_do_dia', []):
         for ini, fim, n in _faixas(x['dias']):
             out.append(_linha(x['rede'], x['estação'], x['variável'], 'janela do dia', 'horas do dia',
