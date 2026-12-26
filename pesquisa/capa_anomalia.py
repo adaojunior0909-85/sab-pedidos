@@ -268,7 +268,7 @@ def main():
               'faixas': CF.para_json([f'{m}_{v}' for m in ('valor', 'dif') for v in ('precipitacao', 'tmax', 'tmin')]),
               'enso': {'roni': RONI[max(RONI)], 'ano': max(RONI)[0], 'mes': max(RONI)[1],
                        'classe': classe_enso(RONI[max(RONI)]), 'fonte': FONTE_RONI.get(max(RONI), 'estimativa')},
-              'aviso': 'Os dias de 2026 vêm do ERA5-Land calibrado e ainda não têm as correções V1.8; a previsão '
+              'aviso': 'Os dias de 2026 vêm do ERA5-Land calibrado, na versão V1.9 do SAB; a previsão '
                        '(GFS) erra mais que o histórico.', 'janelas': {}}
     # [03/12/2026, auditoria da capa, pedido do responsável; só a apresentação] (a) o último RONI oficial do CPC, além do
     # último da série (que pode ser a estimativa OISST); (b) a normal anual 1961–2025 por região (mapa da aba Normal,
