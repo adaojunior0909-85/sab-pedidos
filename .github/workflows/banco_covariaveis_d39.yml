@@ -41,7 +41,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
-      max-parallel: 10                                 # o Earth Engine limita os pedidos ao mesmo tempo, e o motor diário usa o mesmo projeto
+      max-parallel: 1                                  # [26/12/2026] um pedido por vez (regra do responsável de 04/12); o motor diário usa o mesmo projeto
       matrix:
         bloco: ${{ fromJson(needs.confere.outputs.blocos) }}
     steps:
