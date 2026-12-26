@@ -1960,3 +1960,20 @@ Escolha do responsável: o toque dele, em 25/12/2026, 20:22:07 UTC (17h22 de Bra
 5. **Regra 5:** a escolha foi feita só pelo tempo das etapas. Nenhuma contagem nem decisão das camadas foi vista: a ida do nº 448 parou antes do NORMAIS_CONTAGEM.csv.
 
 Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 26/12/2026 (nº 480): o que sai da máquina na validação cruzada (P7)
+
+**Autorização do responsável** (26/12/2026, 11:39:13 UTC, 08h39 de Brasília, no chat do projeto): "Não está clicavel pois está bloqueado então faça o recomendado". Respondia à explicação da pergunta "o que uma máquina pode entregar para a outra, protegido por senha", cuja recomendada era "Só os erros por estação" ("sai apenas o resultado da prova. Os dados das estações não saem."). O cartão da mesma pergunta, que ele não conseguia tocar, dizia: "Séries não saem. Reabre, só nisso, sua regra. Usa a senha das camadas. Cada parte relê tudo. Registro no GitHub, só texto."
+
+1. **Passam a poder sair da máquina**, além dos CSV de resumo, das covariáveis nas estações e do resultado cifrado do teste das camadas (nº 469): os pedaços da validação cruzada e a marca dos dados. Os pedaços levam, por estação, as medidas de erro usadas para escolher os candidatos e, na validação de fora, o erro de cada dia, com o cadastro das estações.
+2. **Só cifrados**, com a senha do segredo SENHA_CAMADAS (AES-256, como no nº 469), como artefato do GitHub, por 90 dias, para os trabalhos seguintes da mesma validação. Sem a cifra, nada disso sai. A cifra dos pedaços entra no arquivo da fila da validação cruzada, ainda por escrever.
+3. **As séries das estações continuam sem sair**, inclusive os dados prontos (P1 a P6). Cada trabalho refaz a leitura e o controle de qualidade.
+4. **O que muda no texto anterior:** o item 7 da nota das três idas (nº 389), só nisto; e a senha do nº 469 passa a cifrar também os pedaços. O nº 414 (as séries não saem) continua valendo.
+5. **Não muda:** nenhuma regra, margem, classe, semente, conta ou código; a decisão das camadas só é mostrada com o quadro final; cada ida pede um "pode" próprio. Nada roda.
+6. **Regra 5:** a validação cruzada não rodou e nenhum erro dela foi visto. A escolha é só de execução.
+7. **Continua valendo:** conferir a licença de cada fonte antes de guardar os pedaços em artefato (nº 388; ROTEIRO_FASE1_D39.md, nota "P7 em pedaços por dobra", item 7). Esta nota não dispensa isso.
+8. **Leituras declaradas (⚠, rever):** o cartão não dizia, e fica dito aqui: o erro é o de cada dia, com o cadastro; os pedaços levam também a escolha dos candidatos, as contagens, os dados da máquina e o manifesto (nome, chave e SHA-256 das partes); os 90 dias são os do nº 469. A marca dos dados é um código SHA-256 dos dados já conferidos, sem nenhum valor.
+
+⚠ Declarado: a licença de repasse das fontes não está toda conferida (`pesquisa/resultados_d39/RASCUNHO_LICENCAS.md`); com os erros de todas as estações, quem tivesse a senha talvez pudesse deduzir parte dos valores medidos (não testado).
+
+Nada aqui é o "pode gravar" do V2.
