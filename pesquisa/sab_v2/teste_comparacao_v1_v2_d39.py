@@ -132,6 +132,32 @@ def um(L, **k):
     return q[0]
 
 
+def t_limites_da_montagem():
+    """[26/12/2026, decisão 3 dele, nº 491] A comparação conta como fora dos limites o mesmo que a conferência da montagem do V2."""
+    import montagem_v2 as M
+    datas, v1, v2 = mes(1961, 1)
+    v1 = {b: x.copy() for b, x in v1.items()}
+    v2['tasmax'][0, 0] = 55.0                                           # passava pelos limites antigos (−90 a 60)
+    v2['tasmin'][1, 1] = 45.0                                           # idem (a montagem aceita até 40)
+    v2['ts'][2, 2] = -25.0
+    v2['mrros'][3, 3] = v2['pr'][3, 3] + 1.0                            # relação: escoamento superficial acima da precipitação
+    v1['tran'][4, 4] = v1['evspsbl'][4, 4] + 1.0                        # relação, no V1
+    v2['hurs'][5, 5] = 100.0 + M.TABELA['hurs']['escala'] / 4           # ruído que arredonda para dentro: passa
+    A = C.Acumulador(REG, CLI, u2_do_brdwgd_no_sul=False)
+    A.junta(datas, v1, v2)
+    L = A.linhas()
+    for rótulo, v, coluna in (('V1', v1, 'valor_v1'), ('V2', v2, 'valor_v2')):
+        achados = {}
+        for i, d in enumerate(datas.tolist()):
+            M._impossiveis({b: x[i] for b, x in v.items()}, date.fromordinal(d), achados)
+        difere = {b: (linha(L, b, 'Brasil', 'valores fora dos limites físicos')[coluna], achados.get(b, [0])[0]) for b in C.BANDAS
+                  if linha(L, b, 'Brasil', 'valores fora dos limites físicos')[coluna] != achados.get(b, [0])[0]}
+        confere(f'o mesmo que a montagem, banda a banda, no {rótulo}', not difere, difere)
+    for b in ('tasmax', 'tasmin', 'ts'):
+        confere(f'{b}: o valor plantado conta', linha(L, b, 'Brasil', 'valores fora dos limites físicos')['valor_v2'] == 1)
+    confere('o ruído de um quarto de passo não conta', linha(L, 'hurs', 'Brasil', 'valores fora dos limites físicos')['valor_v2'] == 0)
+
+
 def t_parte_b():
     L = C.parte_b('escoamento total', unidades(0.20, 0.05))
     x = um(L, período='1981–2018', métrica='|viés| %', recorte='Brasil', análise='decide')
@@ -179,7 +205,7 @@ def t_parte_b():
     erro('variável sem medida', lambda: C.parte_b('transpiração', s), 'sem medida')
 
 
-for t in (t_parte_a, t_parte_b):
+for t in (t_parte_a, t_limites_da_montagem, t_parte_b):
     try:
         t()
     except Exception as e:  # noqa: BLE001

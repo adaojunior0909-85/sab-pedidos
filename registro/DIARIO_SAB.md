@@ -933,6 +933,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | decisão | nº 488: decisão 1 dele: licenças suficientes para os pedaços cifrados da validação cruzada |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | decisão | nº 489: decisão 2 dele: o que sai da rodada final do D39 |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | decisão | nº 490: decisão 4 dele: Earth Engine só leitura na rodada final |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | nº 491: limites físicos da comparação V1 × V2 iguais aos da montagem (decisão 3 dele) |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1428,6 +1429,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 488 | 26/12/2026 14h38 | a mensagem dele de 26/12/2026, 17:38:07 UTC (14h38 de Brasília), no chat do projeto: "Decisão 1 (licenças), opção A. Decisão 2 (o que sai), opção A. Decisão 3 (limites físicos), opção A. Decisão 4 (leitura no Earth Engine), opção A. Valem os textos completos do arquivo SUAS_DECISOES. Não é o meu "pode gravar" do V2." | licenças (nº 388) suficientes para os pedaços cifrados da validação cruzada, por 90 dias | `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 489 | 26/12/2026 14h38 | a mensagem dele de 26/12/2026, 17:38:07 UTC (14h38 de Brasília), no chat do projeto: "Decisão 1 (licenças), opção A. Decisão 2 (o que sai), opção A. Decisão 3 (limites físicos), opção A. Decisão 4 (leitura no Earth Engine), opção A. Valem os textos completos do arquivo SUAS_DECISOES. Não é o meu "pode gravar" do V2." | o que sai da rodada final do D39 (tabelas resumidas abertas; o resto cifrado) | `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
 | 490 | 26/12/2026 14h38 | a mensagem dele de 26/12/2026, 17:38:07 UTC (14h38 de Brasília), no chat do projeto: "Decisão 1 (licenças), opção A. Decisão 2 (o que sai), opção A. Decisão 3 (limites físicos), opção A. Decisão 4 (leitura no Earth Engine), opção A. Valem os textos completos do arquivo SUAS_DECISOES. Não é o meu "pode gravar" do V2." | credencial do Earth Engine, só leitura, na rodada final do D39 | `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`, `registro/SAB_V2_DECISOES.md`, `registro/DIARIO_SAB.md` |
+| 491 | 26/12/2026 14h38 | a mensagem dele de 26/12/2026, 17:38:07 UTC (14h38 de Brasília), no chat do projeto: "Decisão 1 (licenças), opção A. Decisão 2 (o que sai), opção A. Decisão 3 (limites físicos), opção A. Decisão 4 (leitura no Earth Engine), opção A. Valem os textos completos do arquivo SUAS_DECISOES. Não é o meu "pode gravar" do V2." | comparação V1 × V2 com os limites físicos da montagem | `pesquisa/sab_v2/comparacao_v1_v2_d39.py`, `montagem_v2.py`, `teste_comparacao_v1_v2_d39.py`, `pesquisa/PROTOCOLO_COMPARACAO_V1_V2.md`, registro e diário |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

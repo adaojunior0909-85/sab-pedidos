@@ -25,7 +25,8 @@ Leituras declaradas (⚠, para a revisão; nenhuma muda margem, classe ou perío
     décadas;
   ⚠ parte B: não há mínimo de dados por unidade (o protocolo não fixa); o período é cortado pelo ano civil da data que quem chama
     entrega, inclusive no ano hidrológico (o protocolo não diz qual ano o rotula);
-  ⚠ limites físicos: os de LIMITES, abaixo (a evapotranspiração real negativa, orvalho, não conta: E-1);
+  ⚠ limites físicos: os da conferência da montagem (montagem_v2.fora_dos_limites), com as relações entre bandas e a folga de meio passo
+    ([26/12/2026] decisão 3 do responsável, nº 491; antes, faixas próprias, mais largas);
   ⚠ parte B: o par é o dia (mês ou ano) com os três valores; o valor da linha é a mediana do valor por unidade (como no D38); sem
     coordenada, o bloco é a própria unidade, e a linha diz quantas; o |viés| na unidade e o KGE saem ao lado, só leitura.
 """
@@ -37,6 +38,7 @@ import numpy as np
 
 import d38_fase2_comum as FC
 from decodificacao_v2 import TABELA
+from montagem_v2 import fora_dos_limites
 
 SEMENTE = 20261206                                                  # §5 (D37)
 BANDAS = tuple(TABELA)
@@ -48,9 +50,6 @@ NOMES = {'pr': 'precipitação', 'mrros': 'escoamento superficial', 'mrrob': 'es
          'sm100': 'umidade volumétrica do solo de 0 a 100 cm'}
 UNIDADES = {b: {'degC': '°C', 'mm d-1': 'mm/dia', 'm s-1': 'm/s', 'MJ m-2 d-1': 'MJ/m²/dia', 'm3 m-3': 'm³/m³'}.get(
     TABELA[b]['units'], TABELA[b]['units']) for b in BANDAS}
-LIMITES = {'pr': (0, None), 'mrros': (0, None), 'mrrob': (0, None), 'tasmax': (-90, 60), 'tasmin': (-90, 60), 'tsl': (-90, 90),
-           'ts': (-90, 90), 'hurs': (0, 100), 'u2': (0, None), 'rsds': (0, 50), 'vpd': (0, None), 'eto': (0, None),
-           'evspsbl': (None, None), 'tran': (0, None), 'sm05': (0, 1), 'sm100': (0, 1)}
 REGIOES, CLIMAS = FC.REGIOES, FC.CLIMAS
 SEM_VERDADE = ('mrros', 'mrrob', 'tran', 'sm100', 'tsl', 'ts')          # §4: só a parte A
 DECADAS = ['1961–1970', '1971–1980', '1981–1990', '1991–2000', '2001–2010', '2011–2020', '2021–2025']
@@ -96,21 +95,15 @@ class Acumulador:
         if ano.min() < 1961 or ano.max() > 2025:
             raise ValueError('a comparação é de 1961 a 2025')
         dec = np.minimum((ano - 1961) // 10, len(DECADAS) - 1)
+        # [26/12/2026, nº 491] os mesmos limites físicos da conferência da montagem, com as relações entre bandas
+        ruins = [fora_dos_limites({b: np.asarray(v[b], float) for b in BANDAS}) for v in (v1, v2)]
         for b in BANDAS:
             x, y = np.asarray(v1[b], float), np.asarray(v2[b], float)
             fx, fy = np.isfinite(x), np.isfinite(y)
             ok, um = fx & fy, fx ^ fy
             x0, y0 = np.where(ok, x, 0.0), np.where(ok, y, 0.0)
             d = y0 - x0
-            lo, hi = LIMITES[b]
-            fora = []
-            for z in (x0, y0):
-                f = np.zeros(z.shape, bool)
-                if lo is not None:
-                    f |= z < lo - 1e-6
-                if hi is not None:
-                    f |= z > hi + 1e-6
-                fora.append(f & ok)
+            fora = [ruins[k][b][0] & ok for k in (0, 1)]
             t = TABELA[b]
             meio = 32768 if t['tipo'] == 'int16' else 0
             caixas = [np.clip(np.floor((z - t['desloc']) / t['escala'] + 0.5).astype(np.int64) + meio, 0, 65535) for z in (x0, y0)]

@@ -187,10 +187,12 @@ LIMITES_FISICOS = {
 }
 
 
-def _impossiveis(campos, d, achados):
-    """Soma em `achados` {banda: [pixels-dia, menor, maior, primeiro dia]} os valores fisicamente impossíveis do dia. NaN não se confere;
-    o infinito fica para a VB-1; a folga é de meio passo da banda (ruído que arredonda para dentro do limite passa)."""
+def fora_dos_limites(campos):
+    """{banda: (bool, valores)}: True onde o valor é fisicamente impossível (LIMITES_FISICOS e as relações). NaN e infinito não se
+    conferem; a folga é de meio passo da banda (ruído que arredonda para dentro do limite passa). A comparação SAB_V1 × SAB_V2 usa esta
+    mesma conta ([26/12/2026] decisão 3 do responsável, nº 491)."""
     v = {c: np.asarray(x, np.float64) for c, x in campos.items()}
+    out = {}
     with np.errstate(invalid='ignore', over='ignore', divide='ignore'):
         quente = np.maximum(v['tasmax'], v['tasmin'])
         passo = TABELA['eto']['escala']                                        # a referência como vai ser gravada (a conta do E-1)
@@ -203,12 +205,18 @@ def _impossiveis(campos, d, achados):
                 ruim |= x > hi + folga
             if c in teto:
                 ruim |= x > teto[c] + folga
-            ruim &= np.isfinite(x)
-            if not ruim.any():
-                continue
-            a = achados.setdefault(c, [0, np.inf, -np.inf, d])
-            a[0] += int(ruim.sum())
-            a[1], a[2] = min(a[1], float(x[ruim].min())), max(a[2], float(x[ruim].max()))
+            out[c] = (ruim & np.isfinite(x), x)
+    return out
+
+
+def _impossiveis(campos, d, achados):
+    """Soma em `achados` {banda: [pixels-dia, menor, maior, primeiro dia]} os valores fisicamente impossíveis do dia."""
+    for c, (ruim, x) in fora_dos_limites(campos).items():
+        if not ruim.any():
+            continue
+        a = achados.setdefault(c, [0, np.inf, -np.inf, d])
+        a[0] += int(ruim.sum())
+        a[1], a[2] = min(a[1], float(x[ruim].min())), max(a[2], float(x[ruim].max()))
 
 
 def _texto_dos_impossiveis(achados):

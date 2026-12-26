@@ -47,3 +47,9 @@ A opção não escolhida era um "veto" no Brasil ou em uma região travar a grav
 
 ## 8. Antes de rodar
 Teste com dados inventados (diferença plantada, diferença zero, buraco de dados), revisão do decisor-sab e "pode" próprio para ler o Earth Engine.
+
+## Nota datada de 26/12/2026, 14h38 de Brasília (nº 491): quais são os limites físicos (decisão dele)
+
+Autorização: a mensagem dele de 26/12/2026, 17:38:07 UTC (14h38 de Brasília), no chat do projeto: "Decisão 1 (licenças), opção A. Decisão 2 (o que sai), opção A. Decisão 3 (limites físicos), opção A. Decisão 4 (leitura no Earth Engine), opção A. Valem os textos completos do arquivo SUAS_DECISOES. Não é o meu "pode gravar" do V2." Texto da opção: "Decisão 3, opção A. Pode usar na comparação V1 x V2 os mesmos limites físicos da montagem (montagem_v2.py), com teste antes, revisão do decisor-sab, nota no protocolo da comparação e registro, no validacoes-2. Nada roda com dado real."
+
+A contagem de "valores fora dos limites físicos" usa a mesma conta da conferência da montagem do SAB_V2 (`pesquisa/sab_v2/montagem_v2.py`, `fora_dos_limites`): as faixas de `LIMITES_FISICOS`, as relações (escoamento superficial até a precipitação do dia; evapotranspiração real até a de referência no passo gravado; transpiração até a evapotranspiração real; déficit de pressão de vapor até a pressão de saturação na maior temperatura do ar do dia) e a folga de meio passo da banda. Vale para o V1 e para o V2. Antes, a comparação tinha faixas próprias, mais largas. **Regra 5:** nenhum número do V2 foi visto e nada rodou com dado real.
