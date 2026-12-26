@@ -1,5 +1,5 @@
 # A 2026.12.7 do painel só muda o texto de 5 linhas do dicionário (textos do nº 434 e o aviso do vento no Sul), a versão
-# e o cabeçalho. Rodar (dentro da pasta montada da entrega): python3 testes/teste_06_2026_12_7.py
+# e o cabeçalho. Pedido do responsável de 26/12/2026: a versão aparece na tela com a data primeiro, "25/12/2026, versão 7". Rodar (dentro da pasta montada da entrega): python3 testes/teste_06_2026_12_7.py
 import os
 import re
 import shutil
@@ -27,13 +27,16 @@ DESC = r"(ee\.Feature\(null, \{'Variavel': '(%s)', 'Descricao': ')([^']*)(')" % 
 
 
 def neutro(src):
-    src = re.sub(r"// VERSÃO 2026\.12\.7 .*?(?=// VERSÃO 2026\.12\.4 )", '', src, flags=re.S)
-    src = re.sub(r"versao: '2026\.12\.[67]', // (\[2026\.12\.7\][^;]*; )?", "versao: 'X', // ", src)
+    src = re.sub(r"// 25/12/2026, VERSÃO 7 \(2026\.12\.7\).*?(?=// VERSÃO 2026\.12\.4 )", '', src, flags=re.S)
+    src = re.sub(r"versao: '(2026\.12\.6|25/12/2026, versão 7)', // (\[2026\.12\.7\][^;]*; )?", "versao: 'X', // ", src)
+    src = re.sub(r"painel\.add\(ui\.Label\('Versão do painel: ' \+ CFG\.versao,[^\n]*\n", '', src)
     return re.sub(DESC, r'\1<texto>\4', src)
 
 
 confere(neutro(novo) == neutro(velho), 'fora do cabeçalho, da versão e das 5 linhas do dicionário, igual à 2026.12.6')
-confere("versao: '2026.12.7'" in novo, "versão '2026.12.7'")
+confere("versao: '25/12/2026, versão 7'" in novo, 'versão com a data primeiro: 25/12/2026, versão 7')
+confere("painel.add(ui.Label('Versão do painel: ' + CFG.versao," in novo, 'a versão aparece na tela do painel')
+confere(novo.split('\n')[2].startswith('// 25/12/2026, VERSÃO 7 (2026.12.7)'), 'o cabeçalho começa pela data')
 rot = {v: d for v, d, u in sp.DICIONARIO}
 painel = {m.group(2): m.group(3) for m in re.finditer(DESC, novo)}
 for v in MUDAM:

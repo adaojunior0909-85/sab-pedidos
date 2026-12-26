@@ -1,7 +1,8 @@
 // ============================================================
 // PAINEL SAB (BRASIL / GLOBAL + PREVISÃO + ENSO)
-// VERSÃO 2026.12.7 (25/12/2026): só o texto de 5 linhas do dicionário (textos do nº 434, sem "em teste", e o aviso do
+// 25/12/2026, VERSÃO 7 (2026.12.7): só o texto de 5 linhas do dicionário (textos do nº 434, sem "em teste", e o aviso do
 // vento no Sul, BR-DWGD). Nenhum cálculo nem CSV de dados muda.
+// [26/12/2026] A versão passa a aparecer na tela do painel, com a data primeiro.
 // VERSÃO 2026.12.4 (03/12/2026, RASCUNHO para a versão coordenada da V1.8; decisão 10 do responsável, 03/12 09h42):
 //   "chuva" → "precipitação" nos rótulos, grupos e no dicionário da coluna; coluna nova Precipitacao_Efetiva_mm e a
 //   antiga Chuva_Efetiva_mm junto, com os mesmos valores, só nesta versão (igual ao sab_pedido.py 2026.12.04, para a
@@ -126,7 +127,7 @@ var estiloLimpo = [
 // MODULO 2: PARAMETROS GLOBAIS E VARIAVEIS DE ESTADO (CFG E APP)
 // ============================================================
 var CFG = {
-  versao: '2026.12.7', // [2026.12.7] textos do dicionário do nº 434 e aviso do vento no Sul; [2026.12.6] sem a coluna antiga Chuva_Efetiva_mm; sem a coluna da janela (só documentada no GitHub); textos 'precipitação'; [2026.12.4] "chuva" → "precipitação" (coluna Precipitacao_Efetiva_mm + a antiga); [2026.12.3] gráficos depois de processar; [2026.12.2] busca com botão Buscar, sem a lista suspensa; [2026.12.1] GAUL 2025 e busca de cidade; [2026.11.5] radiação abaixo de 3% de Ra sai vazia; [2026.11.4] aviso do escoamento no dicionário; [2026.11.3] envio por e-mail num clique; [2026.11.2] autoria e link oficial no topo; [2026.11.1] correção de leitura dos pixels B e da radiação dos pixels C ([2026.10.7] textos ENSO)
+  versao: '25/12/2026, versão 7', // [2026.12.7] textos do dicionário do nº 434 e aviso do vento no Sul; [2026.12.6] sem a coluna antiga Chuva_Efetiva_mm; sem a coluna da janela (só documentada no GitHub); textos 'precipitação'; [2026.12.4] "chuva" → "precipitação" (coluna Precipitacao_Efetiva_mm + a antiga); [2026.12.3] gráficos depois de processar; [2026.12.2] busca com botão Buscar, sem a lista suspensa; [2026.12.1] GAUL 2025 e busca de cidade; [2026.11.5] radiação abaixo de 3% de Ra sai vazia; [2026.11.4] aviso do escoamento no dicionário; [2026.11.3] envio por e-mail num clique; [2026.11.2] autoria e link oficial no topo; [2026.11.1] correção de leitura dos pixels B e da radiação dos pixels C ([2026.10.7] textos ENSO)
   // [2026.10.5] Envio por e-mail (validações K13 a K15): o link na hora aguenta ~100 mil linhas por arquivo; acima
   // disso, ou com arquivos demais, o painel mostra só a opção "Receber por e-mail".
   limiteLinhasLink: 100000,
@@ -600,6 +601,7 @@ var painel = ui.Panel({ style: { width: '400px', padding: '15px' } });
 painel.add(ui.Label('SAB Clima', {fontWeight: 'bold', fontSize: '20px', color: '#1d70b8'}));
 // [2026.11.2] autoria e link oficial
 painel.add(ui.Label(CFG.autoria, {fontSize: '11px', color: '#555555', margin: '0 8px 2px 8px'}));
+painel.add(ui.Label('Versão do painel: ' + CFG.versao, {fontSize: '11px', color: '#555555', margin: '0 8px 2px 8px'})); // [2026.12.7] pedido de 26/12/2026: data primeiro
 painel.add(ui.Label('🔗 Link oficial do painel', {fontSize: '11px', color: '#1d70b8', margin: '0 8px 12px 8px'}, CFG.urlApp));
 
 painel.add(ui.Label('Modo de Operação do Sistema:', {fontWeight: 'bold', color: '#b30000'}));
