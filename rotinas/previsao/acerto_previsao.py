@@ -31,8 +31,9 @@ PASTA = os.path.join(RAIZ, 'rotinas', 'resultados', 'previsao')
 FOTOS = os.path.join(PASTA, 'fotografias')
 ERROS = os.path.join(PASTA, 'erros.csv')
 CONFERIDOS = os.path.join(PASTA, 'conferidos.csv')
-VARIAVEIS = {'pr_mm': 'Chuva (mm)', 'tmax_C': 'Tmax (°C)', 'tmin_C': 'Tmin (°C)', 'RH': 'UR (%)', 'u2': 'Vento (m/s)',
-             'rs': 'Radiação (MJ/m²)', 'et_potencial': 'ETo (mm)'}
+VARIAVEIS = {'pr_mm': 'Precipitação (mm)', 'tmax_C': 'Temperatura máxima do ar (°C)', 'tmin_C': 'Temperatura mínima do ar (°C)',
+             'RH': 'Umidade relativa do ar (%)', 'u2': 'Velocidade do vento a 2 m (m/s)', 'rs': 'Radiação solar (MJ/m²)',
+             'et_potencial': 'Evapotranspiração de referência (mm)'}
 PRAZOS_RESUMO = (1, 2, 3, 5, 7, 10, 13, 15)
 MAX_DIAS_FOTO = 45
 

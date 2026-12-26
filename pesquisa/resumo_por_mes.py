@@ -89,8 +89,8 @@ def main():
         L += ['## D. Solo, folha e ET real contra satélites (2016–2021), por mês do ano', '']
         for k, g in df.groupby('variavel', sort=False):
             L += tabela(g, 'sab', 'referencia', k, unidade(k))
-    with open(os.path.join(AQUI, 'RESULTADOS_POR_MES.md'), 'w', encoding='utf-8') as f:
-        f.write('\n'.join(L) + '\n')
+    with open(os.path.join(AQUI, 'RESULTADOS_POR_MES.md'), 'w', encoding='utf-8') as arq:
+        arq.write('\n'.join(L) + '\n')
     print(f'{len(L)} linhas escritas em pesquisa/RESULTADOS_POR_MES.md')
 
 

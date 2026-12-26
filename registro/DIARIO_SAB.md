@@ -942,6 +942,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | nº 497: pontos 3 e 4 da auditoria: BRD-1 com SHA-256 por mês e aviso_fontes da ET-1 |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | nº 498: retirada das séries e anos repetidos a mais de 1 km, com as leituras fixadas |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 499: sem bucket pago; BK-G superada, E-1 em aberto |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | nº 500: pontos 7 e 8 da auditoria de 26/12 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1446,6 +1447,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 497 | 26/12/2026 17h05 | pela autorização ampliada dele (nº 495), sem novo "pode" | conferência da BRD-1 com o SHA-256 de cada mês e aviso das fontes misturadas (ET-1) | `pesquisa/sab_v2/juntar_tudo_v2.py`, `montagem_v2.py`, `gravar_v2_ee.py`, `brdwgd_d39.py`, `agua_solo_v2.py`, testes e registros |
 | 498 | 26/12/2026 18h00 | pela autorização ampliada dele (nº 495), sem novo "pode" | código das cópias a mais de 1 km no D39 | `pesquisa/sab_v2/copias_d39.py`, `teste_copias_d39.py`, `encadeamento_volume_d39.py`, `programa_fase1_d39.py`, `saidas_d39.py`, `quadro_d39.py`, testes, `PROTOCOLO_D39`, `registro/CONTINUAR_AQUI.md`, registro e diário |
 | 499 | 26/12/2026 18h00 | "Eu não quero gastar com bucket" | bucket pago fora; BK-G superada e E-1 em aberto | `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`, `registro/CONTINUAR_AQUI.md`, registro e diário |
+| 500 | 26/12/2026 18h05 | pela autorização ampliada dele (nº 495), sem novo "pode" | nomes do dicionário no acerto da previsão; variável repetida no resumo por mês | `rotinas/previsao/acerto_previsao.py`, `pesquisa/resumo_por_mes.py`, registro e diário |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
