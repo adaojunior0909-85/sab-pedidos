@@ -66,7 +66,7 @@ IDAS = {'cadastro': 'cadastro', 'camadas': 'camadas prontas', 'normais': 'normai
 CAMPOS = ('ida', 'pode', 'codigo_sha256', 'srtm', 'marcas', 'continua_da_rodada')
 CAMPOS_A_MAIS = ('camadas_da_rodada',)                                     # [25/12/2026] o pedido antigo, sem ele, continua valendo
 RESUMO = 'RESUMO_RODADA.json'
-CAMADAS = 'CAMADAS.json'                                                   # dentro do pacote cifrado: o código que fez o teste
+CAMADAS = 'CAMADAS.json'                                                   # dentro do pacote cifrado: o SHA-256 do código que faz a conta
 SEM_TERMINAR = 'a rodada parou sem terminar esta etapa; o motivo, se houver, está no LOG'
 SEM_TEMPO = 'o tempo acabou (ou a máquina mandou parar) antes do fim da rodada'
 RESUMOS = ('CADASTRO_PRECIPITACAO.csv', CL.LISTA_FORA, 'NORMAIS_CONTAGEM.csv', 'DIAS_SEM_STATUS_ANA.csv', PG.SEM_DADO,
@@ -350,7 +350,7 @@ def _linha_das_camadas(pasta):
 
 
 def guarda_camadas(pasta, destino):
-    """[25/12/2026] Copia para `destino` só a parte 'camadas', com o manifesto dela e o código que a fez. Quem chama (o workflow) cifra antes de sair
+    """[25/12/2026] Copia para `destino` só a parte 'camadas', com o manifesto dela e o SHA-256 do código que faz a conta. Quem chama (o workflow) cifra antes de sair
     da máquina: a decisão das camadas só é mostrada ao responsável com o quadro final."""
     x = _linha_das_camadas(pasta)
     os.makedirs(os.path.join(destino, 'partes'), exist_ok=True)
@@ -360,7 +360,7 @@ def guarda_camadas(pasta, destino):
         w.writeheader()
         w.writerow(x)
     with open(os.path.join(destino, CAMADAS), 'w', encoding='utf-8') as f:
-        json.dump({'codigo_sha256': PG.codigo_sha()}, f)
+        json.dump({'conta_sha256': PG.conta_sha()}, f)
 
 
 def confere_camadas(pasta):
@@ -371,9 +371,9 @@ def confere_camadas(pasta):
         raise ValueError('o pacote das camadas tem outras partes além da decisão')
     _linha_das_camadas(pasta)
     with open(os.path.join(pasta, CAMADAS), encoding='utf-8') as f:
-        fez = json.load(f)['codigo_sha256']
-    if fez != PG.codigo_sha():
-        raise ValueError(f'o teste das camadas foi feito com outro código ({fez}; aqui {PG.codigo_sha()})')
+        fez = json.load(f).get('conta_sha256')
+    if fez != PG.conta_sha():
+        raise ValueError(f'o teste das camadas foi feito com outro código ({fez}; aqui {PG.conta_sha()})')
 
 
 def principal(args):

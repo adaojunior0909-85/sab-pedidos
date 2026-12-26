@@ -65,6 +65,7 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
   ⚠ a P1-P6 é uma parte só: se cair no meio dela, é refeita inteira.
 Só a biblioteca padrão, numpy e os módulos do D39. Sem rede por si; o Earth Engine só entra pela fonte dada (só leitura). Grava só na pasta dada.
 """
+import ast
 import csv
 import fnmatch
 import hashlib
@@ -140,13 +141,45 @@ def arquivos_do_codigo():
     return out
 
 
-def codigo_sha():
-    """SHA-256 dos módulos do D39 (sem os testes)."""
+# [26/12/2026] o que o programa só usa depois de terminar a P7: não entra na chave das partes até a P7
+DEPOIS_DA_P7 = ('quadro_d39.py', 'grade_meses_d39.py', 'brdwgd_d39.py', 'individual_d39.py', 'series_curtas_d39.py', 'comparacao_sb1_d39.py',
+                'mascara_d39.py', 'metricas_autor_d39.py')
+
+
+def arquivos_da_conta():
+    """{nome: caminho} do que faz a conta até a P7: este programa e tudo o que ele importa, menos o que só serve depois (DEPOIS_DA_P7)."""
+    todos, visto, fila = arquivos_do_codigo(), {}, ['programa_fase1_d39.py']
+    while fila:
+        n = fila.pop()
+        if n in visto or n in DEPOIS_DA_P7 or n not in todos:
+            continue
+        visto[n] = todos[n]
+        with open(todos[n], encoding='utf-8') as f:
+            arvore = ast.parse(f.read())
+        for x in ast.walk(arvore):
+            if isinstance(x, ast.Import):
+                fila += [a.name + '.py' for a in x.names]
+            elif isinstance(x, ast.ImportFrom) and x.module:
+                fila.append(x.module + '.py')
+    return visto
+
+
+def _sha_de(arquivos):
     h = hashlib.sha256()
-    for n, caminho in sorted(arquivos_do_codigo().items()):
+    for n, caminho in sorted(arquivos.items()):
         with open(caminho, 'rb') as f:
             h.update(n.encode() + b'\0' + f.read() + b'\0')
     return h.hexdigest()
+
+
+def codigo_sha():
+    """SHA-256 dos módulos do D39 (sem os testes): o que o pedido de uma ida tem de trazer."""
+    return _sha_de(arquivos_do_codigo())
+
+
+def conta_sha():
+    """SHA-256 só do que faz a conta até a P7: o que decide se uma parte já gravada até ali continua valendo."""
+    return _sha_de(arquivos_da_conta())
 
 
 MARCA_DOS_DADOS = 'P1-P6 impressão'     # [26/12/2026] a marca dos dados depois do controle de qualidade, que viaja com as partes
@@ -177,11 +210,21 @@ def _canon(x, h):
         h.update(f'{type(x).__name__}:{x!r};'.encode())
 
 
-def chave(*partes):
-    h = hashlib.sha256(codigo_sha().encode())
+def _chave(sha, partes):
+    h = hashlib.sha256(sha.encode())
     for x in partes:
         _canon(x, h)
     return h.hexdigest()
+
+
+def chave(*partes):
+    """A chave de uma parte: muda com qualquer código do D39."""
+    return _chave(codigo_sha(), partes)
+
+
+def chave_da_conta(*partes):
+    """A chave de uma parte até a P7: só muda com o código que faz a conta dela (conta_sha)."""
+    return _chave(conta_sha(), partes)
 
 
 def _sha(caminho):
@@ -334,7 +377,7 @@ def p0(lista, raiz, regras_leitura, regras, pasta, partes_bdmep=26, partes_autom
     for nome, linhas in trabalhos or [('P0 leitura outras 1', [])]:
         sem_pasta = [dict(l, arquivo=os.path.basename(os.path.dirname(l['arquivo'])) + '/' + os.path.basename(l['arquivo']))
                      if os.path.isabs(l['arquivo']) else l for l in linhas]
-        k = chave('P0', sem_pasta, regras_leitura, regras, repetidas)
+        k = chave_da_conta('P0', sem_pasta, regras_leitura, regras, repetidas)
         partes.append(parte(pasta, nome, k, lambda linhas=linhas: LV._le_parte(
             (linhas, raiz, regras_leitura, regras, 'parar', repetidas))))
     out = LV.juntar(partes, regras, regras_leitura)
@@ -362,7 +405,7 @@ FORA_DAS_ENTRADAS = ('camadas', 'camada_da_estação', 'covariaveis_estacao', 'c
 def _marca_dos_dados(pasta, k1, fase):
     """Guarda a marca dos dados (pedacos_d39.impressao) numa parte pequena, que viaja com os pedaços: junta_manifestos recusa duas diferentes com a
     mesma chave. None se confere; senão, o motivo de parar."""
-    valor, k = PD.impressao(fase), chave(MARCA_DOS_DADOS, k1)
+    valor, k = PD.impressao(fase), chave_da_conta(MARCA_DOS_DADOS, k1)
     linha = _ultima(pasta, MARCA_DOS_DADOS)
     if linha is not None and linha['chave'] == k and _conferido(pasta, linha):
         if carrega(pasta, MARCA_DOS_DADOS) != valor:
@@ -469,7 +512,7 @@ def _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por
     if extras.get('camadas_prontas'):                               # [25/12/2026] veio de uma ida anterior: não refaz calado
         def roda():                                                                 # noqa: F811
             return _Parada(CAMADAS_QUE_NAO_SERVEM)
-    return parte(pasta, 'camadas', chave('camadas', entradas, regras, camada, clima), roda)
+    return parte(pasta, 'camadas', chave_da_conta('camadas', entradas, regras, camada, clima), roda)
 
 
 def _camadas(leitura, extras, regras_teste=None):
@@ -663,7 +706,7 @@ def _pedacos(pasta, nome, chave_):
         m = molde.fullmatch(x['parte'])
         if m:
             k, n = int(m[1]), int(m[2])
-            if x['chave'] == chave(chave_, k, n):
+            if x['chave'] == chave_da_conta(chave_, k, n):
                 por_n.setdefault(n, set()).add(k)
             else:
                 outros += 1
@@ -686,7 +729,7 @@ def _em_pedacos(pasta, nome, chave_, grupo, inteira, pedaco=None, junta=None):
             raise ValueError(f'{nome}: esta parte não se divide em pedaços')
         k, n = _PARCELA['k'], _PARCELA['n']
         ests = PD.pedaco(grupo, k, n)
-        parte(pasta, _nome_da_parcela(_PARCELA), chave(chave_, k, n), lambda: PD.feito(k, n, ests, pedaco(set(ests))))
+        parte(pasta, _nome_da_parcela(_PARCELA), chave_da_conta(chave_, k, n), lambda: PD.feito(k, n, ests, pedaco(set(ests))))
         raise _Feita(_nome_da_parcela(_PARCELA))
     linha = _ultima(pasta, nome)
     pronta = linha is not None and linha['chave'] == chave_ and _conferido(pasta, linha)
@@ -898,7 +941,7 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
         return out
     with TE.etapa('P1-P6'):
         TE.passo('conferência das entradas')
-        k1 = chave('P1-P6', entradas, regras, pelas_camadas)
+        k1 = chave_da_conta('P1-P6', entradas, regras, pelas_camadas)
         fase = parte(pasta, 'P1-P6', k1, p1_p6)
         if isinstance(fase, _Parada):
             TE.parou()
@@ -970,10 +1013,10 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
                     usados = _escolhas_para_a_anomalia(var, meus, saídas_blocos)
                     params = AN.parametros(fase['etapas']['dobras'], var, **usados)
                 usa_cov = cv if c['método'] in ('krigagem', 'anomalia') else None
-                k7 = chave('P7', k1, c, MODOS, usa_cov, *([params] if params else []))
+                k7 = chave_da_conta('P7', k1, c, MODOS, usa_cov, *([params] if params else []))
                 escolha = None
                 if c['método'] in ESCOLHA_À_PARTE and len(c['candidatos']) > 1:              # [23/12/2026] a escolha não usa o modo: uma vez só
-                    escolha = _em_pedacos(pasta, f'P7 {var} {c["nome"]} escolha', chave(k7, 'escolha'), grupo,
+                    escolha = _em_pedacos(pasta, f'P7 {var} {c["nome"]} escolha', chave_da_conta(k7, 'escolha'), grupo,
                                           lambda: _p7(fase, c, regras, usa_cov, params, 'blocos', processos, so_dentro=True),
                                           lambda ests: _p7(fase, c, regras, usa_cov, params, 'blocos', processos, so_dentro=True, alvos=ests),
                                           lambda ps: PD.junta_escolha(ps, grupo, len(c['candidatos'])))
@@ -987,8 +1030,8 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
                     def p7(ests=None, modo=modo):
                         mais = {k: v for k, v in (('escolha', escolha), ('alvos', ests)) if v is not None}
                         return _p7(fase, c, regras, usa_cov, params, modo, processos, **mais)
-                    partes_p7[(var, c['nome'], modo)] = (nome, chave(k7, modo))
-                    saida = _em_pedacos(pasta, nome, chave(k7, modo), grupo, p7, *((p7, lambda ps: PD.junta_de_fora(ps, grupo, escolha))
+                    partes_p7[(var, c['nome'], modo)] = (nome, chave_da_conta(k7, modo))
+                    saida = _em_pedacos(pasta, nome, chave_da_conta(k7, modo), grupo, p7, *((p7, lambda ps: PD.junta_de_fora(ps, grupo, escolha))
                                                                                     if c['método'] in ESCOLHA_À_PARTE else ()))
                     contagens.append(_conta_p7(fase, var, c['nome'], modo, saida))
                     if modo == 'blocos':

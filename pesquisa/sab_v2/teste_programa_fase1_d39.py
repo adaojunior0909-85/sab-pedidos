@@ -99,12 +99,12 @@ def t_p0():
         confere('P0: saída com SHA-256 errado é refeita', len(manifesto(pasta)) == n + 1
                 and manifesto(pasta)[-1]['parte'] == alvo['parte'], manifesto(pasta)[n:])
         # mudou o código: tudo refeito
-        real_cod = PG.codigo_sha
-        PG.codigo_sha = lambda: 'outro código'
+        real_cod = PG.conta_sha
+        PG.conta_sha = lambda: 'outro código'
         try:
             PG.p0(lista, raiz, rl, T.REGRAS, pasta, partes_bdmep=3, partes_automáticas=2)
         finally:
-            PG.codigo_sha = real_cod
+            PG.conta_sha = real_cod
         confere('P0: código diferente refaz as partes', len(manifesto(pasta)) >= n + 1 + len(deriv), len(manifesto(pasta)) - n)
         # arquivo original mudado: para
         with open(os.path.join(raiz, lista[0]['arquivo']), 'ab') as f:

@@ -139,3 +139,7 @@ Cada ida, a célula do Colab e a leitura no Earth Engine pedem "pode" próprio. 
 ## Nota datada de 26/12/2026: não mudar o que entra na chave do banco das covariáveis (nº 478)
 
 Enquanto o banco das covariáveis for usado, não mudar `leitor_covariaveis_d39.py`, `pontos_d39.py` nem `compacto_d39.py`, nem os pontos (cadastros), a data final ou o raio: a chave do banco inclui o SHA desses módulos e esses valores (`banco_covariaveis_d39.py`, `chave_do_ano`), e a leitura (cerca de 22 h) teria de ser refeita. O arquivo cifrado das camadas (rodada 51845092509) já não serve com o código de hoje (nº 474). Recomendação: juntar o código que falta antes da próxima ida, para refazer o teste das camadas uma vez só. Nenhuma regra, número ou código muda com esta nota.
+
+## Nota datada de 26/12/2026: até a P7, "o mesmo commit" passa a ser "o mesmo código da conta" (nº 485)
+
+Autorização: a mensagem dele de 26/12/2026, 14:58:30 UTC (11h58 de Brasília), no chat do projeto (texto no registro/SAB_V2_DECISOES.md, nº 485). Muda, só nisto, a regra comum da seção 4: nas partes até a P7, o que está no manifesto com o SHA-256 certo é pulado quando o código que faz a conta é o mesmo (o `programa_fase1_d39.py` e o que ele importa, menos o que só é usado depois da P7). Da P8 em diante vale o código inteiro, como antes. Entradas e regras diferentes continuam refazendo as partes. O detalhe está na nota de mesma data no PROTOCOLO_D39. Nada roda. Nada aqui é o "pode gravar" do V2.

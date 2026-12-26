@@ -268,8 +268,13 @@ def t_camadas():
         confere('camadas: o pacote certo passa', not erro(RO.confere_camadas, aberto), erro(RO.confere_camadas, aberto))
         confere('camadas: sem o pacote, para', 'não chegou' in erro(RO.confere_camadas, None) and 'não chegou' in erro(RO.confere_camadas, pasta))
         with open(os.path.join(aberto, RO.CAMADAS), 'w', encoding='utf-8') as f:
-            json.dump({'codigo_sha256': 'b' * 64}, f)
+            json.dump({'conta_sha256': 'b' * 64}, f)
         confere('camadas: feito com outro código, para antes da leitura', 'outro código' in erro(RO.confere_camadas, aberto))
+        with open(os.path.join(aberto, RO.CAMADAS), 'w', encoding='utf-8') as f:            # pacote do formato antigo
+            json.dump({'codigo_sha256': PG.conta_sha()}, f)
+        confere('camadas: pacote sem o campo conta_sha256 não serve', 'outro código' in erro(RO.confere_camadas, aberto))
+        with open(os.path.join(solto, RO.CAMADAS), encoding='utf-8') as f:
+            confere('camadas: o pacote leva o SHA do código que faz a conta, no campo conta_sha256', json.load(f) == {'conta_sha256': PG.conta_sha()})
         shutil.copyfile(os.path.join(solto, RO.CAMADAS), os.path.join(aberto, RO.CAMADAS))
         open(os.path.join(aberto, 'partes', 'camadas.pkl'), 'wb').write(b'mexido')
         confere('camadas: arquivo mexido, para', 'SHA-256' in erro(RO.confere_camadas, aberto))

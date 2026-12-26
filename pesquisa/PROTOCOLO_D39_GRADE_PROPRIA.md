@@ -1989,3 +1989,16 @@ Autorização: a mensagem dele de 26/12/2026, 14:36:57 UTC (11h36 de Brasília),
 5. ⚠ Declarado: esta nota não garante que o resto que sai não dê pista nenhuma. Antes de qualquer próxima ida que publique resumos, conferir se o que ela publica revela a decisão (não conferido).
 
 Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 26/12/2026: uma parte até a P7 só é refeita quando muda o código que faz a conta dela (nº 485)
+
+Autorização: a mensagem dele de 26/12/2026, 14:58:30 UTC (11h58 de Brasília), no chat do projeto (texto inteiro no registro/SAB_V2_DECISOES.md, nº 485). Só muda a execução.
+
+1. **O que decide se uma parte gravada até a P7 continua valendo** (leitura, teste das camadas, P1 a P6, marca dos dados, escolha e erro de fora da P7 e os pedaços dela) passa a ser o SHA-256 do código que faz a conta: o `programa_fase1_d39.py` e tudo o que ele importa, direta ou indiretamente, entre os módulos que o SHA do código inteiro já cobre, menos o que só é usado depois da P7 (`quadro_d39`, `grade_meses_d39`, `brdwgd_d39`, `individual_d39`, `series_curtas_d39`, `comparacao_sb1_d39`, `mascara_d39`, `metricas_autor_d39` e o que só eles importam). Os dados e as regras continuam entrando na chave como antes.
+2. **O pacote das camadas** (nº 469) leva esse SHA no campo `conta_sha256` do `CAMADAS.json`.
+3. **Muda, só nisto,** o item 2 da nota do nº 469 (a palavra "o código") e a regra comum do `ROTEIRO_FASE1_D39.md` ("o mesmo commit").
+4. **Não muda:** o pedido de cada ida continua exigindo o SHA-256 do código inteiro; as partes da P8 em diante continuam refeitas com qualquer mudança de código; nenhuma regra, margem, classe, semente ou conta.
+5. ⚠ Mudar o `programa_fase1_d39.py`, o `rodada_fase1_d39.py` (o banco das covariáveis o importa), o `decidir_volume_d39.py` ou outro módulo da conta continua refazendo todas as partes até a P7 (o banco das covariáveis tem chave própria, nº 478). Por isso o código que ainda falta da rodada final, se entrar depois da ida "camadas", tem de ficar em arquivo novo e sem que nenhum módulo da conta o importe.
+6. **Regra 5:** a validação cruzada não rodou e nenhum erro dela foi visto.
+
+Nada roda. Nada aqui é o "pode gravar" do V2.
