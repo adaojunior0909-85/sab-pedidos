@@ -950,6 +950,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | ida | nº 505: validação cruzada (P7) do D39 disparada, 245 trabalhos em quatro ondas |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | ida | nº 506: contagem dos dias das estações ANA telemétricas guardadas |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | conserto | nº 507: banco das covariáveis desde 1950, depois da falha da validação cruzada |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 508: rotina diária da base nova na lista única do que falta |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1462,6 +1463,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 505 | 27/12/2026 03h23 | "disparar a validação cruzada" (na autorização ampliada de 26/12/2026, 19:57:03 UTC, nº 495) | validação cruzada (P7) do D39 disparada: 245 trabalhos em quatro ondas, 2 a 3 dias; sai só cifrado | pesquisa/fase1_d39/PEDIDO_CV.json, CONTINUAR_AQUI, SAB_V2_DECISOES e diário |
 | 506 | 27/12/2026 07h45 | cartão: "Posso contar os dados antigos da ANA nas 64 estações guardadas?" → "Sim, contar" (27/12/2026, 10:34:55 UTC) | contagem dos dias de 2000 a 2025 das 64 estações ANA telemétricas guardadas (só contagem; nenhum erro) | pesquisa/ana_guardadas, .github/workflows/contar_ana_guardadas.yml, SAB_V2_DECISOES e diário |
 | 507 | 27/12/2026 08h27 | autorização ampliada de 26/12/2026, 19:57:03 UTC (nº 495, regra 0d) | a P7 falhou (banco começava em 1961); banco passa a começar em 1950; baixar com 3 tentativas; limite da P7 em 348 min; nada disparado neste commit | banco_covariaveis_d39.py, teste novo, fila_p7_onda.yml, fase1_d39.yml, PROTOCOLO_D39, CONTINUAR_AQUI, SAB_V2_DECISOES e diário |
+| 508 | 27/12/2026 08h34 | pedido dele de 27/12/2026, 05:22:56 UTC: "Deixe o repositório todo atualizado, isso sinalizado para não esquecermos" | rotina diária da base nova posta na lista única, com destaque e prazo | CONTINUAR_AQUI, SAB_V2_DECISOES e diário |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
