@@ -9,7 +9,7 @@
 
 | # | O quê | De quem |
 |---|---|---|
-| 1 | Validação cruzada (P7), em trabalhos separados no GitHub: conferir o tempo de cada trabalho, pedido, revisão e disparo | o Claude (nº 495) |
+| 1 | Validação cruzada (P7): **disparada em 27/12/2026 (nº 505)**, 245 trabalhos em quatro ondas no GitHub, de 2 a 3 dias. Se um trabalho falhar, corrigir a causa e repetir uma vez. Até a rodada final terminar, não mudar módulos da conta | o Claude (nº 495) |
 | 2 | Código antes da rodada final: limite físico do déficit de pressão de vapor na montagem (ponto 1 da auditoria de 26/12) e revisão dos outros limites da montagem marcados "recomendação" (nº 464), os dois antes de ver qualquer resultado e valendo também na comparação SAB_V1 × SAB_V2 (nº 491); pedido, arquivo da fila e saída da rodada final (nº 489, 490 e 493); listas das cópias no quadro final (nº 498, item 6); grade em partes na fila. ⚠ Entra sem mudar nenhum módulo da conta até a P7; senão, refaz as camadas e a validação cruzada (nº 485). Definir "mês copiado" antes de o quadro rodar (nº 498). Medir tempo e memória | o Claude (nº 495) |
 | 3 | Rodada final: decisão das camadas, quadro final e grade diária, com a prova nas estações guardadas; inclui ler no Earth Engine, só leitura, a altitude e as covariáveis dos pixels e o BR-DWGD (nº 490) | o Claude dispara; ele vê o resultado |
 | 4 | Aprovar a fase 1 pelo quadro final | **ele** |
