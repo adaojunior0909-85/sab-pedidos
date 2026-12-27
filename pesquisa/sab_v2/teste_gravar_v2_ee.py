@@ -257,6 +257,9 @@ def campos(bandas):
             base = RNG.integers(round(lo / t['escala']), round(hi / t['escala']), FORMA).astype('f8') * t['escala']
             base[RNG.random(FORMA) < 0.3] = np.nan
             out[c] = base
+        if 'vpd' in out:                                              # [27/12/2026] a montagem confere: o da FAO-56 com as outras três
+            es = [0.6108 * np.exp(17.27 * out[c] / (out[c] + 237.3)) for c in ('tasmax', 'tasmin')]
+            out['vpd'] = sum(es) / 2 * (1 - out['hurs'] / 100)
         return out
     return f
 
@@ -265,7 +268,7 @@ try:
     pend = f'{TMP}/PONTOS_PENDENTES_1961.csv'
     open(pend, 'w').write('curto,latitude,longitude\n')
     img = montar_mes(1961, 2, campos(BANDAS_GRADE), campos(BANDAS_ERA5), lambda d: 'definitiva', 'V2.0', pend, FORMA, u2_do_brdwgd_no_sul=False, fontes_misturadas=False, mascara=np.ones(FORMA, bool), caminho_contagens=f'{TMP}/c.csv',
-                     propria=lambda _d: {v: np.ones(FORMA, bool) for v in ('tasmax', 'tasmin')}, contagens={})    # valores sorteados
+                     propria=lambda _d: {v: np.ones(FORMA, bool) for v in ('tasmax', 'tasmin', 'hurs', 'vpd')}, contagens={})    # valores sorteados
     balde = {}
 
     def enviar(local, objeto):
