@@ -1,31 +1,15 @@
 {
- "pode": "a mensagem dele de 26/12/2026, 04:45:54 UTC (01h45 de Brasília): \"Manda tudo de uma vez, nem que as outras coisas entrem na fila no mesmo momento, atrasar um pouco não dá nada, o que importa é fazermos os processos e finalizar logo esse v2\". É exceção dele, só para esta rodada, à regra de um pedido por vez (04/12)",
- "codigo_sha256": "9b50c2ebcab56b7200f2bfd6d4b7aa0a2bdb3b0ef085ad397439befd3ccc3382",
+ "pode": "A mensagem dele de 26/12/2026, 19:57:03 UTC (16h57 de Brasília), no chat do projeto (autorização ampliada, nº 495, regra 0d): \"Autorização permanente do SAB V2, ampliada, até eu cancelar. Siga sempre a opção recomendada, sem me perguntar, também quando mudar regra ou conta, desde que passe pelo decisor-sab sem ❌ e fique registrado com data e motivo. Inclui agora: o código das séries repetidas (opção A e \"Sim\" da AI-1), refazer a ida \"camadas\", disparar a validação cruzada, a grade em partes, a comparação V1 x V2, os 9 pontos da auditoria e o código que falta. Toda ida só parte com testes verdes. Se uma ida falhar, corrija a causa e repita uma vez; se falhar de novo, pare e me avise. Escolhas de método são feitas antes de ver os resultados e seguem o protocolo. Continuam só comigo: o \"pode gravar\" do V2, gravar no Earth Engine, mexer na main, apagar qualquer coisa, gastar dinheiro e deixar sair da máquina algo além do que já decidi. Registre no CLAUDE.md e no SAB_V2_DECISOES e me mande um resumo do que foi escolhido por mim.\" [nº 512: repetição da causa da falha do nº 505, corrigida no nº 507: o banco lê 1950 a 1960.]",
+ "codigo_sha256": "270585b76d813a2b8af2bff1bd4d0f7250c12db4ddb08226e59593d43d964dbe",
  "blocos": [
   [
-   2013,
-   2024
+   1956,
+   1960
   ],
   [
-   2001,
-   2012
-  ],
-  [
-   1989,
-   2000
-  ],
-  [
-   1977,
-   1988
-  ],
-  [
-   1965,
-   1976
-  ],
-  [
-   1961,
-   1964
+   1950,
+   1955
   ]
  ],
- "continua_da_rodada": "51894988724"
+ "continua_da_rodada": "51898703980"
 }
