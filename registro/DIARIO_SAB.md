@@ -965,6 +965,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | conserto | nº 519: variograma da krigagem só com as estações da variável, com a mesma saída |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código novo | nº 520: código da rotina diária do SAB_V2, desligado, com teste e estudo |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | conserto | nº 521: menos memória na anomalia e no gradiente, com a mesma saída |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | pedido e registro | nº 522: ida camadas refeita com o código dos nº 518, 519 e 521. Hashes: 517 09b79835, 518 02cd064b, 519 50092c42, 520 5ff799f3, 521 dc8d012c |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1491,6 +1492,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 519 | 27/12/2026 16h04 | autorização ampliada (nº 495, regra 0d) e "Então confira tudo de forma bem detalhada" (27/12/2026, 18:03:15 UTC) | os pares sem valor, que somavam zero, não são mais percorridos | krigagem_d39.py, teste_krigagem_volume_d39.py, PROTOCOLO_D39, SAB_V2_DECISOES e diário |
 | 520 | 27/12/2026 17h02 | autorização ampliada (nº 495, regra 0d) e o nº 508 | a parte do Claude na rotina diária do SAB_V2 está escrita e testada com dados inventados; nada ligado | rotinas/diaria_v2/ (7 arquivos), registro/rascunhos_rotina_v2/ESTUDO.md, CONTINUAR_AQUI, SAB_V2_DECISOES, PASSAGEM e diário |
 | 521 | 27/12/2026 17h20 | autorização ampliada (nº 495, regra 0d) e "Então confira tudo de forma bem detalhada" (27/12/2026, 18:03:15 UTC) | a anomalia da precipitação cabe na memória no tamanho real, com valores inventados | anomalia_d39.py, gradiente_d39.py, teste_krigagem_volume_d39.py, PROTOCOLO_D39, SAB_V2_DECISOES, PASSAGEM e diário |
+| 522 | 27/12/2026 18h16 | autorização ampliada (nº 495, regra 0d) | ida "camadas" disparada de novo | PEDIDO.json, SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
