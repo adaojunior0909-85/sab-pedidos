@@ -949,6 +949,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 504: lista única do que falta refeita no topo do CONTINUAR_AQUI, com o "não esquecer" (só texto) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | ida | nº 505: validação cruzada (P7) do D39 disparada, 245 trabalhos em quatro ondas |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | ida | nº 506: contagem dos dias das estações ANA telemétricas guardadas |
+| 2cd8ede9 | 27/12/2026 07h46 | conserto do teste [linha incluída no nº 517] | nº 506: a 1ª rodada (52096899707, 07h46, commit 7ba03bf8) parou no teste, por ordem errada na lista esperada, sem contar nenhum dado; consertado aqui, a 2ª (52097008286) terminou bem |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | conserto | nº 507: banco das covariáveis desde 1950, depois da falha da validação cruzada |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 508: rotina diária da base nova na lista única do que falta |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 509: escolha dele sobre queda por rede na validação cruzada |
@@ -959,6 +960,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | nº 514: na ida covariáveis só o resumo da rodada sai aberto |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 515: atualizar o GitHub a cada processo terminado; ida camadas terminou bem; código da rodada final num ramo de rascunho |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | pedido e registro | nº 516: banco de 1950 a 1960 terminou bem; dispara a ida covariáveis |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | resultado e registro | nº 517: a ida covariáveis parou no dia 01/01/2026; a conferência achou o tempo da krigagem; registros corrigidos. Hashes: 514 ba53a58b, 515 f8cf47e7, 516 ca077681 |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1477,9 +1479,10 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 511 | 27/12/2026 09h14 | autorização ampliada de 26/12/2026, 19:57:03 UTC (nº 495, regra 0d) | regra do teste a mais nas estações ANA telemétricas guardadas (só texto) | PROTOCOLO_D39, CONTINUAR_AQUI, SAB_V2_DECISOES e diário |
 | 512 | 27/12/2026 09h18 | autorização ampliada de 26/12/2026, 19:57:03 UTC (nº 495, regra 0d) | disparo do banco 1950 a 1960 e da ida camadas | PEDIDO_BANCO.json, PEDIDO.json, SAB_V2_DECISOES e diário |
 | 513 | 27/12/2026 10h35 | autorização ampliada de 26/12/2026, 19:57:03 UTC (nº 495, regra 0d) | regra de duas leituras a mais na rede guardada (só texto) | PROTOCOLO_D39, CONTINUAR_AQUI, SAB_V2_DECISOES e diário |
-| 514 | 27/12/2026 11h40 | autorização ampliada de 26/12/2026, 19:57:03 UTC (nº 495, regra 0d) | na ida "covariáveis", dos resumos só sai o RESUMO_RODADA.json | fase1_d39.yml, teste_rodada_fase1_d39.py, PROTOCOLO_D39, SAB_V2_DECISOES e diário |
+| 514 | 27/12/2026 11h52 [corrigido no nº 517: dizia 11h40] | autorização ampliada de 26/12/2026, 19:57:03 UTC (nº 495, regra 0d) | na ida "covariáveis", dos resumos só sai o RESUMO_RODADA.json | fase1_d39.yml, teste_rodada_fase1_d39.py, PROTOCOLO_D39, SAB_V2_DECISOES e diário |
 | 515 | 27/12/2026 12h23 | "Cada processo finalizado atualize o GitHub para não perdermos nada blz" (27/12/2026, 15:23:34 UTC) | registro a cada rodada ou código terminado; fim da ida camadas; ramo de rascunho com o código pronto | SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
 | 516 | 27/12/2026 12h49 | autorização ampliada (nº 495, regra 0d) e a ordem da PASSAGEM_2026-12-27 | ida "covariáveis" disparada, com o banco e as camadas novos | PEDIDO.json, SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
+| 517 | 27/12/2026 15h03 | "Então confira tudo de forma bem detalhada" (27/12/2026, 18:03:15 UTC) | conferência dos LOGs, do caminho da validação cruzada, dos registros e dos prazos; a ida "covariáveis" parou às 15h42; dois consertos antes da validação cruzada | SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
