@@ -164,7 +164,8 @@ jobs:
         if: always()
         with:
           name: resumos-${{ github.run_id }}
-          path: ${{ runner.temp }}/saida/resumos
+          # [27/12/2026, nº 514] na ida "covariáveis", só o RESUMO_RODADA.json: quatro dos outros CSV são feitos com a decisão das camadas já aplicada (nº 439 e 483)
+          path: ${{ runner.temp }}/saida/resumos${{ steps.pedido.outputs.ida == 'covariáveis' && '/RESUMO_RODADA.json' || '' }}
           retention-days: 90
           if-no-files-found: ignore
 

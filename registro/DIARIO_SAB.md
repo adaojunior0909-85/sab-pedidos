@@ -956,6 +956,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo | nº 511: regra do teste a mais nas estações ANA telemétricas guardadas |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | ida | nº 512: disparo do banco de 1950 a 1960 e da ida camadas |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo | nº 513: regra de duas leituras a mais na rede guardada |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | nº 514: na ida covariáveis só o resumo da rodada sai aberto |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1474,6 +1475,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 511 | 27/12/2026 09h14 | autorização ampliada de 26/12/2026, 19:57:03 UTC (nº 495, regra 0d) | regra do teste a mais nas estações ANA telemétricas guardadas (só texto) | PROTOCOLO_D39, CONTINUAR_AQUI, SAB_V2_DECISOES e diário |
 | 512 | 27/12/2026 09h18 | autorização ampliada de 26/12/2026, 19:57:03 UTC (nº 495, regra 0d) | disparo do banco 1950 a 1960 e da ida camadas | PEDIDO_BANCO.json, PEDIDO.json, SAB_V2_DECISOES e diário |
 | 513 | 27/12/2026 10h35 | autorização ampliada de 26/12/2026, 19:57:03 UTC (nº 495, regra 0d) | regra de duas leituras a mais na rede guardada (só texto) | PROTOCOLO_D39, CONTINUAR_AQUI, SAB_V2_DECISOES e diário |
+| 514 | 27/12/2026 11h40 | autorização ampliada de 26/12/2026, 19:57:03 UTC (nº 495, regra 0d) | na ida "covariáveis", dos resumos só sai o RESUMO_RODADA.json | fase1_d39.yml, teste_rodada_fase1_d39.py, PROTOCOLO_D39, SAB_V2_DECISOES e diário |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

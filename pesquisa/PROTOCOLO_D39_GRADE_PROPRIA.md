@@ -2113,3 +2113,16 @@ Pela autorização ampliada (nº 495; regra 0d), com a recomendação do decisor
 **Limites declarados (⚠):** na leitura 1, o BR-DWGD foi feito com muitas destas estações, o que o favorece; a estação mede um ponto e o pixel tem cerca de 11 km, nas duas grades. Na leitura 2, "sem pluviômetro da lista a até 1 km" não prova que o autor não usou a estação: a lista tem 14.170 postos e o produto cita 15.116, e a coordenada pode diferir; são poucos locais, não sorteados para isto, e não representam o Brasil nem cada região. Os números não se somam aos do quadro final, que é no ponto da estação.
 
 **Não muda:** as linhas acima desta nota, a QF-1, o nº 511, a lista congelada, o sorteio, as margens, as sementes, os módulos da lista da QV-4 e a conta da validação cruzada. Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 27/12/2026 (nº 514): o que sai aberto da ida "covariáveis"
+**Autorização:** a autorização ampliada dele de 26/12/2026, 19:57:03 UTC (nº 495, regra 0d). É a conferência que o item 5 da nota do nº 483 manda fazer antes de qualquer ida que publique resumos. Só muda o que sai da máquina, e para menos.
+
+**O que foi conferido, no código:** na ida "covariáveis" a decisão das camadas B e C já está aplicada quando são feitos quatro dos CSV de resumo: NORMAIS_CONTAGEM.csv (estações por variável, região e mês), DIAS_SEM_STATUS_ANA.csv e COVARIAVEIS_RELATORIO.csv (com código de estação) e CONFERENCIA_DIA_INSOLACAO.csv. Comparados com o cadastro e a admissão, que são públicos, os três primeiros podem deixar deduzir a decisão, que só é mostrada ao responsável com o quadro final (nº 439). O quarto não foi examinado a fundo e fica pela mesma cautela.
+
+1. Na ida "covariáveis", dos resumos só sai o RESUMO_RODADA.json (pedido, onde parou e por quê, tempo e memória de cada etapa e parte, versões, e quatro contagens feitas antes da decisão: cadastro das marcas, marcas do CHIRPS, estações só com dado depois da data final e estações fora do próprio pixel). Os outros CSV continuam sendo feitos e ficam na máquina, que é apagada no fim.
+2. Nas outras idas nada muda. A ida "camadas" para antes de aplicar a decisão, e nenhum desses quatro CSV é feito nela; a duração das etapas pode dar uma pista fraca, já declarada no `tempo_d39.py`. ⚠ A ida "normais" ainda publicaria o NORMAIS_CONTAGEM, o DIAS_SEM_STATUS_ANA e o CONFERENCIA_DIA_INSOLACAO: não está prevista de novo e, se for, esta conferência vem antes.
+3. Nesta ida, muda o item 7 ("os CSV de resumo") da nota das três idas (nº 389). O que sai da rodada final continua sendo o do nº 489.
+4. O código da conta não muda: só o `fase1_d39.yml` e o teste `teste_rodada_fase1_d39.py`.
+5. ⚠ Declarado: o LOG da ida não foi examinado frase a frase; se ela parar com aviso do protocolo, o motivo da parada sai no LOG e no RESUMO_RODADA.json, e pode citar contagem, código de estação ou fonte. Parte da contagem das normais de 25/12/2026 já está no registro (nº 473). A contagem das normais com o código das cópias (nº 496) só será vista com o quadro final (nº 489).
+
+Nada aqui é o "pode gravar" do V2.

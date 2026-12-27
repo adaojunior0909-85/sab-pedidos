@@ -335,6 +335,8 @@ def t_workflow():
     confere('fila: a credencial só na 3ª ida, e apagada', t.count('secrets.EE_CREDENCIAL') == 1 and "ida == 'covariáveis'" in t and 'rm -f ~/.config/earthengine/credentials' in t)
     confere('fila: a senha das camadas é conferida antes de baixar os dados, e o que sobe é só o arquivo cifrado', t.index('Conferir a senha das camadas') < t.index('Baixar os dados')
             and 'path: ${{ runner.temp }}/camadas_cifrado/camadas.tar.enc' in t and 'path: ${{ runner.temp }}/camadas_aberto' not in t and t.count('secrets.SENHA_CAMADAS') == 3)
+    confere('fila: na ida "covariáveis", dos resumos só sai o RESUMO_RODADA.json; nas outras, a pasta inteira',
+            [l.strip() for l in t.split('\n') if 'saida/resumos' in l] == ["path: ${{ runner.temp }}/saida/resumos${{ steps.pedido.outputs.ida == 'covariáveis' && '/" + RO.RESUMO + "' || '' }}"])
     confere('fila: opções numéricas fixas', all(x in t for x in ('OPENBLAS_NUM_THREADS', 'OPENBLAS_CORETYPE', 'NPY_DISABLE_CPU_FEATURES', 'numpy==', 'pandas==')))
     confere('fila: pedido ruim para antes de baixar', 'shell: bash' in t[t.index('id: pedido'):t.index('Baixar os dados')])
     cam = os.path.join(AQUI, '..', 'fase1_d39', 'PEDIDO.json')
