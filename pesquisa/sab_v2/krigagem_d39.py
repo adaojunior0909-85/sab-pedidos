@@ -43,6 +43,8 @@ mesma saída da de hoje nos testes." Só a memória muda (teste_krigagem_volume_
 número): cada variável fica uma vez só, do primeiro ao último dia de cada estação; a regressão e a padronização são feitas em
 blocos de DIAS_POR_BLOCO dias, e o variograma em blocos de PARES_POR_BLOCO pares, sem mudar a ordem de nenhuma soma. As
 regressões e os variogramas das dobras são preparados antes de dividir as estações entre os processos.
+[27/12/2026, nº 519] O variograma só percorre os pares em que as duas estações têm valor: os outros somavam zero (o grupo das dobras tem as
+estações de todas as variáveis). A saída é a mesma; só o tempo muda.
 Só numpy e os módulos do D39. Sem Earth Engine, sem rede, sem gravar nada. A entrada não muda.
 """
 import itertools
@@ -162,8 +164,11 @@ def _empirico(z, pos, meses, variavel, regras, lote=200):
         soma, cont = np.zeros(len(h)), np.zeros(len(h))
         for a in range(0, len(cols), lote):
             zz = colunas(cols[a:a + lote])
-            for b in range(0, len(h), PARES_POR_BLOCO):
-                f = slice(b, b + PARES_POR_BLOCO)
+            # [27/12/2026] só os pares em que as duas estações têm algum valor nestes dias: os outros somavam zero
+            com = ~np.isnan(zz).all(axis=1)
+            usa = np.flatnonzero(com[i] & com[j])
+            for b in range(0, len(usa), PARES_POR_BLOCO):
+                f = usa[b:b + PARES_POR_BLOCO]
                 d = zz[i[f]] - zz[j[f]]
                 tem = ~np.isnan(d)
                 soma[f] += 0.5 * np.where(tem, d * d, 0.0).sum(axis=1)
@@ -377,6 +382,8 @@ class _Rede:
     def _empirico(self, fora, covs):
         """O variograma empírico de cada mês, com o treino sem os grupos `fora`."""
         js, beta = self._treino(fora), self.regressoes(fora, covs)[3]
+        # [27/12/2026] o grupo das dobras tem as estações de todas as variáveis; as que não têm esta nunca formam par
+        js = js[self.fim[js] > self.ini[js]]
         if not len(js):
             return {}
         sd = np.full(len(self.dias), np.nan)

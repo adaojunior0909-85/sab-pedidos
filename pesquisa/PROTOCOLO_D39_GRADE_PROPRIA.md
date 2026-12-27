@@ -2134,3 +2134,10 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. **Au
 - **Por quê:** a rodada usa só dados até 31/12/2025, e nem o banco das covariáveis nem o CHIRPS dela têm 01/01/2026. Foi isso que parou a ida, e a validação cruzada pararia no mesmo lugar.
 - **O que não muda:** na série com a data adiantada um dia, o 31/12/2025 de verdade está gravado em 01/01/2026, já saiu na leitura e não volta. Nas guardadas, a conta sem a correção (17-A) mantém o 31/12/2025 da data lançada; as duas contas podem diferir em 1 dia.
 - **Código e teste:** `encadeamento_volume_d39.py` e `programa_fase1_d39.py`; `teste_data_final_deslocamento_d39.py` repete a queda sem a data final e passa com ela. Os módulos da QV-4 não mudam. O código da conta muda: a ida "camadas" é refeita; o banco das covariáveis continua valendo.
+
+## Nota datada de 27/12/2026 (nº 519): o variograma da krigagem só percorre as estações que têm a variável
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. **Autorização:** a mesma do nº 518. Regra 5: nenhum erro da validação cruzada foi calculado.
+
+- **Só a execução muda.** As dobras têm as estações de todas as variáveis (perto de 9.700), e fora da precipitação perto de 1.000 têm a variável. O variograma percorria todos os pares, e os que não têm valor somavam zero. Agora só entram os pares em que as duas estações têm valor. A LC-1 (v), a VG-1 e a KN-1 não mudam.
+- **Igualdade:** saída igual bit a bit, salvo a variável com um só dia na rede inteira (diferença na 16ª casa), que não acontece com dado real. Conferido com dados inventados: `teste_krigagem_volume_d39.py`, com 60 estações sem a variável no grupo, e 51.243 casos sorteados na revisão, sem nenhuma diferença.
+- **Tempo, com valores inventados:** 400 dias de temperatura máxima do ar em 9.700 estações, 1.036 com valor: de 54,7 s para 0,6 s (−54,1 s) por variograma. Um pedaço inteiro da escolha da krigagem dela, no tamanho real e em 4 processos: 6,1 min. Antes, só os 20 variogramas do pedaço levariam perto de 300 min, com limite de 348 para o trabalho todo.

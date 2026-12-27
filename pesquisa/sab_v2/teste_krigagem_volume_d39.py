@@ -368,6 +368,42 @@ def t_variogramas():
                 np.array_equal(x, y) for m in a._vg[(fora, covs)] for x, y in zip(a._vg[(fora, covs)][m], b._vg[(fora, covs)][m])))
 
 
+def com_as_outras(cad, dob, n=60):
+    """[27/12/2026] O grupo das dobras como na rodada: com as estações que não têm a variável, no meio das outras na ordem de código."""
+    rng = np.random.default_rng(21)
+    mais = [{'estação': f'E{i % 20:02d}x{i}', 'rede': 'R', 'latitude': float(-25 + 5 * rng.random()), 'longitude': float(-55 + 5 * rng.random()),
+             'região': 'Sul', 'altitude': float(rng.uniform(0, 900))} for i in range(n)]
+    return cad + mais, dict(dob, grupo={**dob['grupo'], **{c['estação']: i % 4 for i, c in enumerate(mais)}})
+
+
+def t_grupo_inteiro():
+    series, cad, dob, cov = rede(TX)
+    cad2, dob2 = com_as_outras(cad, dob)
+    cands = KR.candidatos(REGRAS, TX)[0::3]
+    vistos, pares = [], KR._pares
+
+    def olha(pos, limite, raio):
+        vistos.append(len(pos))
+        return pares(pos, limite, raio)
+    for modo in ('blocos', 'uma estação'):
+        antes = roda(KR, RedeDeHoje, series, cad2, dob2, TX, 'k', cands, REGRAS, cov, modo)
+        vistos.clear()
+        KR._pares = olha
+        try:
+            agora = KR.validacao_cruzada(series, cad2, dob2, TX, 'k', cands, REGRAS, cov, modo)
+        finally:
+            KR._pares = pares
+        confere(f'grupo com {len(cad2)} estações, {modo}: igual, número por número', iguais(antes, agora) and len(antes['erros']) > 1500)
+        confere(f'grupo com {len(cad2)} estações, {modo}: o variograma só olha as que têm a variável', vistos and max(vistos) <= len(cad), vistos)
+        confere(f'grupo com {len(cad2)} estações, {modo}: igual à conta só com as que têm a variável',
+                iguais(agora, KR.validacao_cruzada(series, cad, dob, TX, 'k', cands, REGRAS, cov, modo)))
+    series, cad, dob, cov = rede(TX, n=12, anos=True)
+    cad2, dob2 = com_as_outras(cad, dob)
+    params = {g: {'estrato': 'Brasil', 'krigagem': KR.candidatos(REGRAS, TX)[k]} for g, k in ((None, 0), (0, 1), (1, 2), (2, 5), (3, 7))}
+    a, b = (AN.validacao_cruzada(series, c, d, TX, 'a', AN.candidatos(REGRAS, TX), REGRAS, params, cov, 'blocos') for c, d in ((cad, dob), (cad2, dob2)))
+    confere('anomalia: igual com e sem as estações das outras variáveis', iguais(a, b))
+
+
 def t_anomalia():
     for var in (TX, P):
         series, cad, dob, cov = rede(var, n=12, anos=True)
@@ -431,7 +467,7 @@ def t_memoria():
 
 
 def main():
-    for t in (t_mesma_saida, t_variogramas, t_anomalia, t_memoria):
+    for t in (t_mesma_saida, t_variogramas, t_grupo_inteiro, t_anomalia, t_memoria):
         try:
             t()
         except Exception as e:                                                        # noqa: BLE001
