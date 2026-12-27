@@ -31,6 +31,7 @@ Leituras declaradas (⚠, para a revisão; nenhuma muda margem, classe ou perío
     coordenada, o bloco é a própria unidade, e a linha diz quantas; o |viés| na unidade e o KGE saem ao lado, só leitura.
 """
 import csv
+import hashlib
 import os
 from datetime import date
 
@@ -71,6 +72,7 @@ class Acumulador:
         if not isinstance(u2_do_brdwgd_no_sul, bool):
             raise ValueError('u2_do_brdwgd_no_sul: diga True ou False (nº 445)')
         self.aviso_sul, self.n = u2_do_brdwgd_no_sul, len(regiao)
+        self.quem = hashlib.sha256(repr((u2_do_brdwgd_no_sul, regiao.tolist(), clima.tolist())).encode()).hexdigest()
         self.nomes = ['Brasil'] + REGIOES + CLIMAS
         self.mascaras = [np.ones(self.n, bool)] + [regiao == r for r in REGIOES] + [clima == c for c in CLIMAS]
         nr = len(self.nomes) + len(DECADAS)
@@ -124,6 +126,26 @@ class Acumulador:
                 for r, m in enumerate(self.mascaras):
                     q[r] += [x0[linhas][:, m].sum(), y0[linhas][:, m].sum(), ok[linhas][:, m].sum()]
         self.dias |= set(datas.tolist())
+
+    def estado(self):
+        """[27/12/2026] Tudo o que foi somado, para guardar e juntar com `soma_estado`; do histograma, só as caixas com valor."""
+        return {'quem': self.quem, 'soma': self.soma, 'pixel': self.pixel, 'anos': self.anos, 'dias': sorted(self.dias),
+                'hist': {b: (np.flatnonzero(h), h[h != 0]) for b, h in self.hist.items()}}
+
+    def soma_estado(self, e):
+        """Soma o `estado` de outros dias dos mesmos pixels. As contagens são exatas; as somas, iguais às da conta de uma vez só a menos do arredondamento."""
+        if e['quem'] != self.quem:
+            raise ValueError('comparação em blocos: outros pixels, outra região, outro clima ou outro aviso do Sul')
+        if self.dias & set(e['dias']):
+            raise ValueError('dia repetido')
+        for b in BANDAS:
+            self.soma[b] += e['soma'][b]
+            self.pixel[b] += e['pixel'][b]
+            onde, n = e['hist'][b]
+            self.hist[b].reshape(-1)[onde] += n
+            for a, q in e['anos'][b].items():
+                self.anos[b][a] = self.anos[b][a] + q if a in self.anos[b] else q.copy()
+        self.dias |= set(e['dias'])
 
     def _percentil(self, b, k, r, q):
         h = self.hist[b][k, r]

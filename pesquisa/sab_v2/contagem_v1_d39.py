@@ -9,6 +9,7 @@ Saída (CSV): pixels do SAB_V1; vazios pela máscara (fora dela, inclusive os qu
 banda da grade própria, os pixels do SAB_V1 dentro da máscara sem valor em dia nenhum e os pixels-dia sem valor.
   ⚠ "sem a grade própria" é o pixel do SAB_V1 dentro da máscara em que a banda não tem valor em nenhum dia dos meses lidos; os
     dias soltos saem nos pixels-dia. Os vazios pela máscara não entram nessas duas contagens.
+[27/12/2026] A conta foi dividida em `soma_meses` e `linhas`, para somar em blocos (fila_montagem_v2.py), com a mesma saída.
 Uso: contagem_v1_d39.py MALHA_DO_IBGE.zip PASTA_DAS_GRADES SAIDA.csv
 """
 import csv
@@ -41,22 +42,10 @@ def pixels_do_v1(regras, capa=M.CAPA):
     return out, int((~cabe).sum())
 
 
-def conta(mascara, pasta_das_grades, regras, capa=M.CAPA):
-    """As linhas do CSV (ver o texto do módulo)."""
-    v1, fora_da_grade = pixels_do_v1(regras, capa)
-    mascara = np.asarray(mascara)
-    if mascara.dtype != bool or mascara.shape != v1.shape:
-        raise ValueError(f'máscara: bool na forma {v1.shape}, veio {mascara.dtype} {mascara.shape}')
-    meses = sorted(glob.glob(os.path.join(pasta_das_grades, 'grade_d39_????_??.npz')))
-    if not meses:
-        raise ValueError(f'{pasta_das_grades}: nenhum mês da grade própria (grade_d39_AAAA_MM.npz)')
-    total = int(v1.sum()) + fora_da_grade
-    dentro = v1 & mascara
-    n = int(dentro.sum())
-    algum = {c: np.zeros(n, bool) for c in CURTAS}
-    sem = {c: 0 for c in CURTAS}
-    dias = 0
-    for caminho in meses:
+def soma_meses(caminhos, dentro):
+    """O que se soma dos arquivos de mês da grade própria, nos pixels de `dentro`; blocos de meses diferentes se juntam em `linhas`."""
+    algum, sem, dias = {c: np.zeros(int(dentro.sum()), bool) for c in CURTAS}, dict.fromkeys(CURTAS, 0), 0
+    for caminho in caminhos:
         with np.load(caminho) as z:
             faltam = [c for c in CURTAS if c not in z.files]
             if faltam:
@@ -64,24 +53,43 @@ def conta(mascara, pasta_das_grades, regras, capa=M.CAPA):
             nd = None
             for c in CURTAS:
                 x = z[c]
-                if x.ndim != 3 or x.shape[1:] != v1.shape or (nd is not None and x.shape[0] != nd):
+                if x.ndim != 3 or x.shape[1:] != dentro.shape or (nd is not None and x.shape[0] != nd):
                     raise ValueError(f'{os.path.basename(caminho)}: banda {c} na forma {x.shape}')
                 nd = x.shape[0]
                 ha = np.isfinite(x[:, dentro])
                 algum[c] |= ha.any(axis=0)
                 sem[c] += int((~ha).sum())
             dias += nd
+    return {'algum': algum, 'sem': sem, 'dias': dias, 'meses': len(caminhos)}
+
+
+def linhas(v1, fora_da_grade, mascara, somas):
+    """As linhas do CSV (ver o texto do módulo), das somas de um ou mais blocos de meses."""
+    total, n = int(v1.sum()) + fora_da_grade, int((v1 & mascara).sum())
+    dias = sum(s['dias'] for s in somas)
 
     def linha(banda, nome, pixels='', pixels_dia=''):
         return {'banda': banda, 'contagem': nome, 'pixels': pixels,
                 'pct_dos_pixels_do_SAB_V1': '' if pixels == '' or nome == 'meses lidos' else f'{100 * pixels / total:.4f}',
                 'pixels_dia': pixels_dia, 'pct_dos_pixels_dia': '' if pixels_dia == '' or not n else f'{100 * pixels_dia / (n * dias):.4f}'}
     saida = [linha('todas', 'pixels do SAB_V1', total), linha('todas', 'vazios pela máscara', total - n),
-             linha('todas', 'dentro da máscara', n), linha('todas', 'meses lidos', len(meses))]
+             linha('todas', 'dentro da máscara', n), linha('todas', 'meses lidos', sum(s['meses'] for s in somas))]
     for c in CURTAS:
-        saida.append(linha(c, 'sem a grade própria em dia nenhum', int((~algum[c]).sum())))
-        saida.append(linha(c, 'pixels-dia sem valor', pixels_dia=sem[c]))
+        saida.append(linha(c, 'sem a grade própria em dia nenhum', int((~np.any([s['algum'][c] for s in somas], axis=0)).sum())))
+        saida.append(linha(c, 'pixels-dia sem valor', pixels_dia=sum(s['sem'][c] for s in somas)))
     return saida
+
+
+def conta(mascara, pasta_das_grades, regras, capa=M.CAPA):
+    """As linhas do CSV, com todos os meses da pasta."""
+    v1, fora_da_grade = pixels_do_v1(regras, capa)
+    mascara = np.asarray(mascara)
+    if mascara.dtype != bool or mascara.shape != v1.shape:
+        raise ValueError(f'máscara: bool na forma {v1.shape}, veio {mascara.dtype} {mascara.shape}')
+    meses = sorted(glob.glob(os.path.join(pasta_das_grades, 'grade_d39_????_??.npz')))
+    if not meses:
+        raise ValueError(f'{pasta_das_grades}: nenhum mês da grade própria (grade_d39_AAAA_MM.npz)')
+    return linhas(v1, fora_da_grade, mascara, [soma_meses(meses, v1 & mascara)])
 
 
 def grava(linhas, caminho):

@@ -1,0 +1,71 @@
+# RASCUNHO, não está em .github/workflows e não dispara nada. A montagem do SAB_V2 de 1961 a 2025 e a comparação SAB_V1 × SAB_V2, parte A
+# (pesquisa/sab_v2/fila_montagem_v2.py), depois da fase 1 aprovada. Só dispararia quando o PEDIDO_MONTAGEM.json mudasse no validacoes-2. Earth Engine só leitura; não grava
+# no repositório. Tudo o que sai é cifrado: o que pode sair aberto é decisão do responsável.
+# Recomendado no pedido: "trabalhos": 22 (até 3 anos em cada um), porque o tempo por ano não foi medido e cada trabalho para aos 325 minutos. O que está pronto só não se
+# refaz dentro do mesmo trabalho: o que cai ou é cortado recomeça do zero.
+name: montagem do SAB_V2 (rascunho)
+
+on:
+  push:
+    branches: [validacoes-2]
+    paths: ['pesquisa/fase1_d39/PEDIDO_MONTAGEM.json']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: montagem-sab-v2
+  cancel-in-progress: false
+
+jobs:
+  confere:
+    runs-on: ubuntu-24.04
+    outputs:
+      final: ${{ steps.p.outputs.final }}
+      trabalhos: ${{ steps.p.outputs.trabalhos }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12.16'}
+      - run: pip install -r requirements.txt numpy==2.3.5 scipy==1.16.3 pandas==2.3.3 rasterio==1.4.3
+      - name: Conferir os segredos (existem)
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+          EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+        run: |
+          if [ "${#SENHA_CAMADAS}" -lt 24 ]; then echo "O segredo SENHA_CAMADAS falta ou tem menos de 24 letras; nada começa"; exit 1; fi
+          if [ -z "$EE_CREDENCIAL" ]; then echo "Falta o segredo EE_CREDENCIAL; nada começa"; exit 1; fi
+      - name: Conferir o pedido e o código
+        id: p
+        shell: bash
+        run: python3 -B pesquisa/sab_v2/fila_montagem_v2.py confere pesquisa/fase1_d39/PEDIDO_MONTAGEM.json | tee -a "$GITHUB_OUTPUT"
+  preparo:
+    needs: [confere]
+    uses: ./.github/workflows/fila_montagem_etapa.yml
+    with: {etapa: preparo, ks: '[0]', final: '${{ needs.confere.outputs.final }}'}
+    secrets:
+      SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+      EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+  brd1:
+    needs: [confere, preparo]
+    uses: ./.github/workflows/fila_montagem_etapa.yml
+    with: {etapa: brd1, ks: '${{ needs.confere.outputs.trabalhos }}', final: '${{ needs.confere.outputs.final }}'}
+    secrets:
+      SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+      EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+  montagem:
+    needs: [confere, preparo, brd1]
+    uses: ./.github/workflows/fila_montagem_etapa.yml
+    with: {etapa: montagem, ks: '${{ needs.confere.outputs.trabalhos }}', final: '${{ needs.confere.outputs.final }}'}
+    secrets:
+      SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+      EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+  fecha:
+    needs: [confere, preparo, montagem]
+    uses: ./.github/workflows/fila_montagem_etapa.yml
+    with: {etapa: fecha, ks: '[0]', final: '${{ needs.confere.outputs.final }}'}
+    secrets:
+      SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+      EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
