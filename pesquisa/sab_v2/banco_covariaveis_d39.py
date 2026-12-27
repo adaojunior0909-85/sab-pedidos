@@ -17,6 +17,8 @@ Leituras declaradas (⚠):
     coordenada. Com ela a área lida tinha de ser maior (causa provável do pedido acima do limite, não vista no Earth Engine). A rodada não a pede;
   ⚠ a área lida é a de todos os pontos, e não a das estações da rodada: a última casa do valor pode mudar (menos de 1e-9 nos testes).
   ⚠ `confere_banco` olha, antes de tudo, se os anos estão lá e se foram lidos com estes pontos, este leitor, esta data final e este raio.
+  ⚠ [27/12/2026] o banco começa em 1950, o primeiro ano do ERA5-Land (começava em 1961, e a validação cruzada parou: há estações com dias
+    de antes). Dia de antes de 1950 sai sem valor (NaN), como no `ler`, que não acha imagem nenhuma: o ano não é lido nem guardado.
 Uso: banco_covariaveis_d39.py confere PEDIDO | repetidos PEDIDO PASTA_ANTERIOR | meses ANO_INICIAL ANO_FINAL PASTA_ANTERIOR PASTA | le ANO_INICIAL ANO_FINAL PASTA | junta PASTA PASTAS_DOS_BLOCOS...
 """
 import csv
@@ -35,6 +37,7 @@ CADASTRO = os.path.join(AQUI, '..', 'resultados_d39', 'CADASTRO_PRECIPITACAO.csv
 SHA_CADASTRO = '25a7e871c2cfd00b2a422c4c1170f805917daac31b1ca43645b8209ac0b3b2b8'
 
 
+ANO_INICIAL = 1950                                                     # [27/12/2026] o primeiro ano do ERA5-Land
 MES = 'mês do banco '                                                  # nome das partes de um mês: MES + 'AAAA-MM'
 FORA_PELA_COORDENADA = {('INMET automática', 'C891')}                  # [25/12/2026] Antártida, latitude −84 (D39 l.962)
 
@@ -157,6 +160,14 @@ def le_anos(quais, anos, fonte, ultima, raio, pasta):
         apaga_meses(pasta, {ano})
 
 
+def sem_produto(modelo, ano):
+    """A parte de um ano de antes do ERA5-Land: os mesmos pontos, variáveis e produtos de `modelo` (uma parte lida), tudo sem valor."""
+    ini = date(ano, 1, 1).toordinal()
+    dias = date(ano + 1, 1, 1).toordinal() - ini
+    return dict(modelo, ano=ano, primeiro=ini, dias=dias, sem={}, **{'distâncias': {}},
+                valores={k: (nomes, np.full((len(nomes), dias), np.nan)) for k, (nomes, _x) in modelo['valores'].items()})
+
+
 def do_banco(estacoes, pedidos, anos, ultima):
     """A saída do leitor_covariaveis_d39.ler, tirada do banco. anos: função ano → a parte 'banco AAAA' (só um ano na memória de cada vez)."""
     ponto = {st: nome(a, b) for st, a, b in estacoes}
@@ -214,11 +225,19 @@ class Banco:
     def ler(self, estacoes, pedidos, ultima, raio):
         import programa_fase1_d39 as PG
 
-        def ano(a):
+        def lido(a):
             um = PG.carrega(self.pasta, f'banco {a}')
             if (um['leitor'], um['raio']) != (LC.sha_do_codigo(), raio) or (ultima is not None and um['última'] != str(ultima)):
                 raise ValueError(f'banco das covariáveis: {a}: lido com outro leitor, outra data final ou outro raio')
             return um
+        primeiro = []                                  # a parte do primeiro ano: o molde dos anos de antes do ERA5-Land
+
+        def ano(a):
+            if a >= ANO_INICIAL:
+                return lido(a)
+            if not primeiro:
+                primeiro.append(lido(ANO_INICIAL))
+            return sem_produto(primeiro[0], a)
         return do_banco(estacoes, pedidos, ano, ultima)
 
 
@@ -235,7 +254,7 @@ def confere_banco(pasta, quais=None, anos=None, ultima=None, raio=None):
     def bom(a):
         x = tem.get(f'banco {a}')
         return x is not None and x['chave'] == chave_do_ano(quais, a, ultima, raio) and PG._conferido(pasta, x)      # o arquivo, pelo SHA-256
-    ruins = [a for a in anos or range(1961, ultima.year + 1) if not bom(a)]
+    ruins = [a for a in anos or range(ANO_INICIAL, ultima.year + 1) if not bom(a)]
     if ruins:
         raise ValueError(f'banco das covariáveis: {len(ruins)} ano(s) faltam ou são de outro pedido: {ruins[:5]}')
 
@@ -249,8 +268,8 @@ def confere_pedido(p):
     if p['codigo_sha256'] != PG.codigo_sha():
         raise ValueError(f'pedido do banco: o código não é o revisado (aqui {PG.codigo_sha()})')
     anos = [a for x, y in p['blocos'] for a in range(x, y + 1)]
-    if not anos or len(set(anos)) != len(anos) or min(anos) < 1961 or max(anos) > PG.DATA_FINAL.year:
-        raise ValueError('pedido do banco: anos repetidos, vazios ou fora de 1961 a 2025')
+    if not anos or len(set(anos)) != len(anos) or min(anos) < ANO_INICIAL or max(anos) > PG.DATA_FINAL.year:
+        raise ValueError(f'pedido do banco: anos repetidos, vazios ou fora de {ANO_INICIAL} a {PG.DATA_FINAL.year}')
     c = p['continua_da_rodada']
     if c is not None and not (isinstance(c, str) and c.isascii() and c.isdigit()):
         raise ValueError('pedido do banco: continua_da_rodada é null ou o número da rodada, entre aspas')

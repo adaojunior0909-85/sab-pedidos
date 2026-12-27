@@ -41,7 +41,14 @@ jobs:
       - name: Espaço em disco (o banco das covariáveis tem cerca de 6 GB)
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc && df -h /
       - name: Baixar os dados das Releases e conferir o SHA-256
-        run: python3 -B pesquisa/sab_v2/rodada_fase1_d39.py baixa "$RUNNER_TEMP/dados"
+        shell: bash
+        run: |                                     # [27/12/2026] uma queda de rede não derruba o trabalho: até 3 tentativas
+          for t in 1 2 3; do
+            if python3 -B pesquisa/sab_v2/rodada_fase1_d39.py baixa "$RUNNER_TEMP/dados"; then exit 0; fi
+            echo "baixar falhou (tentativa $t de 3)"
+            if [ "$t" -lt 3 ]; then sleep 120; fi
+          done
+          exit 1
       - uses: actions/download-artifact@v4
         with:
           name: camadas-${{ inputs.camadas }}
@@ -89,7 +96,7 @@ jobs:
           TRABALHO: ${{ toJson(matrix.trabalho) }}
         run: |
           echo "hora_UTC memoria_livre_MB swap_livre_MB disco_livre_GB"
-          nice -n 10 timeout -k 2m 340m python3 -B pesquisa/sab_v2/fila_p7_d39.py trabalho pesquisa/fase1_d39/PEDIDO_CV.json "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" 4 "$RUNNER_TEMP/camadas" "$RUNNER_TEMP/banco" "$RUNNER_TEMP/pecas" "$RUNNER_TEMP/saida" &
+          nice -n 10 timeout -k 2m 348m python3 -B pesquisa/sab_v2/fila_p7_d39.py trabalho pesquisa/fase1_d39/PEDIDO_CV.json "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" 4 "$RUNNER_TEMP/camadas" "$RUNNER_TEMP/banco" "$RUNNER_TEMP/pecas" "$RUNNER_TEMP/saida" &
           trabalho=$!
           # vigia, como no fase1_d39.yml: anota a memória a cada minuto; com menos de 1,5 GB (memória + swap), para o trabalho, para haver LOG
           ( while sleep 60; do
