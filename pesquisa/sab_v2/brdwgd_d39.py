@@ -229,6 +229,32 @@ def anos():
     return [(date(a, 1, 1), date(a, 12, 31)) for a in range(1961, 2026)]
 
 
+class SóOsAnos:
+    """[27/12/2026] No lugar da FonteBR, na rodada final em etapas. Com `preparar`, a rodar guarda a parte ENTRADA_DOS_ANOS (pixels, altitude e região) e para antes de
+    ler; sem ele, os anos têm de vir prontos de outros trabalhos (le_anos): o que faltar para a rodada, sem ler nada."""
+    def __init__(self, preparar=False):
+        self.preparar = preparar
+
+    def classe(self):
+        raise ValueError('BR-DWGD: falta um ano que devia ter vindo pronto de outro trabalho')
+
+
+ENTRADA_DOS_ANOS = 'P11 entrada'
+SÓ_PREPARADO = 'BR-DWGD só preparado: os anos são lidos em outros trabalhos'
+
+
+def _um_periodo(k, ini, fim, pixels, fonte, altitude, regiao, regras, pasta, parte, chave, uso):
+    dias = [ini + timedelta(days=i) for i in range((fim - ini).days + 1)]
+    return parte(pasta, f'P11 BR-DWGD {uso} {ini} a {fim}', chave(k, str(ini), str(fim)), lambda: ler_dias(pixels, dias, fonte, altitude, regiao, regras))
+
+
+def le_anos(e, quais, fonte, pasta, parte, chave):
+    """Lê e guarda os anos de `quais`, com a entrada `e` que a rodar deixou (ENTRADA_DOS_ANOS): as mesmas partes, com as mesmas chaves."""
+    for ini, fim in anos():
+        if ini.year in quais:
+            _um_periodo(e['chave'], ini, fim, e['pixels'], fonte, e['altitude'], e['região'], e['regras'], pasta, parte, chave, 'quadro')
+
+
 def rodar(pixels, fonte, altitude, regiao, regras, pasta, parte, chave, periodos=None, uso='quadro'):
     """{'dias', 'valores': {nome curto: dias × pixels}, 'leitura': idem, 'conferência', 'dias_sem_imagem'}, uma parte guardada por período [(início, fim)] (sem
     dizer, por ano). `parte` e `chave`: as do programa. ValueError, depois de ler tudo, se algum valor passar de ±0,01.
@@ -239,12 +265,15 @@ def rodar(pixels, fonte, altitude, regiao, regras, pasta, parte, chave, periodos
     pixels = [(int(x), int(y)) for x, y in pixels]
     li, co = np.array(pixels, int).reshape(-1, 2).T
     k = chave('P11', uso, pixels, np.asarray(altitude, float)[li, co], np.asarray(regiao, object)[li, co], regras['pixel'])
+    if getattr(fonte, 'preparar', False):
+        parte(pasta, ENTRADA_DOS_ANOS, chave('P11 entrada', k), lambda: {'chave': k, 'pixels': pixels, 'altitude': np.asarray(altitude, float),
+                                                                         'região': np.asarray(regiao, object), 'regras': regras})
+        raise ValueError(SÓ_PREPARADO)
     feitos, dias = [], [ini + timedelta(days=i) for ini, fim in periodos for i in range((fim - ini).days + 1)]
     valores, leitura, t = {}, {}, 0
     for ini, fim in periodos:
         os_dias = dias[t:t + (fim - ini).days + 1]
-        f = parte(pasta, f'P11 BR-DWGD {uso} {ini} a {fim}', chave(k, str(ini), str(fim)),
-                  lambda os_dias=os_dias: ler_dias(pixels, os_dias, fonte, altitude, regiao, regras))
+        f = _um_periodo(k, ini, fim, pixels, fonte, altitude, regiao, regras, pasta, parte, chave, uso)
         for onde, x in ((valores, f['valores']), (leitura, f['leitura'])):                    # direto no lugar: um período de cada vez na memória
             for c, v in x.items():
                 onde.setdefault(c, np.empty((len(dias), len(pixels)), v.dtype))[t:t + len(os_dias)] = v

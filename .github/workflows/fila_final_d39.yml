@@ -1,0 +1,83 @@
+# Rodada final da fase 1 do D39 (pesquisa/sab_v2/fila_final_d39.py): a decisão, o BR-DWGD em blocos de anos, o
+# quadro, a grade diária em blocos de meses e o fecho. Só dispara quando o
+# PEDIDO_FINAL.json muda no validacoes-2. O robô não grava no repositório nem no Earth Engine (só leitura, nº 490). O que sai é o do nº 489: abertos, só se
+# o quadro final terminar; todo o resto, só cifrado.
+name: rodada final do D39
+
+on:
+  push:
+    branches: [validacoes-2]
+    paths: ['pesquisa/fase1_d39/PEDIDO_FINAL.json']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: rodada-final-d39
+  cancel-in-progress: false
+
+jobs:
+  confere:
+    runs-on: ubuntu-24.04
+    outputs:
+      camadas: ${{ steps.p.outputs.camadas }}
+      banco: ${{ steps.p.outputs.banco }}
+      cv: ${{ steps.p.outputs.cv }}
+      blocos: ${{ steps.p.outputs.blocos }}
+      blocos_de_anos: ${{ steps.p.outputs.blocos_de_anos }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12.16'}         # exata: a junta exige o mesmo Python em todos os pedaços
+      - run: pip install -r requirements.txt numpy==2.3.5 scipy==1.16.3 pandas==2.3.3 rasterio==1.4.3
+      - name: Conferir os segredos (existem)
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+          EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+        run: |
+          if [ "${#SENHA_CAMADAS}" -lt 24 ]; then echo "O segredo SENHA_CAMADAS falta ou tem menos de 24 letras; nada começa"; exit 1; fi
+          if [ -z "$EE_CREDENCIAL" ]; then echo "Falta o segredo EE_CREDENCIAL; nada começa"; exit 1; fi
+      - name: Conferir o pedido e o código
+        id: p
+        shell: bash
+        run: python3 -B pesquisa/sab_v2/fila_final_d39.py confere pesquisa/fase1_d39/PEDIDO_FINAL.json | tee -a "$GITHUB_OUTPUT"
+      - name: As malhas do IBGE (o endereço responde e o SHA-256 é o do FONTES.md §7)
+        run: python3 -B pesquisa/sab_v2/fila_final_d39.py malhas "$RUNNER_TEMP/malhas"
+
+  decide:
+    needs: [confere]
+    uses: ./.github/workflows/fila_final_etapa.yml
+    with: {etapa: decide, blocos: '[0]', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}', cv: '${{ needs.confere.outputs.cv }}'}
+    secrets:
+      SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+      EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+  anos:
+    needs: [confere, decide]
+    uses: ./.github/workflows/fila_final_etapa.yml
+    with: {etapa: anos, blocos: '${{ needs.confere.outputs.blocos_de_anos }}', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}', cv: '${{ needs.confere.outputs.cv }}'}
+    secrets:
+      SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+      EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+  quadro:
+    needs: [confere, decide, anos]
+    uses: ./.github/workflows/fila_final_etapa.yml
+    with: {etapa: quadro, blocos: '[0]', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}', cv: '${{ needs.confere.outputs.cv }}'}
+    secrets:
+      SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+      EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+  bloco:
+    needs: [confere, quadro]
+    uses: ./.github/workflows/fila_final_etapa.yml
+    with: {etapa: bloco, blocos: '${{ needs.confere.outputs.blocos }}', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}', cv: '${{ needs.confere.outputs.cv }}'}
+    secrets:
+      SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+      EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+  fecha:
+    needs: [confere, quadro, bloco]
+    uses: ./.github/workflows/fila_final_etapa.yml
+    with: {etapa: fecha, blocos: '[0]', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}', cv: '${{ needs.confere.outputs.cv }}'}
+    secrets:
+      SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+      EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}

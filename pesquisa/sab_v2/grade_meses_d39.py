@@ -26,7 +26,9 @@ Leituras declaradas (⚠, para a revisão):
   ⚠ o mês com dia sem produto não é relido na retomada (as contagens mostram quantos dias foram).
 [26/12/2026, riscos do V2] Grade em partes: partes_dos_meses divide os meses em blocos, um por trabalho; cada trabalho roda com
 entrada['meses'] na sua pasta; junta_grade traz os meses para uma pasta só; com entrada['só_juntar'] = True a rodada não calcula mês nenhum e
-para, dizendo quais faltam. Não decide o que sai da máquina: como as pastas viajam entre os trabalhos fica com quem chama.
+para, dizendo quais faltam. [27/12/2026] Com entrada['só_preparar'] = True, a rodada do quadro deixa pronto o que não muda de mês a mês e a parte
+'P10 entrada' (métodos escolhidos, trocas, regras e as chaves), e para antes do primeiro mês; os blocos partem dela, com
+entrada['chave_dos_meses'], que para a rodada se a chave dos meses não for a mesma. Não decide o que sai da máquina: como as pastas viajam entre os trabalhos fica com quem chama.
 Só numpy e módulos do D39. O Earth Engine só entra pela fonte dada (só leitura). Grava só na pasta dada.
 """
 import csv
@@ -48,6 +50,8 @@ import mascara_d39 as M
 
 P = GR.P
 UNIDADES = {GR.P: 'mm/dia', GR.TX: '°C', GR.TN: '°C', GR.UR: '%', GR.VT: 'm/s', GR.RS: 'MJ/m² por dia'}
+ENTRADA_DOS_BLOCOS = 'P10 entrada'
+SÓ_PREPARADA = 'grade só preparada: os meses são feitos em blocos, em outros trabalhos'
 MESES = tuple((a, m) for a in range(1961, 2026) for m in range(1, 13))
 
 
@@ -241,6 +245,12 @@ def rodar(fase, escolhidos, entrada, regras, covariaveis, fonte, pasta, parte, c
         das_trocas[(x['variável'], x['nome'])] = parte(pasta, f"P10 preparo {x['variável']} {x['nome']}", chave(k0, so),
                                                        lambda x=x: preparo_da_troca(fase, x, regras, covariaveis))
     k1 = chave('P10 mês', k0, mascara, altitude, regiao, str(ultima), *([list(trocas)] if trocas else []))
+    if entrada.get('chave_dos_meses') not in (None, k1):
+        raise ValueError('grade em partes: a chave dos meses não é a da rodada que preparou a grade (outro código, outros dados ou outra entrada)')
+    if entrada.get('só_preparar'):
+        parte(pasta, ENTRADA_DOS_BLOCOS, chave('P10 entrada', k1), lambda: {'escolhidos': escolhidos, 'trocas': list(trocas), 'regras': regras,
+                                                                            'chave_da_fase': chave_da_fase, 'chave_dos_meses': k1})
+        raise ValueError(SÓ_PREPARADA)
     onde = os.path.join('grade', k1[:12])
     os.makedirs(os.path.join(pasta, onde), exist_ok=True)
 
