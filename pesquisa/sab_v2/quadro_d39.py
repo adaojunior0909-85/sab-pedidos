@@ -65,6 +65,7 @@ import climas_d39 as CL
 import grade_d39 as GR
 import grade_meses_d39 as GM
 import individual_d39 as ID
+import listas_copias_d39 as LCP
 import pixel_d39 as PX
 import metricas_autor_d39 as MA
 import ponto_d39 as PO
@@ -723,7 +724,7 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
     trocas do tratamento individual, para a diferença da DG-2 (sem os 780 meses, a DG-2 só conta os pixels, com aviso); `candidatos`: {variável: {nome: {'nome',
     'método', 'candidato'}}} dos métodos sem satélite calculados na fase 1, na ordem da lista, `erros_de(modo, variável, nome)`: os erros deles, e `causas`:
     {(variável, período, tipo, estrato): causa}, para o tratamento individual (F-1; sem os dois primeiros, ele não roda); `do_autor`: as estações do BR-DWGD (item 7), ou None; `postos_do_inmet`: a tabela da AI-1 que sai da leitura; `séries_lidas`: as séries da leitura, antes das duplicatas e das cópias, para as listas
-    do item (6) da nota das cópias (nº 496), que ainda faltam neste arquivo; `sem_dado`: a leitura['sem_dado_pela_data_final'] do programa. Grava QUADRO_*.csv na pasta."""
+    do item (6) da nota das cópias (nº 496), pelo listas_copias_d39 ([27/12/2026]; LISTA_*.csv, com código de estação, e só contagens nos avisos); `sem_dado`: a leitura['sem_dado_pela_data_final'] do programa. Grava QUADRO_*.csv na pasta."""
     falta = sorted(set(GR.CURTOS) - set(escolhidos))
     if falta:
         raise ValueError(f'o quadro precisa das seis variáveis com método escolhido; falta(m): {", ".join(falta)}')
@@ -911,6 +912,10 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
         if f in faixas:
             dias = sum(x['dias_retirados'] for x in postos_do_inmet if x['faixa'] == f)
             q['avisos'].append({'assunto': POSTOS_DO_INMET, 'conjunto': f, 'contagem': faixas.count(f), 'valor': QUE_HOUVE_COM_O_POSTO.get(f, '') + (f' ({dias} dias)' if dias else '')})
+    if séries_lidas is not None:                             # [27/12/2026] nº 496, item (6): só aviso e lista
+        listas = LCP.listas(fase, séries_lidas, postos_do_inmet, regras, processos)
+        LCP.grava(listas, pasta)
+        q['avisos'] += LCP.avisos(listas)
     q['avisos'].append({'assunto': 'pixels sem BR-DWGD', 'conjunto': '', 'contagem': rel['BR-DWGD']['pixels_sem_BR-DWGD'], 'valor': ''})
     do_tratamento = () if candidatos is None else (
         ('QUADRO_TRATAMENTO', COLUNAS_TRATAMENTO, tratamento), ('QUADRO_DEGRAU_ENTRE_METODOS', GM.COLUNAS_DEGRAU, q['degrau_entre_métodos']),

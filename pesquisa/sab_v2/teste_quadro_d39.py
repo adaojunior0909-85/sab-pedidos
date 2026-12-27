@@ -550,7 +550,7 @@ def t_rodar():
         Q.quadro = lambda *x: (vistos.append(x), guarda[3](*x))[1]
         nas_listas = {**{f'{a}-{m:02d}': [] for a in range(1981, 2026) for m in range(1, 13)},
                       '2000-01': [{'latitude': cad[1]['latitude'], 'longitude': cad[1]['longitude']}]}
-        faz = lambda e=esc, f='fonte', meses=None, c=cv, listas=nas_listas, sem=None, inmet=None: Q.rodar(fase, e, c, (masc, reg, np.full((6, 8), 700.0)), f, listas, rg, {'v': 1}, pasta, parte, lambda *x: repr(x[0]), 'k1', meses, 1, sem, postos_do_inmet=inmet)   # noqa: E731
+        faz = lambda e=esc, f='fonte', meses=None, c=cv, listas=nas_listas, sem=None, inmet=None, lidas=None: Q.rodar(fase, e, c, (masc, reg, np.full((6, 8), 700.0)), f, listas, rg, {'v': 1}, pasta, parte, lambda *x: repr(x[0]), 'k1', meses, 1, sem, postos_do_inmet=inmet, séries_lidas=lidas)   # noqa: E731
         r = faz()
         conjs, onde = vistos[0][0], vistos[0][3]
         d, o, prev = conjs[Q.DECIDE]['tasmax']['E03']
@@ -592,6 +592,16 @@ def t_rodar():
         a, b = c[(TX, '1961–1990', 'Brasil')], c[(TX, '1991–2025', 'Brasil')]
         confere('contagens na grade: 47 pixels, 13 avaliados', (a['pixels'], a['avaliados'], a['sem_verificação_própria'], a['ficam_no_BR-DWGD']) == (47, 13, 34, 13)
                 == (b['pixels'], b['avaliados'], b['sem_verificação_própria'], b['ficam_no_BR-DWGD']) and c[(P, '1961–1990', 'Brasil')]['ficam_no_BR-DWGD'] == 0, (a, b))
+        # [27/12/2026] nº 496, item (6): as três listas saem em arquivos próprios, e o quadro só leva contagens
+        confere('sem as séries da leitura, nenhuma lista', not [x for x in os.listdir(pasta) if x.startswith('LISTA_')])
+        longe = {'rede': 'R', 'posto': 'E02', 'rede_do_par': 'X', 'convencional': '9', 'distância_km': 20.0, 'faixa': 'mais de 10 km', 'dias_retirados': 0, 'dias_que_ficam': 5}
+        lidas = {k: s._replace(horas=np.full(len(s.dia), CP.AUSENTE, np.int16)) for k, s in med.items() if k[1] in ('E02', 'E12') and k[2] == TX}      # como na leitura
+        com = faz(lidas=lidas, inmet=[longe])
+        da = [(x['conjunto'], x['contagem']) for x in com['avisos'] if 'copiados' in x['assunto'] or x['assunto'].endswith('(AI-1)') and x['conjunto'] == 'fica']
+        confere('as listas do item (6): contagens nos avisos', da == [(f'{TX}, mais de 10 km', 276), (f'{TX}, com uma da rede guardada', 276), ('fica', 1)], da)
+        confere('e o resto do quadro não muda', repr(com['linhas']) == repr(r['linhas']) and repr(com['pixels']) == repr(r['pixels']))
+        with open(os.path.join(pasta, 'LISTA_MESES_COPIADOS.csv'), encoding='utf-8') as f:
+            confere('com as estações só no arquivo da lista', 'E12' in f.read() and not any('E12' in str(x) for x in com['avisos'] if 'copiados' in x['assunto']))
         # [24/12/2026] item 3 do código único: as estações e os locais guardados sem dado pela data final, contados no quadro
         com = faz(sem={'data_final': '2025-12-31', 'estações': [('ANA telemétrica', 'T1'), ('ANA telemétrica', 'T2'), ('B', '7')], 'locais_guardados': [('T1',), ('T2', 'V')],
                        'locais_guardados_no_total': 986})['avisos']
@@ -627,7 +637,7 @@ def t_rodar():
                 av[('estações fora da grade', '', 2)] == 'E00 FORA', av)
         confere('17-A: a contagem e o aviso de que não há verdade independente', rel['guardadas_na_data']['guardadas'] == 3 and 'verdade independente' in rel['avisos'][0])
         confere('sem a grade inteira, a DG-2 só conta, com aviso', any('DG-2' in x for x in rel['avisos']) and len(r['degrau_1990']) == 8 * 12, rel['avisos'])
-        arq = {f: list(csv.DictReader(open(os.path.join(pasta, f), encoding='utf-8'))) for f in sorted(os.listdir(pasta))}
+        arq = {f: list(csv.DictReader(open(os.path.join(pasta, f), encoding='utf-8'))) for f in sorted(os.listdir(pasta)) if not f.startswith('LISTA_')}
         confere('os 8 CSV, com as colunas', sorted(arq) == ['QUADRO_AVISOS.csv', 'QUADRO_CELULAS.csv', 'QUADRO_CONTAGENS.csv', 'QUADRO_DEGRAU_1990.csv', 'QUADRO_FINAL.csv', 'QUADRO_HOMOGENEIDADE.csv', 'QUADRO_METRICAS_AUTOR.csv',
                 'QUADRO_PIXELS.csv'] and
                 tuple(arq['QUADRO_FINAL.csv'][0]) == Q.COLUNAS and len(arq['QUADRO_FINAL.csv']) == len(r['linhas']) and len(arq['QUADRO_CONTAGENS.csv']) == 8 * 2 * 11
