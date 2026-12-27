@@ -275,6 +275,17 @@ def deslocamento(series, cadastro, regras, processos=1, estações_por_grupo=50)
             'datas_repetidas': [rp[k] for k in alvos if k in rp]}
 
 
+def _ate_a_data_final(series, data_final):
+    """(as séries sem os dias depois da data final, quantos dias saíram). A série que fica sem nenhum dia sai."""
+    fim, out, fora = date.fromisoformat(str(data_final)).toordinal(), {}, 0
+    for k, s in series.items():
+        fica = s.dia <= fim
+        fora += int((~fica).sum())
+        if fica.any():
+            out[k] = s if fica.all() else _filtra(s, fica)
+    return out, fora
+
+
 # ------------------------------------------------------------------------------------------------ dias que as marcas tiram
 def _dias_fora(marcas, tiram):
     """{(estação, variável): dias} das marcas com as ações de `tiram`."""
@@ -520,6 +531,10 @@ def fase1(entradas, regras, processos=1, estações_por_grupo=50, completa=False
     antes = {k: s for k, s in series.items() if (k[0], str(k[1])) in ab['guard_chaves']}   # [23/12/2026] 17-A
     TE.passo('deslocamento')
     des = deslocamento(series, cadastro, regras, processos, estações_por_grupo)
+    if entradas.get('data_final') is not None:               # [27/12/2026] a data corrigida para depois da data final sai: a leitura já parou nela
+        des['séries'], fora = _ate_a_data_final(des['séries'], entradas['data_final'])
+        if fora:
+            out['avisos'].append(f'deslocamento: {fora} dia(s) corrigido(s) para depois da data final saem')
     out['etapas']['deslocamento'] = des
     out['avisos'].extend(des['avisos'])
 

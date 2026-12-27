@@ -2126,3 +2126,11 @@ Pela autorização ampliada (nº 495; regra 0d), com a recomendação do decisor
 5. ⚠ Declarado: o LOG da ida não foi examinado frase a frase; se ela parar com aviso do protocolo, o motivo da parada sai no LOG e no RESUMO_RODADA.json, e pode citar contagem, código de estação ou fonte. Parte da contagem das normais de 25/12/2026 já está no registro (nº 473). A contagem das normais com o código das cópias (nº 496) só será vista com o quadro final (nº 489).
 
 Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 27/12/2026 (nº 518): a data final vale também depois da correção da data (DS-1)
+Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. **Autorização:** regra 0d (nº 495) e o pedido dele de 27/12/2026, 18:03:15 UTC: "Então confira tudo de forma bem detalhada". Regra 5: a ida "covariáveis" (rodada 52132692319) parou antes da validação cruzada; nenhum erro foi calculado.
+
+- **O que muda:** na leitura declarada (2) da nota de 24/12/2026 sobre a data final, sai o trecho "e segue no controle de qualidade e na validação cruzada". A medida que a DS-1 leva de 31/12/2025 para 01/01/2026 sai logo depois do deslocamento, antes do controle de qualidade, também no teste das camadas e na conta da SB-1. É no máximo 1 dia por série de precipitação, contado num aviso da rodada; não vai ao REPROVADOS.csv.
+- **Por quê:** a rodada usa só dados até 31/12/2025, e nem o banco das covariáveis nem o CHIRPS dela têm 01/01/2026. Foi isso que parou a ida, e a validação cruzada pararia no mesmo lugar.
+- **O que não muda:** na série com a data adiantada um dia, o 31/12/2025 de verdade está gravado em 01/01/2026, já saiu na leitura e não volta. Nas guardadas, a conta sem a correção (17-A) mantém o 31/12/2025 da data lançada; as duas contas podem diferir em 1 dia.
+- **Código e teste:** `encadeamento_volume_d39.py` e `programa_fase1_d39.py`; `teste_data_final_deslocamento_d39.py` repete a queda sem a data final e passa com ela. Os módulos da QV-4 não mudam. O código da conta muda: a ida "camadas" é refeita; o banco das covariáveis continua valendo.

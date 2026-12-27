@@ -61,6 +61,7 @@ Leituras declaradas (⚠; onde for escolha, "decidido pela recomendação" pela 
     a rodada para e avisa, sem refazer o teste;
   ⚠ [24/12/2026, nota no protocolo] a primeira rodada usa só dados de estação até a DATA_FINAL (31/12/2025): o rodar() tira os dias depois dela logo
     depois da leitura (recorta), antes do controle de qualidade; as repetidas do GHCN-Daily, a AI-1 e o cadastro já saíram da leitura, com todos os dias;
+    [27/12/2026, nº 518] e corta de novo depois do deslocamento da data (DS-1), que pode levar o 31/12/2025 para 01/01/2026;
   ⚠ o "código" do manifesto é o SHA-256 dos módulos .py do D39 (sem os testes), no lugar do commit;
   ⚠ a P1-P6 é uma parte só: se cair no meio dela, é refeita inteira.
 Só a biblioteca padrão, numpy e os módulos do D39. Sem rede por si; o Earth Engine só entra pela fonte dada (só leitura). Grava só na pasta dada.
@@ -487,7 +488,7 @@ def _teste_das_camadas(leitura, extras, regras, pasta, processos, estações_por
                 for c in leitura['cadastro']]
     entradas = {k: leitura.get(k) for k in ('séries', 'vento', 'janela_das_automáticas', 'postos_da_ANA_do_INMET')}
     entradas.update({k: v for k, v in extras.items()
-                     if k not in FORA_DAS_ENTRADAS}, cadastro=cadastro)
+                     if k not in FORA_DAS_ENTRADAS}, cadastro=cadastro, data_final=_data_final(leitura))
     entradas['camada_no_teste'] = camada                                            # DC-1: só nesta rodada
     clima = {(r, str(e)): c for (r, e), c in extras['climas'].items()}
 
@@ -607,6 +608,11 @@ def recorta(leitura, data_final, guardada=None):
     out['sem_dado_pela_data_final'] = {'data_final': data_final.isoformat(), 'estações': sorted(sem), 'locais_guardados': locais,
                                        'locais_guardados_no_total': len(guardados)}
     return out
+
+
+def _data_final(leitura):
+    """[27/12/2026] A data final com que a leitura foi recortada (AAAA-MM-DD), ou None. O deslocamento da data corta de novo por ela."""
+    return (leitura.get('sem_dado_pela_data_final') or {}).get('data_final')
 
 
 def _grava_sem_dado(sem, guardada, pasta):
@@ -919,7 +925,7 @@ def _depois_da_leitura(leitura, extras, regras, pasta, processos, estações_por
     leitura, pelas_camadas = x
     entradas = {k: leitura.get(k) for k in ('cadastro', 'séries', 'vento', 'janela_das_automáticas',
                                             'postos_da_ANA_do_INMET', 'insolação')}            # [23/12/2026] AI-1 e OQ-1
-    entradas.update({k: v for k, v in extras.items() if k not in FORA_DAS_ENTRADAS})
+    entradas.update({k: v for k, v in extras.items() if k not in FORA_DAS_ENTRADAS}, data_final=_data_final(leitura))
 
     def p1_p6():
         out = V.fase1(entradas, regras, processos, estações_por_grupo, completa=True, até_dobras=True)
