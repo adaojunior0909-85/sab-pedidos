@@ -958,6 +958,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo | nº 513: regra de duas leituras a mais na rede guardada |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | código | nº 514: na ida covariáveis só o resumo da rodada sai aberto |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 515: atualizar o GitHub a cada processo terminado; ida camadas terminou bem; código da rodada final num ramo de rascunho |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | pedido e registro | nº 516: banco de 1950 a 1960 terminou bem; dispara a ida covariáveis |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1478,6 +1479,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 513 | 27/12/2026 10h35 | autorização ampliada de 26/12/2026, 19:57:03 UTC (nº 495, regra 0d) | regra de duas leituras a mais na rede guardada (só texto) | PROTOCOLO_D39, CONTINUAR_AQUI, SAB_V2_DECISOES e diário |
 | 514 | 27/12/2026 11h40 | autorização ampliada de 26/12/2026, 19:57:03 UTC (nº 495, regra 0d) | na ida "covariáveis", dos resumos só sai o RESUMO_RODADA.json | fase1_d39.yml, teste_rodada_fase1_d39.py, PROTOCOLO_D39, SAB_V2_DECISOES e diário |
 | 515 | 27/12/2026 12h23 | "Cada processo finalizado atualize o GitHub para não perdermos nada blz" (27/12/2026, 15:23:34 UTC) | registro a cada rodada ou código terminado; fim da ida camadas; ramo de rascunho com o código pronto | SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
+| 516 | 27/12/2026 12h49 | autorização ampliada (nº 495, regra 0d) e a ordem da PASSAGEM_2026-12-27 | ida "covariáveis" disparada, com o banco e as camadas novos | PEDIDO.json, SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
