@@ -34,6 +34,8 @@
    - umidade do solo de 0 a 5 cm contra o SMAP L3, 2015 a 2023, correlação e |viés|: Nordeste 0,78 e 0,026 m³/m³; Sul 0,75 e 0,051; Centro-Oeste 0,71 e 0,056; Sudeste 0,65 e 0,037; Norte 0,50 e 0,095. Só 11% das células do Brasil cumprem a meta de 0,04 m³/m³ (ubRMSE);
    - fora da precipitação, cada variável tem cerca de 800 a 1.050 estações nas dobras, contra cerca de 9.470 na precipitação (contagem das normais de 25/12, antes de tirar as cópias): onde há poucas, o erro é maior.
 
+**Não trava a gravação (nº 511):** teste a mais da precipitação nas 64 estações ANA telemétricas guardadas, com 2000 a 2025; regra escrita no PROTOCOLO_D39. Roda só depois do quadro final, com "pode" próprio dele; a saída aberta da tabela também é dele.
+
 **Com ele, quando puder:** colar o painel 2026.12.7 no Earth Engine; juntar na main, por PR que o Claude abre, o `sab_pedido.py` que reconhece o V2 (antes de o V2 atender pedidos), o `acerto_previsao.py` (nº 500) e o README do sab-motor (nº 501).
 
 **Cuidados.** Não mudar `leitor_covariaveis_d39.py`, `pontos_d39.py`, `compacto_d39.py`, os cadastros, a data final nem o raio (refaz cerca de 22 h de leitura, nº 478). Os arquivos das camadas e do banco vencem em 26/03/2027. O "pode" do `rastro_pacotes` é pedido até 01/03/2027 (nº 439).

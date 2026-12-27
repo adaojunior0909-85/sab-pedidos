@@ -953,6 +953,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 508: rotina diária da base nova na lista única do que falta |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 509: escolha dele sobre queda por rede na validação cruzada |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | resultado | nº 510: resultado da contagem dos dias das estações ANA guardadas |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo | nº 511: regra do teste a mais nas estações ANA telemétricas guardadas |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1468,6 +1469,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 508 | 27/12/2026 08h34 | pedido dele de 27/12/2026, 05:22:56 UTC: "Deixe o repositório todo atualizado, isso sinalizado para não esquecermos" | rotina diária da base nova posta na lista única, com destaque e prazo | CONTINUAR_AQUI, SAB_V2_DECISOES e diário |
 | 509 | 27/12/2026 08h40 | cartão: "Repetir sozinho se a validação cruzada cair só por internet?" → "Sim, repetir só o que caiu" (27/12/2026, 11:40:15 UTC) | P7: trabalho que cair só por rede ou máquina do GitHub é repetido uma vez | SAB_V2_DECISOES e diário |
 | 510 | 27/12/2026 09h11 | cartão do nº 506 ("Sim, contar", 27/12/2026, 10:34:55 UTC) | resultado da contagem: 61, 43, 32 e 27 de 64 estações com 1, 365, 1.095 e 1.825 dias completos ou mais | SAB_V2_DECISOES e diário |
+| 511 | 27/12/2026 09h14 | autorização ampliada de 26/12/2026, 19:57:03 UTC (nº 495, regra 0d) | regra do teste a mais nas estações ANA telemétricas guardadas (só texto) | PROTOCOLO_D39, CONTINUAR_AQUI, SAB_V2_DECISOES e diário |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
