@@ -68,7 +68,7 @@ confere('anos sem resposta válida', r['anos_sem_resposta'], [2001, 2002, 2003, 
 confere('dias', r['dias_22h'], 1)
 confere('controle 2026', r['dias_2026_controle'], 1)
 confere('2026 não entra na contagem', r['dias_com_valor'], 2)
-confere('nenhuma data sai', sorted(r), ['anos_sem_resposta', 'dias_22h', 'dias_2026_controle', 'dias_com_valor', 'estação'])
+confere('nenhuma data sai', sorted(r), ['anos_sem_resposta', 'dias_2026_controle', 'dias_22h', 'dias_com_valor', 'estação'])
 
 # data noutro formato para a contagem, em vez de entrar errada
 try:
