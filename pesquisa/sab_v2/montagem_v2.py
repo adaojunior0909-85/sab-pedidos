@@ -50,6 +50,8 @@ mesmo mês de novo troca a linha, sem somar. O arquivo é o único que esta fun�
   ⚠ um arquivo por processo: dois processos escrevendo no mesmo CSV perdem linhas.
 [25/12/2026] Fora da máscara do Brasil do D39 as 16 bandas saem vazias (item 7 do bloco do responsável): quem chama passa `mascara`
 (obrigatória, sem padrão; True = pixel do Brasil, a do mascara_d39), e o que está fora vira NaN antes da contagem e da codificação.
+[27/12/2026] Déficit de pressão de vapor (nota datada no PROTOCOLO_D38): além do limite físico, onde ele, as duas temperaturas do ar e a
+umidade relativa do ar vêm da mesma fonte, tem de ser o da FAO-56 com essas bandas; `propria` (obrigatória) traz a fonte de cada uma das quatro.
 Biblioteca padrão e numpy. Sem Earth Engine, sem rede, sem gravar nada no Earth Engine. As funções não mudam a entrada.
 """
 import calendar
@@ -59,6 +61,7 @@ from datetime import date
 
 import numpy as np
 
+import grade_d39 as GR
 from brdwgd_d39 import AVISO_DE_FONTES, AVISO_DO_SUL
 from decodificacao_v2 import CODIFICACAO, TABELA, Imagem
 from juntar_mes_v2 import VALORES_FONTE, ErroJuntar, juntar_mes
@@ -165,12 +168,13 @@ def _guarda_contagem(caminho, ano, mes, pixels_dia, do_mes):
 
 # [25/12/2026] Conferência final (item 3 dos 4 consertos): só para e mostra; nada é corrigido. (nome, mínimo, máximo, regra dita na mensagem)
 # Do cartão do responsável de 25/12 (18:02:18 UTC): a comparação no passo gravado, a umidade volumétrica do solo até 0,9 e a
-# evapotranspiração sem máximo. Os demais limites: decididos pela recomendação (rever). Origem dos números: D39, faixas físicas (precipitação,
+# evapotranspiração sem máximo. Os demais limites: pela recomendação, revistos em 27/12/2026, antes de qualquer resultado (nota no PROTOCOLO_D38; a
+# transpiração perdeu o máximo fixo de 12 mm). Origem dos números: D39, faixas físicas (precipitação,
 # temperaturas do ar, umidade relativa do ar, velocidade do vento a 2 m); ESCALA_INTEIRO.md §3.1 e §3.2, "faixa plausível" (radiação
-# solar, máximo da transpiração, mínimo da evapotranspiração real, temperaturas do solo e da superfície); umidade volumétrica do solo até
+# solar, mínimo da evapotranspiração real, temperaturas do solo e da superfície); umidade volumétrica do solo até
 # 0,9, o teto do motor e da rotina dos pedidos; sem máximo na evapotranspiração de referência nem na real; 0 onde o negativo não existe e
 # as relações do D37 D1; a real é comparada com a de referência já no passo gravado, como no corte E-1; o déficit de pressão de
-# vapor não passa da pressão de saturação na maior temperatura do dia (FAO-56, eq. 11). ⚠ A mínima maior que a máxima não entra: as
+# vapor não passa da pressão de saturação na maior temperatura do dia (FAO-56, eq. 11), e nunca da de 50 °C. ⚠ A mínima maior que a máxima não entra: as
 # duas do BR-DWGD ficam por decisão (nº 408). ⚠ A evapotranspiração real negativa (orvalho) fica (D38).
 LIMITES_FISICOS = {
     'pr': ('precipitação', 0, 1828.8, '0 a 1828,8'),
@@ -183,10 +187,10 @@ LIMITES_FISICOS = {
     'hurs': ('umidade relativa do ar', 0, 100, '0 a 100'),
     'u2': ('velocidade do vento a 2 m', 0, 40, '0 a 40'),
     'rsds': ('radiação solar', 0, 45, '0 a 45'),
-    'vpd': ('déficit de pressão de vapor', 0, None, '0 até a pressão de saturação na maior temperatura do dia'),
+    'vpd': ('déficit de pressão de vapor', 0, 12.34, '0 até a pressão de saturação na maior temperatura do dia, e no máximo 12,34'),
     'eto': ('evapotranspiração de referência', 0, None, '0 ou mais'),
     'evspsbl': ('evapotranspiração real', -2, None, '−2 ou mais, sem passar da de referência'),
-    'tran': ('transpiração da vegetação', 0, 12, '0 a 12, sem passar da evapotranspiração real'),
+    'tran': ('transpiração da vegetação', 0, None, '0 até a evapotranspiração real'),
     'sm05': ('umidade volumétrica do solo de 0–5 cm', 0, 0.9, '0 a 0,9'),
     'sm100': ('umidade volumétrica do solo de 0–100 cm', 0, 0.9, '0 a 0,9'),
 }
@@ -199,10 +203,10 @@ def fora_dos_limites(campos):
     v = {c: np.asarray(x, np.float64) for c, x in campos.items()}
     out = {}
     with np.errstate(invalid='ignore', over='ignore', divide='ignore'):
-        quente = np.maximum(v['tasmax'], v['tasmin'])
+        quente = np.where(np.isnan(v['tasmax']), np.nan, np.fmax(v['tasmax'], v['tasmin']))     # sem a mínima, vale a máxima; sem a máxima, só o fixo
         passo = TABELA['eto']['escala']                                        # a referência como vai ser gravada (a conta do E-1)
         teto = {'mrros': v['pr'], 'evspsbl': _arredonda(v['eto'] / passo) * passo, 'tran': np.maximum(v['evspsbl'], 0.0),
-                'vpd': 0.6108 * np.exp(17.27 * quente / (quente + 237.3))}
+                'vpd': GR.es(quente)}
         for c, (_nome, lo, hi, _regra) in LIMITES_FISICOS.items():
             x, folga = v[c], TABELA[c]['escala'] / 2
             ruim = x < lo - folga
@@ -224,7 +228,43 @@ def _impossiveis(campos, d, achados):
         a[1], a[2] = min(a[1], float(x[ruim].min())), max(a[2], float(x[ruim].max()))
 
 
+FOLGA_DO_DEFICIT = 0.0005                                                      # kPa: o arredondamento das bandas em float32 fica bem abaixo
+DA_CONTA_DO_DEFICIT = ('tasmax', 'tasmin', 'hurs', 'vpd')
+
+
+def _deficit_da_conta(g, d, propria, achados):
+    """[27/12/2026] Soma em `achados` {'vpd (conta)': …} os pixels em que as quatro bandas vêm da mesma fonte e o déficit de pressão de vapor não é o da
+    FAO-56 com elas (grade_d39.derivadas), ou só um dos dois lados tem valor. Onde as fontes se misturam (ET-1), não há comparação."""
+    if propria is None:
+        raise ErroMontagem(f'{d}: sem a fonte de cada pixel (propria): o déficit de pressão de vapor não pode ser conferido')
+    de = propria(d)
+    falta = [c for c in DA_CONTA_DO_DEFICIT if c not in de]
+    if falta:
+        raise ErroMontagem(f'{d}: propria sem a fonte de {falta} (o déficit de pressão de vapor é conferido com ela)')
+    v = {c: np.asarray(g[c], np.float64) for c in DA_CONTA_DO_DEFICIT}
+    nossas = np.stack([np.broadcast_to(np.asarray(de[c], bool), v['vpd'].shape) for c in DA_CONTA_DO_DEFICIT])
+    mesma = nossas.all(axis=0) | ~nossas.any(axis=0)
+    with np.errstate(invalid='ignore', over='ignore', divide='ignore'):
+        media = (GR.es(v['tasmax']) + GR.es(v['tasmin'])) / 2
+        certo = media - v['hurs'] / 100 * media
+        ruim = mesma & ((np.isnan(certo) != np.isnan(v['vpd'])) | (np.abs(v['vpd'] - certo) > FOLGA_DO_DEFICIT))
+    if ruim.any():
+        a = achados.setdefault('vpd (conta)', [0, 0.0, 0, d])
+        dif = np.abs(v['vpd'] - certo)[ruim]
+        a[0] += int(ruim.sum())
+        a[1] = max(a[1], float(np.nanmax(dif, initial=0.0)))
+        a[2] += int(np.isnan(dif).sum())
+
+
 def _texto_dos_impossiveis(achados):
+    da_conta = achados.pop('vpd (conta)', None)
+    texto = [] if da_conta is None else [
+        f'vpd (conta): {da_conta[0]} pixel-dia(s) em que o déficit de pressão de vapor não é o da FAO-56 com as bandas da mesma fonte (maior diferença '
+        f'{da_conta[1]:g} kPa; {da_conta[2]} com valor só de um lado), o primeiro em {da_conta[3].isoformat()}']
+    return '; '.join(filter(None, [_faixas(achados)] + texto))
+
+
+def _faixas(achados):
     return '; '.join(f'{c}: {n} pixel-dia(s), {LIMITES_FISICOS[c][0]} de {a:g} a {b:g} {TABELA[c]["units"]}, o primeiro em {d.isoformat()} '
                      f'(aceito: {LIMITES_FISICOS[c][3]})' for c, (n, a, b, d) in achados.items())
 
@@ -233,7 +273,7 @@ def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminh
                u2_do_brdwgd_no_sul=None, caminho_contagens=None, mascara=None, fontes_misturadas=None):
     """campos_grade(data) → as 8 bandas da grade; campos_era5(data) → as 8 do ERA5-Land calibrado; fonte_do_dia(data)
     → valor do D37 l.176. Devolve a Imagem mensal SAB_V2_AAAA_MM, juntada por juntar_mes_v2.juntar_mes.
-    propria(data) → {'tasmax', 'tasmin'}: bool, True onde o pixel é da grade própria e False onde é do BR-DWGD; `contagens` é um
+    propria(data) → {'tasmax', 'tasmin', 'hurs', 'vpd'} (obrigatória): bool, True onde o pixel é da grade própria e False onde é do BR-DWGD; `contagens` é um
     dicionário de quem chama, que recebe as contagens da mínima maior que a máxima. `u2_do_brdwgd_no_sul`: True ou False.
     `caminho_contagens` (obrigatório): o CSV que guarda, numa linha por mês, a contagem da mínima maior que a máxima.
     `mascara` (obrigatória): bool na forma da grade, True no pixel do Brasil (D39); fora dela as 16 bandas saem vazias."""
@@ -261,6 +301,7 @@ def montar_mes(ano, mes, campos_grade, campos_era5, fonte_do_dia, versao, caminh
         juntos = {**g, **e}
         if all(np.shape(x) == tuple(forma) for x in juntos.values()):          # a forma errada é recusada na codificação
             _impossiveis(juntos, d, achados)
+            _deficit_da_conta(g, d, propria, achados)
         if not achados:                                                       # com valor impossível o mês não sai
             diarias.append(codificar_dia(juntos, d, fonte_do_dia(d), versao, forma))
     if achados:

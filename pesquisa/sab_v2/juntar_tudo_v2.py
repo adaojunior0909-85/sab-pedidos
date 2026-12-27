@@ -326,7 +326,7 @@ def montar(lista, fontes, grade, br_dwgd, agua, versao, pasta, forma, mascara, l
             return out
         solo = agua(campos)
         mensal = M.montar_mes(ano, mes, solo.grade, solo, lambda d: 'definitiva', versao, pendentes, forma,
-                              propria=lambda d, br=br: {'tasmax': ~br['tasmax'], 'tasmin': ~br['tasmin']}, contagens=contagens,
+                              propria=lambda d, br=br: {c: ~br[c] for c in M.DA_CONTA_DO_DEFICIT}, contagens=contagens,
                               u2_do_brdwgd_no_sul=aviso_no_sul, fontes_misturadas=aviso_de_fontes, caminho_contagens=os.path.join(pasta, 'MINIMA_MAIOR_CONTAGENS.csv'),
                               mascara=mascara)
         entrega(mensal)
