@@ -1,0 +1,37 @@
+# Só conta os dias que a ANA telemétrica entrega (2000 a 2025) para os locais da rede guardada do D39 que só têm telemétrica
+# (pesquisa/ana_guardadas/contar_dias.py). Dispara quando o PEDIDO.txt muda no validacoes-2. Sem segredo, sem Earth Engine, sem gravar no repositório.
+name: contar dias da ANA telemétrica (rede guardada)
+
+on:
+  push:
+    branches: [validacoes-2]
+    paths: ['pesquisa/ana_guardadas/PEDIDO.txt']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contar-ana-guardadas
+  cancel-in-progress: false
+
+jobs:
+  conta:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - name: Teste sintético
+        run: python3 -B pesquisa/ana_guardadas/teste_contar_dias.py
+      - name: Contar
+        env: {PYTHONUNBUFFERED: '1'}
+        run: timeout 340m python3 -B pesquisa/ana_guardadas/contar_dias.py "$RUNNER_TEMP/DIAS_ANA_GUARDADAS.csv"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dias-ana-guardadas
+          path: ${{ runner.temp }}/DIAS_ANA_GUARDADAS.csv
+          retention-days: 90
+          if-no-files-found: warn

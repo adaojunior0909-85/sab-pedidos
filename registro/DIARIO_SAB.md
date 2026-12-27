@@ -948,6 +948,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 503: bucket só de passagem; BK-G volta nesta forma |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | registro | nº 504: lista única do que falta refeita no topo do CONTINUAR_AQUI, com o "não esquecer" (só texto) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | ida | nº 505: validação cruzada (P7) do D39 disparada, 245 trabalhos em quatro ondas |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | ida | nº 506: contagem dos dias das estações ANA telemétricas guardadas |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1458,6 +1459,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 503 | 26/12/2026 20h29 | "Bucket só de passagem" (cartão) | caminho da gravação do V2: bucket só de passagem | `pesquisa/PROTOCOLO_D39_GRADE_PROPRIA.md`, `registro/CONTINUAR_AQUI.md`, registro e diário |
 | 504 | 27/12/2026 02h22 | "Deixe o repositório todo atualizado, isso sinalizado para não esquecermos" | lista única refeita no topo, com o "não esquecer" (umidade do solo nos anos antigos, aprendizado de máquina na versão seguinte, limites do V2) | CONTINUAR_AQUI, SAB_V2_DECISOES e diário |
 | 505 | 27/12/2026 03h23 | "disparar a validação cruzada" (na autorização ampliada de 26/12/2026, 19:57:03 UTC, nº 495) | validação cruzada (P7) do D39 disparada: 245 trabalhos em quatro ondas, 2 a 3 dias; sai só cifrado | pesquisa/fase1_d39/PEDIDO_CV.json, CONTINUAR_AQUI, SAB_V2_DECISOES e diário |
+| 506 | 27/12/2026 07h45 | cartão: "Posso contar os dados antigos da ANA nas 64 estações guardadas?" → "Sim, contar" (27/12/2026, 10:34:55 UTC) | contagem dos dias de 2000 a 2025 das 64 estações ANA telemétricas guardadas (só contagem; nenhum erro) | pesquisa/ana_guardadas, .github/workflows/contar_ana_guardadas.yml, SAB_V2_DECISOES e diário |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
