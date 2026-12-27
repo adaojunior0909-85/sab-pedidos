@@ -1,0 +1,174 @@
+# Uma etapa da rodada final do D39 (fila_final_d39.py). Chamado só pelo fila_final_d39.yml.
+name: etapa da rodada final do D39
+
+on:
+  workflow_call:
+    inputs:
+      etapa: {type: string, required: true}                       # decide, anos, quadro, bloco ou fecha
+      blocos: {type: string, required: true}                      # os números dos blocos; nas etapas de um trabalho só, '[0]'
+      camadas: {type: string, required: true}
+      banco: {type: string, required: true}
+      cv: {type: string, required: true}                          # a rodada da validação cruzada
+    secrets:
+      SENHA_CAMADAS: {required: true}
+      EE_CREDENCIAL: {required: true}
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  trabalho:
+    name: ${{ inputs.etapa }} ${{ matrix.k }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 10                       # o Earth Engine aceita poucos pedidos ao mesmo tempo: 10 trabalhos com 3 processos cada
+      matrix:
+        k: ${{ fromJson(inputs.blocos) }}
+    env:
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: 'AVX512F AVX512CD AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL AVX512_SPR'
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12.16'}         # exata: a junta exige o mesmo Python em todos os pedaços
+      - name: Bibliotecas, com a versão fixa
+        run: pip install -r requirements.txt numpy==2.3.5 scipy==1.16.3 pandas==2.3.3 rasterio==1.4.3
+      - name: Espaço em disco (o banco das covariáveis tem cerca de 9 GB; a grade inteira, cerca de 50 GB)
+        run: |
+          sudo docker image prune --all --force > /dev/null || true
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift /usr/local/.ghcup /usr/local/share/powershell /opt/microsoft /opt/google
+          df -h /
+      - name: Memória de reserva em disco (swap), antes de baixar qualquer coisa
+        run: |
+          sudo fallocate -l 16G /reserva.swap && sudo chmod 600 /reserva.swap && sudo mkswap /reserva.swap && sudo swapon /reserva.swap
+          free -m; swapon --show; df -h /
+      - name: Baixar os dados das Releases e conferir o SHA-256
+        if: inputs.etapa != 'anos'
+        shell: bash
+        run: |                                     # [27/12/2026] uma queda de rede não derruba o trabalho: até 3 tentativas
+          for t in 1 2 3; do
+            if python3 -B pesquisa/sab_v2/rodada_fase1_d39.py baixa "$RUNNER_TEMP/dados"; then exit 0; fi
+            echo "baixar falhou (tentativa $t de 3)"
+            if [ "$t" -lt 3 ]; then sleep 120; fi
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        if: inputs.etapa != 'anos'
+        with:
+          name: camadas-${{ inputs.camadas }}
+          path: ${{ runner.temp }}/camadas_cifrado
+          run-id: ${{ inputs.camadas }}
+          github-token: ${{ github.token }}
+      - name: Abrir o teste das camadas
+        if: inputs.etapa != 'anos'
+        shell: bash
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/camadas"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:SENHA_CAMADAS -in "$RUNNER_TEMP/camadas_cifrado/camadas.tar.enc" -out "$RUNNER_TEMP/camadas.tar"
+          tar -xf "$RUNNER_TEMP/camadas.tar" -C "$RUNNER_TEMP/camadas"
+          rm -f "$RUNNER_TEMP/camadas.tar"
+      - name: Banco das covariáveis
+        if: inputs.etapa != 'anos'
+        uses: actions/download-artifact@v4
+        with:
+          name: covariaveis-${{ inputs.banco }}
+          path: ${{ runner.temp }}/banco
+          run-id: ${{ inputs.banco }}
+          github-token: ${{ github.token }}
+      - name: Malhas do IBGE, com o SHA-256 conferido
+        if: inputs.etapa != 'anos'
+        run: python3 -B pesquisa/sab_v2/fila_final_d39.py malhas "$RUNNER_TEMP/dados/malhas"
+      - name: Pedaços da validação cruzada (cifrados)
+        if: contains(fromJson('["decide", "quadro", "fecha"]'), inputs.etapa)
+        uses: actions/download-artifact@v4
+        with:
+          pattern: p7-*
+          path: ${{ runner.temp }}/p7
+          run-id: ${{ inputs.cv }}
+          github-token: ${{ github.token }}
+      - name: O pacote da etapa que decide (cifrado)
+        if: inputs.etapa == 'anos' || inputs.etapa == 'quadro'
+        uses: actions/download-artifact@v4
+        with:
+          name: final-decide-0
+          path: ${{ runner.temp }}/final/decide
+      - name: Os anos do BR-DWGD (cifrados)
+        if: inputs.etapa == 'quadro'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: final-anos-*
+          path: ${{ runner.temp }}/final/anos
+      - name: O pacote da etapa do quadro (cifrado)
+        if: inputs.etapa == 'bloco' || inputs.etapa == 'fecha'
+        uses: actions/download-artifact@v4
+        with:
+          name: final-quadro-0
+          path: ${{ runner.temp }}/final/quadro
+      - name: Credencial do Earth Engine (só leitura, nº 490)
+        env:
+          EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+        run: |
+          mkdir -p ~/.config/earthengine
+          printf '%s' "$EE_CREDENCIAL" > ~/.config/earthengine/credentials
+      - name: Rodar a etapa
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+          ETAPA: ${{ inputs.etapa }}
+          K: ${{ matrix.k }}
+          GH_TOKEN: ${{ github.token }}           # o fecho baixa os blocos da grade, um de cada vez
+        run: |
+          echo "hora_UTC memoria_livre_MB swap_livre_MB disco_livre_GB"
+          mais=(); if [ "$ETAPA" = anos ] || [ "$ETAPA" = bloco ]; then mais=("$K"); fi
+          nice -n 10 python3 -B pesquisa/sab_v2/fila_final_d39.py "$ETAPA" pesquisa/fase1_d39/PEDIDO_FINAL.json "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" 4 "$RUNNER_TEMP/camadas" "$RUNNER_TEMP/banco" "$RUNNER_TEMP/p7" "$RUNNER_TEMP/final" "$RUNNER_TEMP/saida" "${mais[@]}" &
+          trabalho=$!
+          # vigia, como no fase1_d39.yml; ele e o tempo (325 min) param só o programa de dentro, e o de fora ainda cifra o LOG
+          para() { echo "$(date -u +%H:%M:%S) VIGIA: $1; a etapa é parada"; pkill -TERM -f 'fila_final_d39.py dentro' || true; }
+          ( n=0
+            while sleep 60; do
+              n=$((n + 1))
+              read -r a s <<< "$(awk '/^MemAvailable:/{a=$2}/^SwapFree:/{s=$2}END{printf "%d %d", a/1024, s/1024}' /proc/meminfo)"
+              echo "$(date -u +%H:%M:%S) $a $s $(df --output=avail -BG "$RUNNER_TEMP" | tail -1 | tr -dc 0-9)"
+              if [ $(( a + s )) -lt 1500 ]; then para "pouca memória"; break; fi
+              if [ "$n" -ge 325 ]; then para "tempo esgotado"; break; fi
+            done ) &
+          vigia=$!
+          rc=0
+          wait "$trabalho" || rc=$?
+          kill "$vigia" 2>/dev/null || true
+          exit "$rc"
+      - name: Apagar a credencial da máquina
+        if: always()
+        run: rm -f ~/.config/earthengine/credentials
+      - uses: actions/upload-artifact@v4      # o pacote da etapa, para as seguintes: só cifrado
+        if: success() && inputs.etapa != 'fecha'
+        with:
+          name: final-${{ inputs.etapa }}-${{ matrix.k }}
+          path: ${{ runner.temp }}/saida/${{ inputs.etapa }}.tar.enc
+          retention-days: 90
+          compression-level: 0
+          overwrite: true
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4      # os CSV e o LOG inteiro, só cifrados; também quando a etapa para
+        if: always()
+        with:
+          name: final-cifrado-${{ inputs.etapa }}-${{ matrix.k }}
+          path: ${{ runner.temp }}/saida/final.tar.enc
+          retention-days: 90
+          overwrite: true
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4      # nº 489, itens 1 e 2: só com o quadro final pronto
+        if: success() && inputs.etapa == 'fecha'
+        with:
+          name: final-abertos
+          path: ${{ runner.temp }}/saida/abertos
+          retention-days: 90
+          overwrite: true
+          if-no-files-found: error
