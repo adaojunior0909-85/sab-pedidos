@@ -182,8 +182,8 @@ class _Rede:
         self.nrm.v = np.where(np.isnan(self.normal), 0.0, self.normal)
         self.nrm.tem = ~np.isnan(self.normal)
         if variavel == P:
-            self.ocorre = rede(minhas)
-            self.ocorre.v = np.where(self.medida.tem & (self.medida.v > CHUVOSO_ACIMA_MM), 1.0, 0.0)
+            self.ocorre = copy.copy(self.medida)                         # [27/12/2026] os mesmos dias; 0 ou 1 cabe em 1 byte
+            self.ocorre.v = (self.medida.tem & (self.medida.v > CHUVOSO_ACIMA_MM)).astype(np.int8)
             self.alt = self.reg = None
         else:
             x, regiao = GD._covariaveis(self.ests, cad)
@@ -236,6 +236,12 @@ class _Rede:
             self.kr = KR._Rede(self.series_desvio, self.cad, self.dobras, self.variavel, cands, self.cov, self.regras)
         return self.kr
 
+    def adianta(self, foras):
+        """[27/12/2026] As somas da regressão da altitude de cada treino, antes de dividir as estações entre os processos: ficam uma vez só na
+        memória, em vez de uma em cada processo. O que faltar é feito na hora, com o mesmo resultado."""
+        for fora in foras if self.reg is not None else ():
+            self.reg._treino(frozenset(fora))
+
     def prepara(self, processos, usados=None):
         """A rede da krigagem, as regressões e os variogramas das dobras, antes de dividir as estações entre os processos."""
         grupos = sorted(set(self.grupo.tolist()))
@@ -243,6 +249,7 @@ class _Rede:
         usados = grupos if usados is None else usados                               # [23/12/2026] pedacos_d39: só as dobras do pedaço
         quais = [(frozenset([h]), covs[None]) for h in usados]
         quais += [(frozenset([h, g]), covs[g]) for h in usados for g in grupos if g != h]
+        self.adianta(fora for fora, _covs in quais)
         self._krig(self.params[None]['krigagem']).prepara(quais, processos)
 
     def prepara_de_fora(self, grupos, modo, processos):
@@ -425,6 +432,8 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regr
         k_dobra = {**{g: 0 for g in grupos}, **{x['dobra']: x['candidato'] for x in e['escolhas']}}
         com_kr = [g for g in (grupos if alvos is None else sorted({grupo[st] for st in alvos if st in grupo}))
                   if candidatos[k_dobra[g]]['interpolador'] == 'krigagem']
+        _REDE.adianta([[g] for g in (grupos if alvos is None else sorted({grupo[st] for st in alvos if st in grupo}))]
+                      + ([[]] if modo == 'uma estação' else []))
         _REDE.prepara_de_fora(com_kr, modo, processos)
         tarefas = [(i, [grupo[st]] if modo == 'blocos' else [], [grupo[st]], grupo[st],
                     candidatos[k_dobra[grupo[st]]]['interpolador']) for i, st in enumerate(_REDE.ests)

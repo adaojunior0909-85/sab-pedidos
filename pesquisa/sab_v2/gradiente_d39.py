@@ -210,8 +210,16 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regr
     """A saída do cv_volume_d39.validacao_cruzada, com o ajuste pela altitude."""
     if variavel not in VARIÁVEIS:
         raise ValueError(f'o ajuste pela altitude não vale na {variavel} (GR-1)')
+    def ajuste(rede):
+        a = _Ajuste(rede, variavel)
+        if processos > 1:                    # [27/12/2026] as somas de cada treino, uma vez só na memória, e não uma em cada processo
+            hs = sorted(set(dobras['grupo'].values()))
+            for fora in ([[]] if modo == 'uma estação' else []) + [[h] for h in hs] + \
+                    ([[h, g] for h in hs for g in hs if h < g] if len(candidatos) > 1 else []):
+                a.reg._treino(frozenset(fora))
+        return a
     return CV.validacao_cruzada(series, cadastro, dobras, variavel, nome, método_do_autor(regras, variavel), candidatos, regras,
-                                modo, processos, ajuste=lambda rede: _Ajuste(rede, variavel), alvos=alvos)
+                                modo, processos, ajuste=ajuste, alvos=alvos)
 
 
 def coeficientes_da_grade(series, cadastro, variavel, candidato, regras):

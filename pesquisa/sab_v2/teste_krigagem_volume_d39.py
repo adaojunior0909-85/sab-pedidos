@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import anomalia_d39 as AN                                                             # noqa: E402
 import compacto_d39 as K                                                              # noqa: E402
 import cv_volume_d39 as CV                                                            # noqa: E402
+import gradiente_d39 as GD                                                            # noqa: E402
 import krigagem_d39 as KR                                                             # noqa: E402
 import limites_d39 as LIM                                                             # noqa: E402
 import regras_producao_d39 as RP                                                      # noqa: E402
@@ -421,6 +422,43 @@ def t_anomalia():
         confere(f'anomalia, {var}: a escolha entre os dois interpoladores, igual', iguais(a, b))
 
 
+def t_uma_vez_so():
+    """[27/12/2026] As somas da regressão da altitude feitas antes de dividir as estações entre os processos: a mesma saída, e nada refeito neles."""
+    for var in (TX, P):
+        series, cad, dob, cov = rede(var, n=12, anos=True)
+        extra = {'limiar': 0.5} if var == P else {'estrato': 'região'}
+        params = {g: dict(extra, krigagem=KR.candidatos(REGRAS, var)[3]) for g in (None, 0, 1, 2, 3)}
+        guarda, treino, novos = AN._Rede.adianta, GD._Regressao._treino, []
+
+        def conta(self, fora):
+            if fora not in self._cache:
+                novos.append((os.getpid(), fora))
+            return treino(self, fora)
+        for modo in ('blocos', 'uma estação'):
+            a = (series, cad, dob, var, 'a', AN.candidatos(REGRAS, var), REGRAS, params, cov, modo)
+            AN._Rede.adianta = lambda *_x: None
+            try:
+                antes = AN.validacao_cruzada(*a)
+            finally:
+                AN._Rede.adianta = guarda
+            GD._Regressao._treino = conta
+            novos.clear()
+            try:
+                agora = AN.validacao_cruzada(*a)
+            finally:
+                GD._Regressao._treino = treino
+            confere(f'anomalia, {var}, {modo}: igual com e sem as somas adiantadas', iguais(antes, agora))
+            confere(f'anomalia, {var}, {modo}: com 3 processos, igual', iguais(antes, AN.validacao_cruzada(*a, processos=3)))
+            confere(f'anomalia, {var}, {modo}: cada treino é feito uma vez', len(set(novos)) == len(novos) and bool(novos) == (var == TX), novos[:3])
+            if var == TX:
+                g = (series, cad, dob, var, 'g', GD.candidatos(REGRAS, var), REGRAS, modo)
+                confere(f'gradiente, {modo}: com 1 e com 3 processos, igual', iguais(GD.validacao_cruzada(*g), GD.validacao_cruzada(*g, processos=3)))
+        r = AN._Rede(series, {c['estação']: c for c in cad}, dob, var, REGRAS, params, cov)
+        if var == P:
+            confere('a ocorrência ocupa 1 byte por dia, com 0 e 1', r.ocorre.v.itemsize == 1 and set(np.unique(r.ocorre.v)) == {0, 1})
+            confere('a ocorrência é a dos dias acima do limiar', np.array_equal(r.ocorre.v > 0, r.medida.tem & (r.medida.v > AN.CHUVOSO_ACIMA_MM)))
+
+
 # ============================================================ a memória
 def t_memoria():
     """Pico da rede, de uma regressão e de um variograma, com 400 estações em 8 anos, medido com o tracemalloc."""
@@ -467,7 +505,7 @@ def t_memoria():
 
 
 def main():
-    for t in (t_mesma_saida, t_variogramas, t_grupo_inteiro, t_anomalia, t_memoria):
+    for t in (t_mesma_saida, t_variogramas, t_grupo_inteiro, t_anomalia, t_uma_vez_so, t_memoria):
         try:
             t()
         except Exception as e:                                                        # noqa: BLE001
