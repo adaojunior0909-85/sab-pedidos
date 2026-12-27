@@ -1,6 +1,6 @@
 {
- "ida": "camadas",
- "pode": "A mensagem dele de 26/12/2026, 19:57:03 UTC (16h57 de Brasília), no chat do projeto (autorização ampliada, nº 495, regra 0d): \"Autorização permanente do SAB V2, ampliada, até eu cancelar. Siga sempre a opção recomendada, sem me perguntar, também quando mudar regra ou conta, desde que passe pelo decisor-sab sem ❌ e fique registrado com data e motivo. Inclui agora: o código das séries repetidas (opção A e \"Sim\" da AI-1), refazer a ida \"camadas\", disparar a validação cruzada, a grade em partes, a comparação V1 x V2, os 9 pontos da auditoria e o código que falta. Toda ida só parte com testes verdes. Se uma ida falhar, corrija a causa e repita uma vez; se falhar de novo, pare e me avise. Escolhas de método são feitas antes de ver os resultados e seguem o protocolo. Continuam só comigo: o \"pode gravar\" do V2, gravar no Earth Engine, mexer na main, apagar qualquer coisa, gastar dinheiro e deixar sair da máquina algo além do que já decidi. Registre no CLAUDE.md e no SAB_V2_DECISOES e me mande um resumo do que foi escolhido por mim.\" [nº 522: ida \"camadas\" refeita porque o código da conta mudou nos nº 518, 519 e 521.]",
+ "ida": "covariáveis",
+ "pode": "A mensagem dele de 26/12/2026, 19:57:03 UTC (16h57 de Brasília), no chat do projeto (autorização ampliada, nº 495, regra 0d): \"Autorização permanente do SAB V2, ampliada, até eu cancelar. Siga sempre a opção recomendada, sem me perguntar, também quando mudar regra ou conta, desde que passe pelo decisor-sab sem ❌ e fique registrado com data e motivo. Inclui agora: o código das séries repetidas (opção A e \"Sim\" da AI-1), refazer a ida \"camadas\", disparar a validação cruzada, a grade em partes, a comparação V1 x V2, os 9 pontos da auditoria e o código que falta. Toda ida só parte com testes verdes. Se uma ida falhar, corrija a causa e repita uma vez; se falhar de novo, pare e me avise. Escolhas de método são feitas antes de ver os resultados e seguem o protocolo. Continuam só comigo: o \"pode gravar\" do V2, gravar no Earth Engine, mexer na main, apagar qualquer coisa, gastar dinheiro e deixar sair da máquina algo além do que já decidi. Registre no CLAUDE.md e no SAB_V2_DECISOES e me mande um resumo do que foi escolhido por mim.\" [nº 523: ida \"covariáveis\" repetida uma vez, com a causa da falha do nº 516 corrigida (nº 518); banco 52107420383 e camadas 52172506388; para antes da validação cruzada.]",
  "codigo_sha256": "897c648609dc63a4e9441a9be5588d37897ad2741e693cb02e442c83e0f773ff",
  "srtm": {
   "arquivo": "pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv",
@@ -10,5 +10,6 @@
   "arquivo": "pesquisa/resultados_d39/MARCAS_CHIRPS.csv",
   "ficha": "pesquisa/resultados_d39/MARCAS_CHIRPS.json"
  },
- "continua_da_rodada": null
+ "continua_da_rodada": "52107420383",
+ "camadas_da_rodada": "52172506388"
 }
