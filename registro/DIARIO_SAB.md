@@ -963,6 +963,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | resultado e registro | nº 517: a ida covariáveis parou no dia 01/01/2026; a conferência achou o tempo da krigagem; registros corrigidos. Hashes: 514 ba53a58b, 515 f8cf47e7, 516 ca077681 |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | conserto | nº 518: data final também depois da correção da data (DS-1) |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | conserto | nº 519: variograma da krigagem só com as estações da variável, com a mesma saída |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | código novo | nº 520: código da rotina diária do SAB_V2, desligado, com teste e estudo |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1487,6 +1488,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 517 | 27/12/2026 15h03 | "Então confira tudo de forma bem detalhada" (27/12/2026, 18:03:15 UTC) | conferência dos LOGs, do caminho da validação cruzada, dos registros e dos prazos; a ida "covariáveis" parou às 15h42; dois consertos antes da validação cruzada | SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
 | 518 | 27/12/2026 16h04 | autorização ampliada (nº 495, regra 0d) e "Então confira tudo de forma bem detalhada" (27/12/2026, 18:03:15 UTC) | a medida corrigida para 01/01/2026 sai antes do controle de qualidade | encadeamento_volume_d39.py, programa_fase1_d39.py, teste novo, PROTOCOLO_D39, SAB_V2_DECISOES e diário |
 | 519 | 27/12/2026 16h04 | autorização ampliada (nº 495, regra 0d) e "Então confira tudo de forma bem detalhada" (27/12/2026, 18:03:15 UTC) | os pares sem valor, que somavam zero, não são mais percorridos | krigagem_d39.py, teste_krigagem_volume_d39.py, PROTOCOLO_D39, SAB_V2_DECISOES e diário |
+| 520 | 27/12/2026 17h02 | autorização ampliada (nº 495, regra 0d) e o nº 508 | a parte do Claude na rotina diária do SAB_V2 está escrita e testada com dados inventados; nada ligado | rotinas/diaria_v2/ (7 arquivos), registro/rascunhos_rotina_v2/ESTUDO.md, CONTINUAR_AQUI, SAB_V2_DECISOES, PASSAGEM e diário |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
