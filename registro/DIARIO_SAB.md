@@ -967,6 +967,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | conserto | nº 521: menos memória na anomalia e no gradiente, com a mesma saída |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | pedido e registro | nº 522: ida camadas refeita com o código dos nº 518, 519 e 521. Hashes: 517 09b79835, 518 02cd064b, 519 50092c42, 520 5ff799f3, 521 dc8d012c |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | pedido e registro | nº 523: camadas novas terminaram bem; repete a ida covariáveis, uma única vez |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | regra e registro | nº 524: modo automático do SAB V2 (regra 0e) e a lista única das escolhas feitas no lugar dele. Hashes: 522 5ff94624, 523 dd0ce89a |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1495,6 +1496,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 521 | 27/12/2026 17h20 | autorização ampliada (nº 495, regra 0d) e "Então confira tudo de forma bem detalhada" (27/12/2026, 18:03:15 UTC) | a anomalia da precipitação cabe na memória no tamanho real, com valores inventados | anomalia_d39.py, gradiente_d39.py, teste_krigagem_volume_d39.py, PROTOCOLO_D39, SAB_V2_DECISOES, PASSAGEM e diário |
 | 522 | 27/12/2026 18h16 | autorização ampliada (nº 495, regra 0d) | ida "camadas" disparada de novo | PEDIDO.json, SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
 | 523 | 27/12/2026 20h20 | autorização ampliada (nº 495, regra 0d) | ida "covariáveis" repetida uma vez, com as camadas 52172506388 | PEDIDO.json, SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
+| 524 | 27/12/2026 21h31 | "Adicione que qualquer decisão futura seja da forma automática exceto gravar a versão final, pois irei dormir e quero que continue mas sempre com as decisões recomendadas" (28/12/2026, 00:06:58 UTC) | regra 0e no CLAUDE.md; lista única das escolhas | CLAUDE.md, registro/ESCOLHAS_NO_LUGAR_DELE.md, SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

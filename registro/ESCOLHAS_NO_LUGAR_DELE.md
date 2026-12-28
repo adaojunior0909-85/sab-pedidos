@@ -1,0 +1,14 @@
+# Escolhas feitas no lugar do responsável, pela opção recomendada
+
+Lista única, criada pela regra 0e do CLAUDE.md (nº 524), a partir da mensagem dele: "Adicione que qualquer decisão futura seja da forma automática exceto gravar a versão final, pois irei dormir e quero que continue mas sempre com as decisões recomendadas" (28/12/2026, 00:06:58 UTC). A mais nova em cima. Vale o registro de cada número no `registro/SAB_V2_DECISOES.md`. Nada aqui é o "pode gravar" do V2.
+
+| nº | O que era | Opções | Escolhida (a recomendada) | Motivo | Como desfazer |
+|---|---|---|---|---|---|
+| 523 | A ida "covariáveis" tinha parado (nº 516) | repetir uma vez; parar | repetir uma vez | a causa foi corrigida com teste (nº 518) | não se aplica: nada foi gravado no Earth Engine |
+| 522 | As camadas prontas deixaram de servir, porque o código da conta mudou (nº 518, 519 e 521) | refazer; não seguir | refazer | sem isso, a validação cruzada não parte | não se aplica: nada foi gravado no Earth Engine |
+| 521 | A anomalia da precipitação passava da memória | mudar só a execução; dividir em mais pedaços | mudar só a execução | a saída é a mesma, bit a bit, com dados inventados | voltar ao código do nº 519 e refazer as camadas; o estouro de memória volta |
+| 520 | Código da rotina diária do SAB_V2 | escrever já, desligado; esperar | escrever já, desligado | a rotina do SAB_V1 acaba em 31/12/2026 | deixar desligado; tirar o código (commit 5ff799f3) só com o "pode" dele |
+| 519 | O variograma estouraria o tempo da validação cruzada | usar só as estações da variável; dividir em mais trabalhos | usar só as estações da variável | mesmo resultado nos testes e na revisão, com dados inventados, em menos tempo | voltar ao código do nº 518 e refazer as camadas; o estouro de tempo volta |
+| 518 | Medida que a correção da data leva para 01/01/2026 | tirar o dia; ler 2026 no banco | tirar o dia (no máximo 1 dia por série de precipitação) | a primeira gravação vai até 31/12/2025 | ler 2026 no banco (cerca de 22 h) e refazer as idas |
+
+As escolhas de 26 e 27/12/2026, antes do nº 518, estão no topo do `registro/SAB_V2_DECISOES.md`, do nº 495 em diante.
