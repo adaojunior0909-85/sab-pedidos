@@ -209,6 +209,11 @@ def _roda(p, repo, raiz, pasta, processos, camadas, banco, peças, saída):
 
 def principal(args):
     repo = os.path.abspath(os.path.join(AQUI, '..', '..'))
+    if os.environ.get('D39_POR_MES') == '1':                           # [28/12/2026] plano B (rascunho), desligado: a escolha da krigagem por mês do ano
+        import krigagem_d39 as KR
+        import krigagem_por_mes_d39 as KM
+        KR.validacao_cruzada = KM.validacao_cruzada
+        print('plano B ligado (D39_POR_MES=1): a escolha da krigagem um mês do ano por vez', flush=True)
     if args[:1] == ['confere'] and len(args) == 2:                     # imprime as linhas que o arquivo da fila lê
         with open(args[1], encoding='utf-8') as f:
             p = json.load(f)
