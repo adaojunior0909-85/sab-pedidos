@@ -194,6 +194,13 @@ def t_arquivos():
     para_com(ValueError, lambda: F.confere_arquivos(p, repo), 'marcas que não são as da ficha: para')
 
 
+def t_processos_da_onda():
+    """[28/12/2026] Os trabalhos da onda rodam com 2 processos, por memória."""
+    with open(os.path.join(os.path.dirname(_c), '..', '..', '.github', 'workflows', 'fila_p7_onda.yml'), encoding='utf-8') as f:
+        onda = f.read()
+    confere("PROCESSOS: '2'" in onda and '"$RUNNER_TEMP/fase1" "$PROCESSOS" ' in onda, 'os trabalhos da onda com 2 processos')
+
+
 def t_roda():
     """A cola do trabalho: confere antes das horas, abre os pacotes das ondas anteriores e sai só com o pacote cifrado."""
     os.environ[F.SENHA] = 'senha-inventada-so-para-o-teste-1234'
@@ -241,7 +248,7 @@ def t_roda():
             and os.listdir(saída) == [F.PACOTE], 'da máquina sai só o pacote cifrado, com a marca e o pedaço feito')
 
 
-for t in (t_cifra, t_o_que_sai, t_pedido, t_arquivos, t_roda, t_fila):
+for t in (t_cifra, t_o_que_sai, t_pedido, t_arquivos, t_processos_da_onda, t_roda, t_fila):
     try:
         t()
     except Exception as e:  # noqa: BLE001

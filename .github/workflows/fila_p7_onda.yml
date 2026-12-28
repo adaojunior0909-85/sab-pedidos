@@ -94,9 +94,11 @@ jobs:
         env:
           SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
           TRABALHO: ${{ toJson(matrix.trabalho) }}
+          # [28/12/2026] 2 processos em vez de 4: a leitura e o controle de qualidade enchem a memória em todas as variáveis. A saída não muda; o tempo aumenta
+          PROCESSOS: '2'
         run: |
           echo "hora_UTC memoria_livre_MB swap_livre_MB disco_livre_GB"
-          nice -n 10 timeout -k 2m 348m python3 -B pesquisa/sab_v2/fila_p7_d39.py trabalho pesquisa/fase1_d39/PEDIDO_CV.json "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" 4 "$RUNNER_TEMP/camadas" "$RUNNER_TEMP/banco" "$RUNNER_TEMP/pecas" "$RUNNER_TEMP/saida" &
+          nice -n 10 timeout -k 2m 348m python3 -B pesquisa/sab_v2/fila_p7_d39.py trabalho pesquisa/fase1_d39/PEDIDO_CV.json "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" "$PROCESSOS" "$RUNNER_TEMP/camadas" "$RUNNER_TEMP/banco" "$RUNNER_TEMP/pecas" "$RUNNER_TEMP/saida" &
           trabalho=$!
           # vigia, como no fase1_d39.yml: anota a memória a cada minuto; com menos de 1,5 GB (memória + swap), para o trabalho, para haver LOG
           ( while sleep 60; do
