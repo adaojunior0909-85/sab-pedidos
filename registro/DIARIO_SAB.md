@@ -1506,6 +1506,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 529 | 28/12/2026 03h20 | modo automático (regra 0e, nº 524) | rodada final em cinco etapas | fila_final_d39.py, workflows, testes, PROTOCOLO_D39 e registros |
 | 530 | 28/12/2026 03h20 | modo automático (regra 0e, nº 524) | montagem dos 780 meses e comparação em blocos | fila_montagem_v2.py, medidas e testes, rascunhos da fila e registros |
 | 531 | 28/12/2026 03h20 | modo automático (regra 0e, nº 524) | código do envio ao bucket, travado | passagem_gcs_v2.py, teste e registros |
+| 532 | 28/12/2026 03h20 | modo automático (regra 0e, nº 524) | regras PB-1 a PB-7 e medidas da parte B | medidas_b_d39.py, teste, PROTOCOLO_COMPARACAO e registros |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

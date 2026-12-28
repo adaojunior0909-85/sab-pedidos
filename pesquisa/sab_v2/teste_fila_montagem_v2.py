@@ -73,7 +73,7 @@ class Fonte:
     """As três fontes do programa, inventadas. `muda`: {(quem, dia): função que mexe no campo}; `cai`: o dia em que a leitura cai."""
 
     def __init__(self, muda=None, cai=None):
-        self.muda, self.cai, self.lidos = muda or {}, cai, []
+        self.muda, self.cai, self.lidos, self.solo = muda or {}, cai, [], lambda d: None
         self.br = types.SimpleNamespace(classe=lambda: np.ones(FORMA, int), sab_v1=lambda d: self._br(d, 'SAB_V1'), autor=lambda d: self._br(d, 'autor'))
         self.agua = types.SimpleNamespace(v1=lambda d: self._mexe('água', d, {k: cheio(v) for k, v in dict(
             evspsbl=2.0, tran=1.0, mrros=3.0, mrrob=0.5, tsl=25.0, ts=27.0, sm05=0.3, sm100=0.3).items()}),
@@ -127,7 +127,7 @@ FONTES['pr'][ANTES] = {(0, 1): 'BR-DWGD'}
 FONTES['u2'][DEPOIS] = {(1, 0): 'BR-DWGD'}
 ENTRADA = {'máscara': MASCARA, 'região': REGIAO, 'altitude': cheio(500.0), 'clima': CLIMA, 'fontes': FONTES, 'regras': REGRAS, 'série': SERIE, 'final_da_rodada': '123',
            'SAB_V1': (np.array([[True, True, True], [True, False, True]]), 1)}           # um pixel do SAB_V1 fora da máscara e um fora da grade
-MAPAS = {'porosidade': cheio(0.5), 'aridez': None, 'r2a': None}
+MAPAS = {'porosidade': cheio(0.5), 'aridez': None, 'r2a': None, 'bacias_de_ajuste': []}
 ANOS = [1990, 1991]
 
 
@@ -383,6 +383,7 @@ def t_mapas():
         AS.testar_r2a = lambda series: {'entra': False, 'a': 0.4, 'b': 0.1, 'na_borda_da_busca': False, 'linhas': [{'região': series[0]['região'], 'passa': False}]}
         pasta = nova()
         m = calado(FM.mapas, ENTRADA, leitor(), das_bacias, pasta)
+        confere('a metade de ajuste do R2A vai para a parte B', m['bacias_de_ajuste'] == ['A'], m['bacias_de_ajuste'])
         confere('R2A que não passa: fica o R2', m['r2a'] is None and m['porosidade'].shape == FORMA and np.isnan(m['porosidade'][~MASCARA]).all())
         confere('o teste do R2A sai em tabela', le(pasta, 'R2A.csv')[0]['região'] == 'amazon' and le(pasta, 'R2A.csv')[0]['entra'] == 'False', le(pasta, 'R2A.csv'))
         k = len(chamadas)
@@ -403,7 +404,7 @@ def t_mapas():
 def t_etapas():
     FF, F = FM.FF, FM.F
     os.environ[F.SENHA] = 'senha-inventada-so-para-o-teste-1234'
-    velhos = FM.ANOS, FM.GM.MESES, FM.MA.mascara_do_brasil, FM.das_bacias, FM.mapas, FM._fonte, FF.confere_malhas, FF._baixa_bloco, os.environ.get('GITHUB_RUN_ID'), J.meses
+    velhos = FM.ANOS, FM.GM.MESES, FM.MA.mascara_do_brasil, FM.das_bacias, FM.mapas, FM._fonte, FF.confere_malhas, FF._baixa_bloco, os.environ.get('GITHUB_RUN_ID'), J.meses, FM.bacias_da_parte_b
     pecas, pedidas = nova(), []
     p = {'pode': 'x', 'fase_1_aprovada': 'x', 'codigo_sha256': PG.codigo_sha(), 'final_da_rodada': '123', 'blocos_da_grade': 2, 'trabalhos': 2, 'sab_v1_da_comparação': 'banco'}
 
@@ -420,7 +421,7 @@ def t_etapas():
         FM.ANOS, FM.GM.MESES, J.meses = (1990, 1991), tuple(SERIE), lambda: SERIE
         FM.MA.mascara_do_brasil = lambda malha, regras: (MASCARA, {})
         FM.das_bacias, FM.mapas, FM._fonte = (lambda: None), (lambda *a: MAPAS), (lambda regras, como: Fonte())
-        FF.confere_malhas, FF._baixa_bloco = (lambda m: None), baixa
+        FF.confere_malhas, FF._baixa_bloco, FM.bacias_da_parte_b = (lambda m: None), baixa, uma_bacia
         decide, quadro = nova(), grava_quadro(nova(), CONTAS)
         calado(PG.parte, decide, FM.BR.ENTRADA_DOS_ANOS, 'k', lambda: {'chave': 'k', 'pixels': [], 'altitude': cheio(500.0), 'região': REGIAO, 'regras': REGRAS})
         guarda(decide, 'final-decide-0', 'decide.tar.enc')
@@ -450,6 +451,8 @@ def t_etapas():
             roda(etapa, ks)
         fim = pastas['fecha']
         confere('as quatro etapas, da rodada final à tabela da comparação', len(le(fim, 'COMPARACAO_A.csv')) > 100 and len(le(fim, 'IMAGENS_SHA256.csv')) == 3, os.listdir(fim))
+        confere('a parte B sai junto: 2 variáveis × 3 períodos, sem unidade com o mínimo em 3 meses', [k['com o mínimo, decidem'] for k in le(fim, 'UNIDADES_B.csv')] == ['0'] * 6
+                and {k['classe'] for k in le(fim, 'COMPARACAO_B.csv')} <= {'sem dado', ''}, le(fim, 'UNIDADES_B.csv'))
         confere('de cada etapa sai um pacote cifrado, nada solto', nomes == {'preparo': ['preparo.tar.enc'], 'brd1': ['brd1.tar.enc'], 'montagem': ['montagem.tar.enc'], 'fecha': ['fecha.tar.enc']}, nomes)
         confere('os blocos da grade vêm da rodada final do pedido', sorted(pedidas) == [('123', 0), ('123', 1)], pedidas)
         erro('falta o pacote de um trabalho: para', lambda: calado(FM._roda, 'fecha', p, nova(), 1, 'm', decide_so(pecas), nova()), 'montagem.tar.enc')
@@ -463,10 +466,59 @@ def t_etapas():
         erro('BRD-1 com diferença: a montagem para', lambda: roda('montagem', (1,)), 'BRD-1: 1 valores')
         confere('e a lista das diferenças vai no pacote cifrado', [v['dia'] for v in le(no_pacote(pastas['montagem']), BRD1[1])] == ['1990-11-03'])
     finally:
-        (FM.ANOS, FM.GM.MESES, FM.MA.mascara_do_brasil, FM.das_bacias, FM.mapas, FM._fonte, FF.confere_malhas, FF._baixa_bloco, run, J.meses) = velhos
+        (FM.ANOS, FM.GM.MESES, FM.MA.mascara_do_brasil, FM.das_bacias, FM.mapas, FM._fonte, FF.confere_malhas, FF._baixa_bloco, run, J.meses, FM.bacias_da_parte_b) = velhos
         os.environ.pop('GITHUB_RUN_ID', None)
         if run is not None:
             os.environ['GITHUB_RUN_ID'] = run
+
+
+def uma_bacia():
+    n, o, p = (float(REGRAS['pixel'][k]) for k in ('origem_norte', 'origem_oeste', 'passo'))
+    cam = os.path.join(nova(), 'bacias.csv')
+    with open(cam, 'w', encoding='utf-8') as f:
+        f.write(f'gauge_id,gauge_lat,gauge_lon\nA,{n - p / 2},{o + p / 2}\n')
+    return [('A', {'type': 'Polygon', 'coordinates': [[[o, n], [o + p, n], [o + p, n - p], [o, n - p], [o, n]]]})], cam
+
+
+def t_solo():
+    """Um mês de 2015: a umidade do solo de cada dia nas células, com a fonte do SMAP de mentira."""
+    class Acc:
+        def junta(self, *a):
+            pass
+    bandas = {f'{b}_201503{d:02d}': None for b in C.BANDAS for d in (30, 31)}
+    velho, img = FM.D.decodificar, types.SimpleNamespace(id='x', props={}, bandas=bandas)
+    try:
+        FM.D.decodificar = lambda i: types.SimpleNamespace(bandas={n: (None, types.SimpleNamespace(data=cheio(0.25))) for n in i.bandas})
+        idx = np.array([[0, 1, 2, 3, 4, -1, -1, -1, -1]])
+        _t, solo = FM._compara(img, Fonte().v1, ENTRADA, Acc(), lambda d: {k: cheio(0.2) for k in ('smap3', 'smap4', 'era5')} if d >= date(2015, 3, 31) else None, idx)
+    finally:
+        FM.D.decodificar = velho
+    e, dest = dict(ENTRADA, série=SERIE), nova()
+    dias = range(date(1990, 11, 1).toordinal(), date(1991, 1, 31).toordinal() + 1)
+    cel = [{'id': i, 'lat': 5.0 - i, 'lon': -60.0, 'região': 'Norte', 'clima': 'úmido'} for i in range(12)]
+    velhos = FM.MB.celulas, FM.MB.INICIO_SMAP, FM.MB.FIM_SMAP, FM.bacias_da_parte_b, FM.MB.MINIMO, C.MEDIDAS_B, J.meses
+    conf, grade = nova(), grava_grade(nova())
+    FM.junta_brd1([brd1(ANOS)], conf, ENTRADA)
+    try:
+        FM.MB.celulas = lambda mascara, regras, caminho='': (cel, np.tile(np.arange(5), (12, 1)))
+        FM.MB.INICIO_SMAP, FM.MB.FIM_SMAP, FM.bacias_da_parte_b = date.fromordinal(dias[0]), date.fromordinal(dias[-1]), uma_bacia
+        FM.MB.MINIMO = {**FM.MB.MINIMO, 'umidade volumétrica do solo 0–5 cm': 90}
+        C.MEDIDAS_B = {**C.MEDIDAS_B, 'umidade volumétrica do solo 0–5 cm': ('|viés| (unidade)', ('1990–1991',), 'm³/m³')}
+        f = Fonte()
+        f.solo = lambda d: {k: cheio(0.25) for k in ('smap3', 'smap4', 'era5')}
+        calado(FM.fecha, [monta(ANOS, conf, grade, fonte=f)], e, MAPAS, dest)
+        FM.parte_b(e, MAPAS, dest)
+        with np.load(os.path.join(dest, FM.SOLO_B)) as z:
+            confere('solo no fecha: todos os dias, na ordem, com as 12 células', z['dias'].tolist() == list(dias) and z['umidade'].shape == (92, 12, 5) and (z['umidade'][:, :, 2] == 2500).all())
+        x = next(k for k in le(dest, 'COMPARACAO_B.csv') if (k['variável'][:8], k['análise'], k['recorte']) == ('umidade ', 'decide', 'Brasil'))
+        confere('e na COMPARACAO_B, com o viés do V1', abs(float(x['valor_v1']) - 0.05) < 1e-6 and x['n'] == '12', x)
+        with np.load(os.path.join(dest, FM.SOLO_B)) as z:
+            u = {k: z[k] for k in z.files}
+        erro('falta um dia do solo: para', lambda: FM.confere_dias_do_solo(u['dias'][1:]), 'faltam dias')
+        FM.confere_dias_do_solo(u['dias'])
+    finally:
+        FM.MB.celulas, FM.MB.INICIO_SMAP, FM.MB.FIM_SMAP, FM.bacias_da_parte_b, FM.MB.MINIMO, C.MEDIDAS_B, J.meses = velhos
+    confere('solo: só desde 31/03/2015, V1, V2 e as três medidas, em 0,0001', {k: v.tolist() for k, v in solo.items()} == {date(2015, 3, 31).toordinal(): [[3000, 2500, 2000, 2000, 2000]]}, solo)
 
 
 def decide_so(pecas):
@@ -501,7 +553,7 @@ def t_arquivos_da_fila():
     confere('a montagem e o fecha recebem a BRD-1', antes == "inputs.etapa == 'montagem' || inputs.etapa == 'fecha'", antes)
 
 
-for t in (t_quadro, t_pedido, t_brd1, t_montagem, t_mapas, t_etapas, t_leitor, t_arquivos_da_fila):
+for t in (t_quadro, t_pedido, t_brd1, t_montagem, t_mapas, t_etapas, t_solo, t_leitor, t_arquivos_da_fila):
     try:
         t()
     except Exception as ex:  # noqa: BLE001
