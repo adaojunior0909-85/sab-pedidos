@@ -1,12 +1,12 @@
-"""[27/12/2026] Linha 5 da lista única (CONTINUAR_AQUI, nº 504), para depois da fase 1 aprovada: a montagem dos 780 meses de 1961 a 2025 do SAB_V2 e a parte A da
+"""[27/12/2026] Linha 5 da lista única (CONTINUAR_AQUI, nº 504), para depois da fase 1 aprovada: a montagem dos 780 meses de 1961 a 2025 do SAB_V2 e a
 comparação SAB_V1 × SAB_V2 (PROTOCOLO_COMPARACAO_V1_V2.md), em blocos de anos, na fila do GitHub. Não grava no Earth Engine: só lê. Nenhuma conta nova:
   preparo:  a fonte de cada pixel (QUADRO_PIXELS, conferido com o QUADRO_CONTAGENS), a máscara, a região e a altitude da rodada final; os mapas da porosidade e da
             aridez, as séries das bacias e o teste do R2A (mapas_r2a_d39, agua_solo_v2); se ele não passar, fica o R2 (nº 415);
   brd1:     a conferência do SAB_V1 com a coleção do autor (juntar_tudo_v2.confere_br), um bloco de anos por trabalho;
   montagem: um bloco de anos: cada mês pelo juntar_tudo_v2.montar, conferido como o gravador confere (gravar_v2_ee), somado na comparação e solto; só começa com a BRD-1 dos
             780 meses inteira;
-  fecha:    junta os anos: COMPARACAO_A, CONTAGEM_V1 (nº 453), MINIMA_MAIOR_CONTAGENS (nº 408 e 423), PIXELS_VAZIOS, AGUA_SOLO, PONTOS_PENDENTES, IMAGENS_SHA256 e os totais do
-            mês por pixel para a parte B.
+  fecha:    junta os anos: COMPARACAO_A, COMPARACAO_B (as regras são as do medidas_b_d39), CONTAGEM_V1 (nº 453), MINIMA_MAIOR_CONTAGENS (nº 408 e 423), PIXELS_VAZIOS, AGUA_SOLO, PONTOS_PENDENTES, IMAGENS_SHA256 e os totais do
+            mês por pixel e a umidade do solo de cada dia nas células, para a parte B.
 Cada ano é uma parte (programa_fase1_d39.parte), e a junta é sempre dos mesmos 65 anos, em ordem, e por isso não depende de quantos trabalhos houve. O que está pronto só não
 se refaz dentro do mesmo trabalho: o pacote sobe só no fim, e o trabalho que cai ou é cortado aos 325 minutos perde os anos que fez.
 As imagens mensais não são guardadas (cerca de 130 GB sem comprimir): fica o SHA-256 de cada uma, para a gravação provar que grava a mesma.
@@ -17,7 +17,7 @@ Leituras declaradas (⚠, para a revisão):
   ⚠ o tempo por ano ainda não foi medido; por isso o recomendado são 22 trabalhos (EXEMPLO): até 3 anos em cada um, um por processo;
   ⚠ a comparação usa o V2 já no passo gravado (decodificado da imagem mensal), nos pixels da máscara do D39;
   ⚠ o fator do escoamento subsuperficial fora da máscara é ignorado (lá as 16 bandas saem vazias);
-  ⚠ os totais do mês para a parte B somam os dias com valor e levam o número deles; o que fazer com mês incompleto fica para quem escrever a leitura da parte B;
+  ⚠ os totais do mês para a parte B somam os dias com valor e levam o número deles; o mês incompleto segue a MB-2 do medidas_b_d39;
   ⚠ nada sai aberto: o que pode sair desta rodada ainda não foi decidido (o nº 489 é da rodada final do D39).
 Teste: teste_fila_montagem_v2.py, escrito antes. Nenhum módulo da conta importa este arquivo.
 Uso, pelo arquivo da fila: `confere PEDIDO`; `preparo|brd1|montagem|fecha PEDIDO PASTA PROCESSOS MALHAS PEÇAS SAÍDA [k]`."""
@@ -49,6 +49,7 @@ import gravar_v2_ee as GV                                                       
 import juntar_tudo_v2 as J                                                             # noqa: E402
 import mapas_r2a_d39 as R                                                              # noqa: E402
 import mascara_d39 as MA                                                               # noqa: E402
+import medidas_b_d39 as MB                                                             # noqa: E402
 
 F, GM, PG, Q = FF.F, FF.GM, FF.PG, J.Q
 CAMPOS = ('pode', 'fase_1_aprovada', 'codigo_sha256', 'final_da_rodada', 'blocos_da_grade', 'trabalhos', 'sab_v1_da_comparação')
@@ -62,7 +63,7 @@ PARA_A_PARTE_B = ('pr', 'mrros', 'mrrob', 'evspsbl')
 BRASIL = [-74.0, -34.0, -34.0, 5.5]                                                    # o retângulo das outras leituras do SAB_V1 entregue (validar_metodo_2026)
 NO_SAB_V1 = {c: {**AS.BANDAS, **{k: BR.NOMES_V1[v][0] for k, v in (*BR.CURTOS.items(), ('u2', 'u2'), ('eto', 'ET'))}, 'vpd': 'vpd'}[c] for c in C.BANDAS}
 JSON_BRD1 = f'{J.CONFERENCIA}.json'
-PARTE_B = 'MENSAIS_PARTE_B.npz'
+PARTE_B, SOLO_B = 'MENSAIS_PARTE_B.npz', 'SOLO_PARTE_B.npz'
 
 
 # ------------------------------------------------------------------------------------------------ as entradas
@@ -131,7 +132,7 @@ def mapas(e, leitor, bacias, pasta):
         if n:
             raise ValueError(f'R2A: ele passa na regra, mas {n} pixel(s) da máscara têm o fator e não têm a aridez (o SAB_V1 não tem valor neles); o piso deles não está '
                              f'escrito em protocolo: é decisão do responsável')
-    return {'porosidade': porosidade, 'aridez': aridez, 'r2a': (t['a'], t['b']) if t['entra'] else None}
+    return {'porosidade': porosidade, 'aridez': aridez, 'r2a': (t['a'], t['b']) if t['entra'] else None, 'bacias_de_ajuste': AS.metades(series)[0]}
 
 
 def _csv(caminho, linhas):
@@ -240,9 +241,9 @@ def sha_da_imagem(img):
     return h.hexdigest()
 
 
-def _compara(img, v1_do_dia, e, acc):
-    """Soma o mês na comparação e devolve os totais do mês por pixel e quantos dias entraram neles, para a parte B."""
-    m, datas = e['máscara'], sorted({n[-8:] for n in img.bandas})
+def _compara(img, v1_do_dia, e, acc, solo_do_dia=lambda d: None, idx=None):
+    """Soma o mês na comparação e devolve, para a parte B, os totais do mês por pixel, quantos dias entraram neles e a umidade do solo de cada dia nas células."""
+    m, datas, solo = e['máscara'], sorted({n[-8:] for n in img.bandas}), {}
     total = {f'{v}_{b}': np.zeros(int(m.sum())) for v in ('v1', 'v2') for b in PARA_A_PARTE_B}
     total.update({f'n_{k}': np.zeros(int(m.sum()), np.int8) for k in list(total)})
     for i in range(0, len(datas), DIAS_POR_VEZ):
@@ -252,11 +253,16 @@ def _compara(img, v1_do_dia, e, acc):
         bandas = D.decodificar(D.Imagem(img.id, img.props, {n: q for n, q in img.bandas.items() if n[-8:] in quais})).bandas
         v2 = {b: np.stack([bandas[f'{b}_{x}'][1].data[m] for x in quais]) for b in C.BANDAS}
         acc.junta([date(int(x[:4]), int(x[4:6]), int(x[6:])).toordinal() for x in quais], v1, v2)
+        for j, x in enumerate(quais):
+            d = date(int(x[:4]), int(x[4:6]), int(x[6:]))
+            medidas = solo_do_dia(d)
+            if medidas is not None:
+                solo[d.toordinal()] = MB.solo_do_dia(v1['sm05'][j], v2['sm05'][j], {k: v[m] for k, v in medidas.items()}, idx)
         for nome, v in (('v1', v1), ('v2', v2)):
             for b in PARA_A_PARTE_B:
                 total[f'{nome}_{b}'] += np.nansum(v[b], axis=0)
                 total[f'n_{nome}_{b}'] += np.isfinite(v[b]).sum(axis=0).astype(np.int8)
-    return {k: v if v.dtype == np.int8 else v.astype(np.float32) for k, v in total.items()}
+    return {k: v if v.dtype == np.int8 else v.astype(np.float32) for k, v in total.items()}, solo
 
 
 def _chave_montagem(e, mapas_):
@@ -287,6 +293,7 @@ def anos_montagem(anos, e, mapas_, pasta_brd1, grades, fonte, pasta):
     texto = np.where(np.equal(e['região'], None), '', e['região'])
     do_brasil = types.SimpleNamespace(v1=fonte.agua.v1, era5=fonte.agua.era5, fator=lambda m: np.where(mascara, fonte.agua.fator(m), np.nan))
     br = J.ler_br(fonte.br, mascara, e['altitude'], e['região'], regras, conferido, pasta_brd1)
+    idx = MB.celulas(mascara, regras)[1] if max(anos) >= MB.INICIO_SMAP.year else None
 
     def um(ano):
         lista, arquivos = _do_ano(e, ano), {}
@@ -294,14 +301,15 @@ def anos_montagem(anos, e, mapas_, pasta_brd1, grades, fonte, pasta):
             x = PG.carrega(da_grade[a, m], f'P10 grade {a}-{m:02d}')
             arquivos[a, m] = dict(x, arquivo=os.path.join(da_grade[a, m], x['arquivo']))        # caminho inteiro: os meses podem vir de blocos diferentes
         grade = J.ler_grade('', arquivos.values())
-        r, ruins = {'imagens': [], 'mensais': {}, 'acc': None}, []
+        r, ruins = {'imagens': [], 'mensais': {}, 'solo': {}, 'acc': None}, []
 
         def entrega(img):
             GV._confere_mensal(img)
             if r['acc'] is None:
                 r['acc'] = C.Acumulador(e['região'][mascara].astype(str), e['clima'][mascara].astype(str), 'aviso_u2' in img.props)
             r['imagens'].append({'imagem': img.id, 'sha256': sha_da_imagem(img)})
-            r['mensais'][img.id] = _compara(img, fonte.v1, e, r['acc'])
+            r['mensais'][img.id], do_mes = _compara(img, fonte.v1, e, r['acc'], fonte.solo, idx)
+            r['solo'].update(do_mes)
         with tempfile.TemporaryDirectory(dir=pasta) as d:
             for mes in lista:
                 try:
@@ -311,7 +319,7 @@ def anos_montagem(anos, e, mapas_, pasta_brd1, grades, fonte, pasta):
                     ruins.append(str(x))
             if ruins:
                 raise ValueError(f'{ano}: {len(ruins)} mês(es) não montados: ' + ' | '.join(ruins))
-            return {'chave_da_grade': chave_da_grade, 'imagens': r['imagens'], 'mensais': r['mensais'], 'comparação': r['acc'].estado(),
+            return {'chave_da_grade': chave_da_grade, 'imagens': r['imagens'], 'mensais': r['mensais'], 'solo': r['solo'], 'comparação': r['acc'].estado(),
                     'aviso_no_sul': r['acc'].aviso_sul, 'csv': _arquivos(d),
                     'contagem_v1': CV.soma_meses([x['arquivo'] for x in arquivos.values()], e['SAB_V1'][0] & mascara)}
     for ano in anos:
@@ -321,7 +329,7 @@ def anos_montagem(anos, e, mapas_, pasta_brd1, grades, fonte, pasta):
 def fecha(origens, e, mapas_, destino):
     """Junta os anos, em ordem, e escreve as tabelas em `destino`. ValueError se faltar algum ou se não forem todos da mesma grade."""
     onde = _todas(origens, 'M3 ano ', _chave_montagem(e, mapas_), _anos(e))
-    acc, imagens, mensais, contagens, da_grade = None, [], {}, [], {}
+    acc, imagens, mensais, solo, contagens, da_grade = None, [], {}, {}, [], {}
     with tempfile.TemporaryDirectory() as d:
         for ano, o in onde.items():
             x = PG.carrega(o, f'M3 ano {ano}')
@@ -332,6 +340,7 @@ def fecha(origens, e, mapas_, destino):
             acc.soma_estado(x['comparação'])
             imagens += x['imagens']
             mensais.update(x['mensais'])
+            solo.update(x['solo'])
             contagens.append(x['contagem_v1'])
             _escreve(os.path.join(d, str(ano)), x['csv'])
         if len(da_grade) != 1:
@@ -347,6 +356,38 @@ def fecha(origens, e, mapas_, destino):
     nomes = [f'SAB_V2_{a:04d}_{m:02d}' for a, m in meses]
     np.savez_compressed(os.path.join(destino, PARTE_B), meses=np.array(meses, np.int16), pixels=np.argwhere(e['máscara']).astype(np.int16),
                         **{k: np.stack([mensais[n][k] for n in nomes]) for k in mensais[nomes[0]]})
+    dias = sorted(solo)
+    if dias:
+        np.savez_compressed(os.path.join(destino, SOLO_B), dias=np.array(dias, np.int32), células=np.array([c['id'] for c in MB.celulas(e['máscara'], e['regras'])[0]], np.int32),
+                            bandas=np.array(MB.SOLO), umidade=np.stack([solo[d] for d in dias]))
+    if len(e['série']) == 780:
+        confere_dias_do_solo(dias)
+
+
+def confere_dias_do_solo(dias):
+    faltam = set(range(MB.INICIO_SMAP.toordinal(), MB.FIM_SMAP.toordinal() + 1)) - {int(d) for d in dias}
+    if faltam:
+        raise ValueError(f'umidade do solo: faltam dias: {len(faltam)}, o primeiro em {date.fromordinal(min(faltam))}')
+
+
+def bacias_da_parte_b():
+    """(as 512 bacias de avaliação, a tabela dos postos): as mesmas do R2A."""
+    d = os.path.join(REPO, 'pesquisa', 'dados', 'camels')
+    return R.ler_bacias(os.path.join(d, 'bacias.geojson'), os.path.join(d, 'bacias.csv'))[0], os.path.join(d, 'bacias.csv')
+
+
+def parte_b(e, mapas_, destino):
+    """COMPARACAO_B.csv e UNIDADES_B.csv, a partir do que o `fecha` deixou em `destino`, com as regras do medidas_b_d39."""
+    with np.load(os.path.join(destino, PARTE_B)) as z:
+        tot = {k: z[k] for k in z.files}
+    solo, info = None, None
+    if os.path.exists(os.path.join(destino, SOLO_B)):
+        info = MB.celulas(e['máscara'], e['regras'])[0]
+        with np.load(os.path.join(destino, SOLO_B)) as z:
+            solo = z['dias'], z['umidade']
+    linhas, conta = MB.comparacao_b(tot, *bacias_da_parte_b(), mapas_['bacias_de_ajuste'], e['máscara'], e['região'], e['clima'], e['regras'], solo=solo, info_solo=info)
+    C.grava(linhas, os.path.join(destino, 'COMPARACAO_B.csv'))
+    _csv(os.path.join(destino, 'UNIDADES_B.csv'), conta)
 
 
 # ------------------------------------------------------------------------------------------------ Earth Engine (só leitura)
@@ -373,7 +414,7 @@ def _fonte(regras, como):
     sys.path.insert(0, REPO)
     import sab_pedido as sp
     agua = R.FonteR2A(ee, sp, area=ee.Geometry.Rectangle(BRASIL, None, False))
-    return types.SimpleNamespace(br=BR.FonteBR(ee, regras), agua=agua, v1=leitor_do_v1(agua, como))
+    return types.SimpleNamespace(br=BR.FonteBR(ee, regras), agua=agua, v1=leitor_do_v1(agua, como), solo=MB.leitor_do_solo(agua))
 
 
 # ------------------------------------------------------------------------------------------------ pedido e cola
@@ -445,8 +486,11 @@ def _roda(etapa, p, pasta, processos, malhas, pecas, saida, k=None):
         if etapa == 'fecha':
             conferencia()
             fecha(abre('montagem.tar.enc', p['trabalhos']), e, m, pasta)               # as tabelas saem no pacote do LOG (fecha_o_pacote)
+            parte_b(e, m, pasta)
             os.makedirs(os.path.join(tmp, 'sai'))
-            os.replace(os.path.join(pasta, PARTE_B), os.path.join(tmp, 'sai', PARTE_B))
+            for n in (PARTE_B, SOLO_B):
+                if os.path.exists(os.path.join(pasta, n)):
+                    os.replace(os.path.join(pasta, n), os.path.join(tmp, 'sai', n))
             return F.cifra(os.path.join(tmp, 'sai'), os.path.join(saida, 'fecha.tar.enc'))
         pedacos = GM.partes_dos_meses(anos_do_trabalho(p['trabalhos'], k), processos)
         pastas = [os.path.join(pasta, f'{etapa}_{i}') for i in range(len(pedacos))]
