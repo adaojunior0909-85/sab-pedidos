@@ -61,6 +61,7 @@ import numpy as np
 
 import brdwgd_d39 as BR
 import camadas_d39 as CAM
+import avisos_525_d39 as AV
 import climas_d39 as CL
 import grade_d39 as GR
 import grade_meses_d39 as GM
@@ -916,6 +917,7 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
         listas = LCP.listas(fase, séries_lidas, postos_do_inmet, regras, processos)
         LCP.grava(listas, pasta)
         q['avisos'] += LCP.avisos(listas)
+    q['avisos'] += AV.avisos_e_listas(fase, regras['duplicatas']['redes_da_ANA'], pasta)     # [28/12/2026] nº 525, itens 1 e 3: só aviso e lista
     q['avisos'].append({'assunto': 'pixels sem BR-DWGD', 'conjunto': '', 'contagem': rel['BR-DWGD']['pixels_sem_BR-DWGD'], 'valor': ''})
     do_tratamento = () if candidatos is None else (
         ('QUADRO_TRATAMENTO', COLUNAS_TRATAMENTO, tratamento), ('QUADRO_DEGRAU_ENTRE_METODOS', GM.COLUNAS_DEGRAU, q['degrau_entre_métodos']),

@@ -593,7 +593,11 @@ def t_rodar():
         confere('contagens na grade: 47 pixels, 13 avaliados', (a['pixels'], a['avaliados'], a['sem_verificação_própria'], a['ficam_no_BR-DWGD']) == (47, 13, 34, 13)
                 == (b['pixels'], b['avaliados'], b['sem_verificação_própria'], b['ficam_no_BR-DWGD']) and c[(P, '1961–1990', 'Brasil')]['ficam_no_BR-DWGD'] == 0, (a, b))
         # [27/12/2026] nº 496, item (6): as três listas saem em arquivos próprios, e o quadro só leva contagens
-        confere('sem as séries da leitura, nenhuma lista', not [x for x in os.listdir(pasta) if x.startswith('LISTA_')])
+        confere('sem as séries da leitura, nenhuma das três listas do nº 496', not [x for x in os.listdir(pasta) if x.startswith(('LISTA_MESES', 'LISTA_GRAUS', 'LISTA_POSTOS'))])
+        confere('as duas listas do nº 525 saem sempre', {'LISTA_COORDENADA_EM_DUVIDA.csv', 'LISTA_COPIA_UM_DIA.csv'} <= set(os.listdir(pasta)))
+        do_525 = [x for x in r['avisos'] if 'nº 525' in x['assunto']]
+        confere('e os avisos do nº 525 levam os nove postos e, sem a etapa das duplicatas, dizem que não contaram',
+                sum(x['contagem'] for x in do_525 if 'coordenada' in x['assunto']) == 9 and any('não contado' in x['valor'] for x in do_525), do_525)
         longe = {'rede': 'R', 'posto': 'E02', 'rede_do_par': 'X', 'convencional': '9', 'distância_km': 20.0, 'faixa': 'mais de 10 km', 'dias_retirados': 0, 'dias_que_ficam': 5}
         lidas = {k: s._replace(horas=np.full(len(s.dia), CP.AUSENTE, np.int16)) for k, s in med.items() if k[1] in ('E02', 'E12') and k[2] == TX}      # como na leitura
         com = faz(lidas=lidas, inmet=[longe])
