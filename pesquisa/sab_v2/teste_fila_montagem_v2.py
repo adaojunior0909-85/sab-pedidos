@@ -285,6 +285,8 @@ def t_montagem():
     confere('buraco da grade própria do vento: idem, todos os dias', um(L, 'u2', 'Brasil', 'excluídos por falta em um dos dois')['n'] == '92')
     confere('aviso do vento no Sul (nº 445)', 'degraus' in um(L, 'u2', 'Sul', 'tendência por década')['aviso'])
     im = {i['imagem']: i['sha256'] for i in le(x, 'IMAGENS_SHA256.csv')}
+    tam = {i['imagem']: int(i['bytes_geotiff']) for i in le(x, 'IMAGENS_SHA256.csv')}
+    confere('o tamanho dos GeoTIFF que subiriam ao bucket', tam == {k: sum(os.path.getsize(a['local']) for a in GV.preparar_mes(m, 'SAB_V2', nova())[1]) for k, m in meses.items()}, tam)
     confere('o SHA-256 de cada imagem mensal, o mesmo da imagem montada direto', im == {k: FM.sha_da_imagem(m) for k, m in meses.items()} and len(im) == 3, im)
     confere('muda com um só pixel e com uma propriedade', _muda_o_sha(meses['SAB_V2_1990_12']))
     v = {(k['banda'], k['contagem']): k for k in le(x, 'CONTAGEM_V1.csv')}

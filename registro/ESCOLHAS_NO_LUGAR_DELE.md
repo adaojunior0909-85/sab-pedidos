@@ -4,6 +4,7 @@ Lista única, criada pela regra 0e do CLAUDE.md (nº 524), a partir da mensagem 
 
 | nº | O que era | Opções | Escolhida (a recomendada) | Motivo | Como desfazer |
 |---|---|---|---|---|---|
+| 533 | Estimativa do bucket sem tamanho real | medir na montagem; estimar | medir | ele vê a estimativa antes de subir | não usar a coluna |
 | 532 | Como montar as unidades da parte B | PB-1 a PB-7; esperar | PB-1 a PB-7 | fixar antes de ver o V2 | nova nota antes de a comparação rodar |
 | 531 | Código do bucket antes de o bucket existir | escrever já, travado; esperar | escrever já | não cria nem envia nada | deixar a trava ligada |
 | 530 | Montagem sem fila | escrever já, sem ligar; esperar | escrever já | adianta sem gastar nem gravar | não ativar os arquivos da fila |
