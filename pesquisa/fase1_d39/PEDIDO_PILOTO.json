@@ -1,0 +1,68 @@
+{
+ "pode": "A mensagem dele de 28/12/2026, 09:29:17 UTC (06h29 de Brasília), no chat do projeto: \"Validação cruzada (P7). Pode cancelar a rodada 52229716051, pelo nº 509, e registrar. Os artefatos já enviados ficam. Não apague nada. Depois de cancelada, pode preparar e disparar uma vez só um piloto com dado real: 6 trabalhos da escolha da precipitação (3 da krigagem e 3 do satélite), com 2 processos e a divisão em 60 pedaços. Só com testes do GitHub verdes e revisão do decisor-sab sem ❌. Passa se os 6 terminarem no limite de 348 min, sem o vigia parar. Sai só o LOG com tempo e memória; nenhum erro de estação é guardado nem aberto. Se algum cair, pare e me avise. A ida inteira espera outro \"pode\".\"",
+ "codigo_sha256": "b9c45f94beccec02c99b17f54d6eab218ddbfdfe0d92260e97b77595f1a20ac6",
+ "srtm": {
+  "arquivo": "pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv",
+  "sha256": "76874e39293ca1503851a58089fb630a2c41c99d8865a561b1ef5ec3432605a0"
+ },
+ "marcas": {
+  "arquivo": "pesquisa/resultados_d39/MARCAS_CHIRPS.csv",
+  "ficha": "pesquisa/resultados_d39/MARCAS_CHIRPS.json"
+ },
+ "camadas_da_rodada": "52172506388",
+ "banco_da_rodada": "52107420383",
+ "pedaços": {
+  "precipitação|krigagem": [
+   60,
+   1
+  ],
+  "precipitação|satélite": [
+   60,
+   1
+  ],
+  "precipitação|anomalia": [
+   60,
+   10
+  ],
+  "temperatura máxima do ar|krigagem": [
+   10,
+   1
+  ],
+  "temperatura máxima do ar|anomalia": [
+   1,
+   1
+  ],
+  "temperatura mínima do ar|krigagem": [
+   10,
+   1
+  ],
+  "temperatura mínima do ar|anomalia": [
+   1,
+   1
+  ],
+  "umidade relativa do ar|krigagem": [
+   10,
+   1
+  ],
+  "umidade relativa do ar|anomalia": [
+   1,
+   1
+  ],
+  "velocidade do vento a 2 m|krigagem": [
+   10,
+   1
+  ],
+  "velocidade do vento a 2 m|anomalia": [
+   1,
+   1
+  ],
+  "radiação solar|krigagem": [
+   10,
+   1
+  ],
+  "radiação solar|anomalia": [
+   1,
+   1
+  ]
+ }
+}
