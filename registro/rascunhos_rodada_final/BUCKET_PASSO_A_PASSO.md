@@ -6,18 +6,19 @@
 
 | O quê | Quanto o SAB_V2 usa | De graça por mês | Acima disso | Previsto |
 |---|---|---|---|---|
-| Espaço (armazenamento padrão, us-central1) | cada mês do banco fica algumas horas e sai; tudo junto daria cerca de 44 GB (estimativa) | 5 GB durante o mês | cerca de US$ 0,02 por GB por mês | US$ 0 |
-| Envios (operações classe A) | 1.560 (780 meses × 2 arquivos), mais 2 no ensaio | 5.000 | US$ 0,005 por 1.000 | US$ 0 |
+| Espaço (armazenamento padrão, us-central1) | cada mês do banco fica algumas horas e sai; tudo junto daria de 44 GB (estimativa: o que a imagem de teste em 16 bits ocupou dentro do Earth Engine, 32,5% do tamanho cru) a 134 GB (sem comprimir) | 5 GB durante o mês | cerca de US$ 0,02 por GB por mês | US$ 0 |
+| Envios (operações classe A) | 1.560 (780 meses × 2 arquivos), mais 2 no ensaio e 1 a cada vez que o programa começa | 5.000 | US$ 0,005 por 1.000 | US$ 0 |
 | Leituras (operações classe B) | não medido; o Google não diz quantas o Earth Engine faz | 50.000 | US$ 0,0004 por 1.000 | US$ 0, ou centavos |
-| Saída de dados até o Earth Engine | cerca de 44 GB (estimativa) | 100 GB, saindo da América do Norte | US$ 0,02 por GB dentro da América do Norte | US$ 0 |
+| Saída de dados até o Earth Engine | de 44 a 134 GB; o tamanho dos arquivos comprimidos ainda não foi medido | 100 GB, saindo da América do Norte | US$ 0,02 por GB dentro da América do Norte | US$ 0 até 100 GB; com 134 GB, uns US$ 0,70 (sem a faixa de graça, uns US$ 2,70) |
 | Apagar | 1.560 | de graça | de graça | US$ 0 |
 
-- **Se a limpeza falhar:** os 44 GB parados custam cerca de US$ 0,78 por mês (44 menos os 5 de graça, × 0,02). Sem a faixa de graça, US$ 0,88, o valor que você já viu.
-- **A "exclusão reversível" precisa ficar desligada.** Ela vem ligada, guarda por 7 dias o que foi apagado e cobra por isso. Com tudo gravado numa semana, seriam cerca de 44 GB × 7 dias, uns 10 GB no mês: perto de US$ 0,10.
+- **Antes de subir**, o tamanho real dos arquivos é medido e a estimativa é refeita com ele.
+- **Se a limpeza falhar:** 44 GB parados custam cerca de US$ 0,78 por mês (44 menos os 5 de graça, × 0,02). Sem a faixa de graça, US$ 0,88, o valor que você já viu. Com 134 GB, cerca de US$ 2,60 por mês.
+- **A "exclusão reversível" precisa ficar desligada.** Ela vem ligada, guarda por 7 dias o que foi apagado e cobra por isso. Com tudo gravado numa semana, seriam cerca de 44 GB × 7 dias, uns 10 GB no mês: perto de US$ 0,10; com 134 GB, uns 31 GB no mês, perto de US$ 0,53.
 - **Sem garantia:** a faixa de graça vale por conta de faturamento, e o que passar dela é cobrado no cartão. O alerta avisa; ele não corta o gasto.
 - **Não encontrei nas páginas:** onde o Earth Engine lê os arquivos. Por isso a saída de dados entrou na conta como se fosse cobrada.
 
-Antes de subir qualquer arquivo, o programa mostra a estimativa das operações e para se passar do que você viu (nº 416, item 4). Essa parte do código ainda falta.
+Antes de subir qualquer arquivo, você vê a estimativa, e o programa para se passar do que você viu (nº 416, item 4).
 
 ## Passo 1: o alerta de orçamento (antes do bucket)
 
@@ -40,7 +41,7 @@ O primeiro aviso pode levar horas para chegar.
 4. **Choose how to store your data** (Como armazenar): **Standard**. Não marque **Hierarchical namespace** nem **Rapid Cache**. **Continue**.
 5. **Choose how to control access** (Controle de acesso): deixe marcado o bloqueio de acesso público e escolha **Uniform** (Uniforme). **Continue**.
 6. **Choose how to protect object data** (Proteção): **desmarque Soft delete policy** (Exclusão reversível). Não marque versões nem retenção.
-7. Clique em **Create** (Criar).
+7. Deixe **Autoclass** desligado, se aparecer, e clique em **Create** (Criar).
 
 Depois, mande só isto: "Bucket criado: " e o nome. Não mande senha nem chave.
 
@@ -54,12 +55,12 @@ Depois, mande só isto: "Bucket criado: " e o nome. Não mande senha nem chave.
 
 1. Criar o bucket e o alerta.
 2. Aceitar (ou não) que a grade fique ali sem cifra por algumas horas, no seu projeto e sem acesso público (nº 489 e 503).
-3. Autorizar que o programa apague os arquivos de passagem. O bucket quem apaga é você.
+3. Autorizar o envio e a limpeza dos arquivos de passagem, com frases que comecem por "pode usar o bucket" e "pode apagar os temporários". O bucket quem apaga é você.
 4. O ensaio, que grava no Earth Engine, e o "pode gravar" do V2.
 
 ## O que falta do Claude
 
-- No `gravar_v2_ee.py`: o teste do envio, a parada pela estimativa das operações e a limpeza.
+- Medir o tamanho real dos arquivos. O envio, a parada pela estimativa e a limpeza estão escritos e testados com um bucket de mentira (`passagem_gcs_v2.py`), com a trava ligada.
 - Dizer com que credencial o robô do GitHub envia ao bucket. A credencial do Earth Engine de hoje pode não servir; não conferido.
 
 ## Onde li, em 27/12/2026

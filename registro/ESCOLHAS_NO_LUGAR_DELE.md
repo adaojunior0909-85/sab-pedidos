@@ -4,6 +4,7 @@ Lista única, criada pela regra 0e do CLAUDE.md (nº 524), a partir da mensagem 
 
 | nº | O que era | Opções | Escolhida (a recomendada) | Motivo | Como desfazer |
 |---|---|---|---|---|---|
+| 531 | Código do bucket antes de o bucket existir | escrever já, travado; esperar | escrever já | não cria nem envia nada | deixar a trava ligada |
 | 530 | Montagem sem fila | escrever já, sem ligar; esperar | escrever já | adianta sem gastar nem gravar | não ativar os arquivos da fila |
 | 529 | Rodada final não cabe em 360 min | em cinco etapas; num trabalho só | em etapas | só muda a execução | não criar o PEDIDO_FINAL.json |
 | 528 | Definir "mês copiado" (nº 498) | com mínimos de 5 dias e 5 valores; sem mínimos | com os mínimos | não contar sensor parado nem período seco | mudar os mínimos antes do quadro final |
