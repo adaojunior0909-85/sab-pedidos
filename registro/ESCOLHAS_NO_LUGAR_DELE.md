@@ -4,6 +4,9 @@ Lista única, criada pela regra 0e do CLAUDE.md (nº 524), a partir da mensagem 
 
 | nº | O que era | Opções | Escolhida (a recomendada) | Motivo | Como desfazer |
 |---|---|---|---|---|---|
+| 525 | Coordenada de nove postos da ANA em dúvida | a da ANA; a do GHCN-Daily; tirar os nove | a da ANA, com aviso no quadro final | a outra não foi provada por documento; mudar agora refaz as marcas do CHIRPS, o banco e as idas | trocar ou tirar numa rodada futura, com a conta refeita |
+| 525 | Meses que o CHIRPS usou, na escolha de dentro do método com satélite | ficam; saem | ficam, com o limite declarado | a escolha de dentro não dá vantagem ao satélite na decisão, que já é sem esses meses | passar as marcas à escolha de dentro e refazer as idas e a validação cruzada |
+| 525 | Cópia de série com um dia de diferença | contar e declarar; tirar | contar e declarar | tirar seria regra nova na conta; até 1 km a cópia não deixa a validação otimista | regra própria numa rodada futura |
 | 523 | A ida "covariáveis" tinha parado (nº 516) | repetir uma vez; parar | repetir uma vez | a causa foi corrigida com teste (nº 518) | não se aplica: nada foi gravado no Earth Engine |
 | 522 | As camadas prontas deixaram de servir, porque o código da conta mudou (nº 518, 519 e 521) | refazer; não seguir | refazer | sem isso, a validação cruzada não parte | não se aplica: nada foi gravado no Earth Engine |
 | 521 | A anomalia da precipitação passava da memória | mudar só a execução; dividir em mais pedaços | mudar só a execução | a saída é a mesma, bit a bit, com dados inventados | voltar ao código do nº 519 e refazer as camadas; o estouro de memória volta |

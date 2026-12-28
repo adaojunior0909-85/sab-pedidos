@@ -2149,3 +2149,26 @@ Acrescentada no fim do protocolo, sem apagar nem mudar nenhuma linha acima. **Au
 - **Igualdade:** bit a bit, com dados inventados: `teste_krigagem_volume_d39.py` e 84 saídas na revisão, contra o código do nº 519.
 - **Por quê:** no tamanho real, com valores inventados e em 4 processos, um pedaço da escolha da anomalia da precipitação (1 de 60) passava de 15 GB de memória e caía. Agora termina em 27,3 min, com pico de 12,5 GB na máquina. A anomalia da temperatura máxima do ar já cabia antes do conserto (18,2 min, 13,7 GB); a medida dela com ele sai antes de disparar a ida "camadas". Queda por memória para tudo e não se repete (nº 509).
 - Os módulos da QV-4 não mudam. O código da conta muda: a ida "camadas" é feita com ele.
+
+## Nota datada de 27/12/2026 (nº 525): três pontos que estavam sem escolha, fixados antes de qualquer erro da validação cruzada
+
+Achados na auditoria de pendências de 27/12/2026, pedida pelo responsável (28/12/2026, 00:04:25 UTC: "Audite tudo para que não fique nada para trás como aconteceu agora e caso ficou algo vamos resolver."). Escolhidos pela recomendação, no modo automático dele (regra 0e, nº 524). Regra 5: nenhum erro da validação cruzada foi visto.
+
+1. **Nove postos da ANA com a coordenada em dúvida (COD-1, item 6; nº 313): nesta rodada fica a coordenada da ANA, como o código já faz.**
+   - Entre parênteses, a distância da coordenada da ANA até a borda do quadrado de 1° do código e, depois, até a coordenada do GHCN-Daily: 1556007 (92 e 106 km), 1063001 (27 e 67 km, na rede guardada), 2152000 (22 e 33 km), 1249002 (18 e 21 km), 2056007 (3,5 e 11 km), 2856006 (2,0 e 7 km), 344011 (0,9 e 3 km), 969001 (0,7 e 54 km) e 1954004 (0,3 e 6 km). Oito ficam na grade.
+   - **Motivo:** a COD-1 já manda valer a da ANA até haver escolha; a do GHCN-Daily não foi provada por documento; mudar agora refaz as marcas do CHIRPS (célula no Colab, com ele), o banco das covariáveis (cerca de 22 h), a ida "camadas" e a ida "covariáveis".
+   - **⚠ Aviso, com código a escrever na rodada final, fora da conta:** a lista dos nove, com as duas distâncias, sai no pacote cifrado, e o QUADRO_AVISOS leva a contagem. O 1063001 é apontado na leitura da rede guardada: se a coordenada estiver errada, a grade própria e o BR-DWGD são comparados no pixel errado nesse ponto.
+   - **Como desfazer:** trocar as coordenadas ou tirar os nove numa rodada futura, com a conta refeita.
+2. **VZ-1 e a escolha de dentro do método com satélite (nº 269, "a levar a ele antes de escrever esse método"): fica como o código faz.**
+   - Os estação × mês marcados entram no treino e na escolha de dentro, que é só entre os 8 candidatos do próprio método com satélite. Eles saem da comparação do satélite com os outros métodos (P8) e do teste da quebra de 1981. Se o satélite entrar na grade, saem também do quadro final, nas duas grades, na rede guardada e nas estações da validação cruzada (VZ-1(b) e QF-7).
+   - **Motivo:** o candidato é escolhido sem a dobra de fora e julgado nela, só nos meses não marcados. Por isso a escolha de dentro não dá vantagem ao satélite na decisão.
+   - **⚠ Limite, a declarar junto do quadro:** o candidato pode não ser o melhor para os lugares e meses em que o CHIRPS não usou a estação. Isso pode prejudicar o satélite na decisão ou, se ele entrar, deixar a grade um pouco pior. O tamanho não foi medido. As marcas são 2.840.028 de 8.174.520 estação × mês possíveis (34,7%, com e sem dado), e nos postos da ANA se concentram de 1981 a 2011.
+   - **Como desfazer:** passar as marcas à escolha de dentro numa rodada futura. Isso muda o código da conta e refaz a ida "camadas", a ida "covariáveis" e a validação cruzada inteira.
+3. **Cópia lançada com um dia de diferença (item 1 da emenda de 22/12/2026: "olhar as colunas r_info de ±1 dia do pareamento"): não sai da conta nesta rodada; é contada e declarada.**
+   - **Motivo:** a regra das duplicatas usa a mesma data, e tirar essas cópias seria regra nova dentro do código da conta.
+   - **O que se conta, fixado agora:** entre os pares a até 1 km comparados na etapa das duplicatas, com 365 dias ou mais em comum e "não duplicata" na mesma data, quantos têm, em +1 ou em −1 dia, 99% ou mais de dias idênticos ou, só na precipitação, correlação de 0,99 ou mais. Sai por variável, com o total de pares comparados e quantos têm uma estação da rede guardada.
+   - **⚠ Código a escrever na rodada final, fora da conta:** o programa já calcula essas colunas, mas nenhuma saída as grava. A lista com os códigos sai só no pacote cifrado; no QUADRO_AVISOS, só contagens.
+   - **⚠ Limite:** até 1 km, a cópia não deixa a validação cruzada otimista, porque as estações do mesmo sítio saem do treino (GD-1); ela só pesa em dobro na grade. A mais de 1 km, a cópia com um dia de diferença não é procurada por nenhuma regra (a do nº 496 também usa a mesma data). Se houver, a validação cruzada fica um pouco otimista ali, e isso não está medido.
+   - **Como desfazer:** regra própria numa rodada futura.
+
+**Não muda:** o código da conta, a lista congelada, o sorteio, as margens, as sementes, os módulos da QV-4 e a conta da validação cruzada. **Falta, antes da rodada final:** o código dos avisos dos itens 1 e 3, com teste antes e revisão do decisor-sab. Nada aqui é o "pode gravar" do V2.
