@@ -9,7 +9,7 @@ on:
       trabalhos: {type: string, required: true}
       camadas: {type: string, required: true}
       banco: {type: string, required: true}
-      piloto: {type: boolean, required: false, default: false}      # [28/12/2026] só tempo e memória: nada é guardado, e a primeira queda para o resto
+      piloto: {type: boolean, required: false, default: false}      # [28/12/2026] só tempo e memória, com o plano B ligado: nada é guardado
     secrets:
       SENHA_CAMADAS: {required: true}
 
@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
-      fail-fast: ${{ inputs.piloto }}
+      fail-fast: false                       # uma queda não cancela os outros; nada é repetido
       max-parallel: 15                       # o GitHub dá 20 ao mesmo tempo para a conta toda; sobra lugar para o motor, a previsão e a capa
       matrix:
         trabalho: ${{ fromJson(inputs.trabalhos) }}
@@ -33,7 +33,16 @@ jobs:
       OPENBLAS_CORETYPE: Haswell
       NPY_DISABLE_CPU_FEATURES: 'AVX512F AVX512CD AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL AVX512_SPR'
     steps:
-      - uses: actions/checkout@v5
+      - name: Baixar o código                   # [28/12/2026] no piloto de 28/12 ficou 64 min parado: 10 min e uma nova tentativa
+        id: codigo
+        timeout-minutes: 10
+        continue-on-error: true
+        uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - name: Baixar o código, segunda tentativa
+        if: steps.codigo.outcome == 'failure'
+        timeout-minutes: 10
+        uses: actions/checkout@v5
         with: {persist-credentials: false}
       - uses: actions/setup-python@v6
         with: {python-version: '3.12.16'}         # exata: a junta exige o mesmo Python em todos os pedaços
@@ -96,6 +105,7 @@ jobs:
           SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
           TRABALHO: ${{ toJson(matrix.trabalho) }}
           PILOTO: ${{ inputs.piloto }}
+          D39_POR_MES: ${{ inputs.piloto && '1' || '' }}   # plano B (krigagem um mês do ano por vez), só no piloto; a ida inteira segue como está
           # [28/12/2026] 2 processos em vez de 4: o deslocamento e o controle de qualidade, em todas as variáveis, e a krigagem da precipitação enchem a memória. A saída não muda; o tempo aumenta
           PROCESSOS: '2'
         run: |
