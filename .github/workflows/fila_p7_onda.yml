@@ -94,7 +94,7 @@ jobs:
         env:
           SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
           TRABALHO: ${{ toJson(matrix.trabalho) }}
-          # [28/12/2026] 2 processos em vez de 4: a leitura e o controle de qualidade enchem a memória em todas as variáveis. A saída não muda; o tempo aumenta
+          # [28/12/2026] 2 processos em vez de 4: o deslocamento e o controle de qualidade, em todas as variáveis, e a krigagem da precipitação enchem a memória. A saída não muda; o tempo aumenta
           PROCESSOS: '2'
         run: |
           echo "hora_UTC memoria_livre_MB swap_livre_MB disco_livre_GB"
