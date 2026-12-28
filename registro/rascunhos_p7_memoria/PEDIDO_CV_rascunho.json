@@ -1,0 +1,68 @@
+{
+ "pode": "RASCUNHO: entra aqui o \"pode\" dele para a nova ida (nº 509)",
+ "codigo_sha256": "911e1b6f28be0b70d0fb79e8402305d0c652f4606a704c8a0036faae62c387b7",
+ "srtm": {
+  "arquivo": "pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv",
+  "sha256": "76874e39293ca1503851a58089fb630a2c41c99d8865a561b1ef5ec3432605a0"
+ },
+ "marcas": {
+  "arquivo": "pesquisa/resultados_d39/MARCAS_CHIRPS.csv",
+  "ficha": "pesquisa/resultados_d39/MARCAS_CHIRPS.json"
+ },
+ "camadas_da_rodada": "52172506388",
+ "banco_da_rodada": "52107420383",
+ "pedaços": {
+  "precipitação|krigagem": [
+   60,
+   1
+  ],
+  "precipitação|satélite": [
+   60,
+   1
+  ],
+  "precipitação|anomalia": [
+   60,
+   10
+  ],
+  "temperatura máxima do ar|krigagem": [
+   10,
+   1
+  ],
+  "temperatura máxima do ar|anomalia": [
+   1,
+   1
+  ],
+  "temperatura mínima do ar|krigagem": [
+   10,
+   1
+  ],
+  "temperatura mínima do ar|anomalia": [
+   1,
+   1
+  ],
+  "umidade relativa do ar|krigagem": [
+   10,
+   1
+  ],
+  "umidade relativa do ar|anomalia": [
+   1,
+   1
+  ],
+  "velocidade do vento a 2 m|krigagem": [
+   10,
+   1
+  ],
+  "velocidade do vento a 2 m|anomalia": [
+   1,
+   1
+  ],
+  "radiação solar|krigagem": [
+   10,
+   1
+  ],
+  "radiação solar|anomalia": [
+   1,
+   1
+  ]
+ }
+}
