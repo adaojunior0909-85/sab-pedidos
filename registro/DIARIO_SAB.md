@@ -1503,6 +1503,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 526 | 28/12/2026, 02h10 | modo automático (nº 524, regra 0e) | validação cruzada disparada de novo, única repetição | PEDIDO_CV.json, ESCOLHAS_NO_LUGAR_DELE, SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
 | 527 | 28/12/2026 03h20 | modo automático (regra 0e, nº 524) | limites físicos da montagem | montagem_v2.py, juntar_tudo_v2.py, testes, PROTOCOLO_D38, PROTOCOLO_COMPARACAO e registros |
 | 528 | 28/12/2026 03h20 | modo automático (regra 0e, nº 524) | definição de mês copiado e listas das cópias | listas_copias_d39.py, quadro_d39.py, testes, PROTOCOLO_D39 e registros |
+| 529 | 28/12/2026 03h20 | modo automático (regra 0e, nº 524) | rodada final em cinco etapas | fila_final_d39.py, workflows, testes, PROTOCOLO_D39 e registros |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

@@ -4,6 +4,7 @@ Lista única, criada pela regra 0e do CLAUDE.md (nº 524), a partir da mensagem 
 
 | nº | O que era | Opções | Escolhida (a recomendada) | Motivo | Como desfazer |
 |---|---|---|---|---|---|
+| 529 | Rodada final não cabe em 360 min | em cinco etapas; num trabalho só | em etapas | só muda a execução | não criar o PEDIDO_FINAL.json |
 | 528 | Definir "mês copiado" (nº 498) | com mínimos de 5 dias e 5 valores; sem mínimos | com os mínimos | não contar sensor parado nem período seco | mudar os mínimos antes do quadro final |
 | 527 | Limites físicos da montagem | manter; rever | rever antes de ver resultado | ponto 1 da auditoria de 26/12 | voltar os limites anteriores antes da montagem |
 | 526 | A validação cruzada tinha falhado (nº 505) | repetir uma vez; parar | repetir uma vez | as causas foram corrigidas com teste (nº 507, 518, 519 e 521), e a ida "covariáveis" terminou bem, com o tempo e a memória cabendo | cancelar a rodada no GitHub; nada foi gravado no Earth Engine |
