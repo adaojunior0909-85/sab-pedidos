@@ -2,7 +2,9 @@
 qualidade (as séries das estações não saem da máquina), abre os pedaços das ondas anteriores, roda as suas parcelas e leva só a marca dos dados e
 os pedaços que fez, cifrados com a senha do segredo SENHA_CAMADAS (nº 469 e 480). Não decide nada: a ordem é a do plano_p7_d39.
 Falta, e não está aqui: a rodada final que junta tudo e faz a P8 (o que sai dela ainda não está decidido).
-Uso, pelo arquivo da fila: `confere PEDIDO`; `trabalho PEDIDO RAIZ PASTA PROCESSOS CAMADAS BANCO PEÇAS SAÍDA`, com o trabalho em $TRABALHO."""
+Uso, pelo arquivo da fila: `confere PEDIDO`; `trabalho PEDIDO RAIZ PASTA PROCESSOS CAMADAS BANCO PEÇAS SAÍDA`, com o trabalho em $TRABALHO.
+[28/12/2026] Piloto de tempo e memória: `piloto-confere PEDIDO` monta só os seis trabalhos de PILOTO; `piloto PEDIDO RAIZ PASTA PROCESSOS CAMADAS
+BANCO PEÇAS` roda um deles e não guarda nem envia nada: sai só o LOG."""
 import csv
 import hashlib
 import json
@@ -26,6 +28,8 @@ PACOTE = 'p7.tar.enc'
 CAMPOS = ('pode', 'codigo_sha256', 'srtm', 'marcas', 'camadas_da_rodada', 'banco_da_rodada', 'pedaços')
 ONDAS = 4                                    # escolha; modos; escolha da anomalia; modos da anomalia
 MÁXIMO_DE_TRABALHOS = 256                    # o limite de uma matriz no GitHub
+# [28/12/2026] o piloto: três pedaços da escolha de cada um dos dois concorrentes mais pesados da precipitação, escolhidos antes de rodar
+PILOTO = tuple(f'precipitação {m} escolha {k} de 60' for m in ('krigagem', 'satélite') for k in (1, 21, 41))
 
 
 # ------------------------------------------------------------------------------------------------ cifra
@@ -102,6 +106,15 @@ def trabalhos(regras, n):
         if trabs:
             ondas.append(trabs)
     return ondas
+
+
+def trabalhos_do_piloto(regras, n):
+    """Os trabalhos de PILOTO, tirados da primeira onda do pedido, na mesma forma dos da fila inteira."""
+    por_nome = {t['nome']: t for t in trabalhos(regras, n)[0]}
+    falta = [x for x in PILOTO if x not in por_nome]
+    if falta:
+        raise ValueError(f'piloto: o pedido não tem {falta} (a divisão tem de ser em 60 pedaços)')
+    return [por_nome[x] for x in PILOTO]
 
 
 def um_trabalho(rodar, extras, pasta, trazidas, parcelas):
@@ -186,6 +199,9 @@ def _roda(p, repo, raiz, pasta, processos, camadas, banco, peças, saída):
                 os.remove(os.path.join(d, PACOTE))                   # para sobrar disco
         print(f'pacotes de ondas anteriores: {len(trazidas)}', flush=True)
         ja = um_trabalho(lambda e, x: PG.rodar(RO.lista(), raiz, leitura, regras, e, x, processos), extras, pasta, trazidas, trabalho['parcelas'])
+        if saída is None:                                            # piloto: nenhum pedaço é guardado nem enviado
+            print('piloto: o trabalho terminou; nada é guardado', flush=True)
+            return
         empacota(pasta, os.path.join(tmp, 'sai'), ja)
         os.makedirs(saída, exist_ok=True)
         cifra(os.path.join(tmp, 'sai'), os.path.join(saída, PACOTE))
@@ -206,6 +222,19 @@ def principal(args):
         with open(args[1], encoding='utf-8') as f:
             p = json.load(f)
         _roda(p, repo, args[2], args[3], int(args[4]), *args[5:])
+        return 0
+    if args[:1] == ['piloto-confere'] and len(args) == 2:
+        with open(args[1], encoding='utf-8') as f:
+            p = json.load(f)
+        trabs = trabalhos_do_piloto(RO.regras_da_rodada(), confere_pedido(p))
+        confere_arquivos(p, repo)
+        print(f"camadas={p['camadas_da_rodada']}\nbanco={p['banco_da_rodada']}")
+        print('onda1=' + json.dumps(trabs, ensure_ascii=False, separators=(',', ':')))
+        return 0
+    if args[:1] == ['piloto'] and len(args) == 8:
+        with open(args[1], encoding='utf-8') as f:
+            p = json.load(f)
+        _roda(p, repo, args[2], args[3], int(args[4]), *args[5:], None)
         return 0
     print(__doc__, file=sys.stderr)
     return 2

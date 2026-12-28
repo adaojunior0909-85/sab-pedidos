@@ -9,6 +9,7 @@ on:
       trabalhos: {type: string, required: true}
       camadas: {type: string, required: true}
       banco: {type: string, required: true}
+      piloto: {type: boolean, required: false, default: false}      # [28/12/2026] só tempo e memória: nada é guardado, e a primeira queda para o resto
     secrets:
       SENHA_CAMADAS: {required: true}
 
@@ -22,7 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
-      fail-fast: false
+      fail-fast: ${{ inputs.piloto }}
       max-parallel: 15                       # o GitHub dá 20 ao mesmo tempo para a conta toda; sobra lugar para o motor, a previsão e a capa
       matrix:
         trabalho: ${{ fromJson(inputs.trabalhos) }}
@@ -94,9 +95,13 @@ jobs:
         env:
           SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
           TRABALHO: ${{ toJson(matrix.trabalho) }}
+          PILOTO: ${{ inputs.piloto }}
+          # [28/12/2026] 2 processos em vez de 4: o deslocamento e o controle de qualidade, em todas as variáveis, e a krigagem da precipitação enchem a memória. A saída não muda; o tempo aumenta
+          PROCESSOS: '2'
         run: |
           echo "hora_UTC memoria_livre_MB swap_livre_MB disco_livre_GB"
-          nice -n 10 timeout -k 2m 348m python3 -B pesquisa/sab_v2/fila_p7_d39.py trabalho pesquisa/fase1_d39/PEDIDO_CV.json "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" 4 "$RUNNER_TEMP/camadas" "$RUNNER_TEMP/banco" "$RUNNER_TEMP/pecas" "$RUNNER_TEMP/saida" &
+          if [ "$PILOTO" = 'true' ]; then modo=piloto; pedido=pesquisa/fase1_d39/PEDIDO_PILOTO.json; saida=(); else modo=trabalho; pedido=pesquisa/fase1_d39/PEDIDO_CV.json; saida=("$RUNNER_TEMP/saida"); fi
+          nice -n 10 timeout -k 2m 348m python3 -B pesquisa/sab_v2/fila_p7_d39.py "$modo" "$pedido" "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" "$PROCESSOS" "$RUNNER_TEMP/camadas" "$RUNNER_TEMP/banco" "$RUNNER_TEMP/pecas" "${saida[@]}" &
           trabalho=$!
           # vigia, como no fase1_d39.yml: anota a memória a cada minuto; com menos de 1,5 GB (memória + swap), para o trabalho, para haver LOG
           ( while sleep 60; do
@@ -114,6 +119,7 @@ jobs:
           kill "$vigia" 2>/dev/null || true
           exit "$rc"
       - uses: actions/upload-artifact@v4      # só o pacote cifrado: nenhuma série de estação sai
+        if: ${{ !inputs.piloto }}
         with:
           name: p7-${{ inputs.onda }}-${{ matrix.trabalho.v }}-${{ strategy.job-index }}
           path: ${{ runner.temp }}/saida/p7.tar.enc

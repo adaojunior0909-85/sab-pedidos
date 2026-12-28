@@ -1,0 +1,47 @@
+# [28/12/2026] Piloto da validação cruzada do D39: seis trabalhos da escolha da precipitação, para medir tempo e memória com dado real, com 2
+# processos e 60 pedaços. Só dispara quando o PEDIDO_PILOTO.json muda no validacoes-2, e ele só entra com um "pode" do responsável. Passa se os seis
+# terminarem no limite de 348 min sem o vigia parar. Sai só o LOG: nenhum pedaço é guardado nem enviado. A ida inteira espera outro "pode".
+name: piloto da validação cruzada do D39
+
+on:
+  push:
+    branches: [validacoes-2]
+    paths: ['pesquisa/fase1_d39/PEDIDO_PILOTO.json']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: fila-p7-d39
+  cancel-in-progress: false
+
+jobs:
+  confere:
+    runs-on: ubuntu-24.04
+    outputs:
+      camadas: ${{ steps.p.outputs.camadas }}
+      banco: ${{ steps.p.outputs.banco }}
+      onda1: ${{ steps.p.outputs.onda1 }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12.16'}
+      - run: pip install -r requirements.txt numpy==2.3.5 scipy==1.16.3 pandas==2.3.3 rasterio==1.4.3
+      - name: Conferir a senha das camadas (existe e é longa)
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        run: |
+          if [ "${#SENHA_CAMADAS}" -lt 24 ]; then echo "O segredo SENHA_CAMADAS falta ou tem menos de 24 letras; nada começa"; exit 1; fi
+      - name: Conferir o pedido e o código, e montar os seis trabalhos
+        id: p
+        shell: bash
+        run: python3 -B pesquisa/sab_v2/fila_p7_d39.py piloto-confere pesquisa/fase1_d39/PEDIDO_PILOTO.json | tee -a "$GITHUB_OUTPUT"
+
+  piloto:
+    needs: confere
+    uses: ./.github/workflows/fila_p7_onda.yml
+    with: {onda: '1', anteriores: '', piloto: true, trabalhos: '${{ needs.confere.outputs.onda1 }}', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}'}
+    secrets:
+      SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}

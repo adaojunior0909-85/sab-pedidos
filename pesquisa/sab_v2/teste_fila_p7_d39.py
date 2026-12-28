@@ -194,6 +194,32 @@ def t_arquivos():
     para_com(ValueError, lambda: F.confere_arquivos(p, repo), 'marcas que não são as da ficha: para')
 
 
+def t_processos_da_onda():
+    """[28/12/2026] Os trabalhos da onda rodam com 2 processos, por memória."""
+    with open(os.path.join(os.path.dirname(_c), '..', '..', '.github', 'workflows', 'fila_p7_onda.yml'), encoding='utf-8') as f:
+        onda = f.read()
+    confere("PROCESSOS: '2'" in onda and '"$RUNNER_TEMP/fase1" "$PROCESSOS" ' in onda, 'os trabalhos da onda com 2 processos')
+
+
+def t_piloto():
+    """[28/12/2026] O piloto: seis trabalhos fixos, sem guardar nem enviar nada, com a primeira queda parando o resto."""
+    regras = F.RO.regras_da_rodada()
+    n = {('precipitação', 'krigagem'): (60, 1), ('precipitação', 'satélite'): (60, 1)}
+    trabs = F.trabalhos_do_piloto(regras, n)
+    confere([t['nome'] for t in trabs] == list(F.PILOTO) and len(trabs) == 6, 'o piloto tem os seis trabalhos fixados')
+    confere(all(len(t['parcelas']) == 1 and t['parcelas'][0]['n'] == 60 and t['v'] == 'v0' for t in trabs), 'cada um é um pedaço da escolha, de 60')
+    para_com(ValueError, lambda: F.trabalhos_do_piloto(regras, {k: (30, 1) for k in n}), 'piloto com 30 pedaços: para')
+    pasta_yml = os.path.join(os.path.dirname(_c), '..', '..', '.github', 'workflows')
+    with open(os.path.join(pasta_yml, 'fila_p7_onda.yml'), encoding='utf-8') as f:
+        onda = f.read()
+    with open(os.path.join(pasta_yml, 'fila_p7_piloto_d39.yml'), encoding='utf-8') as f:
+        piloto = f.read()
+    confere('if: ${{ !inputs.piloto }}' in onda and 'fail-fast: ${{ inputs.piloto }}' in onda and 'saida=()' in onda,
+            'no piloto nada é enviado e a primeira queda para o resto')
+    confere("paths: ['pesquisa/fase1_d39/PEDIDO_PILOTO.json']" in piloto and 'piloto: true' in piloto and 'PEDIDO_CV' not in piloto
+            and 'upload-artifact' not in piloto, 'o piloto só dispara pelo pedido dele')
+
+
 def t_roda():
     """A cola do trabalho: confere antes das horas, abre os pacotes das ondas anteriores e sai só com o pacote cifrado."""
     os.environ[F.SENHA] = 'senha-inventada-so-para-o-teste-1234'
@@ -241,7 +267,35 @@ def t_roda():
             and os.listdir(saída) == [F.PACOTE], 'da máquina sai só o pacote cifrado, com a marca e o pedaço feito')
 
 
-for t in (t_cifra, t_o_que_sai, t_pedido, t_arquivos, t_roda, t_fila):
+def t_roda_piloto():
+    """No piloto (saída None) o trabalho roda e nada é empacotado nem cifrado."""
+    os.environ[F.SENHA] = 'senha-inventada-so-para-o-teste-1234'
+    os.environ['TRABALHO'] = '{"nome": "x", "parcelas": []}'
+    feito = []
+    nomes = ('confere_pedido', 'confere_arquivos', 'um_trabalho', 'empacota', 'cifra')
+    velhos = [getattr(F, x) for x in nomes]
+    outros = (F.RO.confere_camadas, F.PG.BC.confere_banco, F.RO.entradas_fixas, F.PG.junta_manifestos, F.RG.regras_leitura, F.RO.regras_da_rodada)
+    F.confere_pedido, F.confere_arquivos = lambda p: None, lambda p, r: None
+    F.um_trabalho = lambda *a: feito.append('rodou') or set()
+    F.empacota = lambda *a: feito.append('empacotou')
+    F.cifra = lambda *a: feito.append('cifrou')
+    F.RO.confere_camadas, F.PG.BC.confere_banco, F.RO.entradas_fixas = lambda d: None, lambda d: None, lambda: {}
+    F.PG.junta_manifestos, F.RG.regras_leitura, F.RO.regras_da_rodada = lambda *a, **k: None, lambda r: {}, lambda: {}
+    repo = nova()
+    with open(os.path.join(repo, 'ficha.json'), 'w', encoding='utf-8') as f:
+        f.write('{}')
+    p = {'marcas': {'ficha': 'ficha.json', 'arquivo': 'm.csv'}, 'srtm': {'arquivo': 's.csv', 'sha256': '0' * 64}}
+    try:
+        F._roda(p, repo, 'raiz', nova(), 2, 'camadas', 'banco', nova(), None)
+    finally:
+        for x, v in zip(nomes, velhos):
+            setattr(F, x, v)
+        (F.RO.confere_camadas, F.PG.BC.confere_banco, F.RO.entradas_fixas, F.PG.junta_manifestos, F.RG.regras_leitura,
+         F.RO.regras_da_rodada) = outros
+    confere(feito == ['rodou'], 'no piloto o trabalho roda e nada é empacotado nem cifrado', feito)
+
+
+for t in (t_cifra, t_o_que_sai, t_pedido, t_arquivos, t_processos_da_onda, t_piloto, t_roda, t_roda_piloto, t_fila):
     try:
         t()
     except Exception as e:  # noqa: BLE001
