@@ -4,6 +4,11 @@ Lista única, criada pela regra 0e do CLAUDE.md (nº 524), a partir da mensagem 
 
 | nº | O que era | Opções | Escolhida (a recomendada) | Motivo | Como desfazer |
 |---|---|---|---|---|---|
+| 545 | Ano das estações "completo" (rotina diária, item 8) | média dos 5 anos anteriores menos 10% por região; outro número | média menos 10% (convenção, sem fonte) | é o ponto de partida do texto; fixado antes de contar 2026 | trocar o número antes da primeira troca anual |
+| 545 | Janela do dia do provisório (item 7) | ramo A: a da grade (JD-1); ramo B: como hoje (D20) | essa separação por ramo | precipitação 10 a 10 UTC na grade própria; variáveis do ar 0 a 24 UTC (JD-1) | mudar antes de ligar a rotina |
+| 545 | Pontos em que a grade ainda piora, no ano corrente (item 4) | provisório contra o BR-DWGD com aviso; esperar | provisório com aviso | segue a escolha 1a dele; quais pontos sai do quadro final | mudar antes de ligar a rotina |
+| 545 | Régua da troca anual (item 3) | rede guardada e redes independentes, regra do D39 §4; contra o BR-DWGD | rede guardada e independentes | não esperar o autor do BR-DWGD | mudar antes da primeira troca anual |
+| 544 | Travas do bucket que faltavam | escrever; esperar | escrever | pedido no nº 531; nada é criado nem enviado | tirar o código |
 | 533 | Estimativa do bucket sem tamanho real | medir na montagem; estimar | medir | ele vê a estimativa antes de subir | não usar a coluna |
 | 532 | Como montar as unidades da parte B | PB-1 a PB-7; esperar | PB-1 a PB-7 | fixar antes de ver o V2 | nova nota antes de a comparação rodar |
 | 531 | Código do bucket antes de o bucket existir | escrever já, travado; esperar | escrever já | não cria nem envia nada | deixar a trava ligada |
