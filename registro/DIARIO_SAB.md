@@ -1501,6 +1501,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 524 | 27/12/2026 21h31 | "Adicione que qualquer decisão futura seja da forma automática exceto gravar a versão final, pois irei dormir e quero que continue mas sempre com as decisões recomendadas" (28/12/2026, 00:06:58 UTC) | regra 0e no CLAUDE.md; lista única das escolhas | CLAUDE.md, registro/ESCOLHAS_NO_LUGAR_DELE.md, SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
 | 525 | 27/12/2026 21h32 | modo automático (regra 0e, nº 524) e "Audite tudo para que não fique nada para trás como aconteceu agora e caso ficou algo vamos resolver." (28/12/2026, 00:04:25 UTC) | nota datada com as três escolhas | PROTOCOLO_D39, ESCOLHAS_NO_LUGAR_DELE, SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
 | 526 | 28/12/2026, 02h10 | modo automático (nº 524, regra 0e) | validação cruzada disparada de novo, única repetição | PEDIDO_CV.json, ESCOLHAS_NO_LUGAR_DELE, SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
+| 527 | 28/12/2026 03h20 | modo automático (regra 0e, nº 524) | limites físicos da montagem | montagem_v2.py, juntar_tudo_v2.py, testes, PROTOCOLO_D38, PROTOCOLO_COMPARACAO e registros |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 

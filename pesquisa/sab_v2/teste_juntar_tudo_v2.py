@@ -22,7 +22,10 @@ from decodificacao_v2 import TABELA  # noqa: E402
 
 FORMA = (2, 3)
 BASE = {'pr': 4.0, 'tasmax': 30.0, 'tasmin': 20.0, 'hurs': 70.0, 'u2': 2.0, 'rsds': 18.0, 'vpd': 1.0, 'eto': 4.0}
-DO_BR = {'pr': 1.0, 'tasmax': 31.0, 'tasmin': 21.0, 'hurs': 71.0, 'u2': 3.0, 'rsds': 19.0, 'vpd': 1.5, 'eto': 1.5}
+DO_BR = {'pr': 1.0, 'tasmax': 31.0, 'tasmin': 21.0, 'hurs': 57.0, 'u2': 3.0, 'rsds': 19.0, 'vpd': 1.5, 'eto': 1.5}
+for _x in (BASE, DO_BR):                                       # [27/12/2026] a montagem confere o déficit com a conta da FAO-56 de cada fonte
+    _media = sum(0.6108 * np.exp(17.27 * _x[t] / (_x[t] + 237.3)) for t in ('tasmax', 'tasmin')) / 2
+    _x['vpd'] = float(_media * (1 - _x['hurs'] / 100))
 mascara = np.array([[True, True, True], [True, True, False]])
 lat = np.array([[-10.05] * 3, [-28.05] * 3])
 lon = np.array([[-50.05, -49.95, -49.85]] * 2)
@@ -55,7 +58,7 @@ def cheio(v):
 
 def grade(d):
     g = {c: cheio(v) for c, v in BASE.items()}
-    g['hurs'][0, 2] = np.nan                                   # a grade própria sem valor onde o BR-DWGD tem
+    g['hurs'][0, 2] = g['vpd'][0, 2] = np.nan                                   # a grade própria sem valor onde o BR-DWGD tem
     return g
 
 

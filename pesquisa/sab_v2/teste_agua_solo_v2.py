@@ -57,7 +57,7 @@ class Fonte:
 
 def grade(d):
     return {'pr': g(5.0 if d.day <= 3 else 0.0), 'eto': np.array([[2.0, 4.0, 4.0], [4.0, 4.0, 4.0]]), 'tasmax': g(30), 'tasmin': g(20), 'hurs': g(70), 'u2': g(2),
-            'rsds': g(20), 'vpd': g(1)}
+            'rsds': g(20), 'vpd': g((0.6108 * np.exp(17.27 * 30 / 267.3) + 0.6108 * np.exp(17.27 * 20 / 257.3)) / 2 * 0.3)}        # o da FAO-56 (27/12/2026)
 
 
 POROSIDADE = np.array([[0.25, 0.4, 0.4], [0.4, 0.4, 0.4]])
@@ -141,6 +141,7 @@ def t_montagem():
         c, pend = novo(), os.path.join(pasta, 'PONTOS_PENDENTES_1999.csv')
         open(pend, 'w').close()
         img = M.montar_mes(1999, 5, c.grade, c, lambda d: 'definitiva', 'V2.0', pend, FORMA, u2_do_brdwgd_no_sul=False, fontes_misturadas=False, mascara=np.ones(FORMA, bool),
+                           propria=lambda _d: {b: np.ones(FORMA, bool) for b in ('tasmax', 'tasmin', 'hurs', 'vpd')},
                            caminho_contagens=os.path.join(pasta, 'c.csv'))
         confere('entra na montagem do mês, com as 16 bandas', len(img.bandas) == 16 * 31, len(img.bandas))
         confere('a contagem do mês inteiro', {(x['banda'], x['região']): x for x in c.linhas()}[('evspsbl', 'Brasil')]['pixels_dia'] == 5 * 31)
@@ -162,6 +163,7 @@ def t_montagem_referencia_fora_do_passo():
         open(pend, 'w').close()
         c = A.Campos(fora_do_passo, Fonte(evspsbl=12.0, tran=11.0), POROSIDADE, REG)
         img = M.montar_mes(1999, 5, c.grade, c, lambda d: 'definitiva', 'V2.0', pend, FORMA, u2_do_brdwgd_no_sul=False, fontes_misturadas=False, mascara=np.ones(FORMA, bool),
+                           propria=lambda _d: {b: np.ones(FORMA, bool) for b in ('tasmax', 'tasmin', 'hurs', 'vpd')},
                            caminho_contagens=os.path.join(pasta, 'c.csv'))
         n = {(x['banda'], x['região']): x for x in c.linhas()}[('evspsbl', 'Brasil')]
         confere('referência fora do passo, toda a real cortada: o mês monta', len(img.bandas) == 16 * 31 and n['afetados'] == n['pixels_dia'] > 0, n)

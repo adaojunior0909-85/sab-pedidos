@@ -44,12 +44,31 @@ BASE = {'pr': 12.34, 'tasmax': 31.2, 'tasmin': 18.7, 'hurs': 77.7, 'u2': 2.31, '
         'sm100': 0.2789}
 
 
+def es(t):
+    return 0.6108 * np.exp(17.27 * t / (t + 237.3))
+
+
+def deficit(c):
+    """[27/12/2026] O déficit de pressão de vapor da FAO-56 com as bandas de `c` (escrito à parte do módulo)."""
+    media = (es(c['tasmax']) + es(c['tasmin'])) / 2
+    return media * (1 - c['hurs'] / 100)
+
+
+QUATRO = ('tasmax', 'tasmin', 'hurs', 'vpd')
+
+
+def toda_propria(_d):
+    return {c: TODA for c in QUATRO}
+
+
 def campos(nomes, d, mexe=None):
     out = {}
     for i, c in enumerate(nomes):
         a = np.full(FORMA, BASE[c] + 0.001 * (d.day % 7), dtype=np.float64)
         a[0, 0] = np.nan                                   # um pixel sem dado
         out[c] = a
+    if set(QUATRO) <= set(out):
+        out['vpd'] = deficit(out)
     if mexe:
         mexe(out, d)
     return out
@@ -144,14 +163,14 @@ def mo4(M, D):
             f.write('pr,-10.05,-50.05\n')
         img = M.montar_mes(2001, 2, lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_),
                            lambda d_: 'definitiva', 'v2.0', pend, FORMA, u2_do_brdwgd_no_sul=False, fontes_misturadas=False,
-                           caminho_contagens=os.path.join(raiz, 'c.csv'), mascara=TODA)
+                           caminho_contagens=os.path.join(raiz, 'c.csv'), mascara=TODA, propria=toda_propria)
         assert 'aviso_u2' not in img.props, img.props
         assert img.id == 'SAB_V2_2001_02' and len(img.bandas) == 28 * 16, (img.id, len(img.bandas))
         assert img.props['fonte_20010214'] == 'definitiva' and img.props['versao_20010228'] == 'v2.0', img.props
         dec = D.decodificar(img)
         for x, t in D.TABELA.items():
             v = np.ma.getdata(dec.bandas[f'{x}_20010214'][1])
-            esp = BASE[x] + 0.001 * (14 % 7)
+            esp = BASE[x] + 0.001 * (14 % 7) if x != 'vpd' else campos(GRADE, date(2001, 2, 14))['vpd'][1, 1]
             assert abs(v[1, 1] - esp) <= t['escala'] / 2 + 1e-12, (x, v[1, 1], esp)
     finally:
         shutil.rmtree(raiz)
@@ -188,12 +207,13 @@ def mo7(M, D):
         if d_.day == 14:
             c['tasmax'][0, 1:], c['tasmin'][0, 1:] = 10.0, 15.0             # (0,1) só a máxima é própria; (0,2) nenhuma
             c['tasmax'][1, :2], c['tasmin'][1, :2] = 10.0, 15.0             # (1,0) só a mínima; (1,1) as duas
+            c['vpd'] = deficit(c)
         return c
 
     def propria(d_):
         x, n = np.zeros(FORMA, bool), np.zeros(FORMA, bool)
         x[0, 1] = n[1, 0] = x[1, 1] = n[1, 1] = True
-        return {'tasmax': x, 'tasmin': n}
+        return {'tasmax': x, 'tasmin': n, 'hurs': x, 'vpd': x}
     raiz = tempfile.mkdtemp()
     montar = M.montar_mes
     try:
@@ -208,7 +228,7 @@ def mo7(M, D):
             assert abs(x[i, j] - 15) < 0.01 and abs(n[i, j] - 10) < 0.01, (i, j, x[i, j], n[i, j])
         assert abs(x[0, 2] - 10) < 0.01 and abs(n[0, 2] - 15) < 0.01, 'as duas do BR-DWGD mudaram'
         assert conta == {'mínima_maior_que_a_máxima_trocadas': 3, 'mínima_maior_que_a_máxima_do_BR_DWGD': 1}, conta
-        levanta(M.montar_mes, 2001, 2, grade, *resto, contem='mínima')
+        levanta(M.montar_mes, 2001, 2, lambda d_: grade(date(2001, 2, 14)), *resto, contem='mínima')
     finally:
         M.montar_mes = montar
         shutil.rmtree(raiz)
@@ -223,7 +243,7 @@ def mo8(M, D):
         pend = os.path.join(raiz, 'PONTOS_PENDENTES_2001.csv')
         open(pend, 'w').close()
         resto = (lambda d_: campos(GRADE, d_), lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA)
-        monta = functools.partial(M.montar_mes, caminho_contagens=os.path.join(raiz, 'c.csv'), mascara=TODA)
+        monta = functools.partial(M.montar_mes, caminho_contagens=os.path.join(raiz, 'c.csv'), mascara=TODA, propria=toda_propria)
         sim = monta(2001, 2, *resto, u2_do_brdwgd_no_sul=True, fontes_misturadas=False)
         nao = monta(2001, 2, *resto, u2_do_brdwgd_no_sul=False, fontes_misturadas=False)
         assert sim.props['aviso_u2'] == AVISO_DO_SUL and 'aviso_u2' not in nao.props
@@ -250,18 +270,20 @@ def mo9(M, D):
         if d_.day == 14:
             c['tasmax'][1, :2], c['tasmin'][1, :2] = 10.0, 15.0             # 2 trocados (próprios)
             c['tasmax'][0, 1], c['tasmin'][0, 1] = 10.0, 15.0               # 1 do BR-DWGD
+            c['vpd'] = deficit(c)
         return c
 
     def propria(d_):
         x = np.zeros(FORMA, bool)
         x[1, :2] = True
-        return {'tasmax': x, 'tasmin': x}
+        return {c: x for c in QUATRO}
     raiz = tempfile.mkdtemp()
     try:
         cam = os.path.join(raiz, 'CONTAGEM_MINIMA_MAIOR.csv')
         def monta(ano, mes, g, **kw):
             pend = os.path.join(raiz, f'PONTOS_PENDENTES_{ano}.csv')
             open(pend, 'w').close()
+            kw.setdefault('propria', toda_propria)
             return M.montar_mes(ano, mes, g, lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA,
                                 u2_do_brdwgd_no_sul=False, fontes_misturadas=False, mascara=TODA, **kw)
 
@@ -313,7 +335,7 @@ def mo10(M, D):
                                   u2_do_brdwgd_no_sul=False, fontes_misturadas=False, caminho_contagens=os.path.join(raiz, 'c.csv'))
         conta = {}
         com_dado = ~np.isnan(campos(GRADE, date(2001, 2, 1))['pr'])      # o (0,0) já vem sem dado
-        img = D.decodificar(monta(mascara=fora, contagens=conta, propria=lambda d_: {'tasmax': TODA, 'tasmin': TODA}))
+        img = D.decodificar(monta(mascara=fora, contagens=conta, propria=toda_propria))
         assert len(img.bandas) == 28 * 16
         for nome, (_t, v) in img.bandas.items():
             vazio = np.ma.getmaskarray(v)
@@ -337,7 +359,7 @@ def mo11(M, D):
         open(pend, 'w').close()
         cam = os.path.join(raiz, 'c.csv')
 
-        def monta(mexe, mascara=TODA):
+        def monta(mexe, mascara=TODA, propria=toda_propria):
             usados = []
 
             def fonte(nomes):
@@ -347,12 +369,14 @@ def mo11(M, D):
                         for k, v in mexe.items():
                             if k in c:
                                 c[k][1, 1] = v
+                        if 'vpd' in c and 'vpd' not in mexe:
+                            c['vpd'] = deficit(c)
                     usados.append((c, copy.deepcopy(c)))
                     return c
                 return f
             try:
                 return M.montar_mes(2001, 2, fonte(GRADE), fonte(ERA5), lambda d_: 'definitiva', 'v2.0', pend, FORMA,
-                                    u2_do_brdwgd_no_sul=False, fontes_misturadas=False, mascara=mascara, caminho_contagens=cam), usados
+                                    u2_do_brdwgd_no_sul=False, fontes_misturadas=False, mascara=mascara, propria=propria, caminho_contagens=cam), usados
             except M.ErroMontagem:
                 assert all(np.array_equal(c[k], e[k], equal_nan=True) for c, e in usados for k in c), 'a entrada mudou'
                 raise
@@ -360,7 +384,7 @@ def mo11(M, D):
                  ('tasmax', {'tasmax': 150.0}), ('tasmax', {'tasmax': -25.0, 'tasmin': -30.0}), ('tasmin', {'tasmin': 45.0, 'tasmax': 47.0}),
                  ('tsl', {'tsl': 61.0}), ('ts', {'ts': 76.0}), ('hurs', {'hurs': 300.0}), ('u2', {'u2': 41.0}), ('u2', {'u2': -0.1}),
                  ('rsds', {'rsds': 46.0}), ('vpd', {'vpd': 5.0}), ('eto', {'eto': -0.1}),
-                 ('evspsbl', {'evspsbl': 4.8}), ('evspsbl', {'evspsbl': -2.5, 'tran': 0.0}), ('tran', {'tran': 3.5}),
+                 ('evspsbl', {'evspsbl': 4.8}), ('evspsbl', {'evspsbl': -2.5, 'tran': 0.0}), ('tran', {'tran': 3.5}), ('tran', {'eto': 17.6, 'evspsbl': 13.0, 'tran': 13.1}),
                  ('tran', {'tran': -0.1}), ('sm05', {'sm05': 0.91}), ('sm100', {'sm100': -0.01}), ('sm100', {'sm100': 0.91}),
                  # a real é comparada com a de referência no passo gravado (0,01 mm), como no corte E-1
                  ('evspsbl', {'eto': 4.5649, 'evspsbl': 4.563})]
@@ -377,14 +401,69 @@ def mo11(M, D):
             raise AssertionError('não parou')
         # os limites passam, e o ruído menor que meio passo também
         for mexe in ({'hurs': 100.0}, {'hurs': 0.0}, {'mrros': 12.341}, {'mrrob': -0.001}, {'evspsbl': -1.0, 'tran': 0.0},
-                     {'evspsbl': 4.5604, 'tran': 4.5604}, {'rsds': 45.0}, {'sm05': 0.9, 'sm100': 0.9}, {'vpd': 0.0}, {'tasmax': 50.0},
+                     {'evspsbl': 4.5604, 'tran': 4.5604}, {'rsds': 45.0}, {'sm05': 0.9, 'sm100': 0.9}, {'hurs': 100.0, 'vpd': 0.0}, {'tasmax': 50.0},
                      {'eto': 0.0, 'evspsbl': 0.0, 'tran': 0.0}, {'eto': 4.5551, 'evspsbl': 4.56, 'tran': 4.56},
-                     {'eto': 17.6}, {'eto': 18.0, 'evspsbl': 16.0}):          # sem máximo na referência nem na real
+                     {'eto': 17.6}, {'eto': 18.0, 'evspsbl': 16.0},          # sem máximo na referência nem na real
+                     {'eto': 17.6, 'evspsbl': 14.0, 'tran': 13.0}):        # nem na transpiração, que vai até a real
             monta(mexe)
         # fora da máscara não se confere
         fora = TODA.copy()
         fora[1, 1] = False
         monta({'hurs': 300.0}, mascara=fora)
+    finally:
+        shutil.rmtree(raiz)
+
+
+@caso('MO-12', '[27/12/2026] déficit de pressão de vapor: teto com a mínima ou a máxima faltando; com as quatro bandas da mesma fonte, é o da FAO-56; '
+               'com as fontes misturadas, só o teto; sem a fonte de cada pixel, a montagem para')
+def mo12(M, D):
+    vazio = math.nan
+    um = {c: np.array([[v]]) for c, v in {**{b: BASE[b] for b in GRADE + ERA5}}.items()}
+
+    def teto(**mexe):
+        return bool(M.fora_dos_limites({**um, **{c: np.array([[v]]) for c, v in mexe.items()}})['vpd'][0][0, 0])
+    assert not teto(tasmax=30.0, tasmin=vazio, vpd=4.24) and teto(tasmax=30.0, tasmin=vazio, vpd=4.26), 'sem a mínima, vale a máxima (4,243 kPa)'
+    assert not teto(tasmax=vazio, tasmin=20.0, vpd=12.0) and teto(tasmax=vazio, tasmin=20.0, vpd=12.4), 'sem a máxima, só o fixo'
+    assert teto(tasmax=60.0, tasmin=20.0, vpd=12.4), 'o fixo vale sempre'
+    raiz = tempfile.mkdtemp()
+    try:
+        pend = os.path.join(raiz, 'PONTOS_PENDENTES_2001.csv')
+        open(pend, 'w').close()
+
+        def monta(mexe=None, propria=toda_propria):
+            def grade(d_):
+                c = campos(GRADE, d_)
+                if d_.day == 14 and mexe:
+                    mexe(c)
+                return {k: v.astype(np.float32) for k, v in c.items()}              # como sai do arquivo do mês
+            return M.montar_mes(2001, 2, grade, lambda d_: campos(ERA5, d_), lambda d_: 'definitiva', 'v2.0', pend, FORMA, propria=propria,
+                                u2_do_brdwgd_no_sul=False, fontes_misturadas=False, mascara=TODA, caminho_contagens=os.path.join(raiz, 'c.csv'))
+
+        def soma(x):
+            return lambda c: c['vpd'].__setitem__((1, 1), c['vpd'][1, 1] + x)
+        monta()
+        monta(soma(0.0004))                                                          # dentro da folga
+        for x in (0.001, -0.001):
+            levanta(monta, soma(x), contem='vpd (conta): 1 pixel-dia')
+        levanta(monta, lambda c: c['vpd'].__setitem__((1, 1), vazio), contem='1 com valor só de um lado')
+        levanta(monta, lambda c: c['hurs'].__setitem__((1, 1), vazio), contem='1 com valor só de um lado')
+
+        def outra(banda, valor):
+            def f(_d):
+                de = {c: np.full(FORMA, not valor) for c in QUATRO}
+                if banda:
+                    de[banda][1, 1] = valor
+                return de
+            return f
+        levanta(monta, soma(0.3), outra(None, True), contem='vpd (conta)')           # as quatro do BR-DWGD: também é a conta da FAO-56 (BRD-1)
+        for banda in QUATRO:                                                         # a mistura (ET-1): só o teto
+            monta(soma(0.3), outra(banda, True))
+            monta(soma(0.3), outra(banda, False))
+        levanta(monta, None, None, contem='propria')
+        levanta(monta, None, lambda _d: {'tasmax': TODA, 'tasmin': TODA}, contem='propria')
+        # os dois tipos de problema aparecem juntos na mensagem
+        levanta(monta, lambda c: (c['hurs'].__setitem__((1, 1), 300.0)), contem='hurs: 1 pixel-dia')
+        levanta(monta, lambda c: (c['hurs'].__setitem__((1, 1), 300.0)), contem='vpd (conta): 1 pixel-dia')
     finally:
         shutil.rmtree(raiz)
 
