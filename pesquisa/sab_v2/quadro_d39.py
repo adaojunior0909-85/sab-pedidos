@@ -55,6 +55,7 @@ import copy
 import csv
 import math
 import os
+import sys
 from datetime import date
 
 import numpy as np
@@ -718,6 +719,28 @@ def _tratar(q, fase, escolhidos, candidatos, erros_de, pixel_de, onde, regiao, c
     return por_var, linhas, trocas
 
 
+def _leituras_513(pasta, meses, guardada, br, pixel_de, onde, regras, conferidos=None, fontes=None):
+    """[28/12/2026] nº 513: as duas leituras na rede guardada, no pixel (pesquisa/leituras_513, fora deste pacote). Grava LEITURAS_513.csv e a situação,
+    que só saem cifrados. Roda depois de o quadro estar gravado, uma variável por vez: nem a falha dela nem a falta de memória levam o quadro junto."""
+    try:
+        fora_daqui = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'leituras_513')
+        if fora_daqui not in sys.path:
+            sys.path.append(fora_daqui)
+        import leituras_513 as LE
+        linhas = []
+        for c, das in guardada.items():
+            quais = sorted({pixel_de[st] for st in das if st in pixel_de})
+            propria = GM.series_nos_pixels(pasta, meses, quais, (c,), D0, D1, conferidos)
+            linhas += LE.rodar({c: das}, br, propria, pixel_de, onde, regras, fontes=fontes)
+        LE.grava(linhas, pasta)
+        texto = 'leitura 1 feita; a leitura 2 não rodou, porque falta a marcação dos locais (item 9)'
+    except Exception as e:                                                      # noqa: BLE001
+        texto = f'falha do programa ({type(e).__name__}); corrigir e refazer sem mudar a regra'
+    with open(os.path.join(pasta, 'LEITURAS_513_SITUACAO.csv'), 'w', encoding='utf-8', newline='') as f:
+        csv.writer(f, lineterminator='\n').writerows((('situação',), (texto,)))
+    return texto
+
+
 def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, covariaveis, pasta, parte, chave, chave_da_fase, meses_da_grade=None,
           processos=1, sem_dado=None, candidatos=None, erros_de=None, causas=None, do_autor=None, postos_do_inmet=None, séries_lidas=None):
     """O quadro com a saída da fase 1. `escolhidos`: r['escolhidos']; `erros_da_cv`: {modo: {variável: {concorrente: {estação: (dias, erros)}}}}, dos modos
@@ -932,4 +955,6 @@ def rodar(fase, escolhidos, erros_da_cv, base, fonte, listas_chirps, regras, cov
             w = csv.DictWriter(f, colunas, lineterminator='\n')
             w.writeheader()
             w.writerows(linhas)
+    if completa:                                             # nº 513: precisa da grade dos 780 meses; depois de o quadro estar gravado
+        _leituras_513(pasta, meses_da_grade, conjuntos[GUARDADA], br, pixel_de, onde, regras, conferidos, q['fontes'])
     return dict(q, relatório=copy.deepcopy(rel))

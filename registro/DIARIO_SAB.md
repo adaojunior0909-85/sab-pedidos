@@ -1509,6 +1509,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 532 | 28/12/2026 03h20 | modo automático (regra 0e, nº 524) | regras PB-1 a PB-7 e medidas da parte B | medidas_b_d39.py, teste, PROTOCOLO_COMPARACAO e registros |
 | 533 | 28/12/2026 03h20 | modo automático (regra 0e, nº 524) | tamanho dos GeoTIFF na montagem | fila_montagem_v2.py, testes e registros |
 | 534 | 28/12/2026 03h45 | modo automático (regra 0e, nº 524) | código dos dois avisos do nº 525 | avisos_525_d39.py, quadro_d39.py, testes e registros |
+| 535 | 28/12/2026 04h40 | modo automático (regra 0e, nº 524) | código das leituras do nº 513 | pesquisa/leituras_513, quadro_d39.py, testes_sab_v2.yml e registros |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
