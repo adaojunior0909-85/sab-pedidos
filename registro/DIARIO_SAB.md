@@ -969,6 +969,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | pedido e registro | nº 523: camadas novas terminaram bem; repete a ida covariáveis, uma única vez |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | regra e registro | nº 524: modo automático do SAB V2 (regra 0e) e a lista única das escolhas feitas no lugar dele. Hashes: 522 5ff94624, 523 dd0ce89a |
 | ver git log | (este commit; o hash entra num commit seguinte autorizado) | protocolo e registro | nº 525: três pontos fixados antes de qualquer erro da validação cruzada (nove postos da ANA; VZ-1 na escolha de dentro; cópia com um dia de diferença) |
+| ver git log | (este commit; o hash entra num commit seguinte autorizado) | pedido e registro | nº 526: ida covariáveis terminou bem; dispara a validação cruzada, única repetição. Hashes: 524 42be423f, 525 8ae7ba7c e bb731c0e |
 
 ## Parte 2. Pedidos e "pode" do responsável em 13/12/2026 (fonte: conversa; commit que executou)
 
@@ -1499,6 +1500,7 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 523 | 27/12/2026 20h20 | autorização ampliada (nº 495, regra 0d) | ida "covariáveis" repetida uma vez, com as camadas 52172506388 | PEDIDO.json, SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
 | 524 | 27/12/2026 21h31 | "Adicione que qualquer decisão futura seja da forma automática exceto gravar a versão final, pois irei dormir e quero que continue mas sempre com as decisões recomendadas" (28/12/2026, 00:06:58 UTC) | regra 0e no CLAUDE.md; lista única das escolhas | CLAUDE.md, registro/ESCOLHAS_NO_LUGAR_DELE.md, SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
 | 525 | 27/12/2026 21h32 | modo automático (regra 0e, nº 524) e "Audite tudo para que não fique nada para trás como aconteceu agora e caso ficou algo vamos resolver." (28/12/2026, 00:04:25 UTC) | nota datada com as três escolhas | PROTOCOLO_D39, ESCOLHAS_NO_LUGAR_DELE, SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
+| 526 | 28/12/2026, 02h10 | modo automático (nº 524, regra 0e) | validação cruzada disparada de novo, única repetição | PEDIDO_CV.json, ESCOLHAS_NO_LUGAR_DELE, SAB_V2_DECISOES, CONTINUAR_AQUI, PASSAGEM_2026-12-27 e diário |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
