@@ -72,6 +72,9 @@ with tempfile.TemporaryDirectory() as d:
             and x[('u2', 'pixels-dia sem valor')]['pixels_dia'] == 2)
     confere('banda inteira: zero', x[('eto', 'pixels-dia sem valor')]['pixels_dia'] == 0)
     confere('meses lidos', x[('todas', 'meses lidos')]['pixels'] == 2)
+    v1b, fora = CV.pixels_do_v1(REGRAS, capa)
+    blocos = [CV.soma_meses([os.path.join(pasta, f'grade_d39_2001_{m:02d}.npz')], v1b & mascara) for m in (2, 1)]
+    confere('em blocos de meses, a mesma saída', CV.linhas(v1b, fora, mascara, blocos) == r)
     saida = os.path.join(d, 'saida.csv')
     CV.grava(r, saida)
     with open(saida, encoding='utf-8', newline='') as f:

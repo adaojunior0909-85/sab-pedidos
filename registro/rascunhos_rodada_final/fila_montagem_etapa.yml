@@ -1,0 +1,118 @@
+# RASCUNHO, não está em .github/workflows. Uma etapa da montagem do SAB_V2 (fila_montagem_v2.py). Chamado só pelo fila_montagem_v2.yml.
+name: etapa da montagem do SAB_V2 (rascunho)
+
+on:
+  workflow_call:
+    inputs:
+      etapa: {type: string, required: true}                       # preparo, brd1, montagem ou fecha
+      ks: {type: string, required: true}                          # os números dos trabalhos; nas etapas de um só, '[0]'
+      final: {type: string, required: true}                       # a rodada final do D39
+    secrets:
+      SENHA_CAMADAS: {required: true}
+      EE_CREDENCIAL: {required: true}
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  trabalho:
+    name: ${{ inputs.etapa }} ${{ matrix.k }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 10                       # como na rodada final: 10 trabalhos com 3 processos cada
+      matrix:
+        k: ${{ fromJson(inputs.ks) }}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: 'AVX512F AVX512CD AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL AVX512_SPR'
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12.16'}
+      - run: pip install -r requirements.txt numpy==2.3.5 scipy==1.16.3 pandas==2.3.3 rasterio==1.4.3
+      - name: Malhas do IBGE, com o SHA-256 conferido
+        if: inputs.etapa == 'preparo'
+        run: python3 -B pesquisa/sab_v2/fila_final_d39.py malhas "$RUNNER_TEMP/malhas"
+      - name: O pacote da etapa que decide, da rodada final (cifrado)
+        if: inputs.etapa == 'preparo'
+        uses: actions/download-artifact@v4
+        with:
+          name: final-decide-0
+          path: ${{ runner.temp }}/pecas/decide
+          run-id: ${{ inputs.final }}
+          github-token: ${{ github.token }}
+      - name: O quadro final (cifrado)
+        if: inputs.etapa == 'preparo'
+        uses: actions/download-artifact@v4
+        with:
+          name: final-cifrado-fecha-0
+          path: ${{ runner.temp }}/pecas/fecha
+          run-id: ${{ inputs.final }}
+          github-token: ${{ github.token }}
+      - name: O pacote do preparo (cifrado)
+        if: inputs.etapa != 'preparo'
+        uses: actions/download-artifact@v4
+        with:
+          name: v2-preparo-0
+          path: ${{ runner.temp }}/pecas/preparo
+      - name: A BRD-1 de todos os anos (cifrada)
+        if: inputs.etapa == 'montagem' || inputs.etapa == 'fecha'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v2-brd1-*
+          path: ${{ runner.temp }}/pecas/brd1
+      - name: Os anos montados (cifrados)
+        if: inputs.etapa == 'fecha'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v2-montagem-*
+          path: ${{ runner.temp }}/pecas/montagem
+      - name: Credencial do Earth Engine (só leitura)
+        if: inputs.etapa != 'fecha'
+        env:
+          EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+        run: |
+          mkdir -p ~/.config/earthengine
+          printf '%s' "$EE_CREDENCIAL" > ~/.config/earthengine/credentials
+      - name: Rodar a etapa
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+          ETAPA: ${{ inputs.etapa }}
+          K: ${{ matrix.k }}
+          GH_TOKEN: ${{ github.token }}           # a montagem baixa da rodada final só os blocos da grade que usa
+        run: |
+          mais=(); if [ "$ETAPA" = brd1 ] || [ "$ETAPA" = montagem ]; then mais=("$K"); fi
+          python3 -B pesquisa/sab_v2/fila_montagem_v2.py "$ETAPA" pesquisa/fase1_d39/PEDIDO_MONTAGEM.json "$RUNNER_TEMP/montagem" 3 "$RUNNER_TEMP/malhas" "$RUNNER_TEMP/pecas" "$RUNNER_TEMP/saida" "${mais[@]}" &
+          trabalho=$!
+          # aos 325 minutos para só o programa de dentro; o de fora ainda cifra o LOG; os anos já feitos por este trabalho se perdem
+          ( sleep 19500; echo "VIGIA: tempo esgotado"; pkill -TERM -f 'fila_montagem_v2.py dentro' || true ) &
+          vigia=$!
+          rc=0
+          wait "$trabalho" || rc=$?
+          kill "$vigia" 2>/dev/null || true
+          exit "$rc"
+      - name: Apagar a credencial da máquina
+        if: always()
+        run: rm -f ~/.config/earthengine/credentials
+      - uses: actions/upload-artifact@v4      # o pacote da etapa, só cifrado
+        if: success()
+        with:
+          name: v2-${{ inputs.etapa }}-${{ matrix.k }}
+          path: ${{ runner.temp }}/saida/${{ inputs.etapa }}.tar.enc
+          retention-days: 90
+          compression-level: 0
+          overwrite: true
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4      # as tabelas e o LOG inteiro, só cifrados; também quando a etapa para
+        if: always()
+        with:
+          name: v2-cifrado-${{ inputs.etapa }}-${{ matrix.k }}
+          path: ${{ runner.temp }}/saida/final.tar.enc
+          retention-days: 90
+          overwrite: true
+          if-no-files-found: ignore

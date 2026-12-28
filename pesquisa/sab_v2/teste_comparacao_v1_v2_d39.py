@@ -105,6 +105,20 @@ def t_parte_a():
             and all(linha(L, 'pr', 'Brasil', m)['unidade'] == 'pixels-dia'
                     for m in ('pares', 'excluídos por falta em um dos dois', 'valores fora dos limites físicos'))
             and linha(L, 'tasmax', 'Brasil', 'média')['unidade'] == '°C' and linha(L, 'pr', 'Brasil', 'percentil 95')['unidade'] == 'mm/dia')
+    blocos = [C.Acumulador(REG, CLI, u2_do_brdwgd_no_sul=True) for _ in range(3)]
+    for i, m in enumerate((1, 2)):
+        x = mes(1970, m)
+        x[2]['pr'][0, 0] = np.nan
+        blocos[i].junta(*x)
+        blocos[2].junta(*x)
+    junto = C.Acumulador(REG, CLI, u2_do_brdwgd_no_sul=True)
+    for x in blocos[:2]:
+        junto.soma_estado(x.estado())
+    perto = lambda p, q: p == q or isinstance(p, float) and abs(p - q) < 1e-9                               # noqa: E731
+    confere('blocos somados = a conta de uma vez só', all(perto(p[k], q[k]) for p, q in zip(junto.linhas(), blocos[2].linhas()) for k in p if k != 'diferença_%')
+            and all((junto.hist[b] == blocos[2].hist[b]).all() for b in C.BANDAS))
+    erro('somar o mesmo bloco duas vezes', lambda: junto.soma_estado(blocos[0].estado()), 'repetid')
+    erro('somar um bloco de outros pixels', lambda: C.Acumulador(REG, CLI, u2_do_brdwgd_no_sul=False).soma_estado(blocos[0].estado()), 'outros pixels')
     erro('falta uma banda', lambda: A.junta(datas, {b: v1[b] for b in C.BANDAS[1:]}, v2), 'banda')
     erro('o mesmo mês duas vezes', lambda: A.junta(datas, v1, v2), 'repetid')
     d = tempfile.mkdtemp()
