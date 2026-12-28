@@ -9,7 +9,8 @@ comparação SAB_V1 × SAB_V2 (PROTOCOLO_COMPARACAO_V1_V2.md), em blocos de anos
             mês por pixel e a umidade do solo de cada dia nas células, para a parte B.
 Cada ano é uma parte (programa_fase1_d39.parte), e a junta é sempre dos mesmos 65 anos, em ordem, e por isso não depende de quantos trabalhos houve. O que está pronto só não
 se refaz dentro do mesmo trabalho: o pacote sobe só no fim, e o trabalho que cai ou é cortado aos 325 minutos perde os anos que fez.
-As imagens mensais não são guardadas (cerca de 130 GB sem comprimir): fica o SHA-256 de cada uma, para a gravação provar que grava a mesma.
+As imagens mensais não são guardadas (cerca de 130 GB sem comprimir): fica o SHA-256 de cada uma, para a gravação provar que grava a mesma,
+e o tamanho dos dois GeoTIFF dela, para a estimativa do bucket.
 O que o programa não escolhe, e para com a mensagem:
   - qual SAB_V1 entra na comparação: 'banco' (o que está gravado) ou 'entregue' (com as correções da rotina dos pedidos);
   - o que fazer se o R2A passar e houver pixel da máscara sem aridez (o SAB_V1 não tem valor nele).
@@ -307,7 +308,9 @@ def anos_montagem(anos, e, mapas_, pasta_brd1, grades, fonte, pasta):
             GV._confere_mensal(img)
             if r['acc'] is None:
                 r['acc'] = C.Acumulador(e['região'][mascara].astype(str), e['clima'][mascara].astype(str), 'aviso_u2' in img.props)
-            r['imagens'].append({'imagem': img.id, 'sha256': sha_da_imagem(img)})
+            with tempfile.TemporaryDirectory(dir=pasta) as t:                          # o tamanho real do que subiria ao bucket; os GeoTIFF não ficam
+                tamanho = sum(os.path.getsize(x['local']) for x in GV.preparar_mes(img, 'SAB_V2', t)[1])
+            r['imagens'].append({'imagem': img.id, 'sha256': sha_da_imagem(img), 'bytes_geotiff': tamanho})
             r['mensais'][img.id], do_mes = _compara(img, fonte.v1, e, r['acc'], fonte.solo, idx)
             r['solo'].update(do_mes)
         with tempfile.TemporaryDirectory(dir=pasta) as d:
