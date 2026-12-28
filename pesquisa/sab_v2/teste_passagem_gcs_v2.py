@@ -37,6 +37,7 @@ class Balde:
         self.location, self.storage_class, self.versioning_enabled, self.retention_period, self.default_event_based_hold = 'US-CENTRAL1', 'STANDARD', False, None, False
         self.iam_configuration = NS(public_access_prevention='enforced', uniform_bucket_level_access_enabled=True)
         self.soft_delete_policy = NS(retention_duration_seconds=0)
+        self.project_number = 123456
         self.objetos, self.apagados, self.geracao, self.cai, self.sem_geracao, self.nao_apaga = {}, [], 0, False, False, ()
         for c, v in k.items():
             setattr(self, c, v)
@@ -67,8 +68,14 @@ class Balde:
         return Blob()
 
 
-def cliente(b):
-    return NS(get_bucket=lambda nome: b if nome == 'sab-v2-passagem' else None)
+def cliente(b, conta='service-123456@gs-project-accounts.iam.gserviceaccount.com', pedidos=None):
+    def conta_de(project=None):
+        if pedidos is not None:
+            pedidos.append(project)
+        if isinstance(conta, Exception):
+            raise conta
+        return conta
+    return NS(get_bucket=lambda nome: b if nome == 'sab-v2-passagem' else None, get_service_account_email=conta_de)
 
 
 def main():
@@ -93,13 +100,16 @@ def main():
             G.TRAVA_LIGADA = False                                                    # só no teste
             G.AUTORIZACAO = grava('ee.json', destino='SAB_V2', anos=[1961, 1962], palavras='Pode gravar (teste)', palavras_copia='', quando_utc='2026-12-27T00:00:00Z')
             boa = dict(bucket='sab-v2-passagem', destino='SAB_V2', envios=5, gb=0.004, palavras='Pode usar o bucket (teste)', palavras_apagar='Pode apagar os temporários (teste)',
+                       palavras_sem_cifra='Aceito a grade sem cifra no bucket (teste)',
                        quando_utc='2026-12-27T00:00:00Z')
             B.AUTORIZACAO = os.path.join(tmp, 'nada.json')
             recusa('sem o arquivo do bucket', lambda: B.Passagem(cliente(b), 'SAB_V2', 1961, (0, 0.0)), 'sem arquivo')
             for nome, muda, trecho in (('palavras', {'palavras': 'Pode'}, 'pode usar o bucket'), ('só cita', {'palavras': 'não é o "pode usar o bucket"'}, 'pode usar o bucket'),
                                        ('sem envios', {'envios': 0}, 'que ele viu'), ('envios em texto', {'envios': '4'}, 'que ele viu'), ('sem GB', {'gb': None}, 'que ele viu'), ('GB sem limite', {'gb': 1e5}, 'que ele viu'),
                                        ('data', {'quando_utc': 'ontem'}, 'quando_utc'), ('campo a mais', {'outro': 1}, 'campos diferentes'),
-                                       ('sem as palavras de apagar', {'palavras_apagar': ''}, 'nada sobe'), ('outro destino', {'destino': 'ENSAIO'}, "para 'ENSAIO'")):
+                                       ('sem as palavras de apagar', {'palavras_apagar': ''}, 'nada sobe'),
+                                       ('sem o aceite da grade sem cifra', {'palavras_sem_cifra': ''}, 'sem cifra'), ('aceite só citado', {'palavras_sem_cifra': 'não "aceito a grade sem cifra"'}, 'sem cifra'),
+                                       ('outro destino', {'destino': 'ENSAIO'}, "para 'ENSAIO'")):
                 B.AUTORIZACAO = grava('ruim.json', **{**boa, **muda})
                 recusa(f'autorização: {nome}', lambda: B.Passagem(cliente(b), 'SAB_V2', 1961, (0, 0.0)), trecho)
             B.AUTORIZACAO = grava('boa.json', **boa)
@@ -111,6 +121,15 @@ def main():
                                     ('uniforme', {'iam_configuration': NS(public_access_prevention='enforced', uniform_bucket_level_access_enabled=False)}, 'uniforme'),
                                     ('com sobra', {'objetos': {'velho.tif': 1}}, 'não está vazio')):
                 recusa(f'bucket fora do combinado: {nome}', lambda: B.Passagem(cliente(Balde(**k)), 'SAB_V2', 1961, (0, 0.0)), trecho)
+
+            pedidos = []
+            B.Passagem(cliente(Balde(), pedidos=pedidos), 'SAB_V2', 1961, (0, 0.0))
+            confere('o dono é perguntado sobre o projeto do SAB', pedidos == [G.PROJETO], pedidos)
+            for nome, balde, k, trecho in (('bucket de outro projeto', Balde(project_number=999), {}, 'não é do projeto'),
+                                           ('bucket sem número de projeto', Balde(project_number=None), {}, 'não é do projeto'),
+                                           ('projeto sem resposta', Balde(), {'conta': OSError('403')}, 'não consegui conferir'),
+                                           ('resposta sem número', Balde(project_number=None), {'conta': 'x@y'}, 'não consegui conferir')):
+                recusa(f'dono: {nome}', lambda: B.Passagem(cliente(balde, **k), 'SAB_V2', 1961, (0, 0.0)), trecho)
 
             arqs = []
             for m in (1, 2, 3):

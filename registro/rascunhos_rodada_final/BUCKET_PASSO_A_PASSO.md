@@ -55,7 +55,7 @@ Depois, mande só isto: "Bucket criado: " e o nome. Não mande senha nem chave.
 
 1. Criar o bucket e o alerta.
 2. Aceitar (ou não) que a grade fique ali sem cifra por algumas horas, no seu projeto e sem acesso público (nº 489 e 503).
-3. Autorizar o envio e a limpeza dos arquivos de passagem, com frases que comecem por "pode usar o bucket" e "pode apagar os temporários". O bucket quem apaga é você.
+3. Autorizar o envio e a limpeza dos arquivos de passagem, com frases que comecem por "pode usar o bucket" e "pode apagar os temporários", e dizer "aceito a grade sem cifra no bucket" (item 2). O bucket quem apaga é você.
 4. O ensaio, que grava no Earth Engine, e o "pode gravar" do V2.
 
 ## O que falta do Claude
