@@ -9,7 +9,7 @@ on:
       trabalhos: {type: string, required: true}
       camadas: {type: string, required: true}
       banco: {type: string, required: true}
-      piloto: {type: boolean, required: false, default: false}      # [28/12/2026] só tempo e memória, com o plano B ligado: nada é guardado
+      piloto: {type: boolean, required: false, default: false}      # [28/12/2026] só tempo e memória: nada é guardado
     secrets:
       SENHA_CAMADAS: {required: true}
 
@@ -105,7 +105,7 @@ jobs:
           SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
           TRABALHO: ${{ toJson(matrix.trabalho) }}
           PILOTO: ${{ inputs.piloto }}
-          D39_POR_MES: ${{ inputs.piloto && '1' || '' }}   # plano B (krigagem um mês do ano por vez), só no piloto; a ida inteira segue como está
+          D39_POR_MES: '1'   # plano B (a escolha da krigagem um mês do ano por vez), no piloto e na ida inteira (nº 543); a saída é a mesma
           # [28/12/2026] 2 processos em vez de 4: o deslocamento e o controle de qualidade, em todas as variáveis, e a krigagem da precipitação enchem a memória. A saída não muda; o tempo aumenta
           PROCESSOS: '2'
         run: |

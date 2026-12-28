@@ -217,7 +217,7 @@ def t_piloto():
         piloto = f.read()
     confere('if: ${{ !inputs.piloto }}' in onda and 'fail-fast: false' in onda and 'saida=()' in onda,
             'no piloto nada é enviado e uma queda não cancela os outros')
-    confere("D39_POR_MES: ${{ inputs.piloto && '1' || '' }}" in onda and onda.count('D39_POR_MES') == 1, 'o plano B só liga no piloto')
+    confere("D39_POR_MES: '1'" in onda and onda.count('D39_POR_MES') == 1, 'o plano B liga no piloto e na ida inteira')
     confere("if: steps.codigo.outcome == 'failure'" in onda and onda.count('timeout-minutes: 10') == 2 and onda.count('actions/checkout@v5') == 2,
             'baixar o código travado tem 10 min e uma nova tentativa')
     confere("paths: ['pesquisa/fase1_d39/PEDIDO_PILOTO.json']" in piloto and 'piloto: true' in piloto and 'PEDIDO_CV' not in piloto

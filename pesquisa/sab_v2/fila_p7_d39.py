@@ -209,7 +209,7 @@ def _roda(p, repo, raiz, pasta, processos, camadas, banco, peças, saída):
 
 def principal(args):
     repo = os.path.abspath(os.path.join(AQUI, '..', '..'))
-    if os.environ.get('D39_POR_MES') == '1':                           # [28/12/2026] plano B, ligado só no piloto: a escolha da krigagem por mês do ano
+    if os.environ.get('D39_POR_MES') == '1':                           # [28/12/2026] plano B, ligado nos trabalhos da onda (nº 543): a escolha da krigagem por mês do ano
         import krigagem_d39 as KR
         import krigagem_por_mes_d39 as KM
         KR.validacao_cruzada = KM.validacao_cruzada
