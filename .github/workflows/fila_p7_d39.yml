@@ -22,6 +22,8 @@ jobs:
     outputs:
       camadas: ${{ steps.p.outputs.camadas }}
       banco: ${{ steps.p.outputs.banco }}
+      de: ${{ steps.p.outputs.de }}
+      reuso: ${{ steps.p.outputs.reuso }}
       onda1: ${{ steps.p.outputs.onda1 }}
       onda2: ${{ steps.p.outputs.onda2 }}
       onda3: ${{ steps.p.outputs.onda3 }}
@@ -40,31 +42,75 @@ jobs:
       - name: Conferir o pedido e o código, e montar as ondas
         id: p
         shell: bash
-        run: python3 -B pesquisa/sab_v2/fila_p7_d39.py confere pesquisa/fase1_d39/PEDIDO_CV.json | tee -a "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |                                     # [29/12/2026] com reaproveita_da_rodada, só o que falta; a outra rodada tem de ter terminado
+          set -eo pipefail
+          pedido=pesquisa/fase1_d39/PEDIDO_CV.json
+          de=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1],encoding='utf-8')).get('reaproveita_da_rodada') or '')" "$pedido")
+          mais=()
+          if [ -n "$de" ]; then
+            estado=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$de" --jq .status)
+            if [ "$estado" != completed ]; then echo "a rodada $de ainda não terminou ($estado); nada começa"; exit 1; fi
+            : > "$RUNNER_TEMP/feitos.tsv"
+            for pg in 1 2 3 4 5; do
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$de/jobs?per_page=100&page=$pg" --jq '.jobs[]|[.conclusion//"-",.name]|@tsv' >> "$RUNNER_TEMP/feitos.tsv"
+            done
+            mais=("$RUNNER_TEMP/feitos.tsv")
+          fi
+          python3 -B pesquisa/sab_v2/fila_p7_d39.py confere "$pedido" "${mais[@]}" | tee -a "$GITHUB_OUTPUT"
+
+  reaproveita:                                     # [29/12/2026] copia para esta rodada os pacotes cifrados já prontos, sem abrir nenhum
+    needs: confere
+    if: needs.confere.outputs.reuso != '[]'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        item: ${{ fromJson(needs.confere.outputs.reuso) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: p7-${{ matrix.item.onda }}-${{ matrix.item.v }}-*
+          path: ${{ runner.temp }}/prontos
+          run-id: ${{ needs.confere.outputs.de }}
+          github-token: ${{ github.token }}
+      - name: Conferir que vieram todos
+        run: |
+          n=$(find "$RUNNER_TEMP/prontos" -name p7.tar.enc | wc -l)
+          echo "pacotes prontos: $n"
+          [ "$n" -eq "${{ matrix.item.n }}" ] || { echo "eram ${{ matrix.item.n }}"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p7-${{ matrix.item.onda }}-${{ matrix.item.v }}-reuso
+          path: ${{ runner.temp }}/prontos
+          retention-days: 90
+          overwrite: true
+          if-no-files-found: error
 
   onda1:
-    needs: confere
-    if: needs.confere.outputs.onda1 != '[]'
+    needs: [confere, reaproveita]
+    if: ${{ !failure() && !cancelled() && needs.confere.outputs.onda1 != '[]' }}
     uses: ./.github/workflows/fila_p7_onda.yml
     with: {onda: '1', anteriores: '', trabalhos: '${{ needs.confere.outputs.onda1 }}', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}'}
     secrets:
       SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
   onda2:
-    needs: [confere, onda1]
+    needs: [confere, reaproveita, onda1]
     if: ${{ !failure() && !cancelled() && needs.confere.outputs.onda2 != '[]' }}
     uses: ./.github/workflows/fila_p7_onda.yml
     with: {onda: '2', anteriores: '1', trabalhos: '${{ needs.confere.outputs.onda2 }}', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}'}
     secrets:
       SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
   onda3:
-    needs: [confere, onda1, onda2]
+    needs: [confere, reaproveita, onda1, onda2]
     if: ${{ !failure() && !cancelled() && needs.confere.outputs.onda3 != '[]' }}
     uses: ./.github/workflows/fila_p7_onda.yml
     with: {onda: '3', anteriores: '{1,2}', trabalhos: '${{ needs.confere.outputs.onda3 }}', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}'}
     secrets:
       SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
   onda4:
-    needs: [confere, onda1, onda2, onda3]
+    needs: [confere, reaproveita, onda1, onda2, onda3]
     if: ${{ !failure() && !cancelled() && needs.confere.outputs.onda4 != '[]' }}
     uses: ./.github/workflows/fila_p7_onda.yml
     with: {onda: '4', anteriores: '{1,2,3}', trabalhos: '${{ needs.confere.outputs.onda4 }}', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}'}
