@@ -1,6 +1,6 @@
-# [29/12/2026] 3º piloto, diagnóstico da memória (RASCUNHO no ramo de trabalho; não dispara daqui): os dois trabalhos da krigagem da precipitação que
-# caíram na ida inteira (escolha 1, como na fila; escolha 15, com 1 processo na escolha), com a memória anotada a cada 5 s. Só dispara quando o
-# PEDIDO_PILOTO.json muda no validacoes-2, e ele só entra com um "pode" do responsável. Sai só o LOG: nenhum pedaço é guardado nem enviado.
+# [29/12/2026] 4º piloto, para medir o conserto de memória: um trabalho que caiu na ida inteira (krigagem da precipitação, escolha 1 de 60, como na
+# fila), com a memória anotada a cada 5 s. Só dispara quando o PEDIDO_PILOTO.json muda no validacoes-2, e ele só entra com um "pode" do responsável.
+# Sai só o LOG: nenhum pedaço é guardado nem enviado.
 name: piloto da validação cruzada do D39
 
 on:

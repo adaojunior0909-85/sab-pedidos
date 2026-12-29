@@ -264,17 +264,16 @@ def t_reaproveita():
 
 
 def t_piloto():
-    """[29/12/2026] 3º piloto, diagnóstico da memória: a krigagem da precipitação 1 (como na fila) e 15 (1 processo na escolha), que caíram na
-    ida inteira. Nada é guardado nem enviado."""
+    """[29/12/2026] 4º piloto, para medir o conserto de memória: só a krigagem da precipitação 1 de 60, que caiu na ida inteira, como na fila
+    (2 processos). Nada é guardado nem enviado."""
     regras = F.RO.regras_da_rodada()
     n = {('precipitação', 'krigagem'): (60, 1), ('precipitação', 'satélite'): (60, 1)}
     trabs = F.trabalhos_do_piloto(regras, n)
-    confere([t['nome'] for t in trabs] == ['precipitação krigagem escolha 1 de 60', 'precipitação krigagem escolha 15 de 60'],
-            'o piloto tem os dois trabalhos da krigagem que caíram')
-    confere([t.get('processos_escolha') for t in trabs] == [None, 1], 'o primeiro como na fila, o segundo com 1 processo na escolha')
+    confere([t['nome'] for t in trabs] == ['precipitação krigagem escolha 1 de 60'], 'o piloto tem só o pedaço 1 da krigagem', trabs)
+    confere(all('processos_escolha' not in t for t in trabs), 'como na fila: sem número de processos à parte na escolha')
     inteira = {t['nome']: t for t in F.trabalhos(regras, n)[0]}
-    confere(all('processos_escolha' not in t for t in inteira.values()), 'a ida inteira não muda')
-    confere(all(len(t['parcelas']) == 1 and t['parcelas'][0]['n'] == 60 and t['v'] == 'v0' for t in trabs), 'cada um é um pedaço da escolha, de 60')
+    confere(trabs[0] == inteira[trabs[0]['nome']], 'o mesmo trabalho da ida inteira')
+    confere(all(len(t['parcelas']) == 1 and t['parcelas'][0]['n'] == 60 and t['v'] == 'v0' for t in trabs), 'é um pedaço da escolha, de 60')
     para_com(ValueError, lambda: F.trabalhos_do_piloto(regras, {k: (30, 1) for k in n}), 'piloto com 30 pedaços: para')
     pasta_yml = os.path.join(os.path.dirname(_c), '..', '..', '.github', 'workflows')
     with open(os.path.join(pasta_yml, 'fila_p7_onda.yml'), encoding='utf-8') as f:

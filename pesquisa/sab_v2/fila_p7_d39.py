@@ -30,9 +30,9 @@ CAMPOS = ('pode', 'codigo_sha256', 'srtm', 'marcas', 'camadas_da_rodada', 'banco
 OPCIONAIS = ('reaproveita_da_rodada', 'conta_sha256')                                # [29/12/2026] a ida que só faz o que falta
 ONDAS = 4                                    # escolha; modos; escolha da anomalia; modos da anomalia
 MÁXIMO_DE_TRABALHOS = 256                    # o limite de uma matriz no GitHub
-# [29/12/2026] 3º piloto, diagnóstico da memória (rascunho; só dispara com um "pode" do responsável): dois pedaços da krigagem que caíram
-PILOTO = tuple(f'precipitação krigagem escolha {k} de 60' for k in (1, 15))     # [29/12/2026] diagnóstico: dois que caíram na ida inteira
-PROCESSOS_NA_ESCOLHA = {PILOTO[1]: 1}                                           # o segundo com 1 processo só na escolha
+# [29/12/2026] 4º piloto, para medir o conserto de memória (o "pode" dele de 29/12): o pedaço 1 da krigagem, que caiu na ida inteira, como na fila
+PILOTO = ('precipitação krigagem escolha 1 de 60',)
+PROCESSOS_NA_ESCOLHA = {}                                                       # nenhum trabalho do piloto com outro número de processos
 
 
 # ------------------------------------------------------------------------------------------------ cifra
