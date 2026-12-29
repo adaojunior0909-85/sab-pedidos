@@ -3,7 +3,7 @@ qualidade (as séries das estações não saem da máquina), abre os pedaços da
 os pedaços que fez, cifrados com a senha do segredo SENHA_CAMADAS (nº 469 e 480). Não decide nada: a ordem é a do plano_p7_d39.
 Falta, e não está aqui: a rodada final que junta tudo e faz a P8 (o que sai dela ainda não está decidido).
 Uso, pelo arquivo da fila: `confere PEDIDO`; `trabalho PEDIDO RAIZ PASTA PROCESSOS CAMADAS BANCO PEÇAS SAÍDA`, com o trabalho em $TRABALHO.
-[28/12/2026] Piloto de tempo e memória: `piloto-confere PEDIDO` monta só os seis trabalhos de PILOTO; `piloto PEDIDO RAIZ PASTA PROCESSOS CAMADAS
+[28/12/2026] Piloto de tempo e memória: `piloto-confere PEDIDO` monta só os três trabalhos de PILOTO; `piloto PEDIDO RAIZ PASTA PROCESSOS CAMADAS
 BANCO PEÇAS` roda um deles e não guarda nem envia nada: sai só o LOG."""
 import csv
 import hashlib
@@ -28,8 +28,8 @@ PACOTE = 'p7.tar.enc'
 CAMPOS = ('pode', 'codigo_sha256', 'srtm', 'marcas', 'camadas_da_rodada', 'banco_da_rodada', 'pedaços')
 ONDAS = 4                                    # escolha; modos; escolha da anomalia; modos da anomalia
 MÁXIMO_DE_TRABALHOS = 256                    # o limite de uma matriz no GitHub
-# [28/12/2026] o piloto: três pedaços da escolha de cada um dos dois concorrentes mais pesados da precipitação, escolhidos antes de rodar
-PILOTO = tuple(f'precipitação {m} escolha {k} de 60' for m in ('krigagem', 'satélite') for k in (1, 21, 41))
+# [28/12/2026] o 2º piloto (nº 540): os três pedaços da escolha do satélite da precipitação, os mesmos do 1º piloto (nº 538), com o plano B ligado
+PILOTO = tuple(f'precipitação satélite escolha {k} de 60' for k in (1, 21, 41))
 
 
 # ------------------------------------------------------------------------------------------------ cifra
@@ -209,7 +209,7 @@ def _roda(p, repo, raiz, pasta, processos, camadas, banco, peças, saída):
 
 def principal(args):
     repo = os.path.abspath(os.path.join(AQUI, '..', '..'))
-    if os.environ.get('D39_POR_MES') == '1':                           # [28/12/2026] plano B (rascunho), desligado: a escolha da krigagem por mês do ano
+    if os.environ.get('D39_POR_MES') == '1':                           # [28/12/2026] plano B, ligado nos trabalhos da onda (nº 543): a escolha da krigagem por mês do ano
         import krigagem_d39 as KR
         import krigagem_por_mes_d39 as KM
         KR.validacao_cruzada = KM.validacao_cruzada

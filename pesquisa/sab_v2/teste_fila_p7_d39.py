@@ -202,11 +202,12 @@ def t_processos_da_onda():
 
 
 def t_piloto():
-    """[28/12/2026] O piloto: seis trabalhos fixos, sem guardar nem enviar nada, com a primeira queda parando o resto."""
+    """[28/12/2026] O 2º piloto: os três do satélite, sem guardar nem enviar nada, com o plano B ligado e sem cancelar os outros."""
     regras = F.RO.regras_da_rodada()
     n = {('precipitação', 'krigagem'): (60, 1), ('precipitação', 'satélite'): (60, 1)}
     trabs = F.trabalhos_do_piloto(regras, n)
-    confere([t['nome'] for t in trabs] == list(F.PILOTO) and len(trabs) == 6, 'o piloto tem os seis trabalhos fixados')
+    confere([t['nome'] for t in trabs] == list(F.PILOTO) and len(trabs) == 3
+            and all(' satélite ' in t['nome'] for t in trabs), 'o piloto tem os três trabalhos do satélite')
     confere(all(len(t['parcelas']) == 1 and t['parcelas'][0]['n'] == 60 and t['v'] == 'v0' for t in trabs), 'cada um é um pedaço da escolha, de 60')
     para_com(ValueError, lambda: F.trabalhos_do_piloto(regras, {k: (30, 1) for k in n}), 'piloto com 30 pedaços: para')
     pasta_yml = os.path.join(os.path.dirname(_c), '..', '..', '.github', 'workflows')
@@ -214,10 +215,31 @@ def t_piloto():
         onda = f.read()
     with open(os.path.join(pasta_yml, 'fila_p7_piloto_d39.yml'), encoding='utf-8') as f:
         piloto = f.read()
-    confere('if: ${{ !inputs.piloto }}' in onda and 'fail-fast: ${{ inputs.piloto }}' in onda and 'saida=()' in onda,
-            'no piloto nada é enviado e a primeira queda para o resto')
+    confere('if: ${{ !inputs.piloto }}' in onda and 'fail-fast: false' in onda and 'saida=()' in onda,
+            'no piloto nada é enviado e uma queda não cancela os outros')
+    confere("D39_POR_MES: '1'" in onda and onda.count('D39_POR_MES') == 1, 'o plano B liga no piloto e na ida inteira')
+    confere("if: steps.codigo.outcome == 'failure'" in onda and onda.count('timeout-minutes: 10') == 2 and onda.count('actions/checkout@v5') == 2,
+            'baixar o código travado tem 10 min e uma nova tentativa')
     confere("paths: ['pesquisa/fase1_d39/PEDIDO_PILOTO.json']" in piloto and 'piloto: true' in piloto and 'PEDIDO_CV' not in piloto
             and 'upload-artifact' not in piloto, 'o piloto só dispara pelo pedido dele')
+
+
+def t_liga_por_mes():
+    """Só com D39_POR_MES=1 o programa troca a validação cruzada da krigagem pela de um mês do ano por vez."""
+    import krigagem_d39 as KR
+    import krigagem_por_mes_d39 as KM
+    antes, ambiente = KR.validacao_cruzada, os.environ.pop('D39_POR_MES', None)
+    try:
+        for valor, troca in (('', False), ('0', False), ('1', True)):
+            os.environ['D39_POR_MES'] = valor
+            confere(F.principal([]) == 2, f'sem argumentos o programa só mostra a ajuda (D39_POR_MES={valor!r})')
+            confere((KR.validacao_cruzada is KM.validacao_cruzada) == troca, f'D39_POR_MES={valor!r}: plano B {"ligado" if troca else "desligado"}')
+            KR.validacao_cruzada = antes
+    finally:
+        KR.validacao_cruzada = antes
+        os.environ.pop('D39_POR_MES', None)
+        if ambiente is not None:
+            os.environ['D39_POR_MES'] = ambiente
 
 
 def t_roda():
@@ -295,7 +317,7 @@ def t_roda_piloto():
     confere(feito == ['rodou'], 'no piloto o trabalho roda e nada é empacotado nem cifrado', feito)
 
 
-for t in (t_cifra, t_o_que_sai, t_pedido, t_arquivos, t_processos_da_onda, t_piloto, t_roda, t_roda_piloto, t_fila):
+for t in (t_cifra, t_o_que_sai, t_pedido, t_arquivos, t_processos_da_onda, t_piloto, t_liga_por_mes, t_roda, t_roda_piloto, t_fila):
     try:
         t()
     except Exception as e:  # noqa: BLE001

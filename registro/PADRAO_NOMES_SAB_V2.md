@@ -37,7 +37,7 @@ repositório e o sab-motor (V1.7b no ramo main, V1.8 no ramo claude/tender-maxwe
 | 2 | Precipitação não escoada (P − Qs), índice | P − Qs | mm d⁻¹ | soma | superfície | Precipitacao_Efetiva_mm | Precipitacao_Nao_Escoada_mm |
 | 3 | Escoamento superficial | Qs | mm d⁻¹ | soma | superfície | Runoff_Superficial_mm | Escoamento_Superficial_mm |
 | 4 | Escoamento subsuperficial | Qsb | mm d⁻¹ | soma | perfil do solo | Runoff_Subsuperficial_mm | Escoamento_Subsuperficial_mm |
-| 5 | Escoamento total | Q = Qs + Qsb | mm d⁻¹ | soma | — | só no painel | Escoamento_Total_mm (se entrar no CSV) |
+| 5 | Escoamento total | Q = Qs + Qsb | mm d⁻¹ | soma | — | só no painel | Escoamento_Total_mm (entra no CSV do V2: nº 547, 28/12/2026) |
 | 6 | Temperatura máxima do ar | Tmax | °C | média das máximas diárias | 2 m | Temperatura_Maxima_C | Temperatura_Maxima_Ar_C |
 | 7 | Temperatura mínima do ar | Tmin | °C | média das mínimas diárias | 2 m | Temperatura_Minima_C | Temperatura_Minima_Ar_C |
 | 8 | Amplitude térmica diária do ar | Tmax − Tmin | °C | média | 2 m | Amplitude_Termica_C | Amplitude_Termica_Diaria_C |

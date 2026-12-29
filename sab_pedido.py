@@ -243,6 +243,7 @@ BANDAS_ANTIGAS = ['precipitation_mm', 'temp_max_C', 'temp_min_C', 'relative_humi
                   'soil_moisture_0_5cm_m3_m3', 'soil_moisture_0_100cm_m3_m3']
 BANDAS_SOMA = ['pr_mm', 'chuva_efetiva', 'runoff_sup_mm', 'runoff_sub_mm', 'et_potencial', 'et_real',
                'transpiracao_mm', 'deficit_diario']
+BANDAS_SOMA_V2 = ['runoff_total_mm']                  # só existe no leitor do V2 (sab_leitor_v2.py)
 BANDAS_MEDIA = ['tmax_C', 'tmin_C', 'RH', 'rs', 'u2', 'tsolo_C', 'tfolha_C', 'vpd', 'soil_moisture_0_5cm_m3_m3',
                 'soil_moisture_0_100cm_m3_m3', 'amplitude_diaria']
 # [ENSO] Os mesmos cenários do painel (CENARIOS_ENSO): valor interno, texto da coluna Filtro_ENSO, sufixo do arquivo
@@ -1102,12 +1103,14 @@ def vazio_rs_impossivel(img):
     return img.addBands(img.select(BANDAS_RS_IMPOSSIVEL).updateMask(ok), None, True)
 
 
-def colecao(geom, ini, fim):
+def colecao(geom, ini, fim, fonte=None):
     """getSABCollectionCorrigida + corrigirSoloEscoamentoV10 + [2026.11.03] corrigirPixelsB + [2026.11.22]
-    vazioRsImpossivel + grampo termodinâmico do painel (K14). fim exclusivo."""
+    vazioRsImpossivel + grampo termodinâmico do painel (K14). fim exclusivo. `fonte`: outra coleção diária com as mesmas
+    bandas (o leitor do SAB_V2, sab_leitor_v2.py); sem ela, o SAB_V1."""
     ee = _ee()
     corr_mes = ee.List([_correcao_mes(m) for m in range(1, 13)])
-    col = ee.ImageCollection(SAB).filterBounds(geom.bounds()).filterDate(ini, fim)
+    col = (ee.ImageCollection(SAB).filterBounds(geom.bounds()).filterDate(ini, fim) if fonte is None
+           else fonte.filterDate(ini, fim))
 
     def preparar(img, com_b):
         im = ee.Image(ee.Algorithms.If(img.bandNames().contains('precipitation_mm'),
@@ -1209,7 +1212,7 @@ def linhas_mensais(ic, grade, ano, bandas, escala, enso=None):
     """exportarSerieMensal do painel, um ano. [E-MAIL] só as bandas pedidas. [ENSO] colunas do 1º dia do mês."""
     ee = _ee()
     inicio = ee.Date.fromYMD(ano, 1, 1)
-    soma = [b for b in BANDAS_SOMA if b in bandas]
+    soma = [b for b in BANDAS_SOMA + BANDAS_SOMA_V2 if b in bandas]
     media = [b for b in BANDAS_MEDIA if b in bandas]
 
     def mes(m):

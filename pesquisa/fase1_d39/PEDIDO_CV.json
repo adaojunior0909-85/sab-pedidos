@@ -1,6 +1,6 @@
 {
- "pode": "A mensagem dele de 26/12/2026, 19:57:03 UTC (16h57 de Brasília), no chat do projeto (autorização ampliada, nº 495, regra 0d): \"Autorização permanente do SAB V2, ampliada, até eu cancelar. Siga sempre a opção recomendada, sem me perguntar, também quando mudar regra ou conta, desde que passe pelo decisor-sab sem ❌ e fique registrado com data e motivo. Inclui agora: o código das séries repetidas (opção A e \"Sim\" da AI-1), refazer a ida \"camadas\", disparar a validação cruzada, a grade em partes, a comparação V1 x V2, os 9 pontos da auditoria e o código que falta. Toda ida só parte com testes verdes. Se uma ida falhar, corrija a causa e repita uma vez; se falhar de novo, pare e me avise. Escolhas de método são feitas antes de ver os resultados e seguem o protocolo. Continuam só comigo: o \"pode gravar\" do V2, gravar no Earth Engine, mexer na main, apagar qualquer coisa, gastar dinheiro e deixar sair da máquina algo além do que já decidi. Registre no CLAUDE.md e no SAB_V2_DECISOES e me mande um resumo do que foi escolhido por mim.\" [nº 526: a validação cruzada de novo, depois da falha do nº 505, corrigida no nº 507; é a única repetição.]",
- "codigo_sha256": "897c648609dc63a4e9441a9be5588d37897ad2741e693cb02e442c83e0f773ff",
+ "pode": "A mensagem dele de 28/12/2026, 22:12:27 UTC (19h12 de Brasília), no chat do projeto: \"Validação cruzada (P7) inteira, opção A com 3 tentativas. Pode preparar e disparar uma vez só a validação cruzada inteira: 305 trabalhos em quatro ondas, com 60 pedaços na krigagem e no satélite da precipitação, 2 processos e o plano B ligado (um mês do ano por vez, mesma saída). Só com testes do GitHub verdes e revisão do decisor-sab sem ❌. Se um trabalho cair, os outros da mesma onda continuam. Trabalho que o GitHub perder sem deixar LOG (\"runner lost communication\") ou que cair por rede pode ser refeito até completar 3 tentativas no total, com o mesmo código, mesmo sem dar para saber se foi memória; só ele, sem refazer os prontos. Pare tudo e me avise se o mesmo trabalho cair 3 vezes seguidas, se mais de 1 em cada 10 trabalhos de uma onda cair, ou se houver erro do programa, limite de tempo ou parada do vigia por memória. Sei que a anomalia e as ondas 2 a 4 não foram medidas com dado real. Tudo sai cifrado e nenhum erro de estação é aberto. A rodada final espera outro \"pode\". Não é o \"pode gravar\" do V2.\"",
+ "codigo_sha256": "f824f8d7b64ff86c77158f5baf0e0f914772392ac26f8216631067e6ae36bfe3",
  "srtm": {
   "arquivo": "pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv",
   "sha256": "76874e39293ca1503851a58089fb630a2c41c99d8865a561b1ef5ec3432605a0"
@@ -13,11 +13,11 @@
  "banco_da_rodada": "52107420383",
  "pedaços": {
   "precipitação|krigagem": [
-   30,
+   60,
    1
   ],
   "precipitação|satélite": [
-   30,
+   60,
    1
   ],
   "precipitação|anomalia": [

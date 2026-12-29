@@ -1526,3 +1526,5 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **14/12 de manhã, só leitura:** conferir se a rotina dos membros do GEFS/ECMWF (D42) rodou (0 execuções desde 12/12); conferência semanal de 14/12 às 14h29; ERA5 de dezembro em janeiro de 2027.
 - **Itens desatualizados na auditoria:** topo do `CONTINUAR_AQUI.md` (L3, L12), `PASSAGEM_2026-12-13_NOITE.md` §3, §4 e §6, `TAREFAS_AGENDADAS.md` §2, L262 e L263 do registro, cabeçalho do `COLETA_V17G.md`.
 - **Não auditados:** `sab-motor` e `sab-previsoes` (HTTP 403 na auditoria).
+- **29/12, nº 548:** leitor do SAB_V2 com as 20 variáveis (sab_leitor_v2.py), desligado dos pedidos; Tipo_Dado do V2 pela opção recomendada (modo automático, regra 0e). Não é o "pode gravar" do V2.
+- **29/12, nº 549:** ajuste dele na regra de parada da validação cruzada (rodada 52408711504): passando do limite, não cancelar, deixar a onda terminar, não refazer e avisar; só erro do programa cancela na hora.

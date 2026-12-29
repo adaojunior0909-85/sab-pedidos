@@ -1,7 +1,9 @@
 """[27/12/2026] O bucket só de passagem da gravação do SAB_V2 (nº 416, 489 e 503): o envio de cada mês, a parada pela estimativa que o responsável viu e a
 limpeza depois da conferência. COM A TRAVA DO gravar_v2_ee LIGADA; este arquivo não é o "pode gravar" e só rodou com bucket de mentira.
 Além das duas travas do gravar_v2_ee, nada sobe nem é apagado sem o AUTORIZACAO_BUCKET.json, nesta pasta, que não existe no repositório: o nome do bucket, o
-destino, as operações de envio e os GB que ele viu na estimativa, e as palavras dele, que começam por "pode usar o bucket" e por "pode apagar os temporários", com a data.
+destino, as operações de envio e os GB que ele viu na estimativa, e as palavras dele, que começam por "pode usar o bucket", por "pode apagar os temporários" e por
+"aceito a grade sem cifra no bucket" (nº 489 e 503), com a data.
+  - o bucket tem de ser do projeto do SAB: o número de projeto dele é comparado com o da conta de armazenamento do projeto; sem a resposta, para (nº 531);
   - o bucket tem de ser o combinado: região us-central1, padrão, sem acesso público, acesso uniforme, vazio, sem Autoclass e sem exclusão reversível, versão nem retenção (que cobrariam
     pelo que já foi apagado); se não for, para antes do 1º envio;
   - antes de cada envio, conta: passar das operações ou dos GB vistos para tudo (nº 416, item 4). O envio que falha também conta;
@@ -17,7 +19,7 @@ import re
 import gravar_v2_ee as G
 
 AUTORIZACAO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'AUTORIZACAO_BUCKET.json')
-CAMPOS = {'bucket', 'destino', 'envios', 'gb', 'palavras', 'palavras_apagar', 'quando_utc'}
+CAMPOS = {'bucket', 'destino', 'envios', 'gb', 'palavras', 'palavras_apagar', 'palavras_sem_cifra', 'quando_utc'}
 # lidos em 27/12/2026 em cloud.google.com/storage/pricing e docs.cloud.google.com/free/docs/free-cloud-features; conferir de novo antes do ensaio
 PRECOS = {'envio_por_mil': 0.005, 'gb_mes': 0.02, 'gb_saida': 0.02, 'envios_de_graca': 5000, 'gb_mes_de_graca': 5, 'gb_saida_de_graca': 100}
 
@@ -45,6 +47,8 @@ def autorizacao():
         raise G.ErroGravar('bucket: as palavras da autorização não começam por "pode usar o bucket"')
     if not str(a['palavras_apagar']).strip().lower().startswith('pode apagar os temporários'):
         raise G.ErroGravar('bucket: sem as palavras dele para apagar os temporários; nada sobe')
+    if not str(a['palavras_sem_cifra']).strip().lower().startswith('aceito a grade sem cifra no bucket'):
+        raise G.ErroGravar('bucket: sem o aceite dele da grade sem cifra no bucket; nada sobe')
     if type(a['envios']) is not int or a['envios'] < 1 or type(a['gb']) not in (int, float) or not 0 < a['gb'] < 1e4:
         raise G.ErroGravar('bucket: a autorização tem de trazer os envios e os GB que ele viu na estimativa')
     if not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', str(a['quando_utc'])):
@@ -64,6 +68,16 @@ def confere_bucket(b):
         raise G.ErroGravar(f'bucket {b.name}: não está como combinado; falta: {", ".join(ruins)}')
 
 
+def confere_dono(cliente, balde):
+    """ErroGravar se o bucket não é do projeto do SAB. O número do projeto vem da conta de armazenamento dele (service-NÚMERO@…), e não fica no repositório."""
+    try:
+        numero = re.match(r'service-(\d+)@', cliente.get_service_account_email(project=G.PROJETO)).group(1)
+    except Exception as e:  # noqa: BLE001
+        raise G.ErroGravar(f'bucket: não consegui conferir de que projeto é o bucket ({type(e).__name__}); nada sobe') from None
+    if str(balde.project_number) != numero:
+        raise G.ErroGravar(f'bucket {balde.name}: não é do projeto {G.PROJETO}; nada sobe')
+
+
 class Passagem:
     """Uma rodada de envios. `ja`: (envios, GB) das rodadas de antes, para o limite valer para a gravação inteira."""
 
@@ -76,6 +90,7 @@ class Passagem:
         if self.a['destino'] != destino:
             raise G.ErroGravar(f'bucket: autorização para {self.a["destino"]!r}, pedido {destino!r}')
         confere_bucket(self.balde)
+        confere_dono(cliente, self.balde)
         sobrou = [b.name for b in self.balde.list_blobs(max_results=5)]                 # o que uma rodada interrompida deixou
         if sobrou:
             raise G.ErroGravar(f'bucket: não está vazio ({sobrou}); o responsável confere e apaga antes de seguir')

@@ -92,5 +92,6 @@ def validacao_cruzada(series, cadastro, dobras, variavel, nome, candidatos, regr
                       so_dentro=False, escolha=None, original=KR.validacao_cruzada):
     """No lugar da krigagem_d39.validacao_cruzada: só o pedaço da escolha é feito por mês; o resto segue na de sempre."""
     if so_dentro and alvos is not None and escolha is None and len(candidatos) > 1 and modo in ('blocos', 'uma estação'):
+        print('plano B: esta escolha é feita um mês do ano por vez', flush=True)
         return escolha_por_mes(series, cadastro, dobras, variavel, candidatos, regras, covariaveis, processos, alvos)
     return original(series, cadastro, dobras, variavel, nome, candidatos, regras, covariaveis, modo, processos, alvos, so_dentro, escolha)
