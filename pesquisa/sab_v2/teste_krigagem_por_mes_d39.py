@@ -44,6 +44,27 @@ for var, sat, nd, semente in ((T.P, False, 230, 11), (T.P, True, 800, 3), (T.TX,
     confere(any(v is not None for x in a['dentro'].values() for r in x.values() for v in r) is False, 'estação sem a variável: sem RMSE nos dois')
     x, y = (f(series, cad, dob, var, 'k', cands[::3], T.REGRAS, cov, 'uma estação') for f in (KR.validacao_cruzada, KM.validacao_cruzada))
     confere(T.iguais(x, y), f'{var}: fora do pedaço da escolha, a conta é a de sempre')
+# [29/12/2026] diagnóstico: a escolha diz em que mês está (só contagens) e o número de processos pode ser dado pelo ambiente
+import contextlib  # noqa: E402
+import io  # noqa: E402
+import os  # noqa: E402
+
+series, cad, dob, cov = T.rede(T.P, nd=230, semente=11)
+cands = KR.candidatos(T.REGRAS, T.P)
+ests = [c['estação'] for c in cad]
+vistos, original_roda = [], KM.CV._roda
+KM.CV._roda = lambda f, t, p: (vistos.append(p), original_roda(f, t, 1))[1]
+os.environ['D39_PROCESSOS_ESCOLHA'] = '1'
+saida = io.StringIO()
+try:
+    with contextlib.redirect_stdout(saida):
+        KM.validacao_cruzada(series, cad, dob, T.P, 'k', cands, T.REGRAS, cov, 'blocos', 2, alvos=ests, so_dentro=True)
+finally:
+    KM.CV._roda = original_roda
+    del os.environ['D39_PROCESSOS_ESCOLHA']
+confere(vistos and set(vistos) == {1}, 'D39_PROCESSOS_ESCOLHA=1 vale no lugar dos 2 processos')
+confere('plano B: mês 1: variogramas' in saida.getvalue() and 'plano B: mês 1: estações' in saida.getvalue(), 'o LOG diz o mês e a etapa')
+confere(all(e not in saida.getvalue() for e in ests), 'o LOG não traz nome de estação')
 # estações que começam depois do primeiro dia da série, com falhas: o calendário de cada mês tem dias sem ninguém
 for var, sat, semente in ((T.P, False, 1), (T.P, True, 2), (T.TX, False, 3)):
     series, cad, dob, cov = T.rede(var, nd=800, semente=semente)

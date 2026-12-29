@@ -1,6 +1,6 @@
-# [28/12/2026] 2º piloto da validação cruzada do D39: os três trabalhos da escolha do satélite da precipitação, para medir tempo e memória com dado
-# real, com 2 processos, 60 pedaços e o plano B ligado. Só dispara quando o PEDIDO_PILOTO.json muda no validacoes-2, e ele só entra com um "pode" do responsável. Passa se os três
-# terminarem no limite de 348 min sem o vigia parar. Sai só o LOG: nenhum pedaço é guardado nem enviado. A ida inteira espera outro "pode".
+# [29/12/2026] 3º piloto, diagnóstico da memória (RASCUNHO no ramo de trabalho; não dispara daqui): os dois trabalhos da krigagem da precipitação que
+# caíram na ida inteira (escolha 1, como na fila; escolha 15, com 1 processo na escolha), com a memória anotada a cada 5 s. Só dispara quando o
+# PEDIDO_PILOTO.json muda no validacoes-2, e ele só entra com um "pode" do responsável. Sai só o LOG: nenhum pedaço é guardado nem enviado.
 name: piloto da validação cruzada do D39
 
 on:
@@ -13,7 +13,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: fila-p7-d39
+  group: fila-p7-diagnostico           # grupo próprio: pode rodar junto da ida inteira (sobram 5 das 20 máquinas da conta)
   cancel-in-progress: false
 
 jobs:
@@ -34,7 +34,7 @@ jobs:
           SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
         run: |
           if [ "${#SENHA_CAMADAS}" -lt 24 ]; then echo "O segredo SENHA_CAMADAS falta ou tem menos de 24 letras; nada começa"; exit 1; fi
-      - name: Conferir o pedido e o código, e montar os três trabalhos
+      - name: Conferir o pedido e o código, e montar os trabalhos do piloto
         id: p
         shell: bash
         run: python3 -B pesquisa/sab_v2/fila_p7_d39.py piloto-confere pesquisa/fase1_d39/PEDIDO_PILOTO.json | tee -a "$GITHUB_OUTPUT"

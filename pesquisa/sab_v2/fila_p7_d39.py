@@ -3,7 +3,7 @@ qualidade (as séries das estações não saem da máquina), abre os pedaços da
 os pedaços que fez, cifrados com a senha do segredo SENHA_CAMADAS (nº 469 e 480). Não decide nada: a ordem é a do plano_p7_d39.
 Falta, e não está aqui: a rodada final que junta tudo e faz a P8 (o que sai dela ainda não está decidido).
 Uso, pelo arquivo da fila: `confere PEDIDO`; `trabalho PEDIDO RAIZ PASTA PROCESSOS CAMADAS BANCO PEÇAS SAÍDA`, com o trabalho em $TRABALHO.
-[28/12/2026] Piloto de tempo e memória: `piloto-confere PEDIDO` monta só os três trabalhos de PILOTO; `piloto PEDIDO RAIZ PASTA PROCESSOS CAMADAS
+[28/12/2026] Piloto de tempo e memória: `piloto-confere PEDIDO` monta só os trabalhos de PILOTO; `piloto PEDIDO RAIZ PASTA PROCESSOS CAMADAS
 BANCO PEÇAS` roda um deles e não guarda nem envia nada: sai só o LOG."""
 import csv
 import hashlib
@@ -28,8 +28,9 @@ PACOTE = 'p7.tar.enc'
 CAMPOS = ('pode', 'codigo_sha256', 'srtm', 'marcas', 'camadas_da_rodada', 'banco_da_rodada', 'pedaços')
 ONDAS = 4                                    # escolha; modos; escolha da anomalia; modos da anomalia
 MÁXIMO_DE_TRABALHOS = 256                    # o limite de uma matriz no GitHub
-# [28/12/2026] o 2º piloto (nº 540): os três pedaços da escolha do satélite da precipitação, os mesmos do 1º piloto (nº 538), com o plano B ligado
-PILOTO = tuple(f'precipitação satélite escolha {k} de 60' for k in (1, 21, 41))
+# [29/12/2026] 3º piloto, diagnóstico da memória (rascunho; só dispara com um "pode" do responsável): dois pedaços da krigagem que caíram
+PILOTO = tuple(f'precipitação krigagem escolha {k} de 60' for k in (1, 15))     # [29/12/2026] diagnóstico: dois que caíram na ida inteira
+PROCESSOS_NA_ESCOLHA = {PILOTO[1]: 1}                                           # o segundo com 1 processo só na escolha
 
 
 # ------------------------------------------------------------------------------------------------ cifra
@@ -114,7 +115,7 @@ def trabalhos_do_piloto(regras, n):
     falta = [x for x in PILOTO if x not in por_nome]
     if falta:
         raise ValueError(f'piloto: o pedido não tem {falta} (a divisão tem de ser em 60 pedaços)')
-    return [por_nome[x] for x in PILOTO]
+    return [dict(por_nome[x], processos_escolha=PROCESSOS_NA_ESCOLHA[x]) if x in PROCESSOS_NA_ESCOLHA else por_nome[x] for x in PILOTO]
 
 
 def um_trabalho(rodar, extras, pasta, trazidas, parcelas):

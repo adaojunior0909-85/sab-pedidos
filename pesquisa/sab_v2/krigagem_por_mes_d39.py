@@ -6,6 +6,7 @@ Só muda a execução: nenhuma regra, margem, candidato ou número do protocolo 
 dias: aqui a soma dos quadrados passa de um mês para o outro sem arredondar (soma_exata), e o resultado é o mesmo, bit a bit.
 Só faz a validação de dentro de um pedaço de estações (so_dentro com alvos, do pedacos_d39). A conta é toda da krigagem_d39."""
 import math
+import os
 
 import numpy as np
 
@@ -62,6 +63,7 @@ def escolha_por_mes(series, cadastro, dobras, variavel, candidatos, regras, cova
             if st in vistas:
                 raise ValueError(f'a estação {st} tem {var} em duas redes')
             vistas.add(st)
+    processos = int(os.environ.get('D39_PROCESSOS_ESCOLHA') or processos)         # [29/12/2026] diagnóstico da memória: só muda a execução
     quem = [i for i, st in enumerate(ests) if st in alvos]
     grupos = sorted(set(grupo.values()))
     meus = sorted({grupo[ests[i]] for i in quem})
@@ -77,8 +79,10 @@ def escolha_por_mes(series, cadastro, dobras, variavel, candidatos, regras, cova
         rede.ini, rede.fim, rede.base = rede.ini + rede.d0, rede.fim + rede.d0, rede.base - rede.d0
         rede.d0, rede.dias, rede.mes = 0, np.arange(len(calendario)), np.full(len(calendario), mes)
         try:
+            print(f'plano B: mês {mes}: variogramas ({len(meus)} grupos, {processos} processo(s))', flush=True)
             rede.prepara([(frozenset([h]), covs) for h in meus for covs in rede._valido]
                          + [(frozenset([h, g]), covs) for h in meus for g in grupos if g != h for covs in rede._valido], processos)
+            print(f'plano B: mês {mes}: estações ({len(quem)})', flush=True)
             for i, x in zip(quem, CV._roda(_de_dentro, quem, processos)):
                 for g, cands in x.items():
                     antes = total[i].setdefault(g, [(0, [])] * len(cands))

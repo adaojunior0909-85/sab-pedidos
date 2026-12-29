@@ -105,6 +105,7 @@ jobs:
           SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
           TRABALHO: ${{ toJson(matrix.trabalho) }}
           PILOTO: ${{ inputs.piloto }}
+          D39_PROCESSOS_ESCOLHA: ${{ matrix.trabalho.processos_escolha }}     # [29/12/2026] só o piloto preenche; vazio = como PROCESSOS
           D39_POR_MES: '1'   # plano B (a escolha da krigagem um mês do ano por vez), no piloto e na ida inteira (nº 543); a saída é a mesma
           # [28/12/2026] 2 processos em vez de 4: o deslocamento e o controle de qualidade, em todas as variáveis, e a krigagem da precipitação enchem a memória. A saída não muda; o tempo aumenta
           PROCESSOS: '2'
@@ -114,9 +115,16 @@ jobs:
           nice -n 10 timeout -k 2m 348m python3 -B pesquisa/sab_v2/fila_p7_d39.py "$modo" "$pedido" "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fase1" "$PROCESSOS" "$RUNNER_TEMP/camadas" "$RUNNER_TEMP/banco" "$RUNNER_TEMP/pecas" "${saida[@]}" &
           trabalho=$!
           # vigia, como no fase1_d39.yml: anota a memória a cada minuto; com menos de 1,5 GB (memória + swap), para o trabalho, para haver LOG
-          ( while sleep 60; do
+          # [29/12/2026] no piloto, a cada 5 s com a memória própria de cada processo (MB): a queda não deixa o LOG depois do último envio
+          intervalo=60; [ "$PILOTO" = 'true' ] && intervalo=5
+          ( while sleep "$intervalo"; do
               read -r a s <<< "$(awk '/^MemAvailable:/{a=$2}/^SwapFree:/{s=$2}END{printf "%d %d", a/1024, s/1024}' /proc/meminfo)"
               echo "$(date -u +%H:%M:%S) $a $s $(df --output=avail -BG "$RUNNER_TEMP" | tail -1 | tr -dc 0-9)"
+              if [ "$PILOTO" = 'true' ]; then   # memória própria de cada processo (o RSS conta de novo as páginas do pai), pressão e troca
+                for p in $(pgrep -u "$(id -u)" -x python3 | head -4); do awk -v p="$p" '/^(Rss|Pss|Private_Dirty|Swap):/{s=s" "$1 int($2/1024)}END{print "proc " p s}' "/proc/$p/smaps_rollup" 2>/dev/null || true; done
+                grep -h '^full' /proc/pressure/memory 2>/dev/null || true
+                awk '/^pswp(in|out) /{printf "%s %s ",$1,$2}END{print ""}' /proc/vmstat
+              fi
               if [ $(( a + s )) -lt 1500 ]; then
                 echo "$(date -u +%H:%M:%S) VIGIA: pouca memória; o trabalho é parado"
                 kill -TERM "$trabalho"
