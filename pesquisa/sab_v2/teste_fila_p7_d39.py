@@ -202,12 +202,16 @@ def t_processos_da_onda():
 
 
 def t_piloto():
-    """[28/12/2026] O 2º piloto: os três do satélite, sem guardar nem enviar nada, com o plano B ligado e sem cancelar os outros."""
+    """[29/12/2026] 3º piloto, diagnóstico da memória: a krigagem da precipitação 1 (como na fila) e 15 (1 processo na escolha), que caíram na
+    ida inteira. Nada é guardado nem enviado."""
     regras = F.RO.regras_da_rodada()
     n = {('precipitação', 'krigagem'): (60, 1), ('precipitação', 'satélite'): (60, 1)}
     trabs = F.trabalhos_do_piloto(regras, n)
-    confere([t['nome'] for t in trabs] == list(F.PILOTO) and len(trabs) == 3
-            and all(' satélite ' in t['nome'] for t in trabs), 'o piloto tem os três trabalhos do satélite')
+    confere([t['nome'] for t in trabs] == ['precipitação krigagem escolha 1 de 60', 'precipitação krigagem escolha 15 de 60'],
+            'o piloto tem os dois trabalhos da krigagem que caíram')
+    confere([t.get('processos_escolha') for t in trabs] == [None, 1], 'o primeiro como na fila, o segundo com 1 processo na escolha')
+    inteira = {t['nome']: t for t in F.trabalhos(regras, n)[0]}
+    confere(all('processos_escolha' not in t for t in inteira.values()), 'a ida inteira não muda')
     confere(all(len(t['parcelas']) == 1 and t['parcelas'][0]['n'] == 60 and t['v'] == 'v0' for t in trabs), 'cada um é um pedaço da escolha, de 60')
     para_com(ValueError, lambda: F.trabalhos_do_piloto(regras, {k: (30, 1) for k in n}), 'piloto com 30 pedaços: para')
     pasta_yml = os.path.join(os.path.dirname(_c), '..', '..', '.github', 'workflows')
@@ -218,6 +222,10 @@ def t_piloto():
     confere('if: ${{ !inputs.piloto }}' in onda and 'fail-fast: false' in onda and 'saida=()' in onda,
             'no piloto nada é enviado e uma queda não cancela os outros')
     confere("D39_POR_MES: '1'" in onda and onda.count('D39_POR_MES') == 1, 'o plano B liga no piloto e na ida inteira')
+    confere("D39_PROCESSOS_ESCOLHA: ${{ matrix.trabalho.processos_escolha }}" in onda, 'o número de processos da escolha vem do trabalho')
+    confere('intervalo=60' in onda and "[ \"$PILOTO\" = 'true' ] && intervalo=5" in onda and 'sleep "$intervalo"' in onda
+            and '/smaps_rollup' in onda and 'Private_Dirty' in onda and '/proc/pressure/memory' in onda and '/proc/vmstat' in onda,
+            'no piloto a memória própria de cada processo, a pressão e a troca são anotadas a cada 5 s')
     confere("if: steps.codigo.outcome == 'failure'" in onda and onda.count('timeout-minutes: 10') == 2 and onda.count('actions/checkout@v5') == 2,
             'baixar o código travado tem 10 min e uma nova tentativa')
     confere("paths: ['pesquisa/fase1_d39/PEDIDO_PILOTO.json']" in piloto and 'piloto: true' in piloto and 'PEDIDO_CV' not in piloto
