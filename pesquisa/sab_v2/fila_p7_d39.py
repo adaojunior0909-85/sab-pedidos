@@ -27,6 +27,7 @@ import rodada_fase1_d39 as RO                                                   
 SENHA = 'SENHA_CAMADAS'
 PACOTE = 'p7.tar.enc'
 CAMPOS = ('pode', 'codigo_sha256', 'srtm', 'marcas', 'camadas_da_rodada', 'banco_da_rodada', 'pedaços')
+OPCIONAIS = ('reaproveita_da_rodada', 'conta_sha256')                                # [29/12/2026] a ida que só faz o que falta
 ONDAS = 4                                    # escolha; modos; escolha da anomalia; modos da anomalia
 MÁXIMO_DE_TRABALHOS = 256                    # o limite de uma matriz no GitHub
 # [29/12/2026] 3º piloto, diagnóstico da memória (rascunho; só dispara com um "pode" do responsável): dois pedaços da krigagem que caíram
@@ -108,6 +109,30 @@ def trabalhos(regras, n):
         if trabs:
             ondas.append(trabs)
     return ondas
+
+
+def faltam(ondas, linhas):
+    """[29/12/2026] Tira das ondas os trabalhos que já terminaram certos noutra rodada. `linhas`: 'conclusão<tab>nome do trabalho' de cada trabalho
+    dela, como a API do GitHub dá ('ondaN / nome'). Devolve (ondas sem eles, [{'onda', 'v', 'n'}] para copiar os pacotes)."""
+    onde = {t['nome']: (i + 1, t['v']) for i, o in enumerate(ondas) for t in o}
+    feitos = set()
+    for linha in linhas:
+        conclusão, _, nome = linha.partition('\t')
+        if conclusão == 'success' and nome.startswith('reaproveita'):   # [29/12/2026] os copiados não aparecem como trabalhos prontos: seriam refeitos calados
+            raise ValueError('a rodada a reaproveitar já reaproveitou outra; use o "Re-run failed jobs" nela')
+        onda, barra, nome = nome.partition(' / ')
+        if conclusão != 'success' or not barra or not onda.startswith('onda'):
+            continue
+        if nome not in onde or f'onda{onde[nome][0]}' != onda:
+            raise ValueError(f'o trabalho pronto "{onda} / {nome}" não é deste pedido (a divisão mudou?)')
+        feitos.add(nome)
+    if not feitos:
+        raise ValueError('a rodada a reaproveitar não tem nenhum trabalho pronto')
+    conta = {}
+    for nome in feitos:
+        conta[onde[nome]] = conta.get(onde[nome], 0) + 1
+    reuso = [{'onda': o, 'v': v, 'n': n} for (o, v), n in sorted(conta.items())]
+    return [[t for t in o if t['nome'] not in feitos] for o in ondas], reuso
 
 
 def trabalhos_do_piloto(regras, n):
@@ -192,8 +217,13 @@ def um_trabalho(rodar, extras, pasta, trazidas, parcelas, variáveis=()):
 # ------------------------------------------------------------------------------------------------ pedido
 def confere_pedido(p):
     """ValueError no primeiro problema do pedido. Devolve {(variável, concorrente): (pedaços da escolha, pedaços dos modos)}."""
-    if set(p) != set(CAMPOS):
-        raise ValueError(f'pedido: falta(m) {sorted(set(CAMPOS) - set(p))} ou sobra(m) {sorted(set(p) - set(CAMPOS))}')
+    if set(p) - set(OPCIONAIS) != set(CAMPOS):
+        raise ValueError(f'pedido: falta(m) {sorted(set(CAMPOS) - set(p))} ou sobra(m) {sorted(set(p) - set(CAMPOS) - set(OPCIONAIS))}')
+    antes, conta = p.get('reaproveita_da_rodada'), p.get('conta_sha256')
+    if antes is None and conta is not None or antes is not None and not re.fullmatch(r'\d+', str(antes)):
+        raise ValueError('pedido: reaproveita_da_rodada é o número de uma rodada, e conta_sha256 só vem com ela')
+    if antes is not None and conta != PG.conta_sha():                     # [29/12/2026] os pedaços prontos só juntam com a mesma conta
+        raise ValueError('pedido: conta_sha256 não é a da conta deste código: os pedaços prontos não serviriam')
     for c in ('camadas_da_rodada', 'banco_da_rodada'):
         if not re.fullmatch(r'\d+', str(p[c] or '')):
             raise ValueError(f'pedido: {c} é o número de uma rodada')
@@ -265,12 +295,19 @@ def principal(args):
         import krigagem_por_mes_d39 as KM
         KR.validacao_cruzada = KM.validacao_cruzada
         print('plano B ligado (D39_POR_MES=1): a escolha da krigagem um mês do ano por vez', flush=True)
-    if args[:1] == ['confere'] and len(args) == 2:                     # imprime as linhas que o arquivo da fila lê
+    if args[:1] == ['confere'] and len(args) in (2, 3):                     # imprime as linhas que o arquivo da fila lê
         with open(args[1], encoding='utf-8') as f:
             p = json.load(f)
         ondas = trabalhos(RO.regras_da_rodada(), confere_pedido(p))
         confere_arquivos(p, repo)
-        print(f"camadas={p['camadas_da_rodada']}\nbanco={p['banco_da_rodada']}")
+        antes, reuso = p.get('reaproveita_da_rodada'), []
+        if (antes is None) != (len(args) == 2):
+            raise ValueError('a lista dos trabalhos prontos vai junto, e só, com reaproveita_da_rodada no pedido')
+        if antes is not None:
+            with open(args[2], encoding='utf-8') as f:
+                ondas, reuso = faltam(ondas, f.read().splitlines())
+        print(f"camadas={p['camadas_da_rodada']}\nbanco={p['banco_da_rodada']}\nde={antes or ''}")
+        print('reuso=' + json.dumps(reuso, separators=(',', ':')))
         for i in range(ONDAS):
             print(f'onda{i + 1}=' + json.dumps(ondas[i] if i < len(ondas) else [], ensure_ascii=False, separators=(',', ':')))
         return 0

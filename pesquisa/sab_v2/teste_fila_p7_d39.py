@@ -1,6 +1,6 @@
 """Dados inventados: a fila da validação cruzada (P7), um trabalho por vez, cada um numa pasta nova, só com os pedaços cifrados das ondas anteriores.
 Rodar: python3 -B pesquisa/sab_v2/teste_fila_p7_d39.py"""
-import copy, os, shutil, sys, tarfile, tempfile, types, importlib.util
+import contextlib, copy, io, json, os, shutil, sys, tarfile, tempfile, types, importlib.util
 import multiprocessing, signal
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -202,6 +202,65 @@ def t_processos_da_onda():
     with open(os.path.join(os.path.dirname(_c), '..', '..', '.github', 'workflows', 'fila_p7_onda.yml'), encoding='utf-8') as f:
         onda = f.read()
     confere("PROCESSOS: '2'" in onda and '"$RUNNER_TEMP/fase1" "$PROCESSOS" ' in onda, 'os trabalhos da onda com 2 processos')
+
+
+def t_reaproveita():
+    """[29/12/2026] Uma ida nova só com o que falta: os trabalhos prontos de outra rodada saem das ondas e os pacotes deles são copiados."""
+    regras = F.RO.regras_da_rodada()
+    n = {('precipitação', 'krigagem'): (60, 1), ('precipitação', 'satélite'): (60, 1)}
+    ondas = F.trabalhos(regras, n)
+    a, b, c = ondas[0][0], ondas[0][1], ondas[1][0]
+    linhas = [f"success\tonda1 / {a['nome']}", f"failure\tonda1 / {b['nome']}", f"success\tonda2 / {c['nome']}", 'success\tconfere',
+              "skipped\tonda3", '']
+    novas, reuso = F.faltam(ondas, linhas)
+    nomes = [t['nome'] for o in novas for t in o]
+    confere(a['nome'] not in nomes and c['nome'] not in nomes and b['nome'] in nomes, 'os prontos saem, o que caiu fica')
+    confere(len(nomes) == sum(map(len, ondas)) - 2 and len(novas) == len(ondas), 'nada além deles sai, e as ondas continuam quatro')
+    confere(reuso == [{'onda': 1, 'v': a['v'], 'n': 1}, {'onda': 2, 'v': c['v'], 'n': 1}], 'a cópia: por onda e variável, com a contagem', reuso)
+    para_com(ValueError, lambda: F.faltam(ondas, ['success\tonda1 / trabalho inventado 1 de 2']), 'pronto que não é deste pedido: para')
+    para_com(ValueError, lambda: F.faltam(ondas, [f"success\tonda2 / {a['nome']}"]), 'pronto numa onda que não é a dele: para')
+    para_com(ValueError, lambda: F.faltam(ondas, ['failure\tonda1 / x']), 'nenhum pronto: não há o que reaproveitar, para')
+    para_com(ValueError, lambda: F.faltam(ondas, linhas + ['success\treaproveita (1, v0, 3)']), 'reaproveitar uma rodada que já reaproveitou: para')
+    confere(F.faltam(ondas, linhas + ['skipped\treaproveita'])[1] == reuso, 'o trabalho de cópia pulado, de uma ida comum, não conta')
+
+    base = {'pode': 'inventado', 'codigo_sha256': PG.codigo_sha(), 'camadas_da_rodada': '11', 'banco_da_rodada': '22',
+            'srtm': {'arquivo': 'x.csv', 'sha256': '0' * 64}, 'marcas': {'arquivo': 'a', 'ficha': 'b'}, 'pedaços': {f'{P}|krigagem': [30, 1]}}
+    confere(F.confere_pedido(dict(base, reaproveita_da_rodada='33', conta_sha256=PG.conta_sha())), 'pedido que reaproveita')
+    for t, muda in (('sem a chave da conta', {'reaproveita_da_rodada': '33'}),
+                    ('com a chave de outra conta', {'reaproveita_da_rodada': '33', 'conta_sha256': '1' * 64}),
+                    ('com a rodada que não é número', {'reaproveita_da_rodada': 'x', 'conta_sha256': PG.conta_sha()}),
+                    ('com a chave da conta sem a rodada', {'conta_sha256': PG.conta_sha()})):
+        para_com(ValueError, lambda: F.confere_pedido(dict(base, **muda)), f'pedido {t}: para')
+
+    pasta, velhos = nova(), (F.confere_pedido, F.confere_arquivos, F.RO.regras_da_rodada)
+    ped, fei = os.path.join(pasta, 'p.json'), os.path.join(pasta, 'f.tsv')
+    with open(fei, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(linhas))
+    real = F.confere_pedido
+    F.confere_pedido, F.confere_arquivos, F.RO.regras_da_rodada = lambda p: n, lambda p, r: None, lambda: regras
+    try:
+        def roda(p, *mais):
+            with open(ped, 'w', encoding='utf-8') as f:
+                json.dump(p, f)
+            sai = io.StringIO()
+            with contextlib.redirect_stdout(sai):
+                F.principal(['confere', ped, *mais])
+            return dict(x.split('=', 1) for x in sai.getvalue().strip().splitlines())
+        p = {'camadas_da_rodada': '11', 'banco_da_rodada': '22'}
+        x = roda(p)
+        confere(x['reuso'] == '[]' and x['de'] == '' and len(json.loads(x['onda1'])) == len(ondas[0]), 'sem reaproveitar: tudo, como antes')
+        x = roda(dict(p, reaproveita_da_rodada='33'), fei)
+        confere(x['de'] == '33' and len(json.loads(x['reuso'])) == 2 and len(json.loads(x['onda1'])) == len(ondas[0]) - 1, 'reaproveitando: só o que falta')
+        para_com(ValueError, lambda: roda(dict(p, reaproveita_da_rodada='33')), 'reaproveita sem a lista dos prontos: para')
+        para_com(ValueError, lambda: roda(p, fei), 'lista dos prontos sem pedir: para')
+    finally:
+        F.confere_pedido, F.confere_arquivos, F.RO.regras_da_rodada = velhos
+
+    with open(os.path.join(os.path.dirname(_c), '..', '..', '.github', 'workflows', 'fila_p7_d39.yml'), encoding='utf-8') as f:
+        y = f.read()
+    confere(y.count('needs: [confere, reaproveita') == 4 and y.count('!failure() && !cancelled()') == 4, 'as quatro ondas esperam a cópia')
+    confere('run-id: ${{ needs.confere.outputs.de }}' in y and 'name: p7-${{ matrix.item.onda }}-${{ matrix.item.v }}-reuso' in y
+            and '-eq "${{ matrix.item.n }}"' in y and '.status' in y, 'a cópia confere a contagem e só parte de rodada terminada')
 
 
 def t_piloto():
@@ -440,7 +499,7 @@ def t_banco_da_parcela():
     confere(len(recebidas) == 1 and recebidas[0] is not b and list(visto[-1]['vento']) == ['d'], 'o trabalho entrega ao programa o banco da parcela')
 
 
-for t in (t_processo_à_parte, t_banco_da_parcela, t_banco_no_programa, t_cifra, t_o_que_sai, t_pedido, t_arquivos, t_processos_da_onda, t_piloto, t_liga_por_mes, t_roda, t_roda_piloto, t_fila):
+for t in (t_processo_à_parte, t_reaproveita, t_banco_da_parcela, t_banco_no_programa, t_cifra, t_o_que_sai, t_pedido, t_arquivos, t_processos_da_onda, t_piloto, t_liga_por_mes, t_roda, t_roda_piloto, t_fila):
     try:
         t()
     except Exception as e:  # noqa: BLE001
