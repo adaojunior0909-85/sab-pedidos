@@ -87,13 +87,16 @@ def t_outra_conta():
     de_fora = nova()
     PG.parte(de_fora, PG.MARCA_DOS_DADOS, PG.chave('conta antiga'), lambda: 'marca')
     PG.parte(de_fora, 'P7 x', PG.chave('p', 1), lambda: 1)
-    chamadas = []
+    anota = os.path.join(nova(), 'chamadas')                       # [29/12/2026] em arquivo: a 1ª passada roda noutro processo
 
     def rodar(extras, pasta):
-        chamadas.append(extras.get('até'))
+        with open(anota, 'a', encoding='utf-8') as f:
+            f.write(f"{extras.get('até')}\n")
         PG.parte(pasta, PG.MARCA_DOS_DADOS, PG.chave('conta de hoje'), lambda: 'marca')
         return {'parou_em': 'normais', 'paradas': ['até as normais']}
     para_com(ValueError, lambda: FD.rodar_final(rodar, {}, nova(), [de_fora], ['P7 x']), 'pedaços feitos com outra conta: para com ValueError')
+    with open(anota, encoding='utf-8') as f:
+        chamadas = f.read().split()
     confere(chamadas == ['normais'], 'e nada da P7 em diante é calculado', chamadas)
 
 

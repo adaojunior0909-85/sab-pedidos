@@ -497,9 +497,11 @@ def t_banco_da_parcela():
     F.um_trabalho(rodar, {'fonte_covariaveis': b}, nova(), [], [{'parte': f'P7 {P} referência blocos', 'k': 1, 'n': 1}], [P])
     recebidas[0].ler([], pedidos, 'u', 1.0)
     confere(len(recebidas) == 1 and recebidas[0] is not b and list(visto[-1]['vento']) == ['d'], 'o trabalho entrega ao programa o banco da parcela')
+    F.um_trabalho(rodar, {'fonte_covariaveis': b}, nova(), [], [{'parte': f'P7 {P} referência blocos', 'k': 1, 'n': 1}])
+    confere(recebidas[-1] is b, 'sem a lista das variáveis, o banco vai inteiro, como antes')
 
 
-for t in (t_processo_à_parte, t_reaproveita, t_banco_da_parcela, t_banco_no_programa, t_cifra, t_o_que_sai, t_pedido, t_arquivos, t_processos_da_onda, t_piloto, t_liga_por_mes, t_roda, t_roda_piloto, t_fila):
+for t in (t_cifra, t_processo_à_parte, t_reaproveita, t_banco_da_parcela, t_banco_no_programa, t_o_que_sai, t_pedido, t_arquivos, t_processos_da_onda, t_piloto, t_liga_por_mes, t_roda, t_roda_piloto, t_fila):
     try:
         t()
     except Exception as e:  # noqa: BLE001

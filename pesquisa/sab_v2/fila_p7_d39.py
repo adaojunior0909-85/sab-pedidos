@@ -207,7 +207,7 @@ def um_trabalho(rodar, extras, pasta, trazidas, parcelas, variáveis=()):
             if falta:
                 raise ValueError(f"{parcela['parte']}: falta(m) o(s) pedaço(s) {falta} de {n}")
         banco = extras.get('fonte_covariaveis')
-        mais = {} if banco is None else {'fonte_covariaveis': banco_da_parcela(banco, parcela, variáveis)}
+        mais = {} if banco is None or not variáveis else {'fonte_covariaveis': banco_da_parcela(banco, parcela, variáveis)}
         r = rodar(dict(extras, parcela=parcela, **mais), pasta)
         if r['parou_em'] or r['paradas']:
             raise ValueError(f"{parcela['parte']}: {r['paradas']}")

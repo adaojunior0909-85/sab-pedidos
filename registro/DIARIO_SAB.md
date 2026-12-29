@@ -1533,3 +1533,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **29/12, nº 552:** "pode" dele para refazer, uma vez, o pedaço 1 do 3º piloto (falha de rede), quando o 15 terminar.
 - **29/12, nº 553:** pedaço 1 do 3º piloto repetido às 13:56 UTC; leitura da memória do pedaço 15 (só registro).
 - **29/12, nº 554:** 3º piloto da P7 concluído (2 de 2 certos) e 16 quedas na 1ª onda (só registro).
+- **29/12, nº 555:** "pode" dele (18h00) para a ida nova da P7 só com o que falta; código levado ao validacoes-2.
