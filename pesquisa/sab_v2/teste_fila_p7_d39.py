@@ -1,6 +1,9 @@
 """Dados inventados: a fila da validação cruzada (P7), um trabalho por vez, cada um numa pasta nova, só com os pedaços cifrados das ondas anteriores.
 Rodar: python3 -B pesquisa/sab_v2/teste_fila_p7_d39.py"""
 import copy, os, shutil, sys, tarfile, tempfile, types, importlib.util
+import multiprocessing, signal
+from concurrent.futures import ProcessPoolExecutor
+import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 _c = importlib.util.find_spec('teste_programa_fase1_d39').origin             # os ajudantes e os dados inventados, sem rodar os testes dele
 T = types.ModuleType('T'); T.__file__ = _c
@@ -264,7 +267,7 @@ def t_roda():
     velhos = (F.confere_pedido, F.RO.confere_camadas, F.PG.BC.confere_banco, F.RO.entradas_fixas, F.PG.junta_manifestos, F.um_trabalho,
               F.RG.regras_leitura, F.RO.regras_da_rodada)
 
-    def de_mentira(rodar, extras, pasta_, trazidas, parcelas):
+    def de_mentira(rodar, extras, pasta_, trazidas, parcelas, variáveis):
         visto.update(extras=extras, trazidas=[[x['parte'] for x in F.RO._partes(d)] for d in trazidas], parcelas=parcelas)
         PG.parte(pasta_, PG.MARCA_DOS_DADOS, PG.chave('m'), lambda: 'marca')
         PG.parte(pasta_, 'P7 precipitação krigagem escolha 2 de 10', PG.chave('r', 2), lambda: 2)
@@ -275,7 +278,7 @@ def t_roda():
     F.PG.BC.confere_banco = lambda d: ordem.append('banco')
     F.RO.entradas_fixas = lambda: {}
     F.PG.junta_manifestos = lambda *a, **k: None
-    F.um_trabalho, F.RG.regras_leitura, F.RO.regras_da_rodada = de_mentira, lambda r: {}, lambda: {}
+    F.um_trabalho, F.RG.regras_leitura, F.RO.regras_da_rodada = de_mentira, lambda r: {}, lambda: {'concorrentes': []}
     os.environ['TRABALHO'] = '{"nome": "x", "parcelas": [{"parte": "P7 x", "k": 1, "n": 1}]}'
     p = {'marcas': {'ficha': 'ficha.json', 'arquivo': 'm.csv'}, 'srtm': {'arquivo': 's.csv', 'sha256': '0' * 64}}
     confere_arquivos, F.confere_arquivos = F.confere_arquivos, lambda p, r: ordem.append('arquivos')
@@ -310,7 +313,7 @@ def t_roda_piloto():
     F.empacota = lambda *a: feito.append('empacotou')
     F.cifra = lambda *a: feito.append('cifrou')
     F.RO.confere_camadas, F.PG.BC.confere_banco, F.RO.entradas_fixas = lambda d: None, lambda d: None, lambda: {}
-    F.PG.junta_manifestos, F.RG.regras_leitura, F.RO.regras_da_rodada = lambda *a, **k: None, lambda r: {}, lambda: {}
+    F.PG.junta_manifestos, F.RG.regras_leitura, F.RO.regras_da_rodada = lambda *a, **k: None, lambda r: {}, lambda: {'concorrentes': []}
     repo = nova()
     with open(os.path.join(repo, 'ficha.json'), 'w', encoding='utf-8') as f:
         f.write('{}')
@@ -325,7 +328,119 @@ def t_roda_piloto():
     confere(feito == ['rodou'], 'no piloto o trabalho roda e nada é empacotado nem cifrado', feito)
 
 
-for t in (t_cifra, t_o_que_sai, t_pedido, t_arquivos, t_processos_da_onda, t_piloto, t_liga_por_mes, t_roda, t_roda_piloto, t_fila):
+def t_processo_à_parte():
+    """[29/12/2026] A 1ª passada (até as normais) num processo próprio: a memória dela volta toda para a máquina."""
+    pids = []
+    def rodar(e, pasta):
+        if e.get('até') == 'normais':
+            with open(os.path.join(pasta, 'pid'), 'w') as f:
+                f.write(str(os.getpid()))
+            return {'parou_em': 'normais', 'paradas': ['x'], 'pesado': lambda: 0}      # só os dois campos voltam: o resto nem passa pelo pickle
+        pids.append(os.getpid())
+        return {'parou_em': None, 'paradas': []}
+    pasta = nova()
+    F.um_trabalho(rodar, {}, pasta, [], [{'parte': 'P7 x', 'k': 1, 'n': 1}])
+    with open(os.path.join(pasta, 'pid')) as f:
+        confere(int(f.read()) != os.getpid() and pids == [os.getpid()], 'a 1ª passada noutro processo; a parcela, neste')
+
+    def erro(e, pasta):
+        raise KeyError('inventado')
+
+    def morto(e, pasta):
+        os.kill(os.getpid(), 9)
+    para_com(RuntimeError, lambda: F.um_trabalho(erro, {}, nova(), [], []), 'erro na 1ª passada: para')
+    para_com(RuntimeError, lambda: F.um_trabalho(morto, {}, nova(), [], []), '1ª passada morta: para')
+
+    def morto_com_netos(e, pasta):                                     # como a P1-P6: os processos dela herdam o cano e continuam vivos
+        p = ProcessPoolExecutor(2, mp_context=multiprocessing.get_context('fork'))
+        quem = [x.result() for x in [p.submit(os.getpid) for _ in range(8)]]
+        with open(os.path.join(pasta, 'netos'), 'w') as f:
+            f.write(' '.join(map(str, set(quem))))
+        os.kill(os.getpid(), 9)
+
+    def alarme(*_a):
+        raise TimeoutError('o trabalho ficou preso')
+    velho, pasta = signal.signal(signal.SIGALRM, alarme), nova()
+    signal.alarm(20)
+    try:
+        para_com(RuntimeError, lambda: F.um_trabalho(morto_com_netos, {}, pasta, [], []), '1ª passada morta com os processos dela vivos: para, sem ficar presa')
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, velho)
+        with open(os.path.join(pasta, 'netos')) as f:
+            for x in f.read().split():
+                try:
+                    os.kill(int(x), 9)
+                except ProcessLookupError:
+                    pass
+    para_com(ValueError, lambda: F.um_trabalho(lambda e, x: {'parou_em': 'P7', 'paradas': ['a', 'b']}, {}, nova(), [], []),
+             'não chegou às normais: para, como antes')
+
+
+def t_banco_no_programa():
+    """[29/12/2026] A mesma parcela com o banco inteiro e com o da parcela, em duas variáveis: a mesma chave e os mesmos bytes no manifesto."""
+    leitura, extras, regras = cena()
+    outra = next(k[2] for k in sorted(leitura['séries'], key=str) if k[2] == 'temperatura máxima do ar')
+    regras['concorrentes'] = [c for c in regras['concorrentes'] if c['nome'] in ('referência', 'krigagem') and c['variável'] == P]
+    regras['concorrentes'][-1] = dict(regras['concorrentes'][-1], candidatos=[
+        {'variável': P, 'modelo': 'exponencial', 'vizinhas': v, 'covariáveis': ('altitude', 'ERA5-Land')} for v in (8, 4)])
+    regras['concorrentes'] += [dict(c, variável=outra, candidatos=[dict(x, variável=outra) for x in c['candidatos']]) for c in regras['concorrentes']]
+    PG.OBRIGATÓRIOS = {P: ('krigagem',), outra: ('krigagem',)}
+    lidas = []
+
+    class Falso(PG.BC.Banco):
+        def ler(self, estacoes, pedidos, ultima, raio):
+            lidas.append({v: len(p) for v, p in pedidos.items()})
+            z = lambda d: np.zeros(len(d), np.int16)
+            return {v: {'ERA5-Land': {st: PG.BC.CP.Serie(np.asarray(d, np.int32), (np.asarray(d) % 17 + len(str(st))).astype(np.float32), z(d), z(d))
+                                      for st, d in p.items()}} for v, p in pedidos.items()}, {'dias_sem_produto': {}, 'mais_próximo': {}}
+    extras = {k: v for k, v in extras.items() if k != 'covariaveis_estacao'}
+    rodar = lambda e, x: T.rodar(leitura, e, regras, x)[0]
+    parcela = {'parte': f'P7 {P} krigagem escolha', 'k': 1, 'n': 6}       # a cena tem 6 dobras
+    saem, inteiro = [], F.banco_da_parcela
+    for troca in (lambda b, _p, _v: b, inteiro):
+        F.banco_da_parcela, pasta = troca, nova()
+        try:
+            F.um_trabalho(rodar, dict(extras, fonte_covariaveis=Falso('x')), pasta, [], [parcela], [P, outra])
+        finally:
+            F.banco_da_parcela = inteiro
+        nome = f"{parcela['parte']} 1 de {parcela['n']}"
+        dentro = PG.carrega(pasta, nome)
+        saem.append((PG._ultima(pasta, nome)['chave'], PG._ultima(pasta, PG.MARCA_DOS_DADOS)['chave'], repr(dentro['resultado']) + PG._ultima(pasta, nome)['sha256']))
+    confere(lidas[0][outra] > 1 and lidas[1][outra] == 1 and lidas[0][P] == lidas[1][P] > 1, 'o segundo leu uma estação só da outra variável', lidas)
+    confere(saem[0][:2] == saem[1][:2], 'banco inteiro e banco da parcela: as mesmas chaves', [x[:2] for x in saem])
+    confere(saem[0][2] == saem[1][2] and len(saem[0][2]) > 50, 'e o mesmo resultado', [x[2][:300] for x in saem])
+
+
+def t_banco_da_parcela():
+    """[29/12/2026] Na parcela, só as covariáveis da variável dela; das outras, uma estação (o programa confere que não estão vazias)."""
+    visto = []
+
+    class Falso(PG.BC.Banco):
+        def ler(self, estacoes, pedidos, ultima, raio):
+            visto.append(pedidos)
+            return pedidos, {}
+    dias = np.arange(3)
+    pedidos = {P: {'a': dias, 'b': dias}, 'vento': {'c': dias[:0], 'd': dias, 'e': dias}, 'vazia': {'f': dias[:0]}}
+    f = F.banco_da_parcela(Falso('pasta'), {'parte': f'P7 {P} krigagem escolha', 'k': 1, 'n': 60}, [P, 'vento', 'vazia'])
+    f.ler([], pedidos, 'u', 1.0)
+    confere(visto[0][P] is pedidos[P], 'a variável da parcela vai inteira')
+    confere(sorted(visto[0]) == sorted(pedidos) and list(visto[0]['vento']) == ['d'] and visto[0]['vazia'] == {}, 'das outras, só uma estação com dia', visto[0])
+    confere(isinstance(f, PG.BC.Banco) and f.SÓ_ESTAÇÕES and f.pasta == 'pasta', 'continua sendo o banco das estações')
+    para_com(ValueError, lambda: F.banco_da_parcela(Falso('x'), {'parte': 'P7 inventada krigagem escolha'}, [P]), 'parcela de variável desconhecida: para')
+    recebidas = []
+    def rodar(e, pasta):
+        if e.get('até') == 'normais':
+            return {'parou_em': 'normais', 'paradas': ['x']}
+        recebidas.append(e['fonte_covariaveis'])
+        return {'parou_em': None, 'paradas': []}
+    b = Falso('pasta')
+    F.um_trabalho(rodar, {'fonte_covariaveis': b}, nova(), [], [{'parte': f'P7 {P} referência blocos', 'k': 1, 'n': 1}], [P])
+    recebidas[0].ler([], pedidos, 'u', 1.0)
+    confere(len(recebidas) == 1 and recebidas[0] is not b and list(visto[-1]['vento']) == ['d'], 'o trabalho entrega ao programa o banco da parcela')
+
+
+for t in (t_processo_à_parte, t_banco_da_parcela, t_banco_no_programa, t_cifra, t_o_que_sai, t_pedido, t_arquivos, t_processos_da_onda, t_piloto, t_liga_por_mes, t_roda, t_roda_piloto, t_fila):
     try:
         t()
     except Exception as e:  # noqa: BLE001

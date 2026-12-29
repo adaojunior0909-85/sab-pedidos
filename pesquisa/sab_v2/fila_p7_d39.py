@@ -8,6 +8,7 @@ BANCO PEÇAS` roda um deles e não guarda nem envia nada: sai só o LOG."""
 import csv
 import hashlib
 import json
+import multiprocessing
 import os
 import re
 import shutil
@@ -118,10 +119,56 @@ def trabalhos_do_piloto(regras, n):
     return [dict(por_nome[x], processos_escolha=PROCESSOS_NA_ESCOLHA[x]) if x in PROCESSOS_NA_ESCOLHA else por_nome[x] for x in PILOTO]
 
 
-def um_trabalho(rodar, extras, pasta, trazidas, parcelas):
+def _filho(cano, rodar, *args):
+    r = rodar(*args)
+    cano.send({'parou_em': r['parou_em'], 'paradas': list(r['paradas'])})          # o resto fica no disco, na pasta
+    cano.close()
+
+
+def noutro_processo(rodar, *args):
+    """[29/12/2026] rodar(*args) num processo próprio, para a memória dele voltar toda para a máquina (o 3º piloto mediu 7,3 GB que não voltavam
+    antes da parcela). Só muda a execução: as partes vão para o disco, como antes, e só voltam 'parou_em' e 'paradas'."""
+    ctx = multiprocessing.get_context('fork')
+    recebe, manda = ctx.Pipe(duplex=False)
+    p = ctx.Process(target=_filho, args=(manda, rodar, *args))
+    sys.stdout.flush()
+    p.start()
+    manda.close()
+    while not recebe.poll(1) and p.is_alive():                                    # morto, os processos dele ainda seguram o cano: sem isto ficaria preso
+        pass
+    try:
+        r = recebe.recv() if recebe.poll(0) else None
+    except EOFError:
+        r = None
+    p.join()
+    if r is None or p.exitcode != 0:
+        raise RuntimeError(f'a passada até as normais parou com erro (saída {p.exitcode}); o motivo está no LOG')
+    return r
+
+
+class _BancoDaParcela(PG.BC.Banco):
+    def __init__(self, banco, variável):
+        super().__init__(banco.pasta)
+        self.banco, self.variável = banco, variável
+
+    def ler(self, estacoes, pedidos, ultima, raio):
+        poucos = {v: p if v == self.variável else dict([x for x in p.items() if len(x[1])][:1]) for v, p in pedidos.items()}
+        return self.banco.ler(estacoes, poucos, ultima, raio)
+
+
+def banco_da_parcela(banco, parcela, variáveis):
+    """[29/12/2026] O banco que só lê as covariáveis da variável da parcela: o programa lia as de todas, e usa só estas. Das outras vai uma estação,
+    porque o programa confere que nenhuma covariável está vazia. O que a parcela recebe, e a chave dela, são os mesmos."""
+    da = [v for v in set(variáveis) if parcela['parte'].startswith(f'P7 {v} ')]
+    if len(da) != 1:
+        raise ValueError(f"{parcela['parte']}: não é de uma das variáveis {sorted(set(variáveis))}")
+    return _BancoDaParcela(banco, da[0])
+
+
+def um_trabalho(rodar, extras, pasta, trazidas, parcelas, variáveis=()):
     """rodar(extras, pasta): o PG.rodar. Refaz até as normais, traz os pedaços das pastas `trazidas` e roda as parcelas. Devolve as partes da P7 que
-    vieram de fora, para não voltarem a sair."""
-    r = rodar(dict(extras, até='normais'), pasta)
+    vieram de fora, para não voltarem a sair. `variáveis`: as das regras, para ler só as covariáveis da parcela."""
+    r = noutro_processo(rodar, dict(extras, até='normais'), pasta)
     if r['parou_em'] != 'normais' or len(r['paradas']) != 1:
         raise ValueError(f"a rodada não chegou à parada das normais (parou em {r['parou_em']}); o motivo está no LOG")
     if trazidas:
@@ -134,7 +181,9 @@ def um_trabalho(rodar, extras, pasta, trazidas, parcelas):
             falta = [k for k in range(1, n + 1) if f"{parcela['parte']} {k} de {n}" not in tem]
             if falta:
                 raise ValueError(f"{parcela['parte']}: falta(m) o(s) pedaço(s) {falta} de {n}")
-        r = rodar(dict(extras, parcela=parcela), pasta)
+        banco = extras.get('fonte_covariaveis')
+        mais = {} if banco is None else {'fonte_covariaveis': banco_da_parcela(banco, parcela, variáveis)}
+        r = rodar(dict(extras, parcela=parcela, **mais), pasta)
         if r['parou_em'] or r['paradas']:
             raise ValueError(f"{parcela['parte']}: {r['paradas']}")
     return ja
@@ -199,7 +248,8 @@ def _roda(p, repo, raiz, pasta, processos, camadas, banco, peças, saída):
                 abre(os.path.join(d, PACOTE), trazidas[-1])
                 os.remove(os.path.join(d, PACOTE))                   # para sobrar disco
         print(f'pacotes de ondas anteriores: {len(trazidas)}', flush=True)
-        ja = um_trabalho(lambda e, x: PG.rodar(RO.lista(), raiz, leitura, regras, e, x, processos), extras, pasta, trazidas, trabalho['parcelas'])
+        ja = um_trabalho(lambda e, x: PG.rodar(RO.lista(), raiz, leitura, regras, e, x, processos), extras, pasta, trazidas, trabalho['parcelas'],
+                         [c['variável'] for c in regras['concorrentes']])
         if saída is None:                                            # piloto: nenhum pedaço é guardado nem enviado
             print('piloto: o trabalho terminou; nada é guardado', flush=True)
             return
