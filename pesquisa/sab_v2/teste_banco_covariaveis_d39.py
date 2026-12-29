@@ -168,6 +168,13 @@ def main():
                 (rc['dias_sem_produto'], rv['dias_sem_produto']))
         confere('as distâncias ao ponto com valor são as mesmas', set(rc['mais_próximo']) == set(rv['mais_próximo']) and rc['mais_próximo'] and
                 all(abs(rc['mais_próximo'][k] - rv['mais_próximo'][k]) < 1e-6 for k in rc['mais_próximo']), (rc['mais_próximo'], rv['mais_próximo']))
+        import fila_p7_d39 as F                                                    # [29/12/2026] o banco da parcela: bit a bit o mesmo, na variável dela
+        for v in quais:
+            so, _r = F.banco_da_parcela(B.Banco(pasta), {'parte': f'P7 {v} krigagem escolha'}, list(quais)).ler(est, pedidos, ultima, 6371.0)
+            iguais = [x.dtype == y.dtype and x.tobytes() == y.tobytes() for p in veio[v] for e in veio[v][p] for x, y in zip(veio[v][p][e], so[v][p][e])]
+            confere(f'banco da parcela: {v}: os mesmos bits e a mesma chave', iguais and all(iguais) and
+                    {p: list(x) for p, x in so[v].items()} == {p: list(x) for p, x in veio[v].items()} and PG.chave(so[v]) == PG.chave(veio[v]))
+            confere(f'banco da parcela: {v}: as outras com uma estação só', all(len(x) == 1 for u in so if u != v for x in so[u].values()))
         b = B.Banco(pasta)
         erro('estação fora do banco: para', lambda: b.ler([('Z', -9.0, -50.0)], {P: {'Z': todos[:3]}}, ultima, 6371.0), 'não está no banco')
         erro('dia depois do fim do banco: para', lambda: b.ler(est, {P: {'A': [ultima.toordinal() + 5]}}, ultima, 6371.0), 'depois do fim')
