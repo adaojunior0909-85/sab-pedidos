@@ -1,6 +1,6 @@
 """Dados inventados: a fila da validação cruzada (P7), um trabalho por vez, cada um numa pasta nova, só com os pedaços cifrados das ondas anteriores.
 Rodar: python3 -B pesquisa/sab_v2/teste_fila_p7_d39.py"""
-import contextlib, copy, io, json, os, shutil, sys, tarfile, tempfile, types, importlib.util
+import contextlib, copy, io, json, os, shutil, subprocess, sys, tarfile, tempfile, types, importlib.util, zipfile
 import multiprocessing, signal
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -259,8 +259,68 @@ def t_reaproveita():
     with open(os.path.join(os.path.dirname(_c), '..', '..', '.github', 'workflows', 'fila_p7_d39.yml'), encoding='utf-8') as f:
         y = f.read()
     confere(y.count('needs: [confere, reaproveita') == 4 and y.count('!failure() && !cancelled()') == 4, 'as quatro ondas esperam a cópia')
-    confere('run-id: ${{ needs.confere.outputs.de }}' in y and 'name: p7-${{ matrix.item.onda }}-${{ matrix.item.v }}-reuso' in y
+    confere('baixa_pecas_p7.sh "$DE"' in y and 'DE: ${{ needs.confere.outputs.de }}' in y and 'name: p7-${{ matrix.item.onda }}-${{ matrix.item.v }}-reuso' in y
             and '-eq "${{ matrix.item.n }}"' in y and '.status' in y, 'a cópia confere a contagem e só parte de rodada terminada')
+
+
+def t_baixa_pecas():
+    """[30/12/2026] A ida nova falhou porque a ação de baixar artefatos de outra rodada leu só os primeiros 100 (eram 132). A cópia passa a ler
+    todas as páginas da lista; aqui um gh de mentira serve 132 pacotes em duas páginas."""
+    pasta = nova()
+    nomes = [f'p7-1-v1-{k}' for k in range(1, 8)] + [f'p7-1-v0-{k}' for k in range(1, 94)] + [f'p7-1-v0-{k}' for k in range(94, 126)]
+    for i, nome in enumerate(nomes, 1):
+        with zipfile.ZipFile(os.path.join(pasta, f'{i}.zip'), 'w') as z:
+            z.writestr('p7.tar.enc', nome)
+    gh = os.path.join(pasta, 'gh')
+    with open(gh, 'w', encoding='utf-8') as f:
+        f.write(f'''#!{sys.executable}
+import json, re, sys
+nomes = json.load(open({os.path.join(pasta, 'nomes.json')!r}))
+u = sys.argv[2]
+if u.endswith('/zip'):
+    i = int(u.split('/')[-2]); marca = {pasta!r} + '/falhou'
+    if i == 3 and not __import__('os').path.exists(marca):     # o GitHub responde 503 uma vez
+        open(marca, 'w').close(); sys.exit(1)
+    sys.stdout.buffer.write(open({pasta!r} + f'/{{i}}.zip', 'rb').read()); sys.exit()
+assert re.search(r'repos/dono/repo/actions/runs/77/artifacts\\?per_page=100&page=', u), u
+pg = int(u.split('page=')[-1]); q = sys.argv[4]
+if 'total_count' in q and 'artifacts' not in q:
+    print(len(nomes)); sys.exit()
+for i, n in list(enumerate(nomes, 1))[(pg - 1) * 100:pg * 100]:
+    print(f'{{i}}\\t{{n}}')
+''')
+    os.chmod(gh, 0o755)
+    with open(os.path.join(pasta, 'nomes.json'), 'w', encoding='utf-8') as f:
+        json.dump(nomes, f)
+    script = os.path.join(os.path.dirname(_c), 'baixa_pecas_p7.sh')
+    env = dict(os.environ, PATH=pasta + os.pathsep + os.environ['PATH'], GITHUB_REPOSITORY='dono/repo', ESPERA='0')
+    def baixa(prefixo, destino):
+        return subprocess.run(['bash', script, '77', prefixo, destino], env=env, capture_output=True, text=True)
+    def vieram(destino):
+        return sorted(open(os.path.join(r, 'p7.tar.enc')).read() for r, _, fs in os.walk(destino) if 'p7.tar.enc' in fs)
+    d = os.path.join(pasta, 'a'); r = baixa('p7-1-v0-', d)
+    confere(r.returncode == 0 and vieram(d) == sorted(n for n in nomes if n.startswith('p7-1-v0-')), 'os 125 do grupo, das duas páginas', r.stderr[-300:])
+    confere(os.path.isfile(os.path.join(d, 'p7-1-v0-125', 'p7.tar.enc')), 'cada pacote na sua pasta, como a ação fazia')
+    d = os.path.join(pasta, 'b'); r = baixa('p7-', d)
+    confere(r.returncode == 0 and len(vieram(d)) == len(nomes), 'a rodada final: todos os pedaços', r.stderr[-300:])
+    confere(baixa('p7-4-', os.path.join(pasta, 'c')).returncode != 0, 'nenhum pacote com o prefixo: para')
+    confere(os.path.exists(os.path.join(pasta, 'falhou')), 'houve uma falha passageira de um download, e a cópia seguiu')
+    i = len(nomes) + 1                                        # o mesmo nome duas vezes: vale o mais novo, como na ação
+    with zipfile.ZipFile(os.path.join(pasta, f'{i}.zip'), 'w') as z:
+        z.writestr('p7.tar.enc', 'novo')
+    with open(os.path.join(pasta, 'nomes.json'), 'w', encoding='utf-8') as f:
+        json.dump(nomes + ['p7-1-v1-1'], f)
+    with open(gh, encoding='utf-8') as f:
+        g = f.read()
+    with open(gh, 'w', encoding='utf-8') as f:
+        f.write(g.replace('list(enumerate(nomes, 1))', 'list(enumerate(nomes, 1))[::-1]'))     # o GitHub lista do mais novo ao mais velho
+    d = os.path.join(pasta, 'e'); r = baixa('p7-1-v1-', d)
+    confere(r.returncode == 0 and open(os.path.join(d, 'p7-1-v1-1', 'p7.tar.enc')).read() == 'novo', 'nome repetido: fica o mais novo', r.stderr[-300:])
+    for arquivo in ('fila_p7_d39.yml', 'fila_final_etapa.yml'):
+        with open(os.path.join(os.path.dirname(_c), '..', '..', '.github', 'workflows', arquivo), encoding='utf-8') as f:
+            y = f.read()
+        confere('bash pesquisa/sab_v2/baixa_pecas_p7.sh' in y and 'pattern: p7-${{ matrix.item' not in y and 'pattern: p7-*' not in y,
+                f'{arquivo} usa a cópia que lê todas as páginas')
 
 
 def t_piloto():
@@ -500,7 +560,7 @@ def t_banco_da_parcela():
     confere(recebidas[-1] is b, 'sem a lista das variáveis, o banco vai inteiro, como antes')
 
 
-for t in (t_cifra, t_processo_à_parte, t_reaproveita, t_banco_da_parcela, t_banco_no_programa, t_o_que_sai, t_pedido, t_arquivos, t_processos_da_onda, t_piloto, t_liga_por_mes, t_roda, t_roda_piloto, t_fila):
+for t in (t_cifra, t_processo_à_parte, t_reaproveita, t_baixa_pecas, t_banco_da_parcela, t_banco_no_programa, t_o_que_sai, t_pedido, t_arquivos, t_processos_da_onda, t_piloto, t_liga_por_mes, t_roda, t_roda_piloto, t_fila):
     try:
         t()
     except Exception as e:  # noqa: BLE001

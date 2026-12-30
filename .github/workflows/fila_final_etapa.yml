@@ -88,12 +88,10 @@ jobs:
         run: python3 -B pesquisa/sab_v2/fila_final_d39.py malhas "$RUNNER_TEMP/dados/malhas"
       - name: Pedaços da validação cruzada (cifrados)
         if: contains(fromJson('["decide", "quadro", "fecha"]'), inputs.etapa)
-        uses: actions/download-artifact@v4
-        with:
-          pattern: p7-*
-          path: ${{ runner.temp }}/p7
-          run-id: ${{ inputs.cv }}
-          github-token: ${{ github.token }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CV: ${{ inputs.cv }}
+        run: bash pesquisa/sab_v2/baixa_pecas_p7.sh "$CV" p7- "$RUNNER_TEMP/p7"
       - name: O pacote da etapa que decide (cifrado)
         if: inputs.etapa == 'anos' || inputs.etapa == 'quadro'
         uses: actions/download-artifact@v4

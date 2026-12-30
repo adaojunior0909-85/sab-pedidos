@@ -69,12 +69,13 @@ jobs:
       matrix:
         item: ${{ fromJson(needs.confere.outputs.reuso) }}
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: p7-${{ matrix.item.onda }}-${{ matrix.item.v }}-*
-          path: ${{ runner.temp }}/prontos
-          run-id: ${{ needs.confere.outputs.de }}
-          github-token: ${{ github.token }}
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - name: Baixar os pacotes prontos, todas as páginas da lista
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DE: ${{ needs.confere.outputs.de }}
+        run: bash pesquisa/sab_v2/baixa_pecas_p7.sh "$DE" "p7-${{ matrix.item.onda }}-${{ matrix.item.v }}-" "$RUNNER_TEMP/prontos"
       - name: Conferir que vieram todos
         run: |
           n=$(find "$RUNNER_TEMP/prontos" -name p7.tar.enc | wc -l)
