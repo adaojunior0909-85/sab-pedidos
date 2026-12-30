@@ -1,14 +1,14 @@
 {
  "rotina": "previsao",
- "quando": "28/12/2026 23:22",
+ "quando": "29/12/2026 21:34",
  "situacao": "conferir",
  "resumo": [
-  "fotografia de 2026-12-28: 12 dias GFS (2026-12-20 a 2026-12-31) e a persistência (2026-12-19)",
-  "0 dia(s) previsto(s) conferido(s) nesta execução",
-  "Tmax (°C), prazo 1 d: MAE 1.34, ganho sobre a persistência +36%",
-  "Tmax (°C), prazo 5 d: MAE 1.60, ganho sobre a persistência +28%",
-  "Chuva (mm), prazo 1 d: MAE 4.68, ganho sobre a persistência +20%",
-  "Chuva (mm), prazo 5 d: MAE 5.29, ganho sobre a persistência +12%",
+  "fotografia de 2026-12-29: 10 dias GFS (2026-12-22 a 2026-12-31) e a persistência (2026-12-21)",
+  "45 dia(s) previsto(s) conferido(s) nesta execução",
+  "Tmax (°C), prazo 1 d: MAE 1.35, ganho sobre a persistência +34%",
+  "Tmax (°C), prazo 5 d: MAE 1.58, ganho sobre a persistência +30%",
+  "Chuva (mm), prazo 1 d: MAE 4.56, ganho sobre a persistência +20%",
+  "Chuva (mm), prazo 5 d: MAE 5.16, ganho sobre a persistência +15%",
   "tabelas completas em rotinas/resultados/previsao/ACERTO.md"
  ],
  "pasta": "rotinas/resultados/previsao/",
