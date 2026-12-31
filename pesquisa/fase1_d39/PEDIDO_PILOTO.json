@@ -1,6 +1,6 @@
 {
- "pode": "A mensagem dele de 29/12/2026, 22:07:27 UTC (19h07 de Brasília), no chat do projeto: \"Validação cruzada (P7), 4º piloto, para medir o conserto de memória. Pode preparar e disparar agora, uma vez só, um piloto com dado real de um trabalho que caiu: a krigagem da precipitação, escolha 1 de 60, com 2 processos, o plano B ligado e a memória anotada a cada 5 segundos. Pode mudar o PEDIDO_PILOTO.json para isso. Só com testes do GitHub verdes e revisão do decisor-sab sem ❌. Pode rodar junto da rodada atual, sem mexer nela. Sai só o LOG; nenhum pedaço nem erro de estação é guardado, enviado ou aberto. Se passar, a ida nova segue como já aprovei. Se cair, não repita, não dispare a ida nova e me avise. Não é o \"pode gravar\" do V2.\"",
- "codigo_sha256": "877a1e3fe077481dcef7df65ef555f5651ace6c13197c778977ee6f29e6576e7",
+ "pode": "A mensagem dele de 31/12/2026, 09:53:09 UTC (06h53 de Brasília), no chat do projeto: \"Teste já mesmo que atrase um pouco a etapa 2\"",
+ "codigo_sha256": "c5b9d039c2e1e49b2ab963d4bb41b17085fa4c3fc91c3e91b42a8cc66356d0c7",
  "srtm": {
   "arquivo": "pesquisa/resultados_d39/ALTITUDE_SRTM_cadastro.csv",
   "sha256": "76874e39293ca1503851a58089fb630a2c41c99d8865a561b1ef5ec3432605a0"
