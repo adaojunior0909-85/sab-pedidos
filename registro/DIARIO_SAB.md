@@ -1543,3 +1543,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **31/12, nº 562:** 5º piloto da P7 (teste parcial da 2ª etapa, pedido dele); regra de passar fixada antes do disparo.
 - **31/12, nº 563:** onda 1 da ida nova terminou (169 de 170); o trabalho caído está sendo refeito (2ª tentativa).
 - **31/12, nº 564:** onda 1 com 170 de 170; 5º piloto passou nos cinco (o mais lento 4h54, limite 5h48).
+- **31/12, nº 565:** baixa do histórico 2000–2025 da precipitação das telemétricas da ANA disparada ("pode" dele, 14h42), no ramo claude/telemetricas-ana (rodada 53011784378), dados cifrados; cópia permanente pedida (14h54); baixa completa mantida (15h31). As 64 do nº 511 ficam de fora. Não é o "pode gravar".
