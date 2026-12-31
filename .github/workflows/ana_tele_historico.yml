@@ -1,0 +1,87 @@
+# Baixa o histórico (2000 a 2025) de precipitação das telemétricas da ANA (pesquisa/ana_tele_historico/baixar.py).
+# Dispara quando o PEDIDO.txt muda no claude/telemetricas-ana. Sem Earth Engine, sem gravar no repositório.
+# O repositório é público: os dados só sobem cifrados (AES-256) com o segredo SENHA_CAMADAS, por 90 dias.
+# Uma parte de cada vez (uma máquina das 20 da conta; a validação cruzada usa 15), 4 consultas simultâneas à ANA.
+# Os artefatos NÃO se chamam grandes-*: nenhum programa da fila ou da validação os junta.
+name: histórico das telemétricas da ANA (2000 a 2025)
+
+on:
+  push:
+    branches: [claude/telemetricas-ana]
+    paths: ['pesquisa/ana_tele_historico/PEDIDO.txt']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ana-tele-historico
+  cancel-in-progress: false
+
+jobs:
+  teste:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - name: Teste sintético
+        run: python3 -B pesquisa/ana_tele_historico/teste_baixar.py
+
+  baixa:
+    needs: teste
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: {parte: [0, 1, 2, 3, 4, 5, 6, 7]}
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - name: Conferir a senha (existe e é longa), antes de baixar
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        run: |
+          if [ "${#SENHA_CAMADAS}" -lt 24 ]; then echo "O segredo SENHA_CAMADAS falta ou tem menos de 24 letras; a ida não começa"; exit 1; fi
+      - name: O que as tentativas anteriores desta parte já baixaram (cifrado, uma pasta por tentativa)
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ana-tele-historico-p${{ matrix.parte }}-t*
+          path: ${{ runner.temp }}/cifrado
+      - name: Abrir as tentativas anteriores
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for f in "$RUNNER_TEMP"/cifrado/*/tele.tar.enc "$RUNNER_TEMP"/cifrado/tele.tar.enc; do
+            [ -f "$f" ] || continue
+            d="$RUNNER_TEMP/anteriores/$(basename "$(dirname "$f")")"
+            mkdir -p "$d"
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:SENHA_CAMADAS -in "$f" | tar -xf - -C "$d"
+          done
+      - name: Baixar
+        env: {PYTHONUNBUFFERED: '1'}
+        run: timeout 325m python3 -B pesquisa/ana_tele_historico/baixar.py ${{ matrix.parte }} 8 "$RUNNER_TEMP/tele" "$RUNNER_TEMP/anteriores"
+      - name: Cifrar o que foi baixado (também quando a baixa para no meio)
+        if: always()
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        shell: bash
+        run: |
+          [ -d "$RUNNER_TEMP/tele" ] || exit 0
+          mkdir -p "$RUNNER_TEMP/saida"
+          tar -cf - --exclude='*.parte' -C "$RUNNER_TEMP/tele" . | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:SENHA_CAMADAS -out "$RUNNER_TEMP/saida/tele.tar.enc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ana-tele-historico-p${{ matrix.parte }}-t${{ github.run_attempt }}
+          path: ${{ runner.temp }}/saida/tele.tar.enc
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: warn

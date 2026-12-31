@@ -1,0 +1,3 @@
+Pedido: baixar o histórico (2000 a 2025) de precipitação das estações telemétricas da ANA, com SHA-256, sem entrar na grade
+nem na validação cruzada. Aprovado pelo responsável em 31/12/2026, na conversa do artigo: "Pode baixar telemétricas".
+Não é o "pode gravar". As 64 estações reservadas do nº 511 não são pedidas. 1ª ida.
