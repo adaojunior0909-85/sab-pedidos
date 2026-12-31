@@ -10,6 +10,7 @@ on:
       camadas: {type: string, required: true}
       banco: {type: string, required: true}
       piloto: {type: boolean, required: false, default: false}      # [28/12/2026] só tempo e memória: nada é guardado
+      de_rodada: {type: string, required: false, default: ''}      # [31/12/2026] piloto: a rodada de onde vêm os pedaços da escolha
     secrets:
       SENHA_CAMADAS: {required: true}
 
@@ -87,6 +88,13 @@ jobs:
         with:
           pattern: p7-${{ inputs.anteriores }}-${{ matrix.trabalho.v }}-*
           path: ${{ runner.temp }}/pecas
+      - name: Pedaços da escolha, de outra rodada (só no piloto; cifrados)     # [31/12/2026]
+        if: inputs.de_rodada != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DE: ${{ inputs.de_rodada }}
+          V: ${{ matrix.trabalho.v }}
+        run: bash pesquisa/sab_v2/baixa_pecas_p7.sh "$DE" "p7-1-${V}-" "$RUNNER_TEMP/pecas"
       - name: Memória de reserva em disco (swap)
         run: |
           free -m; swapon --show || true; df -h "$RUNNER_TEMP" /mnt || true

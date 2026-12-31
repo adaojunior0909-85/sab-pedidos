@@ -30,8 +30,9 @@ CAMPOS = ('pode', 'codigo_sha256', 'srtm', 'marcas', 'camadas_da_rodada', 'banco
 OPCIONAIS = ('reaproveita_da_rodada', 'conta_sha256')                                # [29/12/2026] a ida que só faz o que falta
 ONDAS = 4                                    # escolha; modos; escolha da anomalia; modos da anomalia
 MÁXIMO_DE_TRABALHOS = 256                    # o limite de uma matriz no GitHub
-# [29/12/2026] 4º piloto, para medir o conserto de memória (o "pode" dele de 29/12): o pedaço 1 da krigagem, que caiu na ida inteira, como na fila
-PILOTO = ('precipitação krigagem escolha 1 de 60',)
+# [31/12/2026] 5º piloto (o "pode" dele de 31/12): trabalhos da 2ª etapa que devem ser dos mais pesados e já têm a escolha completa
+PILOTO = ('precipitação referência uma estação 1 de 1', 'precipitação duas etapas uma estação 1 de 1', 'precipitação satélite blocos 1 de 1',
+          'precipitação satélite uma estação 1 de 1', 'temperatura máxima do ar krigagem uma estação 1 de 1')
 PROCESSOS_NA_ESCOLHA = {}                                                       # nenhum trabalho do piloto com outro número de processos
 
 
@@ -136,11 +137,11 @@ def faltam(ondas, linhas):
 
 
 def trabalhos_do_piloto(regras, n):
-    """Os trabalhos de PILOTO, tirados da primeira onda do pedido, na mesma forma dos da fila inteira."""
-    por_nome = {t['nome']: t for t in trabalhos(regras, n)[0]}
+    """Os trabalhos de PILOTO, tirados das ondas do pedido, na mesma forma dos da fila inteira."""
+    por_nome = {t['nome']: t for o in trabalhos(regras, n) for t in o}
     falta = [x for x in PILOTO if x not in por_nome]
     if falta:
-        raise ValueError(f'piloto: o pedido não tem {falta} (a divisão tem de ser em 60 pedaços)')
+        raise ValueError(f'piloto: o pedido não tem {falta}')
     return [dict(por_nome[x], processos_escolha=PROCESSOS_NA_ESCOLHA[x]) if x in PROCESSOS_NA_ESCOLHA else por_nome[x] for x in PILOTO]
 
 

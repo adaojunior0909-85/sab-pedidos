@@ -1,5 +1,5 @@
-# [29/12/2026] 4º piloto, para medir o conserto de memória: um trabalho que caiu na ida inteira (krigagem da precipitação, escolha 1 de 60, como na
-# fila), com a memória anotada a cada 5 s. Só dispara quando o PEDIDO_PILOTO.json muda no validacoes-2, e ele só entra com um "pode" do responsável.
+# [31/12/2026] 5º piloto: trabalhos da 2ª etapa que devem ser dos mais pesados, com os pedaços da rodada em andamento, para saber
+# se caem antes de ela chegar lá. Só dispara quando o PEDIDO_PILOTO.json muda no validacoes-2, e ele só entra com um "pode" do responsável.
 # Sai só o LOG: nenhum pedaço é guardado nem enviado.
 name: piloto da validação cruzada do D39
 
@@ -42,6 +42,6 @@ jobs:
   piloto:
     needs: confere
     uses: ./.github/workflows/fila_p7_onda.yml
-    with: {onda: '1', anteriores: '', piloto: true, trabalhos: '${{ needs.confere.outputs.onda1 }}', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}'}
+    with: {onda: '2', anteriores: '', piloto: true, de_rodada: '52876696786', trabalhos: '${{ needs.confere.outputs.onda1 }}', camadas: '${{ needs.confere.outputs.camadas }}', banco: '${{ needs.confere.outputs.banco }}'}
     secrets:
       SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}

@@ -324,17 +324,23 @@ for i, n in list(enumerate(nomes, 1))[(pg - 1) * 100:pg * 100]:
 
 
 def t_piloto():
-    """[29/12/2026] 4º piloto, para medir o conserto de memória: só a krigagem da precipitação 1 de 60, que caiu na ida inteira, como na fila
-    (2 processos). Nada é guardado nem enviado."""
+    """[31/12/2026] 5º piloto (pedido dele: "Teste já mesmo que atrase um pouco a etapa 2"): os trabalhos mais pesados da 2ª etapa que já têm
+    os pedaços da escolha completos, com dado real. Nada é guardado nem enviado."""
     regras = F.RO.regras_da_rodada()
-    n = {('precipitação', 'krigagem'): (60, 1), ('precipitação', 'satélite'): (60, 1)}
+    n = {('precipitação', 'krigagem'): (60, 1), ('precipitação', 'satélite'): (60, 1), ('temperatura máxima do ar', 'krigagem'): (10, 1)}
     trabs = F.trabalhos_do_piloto(regras, n)
-    confere([t['nome'] for t in trabs] == ['precipitação krigagem escolha 1 de 60'], 'o piloto tem só o pedaço 1 da krigagem', trabs)
-    confere(all('processos_escolha' not in t for t in trabs), 'como na fila: sem número de processos à parte na escolha')
-    inteira = {t['nome']: t for t in F.trabalhos(regras, n)[0]}
-    confere(trabs[0] == inteira[trabs[0]['nome']], 'o mesmo trabalho da ida inteira')
-    confere(all(len(t['parcelas']) == 1 and t['parcelas'][0]['n'] == 60 and t['v'] == 'v0' for t in trabs), 'é um pedaço da escolha, de 60')
-    para_com(ValueError, lambda: F.trabalhos_do_piloto(regras, {k: (30, 1) for k in n}), 'piloto com 30 pedaços: para')
+    confere([t['nome'] for t in trabs] == ['precipitação referência uma estação 1 de 1', 'precipitação duas etapas uma estação 1 de 1',
+                                           'precipitação satélite blocos 1 de 1', 'precipitação satélite uma estação 1 de 1',
+                                           'temperatura máxima do ar krigagem uma estação 1 de 1'], 'os cinco da 2ª etapa', [t['nome'] for t in trabs])
+    inteira = {t['nome']: t for t in F.trabalhos(regras, n)[1]}
+    confere(all(t == inteira.get(t['nome']) for t in trabs), 'os mesmos trabalhos da 2ª etapa da ida inteira')
+    confere(not any(x['parte'].startswith('P7 precipitação krigagem') for t in trabs for x in t['parcelas']),
+            'nenhum precisa da escolha da krigagem da precipitação, que tem um pedaço faltando')
+    velho, F.PILOTO = F.PILOTO, ('trabalho inventado 1 de 1',)
+    try:
+        para_com(ValueError, lambda: F.trabalhos_do_piloto(regras, n), 'trabalho que o pedido não tem: para')
+    finally:
+        F.PILOTO = velho
     pasta_yml = os.path.join(os.path.dirname(_c), '..', '..', '.github', 'workflows')
     with open(os.path.join(pasta_yml, 'fila_p7_onda.yml'), encoding='utf-8') as f:
         onda = f.read()
@@ -351,6 +357,9 @@ def t_piloto():
             'baixar o código travado tem 10 min e uma nova tentativa')
     confere("paths: ['pesquisa/fase1_d39/PEDIDO_PILOTO.json']" in piloto and 'piloto: true' in piloto and 'PEDIDO_CV' not in piloto
             and 'upload-artifact' not in piloto, 'o piloto só dispara pelo pedido dele')
+    confere("de_rodada: '52876696786'" in piloto and "if: inputs.de_rodada != ''" in onda
+            and 'bash pesquisa/sab_v2/baixa_pecas_p7.sh "$DE" "p7-1-${V}-" "$RUNNER_TEMP/pecas"' in onda and 'V: ${{ matrix.trabalho.v }}' in onda,
+            'o piloto traz os pedaços da escolha da rodada em andamento, só da variável dele')
 
 
 def t_liga_por_mes():
