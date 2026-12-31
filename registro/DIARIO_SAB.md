@@ -1542,3 +1542,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **30/12, nº 561:** "pode" dele (22h11) para disparar de novo a ida nova da P7.
 - **31/12, nº 562:** 5º piloto da P7 (teste parcial da 2ª etapa, pedido dele); regra de passar fixada antes do disparo.
 - **31/12, nº 563:** onda 1 da ida nova terminou (169 de 170); o trabalho caído está sendo refeito (2ª tentativa).
+- **31/12, nº 564:** onda 1 com 170 de 170; 5º piloto passou nos cinco (o mais lento 4h54, limite 5h48).
