@@ -1541,3 +1541,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **30/12, nº 560:** a ida nova da P7 parou na cópia dos pacotes (leu 100 de 132); conserto gravado; novo disparo espera o "pode" dele.
 - **30/12, nº 561:** "pode" dele (22h11) para disparar de novo a ida nova da P7.
 - **31/12, nº 562:** 5º piloto da P7 (teste parcial da 2ª etapa, pedido dele); regra de passar fixada antes do disparo.
+- **31/12, nº 563:** onda 1 da ida nova terminou (169 de 170); o trabalho caído está sendo refeito (2ª tentativa).
