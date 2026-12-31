@@ -1,0 +1,68 @@
+# Cópia permanente (Release) dos arquivos CIFRADOS da baixa das telemétricas (pedido do responsável, 31/12/2026:
+# "Guardar cópia permanente"). Dispara quando o PEDIDO_RELEASE.txt muda no claude/telemetricas-ana, depois da baixa.
+# Não abre nada: não usa a senha. Recusa qualquer arquivo que não seja um pacote cifrado.
+name: cópia permanente das telemétricas (Release)
+
+on:
+  push:
+    branches: [claude/telemetricas-ana]
+    paths: ['pesquisa/ana_tele_historico/PEDIDO_RELEASE.txt']
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: ana-tele-release
+  cancel-in-progress: false
+
+env:
+  RODADA: '53011784378'                  # a rodada da baixa
+  MARCA: telemetricas-ana-2000-2025
+
+jobs:
+  copia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ana-tele-historico-p*
+          path: ${{ runner.temp }}/cifrado
+          run-id: ${{ env.RODADA }}
+          github-token: ${{ github.token }}
+      - name: Conferir e nomear os pacotes (todas as tentativas; as 8 partes; só cifrados)
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/release"
+          cd "$RUNNER_TEMP/cifrado"
+          for d in ana-tele-historico-p*; do
+            f="$d/tele.tar.enc"
+            if [ "$(ls -A "$d")" != "tele.tar.enc" ]; then echo "conteúdo inesperado em $d"; exit 1; fi
+            if [ "$(head -c 8 "$f")" != "Salted__" ]; then echo "$d não está cifrado; parei"; exit 1; fi
+            if [ "$(stat -c %s "$f")" -lt 2000000000 ]; then
+              mv "$f" "$RUNNER_TEMP/release/$d.tar.enc"
+            else                               # limite de 2 GiB por arquivo da Release: juntar com cat antes de decifrar
+              split -b 1900M -d "$f" "$RUNNER_TEMP/release/$d.tar.enc.pedaco"
+              rm "$f"
+            fi
+          done
+          cd "$RUNNER_TEMP/release"
+          for p in 0 1 2 3 4 5 6 7; do
+            ls ana-tele-historico-p$p-t* > /dev/null || { echo "falta a parte $p"; exit 1; }
+          done
+          sha256sum ana-tele-historico-p* > SHA256SUMS
+          cat SHA256SUMS; du -sh .
+      - name: Publicar a Release e conferir os tamanhos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/release"
+          gh release create "$MARCA" --target "$GITHUB_SHA" --latest=false \
+            --title "Telemétricas da ANA, precipitação 2000-2025 (cifrado)" \
+            --notes "Arquivos cifrados (AES-256, segredo SENHA_CAMADAS) da rodada $RODADA. SHA-256 em SHA256SUMS. Para abrir: openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000." ./*
+          gh release view "$MARCA" --json assets --jq '.assets[]|"\(.name) \(.size)"' | sort > "$RUNNER_TEMP/la.txt"
+          stat -c '%n %s' * | sort > "$RUNNER_TEMP/aqui.txt"
+          diff "$RUNNER_TEMP/aqui.txt" "$RUNNER_TEMP/la.txt" && echo "Release conferida: $(wc -l < "$RUNNER_TEMP/la.txt") arquivos"
