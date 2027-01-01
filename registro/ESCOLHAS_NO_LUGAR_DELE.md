@@ -4,6 +4,7 @@ Lista única, criada pela regra 0e do CLAUDE.md (nº 524), a partir da mensagem 
 
 | nº | O que era | Opções | Escolhida (a recomendada) | Motivo | Como desfazer |
 |---|---|---|---|---|---|
+| 568 | Quando corrigir a coordenada de Paratinga (83238); o texto dele dizia "na grade final" | na rodada nova; já, parando a validação cruzada | rodada nova, com a altitude do relevo | regra 5 e nº 525: mudar agora refaz leitura, camadas, covariáveis e P7 | "pode" próprio para parar a rodada e refazer as etapas |
 | 545 | Ano das estações "completo" (rotina diária, item 8) | média dos 5 anos anteriores menos 10% por região; outro número | média menos 10% (convenção, sem fonte) | é o ponto de partida do texto; fixado antes de contar 2026 | trocar o número antes da primeira troca anual |
 | 545 | Janela do dia do provisório (item 7) | ramo A: a da grade (JD-1); ramo B: como hoje (D20) | essa separação por ramo | precipitação 10 a 10 UTC na grade própria; variáveis do ar 0 a 24 UTC (JD-1) | mudar antes de ligar a rotina |
 | 545 | Pontos em que a grade ainda piora, no ano corrente (item 4) | provisório contra o BR-DWGD com aviso; esperar | provisório com aviso | segue a escolha 1a dele; quais pontos sai do quadro final | mudar antes de ligar a rotina |

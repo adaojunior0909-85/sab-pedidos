@@ -1,0 +1,202 @@
+rede;codigo;nome;latitude;longitude;municipio_do_ponto;uf_do_ponto;situacao;observacao
+GHCN-Daily;BR000047002;SALINOPOLIS;-0.617;-47.383;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.3 km)
+GHCN-Daily;BR000083743;RIO DE JANEIRO;-22.917;-43.167;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.0 km)
+GHCN-Daily;BR000147018;SANTA MARIA DO PARA;-1.65;-47.49;Irituia;PA;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 34 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000165000;MARAA;-1.82;-65.35;Maraã;AM;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 27 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000248001;FAZENDA URUCURE;-2.41;-48.69;Acará;PA;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 13 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000248006;PA-256/RIO ACARA-MIRIM;-2.42;-48.25;Tomé-Açu;PA;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 42 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000252001;ITAPEUA DO PARA;-1.75;-52.32;Porto de Moz;PA;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 93 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000339028;SAO LUIZ DO CURU;-3.81;-39.24;Pentecoste;CE;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 15 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000344013;LAGO ACU;-3.77;-44.83;Conceição do Lago-Açu;MA;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 11 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000352005;BRASIL NOVO;-3.62;-52.54;Brasil Novo;PA;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 35 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000368001;SAO PAULO DE OLIVENCA  (PCD);-3.45;-68.8;São Paulo de Olivença;AM;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 12 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000442010;MIGUEL ALVES;-4.17;-42.89;Miguel Alves;PI;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 40 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000445001;ESPERANTINA;-4.03;-45.27;Satubinha;MA;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 56 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000471000;SANTA MARIA;-4.68;-71.47;Atalaia do Norte;AM;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 17 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000539037;SENADOR POMPEU;-5.58;-39.01;Solonópole;CE;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 40 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000651002;PROJETO TUCUMA;-6.82;-50.54;Água Azul do Norte;PA;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 68 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000748003;MURICILANDIA;-7.15;-48.47;Aragominas;TO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 15 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000760000;PRAINHA VELHA;-7.25;-60.4;Apuí;AM;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 27 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000760001;BOCA DO GUARIBA;-7.68;-60.3;Apuí;AM;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 31 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000764003;CRISTO;-7.25;-64.23;Canutama;AM;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 24 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000770000;ENVIRA;-7.32;-70.25;Eirunepé;AM;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 28 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000848001;GUARAI;-8.83;-48.52;Guaraí;TO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 33 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000867002;INAUINI;-8.53;-67.42;Pauini;AM;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 32 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000957001;NOVO PLANETA;-9.37;-57.22;Apiacás;MT;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 29 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR000969001;SERINGAL GUARANY;-9.35;-69.42;Sena Madureira;AC;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 54 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001049001;PIUM;-10.44;-48.89;Pugmil;TO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 32 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001063001;MINERACAO PONTE MASSANGANA;-10.35;-63.42;Monte Negro;RO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 67 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001065002;GUAYARAMERIN;-10.817;-65.349;;fora do Brasil;Perto da divisa ou da costa (1 a 10 km);fora do contorno do Brasil (1.1 km)
+GHCN-Daily;BR001144014;SAO SEBASTIAO;-11.98;-44.71;Angical;BA;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 18 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001152000;SUIA LIQUILANDIA;-11.72;-51.7;São Félix do Araguaia;MT;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 32 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001249002;PROJETO RIO FORMOSO;-12.0;-49.68;Formoso do Araguaia;TO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 20 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001346002;FAZENDA INGAZEIRO;-13.57;-46.37;São Domingos;GO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 25 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001349003;ENTRONCAMENTO SAO MIGUEL;-13.27;-49.2;Porangatu;GO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 19 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001449001;PORTO URUACU;-14.52;-49.05;Uruaçu;GO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 10 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001547002;PLANALTINA;-15.45;-47.61;Planaltina;GO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 22 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001550002;TRAVESSAO;-15.37;-50.7;Matrinchã;GO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 18 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001551001;MONTES CLAROS DE GOIAS;-15.61;-51.36;Santa Fé de Goiás;GO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 37 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001556007;SANTA EDWIGES;-15.7;-56.13;Várzea Grande;MT;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 107 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001557005;SAO JOSE DO SEPOTUBA;-15.09;-57.81;Salto do Céu;MT;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 14 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001559006;VILA BELA  (PCD);-15.06;-59.87;Vila Bela da Santíssima Trindade;MT;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 10 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001645005;VILA URUCUIA;-16.3;-45.74;Riachinho;MG;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 18 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001648001;PONTE ANAPOLIS-BRASILIA;-16.08;-48.51;Alexânia;GO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 12 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001653005;CAFELANDIA DO LESTE;-16.67;-53.12;Araguainha;MT;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 36 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001655003;TAIAMA (PARTICULAR);-16.73;-55.52;Santo Antônio de Leverger;MT;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 18 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001656001;PORTO CERCADO  (PCD);-16.43;-56.33;Poconé;MT;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 10 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001739010;ALCOBACA;-17.53;-39.19;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.1 km)
+GHCN-Daily;BR001748009;EGERINEU TEIXEIRA;-17.03;-48.38;Orizona;GO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 1017 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001750001;FAZENDA NOVA DO TURVO;-16.95;-50.45;Paraúna;GO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 22 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001751004;MONTIVIDIU;-17.33;-51.26;Montividiu;GO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 20 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001752002;FAZENDA SAO BERNARDO;-17.69;-52.88;Mineiros;GO;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 11 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001940007;FUNDAO;-19.94;-40.08;;fora do Brasil;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);"fora do contorno do Brasil (3.1 km); a 34 km da coordenada da ANA para o mesmo código"
+GHCN-Daily;BR001943064;RUA SAO PAULO;-19.0;-43.0;Dores de Guanhães;MG;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 143 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001944004;PONTE NOVA DO PARAOPEBA;-19.96;-44.31;Juatuba;MG;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 17 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001953003;FURLANETO;-19.38;-53.57;Paraíso das Águas;MS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 15 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR001957002;CORUMBA;-19.083;-57.5;Ladário;MS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 14 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002040022;PONTA DA FRUTA;-20.52;-40.36;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.0 km)
+GHCN-Daily;BR002040024;PORTO DO TUBARAO;-20.28;-40.23;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.4 km)
+GHCN-Daily;BR002040040;DOMINGOS MARTINS (DNOS);-20.0;-40.0;;fora do Brasil;A conferir pelo município;fora do contorno do Brasil (13.8 km)
+GHCN-Daily;BR002043043;REPRESA DO MIGUELAO (MMV);-20.29;-43.95;Moeda;MG;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 18 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002048094;FAZENDA POCO BONITO;-20.46;-48.46;Barretos;SP;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 33 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002052003;FAZENDA RIO VERDE;-20.02;-52.83;Água Clara;MS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 14 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002056007;SANTA ROSA;-20.93;-56.98;Porto Murtinho;MS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 11 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002143022;PIAU;-21.5;-43.15;Rio Novo;MG;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 17 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002147166;FAZENDA SANTO ANTONIO I;-21.39;-48.4;Taquaritinga;SP;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 119 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002148173;FAZENDA SANTO ANTONIO II;-21.15;-47.28;Cajuru;SP;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 119 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002152000;PORTO VELHO;-21.02;-52.18;Brasilândia;MS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 33 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002152001;PORTO UERE;-21.72;-52.44;Bataguassu;MS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 11 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002153004;LANCEIRO;-20.98;-53.64;Ribas do Rio Pardo;MS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 12 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002241001;SAO TOME;-22.05;-41.05;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.6 km)
+GHCN-Daily;BR002242030;DUAS BARRAS;-22.05;-42.52;Duas Barras;RJ;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 52 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002242032;NOVA FRIBURGO;-22.28;-43.53;Vassouras;RJ;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 103 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002243025;NITEROI;-22.93;-43.1;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.2 km)
+GHCN-Daily;BR002244034;RIBEIRAO DE SAO JOAQUIM;-22.47;-44.23;Quatis;RJ;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 19 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002244135;FAZENDA DAS GARRAFAS;-22.61;-45.6;Brazópolis;MG;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 101 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002249103;TURVINHO;-22.74;-49.03;Borebi;SP;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 12 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002344016;VILA MAMBUCABA;-23.03;-44.52;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.3 km)
+GHCN-Daily;BR002353044;NOVO PORTO TAQUARA;-23.2;-53.32;Santa Isabel do Ivaí;PR;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 12 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002355001;CORONEL SAPUCAIA;-23.26;-55.53;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.5 km)
+GHCN-Daily;BR002451052;CANDIDO DE ABREU;-24.63;-51.25;Cândido de Abreu;PR;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 51 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002551000;GUARAPUAVA;-25.45;-51.45;Guarapuava;PR;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 12 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002554002;IGUAZU AERO;-25.733;-54.467;;fora do Brasil;Perto da divisa ou da costa (1 a 10 km);fora do contorno do Brasil (5.1 km)
+GHCN-Daily;BR002748023;LAGOA DO PERI;-27.72;-48.5;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.3 km)
+GHCN-Daily;BR002750003;ENCRUZILHADA II;-27.81;-50.33;Lages;SC;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 40 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002754001;ALTO URUGUAI;-27.3;-54.13;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.2 km)
+GHCN-Daily;BR002853023;CONDOR;-28.39;-54.33;Entre-Ijuís;RS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 86 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002856007;CUNHA;-28.95;-56.32;Itaqui;RS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 24 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002951028;SAPUCAIA DO SUL;-29.82;-51.5;Triunfo;RS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 33 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002952001;BARROS CASSAL;-28.98;-52.37;Fontoura Xavier;RS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 24 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR002954019;QUEVEDOS;-29.85;-54.07;Dilermando de Aguiar;RS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 55 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR003053022;CACAPAVA DO SUL;-30.33;-53.54;São Sepé;RS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 22 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR003252003;ESTANCIA DO CURTUME;-32.43;-52.6;Rio Grande;RS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 45 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR003252008;GRANJA SANTA MARIA;-32.4;-52.56;Rio Grande;RS;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 15 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR008059001;SITIO SANTA MARIA;0.78;-59.34;Caroebe;RR;Já resolvida: mesmo posto, na precipitação vale a ANA (COD-1);a 10 km da coordenada da ANA para o mesmo código
+GHCN-Daily;BR00E1-0030;PONTA DA TRINDADE;-23.37;-44.73;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.0 km)
+GHCN-Daily;BR00E3-1060;BERTIOGA;-23.85;-46.13;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.2 km)
+GHCN-Daily;BR028617860;PARACURU;-3.38;-39.08;;fora do Brasil;Perto da divisa ou da costa (1 a 10 km);fora do contorno do Brasil (1.3 km)
+GHCN-Daily;BR028956530;TIBAU;-4.83;-37.25;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.3 km)
+GHCN-Daily;BR038191560;JACUMA (DNOS);-5.55;-35.23;;fora do Brasil;Perto da divisa ou da costa (1 a 10 km);fora do contorno do Brasil (1.7 km)
+GHCN-Daily;BR038795840;TAMANDARE;-8.75;-35.08;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.7 km)
+GHCN-Daily;BR048620980;SALVADOR;-13.017;-38.517;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.7 km)
+GHCN-Daily;BR048630060;SALVADOR;-13.03;-38.48;;fora do Brasil;Perto da divisa ou da costa (1 a 10 km);fora do contorno do Brasil (1.5 km)
+GHCN-Daily;BR048915090;FAZENDA PROVIDENCIA;-14.78;-39.0;;fora do Brasil;Perto da divisa ou da costa (1 a 10 km);fora do contorno do Brasil (1.9 km)
+GHCNh;BRA00838261;FOZ-DO-IGUACU(DEAD;-25.533;-54.6;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,3 km (costa, rio ou divisa)
+GHCNh;BRI0000SBLB;ALBACORA P25 OIL PLATFORM;-22.1;-39.9167;;fora do Brasil;NO MAR;a 110,2 km da costa
+GHCNh;BRM00082143;SALINOPOLIS;-0.6167;-47.3833;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,3 km (costa, rio ou divisa)
+GHCNh;BRM00082794;MANAIRA;-7.55;-34.817;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,8 km (costa, rio ou divisa)
+GHCNh;BRM00082994;MACEIO;-9.6667;-35.7;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,2 km (costa, rio ou divisa)
+GHCNh;BRM00083092;FOZ DO SAO FRANCISCO;-10.65;-36.167;;fora do Brasil;NO MAR;a 29,4 km da costa
+GHCNh;BRM00083499;ABROLHOS;-17.9667;-38.7;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,3 km (costa, rio ou divisa)
+GHCNh;BRM00083650;TRINDADE (ILHA);-20.5;-29.3167;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,4 km (costa, rio ou divisa)
+GHCNh;BRM00083700;SAO TOME;-22.05;-41.05;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,6 km (costa, rio ou divisa)
+GHCNh;BRM00083788;ANGRA DOS REIS;-23.0167;-44.3167;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,2 km (costa, rio ou divisa)
+GHCNh;BRM00083857;TREMEMBE;-23.9667;-45.55;;fora do Brasil;NO MAR;a 10,8 km da costa
+GHCNh;BRM00083895;ARVOREDO;-27.3;-48.35;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,6 km (costa, rio ou divisa)
+GHCNh;BRM00083925;SANTA MARTA;-28.6;-48.8167;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,1 km (costa, rio ou divisa)
+GHCNh;BRM00083926;NAVEGANTES AERO;-26.8667;-48.6333;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,4 km (costa, rio ou divisa)
+GHCNh;BRM00083998;CHUI;-33.75;-53.3667;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,7 km (costa, rio ou divisa)
+GHCNh;BRM00086765;ABROLHOS;-17.9667;-38.7;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,3 km (costa, rio ou divisa)
+GHCNh;BRM00086887;RIO DE JANEIRO-FORTE DE COPACA;-22.9833;-43.1833;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,3 km (costa, rio ou divisa)
+GHCNh;BRN0000A144;NOVO ARIPUANA;-8.0911;-60.3806;Apuí;AM;PONTO ERRADO;"fica a 327 km do ponto oficial do INMET (A144 Novo Aripuanã, −5,1411; −60,3806)"
+GHCNh;BRN0000A929;NOVA UBIRATA;-13.4111;-54.7522;Boa Esperança do Norte;MT;CONFERIR;fica a 37,7 km do ponto oficial atual do INMET (A929 Nova Ubiratã)
+GHCNh;BRN0000S101;DRACENA;-12.43;-64.42;Costa Marques;RO;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S102;LARANJEIRAS DO SUL;-2.9308;-69.6953;Santo Antônio do Içá;AM;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S103;COLINAS DO TOCANTINS;-3.0227;-60.0557;Manaus;AM;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S104;DRACENA;-12.7506;-60.1494;Vilhena;RO;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S105;DRACENA;-4.2507;-69.9352;Tabatinga;AM;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S107;COLINAS DO TOCANTINS;-4.29;-47.55;Dom Eliseu;PA;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S108;SANTA FE DO ARAGUAIA;-2.7;-44.85;São Bento;MA;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S110;DRACENA;-10.79;-65.3301;Guajará-Mirim;RO;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S113;SAO SEBASTIAO DO PARAISO;0.9479;-59.9132;São João da Baliza;RR;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S114;LARANJEIRAS DO SUL;4.4775;-61.1494;Pacaraima;RR;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S115;LARANJEIRAS DO SUL;0.5994;-69.1919;São Gabriel da Cachoeira;AM;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S116;LARANJEIRAS DO SUL;-4.5301;-71.6174;Atalaia do Norte;AM;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S117;DRACENA;-3.3771;-64.7232;Tefé;AM;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S120;DRACENA;-6.2373;-57.7749;Jacareacanga;PA;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S121;SANTA FE DO ARAGUAIA;-0.4144;-65.0175;Santa Isabel do Rio Negro;AM;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRN0000S122;DRACENA;3.3589;-59.8239;Bonfim;RR;NOME ERRADO NA LISTA DA NOAA;"o nome é de cidade de outro estado; ponto sem fonte oficial para comparar"
+GHCNh;BRU00060114;PUERTO AGUIRRE ARGENTINA;-25.6;-54.57;;fora do Brasil;OUTRO PAÍS;o nome é de cidade da Argentina ou do Uruguai
+GHCNh;BRU00060149;PASO DE LOS LIBRES ARGENTINA;-29.72;-57.1;;fora do Brasil;OUTRO PAÍS;o nome é de cidade da Argentina ou do Uruguai
+GHCNh;BRU00060532;FERNANDO DE NORONHA BRAZIL;-3.83;-32.42;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,9 km (costa, rio ou divisa)
+GHCNh;BRU00060593;MACEIO BRAZIL;-9.67;-35.7;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,6 km (costa, rio ou divisa)
+GHCNh;BRU00060662;BARRA S MATHEUS BRAZIL;-18.62;-39.67;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 6,2 km (costa, rio ou divisa)
+GHCNh;BRU00060682;TO BE DETERMINED;-20.5;-29.32;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,1 km (costa, rio ou divisa)
+GHCNh;BRU00060734;CAPITAL FEDERAL BRAZIL (RIO DE;-22.9;-43.17;;fora do Brasil;NA BORDA;fora do contorno do IBGE por 0,2 km (costa, rio ou divisa)
+GHCNh;BRU00086330;ARTIGAS URUGUAY;-30.4;-56.47;;fora do Brasil;OUTRO PAÍS;o nome é de cidade da Argentina ou do Uruguai
+INMET automática;A302;;0.916877;-29.345904;;fora do Brasil;Já fora da grade;"UF do cadastro RN, ponto em PE (959.1 km de RN); fora do contorno do Brasil (623.0 km)"
+INMET automática;C891;CRIOSFERA;-84.0;-79.494167;;fora do Brasil;Já fora da grade;"UF do cadastro SP, ponto em RS (6542.2 km de SP); fora do contorno do Brasil (5587.7 km)"
+INMET convencional;82098;MACAPA;-0.045;-51.11;Macapá;AP;"Coordenada bate com o nome; diferença é da lista da NOAA";a 11 km da coordenada da NOAA para o mesmo número
+INMET convencional;82659;ARAGUAINA;-7.103889;-48.201389;Araguaína;TO;"Coordenada bate com o nome; diferença é da lista da NOAA";a 11 km da coordenada da NOAA para o mesmo número
+INMET convencional;82698;NOVA CRUZ;-6.42;-35.4;Nova Cruz;RN;Perto da divisa ou da costa (1 a 10 km);UF do cadastro PB, ponto em RN (7.7 km de PB)
+INMET convencional;82799;GOIANA;-7.55;-34.98;Goiana;PE;Perto da divisa ou da costa (1 a 10 km);UF do cadastro PB, ponto em PE (2.5 km de PB)
+INMET convencional;82986;PAULO AFONSO;-9.378106;-38.226771;Paulo Afonso;BA;Perto da divisa ou da costa (1 a 10 km);UF do cadastro AL, ponto em BA (2.6 km de AL)
+INMET convencional;83040;JACUTINGA;-22.2;-46.62;Albertina;MG;Perto da divisa ou da costa (1 a 10 km);UF do cadastro SP, ponto em MG (3.4 km de SP)
+INMET convencional;83064;PORTO NACIONAL;-10.710833;-48.406389;Porto Nacional;TO;"Coordenada bate com o nome; diferença é da lista da NOAA";a 19 km da coordenada da NOAA para o mesmo número
+INMET convencional;83071;SAO DOMINGOS;-26.55;-52.57;São Domingos;SC;"Coordenada bate com o nome; a UF do cadastro é que está errada";UF do cadastro PR, ponto em SC (15.1 km de PR)
+INMET convencional;83077;CAMPO TENENTE;-25.98;-49.68;Campo do Tenente;PR;"Coordenada bate com o nome; a UF do cadastro é que está errada";UF do cadastro SC, ponto em PR (16.4 km de SC)
+INMET convencional;83083;SERRA AZUL;-20.02;-44.35;Mateus Leme;MG;Duas estações do INMET no mesmo ponto, compatível com o nome;"coordenada idêntica à da estação 83578; o nome é compatível com o lugar"
+INMET convencional;83111;VOLTA REDONDA;-22.52;-44.1;Volta Redonda;RJ;Duas estações do INMET no mesmo ponto, compatível com o nome;"coordenada idêntica à da estação 83753; o nome é compatível com o lugar"
+INMET convencional;83184;MORRO DO CHAPEU;-11.5475;-41.151111;Morro do Chapéu;BA;"Coordenada bate com o nome; diferença é da lista da NOAA";a 37 km da coordenada da NOAA para o mesmo número
+INMET convencional;83194;RIO REAL;-11.48;-37.93;Rio Real;BA;Perto da divisa ou da costa (1 a 10 km);UF do cadastro SE, ponto em BA (5.7 km de SE)
+INMET convencional;83204;FAZENDA IPANEMA;-23.42;-47.58;Iperó;SP;Duas estações do INMET no mesmo ponto, compatível com o nome;"coordenada idêntica à da estação 83770; o nome é compatível com o lugar"
+INMET convencional;83235;TAGUATINGA;-12.402222;-46.438333;Taguatinga;TO;Perto da divisa ou da costa (1 a 10 km);UF do cadastro BA, ponto em TO (8.6 km de BA)
+INMET convencional;83238;PARATINGA;-12.97;-38.5;Salvador;BA;ERRO PROVÁVEL, sem decisão;"latitude, longitude e altitude idênticas às de Pitangueiras, em Salvador (83230); o município de Paratinga fica a 476 km"
+INMET convencional;83264;GLEBA CELESTE;-12.288611;-55.294167;Vera;MT;"Coordenada bate com o nome; diferença é da lista da NOAA";a 132 km da coordenada da NOAA para o mesmo número
+INMET convencional;83367;MERURI;-15.53;-53.08;Barra do Garças;MT;"Coordenada bate com o nome; a UF do cadastro é que está errada";UF do cadastro GO, ponto em MT (90.1 km de GO)
+INMET convencional;83379;FORMOSA;-15.549167;-47.338889;Formosa;GO;Perto da divisa ou da costa (1 a 10 km);UF do cadastro DF, ponto em GO (3.5 km de DF)
+INMET convencional;83388;MONTE AZUL;-15.160374;-42.866344;Monte Azul;MG;"Coordenada bate com o nome; diferença é da lista da NOAA";a 15 km da coordenada da NOAA para o mesmo número
+INMET convencional;83408;CARINHANHA;-14.2975;-43.771389;Carinhanha;BA;"Coordenada bate com o nome; diferença é da lista da NOAA";"UF do cadastro MG, ponto em BA (4.6 km de MG); a 21 km da coordenada da NOAA para o mesmo número"
+INMET convencional;83412;ALTO ARAGUAIA;-17.32;-53.2;Santa Rita do Araguaia;GO;Perto da divisa ou da costa (1 a 10 km);UF do cadastro MT, ponto em GO (1.1 km de MT)
+INMET convencional;83481;JOAO PINHEIRO;-17.740278;-46.176944;João Pinheiro;MG;"Coordenada bate com o nome; diferença é da lista da NOAA";a 20 km da coordenada da NOAA para o mesmo número
+INMET convencional;83490;ITAMBACURI;-18.02;-41.02;Ataléia;MG;Já corrigida (decisão de 22 e 23/12);UF do cadastro ES, ponto em MG (12.9 km de ES)
+INMET convencional;83524;MONTE ALEGRE DE MINAS;-18.87;-48.87;Monte Alegre de Minas;MG;"Coordenada bate com o nome; a UF do cadastro é que está errada";UF do cadastro GO, ponto em MG (54.7 km de GO)
+INMET convencional;83531;PATOS DE MINAS;-18.519722;-46.439167;Patos de Minas;MG;"Coordenada bate com o nome; diferença é da lista da NOAA";a 12 km da coordenada da NOAA para o mesmo número
+INMET convencional;83549;MUCURI;-18.12;-39.47;;fora do Brasil;Perto da divisa ou da costa (1 a 10 km);fora do contorno do Brasil (8.5 km)
+INMET convencional;83552;CORUMBA;-19.00461;-57.672338;Corumbá;MS;"Coordenada bate com o nome; diferença é da lista da NOAA";a 20 km da coordenada da NOAA para o mesmo número
+INMET convencional;83574;FRUTAL;-20.034803;-48.930435;Frutal;MG;"Coordenada bate com o nome; a UF do cadastro é que está errada";UF do cadastro SP, ponto em MG (15.8 km de SP)
+INMET convencional;83578;MATEUS LEME;-20.02;-44.35;Mateus Leme;MG;Duas estações do INMET no mesmo ponto, compatível com o nome;"coordenada idêntica à da estação 83083; o nome é compatível com o lugar"
+INMET convencional;83587;BELO HORIZONTE;-19.934444;-43.952222;Belo Horizonte;MG;"Coordenada bate com o nome; diferença é da lista da NOAA";a 33 km da coordenada da NOAA para o mesmo número
+INMET convencional;83611;CAMPO GRANDE;-20.447222;-54.722778;Campo Grande;MS;"Coordenada bate com o nome; diferença é da lista da NOAA";a 11 km da coordenada da NOAA para o mesmo número
+INMET convencional;83615;AGUA CLARA;-22.45;-52.97;Anaurilândia;MS;Já corrigida (decisão de 22 e 23/12);"UF do cadastro PR, ponto em MS (13.3 km de PR); a 222 km da coordenada da NOAA para o mesmo número"
+INMET convencional;83620;PEREIRA BARRETO;-20.63;-51.1;Pereira Barreto;SP;"Coordenada bate com o nome; a UF do cadastro é que está errada";UF do cadastro MS, ponto em SP (36.5 km de MS)
+INMET convencional;83621;ANDRADINA;-20.92;-51.38;Andradina;SP;"Coordenada bate com o nome; a UF do cadastro é que está errada";UF do cadastro MS, ponto em SP (24.4 km de MS)
+INMET convencional;83629;USINA JUNQUEIRA;-19.992565;-47.76581;Igarapava;SP;Na divisa ou na costa (até 1 km): arredondamento;UF do cadastro MG, ponto em SP (0.8 km de MG)
+INMET convencional;83699;BARRA DO ITABAPOANA;-21.3;-40.98;São Francisco de Itabapoana;RJ;Perto da divisa ou da costa (1 a 10 km);UF do cadastro ES, ponto em RJ (1.0 km de ES)
+INMET convencional;83704;IVINHEMA;-22.300278;-53.822778;Ivinhema;MS;"Coordenada bate com o nome; diferença é da lista da NOAA";a 12 km da coordenada da NOAA para o mesmo número
+INMET convencional;83712;BANANAL;-22.7;-44.32;Bananal;SP;Perto da divisa ou da costa (1 a 10 km);UF do cadastro RJ, ponto em SP (9.6 km de RJ)
+INMET convencional;83713;SAO JOSE DO BARREIRO;-22.63;-44.65;São José do Barreiro;SP;Perto da divisa ou da costa (1 a 10 km);UF do cadastro RJ, ponto em SP (2.6 km de RJ)
+INMET convencional;83752;BARREIRINHA;-22.45;-44.83;Queluz;SP;Perto da divisa ou da costa (1 a 10 km);UF do cadastro MG, ponto em SP (2.1 km de MG)
+INMET convencional;83753;VOLTA REDONDA;-22.52;-44.1;Volta Redonda;RJ;Duas estações do INMET no mesmo ponto, compatível com o nome;"coordenada idêntica à da estação 83111; o nome é compatível com o lugar"
+INMET convencional;83769;JACAREZINHO;-23.15;-49.97;Jacarezinho;PR;"Coordenada bate com o nome; a UF do cadastro é que está errada";UF do cadastro SP, ponto em PR (12.5 km de SP)
+INMET convencional;83770;FAZENDA IPANEMA;-23.42;-47.58;Iperó;SP;Duas estações do INMET no mesmo ponto, compatível com o nome;"coordenada idêntica à da estação 83204; o nome é compatível com o lugar"
+INMET convencional;83791;PENHA;-22.82;-43.22;;fora do Brasil;Na divisa ou na costa (até 1 km): arredondamento;fora do contorno do Brasil (0.1 km)
+INMET convencional;83798;SANTA TERESA;-22.92;-43.18;Rio de Janeiro;RJ;Duas estações do INMET no mesmo ponto, compatível com o nome;"coordenada idêntica à da estação 83815; o nome é compatível com o lugar"
+INMET convencional;83815;LARANJEIRAS;-22.92;-43.18;Rio de Janeiro;RJ;Duas estações do INMET no mesmo ponto, compatível com o nome;"coordenada idêntica à da estação 83798; o nome é compatível com o lugar"
+INMET convencional;83843;SANTO AMARO;-23.38;-46.63;Mairiporã;SP;ERRO PROVÁVEL, sem decisão;"coordenada idêntica à de Mairiporã (83081), com altitude diferente; Santo Amaro é distrito da cidade de São Paulo"
+INMET convencional;83854;DIONISIO SERQUEIRA;-26.25;-53.62;Barracão;PR;Na divisa ou na costa (até 1 km): arredondamento;UF do cadastro SC, ponto em PR (0.8 km de SC)
+INMET convencional;83857;TREMEMBE;-22.97;-45.55;Tremembé;SP;"Coordenada bate com o nome; diferença é da lista da NOAA";a 203 km da coordenada da NOAA para o mesmo número
+INMET convencional;83867;RIO NEGRO;-26.1;-49.8;Rio Negro;PR;Na divisa ou na costa (até 1 km): arredondamento;UF do cadastro SC, ponto em PR (0.7 km de SC)
+INMET convencional;83948;TORRES;-29.350278;-49.716667;;fora do Brasil;Perto da divisa ou da costa (1 a 10 km);fora do contorno do Brasil (1.1 km)
+INMET convencional;83967;PORTO ALEGRE;-30.053611;-51.174722;Porto Alegre;RS;"Coordenada bate com o nome; diferença é da lista da NOAA";a 12 km da coordenada da NOAA para o mesmo número
+INMET convencional;83995;RIO GRANDE;-32.078809;-52.167725;Rio Grande;RS;"Coordenada bate com o nome; diferença é da lista da NOAA";a 11 km da coordenada da NOAA para o mesmo número
