@@ -1550,3 +1550,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **01/01, nº 569:** cópia permanente (Release) das telemétricas da ANA passa a esta conversa; só depois da auditoria sem problema. (Renumerado: era nº 568, commit 54ef962, repetido com o da conferência de localização.)
 - **01/01, nº 570:** pedido dele: baixar tudo o que falta para uma nova validação cruzada; primeiro os 4.195 postos da ANA nunca pedidos, depois das telemétricas.
 - **01/01, nº 571:** programa dos 4.195 postos da ANA pronto e revisado; não disparado (espera as telemétricas).
+- **01/01, nº 572:** onda 2 completa (40 de 40); onda 3 começou.
