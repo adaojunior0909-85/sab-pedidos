@@ -1548,3 +1548,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **01/01, nº 567:** telemétricas da ANA: pedido dele de refazer as partes com erro e auditar ao fim da baixa.
 - **01/01, nº 568:** conferência da localização de 29.979 estações (3.702 marcadas, a maioria sem erro provado); nada muda na rodada em andamento; Paratinga (83238) só na rodada nova, com a altitude (o item 1 proposto foi corrigido pela auditoria); Santo Amaro e ANA ficam; regras para o Cemaden e a A144 do GHCNh. Arquivos em `pesquisa/conferencia_localizacao_2026-12-31/`.
 - **01/01, nº 569:** cópia permanente (Release) das telemétricas da ANA passa a esta conversa; só depois da auditoria sem problema. (Renumerado: era nº 568, commit 54ef962, repetido com o da conferência de localização.)
+- **01/01, nº 570:** pedido dele: baixar tudo o que falta para uma nova validação cruzada; primeiro os 4.195 postos da ANA nunca pedidos, depois das telemétricas.
