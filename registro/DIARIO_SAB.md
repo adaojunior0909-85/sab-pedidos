@@ -1558,3 +1558,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **01/01, nº 577:** auditoria de dados duplicados depois de baixar tudo, antes da rodada nova.
 - **02/01, nº 578:** 3ª etapa da validação completa; 4.192 de 4.195 postos baixados, 3 refazendo.
 - **02/01, nº 579:** 4.195 postos baixados; telemétricas parte 7 com 65 estações por completar.
+- **02/01, nº 580:** reconferência dos 2.816 postos vazios, em 4 partes.
