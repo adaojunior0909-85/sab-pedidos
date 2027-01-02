@@ -82,7 +82,7 @@ def t_parada_por_consulta():
     with tempfile.TemporaryDirectory() as d:
         vistos = []
         B.baixa(list(range(100, 400)), d, lambda u: vistos.append(u))
-        assert len(vistos) <= B.MAXIMO_SEGUIDAS + B.SIMULTANEAS
+        assert len(vistos) <= B.MAXIMO_SEGUIDAS + B.SIMULTANEAS == 11
 
 
 def t_contas_para_o_log():
@@ -92,6 +92,51 @@ def t_contas_para_o_log():
         assert contas == {'sem_resposta': 2, 'com_erro': 2}      # período inteiro e o 1º bloco de cada
 
 
+def t_trava_das_falhas_em_paralelo():
+    with tempfile.TemporaryDirectory() as d:
+        n = [0]
+
+        def uma_em_dez(u):
+            n[0] += 1
+            return None if n[0] % 10 == 0 else COM
+        feitos, falta = B.baixa(list(range(1000, 2000)), d, uma_em_dez)
+        assert falta and n[0] < 200                       # mais de 5% de falhas: para cedo, sem insistir
+    with tempfile.TemporaryDirectory() as d:
+        n = [0]
+
+        def uma_em_cem(u):
+            n[0] += 1
+            return None if n[0] % 100 == 0 else COM
+        feitos, falta = B.baixa(list(range(1000, 1400)), d, uma_em_cem)
+        assert len(feitos) == 400 and falta == []         # falha rara (os blocos salvam): segue
+
+
+def t_confere_o_formato_antes():
+    assert B.confere([1, 2], lambda u: COM) is True
+    assert B.confere([1, 2], lambda u: '<html>manutencao</html>') is False
+    assert B.confere([1, 2], lambda u: None) is False
+    assert B.confere([1, 2], lambda u: '<DataTable xmlns="x"><diffgram/></DataTable>') is False   # formato mudou
+    inv = {int(x['codigo']): x for x in __import__('csv').DictReader(open(B.INVENTARIO, encoding='utf-8'))}
+    dois = B.mais_longos()
+    assert len(dois) == 2
+    for c in dois:   # "1800" no inventário é preenchimento; só posto da ANA com anos de verdade e não guardado
+        assert int(inv[c]['inicio']) >= 1961 and inv[c]['responsavel'] == 'ANA' and c not in B.guardadas()
+
+
+def t_retomada_comeca_depois_do_ultimo_feito():
+    ruins = {1100, 1300, 1500, 1700, 1900}   # espalhadas: a 1ª ida não para por elas
+
+    def falha_sempre(u):
+        return None if int(u.split('codEstacao=')[1].split('&')[0]) in ruins else COM
+    codigos = list(range(1000, 2400))
+    with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+        # 1ª ida parada no meio: só os primeiros 1000 foram pedidos
+        feitos, _ = B.baixa(codigos[:1000], a, falha_sempre)
+        assert len(feitos) == 995
+        feitos, falta = B.baixa(codigos, b, falha_sempre, anteriores=[a])
+        assert len(feitos) == 1395 and set(falta) == ruins   # as lacunas ficam para o fim e não travam o resto
+
+
 def t_marca_por_codigo():
     assert 3154011 in B.guardadas()
 
@@ -99,6 +144,7 @@ def t_marca_por_codigo():
 if __name__ == '__main__':
     for t in (t_lista, t_valida, t_um_posto_inteiro_e_em_blocos, t_baixa_retoma_e_para,
               t_erros_guardados_linha_cortada_sha_e_marca, t_parada_por_consulta, t_contas_para_o_log,
+              t_trava_das_falhas_em_paralelo, t_confere_o_formato_antes, t_retomada_comeca_depois_do_ultimo_feito,
               t_marca_por_codigo):
         t()
         print('ok', t.__name__)

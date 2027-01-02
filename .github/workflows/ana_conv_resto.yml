@@ -1,5 +1,5 @@
 # Baixa os postos convencionais da ANA que ficaram fora do filtro de 10 anos (nº 570, pesquisa/ana_conv_resto/baixar.py).
-# Dispara quando o PEDIDO.txt muda no validacoes-2, SÓ depois da baixa das telemétricas (no máximo 4 consultas à ANA).
+# Dispara quando o PEDIDO.txt muda no validacoes-2. 1 consulta por vez, junto das 4 das telemétricas (nº 576).
 # O repositório é público: os dados só sobem cifrados (AES-256, segredo SENHA_CAMADAS), por 90 dias.
 name: postos da ANA que faltavam (1961 a 2026)
 
@@ -13,7 +13,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: ana-tele-historico            # a mesma da baixa das telemétricas: nunca as duas juntas
+  group: ana-conv-resto                # nº 576: pode rodar junto das telemétricas, com 1 consulta por vez
   cancel-in-progress: false
 
 jobs:

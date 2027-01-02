@@ -92,6 +92,7 @@ passo e tudo mais no GitHub assim não precisa fazer nova busca, somente corrigi
 - **Inventário antigo** (`HidroInventario`): muitos códigos dão "Sem dados". Para estações ativas, use a lista acima.
 - **Ritmo:** 4 consultas ao mesmo tempo, no máximo; 40 sem resposta seguidas = serviço fora: parar e tentar na
   rodada seguinte (já está no código).
+  **[Nota de 01/01/2027, nº 576: exceção só para a ida dos 4.195 postos convencionais: 1 consulta por vez junto das 4 das telemétricas (5 no total), parando com 10 sem resposta seguidas ou mais de 5% de falhas.]**
 
 ## 4. Depois de trocar um arquivo de fonte: apagar o cache certo
 

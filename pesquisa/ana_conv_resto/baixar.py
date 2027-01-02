@@ -28,14 +28,25 @@ INVENTARIO = os.path.join(AQUI, '..', 'dados', 'd17', 'inventario.csv')
 REDE = os.path.join(AQUI, '..', 'resultados_d39', 'rede_guardada_20261222T105857Z.json')
 API = 'https://telemetriaws1.ana.gov.br/ServiceANA.asmx'
 BLOCOS = [(a, min(a + 9, 2026)) for a in range(1961, 2027, 10)]   # 1961 a 2026 (nº 570)
-SIMULTANEAS = 4                      # FONTES_E_DOWNLOADS §3
-MAXIMO_SEGUIDAS = 40                 # §3: 40 sem resposta seguidas = serviço fora: parar
+SIMULTANEAS = 1                      # nº 576: roda junto das telemétricas (4), 5 no total
+MAXIMO_SEGUIDAS = 10                 # em paralelo, para bem antes dos 40 do §3
+TETO_FALHAS = 0.05                   # nº 576: mais de 5% de consultas sem resposta ou com erro (mínimo de 5): parar
 PRAZO_MIN = 300
 
 
 def lista(arquivo=INVENTARIO):
     with open(arquivo, encoding='utf-8') as f:
         return sorted(int(x['codigo']) for x in csv.DictReader(f) if x['candidato'] == 'False')
+
+
+def mais_longos(arquivo=INVENTARIO, n=2):
+    """Os n postos da ANA na lista, não guardados, com mais anos a partir de 1961 ("1800" no inventário é preenchimento)."""
+    fora = guardadas()
+    with open(arquivo, encoding='utf-8') as f:
+        anos = [(int(x['fim']) - int(x['inicio']), int(x['codigo'])) for x in csv.DictReader(f)
+                if x['candidato'] == 'False' and x['responsavel'] == 'ANA' and x['inicio'].isdigit() and x['fim'].isdigit()
+                and int(x['inicio']) >= 1961 and int(x['codigo']) not in fora]
+    return [c for _, c in sorted(anos, reverse=True)[:n]]
 
 
 def valida(s):
@@ -87,6 +98,11 @@ def um_posto(cod, pede=pede):
     return out
 
 
+def confere(codigos, pede=pede):
+    """2 consultas reais antes da baixa (nº 576): pelo menos um posto tem de vir com registros no formato esperado."""
+    return any('<SerieHistorica' in s for c in codigos for s in (um_posto(c, pede) or []))
+
+
 def _sha(caminho):
     with open(caminho, 'rb') as f:
         return hashlib.sha256(f.read()).hexdigest()
@@ -117,9 +133,11 @@ def baixa(codigos, pasta, pede=pede, anteriores=None, guardadas=frozenset(), con
     os.makedirs(os.path.join(pasta, 'postos'), exist_ok=True)
     feitos = ja_feitos(anteriores, pasta)
     trava, seguidas, fim = threading.Lock(), [0], time.monotonic() + PRAZO_MIN * 60
+    total, ruins = [0], [0]
 
     def parar():
-        return seguidas[0] >= MAXIMO_SEGUIDAS or time.monotonic() > fim
+        muitas = ruins[0] >= 5 and ruins[0] > TETO_FALHAS * total[0]
+        return seguidas[0] >= MAXIMO_SEGUIDAS or muitas or time.monotonic() > fim
 
     with open(os.path.join(pasta, 'manifesto.jsonl'), 'w', encoding='utf-8') as manifesto, \
             open(os.path.join(pasta, 'erros.txt'), 'w', encoding='utf-8') as erros:
@@ -130,7 +148,7 @@ def baixa(codigos, pasta, pede=pede, anteriores=None, guardadas=frozenset(), con
             anota(linha)
 
         def consulta(url):
-            """Conta por consulta (§3: 40 seguidas sem resposta = serviço fora) e guarda o texto do que não valeu."""
+            """Conta por consulta (parar(), nº 576) e guarda o texto do que não valeu."""
             if parar():
                 return None
             s = pede(url)
@@ -140,6 +158,8 @@ def baixa(codigos, pasta, pede=pede, anteriores=None, guardadas=frozenset(), con
                     chave = 'sem_resposta' if s is None else 'com_erro'
                     contas[chave] = contas.get(chave, 0) + 1
                 seguidas[0] = 0 if boa else seguidas[0] + 1
+                total[0] += 1
+                ruins[0] += not boa
                 if not boa and s is not None:
                     erros.write(f'{url}\n{s[:400]}\n')          # vai só dentro do pacote cifrado
             return s
@@ -164,7 +184,8 @@ def baixa(codigos, pasta, pede=pede, anteriores=None, guardadas=frozenset(), con
                     print(f'{len(feitos)} de {len(codigos)} postos | com dados: {sum(v["com_dados"] for v in feitos.values())}',
                           flush=True)
         with concurrent.futures.ThreadPoolExecutor(SIMULTANEAS) as pool:
-            list(pool.map(faz, [c for c in codigos if c not in feitos]))
+            ultimo = max(feitos, default=0)          # retomada: primeiro o que vem depois; as lacunas por último
+            list(pool.map(faz, sorted((c for c in codigos if c not in feitos), key=lambda c: (c < ultimo, c))))
     return feitos, [c for c in codigos if c not in feitos]
 
 
@@ -174,6 +195,9 @@ def main(pasta, pasta_anteriores=None):
         raise SystemExit(f'lista diferente da conferida: {len(codigos)} (esperava 4195)')
     antes = sorted(glob.glob(os.path.join(pasta_anteriores, '*'))) if pasta_anteriores else []
     contas = {}
+    if not confere(mais_longos()):
+        raise SystemExit('as 2 consultas de conferência não vieram no formato esperado; nada foi baixado')
+    print('formato conferido antes da baixa', flush=True)
     feitos, falta = baixa(codigos, pasta, anteriores=antes, guardadas=guardadas(), contas=contas)
     print(f'postos feitos: {len(feitos)} de {len(codigos)}; com dados: {sum(v["com_dados"] for v in feitos.values())}; '
           f'por fazer: {len(falta)}')
