@@ -1555,3 +1555,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **01/01, nº 574:** programa da auditoria das telemétricas pronto (não disparado).
 - **01/01, nº 575:** os 4.195 postos da ANA começam logo após a 8ª parte das telemétricas, antes do reparo.
 - **01/01, nº 576:** 4.195 postos da ANA baixam já, 1 consulta por vez, junto das telemétricas; substitui o nº 575.
+- **01/01, nº 577:** auditoria de dados duplicados depois de baixar tudo, antes da rodada nova.
