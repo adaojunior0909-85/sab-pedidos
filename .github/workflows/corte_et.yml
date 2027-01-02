@@ -1,0 +1,54 @@
+# [02/01/2027, nº 589] Mede quanto a evapotranspiração real foi cortada na de referência no SAB_V1, 1961 a 2025. Earth Engine
+# SÓ LEITURA. Dispara só quando o PEDIDO.txt muda no validacoes-2, uma vez, depois da validação cruzada.
+name: corte da evapotranspiração real
+on:
+  push:
+    branches: [validacoes-2]
+    paths: ['pesquisa/corte_et/PEDIDO.txt']
+permissions:
+  contents: read
+concurrency:
+  group: corte-et
+  cancel-in-progress: false
+jobs:
+  le:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 1                     # um pedido por vez no Earth Engine: o motor diário usa o mesmo projeto
+      matrix:
+        anos: ['1961 1980', '1981 2000', '2001 2025']
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements.txt pandas==2.3.3 numpy==2.3.5
+      - run: python3 -B pesquisa/corte_et/teste_medir.py
+      - env:
+          EE_CREDENCIAL: ${{ secrets.EE_CREDENCIAL }}
+        run: |
+          if [ -z "$EE_CREDENCIAL" ]; then echo "Falta o segredo EE_CREDENCIAL"; exit 1; fi
+          mkdir -p ~/.config/earthengine
+          printf '%s' "$EE_CREDENCIAL" > ~/.config/earthengine/credentials
+      - run: |
+          set -- ${{ matrix.anos }}
+          mkdir -p saida && python3 -u -B pesquisa/corte_et/medir.py le "$1" "$2" "saida/somas_$1_$2.csv"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'corte-et-${{ strategy.job-index }}', path: saida, if-no-files-found: warn, overwrite: true}
+  junta:
+    needs: le
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install pandas==2.3.3 numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'corte-et-*', path: partes}
+      - run: python3 -B pesquisa/corte_et/medir.py junta partes saida
+      - uses: actions/upload-artifact@v4
+        with: {name: quadro-corte-et, path: saida, overwrite: true}

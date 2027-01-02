@@ -796,3 +796,23 @@ Na montagem do mês, o pixel fora da máscara do Brasil do D39 fica vazio nas 16
 6. **Código:** `montagem_v2.py` e `juntar_tudo_v2.py`; testes em `teste_montagem_v2.py`, `teste_juntar_tudo_v2.py`, `teste_agua_solo_v2.py` e `teste_gravar_v2_ee.py`. Nenhum módulo da conta muda (`conta_sha` igual). Só dados inventados.
 
 Nada aqui é o "pode gravar" do V2.
+
+## Nota datada de 02/01/2027 (nº 589): medir o corte da evapotranspiração real antes de decidir o limite (E-1)
+**Autorização do responsável:** resposta dele no cartão de 02/01/2027, 11:10:55 UTC (08h10 de Brasília), "Medir quanto a evapotranspiração real foi cortada antes de decidir o limite?": "Medir e depois decidir" (texto da opção: "Uma leitura só no Earth Engine, sem gravar nada, depois da validação cruzada. Você decide com o número em mm.").
+
+**Por que:** o histórico do SAB_V1 foi gravado já cortado na de referência do BR-DWGD (motor mestre V1.0, l.221). Por isso o "0 pixels-dia acima" do D1 não mostra o tamanho do corte, e a dedução do nº 463 ("o efeito deve ser pequeno") não se sustenta nessa prova. A FAO-56 admite valores acima da de referência (coeficiente da cultura acima de 1). O V2 lê o SAB_V1, então herda esse primeiro corte.
+
+**Regra, escrita antes de ler (regra 5):**
+1. Todos os pixels e dias de 1961 a 2025, na grade do SAB, só leitura. Entram os pixels-dia com as três bandas.
+2. Sem corte: a evapotranspiração total do ERA5-Land diário (`total_evaporation_sum`), com o sinal trocado, em mm, mínimo 0 e interpolação bilinear, como no motor. Referência: a gravada no SAB_V1. Com corte: o menor dos dois.
+3. Saem, por região e Brasil, em 1961–1980, 1981–2000, 2001–2025 e 1961–2025: a fração de pixels-dia cortados (diferença acima de 0,01 mm, o passo do SAB_V2; diferença menor não conta como corte), o valor com e sem corte e a diferença em mm/ano e em %. Média por pixel-dia, sem peso de área, vezes 365,25.
+4. Só leitura: a fração e os mm acima de 1,2 vez a de referência (o alto da faixa de 15 a 20% que a FAO-56 dá para culturas altas).
+5. Conferência: o corte refeito tem de reproduzir o valor gravado, com diferença média em módulo de até 0,05 mm/dia em cada região e ano. Se não reproduzir, o quadro não serve para decidir antes de explicar.
+6. Nenhuma régua decide: o responsável decide pelo quadro (D35). O quadro não diz qual valor é o verdadeiro; para isso há o GLEAM (modelo, `pesquisa/resultados_d37/T5.md`) e o balanço das bacias (`pesquisa/resultados_d14/`), já vistos.
+7. Uma ida só, depois de a validação cruzada terminar e fora da janela do motor (22h50 a 01h00 de Brasília). Falha de rede ou de máquina: a regra 0d (corrigir e repetir uma vez).
+
+**Já visto (regra 5):** D1, D14, T5 e a parte B dos métodos de 2026; e a K17 P2 de 03/12/2026 (`rotinas/resultados/k17/2026-12-03/`): o ERA5-Land de hoje não é idêntico ao da gravação; diferença média de 0,010 a 0,019 mm/dia em 8 dias. A tolerância de 0,05 não muda. Diferença de poucos mm/ano no quadro pode ser essa revisão. O tamanho do corte não foi visto.
+
+**Código:** `pesquisa/corte_et/medir.py`, com `teste_medir.py` (só dados inventados) e `.github/workflows/corte_et.yml`.
+
+**Não muda:** a E-1 (nº 415 e 463) vale até ele decidir. Nada aqui é o "pode gravar" do V2.
