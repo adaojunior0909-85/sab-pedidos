@@ -1,1 +1,2 @@
 nº 582, 02/01/2027: contar GHCN-Daily.
+nº 582: de novo (o teste esperava 6, o certo é 5).

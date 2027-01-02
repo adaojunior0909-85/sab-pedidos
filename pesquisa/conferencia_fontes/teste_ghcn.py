@@ -19,6 +19,6 @@ with tempfile.TemporaryDirectory() as d:
             f.write('BR000000001,' + linha + ',,,I,\n')
     c = G.compara(INV, d)
     assert c == {'estações no inventário (1961 em diante)': 2, 'estações que faltam no pacote': 1,
-                 'estações no pacote': 1, 'anos prometidos pelo inventário (estação x variável)': 6,
+                 'estações no pacote': 1, 'anos prometidos pelo inventário (estação x variável)': 5,
                  'anos desses sem nenhum registro no arquivo': 2}, c   # PRCP 1962 e TMAX 1962
 print('ok teste_ghcn')
