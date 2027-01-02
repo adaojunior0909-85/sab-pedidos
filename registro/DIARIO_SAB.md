@@ -1581,3 +1581,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **02/01, nº 588:** telemétricas com 6 estações sem resposta em algum ano, auditoria disparada; 40 postos recuperados nos 6.244; ele escolheu medir o corte da evapotranspiração real antes de decidir.
 - **02/01, nº 589:** regra e código da medição do corte da evapotranspiração real; só dados inventados; dispara depois da validação cruzada.
 - **02/01, nº 590:** auditoria das telemétricas: 0 defeitos; 6 estações sem resposta em um ano cada; Release esperando a escolha dele.
+- **02/01, nº 591:** por escolha dele, nova tentativa das 6 telemétricas incompletas; depois, auditoria e cópia permanente com a lista anotada.
