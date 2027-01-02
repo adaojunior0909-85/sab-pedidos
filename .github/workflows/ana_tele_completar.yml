@@ -1,0 +1,36 @@
+# Pede em pedaços menores os 5 anos que a ANA não respondeu (pesquisa/ana_tele_historico/completar.py). Uma consulta por vez.
+# Dispara quando o PEDIDO_COMPLETAR.txt muda no claude/telemetricas-ana. A saída só sobe cifrada.
+name: completar as telemétricas da ANA
+on:
+  push:
+    branches: [claude/telemetricas-ana]
+    paths: ['pesquisa/ana_tele_historico/PEDIDO_COMPLETAR.txt']
+permissions:
+  contents: read
+concurrency:
+  group: ana-tele-historico
+  cancel-in-progress: false
+jobs:
+  completa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: python3 -B pesquisa/ana_tele_historico/teste_completar.py
+      - run: timeout 220m python3 -u -B pesquisa/ana_tele_historico/completar.py "$RUNNER_TEMP/tele"
+      - name: Cifrar
+        if: always()
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        shell: bash
+        run: |
+          set -o pipefail
+          if [ "${#SENHA_CAMADAS}" -lt 24 ]; then echo "falta a senha"; exit 1; fi
+          [ -d "$RUNNER_TEMP/tele" ] || exit 0
+          tar -cf - -C "$RUNNER_TEMP/tele" . | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:SENHA_CAMADAS -out "$RUNNER_TEMP/tele.tar.enc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ana-tele-complemento, path: '${{ runner.temp }}/tele.tar.enc', retention-days: 90, compression-level: 0, if-no-files-found: warn}
