@@ -1,0 +1,90 @@
+# Consulta de novo, sem datas, os postos que vieram vazios na baixa principal (d17, Release pacotes-2026-12-07) (nº 581).
+# 1 consulta por vez, 8 partes uma depois da outra; espera a reconferência dos 4.195 terminar. O repositório é público: os dados só sobem cifrados, por 90 dias.
+name: reconferir vazios da baixa principal da ANA
+
+on:
+  push:
+    branches: [validacoes-2]
+    paths: ['pesquisa/ana_conv_resto/PEDIDO_RECONFERIR_D17.txt']
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ana-conv-resto
+  cancel-in-progress: false
+
+jobs:
+  parte:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - name: Testes sintéticos
+        run: |
+          python3 -B pesquisa/ana_conv_resto/teste_baixar.py
+          python3 -B pesquisa/ana_conv_resto/teste_reconferir.py
+      - name: Conferir a senha, antes de consultar
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        run: |
+          if [ "${#SENHA_CAMADAS}" -lt 24 ]; then echo "O segredo SENHA_CAMADAS falta ou tem menos de 24 letras; a ida não começa"; exit 1; fi
+      - name: Lista dos vazios da baixa principal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -o pipefail
+          gh release download pacotes-2026-12-07 --repo "$GITHUB_REPOSITORY" --pattern 'd17_*.tar.gz' --dir "$RUNNER_TEMP/d17"
+          tar -xzf "$RUNNER_TEMP"/d17/d17_*.tar.gz -O d17/sem_dados.txt > "$RUNNER_TEMP/sem_dados.txt"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ana-conv-reconf-d17-p${{ matrix.parte }}-t*
+          path: ${{ runner.temp }}/cifrado
+          merge-multiple: false
+      - name: Abrir os pacotes
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        shell: bash
+        run: |
+          set -o pipefail
+          shopt -s nullglob
+          abre() {   # $1 = pasta com os cifrados, $2 = onde abrir, $3 = nome do arquivo
+            mkdir -p "$2"
+            for f in "$1"/*/"$3" "$1"/"$3"; do
+              [ -f "$f" ] || continue
+              d="$2/$(basename "$(dirname "$f")")"
+              mkdir -p "$d"
+              openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:SENHA_CAMADAS -in "$f" | tar -xf - -C "$d"
+            done
+          }
+          abre "$RUNNER_TEMP/cifrado" "$RUNNER_TEMP/anteriores" reconf.tar.enc
+      - name: Consultar de novo
+        env: {PYTHONUNBUFFERED: '1'}
+        run: timeout 325m python3 -B pesquisa/ana_conv_resto/reconferir.py "$RUNNER_TEMP/novo" "$RUNNER_TEMP/sem_dados.txt" "$RUNNER_TEMP/anteriores" ${{ matrix.parte }} 8
+      - name: Cifrar o que veio
+        if: always()
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        shell: bash
+        run: |
+          [ -d "$RUNNER_TEMP/novo" ] || exit 0
+          mkdir -p "$RUNNER_TEMP/saida"
+          tar -cf - -C "$RUNNER_TEMP/novo" . | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:SENHA_CAMADAS -out "$RUNNER_TEMP/saida/reconf.tar.enc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ana-conv-reconf-d17-p${{ matrix.parte }}-t${{ github.run_attempt }}
+          path: ${{ runner.temp }}/saida/reconf.tar.enc
+          retention-days: 90
+          compression-level: 0
+          if-no-files-found: warn

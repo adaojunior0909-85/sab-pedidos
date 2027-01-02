@@ -48,6 +48,17 @@ def t_sem_resposta_conta_a_parte():
         assert c['sem resposta'] == 1 and c['continuam sem dados'] == 1
 
 
-for t in (t_vazios_e_partes, t_sem_datas_e_contagem, t_sem_resposta_conta_a_parte):
+def t_lista_da_baixa_principal():
+    with tempfile.TemporaryDirectory() as d:
+        arq = os.path.join(d, 'sem_dados.txt')
+        open(arq, 'w').write('30\n10 20\n10\n')
+        assert R.da_lista(arq) == [10, 20, 30]
+        assert R.escolhe(arq) == ([10, 20, 30], 6244)
+        os.mkdir(os.path.join(d, 'conv'))
+        B.baixa([7], os.path.join(d, 'conv', 'a'), lambda u: VAZIO)
+        assert R.escolhe(os.path.join(d, 'conv')) == ([7], 2816)
+
+
+for t in (t_lista_da_baixa_principal, t_vazios_e_partes, t_sem_datas_e_contagem, t_sem_resposta_conta_a_parte):
     t()
     print('ok', t.__name__)

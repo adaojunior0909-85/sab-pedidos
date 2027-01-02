@@ -27,6 +27,18 @@ def vazios(pastas):
     return sorted(c for c, tem in com.items() if not tem)
 
 
+def da_lista(arquivo):
+    with open(arquivo, encoding='utf-8') as f:
+        return sorted({int(x) for x in f.read().split()})
+
+
+def escolhe(origem):
+    """(códigos vazios, quantos devem ser): um sem_dados.txt da baixa principal (nº 581) ou a pasta da ida dos 4.195."""
+    if os.path.isfile(origem):
+        return da_lista(origem), 6244
+    return vazios(sorted(glob.glob(os.path.join(origem, '*')))), 2816
+
+
 def parte(codigos, p, n):
     return codigos[p::n]
 
@@ -52,9 +64,9 @@ def reconfere(codigos, pasta, pede=B.pede, anteriores=None):
 
 
 def main(pasta, pasta_conv, pasta_anteriores, p, n):
-    todos = vazios(sorted(glob.glob(os.path.join(pasta_conv, '*'))))
-    if len(todos) != 2816:
-        raise SystemExit(f'vazios diferentes do conferido: {len(todos)} (esperava 2816)')
+    todos, esperados = escolhe(pasta_conv)
+    if len(todos) != esperados:
+        raise SystemExit(f'vazios diferentes do conferido: {len(todos)} (esperava {esperados})')
     if not B.confere(B.mais_longos(), sem_datas(B.pede)):
         raise SystemExit('a consulta sem datas não veio no formato esperado; nada foi consultado')
     antes = sorted(glob.glob(os.path.join(pasta_anteriores, '*')))
