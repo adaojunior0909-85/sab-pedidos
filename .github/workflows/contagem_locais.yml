@@ -1,0 +1,38 @@
+# Locais de 1 km que as baixas novas da ANA acrescentam (pesquisa/contagem_locais/contar.py). Não consulta a ANA. Só contagens no LOG.
+name: contagem dos locais com os postos novos
+on:
+  push:
+    branches: [validacoes-2]
+    paths: ['pesquisa/contagem_locais/PEDIDO.txt']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  conta:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: python3 -B pesquisa/contagem_locais/teste_contar.py
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'ana-tele-historico-p*', path: '${{ runner.temp }}/c/tele', run-id: '53011784378', github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'ana-conv-resto-t*', path: '${{ runner.temp }}/c/conv', run-id: '53227160236', github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'ana-conv-reconf-d17-p*', path: '${{ runner.temp }}/c/reconf', run-id: '53267294500', github-token: '${{ github.token }}'}
+      - name: Abrir (só dentro desta máquina; das telemétricas, só os manifestos)
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        shell: bash
+        run: |
+          set -o pipefail
+          for f in "$RUNNER_TEMP"/c/*/*/*.tar.enc; do
+            k=$(basename "$(dirname "$(dirname "$f")")"); d="$RUNNER_TEMP/a/$k-$(basename "$(dirname "$f")")"; mkdir -p "$d"
+            so=(); [ "$k" = tele ] && so=(--wildcards '*.jsonl')
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:SENHA_CAMADAS -in "$f" | tar -xf - -C "$d" "${so[@]}"
+            rm "$f"
+          done
+      - run: python3 -B pesquisa/contagem_locais/contar.py "$RUNNER_TEMP/a"

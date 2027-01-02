@@ -1586,3 +1586,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **02/01, nº 593:** validação cruzada terminada (305 de 305, resultados fechados); medição do corte da evapotranspiração real disparada; 5 anos das telemétricas pedidos em pedaços menores. Corrigida no nº 592 a frase sobre as notas da Release.
 - **02/01, nº 594:** pedido dele: testar se os buracos das telemétricas se recuperam pedindo mês a mês; amostra primeiro, regra escrita antes.
 - **02/01, nº 595:** contagem do INMET convencional (626 de 626 arquivos) e do Cemaden (5.799 de 5.803 estações): os vazios são das fontes, não da baixa.
+- **02/01:** pedido dele: atualizar a comparação de estações com o BR-DWGD; `pesquisa/contagem_locais/` conta os locais que as baixas novas da ANA acrescentam (só contagens).
