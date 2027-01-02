@@ -83,84 +83,15 @@ Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro)
   baixa com `curl -L "https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t"`.
 - ZIPs anuais das automáticas (2000–2026) e "BDMEP.zip" na mesma pasta (ids pelo conector do Drive).
 
-## Protocolos (pesquisa/PROTOCOLO_D*.md) e situação em 30/11/2026, 20h40 (Brasília)
-- **Decididos:**
-  - D5/D6 (V1.8 revista: precipitação por região, radiação N × 0,941, vento NE × 0,825, ETo refeita).
-  - D9/D9-B (escoamento superficial E3: nunca acima da precipitação).
-  - D11 (subsuperficial R2 + escada contínua no semiárido).
-  - D12 (escoamento treinado com a vazão de 897 bacias: **fica o M0**). O M2 sobe o KGE mediano de 0,44 para 0,74 no
-    Brasil, mas piora a Amazônia e o Nordeste atlântico; a regra não aceita piorar uma região. As tabelas viram aviso
-    por região e período (`pesquisa/resultados_d12/`). **[Nota de 13/12/2026: substituída pelo que está nas seções A2 e A3 do `registro/SAB_V2_DECISOES.md`; o texto acima fica como histórico.]**
-  - D13 etapa A (umidade do solo: correção obrigatória).
-  - D14 (evapotranspiração real × balanço das bacias: **fica o T0**). O T2 baixa o |viés| anual de 8,4% para 4,4%
-    (V1), mas não cai os 5 pontos em V1, V2, V3 e V5 (`pesquisa/resultados_d14/`). **[Nota de 13/12/2026: substituída pelo que está nas seções A2 e A3 do `registro/SAB_V2_DECISOES.md`; o texto acima fica como histórico.]**
-  - D15 (nível 2026 fica; previsão das temperaturas do solo e de superfície segue para a fase 2).
-  - D16 (vento fica no piloto com aviso; PR #17 juntado).
-  - D17 (extremos: fica o X1 com aviso). **[Nota de 13/12/2026: substituída pelo que está nas seções A2 e A3 do `registro/SAB_V2_DECISOES.md`; o texto acima fica como histórico.]**
-  - D19 (RONI fica).
-  - D20 (janela do dia fica como hoje).
-  - D21 (fusão com pluviômetros: fica o F0, sem fusão). **[Nota de 13/12/2026: substituída pelo que está nas seções A2 e A3 do `registro/SAB_V2_DECISOES.md`; o texto acima fica como histórico.]**
-  - D22 etapa A (balanço hídrico das bacias): o resíduo mediano no Brasil é de 40 mm/ano (+3% da precipitação). O
-    Norte fica com 212 mm (+11%) e o Sul com 12 mm (+1%) (`pesquisa/resultados_d22/ETAPA_A.md`). B1 e B2 vêm depois.
-  - D23 (SAB × 626 estações do INMET, diário e mensal: tabelas prontas em `pesquisa/resultados_d23/`). Ressalva:
-    1961–2025 não é independente (o BR-DWGD usa essas estações); separar 2026.
-- **D13 etapa B (concluída):** nenhum método cumpriu tudo; o caso foi ao responsável, que autorizou a segunda chance.
-- **Segunda chance em dados nunca vistos (D24, `pesquisa/PROTOCOLO_D24_SEGUNDA_CHANCE.md`, autorizada em 30/11):**
-  - rodando: `d12_d14_v4` (M2 e T2 contra a vazão da ANA 2019–2025) e `d13_v4` (U0T, UF e U1 contra o SMAP L3 2026);
-  - a escrever, nesta ordem, com o teste sintético antes: D17 X2c e D21 F1/F2 (estações automáticas do INMET
-    2000–2026, ZIPs no Drive) e D23 emenda 1 (outras bases). O disparo de cada um já está autorizado.
-  - Os resultados saem sozinhos em `pesquisa/resultados_*/V4.md` e no `registro/RESUMO_RESULTADOS.md`.
-- **Ordem de serviço (01/12):** `registro/ORDEM_DE_SERVICO.md`: os testes a escrever de uma vez (D25 teste final
-  integrado, D17 X2c, D21 F1/F2, D23 emenda 1, D22 B1/B2, estatísticas), já autorizados. Rodando: `d12_opcoes`
-  (exploratório) e `agua` (de novo).
-- **Testes de 01/12 (todos só leitura, rodando na fila; resultados saem sozinhos):**
-  - D22 etapa B (concluído): fica o B0; fechar o balanço piora o escoamento contra os rios.
-  - D23 emenda 1, SAB × 6 bases (`so=d23b_extrair,d23b_analise` → `pesquisa/resultados_d23/BASES.md`).
-  - D25 nas estações, V1.7 × V1.8 × V1.8 suave (`resultados_d25/ESTACOES.md`).
-  - D26, degraus nas divisas entre regiões (`resultados_d26/BORDAS.md`).
-  - D27, cascata pela influência (`resultados_d27/CASCATA.md`).
-  - D28, degraus no tempo (`resultados_d28/TEMPO.md`). Parte A (só as tabelas): a precipitação da V1.8 salta até
-    26% na virada do mês (Centro-Oeste, junho → julho); a interpolação que preserva a média do mês resolve (≤ 1,5% por
-    dia, média exata). A transição suave no espaço é o D26.
-  - D12, opções exploratórias (`resultados_d12/OPCOES.md`).
-  - D29, incerteza das decisões (IC 95% por bootstrap, Holm, limite ±50%; `resultados_d29/INCERTEZA.md`) e D30, fator
-    contínuo × por região com validação cruzada por blocos (`resultados_d30/CONTINUO.md`).
-  - D34, cascata (uma variável por vez, asset de simulação `SAB_SIM/E0..E5`, só 2026; autorizado em 01/12):
-    `pesquisa/PROTOCOLO_D34_CASCATA.md`; vereditos em `pesquisa/resultados_cascata/VEREDITOS.md`.
-  - Vigia dos agendamentos (`rotinas/conferencia/vigia_agendamentos.py`): se o GitHub pular o horário do painel ou da
-    capa, a fila e o encadear disparam à mão.
-  - D31 (Sul), D32 (Sul × telemétricas da ANA: a V1.8 se confirma), D33 (veto do Parnaíba não se sustenta), D24 A/B
-    (D17 X2c a 1 ponto; D21 F2 barrado pela detecção, melhora muito no Sul/Sudeste), D36 (fator por clima/pixel) e a
-    cascata do histórico: resultados e decisões pendentes no topo do `registro/CONTINUAR_AQUI.md`.
-  - **Desde 01/12 o responsável decide pelo quadro de evidências (D35), não por réguas de passar ou não passar.**
-- **Pendentes (atualizado em 06/12/2026):** a lista antiga de 30/11 foi cumprida ou superada (V1.8 gravada em 04/12;
-  D23 emenda 1, D24, D22 B e "chuva" → "precipitação" feitos). O que falta está em `registro/FALTA_SAB_V2.md` (SAB_V2) e
-  no topo de `registro/CONTINUAR_AQUI.md` (V1.8 diária, V1.9, motor, painel 2026.12.6, D8, D15, D18). **[Nota de 15/12/2026: o estado de hoje está no `.claude/hooks/estado_sab.py` (estado gerado por programa) e no topo do `registro/SAB_V2_DECISOES.md`; a lista acima fica como histórico.]**
+## Protocolos (pesquisa/PROTOCOLO_D*.md)
+**O responsável decide pelo quadro de evidências (D35), não por réguas de passar ou não passar (desde 01/12/2026).** O que está decidido e pendente hoje:
+`.claude/hooks/estado_sab.py` e topo do `registro/SAB_V2_DECISOES.md`; cada regra no seu `pesquisa/PROTOCOLO_D*.md`, resultados em `pesquisa/resultados_*`.
+Lista antiga por protocolo (30/11 a 06/12/2026), na íntegra: `registro/CLAUDE_MD_HISTORICO.md`, "Seção Protocolos" (histórico, não é o estado de hoje).
 
 ## Página de pedido: capa com mapas (aprovada pelo responsável em 30/11/2026)
-- Modelo: `entrega/base_07/automacao_email/apps_script/Formulario_modelo.html`. A `_previa` é uma cópia igual.
-- Gerar: `python3 montar_pagina_pedido.py` → `Formulario.html` (~280 KB, para colar no Apps Script).
-- Testes: `teste_codigo_gs.js`, `teste_formulario_gs.js`, `teste_pagina_gs.js`, `teste_acessos_gs.js` (node) e
-  `teste_capa.py`. O `teste_capa.py` faz a auditoria da capa (Playwright, 214 conferências): cores × legenda, título
-  parado, unidades, datas e a tabela da caixa "Agora" × `resumo.json`.
-- Desenho da capa:
-  - em cima, título, subtítulo (uma linha no computador) e números; embaixo, o mapa à esquerda e, à direita, as duas
-    portas e a tabela "Agora";
-  - períodos Normal 1961–2025 / Últimos 30 dias / Próximos dias; nos dois últimos, valor e diferença do normal lado
-    a lado;
-  - legendas em faixas de três famílias de cor (`pesquisa/capa_faixas.py`, a única definição das faixas).
-- Mapas do normal (0,1°, 1961–2025): `pesquisa/capa_mapa.py` (fila `so=capa_mapa`; guarda
-  `pesquisa/dados/capa_mapa_medias.npz`; `CAPA_SO_DESENHAR=1` redesenha sem o Earth Engine). Vão embutidos na página.
-- Anomalia atual: `pesquisa/capa_anomalia.py`, com as regras e as emendas 1 a 5b no cabeçalho, fixadas antes de rodar.
-  - Roda todo dia às 17h37 pela `rotina_capa.yml` (main; faz checkout do validacoes-2 e sobe os arquivos em
-    `pesquisa/dados/capa_anomalia/`).
-  - A página lê `resumo.json` e os PNG direto do raw.githubusercontent, então se atualiza sozinha, sem colar de novo.
-  - Compara com o normal 1961–2025 e com os El Niño fortes do passado (RONI ≥ +1,5 no mês central, pela
-    `sp.serie_roni()`).
-- Checagens da anomalia (`pesquisa/resultados_capa/`):
-  - `CHECAGEM_GRADE.md`: cada base contra o próprio histórico; a anomalia é real e a troca de fonte não distorce;
-  - `CHECAGEM_ANA.md`: estações telemétricas;
-  - `FONTES_SUL.md`: INMET, Emater, MetSul e Climatempo confirmam a estiagem no sul do RS em out–nov/2026.
+Modelo: `entrega/base_07/automacao_email/apps_script/Formulario_modelo.html`; `python3 montar_pagina_pedido.py` gera o `Formulario.html` para colar no Apps
+Script; testes na mesma pasta (`teste_*_gs.js` e `teste_capa.py`). Mapas: `pesquisa/capa_mapa.py` (normal) e `capa_anomalia.py` (atual; este roda todo dia, 17h37, `rotina_capa.yml`).
+Desenho, períodos, regras da anomalia e checagens, na íntegra: `registro/CLAUDE_MD_HISTORICO.md`, "Seção Página de pedido".
 
 ## O que está no ar (o responsável implanta colando no Apps Script)
 - Página de pedido: `Codigo.gs` 2026.12.24, colado pelo responsável em 24/12/2026 (nomes das variáveis pelo dicionário do SAB; os antigos continuam aceitos).
@@ -175,7 +106,8 @@ Antes de qualquer alteração autorizada (código, fila, Earth Engine, registro)
 
 ## Automação (roda sozinha no GitHub, sem conversa do Claude)
 - `rotina_encadear.yml` (a cada 3 h): atualiza `registro/PAINEL_FILA.md` (estado de cada cadeia e última linha do
-  LOG; **leia este painel primeiro**). Também dispara as análises seguintes de `rotinas/conferencia/encadeamento.json`
+  LOG). O painel pode estar atrasado: o estado de uma tarefa se afirma pelo `.claude/hooks/estado_sab.py` ou pelo fila_estado e o
+  LOG conferidos na hora, nunca só pelo painel (regra 12). Também dispara as análises seguintes de `rotinas/conferencia/encadeamento.json`
   quando as anteriores terminam, mas **só as que têm `"autorizado"` com a data do "pode" do responsável** (regra 0).
   Sem isso, o painel mostra "esperando autorização" e nada é disparado.
 - `rotina_capa.yml` (17h37), `rotina_previsao.yml` (16h13), `rotina_gravacao.yml` (segunda), `rotina_roni.yml` (dia 11),
@@ -188,6 +120,7 @@ Uma conversa nova **não herda** os agendamentos. Com autorização do responsá
 mais necessária: a `rotina_encadear.yml` faz isso no GitHub.
 
 ## Skills
-Não há skill própria do SAB para instalar: as que foram usadas (design de páginas, gráficos) já vêm no Claude.
+Existe a skill "sab", para o chat normal (fora do Claude Code): ela faz lá o papel dos ganchos e do decisor-sab. Em conflito, vale este arquivo.
+No Claude Code não é preciso instalar nada: as outras skills usadas (design de páginas, gráficos) já vêm no Claude.
 O que garante a continuidade é este arquivo + o `registro/`. Ao terminar um trabalho **autorizado**: commit, push no
 `validacoes-2` e atualizar `registro/CONTINUAR_AQUI.md` e `registro/ANDAMENTO.md`.
