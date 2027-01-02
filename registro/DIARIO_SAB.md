@@ -1580,3 +1580,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **02/01, nº 587:** CLAUDE.md enxuto, 2ª parte: regra 0b em versão curta, com o mesmo efeito; o texto completo está em registro/CLAUDE_MD_HISTORICO.md e vale em caso de dúvida; motivo: o mesmo do nº 586.
 - **02/01, nº 588:** telemétricas com 6 estações sem resposta em algum ano, auditoria disparada; 40 postos recuperados nos 6.244; ele escolheu medir o corte da evapotranspiração real antes de decidir.
 - **02/01, nº 589:** regra e código da medição do corte da evapotranspiração real; só dados inventados; dispara depois da validação cruzada.
+- **02/01, nº 590:** auditoria das telemétricas: 0 defeitos; 6 estações sem resposta em um ano cada; Release esperando a escolha dele.
