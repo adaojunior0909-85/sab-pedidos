@@ -1561,3 +1561,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **02/01, nº 580:** reconferência dos 2.816 postos vazios, em 4 partes.
 - **02/01, nº 581:** reconferência dos 6.244 vazios da baixa principal, em 8 partes.
 - **02/01, nº 582:** 1ª parte da reconferência sem perda; contagem do GHCN-Daily disparada.
+- **02/01, nº 583:** 2.816 vazios reconferidos, nada perdido; GHCN e INMET automáticas contados.
