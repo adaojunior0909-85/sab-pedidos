@@ -1562,3 +1562,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **02/01, nº 581:** reconferência dos 6.244 vazios da baixa principal, em 8 partes.
 - **02/01, nº 582:** 1ª parte da reconferência sem perda; contagem do GHCN-Daily disparada.
 - **02/01, nº 583:** 2.816 vazios reconferidos, nada perdido; GHCN e INMET automáticas contados.
+- **02/01, nº 584:** passagem de 02/01 gravada; 15 postos recuperados nas 4 primeiras partes dos 6.244; repetição das telemétricas iniciada.
