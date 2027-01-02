@@ -1510,6 +1510,18 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 | 533 | 28/12/2026 03h20 | modo automático (regra 0e, nº 524) | tamanho dos GeoTIFF na montagem | fila_montagem_v2.py, testes e registros |
 | 534 | 28/12/2026 03h45 | modo automático (regra 0e, nº 524) | código dos dois avisos do nº 525 | avisos_525_d39.py, quadro_d39.py, testes e registros |
 | 535 | 28/12/2026 04h40 | modo automático (regra 0e, nº 524) | código das leituras do nº 513 | pesquisa/leituras_513, quadro_d39.py, testes_sab_v2.yml e registros |
+| 536 | 28/12/2026 | registro nº 536 (linha posta em 02/01/2027, nº 585) | D39, A VALIDAÇÃO CRUZADA (P7) DO Nº 526 TEM TRABALHOS PERDIDOS; NADA FOI REPETIDO | registro/SAB_V2_DECISOES.md |
+| 537 | 28/12/2026 | registro nº 537 (linha posta em 02/01/2027, nº 585) | D39, RODADA 52229716051 CANCELADA; PILOTO DE TEMPO E MEMÓRIA ESCRITO | registro/SAB_V2_DECISOES.md |
+| 538 | 28/12/2026 | registro nº 538 (linha posta em 02/01/2027, nº 585) | D39, PILOTO DE TEMPO E MEMÓRIA DA P7 DISPARADO, UMA VEZ | registro/SAB_V2_DECISOES.md |
+| 539 | 28/12/2026 | registro nº 539 (linha posta em 02/01/2027, nº 585) | D39, PILOTO DA P7 NÃO PASSOU | registro/SAB_V2_DECISOES.md |
+| 540 | 28/12/2026 | registro nº 540 (linha posta em 02/01/2027, nº 585) | D39, 2º PILOTO DA P7, SÓ DO SATÉLITE, COM O PLANO B | registro/SAB_V2_DECISOES.md |
+| 541 | 28/12/2026 | registro nº 541 (linha posta em 02/01/2027, nº 585) | D39, 2º PILOTO DA P7 DISPARADO, UMA VEZ | registro/SAB_V2_DECISOES.md |
+| 542 | 28/12/2026 | registro nº 542 (linha posta em 02/01/2027, nº 585) | D39, 2º PILOTO DA P7 PASSOU | registro/SAB_V2_DECISOES.md |
+| 543 | 28/12/2026 | registro nº 543 (linha posta em 02/01/2027, nº 585) | D39, VALIDAÇÃO CRUZADA INTEIRA (P7) AUTORIZADA | registro/SAB_V2_DECISOES.md |
+| 544 | 28/12/2026 | registro nº 544 (linha posta em 02/01/2027, nº 585) | D39, AS DUAS TRAVAS DO BUCKET QUE FALTAVAM | registro/SAB_V2_DECISOES.md |
+| 545 | 28/12/2026 | registro nº 545 (linha posta em 02/01/2027, nº 585) | ROTINA DIÁRIA DO SAB_V2, ITENS 3, 4, 7 E 8 DA REGRA DO ANO CORRENTE | registro/SAB_V2_DECISOES.md |
+| 546 | 28/12/2026 | registro nº 546 (linha posta em 02/01/2027, nº 585) | D39, VALIDAÇÃO CRUZADA INTEIRA (P7) DISPARADA, UMA VEZ | registro/SAB_V2_DECISOES.md |
+| 547 | 28/12/2026 | registro nº 547 (linha posta em 02/01/2027, nº 585) | O ESCOAMENTO TOTAL ENTRA NO ARQUIVO DOS PEDIDOS DO SAB_V2 | registro/SAB_V2_DECISOES.md |
 
 ## Parte 3. Pendências em 13/12/2026 ~23h (fonte: estado_sab.py, auditoria de 13/12 e conversa)
 
@@ -1563,3 +1575,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **02/01, nº 582:** 1ª parte da reconferência sem perda; contagem do GHCN-Daily disparada.
 - **02/01, nº 583:** 2.816 vazios reconferidos, nada perdido; GHCN e INMET automáticas contados.
 - **02/01, nº 584:** passagem de 02/01 gravada; 15 postos recuperados nas 4 primeiras partes dos 6.244; repetição das telemétricas iniciada.
+- **02/01, nº 585:** auditoria geral do V1 ao V2, também contra a literatura; linhas 536 a 547 postas neste diário.
