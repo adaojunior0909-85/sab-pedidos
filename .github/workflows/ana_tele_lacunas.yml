@@ -1,0 +1,42 @@
+# Os buracos das telemétricas baixadas são da ANA ou do nosso pedido? (pesquisa/ana_tele_historico/lacunas.py)
+# Dispara quando o PEDIDO_LACUNAS.txt muda no claude/telemetricas-ana. Espera a ida que estiver consultando a ANA. Só contagens no LOG.
+name: buracos das telemétricas da ANA
+on:
+  push:
+    branches: [claude/telemetricas-ana]
+    paths: ['pesquisa/ana_tele_historico/PEDIDO_LACUNAS.txt']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ana-tele-historico
+  cancel-in-progress: false
+jobs:
+  lacunas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: python3 -B pesquisa/ana_tele_historico/teste_lacunas.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ana-tele-historico-p*
+          path: ${{ runner.temp }}/cifrado
+          run-id: '53011784378'
+          github-token: ${{ github.token }}
+      - name: Abrir os pacotes (só dentro desta máquina)
+        env:
+          SENHA_CAMADAS: ${{ secrets.SENHA_CAMADAS }}
+        shell: bash
+        run: |
+          set -o pipefail
+          for d in "$RUNNER_TEMP"/cifrado/ana-tele-historico-p*; do
+            a="$RUNNER_TEMP/aberto/$(basename "$d")"
+            mkdir -p "$a"
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:SENHA_CAMADAS -in "$d/tele.tar.enc" | tar -xf - -C "$a"
+            rm "$d/tele.tar.enc"
+          done
+      - run: python3 -u -B pesquisa/ana_tele_historico/lacunas.py "$RUNNER_TEMP/aberto"
