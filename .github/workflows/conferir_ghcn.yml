@@ -1,0 +1,30 @@
+# Conta o GHCN-Daily do Brasil: inventário da NOAA x pacote guardado na Release (nº 582). Dados públicos; só contagens.
+name: conferir GHCN-Daily
+
+on:
+  push:
+    branches: [validacoes-2]
+    paths: ['pesquisa/conferencia_fontes/PEDIDO_GHCN.txt']
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with: {persist-credentials: false}
+      - run: python3 -B pesquisa/conferencia_fontes/teste_ghcn.py
+      - name: Baixar o inventário e o pacote
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sS --fail -o "$RUNNER_TEMP/inv.txt" https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-inventory.txt
+          gh release download pacotes-2026-12-22 --repo "$GITHUB_REPOSITORY" --pattern 'redes_drive_*.tar.gz' --dir "$RUNNER_TEMP/r"
+          tar -xzf "$RUNNER_TEMP"/r/redes_drive_*.tar.gz -C "$RUNNER_TEMP/r" --wildcards 'ghcnd/*.gz'
+      - name: Contar
+        run: python3 -B pesquisa/conferencia_fontes/ghcn.py "$RUNNER_TEMP/inv.txt" "$RUNNER_TEMP/r/ghcnd"
