@@ -1583,3 +1583,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **02/01, nº 590:** auditoria das telemétricas: 0 defeitos; 6 estações sem resposta em um ano cada; Release esperando a escolha dele.
 - **02/01, nº 591:** por escolha dele, nova tentativa das 6 telemétricas incompletas; depois, auditoria e cópia permanente com a lista anotada.
 - **02/01, nº 592:** cópia permanente das telemétricas criada e conferida; 5 estações sem um ano, anotadas.
+- **02/01, nº 593:** validação cruzada terminada (305 de 305, resultados fechados); medição do corte da evapotranspiração real disparada; 5 anos das telemétricas pedidos em pedaços menores. Corrigida no nº 592 a frase sobre as notas da Release.
