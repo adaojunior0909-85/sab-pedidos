@@ -1577,3 +1577,4 @@ Criado em 13/12/2026 a pedido do responsável ("Pode criar um registro cronológ
 - **02/01, nº 584:** passagem de 02/01 gravada; 15 postos recuperados nas 4 primeiras partes dos 6.244; repetição das telemétricas iniciada.
 - **02/01, nº 585:** auditoria geral do V1 ao V2, também contra a literatura; linhas 536 a 547 postas neste diário.
 - **02/01, nº 586:** CLAUDE.md enxuto, 1ª parte: cópia na íntegra em registro/CLAUDE_MD_HISTORICO.md e resumos de Protocolos e Página de pedido; motivo: o arquivo é lido inteiro em toda conversa.
+- **02/01, nº 587:** CLAUDE.md enxuto, 2ª parte: regra 0b em versão curta, com o mesmo efeito; o texto completo está em registro/CLAUDE_MD_HISTORICO.md e vale em caso de dúvida; motivo: o mesmo do nº 586.
